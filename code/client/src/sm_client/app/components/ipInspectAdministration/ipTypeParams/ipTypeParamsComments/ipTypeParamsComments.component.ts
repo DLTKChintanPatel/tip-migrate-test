@@ -7,7 +7,7 @@ import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
 import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentSettings, TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
@@ -127,6 +127,7 @@ export class IpTypeParamsComments extends IpTypeParamsCommonController implement
                     this.commentChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.ipTypeCommentsEditor, editorConfig);
     }

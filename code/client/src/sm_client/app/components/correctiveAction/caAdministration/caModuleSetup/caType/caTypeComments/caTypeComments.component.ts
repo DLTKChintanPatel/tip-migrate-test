@@ -9,7 +9,7 @@ import { CaTypeDomain } from '../caType.domain';
 import { CaTypeCommentsService } from './caTypeComments.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
 
 
 @Component({
@@ -76,7 +76,7 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
             "viewingDoc":          false
         };
         this.setupAttachBars(this.caTypeAttachmentSettings);
-        this.domain.allAttachmentBarSettings = [ this.caTypeAttachment ];
+        this.domain.allAttachmentBarComponents = [ this.caTypeAttachment ];
     }
 
 	saveCaTypeAttachment(attachmentGrp) {
@@ -127,6 +127,7 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
                     this.dataModified();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         editorConfig.readOnly = this.domain.isScreenReadOnly;
         setHtmlConfigToComponent(this.caTypeCommentsEditorComponent, editorConfig);

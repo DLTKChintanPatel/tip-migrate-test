@@ -36,7 +36,7 @@ import { AmTypeDomain } from '../../auditAdministration/amType/amType.domain';
 import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
 import { AuditListResultDTO } from 'src/sm_client/app/common/dataservice/dto/auditListResultDTO.model';
 import { AmAuditToProc } from 'src/sm_client/app/common/dataservice/domain/amAuditToProc.model';
-import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { AmAuditToPgrp } from 'src/sm_client/app/common/dataservice/domain/amAuditToPgrp.model';
 import { AmAuditToComm } from 'src/sm_client/app/common/dataservice/domain/amAuditToComm.model';
 import { AmAuditToPn } from 'src/sm_client/app/common/dataservice/domain/amAuditToPn.model';
@@ -1889,6 +1889,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 if (data.message) {
                     this.handleValidationErrors(data.message);
                 } else {
+                    this.updateDmWhereUsedList();
                     if (this.auditIdentificationData.amRecord.amsn) {
                         this.auditIdentificationData = data.auditIdentificationData;
                         this.domain.amRecord = this.auditIdentificationData.amRecord;
@@ -3146,5 +3147,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     viewInfoDrillDownForCellTemplate(value: any, caption: string, type: InfoDrillDownType) {
         this.viewInfoDrilldown(value, caption, type);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

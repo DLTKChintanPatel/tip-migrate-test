@@ -53,6 +53,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     gridAgentMaintenanceHelper: Map<string, GridHelper>;
     boundType: string;
     editedNow: boolean;
+    isExporting: boolean = false;
 
     @ViewChildren("maintainenceGrid") gridComponents: QueryList<GridComponent>;
 
@@ -287,7 +288,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 e.component.selectRows([e.data], false);
             }
         };
-
+        gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = (e) => {
@@ -1343,7 +1344,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                         params.filterOptions = filterOptions;
                     }
                     params.parentTable = this.agentParentGrids[i].grid;
-                    if (loadOptions.requireTotalCount) {  // force load
+                    if (loadOptions.requireTotalCount || this.isExporting) {  // force load
                         params.requireTotalCount = true;
                         return this.getPaginatedAgentMaintenanceGridData(params);
                     } else {

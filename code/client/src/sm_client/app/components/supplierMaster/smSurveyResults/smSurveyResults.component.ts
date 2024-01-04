@@ -596,6 +596,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                         }
                         this.showWarningMessage(this.warningMessage);
                     } else {
+                        this.updateDmWhereUsedList();
                         this.saveCustomElementsData(data.smRecord, false).then(() => {
                             this.eraseRedBorders();
                             this.domain.dataEdited = false;
@@ -905,6 +906,12 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             }
             return true;
         });
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 
     cleanup( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {

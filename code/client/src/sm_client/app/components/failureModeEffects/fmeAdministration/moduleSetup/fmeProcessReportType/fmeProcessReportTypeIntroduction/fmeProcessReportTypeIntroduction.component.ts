@@ -10,7 +10,7 @@ import { AngularDataService } from "../../../../../../common/dataservice/angular
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import {FmeProcessReportTypeCommonController} from "../fmeProcessReportTypeCommon.controller";
 import {DxHtmlEditorComponent} from "devextreme-angular";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
@@ -87,6 +87,7 @@ export class FmeProcessReportTypeIntroduction extends FmeProcessReportTypeCommon
                     this.introTextEdit();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.introHtmlEditorComponent, editorConfig);
     }
@@ -102,6 +103,7 @@ export class FmeProcessReportTypeIntroduction extends FmeProcessReportTypeCommon
                     this.pageHeaderTextEdit();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.headerHtmlEditorComponent, editorConfig);
     }

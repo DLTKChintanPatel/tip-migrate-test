@@ -1,3 +1,4 @@
+import { GtAssetToStockRoomDTO } from "./gtAssetToStockRoomDTO.model";
 
 export interface GtTransactionInFromTransferDTO {
     gtMasterPk?: number;
@@ -34,4 +35,6 @@ export interface GtTransactionInFromTransferDTO {
     partDesc?: string;
     intervalCount?: number;
     commentInText?: string;
+    useAssetStockLocRel?: string;
+    assetToStockRoomLocationList?: GtAssetToStockRoomDTO[];
 }

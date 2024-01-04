@@ -5,7 +5,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import $log from 'hlog';
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
@@ -171,6 +171,11 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	setEditorConfig() {
 		let editorConfig = getDefaultHtmlEditorConfig();
+		editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
 		setHtmlConfigToComponent(this.approvalComments, editorConfig);
 		setHtmlConfigToComponent(this.instructionComments, editorConfig);
 		setHtmlConfigToComponent(this.apprRejectComments, editorConfig);
@@ -507,16 +512,16 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				this.showCaApprovalsWarning(this.warningMessage)
 			} else {
 				this.caData.caResults = data.caRecord;
+				this.domain.setSelectedListRow( this.caData.caResults );
+                this.domain.setHeaderInfo( this.caData.caResults );
 				this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
 				this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
-				this.domain.setSelectedListRow(this.caData.caResults);
 				if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsFollowup336) || this.userData.menuAccessMap.CAtsFollowup336 == 'N') {
 					this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
 				} else {
 					this.domain.canLoadFollowUpCommentData = true;
 					this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cafollowup', params);
 				}
-				this.domain.setHeaderInfo(this.caData.caResults);
 			}
 		});
 	}
@@ -1050,6 +1055,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                     super.unlockCa( this.caRecord.casn );
                     hideModal('#approvalCommentsModel');
                     this.caData.currentDescriptionText = this.caData.descriptionText;
+                    this.updateDmWhereUsedList();
                 });
         });
     }
@@ -1210,6 +1216,12 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                     businessUnit: this.userData.businessUnit
                 });
             });
+    }
+
+    updateDmWhereUsedList(): void {
+        this.updateCommentsAttachment.settings.prevAttachGrp = this.previousMemoAttachement;
+        this.updateCommentsAttachment.settings.attachmentGrp = this.caRecord.attachGrpAppr;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
 
 	cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

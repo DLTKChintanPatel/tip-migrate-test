@@ -18,6 +18,7 @@ export class SecurityGroupListService {
         let columns: TipGridColumn[] = [ {
             "alignment": 'center',
             "dataField": 'securityGroup',
+            "cellTemplate": 'downloadModuleTypeSettingsTemplate',
             "caption":   lang.SECURITY_GROUP
         },
         {

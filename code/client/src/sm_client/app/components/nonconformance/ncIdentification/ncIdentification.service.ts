@@ -640,7 +640,8 @@ export class NcIdentificationService {
                 "dataField": 'ncnumber',
                 "dataType":  'string',
                 "sortOrder": 'asc',
-                "caption":   lang["NC_NUMBER"]
+                "caption":   lang["NC_NUMBER"],
+                "cellTemplate": "NcNumberViewTemplate",
             },
             {
                 "alignment": 'center',

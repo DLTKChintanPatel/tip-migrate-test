@@ -253,6 +253,23 @@ export class SfeListService {
         return columns;
     }
 
+    getDataCaptureColumn (lang: Map<string, string>,) {
+        let column: TipGridColumn[] = [
+            {
+                "alignment":          'center',
+                "dataField":          'dataCapture',
+                "caption":            lang['DATA_CAPTURE'],
+                "allowEditing":       false,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.dataCapture == 'T' || data.dataCapture == true) ? true : false;
+                    return cellvalue;
+                }
+            }
+        ];
+        return column;
+    }
+
     getListGridColumnsWO(lang: Map<string, string>) {
         let columns: TipGridColumn[] = [
             {
@@ -564,7 +581,7 @@ export class SfeListService {
                 "calculateCellValue": (rowData) => {
                     return (rowData.openNcCount && rowData.openNcCount > 0 ) ? true : false;
                 },
-            },
+            }
         ];
         return columns;
     }

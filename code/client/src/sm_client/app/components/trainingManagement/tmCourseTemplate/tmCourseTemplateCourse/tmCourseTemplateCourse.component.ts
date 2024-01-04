@@ -14,7 +14,7 @@ import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from "../../..
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { FindFormSkillLevelRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormSkillLevelRequestDTO.model";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 
 @Component({
     selector: 'tm-course-template-course',
@@ -241,6 +241,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
                     this.memoTextUpdated();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.coursePurposeHtmlEditorComponent, editorConfig);
     }

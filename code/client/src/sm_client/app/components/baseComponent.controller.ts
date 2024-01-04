@@ -30,6 +30,7 @@ import { ValueChangedEvent } from 'devextreme/ui/check_box';
 import { Enums } from './common/enums-angular';
 import { AppDomain } from '../app.domain';
 import { AngularDataService } from '../common/dataservice/angularDataService.service';
+import { isValueInList } from '../utils/listUtils';
 
 
 export type StateTransitionInfo = {
@@ -1912,6 +1913,19 @@ class BaseComponentController {
             return false;
         }
         return true;
+    }
+
+    canIgnoreLowerLevel(componentType: string): boolean {
+        let filteredComponentTypes = ['S', 'B'];
+        return isValueInList(componentType, filteredComponentTypes) && this.doesBuHaveCostpointInterfaceProfile();
+    }
+
+    doesBuHaveCostpointInterfaceProfile(): boolean {
+        return this.userData.interfaceProfileListForCurrentBU.find(item => item.mrpType === 'DELTEK') != null;
+    }
+    
+    isBuHostTransactionProject(): boolean {
+        return this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P';
     }
     
    /**

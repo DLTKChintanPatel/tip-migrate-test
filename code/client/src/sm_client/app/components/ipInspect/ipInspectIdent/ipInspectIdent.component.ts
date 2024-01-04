@@ -564,7 +564,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             {
                 "id":                "iptype",
                 "elementType":       "dropdownOper",
-                "displayLabelID":    "INSPECTION_TYPE",
+                "displayLabelID":    "DEFAULT_INSPECTION_TYPE",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        true,
@@ -1927,10 +1927,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     openLocationCodeFindForm() {
-        let findFormParams: any = {};
-        findFormParams.moduleType = "IP";
-        this.locationFindForm.loadComponent()
-            .then(element => {
+        this.locationFindForm.loadComponent().then(element => {
+                let findFormParams = {
+                    "moduleType": "IP"
+                }
                 element.showFindForm(findFormParams, false);
             });
     }

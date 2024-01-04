@@ -19,7 +19,7 @@ import { PartGroupClauseCodeRelationListRequestDTO } from "src/sm_client/app/com
 import { ClauseCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/clauseCodeListRequestDTO.model";
 import { PartGroupClauseCodeRelationUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/partGroupClauseCodeRelationUpdateRequestDTO.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { PartGroupClauseCodeRelationDTO } from "src/sm_client/app/common/dataservice/dto/partGroupClauseCodeRelationDTO.model";
 
 @Component({
@@ -520,6 +520,11 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
     setEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.clauseCodeNotesContainer, editorConfig);
     }
 

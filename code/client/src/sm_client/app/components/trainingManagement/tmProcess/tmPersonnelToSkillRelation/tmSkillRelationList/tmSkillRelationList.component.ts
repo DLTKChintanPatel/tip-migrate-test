@@ -14,7 +14,7 @@ import DataSource from 'devextreme/data/data_source';
 import { SkillRelationListByPersonnelCommonRequestDTO } from 'src/sm_client/app/common/dataservice/dto/skillRelationListByPersonnelCommonRequestDTO.model';
 import { GridComponent, getGridInstance } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { PersonnelToSkillRelationSaveUpdateDelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/personnelToSkillRelationSaveUpdateDelRequestDTO.model';
@@ -598,6 +598,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                             }
                             this.showWarningMessage(warningMessage);
                         } else {
+                            this.updateDmWhereUsedList();
                             this.loadListData(this.selectedRelationIndex, this.newRecIndex);
                             this.tmSkillRelationListGridData.forEach( (element) => {
                                 element.isNewOrModified = false;
@@ -954,6 +955,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     this.commentsChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
@@ -969,6 +971,11 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     getEditorConfigForCommentsAudit() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.commentsAuditHtmlEditorComponent, editorConfig);
     }
 
@@ -1015,5 +1022,11 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     objectIsEmpty(obj: any) {
         let isEmpty = objectIsEmpty(obj);
         return isEmpty;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentmentComponent.settings.prevAttachGrp = this.commentsAttachmentmentComponent.settings.attachmentGrp;
+        this.commentsAttachmentmentComponent.settings.attachmentGrp = this.selectedSkillRowData?.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentmentComponent]);
     }
 }

@@ -1,6 +1,6 @@
 <!-- --ignore-html-conversion -->
 <div *ngIf="!internalUserOrAdmin">
-    <tip-sfe-query-builder [lang]="vari[0]" (query)="executeFromQueryBuilder($event)" (saveSessionVars)="saveSessionVars()" (queryPopReady)="onQueryPopUpReady($event)"></tip-sfe-query-builder>
+    <tip-sfe-query-builder [lang]="vari[0]" (query)="executeFromQueryBuilder($event)" (saveSessionVars)="saveSessionVars($event)" (queryPopReady)="onQueryPopUpReady($event)"></tip-sfe-query-builder>
 </div>
 <div role="tabpanel" class="tab-pane active">
     <div class="white-bk" [hidden]="domain.getQueryType() != 'SFE_WO'">

@@ -25,6 +25,7 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { ChProductComplaintComponent } from "./chProductComplaint.component";
 import { chProductComplaintState } from "./chProductComplaint.state";
+import { Popup5WhyModule } from "../../5WhyPopup/5WhyPopup.module";
 
 @NgModule({
     imports: [

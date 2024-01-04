@@ -11,6 +11,8 @@ import { NcTaskPlanTaskCodeTemplateSaveRequestDTO } from 'src/sm_client/app/comm
 import { NcTaskPlanTemplateNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTaskPlanTemplateNameRequestDTO.model';
 import { SaveNcTaskPlanTemplateUpperDTO } from 'src/sm_client/app/common/dataservice/dto/saveNcTaskPlanTemplateUpperDTO.model';
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
+import { Observable } from 'rxjs';
+import { NcTaskPlanTemplateNameResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ncTaskPlanTemplateNameResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -34,7 +36,7 @@ export class NcTaskPlanTemplateFormViewService {
         );
     }
 
-    saveNcTaskPlanTaskCodeTemplate(params: NcTaskPlanTaskCodeTemplateSaveRequestDTO) {
+    saveNcTaskPlanTaskCodeTemplate(params: NcTaskPlanTaskCodeTemplateSaveRequestDTO): Observable<NcTaskPlanTemplateNameResponseDTO> {
         return this.angularDataService.saveNcTaskPlanTaskCodeTemplate(params).pipe(
             map(response => response.body)
         );

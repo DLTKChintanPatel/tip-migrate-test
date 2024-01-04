@@ -12,6 +12,7 @@ import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { getSnFromNumber } from 'src/sm_client/app/utils/stringUtils';
+import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 
 @Component({
     selector: 'ri-nc-history-modal',
@@ -136,29 +137,13 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
         }
     }
 
-    navigateToLinkedDocument(rowIndex) {
-        let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
+    navigateToLinkedDocument(row: Nonconform) {
         let ncsn = getSnFromNumber(row.ncnumber);
         if (ncsn) {
             ($(this.riNcHistoryModal.nativeElement) as any).modal('hide');
             setTimeout(() => {
                 this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "isHistoryModalOpen": true });
             }, 0);
-        }
-    }
-
-    getFilteredCaLinkedDocumentData() {
-        let dataGrid = this.ncHistoryListGrid.getGridInstance();
-        if (dataGrid) {
-            let filterExpr = dataGrid.getCombinedFilter();
-            let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
-            let query = Query(this.riNcHistoryListGridData);
-            if (filterExpr) {
-                query = query.filter(filterExpr);
-            }
-            return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
-        } else {
-            return [];
         }
     }
 }

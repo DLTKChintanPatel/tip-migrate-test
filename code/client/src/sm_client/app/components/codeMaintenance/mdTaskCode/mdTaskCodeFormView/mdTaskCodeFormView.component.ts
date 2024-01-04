@@ -15,7 +15,7 @@ import { DOMAIN_EVENT_TYPES } from '../../../../components/common/enums-angular'
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { SaveOrUpdateDmTaskCodeRequestDTO } from '../../../../common/dataservice/dto/saveOrUpdateDmTaskCodeReqeustDTO.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { GTaskCode } from '../../../../common/dataservice/domain/gTaskCode.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -149,6 +149,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TASK_CODE);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else if (data?.gtaskCode) {
+                    this.updateDmWhereUsedList();
                     this.updateRecordInGrid(data.gtaskCode);
                     this.codeMaintenanceFormViewComponent.changeRecordTo(data.gtaskCode);
                     this.domain.clearFlags();
@@ -228,6 +229,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
@@ -315,5 +317,10 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
         this.record.riskAssesmentRequired = this.record.header ? 'F' : this.record.riskAssesmentRequired ;
         this.record.taskApprovalRequired = this.record.header ? 'F' : this.record.taskApprovalRequired ;
     }
-    
+
+    updateDmWhereUsedList(): void {
+        this.taskAttachmentsComponent.settings.prevAttachGrp = this.taskAttachmentsComponent.settings.attachmentGrp;
+        this.taskAttachmentsComponent.settings.attachmentGrp = this.record.attachGrpTaskPlan;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.taskAttachmentsComponent]);
+    }
 }

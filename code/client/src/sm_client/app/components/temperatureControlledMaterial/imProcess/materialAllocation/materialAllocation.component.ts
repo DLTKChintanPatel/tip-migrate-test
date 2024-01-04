@@ -901,6 +901,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                         this.showOkWarningMessage(result.message);
                     }
                 } else {
+                    this.updateDmWhereUsedList();
                     this.init();
                     this.doFocus('workOrderMetarialAllocation');
                     this.domain.canSubmit = false;
@@ -1350,5 +1351,14 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     selectReasonCodeCancelClick() {
         this.selectedReasonCode = "";
         hideModal("#selectReasonCode");
+    }
+
+    saveResultAttachments(attachmentGrp: number): void {
+        this.resultsAttachSettings.attachmentGrp = attachmentGrp;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.resultsAttachments.settings.prevAttachGrp = 0;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.resultsAttachments]);
     }
 }

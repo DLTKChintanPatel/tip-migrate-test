@@ -77,4 +77,5 @@ export interface SrVendorLetter extends DomainBase {
     periodsDelvryChart?: number;
     periodsQualityChart?: number;
     useAsPortalDefault?: string;
+    showPrimaryInternalContract?: string;
 }

@@ -24,6 +24,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
+import NonconformanceService from "../../../nonconformance/nonconformance.service";
+import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 
 
 @Component({
@@ -45,6 +47,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     gridListConfig: TipGridConfig<WoOpStepResultTextDTO>;
     allowEditRouteFromHost: boolean;
     opStepListGridData: WoOpStepResultTextDTO[];
+    opStepListGridDataCopy: WoOpStepResultTextDTO[];
     opRecordedEdited: boolean;
     opNewRecord: boolean;
     newRec: number;
@@ -93,7 +96,8 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.operationFindForm.componentSetter(element);
     }
 
-    constructor(public woOpStepRelService: WOOpStepRelService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
+    constructor(public woOpStepRelService: WOOpStepRelService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService,
+                public nonconformanceService: NonconformanceService) {
         super("woOpStepRel", domain, tipSharedService);
     }
  
@@ -357,21 +361,44 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
     deleteStepRelation(): void {
-        this.domain.recordEdited = true;
-        this.selectedStep.RStatus = 'I';
-        this.updateSaveStepsList(this.selectedStep);
-        this.opStepListGridData.splice(this.selectedStepIndex, 1);
-        if (this.opStepListGridData.length > 0) {
-            if (this.selectedStepIndex == 0) {
-                this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
-            } else {
-                this.selectedStepIndex--;
-                this.newRec = this.selectedStepIndex;
-                this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
-            }
-            let dataGrid = this.woOpStepGridComponent.getGridInstance();
-            dataGrid.selectRows([this.selectedStep], false);
-        }
+        let request: NonconformanceGetRequestDTO = {
+            "loginId":        this.userData.loginId,
+            "businessUnit":   this.userData.businessUnit,
+            "workOrder":      this.selectedStep.workOrder,
+            "operationCode":  this.selectedStep.operationCode,
+            "stepOrder":      this.selectedStep.stepOrder,
+            "stepOrderSub":   this.selectedStep.stepOrderSub
+        };
+        this.nonconformanceService.getNcRecordList(request)
+            .subscribe(data => {
+                let doesNcExist = false;
+                if(!data.message) {
+                    for(var i = 0;i < data.ncList.length; i++) {
+                        if(data.ncList[i].ncStatus != 'VD') {
+                            doesNcExist = true;
+                        }
+                    }
+                }
+                if (doesNcExist) {
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].NC_RECORDS_ASSOCIATED_SO_OPERATION_STEP_CANNOT_BE_DELETED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.recordEdited = true;
+                    this.selectedStep.RStatus = 'I';
+                    this.updateSaveStepsList(this.selectedStep);
+                    this.opStepListGridData.splice(this.selectedStepIndex, 1);
+                    if (this.opStepListGridData.length > 0) {
+                        if (this.selectedStepIndex == 0) {
+                            this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                        } else {
+                            this.selectedStepIndex--;
+                            this.newRec = this.selectedStepIndex;
+                            this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                        }
+                        let dataGrid = this.woOpStepGridComponent.getGridInstance();
+                        dataGrid.selectRows([this.selectedStep], false);
+                    }
+                }
+            });
     }
 
     applyRequest(): void {
@@ -408,6 +435,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                         let warningMessage = data.message;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        this.updateDmWhereUsedList();
                         if (this.domain.newRecord == true) {
                             this.domain.currentGridResults.push(data.workOrder);
 
@@ -429,6 +457,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                         this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
                         this.maxRouteRev = this.domain.selectedListRow.routeRev;
                         this.opStepListGridData = data.woOperationStepsList;
+                        this.opStepListGridDataCopy = lodash.cloneDeep(this.opStepListGridData);
                         this.domain.newRecord = false;
                         this.domain.recordEdited = false;
 
@@ -828,6 +857,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.opStepListGridData = data.woOpStepList;
+                        this.opStepListGridDataCopy = lodash.cloneDeep(this.opStepListGridData);
                     }
                 });
         }
@@ -972,6 +1002,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
         }
         this.selectedStep.stepOrderAttachmentGrp = grp;
+        this.stepOrderAttachSettings.attachmentGrp = grp;
         this.domain.recordEdited = true;
         this.opRecordedEdited = true;
     }
@@ -983,8 +1014,25 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     isStepOrderNotesDisable(): boolean {
         return  this.viewOnly || this.domain.active == false || this.domain.screenIsViewOnly == true || (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus == 'C' )) || !this.canEditSteps() || (this.selectedStep && this.selectedStep.fromHost == 'T' && !this.allowEditRouteFromHost)
      }
-     
 
+    updateDmWhereUsedList(): void {
+        this.stepOrderAttachComponent.settings.prevAttachGrp = this.stepOrderAttachComponent.settings.attachmentGrp;
+        this.stepOrderAttachComponent.settings.dmWhereUsedDTOList = [];
+        for (let savedOpStep of this.updatedOpSteps) {
+            let prevOpStep = this.opStepListGridDataCopy?.find(opStep => opStep.gworkOrderOperStepsPk == savedOpStep.gworkOrderOperStepsPk);
+            if (!prevOpStep || savedOpStep.stepOrderAttachmentGrp != prevOpStep.stepOrderAttachmentGrp) {
+                this.stepOrderAttachComponent.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevOpStep ? prevOpStep.stepOrderAttachmentGrp : 0,
+                    attachmentGrp: savedOpStep.stepOrderAttachmentGrp,
+                    moduleType:    this.stepOrderAttachComponent.settings.moduleType,
+                    businessUnit:  this.stepOrderAttachComponent.settings.businessUnit,
+                    operationCode: savedOpStep.operationCode,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.stepOrderAttachComponent]);
+    }
+     
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {

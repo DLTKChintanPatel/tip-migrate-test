@@ -55,8 +55,8 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
     ngOnInit(): void {
         super.onInit();
         super.activate();
-        this.relationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER;
-        this.relationGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
+        this.relationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOCATION_TO_WORK_CENTER_RELATION_GRID_CONTAINER;
+        this.relationGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOCATION_TO_WORK_CENTER_LIST_GRID_GENERIC_NAME;
         this.relationGridData = [];
         this.selectedRelation = {};
         this.duplicateWorkCenterList = [];
@@ -97,7 +97,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
     getRelationGridConfig(): TipGridConfig<LocationWorkCenterRelDTO> {
         let gridConfig: TipGridConfig<LocationWorkCenterRelDTO> = GridComponent.getGridDefaultConfig(this.relationGridContainer);
         gridConfig.columns = this.relationService.getRelationListGridColumns(this.vari[0]);
-         gridConfig.editing = {
+        gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": true,
         };

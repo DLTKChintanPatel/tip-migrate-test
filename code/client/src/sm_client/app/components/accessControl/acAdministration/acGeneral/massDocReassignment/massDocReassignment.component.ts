@@ -13,6 +13,8 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../code
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'mass-doc-reassignment',
@@ -90,9 +92,13 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
         this.loginIdFindForm.showFindForm();
     }
 
-    loginIdFindFormGridClickOK(data) {
+    loginIdFindFormGridClickOK(data: FindFormLoginIdDTO[]) {
         if (data && data[0].loginId) {
-            this.domain.newAuthor = data[0].loginId;
+            if (this.domain.queryData.queryBy == 'AUTHOR') {
+                this.domain.newAuthor = data[0].loginId;
+            } else if (this.domain.queryData.queryBy == 'SUPERVISOR') {
+                this.domain.newSupervisor = data[0].loginId;
+            }
         }
     }
 
@@ -102,10 +108,24 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
 
     isMassDocViewOnly() {
         let isViewOnly = false;
-        if (!this.isEditAccess() || !this.domain.currentSelectedRecord || this.domain.selectionValidationFail || this.uiRouter.globals.current.name.includes("massdocreassignmentquery") || this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit) {
+        if (!this.isEditAccess() || !this.domain.currentSelectedRecord || this.domain.selectionValidationFail || this.uiRouter.globals.current.name.includes("massdocreassignmentquery") || this.isSelectedRowsBuMismatchedWithUserBu()) {
             isViewOnly = true;
         }
         return isViewOnly;
+    }
+
+    isSelectedRowsBuMismatchedWithUserBu() {
+      let selectedRecords = []; 
+      let dataGrid = this.domain.dataGrid?.getGridInstance();
+      if (dataGrid) {
+        selectedRecords = dataGrid.getSelectedRowsData();
+      }
+      if (isNullOrUndefined(selectedRecords) || selectedRecords.length <= 0) {
+         return true;
+      }
+
+      let hasNonUserBu = selectedRecords.filter(row => this.userData.businessUnit != row.businessUnit);
+      return hasNonUserBu.length > 0 ? true : false;
     }
 
     isEditAccess() : boolean{

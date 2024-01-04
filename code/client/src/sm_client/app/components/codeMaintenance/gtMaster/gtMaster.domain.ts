@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, QueryList } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import DataSource from "devextreme/data/data_source";
@@ -21,6 +21,7 @@ import { GtTstStationResponseDTO } from "src/sm_client/app/common/dataservice/dt
 import { GtStdUsedResponeDTO } from "src/sm_client/app/common/dataservice/dto/gtStdUsedResponeDTO.model";
 import { GtPreventMaintenance } from "src/sm_client/app/common/dataservice/domain/gtPreventMaintenance.model";
 import { GtMasterHistResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtMasterHistResponseDTO.model";
+import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 
 export type GtMasterDomainEventType = "SAVE_DATA" | "CANCEL_DATA" | "DELETE_DATA" | "RECORD_CHANGED" | "GT_MASTER_PRINT_LABELS" | "SET_WARNING_MESS" | "DATA_MODIFIED";
 
@@ -135,6 +136,8 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     testStationData: GtTstStationResponseDTO[];
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     headerToolNum: string;
+    commentAttachment: TipAttachmentBarComponent;
+    toolLimitationAttachment: TipAttachmentBarComponent;
 
     constructor() {
         super();   

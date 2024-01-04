@@ -13,7 +13,7 @@ import { TipTreeListComponent } from '../../tipBasicComponents/tip-tree-list/tip
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
-import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
+import { ExtendedTcIndentureGrid, TraceableConfigurationDomain } from '../traceableConfiguration.domain';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
 import dxTreeList, { Column, ContentReadyEvent, RowClickEvent, RowPreparedEvent, SelectionChangedEvent, ToolbarItemLocation } from 'devextreme/ui/tree_list';
@@ -266,25 +266,50 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         gridConfig.onRowClick = (e: RowClickEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
             $log.info('onRowClick', e);
         };
-        gridConfig.onRowPrepared = (e: RowPreparedEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
+        gridConfig.onRowPrepared = (e: RowPreparedEvent<ExtendedTcIndentureGrid, ExtendedTcIndentureGrid>) => {
             $log.info('onRowPrepared', e);
             if (e.rowType == 'data') {
                 if (e.data.ncnumber) {
                     if (e.data.ncStatus && e.data.ncStatus == 'CLS') {
                         $(e.rowElement).css('background', '#33ff33');
                         $(e.rowElement).removeClass("dx-row-alt");
+                        e.data.backgroundColor = '33ff33';
                     } else if (e.data.ncStatus && e.data.ncStatus != 'CLS') {
                         $(e.rowElement).css('background', '#ff3333');
                         $(e.rowElement).removeClass("dx-row-alt");
+                        e.data.backgroundColor = 'ff3333';
                     }
                 } else if (e.data.ulsn || e.data.llsn || e.data.segmentName) {
                     this.formatRows(e);
+                }
+                if (((e.data.hoursLifeLimited == 'T' || e.data.hoursLifeLimited == true) && e.data.hoursLifeLimitWarnAt && e.data.currentIntervalHours >= e.data.hoursLifeLimitWarnAt) ||
+                    ((e.data.useLifeLimited == 'T' || e.data.useLifeLimited == true) && e.data.useLifeLimitWarnAt && e.data.currentIntervalUse >= e.data.useLifeLimitWarnAt)) {
+                    if (isNullOrUndefined(e.data.cellToColorMap)) {
+                        e.data.cellToColorMap = new Map();
+                    }
+                    e.data.cellToColorMap.set("warningLimit", "FF7F00");
+                } else if (e.data.currentIntervalHours > e.data.hoursWarnAt || e.data.currentIntervalUse > e.data.useWarnAt) {
+                    if (isNullOrUndefined(e.data.cellToColorMap)) {
+                        e.data.cellToColorMap = new Map();
+                    }
+                    e.data.cellToColorMap.set("warningLimit", "FFFF00");
                 }
             }
         };
 
         gridConfig.stateStoring = this.tcManageIndentureGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.tcManageIndentureGridHelper.getToolBarConfig(gridConfig.columns);
+        let exportButtonSettings: any = {
+            "widget":   "dxButton" as ToolbarItemComponent,
+            "options":  {
+                "icon":     'xlsxfile',
+                "onClick":  () => {
+                    this.treeListExportExcel();
+                },
+            }
+        };
+        let exportButtonIndex = gridConfig.toolbar.items.findIndex(item => item === "exportButton");
+        gridConfig.toolbar.items[exportButtonIndex] = exportButtonSettings;
         if (this.userData.licenseInfo.fleetManagement) {
             let settings: any = {
                 "location": "after" as ToolbarItemLocation,
@@ -305,6 +330,10 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         return gridConfig;
     }
 
+    treeListExportExcel() {
+        this.treeListComponent.exportToExcel();
+    }
+
     openConditionalFormattingModal(): void {
         this.conditionFormatComponent.openConditionFormat();
     }
@@ -323,7 +352,9 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         getterMap.set(conditionalFormatMap.get("intervalUseLifeLimit").columnValue, (data) => data.useLifeLimit);
         getterMap.set(conditionalFormatMap.get("intervalUseLifeLimitWarn").columnValue, (data) => data.uselifeLimitWarnAt);
 
-        this.conditionFormatComponent.formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.FLEET_MANAGEMENT);
+        let styleApplied =  this.conditionFormatComponent.formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.FLEET_MANAGEMENT);
+        e.data.backgroundColor = styleApplied.background;
+        e.data.textColor = styleApplied.textColor;
     }
 
     formatConditionsUpdated (e: ConditionFormatEvent): void {

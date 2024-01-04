@@ -1129,7 +1129,19 @@ export class ShopFloorExecutionService {
                 "alignment": 'center',
                 "dataField": 'stepQty',
                 "caption":   lang['STEP_QUANTITY']
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'dataCapture',
+                "caption":            lang['DATA_CAPTURE'],
+                "allowEditing":       false,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.dataCapture == 'T' || data.dataCapture == true) ? true : false;
+                    return cellvalue;
+                }
             }
+
 
         ];
         return columns;
@@ -1554,7 +1566,13 @@ export class ShopFloorExecutionService {
                 "allowEditing": false,
                 "dataField": 'llComponentBomConfigId',
                 "caption":   lang["BOM_CONFIGURATION_ID"],
-            }
+            },
+            {
+                "alignment": 'center',
+                "allowEditing": false,
+                "dataField": 'llComponentType',
+                "caption":   lang["COMPONENT_TYPE"],
+            },
         ];
         return columns;
     }
@@ -2686,6 +2704,17 @@ export class ShopFloorExecutionService {
                 "alignment": 'center',
                 "dataField": 'stepQty',
                 "caption":   lang['STEP_QUANTITY']
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'dataCapture',
+                "caption":            lang['DATA_CAPTURE'],
+                "allowEditing":       false,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.dataCapture == 'T' || data.dataCapture == true) ? true : false;
+                    return cellvalue;
+                }
             }
         ];
         return columns;

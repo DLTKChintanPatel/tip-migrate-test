@@ -41,7 +41,7 @@ import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
 import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
@@ -72,6 +72,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    isScreenViewOnly: boolean;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element)
     }
@@ -245,7 +246,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     loadData(): void {
         // No need to check where it came from, ncList always loads current record
         this.dataLoading = true;
+        this.isScreenViewOnly = false;
         this.ncData = this.domain.getNcData();
+        this.ncDataCopy = lodash.cloneDeep(this.ncData);
         this.ncRecord = this.ncData.ncRecord;
         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         this.ncPwAdmin = this.domain.getPwAdmin();
@@ -449,6 +452,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             {
                 "id":             "ndate",
                 "elementType":    "datetime",
+                "showSeconds":    true,                
                 "displayLabelID": "DATE_REVISED",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -616,7 +620,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         for (let i = 0; i < this.ncData.nclinesCls.length; i++) {
             this.currentLetterScope.currentNumber = i;
             this.ncLineItem = this.getNCLineCls(i);
-            if (this.ncType.frcCmpltClsPop == 'T' && this.ncLineItem.popupComplete == 'F') {
+            if (this.ncType.frcCmpltClsPop == 'T' && this.ncLineItem.popupComplete == 'F' && this.ncType.typeClsPopup !== 84) {
                 this.warningMessage = this.getVariMessage("POPUP_IS_INCOMPLETE");
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
@@ -721,6 +725,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     if (message) {
                         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        this.updateDmWhereUsedList();
                         let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineClsList);
                         this.updatePhysicalQtyForLineLetterDetails(data.ncLineClsList);
 
@@ -734,6 +739,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                             this.checkIfTaskPlanExist();
                             this.ncLineItem.lineQty = this.getLineQtyFromNcLineD(this.ncLineItem.letterAndLine);
                             this.domain.setNcData(this.ncData);
+                            this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                             this.updateWithNcRecord(this.ncData.ncRecord);
                             if (!this.processClick) {
                                 this.checkFromState();
@@ -853,6 +859,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                                     this.tipSharedService.messageDialogBoxService.show(ncData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
                                     this.domain.setNcData(ncData);
+                                    this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                                     this.ncRecord = ncData.ncRecord;
                                     this.updateWithNcRecord(this.ncRecord);
                                     if (this.userData.restrictSupplier) {
@@ -871,7 +878,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         if (this.ncRecord.ncStatus == 'CLS') {
             // this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncclosure', {}, { reload: true });
             this.clearSelectedLetterAndLine();
-            super.navigateToPage('ncclosure', {}, true);
+            super.navigateToPage( 'ncclosure' , { "autoDisplayPopup84": false });
             if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
                 this.tipSharedService.uiRouter.stateService.go('app.sourceinspection.sourceresults');
             } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
@@ -1052,6 +1059,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.clsAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView, this.popupView ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
+        this.isScreenViewOnly = true;
     }
 
     setIsStatusViewOnly(disabled: boolean): void {
@@ -1175,6 +1183,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 }
                 if (this.getIsStatusViewOnly() && (this.domain.isNCOnHold())) {
                     this.setScreenViewOnly();
+                }
+                if (this.stateParams.autoDisplayPopup84 && !isNullOrEmpty(this.ncLineItem.ncLetter)) {
+                    this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
                 }
                 // this.updateViews();
                 this.drawAsterisks();
@@ -1787,6 +1798,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     setEditorConfigForStandardCls(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.standardClosureComments, editorConfig);
     }
 
@@ -1996,8 +2012,36 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.showNextSplittedWarningMessage();
     }
 
+    updateDmWhereUsedList(): void {
+        let clsAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "clsCommentsText");
+        if (clsAttachment) {
+            clsAttachment.settings.prevAttachGrp = clsAttachment.settings.attachmentGrp;
+            clsAttachment.settings.dmWhereUsedDTOList = [];
+            for (let savedLine of this.ncData.nclinesCls) {
+                let prevLine = this.ncDataCopy.nclinesCls?.find(row => row.nclineClsPk == savedLine.nclineClsPk);
+                if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
+                    clsAttachment.settings.dmWhereUsedDTOList.push({
+                        prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
+                        attachmentGrp: savedLine.attachmentGrp ?? 0,
+                        moduleType:    clsAttachment.settings.moduleType,
+                        businessUnit:  clsAttachment.settings.businessUnit,
+                    });
+                }
+            };
+            TipAttachmentBarComponent.updateDmWhereUsedList([clsAttachment]);
+        }
+    }
+
     // addDataSegment(): void {
     //     this.dataSegmentFindForm.loadComponent()
     //         .then(element => super.testAddDataSegment(element))
     // }
+
+    openPopup(popupVal): void {
+        if (popupVal === 67) {
+            this.openPopup67();
+        } else if (popupVal === 84) {
+            this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
+        }
+    }
 }

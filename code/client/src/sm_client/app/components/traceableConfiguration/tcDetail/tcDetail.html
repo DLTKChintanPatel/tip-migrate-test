@@ -1613,7 +1613,7 @@
 
 <ng-template #storedUidEditTemplate let-options="options">
     <div class="cell-findform-editbox"
-    [ngClass]="{'tip-required-traceability-blue-background': options.data.traceByUid != 'F'}">
+    [ngClass]="{'tip-required-traceability-blue-background': shouldPaintCellBackgroundInBlue(options.data.traceByUid, options.data.llComponentType)}">
         <dx-text-box 
             [value]="options.data.storedUid" [maxLength]="20"
             (onValueChanged)="storedUidValueChanged($event, options)"

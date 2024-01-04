@@ -5,7 +5,7 @@ import { SourceInspectionService } from "../sourceInspection.service";
 import { SourceInspectionCommonController } from "../sourceInspectionCommon.controller";
 import { SourceResultsService } from "./sourceResults.service";
 import $log from 'hlog';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { Properties } from "devextreme/ui/html_editor";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
@@ -97,8 +97,8 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     StopNav: boolean;
     serialList: SiSerialDTO[];
     serialDisplayList: {serialNum: string}[];
-    siCritGridData: any = [];
-    originalSiCritGridData: any [];
+    siCritGridData: SourceInspectionCriteriaDTO[] = [];
+    originalSiCritGridData: SourceInspectionCriteriaDTO [];
     inpsectionImage: string;
     isRecordToolsHidden: boolean;
     currentCriteria: any;
@@ -1216,6 +1216,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.setCanSave(false);
         this.setCanCancel(false);
         return firstValueFrom(this.sourceResultsService.saveInspection(this.saveInspectionRowRequestDTO, hideLoadPanel, sync)).then((result: any) => {
+            this.updateDmWhereUsedList();
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
             if (rowData) {
                 if (lodash.isArray(result.riCrit)) {
@@ -2838,7 +2839,9 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         let editorConfig: Properties = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = true;
      
@@ -2860,6 +2863,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                     this.resultsRemarksChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.recordIsViewOnly || this.currentRowIsReadOnly || this.suppressCriteria;
 
@@ -2882,6 +2886,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                     // this.inspectorRemarksChanged();  During migration we did not find this method.
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.recordIsViewOnly ;
        
@@ -2895,6 +2900,25 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         img = this.domSanitizer.bypassSecurityTrustResourceUrl(img)
         return img;
 
+   }
+
+   updateDmWhereUsedList(): void {
+       this.instructionMemoAttachment.settings.prevAttachGrp = this.instructionMemoAttachment.settings.attachmentGrp;
+       this.instructionMemoAttachment.settings.attachmentGrp = this.saveInspectionRowRequestDTO.inspectorRemarksAttachmentGrp;
+       this.resultsAttachment.settings.prevAttachGrp = this.resultsAttachment.settings.attachmentGrp;
+       this.resultsAttachment.settings.dmWhereUsedDTOList = [];
+       for (let savedRow of this.siCritGridData) {
+           let prevRow = this.originalSiCritGridData?.find(row => row.pk == savedRow.pk);
+           if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
+               this.resultsAttachment.settings.dmWhereUsedDTOList.push({
+                   prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
+                   attachmentGrp: savedRow.resultAttachmentGrp ?? 0,
+                   moduleType:    this.resultsAttachment.settings.moduleType,
+                   businessUnit:  this.resultsAttachment.settings.businessUnit,
+               });
+           }
+       }
+       TipAttachmentBarComponent.updateDmWhereUsedList([this.resultsAttachment, this.instructionMemoAttachment]);
    }
 
    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

@@ -196,6 +196,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.ncType) {
+                        this.updateDmWhereUsedList();
                         this.useHistory = false;
                         this.domain.ncType = data.ncType;
                         this.domain.ncType.isCommentRevised = "F";
@@ -380,5 +381,13 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
 
     showWarningMessage(msg) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBars.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.ncType.attachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBars);
     }
 }

@@ -6,7 +6,7 @@ import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild,
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
 import { makeModalResizableAndDraggable, showModal, hideModal } from '../../../utils/htmlComponentUtils';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
@@ -66,6 +66,7 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         editorConfig.disabled = this.zoomElement?.isReadOnly;
         setHtmlConfigToComponent(this.zoomMemoHtmlEditorComponent, editorConfig);

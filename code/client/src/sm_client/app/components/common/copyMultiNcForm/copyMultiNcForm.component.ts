@@ -14,8 +14,8 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { makeModalResizableAndDraggable, showModal, hideModal, openTabFunction } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { frmtDateToDate, dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { frmtDateToDate, dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model';
 import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
 import { CreateMultiNcDTO } from 'src/sm_client/app/common/dataservice/dto/createMultiNcDTO.model';
@@ -66,6 +66,8 @@ import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgr
 import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import {Enums, GRID_CONTAINERS_GENERIC_NAMES} from '../enums-angular';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { NonconformanceGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model';
 
 @Component({
     selector: 'tip-copy-multi-nc-form',
@@ -147,6 +149,8 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     @ViewChild('purchasingDetailGrid') purchasingDetailGrid: GridComponent;
     @ViewChild("descriptionEditor") descriptionEditor: DxHtmlEditorComponent;
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    siteCodeList: string[];
+    partCriticalityList: { id: string; name: string; }[];
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormComponentInit(element: LoginIdFindFormComponent) {
         this.loginIdFindFormComponent.componentSetter(element);
     }
@@ -269,52 +273,87 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         makeModalResizableAndDraggable(this.copyMultiNcModal.nativeElement);
     }
 
-    cmnfInitialize() {
-        $log.info("cmnfInitialize");
-        this.domain = this.parentScope.domain;
+    cmnfInitialize(): Promise<void[]> {
+            $log.info("cmnfInitialize");
+            this.domain = this.parentScope.domain;
+            let promises: Promise<void>[] = [];
+            // this.typeCodeList = this.domain.typeCodeList;
+            if (!this.typeCodeList || this.typeCodeList.length == 0) {
+                let params: NcTypeRequestDTO = {};
+                params.businessUnit = this.userData.businessUnit;
+                params.modLinkFrom = "";
+                params.typeSrClass = "";
+                let promise1 =  new Promise<void>(resolve =>{
+                    firstValueFrom(this.angularDataService.getNcTypeList(params)
+                    .pipe(map(response => response.body))).then(data => {
+                        $log.info("getNcTypeList", data);
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            showModal(this.copyMultiNcWarningMess.nativeElement);
+                        } else {
+                            data.ncTypeList = data.ncTypeList.filter(ncType => {
+                                return ncType.appliesToMultipleNc === "T";
+                            });
+                            this.domain.typeCodeList = data.ncTypeList;
+                            this.typeCodeList = data.ncTypeList;
+                        }
+                        resolve();
+                    });
+                })
+                promises.push(promise1);
+            }
+            this.processCodeList = this.domain.processCodeList;
+            if (!this.processCodeList) {
+                let promise2 = new Promise<void>(resolve => {
+                    firstValueFrom(this.angularDataService.getSrProcessCodes()
+                    .pipe(map(response => response.body))).then(data => {
+                        $log.info("getSrProcessCodes", data);
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            showModal(this.copyMultiNcWarningMess.nativeElement);
+                        } else {
+                            this.domain.processCodeList = data.processCodesList;
+                            this.processCodeList = data.processCodesList;
+                        }
+                        resolve();
+                    });
+                })
+                promises.push(promise2);
+            }
 
-        // this.typeCodeList = this.domain.typeCodeList;
-        if (this.typeCodeList.length == 0) {
-            let params: NcTypeRequestDTO = {};
-            params.businessUnit = this.userData.businessUnit;
-            params.modLinkFrom = "";
-            params.typeSrClass = "";
-            this.angularDataService.getNcTypeList(params)
-                .pipe(map(response => response.body)).subscribe(data => {
-                    $log.info("getNcTypeList", data);
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        showModal(this.copyMultiNcWarningMess.nativeElement);
-                    } else {
-                        data.ncTypeList = data.ncTypeList.filter(ncType => {
-                            return ncType.appliesToMultipleNc === "T";
+            this.partCriticalityList = [ {
+                "id":   '',
+                "name": ''
+            } ];
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "rstatus":      'A'
+            };
+            let promise3 = new Promise<void>(resolve => {
+                let partCriticalityPromise: Promise<any> = firstValueFrom(this.angularDataService.listPartCriticalities(params).pipe(map(response => response.body)));
+                partCriticalityPromise.then(data => {
+                    if (data.partCriticalityList) {
+                        data.partCriticalityList.forEach(code => {
+                            let item = {
+                                "id":   code.partCriticalityCode,
+                                "name": `${code.partCriticalityCode} - ${code.partCriticalityDesc}`
+                            };
+                            this.partCriticalityList.push(item);
                         });
-                        this.domain.typeCodeList = data.ncTypeList;
-                        this.typeCodeList = data.ncTypeList;
+                        this.partCriticalityList.sort((a, b) => (a.name > b.name) ? 1 : -1);
                     }
+                    resolve();
                 });
-        }
-        this.processCodeList = this.domain.processCodeList;
-        if (!this.processCodeList) {
-            this.angularDataService.getSrProcessCodes()
-                .pipe(map(response => response.body)).subscribe(data => {
-                    $log.info("getSrProcessCodes", data);
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        showModal(this.copyMultiNcWarningMess.nativeElement);
-                    } else {
-                        this.domain.processCodeList = data.processCodesList;
-                        this.processCodeList = data.processCodesList;
-                    }
-                });
-        }
+            })
+            promises.push(promise3);
 
-        let h = Math.round((this.wh - 180) * .75) + 'px';
-        this.pheight = {
-            'height': h,
-            'overflow': 'auto'
-        };
-        $log.info("pheight", this.pheight);
+            let h = Math.round((this.wh - 180) * .75) + 'px';
+            this.pheight = {
+                'height': h,
+                'overflow': 'auto'
+            };
+            $log.info("pheight", this.pheight);
+            return Promise.all(promises);
     }
 
     buildIdDisplayMap() {
@@ -354,6 +393,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.idDisplayMap.set("ncSummary", "SUMMARY");
         this.idDisplayMap.set("ncSupPn", "SUPPLIER_PART_NUMBER");
         this.idDisplayMap.set("ncSupplier", "SUPPLIER");
+        this.idDisplayMap.set("siteCode", "SITE_CODE");
         this.idDisplayMap.set("ncType", "NC_TYPE");
         this.idDisplayMap.set("ncTypeRev", "TYPE_REV");
         this.idDisplayMap.set("ncWhoResp", "ASSIGNED_TO");
@@ -363,6 +403,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.idDisplayMap.set("processCode", "PROCESS_CODE");
         this.idDisplayMap.set("workCenter", "WORK_CENTER");
         this.idDisplayMap.set("workOrder", "WORK_ORDER");
+        this.idDisplayMap.set("ncPartCriticality", "PART_CRITICALITY");
     }
 
     lookupTypeCode(tc: string) {
@@ -404,7 +445,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.ncType = this.typeCode.typeCode;
         this.newNc.ncTypeRev = this.typeCode.typeRev;
         this.setChanged();
-        this.addRedBorderForValidation();
+        this.addRedBorderForRequiredFields();
         //list
         // disposition
         if (this.typeCode.useDisToTypRel != this.useDisToTypRel ||
@@ -507,6 +548,46 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     setChanged() {
         this.changed = true;
+    }
+
+    supplierValueChanged() {
+        this.setChanged();
+        this.updateSiteCode();
+    }
+
+    updateSiteCode(): void {
+        this.siteCodeList = [];
+        if (this.userData.restrictSupplier) {
+            let ncSupplier = this.newNc.ncSupplier;
+            for (var i in this.userData.supplierSiteCodeMap[ncSupplier]) {
+                this.siteCodeList.push(this.userData.supplierSiteCodeMap[ncSupplier][i]);
+            }
+            //Clear the sitecode on supplier number change
+            if (this.siteCodeList && this.newNc.siteCode && this.siteCodeList.indexOf(this.newNc.siteCode) < 0) {
+                this.newNc.siteCode = "";
+            }
+            this.siteCodeList.sort();
+        } else {
+            this.validateSupplierAndGetSiteCodes();
+        }
+    }
+
+    validateSupplierAndGetSiteCodes(): void {
+        if (this.newNc && this.newNc.ncSupplier) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     this.newNc.ncSupplier
+            };
+            let tempSiteCode = this.newNc.siteCode;
+            this.angularDataService.getSupplierName(params).pipe(map(result => result.body)).subscribe(data => {
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.newNc.siteCode = tempSiteCode;
+                if (this.siteCodeList && tempSiteCode && this.siteCodeList.indexOf(this.newNc.siteCode) < 0) {
+                    this.newNc.siteCode = "";
+                }
+                this.siteCodeList.sort();
+            });
+        }
     }
 
     canCopy() {
@@ -728,6 +809,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             line.businessUnit = this.userData.businessUnit;
             params.ncline.push(line);
         }
+        params.ncPartCriticality = row.ncPartCriticality;
 
         return params;
     }
@@ -882,7 +964,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.ncStatus = row.ncStatus;
         this.newNc.ncWhoResp = row.ncWhoResp;
         this.newNc.ncDateCreat = row.ncDateCreat ? frmtDateToDate(row.ncDateCreat) : null;
-        this.newNc.dueDate = row.dueDate ? frmtDateToDate(row.dueDate) : null;
+        this.newNc.dueDate = row.dueDate ? dateToFrmtDateYyyyMmDd(row.dueDate) : null;
         this.newNc.workOrder = row.workOrder;
         this.newNc.ncPn = row.ncPn;
         this.newNc.ncPnRev = row.ncPnRev;
@@ -899,6 +981,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.ncLocation = row.ncLocation;
         this.newNc.binLocationCode = row.binLocationCode;
         this.newNc.workCenter = row.workCenter;
+        this.newNc.workCenterDesc = row.workCenterDesc;
         this.newNc.ncFactoryCode = row.ncFactoryCode;
         this.newNc.ncLotQty = row.ncLotQty;
         this.newNc.ncQtyInsp = row.ncQtyInsp;
@@ -911,9 +994,10 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.ncDrawRev = row.ncDrawRev;
         this.newNc.ncProgramcode = row.ncProgramcode;
         this.newNc.processCode = row.processCode;
-        this.newNc.ncReferenceDoc = row.ncRenferenceDoc;
+        this.newNc.ncReferenceDoc = row.ncReferenceDoc;
         this.newNc.releaseNum = row.releaseNum;
         this.newNc.siteCode = row.siteCode;
+        this.newNc.ncPartCriticality = row.ncPartCriticality;
     }
 
     getSelectedNcRecordData(): void {
@@ -922,11 +1006,12 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.isCopy = true;
         let mainrow = this.domain.getSelectedListRow();
         if (mainrow && mainrow != null) {
-            let params = {
+            let params: NonconformanceGetRequestDTO = {
                 "ncsn": mainrow.ncsn,
                 "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit,
-                "isNcViewOnly": true
+                "isNcViewOnly": true,
+                "shouldFetchWorkCenterDescription": true
             };
             this.angularDataService.getNonConformance(params).pipe(map(response => response.body)).subscribe(data => {
                 $log.info("getNonConformance", data);
@@ -937,6 +1022,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                     let row = data;
                     this.newNcLines = row.ncline;
                     this.loadNewNcFromDb(row.ncRecord);
+                    this.updateSiteCode();
                     this.setDefaultNcData();
                     this.lookupTypeCode(this.newNc.ncType);
                     this.ncTypeChanged();
@@ -979,77 +1065,45 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         }
     }
 
-    addRedBorderForValidation(): void {
-        let validationOnFields: string[] = [];
-        if (this.typeCode.woValidate === 'V') {
-            validationOnFields.push('workOrder');
+    addRedBorderForRequiredFields(): void {
+        let requiredFields: string[] = [];
+        this.redBorder = {};
+        
+        if (this.typeCode.forceNcSummary === 'T') {
+            requiredFields.push('ncSummary');
         }
 
-        if (this.typeCode.pnValidate === 'V') {
-            validationOnFields.push('ncPn');
+        if (this.typeCode.forcePartRevision === 'T') {
+            requiredFields.push('ncPnRev');
         }
 
-        if (this.typeCode.contractValidate === 'V') {
-            validationOnFields.push('ncContract');
+        if (this.typeCode.forceDrawingNum === 'T') {
+            requiredFields.push('ncDrawNum');
         }
 
-        if (this.typeCode.projectValidate === 'V') {
-            validationOnFields.push('ncProject');
+        if (this.typeCode.forceDrawingRev === 'T') {
+            requiredFields.push('ncDrawRev');
         }
 
-        if (this.typeCode.customerNumberValidate === 'V') {
-            validationOnFields.push('customerNumber');
+        if (this.typeCode.forceDrawingRev === 'T') {
+            requiredFields.push('ncDrawRev');
         }
 
-        if (this.typeCode.rNmbrValidate === 'V') {
-            validationOnFields.push('ncRecNum');
+        if (this.typeCode.forceReferenceDoc === 'T') {
+            requiredFields.push('ncReferenceDoc');
         }
 
-        if (this.typeCode.poNumberValidate === 'V') {
-            validationOnFields.push('ncPo');
+        if (this.typeCode.forceInspectQty === 'T') {
+            requiredFields.push('ncQtyInsp');
         }
 
-        if (this.typeCode.locationValidate === 'V') {
-            validationOnFields.push('ncLocation');
-        }
-
-        if (this.typeCode.binLocationValidate === 'V') {
-            validationOnFields.push('binLocationCode');
-        }
-
-        if (this.typeCode.wcValidate === 'V') {
-            validationOnFields.push('workCenter');
-        }
-
-        if (this.typeCode.factryCdValidate === 'V') {
-            validationOnFields.push('ncFactoryCode');
-        }
-
-        if (this.typeCode.operValidate === 'V') {
-            validationOnFields.push('operationCode');
-        }
-
-        if (this.typeCode.mfgValidate === 'V') {
-            validationOnFields.push('manufacturer');
-        }
-
-        if (this.typeCode.snValidate === 'V') {
-            validationOnFields.push('ncSupplier');
-        }
-
-        if (this.typeCode.programValidate === 'V') {
-            validationOnFields.push('ncProgramcode');
-        }
-
-        if (this.typeCode.processValidate === 'V') {
-            validationOnFields.push('processCode');
-        }
-
-        validationOnFields.forEach(key => {
+        if(this.typeCode.forceDefectQty === 'T') {
+            requiredFields.push('defectQty');
+        } 
+        
+        requiredFields.forEach(key => {
             this.redBorder[key] = true;
         });
-
-
     }
 
     localValidate() {
@@ -1159,6 +1213,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 dataGrid.selectRowsByIndexes([this.cmnfListIdx]);
                 this.cmnfCurrentLines = this.newNcListLines.get(this.cmnfSelectedRow.ncsn);
                 this.newNc = lodash.cloneDeep(this.cmnfSelectedRow);
+                this.updateSiteCode();
                 this.newNcLines = [];
                 this.newLinesFromOld(this.newNc.ncsn);
                 this.redBorder = {};
@@ -1524,6 +1579,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         if (this.newNc.ncSupplier != row.supplierNumber) {
             this.newNc.ncSupplier = row.supplierNumber;
             this.newNc.siteCode = row.siteCode;
+            this.updateSiteCode();
             this.setChanged();
         }
         this.copyEntry.nativeElement.click();
@@ -1605,6 +1661,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                     let ncsn = this.cmnfSelectedRow.ncsn;
                     this.cmnfListIdx = this.newNcList.indexOf(e.data);
                     this.newNc = lodash.cloneDeep(this.cmnfSelectedRow);
+                    this.updateSiteCode();
                     this.cmnfCurrentLines = this.newNcListLines.get(ncsn);
                     this.newNcLines = [];
                     this.newLinesFromOld(ncsn);
@@ -2047,6 +2104,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                     this.setChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = false;
         setHtmlConfigToComponent(this.descriptionEditor, editorConfig);
@@ -2060,9 +2118,20 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             $log.info("h:", h);
         }
         this.wh = (h ? h : 800);
-        this.cmnfInitialize();
-        this.copyEntry.nativeElement.click();
-        this.getSelectedNcRecordData();
+        this.cmnfInitialize().then(()=> {
+            let selectedNcRec = this.domain.getSelectedListRow();
+            if(selectedNcRec && selectedNcRec.ncType) {
+                let isRecTypeInList = this.typeCodeList.find(code => code.typeCode == selectedNcRec.ncType);
+                if(!isRecTypeInList) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NO_NC_TYPE_WITH_CREATING_MULTI_NC_TRUE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.cancelSession();
+                    return;
+                }
+    
+            }
+            this.copyEntry.nativeElement.click();
+            this.getSelectedNcRecordData();
+        });
     }
 
     openTab(event, displayName, tabName) {

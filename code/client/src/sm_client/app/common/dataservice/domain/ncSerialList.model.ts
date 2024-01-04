@@ -5,4 +5,5 @@ export interface NcSerialList {
     ncStatus?: string;
     sn?: string;
     ncDateCreat?: string;
+    ncsn?: number;
 }

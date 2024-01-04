@@ -8,7 +8,7 @@ import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ReceivingInspection } from '../../receivingInspection.component';
 import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
@@ -47,6 +47,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
     @ViewChild(RITraceability) set riTraceabilityComponentInit(element: RITraceability) {
         this.riTraceability.componentSetter(element);
     }
+    @ViewChild("inspectorRemarks") inspectorRemarks: TipAttachmentBarComponent;
 
     constructor(public domain: ReceivingInspectionDomain,  
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
@@ -436,5 +437,11 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
                 element.showInfoDrilldown(caption, params);
             })
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.inspectorRemarks.settings.prevAttachGrp = this.inspectorRemarks.settings.attachmentGrp;
+        this.inspectorRemarks.settings.attachmentGrp = this.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorRemarks]);
     }
 }

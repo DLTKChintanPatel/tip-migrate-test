@@ -1096,7 +1096,8 @@
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"
 				(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
 				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
-				showMessageInModal="true">
+				showMessageInModal="true"
+				showSeconds="{{element.showSeconds}}">
 			</tip-date-field>
 		</div>
 	</div>
@@ -2066,7 +2067,8 @@
 			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"
 			(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
 			(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
-			showMessageInModal="true">
+			showMessageInModal="true"
+			showSeconds="{{element.showSeconds}}">
 		</tip-date-field>
 		<span *ngIf="!element.dataSource[element.bindValue] && element.showStampUnStampButton">
 			<span>

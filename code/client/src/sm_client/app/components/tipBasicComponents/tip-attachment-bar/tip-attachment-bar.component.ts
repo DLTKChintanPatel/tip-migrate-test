@@ -1,6 +1,10 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipAttachmentBarCoreComponent } from './tip-attachment-bar-core.component';
+import lodash from 'lodash';
+import { DmWhereUsedDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedDTO.model';
+import { DmWhereUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model';
+import { TipAttachmentBarService } from './tip-attachment-bar.service';
 
 export type TipAttachmentModuleType = "RI" | "G" | "AC" | "AM" | "CA" | "CH" | "DM" | "GT" | "IP" | "NC" | "SN" | "SPC" | "SR" | "TM" | "TCM" | "APQ" | "FME" | string;
 export interface TipAttachmentCoreSetting {
@@ -103,7 +107,27 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
   /**
    * if true, then the document revision will not be stored, applies to "link to DM" and "Obtain DM Template"
    */
-  excludeDocRev?: boolean
+  excludeDocRev?: boolean,
+  /**
+   * The attachment group which is currently saved in the corresponding database table. Use it to update DM_WHERE_USED data.
+   */
+  prevAttachGrp?: number,
+  /**
+   * The Plan Number associated with the attachment bar, generally stored in the DM_WHERE_USED data.
+   */
+  planNumber?: string,
+  /**
+   * The Plan Revision associated with the attachment bar, generally stored in the DM_WHERE_USED data.
+   */
+  planRevision?: string,
+  /**
+   * The Operation Code associated with the attachment bar, generally stored in the DM_WHERE_USED data.
+   */
+  operationCode?: string,
+  /**
+   * dmWhereUsedDTOList to update DM_WHERE_USED data.
+   */
+  dmWhereUsedDTOList?: DmWhereUsedDTO[],
 }
 
 // This component is a wrapper to support changes in the reference of attachment settings
@@ -124,7 +148,7 @@ export class TipAttachmentBarComponent implements OnChanges {
     refreshCount = 0;
     angularDataService: AngularDataService;
 
-    constructor(angularDataService: AngularDataService) {
+    constructor(angularDataService: AngularDataService, private attachmentService: TipAttachmentBarService) {
       this.angularDataService = angularDataService;
     }
 
@@ -156,6 +180,44 @@ export class TipAttachmentBarComponent implements OnChanges {
       await Promise.all(promises);
       if(attachmentBars.length > 0) {
         await attachmentBars[0].angularDataService.deleteEditedFilesFromDirectory();
+      }
+    }
+    
+    /**
+     * This method is used to update the DM_WHERE_USED data for the given attachment bars.
+     * @param attachmentBars - The list of attachment bars for which the DM_WHERE_USED data needs to be updated.
+     */
+    static updateDmWhereUsedList(attachmentBars: TipAttachmentBarComponent[]): void {
+      if (!lodash.size(attachmentBars)) {
+        return;
+      }
+      let dmWhereUsedDTOList: DmWhereUsedDTO[] = [];
+      for (let att of attachmentBars) {
+        if (lodash.size(att.settings.dmWhereUsedDTOList)) {
+          dmWhereUsedDTOList = dmWhereUsedDTOList.concat(att.settings.dmWhereUsedDTOList);
+        } else {
+          dmWhereUsedDTOList.push({
+            attachmentGrp: att.settings.attachmentGrp ?? 0,
+            prevAttachGrp: att.settings.prevAttachGrp ?? 0,
+            moduleType:    att.settings.moduleType,
+            businessUnit:  att.settings.businessUnit,
+            planNumber:    att.settings.planNumber,
+            planRevision:  att.settings.planRevision,
+            operationCode: att.settings.operationCode,
+          });
+        }
+      }
+      dmWhereUsedDTOList = dmWhereUsedDTOList.filter(att => att.attachmentGrp && att.attachmentGrp != att.prevAttachGrp);
+      if (lodash.size(dmWhereUsedDTOList)) {
+        let req: DmWhereUsedRequestDTO = {
+          dmWhereUsedDTOList: dmWhereUsedDTOList
+        }
+        attachmentBars[0].attachmentService.updateDmWhereUsedList(req).subscribe(data => {
+          if (data.message) {
+            let message: string = attachmentBars[0].vari[0][data.message];
+            attachmentBars[0].attachmentService.showGenericErrorInModal(message ?? data.message, attachmentBars[0].vari);
+          }
+        });
       }
     }
 }

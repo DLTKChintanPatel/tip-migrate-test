@@ -14,7 +14,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { RiRecordAudit } from 'src/sm_client/app/common/dataservice/domain/riRecordAudit.model';
 import { RiTransactHist } from 'src/sm_client/app/common/dataservice/domain/riTransactHist.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { ExtendedRiSetup } from '../../../riAdministration/riParameters/riParameters.domain';
 import { Column } from 'devextreme/ui/data_grid';
 
@@ -200,6 +200,11 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
     setEditReversalCommentEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.editReversalCommentMemoComponent, editorConfig);
     }
 

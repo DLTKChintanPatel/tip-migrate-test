@@ -614,21 +614,21 @@ export class TcDetailService {
             {
                 "alignment":    'center',
                 "dataField":    'llComponentFindNumber',
-                "allowEditing": false,
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T',
                 "visible":      !massDataEntryActivation,
                 "caption":      lang['COMPONENT_FIND_NUMBER']
             },
             {
                 "alignment":    'center',
                 "dataField":    'llComponentLnNumber',
-                "allowEditing": false,
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T',
                 "visible":      !massDataEntryActivation,
                 "caption":      lang['COMPONENT_LINE_NUMBER']
             },
             {
                 "alignment":    'center',
                 "dataField":    'llComponentType',
-                "allowEditing": false,
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T',
                 "visible":      !massDataEntryActivation,
                 "caption":      lang['COMPONENT_TYPE']
             },
@@ -1918,6 +1918,7 @@ export class TcDetailService {
             }
         }
         thisScope.domain.tcLowerLevelList.push(...tcLowerLevelListForResultList);
+        thisScope.domain.tcLowerLevelListCopy = lodash.cloneDeep(thisScope.domain.tcLowerLevelList);
         thisScope.domain.tcLowerLevelListGridDataSource?.refreshMapSource();
     }
 
@@ -2099,6 +2100,15 @@ export class TcDetailService {
             }
             if ( e.dataField == 'llDesignRevision' ) {
                 e.editorOptions.maxLength = 20;
+            }
+            if ( e.dataField == 'llQtyType' ) {
+                e.editorOptions.maxLength = 1;
+            }
+            if ( e.dataField == 'llComponentFindNumber' ) {
+                e.editorOptions.maxLength = 4;
+            }
+            if ( e.dataField == 'llComponentType' ) {
+                e.editorOptions.maxLength = 1;
             }
         }
     }
@@ -2479,7 +2489,7 @@ export class TcDetailService {
                             let errors = JSON.parse( data.invalidFieldMessage );
                             let warnings = JSON.parse( data.notFoundFieldMessage );
                             let inValidSnPnCombination = JSON.parse( data.notValidSnPnCombination );
-                            if ( errors || inValidSnPnCombination ) {
+                                                        if ( errors || inValidSnPnCombination ) {
                                 e.component.cancelEditData();
                                 thisScope.domain.isRowUpdated = false;
                                 d.reject();
@@ -2557,7 +2567,7 @@ export class TcDetailService {
         qryParms.validateReceiverNumber = e.newData.validateReceiverNumber;
         qryParms.shelfLifeExpiration = e.newData.shelfLifeExpiration != undefined ? this.dateToFrmtDate(e.newData.shelfLifeExpiration) : this.dateToFrmtDate(e.oldData.shelfLifeExpiration);
         qryParms.shelfLifeWipExpiration = e.newData.shelfLifeWipExpiration != undefined ? this.dateToFrmtDateDetailedWithoutAmPm(e.newData.shelfLifeWipExpiration) : this.dateToFrmtDateDetailedWithoutAmPm(e.oldData.shelfLifeWipExpiration);
-        // qryParms.software
+                // qryParms.software
         $log.warn( 'validateLowerLevelRowInputs:qryParms', qryParms );
         let rtn = firstValueFrom(this.checkLowerLevelRowInputs( qryParms ))
             .then( data => {
@@ -2798,7 +2808,7 @@ export class TcDetailService {
                 if ( cont ) {
                     let rows = [];
                     thisScope.domain.tcLowerLevelList.forEach( function ( element ) {
-                        if ( element.isInserted || element.isModified || validateAll ) {
+                        if ( (element.isInserted || element.isModified || validateAll) && !thisScope.canIgnoreLowerLevel(element.llComponentType) ) {
                             let row = lodash.cloneDeep(element);
                             row.llComponentReleaseDate = typeof row.llComponentReleaseDate != 'string' ? dateToFrmtDate(row.llComponentReleaseDate) : row.llComponentReleaseDate;
                             row.llEffectStartDate = typeof row.llEffectStartDate != 'string' ? dateToFrmtDate(row.llEffectStartDate) : row.llEffectStartDate;
@@ -2822,7 +2832,7 @@ export class TcDetailService {
                             let errors = JSON.parse( result.lowerLevelRowValidationResponseDTO.invalidFieldMessage );
                             let warning = JSON.parse( result.lowerLevelRowValidationResponseDTO.notFoundFieldMessage );
                             let inValidSnPnCombination = JSON.parse( result.lowerLevelRowValidationResponseDTO.notValidSnPnCombination );
-                            let failedRow = thisScope.domain.tcLowerLevelList.filter(item => item.id == result.lowerLevelRowValidationResponseDTO.id)[0];
+                                                        let failedRow = thisScope.domain.tcLowerLevelList.filter(item => item.id == result.lowerLevelRowValidationResponseDTO.id)[0];
                             thisScope.failedRow = failedRow;
                             this.handleErrorAndWarnings( errors, warning, inValidSnPnCombination, null, failedRow, thisScope );
                             thisScope.isApplyClicked = false;

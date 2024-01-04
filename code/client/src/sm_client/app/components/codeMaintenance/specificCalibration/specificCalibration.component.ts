@@ -325,6 +325,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
                     this.handleValidationErrors( data.message );
                 }
             } else {
+                this.updateDmWhereUsedList();
                 if ( !params.isNew ) {
                     let index: number = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
                     if ( index != -1 ) {
@@ -520,5 +521,15 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
 
     openCopyWizard(): void {
         openSpecificCalibrationCopyWizard(this);
+    }
+
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents = [this.domain.instructionsAttachmentComponent, this.domain.dmTemplateAttachmentComponent];
+        dmAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+        });
+        this.domain.instructionsAttachmentComponent.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrp;
+        this.domain.dmTemplateAttachmentComponent.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrpTemplate;
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

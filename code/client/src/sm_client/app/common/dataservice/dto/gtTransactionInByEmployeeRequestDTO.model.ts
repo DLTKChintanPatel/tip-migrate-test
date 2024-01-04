@@ -1,4 +1,5 @@
 import { BaseInterface } from "../domain/baseInterface.model";
+import { GtAssetToStockRoomDTO } from "./gtAssetToStockRoomDTO.model";
 
 export interface GtTransactionInByEmployeeRequestDTO extends BaseInterface {
     toolNum?: string;
@@ -44,4 +45,6 @@ export interface GtTransactionInByEmployeeRequestDTO extends BaseInterface {
     outMtsn?: number;
     commentInText?: string;
     inDate?: Date;
+    useAssetStockLocRel?: string;
+    assetToStockRoomLocationList?: GtAssetToStockRoomDTO[];
 }

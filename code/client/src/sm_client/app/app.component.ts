@@ -22,7 +22,7 @@ import { TipDownloadFileComponent } from './components/tipBasicComponents/tip-do
 import { MotdPopUp } from './components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.component';
 import { firstValueFrom } from './utils/observableUtils';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from './utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from './utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { AppEvent } from './appEvent/event.class';
 import { RestService } from './common/dataservice/restService.service';
@@ -6628,6 +6628,12 @@ export default class AppComponent extends BaseComponentController implements OnI
 
                 return builtInFunc.call(this, val); // retain the built-in logic
             };
+        };
+        
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.buHomeScreenEditorComponent, editorConfig);
     }

@@ -16,7 +16,7 @@ import { StockRoomLocFindFormModule } from '../stockRoomLocFindForm/stockRoomLoc
 import { TipTreeListModule } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module';
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { LocationFindFormModule } from "../locationFindForm/locationFindForm.module";
-
+import { DxCheckBoxModule } from "devextreme-angular";
 @NgModule({
     imports: [
         CommonModule,
@@ -34,7 +34,8 @@ import { LocationFindFormModule } from "../locationFindForm/locationFindForm.mod
         StockRoomLocFindFormModule,
         LocationFindFormModule,
         TipTreeListModule,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        DxCheckBoxModule
     ],
     declarations: [
         AssetNumberFindFormComponent

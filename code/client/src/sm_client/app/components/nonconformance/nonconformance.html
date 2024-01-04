@@ -162,7 +162,7 @@
                             {{vari[0].NC_TYPE}}: <span class="blue-text">{{ncType}}</span>
                         </div>
                         <div class="col-sm-6">
-                            {{vari[0].DATE_REVISED}}: <span class="blue-text">{{domain.headerInfo.dateModified}}</span>
+                            {{vari[0].DATE_REVISED}}: <span class="blue-text">{{domain.headerInfo.dateModified | date:'MM/dd/yyyy, hh:mm:ss a'}}</span>
                         </div>
                     </div>
                     <div class="row">
@@ -1024,6 +1024,7 @@
 <tip-linked-ca-creation-prompt #linkedCaCreationPrompt *ngIf="linkedCaCreationPrompt.componentLoaded" [vari]="vari" (cancelCreationUnlock)="cancelCreationUnlock()"></tip-linked-ca-creation-prompt>
     
 <nc-work-flow-hold-status-prompt lang="vari[0]" *ngIf="domain.ncWorkFlowStatus.componentLoaded"></nc-work-flow-hold-status-prompt>
+<tip-5why-popup [lang]="vari[0]" [modalTitle]="fiveWhyPopUpTitle" *ngIf="domain.popup5WhyComponent.componentLoaded" [moduleType]="moduleName"></tip-5why-popup>
     
     
     

@@ -14,7 +14,7 @@ import { StandardTextUpdateRequestDTO } from 'src/sm_client/app/common/dataservi
 import { StandardTextCommonController } from '../standardTextCommon.controller';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import lodash from 'lodash';
 
@@ -100,6 +100,7 @@ export class StandardTextFormView extends StandardTextCommonController implement
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.htmlEditor, editorConfig);
     }
@@ -199,6 +200,7 @@ export class StandardTextFormView extends StandardTextCommonController implement
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
                     this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
                     this.convertDataForUI(this.record);
+                    this.updateDmWhereUsedList();
                     this.setMemoAndAttachment();
                     this.domain.clearFlags();
                 }
@@ -235,5 +237,11 @@ export class StandardTextFormView extends StandardTextCommonController implement
         this.record = record;
         this.readOnly = this.userData.businessUnit != record.businessUnit || this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
         this.setMemoAndAttachment();
+    }
+
+    updateDmWhereUsedList(): void {
+        this.attachmentBar.settings.prevAttachGrp = this.attachmentBar.settings.attachmentGrp;
+        this.attachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.attachmentBar]);
     }
 }

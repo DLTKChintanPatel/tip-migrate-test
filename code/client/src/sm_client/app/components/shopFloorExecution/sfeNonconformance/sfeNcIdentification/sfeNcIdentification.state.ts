@@ -12,7 +12,8 @@ export const sfeNcIdentificationState: Ng2StateDeclaration = {
         "stateToReturn":        null,
         "fromModule":           null,
         "ncDataInfo":           null,
-        "isCreateFromOtherMod": false
+        "isCreateFromOtherMod": false, 
+        "fromPartSerialModal": false
         // ncCreateObj : null, /*This parameter is used to pass the current state of the ncCreate controller.
         // The original intent was to save the current state of ncCreate screen across multiple screens within the create workflow. */
         // nonconformanceListDto: null,      /*This parameter is intended to be used to pull or create a new Nonconformance.*/

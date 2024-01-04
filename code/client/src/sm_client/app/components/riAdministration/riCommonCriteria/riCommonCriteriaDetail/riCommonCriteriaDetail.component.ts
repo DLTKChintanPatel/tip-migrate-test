@@ -34,7 +34,7 @@ import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipI
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
 import { GtToolFamilyResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 
 type CustomDataType = {
@@ -158,7 +158,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     @ViewChild("memoTextContainer") memoTextHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("instructionsMemoContainer") instructionsMemoHtmlEditorComponent: DxHtmlEditorComponent;
 
-    @ViewChild("instructionAttachment") insturctionAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("instructionAttachment") instructionAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("dmTemplateAttachment") dmTemplateAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("auditTrailAttachment") auditTrailAttachmentBar: TipAttachmentBarComponent;
@@ -295,8 +295,10 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         this.domain.allAttachmentBarComponents = [
             this.dmTemplateAttachmentBar,
             this.visibleAttachmentBar,
-            this.insturctionAttachmentBar,
+            this.instructionAttachmentBar,
         ];
+        this.domain.instructionAttachmentBar = this.instructionAttachmentBar;
+        this.domain.dmTemplateAttachmentBar = this.dmTemplateAttachmentBar;
     }
 
     precisionDataChanged(): void {
@@ -1548,12 +1550,18 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                     this.instructionsModified();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstance);
         };
         setHtmlConfigToComponent(this.instructionsMemoHtmlEditorComponent, editorConfig);
     }
 
 	setAuditEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.memoTextHtmlEditorComponent, editorConfig);
     }
 
@@ -1629,8 +1637,6 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             return val;
         }
     }
-
-
 	
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info( "cleanup eventType =" + eventType );

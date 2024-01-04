@@ -11,7 +11,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import lodash from 'lodash';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -155,6 +155,7 @@ export class StandardClosureFormView extends BaseComponentController implements 
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
@@ -201,6 +202,7 @@ export class StandardClosureFormView extends BaseComponentController implements 
                     warningMessage = warningMessage.replace("%1%", this.vari[0].STANDARD_CLOSURE);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.updateDmWhereUsedList();
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.closureRecord, this.filterBy.bind(this));
                     this.codeMaintenanceFormViewComponent.changeRecordTo(data.closureRecord);
                     this.domain.clearFlags();
@@ -267,5 +269,13 @@ export class StandardClosureFormView extends BaseComponentController implements 
     recordChanged(record: GStandardClosure) {
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
+        this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
+        this.toolbarAttachmentBar.settings.prevAttachGrp = this.toolbarAttachmentBar.settings.attachmentGrp;
+        this.toolbarAttachmentBar.settings.attachmentGrp = this.record.attachmentGrpTemplate;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar, this.toolbarAttachmentBar]);
     }
 }

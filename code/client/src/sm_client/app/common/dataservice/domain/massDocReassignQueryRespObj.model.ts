@@ -6,6 +6,9 @@ export interface MassDocReassignQueryRespObj extends BaseInterface {
     newAssigned?: string;
     author?: string;
     newAuthor?: string;
+    loginId?: string;
+    supervisor?: string;
+    newSupervisor?: string;
     revisedBy?: string;
     module?: string;
     revision?: number;

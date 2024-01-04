@@ -4,5 +4,6 @@ import { MassDocReassignQueryRespObj } from "../domain/massDocReassignQueryRespO
 export interface MassDocumentReassignmentUpdateRequestDTO extends BaseRequestDTO {
     newAssignedTo?: string;
     newAuthor?: string;
+    newSupervisor?: string;
     docList?: (MassDocReassignQueryRespObj)[];
 }

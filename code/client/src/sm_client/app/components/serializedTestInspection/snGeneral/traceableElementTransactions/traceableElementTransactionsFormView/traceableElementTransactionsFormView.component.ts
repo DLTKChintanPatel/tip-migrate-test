@@ -45,7 +45,7 @@ import { SFEToolUsageRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { LinkedNcCreationParams, SerialListType, TipLinkedNcCreationPromptComponent } from 'src/sm_client/app/components/tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { of } from 'rxjs';
 import { MinStepSnRequestDTO } from 'src/sm_client/app/common/dataservice/dto/minStepSnRequestDTO.model';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -862,6 +862,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     self.commentChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.snCommentsContainer, editorConfig);
     }
@@ -1627,6 +1628,11 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     setEditorConfigCommHist() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.snCommentsHistContainer, editorConfig);
     }
 

@@ -35,6 +35,8 @@ import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/i
 import { NcLetterAndLineRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncLetterAndLineRequestDTO.model";
 import { ValidatePartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
 import { NcTraceableHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTraceableHistoryRequestDTO.model";
+import { Observable } from "rxjs";
+import { NcTaskPlanListDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanListDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -608,7 +610,7 @@ export class NcDispositionService {
         return columns;
     }
 
-    saveNcTaskPlans(request: NcTaskPlanUpdateDTO, hideLoadPanel: boolean = false) {
+    saveNcTaskPlans(request: NcTaskPlanUpdateDTO, hideLoadPanel: boolean = false): Observable<NcTaskPlanListDTO> {
         return this.angularDataService.saveNcTaskPlans(request, hideLoadPanel).pipe(map(result => result.body));
     }
 }

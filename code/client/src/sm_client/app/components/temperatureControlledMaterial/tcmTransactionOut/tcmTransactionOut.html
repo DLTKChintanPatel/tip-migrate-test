@@ -223,7 +223,8 @@
                         <textarea class="form-control" rows="6" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess" [ngClass]="{'required-field': drawRedBorder}"></textarea>
                         <tip-attachment-bar #resultsAttachment
                             [vari]="vari"
-                            [(settings)]="resultsAttachSettings">
+                            [(settings)]="resultsAttachSettings"
+                            (saveAttachmentGrp)="saveResultAttachments($event)">
                         </tip-attachment-bar>
                     </div>
                 </div>

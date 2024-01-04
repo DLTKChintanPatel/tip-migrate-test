@@ -47,7 +47,7 @@ import {CustomElementDTO} from "../../../common/dataservice/dto/customElementDTO
 import {CreateLogEventRequestDTO} from "../../../common/dataservice/dto/createLogEventRequestDTO.model";
 import {isNullOrEmpty} from "../../../utils/objectUtils";
 import {LoadLayoutRequestDTO} from "../../../common/dataservice/dto/loadLayoutRequestDTO.model";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../utils/dxUtils/dxHtmlUtils";
 import {AttachmentModuleName} from "../../baseComponent.controller";
 
 interface LooseObject {
@@ -480,6 +480,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                                 }, 100);
                             });
                         } else {
+                            this.updateDmWhereUsedList();
                             hideModal(this.eventDetails.nativeElement);
                             this.domain.dispatchEvent('REQUEST_RELOAD_EVENT_HISTORY');
                         }
@@ -1261,12 +1262,22 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     setCommentsTextEditor() : void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.commentsTextEditor, editorConfig);
     }
 
     setUiConfigCommentsTextEditor() : void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.commentsTextUiConfig, editorConfig);
     }
 
@@ -1276,6 +1287,12 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
 
     dateToFrmtDateDetailedWithoutAmPm(dateModified) {
         return dateToFrmtDateDetailedWithoutAmPm(dateModified);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
+        this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
     }
 
     cleanup(eventType, transitionInfo?): boolean {

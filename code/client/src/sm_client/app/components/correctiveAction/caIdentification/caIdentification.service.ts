@@ -30,6 +30,8 @@ import { RskTaskPlanSaveRequestDTO } from "../../../common/dataservice/dto/rskTa
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { LocationFactoryRelListResponseDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelListResponseDTO.model";
 import { LocationWorkCenterRelListResponseDTO } from "src/sm_client/app/common/dataservice/dto/locationWorkCenterRelListResponseDTO.model";
+import { BaseDTO } from "src/sm_client/app/common/dataservice/dto/baseDTO.model";
+import { DmWhereUsedRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -150,6 +152,10 @@ export class CaIdentificationService {
         return this.angularDataService.getLocationWorkCenterRelList(params).pipe(map(response => response.body));
     }
 
+    updateDmWhereUsedList(params: DmWhereUsedRequestDTO): Observable<BaseDTO> {
+        return this.angularDataService.updateDmWhereUsedList(params).pipe(map(response => response.body));
+    }
+
     getAssociatedPartNumbersColumns(lang: Map<string, string>, self: any): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
@@ -209,6 +215,7 @@ export class CaIdentificationService {
                 "dataField": 'ismaster',
                 "dataType":  'boolean',
                 "caption":   lang["IS_MASTER"],
+                "allowEditing": false,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.ismaster == "T" || data.ismaster == true) ? true : false;
                     return cellvalue;

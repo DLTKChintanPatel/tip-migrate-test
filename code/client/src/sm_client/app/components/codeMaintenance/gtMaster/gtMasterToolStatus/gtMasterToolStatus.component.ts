@@ -579,6 +579,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 this.updateViews();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.toolLimitationAttachment =  uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "toolLimitationComments");
             });
         });
     }

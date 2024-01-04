@@ -75,6 +75,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        this.updateDmWhereUsedList();
                         if ( params.isUpdating) {
                             let rowIndex = this.domain.internalCustSerialNumRelGridData.findIndex(row => row.GSerialAssignPk == this.domain.selectedListRow.GSerialAssignPk );
                             if ( rowIndex > -1 ) {
@@ -167,4 +168,9 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
         return (this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentInternalCustSerialNumRelRecordIndex < (this.domain.currentGridResults.length - 1));
     }
 
+    updateDmWhereUsedList(): void {
+        this.domain.internalCustRelAttachmentBarComponent.settings.prevAttachGrp = this.domain.internalCustRelAttachmentBarComponent.settings.attachmentGrp;
+        this.domain.internalCustRelAttachmentBarComponent.settings.attachmentGrp = this.domain.selectedListRow.custSnAttachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.internalCustRelAttachmentBarComponent]);
+    }
 }

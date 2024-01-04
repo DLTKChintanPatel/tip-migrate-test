@@ -28,7 +28,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBa
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrEmpty } from './../../../../utils/objectUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -160,6 +160,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.instructionHtmlEditorComponent, editorConfig);
     }
@@ -483,6 +484,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                                 this.setParamOnError();
                             }
                         } else {
+                            this.updateDmWhereUsedList(data.lowerTemplateList);
                             this.loadData(lodash.get(data, 'lowerTemplateList', []));
                             this.updatedDmTaskPlanTemplateRelationGridData = [];
                             this.relationDataEdited = false;
@@ -877,5 +879,22 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         // }
 
         return true;
+    }
+
+    updateDmWhereUsedList(savedData: GTaskPlanTemplateLowerDetailsDTO[]): void {
+        this.instructionAttachment.settings.prevAttachGrp = this.instructionAttachment.settings.attachmentGrp;
+        this.instructionAttachment.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of savedData) {
+            let prevRow = this.domain.dmTaskPlanTemplateRelationList?.find(row => row.templateLLSN == savedRow.templateLLSN);
+            if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
+                this.instructionAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                    moduleType:    this.instructionAttachment.settings.moduleType,
+                    businessUnit:  this.instructionAttachment.settings.businessUnit,
+                    });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.instructionAttachment]);
     }
 }

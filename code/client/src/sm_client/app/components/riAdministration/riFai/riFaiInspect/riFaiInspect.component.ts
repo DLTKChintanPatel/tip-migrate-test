@@ -12,7 +12,7 @@ import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_c
 import { RiFaiSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiSaveUpdateDTO.model';
 import lodash from 'lodash';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -232,6 +232,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
                     } else {
+                        this.updateDmWhereUsedList();
                         this.domain.riFaiListData.push( data );
                         this.domain.riFaiListIdx = -1;
                         this.domain.isNewRecord = false;
@@ -251,6 +252,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
                     } else {
+                        this.updateDmWhereUsedList();
                         // copy to selectedRow
                         this.domain.selectedRow = lodash.cloneDeep(data);
                         this.domain.currentRecord = data;
@@ -437,6 +439,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                     this.valChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.faiScopeTextContainer, editorConfig);
     }
@@ -447,6 +450,12 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         if ( this.goingToStateWithoutSaving ) {
             this.uiRouter.stateService.go( this.goingToStateWithoutSaving, {} );
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.faiScopeAttachmentComponent.settings.prevAttachGrp = this.faiScopeAttachmentComponent.settings.attachmentGrp;
+        this.faiScopeAttachmentComponent.settings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.faiScopeAttachmentComponent]);
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

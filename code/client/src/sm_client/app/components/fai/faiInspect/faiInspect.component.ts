@@ -163,6 +163,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
         this.initAttachmentBars();
         this.loadUiLayout();
+        this.prevFaiScopeAttachGrp = 0;
     }
 
     initAttachmentBars () {
@@ -813,6 +814,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     saveFaiScopeAttachments ( attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent ) {
         $log.info( "saveFaiScopeAttachments: ", attachmentGrp );
         this.domain.currentRecord.faiScopeAttachGrp = attachmentGrp;
+        this.faiScopeAttachSettings.attachmentGrp = attachmentGrp;
         this.domain.currentRecord.isFaiAttachmentRevised = 'T';
         this.valChanged();
     }
@@ -854,6 +856,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
                     } else {
+                        this.updateDmWhereUsedList();
                         this.domain.faiListData.push( data );
                         this.domain.faiListIdx = -1;
                         this.domain.selectedRow = data;
@@ -881,6 +884,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
                     } else {
+                        this.updateDmWhereUsedList();
                         // copy to selectedRow
                         this.domain.selectedRow = lodash.cloneDeep(data);
                         this.domain.currentRecord = data;
@@ -1231,7 +1235,6 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
             this.domain.currentRecord.faiScope = memo;
         }
         if (attachmentGrpUpdated) {
-            this.faiScopeAttachSettings.attachmentGrp = attachmentGrp;
             this.saveFaiScopeAttachments(attachmentGrp);
         }
         this.valChanged();
@@ -1240,5 +1243,10 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     openZoomMemo (e, element) {
         this.zoomElement = element;
         this.zoomMemoForm.openZoomMemoForm(element);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.faiScopeAttachSettings.prevAttachGrp = this.prevFaiScopeAttachGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

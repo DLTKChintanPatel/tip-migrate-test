@@ -12,6 +12,7 @@ import $log from 'hlog';
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import lodash from "lodash";
 import { GApprGroups } from "src/sm_client/app/common/dataservice/domain/gApprGroup.model";
+import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
 
 
 
@@ -30,6 +31,7 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
     approvalGroupGridHelper: GridHelper;
 
     @ViewChild(GridComponent) gridComponent: GridComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(public approvalGroupListService: ApprovalGroupListService,public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService) {
         super("approvalgrouplist", approvalGroupService, domain,tipSharedService );
@@ -158,5 +160,9 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
         dataGrid.selectRows([this.domain.currentSelectedRecord], false);
         GridHelper.scrollToSelectedListRowStandard(this.gridComponent.getGridInstance(),this.domain.currentSelectedRecord );
         this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit || this.domain.currentSelectedRecord.rstatus == 'I');
+    }
+
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('AC_APPR', businessUnit, selectedModuleType);
     }
 }

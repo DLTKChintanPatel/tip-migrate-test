@@ -125,7 +125,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
     }
 
     cancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.currentSelectedRecord = this.domain.lastSelectedRecord;
             this.domain.excludedLocationGridData = this.domain.previousExcludedLocationGridData.slice();
             this.domain.isAddingNewLocateCode = false;
@@ -199,7 +199,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
                     this.setFocusForAssetNumberOrStockRoomComb();
                 });
             } else {
-                TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                     let locationCodeList = this.domain.excludedLocationGridData.map((element) => {
                         return element.locateCode;
                     });
@@ -221,6 +221,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
                         if (data.message) {
                             this.showWarningMessage(data.message);
                         } else {
+                            this.updateDmWhereUsedList();
                             this.domain.originalGridData.unshift(data.imSetup);
                             this.domain.currentSelectedRecord = data.imSetup;
                             this.domain.recordEdited = false;
@@ -240,4 +241,11 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
         this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("TCM", this.domain.currentSelectedRecord.businessUnit);
     }
 
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.currentSelectedRecord.commentsAttachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+    }
 }

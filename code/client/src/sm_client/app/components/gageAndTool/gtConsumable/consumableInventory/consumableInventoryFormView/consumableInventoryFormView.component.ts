@@ -13,7 +13,7 @@ import lodash from 'lodash';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
 import { GtInventorySaveUpdateRequestDTO } from '../../../../../common/dataservice/dto/gtInventorySaveUpdateRequestDTO.model';
@@ -122,6 +122,7 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.consumableHtmlEditorComponent, editorConfig);
     }
@@ -255,6 +256,7 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.updateDmWhereUsedList();
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(data?.consumableInventory, this.filterBy.bind(this));
                     this.codeMaintenanceFormViewComponent.changeRecordTo(data?.consumableInventory);
                     this.domain.clearFlags();
@@ -298,5 +300,11 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     recordChanged(record: any) {
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+
+    updateDmWhereUsedList(): void {
+        this.consumableAttachmentsComponent.settings.prevAttachGrp = this.consumableAttachmentsComponent.settings.attachmentGrp;
+        this.consumableAttachmentsComponent.settings.attachmentGrp = this.record.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.consumableAttachmentsComponent]);
     }
 }

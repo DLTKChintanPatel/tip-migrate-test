@@ -6,7 +6,7 @@ import { DxHtmlEditorComponent } from "devextreme-angular";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { CmTypeDomain } from "../cmType.domain";
 import { CmTypeService } from "../cmType.svc";
 import { CmTypeCommonController } from "../cmTypeCommon.controller";
@@ -106,6 +106,7 @@ export class CmTypeCommentsComponent extends CmTypeCommonController implements O
                     this.dataModified();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.cmTypeCommentsEditorComponent, editorConfig);
     }

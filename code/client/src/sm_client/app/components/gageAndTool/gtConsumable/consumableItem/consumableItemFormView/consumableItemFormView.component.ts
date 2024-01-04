@@ -14,7 +14,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import { GtCategoryRequestDTO } from '../../../../../common/dataservice/dto/gtCategoryRequestDTO.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { ManufacturerFindFormComponent } from '../../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
@@ -132,6 +132,7 @@ export class ConsumableItemFormView extends BaseComponentController implements O
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.consumableHtmlEditorComponent, editorConfig);
     }
@@ -218,6 +219,7 @@ export class ConsumableItemFormView extends BaseComponentController implements O
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TASK_CODE);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.updateDmWhereUsedList();
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(data?.consumableItem, this.filterBy.bind(this));
                     this.codeMaintenanceFormViewComponent.changeRecordTo(data?.consumableItem); 
                     this.domain.clearFlags();
@@ -289,5 +291,11 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     recordChanged(record: any) {
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+
+    updateDmWhereUsedList(): void {
+        this.consumableAttachmentsComponent.settings.prevAttachGrp = this.consumableAttachmentsComponent.settings.attachmentGrp;
+        this.consumableAttachmentsComponent.settings.attachmentGrp = this.record.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.consumableAttachmentsComponent]);
     }
 }

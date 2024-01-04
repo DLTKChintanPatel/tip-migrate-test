@@ -11,7 +11,7 @@ import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, openTabFunction, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -229,6 +229,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     commentOriginal: string;
     commentsMtsn: number;
     commentAttachSettings: TipAttachmentSettings;
+    prevAttachmentGrp: number;
 
     // historyTab
     historyGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -500,6 +501,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                     this.isCommentsUpdating = true;
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.commentsEditor, editorConfig);
     }
@@ -1005,6 +1007,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.commentOriginal = this.srCategorySpecificData?.srCategoryComment;
         this.commentAttachSettings.attachmentGrp = this.srCategorySpecificData?.supplierCategory?.attachmentGrp;
         this.commentsMtsn = this.srCategorySpecificData?.supplierCategory?.commentsMtsn;
+        this.prevAttachmentGrp = this.srCategorySpecificData?.supplierCategory?.attachmentGrp;
 
         // blendedRating
         this.receivingDeliveryWeight = this.srCategorySpecificData?.supplierCategory?.receivingDeliveryWeight;
@@ -1196,6 +1199,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.comment = "";
         this.commentAttachSettings.attachmentGrp = 0;
         this.commentsMtsn = 0;
+        this.prevAttachmentGrp = 0;
 
         // blendedRating
         this.receivingDeliveryWeight = null;
@@ -1499,6 +1503,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                         this.domain.resetDataModifiedFlags();
                         this.uiRouter.stateService.go(this.goingToState);
                     } else {
+                        this.updateDmWhereUsedList();
                         this.setUpdatingFlagsToFalse();
                         if (this.domain.isCategoryCreating) {
                             this.domain.categoryListGridData = this.domain.categoryListGridData ? this.domain.categoryListGridData : [];
@@ -1983,5 +1988,11 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
 
     openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
         this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('SR', businessUnit, selectedModuleType);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentAttachment.settings.prevAttachGrp = this.prevAttachmentGrp;
+        this.commentAttachment.settings.attachmentGrp = this.commentAttachSettings.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentAttachment]);
     }
 }

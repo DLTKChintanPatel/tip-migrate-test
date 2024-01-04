@@ -26,6 +26,7 @@ import { ChApprovalsModule } from "./chApprovals/chApprovals.module";
 import { ChActionHistoryModule } from "./chActionHistory/chActionHistory.module"
 import { LinkedNcCreationPromptModule } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module";
 import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.module";
+import { Popup5WhyModule } from "../5WhyPopup/5WhyPopup.module";
 
 @NgModule({
   imports: [
@@ -54,6 +55,7 @@ import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.modu
     ChApprovalsModule,
     ChActionHistoryModule,
     TipSfeClockModule,
+    Popup5WhyModule,
     UIRouterModule.forChild({
       states: [
         complaintHandlingState

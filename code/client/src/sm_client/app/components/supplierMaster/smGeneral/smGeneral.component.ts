@@ -784,6 +784,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                         }
                     } else {
+                        this.updateDmWhereUsedList();
                         if (data.defualtSiteCreated) {
                             this.domain.setCurrentSiteCode(this.userData.businessUnitObj.defaultSiteCode);
                             this.smRecord.siteCode = this.userData.businessUnitObj.defaultSiteCode;
@@ -1451,6 +1452,12 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.infoDrillDown.loadComponent().then(element => {
             element.viewInfoDrilldown(this.smRecord.parentSupplierID, this.getVariMessage('SM_PARENT_SUPPLIER_ID'), INFO_DRILLDOWN_TYPE.SUPPLIER)
         });
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

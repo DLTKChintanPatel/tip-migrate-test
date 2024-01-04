@@ -9,7 +9,7 @@ import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../utils/dateUtils';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model';
 import { RiClauseDTO } from '../../common/dataservice/dto/riClauseDTO.model';
@@ -1201,6 +1201,11 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     getEditorConfigClauseNote() {
        let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
        
         setHtmlConfigToComponent(this.domain.clauseIdNotesTextHtmlEditorComponent, editorConfig);
     }
@@ -1210,7 +1215,11 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-       
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.domain.poLineTextHtmlEditorComponent, editorConfig);
     }
 
@@ -1219,7 +1228,11 @@ export class RiMaintenanceCommonController extends BaseComponentController {
      
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-       
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.domain.poLineHeaderTextHtmlEditorComponent, editorConfig);
     }
 

@@ -22,7 +22,7 @@ import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassi
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipQaDropDownSelectOptions, TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
@@ -506,6 +506,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                     this.showWarningMessage(message);
                 }
             } else {
+                this.updateDmWhereUsedList();
                 this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
                 this.subscribeForRecordLockNotification();
                 this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
@@ -988,5 +989,11 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     openTaskPlanning() {
         this.uiRouter.stateService.go('app.advproductquality.apqtaskplan');
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.getAllAttachments();
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

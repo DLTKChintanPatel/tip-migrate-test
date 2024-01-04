@@ -17,7 +17,7 @@ import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
 import { SfePwadmin } from '../../../../common/dataservice/domain/sfePwadmin.model';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -636,10 +636,19 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
                         hideModal("#approvalCommentsModel");
                         this.memoText = this.memoTextModal;
                         this.setWithUpdatedValue(data);
+                        this.updateDmWhereUsedList();
                         this.originalCommentAttachmentGrpAppr = this.parentObject.attachGrpAppr;
                     }
                 });
         });
+    }
+
+    updateDmWhereUsedList(): void {
+        this.updateCommentsAttachmentBar.settings.prevAttachGrp = this.originalCommentAttachmentGrpAppr;
+        this.updateCommentsAttachmentBar.settings.attachmentGrp = this.parentObject.attachGrpAppr;
+        this.updateCommentsAttachmentBar.settings.planNumber = this.domain.currentSelectedRecord.planNumber;
+        this.updateCommentsAttachmentBar.settings.planRevision = this.domain.currentSelectedRecord.planRevision;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachmentBar]);
     }
 
     setWithUpdatedValue(data) {
@@ -714,6 +723,11 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
             "readOnly": 'true',
             "disabled": 'false'
         };
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         return editorConfig;
     }
 
@@ -727,6 +741,11 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
             "readOnly": 'false',
             "disabled": 'false'
         };
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         return editorConfig;
     }
 
@@ -737,12 +756,22 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
     setMemoTextModalEditorConfig(){
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.memoTextModalContainer, editorConfig);
     }
     
     setinstructionsMemoEditorConfig(){
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.instructionsMemoContainer, editorConfig);
     }
 

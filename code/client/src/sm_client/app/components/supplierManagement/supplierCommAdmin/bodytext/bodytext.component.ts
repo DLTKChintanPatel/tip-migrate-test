@@ -2,7 +2,7 @@ import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/c
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
 import {DxHtmlEditorComponent} from "devextreme-angular";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../utils/dxUtils/dxHtmlUtils";
 import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
 
 @Component({
@@ -55,6 +55,7 @@ export class Bodytext extends SupplierCommAdminCommonController implements OnIni
                     this.updateTrendsText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.trendsParagraphTextEditor, editorConfig);
     }
@@ -70,6 +71,7 @@ export class Bodytext extends SupplierCommAdminCommonController implements OnIni
                     this.updateGoalsText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.goalsTextEditor, editorConfig);
     }

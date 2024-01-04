@@ -225,6 +225,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         this.setupAttachBars(this.poLineNoteAttachSettings);
         this.setupAttachBars(this.clauseNotesAttachSettings);
         this.purchasingDetailService.allAttachmentBarSettings = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+        this.purchasingDetailService.poLineNoteAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "purchaseOrderLineNotes");
     }
 
     savePOLineNoteAttachments(attachmentGrp) {

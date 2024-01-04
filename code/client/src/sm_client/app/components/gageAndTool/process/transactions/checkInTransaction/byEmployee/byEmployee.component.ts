@@ -155,13 +155,16 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
         let gridRow: any = treeList.getNodeByKey(this.domain.currentSelectedKey).data;
 
         gridRow.calDueDate = this.domain.currentSelectedRecord.calDueDate;
-        gridRow.location = this.domain.currentSelectedRecord.location;
-
         gridRow.gtStatusCode = this.domain.currentSelectedRecord.gtStatusCode;
         gridRow.assetCriticalityCode = this.domain.currentSelectedRecord.assetCriticalityCode;
         gridRow.toolCriticalityCode = this.domain.currentSelectedRecord.toolCriticalityCode;
         gridRow.priority = this.domain.currentSelectedRecord.priority;
         gridRow.maintenanceDetailsUpdated = true;
+        this.domain.selectedRows.forEach(row => {
+            row.location = this.domain.currentSelectedRecord.location;
+            row.inLocation = this.domain.currentSelectedRecord.location;
+            this.loadStockRoomLocation(row);
+        });
 
         treeList.refresh();
         super.cancelChanges();

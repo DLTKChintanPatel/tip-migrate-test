@@ -307,6 +307,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                         this.handleValidationErrors( data.message );
                     }
                 } else {
+                    this.updateDmWhereUsedList();
                     this.convertDataForUI(data.critRecord);
                     this.domain.currentSelectedRecord = data.critRecord;
                     this.domain.copycurrentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
@@ -500,5 +501,15 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             this.domain.setCurrentRecordIndex(currentGridResults.length-1);
         }
         this.domain.setCurrentGridResults(currentGridResults);
+    }
+
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
+        dmAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+        });
+        this.instructionAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrp;
+        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

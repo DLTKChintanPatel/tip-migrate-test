@@ -8,7 +8,7 @@ import { MotdDetailService } from './motdDetail.service';
 import { MotdCommonController } from '../motdCommon.controller';
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MotdPopUp } from '../motdPopUp/motdPopUp.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -401,6 +401,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                 }
 
                 this.domain.selectedRow = motd;
+                this.updateDmWhereUsedList();
                 this.changeRecordTo(this.domain.selectedRow);
                 this.clearDomainFlags();
             }
@@ -487,6 +488,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                     self.motdTextUpdated();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.motdDetailHtmlEditorComponent, editorConfig);
     }
@@ -537,6 +539,12 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         if(event.event) {
             this.recordIsEdited();
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.motdDetailAttachments.settings.prevAttachGrp = this.motdDetailAttachments.settings.attachmentGrp;
+        this.motdDetailAttachments.settings.attachmentGrp = this.domain.selectedRow.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.motdDetailAttachments]);
     }
 }
 

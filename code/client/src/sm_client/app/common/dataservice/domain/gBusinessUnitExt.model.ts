@@ -18,4 +18,6 @@ export class GBusinessUnitExt implements BaseInterface{
     prvntNonHostStepLaborChrg?: string;
     sfeClockOnAutoPrompt?: string;
     enableEmailAgent?: string;
+    suppHostOrderForWip?: string;
+    suppHostOrderForCompleted?: string;
 }

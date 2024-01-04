@@ -62,6 +62,19 @@
                            name="authorTitle" autocomplete="off">
                 </div>
             </div>
+
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                        {{vari[0].SHOW_PRIMARY_INTERNAL_CONTRACT}}
+                        <input type="checkbox" id="showPrimaryInternalContract" [disabled]="isFieldReadOnly()"
+                               [(ngModel)]="domain.currentSelectedRecord.showPrimaryInternalContract"
+                               tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()">
+                    </label>
+                </div>
+
+            </div>
+
             <div class="col-sm-12">
                 <label>
                     <input type="checkbox" id="showClosing" [disabled]="isFieldReadOnly()"

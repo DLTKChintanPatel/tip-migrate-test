@@ -27,7 +27,7 @@ import { TipSkillValidationComponent } from '../../common/tipSkillValidation/tip
 import { TipSkillLevelOverrideComponent } from '../../common/tipSkillLevelOverride/tipSkillLevelOverride.component';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { DeleteGtProcessRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGtProcessRowRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
@@ -47,6 +47,7 @@ import { GSkillLevelOverride } from 'src/sm_client/app/common/dataservice/domain
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import {  SaveGSkillLevelOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { DmWhereUsedDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedDTO.model';
 
 @Component({
 	selector: 'gt-process-query',
@@ -385,7 +386,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0 && this.selectedCriteria && (e.selectedRowsData[0].critCode != this.selectedCriteria.critCode || this.selectedCriteria.critType != e.selectedRowsData[0].critType)) {
-                if (this.selectedCriteria.target == null && this.selectedCriteria.toleranceType === "R") {
+                if (this.selectedCriteria.measure != null && this.selectedCriteria.target == null && this.selectedCriteria.toleranceType === "R") {
                     this.showWarningIfTargetNull();
                     return;
                 }
@@ -473,6 +474,12 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             }
             let currentRow = this.getIndexOfCriteriaInGrid(e.data);
             e.component.selectRowsByIndexes( [currentRow] );
+        };
+        gridConfig.onCellPrepared = ( e ) => {
+            $log.info( 'onRowPrepared', e );
+            if ( e.column?.dataField == 'target' && e.data?.toleranceType == 'R') {
+                $(e.cellElement).removeClass('readonly');
+            } 
         };
         gridConfig.onEditorPreparing = ( e ) => {
             if (e.parentType == 'dataRow') {
@@ -589,8 +596,8 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                             $log.info('onValueChanged', args);
                             if(args.previousValue === null || e.row.data.measure === null) {
                                 e.row.data.target = args.value;
-                                e.row.data.specMin = e.row.data.target - e.row.data.positiveTolerance;
-                                e.row.data.specMax = e.row.data.target + e.row.data.negativeTolerance;
+                                e.row.data.specMin = e.row.data.target - e.row.data.negativeTolerance;
+                                e.row.data.specMax = e.row.data.target + e.row.data.positiveTolerance;
                                 e.row.data.isEdited = true;
                                 self.setHasChanged();
                             } else {
@@ -599,8 +606,8 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                                 self.tipSharedService.messageDialogBoxService.show(warning, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                     if (response === MESSAGE_DIALOG_BOX.YES) {
                                         e.row.data.target = args.value;
-                                        e.row.data.specMin = e.row.data.target - e.row.data.positiveTolerance;
-                                        e.row.data.specMax = e.row.data.target + e.row.data.negativeTolerance;
+                                        e.row.data.specMin = e.row.data.target - e.row.data.negativeTolerance;
+                                        e.row.data.specMax = e.row.data.target + e.row.data.positiveTolerance;
                                         e.row.data.isEdited = true;
                                         self.onMeasurementChange(e.row.data, e.row.data.measure); 
                                     } else {
@@ -1097,7 +1104,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         }
     }
     saveData() {
-        if (this.selectedCriteria.target == null && this.selectedCriteria.toleranceType === "R") {
+        if (this.selectedCriteria.measure != null && this.selectedCriteria.target == null && this.selectedCriteria.toleranceType === "R") {
             this.showWarningIfTargetNull();
             return;
         } else {
@@ -1152,6 +1159,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                         this.warningMessage = this.getVariMessage(data.message);
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        this.updateDmWhereUsedList();
                         this.domain.setToolCriteria(data.toolCriteria);
                         //this.domain.toolCriteria = data.toolCriteria;
                         this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
@@ -1247,6 +1255,8 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         this.gtProcessToolCriteriaService.saveGSkillOverride(requestDTO).subscribe(data => {
             if(data && data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.updateDmWhereUsedListForSkillOverride(attachmentGrp);
             }
         })
        
@@ -1447,6 +1457,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                         this.domain.ipInspectMessage = data.message;
                         this.messageDialogBoxService.show(this.getVariMessage(this.domain.ipInspectMessage), MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        this.updateDmWhereUsedList();
                         // let toolCriteria = this.removeDuplicateCriteria(data.toolCriteria);
                         this.domain.setToolCriteria(data.toolCriteria);
                         //this.domain.toolCriteria = data.toolCriteria;
@@ -1610,6 +1621,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     setEditorConfigForIns() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.instructionHtmlEditorComponent, editorConfig);
     }
 
@@ -1626,6 +1642,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     self.changedMemotext();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.resultHtmlEditorComponent, editorConfig);
     }
@@ -1753,4 +1770,28 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         return this.gtToolCriteriaGridData.findIndex(item => criteiraRow.gtNumResultPk + '#' + criteiraRow.gtCalResultPk == item.gtNumResultPk + '#' + item.gtCalResultPk);
     }
 
+    updateDmWhereUsedList(): void {
+        this.instructionEditAttachmentBar.settings.prevAttachGrp = this.instructionEditAttachmentBar.settings.attachmentGrp;
+        this.instructionEditAttachmentBar.settings.attachmentGrp = this.insertCriteriaObj.attachmentGroup;
+        this.resultRemarksAttachmentBar.settings.prevAttachGrp = this.resultRemarksAttachmentBar.settings.attachmentGrp;
+        this.resultRemarksAttachmentBar.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of this.gtToolCriteriaGridData) {
+            let prevRow = this.domain.toolCriteriaOrg?.find(row => row.gtCalResultPk == savedRow.gtCalResultPk);
+            if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
+                this.resultRemarksAttachmentBar.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
+                    attachmentGrp: savedRow.resultAttachmentGrp,
+                    moduleType:    this.resultRemarksAttachmentBar.settings.moduleType,
+                    businessUnit:  this.resultRemarksAttachmentBar.settings.businessUnit,
+                });
+            }
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.resultRemarksAttachmentBar, this.instructionEditAttachmentBar]);
+    }
+
+    updateDmWhereUsedListForSkillOverride(attachmentGrp: number): void {
+        this.instructionEditAttachmentBar.settings.prevAttachGrp = 0;
+        this.instructionEditAttachmentBar.settings.attachmentGrp = attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.instructionEditAttachmentBar]);
+    }
 }

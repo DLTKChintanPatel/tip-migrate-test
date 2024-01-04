@@ -224,7 +224,7 @@
 
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
 
-<tip-location-find-form [lang]="vari[0]" (moduleType) = "fromModule" *ngIf="LocationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"
+<tip-location-find-form [lang]="vari[0]" [moduleType]="fromModule" *ngIf="LocationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"
 ></tip-location-find-form>
 
 <tip-project-find-form [lang]="vari[0]" *ngIf="ProjectFindForm.componentLoaded" (onOkClicked) = "projectFindFormGridClickOK($event)"

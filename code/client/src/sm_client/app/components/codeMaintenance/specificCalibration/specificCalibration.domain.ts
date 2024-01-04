@@ -97,6 +97,8 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
     customDataEdited: boolean;
     historyGridState: any;
     assetNumberFindFormOpenedFrom: string;
+    instructionsAttachmentComponent: TipAttachmentBarComponent;
+    dmTemplateAttachmentComponent: TipAttachmentBarComponent;
 
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
 

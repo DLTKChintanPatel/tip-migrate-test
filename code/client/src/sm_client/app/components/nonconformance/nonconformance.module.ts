@@ -31,6 +31,7 @@ import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFi
 import { TipLinkedCaCreationPromptModule } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
 import { NcActionHistoryModule } from "./ncActionHistory/ncActionHistory.module";
 import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
+import { Popup5WhyModule } from "../5WhyPopup/5WhyPopup.module";
 
 @NgModule({
     imports: [
@@ -63,6 +64,7 @@ import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work
         TipLinkedCaCreationPromptModule,
         NcActionHistoryModule,
         NcWorkFlowHoldStatusPromptModule,
+        Popup5WhyModule,
         UIRouterModule.forChild({
             states: [
                 nonconformanceState

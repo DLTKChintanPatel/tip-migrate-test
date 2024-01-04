@@ -35,6 +35,7 @@ export class MassDocReassignmentDomain extends EventQueueService<MassDocReassign
     selectionValidationFail: boolean = false;
     newAssignedTo?: string;
     newAuthor?: string;
+    newSupervisor?: string;
 
     constructor () {
         super();

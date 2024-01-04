@@ -1,0 +1,79 @@
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { DmDocumentManagementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model';
+import { DmWhereUsedResponseDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedResponseDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+
+@Injectable({
+    providedIn: 'root',
+})
+export class DmWhereUsedService {
+    
+    constructor (public angularDataService: AngularDataService) {}
+
+    getDmWhereUsedList(params: DmDocumentManagementRequestDTO): Observable<DmWhereUsedResponseDTO> {
+        return this.angularDataService.getDmWhereUsedList(params).pipe(map(response => response.body));
+    }
+
+    getDmWhereUsedGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+				"id":	     'dmWhereUsedGrid1',
+                "alignment": 'center',
+                "dataField": 'atSn',
+                "caption":   lang['SEQUENCE_NUMBER']
+            },
+            {
+				"id":	     'dmWhereUsedGrid2',
+                "alignment": 'center',
+                "dataField": 'moduleType',
+                "caption":   lang['MODULE_CODE']
+            },
+            {
+				"id":	     'dmWhereUsedGrid3',
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption":   lang['DATE_REVISED']
+            },
+            {
+				"id":	     'dmWhereUsedGrid4',
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang['REVISED_BY']
+            },
+            {
+				"id":	     'dmWhereUsedGrid5',
+                "alignment": 'center',
+                "dataField": 'planNumber',
+                "caption":   lang['PLAN_NUMBER']
+            },
+            {
+				"id":	     'dmWhereUsedGrid6',
+                "alignment": 'center',
+                "dataField": 'planRevision',
+                "caption":   lang['PLAN_REVISION']
+            },
+            {
+				"id":	     'dmWhereUsedGrid7',
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang['OPERATION_CODE']
+            },
+            {
+				"id":	     'dmWhereUsedGrid8',
+                "alignment": 'center',
+                "dataField": 'linked',
+                "caption":   lang['LINKED']
+            },
+            {
+				"id":	     'dmWhereUsedGrid9',
+                "alignment": 'center',
+                "dataField": 'active',
+                "caption":   lang['ACTIVE']
+            }
+        ];
+        return columns;
+    }
+}

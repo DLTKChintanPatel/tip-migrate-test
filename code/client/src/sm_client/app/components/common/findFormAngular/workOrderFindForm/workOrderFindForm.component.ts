@@ -376,6 +376,10 @@ export class WorkOrderFindFormComponent implements OnInit {
 
         this.toggleBtn = this.lang.CLEAR;
         this.findFormData = {...findFormParams};
+
+        if(this.forcedPartNumber) {
+            this.findFormData = { ...this.findFormData, partNumber: this.forcedPartNumber };
+        }
     }
 
     drilldownFormWorkSupervisor() {

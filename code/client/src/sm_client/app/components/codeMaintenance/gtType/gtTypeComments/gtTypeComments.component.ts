@@ -6,7 +6,7 @@ import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { GtTypeCommentsService } from './gtTypeComments.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GtTypeService } from '../gtType.service';
 
@@ -137,6 +137,7 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
                     this.commentChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }

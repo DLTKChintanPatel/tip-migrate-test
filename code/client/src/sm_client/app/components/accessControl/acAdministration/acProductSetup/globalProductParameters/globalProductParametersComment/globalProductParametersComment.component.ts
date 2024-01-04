@@ -1,7 +1,7 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {DxHtmlEditorComponent} from "devextreme-angular";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
@@ -44,6 +44,7 @@ export class GlobalProductParametersCommentComponent extends GlobalProductParame
             this.setCommentsAttachSettings();
         });
         this.subscribeToEventQueueService(this.domain, "RECORD_SAVED", () => {
+            this.updateDmWhereUsedList();
             this.populateComment();
         });
         this.subscribeToEventQueueService(this.domain, "RESET_COMMENT_ATTACHMENT", () => {
@@ -94,6 +95,7 @@ export class GlobalProductParametersCommentComponent extends GlobalProductParame
                     this.domain.recordIsEdited();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.commentsTextEditor, editorConfig);
     }
@@ -120,5 +122,11 @@ export class GlobalProductParametersCommentComponent extends GlobalProductParame
             this.domain.currentSelectedRecord.commentsText = "";
             this.domain.currentSelectedRecordOriginal.commentsText = "";
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
+        this.commentsAttachmentBar.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
     }
 }

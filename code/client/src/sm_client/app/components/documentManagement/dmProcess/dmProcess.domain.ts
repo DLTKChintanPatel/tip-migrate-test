@@ -143,6 +143,7 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
             "dmTypeCode":                  dmType.type.dmTypeCode,
             "documentRevision":            dmType.documentRevision,
             "whoResp":                     userData.loginId,
+            "deptNumber":                  userData.deptResp,
             "factoryCode":                 dmType.factoryCode ? dmType.factoryCode : null,
             "programCode":                 dmType.programCode ? dmType.programCode : null,
             "location":                    dmType.location ? dmType.location : null,

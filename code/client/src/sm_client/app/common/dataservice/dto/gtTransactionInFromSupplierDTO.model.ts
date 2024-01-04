@@ -1,3 +1,4 @@
+import { GtAssetToStockRoomDTO } from "./gtAssetToStockRoomDTO.model";
 
 export interface GtTransactionInFromSupplierDTO {
     toolNum?: string;
@@ -41,4 +42,6 @@ export interface GtTransactionInFromSupplierDTO {
     businessUnit?: string;
     commentInText?: string;
     inDate?: Date;
+    useAssetStockLocRel?: string;
+    assetToStockRoomLocationList?: GtAssetToStockRoomDTO[];
 }

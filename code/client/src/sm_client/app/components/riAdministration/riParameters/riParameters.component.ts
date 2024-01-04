@@ -194,6 +194,7 @@ export class RiParameters extends RiParametersCommonController implements OnInit
                     this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {
+                    this.updateDmWhereUsedList();
                     this.domain.cancelChanges();
                     return this.getRiSetup().then(() => {
                         this.domain.loadRevisionHistoryGrid();
@@ -236,5 +237,13 @@ export class RiParameters extends RiParametersCommonController implements OnInit
 
     openDownloadModuleTypeSettingsModal(): void {
         this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("RI", this.domain.currentSelectedRevision.businessUnit);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBar.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.currentSelectedRevision.attachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBar);
     }
 }

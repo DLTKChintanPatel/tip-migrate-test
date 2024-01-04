@@ -10,12 +10,13 @@ import { AngularDataService } from "../../../../../../common/dataservice/angular
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import {CaProcessReportTypeCommonController} from "../caProcessReportTypeCommon.controller";
 import {DxHtmlEditorComponent} from "devextreme-angular";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
 } from "../../../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
+// import Delta from 'quill-delta'
 
 @Component({
 	selector: 'ca-process-report-type-introduction',
@@ -87,6 +88,7 @@ export class CaProcessReportTypeIntroduction extends CaProcessReportTypeCommonCo
                     this.introTextEdit();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane); 
         };
         setHtmlConfigToComponent(this.introHtmlEditorComponent, editorConfig);
     }
@@ -101,7 +103,8 @@ export class CaProcessReportTypeIntroduction extends CaProcessReportTypeCommonCo
                 if (source == 'user') {
                     this.pageHeaderTextEdit();
                 }
-            });
+            }); 
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.headerHtmlEditorComponent, editorConfig);
     }

@@ -18,7 +18,7 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { CaClsLetterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caClsLetterRequestDTO.model';
 import { map } from 'rxjs/operators';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -184,6 +184,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
+                    this.updateDmWhereUsedList(false);
                     hideModal("#caSupplierRecoveryPopUpForm");
                 }
             });
@@ -325,6 +326,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
+                    this.updateDmWhereUsedList(true);
                     this.gridDataEdited = false;
                     this.isItemRemarksModified = false;
                     this.newGridRecord = false;
@@ -501,6 +503,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                     this.itemRemarksTextUpdated();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.itemRemarksMemoContainerComponent, editorConfig);
     }
@@ -516,6 +519,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                     this.summaryRemarksTextUpdated();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.summaryRemarksMemoContainerComponent, editorConfig);
     }
@@ -958,6 +962,18 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
 
     disableOkButton() {
         return this.isRecordReadOnly;
+    }
+
+    updateDmWhereUsedList(itemRemarks: boolean): void {
+        if (itemRemarks) {
+            this.itemRemarksAttachmentComponent.settings.prevAttachGrp = this.itemRemarksAttachmentComponent.settings.attachmentGrp;
+            this.itemRemarksAttachmentComponent.settings.attachmentGrp = this.selectedRecord.itemAttachmentGrp;
+            TipAttachmentBarComponent.updateDmWhereUsedList([this.itemRemarksAttachmentComponent]);
+        } else {
+            this.summaryRemarksAttachmentComponent.settings.prevAttachGrp = this.summaryRemarksAttachmentComponent.settings.attachmentGrp;
+            this.summaryRemarksAttachmentComponent.settings.attachmentGrp = this.caSupplierRecoveryPopupData.summaryAttachmentGrp;
+            TipAttachmentBarComponent.updateDmWhereUsedList([this.summaryRemarksAttachmentComponent]);
+        }
     }
 }
 

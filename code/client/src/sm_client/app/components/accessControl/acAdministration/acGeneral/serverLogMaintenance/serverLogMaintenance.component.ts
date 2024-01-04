@@ -13,7 +13,7 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 
 import { ServerLogMaintenanceService } from "./serverLogMaintenance.service";
@@ -31,6 +31,7 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     serverLogGridContainer: string;
     serverLogGridConfig: TipGridConfig<any>;
     isReadOnly: boolean;
+    prevAttachGrp: number;
     dataSource: {
         logLevel?: string;
         module?: string,
@@ -254,6 +255,7 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     prepareDataAndShowEmailSendingModal(data) : void {
         this.emailAttachmentSettings.attachmentGrp = data.attachmentGrp;
         this.emailAttachmentSettings.businessUnit = data.businessUnit;
+        this.prevAttachGrp = data.attachmentGrp;
 
         showModal('#emailSendingModal');
     }
@@ -269,6 +271,12 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         editorConfig.width = '100%';
+
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.emailHtmlEditorComponent, editorConfig);
     }
 
@@ -330,6 +338,8 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
             this.serverLogMaintenanceService.sendServerLogEmail(params).subscribe(data => {
                 if (data.message != "Success") {
                     this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.updateDmWhereUsedList();
                 }
 
                 this.cancelEmailSending(true);
@@ -345,6 +355,11 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
 
     saveAttachment(attachmentGrp: number): void  {
         this.emailAttachmentSettings.attachmentGrp = attachmentGrp;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.emailAttachmentBarComponent.settings.prevAttachGrp = this.prevAttachGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.emailAttachmentBarComponent]);
     }
 
     dmDocumentFindClickCancel(): void {

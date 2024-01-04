@@ -18,7 +18,7 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 import { CaTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/CaTaskPlanTemplateUpper.model';
 import { CaTaskPlanCaCodeTemplateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/CaTaskPlanCaCodeTemplateSaveRequestDTO.model';
 import { CaTaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice/dto/CaTaskPlanTemplateLowerDTO.model';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
@@ -160,6 +160,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.caCodeHtmlEditorComponent, editorConfig);
     }
@@ -475,10 +476,12 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                                 this.setParamOnError();
                             }
                         } else {
+                            this.updateDmWhereUsedList(data.taskPlanTemplateNameData);
                             this.relationDataEdited = false;
                             this.relationNewRecord = false;
                             this.templateTextUpdated = false;
                             this.multiSelectFormViewFindForm = false;
+                            this.domain.caTaskPlanTemplateRelationList = lodash.cloneDeep(data.taskPlanTemplateNameData);
                             this.caTaskPlanTemplateRelationGridData = lodash.cloneDeep(data.taskPlanTemplateNameData);
                             this.currentCaTaskPlanTemplateRelationGridData = lodash.cloneDeep(data.taskPlanTemplateNameData);
                             this.setRecordAndRefresh();
@@ -751,5 +754,22 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         }
         
         return true;
+    }
+
+    updateDmWhereUsedList(savedData: CaTaskPlanTemplateLowerDTO[]): void {
+        this.caCodeAttachment.settings.prevAttachGrp = this.caCodeAttachment.settings.attachmentGrp;
+        this.caCodeAttachment.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of savedData) {
+            let prevRow = this.domain.caTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);
+            if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
+                this.caCodeAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                    moduleType:    this.caCodeAttachment.settings.moduleType,
+                    businessUnit:  this.caCodeAttachment.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.caCodeAttachment]);
     }
 }

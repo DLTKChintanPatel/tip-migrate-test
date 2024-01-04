@@ -8,6 +8,7 @@ import { GTaskPlanTemplateLowerListResponseDTO } from 'src/sm_client/app/common/
 import { GTaskPlanTemplateUpperRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { GTaskPlanTemplateUpperResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperResponseDTO.model';
+import { Observable } from 'rxjs';
 
 @Injectable({
     providedIn: 'root',
@@ -25,7 +26,7 @@ export class DmTaskPlanTemplateFormViewService {
         );
     }
 
-    saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(params: GTaskPlanTemplateLowerListResponseDTO) {
+    saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(params: GTaskPlanTemplateLowerListResponseDTO): Observable<GTaskPlanTemplateLowerListResponseDTO> {
         return this.angularDataService.saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(params).pipe(
             map(response => response.body)
         );

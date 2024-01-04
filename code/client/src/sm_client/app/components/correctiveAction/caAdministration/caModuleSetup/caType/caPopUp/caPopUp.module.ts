@@ -8,6 +8,8 @@ import { TipAttachmentBarModule } from "../../../../../tipBasicComponents/tip-at
 import { CaTypeCaPopUp } from "./caPopUp.component";
 import { TipTreeListModule } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.module';
 import { DxHtmlEditorModule } from "devextreme-angular";
+import { Popup5WhyModule } from "src/sm_client/app/components/5WhyPopup/5WhyPopup.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 
 @NgModule({
@@ -18,6 +20,8 @@ import { DxHtmlEditorModule } from "devextreme-angular";
     TipAttachmentBarModule,
     TipTreeListModule,
     DxHtmlEditorModule,
+    Popup5WhyModule,
+    TipAttributeDirectivesModule,
     UIRouterModule.forChild({
       states: [
         caTypeCaPopUpState

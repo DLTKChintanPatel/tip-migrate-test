@@ -2907,6 +2907,11 @@ import { LocationWorkCenterRelSaveUpdateRequestDTO } from './dto/locationWorkCen
 import { FindFormWorkCenterRequestDTO } from './dto/findFormWorkCenterRequestDTO.model';
 import { FindFormFactoryCodeRequestDTO } from './dto/findFormFactoryCodeRequestDTO.model';
 import { PartNumberInfoRequestDTO } from './dto/partNumberInfoRequestDTO.model';
+import { Common5WhyPopupResponseDTO } from './dto/common5WhyPopupResponseDTO.model';
+import { Get5WhyPopupRequestDTO } from './dto/get5WhyPopupRequestDTO.model';
+import { Common5WhyPopupResponseListDTO } from './dto/common5WhyPopupResponseListDTO.model';
+import { DmWhereUsedResponseDTO } from './dto/dmWhereUsedResponseDTO.model';
+import { DmWhereUsedRequestDTO } from './dto/dmWhereUsedRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -3093,7 +3098,7 @@ export class AngularDataService {
         return queryJson;
     }
 
-    processPutResponse<T>(observable: Observable<T>, hideLoadPanel: boolean, fromLastActivityTime: boolean, preProcess?: (response: T) => any) {
+    processPutResponse<T>(observable: Observable<T>, hideLoadPanel: boolean, fromLastActivityTime: boolean, shouldUpdateSessionTimeout: boolean, preProcess?: (response: T) => any) {
         return observable.pipe(
             tap((response: any) => {
                     if (preProcess) {
@@ -3104,7 +3109,9 @@ export class AngularDataService {
                     if (response?.url && !fromLastActivityTime) {
                         this.updateResponses(hideLoadPanel);
                     }
-                    this.updateSessionTimeout();
+                    if (shouldUpdateSessionTimeout) {
+                        this.updateSessionTimeout();
+                    }
                     if (!this.getPollForLoggedInUsersTimeout()) {
                         this.pollForLoggedInUsers();
                     }
@@ -3179,7 +3186,7 @@ export class AngularDataService {
             if (!customHeader) customHeader = new HttpHeaders();
 
             const putObservable = this.http.put<T>(url, queryJson, { observe: 'response', headers: customHeader });
-            return this.processPutResponse(putObservable, hideLoadPanel, false, () => {
+            return this.processPutResponse(putObservable, hideLoadPanel, false, true, () => {
                 console.info('AngularDataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
             })
         });
@@ -3194,7 +3201,7 @@ export class AngularDataService {
             if (!customHeader) customHeader = new HttpHeaders();
 
             const putObservable = this.http.put(url, queryJson, { observe: 'response', headers: customHeader, responseType: 'blob' });
-            return this.processPutResponse(putObservable, hideLoadPanel, false,() => {
+            return this.processPutResponse(putObservable, hideLoadPanel, false, true, () => {
                 console.info('AngularDataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
             })
         });
@@ -3286,7 +3293,7 @@ export class AngularDataService {
                 this.lastUserActivityUpdated = this.lastUserActivity;
                 //$log.info('AngularDataService::doPut Url and parameters: ', [ url, queryData ]);
                 const putObservable = this.http.put<void>(queryUrl, queryParams);
-                return firstValueFrom(this.processPutResponse(putObservable, false, false, () => {}).pipe(map(response => response))).then(() => {
+                return firstValueFrom(this.processPutResponse(putObservable, false, false, false, () => {}).pipe(map(response => response))).then(() => {
                     }, response => {
                     $log.error('Server Request Error: ', response);
                     $log.info('response: ', response.statusText);
@@ -3427,7 +3434,7 @@ export class AngularDataService {
             };
             let queryJson = JSON.stringify(params);
             const putObservable = this.http.put<LoggedInUsersResponseDTO>(url, queryJson, { observe: 'response'});
-            return firstValueFrom(this.processPutResponse(putObservable, false, true,() => {}).pipe(map(response => response.body))).then(data => {
+            return firstValueFrom(this.processPutResponse(putObservable, false, true, false, () => {}).pipe(map(response => response.body))).then(data => {
                 let actualLastActive: number = this.lastUserActivity;
                 data.loggedInUsersList.forEach(item => {
                     if (item.loginId == this.getUser().getUserData().loginId) {
@@ -4848,11 +4855,11 @@ export class AngularDataService {
         if (gridName) {
             let key = JSON.stringify(params);
             if (this.gridLayoutConfigCache[key]) {
-                return Promise.resolve(lodash.clone(this.gridLayoutConfigCache[key]));
+                return Promise.resolve(lodash.cloneDeep(this.gridLayoutConfigCache[key]));
             } else {
                 return firstValueFrom(this.doPut<GridConfigListDTO>('getGridConfigList', params, true).pipe(map(response => response.body))).then(result => {
                     this.gridLayoutConfigCache[key] = result.gridConfigs;
-                    return lodash.clone(result.gridConfigs);
+                    return lodash.cloneDeep(result.gridConfigs);
                 });
             }
         } else {
@@ -6490,6 +6497,10 @@ export class AngularDataService {
 
     getNcRecord(params: NonconformanceGetRequestDTO, hideLoadPanel?: boolean) {
         return this.doPut<NonconformanceDTO>('nc/get', params, hideLoadPanel);
+    }
+
+    getNcRecordList(params: NonconformanceGetRequestDTO) {
+        return this.doPut<NonconformanceDTO>('nc/getList', params);
     }
 
     getNcKeyData(params: NcKeyDataGetRequestDTO) {
@@ -13417,5 +13428,20 @@ saveOrUpdateAccessControlModule(params) {
 
     deleteLocationWorkCenterRel(params: LocationWorkCenterRelDeleteRequestDTO) {
         return this.doPut<BaseDTO>('ncGeneral/deleteLocationWorkCenterRel', params);
+    }
+    save5WhyPopupData(params: Common5WhyPopupResponseDTO) {
+        return this.doPut<BaseDTO>('save5WhyPopupData', params);
+    }
+
+    get5WhyPopupData(params: Get5WhyPopupRequestDTO) {
+        return this.doPut<Common5WhyPopupResponseListDTO>('get5WhyPopupData', params);
+    }
+
+    getDmWhereUsedList(params: DmDocumentManagementRequestDTO) {
+        return this.doPut<DmWhereUsedResponseDTO>('dm/getDmWhereUsedList', params);
+    }
+
+    updateDmWhereUsedList(params: DmWhereUsedRequestDTO) {
+        return this.doPut<BaseDTO>('dm/updateDmWhereUsedList', params);
     }
 }

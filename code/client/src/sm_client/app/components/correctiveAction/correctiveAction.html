@@ -377,14 +377,14 @@
                                 </select>
                                 </div>
                             </div>
-                            <!-- <div class="row">
+                            <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_POP_UP_INFORMATION}}</label>
-                                        <input id='correctiveAction5' [disabled]="includePopUpInfoDisable" type="checkbox" [(ngModel)]="processReport.includePopUpInformation"/>
+                                        <input id='correctiveAction5'  type="checkbox" [(ngModel)]="processReport.includePopUpInformation"/>
                                     </div>
                                 </div>
-                            </div> -->
+                            </div>
                             <div class="row"> 
                                 <div class="col-sm-12">
                                     <div class="pull-right">
@@ -432,3 +432,5 @@
     [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
     (onReassign)="reassignCa($event)"
     [parentScope]="thisContext"></tip-reassignee-find-form>
+
+<tip-5why-popup [lang]="vari[0]" [modalTitle]="fiveWhyPopUpTitle" *ngIf="domain.popup5WhyComponent.componentLoaded" [moduleType]="moduleName"></tip-5why-popup>

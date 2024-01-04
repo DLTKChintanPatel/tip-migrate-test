@@ -15,6 +15,9 @@ import lodash from 'lodash';
 import { MenuItemAccessDomain } from '../menuItemAccess.domain';
 import { MenuItemAccessService } from '../menuItemAccess.service';
 import { MenuItemAccessCommonController } from '../menuItemAccessCommon.controller';
+import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { MenuItemAccessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/menuItemAccessRequestDTO.model';
 
 @Component({
 	selector: 'security-group-list',
@@ -31,6 +34,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
     securityGroupListGridConfig: TipGridConfig<AcSecurityGroupDTO>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     securityGroupGridHelper: GridHelper;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(private securityGroupListService: SecurityGroupListService, public domain: MenuItemAccessDomain, 
         public menuItemAccessSerive: MenuItemAccessService, public tipSharedService: TipSharedService) {
@@ -222,5 +226,20 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
                 }
             }
         });
+    }
+
+    disableDownloadModuleTypeSettings() {
+        return isNullOrEmpty(this.domain.currentSelectedModule);
+    }
+
+    openDownloadModuleTypeSettingsModal(securityGroup: string, businessUnit: string): void {
+        let params: MenuItemAccessRequestDTO = {
+            "securityGroup": securityGroup,
+            "moduleType": this.domain.currentSelectedModule,
+            "acGtsn":     lodash.get(this.domain.gtTool, 'menuGtAccessRecord.acGtsn', -1),
+            "gtype":      lodash.get(this.domain.gtTool, 'menuGtAccessRecord.gtype', null),
+            "stockRoom":  lodash.get(this.domain.gtTool, 'menuGtAccessRecord.stockRoom', null)
+        };
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleSettingsModalForMenuItemAccess('MENU_ITEM_ACCESS', businessUnit, params);
     }
 }

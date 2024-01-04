@@ -44,7 +44,7 @@ import { FindFormLoginIdDTO } from "../../common/dataservice/dto/findFormLoginId
 import { ChProductComplaintListDTO } from "../../common/dataservice/dto/chProductComplaintListDTO.model";
 import { BusinessUnitOnlyRequestDTO } from "../../common/dataservice/dto/businessUnitOnlyRequestDTO.model";
 import { TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../utils/dxUtils/dxHtmlUtils";
 import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import { SubscriptionIdentifierListRequestDTO } from "../../common/dataservice/dto/subscriptionIdentifierListRequestDTO.model";
 import { ChTypeDomain } from "./chAdministration/chModuleSetup/chType/chType.domain";
@@ -52,6 +52,7 @@ import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/
 import { StandardTextFindFormComponent } from "../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
 import { TipLinkedNcCreationPromptComponent } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 import { TipSfeClockComponent } from "../common/tipSfeClockAngular/tipSfeClock.component";
+import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 
 @Component({
     selector: 'complainthandling',
@@ -109,6 +110,11 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     subscriptionIdentifiers: GSubscriptionIdent[];
     processParams: ChProcessReportRequestDTO;
+    moduleName: string;
+
+    @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
+        this.domain.popup5WhyComponent.componentSetter(element);
+    }
 
     @ViewChild('chTypeGrid') chTypeDataGrid: GridComponent;
     @ViewChild('chSubscriptionGrid') chSubscriptionDataGrid: GridComponent;
@@ -202,7 +208,8 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             let loginIdFindFormEvent: LoginIdFindFormEvent = payload.payload.event;
             this.loginIdFindFormGridClickOK(loginIdFindFormEvent);
         })
-        
+        this.moduleName = 'CH';
+        this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.CH_5_WHY_POPUP_TITLE;
     }
 
 
@@ -743,6 +750,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                         } else {
                             this.domain.setChData(data1);
                             let chData = this.domain.getChData();
+                            this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
                             this.updateWithChRecord(chData.chRecord);
                             this.domain.dispatchEvent('CH_RECORD_CHANGED');
                         }
@@ -1845,6 +1853,12 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         editorConfig.height = 450;
         editorConfig.readOnly = false;
         editorConfig.disabled = false;
+
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
 
         setHtmlConfigToComponent(this.documentRevarsalCommentsEditor, editorConfig);
     }

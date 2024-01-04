@@ -55,8 +55,8 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
     ngOnInit(): void {
         super.onInit();
         super.activate();
-        this.relationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER;
-        this.relationGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
+        this.relationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOCATION_TO_FACTORY_RELATION_GRID_CONTAINER;
+        this.relationGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOCATION_TO_FACTORY_RELATION_GRID_GENERIC_NAME;
         this.relationGridData = [];
         this.selectedRelation = {};
         this.duplicateFactoryList = [];
@@ -97,7 +97,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
     getRelationGridConfig(): TipGridConfig<LocationFactoryRelDTO> {
         let gridConfig: TipGridConfig<LocationFactoryRelDTO> = GridComponent.getGridDefaultConfig(this.relationGridContainer);
         gridConfig.columns = this.relationService.getRelationListGridColumns(this.vari[0]);
-         gridConfig.editing = {
+        gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": true,
         };

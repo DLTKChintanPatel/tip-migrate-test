@@ -127,7 +127,7 @@ export class NcListService {
                 "alignment": 'center',
                 "dataField": 'ncDateCreated',
                 "dataType":  "date",
-                "format":    "MM/dd/yyyy",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_CREATED"]
             },
             {
@@ -162,7 +162,7 @@ export class NcListService {
             {
                 "alignment": 'center',
                 "dataField": 'ncDateClosed',
-                "dataType":  "datetime",
+                "dataType":  "date",
                 "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["NC_DATE_CLOSED"]
             },
@@ -194,7 +194,7 @@ export class NcListService {
             {
                 "alignment": 'center',
                 "dataField": 'dateCheckedOut',
-                "dataType":  "datetime",
+                "dataType":  "date",
                 "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_CHECKED_OUT"],
                 "visible":   false,
@@ -209,7 +209,7 @@ export class NcListService {
             {
                 "alignment": 'center',
                 "dataField": 'dateCheckedIn',
-                "dataType":  "datetime",
+                "dataType":  "date",
                 "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_CHECKED_IN"],
                 "visible":   false,
@@ -224,7 +224,7 @@ export class NcListService {
             {
                 "alignment": 'center',
                 "dataField": 'dateReleased',
-                "dataType":  "datetime",
+                "dataType":  "date",
                 "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_RELEASED"],
                 "visible":   false,
@@ -397,7 +397,7 @@ export class NcListService {
             {
                 "alignment": 'center',
                 "dataField": 'nextEscDate',
-                "dataType":  "datetime",
+                "dataType":  "date",
                 "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_NEXT_ESC_DUE"]
             },
@@ -416,35 +416,35 @@ export class NcListService {
             {
                 "alignment": 'center',
                 "dataField": 'ncDateCca',
-                "dataType":  "datetime",
+                "dataType":  "date",
                 "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_NC_CCA"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDatePre',
-                "dataType":  "datetime",
+                "dataType":  "date",
                 "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_NC_PRE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDateDis',
-                "dataType":  "datetime",
+                "dataType":  "date",
                 "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_DISPOSITIONED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDateAppr',
-                "dataType":  "datetime",
+                "dataType":  "date",
                 "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_APPROVED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  "datetime",
+                "dataType":  "date",
                 "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_MODIFIED"]
             },

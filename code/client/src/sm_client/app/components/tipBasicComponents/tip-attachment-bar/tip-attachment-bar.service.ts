@@ -16,6 +16,9 @@ import { TipCameraAttachmentRef } from './tip-attachment-bar-camera/tip-attachme
 import { ExtendedTipAttachment } from './tip-attachment-bar-core.component';
 import { TipAttachmentFileRef } from './tip-attachment-bar-maintenance/tip-attachment-bar-file-insert/tip-attachment-bar-file-insert.component';
 import { TipAttachmentSettings } from './tip-attachment-bar.component';
+import { DmWhereUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model';
+import { Observable } from 'rxjs';
+import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
 
 type SaveEachAttachmentResponse = (attachment: ExtendedTipAttachment) => any
 const ONE_MEGABYTE = 1048576;
@@ -482,4 +485,7 @@ export class TipAttachmentBarService {
     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].ERROR + ":")
   }
 
+  updateDmWhereUsedList(params: DmWhereUsedRequestDTO): Observable<BaseDTO> {
+      return this.angularDataService.updateDmWhereUsedList(params).pipe(map(response => response.body));
+  }
 }

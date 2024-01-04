@@ -13,7 +13,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -341,6 +341,7 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
                 this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if ( data.success ) {
+                    this.updateDmWhereUsedList();
                     self.removeCurrentRecord();
                     if (self.domain.currentRecordIndex > -1) {
                         this.navigateToPage("cmvoidlist", null, true);
@@ -356,7 +357,11 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         editorConfig.onContentReady = (e) => {
-        setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+
+            setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
         }
     }
 
@@ -367,6 +372,12 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
         } else {
             this.uiRouter.stateService.go(pagePath, params);
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
+        this.commentsAttachmentBar.settings.attachmentGrp = this.query.voidAttachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
     }
 }
 

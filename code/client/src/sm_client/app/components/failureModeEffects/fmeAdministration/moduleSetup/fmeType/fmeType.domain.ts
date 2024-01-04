@@ -31,7 +31,7 @@ export class FmeTypeDomain extends EventQueueService<FmeTypeDomainEventType, any
     currentSelectedRecord: FmeTypeExtendedType;
     savedCurrentSelectedRecord: FmeTypeExtendedType;    
     currentSelectedRecordOriginalData: FmeTypeExtendedType;     
-    allAttachmentBarSettings: TipAttachmentBarComponent[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
     mapSource: DataSource;
     localizationService: LocalizationService;
     firstLoad: boolean;
@@ -110,7 +110,7 @@ export class FmeTypeDomain extends EventQueueService<FmeTypeDomainEventType, any
         this.savedFmeTypeGridResults = [];
         this.showHistory = false;
         this.mapSource = null;
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponents = [];
     }
 
     clearFlags() {

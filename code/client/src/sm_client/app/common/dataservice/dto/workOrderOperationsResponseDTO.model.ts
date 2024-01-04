@@ -82,4 +82,5 @@ export interface WorkOrderOperationsResponseDTO {
     totalRunHours?: number;
     mfgPercentageCmplt?: number;
     stepQty?: number;
+    dataCapture?: string;
 }

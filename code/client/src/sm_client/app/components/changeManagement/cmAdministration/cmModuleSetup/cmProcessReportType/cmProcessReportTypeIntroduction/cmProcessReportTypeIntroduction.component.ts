@@ -10,7 +10,7 @@ import { AngularDataService } from "../../../../../../common/dataservice/angular
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import {CmProcessReportTypeCommonController} from "../cmProcessReportTypeCommon.controller";
 import {DxHtmlEditorComponent} from "devextreme-angular";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
@@ -87,6 +87,7 @@ export class CmProcessReportTypeIntroduction extends CmProcessReportTypeCommonCo
                     this.introTextEdit();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.introHtmlEditorComponent, editorConfig);
     }
@@ -102,6 +103,7 @@ export class CmProcessReportTypeIntroduction extends CmProcessReportTypeCommonCo
                     this.pageHeaderTextEdit();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.headerHtmlEditorComponent, editorConfig);
     }

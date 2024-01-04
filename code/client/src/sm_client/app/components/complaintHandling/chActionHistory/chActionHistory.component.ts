@@ -24,7 +24,7 @@ import { ChType } from 'src/sm_client/app/common/dataservice/domain/ChType.model
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipAttachmentBarSaveAttachmentGrpEvent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -253,6 +253,12 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
             "value":    'currentActionHistoryComments',
             "readOnly": 'true',
             "disabled": 'false'
+        };
+
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.htmlEditorComponent, editorConfig);
     }

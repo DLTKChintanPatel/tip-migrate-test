@@ -15,6 +15,7 @@ import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { CheckInTransactionDomain, GridRecordInterface } from "./checkInTransaction.domain"
 import { CheckInTransactionService } from "./checkInTransaction.service";
+import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -172,10 +173,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         treeListConfig.columns = columns;
         treeListConfig.parentIdExpr = 'parentIdExpr';
         treeListConfig.selection = {
-            "mode":               'multiple',
-            "allowSelectAll":     false,
-            "selectAllMode":      'allPages',
-            "showCheckBoxesMode": 'none'
+            "mode": 'multiple',
         };
         let superContentReady = treeListConfig.onContentReady;
         treeListConfig.onContentReady = (e) => {
@@ -189,15 +187,20 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         treeListConfig.onSelectionChanged = (event) => {
             let selectedRowKeys: string[] = event.selectedRowKeys;
             let selectedRows: GridRecordInterface[] = [];
-            if (this.canCheckInPartialTransaction() && (lodash.size(event.currentSelectedRowKeys) == 0)) {
-                this.domain.selectedRows = event.selectedRowsData;
-                return;
-            }
             if (this.checkSameSelectedRows(selectedRowKeys)) {
                 return;
             }
             if (this.domain.recordEdited) {
                 this.selectTreeListRows(this.domain.selectedRows);
+                return;
+            }
+            if (lodash.size(event.currentSelectedRowKeys)) {
+                this.populateFields(event.currentSelectedRowKeys);
+            } else if (lodash.size(event.currentDeselectedRowKeys) && lodash.size(selectedRowKeys)) {
+                this.populateFields(selectedRowKeys);
+            }
+            if (this.canCheckInPartialTransaction() && (lodash.size(event.currentSelectedRowKeys) == 0)) {
+                this.domain.selectedRows = event.selectedRowsData;
                 return;
             }
             this.clearVisitedList();
@@ -208,13 +211,6 @@ export class CheckInTransactionCommonController extends BaseComponentController 
             this.clearVisitedList();
             if (selectedRowKeys.length != this.domain.selectedRows.length) {
                 this.selectTreeListRows(this.domain.selectedRows);
-            }
-            if (lodash.size(selectedRowKeys) > 0) {
-                this.domain.currentSelectedKey = selectedRowKeys[0];
-                this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.treeNodesByToolNum[selectedRowKeys[0]]);
-            }
-            if (event.currentDeselectedRowKeys.length == 0 && event.selectedRowsData.length > 0) {
-                this.loadCheckOutComment(event.selectedRowsData[0]);
             }
         };
         treeListConfig.onRowClick = (e) => {
@@ -232,6 +228,13 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         treeListConfig.toolbar = this.domain.treeHelper.getToolBarConfig(treeListConfig.columns);
         
         return treeListConfig;
+    }
+
+    populateFields(selectedRowKeys: string[]): void {
+        let lastSelectedRowIndex = lodash.size(selectedRowKeys) - 1;
+        this.domain.currentSelectedKey = selectedRowKeys[lastSelectedRowIndex];
+        this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.treeNodesByToolNum[selectedRowKeys[lastSelectedRowIndex]]);
+        this.loadCheckOutComment(this.domain.currentSelectedRecord);
     }
 
     loadCheckOutComment(record) {
@@ -364,5 +367,29 @@ export class CheckInTransactionCommonController extends BaseComponentController 
 
     fieldReadOnly(): boolean {
         return objectIsEmpty(this.domain.currentSelectedKey);
+    }
+
+    loadStockRoomLocation(row: GridRecordInterface): void {
+        if (row.useAssetStockLocRel == "T") {
+            row.gtLocationList = row.assetToStockRoomLocationList.slice() as unknown as GtLocationResponseDTO[];
+        } else {
+            row.gtLocationList = this.domain.gtLocationList.filter(gtLocation => 
+                gtLocation.gtype === this.userData.gtData.gtype && gtLocation.stockRoom ===this.userData.gtData.stockRoom);
+        }
+        row.gtLocationList.unshift({"location": ""});
+        if (lodash.isEmpty(row.location)) {
+            return;
+        }
+        let locationExistsInDataSource = row.gtLocationList.map(gtLocation => gtLocation.location).includes(row.location);
+        if (!locationExistsInDataSource) {
+            let curGtLocation = this.domain.gtLocationList.find(gtLocation => gtLocation.location == row.location);
+            if (!curGtLocation) {
+                curGtLocation = {"location": row.location};
+            }
+            row.gtLocationList.push(curGtLocation);
+        }
+        if (lodash.isEmpty(row.inLocation)) {
+            row.inLocation = row.location;
+        }
     }
 }

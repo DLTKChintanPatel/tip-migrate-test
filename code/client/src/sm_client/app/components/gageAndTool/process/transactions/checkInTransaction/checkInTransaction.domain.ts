@@ -170,7 +170,7 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
     requestingEmployee: FindFormLoginIdDTO;
     invalidHeader: boolean;
     currentUserData: FindFormLoginIdDTO;
-    transactionTreeData: GridRecordInterface;
+    transactionTreeData: GridRecordInterface[];
     originalTreeListData: GridRecordInterface[];
     selectedRows: GridRecordInterface[];
     header: FindFormLoginIdDTO;

@@ -15,6 +15,8 @@ import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmC
 export class TmClassSchedulingCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
     userAcceptedAllWarnings: boolean;
+    prevClassPurposeAttachGrp: number;
+    prevInstructorAttachGrp: number;
 
     constructor(public name: string, public domain: TmClassSchedulingDomain, public tmClassSchedulingService: TmClassSchedulingService,  public tipSharedService: TipSharedService) {
         super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
@@ -121,6 +123,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
                     if (data.message) {
                         this.handleValidationErrors(data.message, record);
                     } else {
+                        this.updateDmWhereUsedList();
                         let oldIndex: number = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                         this.domain.currentSelectedRecord = data.tmClassScheduleDTO[0];
                         this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
@@ -248,5 +251,11 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
             this.userAcceptedAllWarnings = true;
             this.saveData(record);
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.classPurposeAttachment.settings.prevAttachGrp = this.prevClassPurposeAttachGrp;
+        this.domain.instructorCommentsAttachment.settings.prevAttachGrp = this.prevInstructorAttachGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.classPurposeAttachment, this.domain.instructorCommentsAttachment]);
     }
 }

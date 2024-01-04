@@ -88,8 +88,12 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
         gridRow.contractAuthDate = this.domain.currentSelectedRecord.supplierAuthDate;
         gridRow.calDueDate = this.domain.currentSelectedRecord.calDueDate;
         gridRow.inDateCompleted = this.domain.currentSelectedRecord.inDateCompleted;
-        gridRow.location = this.domain.currentSelectedRecord.location;
         gridRow.maintenanceDetailsUpdated = true;
+        this.domain.selectedRows.forEach(row => {
+            row.location = this.domain.currentSelectedRecord.location;
+            row.inLocation = this.domain.currentSelectedRecord.location;
+            this.loadStockRoomLocation(row);
+        });
         
         if(this.shouldAttemptCalibrationDueDateCalculation()) {
             if(this.domain.gtSetup.calDueConfig && lodash.isEqual(this.domain.gtSetup.calDueConfig, 'T')) {

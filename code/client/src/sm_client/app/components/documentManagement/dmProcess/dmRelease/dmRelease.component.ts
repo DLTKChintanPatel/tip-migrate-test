@@ -437,6 +437,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 						this.doFocus();
 					})
             } else if (data.dmDocument) {
+                this.updateDmWhereUsedList();
                 if (!this.domain.dmData.dmRecord.dmsn) {
                     this.domain.dmResults.push(data.dmDocument);
                     this.domain.getCurrentGridResults().push(data.dmDocument);
@@ -655,6 +656,11 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         return !(this.isStatusViewOnly || data.businessUnit !== this.userData.businessUnit);
     }
 
+    updateDmWhereUsedList(): void {
+        this.dmReleaseAttachmentComponent.settings.prevAttachGrp = this.dmReleaseAttachmentComponent.settings.attachmentGrp;
+        this.dmReleaseAttachmentComponent.settings.attachmentGrp = this.domain.dmData.dmRecord.attachGrpRel;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.dmReleaseAttachmentComponent]);
+    }
 
 	cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);

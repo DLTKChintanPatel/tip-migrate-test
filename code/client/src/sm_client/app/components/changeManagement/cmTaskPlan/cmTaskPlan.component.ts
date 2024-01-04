@@ -27,7 +27,7 @@ import { GTaskPlanTemplateLowerDetailsDTO } from 'src/sm_client/app/common/datas
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ColumnEditCellTemplateData, RowDraggingReorderEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
@@ -90,6 +90,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     rowIndexForTaskCodeFindForm: number;
     thisContext: CmTaskPlanComponent = this;
     navigatingBackToProcessing: boolean;
+    taskPlanGridDataCopy: CmTaskPlanDTO[];
     
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     dmTaskCodeFindForm = new LazyLoadedChildHelper<DmTaskCodeFindFormComponent>();
@@ -448,8 +449,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     saveTaskPlans(fromInsertTask?: boolean): Promise<boolean> {
         let errorMsg: string = "";
         let failedRowData = null;
-        let validationMsg: string = "";
-       // let validateAssignedToDueDateWpflag = false;
         this.cmTaskPlanGridData.forEach(row => {
             if (this.domain.cmData.cmType.reqTaskActionDueDate == 'T' &&
                 !isNullOrEmpty(row.assignTo) &&
@@ -461,26 +460,13 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 }
             }
 
-            validationMsg = this.validateDueDateAssignedToforTaskCode(row, fromInsertTask);
-
             if (!failedRowData) {
                 failedRowData = row;
             }
             
         });
 
-        if (errorMsg.length > 0 || validationMsg.length > 0 ) {
-            if(validationMsg.length > 0 ) {
-                return this.messageDialogBoxService.show(validationMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                 this.isModified = false;
-                 let dataGrid = this.cmTaskPlanGrid.getGridInstance();
-                 let index = dataGrid.getRowIndexByKey(failedRowData);
-                 //dataGrid.focus(dataGrid.getRowElement(index));
-                 dataGrid.editRow(index);
-                 this.updateViews();
-                 return false;
-             });
-            } else {
+        if (errorMsg.length > 0 ) {
                 let warningMsg: string = this.getVariMessage("INVALID_ACTION_DUE_DATE");
                 return this.messageDialogBoxService.show(warningMsg, MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.isModified = false;
@@ -493,7 +479,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     this.updateViews();
                     return false;
                 });
-         }
         } else {
             return TipAttachmentBarComponent.saveAttachmentBars(this.getAllEditableAttachmentComponents()).then(() => {
                 this.formatTaskPlanDatesToString(this.cmTaskPlanGridData);
@@ -512,6 +497,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     } else {
                         this.isModified = false;
                         this.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [];
+                        this.updateDmWhereUsedList();
                         this.prepareCmTaskPlanGridData();
                         if(data.message){
                             let infoMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -551,6 +537,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     this.updateTaskDescriptionText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isScreenViewOnly;
         setHtmlConfigToComponent(this.taskDescriptionComponent, editorConfig);
@@ -577,6 +564,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     this.updateTaskResultsText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isScreenViewOnly;
         setHtmlConfigToComponent(this.taskResultComponent, editorConfig);
@@ -721,6 +709,11 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         let editorConfig: Properties = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.cmTaskCodeTextComponent, editorConfig);
     }
 
@@ -732,67 +725,17 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     closeAndNavBack() {
-        let failedRowData = null;
-        let validationMsg = "";
-
 		if (this.isModified) {
 			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
 		} else {
-            this.cmTaskPlanGridData.forEach(row => {
-                validationMsg =  this.validateDueDateAssignedToforTaskCode(row, false);
-        
-                    if(!isNullOrEmpty(validationMsg)){
-                        if (!failedRowData) {
-                            failedRowData = row;
-                        }
-                    }
-    
-                    if(validationMsg.length > 0 ) {
-                         this.messageDialogBoxService.show(validationMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                         this.isModified = false;
-                         let dataGrid = this.cmTaskPlanGrid.getGridInstance();
-                         let index = dataGrid.getRowIndexByKey(failedRowData);
-                         //dataGrid.focus(dataGrid.getRowElement(index));
-                         dataGrid.editRow(index);
-                         this.updateViews();
-                     });
-                    }
-            });
-            if(isNullOrUndefined(failedRowData)) {
-                this.navBackToCmProcessing();
-            } 
+            this.navBackToCmProcessing();
 		}
 	}
 
     cancelAndNavBack(): void {
-        let failedRowData = null;
-        let validationMsg = "";
         TipAttachmentBarComponent.cancelAttachmentBars(this.getAllEditableAttachmentComponents()).then(() => {
             this.isModified = false;
-            this.cmTaskPlanGridData.forEach(row => {
-                validationMsg =  this.validateDueDateAssignedToforTaskCode(row, false);
-                
-                if(!isNullOrEmpty(validationMsg)){
-                    if (!failedRowData) {
-                        failedRowData = row;
-                    }
-                }
-
-                if(validationMsg.length > 0 ) {
-                     this.messageDialogBoxService.show(validationMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                     this.isModified = false;
-                     let dataGrid = this.cmTaskPlanGrid.getGridInstance();
-                     let index = dataGrid.getRowIndexByKey(failedRowData);
-                     //dataGrid.focus(dataGrid.getRowElement(index));
-                     dataGrid.editRow(index);
-                     this.updateViews();
-                 });
-                }
-                   
-            });
-            if(isNullOrUndefined(failedRowData)) {
-                this.navBackToCmProcessing();
-            }
+            this.navBackToCmProcessing();
         });
     }
 
@@ -941,7 +884,10 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             let keys: GTaskPlanTemplateLowerDetailsDTO[] = e.component.getSelectedRowKeys();
-            let found: GTaskPlanTemplateLowerDetailsDTO = this.taskPlanTemplateLower.find(element => element.taskCode === keys[0].taskCode);
+            let found: GTaskPlanTemplateLowerDetailsDTO;
+            if (lodash.size(keys)) {
+                found = this.taskPlanTemplateLower.find(element => element.taskCode === keys[0].taskCode);
+            }
             if (keys.length == 0 || !found) {
                 e.component.selectRowsByIndexes([0]);
                 let cmTaskCodeRowData: GTaskPlanTemplateLowerDetailsDTO = e.component.getSelectedRowsData()[0];
@@ -1214,6 +1160,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             row.isTaskPlanTextRevised = "F";
             row.isResultTextRevised = "F";
         });
+        this.taskPlanGridDataCopy = lodash.cloneDeep(this.cmTaskPlanGridData);
     }
 
     getCmTypeTaskPlanTempRelList(): void {
@@ -1303,25 +1250,31 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         }
     }
 
-    validateDueDateAssignedToforTaskCode(row, fromInsertTask){
-        let validationMsg = "";
-        if((!isNullOrUndefined(fromInsertTask) && !fromInsertTask) || isNullOrUndefined(fromInsertTask))
-            {
-            if(this.domain.cmData.cmRecord.cmStatus == 'WP' && this.domain.cmData.cmType.validateAssignedToDueDateWp == 'T' && (isNullOrEmpty(row.assignTo) || isNullOrEmpty(row.dateActionDue)))
-            {
-              
-                if(isNullOrEmpty(row.dateActionDue) && isNullOrEmpty(row.assignTo)){
-                    validationMsg = this.vari[0].DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE+","+row.taskCode;
-                }else if (isNullOrEmpty(row.dateActionDue) && !isNullOrEmpty(row.assignTo)){
-                    validationMsg = this.vari[0].DUE_DATE_REQUIRED_FOR_TASK_CODE+","+row.taskCode;
-                }else if(isNullOrEmpty(row.assignTo) && !isNullOrEmpty(row.dateActionDue)){
-                    validationMsg = this.vari[0].ASSIGNED_TO_REQUIRED_FOR_TASK_CODE+","+row.taskCode;
-                }
-                
+    updateDmWhereUsedList(): void {
+        this.taskDescriptionAttachmentComponent.settings.prevAttachGrp = this.taskDescriptionAttachmentComponent.settings.attachmentGrp;
+        this.taskResultAttachmentComponent.settings.prevAttachGrp = this.taskResultAttachmentComponent.settings.attachmentGrp;
+        this.taskDescriptionAttachmentComponent.settings.dmWhereUsedDTOList = [];
+        this.taskResultAttachmentComponent.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of this.cmTaskPlanGridData) {
+            let prevRow = this.taskPlanGridDataCopy?.find(row => row.cmTaskPlanPk == savedRow.cmTaskPlanPk);
+            if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
+                this.taskDescriptionAttachmentComponent.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                    moduleType:    this.taskDescriptionAttachmentComponent.settings.moduleType,
+                    businessUnit:  this.taskDescriptionAttachmentComponent.settings.businessUnit,
+                });
             }
-        }
-        
-        return validationMsg;
+            if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
+                this.taskResultAttachmentComponent.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0,
+                    attachmentGrp: savedRow.attachGrpResult ?? 0,
+                    moduleType:    this.taskResultAttachmentComponent.settings.moduleType,
+                    businessUnit:  this.taskResultAttachmentComponent.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.taskDescriptionAttachmentComponent, this.taskResultAttachmentComponent]);
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
@@ -1332,26 +1285,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 //add validation here
                 let failedRowData = null;
-                this.cmTaskPlanGridData.forEach(row => {
-                   let validationMsg =  this.validateDueDateAssignedToforTaskCode(row, false);
-                    
-                    if(!isNullOrEmpty(validationMsg)){
-                        if (!failedRowData) {
-                            failedRowData = row;
-                        }
-                    }
-    
-                    if(validationMsg.length > 0 ) {
-                         this.messageDialogBoxService.show(validationMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                         this.isModified = false;
-                         let dataGrid = this.cmTaskPlanGrid.getGridInstance();
-                         let index = dataGrid.getRowIndexByKey(failedRowData);
-                         //dataGrid.focus(dataGrid.getRowElement(index));
-                         dataGrid.editRow(index);
-                         this.updateViews();
-                     });
-                    }   
-                });
+                
                 if(!isNullOrUndefined(failedRowData)){
                     return false;
                 }

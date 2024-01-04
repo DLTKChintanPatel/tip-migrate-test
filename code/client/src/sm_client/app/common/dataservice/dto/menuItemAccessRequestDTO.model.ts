@@ -4,4 +4,6 @@ export interface MenuItemAccessRequestDTO extends BaseRequestDTO {
     businessUnit?: string;
     moduleType?: string;
     acGtsn?: number;
+    gtype?: string;
+    stockRoom?: string;
 }

@@ -1409,7 +1409,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         let res: any = {};
         if (sqlQuery.indexOf("WHERE") > -1) {
             let whereClauseIndex = sqlQuery.indexOf("WHERE");
-            res.whereClause = sqlQuery.substring(whereClauseIndex).trim();
+            res.whereClause = sqlQuery.substring(whereClauseIndex+5).trim();
             sqlQuery = sqlQuery.substring(0,whereClauseIndex);
         }
         if (sqlQuery.indexOf("FROM") > -1) {

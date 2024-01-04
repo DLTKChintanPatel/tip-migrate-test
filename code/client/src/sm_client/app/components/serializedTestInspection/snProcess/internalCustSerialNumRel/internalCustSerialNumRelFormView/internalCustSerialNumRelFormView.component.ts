@@ -22,7 +22,7 @@ import {
     TipAttachmentSettings
 } from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {frmtDateToDate} from "../../../../../utils/dateUtils";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../utils/dxUtils/dxHtmlUtils";
 import {TipZoomMemoFormComponent} from "../../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNumRelCommonController";
 import {firstValueFrom} from "../../../../../utils/observableUtils";
@@ -416,6 +416,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
                     this.commentChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.commentsTextEditor, editorConfig);
     }

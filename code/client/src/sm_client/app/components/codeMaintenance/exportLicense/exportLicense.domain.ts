@@ -9,6 +9,7 @@ import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/AcE
 import lodash from 'lodash';
 import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/acExportLicenseDetailDTO.model';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export type ExportLicenseDomainEventTypes = DomainEventTypes;
 
@@ -42,6 +43,7 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
     orignialExportLicenseRelations: AcExportLicenseDetailDTO[];
     copycurrentSelectedRecord: AcExportLicense;
     readOnly: boolean;
+    commentAttachment: TipAttachmentBarComponent;
 
     constructor () {
         super();

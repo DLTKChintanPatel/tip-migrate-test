@@ -12,7 +12,7 @@ import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDateWithou
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
@@ -344,6 +344,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
             this.inventoryMasterService.saveOrUpdateInventory(params)
                 .subscribe((data) => {
+                    this.updateDmWhereUsedList(false);
                     Object.assign(this.domain.currentSelectedIM, data.inventory);
                     let index = this.domain.inventoryMasterListGridData.indexOf(this.domain.inventoryMasterListGridData[this.domain.currentIMIndex]);
                     if (index != -1) {
@@ -562,6 +563,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                                     this.warningMessageYesNoCancel = this.vari[0][data.message];
                                     showModal("#warningMessYesNoCancel");
                                 } else {
+                                    this.updateDmWhereUsedList(true);
                                     hideModal('#requalification');
                                     const newRequalificationPerformed = this.domain.currentSelectedIM.requalificationPerformed + 1;
                                     this.updateCurrentImAfterRequalification('requalificationPerformed', newRequalificationPerformed);
@@ -970,12 +972,22 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     getEditorConfigInvMasMemo() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.inventoryMasterMemoContainerComponent, editorConfig);
     }
 
     getEditorConfigChangeStatusMemo() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.changeStatusMemoContainerComponent, editorConfig);
     }
 
@@ -1096,5 +1108,17 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         this.auditTrailComponent.loadComponent().then(element => {
             element.showAuditTrail('TCM', this.domain.currentSelectedIM.tcmInventoryPk, this.userData.businessUnit)
         });
+    }
+
+    updateDmWhereUsedList(requalification: boolean): void {
+        if (requalification) {
+            this.requalificationAttachComponent.settings.prevAttachGrp = this.requalificationAttachComponent.settings.attachmentGrp;
+            this.requalificationAttachComponent.settings.attachmentGrp = this.domain.requalificationAttachmentGrp;
+            TipAttachmentBarComponent.updateDmWhereUsedList([this.requalificationAttachComponent]);
+        } else {
+            this.changeStatusAttachmentComponent.settings.prevAttachGrp = this.changeStatusAttachmentComponent.settings.attachmentGrp;
+            this.changeStatusAttachmentComponent.settings.attachmentGrp = this.domain.currentSelectedIM.changeStatusAttachmentGrp;
+            TipAttachmentBarComponent.updateDmWhereUsedList([this.changeStatusAttachmentComponent]);
+        }
     }
 }

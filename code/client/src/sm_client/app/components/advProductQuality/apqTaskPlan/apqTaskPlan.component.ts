@@ -17,7 +17,7 @@ import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/uti
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { GTaskCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gTaskCodeReqeustDTO.model";
 import { GTaskCode } from "src/sm_client/app/common/dataservice/domain/gTaskCode.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
@@ -108,6 +108,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     riskModalModified: boolean;
     currentSelectedApqTaskPlanRow: ApqTaskPlanDTO = {};
     rowIndexForTaskCodeFindForm: any;
+    taskPlanGridDataCopy: ApqTaskPlanDTO[];
     zoomDataSource: any = {
         "taskDescText": ""
     };
@@ -165,28 +166,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
         this.deregisterTransitionOnStart();
         this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
-            let failedRowData = null;
-            this.apqTaskPlanGridData.forEach(row => {
-                let validationMsg =  this.validateDueDateAssignedToforTaskCode(row, false);
-    
-                if(!isNullOrEmpty(validationMsg)){
-                    if (!failedRowData) {
-                        failedRowData = row;
-                    }
-                }
-    
-                if(validationMsg.length > 0 ){
-                     this.tipSharedService.messageDialogBoxService.show(validationMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                     this.isModified = false;
-                     let dataGrid = this.apqTaskPlanGrid.getGridInstance();
-                     let index = dataGrid.getRowIndexByKey(failedRowData);
-                     dataGrid.editRow(index);
-                 });
-                 }
-            });
-            if(!isNullOrUndefined(failedRowData)){
-                return false;
-            }
             if (this.isModified) {
                 let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -661,27 +640,10 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     failedRowData = row;
                 }
             }
-
-            validationMsg = this.validateDueDateAssignedToforTaskCode(row, fromInsertTask);
-
-            if(!isNullOrEmpty(validationMsg)){
-                if (!failedRowData) {
-                    failedRowData = row;
-                }
-            }
-           
+          
         });
-        if (errorMsg.length > 0 || validationMsg.length > 0 ) {
-            if(validationMsg.length > 0 ){
-               return this.tipSharedService.messageDialogBoxService.show(validationMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.isModified = false;
-                let dataGrid = this.apqTaskPlanGrid.getGridInstance();
-                let index = dataGrid.getRowIndexByKey(failedRowData);
-                //dataGrid.focus(dataGrid.getRowElement(index));
-                dataGrid.editRow(index);
-                return false;
-            });
-            }else{
+        
+        if (errorMsg.length > 0 ) {
             errorMsg = errorMsg.slice(2);
             let warningMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%", errorMsg);
             return this.tipSharedService.messageDialogBoxService.show(warningMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -692,7 +654,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 dataGrid.editCell(index, "dateActionDue");
                 return false;
             });
-        }
         } else {
             this.populateManualCompletionTaskCompleteFlag();
             return TipAttachmentBarComponent.saveAttachmentBars(this.getAllEditableAttachmentComponents()).then(() => {
@@ -712,6 +673,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                         this.forceLoadApqTaskRelatedMemo = true;
                         this.isModified = false;
                         this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
+                        this.updateDmWhereUsedList();
                         this.prepareApqTaskPlanGridData();
                         this.setCurrentSelectedTask(this.apqTaskPlanGridData);
                         return true;
@@ -743,6 +705,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     this.updateTaskDescriptionText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isScreenViewOnly;
         
@@ -773,6 +736,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     this.updateTaskResultsText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isScreenViewOnly;
         
@@ -933,6 +897,11 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.apqTaskCodeTextComponent, editorConfig);
     }
 
@@ -944,64 +913,19 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     closeAndNavBack() {
-        let failedRowData = null;
-        let validationMsg = "";
-         
 		if (this.isModified) {
 			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
 		}  else {
-            this.apqTaskPlanGridData.forEach(row => {
-                validationMsg =  this.validateDueDateAssignedToforTaskCode(row, false);
-    
-                if(!isNullOrEmpty(validationMsg)){
-                    if (!failedRowData) {
-                        failedRowData = row;
-                    }
-                }
-    
-                if(validationMsg.length > 0 ){
-                     this.tipSharedService.messageDialogBoxService.show(validationMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                     this.isModified = false;
-                     let dataGrid = this.apqTaskPlanGrid.getGridInstance();
-                     let index = dataGrid.getRowIndexByKey(failedRowData);
-                     //dataGrid.focus(dataGrid.getRowElement(index));
-                     dataGrid.editRow(index);
-                 });
-                 }
-            });
-            if(isNullOrUndefined(failedRowData)) {
-                this.navBackToApqProcessing();
-            } 
+            this.navBackToApqProcessing();
 		}
 	}
 
     cancelAndNavBack() {
-        let failedRowData = null;
-        let validationMsg = "";
+        // let failedRowData = null;
+        // let validationMsg = "";
         TipAttachmentBarComponent.cancelAttachmentBars(this.getAllEditableAttachmentComponents()).then(() => {
             this.isModified = false;
-            this.apqTaskPlanGridData.forEach(row => {
-                validationMsg =  this.validateDueDateAssignedToforTaskCode(row, false);
-    
-                if(!isNullOrEmpty(validationMsg)){
-                    if (!failedRowData) {
-                        failedRowData = row;
-                    }
-                }
-    
-                if(validationMsg.length > 0 ){
-                     this.tipSharedService.messageDialogBoxService.show(validationMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                     this.isModified = false;
-                     let dataGrid = this.apqTaskPlanGrid.getGridInstance();
-                     let index = dataGrid.getRowIndexByKey(failedRowData);
-                     //dataGrid.focus(dataGrid.getRowElement(index));
-                     dataGrid.editRow(index);
-                 });
-                 }
-            });
-            if(isNullOrUndefined(failedRowData)) {
-                this.navBackToApqProcessing();
-            }
+            this.navBackToApqProcessing();
         });
     }
 
@@ -1518,6 +1442,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             row.isTaskPlanTextRevised = "F";
             row.isResultTextRevised = "F";
         });
+        this.taskPlanGridDataCopy = lodash.cloneDeep(this.apqTaskPlanGridData);
     }
 
     isAssociatedTaskPlansOfHeaderCompleted(headerRow: ApqTaskPlanDTO) {
@@ -1655,23 +1580,31 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         }
     }
 
-    validateDueDateAssignedToforTaskCode(row, fromInsertTask){
-        let validationMsg = "";
-        if((!isNullOrUndefined(fromInsertTask) && !fromInsertTask) || isNullOrUndefined(fromInsertTask))
-        {
-            if(this.domain.apqData.apqRecord?.apqStatus == 'WP' && this.domain.apqData.apqType?.validateAssignedToDueDateWp == 'T' && (isNullOrEmpty(row.assignTo) || isNullOrEmpty(row.dateActionDue)))
-            {
-
-                if(isNullOrEmpty(row.dateActionDue) && isNullOrEmpty(row.assignTo)){
-                    validationMsg = this.vari[0].DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE+","+row.taskCode;
-                }else if (isNullOrEmpty(row.dateActionDue) && !isNullOrEmpty(row.assignTo)){
-                    validationMsg = this.vari[0].DUE_DATE_REQUIRED_FOR_TASK_CODE+","+row.taskCode;
-                }else if(isNullOrEmpty(row.assignTo) && !isNullOrEmpty(row.dateActionDue)){
-                    validationMsg = this.vari[0].ASSIGNED_TO_REQUIRED_FOR_TASK_CODE+","+row.taskCode;
-                }
-                
+    updateDmWhereUsedList(): void {
+        this.taskDescriptionAttachmentComponent.settings.prevAttachGrp = this.taskDescriptionAttachmentComponent.settings.attachmentGrp;
+        this.taskResultAttachmentComponent.settings.prevAttachGrp = this.taskResultAttachmentComponent.settings.attachmentGrp;
+        this.taskDescriptionAttachmentComponent.settings.dmWhereUsedDTOList = [];
+        this.taskResultAttachmentComponent.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of this.apqTaskPlanGridData) {
+            let prevRow = this.taskPlanGridDataCopy?.find(row => row.apqTaskPlanPk == savedRow.apqTaskPlanPk);
+            if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
+                this.taskDescriptionAttachmentComponent.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                    moduleType:    this.taskDescriptionAttachmentComponent.settings.moduleType,
+                    businessUnit:  this.taskDescriptionAttachmentComponent.settings.businessUnit,
+                });
             }
-        }
-        return validationMsg;
+            if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
+                this.taskResultAttachmentComponent.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0,
+                    attachmentGrp: savedRow.attachGrpResult ?? 0,
+                    moduleType:    this.taskResultAttachmentComponent.settings.moduleType,
+                    businessUnit:  this.taskResultAttachmentComponent.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.taskDescriptionAttachmentComponent, this.taskResultAttachmentComponent]);
     }
+
 }

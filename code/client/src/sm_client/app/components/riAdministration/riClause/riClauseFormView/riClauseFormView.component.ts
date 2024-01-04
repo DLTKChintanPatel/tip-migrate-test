@@ -16,7 +16,7 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 import {GenericCodeMaintenanceFormViewComponent} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import { Enums } from "../../../common/enums-angular";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../utils/dxUtils/dxHtmlUtils";
 import lodash from "lodash";
 import {MemoRequestDTO} from "../../../../common/dataservice/dto/memoRequestDTO.model";
 
@@ -102,6 +102,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.clauseHtmlEditorComponent, editorConfig);
     }
@@ -210,6 +211,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CLAUSE);
                     this.messageDialogBoxService.show(this.warningMessage,  new Enums().MESSAGE_DIALOG_BOX.OK)
                 } else if (data.clauseCode) {
+                    this.updateDmWhereUsedList();
                     let clauseCodeRecord = data.clauseCode;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(clauseCodeRecord, this.filterBy.bind(this));
                     this.codeMaintenanceFormViewComponent.changeRecordTo(clauseCodeRecord);
@@ -267,5 +269,11 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     isDescFieldDisabled() {
         return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent()
             && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit)
+    }
+
+    updateDmWhereUsedList(): void {
+        this.clauseAttachmentBar.settings.prevAttachGrp = this.clauseAttachmentBar.settings.attachmentGrp;
+        this.clauseAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.clauseAttachmentBar]);
     }
 }

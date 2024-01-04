@@ -87,10 +87,14 @@ export class CheckInTransactionFromCustomerComponent extends CheckInTransactionC
         gridRow.programCode = this.domain.currentSelectedRecord.programCode;
         gridRow.receivingDocument = this.domain.currentSelectedRecord.receivingDocument;
         gridRow.contractAuthDoc = this.domain.currentSelectedRecord.contractAuthDoc;
-        gridRow.location = this.domain.currentSelectedRecord.location;
         gridRow.contractAuthDate = this.domain.currentSelectedRecord.contractAuthDate;
         gridRow.contractPostDate = this.domain.currentSelectedRecord.contractPostDate;
         gridRow.calDueDate = this.domain.currentSelectedRecord.calDueDate;
+        this.domain.selectedRows.forEach(row => {
+            row.location = this.domain.currentSelectedRecord.location;
+            row.inLocation = this.domain.currentSelectedRecord.location;
+            this.loadStockRoomLocation(row);
+        });
         super.cancelChanges();
     }
 

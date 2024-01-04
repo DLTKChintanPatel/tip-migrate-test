@@ -196,7 +196,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
     }
 
     saveChanges(forceAdd: boolean = false) {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.convertDataForServer(this.domain.currentSelectedRecord);
             let params: FmeTypeSaveOrUpdateRequestDTO = {
                 "fmeType":           this.domain.currentSelectedRecord as FmeType,
@@ -224,6 +224,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
                         this.domain.currentSelectedRecordOriginalData = this.record;
                         this.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
                         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                        this.updateDmWhereUsedList();
                         this.updateFmeTypeGridData(forceAdd);
                         this.domain.clearFlags();
                         this.setScreenReadOnly();
@@ -266,7 +267,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
     }
 
     cancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             lodash.merge(this.domain.currentSelectedRecord, lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData));
             this.domain.clearFlags();
             this.domain.localizationService.cancelChanges();
@@ -408,5 +409,13 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
             "failureModeVal":            'O',
             "usingCaTrace":              'F'
         };
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

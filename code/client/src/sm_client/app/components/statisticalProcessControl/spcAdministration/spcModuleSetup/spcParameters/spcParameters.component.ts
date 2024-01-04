@@ -135,7 +135,7 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
     }
 
     cancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.clearFlags();
             this.domain.dispatchEvent('SPC_PARAMETERS_RECORD_CHANGED');
         });
@@ -147,7 +147,7 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
     }
 
     saveChanges() {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             let params: SpcSetupSaveRequestDTO = {
                 "spcSetup": this.domain.currentSelectedRecord,
                 "businessUnit": this.userData.businessUnit
@@ -157,6 +157,7 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
+                    this.updateDmWhereUsedList();
                     if (data.spcSetup != null) {
                         this.domain.currentSelectedRecord = lodash.cloneDeep(data.spcSetup);
                         this.domain.originalGridData.unshift(data.spcSetup);
@@ -172,5 +173,13 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
 
     openDownloadModuleTypeSettingsModal(): void {
         this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("SPC", this.domain.currentSelectedRecord.businessUnit);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

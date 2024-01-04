@@ -1325,6 +1325,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     saveTestInspect(params: TestInspectSaveRequestDTO): void {
         this.sfeTestInspectCreateService.saveTestInspect(params).subscribe(response => {
+            this.updateDmWhereUsedList();
             this.domain.disableReverseFunction = true;
             let woCloseVerificationMsg: string = lodash.get(response, 'woCloseVerificationMsg');
             let allOpStepsCompleted: boolean = lodash.get(response, 'allOpStepsCompleted');
@@ -2658,5 +2659,11 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (item.operatorResponsible) {
             item.operatorResponsible = item.operatorResponsible.toLowerCase();
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.resultAttachmentComponent.settings.prevAttachGrp = this.resultAttachmentComponent.settings.attachmentGrp;
+        this.resultAttachmentComponent.settings.attachmentGrp = this.dataObject.resultAttachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.resultAttachmentComponent]);
     }
 }

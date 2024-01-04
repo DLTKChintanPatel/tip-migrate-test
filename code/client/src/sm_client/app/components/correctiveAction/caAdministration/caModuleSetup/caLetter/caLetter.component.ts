@@ -5,7 +5,7 @@ import $log from 'hlog';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { CaLetterService } from './caLetter.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { CaLetterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caLetterRequestDTO.model';
@@ -264,6 +264,7 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
                 this.dataModified();
             }
         });
+        removeFontOnPasteFromHtml(quillInstane);
     }
     setHtmlConfigToComponent(this.introHtmlEditorComponent, editorConfig);
   }
@@ -280,6 +281,7 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
                 this.dataModified();
             }
         });
+        removeFontOnPasteFromHtml(quillInstane);
     }
     setHtmlConfigToComponent(this.closeHtmlEditorComponent, editorConfig);
   }

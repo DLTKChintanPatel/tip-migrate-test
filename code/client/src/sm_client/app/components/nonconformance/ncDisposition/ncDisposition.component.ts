@@ -32,7 +32,7 @@ import { NcTaskPlanTemplateResponseDTO } from "src/sm_client/app/common/dataserv
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { NcTaskPlanTemplateLower } from "src/sm_client/app/common/dataservice/domain/ncTaskPlanTemplateLower.model";
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanUpdateDTO.model";
@@ -131,6 +131,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     @ViewChild("actionNeededAuditAttach") actionNeededAuditAttach: TipAttachmentBarComponent;
     @ViewChild("actionTakenAuditAttachment") actionTakenAuditAttachment: TipAttachmentBarComponent;
     @ViewChild("closureAttachment") closureAttachment: TipAttachmentBarComponent;
+    @ViewChild("ncTaskPlanTemplateAttachment") ncTaskPlanTemplateAttachment: TipAttachmentBarComponent;
 	dispositionAttachSettings: TipAttachmentSettings;
 	standardDispoAttachSettings: TipAttachmentSettings;
 	investigationAttachSettings: TipAttachmentSettings;
@@ -155,6 +156,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    addedNewLine: boolean;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element)
     }
@@ -294,6 +296,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     dispositionManagerAuditGridConfig: TipGridConfig<ExtendedNcDispositionManager>;
     selectedDisposition: ExtendedNcDispositionManager;
     dispositionCode: string;
+    previousNcDescriptionAttachmentGrp: number;
     previousActionNeededAttachmentGrp: number;
     previousActionTakenAttachmentGrp: number;
     disableDisposition: boolean;
@@ -333,6 +336,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     readOnlyForSupplierRestrictedUser: boolean;
     dispositionManagerIndex: number;
     splittedWarningMsgs: string[];
+    prevClsAttachGrp: number;
     
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -531,6 +535,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     if (!data.message || data.messageType === 'INFO') {
                         this.domain.setNcData(data);
                         this.ncData = this.domain.getNcData();
+                        this.ncDataCopy = lodash.cloneDeep(this.ncData);
                         this.ncData.nclines = sortByLetter(this.ncData.nclines, item => item.ncLetter);
                         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                         this.domain.setNcType(this.ncType);
@@ -546,6 +551,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         // No need to check where it came from, ncList always loads current record
         this.dataLoading = true;
         this.ncData = this.domain.getNcData();
+        this.ncDataCopy = lodash.cloneDeep(this.ncData);
         this.getNcTypeTaskPlanTemplates().then(ncTypeTaskPlanTemplates => {
             this.ncTypeTaskPlanTemplates = ncTypeTaskPlanTemplates;
         });
@@ -987,6 +993,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             {
                 "id":             "ndate",
                 "elementType":    "datetime",
+                "showSeconds":    true,
                 "displayLabelID": "DATE_REVISED",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -1660,7 +1667,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.checkModifyNclineD();
                 return Promise.reject('nclines not valid');
             }
-            if (this.ncType.frcCmpltDisPop == 'T' && this.ncLineItem.popupComplete == 'F') {
+            if (this.ncType.frcCmpltDisPop == 'T' && this.ncLineItem.popupComplete == 'F' && this.ncType.typeDisPopup !== 84) {
                 this.warningMessage = this.getVariMessage("POPUP_IS_INCOMPLETE");
                 this.displayErrorMessage(this.warningMessage);
                 this.checkModifyNclineD();
@@ -1855,6 +1862,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.displayErrorMessage(this.warningMessage);
                 }
             } else {
+                this.updateDmWhereUsedListForNonDispositionManager();
                 
                 if (data.ncLineCls) {
                     this.ncData.nclinesCls = data.ncLineCls;
@@ -1864,6 +1872,12 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 if (autoDisplayPopup) {
                     this.openPopup67();
                 }
+
+                let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyDisPop == 'T' && this.ncType.typeDisPopup == 84) : false;
+                if (this.addedNewLine && isAutoDisplayPopup84) {
+                    this.openPopup84(false, this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter);
+                }
+                this.addedNewLine = false;
 
                 if(data.viewLetterList) {
                     this.domain.ncData.viewLetterList = data.viewLetterList;
@@ -1882,6 +1896,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     }
                     this.populateCodes();
                     this.domain.setNcData(this.ncData);
+                    this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                     this.updateWithNcRecord(this.ncData.ncRecord);
                     if (!this.processClick) {
                         this.checkFromState();
@@ -1915,6 +1930,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     getSavedDispositionData(): void {
         this.ncRecord = lodash.cloneDeep(this.domain.ncRecordSaved);
         this.ncData = lodash.cloneDeep(this.domain.ncDataSaved);
+        this.ncDataCopy = lodash.cloneDeep(this.ncData);
         this.ncLineItem = lodash.cloneDeep(this.domain.ncLineItemSaved);
         this.ncLineItemOrig = lodash.cloneDeep(this.domain.ncLineItemSaved);
     }
@@ -2114,6 +2130,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.ncTaskTemplateComments, editorConfig);
     }
 
@@ -2277,6 +2298,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     }
                     this.displayErrorMessage();
                 } else {
+                    this.updateDmWhereUsedListForTaskPlans(data.ncTaskPlans);
                     for (let i = 0; i < data.ncTaskPlans.length; i++) {
                         let taskPlan: NcTaskPlanExtended =  data.ncTaskPlans[i];
                         //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
@@ -2285,6 +2307,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     }
                     this.ncData.ncRecord = data.ncRecord;
                     this.domain.setNcData(this.ncData);
+                    this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                     this.updateNcLineItem();
                     this.updateWithNcRecord(this.ncData.ncRecord);
                     if (this.forceProcessChildNc) {
@@ -2361,6 +2384,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                             let ncsn = this.ncData.ncRecord.ncsn;
                             let parentSerials = this.ncRecord.ncSerials;
                             this.ncData = this.domain.getNcData();
+                            this.ncDataCopy = lodash.cloneDeep(this.ncData);
                             this.ncData.serialMaster = [];
                             let newNcRecord: ExtendedNonconform = {
                                 "ncsn":                 0,
@@ -2390,6 +2414,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                             }
                             this.loadPartNumberDetails(this.ncData.ncRecord).then(() => {
                                 this.domain.setNcData(this.ncData);
+                                this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                                 this.ncData.ncTypeObject = data.ncType;
                                 this.ncType = data.ncType;
                                 this.domain.setNcType( this.ncType);
@@ -2518,6 +2543,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.domain.setNcType(ncType);
                 this.domain.ncTypeObject = ncType;
                 this.ncData = {};
+                this.ncDataCopy = lodash.cloneDeep(this.ncData);
                 this.ncData.ncsn = 0;
                 this.ncData.ncnumber = ncType.typeCode + "-NEW";
                 this.ncData.ncStatus = "NEW";
@@ -2549,6 +2575,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 }
                 this.loadPartNumberDetails(this.ncData.ncRecord).then(() => {
                     this.domain.setNcData(this.ncData);
+                    this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                     this.domain.isNcCreateInit = true;
                     this.tipSharedService.angularDataService.nonconformSavedData.tempNcType = this.ncType;
                     this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = this.ncData;
@@ -2848,6 +2875,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                                     this.displayErrorMessage(this.warningMessage);
                                 } else {
                                     this.domain.setNcData(ncData);
+                                    this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                                     this.ncRecord = ncData.ncRecord;
                                     this.updateNcLineItem();
                                     this.updateWithNcRecord(this.ncRecord);
@@ -2901,11 +2929,13 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     changeState(): void {
         this.clearSelectedLetterAndLine();
         if (this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS') {
-            super.navigateToPage('ncclosure');
+            let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyClsPop == 'T'  && this.ncType.typeClsPopup == 84 && this.ncRecord.ncStatus == 'WCL') : false;
+            super.navigateToPage( 'ncclosure' , { "autoDisplayPopup84": isAutoDisplayPopup84 });
         } else if (this.ncRecord.ncStatus == 'WA') {
             super.navigateToPage('ncapprovals');
         } else if (this.ncRecord.ncStatus == 'WCA') {
-            super.navigateToPage('nccausecorrectiveaction');
+            let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyCaPop == 'T' && this.ncType.typeCaPopup == 84) : false;
+            super.navigateToPage( 'nccausecorrectiveaction' , { "autoDisplayPopup84": isAutoDisplayPopup84 });
         }
     }
 
@@ -3074,6 +3104,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         } else {
             this.selectedLetter  = this.letterList[0];
             if (!listNullOrEmpty(this.ncData.nclinesD)) {
+                this.addedNewLine = false;
                 this.saveData().then(() => {
                     this.addLetter();
                 }).catch(() => {
@@ -3200,7 +3231,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "ncInvestigation":            '',
                 "customerReportable":         'T'
             };
-
+        this.addedNewLine = true;
         this.getAllocatedBasedOnLetter().then(() => {
             this.populateCodes();
             this.setNcLineItemFieldsIncaseLost(causeCodeToFill, disposition, dispPn, dispPnSn, referenceDesignator, null);
@@ -3309,6 +3340,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.getChildNc();
         this.updateViews();
         this.populateCodes();
+        this.addedNewLine = false;
     }
 
     checkModifyNclineD(): void {
@@ -3428,8 +3460,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncLineItemOrig = lodash.cloneDeep(this.ncLineItem);
         this.enableDisableTaskPlanButton();
         this.populateCodes();
-        this.dispositionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
-        this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
+        this.getAllAttachments();
         let promise1 = this.loadMemosForLine(this.currentLetterScope.currentNumber);
         promise1.then(() => {
             this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView);
@@ -3684,6 +3715,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 if (this.isFromNcUIConfig) {
                     this.uiConfigSetup(); //Only for NcType maintenance
                     this.setScreenViewOnly(true);
+                } else {
+                    if (this.stateParams.autoDisplayPopup84 && !isNullOrEmpty(this.ncLineItem.ncLetter)) {
+                        this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
+                    }
                 }
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
@@ -4355,6 +4390,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (!cleanup) {
             return firstValueFrom(this.ncDispositionService.saveExistingNonConformance(dataToSave, cleanup)).then(data1 => {
                 $log.info('saveExistingNCData: end', data1);
+                this.updateDmWhereUsedListForNcDescAttach();
                 super.ncDataWasSaved();
                 let reqParams: NonconformanceGetRequestDTO = {
                     "ncnumber":       this.ncRecord.ncnumber,
@@ -4373,6 +4409,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         } else {
                             this.domain.setNcData(ncData);
                             this.ncData = ncData;
+                            this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                             this.ncRecord = ncData.ncRecord;
                             this.updateWithNcRecord(this.ncRecord);
                             this.determineCanEditThisStatus();
@@ -4559,6 +4596,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 $log.info('ncDescriptionMemo', [ ncDescriptionMemoRequest, result ]);
             });
         this.ncDescriptionAttachSettings.attachmentGrp = this.descriptionAttachGrp;
+        this.previousNcDescriptionAttachmentGrp = this.descriptionAttachGrp;
     }
 
     saveAndUnlock(cleanup: boolean = false): void {
@@ -4644,6 +4682,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.domain.dispositionManagerDispositionChanged = false;
             console.log(`DISPOSITION SAVE REQUEST: ${JSON.stringify(dispositionSaveRequest)}`);
             return firstValueFrom(this.ncDispositionService.saveDispositionManager(dispositionSaveRequest, cleanup)).then(result => {
+                this.updateDmWhereUsedListForDispositionManager();
                 let response: ExtendedNcDispositionManager[] = [];
                 for (let i = 0; i < result.dispositionManagerList.length; i++) {
                     let dispositionManager: ExtendedNcDispositionManager = result.dispositionManagerList[i];
@@ -4667,6 +4706,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     saveNcDescriptionAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
+        this.ncDescriptionAttachSettings.attachmentGrp = attachmentGrp;
         this.saveNcLine(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]);
     }
 
@@ -5320,6 +5360,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.standardDispoComments, editorConfig);
     }
 
@@ -5334,6 +5379,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.domain.isNcUpdating = true;
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.ncDescriptionMemoIsReadOnly;
         setHtmlConfigToComponent(this.ncDescriptionComments, editorConfig);
@@ -5350,6 +5396,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.domain.isNcUpdating = true;
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.actionNeededMemoIsReadOnly;
         setHtmlConfigToComponent(this.actionNeededComments, editorConfig);
@@ -5366,6 +5413,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.domain.isNcUpdating = true;
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.actionTakenMemoIsReadOnly;
         setHtmlConfigToComponent(this.actionTakenComments, editorConfig);
@@ -5375,6 +5423,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.addLetterNcDescriptionComments, editorConfig);
     }
 
@@ -5382,6 +5435,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.actionNeededAuditComments, editorConfig);
     }
 
@@ -5389,12 +5447,18 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.actionTakenAuditComments, editorConfig);
     }
 
     openClosureComments(): void {
         this.closureCommentsModel = "";
         this.closureAttachmentSettings.attachmentGrp = 0;
+        this.prevClsAttachGrp = 0;
         showModal('#closureCommentModel');
 
         let params: NcClsLetterRequestDTO = {
@@ -5411,6 +5475,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 } else {
                     if (data && data.nclineCls) {
                         this.closureAttachmentSettings.attachmentGrp = data.nclineCls.attachmentGrp;
+                        this.prevClsAttachGrp = data.nclineCls.attachmentGrp;
                         this.closureAttachmentSettings.businessUnit = data.nclineCls.businessUnit;
                         let params1: MemoRequestDTO = {
                             "moduleType":   "NC",
@@ -5452,6 +5517,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 450;
         editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.closureComments, editorConfig);
     }
 
@@ -6281,5 +6351,83 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (this.warningMessage == "SUBASSY_COMPONENT_PART_NUMBER_WARN") {
             $("#dispPn").trigger("focus");
         }
+    }
+
+    openPopup(popupVal): void {
+        if (popupVal === 67) {
+            this.openPopup67();
+        } else if (popupVal === 84) {
+            this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter);
+        }
+    }
+
+    getAllAttachments() {
+        this.dispositionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
+        this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
+	}
+	
+	updateDmWhereUsedListForNcDescAttach(): void {
+		this.ncDescriptionAttachment.settings.prevAttachGrp = this.previousNcDescriptionAttachmentGrp;
+        this.addLetterNcDescriptionAttachSettings.prevAttachGrp = 0;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.ncDescriptionAttachment, this.addLetterNcDescriptionAttachment]);
+    }
+	
+	updateDmWhereUsedListForDispositionManager(): void {
+		this.actionNeededAttachment.settings.prevAttachGrp = this.previousActionNeededAttachmentGrp;
+		this.actionTakenAttachment.settings.prevAttachGrp = this.previousActionTakenAttachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.actionNeededAttachment, this.actionTakenAttachment]);
+    }
+
+    updateDmWhereUsedListForNonDispositionManager(): void {
+        let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+        if (this.ncLineItem.closureCommentsEdited) {
+            dmAttachmentBarComponents = [this.closureAttachment];
+            this.closureAttachment.settings.prevAttachGrp = this.prevClsAttachGrp;
+        }
+        let dispositionAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "dispDescription");
+        if (dispositionAttachment) {
+            dmAttachmentBarComponents.push(dispositionAttachment);
+            dispositionAttachment.settings.dmWhereUsedDTOList = [];
+            dispositionAttachment.settings.prevAttachGrp = dispositionAttachment.settings.attachmentGrp;
+        }
+        let investigationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncInvestigation");
+        if (investigationAttachment) {
+            dmAttachmentBarComponents.push(investigationAttachment);
+            investigationAttachment.settings.dmWhereUsedDTOList = [];
+            investigationAttachment.settings.prevAttachGrp = investigationAttachment.settings.attachmentGrp;
+        }
+        for (let savedLine of this.ncData.nclinesD) {
+            let prevLine = this.ncDataCopy.nclinesD?.find(row => row.nclineDPk == savedLine.nclineDPk);
+            if (dispositionAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
+                dispositionAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
+                    attachmentGrp: savedLine.attachmentGrp ?? 0,
+                    moduleType:    dispositionAttachment.settings.moduleType,
+                    businessUnit:  dispositionAttachment.settings.businessUnit,
+                });
+            }
+            if (investigationAttachment && (!prevLine || savedLine.attachmentGrpInvestigation != prevLine.attachmentGrpInvestigation)) {
+                investigationAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0,
+                    attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0,
+                    moduleType:    investigationAttachment.settings.moduleType,
+                    businessUnit:  investigationAttachment.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+    }
+
+    updateDmWhereUsedListForTaskPlans(ncTaskPlanGridData: NcTaskPlanDTO[]): void {
+        this.ncTaskPlanTemplateAttachment.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of ncTaskPlanGridData) {
+            this.ncTaskPlanTemplateAttachment.settings.dmWhereUsedDTOList.push({
+                prevAttachGrp: 0,
+                attachmentGrp: savedRow.attachGrpTaskPlan,
+                moduleType:    this.ncTaskPlanTemplateAttachment.settings.moduleType,
+                businessUnit:  this.ncTaskPlanTemplateAttachment.settings.businessUnit,
+            });
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.ncTaskPlanTemplateAttachment]);
     }
 }

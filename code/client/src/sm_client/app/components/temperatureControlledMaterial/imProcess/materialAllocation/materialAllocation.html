@@ -261,7 +261,8 @@
                         </dx-html-editor>
                         <tip-attachment-bar #resultsAttachments
                             [vari]="vari"
-                            [(settings)]="resultsAttachSettings">
+                            [(settings)]="resultsAttachSettings"
+                            (saveAttachmentGrp)="saveResultAttachments($event)">
                         </tip-attachment-bar>
                     </div>
                 </div>

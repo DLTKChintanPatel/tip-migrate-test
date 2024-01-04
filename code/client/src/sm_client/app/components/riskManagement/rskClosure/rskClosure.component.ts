@@ -5,7 +5,7 @@ import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
@@ -359,6 +359,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
                     this.showWarningMessage(message);
                 }
             } else {
+                this.updateDmWhereUsedList();
                 if(data && data.rskData) {
                     this.setDomainRskDataAndRecord(data.rskData);
                 }
@@ -508,5 +509,11 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     openAddDataSegment(): void {
         this.dataSegmentFindForm.loadComponent()
             .then(element => super.addDataSegment(element))
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.getAllAttachments();
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

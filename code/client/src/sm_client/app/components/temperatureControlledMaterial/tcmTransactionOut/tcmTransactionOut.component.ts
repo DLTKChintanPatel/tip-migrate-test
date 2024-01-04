@@ -641,6 +641,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
                         if (data.message) {
                             this.showWarningMessage(data.message, null);
                         } else {
+                            this.updateDmWhereUsedList();
                             if (data.transactionSnList && this.tcmSetup.autoGenLabel == 'T') {
                                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REPRINT_OUT_TIME_MATERIAL_LABEL_WITH_THE_UPDATED_LOCATION_CODE'), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                     if(response == MESSAGE_DIALOG_BOX.YES) {
@@ -1217,5 +1218,14 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
                 this.appendGridData(this.validInventoryListAppend);
             }
         }
+    }
+
+    saveResultAttachments(attachmentGrp: number): void {
+        this.resultsAttachSettings.attachmentGrp = attachmentGrp;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.resultsAttachmentComponent.settings.prevAttachGrp = 0;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.resultsAttachmentComponent]);
     }
 }

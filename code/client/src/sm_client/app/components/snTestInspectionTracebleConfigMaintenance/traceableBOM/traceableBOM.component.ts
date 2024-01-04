@@ -9,7 +9,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import lodash from "lodash";
 import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
@@ -303,6 +303,11 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
 
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.ulHistoryMemoEditorComponent, editorConfig);
         
     }
@@ -311,6 +316,11 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
 
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.llHistoryMemoEditorComponent, editorConfig);
 
     }
@@ -327,6 +337,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                     this.domain.memoText = this.copyBomMemoText;
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.copyBomMemoEditorComponent, editorConfig);
 
@@ -336,7 +347,11 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
 
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-       
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.modifyKeyMemoEditorComponent, editorConfig);
 
     }
@@ -353,6 +368,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                     this.updateMemoText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.ulCommentsEditorComponent, editorConfig);
 
@@ -585,6 +601,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     } else {
+                        this.updateDmWhereUsedList();
                         this.domain.currentSelectedRecord = data.upperLevel;
                         this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
                         if (this.domain.newRecord) {
@@ -647,7 +664,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
             "upper":            this.domain.currentSelectedRecord,
             "isNew":            this.domain.newRecord,
             "modKeyData":       this.domain.modKeyData,
-            "lowerList":        this.domain.unfilteredLowerRecords || [],
+            "lowerList":        this.domain.unfilteredLowerRecords || this.domain.traceableBOMLowerRelGridData || [],
             "ulMemoText":       this.domain.memoText,
             "ulMemoTextEdited": this.domain.memoTextEdited,
             "businessUnit":     this.userData.businessUnit,
@@ -720,6 +737,26 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         return this.domain.recordEdited || !this.domain.traceableBOMUpperGridResults.length || this.domain.currentRecordIndex === this.domain.traceableBOMUpperGridResults.length - 1 || this.domain.lowerRelDataEdited || !this.domain.lowerRelSaveDeleteEnabled;
     }
 
-
-
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents = [this.ulAttachmentBar];
+        this.ulAttachmentBar.settings.prevAttachGrp = this.ulAttachmentBar.settings.attachmentGrp;
+        this.ulAttachmentBar.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        if (this.domain.lowerRelAttachmentBarComponent) {
+            dmAttachmentBarComponents.push(this.domain.lowerRelAttachmentBarComponent);
+            this.domain.lowerRelAttachmentBarComponent.settings.prevAttachGrp = this.domain.lowerRelAttachmentBarComponent.settings.attachmentGrp;
+            this.domain.lowerRelAttachmentBarComponent.settings.dmWhereUsedDTOList = [];
+            for (let savedBOMLower of this.domain.traceableBOMLowerRelGridData) {
+                let prevBOMLower = this.domain.traceableBOMLowerRelOriginalGridData?.find(lowerBom => lowerBom.snBomLowerPk == savedBOMLower.snBomLowerPk);
+                if (!prevBOMLower || savedBOMLower.attachmentGrp != prevBOMLower.attachmentGrp) {
+                    this.domain.lowerRelAttachmentBarComponent.settings.dmWhereUsedDTOList.push({
+                        prevAttachGrp: prevBOMLower ? prevBOMLower.attachmentGrp : 0,
+                        attachmentGrp: savedBOMLower.attachmentGrp,
+                        moduleType:    this.domain.lowerRelAttachmentBarComponent.settings.moduleType,
+                        businessUnit:  this.domain.lowerRelAttachmentBarComponent.settings.businessUnit,
+                    });
+                }
+            }
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+    }
 }

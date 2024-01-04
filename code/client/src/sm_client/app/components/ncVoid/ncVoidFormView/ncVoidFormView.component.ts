@@ -17,7 +17,7 @@ import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.c
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { NcTypeRequestDTO } from '../../../common/dataservice/dto/ncTypeRequestDTO.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../app/utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
@@ -140,6 +140,7 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
             } else {
                 if ( data?.success ) {
+                    this.updateDmWhereUsedList();
                     this.removeCurrentRecord();
                     if (this.domain.currentRecordIndex > -1) {
                         this.codeMaintenanceFormViewComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
@@ -514,6 +515,17 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
     setEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.htmlEditorComponent, editorConfig);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.attachmentsComponent.settings.prevAttachGrp = this.attachmentsComponent.settings.attachmentGrp;
+        this.attachmentsComponent.settings.attachmentGrp = this.record.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.attachmentsComponent]);
     }
 }

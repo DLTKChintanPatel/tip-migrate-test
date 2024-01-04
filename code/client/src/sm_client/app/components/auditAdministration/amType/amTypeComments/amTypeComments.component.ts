@@ -9,7 +9,7 @@ import { Component, OnDestroy, OnInit, AfterViewInit, ViewChild } from "@angular
 import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypeCommentsService } from './amTypeComments.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { CleanUpEvents, StateTransitionInfo } from './../../../baseComponent.controller';
 
 @Component({
@@ -76,7 +76,7 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
         };
 
         this.setupAttachBars(this.commentsAttachSettings);
-        this.domain.allAttachmentBarSettings = [ this.commentsAttachmentComponent ];
+        this.domain.allAttachmentBarComponents = [ this.commentsAttachmentComponent ];
     }
 
     setupAttachBars(settings: TipAttachmentSettings) {
@@ -140,6 +140,7 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
                     this.commentChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isScreenReadOnly;
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
@@ -156,7 +157,7 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
                     this.suppressSave = true;
                     let goingToState = transitionInfo.goingToState;
                     let goingToStateParams = transitionInfo.goingToStateParams;
-                    TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                    TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasSavedAttachmentBars = true;
                         this.tipSharedService.uiRouter.stateService.go(goingToState, goingToStateParams);
                     });

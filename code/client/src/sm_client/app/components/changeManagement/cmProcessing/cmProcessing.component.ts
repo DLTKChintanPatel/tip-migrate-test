@@ -16,7 +16,7 @@ import { ChangemanagementCommonController } from "../changeManagementCommon.cont
 import { CmProcessingService } from "./cmProcessing.svc";
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
-import { TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LoadLayoutRequestDTO } from "../../../common/dataservice/dto/loadLayoutRequestDTO.model";
 import { SaveLayoutRequestDTO } from "../../../common/dataservice/dto/saveLayoutRequestDTO.model";
 import { CmCreateOrUpdateRequestDTO } from "../../../common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
@@ -333,12 +333,13 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     /** Disable and enable field based on CM type */
     enableDisableField(): void {
         if (this.domain.getCmType()) {
-            this.setElementState("owner", "F", this.domain.getCmType().ownerValidate, null);
-            this.setElementState("changeDisposition", this.isViewOnlyForNewStatus() ? "T" : "F", null, this.domain.getCmType().forceChangeDisposition);
+            this.setElementState("owner", "F", this.domain.getCmType().ownerValidate, null, "F");
+            this.setElementState("changeDisposition", this.isViewOnlyForNewStatus() ? "T" : "F", null, this.domain.getCmType().forceChangeDisposition, "F");
+            this.setElementState("changeDescComment", "F", "O", "F", this.domain.getCmType().flowOverChangeDescription);
         }
     }
 
-    setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string, forceRequired: string): void {
+    setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string, forceRequired: string, canFlowOver: string): void {
         let uiElement: TipQaUiElement = this.lookUpUIElementById.get(element);
         if (!uiElement) {
             return;
@@ -347,6 +348,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         uiElement.validationType = validateValue;
         uiElement.isRequired = (validateValue == 'V' || this.isTrueValue(forceRequired));
         uiElement.forceRequired = this.isTrueValue(forceRequired);
+        uiElement.canFlowOver = this.isTrueValue(canFlowOver);
 
         if (!this.isFromUIConfig && element == 'changeDisposition') {
             uiElement.isRequired = uiElement.isRequired && this.isCmStatusWp();
@@ -375,6 +377,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
             this.cmTypeDomain.saveDataDisable = false;
             this.domain.getCmType().ownerValidate = this.lookUpUIElementById.get("owner").validationType;
             this.domain.getCmType().forceChangeDisposition = this.lookUpUIElementById.get("changeDisposition").forceRequired ? "T" : "F";
+            this.domain.getCmType().flowOverChangeDescription = this.lookUpUIElementById.get("changeDescComment").canFlowOver ? "T" : "F";
         }
     }
 
@@ -638,6 +641,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                     this.showWarningMessage(message);
                 }
             } else {
+                this.updateDmWhereUsedList();
                 this.saveDataCompleted(data?.cmData, data?.cmListRow, cmRecordParams.isCreating);
                 this.domain.doNotCheckRecordLockStatus = true;
                 this.subscribeForRecordLockNotification();
@@ -870,6 +874,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isFlowOverIconVisible":   true,
                 "helpdoc_key":             "COMMENTS_GLOBAL"
             }
         ];
@@ -1980,5 +1985,11 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         this.currentProcessingGridRecordIndex = -1;
         this.domain.processingGridDataEdited = false;
         this.isCreatingNewGridRecord = false;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.getAllAttachments();
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

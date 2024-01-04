@@ -17,7 +17,7 @@ import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 
 @Component({
     selector: 'rsk-void-form-view',
@@ -323,6 +323,7 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 if ( data.success ) {
+                    this.updateDmWhereUsedList();
                     self.removeCurrentRecord();
                     if (self.domain.currentRecordIndex > -1) {
                         this.navigateToPage("rskvoidlist", null, true);
@@ -338,8 +339,8 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         editorConfig.onContentReady = (e) => {
-            // let instance = e.component;
-            // let quillInstane = instance.getQuillInstance();
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
             // quillInstane.on('text-change', (delta, oldDelta, source) => {
             //     if (source == 'user') {
             //         if (!this.memoLoading) {
@@ -347,6 +348,7 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
             //         }
             //     }
             // });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
@@ -357,5 +359,11 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
         } else {
             this.uiRouter.stateService.go(pagePath, params);
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
+        this.commentsAttachmentBar.settings.attachmentGrp = this.query.voidAttachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
     }
 }

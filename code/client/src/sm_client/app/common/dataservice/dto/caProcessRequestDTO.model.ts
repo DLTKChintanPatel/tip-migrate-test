@@ -1,5 +1,6 @@
 import { CaBaseDTO } from '../dto/caBaseDTO.model';
 export interface CaProcessRequestDTO extends CaBaseDTO {
+	autoDisplayPopup82?: boolean;
     nextState?: string;
     currentState?: string;
     caType?: string;

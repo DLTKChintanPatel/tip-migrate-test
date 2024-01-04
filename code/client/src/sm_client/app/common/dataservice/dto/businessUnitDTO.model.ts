@@ -171,5 +171,6 @@ export interface BusinessUnitDTO extends BaseDTO{
     gBusinessUnitExt?: GBusinessUnitExt;
     parentId?: string;
     escLimitExcContact?: string;
-
+    suppHostOrderForCompleted?: string;
+    suppHostOrderForWip?: string;
 }

@@ -35,6 +35,7 @@ import { UpdateTraceableQtyRequestDTO } from "src/sm_client/app/common/dataservi
 import { NcTraceableHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTraceableHistoryRequestDTO.model";
 import { NcProcessToNextStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusResponseDTO.model";
 import { Observable } from "rxjs";
+import { NcTaskPlanListDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanListDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -187,7 +188,7 @@ export class NcDiscrepancyService {
         return this.angularDataService.getStandardDispData(useNcFactoryRelationship, factoryCode).pipe(map(result => result.body));
     }
 
-    saveNcTaskPlans(request: NcTaskPlanUpdateDTO) {
+    saveNcTaskPlans(request: NcTaskPlanUpdateDTO): Observable<NcTaskPlanListDTO> {
         return this.angularDataService.saveNcTaskPlans(request).pipe(map(result => result.body));
     }
 

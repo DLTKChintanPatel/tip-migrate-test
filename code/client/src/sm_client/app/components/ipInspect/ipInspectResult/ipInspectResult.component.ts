@@ -42,7 +42,7 @@ import { MemoTextFindFormComponent, MemoTextFindFormResponse } from '../../commo
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { Enums } from '../../common/enums-angular';
 import { INFO_DRILLDOWN_TYPE } from '../../common/enums-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
@@ -402,7 +402,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.ipInspectResultNonTraceGridConfig = this.getIpInspectResultNonTraceGridConfig( this.vari[0] );
             
             if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
-                && this.tipSharedService.stateInfoService.getPreviousState().includes("ncidentification") 
+                && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance") 
                 && this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen) {
                 this.openIpNcHist();
             }  
@@ -1984,6 +1984,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.handleValidationErrors( data.message );
                 showModal(this.ipWarningMessageResult.nativeElement);
             } else {
+                this.updateDmWhereUsedList();
                 this.quantities = {
                     "openQuantity":       0,
                     "qtyAcceptedChanged": 0,
@@ -2344,6 +2345,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.handleValidationErrors( data.message );
                 showModal(this.ipWarningMessageResult.nativeElement);
             } else {
+                this.updateDmWhereUsedList();
                 this.quantities = {
                     "openQuantity":       0,
                     "qtyAcceptedChanged": 0,
@@ -4043,6 +4045,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     this.updateInstructionRemarks();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus == "C" && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== "T");
         editorConfig.bindingOptions = {
@@ -4185,5 +4188,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             .then(element => {
                 element.showAuditTrail('IP', this.domain.inspectDetails.ipRec.ipsn,  this.domain.inspectDetails.ipRec.businessUnit);
             });
+    }
+
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponent = this.traceableRecord ? this.inspectorRemarksAttach : this.inspectorRemarks;
+        dmAttachmentBarComponent.settings.prevAttachGrp = dmAttachmentBarComponent.settings.attachmentGrp;
+        dmAttachmentBarComponent.settings.attachmentGrp = this.inspectionData.ipRec.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
     }
 }

@@ -5,7 +5,9 @@ import { TipDxListHelper } from '../abstracts/tip-dx-list-helper';
 import { TipGridDxTemplates } from '../grid/grid.component';
 import { TipTreeListHelper } from './tip-tree-list-helper';
 import { TipTreeListConfig } from './tip-tree-list.types';
-
+import { Workbook } from 'exceljs';
+import { exportTreeList } from './tip-tree-list-excelExporter';
+import { saveAs } from 'file-saver';
 @Component({
   selector: 'tip-tree-list',
   templateUrl: './tip-tree-list.component.html',
@@ -19,14 +21,34 @@ export class TipTreeListComponent implements OnInit {
   @Input() stateGenericName: string;
   @Input() lang: any;
   @Input() treeHelper?: TipTreeListHelper;
-  @Input() templates?: TipGridDxTemplates[]
+  @Input() templates?: TipGridDxTemplates[];
   @ViewChild(DxTreeListComponent) treeListComponent: DxTreeListComponent;
-  constructor() { }
+  constructor() {}
 
   ngOnInit(): void {
     if(!this.treeListConfig) {
       this.treeListConfig = TipTreeListComponent.getTreeListDefaultConfig<any>()
     }
+  }
+
+  exportToExcel(excelReportName?: string): void {
+    let filename = excelReportName ? excelReportName : "DataFile";
+    const workbook = new Workbook();
+    const worksheet = workbook.addWorksheet(filename);
+
+    exportTreeList({
+      component: this.treeListComponent.instance,
+      worksheet,
+    })
+      .then(() => {
+        workbook.xlsx
+          .writeBuffer()
+          .then((buffer) => {
+            saveAs(new Blob([buffer], { type: 'application/octet-stream' }), filename + '.xlsx');
+          })
+          .catch(() => {});
+      })
+      .catch(() => {});
   }
 
   getTreeListInstance() {
@@ -97,7 +119,7 @@ export class TipTreeListComponent implements OnInit {
         for (let i = 0; i < columns.length; i++) {
           (columns[i] as any).index = columns[i].visibleIndex;
         }
-      }
+      },
     };
     return gridDefaultConfig;
   }

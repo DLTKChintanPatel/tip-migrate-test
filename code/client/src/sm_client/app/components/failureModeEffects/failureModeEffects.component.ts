@@ -15,7 +15,7 @@ import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
 import { dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../../utils/dateUtils';
 import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 import { FmeReverseRequestDTO } from '../../common/dataservice/dto/fmeReverseRequestDTO.model';
@@ -290,6 +290,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             "fmeStatus":      'NEW',
             "whoModified":    '',
             "fmeWhoResp":     this.userData.loginId,
+            "fmeDeptResp":    this.userData.deptResp,
             "fmeSupplier":    this.userData.restrictSupplier,
             "siteCode":       this.userData.restrictSupplierSite,
             "businessUnit":   this.userData.businessUnit,
@@ -644,6 +645,11 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     getEditorConfigDocRev() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 300;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.documentReversalCommentsEditorComponent, editorConfig);
     }
 

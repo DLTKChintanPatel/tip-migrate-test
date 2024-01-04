@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import moment from 'moment';
 import { TcDetailService } from './tcDetail.service';
 import { TraceableConfigurationService } from '../traceableConfiguration.service';
 import { LowerLevelResponseDTOExtended, TraceableConfigurationDomain } from '../traceableConfiguration.domain';
@@ -17,13 +16,12 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
-import { DmTypeHistoryModule } from '../../codeMaintenance/dmType/dmTypeHistory/dmTypeHistory.module';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
@@ -31,7 +29,6 @@ import { SerialAssignFindFormComponent } from '../../common/findFormAngular/seri
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { ReceiverFindFormComponent } from '../../common/findFormAngular/receiverFindForm/receiverFindForm.component';
 import { InventoryItemNumberFindFormComponent } from '../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
-
 import { AssetNumberFindFormComponent } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { TipUidFormComponent } from '../../common/uidForm/tipUidForm.component';
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
@@ -47,7 +44,6 @@ import { LowerLevelResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { SnUpperLevelDTO } from 'src/sm_client/app/common/dataservice/dto/snUpperLevelDTO.model';
 import { SnPwadmin } from 'src/sm_client/app/common/dataservice/domain/snPwadmin.model';
 import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
-import { SnBomUpper } from 'src/sm_client/app/common/dataservice/domain/snBomUpper.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
@@ -1503,7 +1499,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         gridConfig.onCellPrepared = (e) => {
             $log.info('onCellPrepared', e);
             if (e.rowType == "data" && e.column.dataField == "llSerialNumber") {
-                if (e.data.traceBySerialNumber !='F') {
+                if (this.shouldPaintCellBackgroundInBlue(e.data.traceBySerialNumber, e.data.llComponentType)) {
                     e.cellElement.classList.add('tip-required-traceability-blue-background');
                 } else if (this.isTraceabilityReadOnly(e.data)) {
                     e.cellElement.classList.add('readonly');
@@ -1511,7 +1507,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
 
             if (e.rowType == "data" && e.column.dataField == "lotCode") {
-                if (e.data.traceByLotCode !='F') {
+                if (this.shouldPaintCellBackgroundInBlue(e.data.traceByLotCode, e.data.llComponentType)) {
                     e.cellElement.classList.add('tip-required-traceability-blue-background');
                 } else if (this.isTraceabilityReadOnly(e.data)) {
                     e.cellElement.classList.add('readonly');
@@ -1519,7 +1515,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
 
             if (e.rowType == "data" && e.column.dataField == "heatCode") {
-                if (e.data.traceByHeatCode !='F') {
+                if (this.shouldPaintCellBackgroundInBlue(e.data.traceByHeatCode, e.data.llComponentType)) {
                     e.cellElement.classList.add('tip-required-traceability-blue-background');
                 } else if (this.isTraceabilityReadOnly(e.data)) {
                     e.cellElement.classList.add('readonly');
@@ -1527,7 +1523,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
 
             if (e.rowType == "data" && e.column.dataField == "dateCode") {
-                if (e.data.traceByDateCode !='F') {
+                if (this.shouldPaintCellBackgroundInBlue(e.data.traceByDateCode, e.data.llComponentType)) {
                     e.cellElement.classList.add('tip-required-traceability-blue-background');
                 } else if (this.isTraceabilityReadOnly(e.data)) {
                     e.cellElement.classList.add('readonly');
@@ -1535,7 +1531,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
 
             if (e.rowType == "data" && e.column.dataField == "traceCode") {
-                if (e.data.traceByTraceCode !='F') {
+                if (this.shouldPaintCellBackgroundInBlue(e.data.traceByTraceCode, e.data.llComponentType)) {
                     e.cellElement.classList.add('tip-required-traceability-blue-background');
                 } else if (this.isTraceabilityReadOnly(e.data)) {
                     e.cellElement.classList.add('readonly');
@@ -1543,7 +1539,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
 
             if (e.rowType == "data" && e.column.dataField == "inventoryItemNumber") {
-                if (e.data.traceByInventoryItemNumber !='F') {
+                if (this.shouldPaintCellBackgroundInBlue(e.data.traceByInventoryItemNumber, e.data.llComponentType)) {
                     e.cellElement.classList.add('tip-required-traceability-blue-background');
                 } else if (this.isTraceabilityReadOnly(e.data)) {
                     e.cellElement.classList.add('readonly');
@@ -1569,19 +1565,19 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
            } 
 
            if (e.rowType == "data" && e.column.dataField == "workOrder") {
-            if (e.data.traceByWorkOrder !='F') {
+            if (this.shouldPaintCellBackgroundInBlue(e.data.traceByWorkOrder, e.data.llComponentType)) {
                 e.cellElement.classList.add('tip-light-blue-background');
             }
           }
 
           if (e.rowType == "data" && e.column.dataField == "receiverNumber") {
-            if (e.data.traceByReceiverNumber !='F') {
+            if (this.shouldPaintCellBackgroundInBlue(e.data.traceByReceiverNumber, e.data.llComponentType)) {
                 e.cellElement.classList.add('tip-required-traceability-blue-background');
             }
          }
 
          if (e.rowType == "data" && e.column.dataField == "storedUid") {
-            if (e.data.traceByUid !='F') {
+            if (this.shouldPaintCellBackgroundInBlue(e.data.traceByUid, e.data.llComponentType)) {
                 e.cellElement.classList.add('tip-required-traceability-blue-background');
             }
          }
@@ -2018,6 +2014,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 // dataGrid.clearSelection();
             }
             self.domain.tcLowerLevelList = data.lowerConfigurationList;
+            self.domain.tcLowerLevelListCopy = lodash.cloneDeep(self.domain.tcLowerLevelList);
             
             self.domain.tcLowerLevelList.forEach( function ( element ) {
              
@@ -2217,6 +2214,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                                                 this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
                                             }
                                         } else {
+                                            this.updateDmWhereUsedListForUpperLevel();
                                             this.isUpperLevelCommentsChange = true;
                                             this.continueWithoutSaving = true;
                                             // sfeTcDetailFrom.$pristine = true;
@@ -3031,6 +3029,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.success === 'T') {
+                            this.updateDmWhereUsedListForLowerLevel();
                             this.snUpperLevel = data.snUpperLevel;
                             this.haveChangesBeenMade = false;
                             // this.hasAddData = false;
@@ -3177,6 +3176,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
                                     self.domain.tcLowerLevelList = data.lowerConfigurationList;
+                                    self.domain.tcLowerLevelListCopy = lodash.cloneDeep(self.domain.tcLowerLevelList);
                                     this.domain.tcLowerLevelListGridDataSource.refreshMapSource();
                                     self.domain.tcLowerLevelList.forEach( row => {
                                         row.id = self.nextId++;
@@ -3549,11 +3549,52 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         });
     }
 
-    isSaveable () {
-        if (!this.isFailedLowerLevelValidation) {
+    async isSaveable () {
+        let allowEmptyField = await this.checkEmptyFields();
+        if (!allowEmptyField) {
+            return false;
+        } else if (!this.isFailedLowerLevelValidation) {
             return true;
+        } else {
+            return this.tcDetailService.validateChanges(false, this);
         }
-        return this.tcDetailService.validateChanges(false, this);
+    }
+
+    checkEmptyFields(): Promise<boolean> {
+        let lang = this.vari[0];
+        let emptyFieldList: string[] = [];
+        let currentRow = this.domain.currentLowerRecord;
+        let columns = this.tcDetailService.getLowerLevelGridColumns(this.vari[0], true, this.domain);
+
+        if (isNullOrEmptyString(currentRow.llQtyType) && this.hasEditAccess(columns, 'llQtyType')) {
+            emptyFieldList.push(lang['QUANTITY_TYPE']);
+        }
+        if (isNullOrEmptyString(currentRow.llComponentFindNumber) && this.hasEditAccess(columns, 'llComponentFindNumber')) {
+            emptyFieldList.push(lang['COMPONENT_FIND_NUMBER']);
+        }
+        if (isNullOrEmptyString(currentRow.llComponentType) && this.hasEditAccess(columns, 'llComponentType')) {
+            emptyFieldList.push(lang['COMPONENT_TYPE']);
+        }
+        if (currentRow.llComponentLnNumber == null && this.hasEditAccess(columns, 'llComponentLnNumber')) {
+            emptyFieldList.push(lang['COMPONENT_LINE_NUMBER']);
+        }
+
+        let warningMessage = lang['FOLLOWING_FIELDS_ARE_EMPTY'].replace( "%1%", emptyFieldList.join(', ') );
+        if (emptyFieldList.length > 0) {
+            return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        return Promise.resolve(true);
+                    } else if(this.enums.MESSAGE_DIALOG_BOX.NO){
+                        return Promise.resolve(false);
+                    }
+                });
+        }        
+        return Promise.resolve(true);
+    }
+
+    hasEditAccess(columns: any, dataField: string): boolean {
+        return columns.find((col) => col.dataField == dataField).allowEditing;
     }
 
     validateStepOrderSub () {
@@ -4885,6 +4926,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     self.updateUpperLevelCommentsText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isUpperCommentReadOnly();
        
@@ -4915,6 +4957,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     self.updateLowerLevelCommentsText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isLowerCommentReadOnly();
         editorConfig.bindingOptions = {
@@ -4941,6 +4984,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         editorConfig.height = 150;
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = true;
         setHtmlConfigToComponent(this.upperLevelCommentsContainer1, editorConfig);
@@ -4952,6 +4998,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         editorConfig.height = 150;
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = true;
         setHtmlConfigToComponent(this.lowerLevelCommentsContainer1, editorConfig);
@@ -4964,6 +5013,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isScreenViewOnly || (this.domain.snPwadmin && this.domain.snPwadmin.allowModifyKeyDataConfig != "T");
         // editorConfig.bindingOptions = {
@@ -4981,6 +5033,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = false;
         // editorConfig.bindingOptions = {
@@ -5659,6 +5714,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         this.assignCustomDataToElement(data.customElementsData);
                     }
                     this.domain.tcLowerLevelList = data.lowerLevelList ? data.lowerLevelList : [];
+                    this.domain.tcLowerLevelListCopy = lodash.cloneDeep(this.domain.tcLowerLevelList);
                     this.domain.tcLowerLevelListGridDataSource.refreshMapSource();
                     this.domain.tcLowerLevelList.forEach(row => {
                         row.id = this.nextId++;
@@ -6528,6 +6584,39 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
 
         return isReadonly;
+    }
+
+    shouldPaintCellBackgroundInBlue(traceBy: string, componentType: string): boolean {
+        return traceBy === 'T' && !this.canIgnoreLowerLevel(componentType);
+    }
+
+    updateDmWhereUsedListForUpperLevel(): void {
+        let upperLevelAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "upperLevelComments");
+        if (upperLevelAttachment) {
+            upperLevelAttachment.settings.prevAttachGrp = upperLevelAttachment.settings.attachmentGrp;
+            upperLevelAttachment.settings.attachmentGrp = this.snUpperLevel.attachmentGrp;
+            TipAttachmentBarComponent.updateDmWhereUsedList([upperLevelAttachment]);
+        }
+    }
+
+    updateDmWhereUsedListForLowerLevel(): void {
+        let lowerLevelAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "lowerLevelComments");
+        if (lowerLevelAttachment) {
+            lowerLevelAttachment.settings.prevAttachGrp = lowerLevelAttachment.settings.attachmentGrp;
+            lowerLevelAttachment.settings.dmWhereUsedDTOList = [];
+            for (let savedLowerLevel of this.domain.tcLowerLevelList) {
+                let prevLowerLevel = this.domain.tcLowerLevelListCopy?.find(row => row.llsn == savedLowerLevel.llsn);
+                if (!prevLowerLevel || savedLowerLevel.attachmentGrp != prevLowerLevel.attachmentGrp) {
+                    lowerLevelAttachment.settings.dmWhereUsedDTOList.push({
+                        prevAttachGrp: prevLowerLevel ? prevLowerLevel.attachmentGrp : 0,
+                        attachmentGrp: savedLowerLevel.attachmentGrp,
+                        moduleType:    lowerLevelAttachment.settings.moduleType,
+                        businessUnit:  lowerLevelAttachment.settings.businessUnit,
+                    });
+                }
+            }
+            TipAttachmentBarComponent.updateDmWhereUsedList([lowerLevelAttachment]);
+        }
     }
 }
 

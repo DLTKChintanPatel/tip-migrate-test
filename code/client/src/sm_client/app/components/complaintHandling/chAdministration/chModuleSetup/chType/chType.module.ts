@@ -8,8 +8,6 @@ import { ChTypeComponent } from "./chType.component";
 import { chTypeState } from "./chType.state";
 import { ChTypeListModule } from "./chTypeList/chTypeList.module";
 import { ChCodeUsageModule } from "./chCodeUsage/chCodeUsage.module";
-import { ChForceCodeUsageModule } from "./chCodeUsage/chForceCodeUsage/chForceCodeUsage.module";
-import { ChGeneralCodeUsageModule } from "./chCodeUsage/chGeneralCodeUsage/chGeneralCodeUsage.module";
 import { ChTypeCommentsModule } from "./chTypeComments/chTypeComments.module";
 import { ChVoidRevisionReassignmentModule } from "./chVoidRevisionReassignment/chVoidRevisionReassignment.module";
 import { ChEscalationModule } from "./chEscalation/chEscalation.module";
@@ -17,6 +15,7 @@ import { ChDefaultsModule } from "./chDefaults/chDefaults.module";
 import { ChTypeRelationsModule } from "./chTypeRelations/chTypeRelations.module";
 import { ChTypeUiConfigModule } from "./chTypeUiConfig/chTypeUiConfig.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { ChTypePopupModule } from "./chTypePopup/chTypePopup.module";
 
 @NgModule({
     imports: [
@@ -39,6 +38,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         ChTypeCommentsModule,
         ChTypeRelationsModule,
         ChTypeUiConfigModule,
+        ChTypePopupModule
     ],
     declarations: [ChTypeComponent]
 })

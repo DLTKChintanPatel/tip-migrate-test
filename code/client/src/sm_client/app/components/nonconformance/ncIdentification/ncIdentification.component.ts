@@ -49,7 +49,7 @@ import { NcCreateAndUpdateRequestDTO } from "src/sm_client/app/common/dataservic
 import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
 import { Nonconform } from "src/sm_client/app/common/dataservice/domain/nonconform.model";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
-import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate, dateToFrmtDateDetailsWithMilliSeconds } from "src/sm_client/app/utils/dateUtils";
 import { NonconformanceDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model";
 import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
 import { NcHoldRel } from "src/sm_client/app/common/dataservice/domain/ncHoldRel.model";
@@ -395,6 +395,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     oldPoNumber: string;
     oldWorkOrder: string;
     physicalAccountabilityModalOpened: boolean;
+    ncQtyToAddOrRemove: number;
+    isAssocWoDeleting: boolean;
+    stateName: string;
+    showPartSerialCombModal: boolean = false;
     
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -411,11 +415,17 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     ngOnInit(): void {
         super.onInit();
-        
+        this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
+        this.domain.isHistoryModalOpen = this.domain.isHistoryModalOpen ? this.domain.isHistoryModalOpen : this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen;
         if (this.stateParams.parentncsn != null) {
             this.domain.parentncsn = this.stateParams.parentncsn;
+        }
+        if (this.stateParams.fromPartSerialModal) {
+            this.showPartSerialCombModal = this.stateParams.fromPartSerialModal;
+        } else {
+            this.showPartSerialCombModal = false;
         }
         
         //if redirected from an nc-link
@@ -598,6 +608,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         this.getAssociatedWo();
                         this.serialMasterList = this.ncData.serialMaster;
                     }
+                    if(this.showPartSerialCombModal) {
+                        this.loadTraceBySerialGridData();
+                        this.isDuplicateSerialExistInOtherNC();
+                    }
                 }
             });
         } else {
@@ -701,6 +715,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         this.loadTraceBySerialGridData();
         this.loadTraceByLotGrid();
+       
     }
 
     populateInfoFromParentToChild(parentNcRecord) {
@@ -1020,21 +1035,21 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     let ncRecordParams: NcCreateAndUpdateRequestDTO = {};
                     ncRecordParams.nonconformance = lodash.cloneDeep(this.ncRecord);
                     if (ncRecordParams.nonconformance.ncDateCreat) {
-                        ncRecordParams.nonconformance.ncDateCreat = dateToFrmtDateDetailed(ncRecordParams.nonconformance.ncDateCreat);
+                        ncRecordParams.nonconformance.ncDateCreat = dateToFrmtDateDetailsWithMilliSeconds(ncRecordParams.nonconformance.ncDateCreat);
                     } else {
-                        ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? dateToFrmtDateDetailed($('#ncDateCreat').val()) : null;
+                        ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? dateToFrmtDateDetailsWithMilliSeconds($('#ncDateCreat').val()) : null;
                     }
                     if (ncRecordParams.nonconformance.dueDate) {
                         ncRecordParams.nonconformance.dueDate = dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
                     }
                     if (ncRecordParams.nonconformance.dateCheckedIn) {
-                        ncRecordParams.nonconformance.dateCheckedIn = dateToFrmtDateDetailed(ncRecordParams.nonconformance.dateCheckedIn);
+                        ncRecordParams.nonconformance.dateCheckedIn = dateToFrmtDateDetailsWithMilliSeconds(ncRecordParams.nonconformance.dateCheckedIn);
                     }
                     if (ncRecordParams.nonconformance.dateCheckedOut) {
-                        ncRecordParams.nonconformance.dateCheckedOut = dateToFrmtDateDetailed(ncRecordParams.nonconformance.dateCheckedOut);
+                        ncRecordParams.nonconformance.dateCheckedOut = dateToFrmtDateDetailsWithMilliSeconds(ncRecordParams.nonconformance.dateCheckedOut);
                     }
                     if (ncRecordParams.nonconformance.dateReleased) {
-                        ncRecordParams.nonconformance.dateReleased = dateToFrmtDateDetailed(ncRecordParams.nonconformance.dateReleased);
+                        ncRecordParams.nonconformance.dateReleased = dateToFrmtDateDetailsWithMilliSeconds(ncRecordParams.nonconformance.dateReleased);
                     }
 
                     ncRecordParams.loginId = this.userData.loginId;
@@ -1160,9 +1175,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         ncParams.preventPopulatingFactoryCodeFromPartNumber = true;
         ncParams.customElementsData = this.stateParams.ncDataInfo.ncRecordParams.customElementsData;
         if (ncParams.ncDateCreat) {
-            ncParams.ncDateCreat = dateToFrmtDateDetailed(ncParams.ncDateCreat);
+            ncParams.ncDateCreat = dateToFrmtDateDetailsWithMilliSeconds(ncParams.ncDateCreat);
         } else {
-            ncParams.ncDateCreat = $('#ncDateCreat').val() ? dateToFrmtDateDetailed($('#ncDateCreat').val()) : null;
+            ncParams.ncDateCreat = $('#ncDateCreat').val() ? dateToFrmtDateDetailsWithMilliSeconds($('#ncDateCreat').val()) : null;
         }
         if (ncParams.dueDate) {
             ncParams.dueDate = dateToFrmtDate(ncParams.dueDate);
@@ -1216,6 +1231,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         });
                     }
                 });
+        }
+        if(!isNullOrEmpty(this.ncRecord.ncPn) && this.traceBySerialGridData.length != 0 && this.domain.ncType.notifyPriorSnPnUsage == "T") {
+            this.showPartSerialCombModal = true;
+            this.isDuplicateSerialExistInOtherNC();
         }
     }
 
@@ -1272,8 +1291,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     } else {
                         // this.domain.setNcType({});
                         super.ncDataWasSaved();
-                        if (!this.stateParams.isCreateFromOtherMod) {
-                            super.navigateToPage('ncdiscrepancy');
+                        if (!this.stateParams.isCreateFromOtherMod && !this.showPartSerialCombModal) {
+                             let isautoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 84) : false;
+                             super.navigateToPage('ncdiscrepancy', {'autoDisplayPopup84': isautoDisplayPopup84});
                         }
                     }
                     if (this.userData.restrictSupplier) {
@@ -2049,7 +2069,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.validateTraceBySerial().then(success => {
                     if (success) {
                         hideModal('#traceBySerial');
-                        this.isShowAlertMessageForDuplicateSerialNumber();
+                        if(!isNullOrEmpty(this.ncRecord.ncPn) && this.traceBySerialGridData.length != 0 && this.domain.ncType.notifyPriorSnPnUsage == "T") {
+                            this.showPartSerialCombModal = true;
+                        }
+                        this.processNextFromSerialModel();
                     }
                 });
             } else {
@@ -2072,14 +2095,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
-    isShowAlertMessageForDuplicateSerialNumber(): void {
-        if (!this.isNullOrEmpty(this.ncRecord.ncPn) && this.traceBySerialGridData.length != 0
-            && this.domain.ncType.notifyPriorSnPnUsage == "T") {
-            this.isDuplicateSerialExistInOtherNC();
-        } else {
-            this.processNextFromSerialModel();
-        }
+    processToDiscrepancy() {
+        super.navigateToPage('ncdiscrepancy');
     }
+
     isDuplicateSerialExistInOtherNC(): void {
         this.ncSerialListGridConfig = this.getNcSerialListGridConfigs();
         let serialList = [];
@@ -2098,7 +2117,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         this.ncSerialListGridData = data.serialList;
                         showModal('#NcSerialList');
                     } else {
-                        this.processNextFromSerialModel();
+                        this.processToDiscrepancy();
                     }
                 }
             });
@@ -3573,6 +3592,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         {
             "id":                      "ncDateCreat",
             "elementType":             "datetime",
+            "showSeconds":             true,
             "displayLabelID":          "DATE_CREATED",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -3830,7 +3850,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         },
         {
             "id":                      "ncPartCriticality",
-            "elementType":             "dropdownOper",
+            "elementType":             "dropdown",
             "displayLabelID":          "PART_CRITICALITY",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -5266,7 +5286,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         };
         gridConfig.onRowRemoved = (e) => {
             $log.info('onRowRemoved', e);
-            this.assocWo = e.data;
+            this.assocWo = e.data; 
             this.updateAssociatedWO(null, null);
         };
 
@@ -6703,29 +6723,40 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (!alreadyExists) {
             this.assocWo = workOrder;
             this.woQtyToAdd = workOrder.orderQty;
+            this.woQtyMax = workOrder.orderQty;
+            this.isAssocWoDeleting = false;
+            this.ncQtyToAddOrRemove = null;
+            
+            if (this.ncRecord.ncSerials == "F" || (this.ncRecord.ncSerials == "T" && this.isAssocWorkOrderNonSerialized())) {
+                showModal('#assocWoQty'); 
+            } else {
+                this.assocWoQtyAccept();
+            }
+        }
+    }
 
-            if (this.ncRecord.ncSerials == "F") {
-                if (this.ncType.adjustNcQtyToWoQty == "T") {
-                    this.appendAssocWO(this.assocWo);
-                    this.updateAssociatedWO(null, null);
-                } else {
-                    this.woQtyMax = workOrder.orderQty;
-                    showModal('#assocWoQty');
-                }
+    assocWoQtyAccept(): void {
+        if ((this.ncRecord.ncSerials == "F" || (this.ncRecord.ncSerials == "T" && this.isAssocWorkOrderNonSerialized())) && (this.ncQtyToAddOrRemove == undefined || this.ncQtyToAddOrRemove == null)) {
+            this.warningMessage = this.vari[0].NCQT_GREATER_THAN_ZERO;
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        if (this.isAssocWoDeleting) {
+            this.deleteAssocWO();
+            this.isAssocWoDeleting = false;
+        } else {
+            if (this.ncRecord.ncSerials == "F" || (this.ncRecord.ncSerials == "T" && this.isAssocWorkOrderNonSerialized())) {     
+                this.appendAssocWO(this.assocWo);
+                this.updateAssociatedWO(null, null);
             } else {
                 if (this.ncType.autoAllocateWoSn == "F") {
                     this.openAllocateDeallocateWorkOrderModal(this.assocWo.workOrder, true);
                 } else {
                     this.autoAllocateWorkOrderTracebility(this.assocWo.workOrder);
                 }
-            }
+            }     
         }
-    }
-
-    assocWoQtyAccept(): void {
-        showModal('#assocWoQty');
-        this.appendAssocWO(this.assocWo);
-        this.updateAssociatedWO(null, null);
+        hideModal('#assocWoQty'); 
     }
 
     appendAssocWO(workOrder: NcAssocWorkOrder): void {
@@ -6768,6 +6799,25 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.navigateAssocWo(this.assocWoCount);
     }
 
+    showModalForDeleteAssocWO(): void {
+        this.isAssocWoDeleting = true;
+        let dataGrid = this.associatedWoListGrid.getGridInstance();
+        let selectedRows = dataGrid.getSelectedRowsData();
+        this.ncQtyToAddOrRemove = this.ncRecord.ncQtyNc;
+        this.woQtyMax = this.ncRecord.ncLotQty - selectedRows[0].orderQty;
+
+        if (this.ncRecord.ncSerials == "F" || (this.ncRecord.ncSerials == "T" && this.isAssocWorkOrderNonSerialized())) {
+            showModal('#assocWoQty');
+            document.getElementById('ncIdentification23').focus();
+        } else {
+            this.assocWoQtyAccept();
+        }
+    }
+
+    isAssocWorkOrderNonSerialized(): boolean {
+        return (this.assocWo.woSerialCount == undefined || this.assocWo.woSerialCount == null || this.assocWo.woSerialCount == 0);
+    }
+
     deleteAssocWO(): void {
         let dataGrid = this.associatedWoListGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
@@ -6776,7 +6826,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             let self = this;
             lodash.forEach(rowKeys, (row) => {
                 $log.info('clickDelete row', row);
-                let rIndex = dataGrid.getRowIndexByKey(row);
+                let rIndex = dataGrid.getRowIndexByKey(row);          
                 dataGrid.deleteRow(rIndex);
             });
         }
@@ -6945,7 +6995,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "workOrderList":         this.associatedWoListGridData,
             "selectedNcLetterLines": selectedNcLetterLines,
             "traceabilityList":      serialNumbers,
-            "isSerialized":          (this.ncRecord.ncSerials == 'T')
+            "isSerialized":          (this.ncRecord.ncSerials == 'T'),
+            "ncQtyToAddOrRemove":    this.ncQtyToAddOrRemove
         };
 
         this.ncIdentificationService.updateAssociatedWorkOrders(params).subscribe(data => {
@@ -7126,7 +7177,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         ncHoldRelParams.businessUnit = this.userData.businessUnit;
         this.getCurrentDBTime().then(result => {
             let currentDate = new Date(result);
-            ncHoldRelParams.dateModified = dateToFrmtDateDetailed(currentDate);
+            ncHoldRelParams.dateModified = dateToFrmtDateDetailsWithMilliSeconds(currentDate);
             this.holdOrrelNc(ncHoldRelParams);
         });
     }
@@ -7144,7 +7195,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         ncHoldRelParams.businessUnit = this.userData.businessUnit;
         this.getCurrentDBTime().then(result => {
             let currentDate = new Date(result);
-            ncHoldRelParams.dateModified = dateToFrmtDateDetailed(currentDate);
+            ncHoldRelParams.dateModified = dateToFrmtDateDetailsWithMilliSeconds(currentDate);
             this.holdOrrelNc(ncHoldRelParams);
         });
     }
@@ -7863,5 +7914,22 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
             });
         }
+    }
+
+    goToNCSelectedFromPartSerialCombModal(row?: any) {
+       let data = row.data;
+       if (data.ncsn) {
+            this.domain.fromPartSerialModal = true;
+            this.domain.partSerialModalParentNc = this.ncRecord.ncsn;
+            this.domain.parentStateToReturn = this.domain.stateToReturn;
+            this.domain.modLinkNc = this.domain.getNcData().ncRecord.modLinkFrom;
+            hideModal('#NcSerialList');
+            if (!this.domain.isShopFloorNc) {
+                this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": data.ncsn,"fromPartSerialModal": false, "stateToReturn": this.stateName });
+            } else {
+                this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": data.ncsn,"fromPartSerialModal": false, "stateToReturn": this.stateName });
+            }
+       }
+
     }
 }

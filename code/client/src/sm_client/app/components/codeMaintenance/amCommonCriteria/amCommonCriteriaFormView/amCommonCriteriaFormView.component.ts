@@ -16,7 +16,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import lodash from 'lodash';
 import { dateToFrmtDate} from 'src/sm_client/app/utils/dateUtils';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/amCommCrit.model';
 import { TipAuditTrailComponent } from '../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -206,6 +206,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
                         this.handleValidationErrors( data.message );
                     }
                 } else {
+                    this.updateDmWhereUsedList();
                     this.record = lodash.cloneDeep(data.auditCommonCriteria);
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
                     this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
@@ -502,6 +503,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
@@ -515,6 +517,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {}
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.auditCommentsHtmlEditorComponent, editorConfig);
     }
@@ -582,6 +585,16 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
                 this.setMemoAndAttachment(); 
             }
         })
+    }
+
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
+        dmAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+        });
+        this.instructionAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
+        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.record.attachmentGrpTemplate;
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }
 

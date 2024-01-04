@@ -13,7 +13,7 @@ import { CmPwadmin } from 'src/sm_client/app/common/dataservice/domain/cmPwadmin
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CmTypeHist } from 'src/sm_client/app/common/dataservice/domain/cmTypeHist.model';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { CmApprovalCommentsAttachRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmApprovalCommentsAttachRequestDTO.model';
 import { CmApprovalsCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmApprovalsCreateOrUpdateRequestDTO.model';
@@ -181,6 +181,11 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
     setEditorConfigForComments(component: DxHtmlEditorComponent): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(component, editorConfig);
     }
 
@@ -276,6 +281,7 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
                     this.unlockCm(this.cmRecord.cmsn);
                     this.commentsAttachSettings.attachmentGrp = this.cmRecord.attachGrpAppr;
                     hideModal('#approvalCommentsModal');
+                    this.updateDmWhereUsedList();
                 });
             }
         });
@@ -565,5 +571,11 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
         this.infoDrillDown.loadComponent().then(element => {
             element.viewInfoDrilldown(drilldownValue, caption, INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
+    }
+
+    updateDmWhereUsedList(): void {
+        this.updateCommentsAttachment.settings.prevAttachGrp = this.previousAttachmentGrp;
+        this.updateCommentsAttachment.settings.attachmentGrp = this.cmRecord.attachGrpAppr;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
 }

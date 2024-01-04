@@ -56,6 +56,7 @@ export class AcSecurityGroupListService {
 				"id":	'acSecurityGroupListGrid7',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
+                "cellTemplate": 'downloadModuleTypeSettingsTemplate',
                 "caption":   lang["BUSINESS_UNIT"]
             }
         ];
