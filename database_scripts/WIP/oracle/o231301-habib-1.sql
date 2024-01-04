@@ -32,7 +32,32 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
+        ---Mismatch in Oracle End
 
+        --10. CA_6M_POPUP Cut
+        BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX CA_6M_POPUP_PK ON CA_6M_POPUP (CA_6M_POPUP_PK)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+
+        --13. G_DM_VENDOR_REL_HIST
+		BEGIN
+		    Execute IMMEDIATE 'DROP INDEX G_DM_VENDOR_REL_HIST001';
+		EXCEPTION
+		WHEN object_not_exists THEN
+			NULL;
+		END;
+
+		BEGIN
+            Execute IMMEDIATE 'CREATE INDEX G_DM_VENDOR_REL_HIST001 ON G_DM_VENDOR_REL_HIST (SUPPLIER, SITE_CODE, BUSINESS_UNIT, G_DM_VENDOR_REL_PK, SUPPLIER_REVISION)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+
+        ---Mismatch in Oracle End
 	        
 		--AC_ID_ASSOCIATION
 		BEGIN
@@ -82,16 +107,6 @@ BEGIN
         WHEN object_exists THEN
             NULL;
         END;
-
-
-        --CA_6M_POPUP
-        BEGIN
-            Execute IMMEDIATE 'CREATE UNIQUE INDEX CA_6M_POPUP_PK ON CA_6M_POPUP (CA_6M_POPUP_PK)';
-        EXCEPTION
-        WHEN object_exists THEN
-            NULL;
-        END;
-
 
 		--CM_APPROVALS
 		BEGIN
@@ -147,22 +162,6 @@ BEGIN
 	  	--EXTERNAL_CLOCK_DATA
 		BEGIN
             Execute IMMEDIATE 'CREATE UNIQUE INDEX EXTERNAL_CLOCK_DATA_PK ON EXTERNAL_CLOCK_DATA (EXTERNAL_CLOCK_DATA_PK)';
-        EXCEPTION
-        WHEN object_exists THEN
-            NULL;
-        END;
-
-
-        --G_DM_VENDOR_REL_HIST
-		BEGIN
-		    Execute IMMEDIATE 'DROP INDEX G_DM_VENDOR_REL_HIST001';
-		EXCEPTION
-		WHEN object_not_exists THEN
-			NULL;
-		END;
-
-		BEGIN
-            Execute IMMEDIATE 'CREATE INDEX G_DM_VENDOR_REL_HIST001 ON G_DM_VENDOR_REL_HIST (SUPPLIER, SITE_CODE, BUSINESS_UNIT, G_DM_VENDOR_REL_PK, SUPPLIER_REVISION)';
         EXCEPTION
         WHEN object_exists THEN
             NULL;
