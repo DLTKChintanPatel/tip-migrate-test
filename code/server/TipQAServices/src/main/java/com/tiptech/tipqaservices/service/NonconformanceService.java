@@ -8371,7 +8371,11 @@ public class NonconformanceService {
                             ipRecord.getStepOrderSub(), ipTransact.getSerialNum(), ipRecord.getBusinessUnit());
                     if (snTransHist != null) {
                         snTransHist.setRetestInsp("T");
-                        snTransHist.setDefectnum("0");
+                        if("S".equals(serialNumberSaveDTO.getMrpStatus())) {
+                            snTransHist.setDefectnum("IPSCRAP");
+                        } else {
+                            snTransHist.setDefectnum("0");
+                        }
                         snTransHist.setDefectQty(0L);
                         snTransHist.setNcsn(0L);
                         snTransHist.setNcLetter(null);
