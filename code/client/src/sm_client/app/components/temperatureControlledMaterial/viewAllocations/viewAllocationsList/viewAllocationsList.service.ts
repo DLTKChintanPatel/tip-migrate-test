@@ -171,7 +171,7 @@ export class ViewAllocationsListService {
 				"id":	'viewAllocationsListGrid25',
               "alignment": 'center',
               "dataField": 'remainingRoomMinutes',
-              "caption":   lang["REMAINING_ROOM_MINUTES"]
+              "caption":   lang["REMAINING_MECHANICAL_LIFE_MINUTES"]
           },
           {
 				"id":	'viewAllocationsListGrid26',
@@ -275,7 +275,7 @@ export class ViewAllocationsListService {
               "alignment": 'center',
               "dataField": 'roomTemperatureExpirationDate',
               "dataType":  'datetime',
-              "caption":   lang["ROOM_TEMP_EXPIRATION"]
+              "caption":   lang["MECHANICAL_LIFE_EXPIRATION_DATE"]
           },
           {
               "alignment": 'center',
