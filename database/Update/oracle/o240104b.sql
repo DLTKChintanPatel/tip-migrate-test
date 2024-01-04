@@ -1,8 +1,8 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2023
+   Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 12/21/2023
+   date: 01/04/2023
    versions: 10.18
    issue: 2060846
    desc: Add STORAGE_LIFE_DAYS, HANDLING_LIFE_MINUTES and HANDLING_LIFE_WARNING_MINUTES in G_ITEM_MASTER_EXT
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o240103z';
+  filename := 'o240104b';
   res := update_begin_step(filename, '10.18');
   if res = 1 then
     Begin

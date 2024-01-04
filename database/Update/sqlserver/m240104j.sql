@@ -1,17 +1,17 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2023
-   mods by: Enosis
-   date: 12/21/2023
+   Copyright (C) TIP Technologies, Inc. 1989-2024
+    mods by: Enosis
+       date: 01/04/2024
    versions: 10.18
-   issue: 2060846
-   desc: Add STORAGE_LIFE_DAYS, HANDLING_LIFE_MINUTES and HANDLING_LIFE_WARNING_MINUTES in G_ITEM_MASTER_EXT
+      issue: 2060892
+       desc: Rename REM_HANDLING_LIFE_MIN_CURE to REM_STAGING_LIFE_MIN_CURE and adding REM_HANDLING_LIFE_MIN_CURE column in IM_MATERIAL_ALLOCATION table
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm231219z'
+select @filename = 'm240104j'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1
@@ -26,25 +26,20 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	set @ex = dbo.columnExists('G_ITEM_MASTER_EXT', 'STORAGE_LIFE_DAYS');
+
+	set @ex = dbo.columnExists('IM_MATERIAL_ALLOCATION', 'REM_STAGING_LIFE_MIN_CURE');
 	if @ex < 1
 	begin
-		ALTER TABLE G_ITEM_MASTER_EXT ADD STORAGE_LIFE_DAYS NUMERIC(10,0) DEFAULT 0 WITH VALUES;
+		EXEC sp_rename 'IM_MATERIAL_ALLOCATION.REM_HANDLING_LIFE_MIN_CURE', 'REM_STAGING_LIFE_MIN_CURE', 'COLUMN';
 	end;
 	
-	set @ex = dbo.columnExists('G_ITEM_MASTER_EXT', 'HANDLING_LIFE_MINUTES');
+	
+	set @ex = dbo.columnExists('IM_MATERIAL_ALLOCATION', 'REM_HANDLING_LIFE_MIN_CURE');
 	if @ex < 1
 	begin
-		ALTER TABLE G_ITEM_MASTER_EXT ADD HANDLING_LIFE_MINUTES NUMERIC(10,0) NULL;
+	  ALTER TABLE IM_MATERIAL_ALLOCATION ADD REM_HANDLING_LIFE_MIN_CURE numeric(10, 0);
 	end;
 
-    set @ex = dbo.columnExists('G_ITEM_MASTER_EXT', 'HANDLING_LIFE_WARNING_MINUTES');
-	if @ex < 1
-	begin
-		ALTER TABLE G_ITEM_MASTER_EXT ADD HANDLING_LIFE_WARNING_MINUTES NUMERIC(10,0) NULL;
-	end;
-    
-	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

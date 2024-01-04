@@ -1,8 +1,8 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2023
+   Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 12/21/2023
+   date: 01/04/2024
    versions: 10.18
    issue: 2016684
    desc: Add REMAINING_HANDLING_LIFE_MINUTES, STORAGE_LIFE_EXPIRATION_DATE, STORAGE_LIFE_DAYS, HANDLING_LIFE_MINUTES, HANDLING_LIFE_WARNING_MINUTES in TCM_INVENTORY, TCM_INVENTORY_HIST table 
@@ -15,7 +15,7 @@ DECLARE
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o231221a';
+  filename := 'o240104d';
   res := update_begin_step(filename, '10.18');
   if res = 1 then
     Begin

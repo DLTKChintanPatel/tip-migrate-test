@@ -1,8 +1,8 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2023
+   Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 12/28/2023
+       date: 01/04/2024
    versions: 10.18
       issue: 2062075
        desc: Add new Coditional Format Fields, add new Fields and rename Display Name in Query Builder Dropdown for Inventory Master
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'm231228a'
+select @filename = 'm240104h'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1

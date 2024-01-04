@@ -1,8 +1,8 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2023
+   Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 12/28/2023
+       date: 01/04/2024
    versions: 10.18
       issue: 2060894
        desc: Adding new columns in TCM_TRANSACTIONS and IM_MATERIAL_ALLOCATION tables
@@ -19,7 +19,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 
 BEGIN
-	filename := 'o231228a-2060894';
+	filename := 'o240104g';
 	res := update_begin_step(filename, '10.18');
 	if res = 1 then
 		BEGIN

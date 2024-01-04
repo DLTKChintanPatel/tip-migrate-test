@@ -1,8 +1,8 @@
 /*
    Quality Database ModIFication SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2023
+   Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 12/27/2023
+       date: 01/04/2024
    versions: 10.18
       issue: 2060893
        desc: TCM>View Allocations Query : Add new elements and update field's display name in Query Builder
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'm231227a'
+select @filename = 'm240104f'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1

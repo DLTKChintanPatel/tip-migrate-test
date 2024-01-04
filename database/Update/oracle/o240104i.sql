@@ -1,8 +1,8 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2023
+   Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 01/02/2023
+       date: 01/04/2024
    versions: 10.18
       issue: 2060890
        desc: Create new fields for conditional formatting and update existing display names
@@ -13,7 +13,7 @@ DECLARE
   res NUMBER;
   cnt NUMBER;
 BEGIN
-  filename := 'o240102a';
+  filename := 'o240104i';
   res := update_BEGIN_step(filename, '10.18');
   IF res = 1 then
     BEGIN

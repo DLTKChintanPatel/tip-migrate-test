@@ -1,8 +1,8 @@
 /*
    Quality Database ModIFication SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2023
+   Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 12/28/2023
+       date: 01/04/2024
    versions: 10.18
       issue: 2062075
        desc: Add new Coditional Format Fields, add new Fields and rename Display Name in Query Builder Dropdown for Inventory Master
@@ -12,7 +12,7 @@ DECLARE
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'o231228a';
+  filename := 'o240104h';
   res := update_BEGIN_step(filename, '10.18');
   IF res = 1 then
     BEGIN

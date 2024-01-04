@@ -17,7 +17,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 
 BEGIN
-	filename := 'o240103c';
+	filename := 'o240104c';
 	res := update_begin_step(filename, '10.18');
 	IF res = 1 THEN
 		BEGIN
