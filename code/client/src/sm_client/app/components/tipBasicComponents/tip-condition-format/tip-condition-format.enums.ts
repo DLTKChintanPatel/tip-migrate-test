@@ -45,6 +45,11 @@ const shelfLifeExpirationDate = {
     "columnValue": 'shelfLifeExpirationDate'
 }
 
+const handlingLifeExpirationDate = {
+    "operation":   'tcmDate',
+    "columnValue": 'handlingLifeExpirationDate'
+}
+
 const roomTemperatureExpirationDate = {
     "operation":   'tcmDate',
     "columnValue": 'roomTemperatureExpirationDate'
@@ -196,7 +201,9 @@ export const CONDITIONAL_FORMAT_COLUMN_MAP: Map<string, Map<string, ConditionFor
         ["shelfLifeWipExpirationDate", shelfLifeWipExpirationDate],
         ["remainingRoomMinutes", remainingRoomMinutes],
         ["inventoryStatus", inventoryStatus],
-        ["transactionType", transactionType]
+        ["transactionType", transactionType],
+        ["remainingHandlingLifeMinutes", remainingHandlingLifeMinutes],
+        ["handlingLifeExpirationDate", handlingLifeExpirationDate]
         ])
     ],
     ["TCM_VIEW_ALLOCATION", new Map([
