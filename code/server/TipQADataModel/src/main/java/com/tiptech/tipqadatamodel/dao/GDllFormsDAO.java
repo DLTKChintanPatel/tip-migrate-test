@@ -16,10 +16,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -40,15 +36,11 @@ public class GDllFormsDAO extends BaseDAO{
     
     public GDllForms getGDllFromsRecord(long dllFormSn, String aBusinessUnit, String module) {
         Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<GDllForms> criteria = builder.createQuery(GDllForms.class);
-        Root<GDllForms> root = criteria.from(GDllForms.class);
-        final List<Predicate> predicates = new ArrayList<>(1);
-        predicates.add(builder.equal(root.get("businessUnit"), aBusinessUnit));
-        predicates.add(builder.equal(root.get("dllFormSn"), dllFormSn));
-        predicates.add(builder.equal(root.get("module"), module));
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        GDllForms response = session.createQuery(criteria).uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", aBusinessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dllFormSn", dllFormSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", module));
+        GDllForms response = querySingle(session, GDllForms.class, conditions);
         return response;
     }
     

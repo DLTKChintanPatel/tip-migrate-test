@@ -3,13 +3,8 @@ package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.domain.CH5WhyPopup;
-import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.dto.Common5WhyPopupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.Get5WhyPopupRequestDTO;
-import org.hibernate.Criteria;
-import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -128,6 +123,9 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.EQ, letterFieldName, request.getLetter()));
         } else {
             conditions.add(new QueryCondition(ConditionType.NULL, letterFieldName, null));
+        }
+        if (!request.getFromAuditTrail()) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", request.getrStatus()));
         }
         List<OrderCondition> orderConditions = new ArrayList<>();
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "dateModified"));
