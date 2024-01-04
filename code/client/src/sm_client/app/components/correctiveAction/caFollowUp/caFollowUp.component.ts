@@ -1778,7 +1778,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
     shouldDisablePopUpDetailsButton() {
-        return this.caData?.caTypes?.typeFlwPopup == null || (this.caData?.caTypes?.typeFlwPopup != null && this.caData?.caTypes?.typeFlwPopup == 0)
+        return this.caData?.caTypes?.typeFlwPopup == null || (this.caData?.caTypes?.typeFlwPopup != null && this.caData?.caTypes?.typeFlwPopup == 0);
     }
 
     shouldHidePopUpDetailsButton() {
