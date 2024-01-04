@@ -34,6 +34,7 @@ export class Enums {
   COLLAPSIBLE_PANEL_STATE = COLLAPSIBLE_PANEL_STATE;
   INVENTORY_STATUS_TYPES = INVENTORY_STATUS_TYPES;
   POP_UP_5_WHY_TITLES = POP_UP_5_WHY_TITLES;
+  SAP_VERSION = SAP_VERSION;
 
   constructor() {};
 }
@@ -2977,6 +2978,11 @@ export enum VALIDATION_TYPE {
   'VALIDATION' = 'V',
   'NULL_ALLOW' = 'N',
   'DISABLED' =   'D',
+};
+
+export enum SAP_VERSION {
+  'S4HANA' =     'S/4 HANA - 1909 Cloud',
+  'ECC60' =     'ECC6.0-EhP7',
 };
 
 export const gtProcessChoice = [
