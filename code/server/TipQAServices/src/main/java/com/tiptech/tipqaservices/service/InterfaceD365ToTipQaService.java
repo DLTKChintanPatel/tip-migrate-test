@@ -2113,8 +2113,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             viewToStgDTO.setHostLastImportDate(hostLastImportDate);
 
             try {
-                Date maxDateForCurrentPlantCode = null;
-                maxDateForCurrentPlantCode = lastRan;
+                currentDate = lastRan;
 
                 populateStgReceiver(restService, agentInfo, interfaceAgentLogDTO, viewToStgDTO);
 
@@ -2129,10 +2128,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                     response = processReceiverSubAgents(viewToStgDTO, stgReceiver, logDTO);
                     Date hostRecordDate = stgReceiver.getHostLastModifiedDate();
                     if (hostRecordDate != null) {
-                        maxDateForCurrentPlantCode = hostRecordDate;
+                        currentDate = hostRecordDate;
                     }
                 }
-                currentDate = null;//getMinimumHostDate(currentDate, maxDateForCurrentPlantCode);
             } finally {
                 lastRan = null;
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
@@ -2191,7 +2189,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
     private void populateInitialDataForViewToStgDTO(D365RestService restService, AgentInfoDTO agentInfo, InterfaceAgentLogDTO interfaceAgentLogDTO,
                                                     ReceiverD365ViewToStgDTO viewToStgDTO) throws Exception {
-        String urlOfVendorReceipt = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_VEND_RECEIPT, viewToStgDTO.getLastRan(), agentInfo);
+        String urlOfVendorReceipt = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_VEND_RECEIPT, viewToStgDTO.getLastRan(), agentInfo, true);
         ArrayNode vendorReceipts = getHostRecords(restService, urlOfVendorReceipt, interfaceAgentLogDTO);
         List<JsonNode> vendorReceiptsList = sortJSONByDate(vendorReceipts, "ModifiedDateTime_VendPackingSlipJour");
         for(JsonNode vendorReceipt: vendorReceiptsList) {
@@ -2206,7 +2204,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
         }
 
-        String urlOfVendorReceiptLine = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_VEND_RECEIPT_LINES, viewToStgDTO.getLastRan(), agentInfo);
+        String urlOfVendorReceiptLine = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_VEND_RECEIPT_LINES, viewToStgDTO.getLastRan(), agentInfo, true);
         ArrayNode vendorReceiptLines = getHostRecords(restService, urlOfVendorReceiptLine, interfaceAgentLogDTO);
         List<JsonNode> vendorReceiptLineList = sortJSONByDate(vendorReceiptLines, "ModifiDateTime");
         for(JsonNode vendorReceiptLine: vendorReceiptLineList) {
@@ -2220,7 +2218,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
         }
 
-        String urlOfPurchaseOrderLineV2 = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_PUR_LINE_V2, viewToStgDTO.getLastRan(), agentInfo);
+        String urlOfPurchaseOrderLineV2 = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_PUR_LINE_V2, viewToStgDTO.getLastRan(), agentInfo, true);
         ArrayNode purchaseOrderLinesV2 = getHostRecords(restService, urlOfPurchaseOrderLineV2, interfaceAgentLogDTO);
         List<JsonNode> purchaseOrderLinesV2List = sortJSONByDate(purchaseOrderLinesV2, "TTModifiedDateTime_PurchLine");
         for(JsonNode purchaseOrderLineV2: purchaseOrderLinesV2List) {
@@ -2233,7 +2231,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
         }
 
-        String urlOfPurchaseHeaderV2 = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_PUR_HEADER_V2, viewToStgDTO.getLastRan(), agentInfo);
+        String urlOfPurchaseHeaderV2 = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_PUR_HEADER_V2, viewToStgDTO.getLastRan(), agentInfo, true);
         ArrayNode purchaseOrderHeadersV2 = getHostRecords(restService, urlOfPurchaseHeaderV2, interfaceAgentLogDTO);
         List<JsonNode> purchaseOrderHeadersV2List = sortJSONByDate(purchaseOrderHeadersV2, "TTModifiedDateTime_PurchTable");
         for(JsonNode purchaseOrderHeaderV2: purchaseOrderHeadersV2List) {
@@ -2247,7 +2245,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
         }
 
-        String urlOfTraceabilityInfo = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_TRANSACTION_ENTITY, viewToStgDTO.getLastRan(), agentInfo);
+        String urlOfTraceabilityInfo = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_TRANSACTION_ENTITY, viewToStgDTO.getLastRan(), agentInfo, true);
         ArrayNode traceabilityInfo = getHostRecords(restService, urlOfTraceabilityInfo, interfaceAgentLogDTO);
         List<JsonNode> traceabilityInfoList = sortJSONByDate(traceabilityInfo, "TT_ModifiedDateTime");
         for(JsonNode traceability: traceabilityInfoList) {
@@ -2263,7 +2261,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
         }
 
-        String urlOfQualityInfo = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_QUALITY_ASSO_ENTITY, viewToStgDTO.getLastRan(), agentInfo);
+        String urlOfQualityInfo = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_QUALITY_ASSO_ENTITY, viewToStgDTO.getLastRan(), agentInfo, true);
         ArrayNode qualityInfo = getHostRecords(restService, urlOfQualityInfo, interfaceAgentLogDTO);
         List<JsonNode> qualityAssociationList = sortJSONByDate(qualityInfo, "ModifiDateTime");
         for(JsonNode qualityAssociation: qualityAssociationList) {
