@@ -7208,7 +7208,7 @@ public class ShopFloorService {
             }
 
             needToUpdate = calculateRemHandlingLifeMinutesCure(session, matAllocRecord,now, initiateMaterialHandlingLifeFunc, initiateMarkAsCuredFunc,
-                    gItemMasterExt) || needToUpdate;
+                    gItemMasterExt) | needToUpdate;
             
             if(needToUpdate) {
                 matAllocRecord.setDateModified(now);
@@ -7284,14 +7284,16 @@ public class ShopFloorService {
         boolean needToUpdate = false;
 
         if(initiateMaterialHandlingLifeFunc) {
-            if(itemMasterExt != null && itemMasterExt.getMatHandlingLifeMinutes() != null && itemMasterExt.getMatHandlingLifeMinutes() > 0) {
+            if(itemMasterExt != null && itemMasterExt.getMatHandlingLifeMinutes() != null && itemMasterExt.getMatHandlingLifeMinutes() > 0
+                    && matAllocRecToUpdate.getHandlingLifeExpirationDate() != null) {
                 matAllocRecToUpdate.setRemHandlingLifeMinCure(dateUtils.getDifferenceBetweenDatesInMinutes(now, matAllocRecToUpdate.getHandlingLifeExpirationDate()));
                 matAllocRecToUpdate.setHandlingLifeExpirationDate(null);
                 needToUpdate = true;
             }
         }
         if(initiateMarkAsCuredFunc) {
-            if(itemMasterExt != null && itemMasterExt.getMatHandlingLifeMinutes() != null && itemMasterExt.getMatHandlingLifeMinutes() == 0) {
+            if(itemMasterExt != null && itemMasterExt.getMatHandlingLifeMinutes() != null && itemMasterExt.getMatHandlingLifeMinutes() == 0
+                    && matAllocRecToUpdate.getHandlingLifeExpirationDate() != null) {
                 matAllocRecToUpdate.setRemHandlingLifeMinCure(dateUtils.getDifferenceBetweenDatesInMinutes(now, matAllocRecToUpdate.getHandlingLifeExpirationDate()));
                 matAllocRecToUpdate.setHandlingLifeExpirationDate(null);
                 needToUpdate = true;
