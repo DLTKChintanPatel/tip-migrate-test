@@ -162,7 +162,7 @@ public class AgentUtil {
     }
 
     public static boolean isAgentUsingRestService(String mrpType, String mrpVersion) {
-        return mrpType.equals(EnumTypes.MRP_TYPE.SAP.getValue()) ;
+        return mrpType.equals(EnumTypes.MRP_TYPE.SAP.getValue()) || mrpType.equals(EnumTypes.MRP_TYPE.D365.getValue()) ;
                // (mrpType.equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && mrpVersion.startsWith("V8"));
     }
 
