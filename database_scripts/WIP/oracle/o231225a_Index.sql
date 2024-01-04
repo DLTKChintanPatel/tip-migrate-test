@@ -272,21 +272,21 @@ BEGIN
         END;
 
         --12. G_AGENT_LOG
-        BEGIN
-		    Execute IMMEDIATE 'DROP INDEX G_AGENT_LOG_PK';
-		EXCEPTION
-		WHEN object_not_exists THEN
-			NULL;
-		END;
+        -- BEGIN
+		--     Execute IMMEDIATE 'DROP INDEX G_AGENT_LOG_PK';
+		-- EXCEPTION
+		-- WHEN object_not_exists THEN
+		-- 	NULL;
+		-- END;
 
-        BEGIN
-            Execute IMMEDIATE 'CREATE UNIQUE INDEX G_AGENT_LOG_ID_PK ON G_AGENT_LOG ("LOG_ID")';
-        EXCEPTION
-        WHEN object_exists THEN
-            NULL;
-		WHEN column_list_indexed THEN
-			NULL;
-        END;
+        -- BEGIN
+        --     Execute IMMEDIATE 'CREATE UNIQUE INDEX G_AGENT_LOG_ID_PK ON G_AGENT_LOG ("LOG_ID")';
+        -- EXCEPTION
+        -- WHEN object_exists THEN
+        --     NULL;
+		-- WHEN column_list_indexed THEN
+		-- 	NULL;
+        -- END;
 
         --14. Problem G_VENDOR_SUBTIERS_HIST001 is unique in hbm but not in dev_sql and habib_16_1.
 
