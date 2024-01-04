@@ -31,7 +31,7 @@
             <column name="WHO_APPROVED" length="8" not-null="true"/>
         </property>
         <property name="dateApproved" type="timestamp">
-            <column name="DATE_APPROVED" length="8" not-null="true"/>
+            <column name="DATE_APPROVED" length="7" not-null="true"/>
         </property>
         <property name="overriddenFor" type="string">
             <column name="OVERRIDDEN_FOR" length="8"/>
