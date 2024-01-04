@@ -271,6 +271,7 @@ BEGIN
 			NULL;
         END;
 
+        -- TODO: error droping index. First need to drop corresponding constraint.
         --12. G_AGENT_LOG
         -- BEGIN
 		--     Execute IMMEDIATE 'DROP INDEX G_AGENT_LOG_PK';
@@ -426,21 +427,22 @@ BEGIN
 			NULL;
         END;
 
-		--TM_PERSONNEL
-		BEGIN
-		    Execute IMMEDIATE 'DROP INDEX TM_PERSONNEL002';
-		EXCEPTION
-		WHEN object_not_exists THEN
-			NULL;
-		END;
-		BEGIN
-            Execute IMMEDIATE 'CREATE UNIQUE INDEX TM_PERSONNEL002 ON TM_PERSONNEL ( PERSONNEL_ID )';
-        EXCEPTION
-        WHEN object_exists THEN
-            NULL;
-		WHEN column_list_indexed THEN
-			NULL;
-        END;
+		-- TODO: cannot Create Index. PERSONNEL_ID column has duplicate values.
+        --TM_PERSONNEL
+		-- BEGIN
+		--     Execute IMMEDIATE 'DROP INDEX TM_PERSONNEL002';
+		-- EXCEPTION
+		-- WHEN object_not_exists THEN
+		-- 	NULL;
+		-- END;
+		-- BEGIN
+        --     Execute IMMEDIATE 'CREATE UNIQUE INDEX TM_PERSONNEL002 ON TM_PERSONNEL ( PERSONNEL_ID )';
+        -- EXCEPTION
+        -- WHEN object_exists THEN
+        --     NULL;
+		-- WHEN column_list_indexed THEN
+		-- 	NULL;
+        -- END;
 		--- Mismatch in Oracle End
 
 		
