@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.CH5WhyPopup;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
@@ -80,8 +81,6 @@ import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
-import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
-import com.tiptech.tipqadatamodel.domain.CH5WhyPopup;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProject;
@@ -110,8 +109,6 @@ import com.tiptech.tipqadatamodel.dto.ChTypeToSourceDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
-import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
-import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.ProductGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProductSubgroupListRequestDTO;
@@ -120,6 +117,7 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -4970,6 +4968,9 @@ public class ComplaintHandlingService {
                 break;
             case WCA:
                 popUpDataNeededToCheck = "T".equals(chTypeObj.getFrcCmpltCaPop()) ? true : false;
+                break;
+            case WCL:
+                popUpDataNeededToCheck = "T".equals(chTypeObj.getFrcCmpltClsPop()) ? true : false;
                 break;
         }
         if (popUpDataNeededToCheck) {
