@@ -345,6 +345,134 @@ BEGIN
 		WHEN column_list_indexed THEN
 			NULL;
         END;
+
+		--NC_TYPE_EXT
+		BEGIN
+		    Execute IMMEDIATE 'DROP INDEX NC_TYPE_EXT001';
+		EXCEPTION
+		WHEN object_not_exists THEN
+			NULL;
+		END;
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX NC_TYPE_EXT001 ON NC_TYPE_EXT ( BUSINESS_UNIT, TYPE_CODE )';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+		WHEN column_list_indexed THEN
+			NULL;
+        END;
+
+		--RI_SUB_TIER_ASSOCIATION
+		BEGIN
+		    Execute IMMEDIATE 'DROP INDEX RI_SUB_TIER_ASSOCIATION';
+		EXCEPTION
+		WHEN object_not_exists THEN
+			NULL;
+		END;
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX RI_SUB_TIER_ASSOCIATION ON RI_SUB_TIER_ASSOCIATION ( RI_RECORD_PK, BUSINESS_UNIT, SUB_TIER_SUPPLIER_NAME, SUB_TIER_SUPPLIER_NUMBER )';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+		WHEN column_list_indexed THEN
+			NULL;
+        END;
+
+		--SN_LOG_EVENT_SUMMARY
+		BEGIN
+		    Execute IMMEDIATE 'DROP INDEX SN_LOG_EVENT_SUMMARY001';
+		EXCEPTION
+		WHEN object_not_exists THEN
+			NULL;
+		END;
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX SN_LOG_EVENT_SUMMARY001 ON SN_LOG_EVENT_SUMMARY ( PART_NUMBER, SERIAL_NUMBER, BUSINESS_UNIT )';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+		WHEN column_list_indexed THEN
+			NULL;
+        END;
+
+		--SN_LOG_EVENT_SUMMARY_HIST
+		BEGIN
+		    Execute IMMEDIATE 'DROP INDEX SN_LOG_EVENT_SUMMARY_HIST001';
+		EXCEPTION
+		WHEN object_not_exists THEN
+			NULL;
+		END;
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX SN_LOG_EVENT_SUMMARY_HIST001 ON SN_LOG_EVENT_SUMMARY_HIST ( PART_NUMBER, SERIAL_NUMBER, BUSINESS_UNIT, REVISION )';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+		WHEN column_list_indexed THEN
+			NULL;
+        END;
+
+		--SR_ATTACHMENTS
+		BEGIN
+		    Execute IMMEDIATE 'DROP INDEX SR_ATTACHMENTS002';
+		EXCEPTION
+		WHEN object_not_exists THEN
+			NULL;
+		END;
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX SR_ATTACHMENTS002 ON SR_ATTACHMENTS ( ATTACHMENT_GRP )';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+		WHEN column_list_indexed THEN
+			NULL;
+        END;
+
+		--STG_ALT_ITEM
+		BEGIN
+		    Execute IMMEDIATE 'DROP INDEX STG_ALT_ITEM_ID';
+		EXCEPTION
+		WHEN object_not_exists THEN
+			NULL;
+		END;
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX STG_ALT_ITEM_PK ON STG_ALT_ITEM ( STG_ALT_ITEM_ID )';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+		WHEN column_list_indexed THEN
+			NULL;
+        END;
+
+		--STG_PO_LINE_ITEM
+		BEGIN
+		    Execute IMMEDIATE 'DROP INDEX STG_PO_LINE_ITEME_PK';
+		EXCEPTION
+		WHEN object_not_exists THEN
+			NULL;
+		END;
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX STG_PO_LINE_ITEM_PK ON STG_PO_LINE_ITEM ( PO_LINE_ITEM_ID )';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+		WHEN column_list_indexed THEN
+			NULL;
+        END;
+
+		--TM_PERSONNEL
+		BEGIN
+		    Execute IMMEDIATE 'DROP INDEX TM_PERSONNEL002';
+		EXCEPTION
+		WHEN object_not_exists THEN
+			NULL;
+		END;
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX TM_PERSONNEL002 ON TM_PERSONNEL ( PERSONNEL_ID )';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+		WHEN column_list_indexed THEN
+			NULL;
+        END;
 		--- Mismatch in Oracle End
 
 		
@@ -525,16 +653,6 @@ BEGIN
 		END;
 		BEGIN
             Execute IMMEDIATE 'CREATE UNIQUE INDEX LABEL_SN_INSP_PK ON LABEL_SN_INSP (LABEL_SN_INSP_ID)';
-        EXCEPTION
-        WHEN object_exists THEN
-            NULL;
-		WHEN column_list_indexed THEN
-			NULL;
-        END;
-
-		--NC_TYPE_EXT
-		BEGIN
-            Execute IMMEDIATE 'CREATE  INDEX NC_TYPE_EXT001 ON NC_TYPE_EXT ( BUSINESS_UNIT, TYPE_CODE )';
         EXCEPTION
         WHEN object_exists THEN
             NULL;
