@@ -11821,3 +11821,4 @@ SUM_OF_RECORDS_IS_GREATER_THAN_REMAINING_QTY = Sum of records is greater than th
 NEW_INVENTORY_ITEM_NUMBER = New Inventory Item Number
 REMAINING_QUANTITY_REQUIRED = Remaining Quantity Required
 QTY_TO_ALLOCATE_IS_GREATER_THAN_REMAINING_QTY_CONTINUE = The Quantity to Allocate is greater than the associated Inventory Master Record's Remaining Container Quantity. Do you wish to continue?
+SAP_COMPLETED_RECEIVER_DISPOSIOTIONS_PARAMETER_ENABLE_WARNING= The SAP ECC interface only supports sending "Completed Receiver Dispositions" Do you want the system to automatically enable this business unit parameter? Disabling or not using this feature while running this interface may cause issues with your outbound receiving inspection transactions.\n\nSelecting 'Yes' will enable the parameter if it's currently not enabled,\nselecting 'No' will leave it in it's current state.
