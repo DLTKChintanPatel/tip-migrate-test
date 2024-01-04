@@ -157,7 +157,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgSerialAssign.setOperation(operation);
         stgSerialAssign.setSerialnum(serialAssignObject.get("inventSerialId").asText());
         stgSerialAssign.setPartNumber(serialAssignObject.get("ItemId").asText());
-        stgSerialAssign.setWorkOrder(serialAssignObject.get("ReferenceCategory").asText()); // TODO: REFERENCEID is also provided as field name
+        stgSerialAssign.setWorkOrder(serialAssignObject.get("ReferenceId").asText());
         stgSerialAssign.setLotCode(serialAssignObject.get("inventBatchId").asText());
         stgSerialAssign.setHostOrganization(serialAssignObject.get("dataAreaId").asText());
         stgSerialAssign.setHostLastImportDate(new Date(serialAssignObject.get("TT_CreatedDateTime").asLong()));
@@ -195,7 +195,8 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgWoPickList;
     }
 
-    public StgBomUpper populateBomUpperFromJSON(JsonNode bomUpperObject, StgBomUpper stgBomUpper, AgentInfoDTO agentInfo, boolean isWorkOrderSub) throws ParseException {
+    public StgBomUpper populateBomUpperFromJSON(JsonNode bomUpperObject, StgBomUpper stgBomUpper, AgentInfoDTO agentInfo, boolean isWorkOrderSub,
+                                                StgWorkOrder stgWorkOrder) throws ParseException {
         stgBomUpper.generateDefaultValues(agentInfo);
         if (isWorkOrderSub) {
             stgBomUpper.setAttachmentGrp(0);
@@ -204,6 +205,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgBomUpper.setBomConfigId(bomUpperObject.get("SourceBOMId").asText());
             stgBomUpper.setHostLastModifiedDate(getDateObjectFromHostRecord(bomUpperObject.get("TTModifiedDateTime_ProdBOM")));
             stgBomUpper.setHostOrganization(bomUpperObject.get("dataAreaId").asText());
+            stgBomUpper.setWorkOrder(stgWorkOrder.getWorkOrder());
         } else {
             stgBomUpper.setAttachmentGrp(0);
             stgBomUpper.setUlPartNumber(bomUpperObject.get("ManufacturedItemNumber").asText());
