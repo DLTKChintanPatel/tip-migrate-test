@@ -462,6 +462,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	assignDatafromOtherModToCa(): void {
 		this.caRecord = this.stateParams.caDataInfo.caRecordParams.correct;
 		this.caRecord.modLinkNum = this.stateParams.caDataInfo.caRecordParams.modLinkNum;
+		this.caRecord.modLinkSn = this.stateParams.caDataInfo.caRecordParams.moduleSn;
 		this.caData.caResults = this.caRecord;
 		this.caRecord.canumber = this.caRecord ? this.caRecord.caType + '-NEW' : 'CA-NEW';
 		this.loadCustomDataFromOtherModule = true;
