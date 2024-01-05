@@ -2591,7 +2591,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             }
 
             if (this.caData.caTypes.typeDisPopup == 82) {
-				this.openPopup82(this.isStatusViewOnly, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter);
+				this.openPopup82(this.isStatusViewOnly, this.caRecord, (this.caType.frcCmpltCaPop === 'T') ? true : false, this.caLineItem.caLetter);
 			}
         }
     }
@@ -2711,7 +2711,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
     shouldDisablePopUpDetailsButton() {
         return this.caData?.caTypes?.typeCaPopup == null || (this.caData?.caTypes?.typeCaPopup != null && this.caData?.caTypes?.typeCaPopup == 0)
-        || this.caLineItem?.caLetter == null;
+        || this.caLineItem?.caLetter == null || !this.caRecord || this.caRecord?.caStatus !== 'WCA';
     }
 
     shouldHidePopUpDetailsButton() {

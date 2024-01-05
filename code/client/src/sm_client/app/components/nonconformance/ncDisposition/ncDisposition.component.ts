@@ -156,6 +156,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    addedNewLine: boolean;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element)
     }
@@ -1872,6 +1873,12 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.openPopup67();
                 }
 
+                let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyDisPop == 'T' && this.ncType.typeDisPopup == 84) : false;
+                if (this.addedNewLine && isAutoDisplayPopup84) {
+                    this.openPopup84(false, this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter);
+                }
+                this.addedNewLine = false;
+
                 if(data.viewLetterList) {
                     this.domain.ncData.viewLetterList = data.viewLetterList;
                 }
@@ -2922,7 +2929,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     changeState(): void {
         this.clearSelectedLetterAndLine();
         if (this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS') {
-            let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyClsPop == 'T'  && this.ncType.typeClsPopup == 84) : false;
+            let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyClsPop == 'T'  && this.ncType.typeClsPopup == 84 && this.ncRecord.ncStatus == 'WCL') : false;
             super.navigateToPage( 'ncclosure' , { "autoDisplayPopup84": isAutoDisplayPopup84 });
         } else if (this.ncRecord.ncStatus == 'WA') {
             super.navigateToPage('ncapprovals');
@@ -3097,6 +3104,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         } else {
             this.selectedLetter  = this.letterList[0];
             if (!listNullOrEmpty(this.ncData.nclinesD)) {
+                this.addedNewLine = false;
                 this.saveData().then(() => {
                     this.addLetter();
                 }).catch(() => {
@@ -3223,7 +3231,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "ncInvestigation":            '',
                 "customerReportable":         'T'
             };
-
+        this.addedNewLine = true;
         this.getAllocatedBasedOnLetter().then(() => {
             this.populateCodes();
             this.setNcLineItemFieldsIncaseLost(causeCodeToFill, disposition, dispPn, dispPnSn, referenceDesignator, null);
@@ -3332,6 +3340,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.getChildNc();
         this.updateViews();
         this.populateCodes();
+        this.addedNewLine = false;
     }
 
     checkModifyNclineD(): void {
