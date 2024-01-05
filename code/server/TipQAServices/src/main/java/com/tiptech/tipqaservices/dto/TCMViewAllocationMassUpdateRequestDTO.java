@@ -33,6 +33,10 @@ public class TCMViewAllocationMassUpdateRequestDTO extends BaseRequestDTO {
     private List<Long> imMaterialAllocationPkList;
     private String massComments;
     private Long attachmentGroup;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date newHandlingLifeExpirationDate;
+    private Long newRemainingHandlingLifeMinutes;
 
     public Date getNewShelfLifeExpirationDate() {
         return newShelfLifeExpirationDate;
@@ -112,5 +116,21 @@ public class TCMViewAllocationMassUpdateRequestDTO extends BaseRequestDTO {
 
     public void setAttachmentGroup(Long attachmentGroup) {
         this.attachmentGroup = attachmentGroup;
+    }
+
+    public Date getNewHandlingLifeExpirationDate() {
+        return newHandlingLifeExpirationDate;
+    }
+
+    public void setNewHandlingLifeExpirationDate(Date newHandlingLifeExpirationDate) {
+        this.newHandlingLifeExpirationDate = newHandlingLifeExpirationDate;
+    }
+
+    public Long getNewRemainingHandlingLifeMinutes() {
+        return newRemainingHandlingLifeMinutes;
+    }
+
+    public void setNewRemainingHandlingLifeMinutes(Long newRemainingHandlingLifeMinutes) {
+        this.newRemainingHandlingLifeMinutes = newRemainingHandlingLifeMinutes;
     }
 }

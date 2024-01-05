@@ -58,6 +58,11 @@ public class ViewTransactionDTO {
     private String workOrder;
     private String locationCode;
     private String parentInventoryItemNumber;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date handlingLifeExpirationDate;
+    private Long handlingLifeMinutes;
+    private Long remainingHandlingLifeMinutes;
 
     //RI_PO_LINE_ITEM
     private String supplier;
@@ -136,6 +141,11 @@ public class ViewTransactionDTO {
         this.transactionSn = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;i++;
         this.statusType = (String) element[i++];
         this.shelfLifeWipExpirationDate = (Date)element[i++];
+        this.remainingHandlingLifeMinutes = element[i]!= null? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.handlingLifeExpirationDate = (Date) element[i++];
+        this.handlingLifeMinutes = element[i]!= null? ((BigDecimal)element[i]).longValue() : null;
+        i++;
         this.dateRevised = (Date) element[i++];
         this.revisedBy = (String) element[i++];
         this.roomTemperatureExpirationDate = (Date) element[i++];
@@ -146,5 +156,6 @@ public class ViewTransactionDTO {
         if(this.requalificationLimit != null && this.requalificationPerformed != null) {
             this.requalificationsAllowed = (this.requalificationLimit - this.requalificationPerformed) > 0;
         }
+
     }
 }
