@@ -66,12 +66,6 @@ export class DmWhereUsedService {
                 "alignment": 'center',
                 "dataField": 'linked',
                 "caption":   lang['LINKED']
-            },
-            {
-				"id":	     'dmWhereUsedGrid9',
-                "alignment": 'center',
-                "dataField": 'active',
-                "caption":   lang['ACTIVE']
             }
         ];
         return columns;

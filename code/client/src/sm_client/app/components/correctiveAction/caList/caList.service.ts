@@ -158,6 +158,7 @@ export class CaListService {
                 "alignment": 'center',
                 "dataField": 'caDateCreat',
                 "dataType": "date",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption": lang.DATE_CREATED
             },
             {

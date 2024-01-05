@@ -63,4 +63,7 @@ export interface ViewAllocationDTO {
     transactionType?: string;
     warehouse?: string;
     reasonCode?: string;
-    }
+    handlingLifeExpirationDate?: Date;
+    remainingHandlingLifeMinutes?: number;
+    remStagingLifeMinCure?: number;
+}
