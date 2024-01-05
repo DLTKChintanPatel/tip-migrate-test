@@ -4533,8 +4533,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     dataGrid.filter(opFilter);
                 }
             }
-            this.suppressHostDeAllocation = this.currentLowerLevelTransactionType.suppressHostDeAllocation;
-            this.reasonCodeList = lodash.cloneDeep(this.currentLowerLevelTransactionType.reasonCodeList);
+            if(this.currentLowerLevelTransactionType) {
+                this.suppressHostDeAllocation = this.currentLowerLevelTransactionType.suppressHostDeAllocation;
+                this.reasonCodeList = lodash.cloneDeep(this.currentLowerLevelTransactionType.reasonCodeList);
         }
     }
 

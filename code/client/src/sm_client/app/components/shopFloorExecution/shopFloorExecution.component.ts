@@ -12814,4 +12814,21 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     isRedShadeWorkOrderHeader(): boolean {
         return !isNullOrEmptyZeroAsNotNull(this.woNumber) && !this.domain.woIsActive;
     }
+    isRecordTracibilityTransactMaterialButtonDisabled(): boolean {
+        return !this.lowerLevelRowsSelected || !this.doesUserHaveSkill() || (this.isBuHostTransactionProject() && !this.getSelectedRow().llCustCode);
+    }
+
+    shouldPaintCellBackgroundInBlue(traceBy: string, componentType: string): boolean {
+        let filteredComponentTypes = ['S', 'B'];
+        return traceBy === 'T' && !isValueInList(componentType, filteredComponentTypes) && !this.doesBuHaveCostpointInterfaceProfile();
+    }
+
+    canIgnoreLowerLevel(componentType: string): boolean {
+        let filteredComponentTypes = ['S', 'B'];
+        return isValueInList(componentType, filteredComponentTypes) && this.doesBuHaveCostpointInterfaceProfile();
+    }
+
+    doesBuHaveCostpointInterfaceProfile(): boolean {
+        return this.userData.interfaceProfileListForCurrentBU.find(item => item.mrpType === 'DELTEK') != null;
+    }
 }

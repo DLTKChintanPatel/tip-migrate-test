@@ -2624,7 +2624,7 @@
                                     <label>{{vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input id="transactMaterialModalTransactionQuantity" type="text" [disabled]="disableToalQtyToAllocate" validate-number class="form-control no-spin" step="any" name="none" [(ngModel)]="transactMaterialModalTransactionQuantity" autocomplete="off" oninput="makeValidFloatingPointData(this, 10, 4)"/>
+                                    <input id="transactMaterialModalTransactionQuantity" type="number" [disabled]="disableToalQtyToAllocate" validate-number class="form-control no-spin" step="any" name="none" [(ngModel)]="transactMaterialModalTransactionQuantity" autocomplete="off" oninput="makeValidFloatingPointData(this, 10, 4)"/>
                                 </div>
                             </div>
                         </div>
