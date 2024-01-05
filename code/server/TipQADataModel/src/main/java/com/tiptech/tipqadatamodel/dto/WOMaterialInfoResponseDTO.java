@@ -4,6 +4,7 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import com.tiptech.tipqadatamodel.util.UnixDateDeserializer;
 import lombok.Getter;
@@ -75,6 +76,9 @@ class Child {
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date materialHandlingExpirationDate;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
+    private Date handlingLifeExpiresAt;
 
     Child(MaterialInfoQueryResultDTO dto) {
         setWorkOrder(dto.getWorkOrder());
