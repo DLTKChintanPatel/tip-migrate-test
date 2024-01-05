@@ -37,7 +37,6 @@ import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeTaskPlanTempRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeTaskPlanTempRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypesForReportResponseDTO;
-import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -88,9 +87,6 @@ public class ApqTypeService {
 
     @Autowired
     private ApqProcessReportDAO apqProcessReportDAO;
-
-    @Autowired
-    private DMDocumentService dmDocumentService;
 
     public ApqTypeResponseDTO getApqTypeList(BaseRequestDTO request) {
         ApqTypeResponseDTO response = new ApqTypeResponseDTO();
@@ -195,11 +191,6 @@ public class ApqTypeService {
             // TODO: Update memo hist ?
         }
         apqTypeDAO.saveOrUpdateApqType(apqType, request.isIsNew());
-        if (request.getUseHistory()) {
-            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(apqType.getAttachmentGrp(), "APQ",
-                    apqType.getBusinessUnit(), "A", false);
-            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
-        }
         response.setApqType(apqType);
         return response;
     }
@@ -212,9 +203,6 @@ public class ApqTypeService {
         } else {
             deleteApqTypeRelations(request.getType(), request.getBusinessUnit());
             apqTypeDAO.deleteObject(apqType);
-            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(apqType.getAttachmentGrp(), "APQ",
-                    apqType.getBusinessUnit(), "I", false);
-            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
         }
         return response;
     }

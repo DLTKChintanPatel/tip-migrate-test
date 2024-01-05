@@ -3293,7 +3293,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
-    public void deleteNcSerialMasterCascading(long ncsn, String loginid, String businessUnit, List<NcSerialMaster> serialMasterList) throws Exception {
+    public void deleteNcSerialMasterCascading(long ncsn, String loginid, String businessUnit, List<NcSerialMaster> serialMasterList, BigDecimal totalOrderQtyToRemove) throws Exception {
         // Lots of things need to occur, so wrapping this all in 1 transaction
         // so we can effectively commit / rollback the entire transaction
 
@@ -3346,7 +3346,7 @@ public class NonconformanceDAO extends BaseDAO {
                 }
 
                 Nonconform nonconform = getNonconformance(ncsn, businessUnit);
-                BigDecimal newCount = nonconform.getNcLotQty().subtract(BigDecimal.valueOf(serialCnt));
+                BigDecimal newCount = nonconform.getNcLotQty().subtract(totalOrderQtyToRemove);
                 nonconform.setNcLotQty(newCount);
                 if(nonconform.getNcQtyInsp() != null) {
                 newCount = nonconform.getNcQtyInsp().subtract(BigDecimal.valueOf(serialCnt));
@@ -3438,7 +3438,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
-    public void insertNcSerialMasterCascading(long ncsn, String businessUnit, String loginId, List<NcSerialMaster> serialMasterList, List<String> selectedNcLetterLines) throws Exception {
+    public void insertNcSerialMasterCascading(long ncsn, String businessUnit, String loginId, List<NcSerialMaster> serialMasterList, List<String> selectedNcLetterLines, BigDecimal totalOrderQtyToAdd) throws Exception {
         Session session = sessionFactory.getCurrentSession();
 
         try {
@@ -3451,7 +3451,7 @@ public class NonconformanceDAO extends BaseDAO {
             }
 
             Nonconform nonconform = getNonconformance(ncsn, businessUnit);
-            BigDecimal newCount = nonconform.getNcLotQty().add(transQty);
+            BigDecimal newCount = nonconform.getNcLotQty().add(totalOrderQtyToAdd);
             nonconform.setNcLotQty(newCount);
             /**
              * 01/04/2019 : The following logic seems to be wrong based on discussion with predrag.

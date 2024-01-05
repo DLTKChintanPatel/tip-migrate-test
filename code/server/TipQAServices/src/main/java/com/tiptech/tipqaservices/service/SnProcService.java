@@ -457,6 +457,9 @@ public class SnProcService {
         snProcRequestDTO.setDefectQty(snTrans.getDefectQty());
         snProcRequestDTO.setDateCodeQuantity(snTrans.getDateCodeQuantity());
         snProcRequestDTO.setOperator(userInfo.getLoginId());
+        if("IPSCRAP".equals(snTrans.getDefectnum())) {
+            snProcRequestDTO.setDefectCode(snTrans.getDefectnum());
+        }
         response = executeSnProc( snProcRequestDTO, false, isFromInterface );
 //        }
 
