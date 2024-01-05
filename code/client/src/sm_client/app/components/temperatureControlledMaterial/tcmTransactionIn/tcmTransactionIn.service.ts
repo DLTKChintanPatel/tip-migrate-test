@@ -147,7 +147,7 @@ export class TcmTransactionInService {
                 "alignment":    'center',
                 "dataField":    'remainingRoomMinutes',
                 "allowEditing": false,
-                "caption":      lang.REMAINING_ROOM_MINUTES
+                "caption":      lang.REMAINING_MECHANICAL_LIFE_MINUTES
             },
             {
                 "alignment":    'center',
@@ -179,6 +179,12 @@ export class TcmTransactionInService {
                 "dataField":    'remainingContainerQty',
                 "allowEditing": false,
                 "caption":      lang["REMAINING_CONTAINER_QTY"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'remainingHandlingLifeMinutes',
+                "allowEditing": false,
+                "caption":      lang.REMAINING_HANDLING_LIFE_MINUTES
             },
         ];
         return columns;

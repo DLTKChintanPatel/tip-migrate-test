@@ -11,6 +11,5 @@ export interface DmWhereUsed extends DomainBase {
     planRevision?: string;
     operationCode?: string;
     linked?: string;
-    active?: string;
     businessUnit?: string;
 }

@@ -962,7 +962,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             {
                 "id":                      "initMachHandlExpInSfe",
                 "elementType":             "checkbox",
-                "displayLabelID":          "RECORDING_OF_THIS_ASSET_IN_SFE_INITS_MECHANICAL_HANDLING_LIFE_EXPIRATION",
+                "displayLabelID":          "RECORDING_OF_THIS_ASSET_IN_SFE_INITIATES_STAGING_LIFE_EXPIRATION",
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,

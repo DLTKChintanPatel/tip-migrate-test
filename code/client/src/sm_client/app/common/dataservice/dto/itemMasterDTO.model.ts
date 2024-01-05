@@ -121,4 +121,8 @@ export interface ItemMasterDTO {
     inspRequiredBoolean?: boolean;
     riPlanningRequiredBoolean?: boolean;
     itemTypeFullName?: string;
-}
+    storageLifeDays?: number;
+    handlingLifeMinutes?: number;
+    handlingLifeWarningMinutes?: number;
+
+ }

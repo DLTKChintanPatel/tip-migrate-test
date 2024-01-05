@@ -878,7 +878,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         if (this.ncRecord.ncStatus == 'CLS') {
             // this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncclosure', {}, { reload: true });
             this.clearSelectedLetterAndLine();
-            super.navigateToPage( 'ncclosure' , { "autoDisplayPopup84": false });
+            super.navigateToPage( 'ncclosure' , { "autoDisplayPopup84": false }, true );
             if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
                 this.tipSharedService.uiRouter.stateService.go('app.sourceinspection.sourceresults');
             } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {

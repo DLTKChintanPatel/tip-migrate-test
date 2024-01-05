@@ -15,7 +15,7 @@ import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAm
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
 
-type modifiedType = "poReleaseNum" | "dateOfInventory" | "shelfLifeExpirationDate" | "lifeLimitExpDate";
+type modifiedType = "poReleaseNum" | "dateOfInventory" | "shelfLifeExpirationDate" | "lifeLimitExpDate" | "storageLifeExpirationDate";
 
 export type keyValueType = {
     displayValue: string,
@@ -31,6 +31,7 @@ export interface TcmInventoryRecordType extends Omit<TCMInventoryRecordDTOExtene
     contract?: string;
     priorityRating?: string;
     dateOfReceiver?: string | Date;
+    storageLifeExpirationDate?: string | Date;
 };
 
 
