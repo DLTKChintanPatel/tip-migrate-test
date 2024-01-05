@@ -462,12 +462,6 @@ public class NonconformanceGeneralDAO extends BaseDAO {
 
     }
 
-    public NcTaskPlanTemplateLower getNcTaskPlanTemplateLowerByPk(long ncTaskPlanTemplateLowPk) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "ncTaskPlanTemplateLowPk", ncTaskPlanTemplateLowPk));
-        return querySingle(NcTaskPlanTemplateLower.class, conditions);
-    }
-
     public Boolean deleteTaskCodeTemplateData(Long ncTaskPlanTemplateLowPk) {
         Session session = sessionFactory.getCurrentSession();
 

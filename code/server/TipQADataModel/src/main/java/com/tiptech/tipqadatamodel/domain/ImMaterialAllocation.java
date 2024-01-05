@@ -54,11 +54,17 @@ public class ImMaterialAllocation {
     private BigDecimal issuedQuantity;
     private String location;
     private String reasonCode;
-    
     private String invAbbr;
     private String warehouse;
     private String customerCode;
     private String transactionType;
+    private Long remainingHandlingLifeMinutes;
+    private Long handlingLifeMinutes;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date handlingLifeExpirationDate;
+
+    private Long remStagingLifeMinCure;
 
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;
@@ -285,39 +291,71 @@ public class ImMaterialAllocation {
     public void setReasonCode(String reasonCode) {
         this.reasonCode = reasonCode;
     }
-    
+
     public String getInvAbbr() {
         return invAbbr;
     }
-    
+
     public void setInvAbbr(String invAbbr) {
         this.invAbbr = invAbbr;
     }
-    
+
     public String getWarehouse() {
         return warehouse;
     }
-    
+
     public void setWarehouse(String warehouse) {
         this.warehouse = warehouse;
     }
-    
+
     public String getCustomerCode() {
         return customerCode;
     }
-    
+
     public void setCustomerCode(String customerCode) {
         this.customerCode = customerCode;
     }
-    
+
     public String getTransactionType() {
         return transactionType;
     }
-    
+
     public void setTransactionType(String transactionType) {
         this.transactionType = transactionType;
     }
-    
+
+    public Long getRemainingHandlingLifeMinutes() {
+        return remainingHandlingLifeMinutes;
+    }
+
+    public void setRemainingHandlingLifeMinutes(Long remainingHandlingLifeMinutes) {
+        this.remainingHandlingLifeMinutes = remainingHandlingLifeMinutes;
+    }
+
+    public Long getHandlingLifeMinutes() {
+        return handlingLifeMinutes;
+    }
+
+    public void setHandlingLifeMinutes(Long handlingLifeMinutes) {
+        this.handlingLifeMinutes = handlingLifeMinutes;
+    }
+
+    public Date getHandlingLifeExpirationDate() {
+        return handlingLifeExpirationDate;
+    }
+
+    public void setHandlingLifeExpirationDate(Date handlingLifeExpirationDate) {
+        this.handlingLifeExpirationDate = handlingLifeExpirationDate;
+    }
+
+    public Long getRemStagingLifeMinCure() {
+        return remStagingLifeMinCure;
+    }
+
+    public void setRemStagingLifeMinCure(Long remStagingLifeMinCure) {
+        this.remStagingLifeMinCure = remStagingLifeMinCure;
+    }
+
     @Override
     public String toString() {
         return "ImMaterialAllocation{" +
