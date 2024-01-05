@@ -91,7 +91,9 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     ncIdentificationStateRedirectionParams: { 
         ncsn?: number; 
-        stateToReturn?: string
+        stateToReturn?: string;
+        ncCreatingFromCH?: boolean;
+        fromModule?: string;
     } = {};
     fiveWhyPopUpTitle: string;
 
@@ -1411,7 +1413,9 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                     } else {
                         this.ncIdentificationStateRedirectionParams = {
                             "ncsn": ncRecord.ncsn, 
-                            "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState()
+                            "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), 
+                            "ncCreatingFromCH": true,
+                            "fromModule" : "CH"
                         }
                         this.tipSharedService.uiRouter.stateService.go("app.nonconformance.ncidentification", this.ncIdentificationStateRedirectionParams);
                     }
@@ -1444,7 +1448,9 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                     } else {
                         this.ncIdentificationStateRedirectionParams = {
                             "ncsn": ncRecord.ncsn, 
-                            "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState()
+                            "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(),
+                            "ncCreatingFromCH": true, 
+                            "fromModule" : "CH"
                         }
                         this.tipSharedService.uiRouter.stateService.go("app.nonconformance.ncidentification", this.ncIdentificationStateRedirectionParams);
                     }

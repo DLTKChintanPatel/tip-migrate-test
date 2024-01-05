@@ -7258,7 +7258,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.tempInventoryGridData = inventoryItem;
                     let itemMaster = result.itemMaster;
                     if (!this.isNull(itemMaster.roomLifeWarningMinutes) && !this.isNull(inventoryItem.remainingRoomMinutes) && itemMaster.roomLifeWarningMinutes  > (+inventoryItem.remainingRoomMinutes)) {
-                        let warningMessage = this.getVariMessage("THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_OK");
+                        let warningMessage = this.getVariMessage("THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES_OK");
                         warningMessage = warningMessage.replace("%1%", '(' + inventoryItem.remainingRoomMinutes + ')');
                         warningMessage = warningMessage.replace("%2%", '(' + itemMaster.roomLifeWarningMinutes + ')');
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -7408,6 +7408,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.shopFloorExecutionService.getInventoryList(params).subscribe(data => {
                 if (data.inventoryList && data.inventoryList.length > 0) {
                     this.tempInventoryItemData = data.inventoryList[0];
+                    if(data.handlingLifeExpirationDate){
+                        this.tempInventoryItemData.handlingLifeExpirationDate = data.handlingLifeExpirationDate;
+                    }
                     if (this.tempInventoryItemData.inventoryStatusInactive == "T") {
                         let warnMessage = this.getVariMessage("INVENTORY_ITEM_STATUS_IS_SET_TO_INACTIVE");
                         this.messageDialogBoxService.show(warnMessage, MESSAGE_DIALOG_BOX.OK);
@@ -7468,6 +7471,16 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             this.tempInventoryItemData.dateContainerOpened = frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
                             this.isDateContainerOpenedEdit = true;
                             this.tempInventoryItemData.containerOpened = 'T';
+
+                            if(!isNullOrUndefined(this.tempInventoryItemData.handlingLifeExpirationDate)
+                                    && !isNullOrUndefined(this.tempInventoryItemData.remainingHandlingLifeMinutes)
+                                    && !isNullOrUndefined(this.tempInventoryItemData.handlingLifeWarningMinutes)){
+                                if(this.tempInventoryItemData.remainingHandlingLifeMinutes < this.tempInventoryItemData.handlingLifeWarningMinutes){
+                                    this.tempInventoryItemData.validationFailMessage = this.getVariMessage("THE_HANDLING_LIFE_EXPIRATION_DATE_IS_LESS_THAN_THE_HANDLING_LIFE_WARNING_MINUTES")
+                                                                                        .replace("%1%", this.getDateToFrmtDateDetailed(this.tempInventoryItemData.handlingLifeExpirationDate))
+                                                                                        .replace("%2%", this.tempInventoryItemData.handlingLifeWarningMinutes.toString());
+                                }
+                            }
                         }
                     }
                     setTimeout(() => {

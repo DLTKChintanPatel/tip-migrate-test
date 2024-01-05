@@ -152,6 +152,8 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
         getterMap.set(conditionalFormatMap.get("roomTemperatureExpirationDate").columnValue, (data) => frmtDateToDate(data.roomTemperatureExpirationDate));
         getterMap.set(conditionalFormatMap.get("shelfLifeWipExpirationDate").columnValue, (data) => frmtDateToDate(data.shelfLifeWipExpirationDate));
         getterMap.set(conditionalFormatMap.get("coolerExpirationDate").columnValue, (data) => frmtDateToDate(data.coolerExpirationDate));
+        getterMap.set(conditionalFormatMap.get("remainingHandlingLifeMinutes").columnValue, (data) => data.remainingHandlingLifeMinutes);
+        getterMap.set(conditionalFormatMap.get("handlingLifeExpirationDate").columnValue, (data) => frmtDateToDate(data.handlingLifeExpirationDate));
         this.conditionFormatComponent.formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.TCM_VIEW_TRANSACTION);
     }
 
