@@ -114,7 +114,7 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
                         "Operation Out Record \n" + gHostTransJSONObject.toString(), logDTO.getLogs());
                 D365OutboundResponseDTO outboundResponse = sendPostRequestForOutboundAgents(restService, url, gHostTransJSONObject, logDTO);
 
-                if(!isNullorEmpty(outboundResponse.getErrorMessage()) && !"E".equals(outboundResponse.getResponseStatus())) {
+                if(!isNullorEmpty(outboundResponse.getHasConnectionError()) && "T".equals(outboundResponse.getHasConnectionError())) {
                     break;
                 }
 
@@ -177,7 +177,7 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
                     String url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.RECEIVER_OUT_CREATE,  agentInfo);
                     D365OutboundResponseDTO outboundResponse = sendPostRequestForOutboundAgents(restService, url, receiverOutJson, logDTO);
 
-                    if(!isNullorEmpty(outboundResponse.getErrorMessage()) && !"E".equals(outboundResponse.getResponseStatus())) {
+                    if(!isNullorEmpty(outboundResponse.getHasConnectionError()) && "T".equals(outboundResponse.getHasConnectionError())) {
                         shouldProcessNextRecord = false;
                         break;
                     }
@@ -376,6 +376,7 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
                     + errorMessage, logDTO);
         } catch (ResourceAccessException ex) {
             errorMessage = EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg();
+            response.setHasConnectionError("T");
         }
         catch (Exception ex) {
             errorMessage = ex.getMessage();
