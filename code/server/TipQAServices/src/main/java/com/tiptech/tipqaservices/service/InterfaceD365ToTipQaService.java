@@ -817,6 +817,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 stgRouting.setAltOperation("N");
                 stgRouting.setRouteType("S");
                 stgRouting.setRouteReleased("F");
+                stgRouting.setRouteNumber(1L);
                 hostRoutingList.get(routeId).put(operationId, stgRouting);
             }
             StgRouting stgRouting = interfaceD365ViewsToTipQaDAO.populateRoutingFromJSON(EnumTypes.D365_AGENT_TABLE.ROUTE_OPERATION, hostRoutingList.get(routeId).get(operationId), routeOperation);
@@ -1753,8 +1754,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             D365RestService restService = getD365RestService(agentInfo);
             String workerUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.WORKER, lastRan, agentInfo);
             String userToPersonUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.USER_TO_PERSON, lastRan, agentInfo);
-            String userInformationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.USER_INFORMATION, lastRan, agentInfo);
-            String employmentUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.EMPLOYMENT, lastRan, agentInfo);
+            String userInformationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.USER_INFORMATION, lastRan, agentInfo, true, "Company");
+            String employmentUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.EMPLOYMENT, lastRan, agentInfo, true, "LegalEntityId");
             
             ArrayNode userToPersonList = getHostRecords(restService, userToPersonUrl, interfaceAgentLogDTO);
             Map<String, JsonNode> userToPersonByNameAlias =

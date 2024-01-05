@@ -239,7 +239,6 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgRouting.setOperationCode(extractText(node, "OperationId", null));
             stgRouting.setWorkOrder(extractText(node, "RouteId", null));
             stgRouting.setStepOrder(extractLong(node, "OperationNumber", 0L));
-            // stgRouting.setRoutingSequenceId(extractLong(node, "NextRouteOperationNumber", 0L));
         } else if(tableName.equals(EnumTypes.D365_AGENT_TABLE.ROUTE_VERSION)){
             stgRouting.setRouteCode(extractText(node, "RouteId", null));
             stgRouting.setRouteDesc(extractText(node, "VersionName", null));
@@ -247,7 +246,6 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgRouting.setDateModified(getDateObjectFromHostRecord(node.get("ModifiDateTime")));
             stgRouting.setHostLastModifiedDate(getDateObjectFromHostRecord(node.get("ModifiDateTime")));
             stgRouting.setHostOrganization(extractText(node, "dataAreaId", null));
-            stgRouting.setRouteNumber(extractLong(node, "RouteId", 1L)); // TODO: API sends string here. pending response from CF. setting default value given in HBM
         } else if(tableName.equals(EnumTypes.D365_AGENT_TABLE.OPERATION)){
             stgRouting.setOperationDesc(extractText(node, "OperationName", null));
             stgRouting.setStepOrderDesc(extractText(node, "OperationName", null));
