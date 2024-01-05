@@ -258,10 +258,10 @@ public class InterfaceD365Service extends InterfaceERPService {
                 agentUrl = "data/" + d365AgentServiceName.purchaseOrderHeadersV2 + "?cross-company=true&$filter=TTModifiedDateTime_PurchTable gt %lastRanDate%Z";
                 break;
             case PURCHASE_ORDER_LINE_V2:
-                agentUrl = "data/" + d365AgentServiceName.purchaseOrderLinesV2 + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.purchaseOrderLinesV2 + "?cross-company=true&$filter=TTModifiedDateTime_PurchLine gt %lastRanDate%Z";
                 break;
             case TT_QUALITY_ASSOCIATION_ENTITY:
-                agentUrl = "data/" + d365AgentServiceName.tTQualityAssociationEntity + "?cross-company=true&$filter=TTModifiedDateTime_PurchLine gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.tTQualityAssociationEntity + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
                 break;
             case TT_PURCHASE_RETURN_ORDER_HEADERS:
                 agentUrl = "data/" + d365AgentServiceName.tTPurchaseReturnOrderHeaders + "?cross-company=true&$filter=TTModifiedDateTime_PurchTable gt %lastRanDate%Z";
@@ -271,6 +271,18 @@ public class InterfaceD365Service extends InterfaceERPService {
                 break;
             case TT_PURCHASE_ORDER_LINE_NOTES:
                 agentUrl = "data/" + d365AgentServiceName.tTPurchaseOrderLineNotes + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                break;
+            case OPERATION_OUT_CREATE:
+                agentUrl = OUT_BOUND_STRING_PREFIX + d365AgentServiceName.operationOutCreate;
+                break;
+            case OPERATION_OUT_UPDATE:
+                agentUrl = OUT_BOUND_STRING_PREFIX + d365AgentServiceName.operationOutUpdate;
+                break;
+            case OPERATION_OUT_ROUTE_CLOSE_STEP:
+                agentUrl = OUT_BOUND_STRING_PREFIX + d365AgentServiceName.operationOutRouteCloseStep;
+                break;
+            case OPERATION_OUT_WO_CLOSE:
+                agentUrl = OUT_BOUND_STRING_PREFIX + d365AgentServiceName.operationOutWoClose;
                 break;
             default:
                 break;

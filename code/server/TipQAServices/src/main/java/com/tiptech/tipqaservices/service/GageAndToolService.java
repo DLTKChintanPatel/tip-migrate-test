@@ -177,7 +177,6 @@ import com.tiptech.tipqaservices.dto.ConsumableTransactionResponseDTO;
 import com.tiptech.tipqaservices.dto.CopyGtCalCritsRequestDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutResponseDTO;
-import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.ExistingCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.ExistingCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
@@ -478,13 +477,7 @@ public class GageAndToolService {
     private BusinessUnitDAO businessUnitDAO;
 
     @Autowired
-    private GtLocationDAO gtLocationDAO;
-
-    @Autowired
     private GtAssetToStockRoomRelDAO gtAssetToStockRoomRelDAO;
-
-    @Autowired
-    private DMDocumentService dmDocumentService;
 
     private void fillInStati() {
         if (inStati.size() == 0) {
@@ -1145,7 +1138,6 @@ public class GageAndToolService {
                 gtMaster.setDateModified(dateUtils.getCurrentUTCDate());
                 gtMaster.setWhoModified(userInfo.getLoginId());
                 gtMasterDao.saveOrUpdateGtMaster(gtMaster, false);
-                List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
                 if (req.isIsDeleting()) {
                     if (gtMaster.getGtMasterMtsn() != null && gtMaster.getGtMasterMtsn() > 0L) {
                         memosDAO.deleteMemo("GT", gtMaster.getBusinessUnit(), gtMaster.getGtMasterMtsn());
@@ -1156,10 +1148,6 @@ public class GageAndToolService {
                     if (gtMaster.getToolLimitationMtsn() != null && gtMaster.getToolLimitationMtsn() > 0L) {
                         memosDAO.deleteMemo("GT", gtMaster.getBusinessUnit(), gtMaster.getToolLimitationMtsn());
                     }
-                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(gtMaster.getAttachmentGrp(), "GT",
-                            gtMaster.getBusinessUnit(), "I", false));
-                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(gtMaster.getToolLimitationAttachGrp(), "GT",
-                            gtMaster.getBusinessUnit(), "I", false));
                 } else if (req.isIsReactivating()) {
                     if (gtMaster.getGtMasterMtsn() != null && gtMaster.getGtMasterMtsn() > 0L) {
                         memosDAO.activateMemo("GT", gtMaster.getBusinessUnit(), gtMaster.getGtMasterMtsn());
@@ -1170,12 +1158,7 @@ public class GageAndToolService {
                     if (gtMaster.getToolLimitationMtsn() != null && gtMaster.getToolLimitationMtsn() > 0L) {
                         memosDAO.activateMemo("GT", gtMaster.getBusinessUnit(), gtMaster.getToolLimitationMtsn());
                     }
-                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(gtMaster.getAttachmentGrp(), "GT",
-                            gtMaster.getBusinessUnit(), "A", false));
-                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(gtMaster.getToolLimitationAttachGrp(), "GT",
-                            gtMaster.getBusinessUnit(), "A", false));
                 }
-                dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
             }
         }
         if(!failedList.isEmpty()) {
@@ -5347,12 +5330,6 @@ public class GageAndToolService {
             GtCalResult gtCalResult = gtProcessDAO.getGtCalResult( dto.getBusinessUnit(), dto.getGtsn(), dto.getCritCode(), dto.getCritType(), dto.getCritSn() );
             if(gtCalResult != null) {
                 gtProcessDAO.deleteObject(gtCalResult);
-                List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
-                dmWhereUsedDTOList.add(new DmWhereUsedDTO(gtCalResult.getInstAttachmentGrp(), "GT",
-                        gtCalResult.getBusinessUnit(), null, true));
-                dmWhereUsedDTOList.add(new DmWhereUsedDTO(gtCalResult.getResultAttachmentGrp(), "GT",
-                        gtCalResult.getBusinessUnit(), null, true));
-                dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
             }
 
             List<GtNumResult> gtNumResultList = gtProcessDAO.getGtNumResultList( dto.getBusinessUnit(), dto.getGtsn(), dto.getCritCode(), dto.getCritType(), dto.getCritSn() );
@@ -6147,12 +6124,6 @@ public class GageAndToolService {
             consumableItem.setCommentsMtsn(memoService.saveMemo("GT", consumableItem.getBusinessUnit(), request.getComments(), consumableItem.getCommentsMtsn()));
         }
         gtConsumablesDAO.saveOrUpdate(consumableItem);
-        boolean rStatusChanged = !isNull(previousRecord) && !consumableItem.getRStatus().equals(previousRecord.getRStatus());
-        if (rStatusChanged) {
-            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(consumableItem.getAttachmentGrp(), "GT",
-                    consumableItem.getBusinessUnit(), consumableItem.getRStatus(), false);
-            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
-        }
         if (!isNull(previousRecord) && previousRecord.getCost() != consumableItem.getCost()) {
             GtInventory consumableInv = gtInventoryDAO.getConsumableInventoryByItemNumber(consumableItem.getItemNumber(), businessUnitList);
             if (!isNull(consumableInv)) {
@@ -6228,9 +6199,6 @@ public class GageAndToolService {
             consumableInventory.setCommentsMtsn(memoService.saveMemo("GT", consumableInventory.getBusinessUnit(), request.getComments(), consumableInventory.getCommentsMtsn()));
         }
         gtInventoryDAO.saveOrUpdate(consumableInventory);
-        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(consumableInventory.getAttachmentGrp(), "GT",
-                consumableInventory.getBusinessUnit(), consumableInventory.getRStatus(), false);
-        dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
         response.setConsumableInventory(consumableInventory);
         return response;
     }

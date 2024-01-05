@@ -47,7 +47,6 @@ import com.tiptech.tipqaservices.dto.CreateOrUpdateNcProcReportTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateUpdateDeleteNcTypeToCauseCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateUpdateDeleteNcTypeToDefectCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateUpdateDeleteNcTypeToDispCodeRequestDTO;
-import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.GetApprovalGroupByNcTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDispositionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetNcProcessReportListResponseDTO;
@@ -133,9 +132,6 @@ public class NcTypeService {
     
     @Autowired
     private  DefectCodesDAO  defectCodesDAO;
-
-    @Autowired
-    private DMDocumentService dmDocumentService;
     
     public NcTypeHistoryListResponseDTO getNcTypeHistList(NcTypeRequestDTO request){
         NcTypeHistoryListResponseDTO response = new NcTypeHistoryListResponseDTO();
@@ -710,9 +706,6 @@ public class NcTypeService {
             NcType ncTypeRecord = ncTypeDAO.getNcType(request.getTypeCode(), 0, request.getBusinessUnit());
             if(!isNull(ncTypeRecord)){
                 ncTypeDAO.deleteNcType(session, ncTypeRecord, userInfo.getLoginId());
-                DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(ncTypeRecord.getAttachmentGrp(), "NC",
-                        ncTypeRecord.getBusinessUnit(), "I", false);
-                dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO), session);
                 deleteNcTypeRelations(request.getTypeCode(), request.getBusinessUnit());
             }
             else{
