@@ -610,7 +610,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(equalOrLike("UPPER (D.DOC_TITLE)", req.getDocTitle().toUpperCase()));
             sql.append(" \n");
         }
-        if ( StringUtils.isNotEmpty( req.getDmTypeCode() ) ) {
+        if ( StringUtils.isNotEmpty( req.getDmTypeCode() )  ) {
             sql.append("AND ");
             sql.append(equalOrLike("D.DM_TYPE_CODE", req.getDmTypeCode()));
             sql.append(" \n");
