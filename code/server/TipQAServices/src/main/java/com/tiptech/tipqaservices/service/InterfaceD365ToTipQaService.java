@@ -1263,7 +1263,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
             try {
                 // handle BOM upper records
-                Map<String, StgBomUpper> hostBomUpperList = getHostBomUpperList(interfaceAgentLogDTO, agentInfo, lastRan, agentOptions.companyID);
+                Map<String, StgBomUpper> hostBomUpperList = getHostBomUpperList(interfaceAgentLogDTO, agentInfo, lastRan);
                 List<StgBomUpper> sortedHostBomUpperList = hostBomUpperList.entrySet().stream()
                                 .sorted((entry1, entry2) -> utilService.nullComparison(
                                         entry1.getValue().getHostLastModifiedDate(),
@@ -1287,7 +1287,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 }
 
                 // handle BOM lower records
-                Map<String, StgBomLower> hostBomLowerList = getHostBomLowerList(hostBomUpperList, lastRan, agentOptions.companyID, interfaceAgentLogDTO, agentInfo);
+                Map<String, StgBomLower> hostBomLowerList = getHostBomLowerList(hostBomUpperList, lastRan, interfaceAgentLogDTO, agentInfo);
                 List<StgBomLower> sortedHostBomLowerList = hostBomLowerList.entrySet().stream()
                         .sorted((entry1, entry2) -> utilService.nullComparison(
                                 entry1.getValue().getLlHostLastModifiedDate(),
@@ -1316,7 +1316,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return response;
     }
 
-    private Map<String, StgBomUpper> getHostBomUpperList(InterfaceAgentLogDTO interfaceAgentLogDTO, AgentInfoDTO agentInfo, Date lastRan, String companyId) throws Exception {
+    private Map<String, StgBomUpper> getHostBomUpperList(InterfaceAgentLogDTO interfaceAgentLogDTO, AgentInfoDTO agentInfo, Date lastRan) throws Exception {
         D365RestService restService = getD365RestService(agentInfo);
         String bomUpperV3Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.BOMUPPERSVERSIONV3, lastRan, agentInfo, true);
         ArrayNode hostBomUppers = getHostRecords(restService, bomUpperV3Url, interfaceAgentLogDTO);
@@ -1334,7 +1334,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return hostBomUpperList;
     }
 
-    private Map<String, StgBomLower> getHostBomLowerList(Map<String, StgBomUpper> hostBomUpperList, Date lastRan, String companyId, InterfaceAgentLogDTO interfaceAgentLogDTO, AgentInfoDTO agentInfo) throws Exception {
+    private Map<String, StgBomLower> getHostBomLowerList(Map<String, StgBomUpper> hostBomUpperList, Date lastRan, InterfaceAgentLogDTO interfaceAgentLogDTO, AgentInfoDTO agentInfo) throws Exception {
         D365RestService restService = getD365RestService(agentInfo);
         Map<String, StgBomLower> hostBomLowerList = new HashMap<>();
 

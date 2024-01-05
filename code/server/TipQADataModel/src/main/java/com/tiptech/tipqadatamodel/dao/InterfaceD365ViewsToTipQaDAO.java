@@ -213,10 +213,16 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 stgBomLower.setTraceByDateCode(itemMaster.getTraceByDateCode());
             }
         } else if(EnumTypes.D365_AGENT_TABLE.TRACKINGDIMENSIONGROUPS.equals(agentName)) {
-            stgBomLower.setTraceBySerialNumber("Yes".equals(bomLowerObject.get("IsSerialNumberActive").asText())? "T" : "F");
-            stgBomLower.setTraceByLotCode("Yes".equals(bomLowerObject.get("IsBatchNumberActive").asText())? "T" : "F");
+            if(isNullorEmpty(stgBomLower.getTraceBySerialNumber())){
+                stgBomLower.setTraceBySerialNumber("Yes".equals(bomLowerObject.get("IsSerialNumberActive").asText())? "T" : "F");
+            }
+            if(isNullorEmpty(stgBomLower.getTraceByLotCode())){
+                stgBomLower.setTraceByLotCode("Yes".equals(bomLowerObject.get("IsBatchNumberActive").asText())? "T" : "F");
+            }
         } else if(EnumTypes.D365_AGENT_TABLE.TRACKINGNUMBERGROUPENTITY.equals(agentName)){
-            stgBomLower.setTraceByDateCode("Yes".equals(bomLowerObject.get("InclExpectedDate").asText())? "T" : "F");
+            if(isNullorEmpty(stgBomLower.getTraceByDateCode())){
+                stgBomLower.setTraceByDateCode("Yes".equals(bomLowerObject.get("InclExpectedDate").asText())? "T" : "F");
+            }
         }
         return stgBomLower;
     }
