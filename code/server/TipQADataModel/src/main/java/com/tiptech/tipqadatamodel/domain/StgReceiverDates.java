@@ -8,11 +8,9 @@ import java.util.Date;
 public class StgReceiverDates extends StgMasterBase {
     private long stgReceiverDatesId;
     private String receiverNum;
-    private String businessUnit;
     private Date dateOrgPromised;
     private Date scheduleDate;
     private BigDecimal lotQty;
-    private String rStatus;
     private Long shipmentNum;
 
 
@@ -30,14 +28,6 @@ public class StgReceiverDates extends StgMasterBase {
 
     public void setReceiverNum(String receiverNum) {
       this.receiverNum = receiverNum;
-    }
-
-    public String getBusinessUnit() {
-      return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-      this.businessUnit = businessUnit;
     }
 
     public Date getDateOrgPromised() {
@@ -64,14 +54,6 @@ public class StgReceiverDates extends StgMasterBase {
       this.lotQty = lotQty;
     }
 
-    public String getrStatus() {
-      return rStatus;
-    }
-
-    public void setrStatus(String rStatus) {
-      this.rStatus = rStatus;
-    }
-
     public Long getShipmentNum() {
       return shipmentNum;
     }
@@ -85,11 +67,11 @@ public class StgReceiverDates extends StgMasterBase {
         return "StgReceiverDates{" +
                 "stgReceiverDatesId=" + stgReceiverDatesId +
                 ", receiverNum='" + receiverNum + '\'' +
-                ", businessUnit='" + businessUnit + '\'' +
+                ", businessUnit='" + super.getBusinessUnit() + '\'' +
                 ", dateOrgPromised=" + dateOrgPromised +
                 ", scheduleDate=" + scheduleDate +
                 ", lotQty=" + lotQty +
-                ", rStatus='" + rStatus + '\'' +
+                ", rStatus='" + super.getrStatus() + '\'' +
                 ", shipmentNum=" + shipmentNum +
                 '}';
     }
