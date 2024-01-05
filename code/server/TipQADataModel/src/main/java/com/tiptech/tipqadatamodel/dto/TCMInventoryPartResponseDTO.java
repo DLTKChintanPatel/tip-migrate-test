@@ -31,8 +31,10 @@ public class TCMInventoryPartResponseDTO extends BaseDTO {
     private Long coolerLifeWarningMinutes;
     private Long lifeLimitDays;
     private String itemMasterUom;
-
     private String shelfLifeCalcDateType;
+    private Long storageLifeDays;
+    private Long handlingLifeMinutes;
+    private Long handlingLifeWarningMinutes;
 
     public TCMInventoryPartResponseDTO() {
     }
@@ -192,5 +194,29 @@ public class TCMInventoryPartResponseDTO extends BaseDTO {
 
     public void setShelfLifeCalcDateType(String shelfLifeCaclDateType) {
         this.shelfLifeCalcDateType = shelfLifeCaclDateType;
+    }
+
+    public Long getStorageLifeDays() {
+        return storageLifeDays;
+    }
+
+    public void setStorageLifeDays(Long storageLifeDays) {
+        this.storageLifeDays = storageLifeDays;
+    }
+
+    public Long getHandlingLifeMinutes() {
+        return handlingLifeMinutes;
+    }
+
+    public void setHandlingLifeMinutes(Long handlingLifeMinutes) {
+        this.handlingLifeMinutes = handlingLifeMinutes;
+    }
+
+    public Long getHandlingLifeWarningMinutes() {
+        return handlingLifeWarningMinutes;
+    }
+
+    public void setHandlingLifeWarningMinutes(Long handlingLifeWarningMinutes) {
+        this.handlingLifeWarningMinutes = handlingLifeWarningMinutes;
     }
 }

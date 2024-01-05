@@ -32,6 +32,10 @@ public class MaterialLabel {
 
     private String inventoryStatus;
     private String allocationStatus;
+    private String storageLifeExpirationDate;
+    private String remainingHandlingLifeMinutes;
+    private String remainingContainerQty;
+    private String handlingLifeMinutes;
     public MaterialLabel() {
     }
 
@@ -266,4 +270,36 @@ public class MaterialLabel {
         this.allocationStatus = allocationStatus;
     }
 
+    public void setStorageLifeExpirationDate(String storageLifeExpirationDate) {
+        this.storageLifeExpirationDate = storageLifeExpirationDate;
+    }
+
+
+    public String getStorageLifeExpirationDate() {
+        return storageLifeExpirationDate;
+    }
+
+    public String getRemainingHandlingLifeMinutes() {
+        return remainingHandlingLifeMinutes;
+    }
+
+    public void setRemainingHandlingLifeMinutes(String remainingHandlingLifeMinutes) {
+        this.remainingHandlingLifeMinutes = remainingHandlingLifeMinutes;
+    }
+
+    public String getRemainingContainerQty() {
+        return remainingContainerQty;
+    }
+
+    public void setRemainingContainerQty(String remainingContainerQty) {
+        this.remainingContainerQty = remainingContainerQty;
+    }
+
+    public String getHandlingLifeMinutes() {
+        return handlingLifeMinutes;
+    }
+
+    public void setHandlingLifeMinutes(String handlingLifeMinutes) {
+        this.handlingLifeMinutes = handlingLifeMinutes;
+    }
 }
