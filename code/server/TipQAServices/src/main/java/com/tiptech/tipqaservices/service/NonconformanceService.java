@@ -8054,6 +8054,7 @@ public class NonconformanceService {
         List<NcMultipleWorkOrders> insertionList = new ArrayList();
         BigDecimal addedWoQty = BigDecimal.ZERO;
         BigDecimal deleteWoQty = BigDecimal.ZERO;
+        BigDecimal totalOrderQty = BigDecimal.ZERO;
 
         // rjw: Original design was to batch the insert/delete's and perform all
         //  at once. Complexity comes in from the serial # updateRelation/deletes. So
@@ -8067,6 +8068,7 @@ public class NonconformanceService {
                 NcMultipleWorkOrders workOrder = new NcMultipleWorkOrders(ncsn, element.getWorkOrder(), businessUnit, element.getAddedWoQty());
                 deletionList.add(workOrder);
                 deleteWoQty = deleteWoQty.add(element.getAddedWoQty());
+                totalOrderQty = totalOrderQty.add(element.getOrderQty());
             }
         }
 
@@ -8077,6 +8079,7 @@ public class NonconformanceService {
                 NcMultipleWorkOrders workOrder = new NcMultipleWorkOrders(ncsn, element.getWorkOrder(), businessUnit, element.getAddedWoQty());
                 insertionList.add(workOrder);
                 addedWoQty = addedWoQty.add(element.getAddedWoQty());
+                totalOrderQty = totalOrderQty.add(element.getOrderQty());
             }
         };
 
@@ -8098,13 +8101,13 @@ public class NonconformanceService {
                     List<NcSerialMaster> serialMasterList =  nonconformanceDAO.getNcSerialMasterByWorkOrder(workOrder.getWorkOrder(), businessUnit, ncsn);
                     serialMasters.addAll(serialMasterList);
                 }
-                nonconformanceDAO.deleteNcSerialMasterCascading(ncsn, userInfo.getLoginId(), businessUnit, serialMasters);
+                nonconformanceDAO.deleteNcSerialMasterCascading(ncsn, userInfo.getLoginId(), businessUnit, serialMasters, totalOrderQty);
             } else {
                 Nonconform nonconform = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
                 BigDecimal newCount = nonconform.getNcLotQty().subtract(deleteWoQty);
                 nonconform.setNcLotQty(newCount);
                 if(!isNull(nonconform.getNcQtyInsp())){
-                    newCount = nonconform.getNcQtyInsp().subtract(addedWoQty);
+                    newCount = nonconform.getNcQtyInsp().subtract(deleteWoQty);
                     nonconform.setNcQtyInsp(newCount);
                 }
                 nonconform.setNcQtyNc(aRequest.getNcQtyToAddOrRemove());
@@ -8124,7 +8127,7 @@ public class NonconformanceService {
                         serialMaster.setSn(item);
                         serialMasterList.add(serialMaster);
                     }
-                    nonconformanceDAO.insertNcSerialMasterCascading(ncsn, businessUnit, userInfo.getLoginId(), serialMasterList, aRequest.getSelectedNcLetterLines());
+                    nonconformanceDAO.insertNcSerialMasterCascading(ncsn, businessUnit, userInfo.getLoginId(), serialMasterList, aRequest.getSelectedNcLetterLines(), totalOrderQty);
                 }
             } else {
                 Nonconform nonconform = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
@@ -8371,7 +8374,11 @@ public class NonconformanceService {
                             ipRecord.getStepOrderSub(), ipTransact.getSerialNum(), ipRecord.getBusinessUnit());
                     if (snTransHist != null) {
                         snTransHist.setRetestInsp("T");
-                        snTransHist.setDefectnum("0");
+                        if("S".equals(serialNumberSaveDTO.getMrpStatus())) {
+                            snTransHist.setDefectnum("IPSCRAP");
+                        } else {
+                            snTransHist.setDefectnum("0");
+                        }
                         snTransHist.setDefectQty(0L);
                         snTransHist.setNcsn(0L);
                         snTransHist.setNcLetter(null);
