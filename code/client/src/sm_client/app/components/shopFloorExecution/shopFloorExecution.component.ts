@@ -12844,4 +12844,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let filteredComponentTypes = ['S', 'B'];
         return traceBy === 'T' && !isValueInList(componentType, filteredComponentTypes) && !this.doesBuHaveCostpointInterfaceProfile();
     }
+
+    canIgnoreLowerLevel(componentType: string): boolean {
+        let filteredComponentTypes = ['S', 'B'];
+        return isValueInList(componentType, filteredComponentTypes) && this.doesBuHaveCostpointInterfaceProfile();
+    }
+
+    doesBuHaveCostpointInterfaceProfile(): boolean {
+        return this.userData.interfaceProfileListForCurrentBU.find(item => item.mrpType === 'DELTEK') != null;
+    }
 }
