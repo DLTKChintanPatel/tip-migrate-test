@@ -2090,7 +2090,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             }
 
             this.domain.stateToReturn = null;
-            if (!isNullOrEmpty(this.domain.modLinkNc) && !this.domain.isShopFloorNc) {
+            if (!isNullOrEmpty(this.domain.modLinkNc) && this.domain.modLinkNc != "SFE") {
                 this.domain.stateToReturn = this.domain.parentStateToReturn;
             }
             

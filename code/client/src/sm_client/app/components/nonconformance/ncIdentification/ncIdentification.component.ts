@@ -399,6 +399,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     isAssocWoDeleting: boolean;
     stateName: string;
     showPartSerialCombModal: boolean = false;
+    serialChange: boolean = false;
     
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -608,12 +609,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         this.getAssociatedWo();
                         this.serialMasterList = this.ncData.serialMaster;
                     }
-                    if(this.showPartSerialCombModal) {
-                        this.loadTraceBySerialGridData();
-                        this.isDuplicateSerialExistInOtherNC();
+                    if(this.showPartSerialCombModal || this.stateParams.ncCreatingFromCH) {
+                        this.stateParams.ncCreatingFromCH = false;
+                        this.checkDuplicateSerialsInOtherNC();
+                       
                     }
                 }
             });
+            this.domain.isNcCreating = false;
         } else {
             this.ncData = this.domain.getNcData();
             this.serialMasterList = this.ncData.serialMaster;
@@ -1232,10 +1235,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                 });
         }
-        if(!isNullOrEmpty(this.ncRecord.ncPn) && this.traceBySerialGridData.length != 0 && this.domain.ncType.notifyPriorSnPnUsage == "T") {
-            this.showPartSerialCombModal = true;
-            this.isDuplicateSerialExistInOtherNC();
-        }
     }
 
     getNcRecordInfo(data: NcCreateAndUpdateRequestDTO, preventToChangeState: boolean = false): Promise<void> {
@@ -1285,6 +1284,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         this.paDateCheckedStatus = null;
                         this.isPaCommentsUpdating = false;
                         this.paUpdatedComments = null;
+                        if(this.serialChange) {
+                            this.checkDuplicateSerialsInOtherNC();
+                            this.serialChange = false;
+                        }
                     } else if (preventToChangeState) {
                         this.updateViews();
                         this.ncDataWasSaved();
@@ -1292,9 +1295,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         // this.domain.setNcType({});
                         super.ncDataWasSaved();
                         if (!this.stateParams.isCreateFromOtherMod && !this.showPartSerialCombModal) {
-                             let isautoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 84) : false;
-                             super.navigateToPage('ncdiscrepancy', {'autoDisplayPopup84': isautoDisplayPopup84});
-                        }
+                             this.checkDuplicateSerialsInOtherNC();
+                            }
                     }
                     if (this.userData.restrictSupplier) {
                         this.getDefaultContacts();
@@ -2050,6 +2052,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     traceBySerialOk(disableValidateSerial: boolean = false, confirm: boolean = false): void {
+        this.serialChange = true;
         this.disableValidateSerial = disableValidateSerial;
         if (this.traceBySerialGridData.length == 0 && !confirm) {
             this.warningMessage = this.vari[0].NO_SERIAL_NUMBER_WARN;
@@ -2069,9 +2072,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.validateTraceBySerial().then(success => {
                     if (success) {
                         hideModal('#traceBySerial');
-                        if(!isNullOrEmpty(this.ncRecord.ncPn) && this.traceBySerialGridData.length != 0 && this.domain.ncType.notifyPriorSnPnUsage == "T") {
-                            this.showPartSerialCombModal = true;
-                        }
                         this.processNextFromSerialModel();
                     }
                 });
@@ -2095,14 +2095,27 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
-    processToDiscrepancy() {
-        super.navigateToPage('ncdiscrepancy');
+    checkDuplicateSerialsInOtherNC() {
+        if(!isNullOrEmpty(this.ncRecord.ncPn) && this.serialMasterList.length != 0 && this.domain.ncType.notifyPriorSnPnUsage == "T") {
+            this.showPartSerialCombModal = true;
+            this.isDuplicateSerialExistInOtherNC();
+        } else {
+            this.processToDiscrepancy();
+        }
+        
+    }
+
+    processToDiscrepancy () {
+        if (this.stateParams.fromModule != "CH") {
+            let isautoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 84) : false;
+            super.navigateToPage('ncdiscrepancy', {'autoDisplayPopup84': isautoDisplayPopup84});
+        }
     }
 
     isDuplicateSerialExistInOtherNC(): void {
         this.ncSerialListGridConfig = this.getNcSerialListGridConfigs();
         let serialList = [];
-        serialList = this.traceBySerialGridData.map(item => item.serialNumber);
+        serialList = this.serialMasterList.map(item => item.serialNumber);
         let params: NcSerialListRequestDTO = {
             "partNumber":   this.ncRecord.ncPn,
             "serialList":   serialList,
@@ -2113,8 +2126,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage( data.message ), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (data.serialList.length !== 0) {
-                        this.ncSerialListGridData = data.serialList;
+                    this.ncSerialListGridData = data.serialList;
+                    this.ncSerialListGridData =   this.ncSerialListGridData.filter( row => row.ncnumber != this.ncRecord.ncnumber );
+                    if ( this.ncSerialListGridData.length !== 0) {
                         showModal('#NcSerialList');
                     } else {
                         this.processToDiscrepancy();
@@ -2124,9 +2138,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     twoPaneDone(autoAssign?: boolean, confirm?: boolean): void {
+
         $log.info("twoPaneDone");
         let transactSnBySerial = {};
         let serialByTransactSn = {};
+        this.serialChange = true;
         if (!listNullOrEmpty(this.ncSerialMasterList)) {
             for ( let i = 0; i < this.ncSerialMasterList.length; i++ ) {
                 serialByTransactSn[this.ncSerialMasterList[i].ncTransactSn] = this.ncSerialMasterList[i].sn;
@@ -7029,6 +7045,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             this.domain.setNcData(ncData);
                             this.ncData = this.domain.getNcData();
                             this.ncRecord = ncData.ncRecord;
+                            this.serialMasterList = ncData.serialMaster;
                             this.setHoldRelData();
                             this.updateWithNcRecord(this.ncRecord);
                             this.updateViews();
@@ -7671,9 +7688,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     //let self = this;
                     if (this.ncRecord.ncsn || ncsn) {
                         this.domain.setNcData(ncData);
+                        this.ncRecord = ncData.ncRecord;
                         this.ncData = this.domain.getNcData();
                     }
-                    super.navigateToPage('ncdiscrepancy');
+                    this.checkDuplicateSerialsInOtherNC();
                 }
             });
     }
@@ -7921,7 +7939,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.domain.modLinkNc = this.domain.getNcData().ncRecord.modLinkFrom;
             hideModal('#NcSerialList');
             if (!this.domain.isShopFloorNc) {
-                this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": data.ncsn,"fromPartSerialModal": false, "stateToReturn": this.stateName });
+                this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": data.ncsn,"fromPartSerialModal": false, "stateToReturn": this.stateName, "ncCreatingFromCH": false });
             } else {
                 this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": data.ncsn,"fromPartSerialModal": false, "stateToReturn": this.stateName });
             }
