@@ -7029,6 +7029,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             this.domain.setNcData(ncData);
                             this.ncData = this.domain.getNcData();
                             this.ncRecord = ncData.ncRecord;
+                            this.serialMasterList = ncData.serialMaster;
                             this.setHoldRelData();
                             this.updateWithNcRecord(this.ncRecord);
                             this.updateViews();
