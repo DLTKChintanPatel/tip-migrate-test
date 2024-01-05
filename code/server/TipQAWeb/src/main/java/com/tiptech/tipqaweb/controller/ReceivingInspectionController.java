@@ -1096,7 +1096,7 @@ public class ReceivingInspectionController {
     public RiResultSaveResponseDTO saveRiResult(@RequestBody RiResultSaveRequestDTO req) {
         RiResultSaveResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"RIfrmRiRecord70"};
+        String[] menuAccessMapValues = {"RIfrmRiRecord70", "RIfrmRIInspect2"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
