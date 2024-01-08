@@ -391,6 +391,36 @@
                 </div>
             </div>
         </div>
+        <div class="row">
+            <div class="col-xs-4">
+                <div class="row">
+                    <label>{{vari[0].HANDLING_LIFE_MINUTES}}</label>
+                </div>
+                <div class="row">
+                    <input id='handlingLifeMinutes' class="form-control" [disabled]="true" type="text" validate-number [(ngModel)]="record.handlingLifeMinutes"
+                     max="9999999999" min="0" style="width:80%">
+                </div>
+            </div>
+            <div class="col-xs-4">
+                <div class="row">
+                    <label>{{vari[0].HANDLING_LIFE_WARNING_MINUTES}}</label>
+                </div>
+                <div class="row">
+                    <input id='handlingLifeWarningMinutes' class="form-control" [disabled]="true" type="text" validate-number [(ngModel)]="record.handlingLifeWarningMinutes"
+                     max="9999999999" min="0" style="width:80%">
+                </div>
+            </div>
+            <div class="col-xs-4">
+                <div class="row">
+                    <label>{{vari[0].REMAINING_HANDLING_LIFE_MINUTES}}</label>
+                </div>
+                <div class="row">
+                    <input class="form-control" [disabled]="!allowEditRemainingRoomMinsFields() || disableEditRecord()" type="text" validate-number [(ngModel)]="record.remainingHandlingLifeMinutes"
+                    id="remainingHandlingLifeMinutes" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
+                    (ngModelChange)="dataChanged()" style="width:80%">
+                </div>
+            </div>
+        </div>
     </div>
 </fieldset>
 <div class="container">
@@ -400,7 +430,7 @@
                 <label>{{vari[0].SHELF_LIFE_EXPIRATION_DATE}}</label>
             </div>
             <div class="row">
-                <input id='inventory25' class="form-control" [disabled]="!allowShelfLifeExpirationDate() || disableEditRecord()" type="date" [(ngModel)]="record.shelfLifeExpirationDate" max="9999-12-31"
+                <input id='inventory25' class="form-control" [disabled]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()" type="date" [(ngModel)]="record.shelfLifeExpirationDate" max="9999-12-31"
                 id="shelfLifeExpirationDate" (ngModelChange)="dataChanged()" style="width:80%" (focus)="helpModalListener(vari[0].SHELF_LIFE_EXPIRATION_DATE, 'SHELF_LIFE_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:27')">
             </div>
         </div>
@@ -417,10 +447,10 @@
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label>{{vari[0].REMAINING_ROOM_MINUTES}}</label>
+                <label>{{vari[0].REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
             </div>
             <div class="row">
-                <input id='inventory27' class="form-control" [disabled]="!allowEditRemainingRoomMins() || disableEditRecord()" type="text" validate-number [(ngModel)]="record.remainingRoomMinutes"
+                <input id='inventory27' class="form-control" [disabled]="!allowEditRemainingRoomMinsFields() || disableEditRecord()" type="text" validate-number [(ngModel)]="record.remainingRoomMinutes"
                 id="remainingRoomMinutes" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                 (ngModelChange)="dataChanged()" style="width:80%"
                 (focus)="helpModalListener(vari[0].REMAINING_ROOM_MINUTES, 'REMAINING_ROOM_MINUTES', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:29')">
@@ -478,6 +508,25 @@
                 [disabled]="true"
                (focus)="helpModalListener(vari[0].CONTAINER_OPENED, 'Open_Container_Transaction', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:34')">
                <label>{{vari[0].CONTAINER_OPENED}}</label>
+            </div>
+        </div>
+    </div>
+    <div class="row">        
+        <div class="col-xs-4">
+            <div class="row">
+                <label>{{vari[0].STORAGE_LIFE_DAYS}}</label>
+            </div>
+            <div class="row">
+                <input id='storageLifeDays' class="form-control" type="text" validate-number min="0" max="999999999" [(ngModel)]="record.storageLifeDays" [disabled]="true" style="width:80%"/>
+            </div>
+        </div>
+        <div class="col-xs-4">
+            <div class="row">
+                <label>{{vari[0].STORAGE_LIFE_EXPIRATION_DATE}}</label>
+            </div>
+            <div class="row">
+                <input id='storageLifeExpirationDate' class="form-control" [disabled]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()" type="date" [(ngModel)]="record.storageLifeExpirationDate" max="9999-12-31"
+                (ngModelChange)="dataChanged()" style="width:80%">
             </div>
         </div>
     </div>

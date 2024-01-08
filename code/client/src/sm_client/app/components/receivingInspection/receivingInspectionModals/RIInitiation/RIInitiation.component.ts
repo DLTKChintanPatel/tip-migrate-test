@@ -27,6 +27,7 @@ import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransa
 import { RISerialNumber } from '../RISerialNumber/RISerialNumber.component';
 import { RiTraceableElementSelect } from '../riTraceableElementSelect/riTraceableElementSelect.component';
 import { connectableObservableDescriptor } from 'rxjs/internal/observable/ConnectableObservable';
+import { map } from 'rxjs/operators';
 
 @Component({
     selector: 'ri-initiation-modal',
@@ -118,9 +119,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         super.onDestroy();
     }
 
-    ngAfterViewInit(): void {
-        this.initializeUILayout();
-    }
+     ngAfterViewInit(): void {
+     }
 
     clickOK() {
         let promise =new Promise<any>((resolve)=>{
@@ -190,7 +190,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     initializeUILayout(immediate = false) {
-        let promise = null;
+        let promise:any = null;
         if (this.objectIsEmpty(this.domain.modifiedRiIdentRec) && !this.objectIsEmpty(this.domain.currentSelectedRI)) {
             let params: any = {};
             params.risn = this.domain.currentSelectedRI.risn;
@@ -273,14 +273,14 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         let deferred = $.Deferred();
 
         let months = this.domain.riSetup.newFaiMonthsNoReceipts;
-        let proms = [];
+        let proms:any[] = [];
 
         let doReactivate = false;
         let reactivateReason = '';
         let completeFai = null;
 
         // get list of fai
-        let riFaiList = [];
+        let riFaiList:any[] = [];
         let params: any = {
             "businessUnit":              this.domain.currentSelectedRI.businessUnit ? this.domain.currentSelectedRI.businessUnit : this.userData.businessUnit,
             "partNumber":                this.domain.currentSelectedRI.partNumber,
@@ -291,7 +291,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "includeMbu":                this.userData.businessUnitObj && this.userData.businessUnitObj.controlInspectionsAtMbu && this.userData.businessUnitObj.controlInspectionsAtMbu == 'T' ? true : false,
             "filterWithFirstRcptKeyRel": true
         };
-        let faiPromise = this.riInitiationService.queryRiFai(params).subscribe( result => {
+        let faiPromise = firstValueFrom(this.angularDataService.queryRiFai(params).pipe(map(response => response.body))).then( result => {
             riFaiList = result.riFaiList;
             let first = true;
             for (let fai of riFaiList) {

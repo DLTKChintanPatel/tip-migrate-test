@@ -191,6 +191,7 @@ export class TipAttachmentBarComponent implements OnChanges {
       if (!lodash.size(attachmentBars)) {
         return;
       }
+
       let dmWhereUsedDTOList: DmWhereUsedDTO[] = [];
       for (let att of attachmentBars) {
         if (lodash.size(att.settings.dmWhereUsedDTOList)) {
@@ -207,7 +208,8 @@ export class TipAttachmentBarComponent implements OnChanges {
           });
         }
       }
-      dmWhereUsedDTOList = dmWhereUsedDTOList.filter(att => att.attachmentGrp && att.attachmentGrp != att.prevAttachGrp);
+
+      dmWhereUsedDTOList = dmWhereUsedDTOList.filter(att => att.attachmentGrp != att.prevAttachGrp);
       if (lodash.size(dmWhereUsedDTOList)) {
         let req: DmWhereUsedRequestDTO = {
           dmWhereUsedDTOList: dmWhereUsedDTOList

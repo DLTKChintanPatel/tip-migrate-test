@@ -70,4 +70,9 @@ export interface TCMInventoryRecordDTO extends BaseDTO {
     shelfLifeCalcDateType?: string;
     remainingContainerQty?: number;
     reasonForAdjustment?: string;
+    storageLifeDays?: number;
+    storageLifeExpirationDate?: string;
+    handlingLifeMinutes?: number
+    handlingLifeWarningMinutes?: number;
+    remainingHandlingLifeMinutes?: number;
 }

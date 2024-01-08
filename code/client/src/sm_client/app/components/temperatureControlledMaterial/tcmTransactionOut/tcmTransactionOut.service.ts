@@ -296,7 +296,7 @@ export class TcmTransactionOutService {
 				"id":	'tcmTransactionOutGrid28',
                 "alignment": 'center',
                 "dataField": 'remainingRoomMinutes',
-                "caption":   lang["REMAINING_ROOM_MINUTES"]
+                "caption":   lang["REMAINING_MECHANICAL_LIFE_MINUTES"]
             },
             {
 				"id":	'tcmTransactionOutGrid29',
@@ -325,6 +325,12 @@ export class TcmTransactionOutService {
                 "dataField":    'remainingContainerQty',
                 "allowEditing": false,
                 "caption":      lang["REMAINING_CONTAINER_QTY"]
+            },
+            {
+				"id":	'tcmTransactionOutGrid31',
+                "alignment": 'center',
+                "dataField": 'remainingHandlingLifeMinutes',
+                "caption":   lang["REMAINING_HANDLING_LIFE_MINUTES"]
             },
         ];
         return columns;

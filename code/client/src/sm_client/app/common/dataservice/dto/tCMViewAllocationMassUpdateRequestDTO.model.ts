@@ -10,4 +10,6 @@ export interface TCMViewAllocationMassUpdateRequestDTO extends BaseRequestDTO {
     imMaterialAllocationPkList?: number[];
     massComments?: string;
     attachmentGroup?: number;
+    newHandlingLifeExpirationDate?: string;
+    newRemainingHandlingLifeMinutes?: number;
 }

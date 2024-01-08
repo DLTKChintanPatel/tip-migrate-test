@@ -280,6 +280,17 @@ export class InventoryMasterListService {
                 "dataField": 'remainingContainerQty',
                 "caption":   lang.REMAINING_CONTAINER_QTY
             },
+	        {
+                "alignment": 'center',
+                "dataField": 'storageLifeExpirationDate',
+                "dataType":  'date',
+                "caption":   lang.STORAGE_LIFE_EXPIRATION_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'remainingHandlingLifeMinutes',
+                "caption":   lang.REMAINING_HANDLING_LIFE_MINUTES
+            }
         ];
     }
 
@@ -298,6 +309,12 @@ export class InventoryMasterListService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'storageLifeExpirationDate',
+                "dataType":  'date',
+                "caption":   lang.STORAGE_LIFE_EXPIRATION_DATE
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'shelfLifeWipExpirationDate',
                 "dataType":  'date',
                 "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
@@ -306,6 +323,11 @@ export class InventoryMasterListService {
                 "alignment": 'center',
                 "dataField": 'remainingRoomMinutes',
                 "caption":   lang.REMAINING_ROOM_MINUTES
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'remainingHandlingLifeMinutes',
+                "caption":   lang.REMAINING_HANDLING_LIFE_MINUTES
             },
             {
                 "alignment": 'center',
