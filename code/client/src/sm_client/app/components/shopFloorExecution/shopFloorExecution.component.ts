@@ -12874,12 +12874,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     isRecordTracibilityTransactMaterialButtonDisabled(): boolean {
-        return !this.lowerLevelRowsSelected || !this.doesUserHaveSkill() || (this.isBuHostTransactionProject() && !this.getSelectedRow().llCustCode);
+        return !this.lowerLevelRowsSelected || !this.doesUserHaveSkill() || (this.isBuHostTransactionProject() && (!this.getSelectedRow() || !this.getSelectedRow().llCustCode));
     }
 
     shouldPaintCellBackgroundInBlue(traceBy: string, componentType: string): boolean {
         let filteredComponentTypes = ['S', 'B'];
-        return traceBy === 'T' && !isValueInList(componentType, filteredComponentTypes) && !this.doesBuHaveCostpointInterfaceProfile();
+        return traceBy === 'T' && !(isValueInList(componentType, filteredComponentTypes) && this.doesBuHaveCostpointInterfaceProfile());
     }
 
     updateDmWhereUsedListFromOperationNotesTab(): void {

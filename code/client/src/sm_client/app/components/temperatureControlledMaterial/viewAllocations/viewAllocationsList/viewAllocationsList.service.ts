@@ -144,7 +144,7 @@ export class ViewAllocationsListService {
 				"id":	'viewAllocationsListGrid21',
               "alignment": 'center',
               "dataField": 'roomLifeMinutes',
-              "caption":   lang["ROOM_LIFE_MINUTES"]
+              "caption":   lang["MECHANICAL_LIFE_MINUTES"]
           },
           {
 				"id":	'viewAllocationsListGrid22',
