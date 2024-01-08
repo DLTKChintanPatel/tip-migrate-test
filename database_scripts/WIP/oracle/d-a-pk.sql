@@ -63,6 +63,321 @@ BEGIN
         NULL;
   END;
 
+  -- AC_EXPORT_LICENSE_AUDIT
+
+  BEGIN
+	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+		WHERE x.TABLE_NAME = 'AC_EXPORT_LICENSE_AUDIT' AND x.CONSTRAINT_TYPE = 'P';
+			EXECUTE IMMEDIATE 'alter table AC_EXPORT_LICENSE_AUDIT drop constraint "' || cName || '"';
+		EXCEPTION
+		WHEN no_data_found THEN
+			NULL;
+	END;
+
+
+  BEGIN
+  Execute IMMEDIATE 'DROP INDEX AC_EXPORT_LICENSE_AUDIT_PK';
+  EXCEPTION
+  WHEN object_not_exists THEN
+      NULL;
+  END;
+	
+	
+  BEGIN
+    Execute Immediate 'ALTER TABLE AC_EXPORT_LICENSE_AUDIT ADD CONSTRAINT AC_EXPORT_LICENSE_AUDIT_PK PRIMARY KEY (AC_EXPORT_LICENSE_AUDIT_PK)';
+    EXCEPTION
+    WHEN primary_key_exist THEN
+        NULL;
+  END;
+
+  -- AC_EXPORT_LICENSE_DETAIL
+
+  BEGIN
+	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+		WHERE x.TABLE_NAME = 'AC_EXPORT_LICENSE_DETAIL' AND x.CONSTRAINT_TYPE = 'P';
+			EXECUTE IMMEDIATE 'alter table AC_EXPORT_LICENSE_DETAIL drop constraint "' || cName || '"';
+		EXCEPTION
+		WHEN no_data_found THEN
+			NULL;
+	END;
+
+
+  BEGIN
+  Execute IMMEDIATE 'DROP INDEX AC_EXPORT_LICENSE_DETAIL_PK';
+  EXCEPTION
+  WHEN object_not_exists THEN
+      NULL;
+  END;
+	
+	
+  BEGIN
+    Execute Immediate 'ALTER TABLE AC_EXPORT_LICENSE_DETAIL ADD CONSTRAINT AC_EXPORT_LICENSE_DETAIL_PK PRIMARY KEY (AC_EXPORT_LICENSE_DETAIL_PK)';
+    EXCEPTION
+    WHEN primary_key_exist THEN
+        NULL;
+  END;
+
+  -- AC_EXPORT_LICENSE_DETAIL_AUDIT
+
+  BEGIN
+	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+		WHERE x.TABLE_NAME = 'AC_EXPORT_LICENSE_DETAIL_AUDIT' AND x.CONSTRAINT_TYPE = 'P';
+			EXECUTE IMMEDIATE 'alter table AC_EXPORT_LICENSE_DETAIL_AUDIT drop constraint "' || cName || '"';
+		EXCEPTION
+		WHEN no_data_found THEN
+			NULL;
+	END;
+
+
+  BEGIN
+  Execute IMMEDIATE 'DROP INDEX AC_EXPORT_LIC_DETAIL_AUDIT_PK';
+  EXCEPTION
+  WHEN object_not_exists THEN
+      NULL;
+  END;
+	
+	
+  BEGIN
+    Execute Immediate 'ALTER TABLE AC_EXPORT_LICENSE_DETAIL_AUDIT ADD CONSTRAINT AC_EXPORT_LIC_DETAIL_AUDIT_PK PRIMARY KEY (AC_EXPORT_LIC_DETAIL_AUDIT_PK)';
+    EXCEPTION
+    WHEN primary_key_exist THEN
+        NULL;
+  END;
+
+  -- AC_GRP_TO_ATTACH
+
+  BEGIN
+	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+		WHERE x.TABLE_NAME = 'AC_GRP_TO_ATTACH' AND x.CONSTRAINT_TYPE = 'P';
+			EXECUTE IMMEDIATE 'alter table AC_GRP_TO_ATTACH drop constraint "' || cName || '"';
+		EXCEPTION
+		WHEN no_data_found THEN
+			NULL;
+	END;
+
+
+  BEGIN
+  Execute IMMEDIATE 'DROP INDEX AC_GRP_TO_ATTACH_PK';
+  EXCEPTION
+  WHEN object_not_exists THEN
+      NULL;
+  END;
+	
+	
+  BEGIN
+    Execute Immediate 'ALTER TABLE AC_GRP_TO_ATTACH ADD CONSTRAINT AC_GRP_TO_ATTACH_PK PRIMARY KEY (AC_GRP_TO_ATTACH_PK)';
+    EXCEPTION
+    WHEN primary_key_exist THEN
+        NULL;
+  END;
+
+  -- AC_ID_COUNTRY_CODE_REL
+
+  BEGIN
+	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+		WHERE x.TABLE_NAME = 'AC_ID_COUNTRY_CODE_REL' AND x.CONSTRAINT_TYPE = 'P';
+			EXECUTE IMMEDIATE 'alter table AC_ID_COUNTRY_CODE_REL drop constraint "' || cName || '"';
+		EXCEPTION
+		WHEN no_data_found THEN
+			NULL;
+	END;
+
+
+  BEGIN
+  Execute IMMEDIATE 'DROP INDEX AC_ID_COUNTRY_CODE_REL_PK';
+  EXCEPTION
+  WHEN object_not_exists THEN
+      NULL;
+  END;
+	
+	
+  BEGIN
+    Execute Immediate 'ALTER TABLE AC_ID_COUNTRY_CODE_REL ADD CONSTRAINT AC_ID_COUNTRY_CODE_REL_PK PRIMARY KEY (AC_ID_COUNTRY_CODE_REL_PK)';
+    EXCEPTION
+    WHEN primary_key_exist THEN
+        NULL;
+  END;
+
+  -- AC_ID_COUNTRY_CODE_REL_AUDIT
+
+  BEGIN
+	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+		WHERE x.TABLE_NAME = 'AC_ID_COUNTRY_CODE_REL_AUDIT' AND x.CONSTRAINT_TYPE = 'P';
+			EXECUTE IMMEDIATE 'alter table AC_ID_COUNTRY_CODE_REL_AUDIT drop constraint "' || cName || '"';
+		EXCEPTION
+		WHEN no_data_found THEN
+			NULL;
+	END;
+
+
+  BEGIN
+  Execute IMMEDIATE 'DROP INDEX AC_ID_CNTRY_CODE_REL_AUDIT_PK';
+  EXCEPTION
+  WHEN object_not_exists THEN
+      NULL;
+  END;
+	
+	
+  BEGIN
+    Execute Immediate 'ALTER TABLE AC_ID_COUNTRY_CODE_REL_AUDIT ADD CONSTRAINT AC_ID_CNTRY_CODE_REL_AUDIT_PK PRIMARY KEY (AC_ID_CNTRY_CODE_REL_AUDIT_PK)';
+    EXCEPTION
+    WHEN primary_key_exist THEN
+        NULL;
+  END;
+
+  -- AC_PERSONNEL_TITLE
+
+  BEGIN
+	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+		WHERE x.TABLE_NAME = 'AC_PERSONNEL_TITLE' AND x.CONSTRAINT_TYPE = 'P';
+			EXECUTE IMMEDIATE 'alter table AC_PERSONNEL_TITLE drop constraint "' || cName || '"';
+		EXCEPTION
+		WHEN no_data_found THEN
+			NULL;
+	END;
+
+
+  BEGIN
+  Execute IMMEDIATE 'DROP INDEX AC_PERSONNEL_TITLE_PK';
+  EXCEPTION
+  WHEN object_not_exists THEN
+      NULL;
+  END;
+	
+	
+  BEGIN
+    Execute Immediate 'ALTER TABLE AC_PERSONNEL_TITLE ADD CONSTRAINT AC_PERSONNEL_TITLE_PK PRIMARY KEY (AC_PERSONNEL_TITLE_PK)';
+    EXCEPTION
+    WHEN primary_key_exist THEN
+        NULL;
+  END;
+
+  -- CA_6M_POPUP
+
+  BEGIN
+	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+		WHERE x.TABLE_NAME = 'CA_6M_POPUP' AND x.CONSTRAINT_TYPE = 'P';
+			EXECUTE IMMEDIATE 'alter table CA_6M_POPUP drop constraint "' || cName || '"';
+		EXCEPTION
+		WHEN no_data_found THEN
+			NULL;
+	END;
+
+  BEGIN
+  Execute IMMEDIATE 'DROP INDEX CA_6M_POPUP_PK';
+  EXCEPTION
+  WHEN object_not_exists THEN
+      NULL;
+  END;
+	
+  BEGIN
+    Execute Immediate 'ALTER TABLE CA_6M_POPUP ADD CONSTRAINT CA_6M_POPUP_PK PRIMARY KEY (CA_6M_POPUP_PK)';
+    EXCEPTION
+    WHEN primary_key_exist THEN
+        NULL;
+  END;
+
+  -- G_CLASS_CODE
+
+  BEGIN
+	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+		WHERE x.TABLE_NAME = 'G_CLASS_CODE' AND x.CONSTRAINT_TYPE = 'P';
+			EXECUTE IMMEDIATE 'alter table G_CLASS_CODE drop constraint "' || cName || '"';
+		EXCEPTION
+		WHEN no_data_found THEN
+			NULL;
+	END;
+
+
+  BEGIN
+  Execute IMMEDIATE 'DROP INDEX G_CLASS_CODE_PK';
+  EXCEPTION
+  WHEN object_not_exists THEN
+      NULL;
+  END;
+	
+	
+  BEGIN
+    Execute Immediate 'ALTER TABLE G_CLASS_CODE ADD CONSTRAINT G_CLASS_CODE_PK PRIMARY KEY (G_CLASS_CODE_PK)';
+    EXCEPTION
+    WHEN primary_key_exist THEN
+        NULL;
+  END;
+
+  -- SN_SPEC_INSTRUCTIONS
+
+  BEGIN
+	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+		WHERE x.TABLE_NAME = 'SN_SPEC_INSTRUCTIONS' AND x.CONSTRAINT_TYPE = 'P';
+			EXECUTE IMMEDIATE 'alter table SN_SPEC_INSTRUCTIONS drop constraint "' || cName || '"';
+		EXCEPTION
+		WHEN no_data_found THEN
+			NULL;
+	END;
+
+  BEGIN
+  Execute IMMEDIATE 'DROP INDEX SN_SPEC_INSTRUCTIONS_PK';
+  EXCEPTION
+  WHEN object_not_exists THEN
+      NULL;
+  END;
+	
+  BEGIN
+    Execute Immediate 'ALTER TABLE SN_SPEC_INSTRUCTIONS ADD CONSTRAINT SN_SPEC_INSTRUCTIONS_PK PRIMARY KEY (SN_SPEC_INSTRUCTIONS_PK)';
+    EXCEPTION
+    WHEN primary_key_exist THEN
+        NULL;
+  END;
+
+  -- SR_VENDOR_RATE_ACTIVITY
+
+  BEGIN
+	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+		WHERE x.TABLE_NAME = 'SR_VENDOR_RATE_ACTIVITY' AND x.CONSTRAINT_TYPE = 'P';
+			EXECUTE IMMEDIATE 'alter table SR_VENDOR_RATE_ACTIVITY drop constraint "' || cName || '"';
+		EXCEPTION
+		WHEN no_data_found THEN
+			NULL;
+	END;
+
+  BEGIN
+  Execute IMMEDIATE 'DROP INDEX SR_VENDOR_RATE_ACTIVITY_PK';
+  EXCEPTION
+  WHEN object_not_exists THEN
+      NULL;
+  END;
+	
+  BEGIN
+    Execute Immediate 'ALTER TABLE SR_VENDOR_RATE_ACTIVITY ADD CONSTRAINT SR_VENDOR_RATE_ACTIVITY_PK PRIMARY KEY (SR_VENDOR_RATE_ACTIVITY_PK)';
+    EXCEPTION
+    WHEN primary_key_exist THEN
+        NULL;
+  END;
+
+  -- SR_VENDOR_RATE_QM
+
+  BEGIN
+	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+		WHERE x.TABLE_NAME = 'SR_VENDOR_RATE_QM' AND x.CONSTRAINT_TYPE = 'P';
+			EXECUTE IMMEDIATE 'alter table SR_VENDOR_RATE_QM drop constraint "' || cName || '"';
+		EXCEPTION
+		WHEN no_data_found THEN
+			NULL;
+	END;
+
+  BEGIN
+  Execute IMMEDIATE 'DROP INDEX SR_VENDOR_RATE_QM_PK';
+  EXCEPTION
+  WHEN object_not_exists THEN
+      NULL;
+  END;
+	
+  BEGIN
+    Execute Immediate 'ALTER TABLE SR_VENDOR_RATE_QM ADD CONSTRAINT SR_VENDOR_RATE_QM_PK PRIMARY KEY (SR_VENDOR_RATE_QM_PK)';
+    EXCEPTION
+    WHEN primary_key_exist THEN
+        NULL;
+  END;
 
 
 	  -- ----------------------------------------------------------------------
