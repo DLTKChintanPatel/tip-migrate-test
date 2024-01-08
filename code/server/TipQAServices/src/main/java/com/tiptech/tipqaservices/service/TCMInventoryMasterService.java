@@ -545,7 +545,8 @@ public class TCMInventoryMasterService {
             }
         }
 
-        if((StringUtils.isEmpty(processedResponse.getMessage()) || processedResponse.getMessageType().equals(EnumTypes.MESSAGE_TYPE.INFO)) && !isNull(req.getNumberOfCopies()) && req.getNumberOfCopies() > 1) {
+        if((StringUtils.isEmpty(processedResponse.getMessage()) || processedResponse.getMessageType().equals(EnumTypes.MESSAGE_TYPE.INFO))
+                   && !isNull(req.getNumberOfCopies()) && req.getNumberOfCopies() > 1) {
             if(processedResponse.getMessageType().equals(EnumTypes.MESSAGE_TYPE.INFO)) {
                 response.setMessage(processedResponse.getMessage());
                 response.setMessageType(processedResponse.getMessageType());
@@ -733,6 +734,7 @@ public class TCMInventoryMasterService {
             container = copyInventoryRecord.getContainer();
             inventory.setContainer(container);
             inventory.setInitialContainerQty(copyInventoryRecord.getInitialContainerQty());
+            inventory.setRemainingContainerQty(copyInventoryRecord.getInitialContainerQty());
 
             lotCode = inventory.getLotCode();
             inventory.setInventoryItemNumber(lotCode + '/' + container);
