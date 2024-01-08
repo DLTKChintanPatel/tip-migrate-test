@@ -46,6 +46,9 @@ public class SAPAgentServiceName {
     @JsonProperty("personnel")
     public String personnel = "eHRSet";
 
+    @JsonProperty("personnelECC6")
+    public String personnelECC6 = "ethrSet";
+
     @JsonProperty("receiverOut")
     public String receiverOut = "etreceivercreateSet";
 
