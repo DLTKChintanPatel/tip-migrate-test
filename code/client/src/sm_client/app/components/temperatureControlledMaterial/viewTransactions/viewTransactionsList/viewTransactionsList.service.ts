@@ -182,7 +182,7 @@ export class ViewTransactionsListService {
 				"id":	'viewTransactionsListGrid24',
                 alignment: 'center',
                 dataField: 'roomLifeMinutes',
-                caption:   lang["ROOM_LIFE_MINUTES"]
+                caption:   lang["MECHANICAL_LIFE_MINUTES"]
             },
             {
 				"id":	'viewTransactionsListGrid25',
@@ -209,7 +209,7 @@ export class ViewTransactionsListService {
 				"id":	'viewTransactionsListGrid28',
                 alignment: 'center',
                 dataField: 'remainingRoomMinutes',
-                caption:   lang["REMAINING_ROOM_MINUTES"]
+                caption:   lang["REMAINING_MECHANICAL_LIFE_MINUTES"]
             },
             {
 				"id":	'viewTransactionsListGrid29',
@@ -266,7 +266,7 @@ export class ViewTransactionsListService {
                 alignment: 'center',
                 dataField: 'roomTemperatureExpirationDate',
                 dataType:  'datetime',
-                caption:   lang["ROOM_TEMP_EXPIRATION"]
+                caption:   lang["MECHANICAL_LIFE_EXPIRATION_DATE"]
             },
             {
 				"id":	'viewTransactionsListGrid38',
@@ -317,6 +317,25 @@ export class ViewTransactionsListService {
                 dataField: 'parentInventoryItemNumber',
                 caption:   lang["PARENT_INVENTORY_ITEM_NUMBER"]
             },
+            {
+				"id":	'viewTransactionsListGrid46',
+                alignment: 'center',
+                dataField: 'remainingHandlingLifeMinutes',
+                caption:   lang["REMAINING_HANDLING_LIFE_MINUTES"]
+            },
+            {
+				"id":	'viewTransactionsListGrid47',
+                alignment: 'center',
+                dataField: 'handlingLifeExpirationDate',
+                dataType:  'date',
+                caption:   lang["HANDLING_LIFE_EXPIRATION_DATE"]
+            },
+            {
+				"id":	'viewTransactionsListGrid48',
+                alignment: 'center',
+                dataField: 'handlingLifeMinutes',
+                caption:   lang["HANDLING_LIFE_MINUTES"]
+            }
         ];
         return columns;
     }

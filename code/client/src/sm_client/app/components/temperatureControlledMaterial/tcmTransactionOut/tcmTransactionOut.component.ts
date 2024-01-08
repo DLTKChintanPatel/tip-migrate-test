@@ -1117,7 +1117,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
             data.inventoryItemNumber = data.inventoryRecord.inventoryItemNumber;
             data.partNumber = data.inventoryRecord.partNumber;
             data.continue = false;
-            if (data.message === "THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN") {
+            if (data.message === "THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES_WARN") {
                 data.message = this.getVariMessage(data.message);
                 data.message = data.message.replace("%1%", '(' + data.remainingRoomMinutes + ')');
                 data.message = data.message.replace("%2%", '(' + data.roomLifeWarningMinutes + ')');

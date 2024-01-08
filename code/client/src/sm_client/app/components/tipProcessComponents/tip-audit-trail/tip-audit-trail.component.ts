@@ -364,6 +364,8 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     } : nameObj.dataField.toLowerCase().includes('date') ? {
       "dataField": nameObj.dataField, "alignment": 'center', "dataType" : 'datetime', 
       "format":    "MM/dd/yyyy hh:mm:ss a"
+    } : nameObj.dataField == 'remainingRoomMinutes' ? {
+      "dataField": nameObj.dataField, "caption": "Remaining Mechanical Life Minutes", "alignment": 'center'
     } : {
       "dataField": nameObj.dataField, "alignment": 'center'
     });
