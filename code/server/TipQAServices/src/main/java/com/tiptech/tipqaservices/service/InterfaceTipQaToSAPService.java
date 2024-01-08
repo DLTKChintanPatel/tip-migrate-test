@@ -133,6 +133,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 uniqueIdentifier = "Host Transaction - Trans Id: " + gHostTrans.getTransId() + ", QA Order Number: " + gHostTrans.getQaOrderNumber();
                 JsonNode gHostTransJSONObject = prepareGHostTransJSONForReceiverOut(gHostTrans, interfaceTimeZoneId);
                 String errorMsg = "";
+                String status = null;
                 List<GHostTransDisp> gHostTransDispList = gHostTransDispDAO.getGHostTransDispByGHostTrans(gHostTrans);
                 if(gHostTransDispList.isEmpty()) {  //non traceable receiver
                     gHostTransDispList = generateDispositionFromGHostTrans(gHostTrans);
@@ -145,13 +146,19 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                     agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver Out Record \n" + receiverOutJson.toString() , logDTO.getLogs());
 
                     Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, receiverOutJson, logDTO);
-                    gHostTransDisp.setTranstat(responseStatus.getLeft());
+                    status = responseStatus.getLeft();
                     errorMsg = responseStatus.getRight();
+                    if ("N".equals(status)) {
+                        break;
+                    }
+                    gHostTransDisp.setTranstat(status);
                     if(gHostTransDisp.getGHostTransDispPk() > 0) {
                         gHostTransDAO.saveOrUpdate(gHostTransDisp);
                     }
                 }
-
+                if ("N".equals(status)) {
+                    break;
+                }
                 gHostTrans.setTranstat(isNullorEmpty(errorMsg) ?  "C" : "E" );
                 if (!isNullorEmpty(errorMsg)) {
                     interfaceAgentNotificationService.handleAgentNotifications(errorMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
@@ -267,6 +274,9 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Operation Out Record \n" + gHostTransJSONObject.toString(), logDTO.getLogs());
                 Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, gHostTransJSONObject, logDTO);
+                if ("N".equals(responseStatus.getLeft())) {
+                    break;
+                }
                 gHostTrans.setTranstat(responseStatus.getLeft());
                 gHostTrans.setErrorMsg(responseStatus.getRight());
                 gHostTransDAO.saveOrUpdate(gHostTrans);
@@ -361,6 +371,9 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                         "Material TransactionRecord \n" + materialTransactionJSON.toString() , logDTO.getLogs());
 
                 Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, materialTransactionJSON, logDTO);
+                if ("N".equals(responseStatus.getLeft())) {
+                    break;
+                }
                 gHostTrans.setTranstat(responseStatus.getLeft());
                 gHostTrans.setErrorMsg(responseStatus.getRight());
                 gHostTransDAO.saveOrUpdate(gHostTrans);
@@ -378,33 +391,44 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         addRequestHeadersForOutboundAgent(restService, url);
         String STATUS_KEY = "Status";
         String MESSAGE_KEY = "Msg";
-        String responseStatus = null;
+        String responseStatus;
         String errorMessage = null;
+        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel = EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR;
         try {
             ResponseEntity<String> restResponse = restService.post(url, jsonNode.toString());
             JsonNode response = objectMapper.readTree(restResponse.getBody()).get("d");
-            if(!response.has(STATUS_KEY)) {
+            if (!response.has(STATUS_KEY)) {
                 STATUS_KEY = STATUS_KEY.toUpperCase();
                 MESSAGE_KEY = MESSAGE_KEY.toUpperCase();
             }
             responseStatus = response.get(MESSAGE_KEY).asText();
-            if(!"S".equals(responseStatus)) {
+            if (!"S".equals(responseStatus)) {
                 errorMessage = response.get(STATUS_KEY).asText();
             } else {
                 responseStatus = "C";
             }
         } catch (HttpStatusCodeException ex) {
-            errorMessage = objectMapper.readTree(ex.getResponseBodyAsString()).get("error").get("message").get("value").asText();
-            responseStatus = "E";
-            logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : "
-                   + errorMessage, logDTO);
+            if (ex.getStatusCode().is5xxServerError()) {
+                responseStatus = "N";
+                errorMessage = EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg();
+                logLevel = EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION;
+            } else {
+                responseStatus = "E";
+                errorMessage = objectMapper.readTree(ex.getResponseBodyAsString()).get("error").get("message").get("value").asText();
+            }
+            logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : " + errorMessage, logDTO);
         } catch (Exception ex) {
             errorMessage = ex.getMessage();
             responseStatus = "E";
-            logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : ", logDTO);
+            if (!isNullorEmpty(errorMessage) && errorMessage.contains("failed: Connection timed out")) {
+                responseStatus = "N";
+                errorMessage = EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg();
+                logLevel = EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION;
+            }
+            logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : " + errorMessage, logDTO);
         }
         if(!isNullorEmpty(errorMessage)) {
-            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Agent Error :" + errorMessage);
+            agentLog.addNextAgentLog(logDTO, logLevel, "Agent Error : " + errorMessage);
         }
         return new Pair<>(responseStatus, errorMessage);
     }
