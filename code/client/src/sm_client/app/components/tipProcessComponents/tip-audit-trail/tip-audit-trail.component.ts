@@ -366,6 +366,14 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       "format":    "MM/dd/yyyy hh:mm:ss a"
     } : nameObj.dataField == 'remainingRoomMinutes' ? {
       "dataField": nameObj.dataField, "caption": "Remaining Mechanical Life Minutes", "alignment": 'center'
+    } : nameObj.dataField == 'roomLifeMinutes' ? {
+      "dataField": nameObj.dataField, "caption": "Mechanical Life Minutes", "alignment": 'center'
+    } : nameObj.dataField == 'currentRemainingRoomMinutes' ? {
+      "dataField": nameObj.dataField, "caption": "Current Remaining Mechanical Life Minutes", "alignment": 'center'
+    } : nameObj.dataField == 'newRemainingRoomMinutes' ? {
+      "dataField": nameObj.dataField, "caption": "New Remaining Mechanical Life Minutes", "alignment": 'center'
+    } : nameObj.dataField == 'roomLifeWarningMinutes' ? {
+      "dataField": nameObj.dataField, "caption": "Mechanical Life Warning Minutes", "alignment": 'center'
     } : {
       "dataField": nameObj.dataField, "alignment": 'center'
     });
