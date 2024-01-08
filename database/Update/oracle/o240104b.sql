@@ -29,7 +29,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 	 BEGIN
-		Execute Immediate 'ALTER TABLE G_ITEM_MASTER_EXT ADD STORAGE_LIFE_DAYES NUMBER(10,0) DEFAULT 0 NULL';
+		Execute Immediate 'ALTER TABLE G_ITEM_MASTER_EXT ADD STORAGE_LIFE_DAYS NUMBER(10,0) DEFAULT 0 NULL';
 	  EXCEPTION
 		WHEN column_exists THEN
 		  NULL;
