@@ -2143,7 +2143,7 @@ public class TCMInventoryMasterService {
         label.setDateReceiverCompleted(dateReceiverCompleted);
     }
 
-    public JasperPrint fillTcmLabel(String compiledReportFilePath, TcmLabelDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+    public JasperPrint fillTcmLabel(String compiledReportFilePath, TcmLabelDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, ParseException {
         List<MaterialLabel> labelContents = new ArrayList<>();
 
         MaterialLabel label = new MaterialLabel();
@@ -2209,6 +2209,16 @@ public class TCMInventoryMasterService {
         }else{
             label.setRequalificationPerformed("0");
         }
+
+        Date storageLifeExpirationDate = null;
+        storageLifeExpirationDate = isNullorEmpty(request.getStorageLifeExpirationDate()) ? null : new SimpleDateFormat("MM/dd/yyyy").parse(request.getStorageLifeExpirationDate());
+        df = new SimpleDateFormat("MM/dd/yyyy");
+
+        label.setStorageLifeExpirationDate( storageLifeExpirationDate == null ? "-" : df.format(storageLifeExpirationDate));
+
+        label.setRemainingHandlingLifeMinutes(isNullorEmpty(request.getRemainingHandlingLifeMinutes())? "-" : request.getRemainingHandlingLifeMinutes());
+        label.setRemainingContainerQty(isNullorEmpty(request.getRemainingContainerQty())? "-" : request.getRemainingContainerQty());
+        label.setHandlingLifeMinutes(isNullorEmpty(request.getHandlingLifeMinutes())? "-" : request.getHandlingLifeMinutes());
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
@@ -2715,9 +2725,9 @@ public class TCMInventoryMasterService {
             label.setExpirationDate("-");
         }
 
-        label.setRemainingHandlingLifeMinutes(materialLabelInfo.getRemainingHandlingLifeMinutes() == null ? "-" : materialLabelInfo.getRemainingHandlingLifeMinutes().toString() + " minutes");
+        label.setRemainingHandlingLifeMinutes(materialLabelInfo.getRemainingHandlingLifeMinutes() == null ? "-" : materialLabelInfo.getRemainingHandlingLifeMinutes().toString());
         label.setRemainingContainerQty(materialLabelInfo.getRemainingContainerQty() == null? "-" : materialLabelInfo.getRemainingContainerQty().toString() );
-        label.setHandlingLifeMinutes(materialLabelInfo.getHandlingLifeMinutes() == null? "-" : materialLabelInfo.getHandlingLifeMinutes().toString() + " minutes");
+        label.setHandlingLifeMinutes(materialLabelInfo.getHandlingLifeMinutes() == null? "-" : materialLabelInfo.getHandlingLifeMinutes().toString());
 
         df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         if(materialLabelInfo.getStorageLifeExpirationDate() != null){
