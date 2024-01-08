@@ -1357,7 +1357,7 @@ public class TemperatureControlledMaterialService {
         }
         label.setMinimumWarmUpMinutes(Double.toString(minimumWarmUpMinutues) + " minutes");
 
-        label.setRemainingHandlingLifeMinutes(bondingMaterialInfo.getRemainingHandlingLifeMinutes() == null ? "-" : bondingMaterialInfo.getRemainingHandlingLifeMinutes().toString() + " minutes");
+        label.setRemainingHandlingLifeMinutes(bondingMaterialInfo.getRemainingHandlingLifeMinutes() == null ? "-" : bondingMaterialInfo.getRemainingHandlingLifeMinutes().toString());
         df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         if(bondingMaterialInfo.getStorageLifeExpirationDate() != null){
             Date date = new Date(bondingMaterialInfo.getStorageLifeExpirationDate().getTime()+ 86340000);
