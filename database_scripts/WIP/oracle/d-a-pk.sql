@@ -37,7 +37,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		
+	--G_AUTO_LEVEL_EXT
   BEGIN
 	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
 		WHERE x.TABLE_NAME = 'G_AUTO_LEVEL_EXT' AND x.CONSTRAINT_TYPE = 'P';
@@ -63,8 +63,8 @@ BEGIN
         NULL;
   END;
 
-  -- AC_EXPORT_LICENSE_AUDIT
 
+  -- AC_EXPORT_LICENSE_AUDIT
   BEGIN
 	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
 		WHERE x.TABLE_NAME = 'AC_EXPORT_LICENSE_AUDIT' AND x.CONSTRAINT_TYPE = 'P';
@@ -90,8 +90,8 @@ BEGIN
         NULL;
   END;
 
-  -- AC_EXPORT_LICENSE_DETAIL
 
+  -- AC_EXPORT_LICENSE_DETAIL
   BEGIN
 	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
 		WHERE x.TABLE_NAME = 'AC_EXPORT_LICENSE_DETAIL' AND x.CONSTRAINT_TYPE = 'P';
@@ -117,8 +117,8 @@ BEGIN
         NULL;
   END;
 
-  -- AC_EXPORT_LICENSE_DETAIL_AUDIT
 
+  -- AC_EXPORT_LICENSE_DETAIL_AUDIT
   BEGIN
 	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
 		WHERE x.TABLE_NAME = 'AC_EXPORT_LICENSE_DETAIL_AUDIT' AND x.CONSTRAINT_TYPE = 'P';
@@ -144,8 +144,8 @@ BEGIN
         NULL;
   END;
 
-  -- AC_GRP_TO_ATTACH
 
+  -- AC_GRP_TO_ATTACH
   BEGIN
 	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
 		WHERE x.TABLE_NAME = 'AC_GRP_TO_ATTACH' AND x.CONSTRAINT_TYPE = 'P';
@@ -171,8 +171,8 @@ BEGIN
         NULL;
   END;
 
-  -- AC_ID_COUNTRY_CODE_REL
 
+  -- AC_ID_COUNTRY_CODE_REL
   BEGIN
 	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
 		WHERE x.TABLE_NAME = 'AC_ID_COUNTRY_CODE_REL' AND x.CONSTRAINT_TYPE = 'P';
@@ -198,8 +198,8 @@ BEGIN
         NULL;
   END;
 
-  -- AC_ID_COUNTRY_CODE_REL_AUDIT
 
+  -- AC_ID_COUNTRY_CODE_REL_AUDIT
   BEGIN
 	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
 		WHERE x.TABLE_NAME = 'AC_ID_COUNTRY_CODE_REL_AUDIT' AND x.CONSTRAINT_TYPE = 'P';
@@ -225,8 +225,8 @@ BEGIN
         NULL;
   END;
 
-  -- AC_PERSONNEL_TITLE
 
+  -- AC_PERSONNEL_TITLE
   BEGIN
 	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
 		WHERE x.TABLE_NAME = 'AC_PERSONNEL_TITLE' AND x.CONSTRAINT_TYPE = 'P';
@@ -252,8 +252,8 @@ BEGIN
         NULL;
   END;
 
-  -- CA_6M_POPUP
 
+  -- CA_6M_POPUP
   BEGIN
 	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
 		WHERE x.TABLE_NAME = 'CA_6M_POPUP' AND x.CONSTRAINT_TYPE = 'P';
@@ -277,8 +277,8 @@ BEGIN
         NULL;
   END;
 
-  -- G_CLASS_CODE
 
+  -- G_CLASS_CODE
   BEGIN
 	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
 		WHERE x.TABLE_NAME = 'G_CLASS_CODE' AND x.CONSTRAINT_TYPE = 'P';
@@ -304,8 +304,8 @@ BEGIN
         NULL;
   END;
 
-  -- SN_SPEC_INSTRUCTIONS
 
+  -- SN_SPEC_INSTRUCTIONS
   BEGIN
 	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
 		WHERE x.TABLE_NAME = 'SN_SPEC_INSTRUCTIONS' AND x.CONSTRAINT_TYPE = 'P';
@@ -329,8 +329,8 @@ BEGIN
         NULL;
   END;
 
-  -- SR_VENDOR_RATE_ACTIVITY
 
+  -- SR_VENDOR_RATE_ACTIVITY
   BEGIN
 	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
 		WHERE x.TABLE_NAME = 'SR_VENDOR_RATE_ACTIVITY' AND x.CONSTRAINT_TYPE = 'P';
@@ -354,8 +354,8 @@ BEGIN
         NULL;
   END;
 
-  -- SR_VENDOR_RATE_QM
 
+  -- SR_VENDOR_RATE_QM
   BEGIN
 	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
 		WHERE x.TABLE_NAME = 'SR_VENDOR_RATE_QM' AND x.CONSTRAINT_TYPE = 'P';
@@ -378,6 +378,7 @@ BEGIN
     WHEN primary_key_exist THEN
         NULL;
   END;
+
 
   -- STG_ALT_ITEM
   BEGIN
@@ -411,16 +412,26 @@ BEGIN
         NULL;
   END;
 
+
   --STG_PO_LINE_ITEM
   BEGIN
-      Execute IMMEDIATE 'DROP INDEX STG_PO_LINE_ITEME';
+	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+		WHERE x.TABLE_NAME = 'STG_PO_LINE_ITEM' AND x.CONSTRAINT_TYPE = 'P';
+			EXECUTE IMMEDIATE 'alter table STG_PO_LINE_ITEM drop constraint "' || cName || '"';
+		EXCEPTION
+		WHEN no_data_found THEN
+			NULL;
+	END;
+
+  BEGIN
+      Execute IMMEDIATE 'DROP INDEX STG_PO_LINE_ITEME_PK';
   EXCEPTION
   WHEN object_not_exists THEN
     NULL;
   END;
 
   BEGIN
-      Execute IMMEDIATE 'DROP INDEX STG_PO_LINE_ITEM';
+      Execute IMMEDIATE 'DROP INDEX STG_PO_LINE_ITEM_PK';
   EXCEPTION
   WHEN object_not_exists THEN
     NULL;
