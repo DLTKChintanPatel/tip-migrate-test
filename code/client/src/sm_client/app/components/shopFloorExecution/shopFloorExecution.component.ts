@@ -12879,7 +12879,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     shouldPaintCellBackgroundInBlue(traceBy: string, componentType: string): boolean {
         let filteredComponentTypes = ['S', 'B'];
-        return traceBy === 'T' && !isValueInList(componentType, filteredComponentTypes) && !this.doesBuHaveCostpointInterfaceProfile();
+        return traceBy === 'T' && !(isValueInList(componentType, filteredComponentTypes) && this.doesBuHaveCostpointInterfaceProfile());
     }
 
     updateDmWhereUsedListFromOperationNotesTab(): void {
