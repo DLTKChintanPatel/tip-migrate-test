@@ -2586,6 +2586,7 @@ public class InterfaceToTipQaDataService {
         gItemMasterExt.setRequireManufactureDate("F");
         gItemMasterExt.setWarnDaysPastManufacture(0L);
         gItemMasterExt.setShelfLifeCalcDateType("I");
+        gItemMasterExt.setStorageLifeDays(0L);
         return gItemMasterExt;
     }
 

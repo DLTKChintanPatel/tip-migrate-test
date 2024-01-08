@@ -152,7 +152,12 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    TCM_INVENTORY.PARENT_INVENTORY_ITEM_NUMBER, \n");
         sql.append("    RI_RECORD.LOT_QTY, \n");
         sql.append("    TCM_INVENTORY.SHELF_LIFE_CALC_DATE_TYPE, \n");
-        sql.append("    TCM_INVENTORY.REMAINING_CONTAINER_QTY \n");
+        sql.append("    TCM_INVENTORY.REMAINING_CONTAINER_QTY, \n");
+        sql.append("    TCM_INVENTORY.STORAGE_LIFE_DAYS, \n");
+        sql.append("    TCM_INVENTORY.STORAGE_LIFE_EXPIRATION_DATE, \n");
+        sql.append("    TCM_INVENTORY.HANDLING_LIFE_MINUTES, \n");
+        sql.append("    TCM_INVENTORY.HANDLING_LIFE_WARNING_MINUTES, \n");
+        sql.append("    TCM_INVENTORY.REMAINING_HANDLING_LIFE_MINUTES \n");
 
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -344,6 +349,11 @@ public class TcmInventoryDAO extends BaseDAO{
             inventory.setReceiverQuantity((BigDecimal) item[67]);
             inventory.setShelfLifeCalcDateType((String) item[68]);
             inventory.setRemainingContainerQty(((BigDecimal) item[69]));
+            inventory.setStorageLifeDays(item[70] != null ? ((BigDecimal) item[70]).longValue() : 0L);
+            inventory.setStorageLifeExpirationDate((item[71] != null) ? (Date)item[71] : null);
+            inventory.setHandlingLifeMinutes(item[72] != null ? ((BigDecimal) item[72]).longValue() : 0L);
+            inventory.setHandlingLifeWarningMinutes(item[73] != null ? ((BigDecimal) item[73]).longValue() : 0L);
+            inventory.setRemainingHandlingLifeMinutes(item[74] != null ? ((BigDecimal) item[74]).longValue() : 0L);
             results.add(inventory);
         }
 
@@ -599,7 +609,10 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("	G_ITEM_MASTER_EXT.COOLER_LIFE_WARNING_MINUTES, \n");
         sql.append("	G_ITEM_MASTER_EXT.LIFE_LIMIT_DAYS, \n");
         sql.append("	G_ITEM_MASTER.UNIT_OF_MEASURE, \n");
-        sql.append("    G_ITEM_MASTER_EXT.SHELF_LIFE_CALC_DATE_TYPE \n");
+        sql.append("    G_ITEM_MASTER_EXT.SHELF_LIFE_CALC_DATE_TYPE, \n");
+        sql.append("    G_ITEM_MASTER_EXT.STORAGE_LIFE_DAYS, \n");
+        sql.append("    G_ITEM_MASTER_EXT.HANDLING_LIFE_MINUTES, \n");
+        sql.append("    G_ITEM_MASTER_EXT.HANDLING_LIFE_WARNING_MINUTES \n");
         sql.append("FROM \n");
         sql.append("	G_ITEM_MASTER \n");
 //        if(!isNullorEmpty(req.getSupplier())){
@@ -673,6 +686,9 @@ public class TcmInventoryDAO extends BaseDAO{
         }
         result.setItemMasterUom((String) item[15]);
         result.setShelfLifeCalcDateType((String)item[16]);
+        result.setStorageLifeDays(item[17] != null ? ((BigDecimal) item[17]).longValue() : 0L);
+        result.setHandlingLifeMinutes(item[18] != null ? ((BigDecimal) item[18]).longValue() : 0L);
+        result.setHandlingLifeWarningMinutes(item[19] != null ? ((BigDecimal) item[19]).longValue() : 0L);
         return result;
     }
 
@@ -1022,6 +1038,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_TRANSACTION.TRANSACTION_SN, ");
         sql.append("        TCM_TRANSACTION.STATUS_TYPE, ");
         sql.append("        TCM_TRANSACTION.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
+        sql.append("        TCM_TRANSACTION.REMAINING_HANDLING_LIFE_MINUTES, ");
+        sql.append("        TCM_TRANSACTION.HANDLING_LIFE_EXPIRATION_DATE, ");
+        sql.append("        TCM_TRANSACTION.HANDLING_LIFE_MINUTES, ");
         sql.append("        TCM_TRANSACTION.DATE_REVISED, ");
         sql.append("        TCM_TRANSACTION.REVISED_BY, ");
         sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
@@ -1172,7 +1191,11 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        IM_MATERIAL_ALLOCATION.WAREHOUSE, ");
         sql.append("        IM_MATERIAL_ALLOCATION.CUSTOMER_CODE, ");
         sql.append("        IM_MATERIAL_ALLOCATION.TRANSACTION_TYPE, ");
-        sql.append("        IM_MATERIAL_ALLOCATION.REASON_CODE ");
+        sql.append("        IM_MATERIAL_ALLOCATION.REASON_CODE, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.REMAINING_HANDLING_LIFE_MINUTES, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.HANDLING_LIFE_EXPIRATION_DATE, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.HANDLING_LIFE_MINUTES, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.REM_STAGING_LIFE_MIN_CURE");
 
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");

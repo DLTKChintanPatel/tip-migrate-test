@@ -610,7 +610,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(equalOrLike("UPPER (D.DOC_TITLE)", req.getDocTitle().toUpperCase()));
             sql.append(" \n");
         }
-        if ( StringUtils.isNotEmpty( req.getDmTypeCode() ) ) {
+        if ( StringUtils.isNotEmpty( req.getDmTypeCode() )  ) {
             sql.append("AND ");
             sql.append(equalOrLike("D.DM_TYPE_CODE", req.getDmTypeCode()));
             sql.append(" \n");
@@ -3222,17 +3222,11 @@ public class DMDocumentDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         return queryList(DmWhereUsed.class, conditions);
     }
 
     public List<DmWhereUsed> getDmWhereUsedList(long atSn, long attachmentGrp, String moduleType, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        return getDmWhereUsedList(atSn, attachmentGrp, moduleType, businessUnit, session);
-    }
-
-    public List<DmWhereUsed> getDmWhereUsedList(long atSn, long attachmentGrp, String moduleType, String businessUnit,
-                                                Session session) {
         List<QueryCondition> conditions = new ArrayList<>();
         if (atSn > 0) {
             conditions.add(new QueryCondition(ConditionType.EQ, "atSn", atSn));

@@ -63,7 +63,7 @@ Contributor(s):
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "Q_JOIN_IDX" ON "Q_JOIN" ("JOIN_TABLE", "Q_TYPE", "JOIN_TEXT") 
+      CREATE UNIQUE INDEX "Q_JOIN_PK" ON "Q_JOIN" ("JOIN_TABLE", "Q_TYPE", "JOIN_TEXT") 
     </create>
     <drop></drop>
   </database-object>
