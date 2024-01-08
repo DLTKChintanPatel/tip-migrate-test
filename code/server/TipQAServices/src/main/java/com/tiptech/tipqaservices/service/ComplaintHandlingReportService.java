@@ -23,7 +23,6 @@ import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerSites;
-import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -956,7 +955,7 @@ public class ComplaintHandlingReportService {
         if(req.isIncludePopUpInformation()) {
             for (ChProductComplaintDTO chProductComplaintDTO : prodCompList) {
                 ChProductDTO productDTO = chProductComplaintDTO.getProduct();
-                    Get5WhyPopupRequestDTO params = new Get5WhyPopupRequestDTO(productDTO.getChLetter(), productDTO.getChsn(), "CH", productDTO.getBusinessUnit(), false);
+                    Get5WhyPopupRequestDTO params = new Get5WhyPopupRequestDTO(productDTO.getChLetter(), productDTO.getChsn(), "CH", productDTO.getBusinessUnit(), false, "A");
                     List<Common5WhyPopupResponseDTO> whyPopUPList = commonCodeMaintService.get5WhyPopupData(params).getWhyPopUPList();
                     if(whyPopUPList.size() > 0) {
                         Common5WhyPopupResponseDTO common5WhyPopupResponseDTO = whyPopUPList.get(0);
