@@ -280,6 +280,73 @@ Begin
 	----------------------------------------- END
 
 
+    -- G_CLASS_CODE_EXT: DELETE THE CONSTRAINT FIRST  -BEGINS
+    DECLARE constraint_cur CURSOR
+        FOR select o.name constraint_name
+        from sys.sysconstraints c 
+        join sys.objects o ON o.object_id = c.constid
+        where c.id = object_id('G_CLASS_CODE_EXT')
+            
+    OPEN constraint_cur;
+    
+    FETCH NEXT FROM constraint_cur INTO @cname;
+    
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        EXEC('ALTER TABLE G_CLASS_CODE_EXT DROP CONSTRAINT ' + @cname);
+    
+        FETCH NEXT FROM constraint_cur INTO @cname;
+    END;
+    
+    CLOSE constraint_cur;
+    DEALLOCATE constraint_cur;
+    -- DELETE THE CONSTRAINT FIRST  -ENDS
+
+    
+    set @ex = dbo.indexExists('G_CLASS_CODE_EXT', 'G_CLASS_CODE_EXT_PK');
+    if @ex > 0
+    begin
+        DROP INDEX G_CLASS_CODE_EXT.G_CLASS_CODE_EXT_PK;
+    end;
+
+    Alter table G_CLASS_CODE_EXT ADD CONSTRAINT G_CLASS_CODE_EXT_PK PRIMARY KEY NONCLUSTERED (G_CLASS_CODE_PK);
+	----------------------------------------- END
+
+
+
+    -- SN_SPEC_INSTRUCTIONS_EXT: DELETE THE CONSTRAINT FIRST  -BEGINS
+    DECLARE constraint_cur CURSOR
+        FOR select o.name constraint_name
+        from sys.sysconstraints c 
+        join sys.objects o ON o.object_id = c.constid
+        where c.id = object_id('SN_SPEC_INSTRUCTIONS_EXT')
+            
+    OPEN constraint_cur;
+    
+    FETCH NEXT FROM constraint_cur INTO @cname;
+    
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        EXEC('ALTER TABLE SN_SPEC_INSTRUCTIONS_EXT DROP CONSTRAINT ' + @cname);
+    
+        FETCH NEXT FROM constraint_cur INTO @cname;
+    END;
+    
+    CLOSE constraint_cur;
+    DEALLOCATE constraint_cur;
+    -- DELETE THE CONSTRAINT FIRST  -ENDS
+
+    
+    set @ex = dbo.indexExists('SN_SPEC_INSTRUCTIONS_EXT', 'SN_SPEC_INSTRUCTIONS_EXT_PK');
+    if @ex > 0
+    begin
+        DROP INDEX SN_SPEC_INSTRUCTIONS_EXT.SN_SPEC_INSTRUCTIONS_EXT_PK;
+    end;
+
+    Alter table SN_SPEC_INSTRUCTIONS_EXT ADD CONSTRAINT SN_SPEC_INSTRUCTIONS_EXT_PK PRIMARY KEY NONCLUSTERED (SN_SPEC_INSTRUCTIONS_PK);
+	----------------------------------------- END
+
+
 	
 	--DATA_SEGMENT_SUP_OVERRIDE
 	-- set @ex = dbo.indexExists('DATA_SEGMENT_SUP_OVERRIDE', 'DATA_SEGMENT_SUP_OVERRIDE_PK');
