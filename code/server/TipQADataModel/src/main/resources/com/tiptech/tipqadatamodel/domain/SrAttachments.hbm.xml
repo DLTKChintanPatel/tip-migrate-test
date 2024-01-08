@@ -71,7 +71,7 @@
 
     <database-object>
         <create>
-            CREATE  INDEX "SR_ATTACHMENTS_PK" ON "SR_ATTACHMENTS" ("SR_ATTACHMENTS_PK")
+            CREATE UNIQUE INDEX "SR_ATTACHMENTS_PK" ON "SR_ATTACHMENTS" ("SR_ATTACHMENTS_PK")
         </create>
         <drop></drop>
     </database-object>
@@ -86,7 +86,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "SR_ATTACHMENTS002" ON "SR_ATTACHMENTS" ("ATTACHMENT_GRP")
+            CREATE INDEX "SR_ATTACHMENTS002" ON "SR_ATTACHMENTS" ("ATTACHMENT_GRP")
         </create>
         <drop></drop>
     </database-object>

@@ -271,23 +271,35 @@ BEGIN
 			NULL;
         END;
 
-        -- TODO: error droping index. First need to drop corresponding constraint.
-        --12. G_AGENT_LOG
-        -- BEGIN
-		--     Execute IMMEDIATE 'DROP INDEX G_AGENT_LOG_PK';
-		-- EXCEPTION
-		-- WHEN object_not_exists THEN
-		-- 	NULL;
-		-- END;
+		BEGIN
+		SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+			WHERE x.TABLE_NAME = 'G_AGENT_LOG' AND x.CONSTRAINT_TYPE = 'P';
+				EXECUTE IMMEDIATE 'alter table G_AGENT_LOG drop constraint "' || cName || '"';
+			EXCEPTION
+			WHEN no_data_found THEN
+				NULL;
+		END;
 
-        -- BEGIN
-        --     Execute IMMEDIATE 'CREATE UNIQUE INDEX G_AGENT_LOG_ID_PK ON G_AGENT_LOG ("LOG_ID")';
-        -- EXCEPTION
-        -- WHEN object_exists THEN
-        --     NULL;
-		-- WHEN column_list_indexed THEN
-		-- 	NULL;
-        -- END;
+		BEGIN
+			Execute IMMEDIATE 'DROP INDEX G_AGENT_LOG_PK';
+		EXCEPTION
+		WHEN object_not_exists THEN
+			NULL;
+		END;
+
+		BEGIN
+			Execute IMMEDIATE 'DROP INDEX G_AGENT_LOG_ID_PK';
+		EXCEPTION
+		WHEN object_not_exists THEN
+			NULL;
+		END;
+			
+		BEGIN
+			Execute Immediate 'ALTER TABLE G_AGENT_LOG ADD CONSTRAINT G_AGENT_LOG_ID_PK PRIMARY KEY (LOG_ID)';
+		EXCEPTION
+		WHEN primary_key_exist THEN
+			NULL;
+		END;
 
         --14. Problem G_VENDOR_SUBTIERS_HIST001 is unique in hbm but not in dev_sql and habib_16_1.
 
@@ -419,7 +431,7 @@ BEGIN
 			NULL;
 		END;
 		BEGIN
-            Execute IMMEDIATE 'CREATE UNIQUE INDEX SR_ATTACHMENTS002 ON SR_ATTACHMENTS ( ATTACHMENT_GRP )';
+            Execute IMMEDIATE 'CREATE INDEX SR_ATTACHMENTS002 ON SR_ATTACHMENTS ( ATTACHMENT_GRP )';
         EXCEPTION
         WHEN object_exists THEN
             NULL;
@@ -730,18 +742,6 @@ BEGIN
 		WHEN column_list_indexed THEN
 			NULL;
         END;
-		
-		
-		--SR_ATTACHMENTS
-		BEGIN
-            Execute IMMEDIATE 'CREATE  INDEX SR_ATTACHMENTS002 ON SR_ATTACHMENTS ( ATTACHMENT_GRP )';
-        EXCEPTION
-        WHEN object_exists THEN
-            NULL;
-		WHEN column_list_indexed THEN
-			NULL;
-        END;
-		
 		
 		--SR_LETTER_DISTRIBUTION
 		BEGIN

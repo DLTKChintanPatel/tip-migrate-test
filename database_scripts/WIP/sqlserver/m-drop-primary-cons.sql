@@ -223,6 +223,12 @@ Begin
     DEALLOCATE constraint_cur;
     -- DELETE THE CONSTRAINT FIRST  -ENDS
 
+    set @ex = dbo.indexExists('STG_ALT_ITEM', 'STG_ALT_ITEM_ID');
+    if @ex > 0
+    begin
+        DROP INDEX STG_ALT_ITEM.STG_ALT_ITEM_ID;
+    end;
+
     
     set @ex = dbo.indexExists('STG_ALT_ITEM', 'STG_ALT_ITEM_PK');
     if @ex > 0

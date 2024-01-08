@@ -379,6 +379,61 @@ BEGIN
         NULL;
   END;
 
+  -- STG_ALT_ITEM
+  BEGIN
+	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+		WHERE x.TABLE_NAME = 'STG_ALT_ITEM' AND x.CONSTRAINT_TYPE = 'P';
+			EXECUTE IMMEDIATE 'alter table STG_ALT_ITEM drop constraint "' || cName || '"';
+		EXCEPTION
+		WHEN no_data_found THEN
+			NULL;
+	END;
+
+  BEGIN
+  Execute IMMEDIATE 'DROP INDEX STG_ALT_ITEM_ID';
+  EXCEPTION
+  WHEN object_not_exists THEN
+      NULL;
+  END;
+	
+
+  BEGIN
+  Execute IMMEDIATE 'DROP INDEX STG_ALT_ITEM_PK';
+  EXCEPTION
+  WHEN object_not_exists THEN
+      NULL;
+  END;
+	
+  BEGIN
+    Execute Immediate 'ALTER TABLE STG_ALT_ITEM ADD CONSTRAINT STG_ALT_ITEM_PK PRIMARY KEY (STG_ALT_ITEM_ID)';
+    EXCEPTION
+    WHEN primary_key_exist THEN
+        NULL;
+  END;
+
+  --STG_PO_LINE_ITEM
+  BEGIN
+      Execute IMMEDIATE 'DROP INDEX STG_PO_LINE_ITEME';
+  EXCEPTION
+  WHEN object_not_exists THEN
+    NULL;
+  END;
+
+  BEGIN
+      Execute IMMEDIATE 'DROP INDEX STG_PO_LINE_ITEM';
+  EXCEPTION
+  WHEN object_not_exists THEN
+    NULL;
+  END;
+
+  BEGIN
+      Execute IMMEDIATE 'ALTER TABLE STG_PO_LINE_ITEM ADD CONSTRAINT STG_PO_LINE_ITEM_PK PRIMARY KEY (PO_LINE_ITEM_ID))';
+  EXCEPTION
+  WHEN object_exists THEN
+      NULL;
+  END;
+
+
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
