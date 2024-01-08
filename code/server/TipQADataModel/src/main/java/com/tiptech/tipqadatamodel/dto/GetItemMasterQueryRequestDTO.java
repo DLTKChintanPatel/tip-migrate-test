@@ -148,6 +148,8 @@ public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
     private String availableForMtbfReporting;
     private Long matHandlingLifeMinutes;
     private String segmentName;
+    private Long handlingLifeMinutes;
+    private Long storageLifeDays;
 
     public String getIntervalControlledItem() {
         return intervalControlledItem;
@@ -1060,6 +1062,21 @@ public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
         this.segmentName = segmentName;
     }
 
+    public Long getHandlingLifeMinutes() {
+        return handlingLifeMinutes;
+    }
+
+    public void setHandlingLifeMinutes(Long handlingLifeMinutes) {
+        this.handlingLifeMinutes = handlingLifeMinutes;
+    }
+
+    public Long getStorageLifeDays() {
+        return storageLifeDays;
+    }
+
+    public void setStorageLifeDays(Long storageLifeDays) {
+        this.storageLifeDays = storageLifeDays;
+    }
 
     @Override
     public String toString() {

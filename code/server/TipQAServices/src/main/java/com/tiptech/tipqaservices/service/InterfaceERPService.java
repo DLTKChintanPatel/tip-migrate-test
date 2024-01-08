@@ -144,7 +144,9 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     private Boolean tryToConnectHost(AgentInfoDTO agentInfo) throws Exception {
-        updateConnectionIfNecessary(agentInfo);
+        if(!updateConnectionIfNecessary(agentInfo)) {
+            return false;
+        };
 
         Boolean noNeedToTestConnection = (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue()))
                 || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue()))
@@ -391,6 +393,8 @@ public class InterfaceERPService extends BaseBackgroundService {
             boolean canOpenHostConnection = tryToConnectHost(agentInfo);
             if (!canOpenHostConnection) {
                 logger.log(Level.DEBUG, "UNABLE TO OPEN HOST CONNECTION. Returning");
+                agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg());
                 return false;
             }
 
@@ -448,10 +452,11 @@ public class InterfaceERPService extends BaseBackgroundService {
         return response;
     }
 
-    private void updateConnectionIfNecessary(AgentInfoDTO agentInfo) throws Exception{
+    private boolean updateConnectionIfNecessary(AgentInfoDTO agentInfo) throws Exception{
+        boolean response = true;
         if (agentInfo.getMrpDateRevised() == null) {
             // Skipping the process for CRONS and REPORTS
-            return;
+            return response;
         }
         InterfaceProfileToBuDTO mappedProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
         if (mappedProfile == null || agentInfo.getMrpDateRevised().after(mappedProfile.getDateRevised())) {
@@ -463,7 +468,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                 InterfaceProfileToBuDTO updatedProfile = new InterfaceProfileToBuDTO();
                 BeanUtils.copyProperties(fetched, updatedProfile);
                 updatedProfile.setBusinessUnit(agentInfo.getBusinessUnit());
-                HostConnectionUtils.generateConnectionFactories(updatedProfile, true);
+                response = HostConnectionUtils.generateConnectionFactories(updatedProfile, true);
             } catch (Exception ex) {
                 logger.error("InterfaceERPService.updateConnectionIfNecessary Exception ", ex);
                 agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -471,6 +476,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                 throw ex;
             }
         }
+        return response;
     }
 
     private Boolean shouldRunInterfaceToTipQA(String interfaceType, AgentInfoDTO agentInfo) {

@@ -25,7 +25,6 @@ public class AttachmentResponseDTO extends BaseDTO {
     private String docViewed;
     private int index;
     private Long page;
-    private String rStatus;
 
     public long getAttachmentGrp() {
         return this.attachmentGrp;
@@ -181,14 +180,6 @@ public class AttachmentResponseDTO extends BaseDTO {
 
     public void setPage(Long page) {
         this.page = page;
-    }
-
-    public String getrStatus() {
-        return rStatus;
-    }
-
-    public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
     }
 
     @Override
