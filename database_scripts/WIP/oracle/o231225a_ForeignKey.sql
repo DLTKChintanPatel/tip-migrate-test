@@ -256,9 +256,128 @@ BEGIN
 	   END;
 	   
 
-	   
+	   -- G_AUTO_LEVEL_EXT
+	   BEGIN
+	       SELECT count(*) into v_fk_exists FROM all_constraints 
+			  WHERE upper(table_name) = 'G_AUTO_LEVEL_EXT' 
+			  AND CONSTRAINT_TYPE = 'R'
+			  AND OWNER = (
+			  	select sys_context( 'userenv', 'current_schema' ) from dual
+			  );
+			if (v_fk_exists = 0) then
+				Execute Immediate 'ALTER TABLE G_AUTO_LEVEL_EXT ADD CONSTRAINT FK_G_AUTO_LEVEL_EXT FOREIGN KEY (G_AUTO_LEVEL_PK) REFERENCES G_AUTO_LEVEL(G_AUTO_LEVEL_PK)';
+	   		end if;
+			EXCEPTION
+			WHEN table_does_not_exist THEN
+				NULL;
+	   END;
+
+
+	   -- G_BUSINESS_UNIT_EXT
+	   BEGIN
+	       SELECT count(*) into v_fk_exists FROM all_constraints 
+			  WHERE upper(table_name) = 'G_BUSINESS_UNIT_EXT' 
+			  AND CONSTRAINT_TYPE = 'R'
+			  AND OWNER = (
+			  	select sys_context( 'userenv', 'current_schema' ) from dual
+			  );
+			if (v_fk_exists = 0) then
+				Execute Immediate 'ALTER TABLE G_BUSINESS_UNIT_EXT ADD CONSTRAINT FK_G_BUSINESS_UNIT_EXT FOREIGN KEY (G_BUSINESS_UNIT_PK) REFERENCES G_BUSINESS_UNIT(G_BUSINESS_UNIT_PK)';
+	   		end if;
+			EXCEPTION
+			WHEN table_does_not_exist THEN
+				NULL;
+	   END;
 		
 	
+	   -- NC_PWADMIN_EXT
+	   BEGIN
+	       SELECT count(*) into v_fk_exists FROM all_constraints 
+			  WHERE upper(table_name) = 'NC_PWADMIN_EXT' 
+			  AND CONSTRAINT_TYPE = 'R'
+			  AND OWNER = (
+			  	select sys_context( 'userenv', 'current_schema' ) from dual
+			  );
+			if (v_fk_exists = 0) then
+				Execute Immediate 'ALTER TABLE NC_PWADMIN_EXT ADD CONSTRAINT FK_NC_PWADMIN_EXT FOREIGN KEY (NC_PWADMIN_PK) REFERENCES NC_PWADMIN(NC_PWADMIN_PK)';
+	   		end if;
+			EXCEPTION
+			WHEN table_does_not_exist THEN
+				NULL;
+	   END;
+
+
+	   -- NC_TYPE_EXT
+	   BEGIN
+	       SELECT count(*) into v_fk_exists FROM all_constraints 
+			  WHERE upper(table_name) = 'NC_TYPE_EXT' 
+			  AND CONSTRAINT_TYPE = 'R'
+			  AND OWNER = (
+			  	select sys_context( 'userenv', 'current_schema' ) from dual
+			  );
+			if (v_fk_exists = 0) then
+				Execute Immediate 'ALTER TABLE NC_TYPE_EXT ADD CONSTRAINT FK_NC_TYPE_EXT FOREIGN KEY (NC_TYPE_PK) REFERENCES NC_TYPE(NC_TYPE_PK)';
+	   		end if;
+			EXCEPTION
+			WHEN table_does_not_exist THEN
+				NULL;
+	   END;
+
+
+
+	   -- NC_TYPE_EXT_HIST
+	   BEGIN
+	       SELECT count(*) into v_fk_exists FROM all_constraints 
+			  WHERE upper(table_name) = 'NC_TYPE_EXT_HIST' 
+			  AND CONSTRAINT_TYPE = 'R'
+			  AND OWNER = (
+			  	select sys_context( 'userenv', 'current_schema' ) from dual
+			  );
+			if (v_fk_exists = 0) then
+				Execute Immediate 'ALTER TABLE NC_TYPE_EXT_HIST ADD CONSTRAINT FK_NC_TYPE_EXT_HIST FOREIGN KEY (NC_TYPE_HIST_PK) REFERENCES NC_TYPE_HIST(NC_TYPE_HIST_PK)';
+	   		end if;
+			EXCEPTION
+			WHEN table_does_not_exist THEN
+				NULL;
+	   END;
+
+
+
+	   -- SR_PART_NUM_STATUS_AUDIT_EXT
+	   BEGIN
+	       SELECT count(*) into v_fk_exists FROM all_constraints 
+			  WHERE upper(table_name) = 'SR_PART_NUM_STATUS_AUDIT_EXT' 
+			  AND CONSTRAINT_TYPE = 'R'
+			  AND OWNER = (
+			  	select sys_context( 'userenv', 'current_schema' ) from dual
+			  );
+			if (v_fk_exists = 0) then
+				Execute Immediate 'ALTER TABLE SR_PART_NUM_STATUS_AUDIT_EXT ADD CONSTRAINT FK_SR_PART_NUM_STATUS_AUDIT_EXT FOREIGN KEY (SR_PART_NUM_STATUS_AUDIT_PK) REFERENCES SR_PART_NUM_STATUS_AUDIT(SR_PART_NUM_STATUS_AUDIT_PK)';
+	   		end if;
+			EXCEPTION
+			WHEN table_does_not_exist THEN
+				NULL;
+	   END;
+
+
+
+	   -- SR_PN_CERT_AUDIT_EXT
+	   BEGIN
+	       SELECT count(*) into v_fk_exists FROM all_constraints 
+			  WHERE upper(table_name) = 'SR_PN_CERT_AUDIT_EXT' 
+			  AND CONSTRAINT_TYPE = 'R'
+			  AND OWNER = (
+			  	select sys_context( 'userenv', 'current_schema' ) from dual
+			  );
+			if (v_fk_exists = 0) then
+				Execute Immediate 'ALTER TABLE SR_PN_CERT_AUDIT_EXT ADD CONSTRAINT FK_SR_PN_CERT_AUDIT_EXT FOREIGN KEY (SR_PN_CERT_AUDIT_PK) REFERENCES SR_PN_CERT_AUDIT(SR_PN_CERT_AUDIT_PK)';
+	   		end if;
+			EXCEPTION
+			WHEN table_does_not_exist THEN
+				NULL;
+	   END;
+
+
 
 	
 	  -- ----------------------------------------------------------------------
