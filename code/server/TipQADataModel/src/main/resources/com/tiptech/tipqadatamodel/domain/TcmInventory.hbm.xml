@@ -202,6 +202,31 @@ and open the template in the editor.
                 <comment> Comment stating the Reason for Inventory Quantity adjustment </comment>
             </column>
         </property>
+        <property name="storageLifeExpirationDate" type="timestamp">
+            <column name="STORAGE_LIFE_EXPIRATION_DATE" length="8">
+                <comment>Calculated the Storage Life Expiration Date in the same manner as the existing Shelf Life Expiration Date</comment>
+            </column>
+        </property>
+        <property name="remainingHandlingLifeMinutes" type="java.lang.Long">
+            <column name="REMAINING_HANDLING_LIFE_MINUTES" precision="10" scale="0" default='0'>
+                <comment>Remaining Handling Life Minutes with a default of the Handling Life Minutes value during the initial creation</comment>
+            </column>
+        </property>
+        <property name="storageLifeDays"  type="java.lang.Long">
+            <column name="STORAGE_LIFE_DAYS"  precision="10" scale="0" default="0">
+                <comment>Storage Life Days value associated to the Part Number when populated on the Inventory Master record</comment>
+            </column>
+        </property>
+        <property name="handlingLifeMinutes"  type="java.lang.Long">
+            <column name="HANDLING_LIFE_MINUTES"  precision="10" scale="0" default='0'>
+                <comment>Handling Life Minutes value associated to the Part Number when populated on the Inventory Master record</comment>
+            </column>
+        </property>
+        <property name="handlingLifeWarningMinutes"  type="java.lang.Long">
+            <column name="HANDLING_LIFE_WARNING_MINUTES"  precision="10" scale="0" default='0'>
+                <comment>Handling Life Warning Minutes value associated to the Part Number when populated on the Inventory Master record</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

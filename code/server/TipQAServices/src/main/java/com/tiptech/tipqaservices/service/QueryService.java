@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqaservices.dto.QueryDeleteRequestDTO;
@@ -752,67 +753,15 @@ public class QueryService {
         }
 
         // build criteria string
+        if(opGroup.equals("date") && dates == null) {
+            dates = new HashMap<>();
+            dto.setDates(dates);
+        }
         StringBuilder newCrit = new StringBuilder(200);
         newCrit.append(" ").append(isFirst ? "" : relation).append(" ");
-        if ( newSelect == null ) {
-            if(template.contains("IS NULL") && value.size() > 0 && !value.contains("N/A")) {
-                template = template.replace("OR col IS NULL", "");
-            }
-            template = template.replace("col", colName);
-        } else {
-            template = template.replace("col", newSelect.getDbField());
-        }
-        String temp = "";
-        String temp2 = "";
 
-        if(value != null && value.size() > 0) {
-            if(key != null) {
-                temp = ":" + key;
-            } else {
-                switch(opGroup) {
-                    case "text":
-                        temp = ((String)value.get(0)).replace("'", "''");
-                        break;
-                    case "number":
-                        temp = value.get(0).toString();
-                        if(value.size() > 1) {
-                            temp2 = value.get(1).toString();
-                        }
-                        break;
-                    case "date":
-                        if(dates == null) {
-                            dates = new HashMap<>();
-                            dto.setDates(dates);
-                        }
-                        List<String> dateres = processDate(dates, op, value, today, "QB", varCnt);
-                        varCnt = varCnt + dateres.size();
-                        switch(dateres.size()) {
-                            case 2:
-                                temp2 = dateres.get(1);
-                            case 1:
-                                temp = dateres.get(0);
-                            default:
-                                break;
-                        }
+        varCnt = buildCriteriaString(colName, op, value, template, newCrit, varCnt, dates, key, today, newSelect);
 
-                        break;
-                    case "tfOnly":
-                        if("E".equals((String)value.get(0))) {
-                            temp = "T".replace("'", "''");
-                            temp2 = "F".replace("'", "''");
-                        } else {
-                            temp = ((String)value.get(0)).replace("'", "''");
-                        }
-                        break;
-                    default:
-                        temp = ((String)value.get(0)).replace("'", "''");
-                        break;
-                } // end of switch on opGroup 
-            }
-            template = template.replace("snip2", temp2);
-            template = template.replace("snip", temp);
-        }
-        newCrit.append(template);
         newCrit.append(" ");
         criteria.add(newCrit.toString());
         return varCnt;
@@ -1571,5 +1520,82 @@ public class QueryService {
         }
         jtext = jtext.replace(" GER", " GER" + varCnt);
         return jtext;
+    }
+
+    public int buildCriteriaString(String colName, QOperation op, List values, String template, StringBuilder crit) throws Exception {
+        return buildCriteriaString(colName, op, values, template, crit, 0, null, null, null, null);
+    }
+
+    private int buildCriteriaString(String colName, QOperation op, List values, String template, StringBuilder crit, int varCnt,
+                                      Map<String, Date> dates, String key, Date today, SelectDTO newSelect ) throws Exception {
+        String opGroup = op.getqOpGroupName();
+
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && values != null
+                && values.size() > 0 && "T".equals(op.getValueAllowed()) && op.getValueType().contains("text")) {
+            template = template.replaceAll("col", "UPPER(col)");
+            for (int index = 0; index < values.size(); index++) {
+                values.set(index, values.get(index).toString().toUpperCase());
+            }
+        }
+
+        if ( newSelect == null ) {
+            if(template.contains("IS NULL") && values.size() > 0 && !values.contains("N/A")) {
+                template = template.replace("OR col IS NULL", "");
+            }
+            template = template.replace("col", colName);
+        } else {
+            template = template.replace("col", newSelect.getDbField());
+        }
+
+        String temp = "";
+        String temp2 = "";
+
+        if(values != null && values.size() > 0) {
+            if(key != null) {
+                temp = ":" + key;
+            } else {
+                switch(opGroup) {
+                    case "text":
+                        temp = ((String)values.get(0)).replace("'", "''");
+                        break;
+                    case "number":
+                        temp = values.get(0).toString();
+                        if(values.size() > 1) {
+                            temp2 = values.get(1).toString();
+                        }
+                        break;
+                    case "date":
+                        List<String> dateres = processDate(dates, op, values, today, "QB", varCnt);
+                        varCnt = varCnt + dateres.size();
+                        switch(dateres.size()) {
+                            case 2:
+                                temp2 = dateres.get(1);
+                            case 1:
+                                temp = dateres.get(0);
+                            default:
+                                break;
+                        }
+
+                        break;
+                    case "tfOnly":
+                        if("E".equals((String)values.get(0))) {
+                            temp = "T".replace("'", "''");
+                            temp2 = "F".replace("'", "''");
+                        } else {
+                            temp = ((String)values.get(0)).replace("'", "''");
+                        }
+                        break;
+                    default:
+                        temp = ((String)values.get(0)).replace("'", "''");
+                        break;
+                } // end of switch on opGroup
+            }
+
+            template = template.replace("snip2", temp2);
+            template = template.replace("snip", temp);
+        }
+
+        crit.append(template);
+        return varCnt;
     }
 }

@@ -41,6 +41,11 @@ public class TcmRequalificationRequestDTO extends BaseRequestDTO implements Seri
     private BigDecimal newRemainingContainerQty;
     @Getter
     private BigDecimal remainingContainerQtyUpdate;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date newStorageLifeExpirationDate;
+    private Long newRemainingHandlingLifeMinutes;
+    private Long remainingHandlingLifeMinutesUpdate;
     
     public Date getNewShelfLifeWipExpirationDate() {
         return newShelfLifeWipExpirationDate;
@@ -104,5 +109,29 @@ public class TcmRequalificationRequestDTO extends BaseRequestDTO implements Seri
 
     public void setRemainingContainerQtyUpdate(BigDecimal remainingContainerQtyUpdate) {
         this.remainingContainerQtyUpdate = remainingContainerQtyUpdate;
+    }
+
+    public Date getNewStorageLifeExpirationDate() {
+        return newStorageLifeExpirationDate;
+    }
+
+    public void setNewStorageLifeExpirationDate(Date newStorageLifeExpirationDate) {
+        this.newStorageLifeExpirationDate = newStorageLifeExpirationDate;
+    }
+
+    public Long getNewRemainingHandlingLifeMinutes() {
+        return newRemainingHandlingLifeMinutes;
+    }
+
+    public void setNewRemainingHandlingLifeMinutes(Long newRemainingHandlingLifeMinutes) {
+        this.newRemainingHandlingLifeMinutes = newRemainingHandlingLifeMinutes;
+    }
+
+    public Long getRemainingHandlingLifeMinutesUpdate() {
+        return remainingHandlingLifeMinutesUpdate;
+    }
+
+    public void setRemainingHandlingLifeMinutesUpdate(Long remainingHandlingLifeMinutesUpdate) {
+        this.remainingHandlingLifeMinutesUpdate = remainingHandlingLifeMinutesUpdate;
     }
 }

@@ -23,9 +23,7 @@ public class DmWhereUsed extends DomainBase {
     private String planRevision;
     private String operationCode;
     private String linked;
-    private String active;
     private String businessUnit;
-    private String RStatus;
 
     public long getDmWhereUsedPk() {
         return dmWhereUsedPk;
@@ -115,27 +113,11 @@ public class DmWhereUsed extends DomainBase {
         this.linked = linked;
     }
 
-    public String getActive() {
-        return active;
-    }
-
-    public void setActive(String active) {
-        this.active = active;
-    }
-
     public String getBusinessUnit() {
         return businessUnit;
     }
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
-    }
-
-    public String getRStatus() {
-        return RStatus;
-    }
-
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
     }
 }

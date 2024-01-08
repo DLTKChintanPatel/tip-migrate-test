@@ -44,6 +44,14 @@ public class BondingMaterialLabel {
     private String inventoryStatus;
 
     private String allocationStatus;
+    private String handlingLifeMinutes;
+    private String handlingLifeExpirationDate;
+    private String remainingQuantity;
+    private String storageLifeExpirationDate;
+    private String remainingHandlingLifeMinutes;
+
+    private String remainingContainerQty;
+
 
     public BondingMaterialLabel() {
     }
@@ -61,6 +69,30 @@ public class BondingMaterialLabel {
         this.qrCode = qrCode;
         this.minimumWarmUpMinutes = minimumWarmUpMinutes;
         this.roomTemperatureExpirationDate = roomTemperatureExpirationDate;
+    }
+
+    public String getRemainingContainerQty() {
+        return remainingContainerQty;
+    }
+
+    public void setRemainingContainerQty(String remainingContainerQty) {
+        this.remainingContainerQty = remainingContainerQty;
+    }
+
+    public String getStorageLifeExpirationDate() {
+        return storageLifeExpirationDate;
+    }
+
+    public void setStorageLifeExpirationDate(String storageLifeExpirationDate) {
+        this.storageLifeExpirationDate = storageLifeExpirationDate;
+    }
+
+    public String getRemainingHandlingLifeMinutes() {
+        return remainingHandlingLifeMinutes;
+    }
+
+    public void setRemainingHandlingLifeMinutes(String remainingHandlingLifeMinutes) {
+        this.remainingHandlingLifeMinutes = remainingHandlingLifeMinutes;
     }
 
     public String getInventoryItemNumber() {
@@ -373,5 +405,29 @@ public class BondingMaterialLabel {
 
     public void setAllocationStatus(String allocationStatus) {
         this.allocationStatus = allocationStatus;
+    }
+
+    public String getHandlingLifeMinutes() {
+        return handlingLifeMinutes;
+    }
+
+    public void setHandlingLifeMinutes(String handlingLifeMinutes) {
+        this.handlingLifeMinutes = handlingLifeMinutes;
+    }
+
+    public String getHandlingLifeExpirationDate() {
+        return handlingLifeExpirationDate;
+    }
+
+    public void setHandlingLifeExpirationDate(String handlingLifeExpirationDate) {
+        this.handlingLifeExpirationDate = handlingLifeExpirationDate;
+    }
+
+    public String getRemainingQuantity() {
+        return remainingQuantity;
+    }
+
+    public void setRemainingQuantity(String remainingQuantity) {
+        this.remainingQuantity = remainingQuantity;
     }
 }

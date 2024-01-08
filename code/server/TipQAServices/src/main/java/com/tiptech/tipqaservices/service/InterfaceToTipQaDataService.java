@@ -2586,6 +2586,7 @@ public class InterfaceToTipQaDataService {
         gItemMasterExt.setRequireManufactureDate("F");
         gItemMasterExt.setWarnDaysPastManufacture(0L);
         gItemMasterExt.setShelfLifeCalcDateType("I");
+        gItemMasterExt.setStorageLifeDays(0L);
         return gItemMasterExt;
     }
 
@@ -2863,7 +2864,7 @@ public class InterfaceToTipQaDataService {
         if("CMP".equals(statusOfWoInHost) && "WIP".equals(statusOfWoInTip) && "T".equals(businessUnit.getgBusinessUnitExt().getSuppHostOrderForWip() ) ) {
             return true;
         }
-        if("CMP".equals(statusOfWoInHost) && "CMP".equals(statusOfWoInTip) && "T".equals(businessUnit.getgBusinessUnitExt().getSuppHostOrderForCompleted() ) ) {
+        if(!"CMP".equals(statusOfWoInHost) && "CMP".equals(statusOfWoInTip) && "T".equals(businessUnit.getgBusinessUnitExt().getSuppHostOrderForCompleted() ) ) {
             return true;
         }
         return false;
@@ -3173,7 +3174,8 @@ public class InterfaceToTipQaDataService {
 
                 if ("CLS".equals(gWorkOrder.getWorkOrderStatus()) || ("CMP".equals(gWorkOrder.getWorkOrderStatus())
                         && "F".equals(businessUnitObj.getgBusinessUnitExt().getSuppHostOrderForCompleted()))
-                        || !(isMfgPlanWOUpdating || "REL".equals(gWorkOrder.getWorkOrderStatus()))) {
+                        || !(isMfgPlanWOUpdating || "REL".equals(gWorkOrder.getWorkOrderStatus()) ||
+                        "CMP".equals(gWorkOrder.getWorkOrderStatus()))) {
                     statusUpdateForRouteHeader(stgWorkOrderRouteHeader, logId, agentInfo, logs);
                     continue;
                 }
@@ -3450,6 +3452,8 @@ public class InterfaceToTipQaDataService {
         if( operationStepInsertedOrUpdated && "CMP".equals(gWorkOrder.getWorkOrderStatus())
                 && "T".equals(businessUnitObj.getgBusinessUnitExt().getSuppHostOrderForCompleted())) {
             gWorkOrder.setWorkOrderStatus("WIP");
+            gWorkOrder.setWorkOrderRevision(gWorkOrder.getWorkOrderRevision() + 1L);
+            workOrderDAO.saveGWorkOrders(gWorkOrder);
             handleChangeEventForWorkOrderWithMfgPlan(gWorkOrder);
         } else if (newOpStepFound && isMfgPlanWOUpdating) {
             handleChangeEventForWorkOrderWithMfgPlan(gWorkOrder);
@@ -5684,8 +5688,8 @@ public class InterfaceToTipQaDataService {
                     riPoLineShipment.setReleaseNum(stgPoLineItem.getReleaseNum());
                     riPoLineShipment.setShipmentNum(stgPoLineItem.getShipmentNum());
                     riPoLineShipment.setPoLine(stgPoLineItem.getPoLine());
-                    riPoLineShipment.setShipmentQty(stgPoLineItem.getShipmentQty() == null ? null : new BigDecimal(
-                            stgPoLineItem.getShipmentQty()));
+                    riPoLineShipment.setShipmentQty(stgPoLineItem.getShipmentQty() == null ? null :
+                            stgPoLineItem.getShipmentQty());
                     riPoLineShipment.setScheduleDate(stgPoLineItem.getScheduleDate() == null ? null : new Date(
                             stgPoLineItem.getScheduleDate().getTime())); ///Date date=new Date(ts.getTime());
                     riPoLineShipment.setDateMrpNeeded(stgPoLineItem.getDateMrpNeeded() == null ? null : new Date(
