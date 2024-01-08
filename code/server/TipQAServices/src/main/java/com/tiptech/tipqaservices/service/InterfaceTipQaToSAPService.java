@@ -149,7 +149,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                     status = responseStatus.getLeft();
                     errorMsg = responseStatus.getRight();
                     if ("N".equals(status)) {
-                        continue;
+                        break;
                     }
                     gHostTransDisp.setTranstat(status);
                     if(gHostTransDisp.getGHostTransDispPk() > 0) {
@@ -157,7 +157,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                     }
                 }
                 if ("N".equals(status)) {
-                    continue;
+                    break;
                 }
                 gHostTrans.setTranstat(isNullorEmpty(errorMsg) ?  "C" : "E" );
                 if (!isNullorEmpty(errorMsg)) {
@@ -275,7 +275,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                         "Operation Out Record \n" + gHostTransJSONObject.toString(), logDTO.getLogs());
                 Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, gHostTransJSONObject, logDTO);
                 if ("N".equals(responseStatus.getLeft())) {
-                    continue;
+                    break;
                 }
                 gHostTrans.setTranstat(responseStatus.getLeft());
                 gHostTrans.setErrorMsg(responseStatus.getRight());
@@ -372,7 +372,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
 
                 Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, materialTransactionJSON, logDTO);
                 if ("N".equals(responseStatus.getLeft())) {
-                    continue;
+                    break;
                 }
                 gHostTrans.setTranstat(responseStatus.getLeft());
                 gHostTrans.setErrorMsg(responseStatus.getRight());
