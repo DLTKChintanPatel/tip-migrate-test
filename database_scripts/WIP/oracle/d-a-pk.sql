@@ -278,58 +278,6 @@ BEGIN
   END;
 
 
-  -- G_CLASS_CODE
-  BEGIN
-	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
-		WHERE x.TABLE_NAME = 'G_CLASS_CODE' AND x.CONSTRAINT_TYPE = 'P';
-			EXECUTE IMMEDIATE 'alter table G_CLASS_CODE drop constraint "' || cName || '"';
-		EXCEPTION
-		WHEN no_data_found THEN
-			NULL;
-	END;
-
-
-  BEGIN
-  Execute IMMEDIATE 'DROP INDEX G_CLASS_CODE_PK';
-  EXCEPTION
-  WHEN object_not_exists THEN
-      NULL;
-  END;
-	
-	
-  BEGIN
-    Execute Immediate 'ALTER TABLE G_CLASS_CODE ADD CONSTRAINT G_CLASS_CODE_PK PRIMARY KEY (G_CLASS_CODE_PK)';
-    EXCEPTION
-    WHEN primary_key_exist THEN
-        NULL;
-  END;
-
-
-  -- SN_SPEC_INSTRUCTIONS
-  BEGIN
-	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
-		WHERE x.TABLE_NAME = 'SN_SPEC_INSTRUCTIONS' AND x.CONSTRAINT_TYPE = 'P';
-			EXECUTE IMMEDIATE 'alter table SN_SPEC_INSTRUCTIONS drop constraint "' || cName || '"';
-		EXCEPTION
-		WHEN no_data_found THEN
-			NULL;
-	END;
-
-  BEGIN
-  Execute IMMEDIATE 'DROP INDEX SN_SPEC_INSTRUCTIONS_PK';
-  EXCEPTION
-  WHEN object_not_exists THEN
-      NULL;
-  END;
-	
-  BEGIN
-    Execute Immediate 'ALTER TABLE SN_SPEC_INSTRUCTIONS ADD CONSTRAINT SN_SPEC_INSTRUCTIONS_PK PRIMARY KEY (SN_SPEC_INSTRUCTIONS_PK)';
-    EXCEPTION
-    WHEN primary_key_exist THEN
-        NULL;
-  END;
-
-
   -- SR_VENDOR_RATE_ACTIVITY
   BEGIN
 	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
