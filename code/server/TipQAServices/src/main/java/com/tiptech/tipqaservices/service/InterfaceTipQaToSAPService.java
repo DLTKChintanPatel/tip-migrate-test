@@ -391,8 +391,9 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         addRequestHeadersForOutboundAgent(restService, url);
         String STATUS_KEY = "Status";
         String MESSAGE_KEY = "Msg";
-        String responseStatus = null;
+        String responseStatus;
         String errorMessage = null;
+        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel = EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR;
         try {
             ResponseEntity<String> restResponse = restService.post(url, jsonNode.toString());
             JsonNode response = objectMapper.readTree(restResponse.getBody()).get("d");
@@ -407,27 +408,27 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 responseStatus = "C";
             }
         } catch (HttpStatusCodeException ex) {
-            errorMessage = objectMapper.readTree(ex.getResponseBodyAsString()).get("error").get("message").get("value").asText();
             if (ex.getStatusCode().is5xxServerError()) {
                 responseStatus = "N";
-                agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "System connectivity failure detected. Record processing skipped. Please check your system connectivity status.");
+                errorMessage = EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg();
+                logLevel = EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION;
             } else {
                 responseStatus = "E";
-                logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : "
-                        + errorMessage, logDTO);
+                errorMessage = objectMapper.readTree(ex.getResponseBodyAsString()).get("error").get("message").get("value").asText();
             }
+            logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : " + errorMessage, logDTO);
         } catch (Exception ex) {
             errorMessage = ex.getMessage();
+            responseStatus = "E";
             if (!isNullorEmpty(errorMessage) && errorMessage.contains("failed: Connection timed out")) {
                 responseStatus = "N";
-                agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "System connectivity failure detected. Record processing skipped. Please check your system connectivity status.");
-            } else {
-                responseStatus = "E";
-                logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : ", logDTO);
+                errorMessage = EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg();
+                logLevel = EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION;
             }
+            logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : " + errorMessage, logDTO);
         }
         if(!isNullorEmpty(errorMessage)) {
-            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Agent Error :" + errorMessage);
+            agentLog.addNextAgentLog(logDTO, logLevel, "Agent Error test:" + errorMessage);
         }
         return new Pair<>(responseStatus, errorMessage);
     }
