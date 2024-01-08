@@ -2710,6 +2710,11 @@
                     {{vari[0].SELECTED_PN_TO_BE_UPDATED_IS_TRACEABLE_BY_IIN}}
                 </div>
                 <div class="modal-body" *ngIf="tempInventoryItemData">
+                    <div class="row" *ngIf="tempInventoryItemData?.validationFailMessage">
+                        <div class="col-12 text-center" style="color: red; padding: 5px;">
+                            {{tempInventoryItemData.validationFailMessage}}
+                        </div>
+                    </div>
                     <div class="row">
                         <div class="col-md-4" style="padding-top: 5px; text-align: right;">
                             <label>{{vari[0].INVENTORY_ITEM_NUMBER}}</label>
@@ -2762,6 +2767,14 @@
                         </div>
                         <div class="col-md-8">
                             <input class="form-control" [disabled]="true" type="number" [value]="tempInventoryItemData.remainingContainerQty" id="remainingContainerQty">
+                        </div>
+                    </div>
+                    <div class="row" style="padding-top: 5px;">
+                        <div class="col-md-4" style="padding-top: 5px; text-align: right;">
+                            <label id="handlingLifeExpirationDate">{{vari[0].HANDLING_LIFE_EXPIRATION_DATE}}</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input class="form-control" [disabled]="true" type="text" [value]="getDateToFrmtDateDetailed(tempInventoryItemData.handlingLifeExpirationDate)" id="handlingLifeExpirationDate">
                         </div>
                     </div>
                     <div class="row" style="padding-top: 5px;">

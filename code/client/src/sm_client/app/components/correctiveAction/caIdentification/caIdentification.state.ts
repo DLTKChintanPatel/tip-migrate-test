@@ -6,15 +6,16 @@ export const caIdentificationState: Ng2StateDeclaration = {
   url: "/caidentification",
   component: CaIdentificationComponent,
   params: {
-    "caParams":               null,
-    "caType":                 null,   //Used on create of new CA
-    "amIdentificationParams": null,
-    "casn":                   null,
-    "caReturnState":          null,
-    "isCreateFromOtherMod":   false,
-    "caDataInfo":             null,
-    "fromModule":             null,
-    "caReturnStateCasn":      null,
-    "goToApprovals":          false
+    "caParams":                       null,
+    "caType":                         null,   //Used on create of new CA
+    "amIdentificationParams":         null,
+    "casn":                           null,
+    "caReturnState":                  null,
+    "isCreateFromOtherMod":           false,
+    "caDataInfo":                     null,
+    "fromModule":                     null,
+    "caReturnStateCasn":              null,
+    "goToApprovals":                  false,
+    "flowOverItemMasterDataSegments": false
   }
 };

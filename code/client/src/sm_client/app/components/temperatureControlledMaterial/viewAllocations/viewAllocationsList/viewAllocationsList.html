@@ -115,7 +115,7 @@
                         </tip-date-field>
                     </div>
                     <div class="col-md-3">
-                        <label class="wrap-lablel">{{vari[0].ROOM_TEMP_EXPIRATION}}</label>
+                        <label class="wrap-lablel">{{vari[0].MECHANICAL_LIFE_EXPIRATION_DATE}}</label>
                         <tip-date-field
                                 inputId="newRoomTempExpirationDate"
                                 className="form-control"
@@ -135,7 +135,7 @@
                         </tip-date-field>
                     </div>
                     <div class="col-md-3">
-                        <label class="wrap-lablel">{{vari[0].MATERIAL_HANDLING_LIFE_EXPIRATION_DATE}}</label>
+                        <label class="wrap-lablel">{{vari[0].STAGING_LIFE_EXPIRATION_DATE}}</label>
                         <tip-date-field
                                 inputId="newMatHandLifeExpirationDate"
                                 className="form-control"
@@ -157,7 +157,7 @@
                         </tip-date-field>
                     </div>
                     <div class = "col-md-3">
-                        <label class="formText">{{vari[0].REMAINING_ROOM_MINUTES}}</label>
+                        <label class="formText">{{vari[0].REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
                         <input id='viewAllocationsList1' type="text" validate-number min="0" max="9999999999" [(ngModel)]="newRemainingRoomMinutes"
                             class="form-control" style="width:80%">
                     </div>
@@ -165,6 +165,23 @@
                         <label class="formText">{{vari[0].REMAINING_COOLER_MINUTES}}</label>
                         <input id='viewAllocationsList2' type="text" validate-number min="0" max="9999999999" [(ngModel)]="newRemainingCoolerMinutes" 
                             class="form-control" style="width:80%"> <!-- vakudate bnynver-->
+                    </div>
+                    <div class="col-md-3">
+                        <label class="wrap-lablel">{{vari[0].NEW_REMAINING_HANDLING_LIFE_MINUTES}}</label>
+                        <input id='viewAllocationsList3' type="text" validate-number min="0" max="9999999999" [(ngModel)]="newRemainingHandlingLifeMinutes" 
+                            class="form-control" style="width:80%">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label class="wrap-lablel">{{vari[0].NEW_HANDLING_LIFE_EXPIRATION_DATE}}</label>
+                        <tip-date-field
+                                inputId="newHandlingLifeExpirationDate"
+                                className="form-control"
+                                min="1900-01-01"
+                                max="9999-12-31"
+                                [(value)]="newHandlingLifeExpirationDate">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class = "row margin-btn-rows">

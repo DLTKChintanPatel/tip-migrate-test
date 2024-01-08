@@ -90,6 +90,9 @@ import { ValidateAllRecordAssetElementDataRequestDTO } from "../../common/datase
 import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from "../../common/dataservice/dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model";
 import { ShopFloorExecutionDomain } from "./shopFloorExecution.domain";
 import { TcmInventoryWorkOrderDataDTO } from "../../common/dataservice/dto/TcmInventoryWorkOrderDataDTO.model";
+import { Observable } from "rxjs";
+import { ItemMasterResponseDTO } from "../../common/dataservice/dto/itemMasterResponseDTO.model";
+import { TCMInventoryListDTO } from "../../common/dataservice/dto/tCMInventoryListDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -273,7 +276,7 @@ export class ShopFloorExecutionService {
     }
 
     
-    getItemMaster(params: ItemMasterRequestDTO) {
+    getItemMaster(params: ItemMasterRequestDTO): Observable<ItemMasterResponseDTO> {
         return this.angularDataService.getItemMaster(params).pipe(map(response => response.body));
     }
 
@@ -465,7 +468,7 @@ export class ShopFloorExecutionService {
         return this.angularDataService.saveOrUpdateInventory(params).pipe(map(response => response.body));
     }
 
-    getInventoryList(params: TCMInventoryFindFormQueryRequestDTO) {
+    getInventoryList(params: TCMInventoryFindFormQueryRequestDTO): Observable<TCMInventoryListDTO> {
         return this.angularDataService.getInventoryList(params).pipe(map(response => response.body));
     }
 

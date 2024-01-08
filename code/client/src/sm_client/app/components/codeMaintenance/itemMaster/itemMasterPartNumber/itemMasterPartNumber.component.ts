@@ -80,6 +80,7 @@ import {GItemMasterIntControl} from "../../../../common/dataservice/domain/gItem
 import { ItemMasterUiConfigDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/itemMasterUiConfig/itemMasterUiConfig.domain';
 import { AcSecurityGroupDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.domain';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 
 type keyValueType = {
@@ -746,6 +747,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.itemMasterRecord.lifeLimitDays = 0;
         this.itemMasterRecord.temperatureControlledItem = "F";
         this.itemMasterRecord.treatInventoryAsSingleItem = "F";
+        this.itemMasterRecord.storageLifeDays = 0;
         this.setSerialNumberUniquess();
         this.updateHeaderInfo(this.itemMasterRecord);
         this.dataChanged();
@@ -1140,9 +1142,12 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.setElementState("durationOnlyLabel", "F", "O", "F");
         this.setElementState("traceByLabel", "F", "O", "F");
         this.setElementState("treatInventoryAsSingleItem", this.itemMasterRecord.temperatureControlledItem == "T" ? "F" : "T", "O", "F");
-        this.setElementState("matHandlingLifeMinutes", "F", "O", "F");
+        this.setElementState("matHandlingLifeMinutes", "T", "O", "F");
         this.setElementState("matHandlingLifeWarnMinutes", "F", "O", "F");
         this.setElementState("shelfLifeCalcDateType", "F", "O", "F");
+        this.setElementState("storageLifeDays", "F", "O", "F");
+        this.setElementState("handlingLifeMinutes", "F", "O", "F");
+        this.setElementState("handlingLifeWarningMinutes", "F", "O", "F");
 
         this.updateIntervalControlEnabled();
     }
@@ -1946,6 +1951,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "elementType": "checkbox",
                 "displayLabelID": "TEMPERATURE_CONTROLLED_ITEM",
                 "isVisible": true,
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownInfoPop.bind(this),
                 "drawRedBorder": false,
                 "isReadOnly": false,
                 "dataSource": this.itemMasterRecord,
@@ -1961,13 +1968,13 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             {
                 "id": "roomLifeMinutes",
                 "elementType": "number",
-                "displayLabelID": "ROOM_LIFE_MINUTES",
+                "displayLabelID": "MECHANICAL_LIFE_MINUTES",
                 "isVisible": true,
-                "drawRedBorder": false,
+                "drawRedBorder": this.itemMasterRecord.temperatureControlledItem == "T",
                 "isReadOnly": false,
                 "dataSource": this.itemMasterRecord,
                 "bindValue": "roomLifeMinutes",
-                "ngChangeEvent": this.dataChanged.bind(this),
+                "ngChangeEvent": this.calculateStagingLifeMinutes.bind(this),
                 "numMinValue": -9999999999,
                 "numMaxValue": 9999999999,
                 "isLockIconVisible": true,
@@ -1975,12 +1982,12 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "ROOM_LIFE_MINUTES"
+                "helpdoc_key": "MECHANICAL_LIFE_MINUTES"
             },
             {
                 "id": "roomLifeWarningMinutes",
                 "elementType": "number",
-                "displayLabelID": "ROOM_LIFE_WARNING_MINUTES",
+                "displayLabelID": "MECHANICAL_LIFE_WARNING_MINUTES",
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
@@ -1994,7 +2001,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "ROOM_LIFE_WARNING_MINUTES"
+                "helpdoc_key": "MECHANICAL_LIFE_WARNING_MINUTES"
             },
             {
                 "id": "coolerLifeMinutes",
@@ -2035,14 +2042,33 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "helpdoc_key": "COOLER_LIFE_WARNING_MINUTES"
             },
             {
-                "id": "matHandlingLifeMinutes",
+                "id": "handlingLifeMinutes",
                 "elementType": "number",
-                "displayLabelID": "MATERIAL_HANDLING_LIFE_MINUTES",
+                "displayLabelID": "HANDLING_LIFE_MINUTES",
+                "isVisible": true,
+                "drawRedBorder": this.itemMasterRecord.temperatureControlledItem == "T",
+                "isReadOnly": false,
+                "dataSource": this.itemMasterRecord,
+                "bindValue": "handlingLifeMinutes",
+                "ngChangeEvent": this.calculateStagingLifeMinutes.bind(this),
+                "numMinValue": 0,
+                "numMaxValue": 999999999,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "HANDLING_LIFE_MINUTES"
+            },
+            {
+                "id": "handlingLifeWarningMinutes",
+                "elementType": "number",
+                "displayLabelID": "HANDLING_LIFE_WARNING_MINUTES",
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
                 "dataSource": this.itemMasterRecord,
-                "bindValue": "matHandlingLifeMinutes",
+                "bindValue": "handlingLifeWarningMinutes",
                 "ngChangeEvent": this.dataChanged.bind(this),
                 "numMinValue": 0,
                 "numMaxValue": 999999999,
@@ -2051,12 +2077,31 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "MATERIAL_HANDLING_LIFE_MINUTES"
+                "helpdoc_key": "HANDLING_LIFE_WARNING_MINUTES"
+            },
+            {
+                "id": "matHandlingLifeMinutes",
+                "elementType": "number",
+                "displayLabelID": "STAGING_LIFE_MINUTES",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": true,
+                "dataSource": this.itemMasterRecord,
+                "bindValue": "matHandlingLifeMinutes",
+                "ngChangeEvent": this.dataChanged.bind(this),
+                "numMinValue": -9999999999,
+                "numMaxValue": 999999999,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "STAGING_LIFE_MINUTES"
             },
             {
                 "id": "matHandlingLifeWarnMinutes",
                 "elementType": "number",
-                "displayLabelID": "MATERIAL_HANDLING_LIFE_WARNING_MINUTES",
+                "displayLabelID": "STAGING_LIFE_WARNING_MINUTES",
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
@@ -2070,7 +2115,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "MATERIAL_HANDLING_LIFE_WARNING_MINUTES"
+                "helpdoc_key": "STAGING_LIFE_WARNING_MINUTES"
             },
             {
                 "id": "minimumWarmupMinutes",
@@ -2109,6 +2154,25 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "REQUALIFICATION_LIMIT"
+            },
+            {
+                "id": "storageLifeDays",
+                "elementType": "number",
+                "displayLabelID": "STORAGE_LIFE_DAYS",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.itemMasterRecord,
+                "bindValue": "storageLifeDays",
+                "ngChangeEvent": this.dataChanged.bind(this),
+                "numMinValue": 0,
+                "numMaxValue": 999999999,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "STORAGE_LIFE_DAYS"
             },
             {
                 "id": "cureType",
@@ -2871,6 +2935,11 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     temperatureControlledItemDataChange(): void {
         if (this.itemMasterRecord.temperatureControlledItem == "F") {
             this.itemMasterRecord.treatInventoryAsSingleItem = "F";
+            this.lookUpUIElementById.get("roomLifeMinutes").drawRedBorder = false;
+            this.lookUpUIElementById.get("handlingLifeMinutes").drawRedBorder = false;
+        } else {
+            this.lookUpUIElementById.get("roomLifeMinutes").drawRedBorder = true;
+            this.lookUpUIElementById.get("handlingLifeMinutes").drawRedBorder = true;
         }
         this.dataChanged();
     }
@@ -3437,6 +3506,21 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "displayKey": 'S'
             }
         ];
+    }
+
+    calculateStagingLifeMinutes() {
+        let roomLifeMinutes = parseInt(this.itemMasterRecord.roomLifeMinutes as any);
+        let handlingLifeMinutes = parseInt(this.itemMasterRecord.handlingLifeMinutes as any);
+        if(!Number.isNaN(roomLifeMinutes) && !Number.isNaN(handlingLifeMinutes)) {
+            this.itemMasterRecord.matHandlingLifeMinutes = roomLifeMinutes - handlingLifeMinutes;
+        } else {
+            this.itemMasterRecord.matHandlingLifeMinutes = null;
+        }
+        this.dataChanged();
+    }
+
+    drilldownInfoPop() {
+        showModal("#infoPopUpModal");
     }
 
     cleanup(eventType, transitionInfo?) : boolean {
