@@ -39,6 +39,7 @@
 	<field name="remainingContainerQty" class="java.lang.String"/>
 	<field name="handlingLifeMinutes" class="java.lang.String"/>
 	<field name="remainingHandlingLifeMinutes" class="java.lang.String"/>
+	<field name="shelfLifeExpirationDate" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -322,7 +323,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="20" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{expirationDate}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{shelfLifeExpirationDate}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="0" y="369" width="280" height="20" uuid="b8c96c54-dddf-4bcc-a157-83df3cd4d142"/>

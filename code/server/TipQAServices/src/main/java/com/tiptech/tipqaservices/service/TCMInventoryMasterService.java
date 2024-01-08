@@ -2219,6 +2219,7 @@ public class TCMInventoryMasterService {
         label.setRemainingHandlingLifeMinutes(isNullorEmpty(request.getRemainingHandlingLifeMinutes())? "-" : request.getRemainingHandlingLifeMinutes());
         label.setRemainingContainerQty(isNullorEmpty(request.getRemainingContainerQty())? "-" : request.getRemainingContainerQty());
         label.setHandlingLifeMinutes(isNullorEmpty(request.getHandlingLifeMinutes())? "-" : request.getHandlingLifeMinutes());
+        label.setShelfLifeExpirationDate(label.getExpirationDate());
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
@@ -2725,6 +2726,8 @@ public class TCMInventoryMasterService {
             label.setExpirationDate("-");
         }
 
+
+        label.setShelfLifeExpirationDate(label.getExpirationDate());
         label.setRemainingHandlingLifeMinutes(materialLabelInfo.getRemainingHandlingLifeMinutes() == null ? "-" : materialLabelInfo.getRemainingHandlingLifeMinutes().toString());
         label.setRemainingContainerQty(materialLabelInfo.getRemainingContainerQty() == null? "-" : materialLabelInfo.getRemainingContainerQty().toString() );
         label.setHandlingLifeMinutes(materialLabelInfo.getHandlingLifeMinutes() == null? "-" : materialLabelInfo.getHandlingLifeMinutes().toString());
