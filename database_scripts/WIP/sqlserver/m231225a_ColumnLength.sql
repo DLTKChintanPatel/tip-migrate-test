@@ -32,6 +32,33 @@ Begin
     begin
         ALTER TABLE G_WORK_ORDERS_AUDIT ALTER COLUMN MRP_ROUTE_REV nvarchar(20);
     end;
+	
+    --IP_CRIT_REQ_TOOLS
+    set @cnt = dbo.columnExists('IP_CRIT_REQ_TOOLS', 'ASSET_NAME');
+    if @cnt > 0
+    begin
+        ALTER TABLE IP_CRIT_REQ_TOOLS ALTER COLUMN ASSET_NAME nvarchar(80) NOT NULL;
+    end;
+
+    --STG_BOM_UPPER
+    set @cnt = dbo.columnExists('STG_BOM_UPPER', 'UL_PART_REV');
+    if @cnt > 0
+    begin
+        ALTER TABLE STG_BOM_UPPER ALTER COLUMN UL_PART_REV NVARCHAR(20);
+    end;
+
+    --STG_REPAIR_ORDER
+    set @cnt = dbo.columnExists('STG_REPAIR_ORDER', 'WORK_ORDER');
+    if @cnt > 0
+    begin
+        ALTER TABLE STG_REPAIR_ORDER ALTER COLUMN WORK_ORDER NVARCHAR(50);
+    end;
+
+    set @cnt = dbo.columnExists('STG_REPAIR_ORDER', 'HOST_MRP_TYPE');
+    if @cnt > 0
+    begin
+          ALTER TABLE STG_REPAIR_ORDER ALTER COLUMN HOST_MRP_TYPE nvarchar(20) NOT NULL;
+    end;
 
    
 	-- ----------------------------------------------------------------------
