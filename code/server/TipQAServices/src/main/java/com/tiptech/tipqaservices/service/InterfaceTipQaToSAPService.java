@@ -428,7 +428,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
             logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : " + errorMessage, logDTO);
         }
         if(!isNullorEmpty(errorMessage)) {
-            agentLog.addNextAgentLog(logDTO, logLevel, "Agent Error test:" + errorMessage);
+            agentLog.addNextAgentLog(logDTO, logLevel, "Agent Error : " + errorMessage);
         }
         return new Pair<>(responseStatus, errorMessage);
     }
