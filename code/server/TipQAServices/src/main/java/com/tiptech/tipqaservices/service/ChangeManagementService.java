@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.CmTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
@@ -49,6 +50,7 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCategory;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GDmCustomerRel;
 import com.tiptech.tipqadatamodel.domain.GDmItemMasterRel;
 import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
@@ -115,7 +117,6 @@ import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
-import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCmRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -295,9 +296,6 @@ public class ChangeManagementService {
     private AccessControlDAO accessControlDAO;
 
     @Autowired
-    private DMDocumentService dmDocumentService;
-
-    @Autowired
     private GDmItemMasterDAO gDmItemMasterDAO;
 
     @Autowired
@@ -308,6 +306,9 @@ public class ChangeManagementService {
 
     @Autowired
     GVendorDAO gVendorDAO;
+
+    @Autowired
+    private CustomerDAO customerDAO;
 
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
         CmListResponseDTO response = new CmListResponseDTO();
@@ -753,16 +754,19 @@ public class ChangeManagementService {
     }
 
     private void flowOverCustomerToDm(DmDocument dmRecord, CmRecord cmRecord) throws Exception {
-        List<DmCustomersDTO> customers = dmDocumentDAO.getDmCustomerList(dmRecord.getDmDocumentPk(),
+        List<DmCustomersDTO> dmCustomers = dmDocumentDAO.getDmCustomerList(dmRecord.getDmDocumentPk(),
                 userInfo.getRestrictCustomer(), dmRecord.getBusinessUnit());
-        List<DmCustomersDTO> filteredCustomers = customers.stream().filter(i -> cmRecord.getCustomerNumber().equals(i.getCustomerNumber())).collect(Collectors.toList());
+        List<DmCustomersDTO> filteredDmCustomers = dmCustomers.stream().filter(i -> cmRecord.getCustomerNumber().equals(i.getCustomerNumber())).collect(Collectors.toList());
 
-        if(filteredCustomers.size() > 0) {
+        if(filteredDmCustomers.size() > 0) {
             return;
         }
 
+        GCustomer customer = customerDAO.getCustomerRecord(cmRecord.getCustomerNumber(), List.of(cmRecord.getBusinessUnit()));
+
         GDmCustomerRel rel = new GDmCustomerRel();
         rel.setDmDocumentPk(dmRecord.getDmDocumentPk());
+        rel.setgCustomerPk(customer.getGCustomerPk());
         rel.setBusinessUnit(dmRecord.getBusinessUnit());
         rel.setCustomer(cmRecord.getCustomerNumber());
         rel.setDateModified(dateUtils.getCurrentUTCDate());
@@ -1295,7 +1299,6 @@ public class ChangeManagementService {
 
         if (!isNull(cmTaskPlansFromDB)) {
             List<CmTaskPlan> taskPlansToDelete = new ArrayList<>();
-            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
             for (int i = 0; i < cmTaskPlansFromDB.size(); ++i) {
                 boolean isFound = false;
                 for (int j = 0; j < cmTaskPlans.size() && !isFound && cmTaskPlans.get(j).getTpsn() != 0; ++j) {
@@ -1306,17 +1309,11 @@ public class ChangeManagementService {
                     }
                 }
                 if (isFound == false) {
-                    CmTaskPlan taskToDelete = cmTaskPlansFromDB.get(i);
-                    taskPlansToDelete.add(taskToDelete);
-                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpTaskPlan(), "CM",
-                            taskToDelete.getBusinessUnit(), null, true));
-                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpResult(), "CM",
-                            taskToDelete.getBusinessUnit(), null, true));
+                    taskPlansToDelete.add(cmTaskPlansFromDB.get(i));
                 }
             }
             if (!taskPlansToDelete.isEmpty()) {
                 cmTaskPlanDAO.deleteObjects(taskPlansToDelete);
-                dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
             }
         }
 
