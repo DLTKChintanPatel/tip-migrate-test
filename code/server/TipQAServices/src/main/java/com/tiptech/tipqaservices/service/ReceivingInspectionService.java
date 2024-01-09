@@ -324,6 +324,10 @@ import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 
 import javax.imageio.ImageIO;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import javax.servlet.ServletContext;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -9265,7 +9269,20 @@ public class ReceivingInspectionService {
 
         List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(faiReq, riSetup, buList, true);
 
-        if((riFaiList == null || riFaiList.isEmpty()) && "T".equals(riSetup.getActivateFirstArticle())) {
+
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<String> criteria = builder.createQuery(String.class);
+        Root<GItemMaster> root = criteria.from(GItemMaster.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), riRecord.getBusinessUnit()));
+        predicates.add(builder.equal(root.get("partNumber"), riRecord.getPartNumber()));
+        criteria.select(root.get("cotsItem")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        String partNumberIsCotsItem = session.createQuery(criteria).uniqueResult();
+
+        if("T".equals(riSetup.getDeactivateFaiForCots()) && "T".equals(partNumberIsCotsItem)) {
+            isFaiRequired = false;
+        } else if((riFaiList == null || riFaiList.isEmpty()) && "T".equals(riSetup.getActivateFirstArticle())) {
             isFaiRequired = true;
         } else if((riFaiList != null && !riFaiList.isEmpty()) && "T".equals(riSetup.getActivateFirstArticle())) {
             Date reactivateDate = null;
