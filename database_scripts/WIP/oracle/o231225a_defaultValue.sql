@@ -206,7 +206,7 @@ BEGIN
 
   -- Table: G_PLANNING_APPROVAL_TYPE
     BEGIN
-			Execute IMMEDIATE 'ALTER TABLE G_PLANNING_APPROVAL_TYPE MODIFY REQUIRE_COMPLETE_CM DEFAULT ''T''';
+			Execute IMMEDIATE 'ALTER TABLE G_PLANNING_APPROVAL_TYPE MODIFY REQUIRE_COMPLETE_CM DEFAULT ''F''';
     EXCEPTION
       WHEN table_not_exists THEN
         NULL;
@@ -368,6 +368,16 @@ BEGIN
 			WHEN column_not_exists THEN
 			  NULL;
 		END;
+
+  -- Table: DM_TYPE_EXT
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE DM_TYPE_EXT MODIFY REQUIRE_COMPLETE_CM DEFAULT ''F''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
     
 -- Asif ends here
 ------------------------------------------------------------------------------------------------------------------------------------------------
