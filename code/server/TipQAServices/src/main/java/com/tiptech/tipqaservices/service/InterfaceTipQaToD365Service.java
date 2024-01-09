@@ -24,11 +24,13 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpStatusCodeException;
+import org.springframework.web.client.ResourceAccessException;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.lang.Long.parseLong;
@@ -111,6 +113,11 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
                 agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Operation Out Record \n" + gHostTransJSONObject.toString(), logDTO.getLogs());
                 D365OutboundResponseDTO outboundResponse = sendPostRequestForOutboundAgents(restService, url, gHostTransJSONObject, logDTO);
+
+                if(!isNullorEmpty(outboundResponse.getHasConnectionError()) && "T".equals(outboundResponse.getHasConnectionError())) {
+                    break;
+                }
+
                 gHostTrans.setTranstat(outboundResponse.getResponseStatus());
                 gHostTrans.setErrorMsg(outboundResponse.getErrorMessage());
                 populateOutboundResponseForUpdateRequest(outboundResponse, gHostTrans);
@@ -152,6 +159,8 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
                 if(gHostTransDispList.isEmpty()) {  //non traceable receiver
                     gHostTransDispList = generateDispositionFromGHostTrans(gHostTrans);
                 }
+
+                boolean shouldProcessNextRecord = true;
                 for(GHostTransDisp gHostTransDisp : gHostTransDispList) {
                     String disposition = gHostTransDisp.getDisposition();
                     if("N".equals(disposition) && !createOperation) {
@@ -167,11 +176,21 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
                     agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver Out Record \n" + receiverOutJson.toString() , logDTO.getLogs());
                     String url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.RECEIVER_OUT_CREATE,  agentInfo);
                     D365OutboundResponseDTO outboundResponse = sendPostRequestForOutboundAgents(restService, url, receiverOutJson, logDTO);
+
+                    if(!isNullorEmpty(outboundResponse.getHasConnectionError()) && "T".equals(outboundResponse.getHasConnectionError())) {
+                        shouldProcessNextRecord = false;
+                        break;
+                    }
+
                     gHostTransDisp.setTranstat(outboundResponse.getResponseStatus());
                     errorMsg = outboundResponse.getErrorMessage();
                     if(gHostTransDisp.getGHostTransDispPk() > 0) {
                         gHostTransDAO.saveOrUpdate(gHostTransDisp);
                     }
+                }
+
+                if(!shouldProcessNextRecord) {
+                    break;
                 }
 
                 gHostTrans.setTranstat(isNullorEmpty(errorMsg) ?  "C" : "E" );
@@ -346,17 +365,26 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
                 }
             }
         } catch (HttpStatusCodeException ex) {
-            errorMessage = objectMapper.readTree(ex.getResponseBodyAsString()).get("error").get("message").get("value").asText();
+            errorMessage = Optional.ofNullable(objectMapper.readTree(ex.getResponseBodyAsString()))
+                    .map(node -> node.get("error"))
+                    .map(errorNode -> errorNode.get("message"))
+                    .map(messageNode -> messageNode.get("value"))
+                    .map(JsonNode::asText)
+                    .orElse(null);
             responseStatus = "E";
             logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : "
                     + errorMessage, logDTO);
-        } catch (Exception ex) {
+        } catch (ResourceAccessException ex) {
+            errorMessage = EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg();
+            response.setHasConnectionError("T");
+        }
+        catch (Exception ex) {
             errorMessage = ex.getMessage();
             responseStatus = "E";
             logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : ", logDTO);
         }
         if(!isNullorEmpty(errorMessage)) {
-            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Agent Error :" + errorMessage);
+            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Agent Error : " + errorMessage);
         }
         response.setResponseStatus(responseStatus);
         response.setErrorMessage(errorMessage);
