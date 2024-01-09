@@ -328,6 +328,7 @@ export class ViewTransactionsListService {
                 alignment: 'center',
                 dataField: 'handlingLifeExpirationDate',
                 dataType:  'date',
+                format:    'MM/dd/yyyy HH:mm:ss',
                 caption:   lang["HANDLING_LIFE_EXPIRATION_DATE"]
             },
             {
