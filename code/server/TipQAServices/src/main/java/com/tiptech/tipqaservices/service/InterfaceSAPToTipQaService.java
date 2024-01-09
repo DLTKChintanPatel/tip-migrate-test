@@ -301,7 +301,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         personnel.setMiddleInitial(personnelObject.get("Inits").asText());
         personnel.setLastname(personnelObject.get("Nachn").asText());
         personnel.setPhone(personnelObject.get("Telnr").asText());
-        personnel.setPhoneExtension(personnelObject.get("TelExtn").asText());
+        if(EnumTypes.MRP_VERSION.ECC60EHP7.getValue().equals(agentInfo.getMrpVersion())) {
+            personnel.setPhoneExtension(personnelObject.get("Telextn").asText());
+        } else {
+            personnel.setPhoneExtension(personnelObject.get("TelExtn").asText());
+        }
         personnel.setEmail(personnelObject.get("UsridLong").asText());
         personnel.setLoginidAlias(personnelObject.get("Usrid").asText());
         personnel.setTmAcRecord(isNullorEmpty(personnel.getLoginidAlias()) ? "T" : "B");

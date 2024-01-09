@@ -8498,7 +8498,8 @@ public class NonconformanceService {
             for( RiTransact riTrans : riTransactOriginalList) {
                 //get full closure traceable list
                 BigDecimal remainingQty = riTrans.getQtySn();
-                List<NcSerialDataDTO> ncLineClsList = nonconformanceLineDAO.getNCSerialClosuresByModLink(nonconformRec.getNcsn(), "RI", riTrans.getRiTransactSn(), nonconformRec.getBusinessUnit());
+
+                List<NcSerialDataDTO> ncLineClsList = nonconformanceLineDAO.getNCSerialClosuresByModLink(nonconformRec.getNcsn(), "RI", riTrans.getRiTransactSn(), nonconformRec.getBusinessUnit(), businessUnitList);
                 if(ncLineClsList != null && ncLineClsList.size() > 0){
                     boolean firstTrans = true;
                     for(NcSerialDataDTO ncLine : ncLineClsList) {

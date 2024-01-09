@@ -1,10 +1,31 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.StgBomLower;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.StgOperation;
+import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
+import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgReceiver;
+import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
+import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
+import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
+import com.tiptech.tipqadatamodel.domain.StgRouting;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
+import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgVendor;
+import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.StgWoPickList;
+import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverD365ViewToStgDTO;
-import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,108 +47,9 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
     @Autowired
-    private ItemDAO itemDAO;;
+    private ItemDAO itemDAO;
     public SimpleDateFormat timeStampFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
     public SimpleDateFormat timeStampFormatterForHost = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
-
-    public StgItemMaster populateItemMasterFromJSON(JsonNode itemMasterObject, AgentInfoDTO agentInfo) throws Exception {
-        StgItemMaster itemMaster = new StgItemMaster();
-        populateDefaultValuesForItemMaster(itemMaster, agentInfo);
-        itemMaster.setPartNumber(itemMasterObject.get("TTPRODUCTNAME").asText());
-        itemMaster.setPartDesc(itemMasterObject.get("DESCRIPTION").asText());
-        itemMaster.setWarehouse(itemMasterObject.get("PROCUREMENTWAREHOUSEID").asText());
-        itemMaster.setCommRefNum(itemMasterObject.get("COMMODITYCODEID").asText());
-        itemMaster.setPartDesc2(itemMasterObject.get("PRODUCTSEARCHNAME").asText());
-        itemMaster.setPartStdCost(BigDecimal.valueOf(itemMasterObject.get("AVERAGECOSTPRICE").asDouble()));
-        itemMaster.setClassCode("CATEGORYHIERARCHYNAME");
-        itemMaster.setPartBuyer(itemMasterObject.get("BUYERGROUPID").asText());
-        itemMaster.setProdGroup(itemMasterObject.get("PRODUCTGROUPID").asText());
-        itemMaster.setShelfLife(itemMasterObject.get("SHELFLIFEPERIODDAYS").asLong());
-        itemMaster.setTraceBySerialNumber("X".equalsIgnoreCase(itemMasterObject.get("TRACKINGDIMENSIONGROUPNAME").asText()) ? "T" : "F"); // TODO: May be no Need X
-        itemMaster.setHazmatControlled("X".equalsIgnoreCase(itemMasterObject.get("HMIMINDICATOR").asText()) ? "T" : "F"); // TODO
-        itemMaster.setTraceByLotCode("X".equalsIgnoreCase(itemMasterObject.get("TRACKINGDIMENSIONGROUPNAME").asText()) ? "T" : "F"); // TODO:
-        itemMaster.setTraceByDateCode("TRACKINGDIMENSIONGROUPNAME");// TODO:
-        itemMaster.setUnitOfMeasure(itemMasterObject.get("INVENTORYUNITSYMBOL").asText());
-        itemMaster.setInspRequired("X".equals(itemMasterObject.get("ITEMRELATION").asText()) ? "T" : "F"); // TODO:
-        itemMaster.setCountryCode("ORIGINCOUNTRYREGIONID");
-        itemMaster.setTraceByShelfLife(
-                (itemMaster.getShelfLife() != null && Long.compare(0L, itemMaster.getShelfLife()) < 0) ? "T" : "F"); // "SHELFADVICEPERIODDAYS"
-        itemMaster.setLifeCycleDuration(1L);//TODO SHELFADVICEPERIODDAYS
-        itemMaster.setTimeControlledItem("X".equals(itemMasterObject.get("Tempb").asText()) ? "T" : "F"); // TODO
-        itemMaster.setMsdsNumber(itemMasterObject.get("DOCUMENTID").asText()); // TODO
-        itemMaster.setProductSubgroup(itemMasterObject.get("Wrkst").asText());
-        itemMaster.setItemType("PRODUCTTYPE");
-        itemMaster.setCotsItem("AVERAGECOSTPRICE");
-        itemMaster.setHostLastModifiedDate(new Date(itemMasterObject.get("TTModifiedDateTime_InventTable").asLong())); // TODO
-        itemMaster.setHostOrganization("dataAreaId"); //TODO
-        return itemMaster;
-    }
-
-    private void populateDefaultValuesForItemMaster(StgItemMaster stgItemMaster, AgentInfoDTO agentInfo) throws Exception {
-        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
-        stgItemMaster.setTraceByDateCode("F");
-        stgItemMaster.setTraceByReceiverNumber("F");
-        stgItemMaster.setInspRequired("F");
-        stgItemMaster.setRiPlanningRequired("F");
-        stgItemMaster.setTraceByHeatCode("F");
-        stgItemMaster.setTraceByTraceCode("F");
-        stgItemMaster.setAutoGenSerialNumber("O");
-        stgItemMaster.setItemCfeGfe("F");
-        stgItemMaster.setProprietary("F");
-        stgItemMaster.setTraceByUid("F");
-        stgItemMaster.setTraceByWorkOrder("F");
-        stgItemMaster.setConfigurationRequired("F");
-        if (!isNull(businessUnit) && "T".equals(businessUnit.getUsePrvntWoDfltInInt())) {
-            stgItemMaster.setPrvntWoCloseOpenIp(businessUnit.getPrvntWoCloseOpenIp());
-            stgItemMaster.setPrvntWoCloseOpenNc(businessUnit.getPrvntWoCloseOpenNc());
-            stgItemMaster.setPrvntWoCloseMissingConfig(businessUnit.getPrvntWoCloseMissingConfig());
-            stgItemMaster.setPrvntWoCloseIncompConfig(businessUnit.getPrvntWoCloseIncompConfig());
-            stgItemMaster.setPrvntWoCloseDeviceConfig(businessUnit.getPrvntWoCloseDeviceConfig());
-            stgItemMaster.setPrvntWoCloseRoutedQty(businessUnit.getPrvntWoCloseRoutedQty());
-        } else {
-            stgItemMaster.setPrvntWoCloseOpenIp("F");
-            stgItemMaster.setPrvntWoCloseOpenNc("F");
-            stgItemMaster.setPrvntWoCloseMissingConfig("F");
-            stgItemMaster.setPrvntWoCloseIncompConfig("F");
-            stgItemMaster.setPrvntWoCloseDeviceConfig("F");
-            stgItemMaster.setPrvntWoCloseRoutedQty("F");
-        }
-        stgItemMaster.setTimeControlledItem("F");
-        stgItemMaster.setSoftwareRequired("F");
-        stgItemMaster.setHazmatControlled("F");
-        stgItemMaster.setItemType("E");
-        stgItemMaster.setSoftwareType("N");
-        stgItemMaster.setLineReplaceableUnit("N");
-        stgItemMaster.setMslLevel("1");
-        stgItemMaster.setCotsItem("F");
-        stgItemMaster.setExternallyManaged("F");
-        stgItemMaster.generateDefaultValues(agentInfo);
-    }
-
-    public StgWorkOrder populateWorkOrderFromJSON(JsonNode workOrderObject, AgentInfoDTO agentInfo) throws Exception {
-        StgWorkOrder stgWorkOrder = new StgWorkOrder();
-
-        stgWorkOrder.generateDefaultValues(agentInfo);
-
-        stgWorkOrder.setWorkOrder(workOrderObject.get("PRODUCTIONORDERNUMBER").asText());
-        stgWorkOrder.setPartNumber(workOrderObject.get("ITEMNUMBER").asText());
-        stgWorkOrder.setOrderQty(BigDecimal.valueOf(workOrderObject.get("SCHEDULEDQUANTITY").asDouble()));
-        stgWorkOrder.setProject(workOrderObject.get("PROJID").asText());
-        stgWorkOrder.setJobDate(new Date(workOrderObject.get("SCHEDULEDSTARTDATE").asLong()));
-        stgWorkOrder.setPartStdCost(BigDecimal.valueOf(workOrderObject.get("COSTPRICEPCS").asDouble()));
-        stgWorkOrder.setBomConfigId(workOrderObject.get("SOURCEBOMID").asText());
-        stgWorkOrder.setProductGroup(workOrderObject.get("PRODUCTTYPE").asText());
-        stgWorkOrder.setActualCost(BigDecimal.valueOf(workOrderObject.get("COSTPRICEPCS").asDouble())); // TODO: Field name same as Part Std Cost
-        stgWorkOrder.setWorkOrderStatus(workOrderObject.get("PRODUCTIONORDERSTATUS").asText());
-        stgWorkOrder.setWarehouse(workOrderObject.get("PRODUCTIONWAREHOUSEID").asText());
-        stgWorkOrder.setHostLastModifiedDate(new Date(workOrderObject.get("TTModifiedDateTime_ProdTable").asLong()));
-        stgWorkOrder.setHostLastImportDate(new Date(workOrderObject.get("TTCreatedDateTime_ProdTable").asLong()));
-        stgWorkOrder.setHostOrganization(workOrderObject.get("dataAreaId").asText());
-        stgWorkOrder.setProjectId(workOrderObject.get("PROJID").asLong()); // TODO : Project and ProjectID field name same but expected type different
-        stgWorkOrder.setTaskId(workOrderObject.get("ACTIVITYNUMBER").asLong());
-        stgWorkOrder.setWorkOrderNoteMtsn(workOrderObject.get("NOTES").asLong());
-        return stgWorkOrder;
-    }
 
     public StgSerialAssign populateSerialAssignFromJSON(JsonNode serialAssignObject, StgSerialAssign stgSerialAssign, AgentInfoDTO agentInfo, SnSetup snSetup) throws Exception {
         populateSnTranStampDefaultValues(stgSerialAssign, agentInfo);
@@ -138,7 +60,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgSerialAssign.setOperation(operation);
         stgSerialAssign.setSerialnum(serialAssignObject.get("inventSerialId").asText());
         stgSerialAssign.setPartNumber(serialAssignObject.get("ItemId").asText());
-        stgSerialAssign.setWorkOrder(serialAssignObject.get("ReferenceCategory").asText()); // TODO: REFERENCEID is also provided as field name
+        stgSerialAssign.setWorkOrder(serialAssignObject.get("ReferenceId").asText());
         stgSerialAssign.setLotCode(serialAssignObject.get("inventBatchId").asText());
         stgSerialAssign.setHostOrganization(serialAssignObject.get("dataAreaId").asText());
         stgSerialAssign.setHostLastImportDate(new Date(serialAssignObject.get("TT_CreatedDateTime").asLong()));
@@ -176,7 +98,8 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgWoPickList;
     }
 
-    public StgBomUpper populateBomUpperFromJSON(JsonNode bomUpperObject, StgBomUpper stgBomUpper, AgentInfoDTO agentInfo, boolean isWorkOrderSub) throws ParseException {
+    public StgBomUpper populateBomUpperFromJSON(JsonNode bomUpperObject, StgBomUpper stgBomUpper, AgentInfoDTO agentInfo, boolean isWorkOrderSub,
+                                                StgWorkOrder stgWorkOrder) throws ParseException {
         stgBomUpper.generateDefaultValues(agentInfo);
         if (isWorkOrderSub) {
             stgBomUpper.setAttachmentGrp(0);
@@ -185,6 +108,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgBomUpper.setBomConfigId(bomUpperObject.get("SourceBOMId").asText());
             stgBomUpper.setHostLastModifiedDate(getDateObjectFromHostRecord(bomUpperObject.get("TTModifiedDateTime_ProdBOM")));
             stgBomUpper.setHostOrganization(bomUpperObject.get("dataAreaId").asText());
+            stgBomUpper.setWorkOrder(stgWorkOrder.getWorkOrder());
         } else {
             stgBomUpper.setAttachmentGrp(0);
             stgBomUpper.setUlPartNumber(bomUpperObject.get("ManufacturedItemNumber").asText());
@@ -232,7 +156,6 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgRouting.setOperationCode(extractText(node, "OperationId", null));
             stgRouting.setWorkOrder(extractText(node, "RouteId", null));
             stgRouting.setStepOrder(extractLong(node, "OperationNumber", 0L));
-            stgRouting.setRoutingSequenceId(extractLong(node, "NextRouteOperationNumber", 0L));
         } else if(tableName.equals(EnumTypes.D365_AGENT_TABLE.ROUTE_VERSION)){
             stgRouting.setRouteCode(extractText(node, "RouteId", null));
             stgRouting.setRouteDesc(extractText(node, "VersionName", null));
@@ -240,7 +163,6 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgRouting.setDateModified(getDateObjectFromHostRecord(node.get("ModifiDateTime")));
             stgRouting.setHostLastModifiedDate(getDateObjectFromHostRecord(node.get("ModifiDateTime")));
             stgRouting.setHostOrganization(extractText(node, "dataAreaId", null));
-            stgRouting.setRouteNumber(extractLong(node, "RouteId", 1L)); // TODO: API sends string here. pending response from CF. setting default value given in HBM
         } else if(tableName.equals(EnumTypes.D365_AGENT_TABLE.OPERATION)){
             stgRouting.setOperationDesc(extractText(node, "OperationName", null));
             stgRouting.setStepOrderDesc(extractText(node, "OperationName", null));

@@ -22,6 +22,45 @@ public class TcmLabelDTO extends BaseRequestDTO {
     private String requalificationLimit;
 
     private String requalificationPerformed;
+    private String storageLifeExpirationDate;
+
+    private String remainingHandlingLifeMinutes;
+
+    private String remainingContainerQty;
+
+    private String handlingLifeMinutes;
+
+    public String getHandlingLifeMinutes() {
+        return handlingLifeMinutes;
+    }
+
+    public void setHandlingLifeMinutes(String handlingLifeMinutes) {
+        this.handlingLifeMinutes = handlingLifeMinutes;
+    }
+
+    public String getRemainingContainerQty() {
+        return remainingContainerQty;
+    }
+
+    public void setRemainingContainerQty(String remainingContainerQty) {
+        this.remainingContainerQty = remainingContainerQty;
+    }
+
+    public String getRemainingHandlingLifeMinutes() {
+        return remainingHandlingLifeMinutes;
+    }
+
+    public void setRemainingHandlingLifeMinutes(String remainingHandlingLifeMinutes) {
+        this.remainingHandlingLifeMinutes = remainingHandlingLifeMinutes;
+    }
+
+    public String getStorageLifeExpirationDate() {
+        return storageLifeExpirationDate;
+    }
+
+    public void setStorageLifeExpirationDate(String storageLifeExpirationDate) {
+        this.storageLifeExpirationDate = storageLifeExpirationDate;
+    }
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;

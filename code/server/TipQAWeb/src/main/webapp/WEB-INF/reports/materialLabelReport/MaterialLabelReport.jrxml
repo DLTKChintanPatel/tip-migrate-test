@@ -38,6 +38,8 @@
 	<field name="storageLifeExpirationDate" class="java.lang.String"/>
 	<field name="remainingContainerQty" class="java.lang.String"/>
 	<field name="handlingLifeMinutes" class="java.lang.String"/>
+	<field name="remainingHandlingLifeMinutes" class="java.lang.String"/>
+	<field name="shelfLifeExpirationDate" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -321,7 +323,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="20" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{remainingRoomMinutes}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{shelfLifeExpirationDate}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="0" y="369" width="280" height="20" uuid="b8c96c54-dddf-4bcc-a157-83df3cd4d142"/>
@@ -783,7 +785,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 1000, 1000))]]></imageExpression>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="20" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{expirationDate}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{remainingHandlingLifeMinutes}]]></textFieldExpression>
 			</textField>
 			<rectangle>
 				<reportElement mode="Opaque" x="0" y="430" width="560" height="20" forecolor="#000000" backcolor="#A7A8A3" uuid="9a812be0-4831-4f8e-b568-6c3b3ce5aea4"/>
@@ -825,7 +827,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 1000, 1000))]]></imageExpression>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Shelf Life Expiration Date]]></text>
+				<text><![CDATA[Remaining Mechanical Life (Minutes)]]></text>
 			</staticText>
 		</band>
 	</detail>
