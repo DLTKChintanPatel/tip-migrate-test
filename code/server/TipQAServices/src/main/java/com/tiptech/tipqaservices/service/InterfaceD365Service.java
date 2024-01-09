@@ -2,12 +2,10 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.D365AgentServiceName;
 import com.tiptech.tipqadatamodel.domain.D365ToQAOptions;
-import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
-import com.tiptech.tipqadatamodel.util.ListUtils;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
