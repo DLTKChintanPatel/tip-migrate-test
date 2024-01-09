@@ -161,8 +161,8 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         if (EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_HEADER_V2.equals(agentName)) {
             stgPoLineItem.setSupplier(poLineItemObject.get("OrderVendorAccountNumber").asText());
             stgPoLineItem.setHostOrganization(poLineItemObject.get("dataAreaId").asText());
-            stgPoLineItem.setHostLastImportDate(new Date(poLineItemObject.get("TTCreatedDateTime_PurchTable").asLong()));
-            stgPoLineItem.setHostLastModifiedDate(new Date(poLineItemObject.get("TTModifiedDateTime_PurchTable").asLong()));
+            stgPoLineItem.setHostLastImportDate(getDateObjectFromHostRecord(poLineItemObject.get("TTCreatedDateTime_PurchTable")));
+            stgPoLineItem.setHostLastModifiedDate(getDateObjectFromHostRecord(poLineItemObject.get("TTModifiedDateTime_PurchTable")));
         } else if (EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_LINE_V2.equals(agentName)) {
             stgPoLineItem.setPoNumber(poLineItemObject.get("PurchaseOrderNumber").asText());
             stgPoLineItem.setPoLine(poLineItemObject.get("LineNumber").asLong());
@@ -185,8 +185,8 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgPoLineItemClause.setClauseCode(poLineItemObject.get("TypeId").asText());
             stgPoLineItemClause.setClauseDesc(poLineItemObject.get("Name").asText());
             stgPoLineItemClause.setHostOrganization(poLineItemObject.get("dataAreaId").asText());
-            stgPoLineItemClause.setHostLastImportDate(new Date(poLineItemObject.get("CreatDateTime").asLong()));
-            stgPoLineItemClause.setHostLastModifiedDate(new Date(poLineItemObject.get("ModifiDateTime").asLong()));
+            stgPoLineItemClause.setHostLastImportDate(getDateObjectFromHostRecord(poLineItemObject.get("CreatDateTime")));
+            stgPoLineItemClause.setHostLastModifiedDate(getDateObjectFromHostRecord(poLineItemObject.get("ModifiDateTime")));
         } else {
             stgPoLineItemClause.setPoNumber(poLineItemObject.get("PurchaseOrderNumber").asText());
             stgPoLineItemClause.setPoLine(poLineItemObject.get("LineNumber").asLong());
@@ -326,10 +326,10 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
     }
 
-    private String findInspectionRequired(JsonNode jsonNode) {
-        if((!StringHelper.isNullorEmpty(jsonNode.get("ItemRelation").asText()) || !StringHelper.isNullorEmpty(jsonNode.get("ItemCode").asText()))
+    public String findInspectionRequired(JsonNode jsonNode) {
+        if(!isNull(jsonNode) && ((!StringHelper.isNullorEmpty(jsonNode.get("ItemRelation").asText()) || !StringHelper.isNullorEmpty(jsonNode.get("ItemCode").asText()))
                 && !StringHelper.isNullorEmpty(jsonNode.get("DocumentType").asText())
-                && !StringHelper.isNullorEmpty(jsonNode.get("OrderType").asText())){
+                && !StringHelper.isNullorEmpty(jsonNode.get("OrderType").asText()))) {
             return "T";
         }
         return "F";
@@ -440,7 +440,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         String purchaseOrderInfo = viewToStgDTO.getVendorReceipts().get(receiverNumber).get("PurchId").asText();
         JsonNode purchaseLine = viewToStgDTO.getPurchaseOrderLineV2().get(purchaseOrderInfo);
         String itemId = receiptLine == null ? null : receiptLine.get("ItemId").asText();
-        JsonNode qualityAssociation = isNullorEmpty(itemId) ? null : viewToStgDTO.getQualityAssociationEntity().get(itemId); // TODO : Will be used Later Insp_Qty
+        JsonNode qualityAssociation = isNullorEmpty(itemId) ? null : viewToStgDTO.getQualityAssociationEntity().get(itemId);
         Date hostLastImportDate = dateUtils.getCurrentUTCDate();
         StgReceiver stgReceiver = new StgReceiver();
         stgReceiver.generateDefaultValues(agentInfo);
@@ -450,16 +450,16 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgReceiver.setProject( purchaseLine != null && purchaseLine.get("ProjectId") != null ? purchaseLine.get("ProjectId").asText() : null);
         stgReceiver.setPoNumber(purchaseOrderInfo);
         stgReceiver.setLineNumber(receiptLine != null && receiptLine.get("LineNum") != null ? receiptLine.get("LineNum").asLong() : null);
-        stgReceiver.setInspRequired("F"); /// TODO Q Asked
-        stgReceiver.setLotQty(receiptLine != null ? getJsonNodeAsBigDecimal(receiptLine.get("Qty")): null);//new BigDecimal(1.00)); // TODO: ASK Q
+        stgReceiver.setInspRequired(findInspectionRequired(qualityAssociation));
+        stgReceiver.setLotQty(receiptLine != null ? getJsonNodeAsBigDecimal(receiptLine.get("Qty")): null);
         stgReceiver.setDateRec(receiptLine != null ? getDateObjectFromHostRecord(receiptLine.get("DeliveryDate")) : null);
         stgReceiver.setPurchPrice(purchaseLine != null ? getJsonNodeAsBigDecimal(purchaseLine.get("PurchasePrice")) : null);
-        stgReceiver.setLocation(receiptLine != null && receiptLine.get("InventSiteId") != null ? receiptLine.get("InventSiteId").asText() : null); // TODO : Same As Location code. Need to popualte in Subagent.
+        stgReceiver.setLocation(receiptLine != null && receiptLine.get("InventSiteId") != null ? receiptLine.get("InventSiteId").asText() : null);
         stgReceiver.setWarehouse(receiptLine != null && receiptLine.get("InventLocationId") != null ? receiptLine.get("InventLocationId").asText() : null);
         stgReceiver.setDateCompleted(getDateObjectFromHostRecord(receipt.get("CreatedDateTime_VendPackingSlipJour")));
         stgReceiver.setUnitOfMeasure(receiptLine != null && receiptLine.get("PurchUnit") != null ? receiptLine.get("PurchUnit").asText() : null);
         stgReceiver.setSupplierPartNumber(receiptLine != null && receiptLine.get("ExternalItemId") != null ? receiptLine.get("ExternalItemId").asText() : null);
-        stgReceiver.setReceiptLine(receiptLine != null && receiptLine.get("LineNum") != null ? receiptLine.get("LineNum").asLong() : null); // TODO check whether conversion is done properly
+        stgReceiver.setReceiptLine(receiptLine != null && receiptLine.get("LineNum") != null ? receiptLine.get("LineNum").asLong() : null);
         stgReceiver.setLotNumber(extractLotCode(traceInfo));
         stgReceiver.setTransactionType(EnumTypes.RECEIVER_TRANSACTION_TYPE.RECEIVE.getValue());
         stgReceiver.setShipmentNum(1L);
