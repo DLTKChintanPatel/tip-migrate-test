@@ -374,6 +374,7 @@ export class ViewAllocationsListService {
             "alignment": 'center',
             "dataField": 'handlingLifeExpirationDate', 
             "dataType":  'datetime',
+            "format":    'MM/dd/yyyy HH:mm:ss',
             "caption":   lang["HANDLING_LIFE_EXPIRATION_DATE"]
           },
           {

@@ -7444,6 +7444,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     continuePrepareTempInventoryItemDataOnBlur(): void {
         this.tempInventoryItemData.dateContainerOpened = frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
 
+        if(!isNullOrUndefined(this.tempInventoryItemData.remainingHandlingLifeMinutes)
+        && !isNullOrUndefined(this.tempInventoryItemData.handlingLifeWarningMinutes)){
+          if(this.tempInventoryItemData.remainingHandlingLifeMinutes < this.tempInventoryItemData.handlingLifeWarningMinutes){
+        this.tempInventoryItemData.validationFailMessage = this.getVariMessage("THE_HANDLING_LIFE_EXPIRATION_DATE_IS_LESS_THAN_THE_HANDLING_LIFE_WARNING_MINUTES")
+                                                            .replace("%1%", this.getDateToFrmtDateDetailed(this.tempInventoryItemData.handlingLifeExpirationDate))
+                                                            .replace("%2%", this.tempInventoryItemData.handlingLifeWarningMinutes.toString());
+           }
+        }
+
         this.shopFloorExecutionService.getCurrentDBTime().subscribe(result => {
             if (!isNullOrEmpty(this.tempInventoryItemData.shelfLifeExpirationDate) && new Date(result.currentDate).setHours(0, 0, 0, 0) > new Date(this.tempInventoryItemData.shelfLifeExpirationDate).getTime()) {
                 $("#shelfLifeExpiration").css("color", "red");
@@ -7472,15 +7481,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             this.isDateContainerOpenedEdit = true;
                             this.tempInventoryItemData.containerOpened = 'T';
 
-                            if(!isNullOrUndefined(this.tempInventoryItemData.handlingLifeExpirationDate)
-                                    && !isNullOrUndefined(this.tempInventoryItemData.remainingHandlingLifeMinutes)
-                                    && !isNullOrUndefined(this.tempInventoryItemData.handlingLifeWarningMinutes)){
-                                if(this.tempInventoryItemData.remainingHandlingLifeMinutes < this.tempInventoryItemData.handlingLifeWarningMinutes){
-                                    this.tempInventoryItemData.validationFailMessage = this.getVariMessage("THE_HANDLING_LIFE_EXPIRATION_DATE_IS_LESS_THAN_THE_HANDLING_LIFE_WARNING_MINUTES")
-                                                                                        .replace("%1%", this.getDateToFrmtDateDetailed(this.tempInventoryItemData.handlingLifeExpirationDate))
-                                                                                        .replace("%2%", this.tempInventoryItemData.handlingLifeWarningMinutes.toString());
-                                }
-                            }
                         }
                     }
                     setTimeout(() => {
