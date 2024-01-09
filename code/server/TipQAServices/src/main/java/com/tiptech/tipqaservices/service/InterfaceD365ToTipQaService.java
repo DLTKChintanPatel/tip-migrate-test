@@ -5,8 +5,59 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.tiptech.tipqadatamodel.dao.*;
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.dao.InterfaceD365ViewsToTipQaDAO;
+import com.tiptech.tipqadatamodel.dao.StgBomDAO;
+import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
+import com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO;
+import com.tiptech.tipqadatamodel.dao.StgOperationDAO;
+import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
+import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
+import com.tiptech.tipqadatamodel.dao.StgPoDistributionsDAO;
+import com.tiptech.tipqadatamodel.dao.StgPoLineDAO;
+import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
+import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
+import com.tiptech.tipqadatamodel.dao.StgReceiverStockDAO;
+import com.tiptech.tipqadatamodel.dao.StgRepairOrderDAO;
+import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
+import com.tiptech.tipqadatamodel.dao.StgSerialAssignDAO;
+import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
+import com.tiptech.tipqadatamodel.dao.StgVendorDAO;
+import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
+import com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO;
+import com.tiptech.tipqadatamodel.dao.StgWorkOrderDAO;
+import com.tiptech.tipqadatamodel.dao.StgWorkOrderOperationStepsDAO;
+import com.tiptech.tipqadatamodel.dao.StgWorkOrderRouteHeaderDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.D365ToQAOptions;
+import com.tiptech.tipqadatamodel.domain.GHostTableDates;
+import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.StgBomLower;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
+import com.tiptech.tipqadatamodel.domain.StgOperation;
+import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
+import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgReceiver;
+import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
+import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
+import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
+import com.tiptech.tipqadatamodel.domain.StgRouting;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
+import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgVendor;
+import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.StgWoPickList;
+import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
+import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
@@ -422,7 +473,13 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                         stgItemMaster.setTraceBySerialNumber("F");
                     }
 
-                    stgItemMaster.setMsdsNumber("ANY_NUM");
+                    if (isNullorEmpty(stgItemMaster.getTraceByLotCode())) {
+                        stgItemMaster.setTraceByLotCode("F");
+                    }
+
+                    if (isNullorEmpty(stgItemMaster.getHazmatControlled())) {
+                        stgItemMaster.setHazmatControlled("F");
+                    }
 
                     agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Project record: " + stgItemMaster.getItemMasterId());
@@ -455,17 +512,16 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             stgItemMaster.setPartBuyer(itemMasterObject.get("BuyerGroupId").asText());
             stgItemMaster.setProdGroup(itemMasterObject.get("ProductGroupId").asText());
             stgItemMaster.setShelfLife(itemMasterObject.get("ShelfLifePeriodDays").asLong());
-            if(!isNullorEmpty(itemMasterObject.get("TrackingDimensionGroupName").asText())) {
-                stgItemMaster.setTraceByLotCode(itemMasterObject.get("TrackingDimensionGroupName").asText());
-            } else {
-                stgItemMaster.setTraceByLotCode("F");
-            }
-            stgItemMaster.setTraceByDateCode(itemMasterObject.get("TrackingDimensionGroupName").asText());
             stgItemMaster.setUnitOfMeasure(itemMasterObject.get("InventoryUnitSymbol").asText());
             stgItemMaster.setCountryCode(itemMasterObject.get("OriginCountryRegionId").asText());
-            stgItemMaster.setHazmatControlled(itemMasterObject.get("HMIMIndicator").asText());
-            stgItemMaster.setItemType(itemMasterObject.get("ProductType").asText());
-            stgItemMaster.setCotsItem(itemMasterObject.get("AverageCostPrice").asText());
+            String hazmatControlled = itemMasterObject.get("HMIMIndicator").asText();
+            if ("No".equals(hazmatControlled)) {
+                stgItemMaster.setHazmatControlled("F");
+            } else {
+                stgItemMaster.setHazmatControlled("T");
+            }
+            stgItemMaster.setItemType("E");
+            stgItemMaster.setCotsItem("F");
             stgItemMaster.setHostLastImportDate(getDateObjectFromHostRecord(itemMasterObject.get("TTCreatedDateTime_InventTable")));
             stgItemMaster.setHostLastModifiedDate(getDateObjectFromHostRecord(itemMasterObject.get("TTModifiedDateTime_InventTable")));
             stgItemMaster.setHostOrganization(itemMasterObject.get("dataAreaId").asText());
@@ -486,6 +542,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             stgItemMaster.setTraceByDateCode("Yes".equals(itemMasterObject.get("InclExpectedDate").asText())? "T" : "F");
         } else if (EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_TRACKING_DIMENSION_GROUPS.equals(agentName)) {
             stgItemMaster.setTraceBySerialNumber("Yes".equals(itemMasterObject.get("IsSerialNumberActive").asText())? "T" : "F");
+            stgItemMaster.setTraceByLotCode("Yes".equals(itemMasterObject.get("IsBatchNumberActive").asText())? "T" : "F");
         } else if (EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_SAFETY_DATA_SHEET_ENTITY.equals(agentName)) {
             stgItemMaster.setMsdsNumber((itemMasterObject.get("DocumentId").asText()));
         }
@@ -2455,9 +2512,18 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 Map<String, StgWorkOrder> hostWorkOrderList = new HashMap<>();
                 Map<String, StgWorkOrder> hostWorkOrderItemNumberMap = new HashMap<>();
                 Map<String, List<StgWorkOrder>> bomConfigIdToWorkOrderList = new HashMap<>();
+                Map<String, String> workOrderStatusMap = new HashMap() {{
+                    put("StartedUp", "WIP");
+                    put("Completed", "CMP");
+                    put("Released", "REL");
+                }};
 
                 for (JsonNode productionOrder : productionOrders) {
                     String productionOrderNumber = productionOrder.get("ProductionOrderNumber").asText();
+                    String workOrderStatus = productionOrder.get("ProductionOrderStatus").asText();
+                    if (!workOrderStatusMap.containsKey(workOrderStatus)) {
+                        continue;
+                    }
                     if (!hostWorkOrderList.containsKey(productionOrderNumber)) {
                         StgWorkOrder stgWorkOrder = new StgWorkOrder();
                         hostWorkOrderList.put(productionOrderNumber, stgWorkOrder);
@@ -2465,7 +2531,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                     StgWorkOrder stgWorkOrder = populateWorkOrderFromJSON(productionOrder, hostWorkOrderList.get(productionOrderNumber),
                             EnumTypes.D365_AGENT_TABLE.PRODUCTION_ORDERS);
-
+                    // We are currently ignoring work order status "ReportedFinished". But in future it may be processed based on requirements
+                    stgWorkOrder.setWorkOrderStatus(workOrderStatusMap.get(workOrderStatus));
                     hostWorkOrderList.put(productionOrderNumber, stgWorkOrder);
                     if (!isNullorEmpty(stgWorkOrder.getPartNumber())) {
                         hostWorkOrderItemNumberMap.put(stgWorkOrder.getPartNumber(), stgWorkOrder);
@@ -2589,7 +2656,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             stgWorkOrder.setProject(workOrderObject.get("ProjId").asText());
             stgWorkOrder.setJobDate(getDateObjectFromHostRecord(workOrderObject.get("ScheduledStartDate")));
             stgWorkOrder.setBomConfigId(workOrderObject.get("SourceBOMId").asText());
-            stgWorkOrder.setWorkOrderStatus(workOrderObject.get("ProductionOrderStatus").asText());
             stgWorkOrder.setWarehouse(workOrderObject.get("ProductionWarehouseId").asText());
             stgWorkOrder.setHostLastModifiedDate(getDateObjectFromHostRecord(workOrderObject.get("TTModifiedDateTime_ProdTable")));
             stgWorkOrder.setHostLastImportDate(getDateObjectFromHostRecord(workOrderObject.get("TTCreatedDateTime_ProdTable")));
