@@ -265,13 +265,13 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Item Master filter 'companyID' is empty");
                 return false;
             }
-            String itemMasterReleasedProductsV2Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_RELEASED_PRODUCTS_V2, agentOptions.companyID, lastRan, agentInfo);
-            String itemMasterProductDefaultOrderSettingsV3Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_DEFAULT_ORDER_SETTINGS_V3, agentOptions.companyID, lastRan, agentInfo);
-            String itemMasterTrackingDimensionGroupsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_TRACKING_DIMENSION_GROUPS, agentOptions.companyID, lastRan, agentInfo);
-            String itemMasterTrackingNumberGroupEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_TRACKING_NUMBER_GROUP_ENTITY, agentOptions.companyID, lastRan, agentInfo);
-            String itemMasterProductCategoryEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_CATEGORY_ENTITY, agentOptions.companyID, lastRan, agentInfo);
-            String itemMasterProductSafetyDataSheetEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_SAFETY_DATA_SHEET_ENTITY, agentOptions.companyID, lastRan, agentInfo);
-            String itemMasterQualityAssociationEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_QUALITY_ASSOCIATION_ENTITY, agentOptions.companyID, lastRan, agentInfo);
+            String itemMasterReleasedProductsV2Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_RELEASED_PRODUCTS_V2, lastRan, agentInfo, true);
+            String itemMasterProductDefaultOrderSettingsV3Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_DEFAULT_ORDER_SETTINGS_V3,  lastRan, agentInfo, true);
+            String itemMasterTrackingDimensionGroupsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_TRACKING_DIMENSION_GROUPS,  lastRan, agentInfo);
+            String itemMasterTrackingNumberGroupEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_TRACKING_NUMBER_GROUP_ENTITY,  lastRan, agentInfo, true);
+            String itemMasterProductCategoryEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_CATEGORY_ENTITY,  lastRan, agentInfo, true);
+            String itemMasterProductSafetyDataSheetEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_SAFETY_DATA_SHEET_ENTITY, lastRan, agentInfo);
+            String itemMasterQualityAssociationEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_QUALITY_ASSOCIATION_ENTITY,  lastRan, agentInfo, true);
 
             itemMasterProductDefaultOrderSettingsV3Url = addWareHouseFilter(agentInfo.getInterfaceOptions().d365ToQAOptions, itemMasterProductDefaultOrderSettingsV3Url, "ProcurementWarehouseId");
 
@@ -599,8 +599,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             D365RestService restService = getD365RestService(agentInfo);
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            String tTPickingListInventoryTransactionsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PICKING_LIST_INVENTORY_TRANSACTIONS, agentOptions.companyID, lastRan, agentInfo);
-            String tTProductionOrderPickingListEntityUrl  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_ORDER_PICKING_LIST_ENTITY, agentOptions.companyID, lastRan, agentInfo);
+            String tTPickingListInventoryTransactionsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PICKING_LIST_INVENTORY_TRANSACTIONS,  lastRan, agentInfo, true);
+            String tTProductionOrderPickingListEntityUrl  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_ORDER_PICKING_LIST_ENTITY,  lastRan, agentInfo, true);
             int numberOfPickListRecordInsertedOnStgTbl = 0;
 
             try {
@@ -687,9 +687,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             D365RestService restService = getD365RestService(agentInfo);
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            String prodOrdRouteOperationsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTION_ROUTE_OPERATIONS, agentOptions.companyID, lastRan, agentInfo);
-            String qualityAssocUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_QUALITY_ASSO_ENTITY, agentOptions.companyID, lastRan, agentInfo);
-            String operationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.OPERATION, agentOptions.companyID, lastRan, agentInfo);
+            String prodOrdRouteOperationsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTION_ROUTE_OPERATIONS, lastRan, agentInfo, true);
+            String qualityAssocUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_QUALITY_ASSO_ENTITY, lastRan, agentInfo, true);
+            String operationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.OPERATION, lastRan, agentInfo, true);
             int numberOfRoutingRecInsertedIntoStgTbl = 0;
             int numberOfRoutingOpRecInsertedIntoStgTbl = 0;
             try {
@@ -2497,10 +2497,10 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order filter 'companyID' is empty");
                 return false;
             }
-            String productionOrdersUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTION_ORDERS, agentOptions.companyID, lastRan, agentInfo);
-            String releaseProductsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.RELEASE_PRODUCTS, agentOptions.companyID, lastRan, agentInfo);
-            String tTProductionOrderAttachmentUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_ORDER_ATTACHMENT, agentOptions.companyID, lastRan, agentInfo);
-            String tTProductionCostEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_COST_ENTITY, agentOptions.companyID, lastRan, agentInfo);
+            String productionOrdersUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTION_ORDERS, lastRan, agentInfo, true);
+            String releaseProductsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.RELEASE_PRODUCTS, lastRan, agentInfo, true);
+            String tTProductionOrderAttachmentUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_ORDER_ATTACHMENT, lastRan, agentInfo, true);
+            String tTProductionCostEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_COST_ENTITY, lastRan, agentInfo, true);
 
             productionOrdersUrl = addWareHouseFilter(d365ToQAOptions, productionOrdersUrl, "ProductionWarehouseId");
 
@@ -2716,7 +2716,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             D365RestService restService = getD365RestService(agentInfo);
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            String tTReportAsFinishedInventoryTransUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_REPORT_AS_FINISHED_INVENTORY_TRANS, agentOptions.companyID, lastRan, agentInfo);
+            String tTReportAsFinishedInventoryTransUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_REPORT_AS_FINISHED_INVENTORY_TRANS, lastRan, agentInfo, true);
             int numberOfPickListRecordInsertedOnStgTbl = 0;
             try {
                 ArrayNode tTReportAsFinishedInventoryTrans = getHostRecords(restService, tTReportAsFinishedInventoryTransUrl, logDTO);

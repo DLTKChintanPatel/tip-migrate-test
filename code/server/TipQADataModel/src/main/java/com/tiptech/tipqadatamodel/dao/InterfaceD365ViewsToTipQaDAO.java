@@ -38,6 +38,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Repository(value = "InterfaceD365ViewsToTipQaDAO")
 public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
