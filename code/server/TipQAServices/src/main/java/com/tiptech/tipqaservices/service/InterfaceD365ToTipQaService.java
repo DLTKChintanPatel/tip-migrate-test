@@ -235,7 +235,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         Boolean response = false;
         try {
             response = processItemMaster(interfaceAgentLogDTO);
-            //response = processSubAgentAltItem(interfaceAgentLogDTO) && response;
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceD365ToTipQaService.processAgentItemMaster", interfaceAgentLogDTO);
         }
