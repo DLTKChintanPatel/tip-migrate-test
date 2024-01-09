@@ -341,7 +341,7 @@ export class ViewAllocationsListService {
           },
           {
             "alignment": 'center',
-            "dataField": 'invAbbr',
+            "dataField": 'invAbbrev',
             "caption":   lang["INV_ABBREV"]
           },
           {
