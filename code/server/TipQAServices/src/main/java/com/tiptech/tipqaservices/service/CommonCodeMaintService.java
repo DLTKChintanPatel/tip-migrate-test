@@ -604,7 +604,6 @@ import com.tiptech.tipqaservices.dto.DetectionControlListRequestDTO;
 import com.tiptech.tipqaservices.dto.DetectionControlListResponseDTO;
 import com.tiptech.tipqaservices.dto.DetectionControlUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.DetectionControlUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.EndUsePartModelListRequestDTO;
 import com.tiptech.tipqaservices.dto.EndUsePartModelListResponseDTO;
 import com.tiptech.tipqaservices.dto.EndUsePartModelUpdateRequestDTO;
@@ -1226,9 +1225,6 @@ public class CommonCodeMaintService {
 
     @Autowired
     private MemosDAO memosDAO;
-
-    @Autowired
-    private DMDocumentService dmDocumentService;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -2216,15 +2212,7 @@ public class CommonCodeMaintService {
         request.getClosureRecord().setLoginid(userInfo.getLoginId());
         request.getClosureRecord().setNdate(dateUtils.getCurrentUTCDate());
         Long uniquesn = standardClosureDAO.updateSaveStandardClosure(request.getClosureRecord(), request.isIsNew());
-        if (request.isIsReactivating() || "I".equals(request.getClosureRecord().getRStatus())) {
-            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
-            dmWhereUsedDTOList.add(new DmWhereUsedDTO(request.getClosureRecord().getAttachmentGrp(), "NC",
-                    request.getClosureRecord().getBusinessUnit(), request.getClosureRecord().getRStatus(), false));
-            dmWhereUsedDTOList.add(new DmWhereUsedDTO(request.getClosureRecord().getAttachmentGrpTemplate(), "NC",
-                    request.getClosureRecord().getBusinessUnit(), request.getClosureRecord().getRStatus(), false));
-            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
-        }
-        GStandardClosure gStandardClosure = codeMaintenanceUtilDAO.querySingleCode(GStandardClosure.class, "uniquesn", uniquesn, request.getClosureRecord().getBusinessUnit());
+        GStandardClosure gStandardClosure = codeMaintenanceUtilDAO.querySingleCode (GStandardClosure.class,"uniquesn", uniquesn , request.getClosureRecord().getBusinessUnit());
         response.setClosureRecord(gStandardClosure);
         return response;
     }
@@ -2261,14 +2249,6 @@ public class CommonCodeMaintService {
         request.getDispositionRecord().setLoginid(userInfo.getLoginId());
         request.getDispositionRecord().setNdate(dateUtils.getCurrentUTCDate());
         Long uniquesn = standardDispDAO.updateSaveStandardDisposition(request.getDispositionRecord(), request.isIsNew());
-        if (request.isIsReactivating() || "I".equals(request.getDispositionRecord().getRStatus())) {
-            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
-            dmWhereUsedDTOList.add(new DmWhereUsedDTO(request.getDispositionRecord().getAttachmentGrp(), "NC",
-                    request.getDispositionRecord().getBusinessUnit(), request.getDispositionRecord().getRStatus(), false));
-            dmWhereUsedDTOList.add(new DmWhereUsedDTO(request.getDispositionRecord().getAttachmentGrpTemplate(), "NC",
-                    request.getDispositionRecord().getBusinessUnit(), request.getDispositionRecord().getRStatus(), false));
-            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
-        }
         GStandardDisp gStandardDisp = codeMaintenanceUtilDAO.querySingleCode(GStandardDisp.class, "uniquesn", uniquesn, request.getDispositionRecord().getBusinessUnit());
         response.setDispositionRecord(gStandardDisp);
         return response;
@@ -2321,12 +2301,7 @@ public class CommonCodeMaintService {
             request.getTaskRecord().setRevisedBy(userInfo.getLoginId());
             request.getTaskRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             nonconformanceTaskDAO.updateSaveTaskCode(request.getTaskRecord(), request.isIsNew());
-            if (request.isIsReactivating() || "I".equals(request.getTaskRecord().getRStatus())) {
-                DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(request.getTaskRecord().getAttachGrpTaskPlan(), "NC",
-                        request.getTaskRecord().getBusinessUnit(), request.getTaskRecord().getRStatus(), false);
-                dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
-            }
-            NcTaskCode taskCode = codeMaintenanceUtilDAO.querySingleCode(NcTaskCode.class, "taskCode", request.getTaskRecord().getTaskCode(), request.getBusinessUnit());
+            NcTaskCode taskCode = codeMaintenanceUtilDAO.querySingleCode( NcTaskCode.class, "taskCode",request.getTaskRecord().getTaskCode(), request.getBusinessUnit() );
             response.setTaskRecord(taskCode);
         }
         return response;
@@ -2816,9 +2791,6 @@ public class CommonCodeMaintService {
                 record.setRStatus("A");
             }
             gClauseCodeDAO.saveOrUpdateClauseCode(record, false);
-            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(record.getAttachmentGrp(), "RI",
-                    record.getBusinessUnit(), record.getRStatus(), false);
-            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
         } else {
             response.setMessage("CLAUSE_CODE_NOT_FOUND");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -5441,25 +5413,16 @@ public class CommonCodeMaintService {
         newgtType.getGtTypeExt().setTypeRev(newgtType.getTypeRev());
         gtTypeDAO.saveOrUpdateGtType(newgtType, req.isIsNew());
         gtType = gtTypeDAO.getGtType(req.getGtype(), req.getBusinessUnit(), businessUnits);
-        if (req.isUseHistory()) {
-            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(gtType.getAttachmentGrp(), "GT",
-                    gtType.getBusinessUnit(), "A", false);
-            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
-        }
         response.setGtType(gtType);
         return response;
     }
 
     public BaseDTO deleteGtTypeRecord(GtTypeRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GtMaster> gtMaster = gtMasterDAO.getGtMasterByGType(request.getGtype(), request.getBusinessUnit());
-        GtType gtType = gtTypeDAO.getGtType(request.getGtype(), request.getBusinessUnit(), businessUnits);
-        if (gtMaster.isEmpty() && !isNull(gtType)) {
+        if (gtMaster.isEmpty()){
             gtTypeDAO.deleteGtTypeRecord(request.getGtype(), request.getBusinessUnit());
-            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(gtType.getAttachmentGrp(), "GT",
-                    gtType.getBusinessUnit(), "I", false);
-            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
             deleteGtTypeRelations(request.getGtype(), request.getBusinessUnit());
         } else {
             response.setMessage("CANNOT_DELETE_GT_TYPE");
@@ -6226,9 +6189,6 @@ public class CommonCodeMaintService {
          * newCaTypeRecord.getBusinessUnit(), req.getCaTypeCommentsText(),
          * newCaTypeRecord.getCommentsMtsn())); } */
         long sn = gtRepairDAO.saveOrUpdateToolRepair(newgtRepair, req.isIsNew());
-        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(newgtRepair.getAttachmentGrp(), "GT",
-                newgtRepair.getBusinessUnit(), newgtRepair.getRStatus(), false);
-        dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
         gtRepair = gtRepairDAO.getToolRepair(sn, businessUnits);
         GtRepairExt ext = new GtRepairExt(gtRepair.getRepairSn(), userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), gtRepair.getBusinessUnit());
         gtRepairDAO.saveOrUpdate(ext);
@@ -7020,12 +6980,6 @@ public class CommonCodeMaintService {
             return response;
         }
         gtCommCritDAO.deleteCommonCalibration(gtCommCrit);
-        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
-        dmWhereUsedDTOList.add(new DmWhereUsedDTO(gtCommCrit.getAttachmentGrp(), "GT",
-                gtCommCrit.getBusinessUnit(), null, true));
-        dmWhereUsedDTOList.add(new DmWhereUsedDTO(gtCommCrit.getAttachmentGrpTemplate(), "GT",
-                gtCommCrit.getBusinessUnit(), null, true));
-        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
         copyProperties(req, response);
         return response;
     }
@@ -7039,12 +6993,6 @@ public class CommonCodeMaintService {
             response.setMessage("NO RECORD FOUND WITH THIS CRITCODE");
         }
         gtCalCriteriaSpecificDAO.deleteGtSpecCriteria(gtCalCriteria);
-        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
-        dmWhereUsedDTOList.add(new DmWhereUsedDTO(gtCalCriteria.getAttachmentGrp(), "GT",
-                gtCalCriteria.getBusinessUnit(), null, true));
-        dmWhereUsedDTOList.add(new DmWhereUsedDTO(gtCalCriteria.getAttachmentGrpTemplate(), "GT",
-                gtCalCriteria.getBusinessUnit(), null, true));
-        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
         copyProperties(req, response);
         return response;
     }
@@ -7367,9 +7315,6 @@ public class CommonCodeMaintService {
             req.getStandardText().setWhoModified(userInfo.getLoginId());
             req.getStandardText().setDateModified(dateUtils.getCurrentUTCDate());
             Long uniquesn = gStandardTextDAO.updateSaveStandardText(req.getStandardText(), req.isIsNew());
-            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(req.getStandardText().getAttachmentGrp(), "G",
-                    req.getStandardText().getBusinessUnit(), req.getStandardText().getRStatus(), false);
-            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
             response.setStandardText(gStandardTextDAO.getStandardText(req.getStandardText().getBusinessUnit(), uniquesn));
         }
         return response;
@@ -8734,11 +8679,6 @@ public class CommonCodeMaintService {
         gModelNumber.setRevisedBy(userInfo.getLoginId());
         gModelNumber.setDateRevised(dateUtils.getCurrentUTCDate());
         gModelNumberDAO.saveOrUpdateModelNumberRecord(gModelNumber, request.isIsNew());
-        if (request.isReactivating() || "I".equals(gModelNumber.getRStatus())) {
-            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(gModelNumber.getAttachmentGrp(), "G",
-                    gModelNumber.getBusinessUnit(), gModelNumber.getRStatus(), false);
-            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
-        }
         response.setEndUsePartModel(gModelNumber);
 
         return response;

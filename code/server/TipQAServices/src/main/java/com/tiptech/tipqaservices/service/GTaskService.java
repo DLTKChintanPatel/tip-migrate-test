@@ -7,8 +7,6 @@ import com.tiptech.tipqadatamodel.domain.GTaskPlan;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-
-import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.GTaskLoadRequestDTO;
 import com.tiptech.tipqaservices.dto.GTaskLoadResponseDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanDTO;
@@ -47,9 +45,6 @@ public class GTaskService {
     
     @Autowired
     NonconformanceService nonconformanceService;
-
-    @Autowired
-    private DMDocumentService dmDocumentService;
     
     public GTaskLoadResponseDTO loadGTask(GTaskLoadRequestDTO request) throws Exception{
         GTaskLoadResponseDTO response = new GTaskLoadResponseDTO();
@@ -132,14 +127,7 @@ public class GTaskService {
                 }
                 if (!found) {
                     try {
-                        GTaskPlan taskToDelete = gTaskPlansFromDb.get(j);
-                        gTaskDAO.deleteGTaskPlan(taskToDelete);
-                        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
-                        dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpTaskPlan(), "G",
-                                taskToDelete.getBusinessUnit(), null, true));
-                        dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpTaskResult(), "G",
-                                taskToDelete.getBusinessUnit(), null, true));
-                        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
+                        gTaskDAO.deleteGTaskPlan(gTaskPlansFromDb.get(j));
                     } catch (Exception ex) {
                         Logger.getLogger(GTaskService.class.getName()).log(Level.SEVERE, null, ex);
                     }

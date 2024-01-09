@@ -51,6 +51,11 @@ cd ..
 copy /B CleanDBToolApplication\target\CleanDB-Tool.jar ..\product\CleanDB-Tool.jar
 copy /B CleanDBToolApplication\target\CleanDB-Tool.jar ..\sqm_installer\sm_installation_root\CleanDB-Tool.jar
 
+cd ..\CryptoUtility
+call mvn clean && call mvn compile && call mvn install
+copy /B target\CryptoUtility.jar ..\product\CryptoUtility.jar
+copy /B target\CryptoUtility.jar ..\sqm_installer\sm_installation_root\CryptoUtility.jar
+
 cd ..
 cd SQLViewUtilty\SQLViewUtiltyApplication
 call mvn clean && call mvn compile 

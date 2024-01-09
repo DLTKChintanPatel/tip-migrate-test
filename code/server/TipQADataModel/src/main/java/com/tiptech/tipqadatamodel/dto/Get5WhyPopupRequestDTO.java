@@ -8,12 +8,13 @@ public class Get5WhyPopupRequestDTO extends BaseRequestDTO {
     private  String businessUnit;
 
     public Get5WhyPopupRequestDTO() {}
-    public Get5WhyPopupRequestDTO( String letter, long modulesn, String moduleName, String businessUnit, Boolean fromAuditTrail) {
+    public Get5WhyPopupRequestDTO( String letter, long modulesn, String moduleName, String businessUnit, Boolean fromAuditTrail, String rStatus) {
         this.letter = letter;
         this.modulesn = modulesn;
         this.moduleName = moduleName;
         this.businessUnit = businessUnit;
         this.fromAuditTrail = fromAuditTrail;
+        this.setrStatus(rStatus);
     }
 
 
