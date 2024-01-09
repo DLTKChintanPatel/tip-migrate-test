@@ -182,6 +182,10 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 "receiverNumber": this.selectedInventoryData[inventoryItem].receiverNumber ? this.selectedInventoryData[inventoryItem].receiverNumber : '',
                 "requalificationLimit": this.selectedInventoryData[inventoryItem].requalificationLimit? this.selectedInventoryData[inventoryItem].requalificationLimit : null,
                 "requalificationPerformed": this.selectedInventoryData[inventoryItem].reqLimitByPerformed? this.selectedInventoryData[inventoryItem].reqLimitByPerformed : 0,
+                "storageLifeExpirationDate":this.selectedInventoryData[inventoryItem].storageLifeExpirationDate? moment(this.selectedInventoryData[inventoryItem].storageLifeExpirationDate).format("MM/DD/YYYY").toString() : '', 
+                "remainingHandlingLifeMinutes":this.selectedInventoryData[inventoryItem].remainingHandlingLifeMinutes ? this.selectedInventoryData[inventoryItem].remainingHandlingLifeMinutes : '',
+                "remainingContainerQty":this.selectedInventoryData[inventoryItem].remainingContainerQty ? this.selectedInventoryData[inventoryItem].remainingContainerQty : '',
+                "handlingLifeMinutes":this.selectedInventoryData[inventoryItem].handlingLifeMinutes ? this.selectedInventoryData[inventoryItem].handlingLifeMinutes : ''
                // "dateOfReceiptCompletion": this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion ? moment(this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion).format("MM/DD/YYYY").toString() : ''
             };
             inventoryList.push(params);

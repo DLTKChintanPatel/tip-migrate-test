@@ -2274,9 +2274,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 }
             }
         }
-        elementToView.zoomMemoEventName = "openZoomMemoForm";
+        elementToView.dataSourceName = "customElementData";
         elementToView.dataSource = this.customElementData;
-        elementToView.ngChangeEventName = "dataModified";
+        elementToView.ngChangeEvent = this.dataModified.bind(this);
+        elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
@@ -2292,6 +2293,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 this[elementToView.ngChangeEventName]( );
             };
         }
+
+        return elementToView;
     }
 
     getAttachmentSetting(isFieldReadOnly) {
