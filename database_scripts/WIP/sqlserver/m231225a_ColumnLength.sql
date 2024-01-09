@@ -60,6 +60,13 @@ Begin
           ALTER TABLE STG_REPAIR_ORDER ALTER COLUMN HOST_MRP_TYPE nvarchar(20) NOT NULL;
     end;
 
+
+    --G_DEPARTMENTS
+    set @cnt = dbo.columnExists('G_DEPARTMENTS', 'HOST_MRP_TYPE');
+    if @cnt > 0
+    begin
+        ALTER TABLE G_DEPARTMENTS ALTER COLUMN HOST_MRP_TYPE NVARCHAR(20);
+    end;
    
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

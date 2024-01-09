@@ -39,6 +39,15 @@ BEGIN
 				WHEN table_not_exists THEN NULL;
 				WHEN column_not_exists THEN NULL;
 			END;
+
+
+      --G_DEPARTMENTS
+			BEGIN
+				Execute IMMEDIATE 'ALTER TABLE G_DEPARTMENTS MODIFY HOST_MRP_TYPE VARCHAR2(20)';
+			EXCEPTION
+				WHEN table_not_exists THEN NULL;
+				WHEN column_not_exists THEN NULL;
+			END;
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
