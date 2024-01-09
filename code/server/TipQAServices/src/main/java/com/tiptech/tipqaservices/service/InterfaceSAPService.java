@@ -57,7 +57,13 @@ public class InterfaceSAPService extends InterfaceERPService {
         String agentUrl = "";
         switch (agentName) {
             case PERSONNEL:
-                agentUrl = sapAgentServiceName.personnel + "?sap-client=%SAP_CLIENT_ID%&$filter= Type eq '%personnelType%'  %personnelNumberFilter% and  Aedtm eq datetime'%lastRanDate%'&";
+                String agentServiceName;
+                if(EnumTypes.MRP_VERSION.ECC60EHP7.getValue().equals(agentInfo.getMrpVersion())) {
+                    agentServiceName = sapAgentServiceName.personnelECC6;
+                } else {
+                    agentServiceName = sapAgentServiceName.personnel;
+                }
+                agentUrl = agentServiceName + "?sap-client=%SAP_CLIENT_ID%&$filter= Type eq '%personnelType%'  %personnelNumberFilter% and  Aedtm eq datetime'%lastRanDate%'&";
                 break;
             case ITEM_MASTER:
                 agentUrl = sapAgentServiceName.itemMaster + "?sap-client=%SAP_CLIENT_ID%&$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%' and Spras eq '%language%'&$expand=NavItemPartNo&";
