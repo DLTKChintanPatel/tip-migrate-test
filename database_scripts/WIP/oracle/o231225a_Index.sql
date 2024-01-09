@@ -9,7 +9,7 @@
 */
 
 DECLARE 
-  filename varchar(10);
+  filename varchar(15);
   res NUMBER;
   indexCount NUMBER;
   object_exists EXCEPTION;
@@ -19,7 +19,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_list_indexed, -1408);
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
 BEGIN
-  filename := 'o231011e';
+  filename := 'o-arm-idx-1';
   res := update_begin_step(filename, '10.17.1');
   if res = 1 then
     Begin
@@ -271,35 +271,6 @@ BEGIN
 			NULL;
         END;
 
-		BEGIN
-		SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
-			WHERE x.TABLE_NAME = 'G_AGENT_LOG' AND x.CONSTRAINT_TYPE = 'P';
-				EXECUTE IMMEDIATE 'alter table G_AGENT_LOG drop constraint "' || cName || '"';
-			EXCEPTION
-			WHEN no_data_found THEN
-				NULL;
-		END;
-
-		BEGIN
-			Execute IMMEDIATE 'DROP INDEX G_AGENT_LOG_PK';
-		EXCEPTION
-		WHEN object_not_exists THEN
-			NULL;
-		END;
-
-		BEGIN
-			Execute IMMEDIATE 'DROP INDEX G_AGENT_LOG_ID_PK';
-		EXCEPTION
-		WHEN object_not_exists THEN
-			NULL;
-		END;
-			
-		BEGIN
-			Execute Immediate 'ALTER TABLE G_AGENT_LOG ADD CONSTRAINT G_AGENT_LOG_ID_PK PRIMARY KEY (LOG_ID)';
-		EXCEPTION
-		WHEN primary_key_exist THEN
-			NULL;
-		END;
 
         --14. Problem G_VENDOR_SUBTIERS_HIST001 is unique in hbm but not in dev_sql and habib_16_1.
 
@@ -532,13 +503,13 @@ BEGIN
 		
 		--LABEL_CHECK_OUT_TOOL_NUM
 		BEGIN
-		    Execute IMMEDIATE 'DROP INDEX LABEL_CHECK_OUT_TOOL_NUM_ID';
+		    Execute IMMEDIATE 'DROP INDEX LABEL_CHECK_OUT_TOOL_NUM_PK';
 		EXCEPTION
 		WHEN object_not_exists THEN
 			NULL;
 		END;
 		BEGIN
-            Execute IMMEDIATE 'CREATE UNIQUE INDEX LABEL_CHECK_OUT_TOOL_NUM_PK ON LABEL_CHECK_OUT_TOOL_NUM (LABEL_CHECK_OUT_TOOL_NUM_ID)';
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX LABEL_CHECK_OUT_TOOL_NUM_ID ON LABEL_CHECK_OUT_TOOL_NUM (LABEL_CHECK_OUT_TOOL_NUM_ID)';
         EXCEPTION
         WHEN object_exists THEN
             NULL;
@@ -548,13 +519,13 @@ BEGIN
 		
 		--LABEL_GT_CAL
 		BEGIN
-		    Execute IMMEDIATE 'DROP INDEX LABEL_GT_CAL_ID';
+		    Execute IMMEDIATE 'DROP INDEX LABEL_GT_CAL_PK';
 		EXCEPTION
 		WHEN object_not_exists THEN
 			NULL;
 		END;
 		BEGIN
-            Execute IMMEDIATE 'CREATE UNIQUE INDEX LABEL_GT_CAL_PK ON LABEL_GT_CAL (LABEL_GT_CAL_ID)';
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX LABEL_GT_CAL_ID ON LABEL_GT_CAL (LABEL_GT_CAL_ID)';
         EXCEPTION
         WHEN object_exists THEN
             NULL;
@@ -564,13 +535,13 @@ BEGIN
 		
 		--LABEL_IP_INSP
 		BEGIN
-		    Execute IMMEDIATE 'DROP INDEX LABEL_IP_INSP_ID';
+		    Execute IMMEDIATE 'DROP INDEX LABEL_IP_INSP_PK';
 		EXCEPTION
 		WHEN object_not_exists THEN
 			NULL;
 		END;
 		BEGIN
-            Execute IMMEDIATE 'CREATE UNIQUE INDEX LABEL_IP_INSP_PK ON LABEL_IP_INSP (LABEL_IP_INSP_ID)';
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX LABEL_IP_INSP_ID ON LABEL_IP_INSP (LABEL_IP_INSP_ID)';
         EXCEPTION
         WHEN object_exists THEN
             NULL;
@@ -580,13 +551,13 @@ BEGIN
 		
 		--LABEL_NC_DFCT
 		BEGIN
-		    Execute IMMEDIATE 'DROP INDEX LABEL_NC_DFCT_ID';
+		    Execute IMMEDIATE 'DROP INDEX LABEL_NC_DFCT_PK';
 		EXCEPTION
 		WHEN object_not_exists THEN
 			NULL;
 		END;
 		BEGIN
-            Execute IMMEDIATE 'CREATE UNIQUE INDEX LABEL_NC_DFCT_PK ON LABEL_NC_DFCT (LABEL_NC_DFCT_ID)';
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX LABEL_NC_DFCT_ID ON LABEL_NC_DFCT (LABEL_NC_DFCT_ID)';
         EXCEPTION
         WHEN object_exists THEN
             NULL;
@@ -596,13 +567,13 @@ BEGIN
 		
 		--LABEL_RI_INSP
 		BEGIN
-		    Execute IMMEDIATE 'DROP INDEX LABEL_RI_INSP_ID';
+		    Execute IMMEDIATE 'DROP INDEX LABEL_RI_INSP_PK';
 		EXCEPTION
 		WHEN object_not_exists THEN
 			NULL;
 		END;
 		BEGIN
-            Execute IMMEDIATE 'CREATE UNIQUE INDEX LABEL_RI_INSP_PK ON LABEL_RI_INSP (LABEL_RI_INSP_ID)';
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX LABEL_RI_INSP_ID ON LABEL_RI_INSP (LABEL_RI_INSP_ID)';
         EXCEPTION
         WHEN object_exists THEN
             NULL;
@@ -612,13 +583,13 @@ BEGIN
 		
 		--LABEL_SERIAL_ASSIGN
 		BEGIN
-		    Execute IMMEDIATE 'DROP INDEX LABEL_SERIAL_ASSIGN_ID';
+		    Execute IMMEDIATE 'DROP INDEX LABEL_SERIAL_ASSIGN_PK';
 		EXCEPTION
 		WHEN object_not_exists THEN
 			NULL;
 		END;
 		BEGIN
-            Execute IMMEDIATE 'CREATE UNIQUE INDEX LABEL_SERIAL_ASSIGN_PK ON LABEL_SERIAL_ASSIGN (LABEL_SERIAL_ASSIGN_ID)';
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX LABEL_SERIAL_ASSIGN_ID ON LABEL_SERIAL_ASSIGN (LABEL_SERIAL_ASSIGN_ID)';
         EXCEPTION
         WHEN object_exists THEN
             NULL;
@@ -628,13 +599,13 @@ BEGIN
 		
 		--LABEL_SN_INSP
 		BEGIN
-		    Execute IMMEDIATE 'DROP INDEX LABEL_SN_INSP_ID';
+		    Execute IMMEDIATE 'DROP INDEX LABEL_SN_INSP_PK';
 		EXCEPTION
 		WHEN object_not_exists THEN
 			NULL;
 		END;
 		BEGIN
-            Execute IMMEDIATE 'CREATE UNIQUE INDEX LABEL_SN_INSP_PK ON LABEL_SN_INSP (LABEL_SN_INSP_ID)';
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX LABEL_SN_INSP_ID ON LABEL_SN_INSP (LABEL_SN_INSP_ID)';
         EXCEPTION
         WHEN object_exists THEN
             NULL;

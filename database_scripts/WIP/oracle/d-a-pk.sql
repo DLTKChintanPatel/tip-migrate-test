@@ -12,7 +12,7 @@
 
 
 DECLARE 
-  filename varchar(10);
+  filename varchar(15);
   cName varchar2(255 char);
   res NUMBER;
   no_data_found EXCEPTION;
@@ -24,7 +24,7 @@ DECLARE
 
 
 BEGIN
-  filename := 'rf-pk-1';
+  filename := 'o-pk-1';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
@@ -58,6 +58,33 @@ BEGIN
 	
   BEGIN
     Execute Immediate 'ALTER TABLE G_AUTO_LEVEL_EXT ADD CONSTRAINT G_AUTO_LEVEL_EXT_PK PRIMARY KEY (G_AUTO_LEVEL_PK)';
+    EXCEPTION
+    WHEN primary_key_exist THEN
+        NULL;
+  END;
+
+
+  -- AC_EXPORT_LICENSE
+  BEGIN
+	  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+		WHERE x.TABLE_NAME = 'AC_EXPORT_LICENSE' AND x.CONSTRAINT_TYPE = 'P';
+			EXECUTE IMMEDIATE 'alter table AC_EXPORT_LICENSE drop constraint "' || cName || '"';
+		EXCEPTION
+		WHEN no_data_found THEN
+			NULL;
+	END;
+
+
+  BEGIN
+  Execute IMMEDIATE 'DROP INDEX AC_EXPORT_LICENSE_PK';
+  EXCEPTION
+  WHEN object_not_exists THEN
+      NULL;
+  END;
+	
+	
+  BEGIN
+    Execute Immediate 'ALTER TABLE AC_EXPORT_LICENSE ADD CONSTRAINT AC_EXPORT_LICENSE_PK PRIMARY KEY (AC_EXPORT_LICENSE_PK)';
     EXCEPTION
     WHEN primary_key_exist THEN
         NULL;
@@ -386,9 +413,9 @@ BEGIN
   END;
 
   BEGIN
-      Execute IMMEDIATE 'ALTER TABLE STG_PO_LINE_ITEM ADD CONSTRAINT STG_PO_LINE_ITEM_PK PRIMARY KEY (PO_LINE_ITEM_ID))';
+      Execute IMMEDIATE 'ALTER TABLE STG_PO_LINE_ITEM ADD CONSTRAINT STG_PO_LINE_ITEM_PK PRIMARY KEY (PO_LINE_ITEM_ID)';
   EXCEPTION
-  WHEN object_exists THEN
+  WHEN primary_key_exist THEN
       NULL;
   END;
 
@@ -442,6 +469,37 @@ BEGIN
         NULL;
   END;
 
+
+  --G_AGENT_LOG
+  BEGIN
+  SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+    WHERE x.TABLE_NAME = 'G_AGENT_LOG' AND x.CONSTRAINT_TYPE = 'P';
+      EXECUTE IMMEDIATE 'alter table G_AGENT_LOG drop constraint "' || cName || '"';
+    EXCEPTION
+    WHEN no_data_found THEN
+      NULL;
+  END;
+
+  BEGIN
+    Execute IMMEDIATE 'DROP INDEX G_AGENT_LOG_PK';
+  EXCEPTION
+  WHEN object_not_exists THEN
+    NULL;
+  END;
+
+  BEGIN
+    Execute IMMEDIATE 'DROP INDEX G_AGENT_LOG_ID_PK';
+  EXCEPTION
+  WHEN object_not_exists THEN
+    NULL;
+  END;
+    
+  BEGIN
+    Execute Immediate 'ALTER TABLE G_AGENT_LOG ADD CONSTRAINT G_AGENT_LOG_ID_PK PRIMARY KEY (LOG_ID)';
+  EXCEPTION
+  WHEN primary_key_exist THEN
+    NULL;
+  END;
 
 
 	  -- ----------------------------------------------------------------------
