@@ -26,6 +26,9 @@ public class ViewAllocationsChildResponseDTO{
     @JsonDeserialize(using = UTCDateDeserializer.class)
     private String remainingRoomMinutes;
     private Date materialHandlingExpirationDate;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
+    private Date handlingLifeExpiresAt;
 
     public ViewAllocationsChildResponseDTO() {}
 
@@ -42,6 +45,7 @@ public class ViewAllocationsChildResponseDTO{
         setOven(dto.getOven());
         setMaterialHandlingExpirationDate(dto.getMaterialHandlingExpirationDate());
         setRemainingRoomMinutes(dto.getRemainingRoomMinutes());
+        setHandlingLifeExpiresAt(dto.getHandlingLifeExpiresAt());
     }
 
     public String getWorkOrder() {
@@ -138,5 +142,13 @@ public class ViewAllocationsChildResponseDTO{
 
     public void setMaterialHandlingExpirationDate(Date materialHandlingExpirationDate) {
         this.materialHandlingExpirationDate = materialHandlingExpirationDate;
+    }
+
+    public Date getHandlingLifeExpiresAt() {
+        return handlingLifeExpiresAt;
+    }
+
+    public void setHandlingLifeExpiresAt(Date handlingLifeExpiresAt) {
+        this.handlingLifeExpiresAt = handlingLifeExpiresAt;
     }
 }

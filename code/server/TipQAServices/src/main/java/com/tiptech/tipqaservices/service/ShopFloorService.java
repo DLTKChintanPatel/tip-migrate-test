@@ -256,7 +256,6 @@ import com.tiptech.tipqaservices.dto.DataSegmentExportListResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentOverrideRequestDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentOverrideResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
-import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.ExternalClockResponseDTO;
 import com.tiptech.tipqaservices.dto.ExternalClockSendDataToApiFromCronRequestDTO;
@@ -647,9 +646,6 @@ public class ShopFloorService {
 
     @Autowired
     private TCMAllocationStatusDAO TCMAllocationStatusDAO;
-
-    @Autowired
-    private DMDocumentService dmDocumentService;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -1563,9 +1559,6 @@ public class ShopFloorService {
                     SnSpecInstructions oldSpecInstruction = existingInstructions.get(0);
                     oldSpecInstruction.setRStatus("I");
                     shopFloorDAO.saveOrUpdateSpecificInstruction(oldSpecInstruction, false, null);
-                    DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(oldSpecInstruction.getAttachmentGrp(),
-                            "SN", oldSpecInstruction.getBusinessUnit(), "I", false);
-                    dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
 
                     // set it to make sure new SnSpecInstructions is saved
                     specificInstructionToSave.setSnSpecInstructionsPk(0);
@@ -1728,9 +1721,6 @@ public class ShopFloorService {
                 specInstructionService.changeBusinessUnitOfSpecificInstruction(specificInstructionToSave, mfgPlanBusinessUnit);
             }
             shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true, changeEvent);
-            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(specificInstructionToSave.getAttachmentGrp(), "SN",
-                    specificInstructionToSave.getBusinessUnit(), specificInstructionToSave.getRStatus(), false);
-            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
             if (!isNull(specificInstructionToSave.getOperationCode()) && !isNull(specificInstructionToSave.getStepOrder()) && !isNull(specificInstructionToSave.getStepOrderSub())) {
                 GWorkOrderOperationSteps operationStep = workOrderDAO.getGWorkOrderOperationStep(specificInstructionToSave.getWorkOrder(), specificInstructionToSave.getOperationCode(),
                         specificInstructionToSave.getStepOrder().toString(), specificInstructionToSave.getStepOrderSub().toString(), specificInstructionToSave.getBusinessUnit(), "");
@@ -7192,6 +7182,13 @@ public class ShopFloorService {
                 //if the material is already cured, then do nothing
                 continue;
             }
+
+            GItemMasterExt gItemMasterExt = null;
+
+            if(initiateMaterialHandlingLifeFunc || initiateMarkAsCuredFunc) {
+                gItemMasterExt = getItemMasterExtAssociatedWithInventory(session, matAllocRecord, inventoryAndBuToGItemMasterExtMap);
+            }
+
             boolean needToUpdate = false;
             if(initiateMaterialHandlingLifeFunc) {
                 needToUpdate = performMatHandlingLifeFunc(session, matAllocRecord, now, inventoryAndBuToGItemMasterExtMap);
@@ -7199,6 +7196,10 @@ public class ShopFloorService {
             if(initiateMarkAsCuredFunc) {
                 needToUpdate = performMarkAsCuredFuncBasedOnAssetDataUponOpComp(matAllocRecord, now, whoModified, materialAllocationDetailList);
             }
+
+            needToUpdate = calculateRemHandlingLifeMinutesCure(session, matAllocRecord,now, initiateMaterialHandlingLifeFunc, initiateMarkAsCuredFunc,
+                    gItemMasterExt) | needToUpdate;
+            
             if(needToUpdate) {
                 matAllocRecord.setDateModified(now);
                 matAllocRecord.setWhoModified(whoModified);
@@ -7212,7 +7213,7 @@ public class ShopFloorService {
         setMaterialAllocCuredFields(matAllocRecToUpdate, now, whoModified, materialAllocationDetailList);
         Date matHandlingLifeExpDate = matAllocRecToUpdate.getMatHandlingExpLifeDate();
         if(matHandlingLifeExpDate != null) {
-            matAllocRecToUpdate.setRemHandlingLifeMinCure(dateUtils.getDifferenceBetweenDatesInMinutes(now, matHandlingLifeExpDate));
+            matAllocRecToUpdate.setRemStagingLifeMinCure(dateUtils.getDifferenceBetweenDatesInMinutes(now, matHandlingLifeExpDate));
         }
         return true;
     }
@@ -7236,7 +7237,7 @@ public class ShopFloorService {
         String keyForItemMasterExtAgainstBuAndInv = getKeyCombiningBuListAndInvItemNum(businessUnitList, matAllocRecToUpdate.getInventoryItemNumber());
         if(inventoryAndBuToGItemMasterExtMap.get(keyForItemMasterExtAgainstBuAndInv) != null) {
             itemMasterExtRecord = inventoryAndBuToGItemMasterExtMap.get(keyForItemMasterExtAgainstBuAndInv);
-        } else {        
+        } else {
             itemMasterExtRecord = session != null ?
                     shopFloorDAO.getItemMasterExtAssociatedWithInventory(session, matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList)
                     : shopFloorDAO.getItemMasterExtAssociatedWithInventory(matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList);
@@ -7244,9 +7245,54 @@ public class ShopFloorService {
         }
         if(itemMasterExtRecord != null && itemMasterExtRecord.getMatHandlingLifeMinutes() != null) {
             matAllocRecToUpdate.setMatHandlingExpLifeDate(dateUtils.addOrSubtractMinutes(now, itemMasterExtRecord.getMatHandlingLifeMinutes().intValue()));
+
             return true;
         }
         return false;
+    }
+
+    public GItemMasterExt getItemMasterExtAssociatedWithInventory(Session session, ImMaterialAllocation matAllocRecToUpdate, Map<String, GItemMasterExt> inventoryAndBuToGItemMasterExtMap) {
+        List<String> businessUnitList = session != null ?
+                businessUnitService.getBusinessUnitList(session, matAllocRecToUpdate.getBusinessUnit())
+                : businessUnitService.getBusinessUnitList(matAllocRecToUpdate.getBusinessUnit());
+        GItemMasterExt itemMasterExtRecord = null;
+        String keyForItemMasterExtAgainstBuAndInv = getKeyCombiningBuListAndInvItemNum(businessUnitList, matAllocRecToUpdate.getInventoryItemNumber());
+        if(inventoryAndBuToGItemMasterExtMap.get(keyForItemMasterExtAgainstBuAndInv) != null) {
+            itemMasterExtRecord = inventoryAndBuToGItemMasterExtMap.get(keyForItemMasterExtAgainstBuAndInv);
+        } else {
+            itemMasterExtRecord = session != null ?
+                    shopFloorDAO.getItemMasterExtAssociatedWithInventory(session, matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList)
+                    : shopFloorDAO.getItemMasterExtAssociatedWithInventory(matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList);
+            inventoryAndBuToGItemMasterExtMap.put(keyForItemMasterExtAgainstBuAndInv, itemMasterExtRecord);
+        }
+        return itemMasterExtRecord;
+    }
+
+    public boolean calculateRemHandlingLifeMinutesCure(Session session,ImMaterialAllocation matAllocRecToUpdate, Date now,
+                                                       boolean initiateMaterialHandlingLifeFunc, boolean initiateMarkAsCuredFunc, GItemMasterExt itemMasterExt) {
+
+        boolean needToUpdate = false;
+
+        if(initiateMaterialHandlingLifeFunc) {
+            if(itemMasterExt != null && itemMasterExt.getMatHandlingLifeMinutes() != null && itemMasterExt.getMatHandlingLifeMinutes() > 0
+                    && matAllocRecToUpdate.getHandlingLifeExpirationDate() != null) {
+                matAllocRecToUpdate.setRemHandlingLifeMinCure(dateUtils.getDifferenceBetweenDatesInMinutes(now, matAllocRecToUpdate.getHandlingLifeExpirationDate()));
+                matAllocRecToUpdate.setHandlingLifeExpirationDate(null);
+                needToUpdate = true;
+            }
+        }
+        if(initiateMarkAsCuredFunc) {
+            if(itemMasterExt != null && itemMasterExt.getMatHandlingLifeMinutes() != null && itemMasterExt.getMatHandlingLifeMinutes() == 0
+                    && matAllocRecToUpdate.getHandlingLifeExpirationDate() != null) {
+                matAllocRecToUpdate.setRemHandlingLifeMinCure(dateUtils.getDifferenceBetweenDatesInMinutes(now, matAllocRecToUpdate.getHandlingLifeExpirationDate()));
+                matAllocRecToUpdate.setHandlingLifeExpirationDate(null);
+                needToUpdate = true;
+            }
+        }
+
+
+        return needToUpdate;
+
     }
 
     public Map<String, Boolean> decideOnMatAllocUpdateBasedOnAssetDataOnOpCompletion(Session session, List<SnAssetCustomData> assetCustomDataList, String businessUnit, List<SnCustomData> undefinedAssetCustomDataList) {
@@ -7585,14 +7631,6 @@ public class ShopFloorService {
                 }
                 deleteObjects.add(workOrderGroupRecord);
                 shopFloorDAO.deleteObjects(deleteObjects);
-                List<SfeWorkOrderGroups> remainingGroupRecords = shopFloorDAO.getGroupListByGroupNumberAndBu(
-                        request.getGroupNumber(), request.getBusinessUnit());
-                if (remainingGroupRecords.isEmpty()) {
-                    DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(workOrderGroupRecord.getGroupNoteAttachGrp(),
-                            "SN", workOrderGroupRecord.getBusinessUnit(), null, true);
-                    dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
-
-                }
             }
         }
         return response;
@@ -9043,14 +9081,6 @@ public class ShopFloorService {
             actionItem.setResolutionMtsn(memoService.saveMemo("SN", actionItem.getBusinessUnit(), actionItem.getResolutionText(), 0L));
         }
         shopFloorDAO.saveOrUpdate(actionItem);
-        if ("I".equals(actionItem.getRStatus())) {
-            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
-            dmWhereUsedDTOList.add(new DmWhereUsedDTO(actionItem.getActionItemAttachmentGrp(), "SN",
-                    actionItem.getBusinessUnit(), "I", false));
-            dmWhereUsedDTOList.add(new DmWhereUsedDTO(actionItem.getResolutionAttachmentGrp(), "SN",
-                    actionItem.getBusinessUnit(), "I", false));
-            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
-        }
         if (request.getActionItemReassigned()) {
             notificationTemplateService.sendActionItemReassignmentEmail(actionItem);
         }

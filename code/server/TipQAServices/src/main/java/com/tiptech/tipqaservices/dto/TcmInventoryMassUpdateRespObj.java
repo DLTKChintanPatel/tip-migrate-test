@@ -41,6 +41,10 @@ public class TcmInventoryMassUpdateRespObj {
     private Long requalificationPerformed;
     private String preReleaseNumber;
     private BigDecimal remainingContainerQty;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date storageLifeExpirationDate;
+    private Long remainingHandlingLifeMinutes;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -152,5 +156,21 @@ public class TcmInventoryMassUpdateRespObj {
 
     public void setRemainingContainerQty(BigDecimal remainingContainerQty) {
         this.remainingContainerQty = remainingContainerQty;
+    }
+
+    public Date getStorageLifeExpirationDate() {
+        return storageLifeExpirationDate;
+    }
+
+    public void setStorageLifeExpirationDate(Date storageLifeExpirationDate) {
+        this.storageLifeExpirationDate = storageLifeExpirationDate;
+    }
+
+    public Long getRemainingHandlingLifeMinutes() {
+        return remainingHandlingLifeMinutes;
+    }
+
+    public void setRemainingHandlingLifeMinutes(Long remainingHandlingLifeMinutes) {
+        this.remainingHandlingLifeMinutes = remainingHandlingLifeMinutes;
     }
 }
