@@ -449,6 +449,9 @@
                         <distributionFile>
                             <origin>sm_installation_root/tipqa-help.zip</origin>
                         </distributionFile>
+                        <distributionFile>
+                            <origin>sm_installation_root/CryptoUtility.jar</origin>
+                        </distributionFile>
                     </distributionFileList>
                 </folder>
                 <folder>
@@ -969,6 +972,28 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </isTrue>
             </ruleList>
         </unzip>
+		<copyFile>
+			<destination>${installdir}\apache-tomcat\lib\CryptoUtility.jar</destination>
+			<origin>${installdir}\CryptoUtility.jar</origin>
+			<ruleList>
+				<compareValues>
+					<logic>equals</logic>
+					<value1>complete</value1>
+					<value2>${autoInstall}</value2>
+				</compareValues>
+                <fileExists>
+                    <path>${installdir}\CryptoUtility.jar</path>
+                </fileExists>
+			</ruleList>
+		</copyFile>
+		<deleteFile>
+            <path>${installdir}\CryptoUtility.jar</path>
+            <ruleList>
+                <fileExists>
+                    <path>${installdir}\CryptoUtility.jar</path>
+                </fileExists>
+            </ruleList>
+        </deleteFile>
         <createDirectory>
             <path>${securityConfigLocation}</path>
             <ruleList>
@@ -2315,7 +2340,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             <substitutionList>
                 <substitution>
                     <pattern>port="8080" protocol="HTTP/1.1"</pattern>
-                    <value>port="${sslPort}" protocol="com.tiptech.tipqadatamodel.util.Http11NioProtocol" maxThreads="150" SSLEnabled="true" scheme="https" secure="true" clientAuth="false" sslProtocol="TLS" keystoreFile="${sslKeyStorePath}" keystoreType="${keystoreType}" keystorePass="${keyStorePassword}" 
+                    <value>port="${sslPort}" protocol="com.tiptech.cryptoutility.CustomHttp11NioProtocol" maxThreads="150" SSLEnabled="true" scheme="https" secure="true" clientAuth="false" sslProtocol="TLS" keystoreFile="${sslKeyStorePath}" keystoreType="${keystoreType}" keystorePass="${keyStorePassword}" 
 					sslEnabledProtocols="TLSv1.2" ciphers="TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_256_GCM_SHA384, TLS_AES_256_GCM_SHA384, TLS_AES_128_GCM_SHA256"</value>
                 </substitution>
                 <substitution>
