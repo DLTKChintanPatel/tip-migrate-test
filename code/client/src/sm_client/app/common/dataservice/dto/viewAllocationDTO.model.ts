@@ -66,4 +66,5 @@ export interface ViewAllocationDTO {
     handlingLifeExpirationDate?: Date;
     remainingHandlingLifeMinutes?: number;
     remStagingLifeMinCure?: number;
+    locationCode?: string;
 }
