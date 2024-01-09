@@ -460,7 +460,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	assignDatafromOtherModToCa(): void {
-		this.caRecord = this.stateParams.caDataInfo.caRecordParams.correct;
+		this.caRecord = lodash.cloneDeep(this.stateParams.caDataInfo.caRecordParams.correct);
 		this.caRecord.modLinkNum = this.stateParams.caDataInfo.caRecordParams.modLinkNum;
 		this.caRecord.modLinkSn = this.stateParams.caDataInfo.caRecordParams.moduleSn;
 		this.caData.caResults = this.caRecord;
@@ -2986,8 +2986,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		}
 	}
 
-	partInfoFromItemMaster(rec: ItemMasterDTO, flowableCustomElements?: CaCustomData[]): void {
-		if (this.caRecord) {
+	partInfoFromItemMaster(rec: ItemMasterDTO, flowableCustomElements?: CaCustomData[], updateOnlyCustomElements: boolean = false): void {
+		if (!updateOnlyCustomElements && this.caRecord) {
 			this.caRecord.caBuyer = rec.partBuyer;
 			this.caRecord.planner = rec.partPlanner;
 			this.caRecord.caPn = rec.partNumber;
@@ -3187,7 +3187,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		}
 	}
 
-	lookupPartNumber(ignoreClearPnRelatedValues: boolean = false) {
+	lookupPartNumber(updateOnlyCustomElements: boolean = false) {
 		if (this.caRecord && this.caRecord.caPn) {
 			let params = {
 				"partNumber": this.caRecord.caPn,
@@ -3196,12 +3196,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			};
 			this.caIdentificationService.getItemMaster(params).subscribe(data => {
 				if (data.itemMaster) {
-					this.partInfoFromItemMaster(data.itemMaster, data.flowableCustomElements);
+					this.partInfoFromItemMaster(data.itemMaster, data.flowableCustomElements, updateOnlyCustomElements);
 				}
 				this.dataModified();
 			});
-		} else if (!ignoreClearPnRelatedValues) {
-			this.partInfoFromItemMaster({});
+		} else {
+			this.partInfoFromItemMaster({}, [], updateOnlyCustomElements);
 		}
 	}
 
