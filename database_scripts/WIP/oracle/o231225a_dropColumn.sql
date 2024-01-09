@@ -9,13 +9,13 @@
 */
 
 DECLARE
-  filename varchar(10);
+  filename varchar(15);
   res NUMBER;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 
 BEGIN
-  filename := 'o220311e';
+  filename := 'o-drop-col-1';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin

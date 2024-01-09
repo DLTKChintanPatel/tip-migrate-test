@@ -9,7 +9,7 @@
 */
 
 DECLARE 
-  filename varchar(10);
+  filename varchar(15);
   res NUMBER;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
@@ -17,7 +17,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(table_not_exists, -942);
   v_fk_exists number := 0;  
 BEGIN
-  filename := 'o231011e';
+  filename := 'o-col-len-1';
   res := update_begin_step(filename, '10.17.1');
   if res = 1 then
     Begin

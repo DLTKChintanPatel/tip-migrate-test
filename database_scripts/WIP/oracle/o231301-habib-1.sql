@@ -19,7 +19,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_list_indexed, -1408);
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
 BEGIN
-  filename := 'oidx-hab-1';
+  filename := 'o-hab-idx-1';
   res := update_begin_step(filename, '10.18');
   if res = 1 then
     Begin

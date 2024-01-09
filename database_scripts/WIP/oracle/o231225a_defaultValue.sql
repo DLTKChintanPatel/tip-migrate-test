@@ -9,14 +9,14 @@
 */
 
 DECLARE 
-  filename varchar(10);
+  filename varchar(15);
   res NUMBER;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
   table_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 BEGIN
-  filename := 'o231012f';
+  filename := 'o-dflt-val-1';
   res := update_begin_step(filename, '10.17.1');
   if res = 1 then
     Begin
