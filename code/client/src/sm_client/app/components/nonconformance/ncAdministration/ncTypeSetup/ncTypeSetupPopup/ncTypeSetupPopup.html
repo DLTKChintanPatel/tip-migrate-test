@@ -26,7 +26,6 @@
         <div class="col-md-2">
             <input id='ncTypeSetupPopup1' type="checkbox" [(ngModel)]="domain.ncType.frcCmpltPrePop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typePrePopup == 0" (ngModelChange)="dataModified()"
             (focus)="helpModalListener(vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" (focus)="helpModalListener(vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
-            <label>{{vari[0].PREDISPOSITION}}</label>
         </div>
         <div class="col-md-2">
             <input id='ncTypeSetupPopup2' type="checkbox" [(ngModel)]="domain.ncType.frcDsplyPrePop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typePrePopup == 0" (ngModelChange)="dataModified()"
