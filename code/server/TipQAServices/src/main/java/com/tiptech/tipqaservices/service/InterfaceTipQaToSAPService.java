@@ -531,12 +531,8 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         restService.removeHeader(CSRF_TOKEN_KEY);
         restService.addHeader(CSRF_TOKEN_KEY, "fetch");
         try {
-            try{
-                ResponseEntity<String> responseEntity = restService.get(url);
-                httpHeaders = responseEntity.getHeaders();
-            } catch (HttpStatusCodeException httpException) {
-                httpHeaders = httpException.getResponseHeaders();
-            }
+            ResponseEntity<String> responseEntity = restService.get(url);
+            httpHeaders = responseEntity.getHeaders();
             String csrfToken = httpHeaders.getFirst(CSRF_TOKEN_KEY);
             restService.removeHeader(CSRF_TOKEN_KEY);
             restService.addHeader(CSRF_TOKEN_KEY, csrfToken);
