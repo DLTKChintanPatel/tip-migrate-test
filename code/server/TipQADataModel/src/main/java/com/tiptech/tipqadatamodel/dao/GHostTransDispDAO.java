@@ -188,6 +188,7 @@ public class GHostTransDispDAO extends BaseDAO{
             sql.append(" HOST_INSP_ID FROM G_HOST_TRANS ");
             sql.append(" WHERE BUSINESS_UNIT = :businessUnit");
             sql.append(" AND QA_ORDER_NUMBER = :qaOrderNumber");
+            sql.append(" AND HOST_INSP_ID is not null and HOST_INSP_ID > 0 ");
             if(!StringHelper.isNullorEmpty(moduleType)) {
                 sql.append(" AND MODULE_CODE = :moduleType");
             }
