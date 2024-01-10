@@ -476,7 +476,8 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
         } else if (!isNullorEmpty(outboundResponse.getMrbQualityOrder())) {
             qualityOrder = outboundResponse.getMrbQualityOrder();
         }
-        
-        gHostTrans.setInspId(parseLong(qualityOrder));
+        if (!isNullorEmpty(qualityOrder)) {
+            gHostTrans.setInspId(parseLong(qualityOrder));
+        }
     }
 }
