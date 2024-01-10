@@ -545,7 +545,8 @@ public class TCMInventoryMasterService {
             }
         }
 
-        if((StringUtils.isEmpty(processedResponse.getMessage()) || processedResponse.getMessageType().equals(EnumTypes.MESSAGE_TYPE.INFO)) && !isNull(req.getNumberOfCopies()) && req.getNumberOfCopies() > 1) {
+        if((StringUtils.isEmpty(processedResponse.getMessage()) || processedResponse.getMessageType().equals(EnumTypes.MESSAGE_TYPE.INFO))
+                   && !isNull(req.getNumberOfCopies()) && req.getNumberOfCopies() > 1) {
             if(processedResponse.getMessageType().equals(EnumTypes.MESSAGE_TYPE.INFO)) {
                 response.setMessage(processedResponse.getMessage());
                 response.setMessageType(processedResponse.getMessageType());
@@ -733,6 +734,7 @@ public class TCMInventoryMasterService {
             container = copyInventoryRecord.getContainer();
             inventory.setContainer(container);
             inventory.setInitialContainerQty(copyInventoryRecord.getInitialContainerQty());
+            inventory.setRemainingContainerQty(copyInventoryRecord.getInitialContainerQty());
 
             lotCode = inventory.getLotCode();
             inventory.setInventoryItemNumber(lotCode + '/' + container);
@@ -1581,6 +1583,7 @@ public class TCMInventoryMasterService {
                     inventory.getRemainingContainerQty() == null ? BigDecimal.ZERO : inventory.getRemainingContainerQty());
             newRemainingContainerQty = newRemainingContainerQty.max(BigDecimal.ZERO);
             inventory.setRemainingContainerQty(newRemainingContainerQty);
+            inventory.setReasonForAdjustment(getHtmlRemovedReasonForAdjustment(req.getCommentText()));
         }
 
         if (!isNull(req.getNewRemainingContainerQty())) {
@@ -1668,7 +1671,6 @@ public class TCMInventoryMasterService {
                 existingMemoText = existingMemoText.concat(request.getCommentText());
                 long mtsn = memoService.saveMemo("TCM", request.getBusinessUnit(), existingMemoText, inventory.getCommentMtsn());
                 inventory.setCommentMtsn(mtsn);
-                inventory.setReasonForAdjustment(request.getCommentText().substring(0, min(request.getCommentText().length(), 200)));
             }
 
             if(!isNull(request.getAttachmentGroup()) && request.getAttachmentGroup() > 0 ){
@@ -2427,9 +2429,7 @@ public class TCMInventoryMasterService {
                     inventory.setCommentMtsn(mtsn);
                     
                     if (isNull(req.getRemainingContainerQtyUpdate()) || !BigDecimal.ZERO.equals(req.getRemainingContainerQtyUpdate())) {
-                        String htmlRemovedStringString = req.getMassComments().replaceAll("<br>", " ").replaceAll("<[^>]+>", "");
-                        String truncatedString = htmlRemovedStringString.substring(0, min(200, htmlRemovedStringString.length()));
-                        inventory.setReasonForAdjustment(truncatedString);
+                        inventory.setReasonForAdjustment(getHtmlRemovedReasonForAdjustment(req.getMassComments()));
                     }
                 }
 
@@ -2482,6 +2482,12 @@ public class TCMInventoryMasterService {
         }
         response.setUpdatedInfo(updatedInfo);
         return response;
+    }
+    
+    private String getHtmlRemovedReasonForAdjustment(String comment) {
+        String htmlRemovedStringString = comment.replaceAll("<br>", " ").replaceAll("<[^>]+>", "");
+        String truncatedString = htmlRemovedStringString.substring(0, min(200, htmlRemovedStringString.length()));
+        return truncatedString;
     }
 
     public ViewAllocationQueryResponseDTO massUpdateViewAllocationList(TCMViewAllocationMassUpdateRequestDTO req) throws Throwable {
