@@ -2854,12 +2854,11 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 if (!hostBomLowerList.containsKey(bomLowerId)) {
                     hostBomLowerList.put(bomLowerId, new ArrayList<>());
                 }
-                stgBomLowerList.add(stgBomLower);
+                hostBomLowerList.get(bomLowerId).add(stgBomLower);
                 if(StringUtils.isNotEmpty(bomLowerObject.get("ItemNumber").asText())){
                     itemNumberBomIdRelation.put(bomLowerObject.get("ItemNumber").asText(), bomLowerId);
                 }
             }
-            hostBomLowerList.put(bomLowerId,stgBomLowerList);
         }
 
         String productionOrdersUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTIONORDERS, lastRan, agentInfo, true);
