@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.dao.StgWorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkOrderRouteHeaderDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.domain.D365ToQAOptions;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -58,6 +59,7 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
@@ -178,6 +180,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
     @Autowired
     private StgWorkOrderRouteHeaderDAO stgWorkOrderRouteHeaderDAO;
+
+    @Autowired
+    private ItemDAO itemDAO;
     
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceD365ViewsToTipQaDAO.getEBSConnection(EnumTypes.MRP_TYPE.D365);
@@ -250,7 +255,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
         try {
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if (agentOptions.companyID.isEmpty()) {
+            if (isNullorEmpty(agentOptions.companyID)) {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Item Master filter 'companyID' is empty");
                 return false;
             }
@@ -260,10 +265,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
             D365RestService restService = getD365RestService(agentInfo);
-            if(isNull(agentOptions.companyID) || agentOptions.companyID.isEmpty()) {
-                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Item Master filter 'companyID' is empty");
-                return false;
-            }
             String itemMasterReleasedProductsV2Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_RELEASED_PRODUCTS_V2, lastRan, agentInfo, true);
             String itemMasterProductDefaultOrderSettingsV3Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_DEFAULT_ORDER_SETTINGS_V3,  lastRan, agentInfo, true);
             String itemMasterTrackingDimensionGroupsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_TRACKING_DIMENSION_GROUPS,  lastRan, agentInfo);
@@ -1017,7 +1018,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
             agentLog.pushNextAgentLog(interfaceAgentLogDTO.getLogId(), agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if (agentOptions.companyID.isEmpty()) {
+            if (isNullorEmpty(agentOptions.companyID)) {
                 agentLog.pushNextAgentLog(interfaceAgentLogDTO.getLogId(), agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing filter 'companyID' is empty");
                 return false;
             }
@@ -1068,7 +1069,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         try {
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line Item");
             D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if (d365ToQAOptions.companyID.isEmpty()) {
+            if (isNullorEmpty(d365ToQAOptions.companyID)) {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "PO Line filter 'companyID' is empty");
                 return false;
             }
@@ -1286,7 +1287,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         try {
             agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if (agentOptions.companyID.isEmpty()) {
+            if (isNullorEmpty(agentOptions.companyID)) {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Vendor filter 'companyID' is empty");
                 return false;
             }
@@ -1365,7 +1366,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         try {
             agentLog.pushNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom");
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if (agentOptions.companyID.isEmpty()) {
+            if (isNullorEmpty(agentOptions.companyID)) {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'companyID' is empty");
                 return false;
             }
@@ -1377,7 +1378,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
             try {
                 // handle BOM upper records
-                Map<String, StgBomUpper> hostBomUpperList = getHostBomUpperList(interfaceAgentLogDTO, agentInfo, lastRan, agentOptions.companyID);
+                Map<String, StgBomUpper> hostBomUpperList = getHostBomUpperList(interfaceAgentLogDTO, agentInfo, lastRan);
                 List<StgBomUpper> sortedHostBomUpperList = hostBomUpperList.entrySet().stream()
                                 .sorted((entry1, entry2) -> utilService.nullComparison(
                                         entry1.getValue().getHostLastModifiedDate(),
@@ -1401,12 +1402,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 }
 
                 // handle BOM lower records
-                Map<String, StgBomLower> hostBomLowerList = getHostBomLowerList(hostBomUpperList, lastRan, agentOptions.companyID, interfaceAgentLogDTO, agentInfo);
-                List<StgBomLower> sortedHostBomLowerList = hostBomLowerList.entrySet().stream()
-                        .sorted((entry1, entry2) -> utilService.nullComparison(
-                                entry1.getValue().getLlHostLastModifiedDate(),
-                                entry2.getValue().getLlHostLastModifiedDate()
-                        )).map(Map.Entry::getValue).toList();
+                List<StgBomLower> sortedHostBomLowerList = getSortedHostBomLowerList(hostBomUpperList, lastRan, interfaceAgentLogDTO, agentInfo);
                 for(StgBomLower stgBomLower: sortedHostBomLowerList){
                     if(AgentUtil.shouldForceStopAgent(agentInfo)){
                         break;
@@ -1430,7 +1426,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return response;
     }
 
-    private Map<String, StgBomUpper> getHostBomUpperList(InterfaceAgentLogDTO interfaceAgentLogDTO, AgentInfoDTO agentInfo, Date lastRan, String companyId) throws Exception {
+    private Map<String, StgBomUpper> getHostBomUpperList(InterfaceAgentLogDTO interfaceAgentLogDTO, AgentInfoDTO agentInfo, Date lastRan) throws Exception {
         D365RestService restService = getD365RestService(agentInfo);
         String bomUpperV3Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.BOMUPPERSVERSIONV3, lastRan, agentInfo, true);
         ArrayNode hostBomUppers = getHostRecords(restService, bomUpperV3Url, interfaceAgentLogDTO);
@@ -1442,16 +1438,15 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 StgBomUpper stgBomUpper = new StgBomUpper();
                 hostBomUpperList.put(bomId, stgBomUpper);
             }
-            StgBomUpper stgBomUpper = interfaceD365ViewsToTipQaDAO.populateBomUpperFromJSON(bomUpperObject, hostBomUpperList.get(bomId), agentInfo, false, null);
-            hostBomUpperList.put(bomId, stgBomUpper);
+            interfaceD365ViewsToTipQaDAO.populateBomUpperFromJSON(bomUpperObject, hostBomUpperList.get(bomId), agentInfo, false, null);
         }
 
         return hostBomUpperList;
     }
 
-    private Map<String, StgBomLower> getHostBomLowerList(Map<String, StgBomUpper> hostBomUpperList, Date lastRan, String companyId, InterfaceAgentLogDTO interfaceAgentLogDTO, AgentInfoDTO agentInfo) throws Exception {
+    private List<StgBomLower> getSortedHostBomLowerList(Map<String, StgBomUpper> hostBomUpperList, Date lastRan, InterfaceAgentLogDTO interfaceAgentLogDTO, AgentInfoDTO agentInfo) throws Exception {
         D365RestService restService = getD365RestService(agentInfo);
-        Map<String, StgBomLower> hostBomLowerList = new HashMap<>();
+        Map<String, List<StgBomLower>> hostBomLowerList = new HashMap<>();
 
         // fetch and process BOM Lower records from BOMLOWERLINESV3 API
         String bomLowerV3Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.BOMLOWERLINESV3, lastRan, agentInfo, true);
@@ -1463,8 +1458,10 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 // if BOM upper do not have any record with this ID, there is no point saving this BOM lower
                 continue;
             }
+            if(!hostBomLowerList.containsKey(bomId)){
+                hostBomLowerList.put(bomId, new ArrayList<>());
+            }
             StgBomLower stgBomLower = new StgBomLower();
-            stgBomLower = interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLowerObject, stgBomLower, EnumTypes.D365_AGENT_TABLE.BOMLOWERLINESV3);
             stgBomLower.setBomUpperId(hostBomUpperList.get(bomId).getBomUpperId());
             // set default values
             stgBomLower.generateDefaultValues(agentInfo);
@@ -1479,9 +1476,19 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             stgBomLower.setItemType("F");
             stgBomLower.setSoftwareType("N");
             stgBomLower.setAttachmentGrp(0);
-            hostBomLowerList.put(bomId, stgBomLower);
+            stgBomLower.setLlComponentRelease("T");
+            // populate data from api response
+            stgBomLower = interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLowerObject, stgBomLower, EnumTypes.D365_AGENT_TABLE.BOMLOWERLINESV3);
+            hostBomLowerList.get(bomId).add(stgBomLower);
             if(StringUtils.isNotEmpty(bomLowerObject.get("ItemNumber").asText())){
-                itemNumberBomIdRelation.put(bomLowerObject.get("ItemNumber").asText(), bomId);
+                GItemMaster itemMaster = itemDAO.getItemMaster(stgBomLower.getLlPartNumber(), Collections.singletonList(stgBomLower.getBusinessUnit()));
+                if(!isNull(itemMaster)){
+                    stgBomLower.setTraceBySerialNumber(itemMaster.getTraceBySerialNumber());
+                    stgBomLower.setTraceByLotCode(itemMaster.getTraceByLotCode());
+                    stgBomLower.setTraceByDateCode(itemMaster.getTraceByDateCode());
+                } else {
+                    itemNumberBomIdRelation.put(bomLowerObject.get("ItemNumber").asText(), bomId);
+                }
             }
         }
 
@@ -1531,8 +1538,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
             String bomLowerId = trackingDimensionGroupNameBomIdRelation.get(groupName);
             if (StringUtils.isNotEmpty(bomLowerId) && hostBomLowerList.containsKey(bomLowerId) && hostBomUpperList.containsKey(bomLowerId)) {
-                StgBomLower stgBomLower = interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLowerObject, hostBomLowerList.get(bomLowerId), EnumTypes.D365_AGENT_TABLE.TRACKINGDIMENSIONGROUPS);
-                hostBomLowerList.put(bomLowerId, stgBomLower);
+                for(StgBomLower stgBomLower: hostBomLowerList.get(bomLowerId)) {
+                    interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLowerObject, stgBomLower, EnumTypes.D365_AGENT_TABLE.TRACKINGDIMENSIONGROUPS);
+                }
             }
         }
 
@@ -1546,12 +1554,19 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
             String bomLowerId = batchNumberGroupCodeBomIdRelation.get(numGroupId);
             if (StringUtils.isNotEmpty(bomLowerId) && hostBomLowerList.containsKey(bomLowerId) && hostBomUpperList.containsKey(bomLowerId)) {
-                StgBomLower stgBomLower = interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLowerObject, hostBomLowerList.get(bomLowerId), EnumTypes.D365_AGENT_TABLE.TRACKINGNUMBERGROUPENTITY);
-                hostBomLowerList.put(bomLowerId, stgBomLower);
+                for(StgBomLower stgBomLower: hostBomLowerList.get(bomLowerId)) {
+                    interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLowerObject, stgBomLower, EnumTypes.D365_AGENT_TABLE.TRACKINGNUMBERGROUPENTITY);
+                }
             }
         }
 
-        return hostBomLowerList;
+        List<StgBomLower> sortedHostBomLowerList = new ArrayList<>();
+        for(List<StgBomLower> stgBomLowerList: hostBomLowerList.values()){
+            sortedHostBomLowerList.addAll(stgBomLowerList);
+        }
+        sortedHostBomLowerList.sort((entry1, entry2) -> utilService.nullComparison(entry1.getLlHostLastModifiedDate(), entry2.getLlHostLastModifiedDate()));
+
+        return sortedHostBomLowerList;
     }
 
     @Override
@@ -1563,7 +1578,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         try {
             agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if (agentOptions.companyID.isEmpty()) {
+            if (isNullorEmpty(agentOptions.companyID)) {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Project filter 'companyID' is empty");
                 return false;
             }
@@ -1859,7 +1874,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         try {
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Personnel");
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if (agentOptions.companyID.isEmpty()) {
+            if (isNullorEmpty(agentOptions.companyID)) {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Personnel filter 'companyID' is empty");
                 return false;
             }
@@ -1970,7 +1985,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         try {
             agentLog.pushNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ReceiverStock");
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if(agentOptions.companyID.isEmpty()) {
+            if(isNullorEmpty(agentOptions.companyID)) {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver Stock filter 'companyID' is empty");
                 return false;
             }
@@ -2043,7 +2058,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         try {
             agentLog.pushNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started WorkCenter");
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if(agentOptions.companyID.isEmpty()) {
+            if(isNullorEmpty(agentOptions.companyID)) {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Center filter 'companyID' is empty");
                 return false;
             }
@@ -2131,7 +2146,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         try {
             agentLog.pushNextAgentLog(interfaceAgentLogDTO.getLogId(), agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation");
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if(agentOptions.companyID.isEmpty()) {
+            if(isNullorEmpty(agentOptions.companyID)) {
                 agentLog.pushNextAgentLog(interfaceAgentLogDTO.getLogId(), agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Operation filter 'companyID' is empty");
                 return false;
             }
@@ -2213,7 +2228,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         try {
             agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Receiver");
             D365ToQAOptions d365Options = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if (d365Options.companyID.isEmpty()) {
+            if (isNullorEmpty(d365Options.companyID)) {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver filter 'companyID' is empty");
                 return false;
             }
@@ -2482,7 +2497,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         try {
             D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
             agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
-            if (d365ToQAOptions.companyID.isEmpty()) {
+            if (isNullorEmpty(d365ToQAOptions.companyID)) {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order filter 'companyID' is empty");
                 return false;
             }
@@ -2492,11 +2507,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date currentDate = null;
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             D365RestService restService = getD365RestService(agentInfo);
-            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if(isNull(agentOptions.companyID) || agentOptions.companyID.isEmpty()) {
-                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order filter 'companyID' is empty");
-                return false;
-            }
             String productionOrdersUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTION_ORDERS, lastRan, agentInfo, true);
             String releaseProductsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.RELEASE_PRODUCTS, lastRan, agentInfo, true);
             String tTProductionOrderAttachmentUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_ORDER_ATTACHMENT, lastRan, agentInfo, true);
