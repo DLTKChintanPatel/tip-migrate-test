@@ -99,7 +99,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgBomUpper.generateDefaultValues(agentInfo);
         if (isWorkOrderSub) {
             stgBomUpper.setAttachmentGrp(0);
-            stgBomUpper.setUlPartNumber(bomUpperObject.get("ItemNumber").asText());
+            stgBomUpper.setUlPartNumber(stgWorkOrder.getPartNumber());
             stgBomUpper.setAlternate(bomUpperObject.get("SourceBOMId").asText());
             stgBomUpper.setBomConfigId(bomUpperObject.get("SourceBOMId").asText());
             stgBomUpper.setHostLastModifiedDate(getDateObjectFromHostRecord(bomUpperObject.get("TTModifiedDateTime_ProdBOM")));
@@ -125,6 +125,11 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgBomLower.setLlComponentType(bomLowerObject.get("LineType").asText());
             stgBomLower.setLlEffectStartDate(getDateObjectFromHostRecord(bomLowerObject.get("ValidFromDate")));
             stgBomLower.setLlEffectEndDate(getDateObjectFromHostRecord(bomLowerObject.get("ValidToDate")));
+            SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd");
+            Date date = fmt.parse("1901-01-01");
+            if (!isNull(stgBomLower.getLlEffectEndDate()) && stgBomLower.getLlEffectEndDate().before(date)) {
+                stgBomLower.setLlEffectEndDate(null);
+            }
             stgBomLower.setStepOrder(bomLowerObject.get("RouteOperationNumber").asLong());
         } else if(EnumTypes.D365_AGENT_TABLE.TRACKINGDIMENSIONGROUPS.equals(agentName)) {
             stgBomLower.setTraceBySerialNumber("Yes".equals(bomLowerObject.get("IsSerialNumberActive").asText())? "T" : "F");
