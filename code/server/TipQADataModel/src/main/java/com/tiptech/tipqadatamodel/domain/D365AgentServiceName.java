@@ -2,7 +2,11 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
 
+@Service(value="D365AgentServiceName")
+@Scope("singleton")
 public class D365AgentServiceName {
     @JsonProperty("commodity")
     public String commodity = "etcomcodeSet";
@@ -103,7 +107,7 @@ public class D365AgentServiceName {
     public String receiverOutCreate = "/TTCreateQualityOrderServiceGroup/TTCreateQualityOrderService/create";
 
     @JsonProperty("receiverOutUpdate")
-    public String receiverOutUpdate = "/TTCreateQualityOrderServiceGroup/TTCreateQualityOrderService/create";
+    public String receiverOutUpdate = "/TTUpdateQualityOrderServiceGroup/TTUpdateQualityOrderService/update";
     @JsonProperty("operationOutCreate")
     public String operationOutCreate = "/TTProductionOrderQualityOrderServiceGroup/TTProductionOrderQualityOrderService/create";
     

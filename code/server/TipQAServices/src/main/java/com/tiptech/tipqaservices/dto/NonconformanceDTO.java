@@ -77,6 +77,8 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<GCaCode> allNcCaCodes;
     private List<GPartCriticality> allPartCriticalities;
 
+    private boolean fromNCCopyModal;
+
     public NonconformanceDTO() {
     }
 
@@ -374,6 +376,14 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
 
     public void setAllPartCriticalities(List<GPartCriticality> allPartCriticalities) {
         this.allPartCriticalities = allPartCriticalities;
+    }
+
+    public boolean isFromNCCopyModal() {
+        return fromNCCopyModal;
+    }
+
+    public void setFromNCCopyModal(boolean fromNCCopyModal) {
+        this.fromNCCopyModal = fromNCCopyModal;
     }
 
     @Override

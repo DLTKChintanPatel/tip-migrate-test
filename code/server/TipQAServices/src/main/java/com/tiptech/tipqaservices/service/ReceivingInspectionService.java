@@ -7684,6 +7684,10 @@ public class ReceivingInspectionService {
 
     private void saveGHostTrans ( RiRecord riRecord, List<RiTransact> transactList, List<RiTransactDTO> olRiTransactList, RiRecord oldRecord ) throws IllegalAccessException, InvocationTargetException, Exception {
         GBusinessUnit bu = businessUnitDao.getGBusinessUnit(riRecord.getBusinessUnit());
+        if (MRP_TYPE.D365.getValue().equals(riRecord.getHostMrpType()) && !"C".equals(riRecord.getInspStatus()) &&
+                "T".equals(bu.getSendOnlyCompletedReceiver())) {
+            return;
+        }
         List<InterfaceProfileToBuDTO> webInterfaceProfiles = interfaceDAO.getInterfaceProfilesForList(MRP_TYPE.getAllMRPTypes());
 
         if((webInterfaceProfiles.isEmpty()) || "F".equals(riRecord.getFromHost()) || !"T".equals(riRecord.getInspRequired()) ||
