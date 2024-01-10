@@ -8,11 +8,11 @@
        desc: Add Foreign key for AC_SECURITY_GROUP_EXT
 */
 
-DECLARE @filename varchar(10)
+DECLARE @filename varchar(15)
 DECLARE @res int
 DECLARE @cnt int
 DECLARE @ConstraintName nvarchar(200)
-select @filename = 'm231232c'
+select @filename = 'm-mis-fk-1'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1

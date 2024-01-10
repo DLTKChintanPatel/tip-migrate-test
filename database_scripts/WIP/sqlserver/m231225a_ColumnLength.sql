@@ -8,10 +8,10 @@
    desc:  Add AM_COMM_TO_CRIT002 as an non-clustered unique index  in AM_COMM_TO_CRIT table.
 */
 
-DECLARE @filename varchar(10)
+DECLARE @filename varchar(15)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'm231301c'
+select @filename = 'm-mis-col-len-1'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1

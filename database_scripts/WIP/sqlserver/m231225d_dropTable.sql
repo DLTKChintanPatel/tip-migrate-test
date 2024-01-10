@@ -8,10 +8,10 @@
    desc:  Dropping Tables that has no hbm file
 */
 
-DECLARE @filename varchar(10)
+DECLARE @filename varchar(15)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'm240108a'
+select @filename = 'm-mis-drp-tab-1'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1

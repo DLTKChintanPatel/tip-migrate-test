@@ -16,7 +16,7 @@ DECLARE @filename varchar(15)
 DECLARE @res int
 DECLARE @ex int
 DECLARE @cname  NVARCHAR(128)
-select @filename = 'mhab-pk-cons-1'
+select @filename = 'm-mis-pk-cons-1'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1

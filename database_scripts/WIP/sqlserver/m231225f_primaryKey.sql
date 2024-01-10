@@ -12,7 +12,7 @@ DECLARE @filename varchar(15)
 DECLARE @res int
 DECLARE @cnt int
 DECLARE @ex int
-select @filename = 'mhab-pk-1'
+select @filename = 'm-mis-pk-1'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1

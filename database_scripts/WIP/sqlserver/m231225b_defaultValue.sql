@@ -8,12 +8,12 @@
    desc:  Change default value of the columns REQUIRE_COMPLETE_CM, NON_PROD_MEGA_COLOR in the DM_TYPE_EXT_HIST, G_SETUP tables.
 */
 
-DECLARE @filename varchar(10)
+DECLARE @filename varchar(15)
 DECLARE @res int
 DECLARE @ex int
 DECLARE @cnt int
 DECLARE @ConstraintName nvarchar(200)
-select @filename = 'm231012f'
+select @filename = 'm-mis-dfl-val-1'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.17.1';
 if @res = 1

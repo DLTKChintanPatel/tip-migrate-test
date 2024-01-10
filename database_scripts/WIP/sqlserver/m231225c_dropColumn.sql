@@ -10,10 +10,10 @@
              Create new index G_CHAR_MANAGEMENT001 and G_CHAR_MANAGEMENT_HIST001 in G_CHAR_MANAGEMENT and G_CHAR_MANAGEMENT_HIST table
 */
 
-DECLARE @filename varchar(10)
+DECLARE @filename varchar(15)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm220311e'
+select @filename = 'm-mis-drp-col-1'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1

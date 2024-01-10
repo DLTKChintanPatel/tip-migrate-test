@@ -11,7 +11,7 @@
 DECLARE @filename varchar(15)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'marm-idx-1'
+select @filename = 'm-mis-arm-idx-1'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1
