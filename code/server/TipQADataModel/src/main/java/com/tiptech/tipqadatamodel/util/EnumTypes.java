@@ -548,6 +548,7 @@ public final class EnumTypes {
         OPERATION_OUT_WO_CLOSE ("OperationOutWoClose"),
         DEPARTMENT ("Department"),
         OPERATION ("Operation"),
+        QUALITYASSOCIATIONENTITY("TTQualityAssociationEntity"),
         WORK_CENTER ("WorkCenter"),
         SR_MONTHLY_RESULT("SRMNTHRSLT"),
         ESCALATION("ESCALATION"),
@@ -597,7 +598,10 @@ public final class EnumTypes {
         REC_VEND_RECEIPT("TTVendPackingSlipJours"),
         PURCHASE_ORDER_HEADER_V2("PurchaseOrderHeaderV2"),
         PURCHASE_ORDER_LINE_V2("PurchaseOrderLineV2"),
-        TT_QUALITY_ASSOCIATION_ENTITY("TTQualityAssociationEntity");
+        TT_QUALITY_ASSOCIATION_ENTITY("TTQualityAssociationEntity"),
+        TT_PURCHASE_RETURN_ORDER_HEADERS("TTPurchaseReturnOrderHeaders"),
+        TT_PURCHASE_RETURN_ORDER_LINES("TTPurchaseReturnOrderLines"),
+        TT_PURCHASE_ORDER_LINE_NOTES("TT_Lines_Notes");
         
         private final String value;
         
@@ -904,7 +908,8 @@ public final class EnumTypes {
     }
 
     public static enum ERROR_CODE {
-        INTERFACE_CHILD_FAILED(9, "One or more child records failed. Please review the child table record for details");
+        INTERFACE_CHILD_FAILED(9, "One or more child records failed. Please review the child table record for details"),
+        HOST_CONNECTION_FAILED(8, "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.");
         private Integer errorCode;
         private  String errorMsg;
 

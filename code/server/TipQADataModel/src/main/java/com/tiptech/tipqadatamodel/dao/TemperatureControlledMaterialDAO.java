@@ -129,7 +129,8 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("        TCM_INVENTORY.COOLER_LIFE_MINUTES, ");
         sql.append("        TCM_INVENTORY.LIFE_LIMIT_EXP_DATE, ");
         sql.append("        TCM_INVENTORY.INITIAL_CONTAINER_QTY, ");
-        sql.append("        TCM_INVENTORY.REMAINING_CONTAINER_QTY ");
+        sql.append("        TCM_INVENTORY.REMAINING_CONTAINER_QTY, ");
+        sql.append("        TCM_INVENTORY.REMAINING_HANDLING_LIFE_MINUTES ");
         sql.append(" FROM   TCM_INVENTORY ");
         sql.append("        LEFT JOIN RI_PO_LINE_ITEM ");
         sql.append("               ON ( RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER ");
@@ -395,6 +396,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                 TCM_INVENTORY.LIFE_LIMIT_EXP_DATE, ");
         sql.append("                 TCM_INVENTORY.INITIAL_CONTAINER_QTY, ");
         sql.append("                 TCM_TRANSACTION.REMAINING_CONTAINER_QTY, ");
+        sql.append("                 TCM_TRANSACTION.REMAINING_HANDLING_LIFE_MINUTES, ");
         sql.append("                 IM_MATERIAL_ALLOCATION.WORK_ORDER,  ");
         sql.append("                 IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS,  ");
         sql.append("                 TCM_WO_RELATION.P_NAME,  ");
@@ -639,7 +641,12 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("    TCM_INVENTORY.INVENTORY_STATUS, ");
         sql.append("    TCM_TRANSACTION.ALLOCATION_STATUS, ");
         sql.append("    TCM_INV_STAT.DESCRIPTION as InvStatDesc, ");
-        sql.append("    TCM_ALLOC_STAT.DESCRIPTION as AllocStatDesc ");
+        sql.append("    TCM_ALLOC_STAT.DESCRIPTION as AllocStatDesc, ");
+        sql.append(" 	TCM_TRANSACTION.REMAINING_CONTAINER_QTY, ");
+        sql.append(" 	TCM_TRANSACTION.HANDLING_LIFE_MINUTES, ");
+        sql.append(" 	TCM_TRANSACTION.HANDLING_LIFE_EXPIRATION_DATE, ");
+        sql.append(" 	TCM_INVENTORY.REMAINING_HANDLING_LIFE_MINUTES,  ");
+        sql.append(" 	TCM_INVENTORY.STORAGE_LIFE_EXPIRATION_DATE ");
         sql.append(" FROM TCM_TRANSACTION  ");
         sql.append(" JOIN TCM_INVENTORY ON  ");
         sql.append(" 	TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");

@@ -18,10 +18,11 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.NCTypeTaskPLanTemplateRequestDTO;
 import com.tiptech.tipqaservices.dto.NCTypeTaskPLanTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
+import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanListDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanTemplateResponseDTO;
@@ -88,9 +89,6 @@ public class NonconformanceTaskService {
     
     @Autowired
     private NotificationTemplateService notificationTemplateService;
-
-    @Autowired
-    private DMDocumentService dmDocumentService;
     
     public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(NonconformanceTaskLoadRequestDTO request) throws Exception{
         NonconformanceTaskLoadResponseDTO response = new NonconformanceTaskLoadResponseDTO();
@@ -174,14 +172,7 @@ public class NonconformanceTaskService {
                 }
                 if (!found) {
                     try {
-                        NcTaskPlan taskToDelete = ncTaskPlansFromDb.get(j);
-                        nonconformanceTaskDAO.deleteNcTaskPlan(taskToDelete);
-                        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
-                        dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpTaskPlan(), "NC",
-                                taskToDelete.getBusinessUnit(), null, true));
-                        dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpResult(), "NC",
-                                taskToDelete.getBusinessUnit(), null, true));
-                        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
+                        nonconformanceTaskDAO.deleteNcTaskPlan(ncTaskPlansFromDb.get(j));
                     } catch (Exception ex) {
                         Logger.getLogger(NonconformanceTaskService.class.getName()).log(Level.SEVERE, null, ex);
                     }
@@ -378,6 +369,7 @@ public class NonconformanceTaskService {
                             ncRecord.setNcDateCls(dateUtils.getCurrentUTCDate());
                             ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "PROCESS", "", true, true);
                             // TODO: send email for NC Approved
+                            this.performClosingRitualsForLinkedRecords(ncRecord, businessUnitList);
                         }
                     } else {
                         errors.add(validDispCode.getMessage());
@@ -406,6 +398,12 @@ public class NonconformanceTaskService {
         }else{
             return ncResponse;
         }
+    }
+
+    private void performClosingRitualsForLinkedRecords(Nonconform ncRecord, List<String> businessUnitList) throws Exception {
+        NcProcessToNextStatusRequestDTO request = new NcProcessToNextStatusRequestDTO();
+        NcProcessToNextStatusResponseDTO response = new NcProcessToNextStatusResponseDTO();
+        this.nonconformanceService.performClosingRitualsForLinkedRecords(request, ncRecord, response, businessUnitList, false);
     }
     
     private void updateNcTaskPlanMemoText(NcTaskPlanDTO taskPlan) {

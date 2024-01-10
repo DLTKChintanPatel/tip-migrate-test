@@ -719,12 +719,6 @@ public class TmPersonnelDAO extends BaseDAO {
         if(isNull(tmPersonnelList) || tmPersonnelList.size() == 0) {
             return null;
         }
-        if(!isNullorEmpty(loginid)) {
-            return tmPersonnelList.stream()
-                    .filter(personnel -> personnel.getLoginid().equals(loginid))
-                    .findFirst()
-                    .orElse(null);
-        }
         return tmPersonnelList.get(0);
     }
 }
