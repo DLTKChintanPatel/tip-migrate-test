@@ -53,6 +53,7 @@ import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
 import { WorkOrderQueryResult } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model';
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
+import { isValueInList } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
 	selector: 'tc-detail',
@@ -6587,7 +6588,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     shouldPaintCellBackgroundInBlue(traceBy: string, componentType: string): boolean {
-        return traceBy === 'T' && !this.canIgnoreLowerLevel(componentType);
+        let filteredComponentTypes = ['S', 'B'];
+        return traceBy === 'T' && (isNullOrEmptyString(componentType) || isValueInList(componentType, filteredComponentTypes) || !this.doesBuHaveCostpointInterfaceProfile());
     }
 
     updateDmWhereUsedListForUpperLevel(): void {
