@@ -29,158 +29,252 @@ Begin
 	-- ----------------------------------------------------------------------
 	
 
-	-- AM_TYPE_EXT
+	--AM_TYPE_EXT
 	set @cnt = dbo.columnExists('AM_TYPE_EXT', 'NOTI_TEMPLT_WARN_USER');
-	if @cnt > 0
+    if @cnt > 0
 	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'AM_TYPE_EXT' and column_name = 'NOTI_TEMPLT_WARN_USER' and column_default is not null)
-		begin
-			ALTER TABLE AM_TYPE_EXT ADD DEFAULT ('DEFAULT AM NOTIFICATION TEMPLATE') FOR NOTI_TEMPLT_WARN_USER;
-		end;
-	end;
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('AM_TYPE_EXT')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'NOTI_TEMPLT_WARN_USER'
+								AND object_id = OBJECT_ID(N'AM_TYPE_EXT'));
 
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE AM_TYPE_EXT DROP CONSTRAINT ' + @ConstraintName);
+
+		ALTER TABLE AM_TYPE_EXT ADD DEFAULT ('DEFAULT AM NOTIFICATION TEMPLATE') FOR NOTI_TEMPLT_WARN_USER;
+    end;
 
 	set @cnt = dbo.columnExists('AM_TYPE_EXT', 'NOTI_TEMPLT_ASSIGNED');
-	if @cnt > 0
+    if @cnt > 0
 	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'AM_TYPE_EXT' and column_name = 'NOTI_TEMPLT_ASSIGNED' and column_default is not null)
-		begin
-			ALTER TABLE AM_TYPE_EXT ADD DEFAULT ('DEFAULT AM NOTIFICATION TEMPLATE') FOR NOTI_TEMPLT_ASSIGNED;
-		end;
-	end;
-	
-	set @cnt = dbo.columnExists('AM_TYPE_EXT', 'NOTI_TEMPLT_TO_BE_AUDITED');
-	if @cnt > 0
-	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'AM_TYPE_EXT' and column_name = 'NOTI_TEMPLT_TO_BE_AUDITED' and column_default is not null)
-		begin
-			ALTER TABLE AM_TYPE_EXT ADD DEFAULT ('DEFAULT AM NOTIFICATION TEMPLATE') FOR NOTI_TEMPLT_TO_BE_AUDITED;
-		end;
-	end;
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('AM_TYPE_EXT')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'NOTI_TEMPLT_ASSIGNED'
+								AND object_id = OBJECT_ID(N'AM_TYPE_EXT'));
 
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE AM_TYPE_EXT DROP CONSTRAINT ' + @ConstraintName);
+
+		ALTER TABLE AM_TYPE_EXT ADD DEFAULT ('DEFAULT AM NOTIFICATION TEMPLATE') FOR NOTI_TEMPLT_ASSIGNED;
+    end;
+
+	set @cnt = dbo.columnExists('AM_TYPE_EXT', 'NOTI_TEMPLT_TO_BE_AUDITED');
+    if @cnt > 0
+	begin
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('AM_TYPE_EXT')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'NOTI_TEMPLT_TO_BE_AUDITED'
+								AND object_id = OBJECT_ID(N'AM_TYPE_EXT'));
+
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE AM_TYPE_EXT DROP CONSTRAINT ' + @ConstraintName);
+
+		ALTER TABLE AM_TYPE_EXT ADD DEFAULT ('DEFAULT AM NOTIFICATION TEMPLATE') FOR NOTI_TEMPLT_TO_BE_AUDITED;
+    end;
 
 	set @cnt = dbo.columnExists('AM_TYPE_EXT', 'NOTI_TEMPLT_ESCALATION');
-	if @cnt > 0
+    if @cnt > 0
 	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'AM_TYPE_EXT' and column_name = 'NOTI_TEMPLT_ESCALATION' and column_default is not null)
-		begin
-			ALTER TABLE AM_TYPE_EXT ADD DEFAULT ('DEFAULT AM NOTIFICATION TEMPLATE') FOR NOTI_TEMPLT_ESCALATION;
-		end;
-	end;
-	
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('AM_TYPE_EXT')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'NOTI_TEMPLT_ESCALATION'
+								AND object_id = OBJECT_ID(N'AM_TYPE_EXT'));
+
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE AM_TYPE_EXT DROP CONSTRAINT ' + @ConstraintName);
+
+		ALTER TABLE AM_TYPE_EXT ADD DEFAULT ('DEFAULT AM NOTIFICATION TEMPLATE') FOR NOTI_TEMPLT_ESCALATION;
+    end;
+
 	set @cnt = dbo.columnExists('AM_TYPE_EXT', 'USE_AM_TYPE_PASS_FAIL_CODE_REL');
-	if @cnt > 0
+    if @cnt > 0
 	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'AM_TYPE_EXT' and column_name = 'USE_AM_TYPE_PASS_FAIL_CODE_REL' and column_default is not null)
-		begin
-			ALTER TABLE AM_TYPE_EXT ADD DEFAULT ('F') FOR USE_AM_TYPE_PASS_FAIL_CODE_REL;
-		end;
-	end;
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('AM_TYPE_EXT')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'USE_AM_TYPE_PASS_FAIL_CODE_REL'
+								AND object_id = OBJECT_ID(N'AM_TYPE_EXT'));
 
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE AM_TYPE_EXT DROP CONSTRAINT ' + @ConstraintName);
 
+		ALTER TABLE AM_TYPE_EXT ADD DEFAULT ('DEFAULT AM NOTIFICATION TEMPLATE') FOR USE_AM_TYPE_PASS_FAIL_CODE_REL;
+    end;
+	
+	
 	-- STG_ALT_ITEM
+
 	set @cnt = dbo.columnExists('STG_ALT_ITEM', 'R_STATUS');
-	if @cnt > 0
+    if @cnt > 0
 	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_ALT_ITEM' and column_name = 'R_STATUS' and column_default is not null)
-		begin
-			ALTER TABLE STG_ALT_ITEM ADD DEFAULT ('A') FOR R_STATUS;
-		end;
-	end;
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('STG_ALT_ITEM')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'R_STATUS'
+								AND object_id = OBJECT_ID(N'STG_ALT_ITEM'));
+
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE STG_ALT_ITEM DROP CONSTRAINT ' + @ConstraintName);
+
+		ALTER TABLE STG_ALT_ITEM ADD DEFAULT ('A') FOR R_STATUS;
+    end;
 
 	set @cnt = dbo.columnExists('STG_ALT_ITEM', 'TRANS_TYPE');
-	if @cnt > 0
+    if @cnt > 0
 	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_ALT_ITEM' and column_name = 'TRANS_TYPE' and column_default is not null)
-		begin
-			ALTER TABLE STG_ALT_ITEM ADD DEFAULT ('A') FOR TRANS_TYPE;
-		end;
-	end;
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('STG_ALT_ITEM')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'TRANS_TYPE'
+								AND object_id = OBJECT_ID(N'STG_ALT_ITEM'));
+
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE STG_ALT_ITEM DROP CONSTRAINT ' + @ConstraintName);
+
+		ALTER TABLE STG_ALT_ITEM ADD DEFAULT ('A') FOR TRANS_TYPE;
+    end;
 
 	set @cnt = dbo.columnExists('STG_ALT_ITEM', 'PREFERRED_PART');
-	if @cnt > 0
+    if @cnt > 0
 	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_ALT_ITEM' and column_name = 'PREFERRED_PART' and column_default is not null)
-		begin
-			ALTER TABLE STG_ALT_ITEM ADD DEFAULT ('T') FOR PREFERRED_PART;
-		end;
-	end;
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('STG_ALT_ITEM')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'PREFERRED_PART'
+								AND object_id = OBJECT_ID(N'STG_ALT_ITEM'));
+
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE STG_ALT_ITEM DROP CONSTRAINT ' + @ConstraintName);
+
+		ALTER TABLE STG_ALT_ITEM ADD DEFAULT ('T') FOR PREFERRED_PART;
+    end;
 
 	set @cnt = dbo.columnExists('STG_ALT_ITEM', 'HOST_MRP_TYPE');
-	if @cnt > 0
+    if @cnt > 0
 	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_ALT_ITEM' and column_name = 'HOST_MRP_TYPE' and column_default is not null)
-		begin
-			ALTER TABLE STG_ALT_ITEM ADD DEFAULT ('TIPQA') FOR HOST_MRP_TYPE;
-		end;
-	end;
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('STG_ALT_ITEM')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'HOST_MRP_TYPE'
+								AND object_id = OBJECT_ID(N'STG_ALT_ITEM'));
 
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE STG_ALT_ITEM DROP CONSTRAINT ' + @ConstraintName);
+
+		ALTER TABLE STG_ALT_ITEM ADD DEFAULT ('TIPQA') FOR HOST_MRP_TYPE;
+    end;
 
 
 	-- STG_PO_LINE_ITEM
+
 	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'RELEASE_NUM');
-	if @cnt > 0
+    if @cnt > 0
 	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_PO_LINE_ITEM' and column_name = 'RELEASE_NUM' and column_default is not null)
-		begin
-			ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT (0) FOR RELEASE_NUM;
-		end;
-	end;
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('STG_PO_LINE_ITEM')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'RELEASE_NUM'
+								AND object_id = OBJECT_ID(N'STG_PO_LINE_ITEM'));
+
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE STG_PO_LINE_ITEM DROP CONSTRAINT ' + @ConstraintName);
+
+		ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT (0) FOR RELEASE_NUM;
+    end;
 
 	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'SHIPMENT_NUM');
-	if @cnt > 0
+    if @cnt > 0
 	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_PO_LINE_ITEM' and column_name = 'SHIPMENT_NUM' and column_default is not null)
-		begin
-			ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT (1) FOR SHIPMENT_NUM;
-		end;
-	end;
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('STG_PO_LINE_ITEM')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'SHIPMENT_NUM'
+								AND object_id = OBJECT_ID(N'STG_PO_LINE_ITEM'));
+
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE STG_PO_LINE_ITEM DROP CONSTRAINT ' + @ConstraintName);
+
+		ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT (1) FOR SHIPMENT_NUM;
+    end;
 
 	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'PO_LINE_STATUS');
-	if @cnt > 0
+    if @cnt > 0
 	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_PO_LINE_ITEM' and column_name = 'PO_LINE_STATUS' and column_default is not null)
-		begin
-			ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('O') FOR PO_LINE_STATUS;
-		end;
-	end;
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('STG_PO_LINE_ITEM')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'PO_LINE_STATUS'
+								AND object_id = OBJECT_ID(N'STG_PO_LINE_ITEM'));
+
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE STG_PO_LINE_ITEM DROP CONSTRAINT ' + @ConstraintName);
+
+		ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('O') FOR PO_LINE_STATUS;
+    end;
 
 	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'PURCHASE_TYPE');
-	if @cnt > 0
+    if @cnt > 0
 	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_PO_LINE_ITEM' and column_name = 'PURCHASE_TYPE' and column_default is not null)
-		begin
-			ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('O') FOR PURCHASE_TYPE;
-		end;
-	end;
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('STG_PO_LINE_ITEM')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'PURCHASE_TYPE'
+								AND object_id = OBJECT_ID(N'STG_PO_LINE_ITEM'));
+
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE STG_PO_LINE_ITEM DROP CONSTRAINT ' + @ConstraintName);
+
+		ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('O') FOR PURCHASE_TYPE;
+    end;
 
 	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'R_STATUS');
-	if @cnt > 0
+    if @cnt > 0
 	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_PO_LINE_ITEM' and column_name = 'R_STATUS' and column_default is not null)
-		begin
-			ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('A') FOR R_STATUS;
-		end;
-	end;
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('STG_PO_LINE_ITEM')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'R_STATUS'
+								AND object_id = OBJECT_ID(N'STG_PO_LINE_ITEM'));
+
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE STG_PO_LINE_ITEM DROP CONSTRAINT ' + @ConstraintName);
+
+		ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('A') FOR R_STATUS;
+    end;
 
 	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'TRANS_TYPE');
-	if @cnt > 0
+    if @cnt > 0
 	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_PO_LINE_ITEM' and column_name = 'TRANS_TYPE' and column_default is not null)
-		begin
-			ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('A') FOR TRANS_TYPE;
-		end;
-	end;
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('STG_PO_LINE_ITEM')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'TRANS_TYPE'
+								AND object_id = OBJECT_ID(N'STG_PO_LINE_ITEM'));
+
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE STG_PO_LINE_ITEM DROP CONSTRAINT ' + @ConstraintName);
+
+		ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('A') FOR TRANS_TYPE;
+    end;
 
 	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'HOST_MRP_TYPE');
-	if @cnt > 0
+    if @cnt > 0
 	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_PO_LINE_ITEM' and column_name = 'HOST_MRP_TYPE' and column_default is not null)
-		begin
-			ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('TIPQA') FOR HOST_MRP_TYPE;
-		end;
-	end;
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('STG_PO_LINE_ITEM')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'HOST_MRP_TYPE'
+								AND object_id = OBJECT_ID(N'STG_PO_LINE_ITEM'));
 
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE STG_PO_LINE_ITEM DROP CONSTRAINT ' + @ConstraintName);
+
+		ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('TIPQA') FOR HOST_MRP_TYPE;
+    end;
 
 
 	--RI_PWADMIN
