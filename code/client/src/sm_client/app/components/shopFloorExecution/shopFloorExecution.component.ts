@@ -7119,7 +7119,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     return row.allocStatus === this.lowerLevelTransactionType;
                 });
                 if (this.currentLowerLevelTransactionType.transactionType === "P" 
-                    && ((this.totalQtyRequired - this.totalQuantityIssued) < this.transactMaterialModalTransactionQuantity)) {
+                    && (this.transactMaterialModalTransactionQuantity > 
+                        (this.tempInventoryGridData as TCMInventoryListFindFormRecordDTO).remainingContainerQty)) {
                         this.messageDialogBoxService.show(this.getVariMessage("QTY_TO_ALLOCATE_IS_GREATER_THAN_REMAINING_QTY_CONTINUE"), 
                             MESSAGE_DIALOG_BOX.YESNO).then((response) => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -12929,10 +12930,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         TipAttachmentBarComponent.updateDmWhereUsedList([this.lowerLevelAttachmentComponent]);
     }
 
-    makeValidFloatingPointData(): void {
+    updateTransactMaterialModalTransactionQuantity(updatedValue: number): void {
         this.transactMaterialModalTransactionQuantity = isNullOrEmpty(this.transactMaterialModalTransactionQuantity)
         ? this.transactMaterialModalTransactionQuantity
-        : super.makeValidFloatingPointData(this.transactMaterialModalTransactionQuantity, 10, 4);
+        : getToFixedOrIntegerValue(updatedValue, 4);
     }
 
     canIgnoreLowerLevel(componentType: string): boolean {

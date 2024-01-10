@@ -341,7 +341,7 @@ export class ViewAllocationsListService {
           },
           {
             "alignment": 'center',
-            "dataField": 'invAbbr',
+            "dataField": 'invAbbrev',
             "caption":   lang["INV_ABBREV"]
           },
           {
@@ -389,7 +389,11 @@ export class ViewAllocationsListService {
             "dataType":  'number',
             "caption":   lang["REMAINING_HANDLING_LIFE_MINUTES_AT_CURE"]
           },
-
+          {
+            "alignment": 'center',
+            "dataField": 'locationCode',
+            "caption":   lang["LOCATION_CODE"]
+          },
       ];
       return columns;
   }
