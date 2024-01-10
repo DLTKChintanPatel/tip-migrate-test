@@ -251,6 +251,24 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         return gHostTransJSONObject;
     }
 
+    private JsonNode prepareJSONForOperationOutECC6(GHostTrans gHostTrans, String interfaceTimeZoneId) {
+        ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
+        gHostTransJSONObject.put("QaOrderNumber", convertToString(gHostTrans.getQaOrderNumber()));
+        gHostTransJSONObject.put("HostOrderNumber", convertToString(gHostTrans.getQaOrderNumber()));
+        gHostTransJSONObject.put("QtyAccepted", convertToString(gHostTrans.getQtyAccepted()));
+        gHostTransJSONObject.put("QtyRejected", convertToString(gHostTrans.getQtyRejected()));
+        gHostTransJSONObject.put("QtyScrap", convertToString(gHostTrans.getQtyScrap()));
+        gHostTransJSONObject.put("QtyMrb", convertToString(gHostTrans.getQtyMrb()));
+        Date dateCompleted = gHostTrans.getDateCompleted() == null ? dateUtils.getCurrentUTCDate() : gHostTrans.getDateCompleted();
+        Date dateCompletedInInterfaceTimeZone = dateUtils.convertTimeZone(dateCompleted, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
+        gHostTransJSONObject.put("DateCompleted", timeStampFormatter.format(dateCompletedInInterfaceTimeZone));
+        gHostTransJSONObject.put("PersonnelId", convertToString(gHostTrans.getPersonnelId()));
+        gHostTransJSONObject.put("Warehouse", convertToString(gHostTrans.getHostOrganization()));
+        gHostTransJSONObject.put("StepOrder", convertToString(gHostTrans.getStepOrder()));
+        gHostTransJSONObject.put("StepOrderSub", convertToString(gHostTrans.getStepOrderSub()));
+        return gHostTransJSONObject;
+    }
+
     @Override
     public Boolean processAgentOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
@@ -268,7 +286,12 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
                 }
-                JsonNode gHostTransJSONObject = prepareJSONForOperationOut(gHostTrans, interfaceTimeZoneInfo);
+                JsonNode gHostTransJSONObject;
+                if(EnumTypes.MRP_VERSION.ECC60EHP7.getValue().equals(agentInfo.getMrpVersion())) {
+                    gHostTransJSONObject = prepareJSONForOperationOutECC6(gHostTrans, interfaceTimeZoneInfo);
+                } else {
+                    gHostTransJSONObject = prepareJSONForOperationOut(gHostTrans, interfaceTimeZoneInfo);
+                }
                 logger.debug("Operation Out Record :");
                 logger.debug(gHostTransJSONObject.toString());
                 agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -452,6 +475,11 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                     restService.addHeader(COOKIE_KEY, cookie);
                 }
             }
+        } catch (HttpStatusCodeException ex) {
+            httpHeaders = ex.getResponseHeaders();
+            String csrfToken = httpHeaders.getFirst(CSRF_TOKEN_KEY);
+            restService.removeHeader(CSRF_TOKEN_KEY);
+            restService.addHeader(CSRF_TOKEN_KEY, csrfToken);
         } catch (Exception ex) {
             logger.error("Error: InterfaceTipQaToSAPService.addRequestHeadersForOutboundAgent", ex);
             throw ex;
