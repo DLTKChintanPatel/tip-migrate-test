@@ -217,13 +217,13 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
     private void updateReceiverOutQuantityInJSON(ObjectNode receiverOutJson, GHostTrans gHostTrans, String disposition) {
         switch (disposition) {
             case "A":
-                receiverOutJson.put("QTY_ACCEPTED", convertToString(gHostTrans.getQtyAccepted()));
+                receiverOutJson.put("QTY_Accepted", convertToString(gHostTrans.getQtyAccepted()));
                 break;
             case "R":
-                receiverOutJson.put("QTY_REJECTED", convertToString(gHostTrans.getQtyRejected()));
+                receiverOutJson.put("QTY_Rejected", convertToString(gHostTrans.getQtyRejected()));
                 break;
             case "S":
-                receiverOutJson.put("QTY_SCRAP", convertToString(gHostTrans.getQtyScrap()));
+                receiverOutJson.put("QTY_Scrap", convertToString(gHostTrans.getQtyScrap()));
                 break;
             default:
                 break;
@@ -358,12 +358,7 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
                 getQualityOrderFromOutboundResponse(restResponse.getBody(), response);
             }
         } catch (HttpStatusCodeException ex) {
-            errorMessage = Optional.ofNullable(objectMapper.readTree(ex.getResponseBodyAsString()))
-                    .map(node -> node.get("error"))
-                    .map(errorNode -> errorNode.get("message"))
-                    .map(messageNode -> messageNode.get("value"))
-                    .map(JsonNode::asText)
-                    .orElse(null);
+            errorMessage = ex.getMessage();
             responseStatus = "E";
             logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : "
                     + errorMessage, logDTO);
