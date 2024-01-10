@@ -103,7 +103,7 @@ public class D365AgentServiceName {
     public String receiverOutCreate = "/TTCreateQualityOrderServiceGroup/TTCreateQualityOrderService/create";
 
     @JsonProperty("receiverOutUpdate")
-    public String receiverOutUpdate = "/TTCreateQualityOrderServiceGroup/TTCreateQualityOrderService/create";
+    public String receiverOutUpdate = "/TTUpdateQualityOrderServiceGroup/TTUpdateQualityOrderService/update";
     @JsonProperty("operationOutCreate")
     public String operationOutCreate = "/TTProductionOrderQualityOrderServiceGroup/TTProductionOrderQualityOrderService/create";
     
