@@ -2,7 +2,11 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
 
+@Service(value="D365AgentServiceName")
+@Scope("singleton")
 public class D365AgentServiceName {
     @JsonProperty("commodity")
     public String commodity = "etcomcodeSet";
