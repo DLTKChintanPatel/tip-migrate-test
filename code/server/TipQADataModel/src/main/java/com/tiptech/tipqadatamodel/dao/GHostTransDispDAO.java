@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -169,5 +170,45 @@ public class GHostTransDispDAO extends BaseDAO{
         }
 
         return gHostTransDisp;
+    }
+
+    public Long getHostInspIdForD365(GHostTrans gHostTrans, String moduleType) throws Exception {
+        Long hostInspId = null;
+        Session session = null;
+        try {
+            session = sessionFactory.openSession();
+            StringBuilder sql = new StringBuilder(1024);
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                sql.append("SELECT \n");
+            }else{
+                sql.append("SELECT TOP 1 \n");
+            }
+            sql.append(" HOST_INSP_ID FROM G_HOST_TRANS ");
+            sql.append(" WHERE BUSINESS_UNIT = :businessUnit");
+            sql.append(" AND QA_ORDER_NUMBER = :qaOrderNumber");
+            if(!StringHelper.isNullorEmpty(moduleType)) {
+                sql.append(" AND MODULE_TYPE = :moduleType");
+            }
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                sql.append(" AND ROWNUM = 1 \n");
+            }
+            NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
+            sqlQuery.setParameter("businessUnit", gHostTrans.getBusinessUnit());
+            sqlQuery.setParameter("qaOrderNumber", gHostTrans.getQaOrderNumber());
+            if(!StringHelper.isNullorEmpty(moduleType)) {
+                sqlQuery.setParameter("moduleType", moduleType);
+            }
+            sqlQuery.addEntity(GHostTrans.class);
+            hostInspId = (Long) sqlQuery.uniqueResult();
+        } catch (Exception ex) {
+            logger.error("GHostTransDispDAO.getGHostTransDispByGHostTrans Exception ", ex);
+            throw ex;
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+
+        return hostInspId;
     }
 }
