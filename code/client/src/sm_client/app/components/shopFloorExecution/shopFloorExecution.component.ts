@@ -12934,4 +12934,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         ? this.transactMaterialModalTransactionQuantity
         : super.makeValidFloatingPointData(this.transactMaterialModalTransactionQuantity, 10, 4);
     }
+
+    canIgnoreLowerLevel(componentType: string): boolean {
+        let filteredComponentTypes = ['S', 'B'];
+        return isValueInList(componentType, filteredComponentTypes) && this.doesBuHaveCostpointInterfaceProfile();
+    }
+
+    doesBuHaveCostpointInterfaceProfile(): boolean {
+        return this.userData.interfaceProfileListForCurrentBU.find(item => item.mrpType === 'DELTEK') != null;
+    }
 }
