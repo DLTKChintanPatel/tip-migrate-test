@@ -2142,7 +2142,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         openTabFunction(event, displayName, tabName);
     }
 
-    createValidatedFieldList () {
+    getValidationFieldList () {
         let fieldValidationMap = [ 
            
             {"validateField": "wcValidate", "fieldName": "workCenter" },
@@ -2171,7 +2171,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     addRedBorderForValidationFields () {
         let requiredFields: string[] = [];
-        let validatedFieldList = this.createValidatedFieldList();
+        let validatedFieldList = this.getValidationFieldList();
         
         validatedFieldList.forEach(data => {
             if (this.typeCode[data.validateField] === 'V') {
