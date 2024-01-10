@@ -5480,7 +5480,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             comboFilter.push(tiOnlyFilter);
             comboFilter.push([ [ "llSupplyType", "<>", "Bulk"  ] ]);
             if(this.doesBuHaveCostpointInterfaceProfile()) {
-                comboFilter.push([ [ "llComponentType", "<>", "" ], "and", [ "llComponentType", "<>", "S" ], "and", [ "llComponentType", "<>", "B" ] ]);
+                comboFilter.push([ [ "llComponentType", "=", "" ], "or", [ "llComponentType", "=", null ], "or", [ "llComponentType", "=", "S" ], "or", [ "llComponentType", "=", "B" ] ] );
             }
         }
 
@@ -12880,7 +12880,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     shouldPaintCellBackgroundInBlue(traceBy: string, componentType: string): boolean {
         let filteredComponentTypes = ['S', 'B'];
-        return traceBy === 'T' && !(isValueInList(componentType, filteredComponentTypes) && this.doesBuHaveCostpointInterfaceProfile());
+        return traceBy === 'T' && (isNullOrEmptyString(componentType) || isValueInList(componentType, filteredComponentTypes) || !this.doesBuHaveCostpointInterfaceProfile());
     }
 
     updateDmWhereUsedListFromOperationNotesTab(): void {
@@ -12934,5 +12934,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.transactMaterialModalTransactionQuantity = isNullOrEmpty(this.transactMaterialModalTransactionQuantity)
         ? this.transactMaterialModalTransactionQuantity
         : getToFixedOrIntegerValue(updatedValue, 4);
+    }
+
+    canIgnoreLowerLevel(componentType: string): boolean {
+        let filteredComponentTypes = ['S', 'B'];
+        return isValueInList(componentType, filteredComponentTypes) && this.doesBuHaveCostpointInterfaceProfile();
+    }
+
+    doesBuHaveCostpointInterfaceProfile(): boolean {
+        return this.userData.interfaceProfileListForCurrentBU.find(item => item.mrpType === 'DELTEK') != null;
     }
 }
