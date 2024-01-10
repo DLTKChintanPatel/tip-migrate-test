@@ -27,25 +27,25 @@ Begin
 	-- ----------------------------------------------------------------------	
 	
     --G_AGENT_LOG_HEADER
-    SET @cnt = dbo.tableExists('G_AGENT_LOG_HEADER');
+  SET @cnt = dbo.tableExists('G_AGENT_LOG_HEADER');
 	IF @cnt >= 1
 	BEGIN
 		DROP TABLE G_AGENT_LOG_HEADER;
 	END 
 
-    --RI_RECORD_EXT
-    IF OBJECT_ID (N'RI_RECORD_EXT', N'U') IS NOT NULL DROP TABLE RI_RECORD_EXT;
+  --   --RI_RECORD_EXT TODO:
+  --   IF OBJECT_ID (N'RI_RECORD_EXT', N'U') IS NOT NULL DROP TABLE RI_RECORD_EXT;
 
-    --G_AGENT_LOG_DETAIL
-    SET @ex = dbo.tableExists('G_AGENT_LOG_DETAIL');
-	IF @ex >= 1
-	BEGIN
-		DROP TABLE G_AGENT_LOG_DETAIL;
-	END 
+  --   --G_AGENT_LOG_DETAIL
+  --   SET @ex = dbo.tableExists('G_AGENT_LOG_DETAIL');
+	-- IF @ex >= 1
+	-- BEGIN
+	-- 	DROP TABLE G_AGENT_LOG_DETAIL;
+	-- END 
 
-    --RI_TRANSACT_EXT
-    if exists (select * from sysobjects where name = 'RI_TRANSACT_EXT')
-    DROP TABLE RI_TRANSACT_EXT;
+  --   --RI_TRANSACT_EXT
+  --   if exists (select * from sysobjects where name = 'RI_TRANSACT_EXT')
+  --   DROP TABLE RI_TRANSACT_EXT;
     
 
    
