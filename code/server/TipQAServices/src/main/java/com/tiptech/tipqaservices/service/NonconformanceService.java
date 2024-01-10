@@ -991,7 +991,7 @@ public class NonconformanceService {
 
             }
             //mob 3/31/16 #32187: Added validation //pkk moved outside of part validation
-            String resp = validateNonconformanceData(nonconformance, aRequest.getBusinessUnit(), aRequest.getNcTypeObject(), aRequest.isUserAcceptedAllWarnings(), false);
+            String resp = validateNonconformanceData(nonconformance, aRequest.getBusinessUnit(), aRequest.getNcTypeObject(), aRequest.isUserAcceptedAllWarnings(), false, aRequest.isFromNCCopyModal());
             if(!"".equals(resp)) {
                 aRequest.setMessage(resp);
                 return aRequest;
@@ -1610,6 +1610,10 @@ public class NonconformanceService {
     }
 
     private String validateNonconformanceData(Nonconform aNonconformance, String businessUnit, NcTypeExtDTO aType, boolean userAcceptedWarnings, boolean fromInterface) throws Exception {
+            return validateNonconformanceData( aNonconformance,  businessUnit,  aType,  userAcceptedWarnings,  fromInterface, false);
+    }
+
+    private String validateNonconformanceData(Nonconform aNonconformance, String businessUnit, NcTypeExtDTO aType, boolean userAcceptedWarnings, boolean fromInterface, boolean fromNCCopyModal) throws Exception {
 
         ResultAndMessage resultPair;
         Map<String, String> fails = new HashMap();
@@ -1712,10 +1716,12 @@ public class NonconformanceService {
             fails.put("customerNumber", validation.getText());
         }
 
-        validation = ValidationType.fromString(aType.getWorkSupervisorValidate());
-        resultPair = validationService.validateLoginidBum(aNonconformance.getWorkSupervisor(), businessUnit, validation);
-        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.put("workSupervisor", validation.getText());
+        if (!fromNCCopyModal) {
+            validation = ValidationType.fromString(aType.getWorkSupervisorValidate());
+            resultPair = validationService.validateLoginidBum(aNonconformance.getWorkSupervisor(), businessUnit, validation);
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                fails.put("workSupervisor", validation.getText());
+            }
         }
 
         validation = ValidationType.fromString(aType.getProcessValidate());
@@ -1725,16 +1731,19 @@ public class NonconformanceService {
         }
 
         // A part family is really a part number, but we need a part family message instead.
-        validation = ValidationType.fromString(aType.getPartFamilyValidate());
-        resultPair = validationService.validatePart(aNonconformance.getPartFamily(), businessUnit, validation);
-        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.put("partFamily", validation.getText());
+        if (!fromNCCopyModal) {
+            validation = ValidationType.fromString(aType.getPartFamilyValidate());
+            resultPair = validationService.validatePart(aNonconformance.getPartFamily(), businessUnit, validation);
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                fails.put("partFamily", validation.getText());
+            }
         }
-
-        validation = ValidationType.fromString(aType.getGageValidate());
-        resultPair = validationService.validateToolNumber(aNonconformance.getNcToolNum(), businessUnit, validation);
-        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.put("ncToolNum", validation.getText());
+        if (!fromNCCopyModal) {
+            validation = ValidationType.fromString(aType.getGageValidate());
+            resultPair = validationService.validateToolNumber(aNonconformance.getNcToolNum(), businessUnit, validation);
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                fails.put("ncToolNum", validation.getText());
+            }
         }
 
         validation = ValidationType.fromString(aType.getBinLocationValidate());
@@ -1794,17 +1803,20 @@ public class NonconformanceService {
                     break;
             }
         }
-
-        validation = ValidationType.fromString(aType.getOwnerValidate());
-        resultPair = validationService.validateLoginidBum(aNonconformance.getOwner(), aNonconformance.getBusinessUnit(), validation);
-        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.put("owner", validation.getText());
+        if (!fromNCCopyModal) {
+            validation = ValidationType.fromString(aType.getOwnerValidate());
+            resultPair = validationService.validateLoginidBum(aNonconformance.getOwner(), aNonconformance.getBusinessUnit(), validation);
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                fails.put("owner", validation.getText());
+            }
         }
 
-        validation = ValidationType.fromString(aType.getValidateFracasIdentifier());
-        resultPair = validationService.validateFracasIdentifier(aNonconformance.getFracasIdentifier(), businessUnitList, validation);
-        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.put("fracasIdentifier", validation.getText());
+        if (!fromNCCopyModal) {
+            validation = ValidationType.fromString(aType.getValidateFracasIdentifier());
+            resultPair = validationService.validateFracasIdentifier(aNonconformance.getFracasIdentifier(), businessUnitList, validation);
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                fails.put("fracasIdentifier", validation.getText());
+            }
         }
 
         String tempMessage = "";
