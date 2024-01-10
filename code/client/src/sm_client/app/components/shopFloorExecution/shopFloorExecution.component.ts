@@ -5480,7 +5480,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             comboFilter.push(tiOnlyFilter);
             comboFilter.push([ [ "llSupplyType", "<>", "Bulk"  ] ]);
             if(this.doesBuHaveCostpointInterfaceProfile()) {
-                comboFilter.push([ [ "llComponentType", "<>", "" ], "and", [ "llComponentType", "<>", "S" ], "and", [ "llComponentType", "<>", "B" ] ]);
+                comboFilter.push([ [ "llComponentType", "=", "" ], "or", [ "llComponentType", "=", null ], "or", [ "llComponentType", "=", "S" ], "or", [ "llComponentType", "=", "B" ] ] );
             }
         }
 
