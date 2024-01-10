@@ -58,7 +58,7 @@ BEGIN
 				EXCEPTION
 				WHEN table_not_exists THEN NULL;
 				WHEN column_not_exists THEN NULL;
-			END
+			END;
 			
 			-- ----------------------------------------------------------------------
 			-- This EXECUTE MUST be here to prevent this batch from running again
