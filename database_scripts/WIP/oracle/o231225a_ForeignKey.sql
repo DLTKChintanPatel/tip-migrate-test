@@ -239,23 +239,7 @@ BEGIN
 				NULL;
 	   END;
 	   
-	   -- SR_COMM_STATUS_AUDIT_EXT
-	   BEGIN
-	       SELECT count(*) into v_fk_exists FROM all_constraints 
-			  WHERE upper(table_name) = 'SR_COMM_STATUS_AUDIT_EXT' 
-			  AND CONSTRAINT_TYPE = 'R'
-			  AND OWNER = (
-			  	select sys_context( 'userenv', 'current_schema' ) from dual
-			  );
-			if (v_fk_exists = 0) then
-				Execute Immediate 'ALTER TABLE SR_COMM_STATUS_AUDIT_EXT ADD CONSTRAINT FK_SR_COMM_STATUS_AUDIT_EXT FOREIGN KEY (SR_COMMODITY_STATUS_AUDIT_PK) REFERENCES SR_COMM_STATUS_AUDIT(SR_COMMODITY_STATUS_AUDIT_PK)';
-	   		end if;
-			EXCEPTION
-			WHEN table_does_not_exist THEN
-				NULL;
-	   END;
 	   
-
 	   -- G_AUTO_LEVEL_EXT
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
@@ -378,6 +362,40 @@ BEGIN
 	   END;
 
 
+
+	   -- SR_COMM_STATUS_AUDIT_EXT
+	   BEGIN
+	       SELECT count(*) into v_fk_exists FROM all_constraints 
+			  WHERE upper(table_name) = 'SR_COMM_STATUS_AUDIT_EXT' 
+			  AND CONSTRAINT_TYPE = 'R'
+			  AND OWNER = (
+			  	select sys_context( 'userenv', 'current_schema' ) from dual
+			  );
+			if (v_fk_exists = 0) then
+				Execute Immediate 'ALTER TABLE SR_COMM_STATUS_AUDIT_EXT ADD CONSTRAINT FK_SR_COMM_STATUS_AUDIT_EXT FOREIGN KEY (SR_COMMODITY_STATUS_AUDIT_PK) REFERENCES SR_COMMODITY_STATUS_AUDIT(SR_COMMODITY_STATUS_AUDIT_PK)';
+	   		end if;
+			EXCEPTION
+			WHEN table_does_not_exist THEN
+				NULL;
+	   END;
+
+
+
+		--SR_PART_NUM_STATUS_AUDIT_EXT
+		BEGIN
+	       SELECT count(*) into v_fk_exists FROM all_constraints 
+			  WHERE upper(table_name) = 'SR_PART_NUM_STATUS_AUDIT_EXT' 
+			  AND CONSTRAINT_TYPE = 'R'
+			  AND OWNER = (
+			  	select sys_context( 'userenv', 'current_schema' ) from dual
+			  );
+			if (v_fk_exists = 0) then
+				Execute Immediate 'ALTER TABLE SR_PART_NUM_STATUS_AUDIT_EXT ADD CONSTRAINT FK_SR_PART_NUM_STATUS_AUDIT_EXT FOREIGN KEY (SR_PART_NUM_STATUS_AUDIT_PK) REFERENCES SR_PART_NUMBER_STATUS_AUDIT(SR_PART_NUM_STATUS_AUDIT_PK)';
+	   		end if;
+			EXCEPTION
+			WHEN table_does_not_exist THEN
+				NULL;
+	   END;
 
 	
 	  -- ----------------------------------------------------------------------

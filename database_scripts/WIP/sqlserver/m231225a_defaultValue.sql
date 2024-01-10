@@ -335,6 +335,24 @@ Begin
     end;
 
 
+
+	--G_DEPARTMENTS: TODO:
+	-- set @cnt = dbo.columnExists('G_DEPARTMENTS', 'HOST_MRP_TYPE');
+    -- if @cnt > 0
+	-- begin
+	--    SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+	-- 	WHERE PARENT_OBJECT_ID = OBJECT_ID('G_DEPARTMENTS')
+	-- 	AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+	-- 							WHERE NAME = N'HOST_MRP_TYPE'
+	-- 							AND object_id = OBJECT_ID(N'G_DEPARTMENTS'));
+
+	-- 	IF @ConstraintName IS NOT NULL
+	-- 		EXEC('ALTER TABLE G_DEPARTMENTS DROP CONSTRAINT ' + @ConstraintName);
+
+	-- 	ALTER TABLE G_DEPARTMENTS ADD DEFAULT (NULL) FOR HOST_MRP_TYPE;
+    -- end;
+
+
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
