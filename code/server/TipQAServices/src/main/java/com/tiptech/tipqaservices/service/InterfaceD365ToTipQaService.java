@@ -1377,7 +1377,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
             try {
                 // handle BOM upper records
-                Map<String, StgBomUpper> hostBomUpperList = getHostBomUpperList(interfaceAgentLogDTO, agentInfo, lastRan, agentOptions.companyID);
+                Map<String, StgBomUpper> hostBomUpperList = getHostBomUpperList(interfaceAgentLogDTO, agentInfo, lastRan);
                 List<StgBomUpper> sortedHostBomUpperList = hostBomUpperList.entrySet().stream()
                                 .sorted((entry1, entry2) -> utilService.nullComparison(
                                         entry1.getValue().getHostLastModifiedDate(),
@@ -1401,7 +1401,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 }
 
                 // handle BOM lower records
-                Map<String, StgBomLower> hostBomLowerList = getHostBomLowerList(hostBomUpperList, lastRan, agentOptions.companyID, interfaceAgentLogDTO, agentInfo);
+                Map<String, StgBomLower> hostBomLowerList = getHostBomLowerList(hostBomUpperList, lastRan, interfaceAgentLogDTO, agentInfo);
                 List<StgBomLower> sortedHostBomLowerList = hostBomLowerList.entrySet().stream()
                         .sorted((entry1, entry2) -> utilService.nullComparison(
                                 entry1.getValue().getLlHostLastModifiedDate(),
@@ -1430,7 +1430,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return response;
     }
 
-    private Map<String, StgBomUpper> getHostBomUpperList(InterfaceAgentLogDTO interfaceAgentLogDTO, AgentInfoDTO agentInfo, Date lastRan, String companyId) throws Exception {
+    private Map<String, StgBomUpper> getHostBomUpperList(InterfaceAgentLogDTO interfaceAgentLogDTO, AgentInfoDTO agentInfo, Date lastRan) throws Exception {
         D365RestService restService = getD365RestService(agentInfo);
         String bomUpperV3Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.BOMUPPERSVERSIONV3, lastRan, agentInfo, true);
         ArrayNode hostBomUppers = getHostRecords(restService, bomUpperV3Url, interfaceAgentLogDTO);
@@ -1442,14 +1442,13 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 StgBomUpper stgBomUpper = new StgBomUpper();
                 hostBomUpperList.put(bomId, stgBomUpper);
             }
-            StgBomUpper stgBomUpper = interfaceD365ViewsToTipQaDAO.populateBomUpperFromJSON(bomUpperObject, hostBomUpperList.get(bomId), agentInfo, false, null);
-            hostBomUpperList.put(bomId, stgBomUpper);
+            interfaceD365ViewsToTipQaDAO.populateBomUpperFromJSON(bomUpperObject, hostBomUpperList.get(bomId), agentInfo, false, null);
         }
 
         return hostBomUpperList;
     }
 
-    private Map<String, StgBomLower> getHostBomLowerList(Map<String, StgBomUpper> hostBomUpperList, Date lastRan, String companyId, InterfaceAgentLogDTO interfaceAgentLogDTO, AgentInfoDTO agentInfo) throws Exception {
+    private Map<String, StgBomLower> getHostBomLowerList(Map<String, StgBomUpper> hostBomUpperList, Date lastRan, InterfaceAgentLogDTO interfaceAgentLogDTO, AgentInfoDTO agentInfo) throws Exception {
         D365RestService restService = getD365RestService(agentInfo);
         Map<String, StgBomLower> hostBomLowerList = new HashMap<>();
 
@@ -1464,7 +1463,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 continue;
             }
             StgBomLower stgBomLower = new StgBomLower();
-            stgBomLower = interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLowerObject, stgBomLower, EnumTypes.D365_AGENT_TABLE.BOMLOWERLINESV3);
             stgBomLower.setBomUpperId(hostBomUpperList.get(bomId).getBomUpperId());
             // set default values
             stgBomLower.generateDefaultValues(agentInfo);
@@ -1479,6 +1477,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             stgBomLower.setItemType("F");
             stgBomLower.setSoftwareType("N");
             stgBomLower.setAttachmentGrp(0);
+            // populate data from api response
+            stgBomLower = interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLowerObject, stgBomLower, EnumTypes.D365_AGENT_TABLE.BOMLOWERLINESV3);
             hostBomLowerList.put(bomId, stgBomLower);
             if(StringUtils.isNotEmpty(bomLowerObject.get("ItemNumber").asText())){
                 itemNumberBomIdRelation.put(bomLowerObject.get("ItemNumber").asText(), bomId);
@@ -1531,8 +1531,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
             String bomLowerId = trackingDimensionGroupNameBomIdRelation.get(groupName);
             if (StringUtils.isNotEmpty(bomLowerId) && hostBomLowerList.containsKey(bomLowerId) && hostBomUpperList.containsKey(bomLowerId)) {
-                StgBomLower stgBomLower = interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLowerObject, hostBomLowerList.get(bomLowerId), EnumTypes.D365_AGENT_TABLE.TRACKINGDIMENSIONGROUPS);
-                hostBomLowerList.put(bomLowerId, stgBomLower);
+                interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLowerObject, hostBomLowerList.get(bomLowerId), EnumTypes.D365_AGENT_TABLE.TRACKINGDIMENSIONGROUPS);
             }
         }
 
@@ -1546,8 +1545,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
             String bomLowerId = batchNumberGroupCodeBomIdRelation.get(numGroupId);
             if (StringUtils.isNotEmpty(bomLowerId) && hostBomLowerList.containsKey(bomLowerId) && hostBomUpperList.containsKey(bomLowerId)) {
-                StgBomLower stgBomLower = interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLowerObject, hostBomLowerList.get(bomLowerId), EnumTypes.D365_AGENT_TABLE.TRACKINGNUMBERGROUPENTITY);
-                hostBomLowerList.put(bomLowerId, stgBomLower);
+                interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLowerObject, hostBomLowerList.get(bomLowerId), EnumTypes.D365_AGENT_TABLE.TRACKINGNUMBERGROUPENTITY);
             }
         }
 

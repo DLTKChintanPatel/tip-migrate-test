@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverD365ViewToStgDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -33,6 +34,7 @@ import org.springframework.stereotype.Repository;
 import java.math.BigDecimal;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -44,6 +46,8 @@ import static java.util.Objects.isNull;
 public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+    @Autowired
+    private ItemDAO itemDAO;
     public SimpleDateFormat timeStampFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
     public SimpleDateFormat timeStampFormatterForHost = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
 
@@ -126,11 +130,23 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgBomLower.setLlEffectStartDate(getDateObjectFromHostRecord(bomLowerObject.get("ValidFromDate")));
             stgBomLower.setLlEffectEndDate(getDateObjectFromHostRecord(bomLowerObject.get("ValidToDate")));
             stgBomLower.setStepOrder(bomLowerObject.get("RouteOperationNumber").asLong());
+            GItemMaster itemMaster = itemDAO.getItemMaster(stgBomLower.getLlPartNumber(), Collections.singletonList(stgBomLower.getBusinessUnit()));
+            if(!isNull(itemMaster)){
+                stgBomLower.setTraceBySerialNumber(itemMaster.getTraceBySerialNumber());
+                stgBomLower.setTraceByLotCode(itemMaster.getTraceByLotCode());
+                stgBomLower.setTraceByDateCode(itemMaster.getTraceByDateCode());
+            }
         } else if(EnumTypes.D365_AGENT_TABLE.TRACKINGDIMENSIONGROUPS.equals(agentName)) {
-            stgBomLower.setTraceBySerialNumber("Yes".equals(bomLowerObject.get("IsSerialNumberActive").asText())? "T" : "F");
-            stgBomLower.setTraceByLotCode("Yes".equals(bomLowerObject.get("IsBatchNumberActive").asText())? "T" : "F");
+            if(isNullorEmpty(stgBomLower.getTraceBySerialNumber())){
+                stgBomLower.setTraceBySerialNumber("Yes".equals(bomLowerObject.get("IsSerialNumberActive").asText())? "T" : "F");
+            }
+            if(isNullorEmpty(stgBomLower.getTraceByLotCode())){
+                stgBomLower.setTraceByLotCode("Yes".equals(bomLowerObject.get("IsBatchNumberActive").asText())? "T" : "F");
+            }
         } else if(EnumTypes.D365_AGENT_TABLE.TRACKINGNUMBERGROUPENTITY.equals(agentName)){
-            stgBomLower.setTraceByDateCode("Yes".equals(bomLowerObject.get("InclExpectedDate").asText())? "T" : "F");
+            if(isNullorEmpty(stgBomLower.getTraceByDateCode())){
+                stgBomLower.setTraceByDateCode("Yes".equals(bomLowerObject.get("InclExpectedDate").asText())? "T" : "F");
+            }
         }
         return stgBomLower;
     }
