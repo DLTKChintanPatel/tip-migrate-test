@@ -4881,18 +4881,17 @@ public class NonconformanceService {
         //Close ip if ModLink is ip
         NcTypeHistDTO ncTypeObj = ncTypeDAO.getNcTypeHistForBu(ncRec.getNcType(), ncRec.getNcTypeRev(), ncRec.getBusinessUnit());
         // Bug 1980050: (.17REL) Suppress NC Disposition Updates Back to Mod Linked Module does not work - If suppress is set to true then we should not update mod link record.
-        if(!"T".equals(ncTypeObj.getSuppressMrpDispUpdates())) {
+        // Bug 1922694: (18-Release) According to Jim's fededback  'Suppress NC Disposition Updates Back to Mod Linked Module' should only impact RI module.
             if (("IP").equals(ncRec.getModLinkFrom())) {
                 String canCompleteIP = doIpModLinkClose(ncRec, isFromInterface, response);
                 response.setMessage(canCompleteIP);
-            } else if (("RI").equals(ncRec.getModLinkFrom())) {
+            } else if (("RI").equals(ncRec.getModLinkFrom()) && !"T".equals(ncTypeObj.getSuppressMrpDispUpdates())) {
                 String canCompleteRI = doRiModLinkClose(ncRec, businessUnitList, req.getUserAcceptedAllWarnings());
                 response.setMessage(canCompleteRI);
             } else if (("SN").equals(ncRec.getModLinkFrom())) {
                 String canCompleteSn = doSnModLinkClose(ncRec, businessUnitList, isFromInterface);
                 response.setMessage(canCompleteSn);
             }
-        }
     }
 
     private void resetRiMasterRelSkipLot(List<GCauseCodes> ncCauseCodes, Nonconform ncRec, String oldStatus, boolean fromInterface) throws Exception{
