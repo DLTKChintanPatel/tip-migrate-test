@@ -141,19 +141,19 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
         String uniqueIdentifier = "";
         try {
             agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ReceiverOut Agent");
-            D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
 
             D365RestService restService = getD365RestService(agentInfo);
-            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
 
             List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecords(Arrays.asList("RI"), "R", agentInfo.getBusinessUnit());
             for(GHostTrans gHostTrans : gHostTransList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
                 }
-                boolean createOperation = gHostTrans.getInspId() == null ? true: false;
+
                 uniqueIdentifier = "Host Transaction - Trans Id: " + gHostTrans.getTransId() + ", QA Order Number: " + gHostTrans.getQaOrderNumber();
-                JsonNode receiverOutJson = prepareGHostTransRequestBodyForReceiverOut(gHostTrans, createOperation);
+                if(gHostTrans.getHostInspId() == null) {
+                    gHostTrans.setHostInspId(gHostTransDispDAO.getHostInspIdForD365(gHostTrans, "RI"));
+                }
                 String errorMsg = "";
                 List<GHostTransDisp> gHostTransDispList = gHostTransDispDAO.getGHostTransDispByGHostTrans(gHostTrans);
                 if(gHostTransDispList.isEmpty()) {  //non traceable receiver
@@ -163,9 +163,11 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
                 boolean shouldProcessNextRecord = true;
                 for(GHostTransDisp gHostTransDisp : gHostTransDispList) {
                     String disposition = gHostTransDisp.getDisposition();
-                    if("N".equals(disposition) && !createOperation) {
+                    if("N".equals(disposition)) {
                         continue;
                     }
+                    boolean createOperation = gHostTrans.getHostInspId() == null ? true: false;
+                    JsonNode receiverOutJson = prepareGHostTransRequestBodyForReceiverOut(gHostTrans, createOperation);
                     if(createOperation) {
                         receiverOutJson = prepareGHostTransDispRequestBodyForReceiverOut(gHostTransDisp, receiverOutJson);
                     }
@@ -174,8 +176,8 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
                     logger.debug("Receiver Out Record :");
                     logger.debug(receiverOutJson.toString());
                     agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver Out Record \n" + receiverOutJson.toString() , logDTO.getLogs());
-                    String url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.RECEIVER_OUT_CREATE,  agentInfo);
-                    D365OutboundResponseDTO outboundResponse = sendPostRequestForOutboundAgents(restService, url, receiverOutJson, logDTO);
+                    String url = getUrlForD365Agent(createOperation ? EnumTypes.D365_AGENT_TABLE.RECEIVER_OUT_CREATE : EnumTypes.D365_AGENT_TABLE.RECEIVER_OUT_UPDATE,  agentInfo);
+                    D365OutboundResponseDTO outboundResponse = sendPostRequestForReceiverOutAgents(restService, url, receiverOutJson, logDTO);
 
                     if(!isNullorEmpty(outboundResponse.getHasConnectionError()) && "T".equals(outboundResponse.getHasConnectionError())) {
                         shouldProcessNextRecord = false;
@@ -187,6 +189,7 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
                     if(gHostTransDisp.getGHostTransDispPk() > 0) {
                         gHostTransDAO.saveOrUpdate(gHostTransDisp);
                     }
+                    gHostTrans.setHostInspId(!isNullorEmpty(outboundResponse.getQualityOrder()) ? Long.parseLong(outboundResponse.getQualityOrder()) : null);
                 }
 
                 if(!shouldProcessNextRecord) {
@@ -222,9 +225,6 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
             case "S":
                 receiverOutJson.put("QTY_SCRAP", convertToString(gHostTrans.getQtyScrap()));
                 break;
-            case "N":
-                receiverOutJson.put("QTY_MRB", convertToString(gHostTrans.getQtyMrb()));
-                break;
             default:
                 break;
         }
@@ -238,7 +238,7 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
         ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
         gHostTransJSONObject.put("Serial_Num" , convertToString(gHostTransDisp.getSerialNum()));
         gHostTransJSONObject.put("Lot_Code" , convertToString(gHostTransDisp.getLotCode()));
-        gHostTransJSONObject.put("Shelf_Expiry" , gHostTransDisp.getShelfLifeExpire() == null ? null : dateFormatter.format( gHostTransDisp.getShelfLifeExpire()));
+        gHostTransJSONObject.put("Shelf_Expiry" , gHostTransDisp.getShelfLifeExpire() == null ? "" : dateFormatter.format( gHostTransDisp.getShelfLifeExpire()));
         return JsonHelper.mergeJSON(gHostTransJSONObject, receiverFinalObj);
     }
 
@@ -259,16 +259,11 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
             gHostTransDisp.setDisposition("S");
             gHostTransList.add(gHostTransDisp);
         }
-        if (gHostTrans.getQtyMrb() != null && gHostTrans.getQtyMrb().compareTo(BigDecimal.ZERO) != 0) {
-            GHostTransDisp gHostTransDisp = new GHostTransDisp();
-            gHostTransDisp.setDisposition("N");
-            gHostTransList.add(gHostTransDisp);
-        }
         return gHostTransList;
     }
 
-    private String convertToKeyValuePair(String key, String value, boolean isString) {
-        return "\""+key+"\"" + ":" + (isString? "\"" : "") + value + (isString? "\"" : "") + ",\n";
+    String convertInspIdToString(Long inspId) {
+        return inspId == null? "" : String.format("%6s", inspId.toString()).replace(' ', '0');
     }
     private JsonNode prepareGHostTransRequestBodyForReceiverOut(GHostTrans gHostTrans, boolean createOperation) {
         ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
@@ -279,9 +274,8 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
             gHostTransJSONObject.put("Line_Number" , convertToString(gHostTrans.getLineNumber() == null ? "" : gHostTrans.getLineNumber().toString()));
             gHostTransJSONObject.put("Item_Number" , convertToString(gHostTrans.getPartNumber()));
             gHostTransJSONObject.put("Location_MRB" , convertToString(gHostTrans.getLocationMrb()));
-            gHostTransJSONObject.put("QTY_Mrb", convertToString(BigDecimal.ZERO));
         } else {
-            gHostTransJSONObject.put("Quality_Order", convertToString(gHostTrans.getInspId()));
+            gHostTransJSONObject.put("Quality_Order", convertInspIdToString(gHostTrans.getHostInspId()));
         }
         gHostTransJSONObject.put("Location_Accepted" , convertToString(gHostTrans.getLocationAccept()));
         gHostTransJSONObject.put("Location_Rejected" , convertToString(gHostTrans.getLocationAccept()));
@@ -345,6 +339,68 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
                 " }";
 
     }
+
+    private D365OutboundResponseDTO sendPostRequestForReceiverOutAgents(D365RestService restService, String url, JsonNode jsonNode, InterfaceAgentLogDTO logDTO) throws Exception{
+        String STATUS_KEY = "Status";
+        String MESSAGE_KEY = "Msg";
+        String responseStatus = null;
+        String errorMessage = null;
+        D365OutboundResponseDTO response = new D365OutboundResponseDTO();
+        try {
+            String requestBody = getFormattedRequestBody(jsonNode.toString());
+            ResponseEntity<String> restResponse = restService.post(url, requestBody);
+            int statusCode = restResponse.getStatusCodeValue();
+            if(statusCode != 200) {
+                JsonNode message = objectMapper.readTree(restResponse.getBody()).get("Message");
+                errorMessage = message != null ? message.asText(): "";
+            } else {
+                responseStatus = "C";
+                getQualityOrderFromOutboundResponse(restResponse.getBody(), response);
+            }
+        } catch (HttpStatusCodeException ex) {
+            errorMessage = Optional.ofNullable(objectMapper.readTree(ex.getResponseBodyAsString()))
+                    .map(node -> node.get("error"))
+                    .map(errorNode -> errorNode.get("message"))
+                    .map(messageNode -> messageNode.get("value"))
+                    .map(JsonNode::asText)
+                    .orElse(null);
+            responseStatus = "E";
+            logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : "
+                    + errorMessage, logDTO);
+        } catch (ResourceAccessException ex) {
+            errorMessage = EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg();
+            response.setHasConnectionError("T");
+        }
+        catch (Exception ex) {
+            errorMessage = ex.getMessage();
+            responseStatus = "E";
+            logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : ", logDTO);
+        }
+        if(!isNullorEmpty(errorMessage)) {
+            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Agent Error : " + errorMessage);
+        }
+        response.setResponseStatus(responseStatus);
+        response.setErrorMessage(errorMessage);
+
+        return response;
+    }
+
+    public void populateQualityOrderForReceiverFromOutboundResponse(D365OutboundResponseDTO finalResponse) {
+        try {
+            if(!isNullorEmpty(finalResponse.getAcceptedQualityOrder())) {
+                finalResponse.setQualityOrder(finalResponse.getAcceptedQualityOrder());
+            }
+            if(!isNullorEmpty(finalResponse.getRejectedQualityOrder())) {
+                finalResponse.setQualityOrder(finalResponse.getRejectedQualityOrder());
+            }
+            if(!isNullorEmpty(finalResponse.getScrappedQualityOrder())) {
+                finalResponse.setQualityOrder(finalResponse.getScrappedQualityOrder());
+            }
+
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+        }
+    }
     private D365OutboundResponseDTO sendPostRequestForOutboundAgents(D365RestService restService, String url, JsonNode jsonNode, InterfaceAgentLogDTO logDTO) throws Exception{
         String STATUS_KEY = "Status";
         String MESSAGE_KEY = "Msg";
@@ -402,6 +458,7 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
             finalResponse.setScrappedQualityOrder(scrappedQualityOrder != null ? scrappedQualityOrder.asText(): null);
             JsonNode mrbQualityOrder = objectMapper.readTree(outputResponseBody).get("Quality Order for qty MRB");
             finalResponse.setMrbQualityOrder(mrbQualityOrder != null ? mrbQualityOrder.asText(): null);
+            this.populateQualityOrderForReceiverFromOutboundResponse(finalResponse);
             
         } catch (Exception ex) {
             logger.error(ex.getMessage());
