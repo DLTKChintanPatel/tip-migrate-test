@@ -61,4 +61,5 @@ export interface NonconformanceDTO extends BaseNonconformanceDTO {
     allNcDispCodes?: GDispCodes[];
     allNcCaCodes?: GCaCode[];
     allPartCriticalities?: GPartCriticality[];
+    fromNCCopyModal?: boolean;
 }

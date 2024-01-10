@@ -446,6 +446,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.ncTypeRev = this.typeCode.typeRev;
         this.setChanged();
         this.addRedBorderForRequiredFields();
+        this.addRedBorderForValidationFields();
         //list
         // disposition
         if (this.typeCode.useDisToTypRel != this.useDisToTypRel ||
@@ -817,6 +818,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     buildTrialReq() {
         let params: NonconformanceDTO = this.buildNonconformanceDTO(this.newNc, this.newNcLines);
         params.validateOnly = true;
+        params.fromNCCopyModal = true;
         return params;
     }
 
@@ -2138,5 +2140,47 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         $log.info("openTan");
         // TODO: openTab function is in app.html
         openTabFunction(event, displayName, tabName);
+    }
+
+    getValidationFieldList () {
+        let fieldValidationMap = [ 
+           
+            {"validateField": "wcValidate", "fieldName": "workCenter" },
+            {"validateField": "woValidate", "fieldName": "workOrder" },
+            {"validateField": "pnValidate", "fieldName": "ncPn" },
+            {"validateField": "contractValidate", "fieldName": "ncContract" },
+            {"validateField": "projectValidate", "fieldName": "ncProject" },
+            {"validateField": "customerNumberValidate", "fieldName": "customerNumber" },
+            {"validateField": "rNmbrValidate", "fieldName": "ncRecNum" },
+            {"validateField": "poNumberValidate", "fieldName": "ncPo" },
+            {"validateField": "locationValidate", "fieldName": "ncLocation" },
+            {"validateField": "binLocationValidate", "fieldName": "binLocationCode" },
+            {"validateField": "factryCdValidate", "fieldName": "ncFactoryCode" },
+            {"validateField": "operValidate", "fieldName": "operationCode" },
+            {"validateField": "mfgValidate", "fieldName": "manufacturer" },
+            {"validateField": "snValidate", "fieldName": "ncSupplier" },
+            {"validateField": "processValidate", "fieldName": "processCode" },
+            {"validateField": "programValidate", "fieldName": "ncProgramcode" },
+            {"validateField": "siteCodeValidate", "fieldName": "siteCode" },
+            {"validateField": "partCriticalityValidate", "fieldName": "ncPartCriticality" }
+
+        ];
+
+        return fieldValidationMap;
+    }
+
+    addRedBorderForValidationFields () {
+        let requiredFields: string[] = [];
+        let validatedFieldList = this.getValidationFieldList();
+        
+        validatedFieldList.forEach(data => {
+            if (this.typeCode[data.validateField] === 'V') {
+                requiredFields.push(data.fieldName);
+            }
+        });
+       
+        requiredFields.forEach(key => {
+            this.redBorder[key] = true;
+        });
     }
 }
