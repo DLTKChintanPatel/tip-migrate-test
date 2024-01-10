@@ -347,6 +347,47 @@ Begin
 	----------------------------------------- END
 
 
+
+
+    -- G_OPERATION_EXT: DELETE THE CONSTRAINT FIRST  -BEGINS
+    DECLARE constraint_cur CURSOR
+        FOR select o.name constraint_name
+        from sys.sysconstraints c 
+        join sys.objects o ON o.object_id = c.constid
+        where c.id = object_id('G_OPERATION_EXT')
+            
+    OPEN constraint_cur;
+    
+    FETCH NEXT FROM constraint_cur INTO @cname;
+    
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        EXEC('ALTER TABLE G_OPERATION_EXT DROP CONSTRAINT ' + @cname);
+    
+        FETCH NEXT FROM constraint_cur INTO @cname;
+    END;
+    
+    CLOSE constraint_cur;
+    DEALLOCATE constraint_cur;
+    -- DELETE THE CONSTRAINT FIRST  -ENDS
+
+    
+    set @ex = dbo.indexExists('G_OPERATION_EXT', 'G_OPERATION_EXT_PK');
+    if @ex > 0
+    begin
+        DROP INDEX G_OPERATION_EXT.G_OPERATION_EXT_PK;
+    end;
+
+    Alter table G_OPERATION_EXT ADD CONSTRAINT G_OPERATION_EXT_PK PRIMARY KEY NONCLUSTERED (OPERATION_EXT_ID);
+
+	set @ex = dbo.indexExists('G_OPERATION_EXT', 'G_OPERATION_EXT001');
+	if @ex < 1
+	begin
+        CREATE UNIQUE INDEX G_OPERATION_EXT001 ON G_OPERATION_EXT (OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT);
+	end;
+	----------------------------------------- END
+
+
 	
 	--DATA_SEGMENT_SUP_OVERRIDE
 	-- set @ex = dbo.indexExists('DATA_SEGMENT_SUP_OVERRIDE', 'DATA_SEGMENT_SUP_OVERRIDE_PK');

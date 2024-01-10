@@ -153,14 +153,6 @@ Begin
 	end;
 
 
-    --G_OPERATION_EXT
-	set @ex = dbo.indexExists('G_OPERATION_EXT', 'G_OPERATION_EXT_PK');
-	if @ex < 1
-	begin
-        CREATE UNIQUE INDEX G_OPERATION_EXT_PK ON G_OPERATION_EXT (OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT);
-	end;
-
-
     --G_OPERATION_HIST
 	set @ex = dbo.indexExists('G_OPERATION_HIST', 'G_OPERATION_HIST001');
 	if @ex < 1
