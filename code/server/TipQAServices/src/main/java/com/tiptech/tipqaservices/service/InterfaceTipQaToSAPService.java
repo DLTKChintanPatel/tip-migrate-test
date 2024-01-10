@@ -461,11 +461,16 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                         "Material TransactionRecord \n" + materialTransactionJSON.toString() , logDTO.getLogs());
 
                 Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, materialTransactionJSON, logDTO);
-                if ("N".equals(responseStatus.getLeft())) {
+                String status = responseStatus.getLeft();
+                String errorMessage = responseStatus.getRight();
+                if ("N".equals(status)) {
                     break;
                 }
-                gHostTrans.setTranstat(responseStatus.getLeft());
-                gHostTrans.setErrorMsg(responseStatus.getRight());
+                gHostTrans.setTranstat(isNullorEmpty(errorMessage) ? "C" : "E");
+                gHostTrans.setErrorMsg(errorMessage);
+                if (!isNullorEmpty(errorMessage)) {
+                    interfaceAgentNotificationService.handleAgentNotifications(errorMessage, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                }
                 gHostTransDAO.saveOrUpdate(gHostTrans);
             }
         } catch (Exception ex) {
