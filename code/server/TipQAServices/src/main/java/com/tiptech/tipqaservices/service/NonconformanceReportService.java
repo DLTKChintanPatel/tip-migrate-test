@@ -119,10 +119,15 @@ import com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.util.CSVField;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
+import net.sf.jasperreports.engine.DefaultJasperReportsContext;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRPropertiesUtil;
+import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.JasperReportsContext;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.tuple.Triple;
@@ -730,11 +735,15 @@ public class NonconformanceReportService {
         ncProcessReportTypeDataSource.add(ncProcessReport);
         JRBeanCollectionDataSource ncProcessReportTypeDataSourceForReport = new JRBeanCollectionDataSource(ncProcessReportTypeDataSource);
         long start = System.currentTimeMillis();
+        JasperReportsContext jasperReportsContext = DefaultJasperReportsContext.getInstance();
+        JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(jasperReportsContext);
+        String jrDefaultFontName = jrPropertiesUtil.getProperty("net.sf.jasperreports.default.font.name");
+        jrPropertiesUtil.setProperty("net.sf.jasperreports.default.font.name", "Noto Serif HK");
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncProcessReportTypeDataSourceForReport);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber()+"_"+"NC_Process_Report.pdf");
-        
+        jrPropertiesUtil.setProperty("net.sf.jasperreports.default.font.name", jrDefaultFontName);
         return response;
     }
 
