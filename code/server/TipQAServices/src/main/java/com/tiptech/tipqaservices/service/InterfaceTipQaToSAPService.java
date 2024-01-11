@@ -475,11 +475,6 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                     restService.addHeader(COOKIE_KEY, cookie);
                 }
             }
-        } catch (HttpStatusCodeException ex) {
-            httpHeaders = ex.getResponseHeaders();
-            String csrfToken = httpHeaders.getFirst(CSRF_TOKEN_KEY);
-            restService.removeHeader(CSRF_TOKEN_KEY);
-            restService.addHeader(CSRF_TOKEN_KEY, csrfToken);
         } catch (Exception ex) {
             logger.error("Error: InterfaceTipQaToSAPService.addRequestHeadersForOutboundAgent", ex);
             throw ex;
