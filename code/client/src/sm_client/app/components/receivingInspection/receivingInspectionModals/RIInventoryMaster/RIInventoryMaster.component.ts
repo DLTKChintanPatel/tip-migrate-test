@@ -9,6 +9,8 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { AssociatedInventoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRequestDTO.model';
 import { AssociatedInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRecordDTO.model';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { firstValueFrom } from '../../../../utils/observableUtils';
+import { map } from 'rxjs/operators';
 
 
 @Component({
@@ -37,7 +39,7 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
         super.onDestroy();
     }
 
-    getAssociatedInventory() {
+    async getAssociatedInventory() {
         const self = this;
         const params: AssociatedInventoryRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -56,13 +58,13 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
 
         this.riInventoryListGridConfig = this.getRiInventoryListGridConfig();
 
-        this.riInventoryMasterService.getAssociatedInventories(params)
-            .subscribe(data => {
-                if (data.message || (data.inventoryList && data.inventoryList.length === 0)) {
-                    this.okfunction.emit({});
-                }
-                self.riInventoryListGridData = data.inventoryList;
-            });
+      const result = await firstValueFrom(this.angularDataService.getAssociatedInventories(params).pipe(map(response => response.body)));
+          if (result.message || (result.inventoryList && result.inventoryList.length === 0)) {
+              this.okfunction.emit({});
+          }else{
+            self.riInventoryListGridData = result.inventoryList;
+          }
+          
     }
 
     getRiInventoryListGridConfig() {
@@ -92,7 +94,7 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
 
     openRIInventoryMasterModal() {
         ($(this.riinventorymastermodal.nativeElement) as any).modal('show');
-        this.getAssociatedInventory();
+        setTimeout(() => {this.getAssociatedInventory()});
     }
 
     closeRIInventoryMasterModal() {
