@@ -12931,9 +12931,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     updateTransactMaterialModalTransactionQuantity(updatedValue: number): void {
-        this.transactMaterialModalTransactionQuantity = isNullOrEmpty(this.transactMaterialModalTransactionQuantity)
-        ? this.transactMaterialModalTransactionQuantity
-        : getToFixedOrIntegerValue(updatedValue, 4);
+        let truncatedVal = getToFixedOrIntegerValue(updatedValue, 4);
+        setTimeout(()=>{
+            this.transactMaterialModalTransactionQuantity = truncatedVal;
+        }, 0);
     }
 
     canIgnoreLowerLevel(componentType: string): boolean {
