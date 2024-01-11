@@ -194,7 +194,7 @@
                 <comment> Remaining Container Quantity for allocation/transaction of an Inventory</comment>
             </column>
         </property>
-        <property name="reasonForAdjustment" type="text">
+        <property name="reasonForAdjustment" type="string">
             <column name="REASON_FOR_ADJUSTMENT" length="200">
                 <comment> Comment stating the Reason for Inventory Quantity adjustment </comment>
             </column>

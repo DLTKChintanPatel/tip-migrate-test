@@ -111,6 +111,12 @@ Begin
         DROP INDEX G_AUTO_LEVEL_EXT.G_AUTO_LEVEL_PK;
     end;
 
+    set @ex = dbo.indexExists('G_AUTO_LEVEL_EXT', 'G_AUTO_LEVEL_EXT_PK');
+    if @ex > 0
+    begin
+        DROP INDEX G_AUTO_LEVEL_EXT.G_AUTO_LEVEL_EXT_PK;
+    end;
+
     Alter table G_AUTO_LEVEL_EXT ADD CONSTRAINT G_AUTO_LEVEL_EXT_PK PRIMARY KEY NONCLUSTERED (G_AUTO_LEVEL_PK);
 
     -- add foreign key constraints
