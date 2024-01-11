@@ -3205,7 +3205,19 @@ public class TCMInventoryMasterService {
             } else {
                 transactionRecord.setRemainingRoomMinutes(0L);
             }
+
+            Calendar handlingLifeExpirationDate = Calendar.getInstance();
+            handlingLifeExpirationDate.setTime(curDate);
+
+            if(inventory.getRemainingHandlingLifeMinutes() != null) {
+                handlingLifeExpirationDate.add(Calendar.MINUTE, inventory.getRemainingHandlingLifeMinutes().intValue());
+                transactionRecord.setRemainingHandlingLifeMinutes(inventory.getRemainingHandlingLifeMinutes());
+            } else {
+                transactionRecord.setRemainingHandlingLifeMinutes((0L));
+            }
+
             transactionRecord.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate.getTime());
+            transactionRecord.setHandlingLifeExpirationDate(handlingLifeExpirationDate.getTime());
             transactionRecord.setStatusType("OUT");
             transactionRecord.setAllocationStatus(materialAllocation.getAllocationStatus());
             transactionRecord.setOutDate(curDate);
