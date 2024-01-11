@@ -26,6 +26,8 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
+import static java.util.Objects.isNull;
+
 @Repository(value = "gHostTransDispDAO")
 @Transactional
 public class GHostTransDispDAO extends BaseDAO{
@@ -186,8 +188,9 @@ public class GHostTransDispDAO extends BaseDAO{
             sql.append(" HOST_INSP_ID FROM G_HOST_TRANS ");
             sql.append(" WHERE BUSINESS_UNIT = :businessUnit");
             sql.append(" AND QA_ORDER_NUMBER = :qaOrderNumber");
+            sql.append(" AND HOST_INSP_ID is not null and HOST_INSP_ID > 0 ");
             if(!StringHelper.isNullorEmpty(moduleType)) {
-                sql.append(" AND MODULE_TYPE = :moduleType");
+                sql.append(" AND MODULE_CODE = :moduleType");
             }
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
                 sql.append(" AND ROWNUM = 1 \n");
@@ -198,10 +201,10 @@ public class GHostTransDispDAO extends BaseDAO{
             if(!StringHelper.isNullorEmpty(moduleType)) {
                 sqlQuery.setParameter("moduleType", moduleType);
             }
-            sqlQuery.addEntity(GHostTrans.class);
-            hostInspId = (Long) sqlQuery.uniqueResult();
+            BigDecimal inspId = (BigDecimal) sqlQuery.uniqueResult();
+            hostInspId = !isNull(inspId) ? inspId.longValue(): null;
         } catch (Exception ex) {
-            logger.error("GHostTransDispDAO.getGHostTransDispByGHostTrans Exception ", ex);
+            logger.error("GHostTransDispDAO.getHostInspIdForD365 Exception ", ex);
             throw ex;
         } finally {
             if(session != null) {

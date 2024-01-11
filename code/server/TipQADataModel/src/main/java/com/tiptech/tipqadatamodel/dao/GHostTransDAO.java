@@ -234,7 +234,7 @@ public class GHostTransDAO extends BaseDAO{
         predicates.add(builder.equal(root.get("qaOrderNumber"), qaOrderNumber));
         predicates.add(builder.equal(root.get("businessUnit"),businessUnit));
         predicates.add(builder.equal(root.get("moduleCode"), moduleCode));
-        predicates.add(builder.isNotNull(root.get("inspId")));
+        predicates.add(builder.isNotNull(root.get("hostInspId")));
         criteria.select(root)
                 .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
                 .orderBy(builder.desc(root.get("transId")));
