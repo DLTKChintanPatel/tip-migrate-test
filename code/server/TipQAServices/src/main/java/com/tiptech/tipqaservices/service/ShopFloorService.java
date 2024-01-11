@@ -9393,7 +9393,8 @@ public class ShopFloorService {
         ReportResponseDTO response = new ReportResponseDTO();
         SfeBatchDataLabel sfeBatchDataLabel = new SfeBatchDataLabel();
         BeanUtils.copyProperties(request, sfeBatchDataLabel);
-        sfeBatchDataLabel.setStep(request.getStepOrder() + "." + request.getStepOrderSub());
+        sfeBatchDataLabel.setStep(request.getStepOrder());
+        sfeBatchDataLabel.setSubStep(request.getStepOrderSub());
         List<LabelValuePairDTO> fieldLabelAndValueList = new ArrayList<>();
         if (request.isForSpecificInstruction()) {
             List<SFEInstructionDTO> sfeInstructions = getInstructionsForBatchDataLevel(request);
@@ -9410,7 +9411,7 @@ public class ShopFloorService {
         JRBeanCollectionDataSource sfeBatchDataLabelDataSource = new JRBeanCollectionDataSource(List.of(sfeBatchDataLabel));
         Map<String, Object> parameters = new HashMap<>();
         parameters.put("fromGroupManagement", !isNullorEmpty(request.getGroupNumber()));
-        parameters.put("datePrinted", new SimpleDateFormat("MM/dd/yyyy hh:mm:ss a").format(new Date()));
+        parameters.put("datePrinted", new SimpleDateFormat("MM/dd/yyyy hh:mm:ss a").format(dateUtils.getCurrentBuTimeZoneDate(request.getBusinessUnit())));
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, sfeBatchDataLabelDataSource);
         System.out.println("Shop Floor Batch Data Level filling time : " + (System.currentTimeMillis() - start));
