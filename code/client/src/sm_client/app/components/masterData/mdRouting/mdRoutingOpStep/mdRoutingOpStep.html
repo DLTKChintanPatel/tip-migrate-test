@@ -96,7 +96,7 @@
 <ng-template #operationCodeEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.data.operationCode" [maxLength]="8"
-            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedOperationCode($event)">
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedOperationCode($event, options)">
         </dx-text-box>
         <i  *ngIf="!this.domain.screenIsViewOnly" class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openOperationFindForm(options.rowIndex)"></i> 
