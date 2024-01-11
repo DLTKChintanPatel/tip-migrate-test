@@ -45,7 +45,7 @@ Begin
 	select @cnt = count(1) from q_field where id = 1423;
 	if @cnt < 1
 	BEGIN  
-		insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (1423, 'HANDLING_LIFE_EXPIRATION_DATE', 'TCM_VIEW_TRANS_INFO_GROUP', 'date', 'IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE');
+		insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (1423, 'HANDLING_LIFE_EXPIRATION_DATE', 'TCM_VIEW_TRANS_INFO_GROUP', 'date', 'TCM_TRANSACTION.HANDLING_LIFE_EXPIRATION_DATE');
 	End;
 
 	select @cnt = count(1) from q_type_fields where q_field_id = 1423 and q_type = 'TCM_VIEW_TRANS';
