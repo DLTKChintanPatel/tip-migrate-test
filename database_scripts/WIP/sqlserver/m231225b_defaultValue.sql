@@ -413,20 +413,20 @@ Begin
     end;
 
 	--DM_TYPE_EXT
-	set @cnt = dbo.columnExists('DM_TYPE_EXT', 'REQUIRE_COMPLETE_CM');
-    if @cnt > 0
-	begin
-	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
-		WHERE PARENT_OBJECT_ID = OBJECT_ID('DM_TYPE_EXT')
-		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
-								WHERE NAME = N'REQUIRE_COMPLETE_CM'
-								AND object_id = OBJECT_ID(N'DM_TYPE_EXT'));
+	-- set @cnt = dbo.columnExists('DM_TYPE_EXT', 'REQUIRE_COMPLETE_CM');
+    -- if @cnt > 0
+	-- begin
+	--    SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+	-- 	WHERE PARENT_OBJECT_ID = OBJECT_ID('DM_TYPE_EXT')
+	-- 	AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+	-- 							WHERE NAME = N'REQUIRE_COMPLETE_CM'
+	-- 							AND object_id = OBJECT_ID(N'DM_TYPE_EXT'));
 
-		IF @ConstraintName IS NOT NULL
-			EXEC('ALTER TABLE DM_TYPE_EXT DROP CONSTRAINT ' + @ConstraintName);
+	-- 	IF @ConstraintName IS NOT NULL
+	-- 		EXEC('ALTER TABLE DM_TYPE_EXT DROP CONSTRAINT ' + @ConstraintName);
 
-		ALTER TABLE DM_TYPE_EXT ADD DEFAULT ('F') FOR REQUIRE_COMPLETE_CM;
-    end;
+	-- 	ALTER TABLE DM_TYPE_EXT ADD DEFAULT ('F') FOR REQUIRE_COMPLETE_CM;
+    -- end;
 
 	--SN_SPEC_INSTRUCTIONS_EXT
 	set @cnt = dbo.columnExists('SN_SPEC_INSTRUCTIONS_EXT', 'PLAN_NUMBER');
