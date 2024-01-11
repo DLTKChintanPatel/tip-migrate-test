@@ -190,18 +190,6 @@
             <type>jar</type>
         </dependency>-->
         <dependency>
-            <groupId>com.notoserifhk</groupId>
-            <artifactId>notoserifhk</artifactId>
-            <version>1.0.01</version>
-            <type>jar</type>
-        </dependency>
-        <dependency>
-            <groupId>com.sourcehanserif</groupId>
-            <artifactId>sourcehanserif</artifactId>
-            <version>1.0.01</version>
-            <type>jar</type>
-        </dependency>
-        <dependency>
             <groupId>com.sourcehansans</groupId>
             <artifactId>sourcehansans</artifactId>
             <version>1.0.01</version>
