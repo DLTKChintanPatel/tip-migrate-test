@@ -10,6 +10,31 @@
              Create new index G_CHAR_MANAGEMENT001 and G_CHAR_MANAGEMENT_HIST001 in G_CHAR_MANAGEMENT and G_CHAR_MANAGEMENT_HIST table
 */
 
+if object_id('tipsp_RemoveDefault', 'P') is not null drop procedure tipsp_RemoveDefault;
+go
+
+create procedure tipsp_RemoveDefault
+	@TableName nvarchar(50),
+	@ColumnName nvarchar(50)
+as
+	set NOCOUNT on;
+	declare @Command nvarchar(1000);
+
+	select @Command = 'alter table ' + @TableName + ' drop constraint ' + d.name + '; '
+	from sys.tables t
+		join sys.default_constraints d
+		on d.parent_object_id = t.object_id
+		join sys.columns c
+		on c.object_id = t.object_id
+			and c.column_id = d.parent_column_id
+	where t.name = @TableName
+	and c.name = @ColumnName;
+
+	exec sp_executesql @Command;
+	WAITFOR DELAY '00:00:01';
+
+go
+
 DECLARE @filename varchar(15)
 DECLARE @res int
 DECLARE @ex int
@@ -27,8 +52,14 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-    
-    set @ex = dbo.columnExists('SN_SETUP', 'ALW_OVERCONSUM_WOPL_UPD_CONFIG');
+  
+  set @ex = dbo.columnExists('SN_SETUP', 'ALW_OVERCONSUM_WOPL_UPD_CONFIG');
+	if @ex > 0
+	begin
+	  execute tipsp_RemoveDefault SN_SETUP, ALW_OVERCONSUM_WOPL_UPD_CONFIG;
+	end;  
+  
+  set @ex = dbo.columnExists('SN_SETUP', 'ALW_OVERCONSUM_WOPL_UPD_CONFIG');
 	if @ex > 0
 	begin
 		ALTER TABLE SN_SETUP DROP COLUMN ALW_OVERCONSUM_WOPL_UPD_CONFIG;

@@ -39,6 +39,7 @@ Begin
         from sys.sysconstraints c 
         join sys.objects o ON o.object_id = c.constid
         where c.id = object_id('AM_TYPE_EXT')
+        and o.type = 'PK'
             
     OPEN constraint_cur;
     
@@ -69,9 +70,6 @@ Begin
     end;
     
     Alter table AM_TYPE_EXT ADD CONSTRAINT AM_TYPE_EXT_PK PRIMARY KEY NONCLUSTERED (AM_TYPE_PK);
-
-	IF NOT EXISTS (SELECT * FROM information_schema.table_constraints WHERE constraint_type = 'FOREIGN KEY' AND table_name = 'AM_TYPE_EXT')
-		ALTER TABLE AM_TYPE_EXT ADD CONSTRAINT FK_AM_TYPE_EXT FOREIGN KEY (AM_TYPE_PK) REFERENCES AM_TYPE(AM_TYPE_PK);
 	------------------------------ END
 
 
@@ -82,6 +80,7 @@ Begin
         from sys.sysconstraints c 
         join sys.objects o ON o.object_id = c.constid
         where c.id = object_id('G_AUTO_LEVEL_EXT')
+        and o.type = 'PK'
             
     OPEN constraint_cur;
     
@@ -118,10 +117,6 @@ Begin
     end;
 
     Alter table G_AUTO_LEVEL_EXT ADD CONSTRAINT G_AUTO_LEVEL_EXT_PK PRIMARY KEY NONCLUSTERED (G_AUTO_LEVEL_PK);
-
-    -- add foreign key constraints
-    IF NOT EXISTS (SELECT * FROM information_schema.table_constraints WHERE constraint_type = 'FOREIGN KEY' AND table_name = 'G_AUTO_LEVEL_EXT')
-		ALTER TABLE G_AUTO_LEVEL_EXT ADD CONSTRAINT FK_G_AUTO_LEVEL_EXT FOREIGN KEY (G_AUTO_LEVEL_PK) REFERENCES G_AUTO_LEVEL(G_AUTO_LEVEL_PK);
 	----------------------------------------- END
 
 
@@ -132,6 +127,7 @@ Begin
         from sys.sysconstraints c 
         join sys.objects o ON o.object_id = c.constid
         where c.id = object_id('G_AGENT_LOG')
+        and o.type = 'PK'
             
     OPEN constraint_cur;
     
@@ -173,6 +169,7 @@ Begin
         from sys.sysconstraints c 
         join sys.objects o ON o.object_id = c.constid
         where c.id = object_id('OP_CRIT_REQ_TOOLS')
+        and o.type = 'PK'
             
     OPEN constraint_cur;
     
@@ -213,6 +210,7 @@ Begin
         from sys.sysconstraints c 
         join sys.objects o ON o.object_id = c.constid
         where c.id = object_id('STG_ALT_ITEM')
+        and o.type = 'PK'
             
     OPEN constraint_cur;
     
@@ -253,6 +251,7 @@ Begin
         from sys.sysconstraints c 
         join sys.objects o ON o.object_id = c.constid
         where c.id = object_id('STG_PO_LINE_ITEM')
+        and o.type = 'PK'
             
     OPEN constraint_cur;
     
@@ -292,6 +291,7 @@ Begin
         from sys.sysconstraints c 
         join sys.objects o ON o.object_id = c.constid
         where c.id = object_id('G_CLASS_CODE_EXT')
+        and o.type = 'PK'
             
     OPEN constraint_cur;
     
@@ -326,6 +326,7 @@ Begin
         from sys.sysconstraints c 
         join sys.objects o ON o.object_id = c.constid
         where c.id = object_id('SN_SPEC_INSTRUCTIONS_EXT')
+        and o.type = 'PK'
             
     OPEN constraint_cur;
     
@@ -361,6 +362,7 @@ Begin
         from sys.sysconstraints c 
         join sys.objects o ON o.object_id = c.constid
         where c.id = object_id('G_OPERATION_EXT')
+        and o.type = 'PK'
             
     OPEN constraint_cur;
     
