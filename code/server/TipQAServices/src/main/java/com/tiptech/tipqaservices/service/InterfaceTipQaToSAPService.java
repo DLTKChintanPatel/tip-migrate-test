@@ -33,6 +33,7 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.math.NumberUtils;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -112,39 +113,34 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
     private JsonNode prepareGHostTransJSONForReceiverOutForEcc6(GHostTrans gHostTrans, String interfaceTimeZoneId){
         ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
 
-        gHostTransJSONObject.put("DateCompleted", getFormattedDate(gHostTrans.getDateCompleted(), interfaceTimeZoneId));
-        setStringPropertyToJsonNode(gHostTransJSONObject, "HostOrderNumber", gHostTrans.getHostOrderNumber(), null, 0);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "HostOrganization", gHostTrans.getHostOrganization(), null, 0);
-        setNumericPropertyToJsonNode(gHostTransJSONObject, "HostPoKey", gHostTrans.getHostPoKey(), null);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "InspBy", gHostTrans.getInspBy(), null, 0);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "BusinessUnit", gHostTrans.getBusinessUnit(), null, 4);
+        gHostTransJSONObject.put("DateCompleted", getFormattedDate(gHostTrans.getDateCompleted(), interfaceTimeZoneId)); // mandatory field
+        setStringPropertyToJsonNode(gHostTransJSONObject, "HostOrderNumber", gHostTrans.getHostOrderNumber(), null, 12);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "HostOrganization", gHostTrans.getHostOrganization(), "", 4); // mandatory field
+        setNumericPropertyToJsonNode(gHostTransJSONObject, "HostPoKey", gHostTrans.getHostPoKey(), 0L); // mandatory field
+        setStringPropertyToJsonNode(gHostTransJSONObject, "InspBy", gHostTrans.getInspBy(), null, 12);
         setNumericPropertyToJsonNode(gHostTransJSONObject, "InspId", gHostTrans.getInspId(), null);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "InventoryUom", gHostTrans.getInventoryUom(), null, 0);
-        setNumericPropertyToJsonNode(gHostTransJSONObject, "LineNumber", gHostTrans.getLineNumber(), null);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "Location", gHostTrans.getLocation(), null, 0);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationAccept", gHostTrans.getLocationAccept(), null, 0);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationAcceptBin", gHostTrans.getLocationAcceptBin(), null, 0);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationDit", gHostTrans.getLocationDit(), null, 0);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationDitBin", gHostTrans.getLocationDitBin(), null, 0);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationMrb", gHostTrans.getLocationMrb(), null, 0);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationMrbBin", gHostTrans.getLocationMrbBin(), null, 0);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationReject", gHostTrans.getLocationReject(), null, 0);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationRejectBin", gHostTrans.getLocationRejectBin(), null, 0);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationScrap", gHostTrans.getLocationScrap(), null, 0);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationScrapBin", gHostTrans.getLocationScrapBin(), null, 0);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "InventoryUom", gHostTrans.getInventoryUom(), null, 3);
+        setNumericPropertyToJsonNode(gHostTransJSONObject, "LineNumber", gHostTrans.getLineNumber(), 0L); // mandatory field
+        setStringPropertyToJsonNode(gHostTransJSONObject, "Location", gHostTrans.getLocation(), "", 4); // mandatory field
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationAccept", gHostTrans.getLocationAccept(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationAcceptBin", gHostTrans.getLocationAcceptBin(), null, 10);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationDit", gHostTrans.getLocationDit(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationDitBin", gHostTrans.getLocationDitBin(), null, 10);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationMrb", gHostTrans.getLocationMrb(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationMrbBin", gHostTrans.getLocationMrbBin(), null, 10);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationReject", gHostTrans.getLocationReject(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationRejectBin", gHostTrans.getLocationRejectBin(), null, 10);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationScrap", gHostTrans.getLocationScrap(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationScrapBin", gHostTrans.getLocationScrapBin(), null, 10);
         setNumericPropertyToJsonNode(gHostTransJSONObject, "OrigLotQty", gHostTrans.getOrigLotQty(), BigDecimal.ZERO);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "PartNumber", gHostTrans.getPartNumber(), null, 0);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "PersonnelId", gHostTrans.getPersonnelId(), null, 0);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "QaOrderNumber", gHostTrans.getQaOrderNumber(), null, 0);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "ReasonCdReject", gHostTrans.getReasonCdReject(), null, 0);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "ReasonCdScrap", gHostTrans.getReasonCdScrap(), null, 0);
-        setStringPropertyToJsonNode(gHostTransJSONObject, "Warehouse", gHostTrans.getWarehouse(), null, 0);
-
-        //initially setting quantity to 0. quantity will be updated later.
-        setNumericPropertyToJsonNode(gHostTransJSONObject, "QtyAccepted", null, BigDecimal.ZERO);
-        setNumericPropertyToJsonNode(gHostTransJSONObject, "QtyDestroyed", null, BigDecimal.ZERO);
-        setNumericPropertyToJsonNode(gHostTransJSONObject, "QtyMrb", null, BigDecimal.ZERO);
-        setNumericPropertyToJsonNode(gHostTransJSONObject, "QtyRejected", null, BigDecimal.ZERO);
-        setNumericPropertyToJsonNode(gHostTransJSONObject, "QtyScrap", null, BigDecimal.ZERO);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "PartNumber", gHostTrans.getPartNumber(), "", 18); // mandatory field
+        setNumericPropertyToJsonNodeIfStringIsActuallyNumeric(gHostTransJSONObject, "PersonnelId", gHostTrans.getPersonnelId(), null);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "QaOrderNumber", gHostTrans.getQaOrderNumber(), null, 25);
+        setNumericPropertyToJsonNode(gHostTransJSONObject, "QtyAccepted", null, BigDecimal.ZERO); // mandatory field. initially setting quantity to 0. will be updated later.
+        setNumericPropertyToJsonNodeIfStringIsActuallyNumeric(gHostTransJSONObject, "ReasonCdReject", gHostTrans.getReasonCdReject(), null);
+        setNumericPropertyToJsonNodeIfStringIsActuallyNumeric(gHostTransJSONObject, "ReasonCdScrap", gHostTrans.getReasonCdScrap(), null);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "Warehouse", gHostTrans.getWarehouse(), null, 4);
 
         return gHostTransJSONObject;
     }
@@ -173,11 +169,11 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
     private ObjectNode prepareGHostTransDispJSONForReceiverOutForEcc6(GHostTransDisp gHostTransDisp, String interfaceTimeZoneId){
         ObjectNode gHostTransDispJsonObject = objectMapper.createObjectNode();
         String disposition = "D".equals(gHostTransDisp.getDisposition()) ? "N" : gHostTransDisp.getDisposition();
-        gHostTransDispJsonObject.put("SERIAL_NUM", convertToString(gHostTransDisp.getSerialNum()));
-        gHostTransDispJsonObject.put("LOT_CODE", convertToString(gHostTransDisp.getLotCode()));
-        gHostTransDispJsonObject.put("DISPOSITION", convertToString(disposition));
+        setStringPropertyToJsonNode(gHostTransDispJsonObject, "Disposition", disposition, null, 1);
+        setStringPropertyToJsonNode(gHostTransDispJsonObject, "LotCode", gHostTransDisp.getLotCode(), null, 10);
+        setStringPropertyToJsonNode(gHostTransDispJsonObject, "SerialNum", gHostTransDisp.getSerialNum(), null, 8);
         Date currentDate = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
-        gHostTransDispJsonObject.put("SHELF_LIFE_EXPIRE", dateFormatter.format(gHostTransDisp.getShelfLifeExpire() == null ? currentDate : gHostTransDisp.getShelfLifeExpire()));
+        gHostTransDispJsonObject.put("ShelfLifeExpire", dateFormatter.format(gHostTransDisp.getShelfLifeExpire() == null ? currentDate : gHostTransDisp.getShelfLifeExpire()));
         return gHostTransDispJsonObject;
     }
 
@@ -211,7 +207,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 }
                 for(GHostTransDisp gHostTransDisp : gHostTransDispList) {
                     JsonNode receiverOutJson = prepareGHostTransDispJSONForReceiverOut((ObjectNode) gHostTransJSONObject, gHostTransDisp, interfaceTimeZoneId, agentInfo.getMrpVersion());
-                    updateReceiverOutQuantityInJSON((ObjectNode) receiverOutJson, gHostTrans, gHostTransDisp.getDisposition());
+                    updateReceiverOutQuantityInJSON((ObjectNode) receiverOutJson, gHostTrans, gHostTransDisp.getDisposition(), agentInfo.getMrpVersion());
                     logger.debug("Receiver Out Record :");
                     logger.debug(gHostTransJSONObject.toString());
                     agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver Out Record \n" + receiverOutJson.toString() , logDTO.getLogs());
@@ -248,7 +244,15 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         return response;
     }
 
-    private void updateReceiverOutQuantityInJSON(ObjectNode receiverOutJson, GHostTrans gHostTrans, String disposition) {
+    private void updateReceiverOutQuantityInJSON(ObjectNode receiverOutJson, GHostTrans gHostTrans, String disposition, String mrpVersion) {
+        if(mrpVersion.equals(EnumTypes.MRP_VERSION.ECC60EHP7.getValue())){
+            updateReceiverOutQuantityInJSONForEcc6(receiverOutJson, gHostTrans, disposition);
+        } else{
+            updateReceiverOutQuantityInJSONForHana(receiverOutJson, gHostTrans, disposition);
+        }
+    }
+
+    private void updateReceiverOutQuantityInJSONForHana(ObjectNode receiverOutJson, GHostTrans gHostTrans, String disposition){
         switch (disposition) {
             case "A":
                 receiverOutJson.put("QTY_ACCEPTED", convertToString(gHostTrans.getQtyAccepted()));
@@ -264,6 +268,28 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 break;
             case "D":
                 receiverOutJson.put("QTY_DESTROYED", convertToString(gHostTrans.getQtyDestroyed()));
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void updateReceiverOutQuantityInJSONForEcc6(ObjectNode receiverOutJson, GHostTrans gHostTrans, String disposition){
+        switch (disposition) {
+            case "A":
+                setNumericPropertyToJsonNode(receiverOutJson, "QtyAccepted", gHostTrans.getQtyAccepted(), BigDecimal.ZERO);
+                break;
+            case "R":
+                setNumericPropertyToJsonNode(receiverOutJson, "QtyRejected", gHostTrans.getQtyRejected(), BigDecimal.ZERO);
+                break;
+            case "S":
+                setNumericPropertyToJsonNode(receiverOutJson, "QtyScrap", gHostTrans.getQtyScrap(), BigDecimal.ZERO);
+                break;
+            case "N":
+                setNumericPropertyToJsonNode(receiverOutJson, "QtyMrb", gHostTrans.getQtyMrb(), BigDecimal.ZERO);
+                break;
+            case "D":
+                setNumericPropertyToJsonNode(receiverOutJson, "QtyDestroyed", gHostTrans.getQtyDestroyed(), BigDecimal.ZERO);
                 break;
             default:
                 break;
@@ -454,6 +480,14 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
     private void setNumericPropertyToJsonNode(ObjectNode node, String propertyName, Long propertyValue, Long defaultValue){
         if(!isNull(propertyValue)){
             node.put(propertyName, convertToString(propertyValue));
+        } else if(!isNull(defaultValue)){
+            node.put(propertyName, convertToString(defaultValue));
+        }
+    }
+
+    private void setNumericPropertyToJsonNodeIfStringIsActuallyNumeric(ObjectNode node, String propertyName, String propertyValue, Long defaultValue){
+        if(!isNullorEmpty(propertyValue) && NumberUtils.isCreatable(propertyValue)) {
+            node.put(propertyName, propertyValue);
         } else if(!isNull(defaultValue)){
             node.put(propertyName, convertToString(defaultValue));
         }
