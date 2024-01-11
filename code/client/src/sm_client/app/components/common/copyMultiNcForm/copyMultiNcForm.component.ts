@@ -1233,6 +1233,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             let row = this.newNcList[i];
             let lineArr = this.newNcListLines.get(row.ncsn);
             createArr.push(this.buildNonconformanceDTO(row, lineArr));
+            createArr.at(i).fromNCCopyModal = true;
         }
 
         let params: CreateMultiNcDTO = {
