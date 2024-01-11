@@ -32,8 +32,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.math.NumberUtils;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 
 @Service(value = "InterfaceTipQaToSAPService")
@@ -58,7 +61,15 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
 
     private  ObjectMapper objectMapper = new ObjectMapper();
 
-    private JsonNode prepareGHostTransJSONForReceiverOut(GHostTrans gHostTrans, String interfaceTimeZoneId) {
+    private JsonNode prepareGHostTransJSONForReceiverOut(GHostTrans gHostTrans, String interfaceTimeZoneId, String mrpVersion) {
+        if(mrpVersion.equals(EnumTypes.MRP_VERSION.ECC60EHP7.getValue())){
+            return prepareGHostTransJSONForReceiverOutForEcc6(gHostTrans, interfaceTimeZoneId);
+        } else {
+            return prepareGHostTransJSONForReceiverOutForHana(gHostTrans, interfaceTimeZoneId);
+        }
+    }
+
+    private JsonNode prepareGHostTransJSONForReceiverOutForHana(GHostTrans gHostTrans, String interfaceTimeZoneId){
         ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
         gHostTransJSONObject.put("QA_ORDER_NUMBER", convertToString(gHostTrans.getQaOrderNumber()));
         gHostTransJSONObject.put("HOST_ORDER_NUMBER", convertToString(gHostTrans.getHostOrderNumber()));
@@ -99,7 +110,52 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         return gHostTransJSONObject;
     }
 
-    private JsonNode prepareGHostTransDispJSONForReceiverOut (ObjectNode gHostTransJSONObject, GHostTransDisp gHostTransDisp, String interfaceTimeZoneId) {
+    private JsonNode prepareGHostTransJSONForReceiverOutForEcc6(GHostTrans gHostTrans, String interfaceTimeZoneId){
+        ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
+
+        setStringPropertyToJsonNode(gHostTransJSONObject, "BusinessUnit", gHostTrans.getBusinessUnit(), null, 4);
+        gHostTransJSONObject.put("DateCompleted", getFormattedDate(gHostTrans.getDateCompleted(), interfaceTimeZoneId)); // mandatory field
+        setStringPropertyToJsonNode(gHostTransJSONObject, "HostOrderNumber", gHostTrans.getHostOrderNumber(), null, 12);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "HostOrganization", gHostTrans.getHostOrganization(), "", 4); // mandatory field
+        setNumericPropertyToJsonNode(gHostTransJSONObject, "HostPoKey", gHostTrans.getHostPoKey(), 0L); // mandatory field
+        setStringPropertyToJsonNode(gHostTransJSONObject, "InspBy", gHostTrans.getInspBy(), null, 12);
+        setNumericPropertyToJsonNode(gHostTransJSONObject, "InspId", gHostTrans.getInspId(), null);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "InventoryUom", gHostTrans.getInventoryUom(), null, 3);
+        setNumericPropertyToJsonNode(gHostTransJSONObject, "LineNumber", gHostTrans.getLineNumber(), 0L); // mandatory field
+        setStringPropertyToJsonNode(gHostTransJSONObject, "Location", gHostTrans.getLocation(), "", 4); // mandatory field
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationAccept", gHostTrans.getLocationAccept(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationAcceptBin", gHostTrans.getLocationAcceptBin(), null, 10);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationDit", gHostTrans.getLocationDit(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationDitBin", gHostTrans.getLocationDitBin(), null, 10);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationMrb", gHostTrans.getLocationMrb(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationMrbBin", gHostTrans.getLocationMrbBin(), null, 10);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationReject", gHostTrans.getLocationReject(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationRejectBin", gHostTrans.getLocationRejectBin(), null, 10);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationScrap", gHostTrans.getLocationScrap(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationScrapBin", gHostTrans.getLocationScrapBin(), null, 10);
+        setNumericPropertyToJsonNode(gHostTransJSONObject, "OrigLotQty", gHostTrans.getOrigLotQty(), BigDecimal.ZERO);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "PartNumber", gHostTrans.getPartNumber(), "", 18); // mandatory field
+        setNumericPropertyToJsonNodeIfStringIsActuallyNumeric(gHostTransJSONObject, "PersonnelId", gHostTrans.getPersonnelId(), null);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "QaOrderNumber", gHostTrans.getQaOrderNumber(), null, 25);
+        setNumericPropertyToJsonNode(gHostTransJSONObject, "QtyAccepted", null, BigDecimal.ZERO); // mandatory field. initially setting quantity to 0. will be updated later.
+        setNumericPropertyToJsonNodeIfStringIsActuallyNumeric(gHostTransJSONObject, "ReasonCdReject", gHostTrans.getReasonCdReject(), null);
+        setNumericPropertyToJsonNodeIfStringIsActuallyNumeric(gHostTransJSONObject, "ReasonCdScrap", gHostTrans.getReasonCdScrap(), null);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "Warehouse", gHostTrans.getWarehouse(), null, 4);
+
+        return gHostTransJSONObject;
+    }
+
+    private JsonNode prepareGHostTransDispJSONForReceiverOut (ObjectNode gHostTransJSONObject, GHostTransDisp gHostTransDisp, String interfaceTimeZoneId, String mrpVersion) {
+        ObjectNode gHostTransDispJsonObject;
+        if(mrpVersion.equals(EnumTypes.MRP_VERSION.ECC60EHP7.getValue())){
+            gHostTransDispJsonObject = prepareGHostTransDispJSONForReceiverOutForEcc6(gHostTransDisp, interfaceTimeZoneId);
+        } else {
+            gHostTransDispJsonObject = prepareGHostTransDispJSONForReceiverOutForHana(gHostTransDisp, interfaceTimeZoneId);
+        }
+        return JsonHelper.mergeJSON(gHostTransJSONObject, gHostTransDispJsonObject);
+    }
+
+    private ObjectNode prepareGHostTransDispJSONForReceiverOutForHana(GHostTransDisp gHostTransDisp, String interfaceTimeZoneId){
         ObjectNode gHostTransDispJsonObject = objectMapper.createObjectNode();
         String disposition = "D".equals(gHostTransDisp.getDisposition()) ? "N" : gHostTransDisp.getDisposition();
         gHostTransDispJsonObject.put("SERIAL_NUM", convertToString(gHostTransDisp.getSerialNum()));
@@ -107,7 +163,18 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         gHostTransDispJsonObject.put("DISPOSITION", convertToString(disposition));
         Date currentDate = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
         gHostTransDispJsonObject.put("SHELF_LIFE_EXPIRE", dateFormatter.format(gHostTransDisp.getShelfLifeExpire() == null ? currentDate : gHostTransDisp.getShelfLifeExpire()));
-        return JsonHelper.mergeJSON(gHostTransJSONObject, gHostTransDispJsonObject);
+        return gHostTransDispJsonObject;
+    }
+
+    private ObjectNode prepareGHostTransDispJSONForReceiverOutForEcc6(GHostTransDisp gHostTransDisp, String interfaceTimeZoneId){
+        ObjectNode gHostTransDispJsonObject = objectMapper.createObjectNode();
+        String disposition = "D".equals(gHostTransDisp.getDisposition()) ? "N" : gHostTransDisp.getDisposition();
+        setStringPropertyToJsonNode(gHostTransDispJsonObject, "Disposition", disposition, null, 1);
+        setStringPropertyToJsonNode(gHostTransDispJsonObject, "LotCode", gHostTransDisp.getLotCode(), null, 10);
+        setStringPropertyToJsonNode(gHostTransDispJsonObject, "SerialNum", gHostTransDisp.getSerialNum(), null, 8);
+        Date currentDate = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
+        gHostTransDispJsonObject.put("ShelfLifeExpire", dateFormatter.format(gHostTransDisp.getShelfLifeExpire() == null ? currentDate : gHostTransDisp.getShelfLifeExpire()));
+        return gHostTransDispJsonObject;
     }
 
     @Override
@@ -131,7 +198,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                     break;
                 }
                 uniqueIdentifier = "Host Transaction - Trans Id: " + gHostTrans.getTransId() + ", QA Order Number: " + gHostTrans.getQaOrderNumber();
-                JsonNode gHostTransJSONObject = prepareGHostTransJSONForReceiverOut(gHostTrans, interfaceTimeZoneId);
+                JsonNode gHostTransJSONObject = prepareGHostTransJSONForReceiverOut(gHostTrans, interfaceTimeZoneId, agentInfo.getMrpVersion());
                 String errorMsg = "";
                 String status = null;
                 List<GHostTransDisp> gHostTransDispList = gHostTransDispDAO.getGHostTransDispByGHostTrans(gHostTrans);
@@ -139,8 +206,8 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                     gHostTransDispList = generateDispositionFromGHostTrans(gHostTrans);
                 }
                 for(GHostTransDisp gHostTransDisp : gHostTransDispList) {
-                    JsonNode receiverOutJson = prepareGHostTransDispJSONForReceiverOut((ObjectNode) gHostTransJSONObject, gHostTransDisp, interfaceTimeZoneId);
-                    updateReceiverOutQuantityInJSON((ObjectNode) receiverOutJson, gHostTrans, gHostTransDisp.getDisposition());
+                    JsonNode receiverOutJson = prepareGHostTransDispJSONForReceiverOut((ObjectNode) gHostTransJSONObject, gHostTransDisp, interfaceTimeZoneId, agentInfo.getMrpVersion());
+                    updateReceiverOutQuantityInJSON((ObjectNode) receiverOutJson, gHostTrans, gHostTransDisp.getDisposition(), agentInfo.getMrpVersion());
                     logger.debug("Receiver Out Record :");
                     logger.debug(gHostTransJSONObject.toString());
                     agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver Out Record \n" + receiverOutJson.toString() , logDTO.getLogs());
@@ -177,7 +244,15 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         return response;
     }
 
-    private void updateReceiverOutQuantityInJSON(ObjectNode receiverOutJson, GHostTrans gHostTrans, String disposition) {
+    private void updateReceiverOutQuantityInJSON(ObjectNode receiverOutJson, GHostTrans gHostTrans, String disposition, String mrpVersion) {
+        if(mrpVersion.equals(EnumTypes.MRP_VERSION.ECC60EHP7.getValue())){
+            updateReceiverOutQuantityInJSONForEcc6(receiverOutJson, gHostTrans, disposition);
+        } else{
+            updateReceiverOutQuantityInJSONForHana(receiverOutJson, gHostTrans, disposition);
+        }
+    }
+
+    private void updateReceiverOutQuantityInJSONForHana(ObjectNode receiverOutJson, GHostTrans gHostTrans, String disposition){
         switch (disposition) {
             case "A":
                 receiverOutJson.put("QTY_ACCEPTED", convertToString(gHostTrans.getQtyAccepted()));
@@ -193,6 +268,28 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 break;
             case "D":
                 receiverOutJson.put("QTY_DESTROYED", convertToString(gHostTrans.getQtyDestroyed()));
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void updateReceiverOutQuantityInJSONForEcc6(ObjectNode receiverOutJson, GHostTrans gHostTrans, String disposition){
+        switch (disposition) {
+            case "A":
+                setNumericPropertyToJsonNode(receiverOutJson, "QtyAccepted", gHostTrans.getQtyAccepted(), BigDecimal.ZERO);
+                break;
+            case "R":
+                setNumericPropertyToJsonNode(receiverOutJson, "QtyRejected", gHostTrans.getQtyRejected(), BigDecimal.ZERO);
+                break;
+            case "S":
+                setNumericPropertyToJsonNode(receiverOutJson, "QtyScrap", gHostTrans.getQtyScrap(), BigDecimal.ZERO);
+                break;
+            case "N":
+                setNumericPropertyToJsonNode(receiverOutJson, "QtyMrb", gHostTrans.getQtyMrb(), BigDecimal.ZERO);
+                break;
+            case "D":
+                setNumericPropertyToJsonNode(receiverOutJson, "QtyDestroyed", gHostTrans.getQtyDestroyed(), BigDecimal.ZERO);
                 break;
             default:
                 break;
@@ -313,15 +410,21 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         return true;
     }
 
-    private JsonNode prepareGHostTransJSONForMaterialTransaction(GHostTrans gHostTrans, String interfaceTimeZoneId) {
+    private JsonNode prepareGHostTransJSONForMaterialTransaction(GHostTrans gHostTrans, String interfaceTimeZoneId, String mrpVersion) {
+        if(mrpVersion.equals(EnumTypes.MRP_VERSION.ECC60EHP7.getValue())){
+            return prepareGHostTransJSONForMaterialTransactionForEcc6(gHostTrans, interfaceTimeZoneId);
+        } else{
+            return prepareGHostTransJSONForMaterialTransactionForHana(gHostTrans, interfaceTimeZoneId);
+        }
+    }
+
+    private JsonNode prepareGHostTransJSONForMaterialTransactionForHana(GHostTrans gHostTrans, String interfaceTimeZoneId){
         ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
         gHostTransJSONObject.put("QTY_ACCEPTED", convertToString(gHostTrans.getQtyAccepted() == null ? BigDecimal.ZERO : gHostTrans.getQtyAccepted()));
         gHostTransJSONObject.put("QTY_REJECTED", convertToString(gHostTrans.getQtyRejected() == null ? BigDecimal.ZERO : gHostTrans.getQtyRejected()));
         gHostTransJSONObject.put("QTY_SCRAP", convertToString(gHostTrans.getQtyScrap() == null ? BigDecimal.ZERO : gHostTrans.getQtyScrap()));
         gHostTransJSONObject.put("QTY_MRB", convertToString(gHostTrans.getQtyMrb() == null ? BigDecimal.ZERO : gHostTrans.getQtyMrb()));
-        Date dateCompleted = gHostTrans.getDateCompleted() == null ? dateUtils.getCurrentUTCDate(): gHostTrans.getDateCompleted();
-        Date dateCompletedInInterfaceTimeZone = dateUtils.convertTimeZone(dateCompleted, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
-        gHostTransJSONObject.put("DATE_COMPLETED", timeStampFormatter.format(dateCompletedInInterfaceTimeZone));
+        gHostTransJSONObject.put("DATE_COMPLETED", getFormattedDate(gHostTrans.getDateCompleted(), interfaceTimeZoneId));
         gHostTransJSONObject.put("LOCATION", convertToString(gHostTrans.getLocation()));
         gHostTransJSONObject.put("INSP_ID", convertToString(gHostTrans.getInspId()));
         gHostTransJSONObject.put("INSP_BY", convertToString(gHostTrans.getInspBy()));
@@ -346,10 +449,100 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         return gHostTransJSONObject;
     }
 
-    private JsonNode prepareGHostTransDispJSONForMaterialTransction(ObjectNode gHostTransJSONObject, GHostTransDisp gHostTransDisp) {
+    private JsonNode prepareGHostTransJSONForMaterialTransactionForEcc6(GHostTrans gHostTrans, String interfaceTimeZoneId){
+        ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
+        // mandatory fields
+        // TODO: what should be the default values?
+        setStringPropertyToJsonNode(gHostTransJSONObject, "HostOrderNumber", gHostTrans.getHostOrderNumber(), "", 12);
+        gHostTransJSONObject.put("DateCompleted", getFormattedDate(gHostTrans.getDateCompleted(), interfaceTimeZoneId));
+        setStringPropertyToJsonNode(gHostTransJSONObject, "PartNumber", gHostTrans.getPartNumber(), "", 18);
+        setNumericPropertyToJsonNode(gHostTransJSONObject, "QtyAccepted", gHostTrans.getQtyAccepted(), BigDecimal.ZERO);
+        // optional fields
+        setStringPropertyToJsonNode(gHostTransJSONObject, "InspBy", gHostTrans.getInspBy(), null, 12);
+        setNumericPropertyToJsonNode(gHostTransJSONObject, "InspId", gHostTrans.getInspId(), null);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "InventoryUom", gHostTrans.getInventoryUom(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "Location", gHostTrans.getLocation(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationAccept", gHostTrans.getLocationAccept(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationAcceptBin", gHostTrans.getLocationAcceptBin(), null, 10);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationDit", gHostTrans.getLocationDit(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationDitBin", gHostTrans.getLocationDitBin(), null, 10);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationMrb", gHostTrans.getLocationMrb(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationMrbBin", gHostTrans.getLocationMrbBin(), null, 10);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationReject", gHostTrans.getLocationReject(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationRejectBin", gHostTrans.getLocationRejectBin(), null, 10);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationScrap", gHostTrans.getLocationScrap(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LocationScrapBin", gHostTrans.getLocationScrapBin(), null, 10);
+        setNumericPropertyToJsonNode(gHostTransJSONObject, "OrigLotQty", gHostTrans.getOrigLotQty(), null);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "PersonnelId", gHostTrans.getPersonnelId(), null, 12);
+        setNumericPropertyToJsonNode(gHostTransJSONObject, "QtyDestroyed", gHostTrans.getQtyDestroyed(), null);
+        setNumericPropertyToJsonNode(gHostTransJSONObject, "QtyMrb", gHostTrans.getQtyMrb(), null);
+        setNumericPropertyToJsonNode(gHostTransJSONObject, "QtyRejected", gHostTrans.getQtyRejected(), null);
+        setNumericPropertyToJsonNode(gHostTransJSONObject, "QtyScrap", gHostTrans.getQtyScrap(), null);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "ReasonCdReject", gHostTrans.getReasonCdReject(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "ReasonCdScrap", gHostTrans.getReasonCdScrap(), null, 4);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "Warehouse", gHostTrans.getWarehouse(), null, 4);
+        return gHostTransJSONObject;
+    }
+
+    private void setStringPropertyToJsonNode(ObjectNode node, String propertyName, String propertyValue, String defaultValue, int allowedLength) {
+        if(!isNullorEmpty(propertyValue)) {
+            node.put(propertyName, StringUtils.substring(propertyValue, 0, allowedLength));
+        } else if(!isNullorEmpty(defaultValue)) {
+            node.put(propertyName, StringUtils.substring(defaultValue, 0, allowedLength));
+        }
+    }
+
+    private void setNumericPropertyToJsonNode(ObjectNode node, String propertyName, BigDecimal propertyValue, BigDecimal defaultValue){
+        if(!isNull(propertyValue)){
+            node.put(propertyName, convertToString(propertyValue));
+        } else if(!isNull(defaultValue)){
+            node.put(propertyName, convertToString(defaultValue));
+        }
+    }
+
+    private void setNumericPropertyToJsonNode(ObjectNode node, String propertyName, Long propertyValue, Long defaultValue){
+        if(!isNull(propertyValue)){
+            node.put(propertyName, convertToString(propertyValue));
+        } else if(!isNull(defaultValue)){
+            node.put(propertyName, convertToString(defaultValue));
+        }
+    }
+
+    private void setNumericPropertyToJsonNodeIfStringIsActuallyNumeric(ObjectNode node, String propertyName, String propertyValue, Long defaultValue){
+        if(!isNullorEmpty(propertyValue) && NumberUtils.isCreatable(propertyValue)) {
+            node.put(propertyName, propertyValue);
+        } else if(!isNull(defaultValue)){
+            node.put(propertyName, convertToString(defaultValue));
+        }
+    }
+
+    private String getFormattedDate(Date date, String interfaceTimeZoneId) {
+        if(date == null){
+            date = dateUtils.getCurrentUTCDate();
+        }
+        Date dateCompletedInInterfaceTimeZone = dateUtils.convertTimeZone(date, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
+        return timeStampFormatter.format(dateCompletedInInterfaceTimeZone);
+    }
+
+    private JsonNode prepareGHostTransDispJSONForMaterialTransction(ObjectNode gHostTransJSONObject, GHostTransDisp gHostTransDisp, String mrpVersion) {
+        if(mrpVersion.equals(EnumTypes.MRP_VERSION.ECC60EHP7.getValue())){
+            return prepareGHostTransDispJSONForMaterialTransctionForEcc6(gHostTransJSONObject, gHostTransDisp);
+        } else{
+            return prepareGHostTransDispJSONForMaterialTransctionForHana(gHostTransJSONObject, gHostTransDisp);
+        }
+    }
+
+    private JsonNode prepareGHostTransDispJSONForMaterialTransctionForHana(ObjectNode gHostTransJSONObject, GHostTransDisp gHostTransDisp) {
         gHostTransJSONObject.put("SERIAL_NUM", convertToString(gHostTransDisp.getSerialNum()));
         gHostTransJSONObject.put("LOT_CODE", convertToString(gHostTransDisp.getLotCode()));
         gHostTransJSONObject.put("DISPOSITION", convertToString(gHostTransDisp.getDisposition()));
+        return gHostTransJSONObject;
+    }
+
+    private JsonNode prepareGHostTransDispJSONForMaterialTransctionForEcc6(ObjectNode gHostTransJSONObject, GHostTransDisp gHostTransDisp) {
+        setStringPropertyToJsonNode(gHostTransJSONObject, "SerialNum", gHostTransDisp.getSerialNum(), null, 8);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "LotCode", gHostTransDisp.getLotCode(), null, 10);
+        setStringPropertyToJsonNode(gHostTransJSONObject, "Disposition", gHostTransDisp.getDisposition(), null, 1);
         return gHostTransJSONObject;
     }
 
@@ -378,7 +571,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                         "  for Work Order " + gHostTrans.getQaOrderNumber() + ", Component Part Number " + gHostTrans.getPartNumber() + " Quantity:  "
                         + gHostTrans.getQtyAccepted();
 
-                JsonNode gHostTransJSONObject = prepareGHostTransJSONForMaterialTransaction(gHostTrans, interfaceTimeZoneId);
+                JsonNode gHostTransJSONObject = prepareGHostTransJSONForMaterialTransaction(gHostTrans, interfaceTimeZoneId, agentInfo.getMrpVersion());
                 GHostTransDisp gHostTransDisp = gHostTransDispDAO.getGHostTransDisp(gHostTrans.getGHostTransPk(), agentInfo);
                 if(gHostTransDisp == null){
                     String errorMsg = "TCM Material Allocation Record Failed: No G Host Trans Disp record is associated with G HOST TRANS record.";
@@ -387,18 +580,23 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                     continue;
                 }
 
-                JsonNode materialTransactionJSON = prepareGHostTransDispJSONForMaterialTransction((ObjectNode) gHostTransJSONObject, gHostTransDisp);
+                JsonNode materialTransactionJSON = prepareGHostTransDispJSONForMaterialTransction((ObjectNode) gHostTransJSONObject, gHostTransDisp, agentInfo.getMrpVersion());
                 logger.debug("Material Transaction Record :");
                 logger.debug(gHostTransJSONObject.toString());
                 agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Material TransactionRecord \n" + materialTransactionJSON.toString() , logDTO.getLogs());
 
                 Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, materialTransactionJSON, logDTO);
-                if ("N".equals(responseStatus.getLeft())) {
+                String status = responseStatus.getLeft();
+                String errorMessage = responseStatus.getRight();
+                if ("N".equals(status)) {
                     break;
                 }
-                gHostTrans.setTranstat(responseStatus.getLeft());
-                gHostTrans.setErrorMsg(responseStatus.getRight());
+                gHostTrans.setTranstat(isNullorEmpty(errorMessage) ? "C" : "E");
+                gHostTrans.setErrorMsg(errorMessage);
+                if (!isNullorEmpty(errorMessage)) {
+                    interfaceAgentNotificationService.handleAgentNotifications(errorMessage, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                }
                 gHostTransDAO.saveOrUpdate(gHostTrans);
             }
         } catch (Exception ex) {
