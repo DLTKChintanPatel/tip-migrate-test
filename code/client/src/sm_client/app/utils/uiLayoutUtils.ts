@@ -155,7 +155,7 @@ class UiLayoutUtils {
         for (let i = 0; i < savedLayoutIds.length; i++) {
             if (defaultLayoutTemp.indexOf(savedLayoutIds[i]) == -1 && allSavedElements.get(savedLayoutIds[i]) && allDefaultElements.get(savedLayoutIds[i])) {
                 //It means element is moved from other section to current section
-                mergedLayout.push(lodash.clone(allDefaultElements.get(savedLayoutIds[i])));
+                mergedLayout.push({...lodash.clone(allDefaultElements.get(savedLayoutIds[i])), ...lodash.clone(allSavedElements.get(savedLayoutIds[i]))});
             }
         }
         //Case 4
