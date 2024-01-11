@@ -2649,7 +2649,7 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <input id="transactMaterialModalTransactionQuantity" type="number" [disabled]="disableToalQtyToAllocate" 
-                                    class="form-control no-spin" name="none" [ngModel]="transactMaterialModalTransactionQuantity" autocomplete="off" 
+                                    class="form-control no-spin" name="none" [(ngModel)]="transactMaterialModalTransactionQuantity" autocomplete="off" 
                                     (ngModelChange)="updateTransactMaterialModalTransactionQuantity($event)"/>
                                 </div>
                             </div>
