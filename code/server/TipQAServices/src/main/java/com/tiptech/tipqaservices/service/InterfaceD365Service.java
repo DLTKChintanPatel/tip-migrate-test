@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
@@ -19,6 +20,9 @@ public class InterfaceD365Service extends InterfaceERPService {
     public SimpleDateFormat timeStampFormatterForHost = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
     public SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd");
     private final String OUT_BOUND_STRING_PREFIX = "api/services";
+    
+    @Autowired
+    D365AgentServiceName d365AgentServiceName;
 
     public D365RestService getD365RestService(AgentInfoDTO agentInfo) throws Exception {
         D365RestService restService = new D365RestService();
@@ -70,7 +74,6 @@ public class InterfaceD365Service extends InterfaceERPService {
     }
 
     public String getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE agentName, AgentInfoDTO agentInfo) {
-        D365AgentServiceName d365AgentServiceName = new D365AgentServiceName();
         String agentUrl = "";
         switch (agentName) {
             case PERSONNEL:
