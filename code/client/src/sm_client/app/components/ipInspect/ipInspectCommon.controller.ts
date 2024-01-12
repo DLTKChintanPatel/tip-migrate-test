@@ -585,6 +585,7 @@ export class IpInspectCommonController extends BaseComponentController {
                                     });
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
+                                    value.memoTextOriginal = "";
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
                                     if (isFromOtherModule) {
