@@ -18,6 +18,8 @@ DECLARE
   no_data_found EXCEPTION;
   primary_key_exist EXCEPTION;
   object_not_exists EXCEPTION;
+  object_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(object_exists, -955);
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
   PRAGMA EXCEPTION_INIT(primary_key_exist, -2260);
   PRAGMA EXCEPTION_INIT(no_data_found, 100);
