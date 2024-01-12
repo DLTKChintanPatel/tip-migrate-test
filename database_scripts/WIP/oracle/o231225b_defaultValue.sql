@@ -16,7 +16,7 @@ DECLARE
   table_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 BEGIN
-  filename := 'o-dflt-val-1';
+  filename := 'o-mis-dft-val-1';
   res := update_begin_step(filename, '10.17.1');
   if res = 1 then
     Begin

@@ -19,7 +19,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_list_indexed, -1408);
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
 BEGIN
-  filename := 'o-arm-idx-1';
+  filename := 'o-mis-arm-idx-1';
   res := update_begin_step(filename, '10.17.1');
   if res = 1 then
     Begin

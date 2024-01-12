@@ -24,7 +24,7 @@ DECLARE
 
 
 BEGIN
-  filename := 'o-pk-1';
+  filename := 'o-mis-add-pk-1';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
