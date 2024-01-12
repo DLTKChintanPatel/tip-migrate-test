@@ -1603,6 +1603,7 @@ public class TCMInventoryMasterService {
             inventory.setReasonForAdjustment(getHtmlRemovedReasonForAdjustment(req.getCommentText()));
         } else if (!isNull(req.getNewRemainingContainerQty())) {
             inventory.setRemainingContainerQty(req.getNewRemainingContainerQty());
+            inventory.setReasonForAdjustment(getHtmlRemovedReasonForAdjustment(req.getCommentText()));
         }
 
         if(!isNull(req.getNewStorageLifeExpirationDate())) {
@@ -2441,7 +2442,7 @@ public class TCMInventoryMasterService {
                     long mtsn = memoService.saveMemo("TCM", req.getBusinessUnit(), existingMemoText, inventory.getCommentMtsn());
                     inventory.setCommentMtsn(mtsn);
                     
-                    if (isNull(req.getRemainingContainerQtyUpdate()) || !BigDecimal.ZERO.equals(req.getRemainingContainerQtyUpdate())) {
+                    if (!isNull(req.getRemainingContainerQtyUpdate()) || !BigDecimal.ZERO.equals(req.getRemainingContainerQtyUpdate())) {
                         inventory.setReasonForAdjustment(getHtmlRemovedReasonForAdjustment(req.getMassComments()));
                     }
                 }
