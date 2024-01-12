@@ -32,9 +32,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-        ---Mismatch in Oracle End
 
-        --10. CA_6M_POPUP Cut
+        -- CA_6M_POPUP Cut
         BEGIN
             Execute IMMEDIATE 'CREATE UNIQUE INDEX CA_6M_POPUP_PK ON CA_6M_POPUP (CA_6M_POPUP_PK)';
         EXCEPTION
@@ -42,7 +41,7 @@ BEGIN
             NULL;
         END;
 
-        --13. G_DM_VENDOR_REL_HIST
+        -- G_DM_VENDOR_REL_HIST
 		BEGIN
 		    Execute IMMEDIATE 'DROP INDEX G_DM_VENDOR_REL_HIST001';
 		EXCEPTION
@@ -57,7 +56,6 @@ BEGIN
             NULL;
         END;
 
-        ---Mismatch in Oracle End
 	        
 		--AC_ID_ASSOCIATION
 		BEGIN

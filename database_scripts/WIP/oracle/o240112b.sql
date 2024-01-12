@@ -31,7 +31,6 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	
 -- ----------------------------------------------------------------------------------------------------------------
--- Asif starts here
   -- Table: FME_TYPE
     BEGIN
 			Execute IMMEDIATE 'ALTER TABLE FME_TYPE MODIFY REQ_TASK_ACTION_DUE_DATE DEFAULT ''T''';
@@ -379,9 +378,8 @@ BEGIN
         NULL;
     END;
     
--- Asif ends here
-------------------------------------------------------------------------------------------------------------------------------------------------
 
+  -- Table: AM_TYPE_EXT
     BEGIN
 			Execute IMMEDIATE 'ALTER TABLE AM_TYPE_EXT MODIFY NOTI_TEMPLT_WARN_USER DEFAULT ''DEFAULT AM NOTIFICATION TEMPLATE''';
     EXCEPTION
@@ -427,15 +425,7 @@ BEGIN
         NULL;
     END;
 
-    BEGIN
-			Execute IMMEDIATE 'ALTER TABLE G_SETUP MODIFY NON_PROD_MEGA_COLOR DEFAULT ''#364150''';
-    EXCEPTION
-      WHEN table_not_exists THEN
-        NULL;
-      WHEN column_not_exists THEN
-        NULL;
-    END;
-
+    -- STG_ALT_ITEM:
     BEGIN
 			Execute IMMEDIATE 'ALTER TABLE STG_ALT_ITEM MODIFY R_STATUS DEFAULT ''A''';
     EXCEPTION
@@ -472,6 +462,8 @@ BEGIN
         NULL;
     END;
 
+
+    -- STG_PO_LINE_ITEM
     BEGIN
 			Execute IMMEDIATE 'ALTER TABLE STG_PO_LINE_ITEM MODIFY RELEASE_NUM DEFAULT 0';
     EXCEPTION

@@ -37,22 +37,7 @@ Begin
 	IF @cnt >= 1
 	BEGIN
 		DROP TABLE SFE_RECORD_TOOLS;
-	END 
-
-  --   --RI_RECORD_EXT TODO:
-  --   IF OBJECT_ID (N'RI_RECORD_EXT', N'U') IS NOT NULL DROP TABLE RI_RECORD_EXT;
-
-  --   --G_AGENT_LOG_DETAIL
-  --   SET @ex = dbo.tableExists('G_AGENT_LOG_DETAIL');
-	-- IF @ex >= 1
-	-- BEGIN
-	-- 	DROP TABLE G_AGENT_LOG_DETAIL;
-	-- END 
-
-  --   --RI_TRANSACT_EXT
-  --   if exists (select * from sysobjects where name = 'RI_TRANSACT_EXT')
-  --   DROP TABLE RI_TRANSACT_EXT;
-    
+	END
    
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
