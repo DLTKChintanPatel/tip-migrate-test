@@ -1,22 +1,18 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2022
+   Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 10/11/2023
-   versions: 10.17.1
-   issue: 2019372
-   desc: If we want to drop index that is already present as primary key constraint then we need to the following
-   		1. drop constraints for the target table
-   		2. drop index
-		3. add primary key constraint (by adding primary key constraint unique index will be automatically added)
-		4. add foreign key constraint (if needed)
+   date: 01/12/2024
+   versions: 10.18
+   issue: 2059249
+   desc: drop and add primary key constraints
 */
 
-DECLARE @filename varchar(15)
+DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
 DECLARE @cname  NVARCHAR(128)
-select @filename = 'm-mis-pk-cons-1'
+select @filename = 'm24011e'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1

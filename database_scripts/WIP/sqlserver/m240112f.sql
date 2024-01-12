@@ -1,18 +1,18 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2023
-    mods by: TIP
-       date: 12/32/2023
+   Copyright (C) TIP Technologies, Inc. 1989-2024
+   mods by: Enosis
+   date: 01/12/2024
    versions: 10.18
-      issue: 
-       desc: Add Primary key for DATA_SEGMENT_SUP_OVERRIDE
+   issue: 2059249
+   desc: Add Primary key for DATA_SEGMENT_SUP_OVERRIDE
 */
 
-DECLARE @filename varchar(15)
+DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
 DECLARE @ex int
-select @filename = 'm-mis-pk-1'
+select @filename = 'm240112f'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1

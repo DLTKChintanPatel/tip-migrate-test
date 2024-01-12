@@ -1,18 +1,18 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2023
-    mods by: TIP
-       date: 12/32/2023
+   Copyright (C) TIP Technologies, Inc. 1989-2024
+   mods by: Enosis
+   date: 01/12/2024
    versions: 10.18
-      issue: 
+   issue: 2059249
        desc: Add Foreign key for AC_SECURITY_GROUP_EXT
 */
 
-DECLARE @filename varchar(15)
+DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
 DECLARE @ConstraintName nvarchar(200)
-select @filename = 'm-mis-fk-1'
+select @filename = 'm240112g'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1

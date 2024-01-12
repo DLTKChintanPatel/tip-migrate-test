@@ -1,17 +1,17 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2022
+   Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 10/11/2023
-   versions: 10.17.1
-   issue: 2019372
+   date: 01/12/2024
+   versions: 10.18
+   issue: 2059249
    desc:  Add AM_COMM_TO_CRIT002 as an non-clustered unique index  in AM_COMM_TO_CRIT table.
 */
 
-DECLARE @filename varchar(15)
+DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm-mis-arm-idx-1'
+select @filename = 'm240112h'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1

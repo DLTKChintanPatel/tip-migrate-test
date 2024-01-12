@@ -1,11 +1,11 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2020
+   Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 
-   versions: 
-   issue: 
-   desc: 
+   date: 01/12/2024
+   versions: 10.18
+   issue: 2059249
+   desc: script to modify default value and drop column
 */
 
 if object_id('tipsp_RemoveDefault', 'P') is not null drop procedure tipsp_RemoveDefault;
@@ -34,10 +34,10 @@ as
 go
 
 
-DECLARE @filename varchar(15)
+DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'm-mis-dfl-val-1'
+select @filename = 'm240112b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 0
@@ -253,6 +253,15 @@ Begin
 	    execute tipsp_RemoveDefault STG_RECEIVER_DATES, SHIPMENT_NUM;
 		ALTER TABLE STG_RECEIVER_DATES ADD DEFAULT 1 FOR SHIPMENT_NUM;
     end;
+
+
+	--SN_SETUP
+	set @cnt = dbo.columnExists('SN_SETUP', 'ALW_OVERCONSUM_WOPL_UPD_CONFIG');
+	if @cnt > 0
+	begin
+		execute tipsp_RemoveDefault SN_SETUP, ALW_OVERCONSUM_WOPL_UPD_CONFIG;
+		ALTER TABLE SN_SETUP DROP COLUMN ALW_OVERCONSUM_WOPL_UPD_CONFIG;
+	end;
 	
 
 	-- ----------------------------------------------------------------------

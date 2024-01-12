@@ -1,17 +1,17 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2022
+   Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 01/08/2024
-   versions: 10.17.1
-   issue: 
+   date: 01/12/2024
+   versions: 10.18
+   issue: 2059249
    desc:  Dropping Tables that has no hbm file
 */
 
 DECLARE @filename varchar(15)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'm-mis-drp-tab-1'
+select @filename = 'm240112d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1
@@ -53,7 +53,6 @@ Begin
   --   if exists (select * from sysobjects where name = 'RI_TRANSACT_EXT')
   --   DROP TABLE RI_TRANSACT_EXT;
     
-
    
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
