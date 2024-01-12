@@ -5,7 +5,7 @@
    date: 01/12/2024
    versions: 10.18
    issue: 2059249
-   desc: Add Primary key for DATA_SEGMENT_SUP_OVERRIDE
+   desc: Add Primary key
 */
 
 DECLARE @filename varchar(10)

@@ -5,7 +5,7 @@
    date: 01/12/2024
    versions: 10.18
    issue: 2059249
-   desc:  Add index in IP_SKIP_LOT_AUDIT table.
+   desc:  script to add indexes
 */
 
 DECLARE @filename varchar(10)

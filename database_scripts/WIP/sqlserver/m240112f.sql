@@ -5,7 +5,7 @@
    date: 01/12/2024
    versions: 10.18
    issue: 2059249
-       desc: Add Foreign key for AC_SECURITY_GROUP_EXT
+       desc: script to add Foreign key
 */
 
 DECLARE @filename varchar(10)

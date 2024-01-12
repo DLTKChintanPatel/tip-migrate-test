@@ -5,14 +5,12 @@
    date: 01/12/2024
    versions: 10.18
    issue: 2059249
-   desc: 
+   desc: Dropping Tables that has no hbm file
 */
 
 DECLARE
   filename varchar(10);
   res NUMBER;
-  column_not_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 
 BEGIN
   filename := 'o240112c';
@@ -29,12 +27,8 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  
-	   BEGIN
-		Execute Immediate 'ALTER TABLE SN_SETUP DROP COLUMN ALW_OVERCONSUM_WOPL_UPD_CONFIG';
-	  EXCEPTION
-	    WHEN column_not_exists THEN
-		  NULL;
-	  END;
+    -- Placeholder script for oracle. 
+	  
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

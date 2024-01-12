@@ -5,7 +5,7 @@
    date: 01/12/2024
    versions: 10.18
    issue: 2059249
-   desc:  Add G_PROGRAM_CODE_REL_PK as an non-clustered unique index  in G_PROGRAM_CODE_REL table.
+   desc:  change column length.
 */
 
 DECLARE 

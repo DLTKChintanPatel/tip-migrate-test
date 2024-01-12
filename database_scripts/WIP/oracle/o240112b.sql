@@ -5,7 +5,7 @@
    date: 01/12/2024
    versions: 10.18
    issue: 2059249
-   desc: Change default value of the columns REQUIRE_COMPLETE_CM, NON_PROD_MEGA_COLOR in the DM_TYPE_EXT_HIST, G_SETUP tables.
+   desc: script to modify default value and drop column
 */
 
 DECLARE 
@@ -536,11 +536,6 @@ BEGIN
     END;
 
 
-
-
-
-    
-		
 		-- RSK_PWADMIN
 		BEGIN
 			Execute IMMEDIATE 'ALTER TABLE RSK_PWADMIN MODIFY ALW_OVERRIDE_CA_REQ DEFAULT ''T''';
@@ -561,7 +556,13 @@ BEGIN
             NULL;
         END;
 		
-		
+    --SN_SETUP
+		BEGIN
+		Execute Immediate 'ALTER TABLE SN_SETUP DROP COLUMN ALW_OVERCONSUM_WOPL_UPD_CONFIG';
+	  EXCEPTION
+	    WHEN column_not_exists THEN
+		  NULL;
+	  END;
 
 	
 	  -- ----------------------------------------------------------------------
