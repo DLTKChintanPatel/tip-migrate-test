@@ -205,17 +205,17 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgPoLineItemClause;
     }
 
-    public StgVendor populateVendorFromJSON(JsonNode vendorObject, AgentInfoDTO agentInfo) {
+    public StgVendor populateVendorFromJSON(JsonNode vendorObject, AgentInfoDTO agentInfo) throws ParseException {
         StgVendor stgVendor = new StgVendor();
 
         stgVendor.generateDefaultValues(agentInfo);
         stgVendor.setSubtierType("P");
         stgVendor.setVNumber(vendorObject.get("VendorAccountNumber").asText());
-        stgVendor.setVName(vendorObject.get("VendorOrganizationName").asText()); // TODO: Field Name Given : NAME & TYPEID
-        stgVendor.setVType(vendorObject.get("VendorGroupId").asText()); // TODO: Field Name Given : NOTES & TYPEID
+        stgVendor.setVName(vendorObject.get("VendorOrganizationName").asText());
+        stgVendor.setVType(vendorObject.get("VendorGroupId").asText());
         stgVendor.setHostOrganization(vendorObject.get("dataAreaId").asText());
         stgVendor.setHostLastImportDate(new Date(vendorObject.get("TTCreatedDateTime_VendTable").asLong()));
-        stgVendor.setHostLastModifiedDate(new Date(vendorObject.get("TTCreatedDateTime_VendTable").asLong()));
+        stgVendor.setHostLastModifiedDate(getDateObjectFromHostRecord(vendorObject.get("TTModifiedDateTime_VendTable")));
         return stgVendor;
     }
 
@@ -237,6 +237,8 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgVendorSites.setContact1Phone(vendorSitesObject.get("PrimaryPhoneNumber").asText());
         stgVendorSites.setContact1Email(vendorSitesObject.get("PrimaryEmailAddress").asText());
         stgVendorSites.setvName2(vendorSitesObject.get("VendorSearchName").asText());
+        stgVendorSites.setSiteCode(vendorSitesObject.get("AddressDescription").asText());
+        stgVendorSites.setUseForReports("F");
 
         return stgVendorSites;
     }
