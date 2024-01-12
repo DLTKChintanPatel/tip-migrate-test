@@ -2918,6 +2918,8 @@ public class InterfaceToTipQaDataService {
                 Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
                 if(!newRecord && skipProcessOfWipOrCmpWO(stgWorkOrder.getWorkOrderStatus(), workOrder.getWorkOrderStatus(), businessUnitObject)) {
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, getLogOfSuppressionWORecord(workOrder.getWorkOrderStatus()), logs);
+                    stgWorkOrder.setrStatus("C");
+                    stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, logs);
                     continue;
                 }
                 if(!newRecord && !(workOrder.getOrderQty().equals(stgWorkOrder.getOrderQty()))) {
