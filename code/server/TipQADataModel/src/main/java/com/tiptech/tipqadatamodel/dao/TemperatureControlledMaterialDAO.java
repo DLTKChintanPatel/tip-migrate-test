@@ -486,7 +486,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         conditions.add(new QueryCondition(ConditionType.EQ, "statusType", "OUT"));
-        return queryList(TcmTransaction.class, conditions); // there will be only one active transaction out record for an inventory item number
+        return queryList(TcmTransaction.class, conditions);
     }
 
     public TcmTransaction getHighestSnTcmTransactionRecord(String inventoryItemNumber, String workOrder, String partNumber, List<String> buList, String statusType, Long transactionSn) {
