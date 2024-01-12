@@ -596,12 +596,13 @@ public class MainMenuActionListeners implements ActionListener {
                             misMatchList.add("\n\t" + foreignKey);
                         }
                     }
-                    if(!foreignKeyOnlyInDb.isEmpty()) {
-                        misMatchList.add("\n  Foreign Keys Found Only In the database, but not in the hibernates");
-                        for (String foreignKey : foreignKeyOnlyInDb) {
-                            misMatchList.add("\n\t" + foreignKey);
-                        }
-                    }
+//                    TODO: created ticket 2068537 to add foreign keys to the hibernate file. Need to un-comment this after resolving the ticket.
+//                    if(!foreignKeyOnlyInDb.isEmpty()) {
+//                        misMatchList.add("\n  Foreign Keys Found Only In the database, but not in the hibernates");
+//                        for (String foreignKey : foreignKeyOnlyInDb) {
+//                            misMatchList.add("\n\t" + foreignKey);
+//                        }
+//                    }
                     if(!primaryKeyOnlyInHbm.isEmpty()) {
                         misMatchList.add("\n  Primary Key Columns Found Only In the hibernates, but not in the database");
                         for (String primaryKey : primaryKeyOnlyInHbm) {
