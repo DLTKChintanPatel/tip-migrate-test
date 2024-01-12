@@ -47,42 +47,95 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-    --AM_TYPE_EXT
-	set @cnt = dbo.columnExists('AM_TYPE_EXT', 'NOTI_TEMPLT_WARN_USER');
-	if @cnt > 0
-	begin
-	  execute tipsp_RemoveDefault AM_TYPE_EXT, NOTI_TEMPLT_WARN_USER;
-	  ALTER TABLE AM_TYPE_EXT ADD DEFAULT 'DEFAULT AM NOTIFICATION TEMPLATE' FOR NOTI_TEMPLT_WARN_USER;
-	end;
-
-    set @cnt = dbo.columnExists('AM_TYPE_EXT', 'NOTI_TEMPLT_ASSIGNED');
-	if @cnt > 0
-	begin
-	  execute tipsp_RemoveDefault AM_TYPE_EXT, NOTI_TEMPLT_ASSIGNED;
-	  ALTER TABLE AM_TYPE_EXT ADD DEFAULT 'DEFAULT AM NOTIFICATION TEMPLATE' FOR NOTI_TEMPLT_ASSIGNED;
-	end;
-
-    set @cnt = dbo.columnExists('AM_TYPE_EXT', 'NOTI_TEMPLT_TO_BE_AUDITED');
-	if @cnt > 0
-	begin
-	  execute tipsp_RemoveDefault AM_TYPE_EXT, NOTI_TEMPLT_TO_BE_AUDITED;
-	  ALTER TABLE AM_TYPE_EXT ADD DEFAULT 'DEFAULT AM NOTIFICATION TEMPLATE' FOR NOTI_TEMPLT_TO_BE_AUDITED;
-	end;
-
-	set @cnt = dbo.columnExists('AM_TYPE_EXT', 'NOTI_TEMPLT_ESCALATION');
+	--DM_TYPE_EXT
+	set @cnt = dbo.columnExists('DM_TYPE_EXT', 'REQUIRE_COMPLETE_CM');
     if @cnt > 0
 	begin
-	   execute tipsp_RemoveDefault AM_TYPE_EXT, NOTI_TEMPLT_ESCALATION;
-	   ALTER TABLE AM_TYPE_EXT ADD DEFAULT 'DEFAULT AM NOTIFICATION TEMPLATE' FOR NOTI_TEMPLT_ESCALATION;
+	    execute tipsp_RemoveDefault DM_TYPE_EXT, REQUIRE_COMPLETE_CM;
+		ALTER TABLE DM_TYPE_EXT ADD DEFAULT 'F' FOR REQUIRE_COMPLETE_CM;
     end;
 
-	set @cnt = dbo.columnExists('AM_TYPE_EXT', 'USE_AM_TYPE_PASS_FAIL_CODE_REL');
+
+	--DM_TYPE_EXT_HIST
+	set @cnt = dbo.columnExists('DM_TYPE_EXT_HIST', 'REQUIRE_COMPLETE_CM');
     if @cnt > 0
 	begin
- 	    execute tipsp_RemoveDefault AM_TYPE_EXT, USE_AM_TYPE_PASS_FAIL_CODE_REL;
-        ALTER TABLE AM_TYPE_EXT ADD DEFAULT 'F' FOR USE_AM_TYPE_PASS_FAIL_CODE_REL;
+	    execute tipsp_RemoveDefault DM_TYPE_EXT_HIST, REQUIRE_COMPLETE_CM;
+		ALTER TABLE DM_TYPE_EXT_HIST ADD DEFAULT 'F' FOR REQUIRE_COMPLETE_CM;
     end;
 
+
+	--G_DASHBOARD_CONFIG_WEB
+	set @cnt = dbo.columnExists('G_DASHBOARD_CONFIG_WEB', 'IS_DEFINED');
+    if @cnt > 0
+	begin
+	    execute tipsp_RemoveDefault G_DASHBOARD_CONFIG_WEB, IS_DEFINED;
+		ALTER TABLE G_DASHBOARD_CONFIG_WEB ADD DEFAULT 'T' FOR IS_DEFINED;
+    end;
+
+
+	--G_PLANNING_APPROVAL_TYPE
+	set @cnt = dbo.columnExists('G_PLANNING_APPROVAL_TYPE', 'REQUIRE_COMPLETE_CM');
+    if @cnt > 0
+	begin
+	    execute tipsp_RemoveDefault G_PLANNING_APPROVAL_TYPE, REQUIRE_COMPLETE_CM;
+		ALTER TABLE G_PLANNING_APPROVAL_TYPE ADD DEFAULT 'F' FOR REQUIRE_COMPLETE_CM;
+    end;
+
+
+	--G_SETUP
+	set @cnt = dbo.columnExists('G_SETUP', 'NON_PROD_MEGA_COLOR');
+    if @cnt > 0
+	begin
+	    execute tipsp_RemoveDefault G_SETUP, NON_PROD_MEGA_COLOR;
+		ALTER TABLE G_SETUP ADD DEFAULT '#364150' FOR NON_PROD_MEGA_COLOR;
+    end;
+
+
+	--GT_TYPE
+	set @cnt = dbo.columnExists('GT_TYPE', 'REQUIRE_TOOL_CLASS');
+    if @cnt > 0
+	begin
+	    execute tipsp_RemoveDefault GT_TYPE, REQUIRE_TOOL_CLASS;
+		ALTER TABLE GT_TYPE ADD DEFAULT 'F' FOR REQUIRE_TOOL_CLASS;
+    end;
+
+
+	--GT_TYPE_HIST
+	set @cnt = dbo.columnExists('GT_TYPE_HIST', 'REQUIRE_TOOL_CLASS');
+    if @cnt > 0
+	begin
+	    execute tipsp_RemoveDefault GT_TYPE_HIST, REQUIRE_TOOL_CLASS;
+		ALTER TABLE GT_TYPE_HIST ADD DEFAULT 'F' FOR REQUIRE_TOOL_CLASS;
+    end;
+
+
+	--RI_PWADMIN
+	set @cnt = dbo.columnExists('RI_PWADMIN', 'ALW_APPROVE_INSP');
+    if @cnt > 0
+	begin
+	    execute tipsp_RemoveDefault RI_PWADMIN, ALW_APPROVE_INSP;
+		ALTER TABLE RI_PWADMIN ADD DEFAULT 'F' FOR ALW_APPROVE_INSP;
+    end;
+
+
+	--RI_SETUP
+	set @cnt = dbo.columnExists('RI_SETUP', 'LOCATION_ACCEPT_VALIDATE');
+    if @cnt > 0
+	begin
+	    execute tipsp_RemoveDefault RI_SETUP, LOCATION_ACCEPT_VALIDATE;
+		ALTER TABLE RI_SETUP ADD DEFAULT 'O' FOR LOCATION_ACCEPT_VALIDATE;
+    end;
+
+	
+	--RSK_PWADMIN
+	set @cnt = dbo.columnExists('RSK_PWADMIN', 'ALW_OVERRIDE_CA_REQ');
+    if @cnt > 0
+	begin
+	    execute tipsp_RemoveDefault RSK_PWADMIN, ALW_OVERRIDE_CA_REQ;
+		ALTER TABLE RSK_PWADMIN ADD DEFAULT 'T' FOR ALW_OVERRIDE_CA_REQ;
+    end;
+    
 
     -- STG_ALT_ITEM
 	set @cnt = dbo.columnExists('STG_ALT_ITEM', 'R_STATUS');
@@ -166,25 +219,6 @@ Begin
 		ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT 'TIPQA' FOR HOST_MRP_TYPE;
     end;
 
-
-
-    --RI_PWADMIN
-	set @cnt = dbo.columnExists('RI_PWADMIN', 'ALW_APPROVE_INSP');
-    if @cnt > 0
-	begin
-	    execute tipsp_RemoveDefault RI_PWADMIN, ALW_APPROVE_INSP;
-		ALTER TABLE RI_PWADMIN ADD DEFAULT 'F' FOR ALW_APPROVE_INSP;
-    end;
-
-	
-	--RSK_PWADMIN
-	set @cnt = dbo.columnExists('RSK_PWADMIN', 'ALW_OVERRIDE_CA_REQ');
-    if @cnt > 0
-	begin
-	    execute tipsp_RemoveDefault RSK_PWADMIN, ALW_OVERRIDE_CA_REQ;
-		ALTER TABLE RSK_PWADMIN ADD DEFAULT 'T' FOR ALW_OVERRIDE_CA_REQ;
-    end;
-
 	
 	--SPC_WECO_SETUP
 	set @cnt = dbo.columnExists('SPC_WECO_SETUP', 'WECO_9_SUCC_IN_ZONE_C');
@@ -192,24 +226,6 @@ Begin
 	begin
 	    execute tipsp_RemoveDefault SPC_WECO_SETUP, WECO_9_SUCC_IN_ZONE_C;
 		ALTER TABLE SPC_WECO_SETUP ADD DEFAULT 'F' FOR WECO_9_SUCC_IN_ZONE_C;
-    end;
-
-
-	--G_DASHBOARD_CONFIG_WEB
-	set @cnt = dbo.columnExists('G_DASHBOARD_CONFIG_WEB', 'IS_DEFINED');
-    if @cnt > 0
-	begin
-	    execute tipsp_RemoveDefault G_DASHBOARD_CONFIG_WEB, IS_DEFINED;
-		ALTER TABLE G_DASHBOARD_CONFIG_WEB ADD DEFAULT 'T' FOR IS_DEFINED;
-    end;
-
-
-	--G_PLANNING_APPROVAL_TYPE
-	set @cnt = dbo.columnExists('G_PLANNING_APPROVAL_TYPE', 'REQUIRE_COMPLETE_CM');
-    if @cnt > 0
-	begin
-	    execute tipsp_RemoveDefault G_PLANNING_APPROVAL_TYPE, REQUIRE_COMPLETE_CM;
-		ALTER TABLE G_PLANNING_APPROVAL_TYPE ADD DEFAULT 'F' FOR REQUIRE_COMPLETE_CM;
     end;
 
 
@@ -229,47 +245,9 @@ Begin
 		ALTER TABLE TCM_INVENTORY_HIST ADD DEFAULT '1' FOR MSL_LEVEL;
     end;
 
-
-	--G_SETUP
-	set @cnt = dbo.columnExists('G_SETUP', 'NON_PROD_MEGA_COLOR');
-    if @cnt > 0
-	begin
-	    execute tipsp_RemoveDefault G_SETUP, NON_PROD_MEGA_COLOR;
-		ALTER TABLE G_SETUP ADD DEFAULT '#364150' FOR NON_PROD_MEGA_COLOR;
-    end;
-
-	--DM_TYPE_EXT
-	set @cnt = dbo.columnExists('DM_TYPE_EXT', 'REQUIRE_COMPLETE_CM');
-    if @cnt > 0
-	begin
-	    execute tipsp_RemoveDefault DM_TYPE_EXT, REQUIRE_COMPLETE_CM;
-		ALTER TABLE DM_TYPE_EXT ADD DEFAULT 'F' FOR REQUIRE_COMPLETE_CM;
-    end;
-
-	--SN_SPEC_INSTRUCTIONS_EXT
-	set @cnt = dbo.columnExists('SN_SPEC_INSTRUCTIONS_EXT', 'PLAN_NUMBER');
-    if @cnt > 0
-	begin
-	    execute tipsp_RemoveDefault SN_SPEC_INSTRUCTIONS_EXT, PLAN_NUMBER;
-		ALTER TABLE SN_SPEC_INSTRUCTIONS_EXT ADD DEFAULT 0 FOR PLAN_NUMBER;
-    end;
-
-	set @cnt = dbo.columnExists('SN_SPEC_INSTRUCTIONS_EXT', 'PLAN_REVISION');
-    if @cnt > 0
-	begin
-	    execute tipsp_RemoveDefault SN_SPEC_INSTRUCTIONS_EXT, PLAN_REVISION;
-		ALTER TABLE SN_SPEC_INSTRUCTIONS_EXT ADD DEFAULT 0 FOR PLAN_REVISION;
-    end;
-
-	set @cnt = dbo.columnExists('SN_SPEC_INSTRUCTIONS_EXT', 'RECORD_CHANGED');
-    if @cnt > 0
-	begin
-	    execute tipsp_RemoveDefault SN_SPEC_INSTRUCTIONS_EXT, RECORD_CHANGED;
-		ALTER TABLE SN_SPEC_INSTRUCTIONS_EXT ADD DEFAULT 'F' FOR RECORD_CHANGED;
-    end;
+	
 
 	
-    
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
