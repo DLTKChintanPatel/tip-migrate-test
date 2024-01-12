@@ -3,7 +3,6 @@ import lodash from 'lodash'
 import { TipAttachmentBarComponent } from '../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiComponent } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipQaUiElement, TipQaUiElementId } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipQaUiElement } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import $log from 'hlog';
 import clone from 'clone';
 
