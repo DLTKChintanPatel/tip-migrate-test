@@ -246,7 +246,13 @@ Begin
     end;
 
 	
-
+	--STG_RECEIVER_DATES
+	set @cnt = dbo.columnExists('STG_RECEIVER_DATES', 'SHIPMENT_NUM');
+    if @cnt > 0
+	begin
+	    execute tipsp_RemoveDefault STG_RECEIVER_DATES, SHIPMENT_NUM;
+		ALTER TABLE STG_RECEIVER_DATES ADD DEFAULT 1 FOR SHIPMENT_NUM;
+    end;
 	
 
 	-- ----------------------------------------------------------------------
