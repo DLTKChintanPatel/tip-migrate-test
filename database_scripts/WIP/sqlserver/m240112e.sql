@@ -5,14 +5,14 @@
    date: 01/12/2024
    versions: 10.18
    issue: 2059249
-   desc: drop and add primary key constraints
+   desc: Add Primary key for DATA_SEGMENT_SUP_OVERRIDE
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @cnt int
 DECLARE @ex int
-DECLARE @cname  NVARCHAR(128)
-select @filename = 'm24011e'
+select @filename = 'm240112e'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1
@@ -25,414 +25,151 @@ Begin
 	PRINT 'execute ' + @filename
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
-	-- ----------------------------------------------------------------------	
-	
+	-- ----------------------------------------------------------------------
 
-	-- AM_TYPE_EXT: DELETE THE CONSTRAINT FIRST  -BEGINS
-    
-    DECLARE constraint_cur CURSOR
-        FOR select o.name constraint_name
-        from sys.sysconstraints c 
-        join sys.objects o ON o.object_id = c.constid
-        where c.id = object_id('AM_TYPE_EXT')
-        and o.type = 'PK'
-            
-    OPEN constraint_cur;
-    
-    FETCH NEXT FROM constraint_cur INTO @cname;
-    
-    WHILE @@FETCH_STATUS = 0
+    -- create primary key constraint for CA_6M_POPUP_PK column of CA_6M_POPUP table
     BEGIN
-        EXEC('ALTER TABLE AM_TYPE_EXT DROP CONSTRAINT ' + @cname);
-    
-        FETCH NEXT FROM constraint_cur INTO @cname;
-    END;
-    
-    CLOSE constraint_cur;
-    DEALLOCATE constraint_cur;
-    -- DELETE THE CONSTRAINT FIRST  -ENDS
+        IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE CONSTRAINT_TYPE = 'PRIMARY KEY' AND TABLE_NAME = 'CA_6M_POPUP')
+        BEGIN
+            SET @ex = dbo.indexExists('CA_6M_POPUP', 'CA_6M_POPUP_PK');
+            IF @ex > 0
+            BEGIN
+                DROP INDEX CA_6M_POPUP.CA_6M_POPUP_PK;
+            END;
 
+            ALTER TABLE CA_6M_POPUP ADD CONSTRAINT CA_6M_POPUP_PK PRIMARY KEY (CA_6M_POPUP_PK);
+        END
+    END
     
-    set @ex = dbo.indexExists('AM_TYPE_EXT', 'AM_TYPE_PK_PRIMARY');
-    if @ex > 0
-    begin
-        DROP INDEX AM_TYPE_EXT.AM_TYPE_PK_PRIMARY;
-    end;
-
-    set @ex = dbo.indexExists('AM_TYPE_EXT', 'AM_TYPE_EXT_PK');
-    if @ex > 0
-    begin
-        DROP INDEX AM_TYPE_EXT.AM_TYPE_EXT_PK;
-    end;
-    
-    Alter table AM_TYPE_EXT ADD CONSTRAINT AM_TYPE_EXT_PK PRIMARY KEY (AM_TYPE_PK);
-	------------------------------ END
-
-
-
-    -- G_AUTO_LEVEL_EXT: DELETE THE CONSTRAINT FIRST  -BEGINS
-    DECLARE constraint_cur CURSOR
-        FOR select o.name constraint_name
-        from sys.sysconstraints c 
-        join sys.objects o ON o.object_id = c.constid
-        where c.id = object_id('G_AUTO_LEVEL_EXT')
-        and o.type = 'PK'
-            
-    OPEN constraint_cur;
-    
-    FETCH NEXT FROM constraint_cur INTO @cname;
-    
-    WHILE @@FETCH_STATUS = 0
+    -- create primary key constraint for DATA_SEGMENT_SUP_OVERRIDE_PK column of DATA_SEGMENT_SUP_OVERRIDE table
     BEGIN
-        EXEC('ALTER TABLE G_AUTO_LEVEL_EXT DROP CONSTRAINT ' + @cname);
-    
-        FETCH NEXT FROM constraint_cur INTO @cname;
-    END;
-    
-    CLOSE constraint_cur;
-    DEALLOCATE constraint_cur;
-    -- DELETE THE CONSTRAINT FIRST  -ENDS
+        IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE CONSTRAINT_TYPE = 'PRIMARY KEY' AND TABLE_NAME = 'DATA_SEGMENT_SUP_OVERRIDE')
+        BEGIN
+            SET @ex = dbo.indexExists('DATA_SEGMENT_SUP_OVERRIDE', 'DATA_SEGMENT_SUP_OVERRIDE_PK');
+            IF @ex > 0
+            BEGIN
+              DROP INDEX DATA_SEGMENT_SUP_OVERRIDE.DATA_SEGMENT_SUP_OVERRIDE_PK;
+            END;
 
-    
-    set @ex = dbo.indexExists('G_AUTO_LEVEL_EXT', 'G_AUTO_LEVEL_EXT001');
-    if @ex > 0
-    begin
-        DROP INDEX G_AUTO_LEVEL_EXT.G_AUTO_LEVEL_EXT001;
-    end;
+            ALTER TABLE DATA_SEGMENT_SUP_OVERRIDE ADD CONSTRAINT DATA_SEGMENT_SUP_OVERRIDE_PK PRIMARY KEY (DATA_SEGMENT_SUP_OVERRIDE_PK);
+        END
+    END
 
-    set @ex = dbo.indexExists('G_AUTO_LEVEL_EXT', 'G_AUTO_LEVEL_PK');
-    if @ex > 0
-    begin
-        DROP INDEX G_AUTO_LEVEL_EXT.G_AUTO_LEVEL_PK;
-    end;
-
-    set @ex = dbo.indexExists('G_AUTO_LEVEL_EXT', 'G_AUTO_LEVEL_EXT_PK');
-    if @ex > 0
-    begin
-        DROP INDEX G_AUTO_LEVEL_EXT.G_AUTO_LEVEL_EXT_PK;
-    end;
-
-    Alter table G_AUTO_LEVEL_EXT ADD CONSTRAINT G_AUTO_LEVEL_EXT_PK PRIMARY KEY (G_AUTO_LEVEL_PK);
-	----------------------------------------- END
-
-
-
-	-- G_AGENT_LOG: DELETE THE CONSTRAINT FIRST  -BEGINS
-    DECLARE constraint_cur CURSOR
-        FOR select o.name constraint_name
-        from sys.sysconstraints c 
-        join sys.objects o ON o.object_id = c.constid
-        where c.id = object_id('G_AGENT_LOG')
-        and o.type = 'PK'
-            
-    OPEN constraint_cur;
-    
-    FETCH NEXT FROM constraint_cur INTO @cname;
-    
-    WHILE @@FETCH_STATUS = 0
+    -- create primary key constraint for G_AUTO_LEVEL_PK column of G_AUTO_LEVEL table
     BEGIN
-        EXEC('ALTER TABLE G_AGENT_LOG DROP CONSTRAINT ' + @cname);
-    
-        FETCH NEXT FROM constraint_cur INTO @cname;
-    END;
-    
-    CLOSE constraint_cur;
-    DEALLOCATE constraint_cur;
-    -- DELETE THE CONSTRAINT FIRST  -ENDS
+        IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE CONSTRAINT_TYPE = 'PRIMARY KEY' AND TABLE_NAME = 'G_AUTO_LEVEL')
+        BEGIN
+            SET @ex = dbo.indexExists('G_AUTO_LEVEL', 'G_AUTO_LEVEL_PK');
+            IF @ex > 0
+            BEGIN
+                DROP INDEX G_AUTO_LEVEL.G_AUTO_LEVEL_PK;
+            END;
 
-    
-    set @ex = dbo.indexExists('G_AGENT_LOG', 'G_AGENT_LOG_PK');
-    if @ex > 0
-    begin
-        DROP INDEX G_AGENT_LOG.G_AGENT_LOG_PK;
-    end;
+            ALTER TABLE G_AUTO_LEVEL ADD CONSTRAINT G_AUTO_LEVEL_PK PRIMARY KEY (G_AUTO_LEVEL_PK);
+        END
+    END
 
-    set @ex = dbo.indexExists('G_AGENT_LOG', 'G_AGENT_LOG_ID_PK');
-    if @ex > 0
-    begin
-        DROP INDEX G_AGENT_LOG.G_AGENT_LOG_ID_PK;
-    end;
-    
-    Alter table G_AGENT_LOG ADD CONSTRAINT G_AGENT_LOG_ID_PK PRIMARY KEY (LOG_ID);
-	----------------------------------------- END
-
-
-
-
-    -- OP_CRIT_REQ_TOOLS: DELETE THE CONSTRAINT FIRST  -BEGINS
-    DECLARE constraint_cur CURSOR
-        FOR select o.name constraint_name
-        from sys.sysconstraints c 
-        join sys.objects o ON o.object_id = c.constid
-        where c.id = object_id('OP_CRIT_REQ_TOOLS')
-        and o.type = 'PK'
-            
-    OPEN constraint_cur;
-    
-    FETCH NEXT FROM constraint_cur INTO @cname;
-    
-    WHILE @@FETCH_STATUS = 0
+    -- create primary key constraint for G_LOT_TRANSACTIONS_PK column of G_LOT_TRANSACTIONS table
     BEGIN
-        EXEC('ALTER TABLE OP_CRIT_REQ_TOOLS DROP CONSTRAINT ' + @cname);
-    
-        FETCH NEXT FROM constraint_cur INTO @cname;
-    END;
-    
-    CLOSE constraint_cur;
-    DEALLOCATE constraint_cur;
-    -- DELETE THE CONSTRAINT FIRST  -ENDS
+        IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE CONSTRAINT_TYPE = 'PRIMARY KEY' AND TABLE_NAME = 'G_LOT_TRANSACTIONS')
+        BEGIN
+            SET @ex = dbo.indexExists('G_LOT_TRANSACTIONS', 'G_LOT_TRANSACTIONS_PK');
+            IF @ex > 0
+            BEGIN
+                DROP INDEX G_LOT_TRANSACTIONS.G_LOT_TRANSACTIONS_PK;
+            END;
 
-    
-    set @ex = dbo.indexExists('OP_CRIT_REQ_TOOLS', 'OP_CRIT_REQ_TOOLS_PK');
-    if @ex > 0
-    begin
-        DROP INDEX OP_CRIT_REQ_TOOLS.OP_CRIT_REQ_TOOLS_PK;
-    end;
+            ALTER TABLE G_LOT_TRANSACTIONS ADD CONSTRAINT G_LOT_TRANSACTIONS_PK PRIMARY KEY (G_LOT_TRANSACTIONS_PK);
+        END
+    END
 
-    set @ex = dbo.columnExists('OP_CRIT_REQ_TOOLS', 'OP_CRIT_REQ_TOOLS_Pk');
-	if @ex > 0
-	begin
-		EXEC sp_rename 'OP_CRIT_REQ_TOOLS.OP_CRIT_REQ_TOOLS_Pk', 'OP_CRIT_REQ_TOOLS_PK', 'COLUMN';
-	end;
-    
-    Alter table OP_CRIT_REQ_TOOLS ADD CONSTRAINT OP_CRIT_REQ_TOOLS_PK PRIMARY KEY (OP_CRIT_REQ_TOOLS_PK);
-	----------------------------------------- END
-
-	
-
-	-- STG_ALT_ITEM: DELETE THE CONSTRAINT FIRST  -BEGINS
-    DECLARE constraint_cur CURSOR
-        FOR select o.name constraint_name
-        from sys.sysconstraints c 
-        join sys.objects o ON o.object_id = c.constid
-        where c.id = object_id('STG_ALT_ITEM')
-        and o.type = 'PK'
-            
-    OPEN constraint_cur;
-    
-    FETCH NEXT FROM constraint_cur INTO @cname;
-    
-    WHILE @@FETCH_STATUS = 0
+    -- create primary key constraint for G_SN_TRANSACTIONS_PK column of G_SN_TRANSACTIONS table
     BEGIN
-        EXEC('ALTER TABLE STG_ALT_ITEM DROP CONSTRAINT ' + @cname);
-    
-        FETCH NEXT FROM constraint_cur INTO @cname;
-    END;
-    
-    CLOSE constraint_cur;
-    DEALLOCATE constraint_cur;
-    -- DELETE THE CONSTRAINT FIRST  -ENDS
+        IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE CONSTRAINT_TYPE = 'PRIMARY KEY' AND TABLE_NAME = 'G_SN_TRANSACTIONS')
+        BEGIN
+            SET @ex = dbo.indexExists('G_SN_TRANSACTIONS', 'G_SN_TRANSACTIONS_PK');
+            IF @ex > 0
+            BEGIN
+                DROP INDEX G_SN_TRANSACTIONS.G_SN_TRANSACTIONS_PK;
+            END;
 
-    set @ex = dbo.indexExists('STG_ALT_ITEM', 'STG_ALT_ITEM_ID');
-    if @ex > 0
-    begin
-        DROP INDEX STG_ALT_ITEM.STG_ALT_ITEM_ID;
-    end;
+             ALTER TABLE G_SN_TRANSACTIONS ADD CONSTRAINT G_SN_TRANSACTIONS_PK PRIMARY KEY (G_SN_TRANSACTIONS_PK);
+        END
+    END
 
-    
-    set @ex = dbo.indexExists('STG_ALT_ITEM', 'STG_ALT_ITEM_PK');
-    if @ex > 0
-    begin
-        DROP INDEX STG_ALT_ITEM.STG_ALT_ITEM_PK;
-    end;
-
-    Alter table STG_ALT_ITEM ADD CONSTRAINT STG_ALT_ITEM_PK PRIMARY KEY (STG_ALT_ITEM_ID);
-	----------------------------------------- END
-
-
-
-    -- STG_PO_LINE_ITEM: DELETE THE CONSTRAINT FIRST  -BEGINS
-    DECLARE constraint_cur CURSOR
-        FOR select o.name constraint_name
-        from sys.sysconstraints c 
-        join sys.objects o ON o.object_id = c.constid
-        where c.id = object_id('STG_PO_LINE_ITEM')
-        and o.type = 'PK'
-            
-    OPEN constraint_cur;
-    
-    FETCH NEXT FROM constraint_cur INTO @cname;
-    
-    WHILE @@FETCH_STATUS = 0
+    -- create primary key constraint for IP_CRIT_REQ_TOOLS_PK column of IP_CRIT_REQ_TOOLS table
     BEGIN
-        EXEC('ALTER TABLE STG_PO_LINE_ITEM DROP CONSTRAINT ' + @cname);
-    
-        FETCH NEXT FROM constraint_cur INTO @cname;
-    END;
-    
-    CLOSE constraint_cur;
-    DEALLOCATE constraint_cur;
-    -- DELETE THE CONSTRAINT FIRST  -ENDS
+        IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE CONSTRAINT_TYPE = 'PRIMARY KEY' AND TABLE_NAME = 'IP_CRIT_REQ_TOOLS')
+        BEGIN
+            SET @ex = dbo.indexExists('IP_CRIT_REQ_TOOLS', 'IP_CRIT_REQ_TOOLS_PK');
+            IF @ex > 0
+            BEGIN
+                DROP INDEX IP_CRIT_REQ_TOOLS.IP_CRIT_REQ_TOOLS_PK;
+            END;
 
-    
-    set @ex = dbo.indexExists('STG_PO_LINE_ITEM', 'STG_PO_LINE_ITEME_PK');
-    if @ex > 0
-    begin
-        DROP INDEX STG_PO_LINE_ITEM.STG_PO_LINE_ITEME_PK;
-    end;
+            ALTER TABLE IP_CRIT_REQ_TOOLS ADD CONSTRAINT IP_CRIT_REQ_TOOLS_PK PRIMARY KEY (IP_CRIT_REQ_TOOLS_PK);
+        END
+    END
 
-    set @ex = dbo.indexExists('STG_PO_LINE_ITEM', 'STG_PO_LINE_ITEM_PK');
-    if @ex > 0
-    begin
-        DROP INDEX STG_PO_LINE_ITEM.STG_PO_LINE_ITEM_PK;
-    end;
-
-    Alter table STG_PO_LINE_ITEM ADD CONSTRAINT STG_PO_LINE_ITEM_PK PRIMARY KEY (PO_LINE_ITEM_ID);
-	----------------------------------------- END
-
-
-    -- G_CLASS_CODE_EXT: DELETE THE CONSTRAINT FIRST  -BEGINS
-    DECLARE constraint_cur CURSOR
-        FOR select o.name constraint_name
-        from sys.sysconstraints c 
-        join sys.objects o ON o.object_id = c.constid
-        where c.id = object_id('G_CLASS_CODE_EXT')
-        and o.type = 'PK'
-            
-    OPEN constraint_cur;
-    
-    FETCH NEXT FROM constraint_cur INTO @cname;
-    
-    WHILE @@FETCH_STATUS = 0
+    -- create primary key constraint for MATERIAL_EXPIR_SUP_OVERRIDE_PK column of MATERIAL_EXPIR_SUP_OVERRIDE table
     BEGIN
-        EXEC('ALTER TABLE G_CLASS_CODE_EXT DROP CONSTRAINT ' + @cname);
-    
-        FETCH NEXT FROM constraint_cur INTO @cname;
-    END;
-    
-    CLOSE constraint_cur;
-    DEALLOCATE constraint_cur;
-    -- DELETE THE CONSTRAINT FIRST  -ENDS
+        IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE CONSTRAINT_TYPE = 'PRIMARY KEY' AND TABLE_NAME = 'MATERIAL_EXPIR_SUP_OVERRIDE')
+        BEGIN
+            SET @ex = dbo.indexExists('MATERIAL_EXPIR_SUP_OVERRIDE', 'MATERIAL_EXPIR_SUP_OVERRIDE_PK');
+            IF @ex > 0
+            BEGIN
+                DROP INDEX MATERIAL_EXPIR_SUP_OVERRIDE.MATERIAL_EXPIR_SUP_OVERRIDE_PK;
+            END;
 
-    
-    set @ex = dbo.indexExists('G_CLASS_CODE_EXT', 'G_CLASS_CODE_EXT_PK');
-    if @ex > 0
-    begin
-        DROP INDEX G_CLASS_CODE_EXT.G_CLASS_CODE_EXT_PK;
-    end;
-
-    Alter table G_CLASS_CODE_EXT ADD CONSTRAINT G_CLASS_CODE_EXT_PK PRIMARY KEY (G_CLASS_CODE_PK);
-	----------------------------------------- END
+            ALTER TABLE MATERIAL_EXPIR_SUP_OVERRIDE ADD CONSTRAINT MATERIAL_EXPIR_SUP_OVERRIDE_PK PRIMARY KEY (MATERIAL_EXPIR_SUP_OVERRIDE_PK);
+        END
+    END
 
 
+    -- create primary key constraint for SN_SPEC_INSTRUCTIONS_PK column of SN_SPEC_INSTRUCTIONS_EXT table
+--     BEGIN
+--         IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE CONSTRAINT_TYPE = 'PRIMARY KEY' AND TABLE_NAME = 'SN_SPEC_INSTRUCTIONS_EXT')
+--         BEGIN
+--             SET @ex = dbo.indexExists('SN_SPEC_INSTRUCTIONS_EXT', 'SN_SPEC_INSTRUCTIONS_PK');
+--             IF @ex > 0
+--             BEGIN
+--                 DROP INDEX SN_SPEC_INSTRUCTIONS_EXT.SN_SPEC_INSTRUCTIONS_PK;
+--             END;
+--
+--             ALTER TABLE SN_SPEC_INSTRUCTIONS_EXT ADD CONSTRAINT SN_SPEC_INSTRUCTIONS_PK PRIMARY KEY (SN_SPEC_INSTRUCTIONS_PK);
+--         END
+--     END
 
-    -- SN_SPEC_INSTRUCTIONS_EXT: DELETE THE CONSTRAINT FIRST  -BEGINS
-    DECLARE constraint_cur CURSOR
-        FOR select o.name constraint_name
-        from sys.sysconstraints c 
-        join sys.objects o ON o.object_id = c.constid
-        where c.id = object_id('SN_SPEC_INSTRUCTIONS_EXT')
-        and o.type = 'PK'
-            
-    OPEN constraint_cur;
-    
-    FETCH NEXT FROM constraint_cur INTO @cname;
-    
-    WHILE @@FETCH_STATUS = 0
+    -- create primary key constraint for STG_LOT_TRANSACTIONS_ID column of STG_LOT_TRANSACTIONS table
     BEGIN
-        EXEC('ALTER TABLE SN_SPEC_INSTRUCTIONS_EXT DROP CONSTRAINT ' + @cname);
-    
-        FETCH NEXT FROM constraint_cur INTO @cname;
-    END;
-    
-    CLOSE constraint_cur;
-    DEALLOCATE constraint_cur;
-    -- DELETE THE CONSTRAINT FIRST  -ENDS
+        IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE CONSTRAINT_TYPE = 'PRIMARY KEY' AND TABLE_NAME = 'STG_LOT_TRANSACTIONS')
+        BEGIN
+            SET @ex = dbo.indexExists('STG_LOT_TRANSACTIONS', 'STG_LOT_TRANSACTIONS_PK');
+            IF @ex > 0
+            BEGIN
+                DROP INDEX STG_LOT_TRANSACTIONS.STG_LOT_TRANSACTIONS_PK;
+            END;
 
-    
-    set @ex = dbo.indexExists('SN_SPEC_INSTRUCTIONS_EXT', 'SN_SPEC_INSTRUCTIONS_EXT_PK');
-    if @ex > 0
-    begin
-        DROP INDEX SN_SPEC_INSTRUCTIONS_EXT.SN_SPEC_INSTRUCTIONS_EXT_PK;
-    end;
+            ALTER TABLE STG_LOT_TRANSACTIONS ADD CONSTRAINT STG_LOT_TRANSACTIONS_PK PRIMARY KEY (STG_LOT_TRANSACTIONS_ID);
+        END
+    END
 
-    Alter table SN_SPEC_INSTRUCTIONS_EXT ADD CONSTRAINT SN_SPEC_INSTRUCTIONS_EXT_PK PRIMARY KEY (SN_SPEC_INSTRUCTIONS_PK);
-	----------------------------------------- END
-
-
-
-
-    -- G_OPERATION_EXT: DELETE THE CONSTRAINT FIRST  -BEGINS
-    DECLARE constraint_cur CURSOR
-        FOR select o.name constraint_name
-        from sys.sysconstraints c 
-        join sys.objects o ON o.object_id = c.constid
-        where c.id = object_id('G_OPERATION_EXT')
-        and o.type = 'PK'
-            
-    OPEN constraint_cur;
-    
-    FETCH NEXT FROM constraint_cur INTO @cname;
-    
-    WHILE @@FETCH_STATUS = 0
+    -- create primary key constraint for STG_SN_TRANSACTIONS_ID column of STG_SN_TRANSACTIONS table
     BEGIN
-        EXEC('ALTER TABLE G_OPERATION_EXT DROP CONSTRAINT ' + @cname);
-    
-        FETCH NEXT FROM constraint_cur INTO @cname;
-    END;
-    
-    CLOSE constraint_cur;
-    DEALLOCATE constraint_cur;
-    -- DELETE THE CONSTRAINT FIRST  -ENDS
+        IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE CONSTRAINT_TYPE = 'PRIMARY KEY' AND TABLE_NAME = 'STG_SN_TRANSACTIONS')
+        BEGIN
+            SET @ex = dbo.indexExists('STG_SN_TRANSACTIONS', 'STG_SN_TRANSACTIONS_PK');
+            IF @ex > 0
+            BEGIN
+                DROP INDEX STG_SN_TRANSACTIONS.STG_SN_TRANSACTIONS_PK;
+            END;
 
-    
-    set @ex = dbo.indexExists('G_OPERATION_EXT', 'G_OPERATION_EXT_PK');
-    if @ex > 0
-    begin
-        DROP INDEX G_OPERATION_EXT.G_OPERATION_EXT_PK;
-    end;
-
-    Alter table G_OPERATION_EXT ADD CONSTRAINT G_OPERATION_EXT_PK PRIMARY KEY (OPERATION_EXT_ID);
-
-	set @ex = dbo.indexExists('G_OPERATION_EXT', 'G_OPERATION_EXT001');
-	if @ex < 1
-	begin
-        CREATE UNIQUE INDEX G_OPERATION_EXT001 ON G_OPERATION_EXT (OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT);
-	end;
-	----------------------------------------- END
+            ALTER TABLE STG_SN_TRANSACTIONS ADD CONSTRAINT STG_SN_TRANSACTIONS_PK PRIMARY KEY (STG_SN_TRANSACTIONS_ID);
+        END
+    END
 
 
-	
-	--DATA_SEGMENT_SUP_OVERRIDE
-	-- set @ex = dbo.indexExists('DATA_SEGMENT_SUP_OVERRIDE', 'DATA_SEGMENT_SUP_OVERRIDE_PK');
-	-- if @ex >= 1
-	-- begin
-	--     DROP INDEX DATA_SEGMENT_SUP_OVERRIDE_PK ON DATA_SEGMENT_SUP_OVERRIDE;
-	-- end;
-	-- set @ex = dbo.indexExists('DATA_SEGMENT_SUP_OVERRIDE', 'DATA_SEGMENT_SUP_OVERRIDE_PK');
-	-- if @ex < 1
-	-- begin
-	-- 	CREATE UNIQUE INDEX DATA_SEGMENT_SUP_OVERRIDE_PK ON DATA_SEGMENT_SUP_OVERRIDE ( DATA_SEGMENT_SUP_OVERRIDE_PK );
-	-- end;
 
-	
-	-- --G_SN_TRANSACTIONS
-	-- set @ex = dbo.indexExists('G_SN_TRANSACTIONS', 'G_SN_TRANSACTIONS_PK');
-	-- if @ex >= 1
-	-- begin
-	--     DROP INDEX G_SN_TRANSACTIONS_PK ON G_SN_TRANSACTIONS;
-	-- end;
-	-- set @ex = dbo.indexExists('G_SN_TRANSACTIONS', 'G_SN_TRANSACTIONS_PK');
-	-- if @ex < 1
-	-- begin
-	-- 	CREATE UNIQUE INDEX G_SN_TRANSACTIONS_PK ON G_SN_TRANSACTIONS ( G_SN_TRANSACTIONS_PK );
-	-- end;
-	
-	
-	-- --OP_CRIT_REQ_TOOLS
-	-- set @ex = dbo.indexExists('OP_CRIT_REQ_TOOLS', 'OP_CRIT_REQ_TOOLS_PK');
-	-- if @ex > 0
-	-- begin
-	--     DROP INDEX OP_CRIT_REQ_TOOLS_PK ON OP_CRIT_REQ_TOOLS;
-	-- end;
-	-- set @ex = dbo.indexExists('OP_CRIT_REQ_TOOLS', 'OP_CRIT_REQ_TOOLS_PK');
-    -- if @ex < 1
-    -- begin
-	-- 	CREATE  INDEX OP_CRIT_REQ_TOOLS_PK ON OP_CRIT_REQ_TOOLS ( OP_CRIT_REQ_TOOLS_PK );
-    -- end;
-	
-
-   
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

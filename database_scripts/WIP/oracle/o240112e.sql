@@ -1,22 +1,22 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2022
+   Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 10/11/2023
-   versions: 10.17.1
-   issue: 2019372
+   date: 01/12/2024
+   versions: 10.18
+   issue: 2059249
    desc:  Add G_PROGRAM_CODE_REL_PK as an non-clustered unique index  in G_PROGRAM_CODE_REL table.
 */
 
 DECLARE 
-  filename varchar(15);
+  filename varchar(10);
   res NUMBER;
   table_does_not_exist EXCEPTION;
   PRAGMA EXCEPTION_INIT(table_does_not_exist, -942);
   v_fk_exists number := 0;  
 BEGIN
-  filename := 'o-mis-add-fk-1';
-  res := update_begin_step(filename, '10.17.1');
+  filename := 'o240112e';
+  res := update_begin_step(filename, '10.18');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));

@@ -1,22 +1,22 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2022
-    mods by: Enosis
-       date: 03/11/2022
-   versions: 10.0.0.17
-      issue: TWJ-7641
-       desc: 
+   Copyright (C) TIP Technologies, Inc. 1989-2024
+   mods by: Enosis
+   date: 01/12/2024
+   versions: 10.18
+   issue: 2059249
+   desc: 
 */
 
 DECLARE
-  filename varchar(15);
+  filename varchar(10);
   res NUMBER;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 
 BEGIN
-  filename := 'o-mis-drp-col-1';
-  res := update_begin_step(filename, '10.0.0.17');
+  filename := 'o240112c';
+  res := update_begin_step(filename, '10.18');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));

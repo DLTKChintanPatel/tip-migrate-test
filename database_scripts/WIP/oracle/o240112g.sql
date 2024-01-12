@@ -1,17 +1,16 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2022
+   Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 10/11/2023
+   date: 01/12/2024
    versions: 10.18
-   issue: 2019372
+   issue: 2059249
    desc:  Add index in IP_SKIP_LOT_AUDIT table.
 */
 
 DECLARE 
-  filename varchar(15);
+  filename varchar(10);
   res NUMBER;
-  indexCount NUMBER;
   object_exists EXCEPTION;
   object_not_exists EXCEPTION;
   column_list_indexed EXCEPTION;
@@ -19,7 +18,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_list_indexed, -1408);
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
 BEGIN
-  filename := 'o-mis-hab-idx-1';
+  filename := 'o240112g';
   res := update_begin_step(filename, '10.18');
   if res = 1 then
     Begin
