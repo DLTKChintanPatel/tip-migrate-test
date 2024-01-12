@@ -609,7 +609,6 @@ public class TCMInventoryMasterService {
                         req.getBusinessUnit()), req.getBusinessUnit());
                 reqInventory.setStockRoomLocation(imSetup.getStockRoomLocation());
             }
-            reqInventory.setRemainingContainerQty(reqInventory.getInitialContainerQty());
         }
 
         if (req.isIsNew()) {
@@ -618,9 +617,13 @@ public class TCMInventoryMasterService {
             inventory.setInventoryItemNumber(reqInventory.getInventoryItemNumber());
             inventory.setCommentMtsn(0);
             inventory.setRevision(0);
+            inventory.setRemainingContainerQty(reqInventory.getInitialContainerQty());
+        } else {
+            // Remaining Container Quantity update
+            calculateRemainingContainerQtyForExistingInventory(req, inventory);
         }
 
-        String[] exclude = { "tcmInventoryPk", "businessUnit", "inventoryItemNumber", "commentMtsn", "revision" };
+        String[] exclude = { "tcmInventoryPk", "businessUnit", "inventoryItemNumber", "commentMtsn", "revision", "remainingContainerQty" };
         PropertyHelper.copyProperties(reqInventory, inventory, exclude);
 
         if (isNullorEmpty(inventory.getContainerOpened())) {
@@ -715,6 +718,20 @@ public class TCMInventoryMasterService {
         response.setInventory(inventory);
 
         return response;
+    }
+    
+    private void calculateRemainingContainerQtyForExistingInventory(TCMInventorySaveOrUpdateRequestDTO req,
+                                                                    TcmInventory inventory) {
+        TcmInventory reqInventory = req.getInventory();
+        // Remaining Container Quantity update
+        List<TcmTransaction> tcmTransactionOutList =
+                temperatureControlledMaterialDAO.getTcmOutTransactionListByInventoryNumber(reqInventory.getInventoryItemNumber(),
+                        Arrays.asList(reqInventory.getBusinessUnit()));
+        if ((isNull(tcmTransactionOutList) || tcmTransactionOutList.size() == 0) && isNullorEmpty(req.getReasonForAdjustmentText())) {
+            inventory.setRemainingContainerQty(reqInventory.getInitialContainerQty());
+        } else {
+            inventory.setRemainingContainerQty(reqInventory.getRemainingContainerQty());
+        }
     }
 
     private List<TcmInventory> processMultipleRecordCopy(Session session, TCMInventorySaveOrUpdateRequestDTO req,
@@ -1580,13 +1597,11 @@ public class TCMInventoryMasterService {
 
         if (!isNull(req.getRemainingContainerQtyUpdate())) {
             BigDecimal newRemainingContainerQty = req.getRemainingContainerQtyUpdate().add(
-                    inventory.getRemainingContainerQty() == null ? BigDecimal.ZERO : inventory.getRemainingContainerQty());
+                    isNull(inventory.getRemainingContainerQty()) ? BigDecimal.ZERO : inventory.getRemainingContainerQty());
             newRemainingContainerQty = newRemainingContainerQty.max(BigDecimal.ZERO);
             inventory.setRemainingContainerQty(newRemainingContainerQty);
             inventory.setReasonForAdjustment(getHtmlRemovedReasonForAdjustment(req.getCommentText()));
-        }
-
-        if (!isNull(req.getNewRemainingContainerQty())) {
+        } else if (!isNull(req.getNewRemainingContainerQty())) {
             inventory.setRemainingContainerQty(req.getNewRemainingContainerQty());
         }
 
@@ -2284,9 +2299,7 @@ public class TCMInventoryMasterService {
                     inventory.getRemainingContainerQty() == null ? BigDecimal.ZERO : inventory.getRemainingContainerQty());
             newRemainingContainerQty = newRemainingContainerQty.max(BigDecimal.ZERO);
             inventory.setRemainingContainerQty(newRemainingContainerQty);
-        }
-
-        if (!isNull(req.getNewRemainingContainerQty())) {
+        } else if (!isNull(req.getNewRemainingContainerQty())) {
             inventory.setRemainingContainerQty(req.getNewRemainingContainerQty());
         }
 
