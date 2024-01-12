@@ -6,6 +6,7 @@ import { TipQaUiElement, TipQaUiElementId } from '../components/tipBasicComponen
 import $log from 'hlog';
 import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import clone from 'clone';
 
 class UiLayoutUtils {
     setScreenViewOnly(allSections: TipQaUiElement[][]): void {
@@ -311,7 +312,7 @@ class UiLayoutUtils {
     getClonedElementWithoutComponents(element: TipQaUiElement): TipQaUiElement {
         element.attachmentBarComponent = null;
         element.dataGrid = null;
-        return lodash.cloneDeep(element);
+        return clone.clonePrototype(element);
     }
 
     /** set validationType off for all of the AdminDrawer elements **/
