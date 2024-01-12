@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.20.1.final using JasperReports Library version 6.20.1-7584acb244139816654f64e2fd57a00d3e31921e  -->
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="batchDataLevel" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="9e17df8a-4a32-4bc9-9767-c7f234996a99">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<parameter name="fromGroupManagement" class="java.lang.Boolean">
@@ -13,10 +13,11 @@
 	<field name="labelHeader" class="java.lang.String"/>
 	<field name="workOrder" class="java.lang.String"/>
 	<field name="groupNumber" class="java.lang.String"/>
-	<field name="step" class="java.lang.String"/>
+	<field name="step" class="java.lang.Long"/>
 	<field name="operationCode" class="java.lang.String"/>
 	<field name="batchNumber" class="java.lang.String"/>
 	<field name="fieldLabelAndValueList" class="java.util.List"/>
+	<field name="subStep" class="java.lang.Long"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -66,7 +67,7 @@
 				<textElement textAlignment="Left" verticalAlignment="Middle" markup="styled">
 					<font fontName="SansSerif"/>
 				</textElement>
-				<textFieldExpression><![CDATA["<style isBold='true'>" + ($P{fromGroupManagement} ? "Group Number: " : "Work Order: ") + "</style>" + ($P{fromGroupManagement} ? $F{groupNumber} : $F{workOrder}) + "   " + "<style isBold='true'>" + "Operation: " + "</style>" + $F{operationCode} + ($P{fromGroupManagement} ? "" : "   " + "<style isBold='true'>" + "Step: " + "</style>" + $F{step} + "   " + "<style isBold='true'>" + "Data Colection Batch: " + "</style>" + $F{batchNumber})]]></textFieldExpression>
+				<textFieldExpression><![CDATA["<style isBold='true'>" + ($P{fromGroupManagement} ? "Group Number: " : "Work Order: ") + "</style>" + ($P{fromGroupManagement} ? $F{groupNumber} : $F{workOrder}) + "   " + "<style isBold='true'>" + "Operation Code: " + "</style>" + $F{operationCode} + ($P{fromGroupManagement} ? "" : "   " + "<style isBold='true'>" + "Step Order: " + "</style>" + $F{step} + "   " + "<style isBold='true'>" + "Sub Step Order: " + "</style>" + $F{subStep} + "   " + "<style isBold='true'>" + "Data Collection Batch: " + "</style>" + $F{batchNumber})]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="0" y="35" width="555" height="25" uuid="4181426c-7fef-441a-8b19-57909f903c4c">
