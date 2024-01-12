@@ -1318,8 +1318,8 @@ public class TraceableConfigurationListService {
                 isOracleInterfaceConfiguredForBU = true;
             }
     
-            SaveMaterialAllocationDTO saveMaterialAllocationDTO =
-                    new SaveMaterialAllocationDTO(requestDTO.getgLotTransactionsPk(), requestDTO.getgSnTransactionsPk());
+            SaveMaterialAllocationDTO saveMaterialAllocationDTO = new SaveMaterialAllocationDTO();
+            copyProperties(requestDTO, saveMaterialAllocationDTO);
             boolean updateInventoryOnce = true;
             
             for(LowerConfigurationDTO lowerConfigurationDTO : requestDTO.getLowerConfigurationList()) {
@@ -1649,7 +1649,7 @@ public class TraceableConfigurationListService {
         
         // After Successful Transaction updating Inventory remaining qty once if Interface Profile is CostPoint
         if (updateInventoryOnce) {
-            updateInventoryAfterSuccessfulTransaction(businessUnit, inventory, tcmAllocationStatus, issuedQuantity);
+            updateInventoryAfterSuccessfulTransaction(businessUnit, inventory, tcmAllocationStatus, saveMaterialAllocationDTO.getIssuedQuantity());
         }
     }
     
