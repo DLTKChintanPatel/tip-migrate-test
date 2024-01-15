@@ -193,6 +193,20 @@ export class TmSkillRelationListService {
                 "dataType":     'string',
                 "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'nextEscDate',
+                "dataType":     'date',
+                "caption":      lang.DATE_NEXT_ESCALATION_DUE,
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'lastEscLoginid',
+                "dataType":     'string',
+                "caption":      lang.LAST_ESCALATION_ID,
+                "allowEditing": false,
             }
         ];
         return columns;
