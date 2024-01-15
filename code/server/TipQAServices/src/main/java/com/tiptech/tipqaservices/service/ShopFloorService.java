@@ -2886,7 +2886,15 @@ public class ShopFloorService {
                 opCtrlMfg = operation.getOpControlManufacturing();
                 opCtrlOsp = operation.getOpControlOsp();
                 opRev = operation.getRevision();
+            } else {
+                AssignedSerialNumberForWorkOrderResponseDTO response = new  AssignedSerialNumberForWorkOrderResponseDTO();
+                response.setMessage( "VALID_OPERAITON_CODE_REQUIRED");
+                return response;
             }
+        } else if (isNullorEmpty(assignName)) {
+            AssignedSerialNumberForWorkOrderResponseDTO response = new  AssignedSerialNumberForWorkOrderResponseDTO();
+            response.setMessage( "VALID_OPERAITON_CODE_REQUIRED");
+            return response;
         }
 
         if ( nextStep != null ) {
