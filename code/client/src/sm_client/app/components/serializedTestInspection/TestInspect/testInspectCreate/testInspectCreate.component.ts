@@ -12,7 +12,7 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { TestInspectCreateSetupRequestDTO } from "../../../../common/dataservice/dto/testInspectCreateSetupRequestDTO.model";
 import { TestInspectDefectCodeListRequestDTO } from "../../../../common/dataservice/dto/testInspectDefectCodeListRequestDTO.model";
 import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
@@ -422,13 +422,15 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.dataObject.selectedDefectCode = { "defectCode": '0', "defLongDesc": 'No Defect' };
             this.dataObject.defectCodeDesc = 'No Defect';
             this.isMultiple = false;
-            this.dataObject.defectQty = null;
+            this.dataObject.defectQty = 0;
             this.disabledNCCreate = true;
             this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F";
+            this.isOperationFail = false;
         } else {
             this.dataObject.defectQty = 1;  //Defect qty will be 1 for each selected serial number
             this.disabledNCCreate = this.dataObject.snSetup.usingNcTrace !== "T";
             this.disallowDefectFreeComments = false;
+            this.isOperationFail = true;
         }
         this.resultAttachSettings.isViewOnly = this.disallowDefectFreeComments || this.recordIsViewOnly || this.inspectionViewOnly;
     }
@@ -651,7 +653,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     getDefectCodeList(): void {
-        if (this.dataObject.operationCode && this.dataObject.operationCode !== this.lastOperationCode) {
+        if (this.dataObject.operationCode && (this.dataObject.operationCode !== this.lastOperationCode || isObjectNullOrEmpty(this.dataObject.selectedDefectCode))) {
             let self = this;
             let params: TestInspectDefectCodeListRequestDTO = {
                 'snSetup':            this.dataObject.snSetup,
@@ -673,6 +675,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         this.dataObject.defectCodeList = [ { "defectCode": '0', "defLongDesc": 'No Defect' } ];
                         self.dataObject.selectedDefectCode = lodash.cloneDeep(self.dataObject.defectCodeList[0]);
                         self.selectDefectCode();
+                        this.dataObject.isPass = false;
+                        this.resultToggle("Fail");
                     } else {
                         this.updateDataGripdDefectCodeDropDown();
                         if (self.dataObject.defectCodeList.length > 0) {
@@ -1231,7 +1235,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.componentDetails.operatorResponsible = null;
         this.dataObject.selectedDefectCode = { "defectCode": '0', "defLongDesc": 'No Defect' };
         this.dataObject.defectCodeDesc = 'No Defect';
-        this.dataObject.defectQty = null;
+        this.dataObject.defectQty = 0;
         this.dataObject.component = [];
     }
 
