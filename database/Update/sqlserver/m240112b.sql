@@ -255,6 +255,14 @@ Begin
     end;
 
 
+	set @cnt = dbo.columnExists('G_DEPARTMENTS', 'HOST_MRP_TYPE');
+    if @cnt > 0
+	begin
+	    execute tipsp_RemoveDefault G_DEPARTMENTS, HOST_MRP_TYPE;
+		ALTER TABLE G_DEPARTMENTS ADD DEFAULT NULL FOR HOST_MRP_TYPE;
+    end;
+
+
 	--SN_SETUP
 	set @cnt = dbo.columnExists('SN_SETUP', 'ALW_OVERCONSUM_WOPL_UPD_CONFIG');
 	if @cnt > 0
