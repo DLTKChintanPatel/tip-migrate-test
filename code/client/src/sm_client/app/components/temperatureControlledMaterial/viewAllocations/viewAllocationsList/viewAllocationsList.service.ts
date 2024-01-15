@@ -315,7 +315,8 @@ export class ViewAllocationsListService {
           {
               "alignment": 'center',
               "dataField": 'remRoomMinAtCure',
-              "caption":   lang["REMAINING_ROOM_MINUTES_AT_CURE"]
+              "dataType": 'number',
+              "caption":   lang["REMAINING_MECHANICAL_LIFE_MINUTES_AT_CURE"]
           },
           {
               "alignment": 'center',
