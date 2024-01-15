@@ -75,7 +75,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     reasonForAdjustmentText: string;
     adjustmentQty: number;
     newRemainingContainerQty: number;
-    updateRemainingQty: boolean = false;
+    updateRemQtyFromAdjustModal: boolean = false;
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
@@ -601,12 +601,12 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             "acceptedWarn":            acceptedWarn ? true : false,
             "numberOfCopies":          this.domain.numberOfCopies,
             "copyInventoryRecordList": this.domain.copyRecordGenerateList,
-            "reasonForAdjustmentText": this.reasonForAdjustmentText,
         };
 
-        if (this.updateRemainingQty) {
+        if (this.updateRemQtyFromAdjustModal) {
             params.inventory.remainingContainerQty = this.newRemainingContainerQty;
-            this.updateRemainingQty = false;
+            params.reasonForAdjustmentText = this.reasonForAdjustmentText;
+            this.clearAdjustmentModalData();
         }
 
         this.queryCurrentReceiverNumber(receiverData => {
@@ -1676,9 +1676,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     openAdjustmentModal() {
-        this.adjustmentQty = null;
-        this.newRemainingContainerQty = null;
-        this.reasonForAdjustmentText = null;
+        this.clearAdjustmentModalData();
         showModal("#adjustmentModal");
     }
 
@@ -1691,14 +1689,21 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 });
         } else {
             hideModal("#adjustmentModal");
-            this.updateRemainingQty = true;
+            this.updateRemQtyFromAdjustModal = true;
             this.saveData();
         }
     }
 
+    clearAdjustmentModalData() {
+        this.adjustmentQty = null;
+        this.newRemainingContainerQty = null;
+        this.reasonForAdjustmentText = null;
+    }
+
     refreshAdjustmentQty() {
-        console.log("refresh");
-        this.newRemainingContainerQty = this.record.remainingContainerQty + this.adjustmentQty;
+        let currentRemaininContainerQty 
+            = isNullOrEmptyZeroAsNotNull(this.record.remainingContainerQty)? 0: this.record.remainingContainerQty;
+        this.newRemainingContainerQty = currentRemaininContainerQty + this.adjustmentQty;
     }
 
     isNullOrUndefined(field: any): boolean {

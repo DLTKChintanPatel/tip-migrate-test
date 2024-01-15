@@ -96,7 +96,7 @@
 <ng-template #operationCodeEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.data.operationCode" [maxLength]="8"
-            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedOperationCode($event)">
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedOperationCode($event, options)">
         </dx-text-box>
         <i  *ngIf="!this.domain.screenIsViewOnly" class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openOperationFindForm(options.rowIndex)"></i> 
@@ -113,7 +113,7 @@
 <ng-template #deptCodeEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.data.deptCode" [maxLength]="8"
-            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedDeptCode($event)">
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedDeptCode($event, options)">
         </dx-text-box>
         <i  *ngIf="!this.domain.screenIsViewOnly" class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openDepartmentFind(options.rowIndex)"></i> 
@@ -130,7 +130,7 @@
 <ng-template #workCenterEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.data.workCenter" [maxLength]="8"
-            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedWorkCenter($event)">
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedWorkCenter($event,options)">
         </dx-text-box>
         <i *ngIf="!this.domain.screenIsViewOnly"  class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="workCenterFind(options.rowIndex)"></i> 
@@ -139,8 +139,8 @@
 
 <ng-template #stepOrderDescEditCellTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.stepOrderDesc" [maxLength]="8"
-            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedStepOrder($event)">
+        <dx-text-box [value]="options.data.stepOrderDesc"
+             (onValueChanged)="onTemplateNameValueChangedStepOrder($event, options)">
         </dx-text-box>
     </div>
 </ng-template>

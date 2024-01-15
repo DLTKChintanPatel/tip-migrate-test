@@ -7118,9 +7118,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.currentLowerLevelTransactionType = this.lowerLevelTransactionTypeList.find(row => {
                     return row.allocStatus === this.lowerLevelTransactionType;
                 });
-                if (this.currentLowerLevelTransactionType.transactionType === "P" 
-                    && (this.transactMaterialModalTransactionQuantity > 
-                        (this.tempInventoryGridData as TCMInventoryListFindFormRecordDTO).remainingContainerQty)) {
+                let remainingContainerQty = (this.tempInventoryGridData as TCMInventoryListFindFormRecordDTO).remainingContainerQty;
+                if (!isNullOrEmptyZeroAsNotNull(remainingContainerQty)
+                    && this.currentLowerLevelTransactionType.transactionType === "P" 
+                    && (this.transactMaterialModalTransactionQuantity > remainingContainerQty)) {
                         this.messageDialogBoxService.show(this.getVariMessage("QTY_TO_ALLOCATE_IS_GREATER_THAN_REMAINING_QTY_CONTINUE"), 
                             MESSAGE_DIALOG_BOX.YESNO).then((response) => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -12931,9 +12932,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     updateTransactMaterialModalTransactionQuantity(updatedValue: number): void {
-        this.transactMaterialModalTransactionQuantity = isNullOrEmpty(this.transactMaterialModalTransactionQuantity)
-        ? this.transactMaterialModalTransactionQuantity
-        : getToFixedOrIntegerValue(updatedValue, 4);
+        let truncatedVal = getToFixedOrIntegerValue(updatedValue, 4);
+        setTimeout(()=>{
+            this.transactMaterialModalTransactionQuantity = truncatedVal;
+        }, 0);
     }
 
     canIgnoreLowerLevel(componentType: string): boolean {

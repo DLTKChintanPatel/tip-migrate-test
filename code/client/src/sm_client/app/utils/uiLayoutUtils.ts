@@ -6,6 +6,7 @@ import { TipQaUiElement, TipQaUiElementId } from '../components/tipBasicComponen
 import $log from 'hlog';
 import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import clone from 'clone';
 
 class UiLayoutUtils {
     setScreenViewOnly(allSections: TipQaUiElement[][]): void {
@@ -157,7 +158,7 @@ class UiLayoutUtils {
         for (let i = 0; i < savedLayoutIds.length; i++) {
             if (defaultLayoutTemp.indexOf(savedLayoutIds[i]) == -1 && allSavedElements.get(savedLayoutIds[i]) && allDefaultElements.get(savedLayoutIds[i])) {
                 //It means element is moved from other section to current section
-                mergedLayout.push(lodash.clone(allDefaultElements.get(savedLayoutIds[i])));
+                mergedLayout.push({...lodash.clone(allDefaultElements.get(savedLayoutIds[i])), ...lodash.clone(allSavedElements.get(savedLayoutIds[i]))});
             }
         }
         //Case 4
@@ -311,7 +312,7 @@ class UiLayoutUtils {
     getClonedElementWithoutComponents(element: TipQaUiElement): TipQaUiElement {
         element.attachmentBarComponent = null;
         element.dataGrid = null;
-        return lodash.cloneDeep(element);
+        return clone.clonePrototype(element);
     }
 
     /** set validationType off for all of the AdminDrawer elements **/
