@@ -134,7 +134,7 @@ public class InterfaceD365Service extends InterfaceERPService {
                 agentUrl = d365AgentServiceName.customer + "?sap-client=%SAP_CLIENT_ID%&$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' &";
                 break;
             case VENDOR:
-                agentUrl = "data/" + d365AgentServiceName.vendor + "?cross-company=true$filter=TTModifiedDateTime_VendTable gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.vendor + "?cross-company=true&$filter=TTModifiedDateTime_VendTable gt %lastRanDate%Z";
                 break;
             case PO_LINE:
                 agentUrl = d365AgentServiceName.POLine + "?sap-client=%SAP_CLIENT_ID%&$filter= Werks eq '%plantCode%' %companyCode% %purchaseTypeParam% and Eindt eq datetime'%lastRanDate%'&";

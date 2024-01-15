@@ -1318,8 +1318,8 @@ public class TraceableConfigurationListService {
                 isOracleInterfaceConfiguredForBU = true;
             }
     
-            SaveMaterialAllocationDTO saveMaterialAllocationDTO =
-                    new SaveMaterialAllocationDTO(requestDTO.getgLotTransactionsPk(), requestDTO.getgSnTransactionsPk());
+            SaveMaterialAllocationDTO saveMaterialAllocationDTO = new SaveMaterialAllocationDTO();
+            copyProperties(requestDTO, saveMaterialAllocationDTO);
             boolean updateInventoryOnce = true;
             
             for(LowerConfigurationDTO lowerConfigurationDTO : requestDTO.getLowerConfigurationList()) {
@@ -1649,13 +1649,18 @@ public class TraceableConfigurationListService {
         
         // After Successful Transaction updating Inventory remaining qty once if Interface Profile is CostPoint
         if (updateInventoryOnce) {
-            updateInventoryAfterSuccessfulTransaction(businessUnit, inventory, tcmAllocationStatus, issuedQuantity);
+            updateInventoryAfterSuccessfulTransaction(businessUnit, inventory, tcmAllocationStatus, saveMaterialAllocationDTO.getIssuedQuantity());
         }
     }
     
     private void updateInventoryAfterSuccessfulTransaction(String businessUnit, TcmInventory inventory,
                                                            TCMAllocationStatus tcmAllocationStatus,
                                                            BigDecimal issuedQuantity) throws Exception {
+        // Skip old inventory record that does not have remaining container quantity
+        if (isNull(inventory.getRemainingContainerQty())) {
+            return;
+        }
+        
         boolean isUsingDeltekInterface = interfaceService.isMrpTypePresent(null, businessUnit, EnumTypes.MRP_TYPE.DELTEK);
         if (isUsingDeltekInterface && "F".equals(tcmAllocationStatus.getSuppressHostDeAllocation())) {
             inventory.setRemainingContainerQty(inventory.getRemainingContainerQty().subtract(issuedQuantity));

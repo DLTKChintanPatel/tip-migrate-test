@@ -452,6 +452,12 @@
                         <distributionFile>
                             <origin>sm_installation_root/CryptoUtility.jar</origin>
                         </distributionFile>
+                        <distributionFile>
+                            <origin>sm_installation_root/StringTrimmingHelper.class</origin>
+                        </distributionFile>
+                        <distributionFile>
+                            <origin>sm_installation_root/KeyValueFileReader.class</origin>
+                        </distributionFile>
                     </distributionFileList>
                 </folder>
                 <folder>
@@ -2668,6 +2674,57 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                         </substitution>
                     </substitutionList>
                 </substitute>
+                <actionGroup>
+                    <explanation>Encrypt keyStorePassword and set connector protocol for HTTPS/SSL</explanation>
+                    <onErrorActionList>
+                        <showInfo>
+                            <text>Error setting up HTTPS on Tomcat.</text>
+                        </showInfo>
+                    </onErrorActionList>
+                    <actionList>
+                        <setInstallerVariableFromScriptOutput>
+                            <exec>${java_executable}</exec>
+                            <execArgs>-cp "${installDir}" StringTrimmingHelper "${defaultSecretKey}"</execArgs>
+                            <name>defaultSecretKey</name>
+                        </setInstallerVariableFromScriptOutput>
+                        <setInstallerVariableFromScriptOutput>
+                            <exec>${java_executable}</exec>
+                            <execArgs>-cp "${installDir}" KeyValueFileReader "${tomcatDir}\conf\server.xml" "protocol"</execArgs>
+                            <name>connectorProtocol</name>
+                        </setInstallerVariableFromScriptOutput>
+                        <setInstallerVariableFromScriptOutput>
+                            <exec>${java_executable}</exec>
+                            <execArgs>-cp "${installDir}" KeyValueFileReader "${tomcatDir}\conf\server.xml" "keystorePass"</execArgs>
+                            <name>keyStorePassword</name>
+                        </setInstallerVariableFromScriptOutput>
+                        <setInstallerVariableFromScriptOutput>
+                            <exec>${java_executable}</exec>
+                            <execArgs>-cp "${installDir}" TIPEncryptor "${keyStorePassword}" "${defaultSecretKey}"</execArgs>
+                            <name>keyStorePassword</name>
+                        </setInstallerVariableFromScriptOutput>
+                        <substitute>
+                            <files>${tomcatDir}\conf\server.xml</files>
+                            <type>regexp</type>
+                            <ruleList>
+                                <compareValues>
+                                    <logic>equals</logic>
+                                    <value1>org.apache.coyote.http11.Http11NioProtocol</value1>
+                                    <value2>${connectorProtocol}</value2>
+                                </compareValues>
+                            </ruleList>
+                            <substitutionList>
+                                <substitution>
+                                    <pattern>org.apache.coyote.http11.Http11NioProtocol</pattern>
+                                    <value>com.tiptech.cryptoutility.CustomHttp11NioProtocol</value>
+                                </substitution>
+                                <substitution>
+                                    <pattern>keystorePass="[^"]+"</pattern>
+                                    <value>keystorePass="${keyStorePassword}"</value>
+                                </substitution>
+                            </substitutionList>
+                        </substitute>
+                    </actionList>
+                </actionGroup>
                 <renameFile>
                     <destination>${installDir}\apache-tomcat-9.0.44-obsolete\</destination>
                     <origin>${installDir}\apache-tomcat-9.0.44\</origin>
