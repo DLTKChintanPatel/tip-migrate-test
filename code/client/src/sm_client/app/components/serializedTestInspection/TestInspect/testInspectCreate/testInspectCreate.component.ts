@@ -457,7 +457,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 this.dataObject.selectedDefectCode = lodash.cloneDeep(data.defectCodeList[0]);
                 this.selectDefectCode();
             } else {
-                this.dataObject.selectedDefectCode = null;
+                this.dataObject.selectedDefectCode = {};
                 this.selectDefectCode();
                 this.setupRedborders();
             }
@@ -1255,7 +1255,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     selectDefectCode(): void {
         //$log.info("selectDefectCode::dataObject.selectedDefectCode", angular.fromJson(this.dataObject.selectedDefectCode));
         let tempCode = this.dataObject.selectedDefectCode;
-        if (tempCode) {
+        if (!isObjectNullOrEmpty(tempCode)) {
             this.dataObject.defectCodeDesc = tempCode.defLongDesc;
             this.defectCode = tempCode.defectCode;
         } else {
