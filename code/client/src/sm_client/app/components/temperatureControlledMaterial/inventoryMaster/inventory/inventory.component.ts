@@ -75,7 +75,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     reasonForAdjustmentText: string;
     adjustmentQty: number;
     newRemainingContainerQty: number;
-    updateRemainingQty: boolean = false;
+    updateRemQtyFromAdjustModal: boolean = false;
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
@@ -387,6 +387,13 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         this.formatForUi(this.record);
     }
 
+    initialContainerQtyChanged(updatedValue: number) {
+        if (this.domain.newRecord) {
+            this.record.remainingContainerQty = updatedValue;
+        }
+        this.dataChanged();
+    }
+
     dataChanged() {
         this.domain.recordEdited = true;
     }
@@ -538,6 +545,19 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         this.dataChanged();
     }
 
+    // get appropriate Initial Container Quantity or Remaining Quantity when saving or updating an Inventory
+    getInventoryParamsContainerQty(fieldName: string) {
+        let currentContainerQty = (fieldName == "initialContainerQty") 
+            ? this.record.initialContainerQty
+            : this.record.remainingContainerQty;
+
+        let containerQty = this.domain.numberOfCopies > 1
+            ? this.domain.copyRecordGenerateList[0].initialContainerQty
+            : currentContainerQty;
+
+        return containerQty;
+    }
+
     saveData(validationSuppress?: boolean, acceptedWarn?: boolean) {
         let initConainerQtyValidation = this.validateInitContainerQty(this.record.initialContainerQty);
         if (initConainerQtyValidation.validation == false) {
@@ -564,9 +584,8 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 ...this.record,
                 "inventoryItemNumber": this.domain.newRecord ? this.record.lotCode + '/' + this.record.container : this.record.inventoryItemNumber,
                 "rStatus":             this.domain.newRecord ? 'A' : this.record.rStatus,
-                "initialContainerQty": this.domain.numberOfCopies > 1
-                    ? this.domain.copyRecordGenerateList[0].initialContainerQty
-                    : this.record.initialContainerQty,
+                "initialContainerQty": this.getInventoryParamsContainerQty("initialContainerQty"),
+                "remainingContainerQty": this.getInventoryParamsContainerQty("remainingContainerQty"),
                 "dateOfInventory": dateToFrmtDateDetailed(new Date(this.record.dateOfInventory)),
                 "shelfLifeExpirationDate": dateToFrmtDate(this.record.shelfLifeExpirationDate),
                 "poReleaseNum": this.record.poReleaseNum as number,
@@ -582,12 +601,12 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             "acceptedWarn":            acceptedWarn ? true : false,
             "numberOfCopies":          this.domain.numberOfCopies,
             "copyInventoryRecordList": this.domain.copyRecordGenerateList,
-            "reasonForAdjustmentText": this.reasonForAdjustmentText,
         };
 
-        if (this.updateRemainingQty) {
+        if (this.updateRemQtyFromAdjustModal) {
             params.inventory.remainingContainerQty = this.newRemainingContainerQty;
-            this.updateRemainingQty = false;
+            params.reasonForAdjustmentText = this.reasonForAdjustmentText;
+            this.clearAdjustmentModalData();
         }
 
         this.queryCurrentReceiverNumber(receiverData => {
@@ -1124,7 +1143,6 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         this.memoEdited = false;
         this.record = {} ;
         this.record = lodash.cloneDeep(this.domain.currentSelectedIM);
-        this.record.remainingContainerQty = this.record.initialContainerQty;
         this.record.inventoryItemNumber = "";
         this.record.container = "";
         this.record.requalificationPerformed = 0;
@@ -1658,9 +1676,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     openAdjustmentModal() {
-        this.adjustmentQty = null;
-        this.newRemainingContainerQty = null;
-        this.reasonForAdjustmentText = null;
+        this.clearAdjustmentModalData();
         showModal("#adjustmentModal");
     }
 
@@ -1673,14 +1689,21 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 });
         } else {
             hideModal("#adjustmentModal");
-            this.updateRemainingQty = true;
+            this.updateRemQtyFromAdjustModal = true;
             this.saveData();
         }
     }
 
+    clearAdjustmentModalData() {
+        this.adjustmentQty = null;
+        this.newRemainingContainerQty = null;
+        this.reasonForAdjustmentText = null;
+    }
+
     refreshAdjustmentQty() {
-        console.log("refresh");
-        this.newRemainingContainerQty = this.record.remainingContainerQty + this.adjustmentQty;
+        let currentRemaininContainerQty 
+            = isNullOrEmptyZeroAsNotNull(this.record.remainingContainerQty)? 0: this.record.remainingContainerQty;
+        this.newRemainingContainerQty = currentRemaininContainerQty + this.adjustmentQty;
     }
 
     isNullOrUndefined(field: any): boolean {

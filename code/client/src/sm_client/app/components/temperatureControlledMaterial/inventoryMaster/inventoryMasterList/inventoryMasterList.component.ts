@@ -528,7 +528,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     "manufactureDate":               this.newShelfLifeExpirationDate ? null : dateToFrmtDate(this.dateOfInvManRecShi),
                     "newRemainingContainerQty":      this.newRemainingContainerQty,
                     "remainingContainerQtyUpdate":   isNullOrEmptyZeroAsNotNull(this.remainingContainerQtyUpdate) ?
-                                                     0 : (this.increaseRemContainerQty ? 
+                                                     null : (this.increaseRemContainerQty ? 
                                                         Number(this.remainingContainerQtyUpdate) : (-1 * Number(this.remainingContainerQtyUpdate))),
                 };
                 this.inventoryMasterListService.massUpdateInventoryList(params).subscribe(data =>{

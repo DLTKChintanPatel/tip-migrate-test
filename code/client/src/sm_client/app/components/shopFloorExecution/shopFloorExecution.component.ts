@@ -5480,7 +5480,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             comboFilter.push(tiOnlyFilter);
             comboFilter.push([ [ "llSupplyType", "<>", "Bulk"  ] ]);
             if(this.doesBuHaveCostpointInterfaceProfile()) {
-                comboFilter.push([ [ "llComponentType", "<>", "" ], "and", [ "llComponentType", "<>", "S" ], "and", [ "llComponentType", "<>", "B" ] ]);
+                comboFilter.push([ [ "llComponentType", "=", "" ], "or", [ "llComponentType", "=", null ], "or", [ "llComponentType", "=", "S" ], "or", [ "llComponentType", "=", "B" ] ] );
             }
         }
 
@@ -7118,8 +7118,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.currentLowerLevelTransactionType = this.lowerLevelTransactionTypeList.find(row => {
                     return row.allocStatus === this.lowerLevelTransactionType;
                 });
-                if (this.currentLowerLevelTransactionType.transactionType === "P" 
-                    && ((this.totalQtyRequired - this.totalQuantityIssued) < this.transactMaterialModalTransactionQuantity)) {
+                let remainingContainerQty = (this.tempInventoryGridData as TCMInventoryListFindFormRecordDTO).remainingContainerQty;
+                if (!isNullOrEmptyZeroAsNotNull(remainingContainerQty)
+                    && this.currentLowerLevelTransactionType.transactionType === "P" 
+                    && (this.transactMaterialModalTransactionQuantity > remainingContainerQty)) {
                         this.messageDialogBoxService.show(this.getVariMessage("QTY_TO_ALLOCATE_IS_GREATER_THAN_REMAINING_QTY_CONTINUE"), 
                             MESSAGE_DIALOG_BOX.YESNO).then((response) => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -7444,6 +7446,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     continuePrepareTempInventoryItemDataOnBlur(): void {
         this.tempInventoryItemData.dateContainerOpened = frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
 
+        if(!isNullOrUndefined(this.tempInventoryItemData.remainingHandlingLifeMinutes)
+        && !isNullOrUndefined(this.tempInventoryItemData.handlingLifeWarningMinutes)){
+          if(this.tempInventoryItemData.remainingHandlingLifeMinutes < this.tempInventoryItemData.handlingLifeWarningMinutes){
+        this.tempInventoryItemData.validationFailMessage = this.getVariMessage("THE_HANDLING_LIFE_EXPIRATION_DATE_IS_LESS_THAN_THE_HANDLING_LIFE_WARNING_MINUTES")
+                                                            .replace("%1%", this.getDateToFrmtDateDetailed(this.tempInventoryItemData.handlingLifeExpirationDate))
+                                                            .replace("%2%", this.tempInventoryItemData.handlingLifeWarningMinutes.toString());
+           }
+        }
+
         this.shopFloorExecutionService.getCurrentDBTime().subscribe(result => {
             if (!isNullOrEmpty(this.tempInventoryItemData.shelfLifeExpirationDate) && new Date(result.currentDate).setHours(0, 0, 0, 0) > new Date(this.tempInventoryItemData.shelfLifeExpirationDate).getTime()) {
                 $("#shelfLifeExpiration").css("color", "red");
@@ -7472,15 +7483,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             this.isDateContainerOpenedEdit = true;
                             this.tempInventoryItemData.containerOpened = 'T';
 
-                            if(!isNullOrUndefined(this.tempInventoryItemData.handlingLifeExpirationDate)
-                                    && !isNullOrUndefined(this.tempInventoryItemData.remainingHandlingLifeMinutes)
-                                    && !isNullOrUndefined(this.tempInventoryItemData.handlingLifeWarningMinutes)){
-                                if(this.tempInventoryItemData.remainingHandlingLifeMinutes < this.tempInventoryItemData.handlingLifeWarningMinutes){
-                                    this.tempInventoryItemData.validationFailMessage = this.getVariMessage("THE_HANDLING_LIFE_EXPIRATION_DATE_IS_LESS_THAN_THE_HANDLING_LIFE_WARNING_MINUTES")
-                                                                                        .replace("%1%", this.getDateToFrmtDateDetailed(this.tempInventoryItemData.handlingLifeExpirationDate))
-                                                                                        .replace("%2%", this.tempInventoryItemData.handlingLifeWarningMinutes.toString());
-                                }
-                            }
                         }
                     }
                     setTimeout(() => {
@@ -12874,12 +12876,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     isRecordTracibilityTransactMaterialButtonDisabled(): boolean {
-        return !this.lowerLevelRowsSelected || !this.doesUserHaveSkill() || (this.isBuHostTransactionProject() && !this.getSelectedRow().llCustCode);
+        return !this.lowerLevelRowsSelected || !this.doesUserHaveSkill() || (this.isBuHostTransactionProject() && (!this.getSelectedRow() || !this.getSelectedRow().llCustCode));
     }
 
     shouldPaintCellBackgroundInBlue(traceBy: string, componentType: string): boolean {
         let filteredComponentTypes = ['S', 'B'];
-        return traceBy === 'T' && !isValueInList(componentType, filteredComponentTypes) && !this.doesBuHaveCostpointInterfaceProfile();
+        return traceBy === 'T' && (isNullOrEmptyString(componentType) || isValueInList(componentType, filteredComponentTypes) || !this.doesBuHaveCostpointInterfaceProfile());
     }
 
     updateDmWhereUsedListFromOperationNotesTab(): void {
@@ -12929,9 +12931,19 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         TipAttachmentBarComponent.updateDmWhereUsedList([this.lowerLevelAttachmentComponent]);
     }
 
-    makeValidFloatingPointData(): void {
-        this.transactMaterialModalTransactionQuantity = isNullOrEmpty(this.transactMaterialModalTransactionQuantity)
-        ? this.transactMaterialModalTransactionQuantity
-        : super.makeValidFloatingPointData(this.transactMaterialModalTransactionQuantity, 10, 4);
+    updateTransactMaterialModalTransactionQuantity(updatedValue: number): void {
+        let truncatedVal = getToFixedOrIntegerValue(updatedValue, 4);
+        setTimeout(()=>{
+            this.transactMaterialModalTransactionQuantity = truncatedVal;
+        }, 0);
+    }
+
+    canIgnoreLowerLevel(componentType: string): boolean {
+        let filteredComponentTypes = ['S', 'B'];
+        return isValueInList(componentType, filteredComponentTypes) && this.doesBuHaveCostpointInterfaceProfile();
+    }
+
+    doesBuHaveCostpointInterfaceProfile(): boolean {
+        return this.userData.interfaceProfileListForCurrentBU.find(item => item.mrpType === 'DELTEK') != null;
     }
 }

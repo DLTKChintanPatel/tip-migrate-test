@@ -1164,12 +1164,12 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
         }
     }
 
-    workCenterFindFormGridClickOK(data) {
-        if (data && data.workCenter) {
+    workCenterFindFormGridClickOK(data:any[]) {
+        if (data.length > 0 && data[0].workCenter) {
             if (!this.opRecordedEdited) {
                 this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
             }
-            this.gridKey.workCenter = data.workCenter;
+            this.gridKey.workCenter = data[0].workCenter;
             this.opRecordedEdited = true;
         }
     }

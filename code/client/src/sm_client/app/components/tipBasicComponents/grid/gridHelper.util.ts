@@ -1,9 +1,9 @@
 
-import dxDataGrid, { Column, ToolbarItem } from 'devextreme/ui/data_grid';
+import dxDataGrid, { Column, ExportingEvent, ToolbarItem } from 'devextreme/ui/data_grid';
 import { TipDxListHelper } from "../abstracts/tip-dx-list-helper";
 import lodash from "lodash";
 import { TipGridColumn } from "./grid.types";
-import { getGridInstance, GridComponent } from "./grid.component";
+import { GridComponent } from "./grid.component";
 import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.component";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { Workbook } from 'exceljs';
@@ -213,9 +213,18 @@ export class GridHelper extends TipDxListHelper{
         }
     }
 
-    static handleExporting(e: any, isExportingCallback: (value: boolean) => void): void {
+    static handleExporting(e: ExportingEvent, isExportingCallback: (value: boolean) => void): void {
         isExportingCallback(true);
         console.info( 'onExporting super' );
+
+        // expanding the date/datetime columns temporarily so that excel do not show them as ### after exporting
+        const columns = e.component.getVisibleColumns();
+        columns.forEach((column)=>{
+            if(column.dataType.includes("date")){
+                column.width = 200;
+            }
+        });
+
         let fileName: any = e.component.option('export.fileName');
         if(!fileName) {
             fileName = "DataFile";

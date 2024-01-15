@@ -313,11 +313,11 @@
         <div class="row">
             <div class="col-xs-4">
                 <div class="row">
-                    <label>{{vari[0].ROOM_LIFE_MINUTES}}</label>
+                    <label>{{vari[0].MECHANICAL_LIFE_MINUTES}}</label>
                 </div>
                 <div class="row">
                     <input id='inventory17' class="form-control" [disabled]="true" type="text" validate-number [(ngModel)]="record.roomLifeMinutes"
-                        style="width:80%" (focus)="helpModalListener(vari[0].ROOM_LIFE_MINUTES, 'ROOM_LIFE_MINUTES', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:22')">
+                        style="width:80%" (focus)="helpModalListener(vari[0].MECHANICAL_LIFE_MINUTES, 'MECHANICAL_LIFE_MINUTES', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:22')">
                 </div>
             </div>
             <div class="col-xs-4">
@@ -640,7 +640,7 @@
             </div>
             <div class="row">
                 <input id="initContainerQty" 
-                    (ngModelChange)="dataChanged()"
+                    (ngModelChange)="initialContainerQtyChanged($event)"
                     onkeypress="return this.value.split('.').length == 1 || (this.value.split('.').length == 2 && this.value.split('.')[1].length <= 3)" 
                     class="form-control" type="number"
                     [(ngModel)]="record.initialContainerQty" validate-number 
@@ -845,8 +845,11 @@
                 </div>
                 <div class="row">
                     <div class="pull-right">
-                        <button id='adjustmentModalCancel' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
-                        <button id='adjustmentModalOk' type="button" class="btn btn-primary" [disabled]="isNullOrUndefined(newRemainingContainerQty)" (click)="adjustmentModalClickOk()" attr.title="{{vari[0].OK}}">{{vari[0].OK }}</button>
+                        <button id='adjustmentModalCancel' type="button" class="btn btn-default" 
+                        data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" (click)="clearAdjustmentModalData()">{{vari[0].CANCEL }}</button>
+                        <button id='adjustmentModalOk' type="button" class="btn btn-primary" 
+                        [disabled]="isNullOrUndefined(newRemainingContainerQty)" (click)="adjustmentModalClickOk()" 
+                        attr.title="{{vari[0].OK}}">{{vari[0].OK }}</button>
                     </div>
                 </div>
             </div>

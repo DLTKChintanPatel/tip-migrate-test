@@ -144,7 +144,7 @@ export class ViewAllocationsListService {
 				"id":	'viewAllocationsListGrid21',
               "alignment": 'center',
               "dataField": 'roomLifeMinutes',
-              "caption":   lang["ROOM_LIFE_MINUTES"]
+              "caption":   lang["MECHANICAL_LIFE_MINUTES"]
           },
           {
 				"id":	'viewAllocationsListGrid22',
@@ -315,7 +315,8 @@ export class ViewAllocationsListService {
           {
               "alignment": 'center',
               "dataField": 'remRoomMinAtCure',
-              "caption":   lang["REMAINING_ROOM_MINUTES_AT_CURE"]
+              "dataType": 'number',
+              "caption":   lang["REMAINING_MECHANICAL_LIFE_MINUTES_AT_CURE"]
           },
           {
               "alignment": 'center',
@@ -341,7 +342,7 @@ export class ViewAllocationsListService {
           },
           {
             "alignment": 'center',
-            "dataField": 'invAbbr',
+            "dataField": 'invAbbrev',
             "caption":   lang["INV_ABBREV"]
           },
           {
@@ -374,6 +375,7 @@ export class ViewAllocationsListService {
             "alignment": 'center',
             "dataField": 'handlingLifeExpirationDate', 
             "dataType":  'datetime',
+            "format":    'MM/dd/yyyy HH:mm:ss',
             "caption":   lang["HANDLING_LIFE_EXPIRATION_DATE"]
           },
           {
@@ -388,7 +390,11 @@ export class ViewAllocationsListService {
             "dataType":  'number',
             "caption":   lang["REMAINING_HANDLING_LIFE_MINUTES_AT_CURE"]
           },
-
+          {
+            "alignment": 'center',
+            "dataField": 'locationCode',
+            "caption":   lang["LOCATION_CODE"]
+          },
       ];
       return columns;
   }
