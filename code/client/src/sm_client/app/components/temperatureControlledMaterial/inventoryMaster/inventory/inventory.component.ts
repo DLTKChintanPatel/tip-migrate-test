@@ -1701,8 +1701,9 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     refreshAdjustmentQty() {
-        console.log("refresh");
-        this.newRemainingContainerQty = this.record.remainingContainerQty + this.adjustmentQty;
+        let currentRemaininContainerQty 
+            = isNullOrEmptyZeroAsNotNull(this.record.remainingContainerQty)? 0: this.record.remainingContainerQty;
+        this.newRemainingContainerQty = currentRemaininContainerQty + this.adjustmentQty;
     }
 
     isNullOrUndefined(field: any): boolean {
