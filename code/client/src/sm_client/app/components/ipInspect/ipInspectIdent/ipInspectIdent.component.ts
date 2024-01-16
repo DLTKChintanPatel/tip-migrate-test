@@ -2290,7 +2290,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSetting(isFieldReadOnly);
-            elementToView.attachmentSaveEvent = this.dataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
 
         return elementToView;
@@ -2351,6 +2351,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     dataModified() {
+        this.domain.setFlagChange(true);
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
         this.domain.setFlagChange(true);
     }
 
