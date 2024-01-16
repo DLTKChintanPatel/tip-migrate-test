@@ -424,7 +424,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     resultToggle(selected: string): void {
         if (selected === "Pass") {
-            this.dataObject.selectedDefectCode = lodash.cloneDeep(this.dataObject.defectCodeList[0]);;
+            this.dataObject.selectedDefectCode = { "defectCode": '0', "defLongDesc": 'No Defect' };
             this.selectDefectCode();
             this.isMultiple = false;
             this.dataObject.defectQty = 0;
@@ -457,8 +457,6 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 this.dataObject.selectedDefectCode = lodash.cloneDeep(data.defectCodeList[0]);
                 this.selectDefectCode();
             } else {
-                this.dataObject.selectedDefectCode = {};
-                this.selectDefectCode();
                 this.setupRedborders();
             }
             // this.isSerialized = data.isSerialized;
@@ -1242,7 +1240,6 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.componentDetails.operatorResponsible = null;
         this.dataObject.selectedDefectCode = { "defectCode": '0', "defLongDesc": 'No Defect' };
         this.selectDefectCode();
-        this.dataObject.defectQty = null;
         this.dataObject.defectQty = 0;
         this.dataObject.component = [];
         this.isOperationFail = false;
@@ -1255,7 +1252,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     selectDefectCode(): void {
         //$log.info("selectDefectCode::dataObject.selectedDefectCode", angular.fromJson(this.dataObject.selectedDefectCode));
         let tempCode = this.dataObject.selectedDefectCode;
-        if (!isObjectNullOrEmpty(tempCode)) {
+        if (tempCode) {
             this.dataObject.defectCodeDesc = tempCode.defLongDesc;
             this.defectCode = tempCode.defectCode;
         } else {
