@@ -1372,8 +1372,7 @@ public class TemperatureControlledMaterialService {
         label.setRemainingHandlingLifeMinutes(bondingMaterialInfo.getRemainingHandlingLifeMinutes() == null ? "-" : bondingMaterialInfo.getRemainingHandlingLifeMinutes().toString());
         df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         if(bondingMaterialInfo.getStorageLifeExpirationDate() != null){
-            Date date = new Date(bondingMaterialInfo.getStorageLifeExpirationDate().getTime()+ 86340000);
-            String storageLifeExpirationDate = df.format(getTimeZoneConvertedDate(date));
+            String storageLifeExpirationDate = df.format(getTimeZoneConvertedDate(bondingMaterialInfo.getStorageLifeExpirationDate()));
             label.setStorageLifeExpirationDate(storageLifeExpirationDate);
         }else{
             label.setStorageLifeExpirationDate("-");
@@ -1457,7 +1456,7 @@ public class TemperatureControlledMaterialService {
             label.setHandlingLifeMinutes("-");
         }
 
-        if(!isNull(bondingMaterialInfo.getDateOfManufacture())) {
+        if(!isNull(bondingMaterialInfo.getHandlingLifeExpirationDate())) {
             label.setHandlingLifeExpirationDate(df.format(bondingMaterialInfo.getHandlingLifeExpirationDate()));
         } else{
             label.setHandlingLifeExpirationDate("-");
