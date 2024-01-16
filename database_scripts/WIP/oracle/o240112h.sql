@@ -39,6 +39,8 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+        WHEN column_list_indexed THEN
+            NULL;
         END;
 
         -- G_DM_VENDOR_REL_HIST
@@ -53,6 +55,8 @@ BEGIN
             Execute IMMEDIATE 'CREATE UNIQUE INDEX G_DM_VENDOR_REL_HIST001 ON G_DM_VENDOR_REL_HIST (SUPPLIER, SITE_CODE, BUSINESS_UNIT, G_DM_VENDOR_REL_PK, SUPPLIER_REVISION)';
         EXCEPTION
         WHEN object_exists THEN
+            NULL;
+        WHEN column_list_indexed THEN
             NULL;
         END;
 
@@ -69,6 +73,8 @@ BEGIN
             Execute IMMEDIATE 'CREATE INDEX AC_ID_ASSOCIATION002 ON AC_ID_ASSOCIATION (LOGINID)';
         EXCEPTION
         WHEN object_exists THEN
+            NULL;
+        WHEN column_list_indexed THEN
             NULL;
         END;
 
@@ -87,6 +93,8 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+        WHEN column_list_indexed THEN
+            NULL;
         END;
 
 
@@ -104,6 +112,8 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+        WHEN column_list_indexed THEN
+            NULL;
         END;
 
 		--CM_APPROVALS
@@ -118,6 +128,8 @@ BEGIN
             Execute IMMEDIATE 'CREATE UNIQUE INDEX CM_APPROVALS001 ON CM_APPROVALS ( CM_TYPE, GROUP_ID, LOCATE_CODE, BUSINESS_UNIT )';
         EXCEPTION
         WHEN object_exists THEN
+            NULL;
+        WHEN column_list_indexed THEN
             NULL;
         END;
 
@@ -136,6 +148,8 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+        WHEN column_list_indexed THEN
+            NULL;
         END;
 
 
@@ -153,6 +167,8 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+        WHEN column_list_indexed THEN
+            NULL;
         END;
 
 
@@ -162,6 +178,8 @@ BEGIN
             Execute IMMEDIATE 'CREATE UNIQUE INDEX EXTERNAL_CLOCK_DATA_PK ON EXTERNAL_CLOCK_DATA (EXTERNAL_CLOCK_DATA_PK)';
         EXCEPTION
         WHEN object_exists THEN
+            NULL;
+        WHEN column_list_indexed THEN
             NULL;
         END;
 
@@ -179,6 +197,8 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+        WHEN column_list_indexed THEN
+            NULL;
         END;
 
 
@@ -187,6 +207,8 @@ BEGIN
             Execute IMMEDIATE 'CREATE UNIQUE INDEX GOPERATION001 ON G_OPERATION (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT)';
         EXCEPTION
         WHEN object_exists THEN
+            NULL;
+        WHEN column_list_indexed THEN
             NULL;
         END;
 
@@ -198,6 +220,8 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+        WHEN column_list_indexed THEN
+            NULL;
         END;
         
         
@@ -206,6 +230,8 @@ BEGIN
             Execute IMMEDIATE 'CREATE UNIQUE INDEX G_OPERATION_TO_SKILL001 ON G_OPERATION_TO_SKILL (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, SKILL_LEVEL, BUSINESS_UNIT)';
         EXCEPTION
         WHEN object_exists THEN
+            NULL;
+        WHEN column_list_indexed THEN
             NULL;
         END;
         
@@ -216,6 +242,8 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+        WHEN column_list_indexed THEN
+            NULL;
         END;
 
 	
@@ -225,12 +253,16 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+        WHEN column_list_indexed THEN
+            NULL;
         END;
 
 		BEGIN
             Execute IMMEDIATE 'CREATE INDEX IP_SKIP_LOT002 ON IP_SKIP_LOT (PART_NUMBER, PART_REVISION, OPERATION_CODE, BUSINESS_UNIT)';
         EXCEPTION
         WHEN object_exists THEN
+            NULL;
+        WHEN column_list_indexed THEN
             NULL;
         END;
 		
@@ -241,12 +273,16 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+        WHEN column_list_indexed THEN
+            NULL;
         END;
 
 		BEGIN
             Execute IMMEDIATE 'CREATE INDEX IP_SKIP_LOT_AUDIT2 ON IP_SKIP_LOT_AUDIT (PART_NUMBER, PART_REVISION, OPERATION_CODE, REVISION, BUSINESS_UNIT)';
         EXCEPTION
         WHEN object_exists THEN
+            NULL;
+        WHEN column_list_indexed THEN
             NULL;
         END;
 		
@@ -256,6 +292,8 @@ BEGIN
             Execute IMMEDIATE 'CREATE INDEX MATERIAL_EXPIR_SUP_OVERRIDE_01 ON MATERIAL_EXPIR_SUP_OVERRIDE (MOD_LINK_FROM, MOD_LINK_PK, BUSINESS_UNIT)';
         EXCEPTION
         WHEN object_exists THEN
+            NULL;
+        WHEN column_list_indexed THEN
             NULL;
         END;
         
@@ -267,6 +305,8 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+        WHEN column_list_indexed THEN
+            NULL;
         END;
 		
         
@@ -276,6 +316,8 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+        WHEN column_list_indexed THEN
+            NULL;
         END;
 		
         
@@ -284,6 +326,8 @@ BEGIN
             Execute IMMEDIATE 'CREATE UNIQUE INDEX RI_CLAUSE_TO_CRIT_EXT_PK ON RI_CLAUSE_TO_CRIT_EXT (RI_CLAUSE_TO_CRIT_PK)';
         EXCEPTION
         WHEN object_exists THEN
+            NULL;
+        WHEN column_list_indexed THEN
             NULL;
         END;
 		
@@ -301,6 +345,8 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+        WHEN column_list_indexed THEN
+            NULL;
         END;
 
 
@@ -317,6 +363,8 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+        WHEN column_list_indexed THEN
+            NULL;
         END;
 
         BEGIN
@@ -331,6 +379,8 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+        WHEN column_list_indexed THEN
+            NULL;
         END;
 
 
@@ -339,6 +389,8 @@ BEGIN
             Execute IMMEDIATE 'CREATE UNIQUE INDEX STG_GT_CAL_RESULT_PK ON STG_GT_CAL_RESULT (STG_GT_CAL_RESULT_ID)';
         EXCEPTION
         WHEN object_exists THEN
+            NULL;
+        WHEN column_list_indexed THEN
             NULL;
         END;
 
@@ -349,6 +401,8 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+        WHEN column_list_indexed THEN
+            NULL;
         END;
 
 
@@ -357,6 +411,8 @@ BEGIN
             Execute IMMEDIATE 'CREATE UNIQUE INDEX STG_PERSONNEL_BUM_JOB_PK ON STG_PERSONNEL_BUM_JOB (PERSONNEL_BUM_JOB_ID)';
         EXCEPTION
         WHEN object_exists THEN
+            NULL;
+        WHEN column_list_indexed THEN
             NULL;
         END;
 
@@ -373,6 +429,8 @@ BEGIN
             Execute IMMEDIATE 'CREATE INDEX STG_WORK_CENTER001 ON STG_WORK_CENTER (BUSINESS_UNIT, TRANS_TYPE, R_STATUS)';
         EXCEPTION
         WHEN object_exists THEN
+            NULL;
+        WHEN column_list_indexed THEN
             NULL;
         END;
 
@@ -391,6 +449,8 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+        WHEN column_list_indexed THEN
+            NULL;
         END;
 
 		--G_VENDOR_SUBTIERS_HIST
@@ -405,6 +465,8 @@ BEGIN
             Execute IMMEDIATE 'CREATE INDEX G_VENDOR_SUBTIERS_HIST001 ON G_VENDOR_SUBTIERS_HIST (G_VENDOR_SITES_PK, G_VENDOR_PK, SITE_SUPPLIER_REVISION)';
         EXCEPTION
         WHEN object_exists THEN
+            NULL;
+        WHEN column_list_indexed THEN
             NULL;
         END;
 
@@ -421,6 +483,8 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+        WHEN column_list_indexed THEN
+            NULL;
         END;
 
 
@@ -430,6 +494,8 @@ BEGIN
 		EXCEPTION
 		  WHEN object_exists THEN
 			NULL;
+        WHEN column_list_indexed THEN
+            NULL;
 		END;
 
         BEGIN
@@ -437,6 +503,8 @@ BEGIN
 		EXCEPTION
 		  WHEN object_exists THEN
 			NULL;
+        WHEN column_list_indexed THEN
+            NULL;
 		END;
 
 	

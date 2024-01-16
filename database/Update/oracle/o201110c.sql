@@ -14,6 +14,10 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  object_not_exists EXCEPTION;
+  object_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
+  PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
   filename := 'o201110c';
   res := update_begin_step(filename, '10.0.0.15');
@@ -28,11 +32,21 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'DROP INDEX TCM_INVENTORY0001';
-	  
-	  Execute Immediate
-	  'CREATE UNIQUE INDEX TCM_INVENTORY0001 ON TCM_INVENTORY (INVENTORY_ITEM_NUMBER, PART_NUMBER, BUSINESS_UNIT)';
+
+        BEGIN
+        Execute Immediate 'DROP INDEX TCM_INVENTORY0001';
+        EXCEPTION
+            WHEN object_not_exists THEN
+              NULL;
+        END;
+
+        BEGIN
+        Execute Immediate
+            'CREATE UNIQUE INDEX TCM_INVENTORY0001 ON TCM_INVENTORY (INVENTORY_ITEM_NUMBER, PART_NUMBER, BUSINESS_UNIT)';
+        EXCEPTION
+            WHEN object_exists THEN
+              NULL;
+        END;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
