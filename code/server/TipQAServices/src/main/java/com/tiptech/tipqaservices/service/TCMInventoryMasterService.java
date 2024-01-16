@@ -2782,7 +2782,7 @@ public class TCMInventoryMasterService {
         label.setStorageLifeExpirationDate(isNull((materialLabelInfo.getStorageLifeExpirationDate())) ? "-" :
                 df.format(materialLabelInfo.getStorageLifeExpirationDate()));
         label.setRemainingHandlingLifeMinutes(isNull(materialLabelInfo.getRemainingHandlingLifeMinutes()) ? "-" :
-                materialLabelInfo.getRemainingHandlingLifeMinutes().toString());
+                materialLabelInfo.getRemainingHandlingLifeMinutes() + " minutes.");
         label.setRemainingContainerQty(isNull(materialLabelInfo.getRemainingContainerQty()) ? "-" :
                 materialLabelInfo.getRemainingContainerQty().toString());
         label.setHandlingLifeMinutes(isNull(materialLabelInfo.getHandlingLifeMinutes()) ? "-" :
