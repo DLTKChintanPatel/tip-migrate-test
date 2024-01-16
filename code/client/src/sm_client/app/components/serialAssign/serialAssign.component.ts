@@ -2136,14 +2136,9 @@ export class SerialAssignComponent extends BaseComponentController implements On
             if ( data.message ) {
                 if ( data.messageType == "WARNING" ) { // failed validation check
                     self.handleCustSerialValidationFail( data.message );
-                } else if ( self.vari[0][data.message] ) {
-                    self.warningMessage = self.vari[0][data.message];
-                    showModal("#snAssignWarnModel");
-                   // angular.element( '#snAssignWarnModel' ).modal( 'show' );
                 } else {
-                    self.warningMessage = data.message;
+                    self.warningMessage = this.getVariMessage(data.message);
                     showModal("#snAssignWarnModel");
-                    //angular.element( '#snAssignWarnModel' ).modal( 'show' );
                 }
             } else {
                 self.snRangeGridData = [];
