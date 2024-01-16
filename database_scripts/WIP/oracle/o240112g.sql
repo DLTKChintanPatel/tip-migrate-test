@@ -13,9 +13,7 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   object_not_exists EXCEPTION;
-  column_list_indexed EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
-  PRAGMA EXCEPTION_INIT(column_list_indexed, -1408);
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
 BEGIN
   filename := 'o240112g';
@@ -38,8 +36,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		BEGIN
@@ -47,8 +43,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		BEGIN
@@ -56,8 +50,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		--- 2. AC_EXPORT_LICENSE_AUDIT
@@ -66,8 +58,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		BEGIN
@@ -75,8 +65,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		--- 3. AC_EXPORT_LICENSE_DETAIL
@@ -85,8 +73,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		BEGIN
@@ -94,8 +80,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		BEGIN
@@ -103,8 +87,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		BEGIN
@@ -112,8 +94,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		BEGIN
@@ -121,8 +101,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		BEGIN
@@ -130,8 +108,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		--- 4. AC_EXPORT_LICENSE_DETAIL_AUDIT
@@ -140,8 +116,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		BEGIN
@@ -149,8 +123,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		---5. AC_GRP_TO_ATTACH
@@ -159,8 +131,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		BEGIN
@@ -168,8 +138,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		BEGIN
@@ -177,8 +145,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		BEGIN
@@ -186,8 +152,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		--- 6. AC_ID_COUNTRY_CODE_REL
@@ -197,8 +161,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		BEGIN
@@ -206,8 +168,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		--7. AC_ID_COUNTRY_CODE_REL_AUDIT
@@ -216,8 +176,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		BEGIN
@@ -225,8 +183,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		---8. AC_PERSONNEL_TITLE
@@ -235,8 +191,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		BEGIN
@@ -244,8 +198,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		--9. AM_COMM_TO_CRIT
@@ -254,8 +206,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
         --11. CONDITIONAL_FORMAT
@@ -265,8 +215,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 
@@ -304,8 +252,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		BEGIN
@@ -313,8 +259,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
         BEGIN
@@ -322,8 +266,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		--NC_TYPE_EXT
@@ -338,8 +280,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		--RI_SUB_TIER_ASSOCIATION
@@ -354,8 +294,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		--SN_LOG_EVENT_SUMMARY
@@ -370,8 +308,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		--SN_LOG_EVENT_SUMMARY_HIST
@@ -386,8 +322,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 		--SR_ATTACHMENTS
@@ -402,8 +336,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		
@@ -413,8 +345,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--AM_OBJ_COMMENTS
@@ -423,8 +353,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--AM_TYPE_EXT
@@ -440,8 +368,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--CA_SUPREC_POP_HEADER
@@ -450,8 +376,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--DATA_SEGMENT_SUP_OVERRIDE
@@ -460,12 +384,8 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
-		
-		---not tested---
 		
 	    --G_SN_TRANSACTIONS
 		BEGIN
@@ -473,8 +393,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		
@@ -490,8 +408,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--LABEL_GT_CAL
@@ -506,8 +422,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--LABEL_IP_INSP
@@ -522,8 +436,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--LABEL_NC_DFCT
@@ -538,8 +450,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--LABEL_RI_INSP
@@ -554,8 +464,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--LABEL_SERIAL_ASSIGN
@@ -570,8 +478,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--LABEL_SN_INSP
@@ -586,8 +492,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--OP_CRIT_REQ_TOOLS
@@ -596,8 +500,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		
@@ -607,8 +509,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--RI_COMM_TO_CRIT_EXT
@@ -617,8 +517,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--RI_CUSTOM_DATA
@@ -627,8 +525,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--RI_DATE_CODE
@@ -637,8 +533,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--RI_PGRP_TO_CRIT_EXT
@@ -647,8 +541,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--SN_LOG_EVENT_HIST
@@ -657,8 +549,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--SN_LOG_EVENT_SUMMARY
@@ -667,8 +557,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--SN_LOG_EVENT_SUMMARY_HIST
@@ -677,8 +565,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--SN_SPEC_INST_REVIEW_HIST
@@ -687,8 +573,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 		
 		--SR_LETTER_DISTRIBUTION
@@ -697,8 +581,6 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
-		WHEN column_list_indexed THEN
-			NULL;
         END;
 
 	

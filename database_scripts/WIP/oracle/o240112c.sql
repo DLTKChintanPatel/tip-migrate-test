@@ -11,6 +11,8 @@
 DECLARE
   filename varchar(10);
   res NUMBER;
+	table_not_exists EXCEPTION;
+	PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 
 BEGIN
   filename := 'o240112c';
@@ -27,7 +29,12 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  
-    -- Placeholder script for oracle. 
+      BEGIN
+			EXECUTE IMMEDIATE 'DROP TABLE SFE_RECORD_TOOLS';
+			EXCEPTION
+				WHEN table_not_exists THEN
+					NULL;
+		  END;
 	  
 
 	  -- ----------------------------------------------------------------------

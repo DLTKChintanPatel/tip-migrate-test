@@ -12,7 +12,9 @@ DECLARE
   filename varchar(10);
   res NUMBER;
   table_does_not_exist EXCEPTION;
+  primary_key_exist EXCEPTION;
   PRAGMA EXCEPTION_INIT(table_does_not_exist, -942);
+  PRAGMA EXCEPTION_INIT(primary_key_exist, -2260);
   v_fk_exists number := 0;  
 BEGIN
   filename := 'o240112f';
@@ -31,6 +33,7 @@ BEGIN
 	
 		
 	   -- AC_SECURITY_GROUP_EXT
+	   DELETE FROM AC_SECURITY_GROUP_EXT ext WHERE ext.AC_SECURITY_GROUP_PK NOT IN ( SELECT tbl.AC_SECURITY_GROUP_PK FROM AC_SECURITY_GROUP tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'AC_SECURITY_GROUP_EXT' 
@@ -47,6 +50,7 @@ BEGIN
 	   END;
 	   
 	   -- AM_TYPE_EXT
+	   DELETE FROM AM_TYPE_EXT ext WHERE ext.AM_TYPE_PK NOT IN ( SELECT tbl.AM_TYPE_PK FROM AM_TYPE tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'AM_TYPE_EXT' 
@@ -63,6 +67,7 @@ BEGIN
 	   END;
 	   
 	   -- CA_TYPE_EXT
+	   DELETE FROM CA_TYPE_EXT ext WHERE ext.CA_TYPE_PK NOT IN ( SELECT tbl.CA_TYPE_PK FROM CA_TYPE tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'CA_TYPE_EXT' 
@@ -79,6 +84,7 @@ BEGIN
 	   END;
 	   
 	   -- CA_TYPE_EXT_HIST
+	   DELETE FROM CA_TYPE_EXT_HIST ext WHERE ext.CA_TYPE_HIST_PK NOT IN ( SELECT tbl.CA_TYPE_HIST_PK FROM CA_TYPE_HIST tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'CA_TYPE_EXT_HIST' 
@@ -95,6 +101,7 @@ BEGIN
 	   END;
 	   
 	   -- CH_TYPE_EXT
+	   DELETE FROM CH_TYPE_EXT ext WHERE ext.CH_TYPE_PK NOT IN ( SELECT tbl.CH_TYPE_PK FROM CH_TYPE tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'CH_TYPE_EXT' 
@@ -111,6 +118,7 @@ BEGIN
 	   END;
 	     
 	   -- DM_TYPE_EXT
+	   DELETE FROM DM_TYPE_EXT ext WHERE ext.DM_TYPE_PK NOT IN ( SELECT tbl.DM_TYPE_PK FROM DM_TYPE tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'DM_TYPE_EXT' 
@@ -127,6 +135,7 @@ BEGIN
 	   END;
 	   
 	   -- DM_TYPE_EXT_HIST
+	   DELETE FROM DM_TYPE_EXT_HIST ext WHERE ext.DM_TYPE_HIST_PK NOT IN ( SELECT tbl.DM_TYPE_HIST_PK FROM DM_TYPE_HIST tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'DM_TYPE_EXT_HIST' 
@@ -144,6 +153,7 @@ BEGIN
 	   
 	   
 	   -- GT_TYPE_EXT
+	   DELETE FROM GT_TYPE_EXT ext WHERE ext.GT_TYPE_PK NOT IN ( SELECT tbl.GT_TYPE_PK FROM GT_TYPE tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'GT_TYPE_EXT' 
@@ -160,6 +170,7 @@ BEGIN
 	   END;
 	   
 	   -- GT_TYPE_EXT_HIST
+	   DELETE FROM GT_TYPE_EXT_HIST ext WHERE ext.GT_TYPE_HIST_PK NOT IN ( SELECT tbl.GT_TYPE_HIST_PK FROM GT_TYPE_HIST tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'GT_TYPE_EXT_HIST' 
@@ -176,6 +187,7 @@ BEGIN
 	   END;
 	   
 	   -- IP_TYPE_EXT
+	   DELETE FROM IP_TYPE_EXT ext WHERE ext.IP_TYPE_PK NOT IN ( SELECT tbl.IP_TYPE_PK FROM IP_TYPE tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'IP_TYPE_EXT' 
@@ -190,8 +202,17 @@ BEGIN
 			WHEN table_does_not_exist THEN
 				NULL;
 	   END;
+
+	   --SN_BOM_LOWER	
+	   BEGIN
+		Execute Immediate 'ALTER TABLE SN_BOM_LOWER ADD CONSTRAINT SN_BOM_LOWER_PK PRIMARY KEY (SN_BOM_LOWER_PK)';
+		EXCEPTION
+		WHEN primary_key_exist THEN
+			NULL;
+	   END;
 	   
-	     -- SN_BOM_LOWER_EXT
+	    -- SN_BOM_LOWER_EXT
+	   DELETE FROM SN_BOM_LOWER_EXT ext WHERE ext.SN_BOM_LOWER_PK NOT IN ( SELECT tbl.SN_BOM_LOWER_PK FROM SN_BOM_LOWER tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'SN_BOM_LOWER_EXT' 
@@ -208,6 +229,7 @@ BEGIN
 	   END;
 	   
 	   -- SN_LOWER_LEVEL_EXT
+	   DELETE FROM SN_LOWER_LEVEL_EXT ext WHERE ext.SN_LOWER_LEVEL_PK NOT IN ( SELECT tbl.SN_LOWER_LEVEL_PK FROM SN_LOWER_LEVEL tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'SN_LOWER_LEVEL_EXT' 
@@ -224,6 +246,7 @@ BEGIN
 	   END;
 	   
 	   -- SN_SETUP_EXT
+	   DELETE FROM SN_SETUP_EXT ext WHERE ext.SN_SETUP_PK NOT IN ( SELECT tbl.SN_SETUP_PK FROM SN_SETUP tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'SN_SETUP_EXT' 
@@ -241,6 +264,7 @@ BEGIN
 	   
 	   
 	   -- G_AUTO_LEVEL_EXT
+	   DELETE FROM G_AUTO_LEVEL_EXT ext WHERE ext.G_AUTO_LEVEL_PK NOT IN ( SELECT tbl.G_AUTO_LEVEL_PK FROM G_AUTO_LEVEL tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'G_AUTO_LEVEL_EXT' 
@@ -258,6 +282,7 @@ BEGIN
 
 
 	   -- G_BUSINESS_UNIT_EXT
+	   DELETE FROM G_BUSINESS_UNIT_EXT ext WHERE ext.G_BUSINESS_UNIT_PK NOT IN ( SELECT tbl.G_BUSINESS_UNIT_PK FROM G_BUSINESS_UNIT tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'G_BUSINESS_UNIT_EXT' 
@@ -275,6 +300,7 @@ BEGIN
 		
 	
 	   -- NC_PWADMIN_EXT
+	   DELETE FROM NC_PWADMIN_EXT ext WHERE ext.NC_PWADMIN_PK NOT IN ( SELECT tbl.NC_PWADMIN_PK FROM NC_PWADMIN tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'NC_PWADMIN_EXT' 
@@ -292,6 +318,7 @@ BEGIN
 
 
 	   -- NC_TYPE_EXT
+	   DELETE FROM NC_TYPE_EXT ext WHERE ext.NC_TYPE_PK NOT IN ( SELECT tbl.NC_TYPE_PK FROM NC_TYPE tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'NC_TYPE_EXT' 
@@ -310,6 +337,7 @@ BEGIN
 
 
 	   -- NC_TYPE_EXT_HIST
+	   DELETE FROM NC_TYPE_EXT_HIST ext WHERE ext.NC_TYPE_HIST_PK NOT IN ( SELECT tbl.NC_TYPE_HIST_PK FROM NC_TYPE_HIST tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'NC_TYPE_EXT_HIST' 
@@ -328,6 +356,7 @@ BEGIN
 
 
 	   -- SR_PART_NUM_STATUS_AUDIT_EXT
+	   DELETE FROM SR_PART_NUM_STATUS_AUDIT_EXT ext WHERE ext.SR_PART_NUM_STATUS_AUDIT_PK NOT IN ( SELECT tbl.SR_PART_NUM_STATUS_AUDIT_PK FROM SR_PART_NUMBER_STATUS_AUDIT tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'SR_PART_NUM_STATUS_AUDIT_EXT' 
@@ -336,7 +365,7 @@ BEGIN
 			  	select sys_context( 'userenv', 'current_schema' ) from dual
 			  );
 			if (v_fk_exists = 0) then
-				Execute Immediate 'ALTER TABLE SR_PART_NUM_STATUS_AUDIT_EXT ADD CONSTRAINT FK_SR_PART_NUM_STATUS_AUDIT_EXT FOREIGN KEY (SR_PART_NUM_STATUS_AUDIT_PK) REFERENCES SR_PART_NUM_STATUS_AUDIT(SR_PART_NUM_STATUS_AUDIT_PK)';
+				Execute Immediate 'ALTER TABLE SR_PART_NUM_STATUS_AUDIT_EXT ADD CONSTRAINT FK_SR_PART_NUM_STATUS_AUDIT_EXT FOREIGN KEY (SR_PART_NUM_STATUS_AUDIT_PK) REFERENCES SR_PART_NUMBER_STATUS_AUDIT(SR_PART_NUM_STATUS_AUDIT_PK)';
 	   		end if;
 			EXCEPTION
 			WHEN table_does_not_exist THEN
@@ -346,6 +375,7 @@ BEGIN
 
 
 	   -- SR_PN_CERT_AUDIT_EXT
+	   DELETE FROM SR_PN_CERT_AUDIT_EXT ext WHERE ext.SR_PN_CERT_AUDIT_PK NOT IN ( SELECT tbl.SR_PN_CERT_AUDIT_PK FROM SR_PN_CERT_AUDIT tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'SR_PN_CERT_AUDIT_EXT' 
@@ -364,6 +394,7 @@ BEGIN
 
 
 	   -- SR_COMM_STATUS_AUDIT_EXT
+	   DELETE FROM SR_COMM_STATUS_AUDIT_EXT ext WHERE ext.SR_COMMODITY_STATUS_AUDIT_PK NOT IN ( SELECT tbl.SR_COMMODITY_STATUS_AUDIT_PK FROM SR_COMMODITY_STATUS_AUDIT tbl );
 	   BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'SR_COMM_STATUS_AUDIT_EXT' 
@@ -382,6 +413,7 @@ BEGIN
 
 
 		--SR_PART_NUM_STATUS_AUDIT_EXT
+		DELETE FROM SR_PART_NUM_STATUS_AUDIT_EXT ext WHERE ext.SR_PART_NUM_STATUS_AUDIT_PK NOT IN ( SELECT tbl.SR_PART_NUM_STATUS_AUDIT_PK FROM SR_PART_NUMBER_STATUS_AUDIT tbl );
 		BEGIN
 	       SELECT count(*) into v_fk_exists FROM all_constraints 
 			  WHERE upper(table_name) = 'SR_PART_NUM_STATUS_AUDIT_EXT' 

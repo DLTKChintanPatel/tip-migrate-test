@@ -423,6 +423,22 @@ BEGIN
             NULL;
         END;
 
+
+        --SN_BOM_UPPER
+        BEGIN
+			execute immediate 'CREATE INDEX SN_BOM_UPPER003 ON SN_BOM_UPPER (UL_PART_NUMBER, UL_PART_REV, WORK_ORDER, BOM_CONFIG_ID, BUSINESS_UNIT)';
+		EXCEPTION
+		  WHEN object_exists THEN
+			NULL;
+		END;
+
+        BEGIN
+			execute immediate 'CREATE UNIQUE INDEX SN_BOM_LOWER_PK ON SN_BOM_LOWER (SN_BOM_LOWER_PK)';
+		EXCEPTION
+		  WHEN object_exists THEN
+			NULL;
+		END;
+
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

@@ -47,6 +47,15 @@ BEGIN
 				WHEN table_not_exists THEN NULL;
 				WHEN column_not_exists THEN NULL;
 			END;
+
+
+      --TCM_WO_RELATION
+			BEGIN
+				Execute IMMEDIATE 'ALTER TABLE TCM_WO_RELATION MODIFY QTY NUMBER(22, 0)';
+			EXCEPTION
+				WHEN table_not_exists THEN NULL;
+				WHEN column_not_exists THEN NULL;
+			END;
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
