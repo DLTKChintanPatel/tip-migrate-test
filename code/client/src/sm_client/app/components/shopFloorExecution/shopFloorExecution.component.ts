@@ -157,6 +157,7 @@ import {LowerConfigurationDTO} from "../../common/dataservice/dto/lowerConfigura
 import { SfeBatchDataLabelRequestDTO } from '../../common/dataservice/dto/sfeBatchDataLabelRequestDTO.model';
 import { TcmInventoryWorkOrderDataDTO } from '../../common/dataservice/dto/TcmInventoryWorkOrderDataDTO.model';
 import { isValueInList } from '../../utils/listUtils';
+import { removeTrailingZeros } from '../../utils/numberUtils';
 
 
 @Component({
@@ -475,6 +476,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     woNotes: string;
     skipLowerLevelValidation: boolean;
     isTcLowerGridFirstLoad: boolean;
+    fractionDigits: number = 4;
 
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -12945,5 +12947,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     doesBuHaveCostpointInterfaceProfile(): boolean {
         return this.userData.interfaceProfileListForCurrentBU.find(item => item.mrpType === 'DELTEK') != null;
+    }
+
+    removeTrailingZeros(number: number) {
+        return removeTrailingZeros(number, this.fractionDigits);
     }
 }
