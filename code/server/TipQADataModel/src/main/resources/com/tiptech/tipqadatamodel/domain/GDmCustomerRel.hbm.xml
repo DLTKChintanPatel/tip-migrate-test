@@ -18,12 +18,12 @@
     </id>-->
     <composite-id name="gDmCustomerRelId" class="com.tiptech.tipqadatamodel.domain.GDmCustomerRelId">
       <key-many-to-one name="gCustomer" class="com.tiptech.tipqadatamodel.domain.GCustomer" foreign-key="FK_DMRELTOCUSTOMER" >
-          <column name="G_CUSTOMER_PK" >
+          <column name="G_CUSTOMER_PK" precision="10" scale="0" not-null="true">
             <comment>Parent tables pk value</comment>
           </column>
         </key-many-to-one>
       <key-many-to-one name="dmDocument" class="com.tiptech.tipqadatamodel.domain.DmDocument" foreign-key="FK_DMRELTODOCUMENT" >
-          <column name="DM_DOCUMENT_PK" >
+          <column name="DM_DOCUMENT_PK" precision="10" scale="0" not-null="true">
             <comment>Parent tables pk value</comment>
           </column>
         </key-many-to-one>
