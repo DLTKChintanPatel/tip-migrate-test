@@ -9000,7 +9000,7 @@ public class ReceivingInspectionService {
             GVendor gVendor = gVendorDAO.getGVendor( record.getSupplierNumber(), record.getBusinessUnit() );
             GVendorSites gVendorSites = gVendorSitesDAO.getVendorDetails(record.getBusinessUnit(), record.getSiteCode(), record.getSupplierNumber());
             if(!isNull(gVendor) && !isNull(gVendorSites)){
-                GVendorSubtiers gVendorSubtiers = gVendorSubtiersDAO.getGVendorSubtiersRecord(gVendor.getGVendorPk(), gVendorSites.getGVendorSitesPk());
+                GVendorSubtiers gVendorSubtiers = gVendorSubtiersDAO.getGVendorSubtiersRecord(gVendor, gVendorSites);
                 if(isNull(gVendorSubtiers)){
                     long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(gVendorSites.getVNumber(), gVendorSites.getBusinessUnit());
                     gVendorSubtiersDAO.CreateSubtierLink(gVendorSites.getGVendorSitesPk(), gVendor.getGVendorPk(), latestSupplierRevision);
