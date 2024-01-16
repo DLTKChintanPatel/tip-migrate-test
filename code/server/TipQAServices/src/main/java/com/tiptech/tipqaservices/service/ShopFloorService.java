@@ -9410,9 +9410,11 @@ public class ShopFloorService {
         customElementGetSaveDataRequestDTO.setrStatus("A");
         customElementGetSaveDataRequestDTO.setScreenName(screenName);
         CustomElementGetSaveDataResponseDTO customElementDataList = customDataCaptureService.getSnCustomElementsData(customElementGetSaveDataRequestDTO);
-        for (SnCustomData snCustomData : customElementDataList.getCustomElementsData()) {
-            if (snCustomData.getDateValue() != null) {
-                timeZoneConvertService.convertTimeZoneForSnCustomData(snCustomData);
+        if(!isNull(customElementDataList.getCustomElementsData())) {
+            for (SnCustomData snCustomData : customElementDataList.getCustomElementsData()) {
+                if (snCustomData.getDateValue() != null) {
+                    timeZoneConvertService.convertTimeZoneForSnCustomData(snCustomData);
+                }
             }
         }
 
