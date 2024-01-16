@@ -2488,7 +2488,7 @@ public class SupplierMasterService {
                     req.getBusinessUnit() );
             String[] excludedProperties_ = {};
             BeanUtils.copyProperties( gVendor, response, excludedProperties_ );
-            response.setIsVendorSubtier( gVendorSubtiersDAO.checkIfVendorIsSubtier( gVendor.getGVendorPk() ) );
+            response.setIsVendorSubtier( gVendorSubtiersDAO.checkIfVendorIsSubtier( gVendor ) );
             if ( !isNullorEmpty( response.getSrCategory() ) ) {
                 SrSetup srSetup = srSetupDAO.getActiveCategory( response.getSrCategory(), response.getBusinessUnit() );
                 response.setSrSetup( srSetup );

@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GVendorSubtiersHist;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
@@ -84,11 +86,11 @@ public class GVendorSubtiersDAO extends BaseDAO{
         return true;
     }
 
-    public boolean checkIfVendorIsSubtier(long GVendorPk){
+    public boolean checkIfVendorIsSubtier(GVendor gVendor){
         boolean response = false;
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "GVendorPk", GVendorPk, "gVendorSubtiersId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "GVendor", gVendor, "gVendorSubtiersId"));
         List<GVendorSubtiers> gVendorSubtiersList = queryList(GVendorSubtiers.class, conditions, session);
         if(gVendorSubtiersList != null){
             response = (gVendorSubtiersList.size() > 0);
@@ -96,11 +98,11 @@ public class GVendorSubtiersDAO extends BaseDAO{
         return response;
     }
 
-    public GVendorSubtiers getGVendorSubtiersRecord(long GVendorPk, long GVendorSitesPk){
+    public GVendorSubtiers getGVendorSubtiersRecord(GVendor gVendor, GVendorSites gVendorSites){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "GVendorPk", GVendorPk, "gVendorSubtiersId"));
-        conditions.add(new QueryCondition(ConditionType.EQ, "GVendorSitesPk", GVendorSitesPk, "gVendorSubtiersId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "GVendorPk", gVendor, "gVendorSubtiersId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "GVendorSitesPk", gVendorSites, "gVendorSubtiersId"));
         GVendorSubtiers gVendorSubtiers = querySingle(session, GVendorSubtiers.class, conditions);
         return gVendorSubtiers;
     }
