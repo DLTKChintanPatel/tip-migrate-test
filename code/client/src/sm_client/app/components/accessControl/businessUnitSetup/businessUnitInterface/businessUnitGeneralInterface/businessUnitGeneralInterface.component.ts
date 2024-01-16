@@ -30,6 +30,7 @@ import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../../businessUnitSetup.service";
 import { BusinessUnitInterfaceCommonController } from "../businessUnitInterfaceCommon.controller";
 import { BusinessUnitGeneralInterfaceService } from "./businessUnitGeneralInterface.service";
+import { SaveOrUpdateBusinessUnitRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveOrUpdateBusinessUnitRequestDTO.model";
 
 
 
@@ -381,6 +382,9 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     hideModal("#interfaceProfileModal");
+                    if (params.mrpType === 'SAP' && params.mrpVersion !== this.enums.SAP_VERSION.S4HANA) {
+                        this.showCompletedReceiverDispositionEnableWarning();
+                    }
                     this.getInterfaceProfile();
                 }
             });
@@ -389,6 +393,54 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
              this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
         }
+    }
+
+    showCompletedReceiverDispositionEnableWarning() {
+        if (this.domain.currentBuRecord.sendOnlyCompletedReceiver == 'F') {
+            let warningMessage = this.getVariMessage('SAP_COMPLETED_RECEIVER_DISPOSIOTIONS_PARAMETER_ENABLE_WARNING');
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.updateSendOnlyCompletedReceiverParam('T');
+                }
+            })
+        }
+    }
+
+    updateSendOnlyCompletedReceiverParam(sendOnlyCompletedReceiver: string) {
+        let buObjReq: any = lodash.cloneDeep(this.domain.currentBuRecord);
+        let tempReportHeaderImage;
+        if (buObjReq.reportHeaderImage) {
+            tempReportHeaderImage = lodash.cloneDeep(buObjReq.reportHeaderImage);
+            delete buObjReq.reportHeaderImage;
+        }
+
+        buObjReq.sendOnlyCompletedReceiver = sendOnlyCompletedReceiver;
+        let params: SaveOrUpdateBusinessUnitRequestDTO = {
+            "businessUnitObj":      buObjReq,
+            "isCreating":           false,
+            "isUpdating":           true,
+            "isDeleting":           false,
+            "strReportHeaderImage": tempReportHeaderImage ? tempReportHeaderImage : null,
+            "gtType":               this.domain.newGtType,
+            "gtTypeBusUnit":        this.domain.newGtTypeBusUnit
+        };
+
+        this.businessUnitSetupService.saveOrUpdateBusinessUnit(params).subscribe(data =>{
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.businessUnitObj) {
+                    this.domain.currentBuRecord = data.businessUnitObj;
+                    this.domain.currentBuRecord.reportHeaderImage = data.businessUnitResponseObj.reportHeaderImage;
+                    this.domain.originalRecord = lodash.cloneDeep(this.domain.currentBuRecord);
+                    this.domain.originalNcType = lodash.cloneDeep(this.domain.currentBuRecord);
+                    this.domain.businessUnitList[this.domain.currentRecordIndex] = data.businessUnitObj;
+                    if (this.domain.isARootBU(data.businessUnitObj)) {
+                        this.domain.updateNavigateListRecord(data.businessUnitObj);
+                    }
+                }
+            }
+        });
     }
 
     removeQuery(query) {
