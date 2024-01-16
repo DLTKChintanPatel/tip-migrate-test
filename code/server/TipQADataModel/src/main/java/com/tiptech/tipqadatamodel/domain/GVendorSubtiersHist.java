@@ -7,27 +7,27 @@
 package com.tiptech.tipqadatamodel.domain;
 
 public class GVendorSubtiersHist extends DomainBase {
-    private long GVendorSitesPk;
-    private long GVendorPk;
+    private GVendorSites GVendorSitesPk;
+    private GVendor GVendorPk;
     private long GVendorSubtiersHistPk;
     private String RStatus;
     private long siteSupplierRevision;
 
     public GVendorSubtiersHist() {}
 
-    public long getGVendorSitesPk() {
+    public GVendorSites getGVendorSitesPk() {
         return GVendorSitesPk;
     }
 
-    public void setGVendorSitesPk(long GVendorSitesPk) {
+    public void setGVendorSitesPk(GVendorSites GVendorSitesPk) {
         this.GVendorSitesPk = GVendorSitesPk;
     }
 
-    public long getGVendorPk() {
+    public GVendor getGVendorPk() {
         return GVendorPk;
     }
 
-    public void setGVendorPk(long GVendorPk) {
+    public void setGVendorPk(GVendor GVendorPk) {
         this.GVendorPk = GVendorPk;
     }
 
