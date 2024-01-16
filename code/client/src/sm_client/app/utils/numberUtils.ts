@@ -5,3 +5,10 @@ export function convertToNonnegativeInteger(value) {
     }
     return value;
 }
+
+export function removeTrailingZeros(number: number, fractionDigits: number) {
+    if(typeof number === 'number') {
+        return parseFloat(number.toFixed(fractionDigits));
+    }
+    return number;
+}
