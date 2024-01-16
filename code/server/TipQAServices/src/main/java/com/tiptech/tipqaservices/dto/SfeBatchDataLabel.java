@@ -9,7 +9,8 @@ public class SfeBatchDataLabel {
     private String labelHeader;
     private String workOrder;
     private String groupNumber;
-    private String step;
+    private long step;
+    private long subStep;
     private String operationCode;
     private String batchNumber;
     private List<LabelValuePairDTO> fieldLabelAndValueList;
@@ -46,12 +47,20 @@ public class SfeBatchDataLabel {
         this.groupNumber = groupNumber;
     }
 
-    public String getStep() {
+    public long getStep() {
         return step;
     }
 
-    public void setStep(String step) {
+    public void setStep(long step) {
         this.step = step;
+    }
+
+    public long getSubStep() {
+        return subStep;
+    }
+
+    public void setSubStep(long subStep) {
+        this.subStep = subStep;
     }
 
     public String getOperationCode() {
