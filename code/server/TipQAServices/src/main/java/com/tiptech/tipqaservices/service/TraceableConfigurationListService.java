@@ -1656,6 +1656,11 @@ public class TraceableConfigurationListService {
     private void updateInventoryAfterSuccessfulTransaction(String businessUnit, TcmInventory inventory,
                                                            TCMAllocationStatus tcmAllocationStatus,
                                                            BigDecimal issuedQuantity) throws Exception {
+        // Skip old inventory record that does not have remaining container quantity
+        if (isNull(inventory.getRemainingContainerQty())) {
+            return;
+        }
+        
         boolean isUsingDeltekInterface = interfaceService.isMrpTypePresent(null, businessUnit, EnumTypes.MRP_TYPE.DELTEK);
         if (isUsingDeltekInterface && "F".equals(tcmAllocationStatus.getSuppressHostDeAllocation())) {
             inventory.setRemainingContainerQty(inventory.getRemainingContainerQty().subtract(issuedQuantity));
