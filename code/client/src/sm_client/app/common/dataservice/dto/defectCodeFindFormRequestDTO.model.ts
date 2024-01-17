@@ -22,4 +22,5 @@ export interface DefectCodeFindFormRequestDTO extends BaseRequestDTO {
     appliesToSpr?: string;
     appliesToNc?: string;
     appliesToMtbfReporting?: string;
+    fromMDDefectCodeScreen?: boolean;
 }
