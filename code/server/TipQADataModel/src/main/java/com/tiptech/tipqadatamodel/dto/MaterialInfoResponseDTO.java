@@ -55,6 +55,10 @@ public class MaterialInfoResponseDTO {
     private BigDecimal  remainingHandlingLifeMinutes;
     private BigDecimal remainingContainerQty;
     private BigDecimal handlingLifeMinutes;
+    private String inventoryStatus;
+    private String allocationStatus;
+    private String InvStatDesc;
+    private String AllocStatDesc;
 
     public MaterialInfoResponseDTO(Object[] rawQResult) {
         setDescription((String)rawQResult[1]);
@@ -85,5 +89,9 @@ public class MaterialInfoResponseDTO {
         this.setStorageLifeExpirationDate((Date) rawQResult[26]);
         this.setRemainingContainerQty((BigDecimal) rawQResult[27]);
         this.setHandlingLifeMinutes((BigDecimal) rawQResult[28]);
+        setInventoryStatus((String) rawQResult[29]);
+        setAllocationStatus((String) rawQResult[30]);
+        setInvStatDesc((String) rawQResult[31]);
+        setAllocStatDesc((String) rawQResult[32]);
     }
 }

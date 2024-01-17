@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
+import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -209,6 +210,9 @@ public class NotificationTemplateService {
 
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
+
+    @Autowired
+    TmPersonnelDAO tmPersonnelDAO;
 
 
     public GetNotificationTemplateResponseDTO getNotificationTemplates(GetNotificationTemplateRequestDTO request) {
@@ -1378,6 +1382,10 @@ public class NotificationTemplateService {
                     emailByLogin.put(toId, personnels.get(0).getEmail());
                     String fullName = StringHelper.getConcatenatedString(personnels.get(0).getFirstname(), personnels.get(0).getLastname());
                     nameByLogin.put(toId, fullName);
+                    if (escalation && !updateCCForEscalationForTm(session, ccLogins, personnels.get(0).getPersonnelId(), toId,
+                            templateFieldsDTO.getBusinessUnit(), emailByLogin, nameByLogin, null, 0, MODULE_NAME.TM)) {
+                        return true;
+                    }
                 }
             }
 
@@ -1794,6 +1802,71 @@ public class NotificationTemplateService {
                     approvalGroupLogins(session, gBusinessUnit.getEscLimitExcContact(), businessUnit,
                             new HashSet<String>(), ccLogins, emailByLogin, nameByLogin, 0, true, moduleName);
                 }
+                return true;
+            } else {
+                return (escLevelLimit < 1 || level < escLevelLimit);
+            }
+        }
+    }
+
+    public boolean updateCCForEscalationForTm(Session session, Set<String> ccLogins, String currentLogin,
+                                         String uptoLogin, String businessUnit, Map<String, String> emailByLogin,
+                                         Map<String, String> nameByLogin, Boolean sendCC, long level, MODULE_NAME moduleName) throws Exception {
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+        long escLevelLimit = !isNull(gBusinessUnit.getEscLevelLimit()) ? gBusinessUnit.getEscLevelLimit() : 0L;
+        TmPersonnel tmPersonnel;
+        if (currentLogin == null ? uptoLogin == null : currentLogin.equals(uptoLogin)) {
+            if (escLevelLimit > 0 && level == escLevelLimit) {
+                tmPersonnel = tmPersonnelDAO.getTmPersonnelByPersonnelId(gBusinessUnit.getEscLimitExcContact(), "");
+                if(tmPersonnel != null) {
+                    emailByLogin.put(gBusinessUnit.getEscLimitExcContact(), tmPersonnel.getEmail());
+                    String fullName = StringHelper.getConcatenatedString(tmPersonnel.getFirstname(), tmPersonnel.getLastname());
+                    nameByLogin.put(gBusinessUnit.getEscLimitExcContact(), fullName);
+                    ccLogins.add(gBusinessUnit.getEscLimitExcContact());
+                }
+                return true;
+            } else {
+                return (escLevelLimit < 1 || level < escLevelLimit);
+            }
+        }
+        if(sendCC == null) {
+            AgentInfoDTO agentInfoEscalation = interfaceDAO.getAgentInfo(session, businessUnit, "CRONS", "ESCALATION", "CRONS");
+            TEscalationOptions escalationOptions = new TEscalationOptions();
+            if (agentInfoEscalation != null && agentInfoEscalation.getAgentOptions() != null && agentInfoEscalation.getAgentOptions().tEscalationOptions != null) {
+                escalationOptions = agentInfoEscalation.getAgentOptions().tEscalationOptions;
+            }
+            if(agentInfoEscalation != null && "false".equals(escalationOptions.sendCC)){
+                sendCC = false;
+            } else {
+                sendCC = true;
+            }
+        }
+        if(!sendCC){
+            return (escLevelLimit < 1 || level < escLevelLimit);
+        }
+        ccLogins.add(currentLogin);
+        tmPersonnel = tmPersonnelDAO.getTmPersonnelByPersonnelId(currentLogin, "");
+        if (tmPersonnel != null && StringUtils.isNotEmpty(tmPersonnel.getEmail())) {
+            emailByLogin.put(currentLogin, tmPersonnel.getEmail());
+            String fullName = StringHelper.getConcatenatedString(tmPersonnel.getFirstname(), tmPersonnel.getLastname());
+            nameByLogin.put(currentLogin, fullName);
+        }
+        TmPersonnelBum personnelBum;
+        if(session != null) {
+            personnelBum = trainingManagementDAO.getTmPersonalBum(tmPersonnel.getPisn(), businessUnit, session);
+        } else {
+            personnelBum = trainingManagementDAO.getTmPersonalBum(tmPersonnel.getPisn(), businessUnit);
+        }
+        if (personnelBum != null && !isNullorEmpty(personnelBum.getSupervisor()) && !((escLevelLimit > 0) && level == escLevelLimit)) {
+            return updateCCForEscalationForTm(session, ccLogins, personnelBum.getSupervisor(), uptoLogin, businessUnit, emailByLogin,
+                    nameByLogin, sendCC, level + 1, moduleName);
+        } else {
+            if(escLevelLimit > 0 && level == escLevelLimit) {
+                tmPersonnel = tmPersonnelDAO.getTmPersonnelByPersonnelId(gBusinessUnit.getEscLimitExcContact(), "");
+                emailByLogin.put(gBusinessUnit.getEscLimitExcContact(), tmPersonnel.getEmail());
+                String fullName = StringHelper.getConcatenatedString(tmPersonnel.getFirstname(), tmPersonnel.getLastname());
+                nameByLogin.put(gBusinessUnit.getEscLimitExcContact(), fullName);
+                ccLogins.add(gBusinessUnit.getEscLimitExcContact());
                 return true;
             } else {
                 return (escLevelLimit < 1 || level < escLevelLimit);

@@ -108,6 +108,7 @@ import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidationResponse;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -127,6 +128,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringWriter;
+import java.lang.reflect.Field;
 import java.security.InvalidParameterException;
 import java.sql.Clob;
 import java.sql.SQLException;
@@ -203,6 +205,9 @@ public class TrainingManagementService {
 
     @Autowired
     private GInspSkillLevelDAO gInspSkillLevelDAO;
+
+    @Autowired
+    NextDateInRange nextDateInRange;
 
     public InspectionSkillLevelResponseDTO getInspSkillLevelQueryResult(InspSkillLevelQueryRequestDTO req){
         InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
@@ -1268,6 +1273,10 @@ public class TrainingManagementService {
             boolean isNew = isNull(fetchedTmSkillsToEmp);
             boolean canSave = false;
             boolean updateSkillExpireDate = true;
+            boolean isDateObtainedEdited = false;
+            boolean isDateObtainedCleared = false;
+            boolean isDateExpireEdited = false;
+            boolean isDateExtendedEdited = false;
 
             GSkillsToEmp updatesTmSkillToCourseTemp = new GSkillsToEmp();
             BeanUtils.copyProperties(gSkillsToEmp, updatesTmSkillToCourseTemp ,getNullPropertyNames(gSkillsToEmp));
@@ -1282,6 +1291,18 @@ public class TrainingManagementService {
                 canSave = (PropertyHelper.isModified(fetchedTmSkillsToEmp, updatesTmSkillToCourseTemp, false, excludedProperties) || "T".equals(updatesTmSkillToCourseTemp.getIsCommentTextRevised()));
                 if (  gSkillsToEmp.getDateSkillObtained() != null && fetchedTmSkillsToEmp.getDateSkillObtained() != null && gSkillsToEmp.getDateSkillObtained().equals(fetchedTmSkillsToEmp.getDateSkillObtained())) {
                     updateSkillExpireDate = false;
+                }
+                if(isFieldValueChanged(gSkillsToEmp, fetchedTmSkillsToEmp, "dateSkillObtained")) {
+                    isDateObtainedEdited = true;
+                }
+                if(isDateSkillObtainedCleared(gSkillsToEmp, fetchedTmSkillsToEmp)){
+                    isDateObtainedCleared = true;
+                }
+                if(isFieldValueChanged(gSkillsToEmp, fetchedTmSkillsToEmp, "dateSkillExpires")) {
+                    isDateExpireEdited = true;
+                }
+                if(isFieldValueChanged(gSkillsToEmp, fetchedTmSkillsToEmp, "dateExtended")) {
+                    isDateExtendedEdited = true;
                 }
                 gSkillsToEmpUpdate = fetchedTmSkillsToEmp;
             }
@@ -1306,6 +1327,7 @@ public class TrainingManagementService {
                     gSkillsToEmpUpdate.setOrigBusinessUnit(skillLevelRec.getBusinessUnit());
                 }
                 this.setSkillExpiryDate(skillLevelRec, gSkillsToEmpUpdate, businessUnitList, false);
+                this.updateEscalationFields(gSkillsToEmpUpdate);
                 this.savePersonnelToSkillRelComments(gSkillsToEmpUpdate);
                 gSkillsToEmpUpdate.setDateModified(dateUtils.getCurrentUTCDate());
                 gSkillsToEmpUpdate.setWhoModified(userInfo.getLoginId());
@@ -1318,6 +1340,7 @@ public class TrainingManagementService {
                 if (updateSkillExpireDate) {
                     this.setSkillExpiryDate(null, gSkillsToEmpUpdate, businessUnitList, true);
                 }
+                this.setupEscalationFields(gSkillsToEmpUpdate, isDateObtainedEdited, isDateExpireEdited, isDateExtendedEdited, isDateObtainedCleared);
                 gSkillsToEmpUpdate.setDateModified(dateUtils.getCurrentUTCDate());
                 gSkillsToEmpUpdate.setWhoModified(userInfo.getLoginId());
                 gSkillsToEmpUpdate.setRevision(gSkillsToEmpUpdate.getRevision() + 1);
@@ -2395,5 +2418,49 @@ public class TrainingManagementService {
                 break;
         }
         return additionalCriteria;
+    }
+
+    private boolean isDateSkillObtainedCleared(GSkillsToEmp gSkillsToEmp, GSkillsToEmp fetchedSkillsToEmp) throws NoSuchFieldException, IllegalAccessException {
+        if (isFieldValueChanged(gSkillsToEmp, fetchedSkillsToEmp, "dateSkillObtained") && gSkillsToEmp.getDateSkillObtained() == null) {
+            return true;
+        }
+        return false;
+    }
+
+    private boolean isFieldValueChanged(GSkillsToEmp gSkillsToEmp, GSkillsToEmp fetchedSkillsToEmp, String propertyName) throws NoSuchFieldException, IllegalAccessException {
+        Field field = GSkillsToEmp.class.getDeclaredField(propertyName);
+        field.setAccessible(true);
+        Object currentValue = field.get(gSkillsToEmp);
+        Object fetchedValue = field.get(fetchedSkillsToEmp);
+        if (currentValue == null && fetchedValue == null) {
+            return false;
+        }
+        if (currentValue != null && fetchedValue != null && currentValue.equals(fetchedValue)) {
+            return false;
+        }
+        return true;
+    }
+
+    private void setupEscalationFields(GSkillsToEmp gSkillsToEmp, boolean isDateObtainedEdited, boolean isDateExpireEdited, boolean isDateExtendedEdited, boolean isDateObtainedCleared) {
+        if( (isDateObtainedEdited && gSkillsToEmp.getDateSkillExpires() != null) || isDateExpireEdited || isDateExtendedEdited) {
+            this.updateEscalationFields(gSkillsToEmp);
+        }
+        if(isDateObtainedCleared){
+            gSkillsToEmp.setNextEscDate(null);
+            gSkillsToEmp.setLastEscLoginid(null);
+        }
+    }
+
+    private void updateEscalationFields(GSkillsToEmp gSkillsToEmp) {
+        gSkillsToEmp.setLastEscLoginid(userInfo.getLoginId());
+        TmSetup tmSetup = tmCodeMaintDAO.getTmSetupRecord(gSkillsToEmp.getBusinessUnit());
+        Integer escONotify = tmSetup.getEscNotify();
+        if (escONotify != null && escONotify != 0) {
+            if (gSkillsToEmp.getDateSkillExpires() != null) {
+                Date dateEscalationDue = nextDateInRange.calculateNextDate(gSkillsToEmp.getDateSkillExpires(), escONotify.intValue(), gSkillsToEmp.getBusinessUnit());
+                gSkillsToEmp.setNextEscDate(dateEscalationDue);
+            }
+            gSkillsToEmp.setLastEscLoginid(null);
+        }
     }
 }

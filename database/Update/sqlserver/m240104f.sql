@@ -31,7 +31,7 @@ Begin
 	select @cnt = count(1) from q_field where id = 1425;
 	if @cnt < 1
 	BEGIN  
-		insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (1425, 'REMAINING_HANDLING_LIFE_MINUTES', 'IM_VIEW_ALLOC_INFO_GROUP', 'number', 'TCM_INVENTORY.REMAINING_HANDLING_LIFE_MINUTES');
+		insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (1425, 'REMAINING_HANDLING_LIFE_MINUTES', 'IM_VIEW_ALLOC_INFO_GROUP', 'number', 'IM_MATERIAL_ALLOCATION.REMAINING_HANDLING_LIFE_MINUTES');
 	End;
 
 	select @cnt = count(1) from q_type_fields where q_field_id = 1425 and q_type = 'IM_VIEW_ALLOC';
@@ -45,7 +45,7 @@ Begin
 	select @cnt = count(1) from q_field where id = 1426;
 	if @cnt < 1
 	BEGIN  
-		insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (1426, 'HANDLING_LIFE_EXPIRATION_DATE', 'IM_VIEW_ALLOC_INFO_GROUP', 'date', 'IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE');
+		insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (1426, 'HANDLING_LIFE_EXPIRATION_DATE', 'IM_VIEW_ALLOC_INFO_GROUP', 'date', 'IM_MATERIAL_ALLOCATION.HANDLING_LIFE_EXPIRATION_DATE');
 	End;
 
 	select @cnt = count(1) from q_type_fields where q_field_id = 1426 and q_type = 'IM_VIEW_ALLOC';

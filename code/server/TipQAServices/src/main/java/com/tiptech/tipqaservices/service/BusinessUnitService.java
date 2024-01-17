@@ -650,6 +650,7 @@ public class BusinessUnitService {
         }
         this.handleAgentsDefaultData(businessUnit, session, null); // TODO
         this.handleLegacyPopupData(businessUnit, session);
+        this.insertDefaultDefectCode(businessUnit, session);
         session.flush();
 
         String gtType = request.getGtType();
@@ -956,6 +957,11 @@ public class BusinessUnitService {
     private void handleLegacyPopupData(GBusinessUnit businessUnitObj, Session session) throws SQLException {
         String toBusinessUnit = businessUnitObj.getBusinessUnit();
         businessUnitHelperDao.insertLegacyPopupData(session, userInfo.getBusinessUnit(), toBusinessUnit);
+    }
+
+    private void insertDefaultDefectCode(GBusinessUnit businessUnitObj, Session session) throws SQLException {
+        String businessUnit = businessUnitObj.getBusinessUnit();
+        businessUnitHelperDao.insertDefaultDefectCode(session, businessUnit);
     }
     
     private void handleTmModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException {
