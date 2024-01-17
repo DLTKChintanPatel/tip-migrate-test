@@ -90,6 +90,7 @@
             </span>
             <select id='tcmTransactionOutDropdown1' class="form-control required-field" (ngModelChange)="inventoryStatusChanged()"
                 [(ngModel)]="currentRecord.inventoryStatus"
+                (ngModelChange)="inventoryStatusChanged()"
                 [disabled]="screenReadOnly === true"
                 (focus)="helpModalListener(vari[0].INVENTORY_STATUS, 'Inventory_Status', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:3')">
                 <option *ngFor="let x of inventoryStatusList" value="{{x}}">{{x}}</option>
