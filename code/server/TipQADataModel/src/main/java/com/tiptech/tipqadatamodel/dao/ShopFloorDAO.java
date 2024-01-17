@@ -58,6 +58,7 @@ import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -1852,7 +1853,11 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPlanNumber(item[44] == null ? 0L : ((BigDecimal) item[44]).longValue());
             dto.setPlanRevision(item[45] == null ? 0L : ((BigDecimal) item[45]).longValue());
             dto.setRouteNumber(item[46] == null ? 0L : ((BigDecimal) item[46]).longValue());
-            dto.setWoSerialCount(item[47] == null ? 0L : ((Integer) item[47]).longValue());
+            if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
+                dto.setWoSerialCount(item[47] == null ? 0L : ((BigDecimal) item[47]).longValue());
+            } else {
+                dto.setWoSerialCount(item[47] == null ? 0L : ((Integer) item[47]).longValue());
+            }
             response.add( dto );
         }
 

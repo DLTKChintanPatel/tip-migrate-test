@@ -43,7 +43,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX "CM_TYPE_TASK_PLAN_TMPLT001" ON "CM_TYPE_TASK_PLAN_TMPLT" ( CM_TYPE, TEMPLATE_NAME, BUSINESS_UNIT )
+            CREATE UNIQUE INDEX "CM_TYPE_TASK_PLAN_TMPLT001" ON "CM_TYPE_TASK_PLAN_TMPLT" ( CM_TYPE, TEMPLATE_NAME, BUSINESS_UNIT )
         </create>
         <drop></drop>
     </database-object>

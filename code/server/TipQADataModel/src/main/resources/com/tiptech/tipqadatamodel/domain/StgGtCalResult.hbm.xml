@@ -83,6 +83,13 @@
 
     <database-object>
         <create>
+            CREATE UNIQUE INDEX "STG_GT_CAL_RESULT_PK" ON "STG_GT_CAL_RESULT" ("STG_GT_CAL_RESULT_ID")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
             CREATE SEQUENCE "STG_GT_CAL_RESULT_SEQ" MINVALUE 0 MAXVALUE 9999999999999999999999999999 START WITH 1 INCREMENT BY 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
         </create>
         <drop></drop>

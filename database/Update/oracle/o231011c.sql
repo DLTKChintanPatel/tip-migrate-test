@@ -17,6 +17,8 @@ DECLARE
     PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 	object_exists EXCEPTION;
 	PRAGMA EXCEPTION_INIT(object_exists, -955);
+    column_list_indexed EXCEPTION;
+    PRAGMA EXCEPTION_INIT(column_list_indexed, -1408);
 BEGIN
   filename := 'o231011c';
   res := update_begin_step(filename, '10.17.1');
@@ -175,7 +177,9 @@ BEGIN
 		Execute Immediate 'CREATE UNIQUE INDEX STG_RECEIVER_DATES_PK ON STG_RECEIVER_DATES (STG_RECEIVER_DATES_ID)';
 	EXCEPTION
 		WHEN object_exists THEN
-		NULL;
+		    NULL;
+        WHEN column_list_indexed THEN
+            NULL;
 	END;
 	
 	  -- ----------------------------------------------------------------------

@@ -49,6 +49,13 @@
 
     <database-object>
         <create>
+            CREATE UNIQUE INDEX GT_ASSET_TO_STOCK_ROOM_REL_PK ON GT_ASSET_TO_STOCK_ROOM_REL ("GT_ASSET_TO_STOCK_ROOM_REL_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
             CREATE SEQUENCE  "GT_ASSET_TO_STOCK_ROOM_REL_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
         </create>
         <drop></drop>

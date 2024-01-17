@@ -103,9 +103,16 @@
         </property>
     </class>
 
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "G_OPERATION_EXT_PK" ON "G_OPERATION_EXT" ("OPERATION_EXT_ID")
+        </create>
+        <drop></drop>
+    </database-object>
+
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_OPERATION_EXT_PK" ON "G_OPERATION_EXT" ("OPERATION_CODE", "REVISION", "PLAN_NUMBER", "PLAN_REVISION", "BUSINESS_UNIT") 
+      CREATE UNIQUE INDEX "G_OPERATION_EXT001" ON "G_OPERATION_EXT" ("OPERATION_CODE", "REVISION", "PLAN_NUMBER", "PLAN_REVISION", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>

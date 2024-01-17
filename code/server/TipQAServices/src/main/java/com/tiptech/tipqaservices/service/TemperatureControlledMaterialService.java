@@ -466,6 +466,7 @@ public class TemperatureControlledMaterialService {
             TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(), record.getInventoryItemNumber(), "A");
 
             long transactionSnValue = 0;
+            Long remainingHandlingLifeMinutes = 0L;
             long transactionSnPreviousValue = ((record.getTransactionSn() != null) ? record.getTransactionSn() :
                     ((inventoryRecord!= null && inventoryRecord.getTransactionSn() != null) ?inventoryRecord.getTransactionSn() : 0L));
             List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrderTransactionSn(null, (isNullorEmpty(record.getWorkOrder())) ? record.getParentWorkOrder() : record.getWorkOrder(), record.getTransactionSn(), req.getBusinessUnit());
@@ -530,7 +531,7 @@ public class TemperatureControlledMaterialService {
 
 
                     if (inventoryRecord.getRemainingHandlingLifeMinutes() != null) {
-                        Long remainingHandlingLifeMinutes = inventoryRecord.getRemainingHandlingLifeMinutes();
+                         remainingHandlingLifeMinutes = inventoryRecord.getRemainingHandlingLifeMinutes();
 
                         if (!"WorkOrder".equals(req.getTransactionType())) {
                             handlingLifeExpirationDate.add(Calendar.MINUTE, inventoryRecord.getRemainingHandlingLifeMinutes().intValue());
@@ -628,13 +629,7 @@ public class TemperatureControlledMaterialService {
                     materialAllocation.setRemainingCoolerMinutes(materialAllocation.getRemainingCoolerMinutes() - diff);
                 }
                 if("WorkOrder".equals(req.getTransactionType())){
-                    materialAllocation.setRemainingHandlingLifeMinutes(record.getRemainingHandlingLifeMinutes());
-                    if(!isNull(inventoryRecord) && !isNullorEmpty(inventoryRecord.getPartNumber())){
-                        TCMInventoryPartDataDTO tcmInventoryPartDataDTO = new TCMInventoryPartDataDTO();
-                        tcmInventoryPartDataDTO.setPartNumber(inventoryRecord.getPartNumber());
-                        tcmInventoryPartDataDTO.setBusinessUnit(req.getBusinessUnit());
-                        handlingLifeMinutes = tcmInventoryMasterService.getAdditionalPartData(tcmInventoryPartDataDTO).getHandlingLifeMinutes();
-                    }
+                    materialAllocation.setRemainingHandlingLifeMinutes(remainingHandlingLifeMinutes);
                     materialAllocation.setHandlingLifeMinutes(handlingLifeMinutes);
                     materialAllocation.setHandlingLifeExpirationDate(handlingLifeExpirationDate.getTime());
                 }
@@ -1372,8 +1367,7 @@ public class TemperatureControlledMaterialService {
         label.setRemainingHandlingLifeMinutes(bondingMaterialInfo.getRemainingHandlingLifeMinutes() == null ? "-" : bondingMaterialInfo.getRemainingHandlingLifeMinutes().toString());
         df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         if(bondingMaterialInfo.getStorageLifeExpirationDate() != null){
-            Date date = new Date(bondingMaterialInfo.getStorageLifeExpirationDate().getTime()+ 86340000);
-            String storageLifeExpirationDate = df.format(getTimeZoneConvertedDate(date));
+            String storageLifeExpirationDate = df.format(getTimeZoneConvertedDate(bondingMaterialInfo.getStorageLifeExpirationDate()));
             label.setStorageLifeExpirationDate(storageLifeExpirationDate);
         }else{
             label.setStorageLifeExpirationDate("-");
@@ -1457,7 +1451,8 @@ public class TemperatureControlledMaterialService {
             label.setHandlingLifeMinutes("-");
         }
 
-        if(!isNull(bondingMaterialInfo.getDateOfManufacture())) {
+        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        if(!isNull(bondingMaterialInfo.getHandlingLifeExpirationDate())) {
             label.setHandlingLifeExpirationDate(df.format(bondingMaterialInfo.getHandlingLifeExpirationDate()));
         } else{
             label.setHandlingLifeExpirationDate("-");

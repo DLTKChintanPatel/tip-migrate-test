@@ -92,7 +92,7 @@
       </column>
     </property>
     <property name="isDefined" type="string">
-      <column length="1" name="IS_DEFINED" not-null="true" default="'F'"/>
+      <column length="1" name="IS_DEFINED" not-null="true" default="'T'"/>
     </property>
     <property name="executeBusinessUnit" type="string">
       <column length="3" name="EXECUTE_BUSINESS_UNIT"/>

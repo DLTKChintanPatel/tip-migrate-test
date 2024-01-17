@@ -25,4 +25,11 @@
           </column>
         </property>
     </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "RI_PGRP_TO_CRIT_EXT_PK" ON "RI_PGRP_TO_CRIT_EXT" ("RI_PGRP_TO_CRIT_PK")
+        </create>
+        <drop></drop>
+    </database-object>
 </hibernate-mapping>

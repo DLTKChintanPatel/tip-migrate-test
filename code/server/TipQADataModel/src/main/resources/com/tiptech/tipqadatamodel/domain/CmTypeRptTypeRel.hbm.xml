@@ -56,7 +56,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX "CM_TYPE_RPT_TYPE_REL001" ON "CM_TYPE_RPT_TYPE_REL" ( CM_TYPE, CM_RPT_TYPE, BUSINESS_UNIT )
+            CREATE UNIQUE INDEX "CM_TYPE_RPT_TYPE_REL001" ON "CM_TYPE_RPT_TYPE_REL" ( CM_TYPE, CM_RPT_TYPE, BUSINESS_UNIT )
         </create>
         <drop></drop>
     </database-object>
