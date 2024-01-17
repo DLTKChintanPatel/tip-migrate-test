@@ -35,6 +35,7 @@ public class GHostTransDisp  extends DomainBase {
      private String paymentDisp;
      private Long ncsn;
      private Long gHostTransPk;//Added in issue 31046.
+     private GHostTrans gHostTrans;
      private Date dateModified;//Added in issue 31427/31018
      private String heatCode;//Added in issue 31427/31018
      private Long inspId;//Added in issue 31427/31277
@@ -44,6 +45,7 @@ public class GHostTransDisp  extends DomainBase {
     public GHostTransDisp() {
         super();
         setNcsn(0L);
+        this.gHostTrans = new GHostTrans();
     }
    
     public long getGHostTransDispPk() {
@@ -195,6 +197,15 @@ public class GHostTransDisp  extends DomainBase {
     @JsonIgnore
     public void setgHostTransPk(Long gHostTransPk) {
         this.gHostTransPk = gHostTransPk;
+        this.gHostTrans.setGHostTransPk(gHostTransPk);
+    }
+
+    public GHostTrans getgHostTrans() {
+        return gHostTrans;
+    }
+
+    public void setgHostTrans(GHostTrans gHostTrans) {
+        this.gHostTrans = gHostTrans;
     }
     
     @JsonIgnore

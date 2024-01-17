@@ -1502,6 +1502,7 @@ public class TCMInventoryMasterService {
 
                     GHostTransDisp gHostTransDisp = new GHostTransDisp();
                     gHostTransDisp.setgHostTransPk(gHostTrans.getGHostTransPk());
+                    gHostTransDisp.setgHostTrans(gHostTrans);
                     gHostTransDisp.setTranstat("R");
                     gHostTransDisp.setModuleCode("TCM");
                     gHostTransDisp.setBusinessUnit(materialAllocation.getBusinessUnit());

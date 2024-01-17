@@ -79,10 +79,13 @@ public class GHostTransDispDAO extends BaseDAO{
     }
 
     public GHostTransDisp getGHostTransDisp (Session session,long gHostTransPk, AgentInfoDTO agentInfo) {
+        GHostTrans gHostTrans = new GHostTrans();
+        gHostTrans.setGHostTransPk(gHostTransPk);
+
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "moduleCode","TCM"));
         conditions.add(new QueryCondition(ConditionType.EQ, "transtat","R"));
-        conditions.add(new QueryCondition(ConditionType.EQ, "gHostTransPk",gHostTransPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "gHostTrans",gHostTrans));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit",agentInfo.getBusinessUnit()));
         GHostTransDisp gHostTransDisp = querySingle(session, GHostTransDisp.class, conditions);
         return gHostTransDisp ;
