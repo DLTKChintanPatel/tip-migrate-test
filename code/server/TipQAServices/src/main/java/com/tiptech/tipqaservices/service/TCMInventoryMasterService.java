@@ -1366,6 +1366,8 @@ public class TCMInventoryMasterService {
                 TcmTransaction transactionRecord = processTransactionOutForMaterialAllocations(inventory,materialAllocation,curDate, false, null);
                 tcmInventoryDAO.saveOrUpdate(transactionRecord);
                 materialAllocation.setTransactionSn(transactionRecord.getTransactionSn());
+                materialAllocation.setRemainingHandlingLifeMinutes(transactionRecord.getRemainingHandlingLifeMinutes());
+                materialAllocation.setHandlingLifeExpirationDate(transactionRecord.getHandlingLifeExpirationDate());
 
                 if(!isNull(inventory.getShelfLifeExpirationDate())) {
                     materialAllocation.setShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
@@ -1378,6 +1380,9 @@ public class TCMInventoryMasterService {
                 }
                 if(!isNullorEmpty(request.getReasonCode())) {
                     materialAllocation.setReasonCode(request.getReasonCode());
+                }
+                if(!isNull(inventory.getHandlingLifeMinutes())) {
+                    materialAllocation.setHandlingLifeMinutes(inventory.getHandlingLifeMinutes());
                 }
                 logger.warn(userInfo.getLoginId() + " from business unit " + userInfo.getBusinessUnit()
                         + " is trying to allocate inventory " + inventory.getInventoryItemNumber()
@@ -3111,6 +3116,7 @@ public class TCMInventoryMasterService {
                 transactionRecord.setRemainingHandlingLifeMinutes((0L));
             }
 
+            transactionRecord.setHandlingLifeMinutes(inventory.getHandlingLifeMinutes());
             transactionRecord.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate.getTime());
             transactionRecord.setHandlingLifeExpirationDate(handlingLifeExpirationDate.getTime());
             transactionRecord.setStatusType("OUT");

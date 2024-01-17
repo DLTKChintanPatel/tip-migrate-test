@@ -425,20 +425,40 @@ public class DefectCodesDAO extends BaseDAO {
         }else{
             conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
+
+        if (request.isFromMDDefectCodeScreen()) {
+            conditions.add(new QueryCondition(ConditionType.NOT_IN, "defectCode", "0"));
+        }
+
         orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "defectCode"));
         
         List<GDefectCodes> result = queryList(GDefectCodes.class, conditions, orders, session);
         return result;
     }
-    
+
     @Transactional
     public GDefectCodes getDefectCode(String defectCode, List<String> businessUnits) {
+        return getDefectCode(defectCode, businessUnits, null);
+    }
+    
+    @Transactional
+    public GDefectCodes getDefectCode(String defectCode, List<String> businessUnits, String busninessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "defectCode", defectCode));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-        
-        GDefectCodes result = querySingle(GDefectCodes.class, conditions);
+
+        List<GDefectCodes> defectCodeList = queryList(GDefectCodes.class, conditions);
+        GDefectCodes result = null;
+
+        if(defectCodeList != null && defectCodeList.size() > 0){
+            if(busninessUnit!= null){
+                result = defectCodeList.stream().filter(x -> x.getBusinessUnit().equals(busninessUnit)).findFirst().orElse(null);
+            }
+            if(result == null){
+                result = defectCodeList.get(0);
+            }
+        }
         return result;
     }
     
