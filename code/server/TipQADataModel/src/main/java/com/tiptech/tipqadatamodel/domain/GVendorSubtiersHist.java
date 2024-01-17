@@ -26,6 +26,7 @@ public class GVendorSubtiersHist extends DomainBase {
 
     public void setgVendorSitesPk(long gVendorSitesPk) {
         this.gVendorSitesPk = gVendorSitesPk;
+        this.gVendorSites.setGVendorSitesPk(gVendorSitesPk);
     }
 
     public long getgVendorPk() {
@@ -43,7 +44,6 @@ public class GVendorSubtiersHist extends DomainBase {
 
     public void setgVendorSites(GVendorSites gVendorSites) {
         this.gVendorSites = gVendorSites;
-        this.gVendorSites.setGVendorSitesPk(gVendorSitesPk);
     }
 
     public GVendor getgVendor() {
