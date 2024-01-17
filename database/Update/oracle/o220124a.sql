@@ -17,6 +17,8 @@ DECLARE
   ServiceTye VARCHAR2(25 CHAR) := 'DELTEK';
   InterfaceType VARCHAR2(25 CHAR) := 'QATODELTEK';
   AgentType VARCHAR2(25 CHAR) := 'Manufacturing';
+  NO_DATA_FOUND EXCEPTION;
+  PRAGMA EXCEPTION_INIT(NO_DATA_FOUND, 100);
   CURSOR business_unit_cursor is 
     SELECT DISTINCT BUSINESS_UNIT FROM G_BUSINESS_UNIT;
 
@@ -45,9 +47,19 @@ filename := 'o220124a';
 			   
 				IF (agent_exists > 0) THEN						
 					--Get Agent
-					SELECT AGENT_PK INTO AgentPk FROM G_AGENTS WHERE BUSINESS_UNIT = BusinessUnit AND SERVICE_TYPE = ServiceTye AND AGENT_TYPE = AgentType AND INTERFACE_TYPE = InterfaceType; 
+					BEGIN
+						SELECT AGENT_PK INTO AgentPk FROM G_AGENTS WHERE BUSINESS_UNIT = BusinessUnit AND SERVICE_TYPE = ServiceTye AND AGENT_TYPE = AgentType AND INTERFACE_TYPE = InterfaceType;
+						EXCEPTION
+							WHEN NO_DATA_FOUND THEN
+								AgentPk := NULL;
+					END;
 					--Get Agent Option from Agent Status
-					SELECT AGENT_OPTIONS_PK INTO AgentOptionPk FROM G_AGENT_STATUS WHERE AGENT_PK = AgentPk;
+					BEGIN
+						SELECT AGENT_OPTIONS_PK INTO AgentOptionPk FROM G_AGENT_STATUS WHERE AGENT_PK = AgentPk;
+						EXCEPTION
+							WHEN NO_DATA_FOUND THEN
+								AgentOptionPk := NULL;
+					END;
 				
 					--Delete Agent Status, Agent Option, Agent
 					DELETE FROM G_AGENT_STATUS WHERE AGENT_PK = AgentPk;

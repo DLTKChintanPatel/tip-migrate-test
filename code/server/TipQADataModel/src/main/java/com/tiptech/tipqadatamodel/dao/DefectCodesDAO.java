@@ -425,6 +425,11 @@ public class DefectCodesDAO extends BaseDAO {
         }else{
             conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
+
+        if (request.isFromMDDefectCodeScreen()) {
+            conditions.add(new QueryCondition(ConditionType.NOT_IN, "defectCode", "0"));
+        }
+
         orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "defectCode"));
         
         List<GDefectCodes> result = queryList(GDefectCodes.class, conditions, orders, session);

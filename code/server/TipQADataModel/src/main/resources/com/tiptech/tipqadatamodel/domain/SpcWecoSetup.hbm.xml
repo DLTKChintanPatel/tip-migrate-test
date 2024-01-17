@@ -105,7 +105,7 @@
             </column>
         </property>
         <property name="weco9SuccInZoneC" type="string">
-            <column name="WECO_9_SUCC_IN_ZONE_C" length="1" not-null="true">
+            <column name="WECO_9_SUCC_IN_ZONE_C" length="1" not-null="true" default="'F'">
                 <comment>Whether to flag 9 successive points in Zone C or beyond</comment>
             </column>
         </property>

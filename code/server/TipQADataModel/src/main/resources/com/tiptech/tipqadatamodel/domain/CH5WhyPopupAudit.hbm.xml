@@ -20,10 +20,10 @@
             <column name="CH_LETTER" length="2" not-null="true"/>
         </property>
         <property name="chLetterOrd" type="long">
-            <column name="CH_LETTER_ORD" precision="10" scale="0" not-null="true"/>
+            <column name="CH_LETTER_ORD" precision="10" scale="0" not-null="false"/>
         </property>
         <property name="chsn" type="long">
-            <column name="CHSN" precision="10" scale="0" not-null="false"/>
+            <column name="CHSN" precision="10" scale="0" not-null="true"/>
         </property>
         <property name="dateModified" type="timestamp">
             <column length="7" name="DATE_MODIFIED">

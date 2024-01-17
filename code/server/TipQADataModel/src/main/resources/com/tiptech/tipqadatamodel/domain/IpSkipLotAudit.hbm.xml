@@ -117,6 +117,20 @@
 </database-object>
 
     <database-object>
+        <create>
+            CREATE  INDEX "IP_SKIP_LOT_AUDIT1" ON "IP_SKIP_LOT_AUDIT" ("PART_GROUP", "REVISION", "BUSINESS_UNIT" )
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE  INDEX "IP_SKIP_LOT_AUDIT2" ON "IP_SKIP_LOT_AUDIT" ("PART_NUMBER", "PART_REVISION", "OPERATION_CODE", "REVISION", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
       <create>
         CREATE SEQUENCE  "IP_SKIP_LOT_AUDIT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
       </create>

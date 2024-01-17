@@ -40,6 +40,13 @@
 
     <database-object>
         <create>
+            CREATE UNIQUE INDEX "STG_PERSONNEL_BUM_JOB_PK" ON "STG_PERSONNEL_BUM_JOB" ("PERSONNEL_BUM_JOB_ID")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
             CREATE INDEX "STG_PERSONNEL_BUM_JOB001" ON "STG_PERSONNEL_BUM_JOB" ("BUSINESS_UNIT", "PERSONNEL_ID", "R_STATUS")
         </create>
         <drop></drop>
