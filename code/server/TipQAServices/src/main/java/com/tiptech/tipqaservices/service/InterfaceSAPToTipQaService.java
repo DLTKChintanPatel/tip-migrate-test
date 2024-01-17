@@ -2191,7 +2191,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgWorkOrderOperationSteps.setWorkCenter(hostWoOperations.get("Arbid").asText());
         stgWorkOrderOperationSteps.setOperationDesc(hostWoOperations.get("Opertxt").asText());
         stgWorkOrderOperationSteps.setOperationStatus(hostWoOperations.get("Operstatus").asText());
-        stgWorkOrderOperationSteps.setOperationRemarks(stgWorkOrderOperationSteps.getOperationDesc());
+        if (!isNullorEmpty(stgWorkOrderOperationSteps.getOperationDesc())) {
+            stgWorkOrderOperationSteps.setOperationRemarks(stgWorkOrderOperationSteps.getOperationDesc());
+        }
         stgWorkOrderOperationSteps.setLaunchExternalType("N");
         stgWorkOrderOperationSteps.setAltOperation("N");
         stgWorkOrderOperationSteps.setOpControlOsp("F");
