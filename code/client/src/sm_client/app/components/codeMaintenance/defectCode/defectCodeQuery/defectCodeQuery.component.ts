@@ -73,7 +73,8 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
             "assembly":                 prepareCheckboxParams(this.domain.queryData, "assembly"),
             "operErrorDefect":          prepareCheckboxParams(this.domain.queryData, "operErrorDefect"),
             "appliesToMtbfReporting":   prepareCheckboxParams(this.domain.queryData, "appliesToMtbfReporting"),
-            "queryLbu":                 this.domain.queryData.usingChildren
+            "queryLbu":                 this.domain.queryData.usingChildren,
+            "fromMDDefectCodeScreen":   true
         };
         this.defectCodeQueryService.getDefectCodesList( params )
             .subscribe(data => {
