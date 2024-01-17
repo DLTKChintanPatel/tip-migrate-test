@@ -458,6 +458,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
                 this.inventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList.map(row => {
                     if (row.defaultForNew === 'T') {
                         this.currentRecord.inventoryStatus = row.title;
+                        this.openContainerTransaction =  row.dfltOpnCntnrTransVal == "T" ? true : false;
                     }
                     return row.title;
                 }).sort() : [];
