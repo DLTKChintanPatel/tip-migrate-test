@@ -40,8 +40,8 @@ public class GDmCustomerRelId implements Serializable {
         if (this.equals(o)) return true;
         if (!(o instanceof GDmCustomerRelId)) return false;
         GDmCustomerRelId that = (GDmCustomerRelId) o;
-        return Objects.equals(getgCustomer(), that.getgCustomer()) &&
-                Objects.equals(getDmDocument(), that.getDmDocument());
+        return Objects.equals(getgCustomer().getGCustomerPk(), that.getgCustomer().getGCustomerPk()) &&
+                Objects.equals(getDmDocument().getDmDocumentPk(), that.getDmDocument().getDmDocumentPk());
     }
 
 

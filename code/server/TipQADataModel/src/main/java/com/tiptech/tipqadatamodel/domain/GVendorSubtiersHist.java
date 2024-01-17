@@ -7,28 +7,51 @@
 package com.tiptech.tipqadatamodel.domain;
 
 public class GVendorSubtiersHist extends DomainBase {
-    private GVendorSites GVendorSitesPk;
-    private GVendor GVendorPk;
+    private long gVendorSitesPk;
+    private long gVendorPk;
+    private GVendorSites gVendorSites;
+    private GVendor gVendor;
     private long GVendorSubtiersHistPk;
     private String RStatus;
     private long siteSupplierRevision;
 
-    public GVendorSubtiersHist() {}
-
-    public GVendorSites getGVendorSitesPk() {
-        return GVendorSitesPk;
+    public GVendorSubtiersHist() {
+        this.gVendor = new GVendor();
+        this.gVendorSites = new GVendorSites();
     }
 
-    public void setGVendorSitesPk(GVendorSites GVendorSitesPk) {
-        this.GVendorSitesPk = GVendorSitesPk;
+    public long getgVendorSitesPk() {
+        return gVendorSitesPk;
     }
 
-    public GVendor getGVendorPk() {
-        return GVendorPk;
+    public void setgVendorSitesPk(long gVendorSitesPk) {
+        this.gVendorSitesPk = gVendorSitesPk;
     }
 
-    public void setGVendorPk(GVendor GVendorPk) {
-        this.GVendorPk = GVendorPk;
+    public long getgVendorPk() {
+        return gVendorPk;
+    }
+
+    public void setgVendorPk(long gVendorPk) {
+        this.gVendorPk = gVendorPk;
+        this.gVendor.setGVendorPk(gVendorPk);
+    }
+
+    public GVendorSites getgVendorSites() {
+        return gVendorSites;
+    }
+
+    public void setgVendorSites(GVendorSites gVendorSites) {
+        this.gVendorSites = gVendorSites;
+        this.gVendorSites.setGVendorSitesPk(gVendorSitesPk);
+    }
+
+    public GVendor getgVendor() {
+        return gVendor;
+    }
+
+    public void setgVendor(GVendor gVendor) {
+        this.gVendor = gVendor;
     }
 
     public long getGVendorSubtiersHistPk() {

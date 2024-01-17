@@ -40,7 +40,8 @@ public class GVendorSubtiersId implements Serializable {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof GVendorSubtiersId that)) return false;
-        return Objects.equals(getGVendorSites(), that.getGVendorSites()) && Objects.equals(getGVendor(), that.getGVendor());
+        return Objects.equals(getGVendorSites().getGVendorSitesPk(), that.getGVendorSites().getGVendorSitesPk())
+                && Objects.equals(getGVendor().getGVendorPk(), that.getGVendor().getGVendorPk());
     }
 
     @Override
