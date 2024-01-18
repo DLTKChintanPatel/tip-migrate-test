@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 01/12/2024
+   date: 01/18/2024
    versions: 10.18
    issue: 2059249
    desc: script to modify default value and drop column
@@ -37,7 +37,7 @@ go
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'm240112b'
+select @filename = 'm240118b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 0
@@ -277,4 +277,8 @@ Begin
 	-- ----------------------------------------------------------------------
   execute update_end_step @p_update_filename = @filename;
 end
+go
+
+
+if object_id('tipsp_RemoveDefault', 'P') is not null drop procedure tipsp_RemoveDefault;
 go

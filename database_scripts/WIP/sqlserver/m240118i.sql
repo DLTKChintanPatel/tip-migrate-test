@@ -1,8 +1,8 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
-    mods by: Chintan
-       date: 01/17/2024
+    mods by: Enosis
+       date: 01/18/2024
    versions: 10.18
       issue: 2069442
        desc: Add foreign key constraint to these table: G_DM_CUSTOMER_REL, G_VENDOR_SUBTIERS, G_VENDOR_SUBTIERS_HIST, G_HOST_TRANS_DISP
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'm240117a'
+select @filename = 'm240118i'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1
