@@ -112,8 +112,8 @@ public class GVendorSubtiersDAO extends BaseDAO{
     public GVendorSubtiers getGVendorSubtiersRecord(GVendor gVendor, GVendorSites gVendorSites){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "GVendorPk", gVendor, "gVendorSubtiersId"));
-        conditions.add(new QueryCondition(ConditionType.EQ, "GVendorSitesPk", gVendorSites, "gVendorSubtiersId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "GVendor", gVendor, "gVendorSubtiersId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "GVendorSites", gVendorSites, "gVendorSubtiersId"));
         GVendorSubtiers gVendorSubtiers = querySingle(session, GVendorSubtiers.class, conditions);
         return gVendorSubtiers;
     }

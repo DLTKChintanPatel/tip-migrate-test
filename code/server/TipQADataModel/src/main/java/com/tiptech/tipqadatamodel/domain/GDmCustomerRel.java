@@ -62,6 +62,8 @@ public class GDmCustomerRel extends DomainBase {
 
     public void setgDmCustomerRelId(GDmCustomerRelId gDmCustomerRelId) {
         this.gDmCustomerRelId = gDmCustomerRelId;
+        this.gCustomerPk = gDmCustomerRelId.getgCustomer().getGCustomerPk();
+        this.dmDocumentPk = gDmCustomerRelId.getDmDocument().getDmDocumentPk();
     }
 
     public long getgCustomerPk() {

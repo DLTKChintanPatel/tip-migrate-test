@@ -206,6 +206,7 @@ public class GHostTransDisp  extends DomainBase {
 
     public void setgHostTrans(GHostTrans gHostTrans) {
         this.gHostTrans = gHostTrans;
+        this.gHostTransPk = gHostTrans.getGHostTransPk();
     }
     
     @JsonIgnore
