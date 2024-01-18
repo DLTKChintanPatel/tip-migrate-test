@@ -1,8 +1,8 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
-    mods by: Chintan
-       date: 01/17/2024
+    mods by: Enosis
+       date: 01/18/2024
    versions: 10.18
       issue: 2069442
        desc: Add foreign key constraint to these table: G_DM_CUSTOMER_REL, G_VENDOR_SUBTIERS, G_VENDOR_SUBTIERS_HIST, G_HOST_TRANS_DISP
@@ -18,7 +18,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(table_does_not_exist, -942);
   v_fk_exists number := 0;
 BEGIN
-  filename := 'o240117a';
+  filename := 'o240118i';
   res := update_begin_step(filename, '10.18');
   if res = 1 then
     Begin

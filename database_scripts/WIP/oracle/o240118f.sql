@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 01/12/2024
+   date: 01/18/2024
    versions: 10.18
    issue: 2059249
    desc:  script to add Foreign key
@@ -17,7 +17,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(primary_key_exist, -2260);
   v_fk_exists number := 0;  
 BEGIN
-  filename := 'o240112f';
+  filename := 'o240118f';
   res := update_begin_step(filename, '10.18');
   if res = 1 then
     Begin
