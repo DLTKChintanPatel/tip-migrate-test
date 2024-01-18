@@ -4536,6 +4536,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             if(this.currentLowerLevelTransactionType) {
                 this.suppressHostDeAllocation = this.currentLowerLevelTransactionType.suppressHostDeAllocation;
                 this.reasonCodeList = lodash.cloneDeep(this.currentLowerLevelTransactionType.reasonCodeList);
+            }
         }
     }
 
