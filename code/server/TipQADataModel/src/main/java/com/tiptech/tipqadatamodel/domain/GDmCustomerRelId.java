@@ -12,6 +12,14 @@ public class GDmCustomerRelId implements Serializable {
         this.dmDocument = new DmDocument();
     }
 
+    public GDmCustomerRelId(long gCustomerPk, long DmDocumentPk) {
+        this.gCustomer = new GCustomer();
+        this.dmDocument = new DmDocument();
+
+        this.gCustomer.setGCustomerPk(gCustomerPk);
+        this.dmDocument.setDmDocumentPk(DmDocumentPk);
+    }
+
     public GCustomer getgCustomer() {
         return gCustomer;
     }
@@ -47,6 +55,6 @@ public class GDmCustomerRelId implements Serializable {
 
     @Override
     public int hashCode() {
-        return Objects.hash(getgCustomer(), getDmDocument());
+        return Objects.hash(getgCustomer().getGCustomerPk(), getDmDocument().getDmDocumentPk());
     }
 }

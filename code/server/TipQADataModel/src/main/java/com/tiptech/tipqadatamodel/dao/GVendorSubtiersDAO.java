@@ -31,8 +31,8 @@ public class GVendorSubtiersDAO extends BaseDAO{
 
     private GVendorSubtiersHist makeSubtierLinkHistoryRecord(long GVendorSitePK, long GVendorPK, long supplierRevision, boolean delete) {
         GVendorSubtiersHist hist = new GVendorSubtiersHist();
-        hist.setgVendorSites(getGVendorSitesRecordByPk(GVendorSitePK));
-        hist.setgVendor(getGVendorRecordByPk(GVendorPK));
+        hist.setgVendorSitesPk(GVendorSitePK);
+        hist.setgVendorPk(GVendorPK);
         hist.setRStatus(delete ? "I": "A");
         hist.setSiteSupplierRevision(supplierRevision);
         return hist;

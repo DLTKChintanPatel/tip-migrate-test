@@ -43,17 +43,17 @@ public class GDmCustomerRel extends DomainBase {
         this.dmDocumentPk = dmDocumentPk;
         this.siteId = siteId;
         this.businessUnit = businessUnit;
-        this.gDmCustomerRelId = new GDmCustomerRelId();
+        this.gDmCustomerRelId = new GDmCustomerRelId(gCustomerPk, dmDocumentPk);
     }
 
-    public GDmCustomerRel(long gDmCustomerRelPk, long dmDocumentPk, long siteId, String businessUnit, String whoModified, Date dateModified) {
-        this.gCustomerPk = gDmCustomerRelPk;
+    public GDmCustomerRel(long gCustomerPk, long dmDocumentPk, long siteId, String businessUnit, String whoModified, Date dateModified) {
+        this.gCustomerPk = gCustomerPk;
         this.dmDocumentPk = dmDocumentPk;
         this.siteId = siteId;
         this.businessUnit = businessUnit;
         this.whoModified = whoModified;
         this.dateModified = dateModified;
-        this.gDmCustomerRelId = new GDmCustomerRelId();
+        this.gDmCustomerRelId = new GDmCustomerRelId(gCustomerPk, dmDocumentPk);
     }
 
     public GDmCustomerRelId getgDmCustomerRelId() {

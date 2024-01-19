@@ -46,6 +46,6 @@ public class GVendorSubtiersId implements Serializable {
 
     @Override
     public int hashCode() {
-        return Objects.hash(getGVendorSites(), getGVendor());
+        return Objects.hash(getGVendorSites().getGVendorSitesPk(), getGVendor().getGVendorPk());
     }
 }

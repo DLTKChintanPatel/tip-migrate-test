@@ -7,8 +7,8 @@
 package com.tiptech.tipqadatamodel.domain;
 
 public class GVendorSubtiersHist extends DomainBase {
-    private long gVendorSitesPk;
-    private long gVendorPk;
+    private long GVendorSitesPk;
+    private long GVendorPk;
     private GVendorSites gVendorSites;
     private GVendor gVendor;
     private long GVendorSubtiersHistPk;
@@ -21,20 +21,20 @@ public class GVendorSubtiersHist extends DomainBase {
     }
 
     public long getgVendorSitesPk() {
-        return gVendorSitesPk;
+        return GVendorSitesPk;
     }
 
     public void setgVendorSitesPk(long gVendorSitesPk) {
-        this.gVendorSitesPk = gVendorSitesPk;
+        this.GVendorSitesPk = gVendorSitesPk;
         this.gVendorSites.setGVendorSitesPk(gVendorSitesPk);
     }
 
     public long getgVendorPk() {
-        return gVendorPk;
+        return GVendorPk;
     }
 
     public void setgVendorPk(long gVendorPk) {
-        this.gVendorPk = gVendorPk;
+        this.GVendorPk = gVendorPk;
         this.gVendor.setGVendorPk(gVendorPk);
     }
 
@@ -44,7 +44,7 @@ public class GVendorSubtiersHist extends DomainBase {
 
     public void setgVendorSites(GVendorSites gVendorSites) {
         this.gVendorSites = gVendorSites;
-        this.gVendorSitesPk = gVendorSites.getGVendorSitesPk();
+        this.GVendorSitesPk = gVendorSites.getGVendorSitesPk();
     }
 
     public GVendor getgVendor() {
@@ -53,7 +53,7 @@ public class GVendorSubtiersHist extends DomainBase {
 
     public void setgVendor(GVendor gVendor) {
         this.gVendor = gVendor;
-        this.gVendorPk = gVendor.getGVendorPk();
+        this.GVendorPk = gVendor.getGVendorPk();
     }
 
     public long getGVendorSubtiersHistPk() {
