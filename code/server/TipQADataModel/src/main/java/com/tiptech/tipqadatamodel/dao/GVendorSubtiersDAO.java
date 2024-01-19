@@ -38,20 +38,6 @@ public class GVendorSubtiersDAO extends BaseDAO{
         return hist;
     }
 
-    public GVendorSites getGVendorSitesRecordByPk(long fieldValue) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "GVendorSitesPk", fieldValue));
-        GVendorSites gVendorSites = querySingle(GVendorSites.class, conditions);
-        return gVendorSites;
-    }
-
-    public GVendor getGVendorRecordByPk(long fieldValue) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "GVendorPk", fieldValue));
-        GVendor gVendor= querySingle(GVendor.class, conditions);
-        return gVendor;
-    }
-
     public GVendorSubtiers CreateSubtierLink(long GVendorSitePK, long GVendorPK, long supplierRevision) {
 
         GVendorSubtiers newSubtier = null;
