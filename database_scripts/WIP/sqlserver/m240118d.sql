@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 01/12/2024
+   date: 01/18/2024
    versions: 10.18
    issue: 2059249
    desc: drop and add primary key constraints
@@ -12,7 +12,7 @@ DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
 DECLARE @cname  NVARCHAR(128)
-select @filename = 'm240112d'
+select @filename = 'm240118d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1

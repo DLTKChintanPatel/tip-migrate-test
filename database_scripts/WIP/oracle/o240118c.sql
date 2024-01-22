@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 01/12/2024
+   date: 01/18/2024
    versions: 10.18
    issue: 2059249
    desc: Dropping Tables that has no hbm file
@@ -15,7 +15,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 
 BEGIN
-  filename := 'o240112c';
+  filename := 'o240118c';
   res := update_begin_step(filename, '10.18');
   if res = 1 then
     Begin

@@ -76,15 +76,15 @@ public class GDmCustomerRelService {
                 return response;
             }
             gDmCustomerRelObj.setgCustomerPk(customer.getGCustomerPk());
+            gDmCustomerRelObj.setDmDocumentPk(req.getDmDocumentPk());
 
 
-            gDmCustomerRel = gDmCustomerRelDAO.getGDmCustomerRel(req.getDmDocumentPk(), gDmCustomerRelObj.getSiteId(), gDmCustomerRelObj.getgCustomerPk(), gDmCustomerRelObj.getBusinessUnit());
+            gDmCustomerRel = gDmCustomerRelDAO.getGDmCustomerRel(gDmCustomerRelObj.getgDmCustomerRelId().getDmDocument(), gDmCustomerRelObj.getSiteId(), gDmCustomerRelObj.getgDmCustomerRelId().getgCustomer(), gDmCustomerRelObj.getBusinessUnit());
             if (gDmCustomerRel != null && gDmCustomerRelObj.getDmDocumentPk()== 0) {
                 response.setMessage("WARRING_DUPLICATE_CUSTOMER_RECORD");
                 return response;
             } 
-            
-            gDmCustomerRelObj.setDmDocumentPk(req.getDmDocumentPk());
+
             gDmCustomerRelObj.setDateModified(dateUtils.getCurrentUTCDate());
             gDmCustomerRelObj.setWhoModified(userInfo.getLoginId());
             if(StringHelper.isNullorEmpty(gDmCustomerRelObj.getNotification())){
