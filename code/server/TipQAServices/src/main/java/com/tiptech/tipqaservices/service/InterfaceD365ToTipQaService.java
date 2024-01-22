@@ -719,7 +719,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                     }
                     String operationId = prodOrdRouteOperation.get("OperationId").asText();
                     StgWorkOrderRouteHeader stgWorkOrderRouteHeader = populateRouteHeaderFromJSON(prodOrdRouteOperation, agentInfo);
-                    StgWorkOrderOperationSteps stgWorkOrderOperationSteps = populateOperationStepsFromJSON(prodOrdRouteOperation, logDTO.getAgentInfo());
+                    StgWorkOrderOperationSteps stgWorkOrderOperationSteps
+                            = interfaceD365ViewsToTipQaDAO.populateOperationStepsFromJSON(prodOrdRouteOperation, logDTO.getAgentInfo());
+                    stgWorkOrderOperationSteps.setOperationCode(StringUtils.upperCase(stgWorkOrderOperationSteps.getOperationCode()));
                     String operationName = opIdOpNameMap.get(operationId);
                     if (isNullorEmpty(operationName)) {
                         GOperation gOperation = stgOperationDAO.getGOperation(operationId, agentInfo.getBusinessUnit());
@@ -2789,21 +2791,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         stgWorkOrderRouteHeader.setHostLastModifiedDate(getDateObjectFromHostRecord(hostRouteHeader.get("TTModifiedDateTime_ProdRoute")));
         stgWorkOrderRouteHeader.setHostOrganization(hostRouteHeader.get("dataAreaId").asText());
         return stgWorkOrderRouteHeader;
-    }
-
-    private StgWorkOrderOperationSteps populateOperationStepsFromJSON(JsonNode hostWoOperations, AgentInfoDTO agentInfo) {
-        StgWorkOrderOperationSteps stgWorkOrderOperationSteps = new StgWorkOrderOperationSteps();
-        stgWorkOrderOperationSteps.generateDefaultValues(agentInfo);
-        stgWorkOrderOperationSteps.setOperationCode(hostWoOperations.get("OperationId").asText());
-        stgWorkOrderOperationSteps.setStepOrder(hostWoOperations.get("OperationNumber").asLong());
-        stgWorkOrderOperationSteps.setOperationRemarks(stgWorkOrderOperationSteps.getOperationDesc());
-        stgWorkOrderOperationSteps.setLaunchExternalType("N");
-        stgWorkOrderOperationSteps.setAltOperation("N");
-        stgWorkOrderOperationSteps.setOpControlOsp("F");
-        stgWorkOrderOperationSteps.setOpControlManufacturing("T");
-        stgWorkOrderOperationSteps.setOpControlInspection("T");
-        stgWorkOrderOperationSteps.setStepOrderSub(1L);
-        return stgWorkOrderOperationSteps;
     }
 
     private Map<String, List<StgBomUpper>> getHostWorkOrderBomUpperList(Date lastRan, InterfaceAgentLogDTO interfaceAgentLogDTO,
