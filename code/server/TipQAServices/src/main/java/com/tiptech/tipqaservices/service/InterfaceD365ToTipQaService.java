@@ -2195,6 +2195,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                         break;
                     }
                     stgOperation.setHostLastImportDate(currentUTCDate);
+                    stgOperation.setOperationCode(stgOperation.getOperationCode().toUpperCase());   // Capitalizing Operation Code making it consistent with other interfaces.
                     agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + stgOperation.getOperationCode());
                     response = stgOperationDAO.saveOperation(stgOperation, true, interfaceAgentLogDTO.getLogId(), agentInfo, interfaceAgentLogDTO.getLogs());
                     if (stgOperation.getHostLastModifiedDate() != null) {

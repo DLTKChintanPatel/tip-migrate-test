@@ -6245,7 +6245,11 @@ public class InterfaceToTipQaDataService {
                         gOperation.setLaunchExternalType("N");
                         gOperation.setOpControlFromHost("T");
                         gOperation.setOpControlInspection(stgOperation.getOpControlInspection() != null ? stgOperation.getOpControlInspection() : "F");
-                        gOperation.setOpControlManufacturing(stgOperation.getOpControlManufacturing() != null ? stgOperation.getOpControlManufacturing() : "F");
+                        if (EnumTypes.MRP_TYPE.D365.getValue().equals(stgOperation.getHostMrpType())) {
+                            gOperation.setOpControlManufacturing("T");
+                        } else {
+                            gOperation.setOpControlManufacturing(stgOperation.getOpControlManufacturing() != null ? stgOperation.getOpControlManufacturing() : "F");
+                        }
                         gOperation.setOpControlOsp(stgOperation.getOpControlOsp() != null ? stgOperation.getOpControlOsp() : "F");
                         gOperation.setRevision(1L);
                         gOperation.setReworkStep("F");
