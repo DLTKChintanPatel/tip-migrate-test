@@ -584,6 +584,7 @@ export class IpInspectCommonController extends BaseComponentController {
                                     });
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
+                                    value.memoTextOriginal = "";
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
                                     if (isFromOtherModule) {
@@ -1048,11 +1049,11 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             }
             for ( let key in this.customElementData ) {
-                if (!key.includes('ev2') && !key.includes('ev3') && this.lookUpUIElementById.get(key)) {
+                if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data: any = {};
-                    data.elementId = key;
-                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
-                    switch ( this.lookUpUIElementById.get(key).elementType ) {
+                    data.elementId = parseInt(key);
+                    data.guiElementsFk = this.lookUpUIElementById.get(data.elementId).guiElementsPk;
+                    switch ( this.lookUpUIElementById.get(data.elementId).elementType ) {
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
@@ -1064,11 +1065,11 @@ export class IpInspectCommonController extends BaseComponentController {
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) {
+                            if (data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if ( this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp ) {
-                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
+                            if ( this.lookUpUIElementById.get(data.elementId).attachmentSettings && this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
@@ -2700,6 +2701,7 @@ export class IpInspectCommonController extends BaseComponentController {
         }
         elementToView.zoomMemoEventName = "openZoomMemoForm";
         elementToView.dataSourceName = 'customElementData';
+        elementToView.dataSource = this.customElementData;
         elementToView.ngChangeEventName = "dataModified";
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';

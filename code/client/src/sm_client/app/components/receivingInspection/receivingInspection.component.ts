@@ -443,7 +443,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             } else {
                 //Some reason riinventorymaster constructor is not getting call before calling openRIInventoryMasterModal
                 this.domain.riInventoryMasterModal.loadComponent().then(element => {
-                    element.openRIInventoryMasterModal();
+                    setTimeout(() => {element.openRIInventoryMasterModal()});
                     this.domain.integrationPromptShown = true;
                 })
                 this.resolveInventoryPromise = resolve;
@@ -505,6 +505,9 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
                             resolve(groupedInventories);
                         }
+                        else if (response === this.enums.MESSAGE_DIALOG_BOX.NO){
+                            resolve(false);
+                        }
                     });
             } else {
                 resolve(groupedInventories);
@@ -514,12 +517,16 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     riInventoryMasterClickOk(selectedRows) {
         const self = this;
-        if (!selectedRows || (selectedRows && selectedRows.length === 0)) {
-            self.hideRiInventoryMasterModal();
-            return self.resolveInventoryPromise();
-        }
+         if (!selectedRows || (selectedRows && selectedRows.length === 0)) {
+             self.hideRiInventoryMasterModal();
+             return self.resolveInventoryPromise();
+         }
         self.validateAndGroupInventories(selectedRows)
             .then((groupedInventories:RiTransactWithInventoriesDTO[])  => {
+                if(!groupedInventories){
+                    self.hideRiInventoryMasterModal();
+                    this.resolveInventoryPromise = false;
+                }
                 const params: UpdateAssociatedInventoriesRequestDTO = {
                     "transactList": groupedInventories,
                     "businessUnit": self.userData.businessUnit,
