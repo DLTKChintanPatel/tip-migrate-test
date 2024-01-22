@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.domain.GDmCustomerRel;
 import com.tiptech.tipqadatamodel.dto.GDmCustomerRelResponseDTO;
@@ -31,15 +33,15 @@ public class GDmCustomerRelDAO extends BaseDAO {
      @Autowired
     private SessionFactory sessionFactory;
 
-    public GDmCustomerRel getGDmCustomerRel(long dmDocumentPk, long siteId, long gCustomerPk, String businessUnit) {
+    public GDmCustomerRel getGDmCustomerRel(DmDocument dmDocument, long siteId, GCustomer gCustomer, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "dmDocumentPk", dmDocumentPk, "gDmCustomerRelId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmDocument", dmDocument, "gDmCustomerRelId"));
         if(siteId > 0){
             conditions.add(new QueryCondition(ConditionType.EQ, "siteId", siteId));
         }
-        if(gCustomerPk > 0){
-            conditions.add(new QueryCondition(ConditionType.EQ, "gCustomerPk", gCustomerPk, "gDmCustomerRelId"));
+        if(gCustomer.getGCustomerPk() > 0){
+            conditions.add(new QueryCondition(ConditionType.EQ, "gCustomer", gCustomer, "gDmCustomerRelId"));
         }
         GDmCustomerRel gDmCustomerRel = querySingle(session, GDmCustomerRel.class, conditions);
 

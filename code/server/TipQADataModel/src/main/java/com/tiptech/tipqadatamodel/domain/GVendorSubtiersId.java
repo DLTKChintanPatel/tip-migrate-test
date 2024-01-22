@@ -4,42 +4,48 @@ import java.io.Serializable;
 import java.util.Objects;
 
 public class GVendorSubtiersId implements Serializable {
-    private long GVendorSitesPk;
-    private long GVendorPk;
+    private GVendorSites gVendorSites;
+    private GVendor gVendor;
 
     public GVendorSubtiersId() {
+        this.gVendorSites = new GVendorSites();
+        this.gVendor = new GVendor();
     }
 
     public GVendorSubtiersId(long GVendorSitesPk, long GVendorPk) {
-        this.GVendorSitesPk = GVendorSitesPk;
-        this.GVendorPk = GVendorPk;
+        this.gVendorSites = new GVendorSites();
+        this.gVendor = new GVendor();
+
+        this.gVendorSites.setGVendorSitesPk(GVendorSitesPk);
+        this.gVendor.setGVendorPk(GVendorPk);
     }
 
-    public long getGVendorSitesPk() {
-        return GVendorSitesPk;
+    public GVendorSites getGVendorSites() {
+        return gVendorSites;
     }
 
-    public void setGVendorSitesPk(long GVendorSitesPk) {
-        this.GVendorSitesPk = GVendorSitesPk;
+    public void setGVendorSites(GVendorSites gVendorSites) {
+        this.gVendorSites = gVendorSites;
     }
 
-    public long getGVendorPk() {
-        return GVendorPk;
+    public GVendor getGVendor() {
+        return gVendor;
     }
 
-    public void setGVendorPk(long GVendorPk) {
-        this.GVendorPk = GVendorPk;
+    public void setGVendor(GVendor gVendor) {
+        this.gVendor = gVendor;
     }
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof GVendorSubtiersId that)) return false;
-        return getGVendorSitesPk() == that.getGVendorSitesPk() && getGVendorPk() == that.getGVendorPk();
+        return Objects.equals(getGVendorSites().getGVendorSitesPk(), that.getGVendorSites().getGVendorSitesPk())
+                && Objects.equals(getGVendor().getGVendorPk(), that.getGVendor().getGVendorPk());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getGVendorSitesPk(), getGVendorPk());
+        return Objects.hash(getGVendorSites().getGVendorSitesPk(), getGVendor().getGVendorPk());
     }
 }

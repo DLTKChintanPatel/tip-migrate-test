@@ -4,37 +4,57 @@ import java.io.Serializable;
 import java.util.Objects;
 
 public class GDmCustomerRelId implements Serializable {
-    private long gCustomerPk;
-    private long dmDocumentPk;
+    private GCustomer gCustomer;
+    private DmDocument dmDocument;
 
     public GDmCustomerRelId() {
+        this.gCustomer = new GCustomer();
+        this.dmDocument = new DmDocument();
     }
 
-    public long getgCustomerPk() {
-        return gCustomerPk;
+    public GDmCustomerRelId(long gCustomerPk, long DmDocumentPk) {
+        this.gCustomer = new GCustomer();
+        this.dmDocument = new DmDocument();
+
+        this.gCustomer.setGCustomerPk(gCustomerPk);
+        this.dmDocument.setDmDocumentPk(DmDocumentPk);
     }
 
-    public void setgCustomerPk(long gCustomerPk) {
-        this.gCustomerPk = gCustomerPk;
+    public GCustomer getgCustomer() {
+        return gCustomer;
     }
 
-    public long getDmDocumentPk() {
-        return dmDocumentPk;
+    public void setgCustomer(GCustomer gCustomer) {
+        this.gCustomer = gCustomer;
     }
 
-    public void setDmDocumentPk(long dmDocumentPk) {
-        this.dmDocumentPk = dmDocumentPk;
+    public DmDocument getDmDocument() {
+        return dmDocument;
     }
+
+    public void setDmDocument(DmDocument dmDocument) {
+        this.dmDocument = dmDocument;
+    }
+
+//    @Override
+//    public boolean equals(Object o) {
+//        if (this == o) return true;
+//        if (!(o instanceof GDmCustomerRelId that)) return false;
+//        return getgCustomerPk() == that.getgCustomerPk() && getDmDocumentPk() == that.getDmDocumentPk();
+//    }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof GDmCustomerRelId that)) return false;
-        return getgCustomerPk() == that.getgCustomerPk() && getDmDocumentPk() == that.getDmDocumentPk();
+        if (this.equals(o)) return true;
+        if (!(o instanceof GDmCustomerRelId)) return false;
+        GDmCustomerRelId that = (GDmCustomerRelId) o;
+        return Objects.equals(getgCustomer().getGCustomerPk(), that.getgCustomer().getGCustomerPk()) &&
+                Objects.equals(getDmDocument().getDmDocumentPk(), that.getDmDocument().getDmDocumentPk());
     }
+
 
     @Override
     public int hashCode() {
-        return Objects.hash(getgCustomerPk(), getDmDocumentPk());
+        return Objects.hash(getgCustomer().getGCustomerPk(), getDmDocument().getDmDocumentPk());
     }
 }

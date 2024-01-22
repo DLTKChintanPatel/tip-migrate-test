@@ -6,11 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GVendorSubtiersHist;
+import com.tiptech.tipqadatamodel.domain.*;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
-import com.tiptech.tipqadatamodel.domain.GVendorSubtiers;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,8 +31,8 @@ public class GVendorSubtiersDAO extends BaseDAO{
 
     private GVendorSubtiersHist makeSubtierLinkHistoryRecord(long GVendorSitePK, long GVendorPK, long supplierRevision, boolean delete) {
         GVendorSubtiersHist hist = new GVendorSubtiersHist();
-        hist.setGVendorPk(GVendorPK);
-        hist.setGVendorSitesPk(GVendorSitePK);
+        hist.setgVendorSitesPk(GVendorSitePK);
+        hist.setgVendorPk(GVendorPK);
         hist.setRStatus(delete ? "I": "A");
         hist.setSiteSupplierRevision(supplierRevision);
         return hist;
@@ -84,11 +83,11 @@ public class GVendorSubtiersDAO extends BaseDAO{
         return true;
     }
 
-    public boolean checkIfVendorIsSubtier(long GVendorPk){
+    public boolean checkIfVendorIsSubtier(GVendor gVendor){
         boolean response = false;
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "GVendorPk", GVendorPk, "gVendorSubtiersId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "GVendor", gVendor, "gVendorSubtiersId"));
         List<GVendorSubtiers> gVendorSubtiersList = queryList(GVendorSubtiers.class, conditions, session);
         if(gVendorSubtiersList != null){
             response = (gVendorSubtiersList.size() > 0);
@@ -96,11 +95,11 @@ public class GVendorSubtiersDAO extends BaseDAO{
         return response;
     }
 
-    public GVendorSubtiers getGVendorSubtiersRecord(long GVendorPk, long GVendorSitesPk){
+    public GVendorSubtiers getGVendorSubtiersRecord(GVendor gVendor, GVendorSites gVendorSites){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "GVendorPk", GVendorPk, "gVendorSubtiersId"));
-        conditions.add(new QueryCondition(ConditionType.EQ, "GVendorSitesPk", GVendorSitesPk, "gVendorSubtiersId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "GVendor", gVendor, "gVendorSubtiersId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "GVendorSites", gVendorSites, "gVendorSubtiersId"));
         GVendorSubtiers gVendorSubtiers = querySingle(session, GVendorSubtiers.class, conditions);
         return gVendorSubtiers;
     }

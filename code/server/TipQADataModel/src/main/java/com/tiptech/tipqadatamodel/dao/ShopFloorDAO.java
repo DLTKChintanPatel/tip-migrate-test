@@ -2808,6 +2808,7 @@ public class ShopFloorDAO extends BaseDAO {
                         gHostTransDisp.setSerialNum(serialDTO.getSerialnum());
                         gHostTransDisp.setdateModified(dateUtils.getCurrentUTCDate());
                         gHostTransDisp.setgHostTransPk(gHostTransPk);
+                        gHostTransDisp.setgHostTrans(gHostTrans);
                         if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpTypeForTimeZoneConversion)) {
                             interfaceDAO.convertTimeZoneForGHostTransDisp(session, gHostTransDisp);
                         }
