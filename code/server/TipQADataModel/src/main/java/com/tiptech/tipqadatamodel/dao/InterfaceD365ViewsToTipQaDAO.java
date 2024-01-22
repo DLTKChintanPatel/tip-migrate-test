@@ -320,7 +320,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgReceiverStock;
     }
     public StgWorkCenter populateWorkCenterFromJSON(JsonNode workCenterObject, StgWorkCenter stgWorkCenter) throws Exception {
-        stgWorkCenter.setWorkCenter(workCenterObject.get("WrkCtrId").asText());
+        stgWorkCenter.setWorkCenter(workCenterObject.get("WrkCtrId").asText().toUpperCase());
         stgWorkCenter.setWcDesc(workCenterObject.get("Name").asText());
         stgWorkCenter.setHostOrganization(workCenterObject.get("LegalEntity").asText());
         stgWorkCenter.setHostLastModifiedDate(getDateObjectFromHostRecord(workCenterObject.get("ModifiDateTime")));
