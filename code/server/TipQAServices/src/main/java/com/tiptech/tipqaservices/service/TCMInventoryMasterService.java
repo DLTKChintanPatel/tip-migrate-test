@@ -3075,20 +3075,13 @@ public class TCMInventoryMasterService {
         TcmTransaction transactionRecord = new TcmTransaction();
         //check if already out, no need to make multiple out records
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
-        //Finding Transaction out by work order
-        transactionRecord = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList, null, oldSnTransactionSn);
-        //return transaction record if no update is needed ie update is for another row and bom is updating
-        if(!isNull(transactionRecord) && oldSnTransactionSn != null && oldSnTransactionSn != 0 && !insertedLower) {
-            return transactionRecord;
-        }
 
         //Finding original transaction out record to copy propertys to WO
         TcmTransaction transactionRecordInv = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), null, inventory.getPartNumber(), businessUnitList, null, null);
-        if(isNull(transactionRecord) || (!"OUT".equals(transactionRecord.getStatusType()) && (oldSnTransactionSn == null || oldSnTransactionSn == 0))|| insertedLower){
-            transactionRecord = new TcmTransaction();
-            ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", inventory.getBusinessUnit(), "TRANSACTION_SN");
-            transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
-        }
+
+        transactionRecord = new TcmTransaction();
+        ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", inventory.getBusinessUnit(), "TRANSACTION_SN");
+        transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
 
         if(oldSnTransactionSn == null || oldSnTransactionSn == 0) {
             BeanUtils.copyProperties(inventory, transactionRecord, "transactionSn");
