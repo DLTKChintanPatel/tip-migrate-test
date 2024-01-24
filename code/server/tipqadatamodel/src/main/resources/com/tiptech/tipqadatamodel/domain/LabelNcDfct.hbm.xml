@@ -78,7 +78,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "LABEL_NC_DFCT_PK" ON "LABEL_NC_DFCT" ("LABEL_NC_DFCT_ID")
+            CREATE UNIQUE INDEX "LABEL_NC_DFCT_ID" ON "LABEL_NC_DFCT" ("LABEL_NC_DFCT_ID")
         </create>
         <drop></drop>
     </database-object>

@@ -17,10 +17,10 @@
             <column name="NC_LETTER" length="2" not-null="true"/>
         </property>
         <property name="ncLetterOrd" type="long">
-            <column name="NC_LETTER_ORD" precision="10" scale="0" not-null="true"/>
+            <column name="NC_LETTER_ORD" precision="10" scale="0" not-null="false"/>
         </property>
         <property name="ncsn" type="long">
-            <column name="NCSN" precision="10" scale="0" not-null="false"/>
+            <column name="NCSN" precision="10" scale="0" not-null="true"/>
         </property>
         <property name="dateModified" type="timestamp">
             <column length="7" name="DATE_MODIFIED">

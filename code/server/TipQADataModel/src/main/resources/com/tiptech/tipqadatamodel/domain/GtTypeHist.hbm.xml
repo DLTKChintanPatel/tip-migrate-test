@@ -722,7 +722,7 @@
       </column>
     </property>
     <property name="requireToolClass" type="string">
-        <column length="1" name="REQUIRE_TOOL_CLASS" not-null="true">
+        <column length="1" name="REQUIRE_TOOL_CLASS" not-null="true" default="'F'" >
             <comment>
                 Define validation type required for 'Assset Classification'.
             </comment>
