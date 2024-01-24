@@ -334,7 +334,8 @@ public class TCMWORelationsService {
                 .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE, ")
                 .add("IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE, ")
                 .add("TCM_TRANSACTION.REMAINING_ROOM_MINUTES, ")
-                .add("TCM_TRANSACTION.HANDLING_LIFE_EXPIRATION_DATE");
+                .add("TCM_TRANSACTION.HANDLING_LIFE_EXPIRATION_DATE, ")
+                .add("TCM_TRANSACTION.TRANSACTION_SN ");
         
 
         sql.add("FROM IM_MATERIAL_ALLOCATION");
@@ -376,7 +377,9 @@ public class TCMWORelationsService {
 
         sql.add("WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder")
                 .add("AND")
-                .add("IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN (:businessUnits)");
+                .add("IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN (:businessUnits)")
+                .add("AND")
+                .add("IM_MATERIAL_ALLOCATION.TRANSACTION_TYPE = 'P' ");
 
         sql.add(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) ")
                 .add("FROM SN_UPPER_LEVEL WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT)) ");

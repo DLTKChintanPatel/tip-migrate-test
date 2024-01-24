@@ -20,11 +20,9 @@ import com.tiptech.tipqadatamodel.dto.TcmFilteredWorkOrderBomDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -429,6 +427,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("               ON ( TCM_WO_RELATION.C_NAME = IM_MATERIAL_ALLOCATION.WORK_ORDER  ");
         sql.append("                    AND TCM_WO_RELATION.BUSINESS_UNIT  IN (:withParentBuList) )  ");
         sql.append(" WHERE  IM_MATERIAL_ALLOCATION.WORK_ORDER  IN (:workOrderList)   ");
+        sql.append("        AND IM_MATERIAL_ALLOCATION.TRANSACTION_TYPE = 'P'  ");
         sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN (:buList)  ");
         sql.append("        AND TCM_INVENTORY.R_STATUS = 'A'  ");
         sql.append(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) " +
