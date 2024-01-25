@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="workOrderClockSubReport" pageWidth="752" pageHeight="555" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.report.description" value=""/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="clockInOutTime" class="java.util.Date"/>
+	<field name="transactType" class="java.lang.String"/>
+	<field name="loginid" class="java.lang.String"/>
+	<field name="workCenter" class="java.lang.String"/>
+	<field name="deptNum" class="java.lang.String"/>
+	<field name="workShift" class="java.lang.String"/>
+	<field name="rejectDocument" class="java.lang.String"/>
+	<field name="firstname" class="java.lang.String"/>
+	<field name="lastname" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<columnHeader>
+		<band height="61">
+			<staticText>
+				<reportElement x="10" y="23" width="90" height="28" uuid="682d3c77-cc97-4387-aba0-1b00559f06e9"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Clocked In / Out Time]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="110" y="23" width="68" height="28" uuid="074951b4-b47e-41ca-a75e-2f033d41fe79"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Transaction Type]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="200" y="23" width="68" height="28" uuid="6f9df5e4-daac-4d2d-8a33-079f9b5203e4"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Login ID]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="296" y="23" width="68" height="28" uuid="e71cdfbc-928f-4f69-9fc1-5c8baf03f2f9"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Name]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="386" y="23" width="68" height="28" uuid="5d97302d-bf23-456c-a869-cb85fc54f6ad"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Work Center]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="479" y="23" width="68" height="28" uuid="cde597b2-5d6d-4f98-a167-4b80c49a02a7"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Department]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="572" y="23" width="68" height="28" uuid="3f69a84b-40a9-4924-a961-864a32dd34b4"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Work Shift]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="664" y="23" width="68" height="28" uuid="5aea038c-fbf5-4bd3-affa-a543ad599dbe"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Rejection Document]]></text>
+			</staticText>
+			<line>
+				<reportElement x="10" y="57" width="723" height="1" uuid="9b305bc9-af9a-4819-b924-34cdcb122045"/>
+			</line>
+			<staticText>
+				<reportElement mode="Opaque" x="336" y="2" width="70" height="16" backcolor="#C2C2C2" uuid="1bdd1fd1-ac52-409b-9adb-729651d96842"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Clock Data]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="22" splitType="Stretch">
+			<textField pattern="M/d/yy h:mm a" isBlankWhenNull="true">
+				<reportElement x="10" y="5" width="90" height="13" uuid="96998f35-94d2-4dec-a218-5b955825780a"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{clockInOutTime}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="113" y="5" width="65" height="13" uuid="2ce80a65-d35e-473c-96b1-5e020e65d218"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{transactType}.equals("I") ? "In" : "Out"]]></textFieldExpression>
+			</textField>
+			<textField pattern="M/d/yy h:mm a" isBlankWhenNull="true">
+				<reportElement x="201" y="5" width="70" height="13" uuid="3cb035b4-0dc9-4344-bbff-41db4d1fea79"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{loginid}]]></textFieldExpression>
+			</textField>
+			<textField pattern="M/d/yy h:mm a" isBlankWhenNull="true">
+				<reportElement x="295" y="5" width="70" height="13" uuid="4f6660fd-2208-498b-8059-b036717e89e2"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{firstname}+" "+$F{lastname}]]></textFieldExpression>
+			</textField>
+			<textField pattern="M/d/yy h:mm a" isBlankWhenNull="true">
+				<reportElement x="663" y="5" width="70" height="13" uuid="53bf5b0c-e4b7-40ea-b2db-36b8defcef04"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{rejectDocument}]]></textFieldExpression>
+			</textField>
+			<textField pattern="M/d/yy h:mm a" isBlankWhenNull="true">
+				<reportElement x="572" y="5" width="70" height="13" uuid="1fca13e8-9a54-4ee4-ae06-f9c5014e4a93"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{workShift}]]></textFieldExpression>
+			</textField>
+			<textField pattern="M/d/yy h:mm a" isBlankWhenNull="true">
+				<reportElement x="478" y="5" width="70" height="13" uuid="cca19a39-4421-4520-83c2-3713b77272be"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{deptNum}]]></textFieldExpression>
+			</textField>
+			<textField pattern="M/d/yy h:mm a" isBlankWhenNull="true">
+				<reportElement x="385" y="5" width="70" height="13" uuid="d4d6f85d-dda6-4dce-9452-a307e06e96b8"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{workCenter}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

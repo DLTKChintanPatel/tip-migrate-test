@@ -1,0 +1,11 @@
+SET DEFINE OFF;
+set serveroutput on;
+whenever sqlerror exit sql.sqlcode;
+begin
+  dbms_output.put_line('TM_PERSONNEL');
+end;
+/
+
+INSERT INTO TM_PERSONNEL (PISN,PERSONNEL_ID,LOGINID,R_STATUS,FIRSTNAME,FIRST_INITIAL,LASTNAME,PHONE,PHONE_EXTENSION,EMAIL,PERSONNEL_TYPE,PERSONNEL_CLASS,DATE_HIRED,DATE_ASSIGNED,VALID_DL,DEV_PLAN_CREATED,INSP_STAMP_ID,WORK_CENTER,ASSESSED_BY,DATE_ASSESSED,NEXT_ASSESSMENT_DATE,REVISION,WHO_MODIFIED,DATE_MODIFIED) VALUES (1,'admin','admin','A','Quality',null,'Administrator',null,null,null,null,null,null,null,'T','F','123456789',null,null,null,null,1,'system',to_date('21-DEC-05','DD-MON-RR'));
+Commit;
+Exit;

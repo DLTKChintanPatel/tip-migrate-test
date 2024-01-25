@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:lastBlockDepth="2" MadCap:lastHeight="1454" MadCap:lastWidth="1367">
+    <head>&#160;</head>
+    <body>
+        <h1>
+            <MadCap:keyword term="Work;Work Order" />Work Order Verification group box</h1>
+        <p style="color: #000000;">Use these values as defaults when passing Item Master Records through any Interface</p>
+        <h5>A (T)rue/(F)alse parameter.</h5>
+        <h5>If <b>checked</b> (T)rue: The values of the other 6 parameters (Prevent Work Order Close if...) will be used as defaults when inserting or updating Item Master Records thru the TIPQA Interface.</h5>
+        <h5>If <b>unchecked</b> (F)alse:The other 6 parameter values passed in the INT_ITEM_MASTER table will be used as defaults when inserting or updating Item Master Records through the TIPQA Interface.</h5>
+        <h5>&#160;</h5>
+        <p style="color: #000000;">Prevent Work Order Close if Open IP Transactions</p>
+        <h5>A (T)rue/(F)alse parameter.</h5>
+        <h5>If <b>checked</b> (T)rue: Work Order close will be prevented if there are Waiting or Started IP records with the subject WO number.</h5>
+        <h5>If <b>unchecked</b> (F)alse: Work Order Close will not be prevented, even if there are Open IP Transactions.</h5>
+        <h5>&#160;</h5>
+        <p style="color: #000000;">Prevent Work Order Close if Open NCs exist</p>
+        <h5>A (T)rue/(F)alse parameter.</h5>
+        <h5>If <b>checked</b> (T)rue: Work Order Close will be prevented if there are open NCs with the subject WO listed in the work order.</h5>
+        <h5>If <b>unchecked</b> (F)alse: Work Order Close will not be prevented, even if NCs are open.</h5>
+        <h5>&#160;</h5>
+        <p style="color: #000000;">Prevent Work Order Close if Part Requires a Configuration and none exists</p>
+        <h5>A (T)rue/(F)alse parameter.</h5>
+        <h5>If <b>checked</b> (T)rue: If a Part Number from Subject Work Order is required and missing, Work Order Close will be prevented.</h5>
+        <h5>If <b>unchecked</b> (F)alse: Work Order Close will not be prevented, even if it requires a Part Number from Subject Work Order and it is missing.</h5>
+        <h5>&#160;</h5>
+        <p style="color: #000000;">Prevent Work Order Close if Incomplete Configurations Exist</p>
+        <h5>A (T)rue/(F)alse parameter.</h5>
+        <h5>If <b>checked</b> (T)rue: Work Order Close will be prevented if configurations for the Work Order, Part Number, or Serial Numbers listed on the Subject Work Order are not checked off as Complete.</h5>
+        <h5>If <b>unchecked</b> (F)alse: Work Order Close will not be prevented if Configurations are Incomplete.</h5>
+        <h5>&#160;</h5>
+        <p style="color: #000000;">Prevent Work Order Close if Device Approval is not completed</p>
+        <h5>A (T)rue/(F)alse parameter.</h5>
+        <h5>If <b>checked</b> (T)rue: Work Order Close will be prevented if configurations for the Work Order, Part Number, or Serial Numbers listed on the Subject Work Order do not have Device Approval Completed.</h5>
+        <h5>If <b>unchecked</b> (F)alse: Work Order Close will not be prevented if Device Approval is not completed.</h5>
+        <h5>&#160;</h5>
+        <p style="color: #000000;">Prevent Work Order Close if each Routed Operation does not have full Order Quantity Completed</p>
+        <h5>A (T)rue/(F)alse parameter.</h5>
+        <h5>If <b>checked</b> (T)rue: Work Order Close will be prevented if full Work Order Quantity is not represented.</h5>
+        <h5>If <b>unchecked</b> (F)alse: Work Order Close will not be prevented if full Work Order Quantity is not represented.</h5>
+        <h5>&#160;</h5>
+        <p style="color: #000080;">(7.1.5.23047,19410)</p>
+    </body>
+</html>

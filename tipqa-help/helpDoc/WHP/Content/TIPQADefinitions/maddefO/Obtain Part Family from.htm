@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:lastBlockDepth="4" MadCap:lastHeight="347" MadCap:lastWidth="1341">
+    <head>&#160;</head>
+    <body>
+        <h1>
+            <MadCap:keyword term="Obtain" />Obtain Part Family from Item Master and Update Receiver When Starting an Inspection</h1>
+        <p style="color: #000000;font-weight: normal;">When <b>checked</b> (T)rue, the system will look to the <MadCap:snippetText src="../../Resources/Snippets/TIPQA Snippet.flsnp" /> Item Master to determine the Part Family for a Receiver and update the Receiver upon starting the inspection.</p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;font-weight: normal;">If the Receiver Part Family is "X" and the Item Master for the Part Number says "Y", then the Part Family on the RI record would be changed to "Y".</li>
+            <li style="color: #000000;font-weight: normal;">If the Receiver Part Family is NULL and the Item Master has Part Family "Y", then  the RI record will be updated to "Y".</li>
+            <li style="color: #000000;font-weight: normal;">If the Receiver Part Family is "Z"  and the Item Master is NULL, the Receiver would also use Part Family "Null".</li>
+        </ol>
+        <p style="color: #000000;font-weight: normal;">When <b>unchecked</b> (F)alse the system will function as presently designed.</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;">(6.6.4.17343)</p>
+    </body>
+</html>

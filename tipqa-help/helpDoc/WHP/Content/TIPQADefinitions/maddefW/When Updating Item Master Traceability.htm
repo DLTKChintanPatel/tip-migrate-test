@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:lastBlockDepth="8" MadCap:lastHeight="651" MadCap:lastWidth="1289">
+    <head>&#160;</head>
+    <body>
+        <h1>
+            <MadCap:keyword term="When" />When updating Item Master Traceability Requirements, prompt user to update matching serialized BOM Lower level records</h1>
+        <p style="color: #000000;font-weight: normal;">(T)rue/(F)alse parameter (Default = (F)alse)</p>
+        <p style="color: #000000; font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;">When <b>checked</b> (T)rue: changing the Traceability Requirements in All&gt;Admin&gt;Code Maintenance&gt;Item Master - (upon post of the transaction) will present a window with the following message:  "You are changing traceability requirements for this part."</p>
+        <p style="color: #000000;font-weight: normal;">This window contains a grid with each UPPER record where the part number being changed exists in the LOWER record.</p>
+        <ol>
+            <li style="color: #000000;font-weight: normal;">The user can check off which record(s) to update (or to select / un-select all, as well as the standard Windows Multi-select).</li>
+            <li style="color: #000000;font-weight: normal;">A message on the window states: "Would you like to update selected SN Serialized BOM records to match your change?"<ol style="list-style-type: lower-alpha;"><li style="color: #000000;font-weight: normal;">The user has the option of selecting Yes or No buttons.<ol style="list-style-type: lower-roman;"><li style="color: #000000;font-weight: normal;">If the user selects Yes: all selected BOM records will have the traceability requirements flags set to match the G_ITEM_MASTER record.  The item master record will also be saved.</li><li style="color: #000000;font-weight: normal;">If the user selects No: the Item Master record will be saved and no changes will be made to existing SN_BOM_LOWER level records.</li></ol></li></ol></li>
+        </ol>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;font-weight: normal;">When <b>unchecked</b> (F)alse: the system will <u>not</u> prompt user to update Serialized BOMs, if Traceability Requirements change on the Item Master.</p>
+        <p style="color: #000000;font-weight: normal;">&#160;</p>
+        <p style="color: #000000;">(6.6.0.13638)</p>
+    </body>
+</html>

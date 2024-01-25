@@ -1,0 +1,1 @@
+delete from AUTOTESTING.sr_po_scale;
