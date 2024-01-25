@@ -1,1 +1,0 @@
-Delete from AUTOTESTING.g_cause_codes;
