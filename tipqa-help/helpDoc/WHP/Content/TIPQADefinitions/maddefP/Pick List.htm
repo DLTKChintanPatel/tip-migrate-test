@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:lastBlockDepth="8" MadCap:lastHeight="589" MadCap:lastWidth="1289">
+    <head>&#160;</head>
+    <body>
+        <h1>Pick List (and associated Interface)</h1>
+        <p style="color: #000000;font-weight: normal;">“Pick List” Configuration data can be associated to a Work Order, via the <MadCap:snippetText src="../../Resources/Snippets/TIPQA Blue.flsnp" /> interface.</p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;">An Interface table supports the ability to import a Pick List. This will provide the capability to have the baseline As-Picked data provided by the ERP (host) system.</li>
+            <li style="color: #000000;">The interface table allows entry of items "picked" and "issued" to the Work Order from the host system. Each field in the table denotes a piece of the validation record that will be populated via the <MadCap:snippetText src="../../Resources/Snippets/TIPQA Blue.flsnp" /> Interface Process. If a Pick List record already exists for a Work Order that is being transferred, a new revision will be created and the previous data will exist as Pick List "history". The interface will then write data to the Work Order Pick List table.<ol><li style="color: #000000;"><b>Transaction Type</b>: standard A,D,U for Adds, Deletes, and Updates</li><li style="color: #000000;"><b>Record Status</b>: (A)dd or (U)pdate</li><li style="color: #000000;">Any Pick List record with a Transaction Type of “D” will logically Delete the row in the Work Order Pick List table by setting the Record Status to (I)nactive. The record will no longer be presented to the user as an Active row but will remain in the <MadCap:snippetText src="../../Resources/Snippets/TIPQA Blue.flsnp" /> database.</li></ol></li>
+            <li style="color: #000000;">Pick List data is stored in a <MadCap:snippetText src="../../Resources/Snippets/TIPQA Blue.flsnp" /> table and is visible on the associated tab, on the <b>Work Order</b> maintenance screen.<ol style="list-style-type: lower-alpha;"><li style="color: #000000;"><span style="color: #ff0000; font-weight: bold; text-decoration: underline;">TIP</span>: There can be multiple Pick List rows for a single Work Order, as well as multiple rows for a single Component Part Number for a work order. (This supports mixed Lot Traceability for a single Component Part Number)</li></ol></li>
+            <li style="color: #000000;"> A table View is available via the <span style="color: #4169e1; text-decoration: underline;">AC&gt;Admin&gt;Cron/Interface&gt;TIPQA Interface</span> tab.</li>
+        </ol>
+        <p style="color: #000000;">&#160;</p>
+        <p style="font-weight: normal;color: #000080;">(6.6.4.17221)</p>
+    </body>
+</html>

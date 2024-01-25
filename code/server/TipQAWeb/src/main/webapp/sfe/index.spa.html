@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TIPSFE</title>
+  <link href="./../views/images/icons/TIPQA.ico" rel="icon" type="image/x-icon" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv='expires' content='0'>
+  <meta http-equiv='pragma' content='no-cache'>
+  <script src="./../views/assets/global/plugins/jquery.min.js" type="text/javascript"></script>
+
+    <link rel="stylesheet" href="./../views/styles/app.css">
+    <link rel="stylesheet" href="./../views/styles/bootstrap.css">
+    <link rel="stylesheet" href="./../views/styles/dx.common.css">
+    <link rel="stylesheet" href="./../views/styles/devExTheme.css">
+    <link rel="stylesheet" href="./../views/assets/global/css/jquery.orgchart.min.css">
+    <link rel="stylesheet" href="./../views/assets/global/css/summernote.css">
+    <link rel="stylesheet" href="./../views/assets/global/css/jquery-ui.css">
+    <link rel="stylesheet" href="./../views/assets/global/css/dropzone.css">
+    <link rel="stylesheet" href="./../views/assets/global/css/dx-gantt.min.css">
+    <script src="./../views/scripts/dropzone.min.js"></script>
+	
+    <script src="./../views/scripts/jspdf.plugin.autotable.js"></script>
+    <script src="./../views/scripts/html2pdf.bundle.js"></script>
+</head>
+<body class="page-header-fixed page-sidebar-closed-hide-logo page-content-white" style="overflow-y:hidden">
+        <div id="app-container">
+            <app></app>
+        </div>
+        <script src="./../views/scripts/jszip.min.js"></script>
+		<script src="./../views/scripts/globalize.js"></script>
+        <script src="./../views/scripts/dx-quill.min.js"></script>
+        <script src="./../views/scripts/moment.min.js"></script>
+        <script src="./../views/scripts/html2pdf.bundle.js"></script>
+        <script src="./../views/scripts/dx-gantt.min.js"></script>
+        <script>
+            $.ajax({
+                url: '/TipQAWeb/getBuildVersionDetails',
+                type: 'PUT',
+                success: function (response) {
+
+                    var url = "./../views/app.min.js?v=" + response.clientGitHash;
+                    $.ajax({
+                        url: url,
+                        type: 'GET',
+                        dataType: 'script',
+                        cache: true,
+                        success: function (data, textStatus, jqxhr) {
+                            console.log("Load was performed.");
+                            $.getScript("./../views/scripts/jquery.orgchart.min.js", function(data2, textStatus2, jqxhr2) {
+                                console.log("Orgchart loaded");
+                            });
+                            $.getScript("./../views/scripts/summernote.min.js", function(data2, textStatus2, jqxhr2) {
+                                console.log("SummerNote loaded");
+                            });
+
+                        }
+                    });
+                }
+            });
+        </script>
+</body>
+</html>
