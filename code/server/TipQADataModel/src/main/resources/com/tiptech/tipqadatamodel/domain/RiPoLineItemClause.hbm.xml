@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.RiPoLineItemClause" optimistic-lock="version" table="RI_PO_LINE_ITEM_CLAUSE">
+    <comment>PO Line to Clause Relationship.</comment>
+    <id name="riPoLineItemClausePk" type="long">
+      <column name="RI_PO_LINE_ITEM_CLAUSE_PK" precision="10" scale="0"/>
+        <generator class="native">
+          <param name="sequence">RI_PO_LINE_ITEM_CLAUSE_SEQ</param>
+        </generator>
+    </id>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="poNumber" type="string">
+      <column length="20" name="PO_NUMBER" not-null="true">
+        <comment>PO Number: Purchase Order Number (from Host).</comment>
+      </column>
+    </property>
+    <property name="poLine" type="long">
+      <column name="PO_LINE" not-null="true" precision="10" scale="0">
+        <comment>PO Number: Purchase Order Line Number (from Host).</comment>
+      </column>
+    </property>
+    <property name="clauseCode" type="string">
+      <column length="20" name="CLAUSE_CODE" not-null="true">
+        <comment>Clause Code: A user-defined unique code to denote a quality clause associated to a Purchase Order and Purchase Order Line Number. This code is passed over
+                to TIPQA(TM) from the interface with the host MRP/ERP system or entered manually.</comment>
+      </column>
+    </property>
+    <property name="origBusinessUnit" type="string">
+      <column length="3" name="ORIG_BUSINESS_UNIT" not-null="true"/>
+    </property>
+    <property name="releaseNum" type="long">
+      <column name="RELEASE_NUM" not-null="true" precision="10" scale="0">
+        <comment>Release Number: Release Number (from Host).</comment>
+      </column>
+    </property>
+    <property name="shipmentNum" type="long">
+      <column name="SHIPMENT_NUM" not-null="true" precision="10" scale="0">
+        <comment>Shipment Number.</comment>
+      </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_PO_LINE_ITEM_CLAUSE_PK" ON "RI_PO_LINE_ITEM_CLAUSE" ("RI_PO_LINE_ITEM_CLAUSE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_PO_LINE_ITEM_CLAUSE002" ON "RI_PO_LINE_ITEM_CLAUSE" ("BUSINESS_UNIT", "PO_NUMBER", "RELEASE_NUM", "PO_LINE", "SHIPMENT_NUM", "CLAUSE_CODE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_PO_LINE_ITEM_CLAUSE001" ON "RI_PO_LINE_ITEM_CLAUSE" ("BUSINESS_UNIT", "PO_NUMBER", "PO_LINE", "CLAUSE_CODE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_PO_LINE_ITEM_CLAUSE003" ON "RI_PO_LINE_ITEM_CLAUSE" ("BUSINESS_UNIT", "PO_NUMBER", "PO_LINE", "RELEASE_NUM")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "RI_PO_LINE_ITEM_CLAUSE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "RI_PO_LINE_ITEM_CLAUSE_TRG" 
+      BEFORE INSERT ON RI_PO_LINE_ITEM_CLAUSE
+      FOR EACH ROW 
+       WHEN ((NEW.RI_PO_LINE_ITEM_CLAUSE_PK IS NULL) OR (NEW.RI_PO_LINE_ITEM_CLAUSE_PK &lt; 1)) BEGIN
+        :NEW.RI_PO_LINE_ITEM_CLAUSE_PK := RI_PO_LINE_ITEM_CLAUSE_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

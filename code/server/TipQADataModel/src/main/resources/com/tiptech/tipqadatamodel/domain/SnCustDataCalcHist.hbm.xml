@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist" table="SN_CUST_DATA_CALC_HIST" optimistic-lock="version">
+       <id name="snCustDataCalcHistPk" type="long">
+            <column name="SN_CUST_DATA_CALC_HIST_PK" precision="10" scale="0" />
+            <generator class="native">
+                <param name="sequence">SN_CUST_DATA_CALC_HIST_SEQ</param>
+            </generator>
+        </id>
+        <property name="whoModified" type="string">
+            <column name="WHO_MODIFIED" length="8" not-null="true" />
+        </property>
+        <property name="dateModified" type="timestamp">
+            <column name="DATE_MODIFIED" length="7" not-null="true" />
+        </property>
+        <property name="revision" type="long">
+            <column name="REVISION" precision="10" scale="0" not-null="true" />
+        </property>
+        <property name="opCodePk" type="long">
+            <column name="OP_CODE_PK" precision="10" scale="0" not-null="true" />
+        </property>
+        <property name="gUiElementsFk" type="long">
+            <column name="G_UI_ELEMENTS_FK" precision="10" scale="0" not-null="true" />
+        </property>
+        <property name="elementId" type="long">
+            <column name="ELEMENT_ID" precision="10" scale="0" not-null="true" />
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+        </property>
+        <property name="customDataCalc" type="clob">
+            <column name="CUSTOM_DATA_CALC" />
+        </property>
+        <property name="snsn" type="long">
+            <column name="SNSN" precision="10" scale="0" not-null="true" />
+        </property>
+        <property name="moduleName" type="string">
+            <column length="10" name="MODULE_NAME"/>
+        </property>
+        <property name="snTransHistSnsn" type="long">
+            <column name="SN_TRANS_HIST_SNSN" precision="10" scale="0" not-null="true"/>
+        </property>
+        <property name="serialNum" type="string">
+            <column length="40" name="SERIAL_NUM"/>
+        </property>
+        <property name="batchNumber" type="string">
+            <column length="3" name="BATCH_NUMBER"/>
+        </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SN_CUST_DATA_CALC_HIST_PK" ON "SN_CUST_DATA_CALC_HIST" ("SN_CUST_DATA_CALC_HIST_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SN_CUST_DATA_CALC_HIST001" ON "SN_CUST_DATA_CALC_HIST" ("BUSINESS_UNIT", "SNSN")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SN_CUST_DATA_CALC_HIST_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE TRIGGER "SN_CUST_DATA_CALC_HIST_TRG" BEFORE INSERT ON SN_CUST_DATA_CALC_HIST FOR EACH ROW  WHEN ((NEW.SN_CUST_DATA_CALC_HIST_PK IS NULL) OR (NEW.SN_CUST_DATA_CALC_HIST_PK = 0)) BEGIN :NEW.SN_CUST_DATA_CALC_HIST_PK := SN_CUST_DATA_CALC_HIST_SEQ.NEXTVAL; END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

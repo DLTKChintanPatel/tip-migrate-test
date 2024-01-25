@@ -1,0 +1,1 @@
+delete from AUTOTESTING.g_work_days;

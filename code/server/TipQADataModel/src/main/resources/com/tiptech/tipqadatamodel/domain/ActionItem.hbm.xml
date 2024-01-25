@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.ActionItem" table="ACTION_ITEM" optimistic-lock="version">
+        <id name="actionItemPk" type="long">
+            <column name="ACTION_ITEM_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">ACTION_ITEM_SEQ</param>
+            </generator>
+        </id>
+        <property name="actionItemNumber" type="long">
+            <column name="ACTION_ITEM_NUMBER" not-null="true" precision="10" scale="0">
+                <comment>Unique serial number to identify each action item record.</comment>
+            </column>
+        </property>
+        <property name="operationCode" type="string">
+            <column name="OPERATION_CODE" length="15" not-null="true">
+                <comment>The operation code is the user-defined code denoting the operation
+                    that will be used to collect data. or for which defects will be recorded.</comment>
+            </column>
+        </property>
+        <property name="stepOrder" type="long">
+            <column name="STEP_ORDER" not-null="true" precision="10" scale="0">
+                <comment>The order of the operations on the routing.</comment>
+            </column>
+        </property>
+        <property name="stepOrderSub" type="long">
+            <column name="STEP_ORDER_SUB" not-null="true" precision="10" scale="0"/>
+        </property>
+        <property name="workOrder" type="string">
+            <column name="WORK_ORDER" length="50" not-null="true">
+                <comment>The reference number of the work order.</comment>
+            </column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true">
+                <comment>An alpha numeric user-defined code for the Business Unit utilized by the site.
+                    The Business Units defined will be marked to all transactions within the system.</comment>
+            </column>
+        </property>
+        <property name="status" type="string">
+            <column name="STATUS" length="5"  not-null="true">
+                <comment>Status of the Action Item which can be either WR or CLS</comment>
+            </column>
+        </property>
+        <property name="revision" type="long">
+            <column name="REVISION" not-null="true" precision="10" scale="0">
+                <comment>Numerical revision of the document.</comment>
+            </column>
+        </property>
+        <property name="revisedBy" type="string">
+            <column name="REVISED_BY" length="8" not-null="true">
+                <comment>The Login ID of the person who made the revision.</comment>
+            </column>
+        </property>
+        <property name="dateRevised" type="timestamp">
+            <column name="DATE_REVISED" length="7" not-null="true">
+                <comment>The date the revision was posted to the system.</comment>
+            </column>
+        </property>
+        <property name="dateCreated" type="timestamp">
+            <column name="DATE_CREATED" length="7" not-null="true">
+                <comment>The date when the action item record was added into system.</comment>
+            </column>
+        </property>
+        <property name="author" type="string">
+            <column name="AUTHOR" length="8" not-null="true">
+                <comment>The Login ID of the person who created the Action Item.</comment>
+            </column>
+        </property>
+        <property name="actionItemMtsn" type="java.lang.Long">
+            <column name="ACTION_ITEM_MTSN" precision="10" scale="0">
+                <comment>Memo text reference for the Action Item Text</comment>
+            </column>
+        </property>
+        <property name="actionItemAttachmentGrp" type="long">
+            <column name="ACTION_ITEM_ATTACHMENT_GRP" not-null="true" precision="10" scale="0">
+                <comment>Attachment reference for Action Item Text.</comment>
+            </column>
+        </property>
+        <property name="resolutionMtsn" type="java.lang.Long">
+            <column name="RESOLUTION_MTSN" precision="10" scale="0">
+                <comment>Memo text reference for the Resolution Text</comment>
+            </column>
+        </property>
+        <property name="resolutionAttachmentGrp" type="long">
+            <column name="RESOLUTION_ATTACHMENT_GRP" not-null="true" precision="10" scale="0">
+                <comment>Attachment reference for Resolution Text.</comment>
+            </column>
+        </property>
+        <property name="RStatus" type="string">
+            <column name="R_STATUS" length="1" not-null="true">
+                <comment>Value of RStatus can be A or I. When a record is active, RStatus equal A.
+                    When record is inactive or deleted, RStatus equal I. </comment>
+            </column>
+        </property>
+        <property name="summary" type="clob">
+            <column name="SUMMARY"/>
+        </property>
+        <property name="dateResolved" type="timestamp">
+            <column name="DATE_RESOLVED" length="7">
+                <comment>The date whent the action item was resolved.</comment>
+            </column>
+        </property>
+        <property name="resolvedBy" type="string">
+            <column name="RESOLVED_BY" length="8">
+                <comment>The Login ID who resolved the Action Item record.</comment>
+            </column>
+        </property>
+        <property name="project" type="string">
+            <column name="PROJECT" length="50">
+                <comment>Project that the product is ordered for (from host system).</comment>
+            </column>
+        </property>
+        <property name="contract" type="string">
+            <column name="CONTRACT" length="130">
+                <comment>Contract: Number for the Displayed Project Number (from host system).</comment>
+            </column>
+        </property>
+        <property name="category" type="string">
+            <column name="CATEGORY" length="30">
+                <comment>Category Code: A user-defined free form field used to facilitate Ad Hoc reporting.</comment>
+            </column>
+        </property>
+        <property name="assignedTo" type="string">
+            <column name="ASSIGNED_TO" length="8">
+                <comment>The Login ID or Approval Group to whom the action item is assigned to.</comment>
+            </column>
+        </property>
+    </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX ACTION_ITEM_PK ON ACTION_ITEM (ACTION_ITEM_PK)
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX ACTION_ITEM001 ON ACTION_ITEM (ACTION_ITEM_NUMBER, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, REVISION, BUSINESS_UNIT)
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE INDEX ACTION_ITEM002 ON ACTION_ITEM (WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, BUSINESS_UNIT)
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE INDEX ACTION_ITEM003 ON ACTION_ITEM (WORK_ORDER, BUSINESS_UNIT)
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE  ACTION_ITEM_SEQ  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER ACTION_ITEM_TRG BEFORE INSERT ON ACTION_ITEM FOR EACH ROW  WHEN ((NEW.ACTION_ITEM_PK IS NULL) OR (NEW.ACTION_ITEM_PK = 0)) BEGIN :NEW.ACTION_ITEM_PK := ACTION_ITEM_SEQ.NEXTVAL; END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+</hibernate-mapping>

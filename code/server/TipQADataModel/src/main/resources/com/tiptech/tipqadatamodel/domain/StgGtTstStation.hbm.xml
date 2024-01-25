@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.StgGtTstStation" optimistic-lock="version" table="STG_GT_TST_STATION">
+        <comment></comment>
+        <id name="stgGtTstStationPk" type="long">
+            <column name="STG_GT_TST_STATION_PK" precision="10" scale="0"/>
+        </id>
+        <property name="toolNum" type="string">
+            <column name="TOOL_NUM" length="32" not-null="true"/>
+        </property>
+        <property name="subToolNum" type="string">
+            <column name="SUB_TOOL_NUM" length="32" not-null="true"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="whoModified" type="string">
+            <column name="WHO_MODIFIED" length="8"/>
+        </property>
+        <property name="dateModified" type="timestamp">
+            <column name="DATE_MODIFIED" length="8"/>
+        </property>
+        <property name="reasonModified" type="string">
+            <column name="REASON_MODIFIED" length="1"/>
+        </property>
+        <property name="rStatus" type="string">
+            <column name="R_STATUS" length="1" default = "'A'" not-null="true"/>
+        </property>
+        <property name="transType" type="string">
+            <column name="TRANS_TYPE" length="1" default = "'A'" not-null="true"/>
+        </property>
+        <property name="errorCode" type="java.lang.Integer">
+            <column name="ERROR_CODE" precision="1" scale="0"/>
+        </property>
+        <property name="errorMsgClob" type="clob">
+            <column name="ERROR_MSG"/>
+        </property>
+        <property name="hostLastImportDate" type="timestamp">
+            <column name="HOST_LAST_IMPORT_DATE" length="8"/>
+        </property>
+        <property name="hostMrpType" type="string">
+            <column name="HOST_MRP_TYPE" length="20" default = "'TIPQA'" not-null = "true"/>
+        </property>
+
+    </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "STG_GT_TST_STATION_PK" ON "STG_GT_TST_STATION" ("STG_GT_TST_STATION_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE INDEX "STG_GT_TST_STATION001" ON "STG_GT_TST_STATION" ("BUSINESS_UNIT", "R_STATUS", "TRANS_TYPE")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE  "STG_GT_TST_STATION_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+
+    <database-object>
+        <create>
+
+            CREATE OR REPLACE TRIGGER "STG_GT_TST_STATION_TRG"
+            BEFORE INSERT ON STG_GT_TST_STATION
+            FOR EACH ROW
+            WHEN ((NEW.STG_GT_TST_STATION_PK IS NULL) OR (NEW.STG_GT_TST_STATION_PK &lt; 1)) BEGIN
+            :NEW.STG_GT_TST_STATION_PK := STG_GT_TST_STATION_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+</hibernate-mapping>

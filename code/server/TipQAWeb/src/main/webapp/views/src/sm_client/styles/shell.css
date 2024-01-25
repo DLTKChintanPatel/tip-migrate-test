@@ -1,0 +1,76 @@
+#root{
+	width:1024px;
+}
+
+.main-nav{
+	    margin-left: 19px;
+		margin-bottom: 0px;
+		width:984px;
+		background-color: #CCCCCC;
+}
+.main-nav a{
+	background-color: #F7F8FA;
+}
+#iframe{
+	height:710px;
+	width:984px;
+	margin-left: 19px;
+}
+
+iframe[seamless] {
+	background-color: transparent;
+	border: 0 none transparent;
+	padding: 0;
+	overflow: hidden;
+}
+
+.well{
+      /*padding: 4px !important;*/
+      border: 1px solid #D0D0D0 !important;
+}
+
+.btn-dummy {
+    color: #FFFFFF;
+    background-color: #A3A3A3;
+    border-color: #130269;
+}
+
+.btn-dummy:hover,
+.btn-dummy:focus,
+.btn-dummy:active,
+.btn-dummy.active,
+.open .dropdown-toggle.btn-dummy {
+    color: #FFFFFF;
+    background-color: #307A24;
+    border-color: #130269;
+}
+
+.btn-dummy:active,
+.btn-dummy.active,
+.open .dropdown-toggle.btn-dummy {
+    background-image: none;
+}
+
+.btn-dummy.disabled,
+.btn-dummy[disabled],
+fieldset[disabled] .btn-dummy,
+.btn-dummy.disabled:hover,
+.btn-dummy[disabled]:hover,
+fieldset[disabled] .btn-dummy:hover,
+.btn-dummy.disabled:focus,
+.btn-dummy[disabled]:focus,
+fieldset[disabled] .btn-dummy:focus,
+.btn-dummy.disabled:active,
+.btn-dummy[disabled]:active,
+fieldset[disabled] .btn-dummy:active,
+.btn-dummy.disabled.active,
+.btn-dummy[disabled].active,
+fieldset[disabled] .btn-dummy.active {
+    background-color: #A3A3A3;
+    border-color: #130269;
+}
+
+.btn-dummy .badge {
+    color: #A3A3A3;
+    background-color: #FFFFFF;
+}
