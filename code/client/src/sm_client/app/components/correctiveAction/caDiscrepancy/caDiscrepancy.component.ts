@@ -42,6 +42,7 @@ import { Ca6mPopUpComponent } from "../ca6mPopUp/ca6mPopUp.component";
 import { SupplierRecoveryDocTypeResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model";
 import { CaSupplierRecoveryPopUpComponent, CaSupRecPopUpInitParamType } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.component";
 import { CaTypeHist } from "src/sm_client/app/common/dataservice/domain/caTypeHist.model";
+import clone from 'clone';
 
 
 @Component({
@@ -1224,7 +1225,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			}
 			if (!alreadyHidden) {
 				//Field is on screen, then move field to side drawer
-				let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
+                let elmentToMove = clone.clonePrototype(this.lookUpUIElementById.get(element));
 				this.lookUpUIElementById.delete(element)
 				elmentToMove.isVisible = true;
 				this.generalView = this.generalView.filter((el) => {
