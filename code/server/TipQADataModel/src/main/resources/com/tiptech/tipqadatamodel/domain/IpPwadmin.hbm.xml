@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.IpPwadmin" optimistic-lock="version" table="IP_PWADMIN">
+    <comment>Additional In-Process Inspection Security Parameters by Security Group.</comment>
+    <id name="ipPwadminPk" type="long">
+      <column name="IP_PWADMIN_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">IP_PWADMIN_SEQ</param>
+        </generator>
+    </id>
+    <property name="securityGroup" type="string">
+      <column length="10" name="SECURITY_GROUP" not-null="true">
+        <comment>Security Group: A user-defined alpha numeric code established to set security access within the system based on like functionality for the persons that
+                would be assigned to that group. A user can only be assigned to a single Security Group. Security Groups are the cornerstone of the security access within the
+                product.</comment>
+      </column>
+    </property>
+    <property name="modSpecificHlp" type="string">
+      <column length="1" name="MOD_SPECIFIC_HLP" not-null="true">
+        <comment>No Longer Used</comment>
+      </column>
+    </property>
+    <property name="modSpecificMotd" type="string">
+      <column length="1" name="MOD_SPECIFIC_MOTD" not-null="true">
+        <comment>Flag to denote whether members of the security group can maintain module specific Message Of The Day (MOTD)</comment>
+      </column>
+    </property>
+    <property name="editClosedInsp" type="string">
+      <column length="1" name="EDIT_CLOSED_INSP" not-null="true">
+        <comment>Security Flag (True/False) to specifty whether the security group members can edit closed Inspections.</comment>
+      </column>
+    </property>
+    <property name="editClosedQty" type="string">
+      <column length="1" name="EDIT_CLOSED_QTY" not-null="true">
+        <comment>Security Flag (True/False) to specifty whether the security group members can edit Disposition Lot Quantities on closed Inspections.</comment>
+      </column>
+    </property>
+    <property name="editClosedSerial" type="string">
+      <column length="1" name="EDIT_CLOSED_SERIAL" not-null="true">
+        <comment>Security Flag (True/False) to specifty whether the security group members can edit serial number transactions on closed Inspections.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="useTemplates" type="string">
+      <column length="1" name="USE_TEMPLATES" not-null="true">
+        <comment>Use creation templates. When set (T)rue, this security parameter allows the security group to use template functionaity when generating a
+                document.</comment>
+      </column>
+    </property>
+    <property name="insertCriteria" type="string">
+      <column length="1" name="INSERT_CRITERIA" not-null="true">
+        <comment>Insert Criteria: When set (T)rue allow all users of this security group to insert blank and common criteria. Default is (F)alse.</comment>
+      </column>
+    </property>
+    <property name="allowEditKeyData" type="string">
+      <column length="1" name="ALLOW_EDIT_KEY_DATA" not-null="true">
+        <comment>Allow Editing of Key Data: True/False field that indicates whether the user has the security to edit key processing document data.</comment>
+      </column>
+    </property>
+    <property name="allowOffline" type="string">
+      <column length="1" name="ALLOW_OFFLINE" not-null="true">
+        <comment>Allow Offline Processing. When this is checked (true), allows this security group the ability to check out and process records for Offline
+                Processing.</comment>
+      </column>
+    </property>
+    <property name="allowUnlockOffline" type="string">
+      <column length="1" name="ALLOW_UNLOCK_OFFLINE" not-null="true">
+        <comment>Allow Unlock Offline Processing Records. When this is checked (true), allows this security group the ability to unlock checked out records for Offline
+                Processing. In sense, an allow an undo of a checked out offline inspection.</comment>
+      </column>
+    </property>
+    <property name="allowConfigUpdate" type="string">
+      <column length="1" name="ALLOW_CONFIG_UPDATE" not-null="true">
+        <comment>integrationwhich, in conjunction with the NC Type, allows the user to update the Serialized Configuration when a nonconformance uses a Remove and Replace
+                Disposition Code.</comment>
+      </column>
+    </property>
+    <property name="allowViewEditInspections" type="string">
+      <column length="1" name="ALLOW_VIEW_EDIT_INSPECTIONS" not-null="true">
+        <comment>Allow View/Edit of Started/Completed Inspections performed by other than the currently logged in User.</comment>
+      </column>
+    </property>
+    <property name="allowEditInspectBy" type="string">
+      <column length="1" name="ALLOW_EDIT_INSPECT_BY" not-null="true">
+        <comment>If the value is 'T' (True):Allow editing of the Inspected By field in IP Inspect - Lot Results tab.</comment>
+      </column>
+    </property>
+    <property name="allowCompleteInspection" type="string">
+      <column length="1" name="ALLOW_COMPLETE_INSPECTION" not-null="true"/>
+    </property>
+    <property name="allowUncheckFaiComplete" type="string">
+      <column length="1" name="ALLOW_UNCHECK_FAI_COMPLETE" not-null="true"/>
+    </property>
+    <property name="allowCheckFaiRecComplete" type="string">
+      <column length="1" name="ALLOW_CHECK_FAI_REC_COMPLETE" not-null="true"/>
+    </property>
+    <property name="allowEditClsInspCrit" type="string">
+      <column length="1" name="ALLOW_EDIT_CLS_INSP_CRIT" not-null="true"/>
+    </property>
+    <property name="allowConfigCreate" type="string">
+      <column length="1" name="ALLOW_CONFIG_CREATE" not-null="true"/>
+    </property>
+    <property name="allowInspectReverse" type="string">
+      <column length="1" name="ALLOW_INSPECT_REVERSE" not-null="true"/>
+    </property>
+    <property name="allowIpCriteriaImport" type="string">
+      <column length="1" name="ALLOW_IP_CRITERIA_IMPORT" default="'F'"/>
+    </property>
+    <property name="allowIpResultsImport" type="string">
+      <column length="1" name="ALLOW_IP_RESULTS_IMPORT" default="'F'"/>
+    </property>
+    <property name="allowInspDelete" type="string">
+      <column length="1" name="ALLOW_INSP_DELETE" default="'F'"/>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "IP_PWADMIN_PK" ON "IP_PWADMIN" ("IP_PWADMIN_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "IP_PWADMIN001" ON "IP_PWADMIN" ("SECURITY_GROUP", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "IP_PWADMIN_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "IP_PWADMIN_TRG" 
+      BEFORE INSERT ON IP_PWADMIN
+      FOR EACH ROW 
+       WHEN ((NEW.IP_PWADMIN_PK IS NULL) OR (NEW.IP_PWADMIN_PK &lt; 1)) BEGIN
+        :NEW.IP_PWADMIN_PK := IP_PWADMIN_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

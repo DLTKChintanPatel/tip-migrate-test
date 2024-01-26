@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.NcPwadminExt" optimistic-lock="version" table="NC_PWADMIN_EXT">
+        <comment></comment>
+        <id name="ncPwadminPk" type="long">
+            <column name="NC_PWADMIN_PK" precision="10" scale="0"/>
+            <generator class="foreign">
+                <param name="property">ncPwadmin</param>
+            </generator>
+        </id>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="securityGroup" type="string">
+            <column name="SECURITY_GROUP" length="10" not-null="true"/>
+        </property>
+        <property name="allowModifyNcWorkflow" type="string">
+            <column name="ALLOW_MODIFY_NC_WORKFLOW" default="'T'" length="1" not-null="true">
+                <comment>A true false checkbox value to determine who can edit NC WORKFLOW modal</comment>
+            </column>
+        </property>
+        <one-to-one name="ncPwadmin" constrained="true"/>
+    </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "NC_PWADMIN_EXT_PRIMARY" ON "NC_PWADMIN_EXT" ("NC_PWADMIN_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "NC_PWADMINEXT001" ON "NC_PWADMIN_EXT" ("SECURITY_GROUP", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+</hibernate-mapping>
+

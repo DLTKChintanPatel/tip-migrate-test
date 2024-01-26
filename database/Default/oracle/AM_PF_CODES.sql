@@ -1,0 +1,13 @@
+SET DEFINE OFF;
+set serveroutput on;
+whenever sqlerror exit sql.sqlcode;
+begin
+  dbms_output.put_line('AM_PF_CODES');
+end;
+/
+
+INSERT INTO AM_PF_CODES (PF_CODE,PF_CODE_DESC,PF_CODE_STATUS,R_STATUS,BUSINESS_UNIT) VALUES ('PASS','Pass ','P','A','PRD');
+INSERT INTO AM_PF_CODES (PF_CODE,PF_CODE_DESC,PF_CODE_STATUS,R_STATUS,BUSINESS_UNIT) VALUES ('FAIL','Fail','F','A','PRD');
+INSERT INTO AM_PF_CODES (PF_CODE,PF_CODE_DESC,PF_CODE_STATUS,R_STATUS,BUSINESS_UNIT) VALUES ('N/A','Not Applicable','N','A','PRD');
+Commit;
+Exit;

@@ -1,0 +1,377 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2021
+    mods by: Enosis
+       date: 26/11/2021
+   versions: 10.0.0.16
+      issue: TWJ-5802
+       desc: Create a new Index on multiple tables.
+*/
+
+
+DECLARE 
+  filename VARCHAR(10);
+  res NUMBER;
+  object_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(object_exists, -955);
+BEGIN
+  filename := 'o211126b';
+  res := update_begin_step(filename, '10.0.0.16');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_ASL_STATUS001 ON STG_ASL_STATUS (BUSINESS_UNIT, R_STATUS)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_BOM_LOWER001 ON STG_BOM_LOWER (BUSINESS_UNIT, BOM_UPPER_ID, R_STATUS, TRANS_TYPE)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_BOM_UPPER001 ON STG_BOM_UPPER (BUSINESS_UNIT, R_STATUS, TRANS_TYPE)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_CLAUSE_CODE001 ON STG_CLAUSE_CODE (BUSINESS_UNIT, R_STATUS, TRANS_TYPE)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_COMM_CODE001 ON STG_COMM_CODE (BUSINESS_UNIT, R_STATUS, TRANS_TYPE)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_CUSTOMER001 ON STG_CUSTOMER (BUSINESS_UNIT, R_STATUS, TRANS_TYPE)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_CUSTOMER_SITE_CONTACTS001 ON STG_CUSTOMER_SITE_CONTACTS (BUSINESS_UNIT, R_STATUS, TRANS_TYPE)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_CUSTOMER_SITES001 ON STG_CUSTOMER_SITES (BUSINESS_UNIT, R_STATUS, TRANS_TYPE)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_GAGE_MASTER001 ON STG_GAGE_MASTER (BUSINESS_UNIT, R_STATUS)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_GT_CAL_RECORD001 ON STG_GT_CAL_RECORD (BUSINESS_UNIT, R_STATUS)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_GT_TST_STATION001 ON STG_GT_TST_STATION (BUSINESS_UNIT, R_STATUS, TRANS_TYPE)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_ITEM_MASTER001 ON STG_ITEM_MASTER (BUSINESS_UNIT, R_STATUS, TRANS_TYPE)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_LOCATION_CODES001 ON STG_LOCATION_CODES (BUSINESS_UNIT, R_STATUS, TRANS_TYPE)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_LOCATION_CODES002 ON STG_LOCATION_CODES (BUSINESS_UNIT, LOCATION_ID)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_NC_DETAIL001 ON STG_NC_DETAIL (HEADER_ID)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_NC_HEADER001 ON STG_NC_HEADER (BUSINESS_UNIT, R_STATUS, TRANS_TYPE)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_OPERATION001 ON STG_OPERATION (BUSINESS_UNIT, R_STATUS, TRANS_TYPE)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_PERSONNEL001 ON STG_PERSONNEL (DFLT_BUSINESS_UNIT, R_STATUS, TRANS_TYPE)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_PERSONNEL_BUM001 ON STG_PERSONNEL_BUM (PERSONNEL_ID, LOGINID, R_STATUS)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_PERSONNEL_BUM_JOB001 ON STG_PERSONNEL_BUM_JOB (BUSINESS_UNIT, PERSONNEL_ID, R_STATUS)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX SR_LETTER_DISTRIBUTION002 ON SR_LETTER_DISTRIBUTION (BUSINESS_UNIT, DISTRIBUTION_NAME, R_STATUS)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+
+
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX SR_MEMO_TEXT002 ON SR_MEMO_TEXT (BUSINESS_UNIT, MTSN, R_STATUS)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX SR_NC_SCALE002 ON SR_NC_SCALE (BUSINESS_UNIT, NC_DISPOSITION)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX SR_P_CODES_HIST002 ON SR_P_CODES_HIST (BUSINESS_UNIT, PROCESS_CODE, SUPPLIER_NUMBER, SITE_CODE)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX SR_PART_NUMBER_STATUS_AUDIT002 ON SR_PART_NUMBER_STATUS_AUDIT (BUSINESS_UNIT, SUPPLIER_NUMBER, SITE_CODE, HOST_ORGANIZATION)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX SR_PN_CERT_AUDIT001 ON SR_PN_CERT_AUDIT (BUSINESS_UNIT, SUPPLIER_NUMBER, PART_NUMBER, SITE_CODE, HOST_ORGANIZATION)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX SR_PN_CERT_AUDIT002 ON SR_PN_CERT_AUDIT (BUSINESS_UNIT, PART_NUMBER)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX SR_QIC_CODES002 ON SR_QIC_CODES (BUSINESS_UNIT, R_STATUS)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX SR_QIC_RANKS001 ON SR_QIC_RANKS (BUSINESS_UNIT, SUPPLIER_NUMBER)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX SR_QIC_RANKS002 ON SR_QIC_RANKS (BUSINESS_UNIT, QIC_CODE)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX SR_RECEIVER004 ON SR_RECEIVER (BUSINESS_UNIT, SR_RECEIVER_ID, R_STATUS)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX SR_RECEIVER005 ON SR_RECEIVER (BUSINESS_UNIT, RECEIVER_NUM, R_STATUS)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX SR_SETUP002 ON SR_SETUP (BUSINESS_UNIT, SR_SETUP_PK, SR_CATEGORY, SR_CATEGORY_REV)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX SR_VENDOR_RATE_ACTIVITY002 ON SR_VENDOR_RATE_ACTIVITY (RATE_FK, RATING_TYPE)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX SR_VENDOR_RATE_ACTIVITY003 ON SR_VENDOR_RATE_ACTIVITY (BUSINESS_UNIT, RATING_TYPE, V_NUMBER, SITE_CODE, PART_NUMBER, COMM_REF)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX SR_VENDOR_RATE_QM002 ON SR_VENDOR_RATE_QM (RATE_FK, RATING_TYPE)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_ALT_ITEM001 ON STG_ALT_ITEM (BUSINESS_UNIT, TRANS_TYPE, R_STATUS)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_ALT_ITEM002 ON STG_ALT_ITEM (BUSINESS_UNIT, PART_NUMBER)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	
+	BEGIN
+	  Execute Immediate 
+		'CREATE INDEX STG_ASL001 ON STG_ASL (BUSINESS_UNIT, R_STATUS, TRANS_TYPE)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+      commit;
+
+    end;
+  End If;
+END;
+/
+Exit;

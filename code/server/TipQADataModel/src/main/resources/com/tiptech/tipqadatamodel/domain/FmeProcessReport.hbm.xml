@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.FmeProcessReport" optimistic-lock="version" table="FME_PROCESS_REPORT">
+        <comment>Adv Product Quality Process Report Setup Table</comment>
+        <id name="fmeProcessReportPk" type="long">
+            <column name="FME_PROCESS_REPORT_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">FME_PROCESS_REPORT_SEQ</param>
+            </generator>
+        </id>
+        <property name="fmeRptType" type="string">
+            <column length="20" name="FME_RPT_TYPE" not-null="true">
+                <comment>Report Setup Type: The user-defined name of the report style that would be presented via the pull down menu when selecting the print option in the CA or
+                    NC Processing Menu.</comment>
+            </column>
+        </property>
+        <property name="fmeRptTypeOrder" type="long">
+            <column name="FME_RPT_TYPE_ORDER" not-null="true" precision="10" scale="0">
+                <comment>Report Setup Order: Defines the order of the various report styles when the print option is selected for a specific document. For example:Report style A =
+                    report order 3Report style B = report order 1Report style C = report order 2When requesting a print, the user would be presented the report styles via the pull
+                    down options as: Report style B (becomes default) Report style C Report style A</comment>
+            </column>
+        </property>
+        <property name="showProcessing" type="string">
+            <column length="1" name="SHOW_PROCESSING" not-null="true">
+                <comment>Show Processing: When checked (true), the Processing detailed in the document will be printed each time the report style is printed. (This field
+                    shows the processing information input on the Processing Tab within FME.)</comment>
+            </column>
+        </property>
+        <property name="showApprovals" type="string">
+            <column length="1" name="SHOW_APPROVALS" not-null="true">
+                <comment>Show Approval: If box is checked (true), the Approvals for the document will display each time the report style is printed.</comment>
+            </column>
+        </property>
+        <property name="showClosure" type="string">
+            <column length="1" name="SHOW_CLOSURE" not-null="true">
+                <comment>Show Closing: If box is checked (true), the Closing paragraph will display each time the report style is printed.</comment>
+            </column>
+        </property>
+        <property name="showActionHist" type="string">
+            <column length="1" name="SHOW_ACTION_HIST" not-null="true">
+                <comment>Show Action History: If box is checked (true), the Action History for the document will display each time the report style is printed.</comment>
+            </column>
+        </property>
+        <property name="dfltLinesHeader" type="java.lang.Long">
+            <column name="DFLT_LINES_HEADER" precision="10" scale="0">
+                <comment>In Header: Identifies the number of blank lines that should appear in the Header of the report/letter being developed.</comment>
+            </column>
+        </property>
+        <property name="dfltLinesBody" type="java.lang.Long">
+            <column name="DFLT_LINES_BODY" precision="10" scale="0">
+                <comment>In Body: Indicates the number of blank lines to be printed in the body of the report. This setting provides space for others to write in comments that may
+                    be input at a later time.</comment>
+            </column>
+        </property>
+        <property name="dfltLinesFooter" type="java.lang.Long">
+            <column name="DFLT_LINES_FOOTER" precision="10" scale="0">
+                <comment>In Footer: Indicates the number of blank lines to be printed at the end of the report. This setting provides space for others to write in comments that
+                    may be input at a later time or for preprinted forms that may have the company information across the bottom of the stationary.</comment>
+            </column>
+        </property>
+        <property name="attention" type="string">
+            <column length="30" name="ATTENTION">
+                <comment>Attention Line: input the introduction line for the letter, such as,</comment>
+            </column>
+        </property>
+        <property name="showAttention" type="string">
+            <column length="1" name="SHOW_ATTENTION" not-null="true">
+                <comment>Show Attention: If box is checked (true), indicates to the system if the Attention Line is to be printed on a report style. If Internal is selected, the
+                    Attention Line will be at the top left of page 1. If External is selected, the Attention line will be directly below the Address lines.</comment>
+            </column>
+        </property>
+        <property name="reportTitle" type="string">
+            <column length="60" name="REPORT_TITLE">
+                <comment>Title: Indicates the report Title to be printed for the report type format</comment>
+            </column>
+        </property>
+        <property name="showReportTitle" type="string">
+            <column length="1" name="SHOW_REPORT_TITLE" not-null="true">
+                <comment>Show Report Title: If box is checked (true), the Report Title will display each time this report style is printed.</comment>
+            </column>
+        </property>
+        <property name="introMtsn" type="java.lang.Long">
+            <column name="INTRO_MTSN" precision="10" scale="0">
+                <comment>a numerical value used to reference the Introduction memo.</comment>
+            </column>
+        </property>
+        <property name="showIntroMtsn" type="string">
+            <column length="1" name="SHOW_INTRO_MTSN" not-null="true">
+                <comment>Show Introduction: If box is checked (true), the Introduction paragraph will display each time the report style is printed.</comment>
+            </column>
+        </property>
+        <property name="closeMtsn" type="java.lang.Long">
+            <column name="CLOSE_MTSN" precision="10" scale="0">
+                <comment>A numerical value used to reference the Close memo.</comment>
+            </column>
+        </property>
+        <property name="showCloseMtsn" type="string">
+            <column length="1" name="SHOW_CLOSE_MTSN" not-null="true">
+                <comment>Show Closing: If box is checked (true), the Closing paragraph will display each time the report style is printed.</comment>
+            </column>
+        </property>
+        <property name="author" type="string">
+            <column length="40" name="AUTHOR">
+                <comment>Author: The default name of the person that wrote the document. This may or may not be the person who created the document.</comment>
+            </column>
+        </property>
+        <property name="showAuthor" type="string">
+            <column length="1" name="SHOW_AUTHOR" not-null="true">
+                <comment>Show Author: If box is checked (true), the default Author for the document will display each time the report style is printed. This may or may not be the
+                    person who created the document.</comment>
+            </column>
+        </property>
+        <property name="authTitle" type="string">
+            <column length="60" name="AUTH_TITLE">
+                <comment>Author's Title: This setup prints the job title for the person shown as the Author.</comment>
+            </column>
+        </property>
+        <property name="showAuthTitle" type="string">
+            <column length="1" name="SHOW_AUTH_TITLE" not-null="true">
+                <comment>Show Author's Title: If box is checked (true), the title of the person shown as the Default Author for the document that will display each time the report
+                    style is printed.</comment>
+            </column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                    system.</comment>
+            </column>
+        </property>
+        <property name="showBlankApproval" type="string">
+            <column length="1" name="SHOW_BLANK_APPROVAL" not-null="true"/>
+        </property>
+        <property name="showBlankClosure" type="string">
+            <column length="1" name="SHOW_BLANK_CLOSURE" not-null="true"/>
+        </property>
+        <property name="pageHeaderMtsn" type="java.lang.Long">
+            <column name="PAGE_HEADER_MTSN" precision="10" scale="0">
+                <comment>A numerical value used to reference the extra header field on each page of report.</comment>
+            </column>
+        </property>
+        <property name="pageFooterMtsn" type="java.lang.Long">
+            <column name="PAGE_FOOTER_MTSN" precision="10" scale="0">
+                <comment>A numerical value used to reference the extra footer field on each page of report.</comment>
+            </column>
+        </property>
+        <property name="addPageHeader" type="string">
+            <column length="1" name="ADD_PAGE_HEADER" not-null="true">
+                <comment>True/False field. Option to add an extra header to each page of report. Default is False.</comment>
+            </column>
+        </property>
+        <property name="addPageFooter" type="string">
+            <column length="1" name="ADD_PAGE_FOOTER" not-null="true">
+                <comment>True/False field. Option to add an extra footer to each page of report. Default is False.</comment>
+            </column>
+        </property>
+    </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "FME_PROCESS_REPORT_PK" ON "FME_PROCESS_REPORT" ("FME_PROCESS_REPORT_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "FME_PROCESS_REPORT001" ON "FME_PROCESS_REPORT" ("FME_RPT_TYPE", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE  "FME_PROCESS_REPORT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+
+    <database-object>
+        <create>
+
+            CREATE OR REPLACE TRIGGER "FME_PROCESS_REPORT_TRG"
+            BEFORE INSERT ON FME_PROCESS_REPORT
+            FOR EACH ROW
+            WHEN ((NEW.FME_PROCESS_REPORT_PK IS NULL) OR (NEW.FME_PROCESS_REPORT_PK &lt; 1)) BEGIN
+            :NEW.FME_PROCESS_REPORT_PK := FME_PROCESS_REPORT_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+</hibernate-mapping>

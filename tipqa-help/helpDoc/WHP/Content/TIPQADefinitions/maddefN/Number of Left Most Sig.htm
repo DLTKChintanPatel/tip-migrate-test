@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:lastBlockDepth="2" MadCap:lastHeight="390" MadCap:lastWidth="1367">
+    <head>&#160;</head>
+    <body>
+        <h1>
+            <MadCap:keyword term="Number;Number of" />Number of Left Most Significant Characters of Project Number that will be used to verify Access Control</h1>
+        <p style="color: #000000;font-weight: normal;">Project validation and security control can occur only on the left most characters set by the administrator. In an actual work environment where the project is a Work Breakdown Structure (WBS) tree this can simplify administration of the project control feature. This works when the actual project numbers in the work breakdown structure follow a specified format. An example of a WBS Structure is shown below:</p>
+        <p style="color: #000000;font-weight: normal;">Project Level 88100</p>
+        <p style="color: #000000;font-weight: normal;">Task Level 88100-001</p>
+        <p style="color: #000000;font-weight: normal;">Subtask Level 88100-001-01</p>
+        <p style="color: #000000;font-weight: normal;">In the above example there could be multiple legs of the WBS and many task and sub-task combinations. To set up access control at the upper most project level, the left most characters field would be set to five. User IDs for this project would only have to be cross referenced at the project level (88100) and they would get access rights to all levels in the project tree that begin with 88100</p>
+        <p style="color: #000000;font-weight: normal;">NOTE: If it is desired to provide access at less than the actual project length (881 versus 88100), a project must be established manually within the <MadCap:snippetText src="../../Resources/Snippets/TIPQA Snippet.flsnp" /> Project table to exactly match the length of the desired left most significant characters.  In the above scenario a project must be established for project 881 and the number of left most significant characters would be 3.</p>
+    </body>
+</html>

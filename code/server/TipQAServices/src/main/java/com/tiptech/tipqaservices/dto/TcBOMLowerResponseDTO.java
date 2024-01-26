@@ -1,0 +1,26 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.List;
+
+/**
+ *
+ * @author Rich
+ */
+public class TcBOMLowerResponseDTO extends BaseDTO {
+    private List<SnBomLower> snBOMLowerList;
+
+    public List<SnBomLower> getSnBOMLowerList() {
+        return snBOMLowerList;
+    }
+
+    public void setSnBOMLowerList(List<SnBomLower> snBOMLowerList) {
+        this.snBOMLowerList = snBOMLowerList;
+    }
+}
