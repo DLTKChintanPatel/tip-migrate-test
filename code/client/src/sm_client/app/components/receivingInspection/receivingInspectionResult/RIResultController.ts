@@ -71,7 +71,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     setRIResultScreenViewOnly: Function; //setScreenViewOnly
     getAllAttachmentBarSettings: Function;
     initializeFaiCompleteGrid: Function;
-    failedInventory: ElementRef;
+    @ViewChild('failedInventory') failedInventory: ElementRef;
     @ViewChild("faiCompletionModal") faiCompletionModal: ElementRef;
     scopeMemoTextEditor: DxHtmlEditorComponent;
     inventoryGridConfig: TipGridConfig<AssociatedInventoryRecordDTO>;
