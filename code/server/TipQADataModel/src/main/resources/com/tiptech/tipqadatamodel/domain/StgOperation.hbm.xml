@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.StgOperation" optimistic-lock="version" table="STG_OPERATION">
+        <comment></comment>
+        <id name="operationId" type="long">
+            <column name="OPERATION_ID" precision="10" scale="0" not-null="true"/>
+            <generator class="native">
+                <param name="sequence">STG_OPERATION_SEQ</param>
+            </generator>
+        </id>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="rStatus" type="string">
+            <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
+        </property>
+        <property name="transType" type="string">
+            <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
+        </property>
+        <property name="operationCode" type="string">
+            <column name="OPERATION_CODE" length="15" not-null="true"/>
+        </property>
+        <property name="operationDesc" type="string">
+            <column name="OPERATION_DESC" length="240"/>
+        </property>
+        <property name="departmentCode" type="string">
+            <column name="DEPARTMENT_CODE" length="10"/>
+        </property>
+        <property name="departmentId" type="long">
+            <column name="DEPARTMENT_ID" precision="10" scale="0"/>
+        </property>
+        <property name="standardOperationId" type="long">
+            <column name="STANDARD_OPERATION_ID" precision="10" scale="0" not-null="true" default="0" />
+        </property>
+        <property name="errorCode" type="java.lang.Integer">
+            <column name="ERROR_CODE" precision="1" scale="0"/>
+        </property>
+        <property name="errorMsgClob" type="clob">
+            <column name="ERROR_MSG"/>
+        </property>
+        <property name="hostMrpType" type="string">
+            <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'"/>
+        </property>
+        <property name="hostLastModifiedDate" type="timestamp">
+            <column length="7" name="HOST_LAST_MODIFIED_DATE"/>
+         </property>
+        <property name="hostLastImportDate" type="timestamp">
+            <column length="7" name="HOST_LAST_IMPORT_DATE" not-null="true" />
+        </property>
+        <property name="hostOrganization" type="string">
+            <column length="10" name="HOST_ORGANIZATION"/>
+        </property>
+        <property name="opControlInspection" type="string">
+            <column name="OP_CONTROL_INSPECTION" length="1" default="'F'">
+                <comment>Op control inspection: Denotes if op control inspection enabled</comment>
+            </column>
+        </property>
+        <property name="opControlManufacturing" type="string">
+            <column name="OP_CONTROL_MANUFACTURING" length="1" default="'F'">
+                <comment>Op control manufacturing: Denotes if op control manufacturing enabled</comment>
+            </column>
+        </property>
+        <property name="opControlOsp" type="string">
+            <column name="OP_CONTROL_OSP" length="1" default="'F'">
+                <comment>Op control OSP: Denotes if op control OSP enabled</comment>
+            </column>
+        </property>
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "STG_OPERATION_PK" ON "STG_OPERATION" ("OPERATION_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "STG_OPERATION001" ON "STG_OPERATION" ("BUSINESS_UNIT", "R_STATUS", "TRANS_TYPE")
+        </create>
+        <drop></drop>
+    </database-object>
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "STG_OPERATION_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "STG_OPERATION_SEQ_TR" 
+      BEFORE INSERT ON STG_OPERATION
+      FOR EACH ROW 
+       WHEN ((NEW.OPERATION_ID IS NULL) or (NEW.OPERATION_ID &lt; 1)) BEGIN
+       :NEW.OPERATION_ID := STG_OPERATION_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

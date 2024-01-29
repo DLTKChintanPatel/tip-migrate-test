@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.CmChangePriority" optimistic-lock="version" table="CM_CHANGE_PRIORITY">
+    <comment>Change Priority Master Table</comment>
+    <id name="CmChangePriorityPk" type="long">
+      <column name="CM_CHANGE_PRIORITY_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">CM_CHANGE_PRIORITY_SEQ</param>
+      </generator>
+    </id>
+    <property name="changePriority" type="string">
+      <column length="20" name="CHANGE_PRIORITY" not-null="true">
+        <comment>Change Priority: An alpha numeric uppercase Change Priority code </comment>
+      </column>
+    </property>
+    <property name="changePriorityDesc" type="string">
+      <column length="255" name="CHANGE_PRIORITY_DESC">
+        <comment>Change Priority Description: Mixed case alpha numeric Change Priority Description </comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="RStatus" type="string">
+      <column length="1" name="R_STATUS" not-null="true">
+        <comment>RStatus: Value of RStatus can be A or I. When a record is active, RStatus equal A. When record is inactive or deleted, RStatus equal I. </comment>
+      </column>
+    </property>
+    <property name="revisedBy" type="string">
+        <column length="8" name="REVISED_BY">
+            <comment>Revised By: Login ID of the user who created or last edited the record.</comment>
+        </column>
+    </property>
+    <property name="dateRevised" type="timestamp">
+        <column length="7" name="DATE_REVISED">
+            <comment>Date Revised: The time and date when the record is last edited.</comment>
+        </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CM_CHANGE_PRIORITY_PK" ON "CM_CHANGE_PRIORITY" ("CM_CHANGE_PRIORITY_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CM_CHANGE_PRIORITY001" ON "CM_CHANGE_PRIORITY" ("CHANGE_PRIORITY", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "CM_CHANGE_PRIORITY_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "CM_CHANGE_PRIORITY_TRG" 
+      BEFORE INSERT ON CM_CHANGE_PRIORITY
+      FOR EACH ROW 
+       WHEN ((NEW.CM_CHANGE_PRIORITY_PK IS NULL) OR (NEW.CM_CHANGE_PRIORITY_PK &lt; 1)) BEGIN
+        :NEW.CM_CHANGE_PRIORITY_PK := CM_CHANGE_PRIORITY_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caApprovalsSubreport" pageWidth="555" pageHeight="842" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["F:\\TipGit\\server\\TipQABase\\TipQAWeb\\src\\main\\webapp\\WEB-INF\\reports\\riReport\\"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="clauseCode" class="java.lang.String"/>
+	<field name="clauseDesc" class="java.lang.String"/>
+	<field name="attlist" class="java.util.ArrayList"/>
+	<detail>
+		<band height="70" splitType="Stretch">
+			<rectangle>
+				<reportElement x="0" y="-1" width="554" height="71" uuid="dc179ce4-8ffe-4f6a-8e81-972675550eb1"/>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="12" y="19" width="90" height="15" uuid="3f09c8ac-59b2-4d8c-a207-a4f2f489ab29">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{clauseCode}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="186" y="19" width="281" height="15" uuid="8374c282-54c2-4c9b-9aca-96c4d78b3f76">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{clauseDesc}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="35" y="1" width="100" height="20" uuid="ffe876e2-2b05-48ca-a94f-ecfe7d48dd39"/>
+				<text><![CDATA[Clause ID]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="186" y="1" width="100" height="20" uuid="5eaf86f7-6cc2-482b-9ab0-415d9083e002"/>
+				<text><![CDATA[Description]]></text>
+			</staticText>
+			<line>
+				<reportElement x="12" y="13" width="100" height="1" uuid="546985c0-0ff4-491d-a6ce-e9e528c20241"/>
+			</line>
+			<line>
+				<reportElement x="172" y="13" width="180" height="1" uuid="619b9b0e-47b4-491d-b734-f07eae5039d7"/>
+			</line>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="34" width="555" height="36" isRemoveLineWhenBlank="true" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{attlist})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["RIAttachementReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

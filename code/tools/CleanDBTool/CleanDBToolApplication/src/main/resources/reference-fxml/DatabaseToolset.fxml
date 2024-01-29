@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <MenuBar layoutY="1.0" prefHeight="30.0" prefWidth="900.0">
+        <menus>
+          <Menu mnemonicParsing="false" text="Database">
+            <items>
+              <MenuItem mnemonicParsing="false" text="Close" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="About">
+            <items>
+              <MenuItem mnemonicParsing="false" text="About" />
+            </items>
+          </Menu>
+        </menus>
+      </MenuBar>
+      <TabPane layoutY="26.0" prefHeight="770.0" prefWidth="900.0" tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+          <Tab text="Data Conversion Tool">
+            <content>
+              <AnchorPane prefHeight="770.0" prefWidth="900.0">
+                     <children>
+                        <Button layoutX="50.0" layoutY="12.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="140.0" text="Select an INI File" />
+                        <TextField layoutX="195.0" layoutY="12.0" prefHeight="40.0" prefWidth="650.0" text="Select or drag and drop an INI file here..." />
+                        <Button layoutX="850.0" layoutY="12.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="40.0" text="icon" />
+                        <Pane layoutX="35.0" layoutY="60.0" prefHeight="430.0" prefWidth="800.0" style="-fx-border-color: D3D3D3;" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0">
+                           <children>
+                              <ListView layoutX="10.0" layoutY="35.0" prefHeight="330.0" prefWidth="200.0" />
+                              <Label layoutX="10.0" layoutY="2.0" text="Uploaded CSV Conversion Files:" />
+                              <Button layoutX="30.0" layoutY="377.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="150.0" text="Select CSV Files" />
+                              <Label layoutX="530.0" layoutY="5.0" text="Business Unit:" />
+                              <ComboBox layoutX="640.0" layoutY="2.0" prefWidth="150.0" />
+                              <ListView layoutX="220.0" layoutY="35.0" prefHeight="330.0" prefWidth="570.0" />
+                           </children>
+                        </Pane>
+                        <Pane layoutX="50.0" layoutY="500.0" prefHeight="200.0" prefWidth="800.0" style="-fx-border-color: D3D3D3;" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0">
+                           <children>
+                              <Label alignment="CENTER" layoutX="335.0" layoutY="85.0" prefHeight="28.0" prefWidth="130.0" style="-fx-font-weight: bold;" text="Current Action" textAlignment="CENTER">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font></Label>
+                              <Button layoutX="155.0" layoutY="115.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="230.0" text="Start Process" />
+                              <Button layoutX="410.0" layoutY="115.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="230.0" text="See Detailed Log " />
+                              <ProgressBar layoutX="50.0" layoutY="50.0" prefHeight="30.0" prefWidth="700.0" progress="0.0" />
+                           </children>
+                        </Pane>
+                     </children>
+				</AnchorPane>
+            </content>
+          </Tab>
+          <Tab text="Part Number Cleanup">
+            <content>
+              <AnchorPane prefHeight="770.0" prefWidth="900.0">
+                     <children>
+                        <Button layoutX="50.0" layoutY="12.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="140.0" text="Select a File" />
+                        <TextField layoutX="195.0" layoutY="12.0" prefHeight="40.0" prefWidth="650.0" text="Select or drag and drop a file here..." />
+                        <Button layoutX="850.0" layoutY="12.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="40.0" text="icon" />
+                        <AnchorPane prefHeight="600.0" prefWidth="800.0" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="100.0">
+                           <children>
+                              <Label alignment="CENTER" layoutX="152.0" layoutY="102.0" prefHeight="28.0" prefWidth="340.0" style="-fx-font-weight: Bold;" text="Total Part Number" AnchorPane.leftAnchor="180.0" AnchorPane.rightAnchor="180.0" AnchorPane.topAnchor="90.0" />
+                              <StackPane layoutX="200.0" layoutY="118.0" prefHeight="240.0" prefWidth="340.0" AnchorPane.leftAnchor="183.0" AnchorPane.rightAnchor="183.0" AnchorPane.topAnchor="90.0" />
+                              <TextField layoutX="238.0" layoutY="381.0" prefHeight="31.0" prefWidth="600.0" AnchorPane.bottomAnchor="90.0" AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="40.0" />
+                              <Label alignment="CENTER" layoutX="335.0" layoutY="511.0" prefHeight="28.0" prefWidth="130.0" style="-fx-font-weight: bold;" text="Current Action" AnchorPane.bottomAnchor="65.0" AnchorPane.leftAnchor="285.0" AnchorPane.rightAnchor="285.0">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="230.0" text="Start Process" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="150.0" />
+                              <Button layoutX="124.0" layoutY="283.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="230.0" text="See Detailed Log" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="405.0" AnchorPane.rightAnchor="170.0" />
+                           </children>
+                        </AnchorPane>
+                     </children></AnchorPane>
+            </content>
+          </Tab>
+        </tabs>
+      </TabPane>
+   </children>
+</AnchorPane>

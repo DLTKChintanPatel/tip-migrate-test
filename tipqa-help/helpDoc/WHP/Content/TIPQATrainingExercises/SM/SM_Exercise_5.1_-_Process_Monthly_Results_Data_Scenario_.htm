@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:lastBlockDepth="13" MadCap:lastHeight="5541" MadCap:lastWidth="817">
+    <head>
+        <link href="../../Resources/Stylesheets/styles.css" rel="stylesheet" type="text/css" />
+    </head>
+    <body>
+        <p style="color: #800000;font-weight: bold;">
+            <MadCap:keyword term="Supplier Management Help Training Exercises" />SM Exercise 5.1 - Process Monthly Results (Data Scenario)</p>
+        <p style="color: #000000;">&#160;</p>
+        <p style="color: #000000;">The following is an exercise in setting up data to verify how the <b>Supplier Management</b> Module Calculates <b>Monthly Results</b>.</p>
+        <p style="color: #000000;">&#160;</p>
+        <p style="color: #000000;font-weight: bold;">TIP(s):</p>
+        <p style="color: #000000;">Results may vary – depending upon SM Parameters setup and if/when the QA Console SRMNTHRSLT agent has been activate (or run).</p>
+        <p style="color: #000000;">No Site Code or Parent / Child Supplier set up used, for simpler data verification purposes</p>
+        <p style="color: #000000;">All records are processed to CLOSED for easier tracking during training-test/verification</p>
+        <p style="color: #000000;">Make note of the setup and revision (for reference purposes) during training/test verification, which are integrated with Supplier Management for the following areas:</p>
+        <p style="color: #000000;font-weight: bold;font-style: normal;">1. <u>Global&gt;Administration&gt;Code Maintenance</u></p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;font-weight: normal;"><b>Item Master</b>
+                <ol style="list-style-type: lower-alpha;">
+                    <li style="color: #000000;">Create / Verify a Part Number record &amp; parameter settings</li>
+                    <li style="color: #000000;">Be sure to use a Part Number record with all fields filled out (no blanks)</li>
+                </ol>
+            </li>
+            <li style="color: #000000;"><b>Cause Codes</b>
+                <ol style="list-style-type: lower-roman;">
+                    <li style="color: #000000;">Create / Verify record(s)  &amp; parameter settings</li>
+                    <li style="color: #000000;">Example(s):<ol style="list-style-type: upper-roman;"><li style="color: #000000;">VEN: Vendor Error</li><li style="color: #000000;">WIN: Internal Causes (does not charge the Supplier/Vendor)</li></ol></li>
+                </ol>
+            </li>
+            <li style="color: #000000;"><b>Disposition Codes</b>
+                <ol style="list-style-type: lower-roman;">
+                    <li style="color: #000000;">Create / Verify record(s)  &amp; parameter settings</li>
+                    <li style="color: #000000;">Example(s):<ol style="list-style-type: lower-roman;"><li style="color: #000000;">RTV -  Return to Vendor</li><li style="color: #000000;">RWK - Rework (Internal)</li><li style="color: #000000;">SCP - Scrap (Internal)<ol style="list-style-type: lower-roman;"><li style="color: #000000;"><u>IMPORTANT to NOTE</u>: The system default Scrap Disposition does NOT impact Supplier rating, (no material is returned to the supplier to be replaced)</li></ol></li><li style="color: #000000;">VSC - option that may be created to track Supplier charged scrap dispositions</li></ol></li>
+                </ol>
+            </li>
+        </ol>
+        <p style="color: #000000;font-weight: bold;text-decoration: none;">2. <u>NC&gt;Administration&gt;Module Setup&gt;NC Type(s)</u></p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;">Create / Verify Type record(s)  &amp; revision, then note parameter settings to anticipate expected results for key areas such as the following:</li>
+            <li style="color: #000000;">Integration tab<ol style="list-style-type: lower-roman;"><li style="color: #000000;">Module Integration (sub tab)<ol style="list-style-type: upper-roman;"><li style="color: #000000;">Supplier Rating (group box)<ol style="list-style-type: lower-alpha;"><li style="color: #000000;">Applies to Supplier Performance</li><li style="color: #000000;">Supplier Rating Will Use NC Type with Status &gt; = (group box)<ol><li style="color: #000000;">WA , WCL, or CLS</li></ol></li><li style="color: #000000;">Supplier Rating Will Use Cause Code from NC Tab (group box)<ol><li style="color: #000000;">Cause / Corrective Action or Disposition</li></ol></li></ol></li><li style="color: #000000;">Allow This NC Type to Affect Sampling in the RI Module</li><li style="color: #000000;">Allow "Charge Supplier with Failure" Cause Code to be Used Without a Supplier Entered on the Identification Screen</li></ol></li><li style="color: #000000;">Type Integration (sub tab)<ol style="list-style-type: upper-roman;"><li style="color: #000000;">Type Integration (group box)<ol style="list-style-type: lower-alpha;"><li style="color: #000000;">Generate from CA</li><li style="color: #000000;">Generate from IP</li><li style="color: #000000;">Generate from NC</li><li style="color: #000000;">Generate from RI</li></ol></li></ol></li></ol></li>
+        </ol>
+        <p style="color: #000000;font-weight: bold;">3. <u>CA&gt;Administration&gt;Module Setup&gt;CA Type(s)</u></p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;">Create / Verify Type record(s)  &amp; revision, then note parameter settings to anticipate expected results for areas such as the following:</li>
+            <li style="color: #000000;">Integration (tab)<ol style="list-style-type: lower-roman;"><li style="color: #000000;">Supplier Rating (group box)<ol style="list-style-type: upper-roman;"><li style="color: #000000;">Allow CA in SR Letters</li><li style="color: #000000;">Applies to SR</li><li style="color: #000000;">Use Date Response Received</li></ol></li><li style="color: #000000;">Type Integration (group box)<ol style="list-style-type: upper-roman;"><li style="color: #000000;">Generate from Portal</li><li style="color: #000000;">Allow record to be viewed from the Portal without an assigned Cause Code</li></ol></li></ol></li>
+        </ol>
+        <p style="color: #000000;font-weight: bold;">4. <u>SM&gt;Administration&gt;Module Setup&gt;SM Parameters</u></p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;"><b>SM Category</b>
+                <ol style="list-style-type: lower-roman;">
+                    <li style="color: #000000;">Create Verify Type record(s) &amp; parameter revision, then note settings to anticipate expected results for areas such as the following:<ol style="list-style-type: upper-roman;"><li style="color: #000000;">Corrective Action (tab)<ol style="list-style-type: lower-alpha;"><li style="color: #000000;">CA Points (group box)</li></ol></li><li style="color: #000000;">Receiving (tab)<ol style="list-style-type: lower-alpha;"><li style="color: #000000;">Date Originally Promised (Default)</li></ol></li><li style="color: #000000;">Nonconformance (tab)</li><li style="color: #000000;">Blended Rating (tab)</li><li style="color: #000000;">Reporting (tab)</li></ol></li>
+                </ol>
+            </li>
+            <li style="color: #000000;"><b>Monthly Letter Type</b>
+                <ol style="list-style-type: lower-roman;">
+                    <li style="color: #000000;">Create Verify record(s) &amp; parameters, then note settings to anticipate expected results.</li>
+                </ol>
+            </li>
+        </ol>
+        <p style="color: #000000;font-weight: bold;">5. <u>RI&gt;Administration&gt;Module Setup&gt;RI Parameters</u></p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;">Create / Verify parameter settings then note, to anticipate expected results.</li>
+        </ol>
+        <p style="color: #000000;font-weight: bold;">6. <u>Data Setup &amp; Processing for Receiving Inspection</u></p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;"><b style="font-style: italic;">RI&gt;Administration&gt;General&gt;Receiving Inspection Maintenance</b>
+                <ol style="list-style-type: lower-roman;">
+                    <li style="color: #000000;">FYI: Most Production environments would use an Interface to populate RI data.</li>
+                </ol>
+            </li>
+            <li style="color: #000000;">Create 3 Receivers (use the same Supplier information for each)<ol style="list-style-type: lower-roman;"><li style="color: #000000;"><b style="text-decoration: underline;">Date Type Alternatives</b>:  Originally Promised * , Date Scheduled, Date MRP Needed</li><li style="color: #000000;">1st Receiver:<ol style="list-style-type: upper-roman;"><li style="color: #000000;">Date * Promised = 15 days after current date.</li><li style="color: #000000;">Date MRP = current date</li><li style="color: #000000;">Date Originally Scheduled = 30 Days in advance of current date</li></ol></li><li style="color: #000000;">2nd Receiver:<ol style="list-style-type: upper-roman;"><li style="color: #000000;">Date * Promised = current date</li><li style="color: #000000;">Date MRP = current date</li><li style="color: #000000;">Date Originally Scheduled = 30 Days in advance of current date</li></ol></li><li style="color: #000000;">3rd Receiver:<ol style="list-style-type: upper-roman;"><li style="color: #000000;">Date * Promised 30 days in advance of current date.</li><li style="color: #000000;">Date MRP = current date</li><li style="color: #000000;">Date Originally Scheduled = 30 Days in advance of current date</li></ol></li></ol></li>
+            <li style="color: #000000;">Complete 1st Receiver<ol style="list-style-type: lower-roman;"><li style="color: #000000;">Accept all material (ACC)</li></ol></li>
+            <li style="color: #000000;">Complete 2nd Receiver<ol style="list-style-type: lower-roman;"><li style="color: #000000;">Fail all material (NCR)</li><li style="color: #000000;">Generate an NC (using Receiving type with NC Type settings verified/noted)<ol style="list-style-type: upper-roman;"><li style="color: #000000;">Use Cause Code of Vendor responsible on an NC</li><li style="color: #000000;">Use an RTV disposition.</li></ol></li><li style="color: #000000;">Process NC document to status of Closed (CLS)</li></ol></li>
+            <li style="color: #000000;">Complete 3rd Receiver<ol style="list-style-type: lower-roman;"><li style="color: #000000;">Fail material (NCR)</li><li style="color: #000000;">Generate NC<ol style="list-style-type: upper-roman;"><li style="color: #000000;">Use Cause Code <u>NOT</u> Vendor responsible.</li><li style="color: #000000;">Process NC document to status of Closed (CLS)</li></ol></li></ol></li>
+        </ol>
+        <p style="color: #000000;font-weight: bold;">7. <u>Corrective Action Process</u></p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;">Create 1st CA<ol style="list-style-type: lower-roman;"><li style="color: #000000;">CA Type = <b>Applies to SR</b></li><li style="color: #000000;">Supplier Number included on record</li><li style="color: #000000;">Vendor Chargeable Cause Code</li><li style="color: #000000;">Process to Closed (CLS)</li></ol></li>
+            <li style="color: #000000;">Create 2nd CA<ol style="list-style-type: lower-roman;"><li style="color: #000000;">CA Type = <b>Applies to SR</b></li><li style="color: #000000;">Supplier Number included</li><li style="color: #000000;">Cause Code <u>NOT</u> <b>Charge Supplier with Failure</b></li><li style="color: #000000;">Process to Closed (CLS)</li></ol></li>
+        </ol>
+        <p style="color: #000000;font-weight: bold;">8. <u>Nonconformance Process</u></p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;">Create 1st  Production type NC document<ol style="list-style-type: lower-roman;"><li style="color: #000000;"><b>Applies to SR</b> = (T)rue</li><li style="color: #000000;">Supplier number included on the  record</li><li style="color: #000000;">Cause Code&gt; <b>Charge Supplier with Failure</b> = (F)alse</li><li style="color: #000000;">Process to Closed (CLS)</li></ol></li>
+            <li style="color: #000000;">Create 2nd Production type NC document<ol style="list-style-type: lower-roman;"><li style="color: #000000;"><b>Applies to SR</b> = (F)alse</li><li style="color: #000000;">Supplier Number included on the record</li><li style="color: #000000;">Cause Code&gt; <b>Charge Supplier with Failure</b> = (T)rue</li><li style="color: #000000;">Process to Closed (CLS)</li></ol></li>
+            <li style="color: #000000;">Create 3rd Production type NC document<ol style="list-style-type: lower-roman;"><li style="color: #000000;"><b>Applies to SR</b> = (T)rue</li><li style="color: #000000;">Supplier Number  included on the record</li><li style="color: #000000;">Cause Code&gt; <b>Charge Supplier with Failure</b> = (T)rue</li><li style="color: #000000;">Process to Closed (CLS)</li></ol></li>
+        </ol>
+        <p style="color: #000000;font-weight: bold;">9. <u>SM&gt;Process Monthly Results</u></p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;">By Supplier<ol style="list-style-type: lower-roman;"><li style="color: #000000;">Input/select Supplier</li></ol></li>
+            <li style="color: #000000;">Ratings = (ALL)</li>
+            <li style="color: #000000;">Current Month &amp; Year</li>
+            <li style="color: #000000;"><b>Calculate</b> &amp; Review calculations based on data processed for the following tabs:<ol style="list-style-type: lower-roman;"><li style="color: #000000;">Receiving Delivery</li><li style="color: #000000;">Receiving Quality</li><li style="color: #000000;">Nonconformance</li><li style="color: #000000;">Corrective Action</li><li style="color: #000000;">1 Month</li><li style="color: #000000;">3, 6 &amp; 12 Month</li></ol></li>
+        </ol>
+        <p style="color: #000000;font-weight: bold;">10. <i>SM&gt;Process&gt;Supplier Master</i></p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;">Query &gt; Supplier &amp; Review calculations based on data processed for the following tabs:<ol style="list-style-type: lower-roman;"><li style="color: #000000;">Rating History</li><li style="color: #000000;">Current Rating</li></ol></li>
+            <li style="color: #000000;">View Monthly Results<ol style="list-style-type: lower-roman;"><li style="color: #000000;">Query without filters<ol style="list-style-type: upper-roman;"><li style="color: #000000;">Query for Supplier</li></ol></li></ol></li>
+        </ol>
+        <p style="color: #000000;font-weight: bold;">11. SM&gt;Reports&gt;Monthly Letter</p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;">Enter Year</li>
+            <li style="color: #000000;">Enter Month</li>
+            <li style="color: #000000;">Enter Supplier</li>
+            <li style="color: #000000;">Click Print icon and verify data elements, based on data entered in this exercise.</li>
+        </ol>
+        <p style="color: #000000;"><b>TIP(s):</b> See <span style="color: #4169e1; text-decoration: underline;">Process Monthly Results Help</span> pages for details on how Supplier Ratings are calculated for each integrated factor: CA, NC, RI (Delivery / Quality).</p>
+        <p style="color: #000000;">&#160;</p>
+        <p><b>TIP(s):</b> For a definition of a data field, press Alt + F1 when the cursor is in the field.</p>
+        <p style="color: #000000;">&#160;</p>
+        <p style="color: #000000;font-weight: bold;">(7.1.8.23420); (6.7.0.19729)</p>
+    </body>
+</html>
