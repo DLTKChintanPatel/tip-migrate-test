@@ -1,0 +1,182 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>TipTechQA iFrame Wrapper</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css"
+          integrity="sha512-dTfge/zgoMYpP7QbHy4gWMEGsbsdZeCXz7irItjcC3sPUFtf0kuFbDz/ixG7ArTxmDjLXDmezHubeNikyKGVyQ=="
+          crossorigin="anonymous">
+    <!-- Latest compiled and minified JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"
+            integrity="sha512-K1qjQ+NcF2TYO/eI3M6v8EiNYZfA95pQumfvcVrTHtwQVDG+aHRqLi/ETn2uB+1JqwYqVG3LIvdm9lj6imS/pQ=="
+            crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="styles/shell.css">
+</head>
+<body>
+<div class="container" id="root">
+    <div class="row">
+        <div class="col-md-12">
+            <img src="images\common\header.png"/>
+        </div>
+    </div>
+    <div class="row ">
+        <div class="col-md-12">
+            <div class="well well-sm main-nav">
+                <ul class="nav nav-pills">
+                    <li role="presentation">
+                        <a href="#" role="tab" data-toggle="tab" onclick="setURL('home')">Instructions</a>
+                    </li>
+                    <li role="presentation">
+                        <a href="#" role="tab" data-toggle="tab"
+                           onclick="setURL('nonconformance/nclist', nonconformancePostMessage)">Nonconformance</a>
+                    </li>
+                    <li role="presentation">
+                        <a href="#" role="tab" data-toggle="tab"
+                           onclick="setURL('traceableconfiguration/tclist',tcPostMessage)">Operational Configuration</a>
+                    </li>
+                    <li role="presentation">
+                        <a href="#" role="tab" data-toggle="tab"
+                           onclick="setURL('ipinspection/ipinspectionlist', ipInspectionPostMessage)">IP Inspection</a>
+                    </li>
+                    <li role="presentation">
+                        <a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus')">WO Status</a>
+                    </li>                    
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <!-- source this here so that we at least get loading going prior to them clicking a button..=. this allows the message to make it -->
+            <iframe id="iframe" class="" scrolling="no" seamless src="http://localhost:8080/TipQAWeb/views/index.spa.html"></iframe>
+        </div>
+    </div>
+</div>
+<script>
+    var ipInspectionPostMessage = {
+        loginID: "jmw",
+        businessUnit: "ORA",
+        masterBusinessUnit: "MBU",
+        orderNum: "JMW121815-1",
+        operation: "INSP",
+        stepOrder: "20",
+        subStepOrder: "1",
+        serials: [
+		"MK90001",
+		"MK90002",
+		"MK90003",
+		"MK90004",
+		"MK90005",
+		"MK90006",
+		"MK90007"
+		],
+        ipType: "DEFAULT",
+        lotQty: "7",
+        location: null,
+        factory: null,
+        workCenter: null,
+        drawingRev: null,
+        releaseNum: null,
+        warehouse: null,
+        programCode: null,
+        processCodes: null
+    };
+    var nonconformancePostMessage = {
+        atRework: "N",
+        loginID: "jmw",
+        businessUnit: "ORA",
+        orderNum: "JMW121515-2",
+        operation: "2022",
+        stepOrder: "20",
+        subStepOrder: "1",
+        serials: [
+            "MK00018",
+            "MK00019",
+            "MK00020"
+                 ],
+        lotQty: "3",
+        ncType: "PD",
+        partNum: "MK15000-111548",
+        partRev: "A",
+        inspectionQty: 3,
+        ncQty: 3,
+        drawingNum: null,
+        drawingRev: null,
+        supplierPart: null,
+        buyer: null,
+        summary: "test",
+        customerNum: null,
+        commodity: null,
+        contract: null,
+        project: null,
+        priority: null,
+        programCode: null,
+        planner: null,
+        location: null,
+        partCost: null,
+        factory: null,
+        workCenter: null,
+		};
+
+    var tcPostMessage = {
+
+        "businessUnit": "DEM",
+        "orderNum": "123456",
+        loginID: "vps",
+        "serials": [
+
+            "GE1234",
+
+            "GE1235",
+
+            "GE1236",
+
+            "GE1237"
+
+        ]
+
+    }
+
+
+    //listener for postmessage
+    if (window.addEventListener) {
+        addEventListener("message", listener, false);
+    } else {
+        attachEvent("onmessage", listener);
+    }
+
+    var iframe;
+    var win;
+    var urlToNavigateTo;
+
+    window.onload = function () {
+        iframe = document.getElementById("iframe");
+        win = iframe.contentWindow;
+    };
+
+    function listener(event) {
+        //now url            
+        var url = 'http://localhost:8080/TipQAWeb/views/index.spa.html#/app/' + urlToNavigateTo;
+
+        console.log("Child receviedPost message, navigating to url now " + url);
+        iframe.src = url;
+    }
+
+    function setURL(url, data) {
+
+        console.log("Sending Message");
+        urlToNavigateTo = url;
+
+        //get our stuff to sessionStorage first
+        //the child will post back to us once it has the data so that we can navigate to the url
+        win.postMessage(JSON.stringify(data), '*');
+    }
+</script>
+</div>
+</body>
+
+</html>

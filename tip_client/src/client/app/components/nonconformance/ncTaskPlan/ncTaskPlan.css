@@ -1,0 +1,40 @@
+nctaskplan .margin2 {
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+nctaskplan hr {
+    margin-top: 3px;
+    margin-bottom: 3px;
+    background-color: black;
+    height: 2px;
+}
+
+
+nctaskplan #gridContainer {
+ /*   height: 195px;
+    width: 98%;*/
+}
+
+
+nctaskplan .well{
+    padding-top:3px;
+    padding-bottom:3px;
+    border:0px;
+}
+
+nctaskplan .textarea {
+    padding-top:3px;
+    padding-bottom:3px;
+}
+
+nctaskplan .dx-selection td[role=gridcell].readonly {
+        color: #ffffff;
+    background-color: #305496;
+}
+
+nctaskplan .dx-datagrid-rowsview td[role=gridcell].readonly {
+    background-color: lightgrey;
+    border-bottom: 1px solid lightgrey;
+    border-top: 1px solid lightgrey;
+}

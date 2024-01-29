@@ -1,0 +1,184 @@
+package com.tiptech.tipqadatamodel.util;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.util.Enumeration;
+import java.util.Iterator;
+import java.util.Properties;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+public final class PropertyUtil {
+
+    final static Logger logger = LogManager.getLogger(PropertyUtil.class);
+    private static Properties languageProperties;
+    private static Properties systemProperties;
+    
+    private static final String DEFAULT_LANGUAGE_EXTENSION = "en_US"; //language.properties.en_US
+
+    private static void initApplicationProperties(String contextPath, String extensionOfLanguageToUpload) throws FileNotFoundException, IOException {
+        if (languageProperties == null) {
+            String languageFilesDir = contextPath + File.separator + "WEB-INF" + File.separator + "lang" + File.separator;
+            
+            if(extensionOfLanguageToUpload == null || extensionOfLanguageToUpload.trim().length()<=0) {
+                extensionOfLanguageToUpload = DEFAULT_LANGUAGE_EXTENSION;
+            }
+            
+            File systemLanguageFileToLoad = new File(languageFilesDir + "language.properties."+extensionOfLanguageToUpload);
+            FileInputStream fileInput = null;
+            if(systemLanguageFileToLoad.isFile() && systemLanguageFileToLoad.exists() && systemLanguageFileToLoad.canRead()) {
+                    fileInput = new FileInputStream(systemLanguageFileToLoad);
+                    languageProperties = new Properties();
+                    languageProperties.load(fileInput);
+                    fileInput.close();
+                    fileInput = null;
+            } else {
+                logger.error("We DO NOT have the permission to read the default language property file OR it does NOT exist");
+            }
+            
+            File customLanguageFileToLoad = new File(languageFilesDir + "custom" + File.separator + "language.properties."+extensionOfLanguageToUpload);
+            if(customLanguageFileToLoad.isFile() && customLanguageFileToLoad.exists() && customLanguageFileToLoad.canRead()) {
+                fileInput = new FileInputStream(customLanguageFileToLoad);
+                if(languageProperties == null) {
+                    languageProperties = new Properties();
+                }
+                languageProperties.load(fileInput);
+                fileInput.close();
+                fileInput = null;
+            } else {
+                logger.info("We DO NOT have the permission to read the custom language property file OR it does NOT exist");
+            }
+               
+        }
+    }
+    
+    private static void initSystemProperties(String contextPath) throws FileNotFoundException, IOException {
+        String propertyFilesDir = contextPath + File.separator + "WEB-INF" + File.separator;
+        File systemPropFileToLoad = new File(propertyFilesDir + "system.properties");
+        FileInputStream fileInput = null;
+        if (systemPropFileToLoad.isFile() && systemPropFileToLoad.exists() && systemPropFileToLoad.canRead()) {
+            fileInput = new FileInputStream(systemPropFileToLoad);
+            Properties systemPropertiesTemp = new Properties();
+            systemPropertiesTemp.load(fileInput);
+            fileInput.close();
+            systemProperties = systemPropertiesTemp;
+            fileInput = null;
+        } else {
+            logger.error("We DO NOT have the permission to read the system property file OR it does NOT exist");
+        }
+    }
+    /**
+     * TODO : Need to revisit the below logic and ensure this is the best
+     * practice to load and convert property file to JSON. Can we use
+     * JavaPropsMapper ???
+     */
+    private static ArrayNode buildAndReturnPropertyObjectAsJSON(Properties properties) {
+        ArrayNode arrayNode = null;
+        if (properties != null) {
+            ObjectMapper mapper = new ObjectMapper();
+            arrayNode = mapper.createArrayNode();
+            ObjectNode objectNode = mapper.createObjectNode();
+
+            Enumeration enuKeys = properties.keys();
+            while (enuKeys.hasMoreElements()) {
+                String key = (String) enuKeys.nextElement();
+                String value = properties.getProperty(key);
+                objectNode.put(key, value);
+            }
+            arrayNode.add(objectNode);
+        }
+        return arrayNode;
+    }
+
+    public static String getString(String key) {
+
+        String translatedString = key;
+        if (languageProperties != null && languageProperties.containsKey(key)) {
+            translatedString = languageProperties.getProperty(key);
+        }
+        return translatedString;
+    }
+    
+    public static String getSystemPropertiesValue(String key) {
+        String propertiesValue = key;
+        if(systemProperties != null && systemProperties.containsKey(key)) {
+            propertiesValue = systemProperties.getProperty(key);
+        }
+        return propertiesValue;
+    }
+    
+    public static Object getSystemPropertyObjectAsJSON(String contextPath) {
+        Object propertyObjectAsJSON = "ERROR";
+        if(contextPath == null || contextPath.trim().length() <= 0) {
+            throw new IllegalArgumentException("Context Path cannot be NULL or Empty.");
+        }
+        
+        try {
+            initSystemProperties(contextPath);
+            propertyObjectAsJSON = buildAndReturnPropertyObjectAsJSON(systemProperties);
+
+        } catch (Exception ex) {
+            logger.error("Exception occured while loading property files.", ex);
+        }
+        return propertyObjectAsJSON;
+    }
+    
+    public static void resetLoadedUIStrings() {
+        languageProperties = null;
+    }    
+    
+    public static Object getAllPropertyObjectsAsJSON(String contextPath, String extensionOfLanguageToUpload) {
+        Object propertyObjectAsJSON = "ERROR";
+        if (contextPath == null || contextPath.trim().length() <= 0) {
+            throw new IllegalArgumentException("Context Path cannot be NULL or Empty.");
+        }
+
+        try {
+            initApplicationProperties(contextPath, extensionOfLanguageToUpload);
+            ArrayNode arrayNode = buildAndReturnPropertyObjectAsJSON(languageProperties);
+
+            initSystemProperties(contextPath);
+            ArrayNode sysPropertyArrayNode = buildAndReturnPropertyObjectAsJSON(systemProperties);
+
+            if (arrayNode != null) {
+                JsonNode mergedNode = merge(arrayNode.get(0), sysPropertyArrayNode.get(0));
+                ObjectMapper mapper = new ObjectMapper();
+                arrayNode = mapper.createArrayNode();
+                arrayNode.insert(0, mergedNode);
+            } else {
+                arrayNode = sysPropertyArrayNode;
+            }
+            propertyObjectAsJSON = arrayNode;
+
+        } catch (Exception ex) {
+            logger.error("Exception occured while loading property files.", ex);
+        }
+        return propertyObjectAsJSON;
+    }
+    
+    private static JsonNode merge(JsonNode mainNode, JsonNode updateNode) {
+
+        Iterator<String> fieldNames = updateNode.fieldNames();
+        while (fieldNames.hasNext()) {
+            String fieldName = fieldNames.next();
+            System.out.println(fieldName);
+            JsonNode jsonNode = mainNode.get(fieldName);
+            if (jsonNode != null && jsonNode.isObject()) {
+                merge(jsonNode, updateNode.get(fieldName));
+            } else {
+                if (mainNode instanceof ObjectNode) {
+                    JsonNode value = updateNode.get(fieldName);
+                    ((ObjectNode) mainNode).put(fieldName, value);
+                }
+            }
+        }
+        return mainNode;
+    }
+
+}

@@ -1,0 +1,49 @@
+<div class="container">
+    <div class="row">
+        <div class="col-xs-9 h2 margin2">Nonconformance Status</div>
+        <div class="col-xs-3">
+            <div id="createNC" class="btn btn-default" ng-click="vm.clickCreateNonconformance()" ng-disabled="vm.isDisabledCreateNonconformance">Create NC</div>
+        </div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <hr>
+        </div>
+    </div>
+    <div class='row'>
+        <div class="form-inline" id="staticDataHeader">
+            <div class='col-sm-6'>
+                <label for="txtPartNumber">Part Number:</label>
+                <input type="text" class="form-control" readonly id="txtPartNumber" ng-model="vm.selectedPartNumber">
+            </div>
+            <div class='col-sm-6'>
+                <label for="txtDescription">Description:</label>
+                <input type="text" class="form-control" readonly id="txtDescription" ng-model="vm.selectedDescription">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <hr>
+        </div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <div id="gridContainer" dx-data-grid="vm.gridConfig"></div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>

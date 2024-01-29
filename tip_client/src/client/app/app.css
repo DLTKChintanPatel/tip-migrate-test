@@ -1,0 +1,161 @@
+/*
+  JSPM doesn't have a Stylus plugin yet and it's LESS plugin
+  doesn't support @imports yet, so we're going to use straight css.
+  Here's our color palate:
+
+  primaryColor = #0277BD
+  accentColor = #1DE9B6
+  bgColor = #EFEFEF
+  darkBgColor = #263238
+  lightBgColor = #37474F
+  lightTextColor = #F5F5F5
+  darkTextColor = #212121
+*/
+/* JPC 3/24/16 ID#31951 override the button selected background color to match the GE Blue */ 
+.btn-primary {
+    background: #3693F8;
+    color: #ffffff;
+}
+.ge-blue-background{
+    background-color: #3693F8 !important;
+    border-bottom: 1px solid #3693F8 !important;
+    border-top: 1px solid #3693F8 !important;    
+}
+.lightgray-background{
+    background-color: lightgray;
+}
+/* JPC 4/10/16 ID#31953 red boarder and validation styles.*/
+.required-field {
+  border-color: red !important;
+  border-width: 1px !important;    
+}
+.invalid-label {
+    color: red;
+}
+
+#app-container{
+  width:984px;
+  height:465px;
+	/*height: 100%;*/
+	/*background-color: #EFEFEF;  */
+}
+
+.container{
+  width:984px !important;
+  margin:0px !important;
+}
+
+.well{
+      border: 1px solid #D0D0D0 !important;
+}
+
+.modal-backdrop.in {
+    opacity: 0 !important;
+}
+
+.well-xsm {
+    padding: 2px !important;
+    border-radius: 3px !important;
+}
+
+.dx-datagrid-headers .dx-row {
+  background-color: #E7EBF2;
+}
+
+.show-grid {
+    margin-bottom: 15px;
+}
+
+.show-grid [class^=col-] {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background-color: #eee;
+    background-color: rgba(86,61,124,.15);
+    border: 1px solid #ddd;
+    border: 1px solid rgba(86,61,124,.2);
+}
+
+.h1, .h2, .h3, h1, h2, h3, .margin2 {
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+.dx-datagrid .dx-row > td {
+    padding: 5px;
+}
+
+.dx-pager {
+    padding-top: 0px;
+    padding-bottom: 0px;    
+}
+
+.dx-dropdowneditor-button {
+    width: 24px;
+}
+
+.dx-datagrid-header-panel {
+    visibility: hidden;
+    height: 0px;
+}
+
+/*Toggle switch begins */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 30px;
+    height: 14px; 
+}
+  
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0; 
+}
+  
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s; 
+}
+  
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 6px;
+    width: 6px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s; 
+}
+  
+input:checked + .slider {
+    background-color: #2196F3; 
+}
+  
+input:focus + .slider {
+    box-shadow: 0 0 1px #2196F3; 
+}
+  
+input:checked + .slider:before {
+    -webkit-transform: translateX(16px);
+    -ms-transform: translateX(16px);
+    transform: translateX(16px); 
+}
+  
+/* Rounded sliders */
+.slider.round {
+    border-radius: 14px; 
+}
+  
+.slider.round:before {
+    border-radius: 50%; 
+}
+/*Toggle switch ends */

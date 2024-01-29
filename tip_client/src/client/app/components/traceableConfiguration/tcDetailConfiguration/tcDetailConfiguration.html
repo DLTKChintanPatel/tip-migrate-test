@@ -1,0 +1,73 @@
+<div class="container">
+    <div class="row">
+        <div class="col-sm-12">
+            <h1>Traceable Configuration - Fully Indentured View</h1>
+        </div>
+    </div>
+    <hr />
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="row">
+                <div class="col-sm-6">
+                    <form class="form-horizontal">
+                        <div class="form-group">
+                            <div ng-hide="vm.noSerial">
+                                <label for="" class="col-sm-3 control-label">Serial Number</label>
+                                <div class="col-sm-4">
+                                    <input type="text" class="form-control" readonly id="" placeholder="" ng-model="vm.serialNumber">
+                                </div>
+                            </div>
+                            <div ng-show="vm.noSerial">
+                                <label for="" class="col-sm-3 control-label" >Lot Code</label>
+                                <div class="col-sm-4">
+                                    <input type="text" class="form-control" readonly id="" placeholder="" ng-model="vm.lotCode">
+                                </div>
+                            </div>
+                            <label for="" class="col-sm-2 control-label">Operation Code</label>
+                            <div class="col-sm-3">
+                                <input type="text" class="form-control" readonly id="" placeholder="" ng-model="vm.operation">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="" class="col-sm-3 control-label">Part Number</label>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control" readonly id="" placeholder="" ng-model="vm.partNumber">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-sm-3">
+                    <div class="well">
+                        <label class="radio-inline">
+                            <input type="radio" name="inlineRadioOptions" id="inlineRadio1" ng-value="true" ng-model="vm.isIncludeNonconformances" ng-click="vm.getViewConfigurationData(true)"> Include NCs
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" name="inlineRadioOptions" id="inlineRadio2" ng-value="false" ng-model="vm.isIncludeNonconformances" ng-click="vm.getViewConfigurationData(false)"> Exclude NCs
+                        </label>
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <button class="btn btn-default" type="submit" ng-click="vm.clickOk()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr />
+    <div class="row">
+        <div class="col-sm-12">
+            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="warningMess" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.clickHideMessage()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>	

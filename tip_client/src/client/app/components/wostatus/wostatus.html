@@ -1,0 +1,55 @@
+<div class="container-fluid" style="overflow-y:auto; height: 458px;">
+    <div class="row">
+        <div class="col-xs-3 margin2"><div ng-show="vm.showIpGrid" >IP Inspection</div></div>
+        <div class="col-xs-4">
+            <button type="button" class="btn input-sm" id="repairOrderView" ng-show="vm.hasRepairOrder" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.repairOrderView]" ng-click="vm.setrepairOrderViewAndQuery(true)">View Repair Order</button>
+            <button type="button" class="btn input-sm" id="viewWorkOrder" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.repairOrderView]" ng-click="vm.setrepairOrderViewAndQuery(false)">View Work Order</button>
+        </div>
+        <div class="col-xs-5">
+            <button type="button" class="btn input-sm" id="viewAll" ng-show="!vm.repairOrderView" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.viewAll]" ng-click="vm.setViewWorkOrderTypeAndQuery(true)">View All Operations</button>
+            <button type="button" class="btn input-sm" id="viewCurrent" ng-show="!vm.repairOrderView" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.viewAll]" ng-click="vm.setViewWorkOrderTypeAndQuery(false)">View Current Operation</button>
+            <!-- <button type="button" class="btn input-sm" id="redirectNc" ng-show="true" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.viewAll]" ng-click="vm.redirectNc(7)">Redirect NC</button> -->
+        </div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <div id="gridContainerInsp" dx-data-grid="vm.gridIpInspectConfig" ng-show="vm.showIpGrid"></div>
+        </div>
+    </div>
+    <div class="row" ng-show="vm.showTiGrid">
+        <div class="col-xs-12 margin2">Test / Inspection</div>
+    </div>
+     <div class="row">
+        <div class='col-xs-12'>
+            <div id="gridContainerTestInsp" dx-data-grid="vm.gridTestInspectConfig" ng-show="vm.showTiGrid"></div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 margin2">Nonconformance</div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <div id="gridContainerNC" dx-data-grid="vm.gridNonconformanceConfig"></div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 margin2">Traceable Configuration</div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <div id="gridContainerTrace" dx-data-grid="vm.gridSourceTraceConfig"></div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary"  data-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>

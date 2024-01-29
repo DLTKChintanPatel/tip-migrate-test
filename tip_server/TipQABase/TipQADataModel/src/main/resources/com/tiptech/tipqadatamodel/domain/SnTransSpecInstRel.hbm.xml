@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel" optimistic-lock="version" table="SN_TRANS_SPEC_INST_REL">
+    <id name="snTransSpecInstRelPk" type="long">
+      <column name="SN_TRANS_SPEC_INST_REL_PK" precision="10" scale="0"/>
+      <generator class="assigned"/>
+    </id>
+    <property name="snsn" type="long">
+      <column name="SNSN" not-null="true" precision="10" scale="0">
+      </column>
+    </property>
+    <property name="snrev" type="long">
+      <column name="REVISION" not-null="true" precision="10" scale="0">
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT">
+      </column>
+    </property>
+    <property name="specInstSn" type="java.lang.Long">
+      <column name="SPEC_INST_SN" not-null="true" precision="10" scale="0">
+      </column>
+    </property>
+    <property name="specInstRev" type="java.lang.Long">
+      <column name="SPEC_INST_REV" not-null="true" precision="10" scale="0">
+      </column>
+    </property>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="ALL" name="TipQA" packages="" monitorInterval="120">
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout>
+	    	 <Pattern>%d %p %c{1.} [%t] %m%n</Pattern>
+      	    </PatternLayout>
+        </Console>
+        <RollingRandomAccessFile name="RollingFile" fileName="${sys:catalina.home}/TipQA/logs/app.log"
+                     filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/app-%d{MM-dd-yyyy}-%i.log.gz">
+             <PatternLayout>
+	            <Pattern>%d %p %c{1.} [%t] %m%n</Pattern>
+      	    </PatternLayout>
+            <Policies>
+               <TimeBasedTriggeringPolicy />
+               <SizeBasedTriggeringPolicy size="20 MB"/> 
+            </Policies>
+            <DefaultRolloverStrategy max="40"/>
+        </RollingRandomAccessFile>
+    </Appenders>
+    <Loggers>
+        <Root level="ERROR">
+            <AppenderRef ref="Console" level="ERROR"/>
+            <AppenderRef ref="RollingFile" level="ERROR"/>
+        </Root>
+    </Loggers>
+</Configuration>

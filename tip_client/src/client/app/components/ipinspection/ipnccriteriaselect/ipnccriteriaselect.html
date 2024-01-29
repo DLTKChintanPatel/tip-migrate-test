@@ -1,0 +1,31 @@
+<div class="container-fluid" ng-show="vm.isSerialized">
+    <div class="row">
+        <div class="col-xs-12 h1 margin2 text-center">Select Transactions to Assign to NC</div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 margin2 text-center">Select the unassigned transactions that should be included in the Nonconformance you are about to create</div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+        </div>
+    </div>
+    <div class="row">        
+        <div class="col-xs-4 col-xs-offset-8">
+            <button class="btn btn-default" ng-click="vm.onclickCancel()">Cancel</button>
+            <button id="createOrUpdateNc" class="btn btn-primary" ng-click="vm.onclickCreateNC()" ng-disabled="!vm.hasSelected">Create NC</button>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarning()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>

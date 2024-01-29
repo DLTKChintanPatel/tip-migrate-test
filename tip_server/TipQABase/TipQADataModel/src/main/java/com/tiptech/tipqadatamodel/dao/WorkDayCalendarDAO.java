@@ -1,0 +1,40 @@
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GWorkDays;
+import java.util.Date;
+import java.util.List;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+@Repository(value = "WorkDayCalendarDAO")
+@Transactional
+public class WorkDayCalendarDAO {
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    public List<GWorkDays> getWorkDayCalendarDates(Date startDate, int offset, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GWorkDays.class);
+        
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("workDay", "T"));
+        if (offset > 0) {
+            cr.add(Restrictions.gt("calendarDate", startDate));
+            cr.addOrder(Order.asc("calendarDate"));
+        } else {           
+            cr.add(Restrictions.lt("calendarDate", startDate));
+            cr.addOrder(Order.desc("calendarDate"));
+        }
+        cr.setMaxResults(offset);
+        
+        return (List<GWorkDays>) cr.list();
+    }    
+    
+}

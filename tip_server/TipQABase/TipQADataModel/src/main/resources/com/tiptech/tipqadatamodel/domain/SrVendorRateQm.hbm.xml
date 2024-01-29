@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Aug 10, 2017 10:29:34 AM  -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SrVendorRateQm" optimistic-lock="version" table="SR_VENDOR_RATE_QM">
+    <comment>Supplier Rating Monthly Calculation Results Extended</comment>
+    <id name="rateFk" type="long">
+      <column name="RATE_FK" precision="10" scale="0" not-null="true"/>
+    </id>
+    <property name="ratingType" type="string">
+      <column length="1" name="RATING_TYPE" not-null="true">
+        <comment>Rating Type: S-Supplier, P-PartNumber, or C-Commodity.</comment>
+      </column>
+    </property>
+    <property name="VNumber" type="string">
+      <column length="30" name="V_NUMBER" not-null="true">
+        <comment>Supplier: The number denoting the Supplier associated with a material receipt.</comment>
+      </column>
+    </property>
+    <property name="siteCode" type="string">
+      <column length="15" name="SITE_CODE"/>
+    </property>
+    <property name="partNumber" type="string">
+      <column length="50" name="PART_NUMBER" not-null="true"/>
+    </property>
+    <property name="commRef" type="string">
+      <column length="81" name="COMM_REF" not-null="true">
+        <comment>Commodity Code: A user-defined unique code to denote or group similar parts into a broader classification of inspection requirements. Usually, this code
+                is passed over to TIPQA(TM) as part of the Item Master from the interface with the host MRP/ERP system.</comment>
+      </column>
+    </property>
+    <property name="RYr" type="long">
+      <column name="R_YR" not-null="true" precision="10" scale="0">
+        <comment>Year (YYYY) Format</comment>
+      </column>
+    </property>
+    <property name="RMnt" type="long">
+      <column name="R_MNT" not-null="true" precision="10" scale="0">
+        <comment>Month: (MM) Format</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="ncOverall" type="big_decimal">
+      <column name="NC_OVERALL" precision="12">
+        <comment>NC True Rating Current Month Overall</comment>
+      </column>
+    </property>
+    <property name="poOverall" type="big_decimal">
+      <column name="PO_OVERALL" precision="12">
+        <comment>PO Rating Current Month Overall</comment>
+      </column>
+    </property>
+    <property name="qmiOverall" type="big_decimal">
+      <column name="QMI_OVERALL" precision="12">
+        <comment>QMI Rating Current Month Overall</comment>
+      </column>
+    </property>
+    <property name="delivery1Month" type="big_decimal">
+      <column name="DELIVERY_1_MONTH" precision="12">
+        <comment>One Month PO Delivery and Receiving Delivery Blended Ratings</comment>
+      </column>
+    </property>
+    <property name="delivery3Month" type="big_decimal">
+      <column name="DELIVERY_3_MONTH" precision="12">
+        <comment>Three Months PO Delivery and Receiving Delivery Blended Ratings</comment>
+      </column>
+    </property>
+    <property name="delivery6Month" type="big_decimal">
+      <column name="DELIVERY_6_MONTH" precision="12">
+        <comment>Six Months PO Delivery and Receiving Delivery Blended Ratings</comment>
+      </column>
+    </property>
+    <property name="delivery12Month" type="big_decimal">
+      <column name="DELIVERY_12_MONTH" precision="12">
+        <comment>Twelve Months PO Delivery and Receiving Delivery Blended Ratings</comment>
+      </column>
+    </property>
+    <property name="dpmo" type="big_decimal">
+      <column name="DPMO" precision="12">
+        <comment>DPMO Rating Current Month Overall</comment>
+      </column>
+    </property>
+    <property name="yieldPercent" type="big_decimal">
+      <column name="YIELD_PERCENT" precision="12">
+        <comment>DPMO Percent Rating Current Month</comment>
+      </column>
+    </property>
+    <property name="totalDefectQty" type="big_decimal">
+      <column name="TOTAL_DEFECT_QTY" precision="14">
+        <comment>Total Defect Quantity for DPMO rating</comment>
+      </column>
+    </property>
+    <property name="totalOpportunityCount" type="big_decimal">
+      <column name="TOTAL_OPPORTUNITY_COUNT" precision="14">
+        <comment>Total Opportunity Count for DPMO rating</comment>
+      </column>
+    </property>
+    <property name="totalReceivingQty" type="big_decimal">
+      <column name="TOTAL_RECEIVING_QTY" precision="14">
+        <comment>Total Receiving Quantity for DPMO rating</comment>
+      </column>
+    </property>
+    <property name="ncOverallLots" type="big_decimal">
+      <column name="NC_OVERALL_LOTS" precision="12">
+        <comment>Lots Rated for NC Rating</comment>
+      </column>
+    </property>
+    <property name="ncOverallPieces" type="big_decimal">
+      <column name="NC_OVERALL_PIECES" precision="14">
+        <comment>Pieces Rated for NC Rating</comment>
+      </column>
+    </property>
+    <property name="ncOverallFinal" type="big_decimal">
+      <column name="NC_OVERALL_FINAL" precision="12">
+        <comment>NC Final Rating Current Month Overall</comment>
+      </column>
+    </property>
+    <property name="poQtyReceived" type="big_decimal">
+      <column name="PO_QTY_RECEIVED" precision="14" scale="4">
+        <comment>Total Delivery Pieces Received: Number of Parts Delivered</comment>
+      </column>
+    </property>
+    <property name="poQtyOrdered" type="big_decimal">
+      <column name="PO_QTY_ORDERED" precision="14" scale="4">
+        <comment>Total Shipment Quantity Ordered</comment>
+      </column>
+    </property>
+    <property name="poQtyOutstanding" type="big_decimal">
+      <column name="PO_QTY_OUTSTANDING" precision="14" scale="4">
+        <comment>Total Outstanding Quantity</comment>
+      </column>
+    </property>
+    <property name="poQtyEarly" type="big_decimal">
+      <column name="PO_QTY_EARLY" precision="14" scale="4">
+        <comment>Delivery Pieces Early: Number of Parts Delivered Before Allowable Days Late</comment>
+      </column>
+    </property>
+    <property name="poQtyLate" type="big_decimal">
+      <column name="PO_QTY_LATE" precision="14" scale="4">
+        <comment>Delivery Pieces Late: Number of Parts Delivered after Allowable Days Late</comment>
+      </column>
+    </property>
+    <property name="poPercentOutstanding" type="big_decimal">
+      <column name="PO_PERCENT_OUTSTANDING" precision="12">
+        <comment>Percent of Total Outstanding Quantity</comment>
+      </column>
+    </property>
+    <property name="poPercentEarly" type="big_decimal">
+      <column name="PO_PERCENT_EARLY" precision="12">
+        <comment>Percent of Number of Parts Delivered Before Allowable Days Early</comment>
+      </column>
+    </property>
+    <property name="poPercentLate" type="big_decimal">
+      <column name="PO_PERCENT_LATE" precision="12">
+        <comment>Percentage of Number of Parts Delivered After Allowable Days Late</comment>
+      </column>
+    </property>
+    <property name="poDelivery" type="big_decimal">
+      <column name="PO_DELIVERY" precision="12">
+        <comment>Weighted PO Delivery</comment>
+      </column>
+    </property>
+    <property name="caTaskPlanLateAction" type="big_decimal">
+      <column name="CA_TASK_PLAN_LATE_ACTION" precision="12">
+        <comment>Corrective Action Task Plan Late Actions: The number of Corrective Action Documents chargeable against a Supplier with a Task Plan Action Due Date that has not been met by
+                the Supplier.</comment>
+      </column>
+    </property>
+  </class>
+</hibernate-mapping>

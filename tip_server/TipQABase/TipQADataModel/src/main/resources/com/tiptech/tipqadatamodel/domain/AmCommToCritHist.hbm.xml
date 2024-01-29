@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.AmCommToCritHist" optimistic-lock="version" table="AM_COMM_TO_CRIT_HIST">
+    <comment>Commodity Code to Common Criteria Relationship Table. Each Commodity Code can be associated to multiple Common Criteria</comment>
+    <composite-id>
+        <key-property name="commRefNum" type="string">
+          <column length="81" name="COMM_REF_NUM" not-null="true">
+            <comment>Audit Type: The user-defined code for a specific type of audit</comment>
+          </column>
+        </key-property>
+        <key-property name="critCode" type="string">
+          <column length="20" name="CRIT_CODE" not-null="true"/>
+        </key-property>
+        <key-property name="businessUnit" type="string">
+          <column length="3" name="BUSINESS_UNIT" not-null="true">
+            <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                    system.</comment>
+          </column>
+        </key-property>
+        <key-property name="dateModified" type="timestamp">
+            <column name="DATE_MODIFIED" length="7">
+                <comment>Date of modification</comment>
+            </column>
+        </key-property>
+    </composite-id>
+    <property name="critCodeOrder" type="java.lang.Long">
+      <column name="CRIT_CODE_ORDER" precision="10" scale="0">
+        <comment>Display Order (Criteria) : Display order preference for criteria when presented under the Inspection or Audit Screen and Inspection or Audit Criteria Tab.
+                A display order of 1,2,3 for three criteria will lead their listing with criteria 1 first, criteria 2 second, etc.</comment>
+      </column>
+    </property>
+    <property name="origBusinessUnit" type="string">
+      <column length="3" name="ORIG_BUSINESS_UNIT" not-null="true"/>
+    </property>
+    <property name="whoModified" type="string">
+      <column length="8" name="WHO_MODIFIED"/>
+    </property>
+    <property name="rStatus" type="string">
+      <column length="1" name="R_STATUS"/>
+    </property>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,186 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta http-equiv='cache-control' content='no-cache'>
+<meta http-equiv='expires' content='0'>
+<meta http-equiv='pragma' content='no-cache'>
+
+<meta charset="UTF-8">
+<title>TipTechQA iFrame Wrapper</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+<!-- Latest compiled and minified CSS -->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css"
+      integrity="sha512-dTfge/zgoMYpP7QbHy4gWMEGsbsdZeCXz7irItjcC3sPUFtf0kuFbDz/ixG7ArTxmDjLXDmezHubeNikyKGVyQ=="
+      crossorigin="anonymous">
+<!-- Latest compiled and minified JavaScript -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"
+        integrity="sha512-K1qjQ+NcF2TYO/eI3M6v8EiNYZfA95pQumfvcVrTHtwQVDG+aHRqLi/ETn2uB+1JqwYqVG3LIvdm9lj6imS/pQ=="
+        crossorigin="anonymous"></script>
+<link rel="stylesheet" href="styles/shell.css">
+<style>
+	.nav-pills>li.active>a,.nav-pills>li.active>a:focus,.nav-pills>li.active>a:hover {
+		background: #3693F8;
+		color: #ffffff;
+	}
+</style>
+
+</head>
+<body>
+<div class="container" id="root">
+    <div class="row ">
+        <div class="col-md-12">
+            <div class="well well-sm main-nav">
+                <ul class="nav nav-pills">
+                    <li role="presentation">
+                        <a href="#" role="tab" data-toggle="tab"
+                           onclick="setURL('nonconformance/nclist', nonconformancePostMessage)">Nonconformance</a>
+                    </li>
+                    <li role="presentation">
+                        <a href="#" role="tab" data-toggle="tab"
+                           onclick="setURL('traceableconfiguration/tclist', tcPostMessage)">Operational Configuration</a>
+                    </li>
+                    <li role="presentation">
+                        <a href="#" role="tab" data-toggle="tab"
+                           onclick="setURL('ipinspection/ipinspectionlist', ipInspectionPostMessage)">IP Inspection</a>
+                    </li>
+                    <li role="presentation">
+                        <a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus', woPostMessage)">WO Status</a>
+                    </li>
+                    <li role="presentation">
+                        <a href="#" role="tab" data-toggle="tab" onclick="sendIframeClose()">Iframe Close</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <iframe id="iframe" class="" scrolling="no" seamless src="screen._Please_Press_A_Button_To_Continue."></iframe>
+        </div>
+    </div>
+</div>
+<script>
+    
+    var ipInspectionPostMessage = {
+        loginID: "pre",
+        businessUnit: "ASH",
+        orderNum: "8.6.20.2",
+		partNum: "UWA13357-001",
+        operation: "CONFIG",
+        stepOrder: "2",
+        subStepOrder: "1",
+        serials: ["SN11183"],
+        ipType: "IN-PROCESS",
+        lotQty: "1",
+        location: null,
+        factory: "ROTATING",
+        workCenter: null,
+        drawingRev: null,
+        releaseNum: null,
+        warehouse: null,
+        programCode: "PROGRAM1",
+        processCodes: null,
+		createFAI:"T"
+    //    processCodes: ["PROCESS1"]
+    //    processCodes: ["PROCESS1", "PROCESS2"]
+    };		
+
+    var nonconformancePostMessage = {
+        atRework: "N",
+        businessUnit: "ASH",	
+        operation: "CONFIG",
+        orderNum: "8.6.20.2",
+        stepOrder: "2",
+        subStepOrder: "1",
+        serials:  ["SN11183"],
+        lotQty: "1",
+        buyer: null,
+        commodity: null,
+        contract: null,
+        customerNum: null,
+        drawingNum: null,
+        drawingRev: null,
+        factory: "ROTATING",
+        inspectionQty: null,
+        location: null,
+        loginID: "pre",
+        ncQty: null,
+        ncType: 'AX',
+        partCost: null,
+        partNum: null,
+        partRev: null,
+        planner: null,
+        priority: null,
+        programCode: "PROGRAM1",
+        project: null,
+        summary: null,
+        supplierPart: null,
+        workCenter: null,
+    };
+
+    var tcPostMessage = {
+        businessUnit: "ASH",
+        orderNum: "8.6.20.2",
+        loginID: "pre",
+        serials:  ["SN11183"],
+    };
+
+
+var woPostMessage = {
+        loginID: "pre",
+		businessUnit: "ASH",
+      	orderNum: "8.6.20.2",
+        serials:  ["SN11183"],
+		operation: "CONFIG",
+      	stepOrder: "2",
+      	subStepOrder: "1",
+        ipType: "IN-PROCESS",
+	};
+	
+	
+    //listener for postmessage
+    if (window.addEventListener) {
+        addEventListener("message", listener, false);
+    } else {
+        attachEvent("onmessage", listener);
+    }
+
+    var iframe;
+    var win;
+    var urlToNavigateTo;
+
+    window.onload = function() {
+        iframe = document.getElementById("iframe");
+        win = iframe.contentWindow;
+    };
+
+    function listener(event) {
+            if (urlToNavigateTo) {
+            //now url
+            const url = `./index.spa.html#/app/${urlToNavigateTo}`;
+            console.log(`Child receviedPost message, navigating to url now ${url}`);
+            iframe.src = url;
+        }
+    }
+
+    function setURL(url, data) {
+		//Reopen iframe.
+		iframe.src = "./index.spa.html";
+
+        //get our stuff to sessionStorage first
+        //the child will post back to us once it has the data so that we can navigate to the url
+		setTimeout(function() {
+			console.log("Sending navigation Message");
+			urlToNavigateTo = url;
+			win.postMessage(JSON.stringify(data), '*');
+		}, 2000); //Wait for index.spa.html to reload. 
+    }
+
+    function sendIframeClose() {
+        win.postMessage('iframe_close', '*');
+    }
+</script>
+</body>
+</html>

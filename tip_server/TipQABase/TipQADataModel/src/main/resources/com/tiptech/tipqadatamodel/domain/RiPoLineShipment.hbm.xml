@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Sep 12, 2017 3:10:12 PM -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.RiPoLineShipment" optimistic-lock="version" table="RI_PO_LINE_SHIPMENT">
+    <comment>PO Shipment Table for PO Delivery Rating Calculations</comment>
+    <composite-id>
+        <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>
+        <key-property name="poNumber" column="PO_NUMBER" type="string" length="20"/>
+        <key-property name="releaseNum" column="RELEASE_NUM" type="long" length="10" />
+        <key-property name="poLine" column="PO_LINE" type="long" length="10" />
+        <key-property name="shipmentNum" column="SHIPMENT_NUM" type="long" length="10" />
+    </composite-id>
+    <property name="shipmentQty" type="big_decimal">
+      <column name="SHIPMENT_QTY" precision="14" scale="4">
+        <comment>Shipment Quantity: The quantity ordered within a given shipment.</comment>
+      </column>
+    </property>
+    <property name="scheduleDate" type="timestamp">
+      <column length="7" name="SCHEDULE_DATE">
+        <comment>The date the material is scheduled to be received. This is the date agreed to by the Supplier and Procurement personnel and may be different than the
+                Original Promise Date if the delivery has been rescheduled for any reason.</comment>
+      </column>
+    </property>
+    <property name="dateMrpNeeded" type="timestamp">
+      <column length="7" name="DATE_MRP_NEEDED">
+        <comment>MRP need date for the Materials to be Delivered</comment>
+      </column>
+    </property>
+    <property name="dateOrgPromised" type="timestamp">
+      <column length="7" name="DATE_ORG_PROMISED">
+        <comment>Date the Vendor Originally Promised Materials to be Delivered</comment>
+      </column>
+    </property>
+  </class>
+</hibernate-mapping>

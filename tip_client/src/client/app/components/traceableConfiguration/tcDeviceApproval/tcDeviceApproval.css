@@ -1,0 +1,15 @@
+tcdeviceapproval .h1, .h2, .h3, h1, h2, h3, .margin2 {
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+tcdeviceapproval hr {
+  margin-top: 3px;
+  margin-bottom: 3px;
+  background-color: black;
+  height: 2px;
+}
+
+tcdeviceapproval .form-height{
+  height: 465px;
+}

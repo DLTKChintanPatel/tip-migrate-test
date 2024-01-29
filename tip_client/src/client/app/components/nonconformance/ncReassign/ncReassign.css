@@ -1,0 +1,57 @@
+ncreassign .h1, .h2, .h3, h1, h2, h3, .margin2, .panel{
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+ncreassign .form-group {
+    margin-bottom:7px;
+}
+
+ncreassign .dx-datagrid-headers .dx-row {
+    background-color: #E7EBF2;
+}
+
+ncreassign .well{
+    padding:4px;
+   margin-bottom:0px !important;
+}
+
+ncreassign hr {
+    margin-top: 3px;
+    margin-bottom: 3px;
+    background-color: black;
+    height: 2px;
+}
+ncreassign .buttonfloat {
+    /*margin-top: -35px;*/
+}
+
+ncreassign .panel-heading {
+    padding-top: 3px;
+    padding-right: 7px;
+    padding-bottom: 3px;
+    padding-left: 7px;
+}
+
+ncreassign .form-horizontal .radio {
+    padding-top:3px;
+}
+ncreassign .panel-body {
+    padding: 5px;
+}
+/*
+ncreassign #gridContainer {
+    height: 300px;
+    width: 100%;
+}
+
+
+
+
+
+
+
+
+
+
+*/

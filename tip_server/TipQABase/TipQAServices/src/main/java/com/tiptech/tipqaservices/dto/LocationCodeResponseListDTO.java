@@ -1,0 +1,29 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqaservices.dto.LocationCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.List;
+
+/**
+ *
+ * @author mob
+ */
+public class LocationCodeResponseListDTO extends BaseDTO {
+    
+    private List<LocationCodeResponseDTO> locationCodes;
+
+    public List<LocationCodeResponseDTO> getLocationCodes() {
+        return locationCodes;
+    }
+
+    public void setLocationCodes(List<LocationCodeResponseDTO> locationCodes) {
+        this.locationCodes = locationCodes;
+    }
+    
+}

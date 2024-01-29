@@ -1,0 +1,146 @@
+package com.tiptech.tipqadatamodel.util;
+
+public final class EnumTypes {
+    
+    public static enum MESSAGE_TYPE {
+        INFO,
+        ERROR
+    };
+    
+    //mob 11/1/2016 #32049
+    public static enum ASSET_TRANSACTION_TYPE {
+        NONE,
+        CHECK_IN_EMPLOYEE,
+        CHECK_IN_SUPPLIER,
+        CHECK_OUT_EMPLOYEE,
+        CHECK_OUT_SUUPLIER,
+        UPDATE_LOCATION_EMPLOYEE
+    };
+    
+    public static enum APPLICATION_ID {
+        HANDHELD_ASSET,
+        IFRAME,
+        SFS,
+        SFS_AUTHENTICATED,
+        SQM,
+        SQM_AUTHENTICATED,
+        SQM_SUPPLIER
+    };
+    
+    public static enum HANDHELD_ASSET_TRANSACTION_TYPE {
+        NONE,
+        TOOL_CHECK_IN,
+        TOOL_CHECK_OUT,
+        UPDATE_LOCATION,
+        TOOL_USAGE_IP,
+        TOOL_USAGE_WO
+    };
+    
+    public enum EMAIL_TYPE {
+        WARN_USER, ASSIGN, APPROVALS, ESCALATION
+    };
+
+    public enum MODULE_NAME {
+        AM, CA, NC, RI, SI
+    };
+    
+    public static enum SUPPLIER_PERFORMANCE_BY_CALC_TYPE {
+        SUPPLIER ("S"),
+        PART_NUMBER ("P"),
+        COMMODITY ("C");
+
+        private final String value;
+        private SUPPLIER_PERFORMANCE_BY_CALC_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+        
+    };
+    
+    public static enum SUPPLIER_PERFORMANCE_BY_RATING_TYPE {
+        ALL,
+        RECEIVING,
+        PURCHASE_ORDER,
+        NONCONFORM,
+        CORRECTIVE_ACTION,
+        BLENED
+    };
+    
+    public static enum SUPPLIER_PERFORMANCE_BY_MONTH_TYPE {
+        PREVIOUS ("P"),
+        SPECIFIC ("S"),
+        RANGE ("R");
+        
+        private final String value;
+        private SUPPLIER_PERFORMANCE_BY_MONTH_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+        
+    };
+    
+    public static enum SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE {
+        UI,
+        CRON
+    };
+    
+    public static enum SUPPLIER_PERFORMANCE_ACTIVITY_TYPE {
+        NONE ("N"),
+        RECEIVE ("R"),
+        QUALITY ("Q"),
+        PO ("P"),
+        ACTIVITY_NC ("A"), //used for NC Activity
+        DORMANT ("D");
+        
+        private final String value;
+        private SUPPLIER_PERFORMANCE_ACTIVITY_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+              
+    public static enum SUPPLIER_PERFORMANCE_SR_SCALE_TYPE {
+        RECEIVE,
+        NC,
+        PO
+    };
+    
+    public static enum SUPPLIER_PERFORMANCE_BLEND_MONTH {
+        ONE (1),
+        THREE (3),
+        SIX (6),
+        TWELVE (12);
+
+        private final int value;
+        private SUPPLIER_PERFORMANCE_BLEND_MONTH(int value) {
+            this.value = value;
+        }
+
+        public int getValue() {
+            return value;
+        }
+    };
+    
+    public static enum STATUS_CODE_TYPE {
+        SUPPLIER,
+        PART,
+        COMMODITY,
+        ALL
+    };
+
+    public static enum SUPPLIER_PERFORMANCE_SCHEDULE_TYPE {
+        MINUTES,
+        HOURS,
+        DAYS        
+    };
+    
+}

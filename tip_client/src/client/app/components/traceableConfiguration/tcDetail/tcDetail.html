@@ -1,0 +1,243 @@
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+            <form class="form-horizontal">
+                <div class="form-group form-group-sm">
+                    <div ng-hide="vm.noSerial">
+                        <label for="" class="col-sm-3 control-label" >Serial Number</label>
+                        <div class="col-sm-4">
+                            <input type="text" class="form-control" readonly id="" placeholder="" ng-model="vm.serialNumber">
+                        </div>
+                    </div>
+                    <div ng-show="vm.noSerial">
+                        <label for="" class="col-sm-3 control-label" >Lot Code</label>
+                        <div class="col-sm-4">
+                            <input type="text" class="form-control" readonly id="" placeholder="" ng-model="vm.lotCode">
+                        </div>
+                    </div>
+                    <label for="" class="col-sm-2 control-label">Operation Code</label>
+                    <div class="col-sm-3">
+                        <input type="text" class="form-control" readonly id="" placeholder="" ng-model="vm.operation">
+                    </div>
+                </div>
+                <div class="form-group form-group-sm">
+                    <label for="" class="col-sm-3 control-label">Part Number</label>
+                    <div class="col-sm-9">
+                        <input type="text" class="form-control" readonly id="" placeholder="" ng-model="vm.partNumber">
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="col-sm-6">
+            <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickViewConfiguration()">View Configuration</button>
+            <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickFirst()"><span class='glyphicon glyphicon-step-backward '></span></button>
+            <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickPrevious()"><span class='glyphicon glyphicon-backward '></span></button>
+            <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickNext()"><span class='glyphicon glyphicon-forward '></span></button>
+            <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickLast()"><span class='glyphicon glyphicon-step-forward '></span></button>
+
+            <button type="button" class="btn btn-default btn-sm" ng-hide="vm.isComplete || vm.recordIsViewOnly" ng-click="vm.clickSave()">Save</button>
+            <button type="button" class="btn btn-default btn-sm" ng-show="vm.isComplete || vm.recordIsViewOnly" ng-click="vm.clickSave()">Back</button>
+            <button type="button" class="btn btn-default btn-sm" ng-click="vm.runAsBuiltReport()">As-Built Report</button>
+        </div>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="row">
+                <div class="col-sm-5">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <form>
+                                <div class="form-group form-group-sm">
+                                    <label for="">Upper Level Comments</label>
+                                    <textarea type="text" class="form-control" id="" placeholder="" rows="2" ng-disabled="vm.isComplete || vm.recordIsViewOnly" 
+                                        ng-change="vm.onUlCommentsChange()" ng-model="vm.upperLevelComments"></textarea>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <attachmentbar settings="vm.upperLevelAttachSettings" save-parent="vm.saveUpperLevelAttach(attachmentGrp)"></attachmentbar>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-7">
+                    <div class="row">
+                        <div class="col-sm-7">
+                            <div id="traceabilityFilter">
+                                <label>Traceability Filter</label>
+                                <label class="radio-inline">
+                                    <input type="radio" name="inlineRadioOptions" id="missing" value="Missing" ng-model="vm.radioVal" ng-click="vm.traceToggle('Missing')" > Missing
+                                </label>
+                                <label class="radio-inline">
+                                    <input type="radio" name="inlineRadioOptions" id="allRows" value="AllRows" ng-model="vm.radioVal" ng-click="vm.traceToggle('All')"> All Rows
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-sm-5">
+                            <div class="well">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <div class="checkbox-inline readonly">
+                                            <label>
+                                                <input type="checkbox" value="" disabled ng-model="vm.isComplete">
+                                                Complete
+                                            </label>
+                                        </div>
+                                        <div class="checkbox-inline readonly">
+                                            <label>
+                                                <input type="checkbox" value="" disabled ng-model="vm.isDeviceApproval">
+                                                Device Approval
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <button type="button" class="btn btn-default btn-sm" ng-disabled="!vm.completable || vm.recordIsViewOnly" data-toggle="modal" data-target="#myModal" ng-click="vm.clickComplete()">Complete</button>
+                                        <button type="button" class="btn btn-default btn-sm" ng-disabled="!vm.approvalAllowed || vm.recordIsViewOnly" ng-click="vm.clickApproval()">Approval</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-7">
+                            <div id="showCurrentStepOrder">
+                                <label>Show Current Operation</label>
+                                <label class="switch">
+                                    <input id="showCurrentStepOrder" type="checkbox" ng-click="vm.filterStepOrder()" unchecked ng-checked="vm.showCurrentStepOrder" />
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>    
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-4">
+            <form>
+                <div class="form-group form-group-sm">
+                    <input type="text" class="form-control text-uppercase" id="compFilter" ng-change="vm.onChange()" placeholder="Filter by part number." ng-model="vm.componentPartNumberFilter">
+                </div>
+            </form>
+        </div>
+        <div class="col-sm-4">
+            <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickDrillUp()">Drill Up</button>
+            <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickDrillDown()">Drill Down</button>
+            <button type="button" class="btn btn-default btn-sm btn-wordwrap" ng-disabled="!vm.stopNav || vm.recordIsViewOnly" ng-click="vm.clickApplyChanges(true)">Apply Changes</button>
+        </div>
+        <div class="col-sm-4">
+            <div class="well">
+                <span>Component: Add/Remove</span>
+                <button type="button" class="btn btn-default btn-sm" ng-disabled="!vm.allowInsertNewRows || vm.recordIsViewOnly" ng-click="vm.clickComponentPlus()">
+                    <span class='glyphicon glyphicon-plus'></span>
+                </button>
+                <button class="btn btn-default btn-sm" ng-show="vm.showTCRemoveButton" ng-disabled="!vm.allowDeleteRows || vm.recordIsViewOnly" ng-click="vm.clickComponentMinus()">
+                    <span class='glyphicon glyphicon-minus'></span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <label for="">Lower Level Comments</label>
+            <textarea class="form-control" rows="1"  ng-disabled="!vm.lowerLevelCommentsEditable || vm.isComplete || vm.recordIsViewOnly"  ng-model="vm.lowerLevelMemo" ng-change="vm.onLlCommentsChange()"></textarea>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <attachmentbar class="dropup" settings="vm.lowerLevelAttachSettings" save-parent="vm.saveLowerLevelAttach(attachmentGrp)"></attachmentbar>
+        </div>
+    </div>
+</div>
+<!-- Modals ------------------------------------------------------------------------------------------------------------------------------------------------------->
+<!-- Modal -->
+<div class="modal fade" id="DeviceApprovalQuestion" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                The Configuration has been Completed. Do you wish to Approve the Device History?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-click="vm.clickDeviceApprovalQuestionCancel()">No</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickDeviceApprovalQuestionOk()">Yes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="validDup" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.dupMessage}}
+            </div>
+            <div class="modal-footer">
+<!--                <div ng-show="vm.allowDupLl"> 
+                    <button type="button" class="btn btn-default" ng-click="vm.clickValidDup()">Yes</button> 
+                    <button type="button" class="btn btn-default" ng-click="vm.clickNotValidDup()">No</button> 
+                </div>
+                <div ng-show="!vm.allowDupLl">  -->
+                    <button type="button" class="btn btn-primary" ng-click="vm.clickNotValidDup()">OK</button>
+<!--                </div>  --> 
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="unfinishedConfig" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-click="vm.clickContinueSave()">Yes</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickStopSave()">No</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="warningMess" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarning()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="completeAnyway" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                There is at least one lower level record of this Traceable Configuration that is also an upper level Traceable Configuration record, and it is not completed.<br><br>
+                Do you wish to continue and complete this Traceable Configuration regardless of incomplete lower level Traceable Configurations?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-click="vm.clickCompleteAnywayCancel()">No</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickCompleteAnywayOk()">Yes</button>
+            </div>
+        </div>
+    </div>
+</div>

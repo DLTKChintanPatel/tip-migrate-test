@@ -1,0 +1,57 @@
+<div class="container">
+    <div class="row">
+        <div class="form-inline">
+            <div class='col-sm-12'>
+                <label class='h2'>Traceable Configuration - Device Approval</label>
+                <button class="btn btn-default  pull-right" ng-click="vm.onclickOK()">OK</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class='col-sm-12'>
+            <hr>
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-inline">
+            <div class="row">
+                <div class='col-sm-11 text-right'>
+                    <div ng-show="vm.tcdata.isSerialized" style="display:inline">
+                        <label for="txtSerialNumber" class='input-sm'>Serial Number:</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.tcdata.ulSerialNumber" readonly id="txtSerialNumber">
+                    </div>
+                    <div ng-hide="vm.tcdata.isSerialized" style="display:inline">
+                        <label for="txtLotCode" class='input-sm'>Lot Code:</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.tcdata.ulLotCode" readonly id="txtLotCode">
+                    </div>
+                    <label for="txtOperation" class='input-sm'>Operation Code:</label>
+                    <input type="text" class="form-control input-sm" ng-model="vm.tcdata.ulOperation" readonly id="txtOperation">
+                    <label for="txtPartNum" class='input-sm'>Part Number:</label>
+                    <input type="text" style="width:235px;" ng-model="vm.tcdata.ulPartNumber" readonly class="form-control input-sm" id="txtPartNum">
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <div class="row">
+        <div class='col-sm-12'>
+            <div class="form">
+                <input type="checkbox" id="cbxReinspection" title='Device History Records' ng-model="vm.useDeviceHistoryRecordsOnly">
+                <label for="cbxReinspection">Use Device History Records Only</label>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class='col-sm-12'>
+            <button class="btn btn-default" ng-click="vm.onclickExceptions()" ng-disabled="vm.tcdata.deviceApproved === 'T'">Check for Exceptions</button>
+            <button class="btn btn-default" ng-click="vm.onclickApproval()" ng-disabled="vm.approveDeviceHistoryButtonDisabled">{{vm.approveDeviceHistoryButtonLabel}}</button>
+            <button class="btn btn-default pull-right" ng-click="vm.onclickClear()">Clear</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class='col-sm-12 form-group'>
+            <label for="txtExceptions" class='input-sm h2'>Device/Component Exceptions</label>
+            <textarea class="form-control input-sm" id="txtExceptions" ng-model="vm.exceptionTxt" rows='14'></textarea>
+        </div>
+    </div>
+</div>
