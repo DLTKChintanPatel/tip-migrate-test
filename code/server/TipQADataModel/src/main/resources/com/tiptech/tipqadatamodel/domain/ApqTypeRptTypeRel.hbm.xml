@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel" optimistic-lock="version" table="APQ_TYPE_RPT_TYPE_REL">
+        <comment>APQ Type to APQ Report Type Relation table.</comment>
+        <id name="apqTypeRptTypeRelPk" type="long">
+            <column name="APQ_TYPE_RPT_TYPE_REL_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">APQ_TYPE_RPT_TYPE_REL_SEQ</param>
+            </generator>
+        </id>
+        <property name="apqType" type="string">
+            <column name="APQ_TYPE" length="2" not-null="true">
+                <comment>APQ Type: A user-defined two position alpha character field defined by the using site to distinguish
+                    between different types of actions documented within the APQ Module.</comment>
+
+            </column>
+        </property>
+        <property name="apqRptType" type="string">
+            <column name="APQ_RPT_TYPE" length="20" not-null="true">
+                <comment>Report Setup Type: The user-defined name of the report style that would be presented via the pull down
+                    menu when selecting the print option in the APQ Process menu</comment>
+            </column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true">
+                <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units
+                    defined will be marked to all transactions within the system.</comment>
+            </column>
+        </property>
+        <property name="origBusinessUnit" type="string">
+            <column name="ORIG_BUSINESS_UNIT" length="3">
+                <comment>The Business Unit the Report Type originates from.</comment>
+            </column>
+        </property>
+
+    </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "APQ_TYPE_RPT_TYPE_REL_PK" ON "APQ_TYPE_RPT_TYPE_REL" ("APQ_TYPE_RPT_TYPE_REL_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE  "APQ_TYPE_RPT_TYPE_REL_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER "APQ_TYPE_RPT_TYPE_REL_TRG"
+            BEFORE INSERT ON APQ_TYPE_RPT_TYPE_REL
+            FOR EACH ROW
+            WHEN ((NEW.APQ_TYPE_RPT_TYPE_REL_PK IS NULL) OR (NEW.APQ_TYPE_RPT_TYPE_REL_PK &lt; 1)) BEGIN
+            :NEW.APQ_TYPE_RPT_TYPE_REL_PK := APQ_TYPE_RPT_TYPE_REL_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "APQ_TYPE_RPT_TYPE_REL001" ON "APQ_TYPE_RPT_TYPE_REL" ("APQ_TYPE", "APQ_RPT_TYPE", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "APQ_TYPE_RPT_TYPE_REL002" ON "APQ_TYPE_RPT_TYPE_REL" ("BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+</hibernate-mapping>

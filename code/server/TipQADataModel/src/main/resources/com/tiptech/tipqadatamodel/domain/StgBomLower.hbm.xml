@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.StgBomLower" optimistic-lock="version" table="STG_BOM_LOWER">
+    <comment></comment>
+    <id name="bomLowerId" type="long">
+      <column name="BOM_LOWER_ID" precision="10" scale="0" not-null="true"/>
+      <generator class="native">
+        <param name="sequence">STG_BOM_LOWER_SEQ</param>
+      </generator>
+    </id>
+    <property name="bomUpperId" type="long">
+      <column name="BOM_UPPER_ID" precision="10" scale="0" not-null="true"/>
+    </property>
+    <property name="llOrder" type="big_decimal">
+      <column name="LL_ORDER" precision="13" scale="6" not-null="true"/>
+    </property>
+    <property name="businessUnit" type="string">
+      <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+    </property>
+    <property name="rStatus" type="string">
+      <column name="R_STATUS" length="1" not-null="true" default = "'A'"/>
+    </property>
+    <property name="transType" type="string">
+      <column name="TRANS_TYPE" length="1" not-null="true" default = "'A'"/>
+    </property>
+    <property name="llPartNumber" type="string">
+      <column name="LL_PART_NUMBER" length="50" not-null="true"/>
+    </property>
+    <property name="llPartRev" type="string">
+      <column name="LL_PART_REV" length="20"/>
+    </property>
+    <property name="llQuantity" type="big_decimal">
+      <column name="LL_QUANTITY" precision="14" scale="4"/>
+    </property>
+    <property name="llCustCode" type="string">
+      <column name="LL_CUST_CODE" length="20"/>
+    </property>
+    <property name="llRefDesignator" type="string">
+      <column name="LL_REF_DESIGNATOR" length="255"/>
+    </property>
+    <property name="traceBySerialNumber" type="string">
+      <column name="TRACE_BY_SERIAL_NUMBER" length="1" not-null="true" default = "'F'"/>
+    </property>
+    <property name="traceByLotCode" type="string">
+      <column name="TRACE_BY_LOT_CODE" length="1" not-null="true" default = "'F'"/>
+    </property>
+    <property name="traceByDateCode" type="string">
+      <column name="TRACE_BY_DATE_CODE" length="1" not-null="true" default = "'F'"/>
+    </property>
+    <property name="traceByReceiverNumber" type="string">
+      <column name="TRACE_BY_RECEIVER_NUMBER" length="1" not-null="true" default = "'F'"/>
+    </property>
+    <property name="llQtyType" type="string">
+      <column name="LL_QTY_TYPE" length="1"/>
+    </property>
+    <property name="llComponentFindNumber" type="string">
+      <column name="LL_COMPONENT_FIND_NUMBER" length="4"/>
+    </property>
+    <property name="llComponentLnNumber" type="java.lang.Long">
+      <column name="LL_COMPONENT_LN_NUMBER" precision="10" scale="0"/>
+    </property>
+    <property name="llComponentType" type="string">
+      <column name="LL_COMPONENT_TYPE" length="1"/>
+    </property>
+    <property name="llComponentRelease" type="string">
+      <column name="LL_COMPONENT_RELEASE" length="1" not-null="true" default = "'T'"/>
+    </property>
+    <property name="llComponentReleaseDate" type="timestamp">
+      <column name="LL_COMPONENT_RELEASE_DATE" length="8"/>
+    </property>
+    <property name="llComponentBomConfigId" type="string">
+      <column name="LL_COMPONENT_BOM_CONFIG_ID" length="20"/>
+    </property>
+    <property name="llMakeBuy" type="string">
+      <column name="LL_MAKE_BUY" length="1"/>
+    </property>
+    <property name="llEffectStartDate" type="timestamp">
+      <column name="LL_EFFECT_START_DATE" length="8"/>
+    </property>
+    <property name="llEffectEndDate" type="timestamp">
+      <column name="LL_EFFECT_END_DATE" length="8"/>
+    </property>
+    <property name="traceByUid" type="string">
+      <column name="TRACE_BY_UID" length="1" not-null="true" default = "'F'"/>
+    </property>
+    <property name="traceByHeatCode" type="string">
+      <column name="TRACE_BY_HEAT_CODE" length="1" not-null="true" default = "'F'"/>
+    </property>
+    <property name="traceByWorkOrder" type="string">
+      <column name="TRACE_BY_WORK_ORDER" length="1" not-null="true" default = "'F'"/>
+    </property>
+    <property name="traceByShelfLife" type="string">
+      <column name="TRACE_BY_SHELF_LIFE" length="1" not-null="true" default = "'F'"/>
+    </property>
+    <property name="lifeCycleDuration" type="java.lang.Long">
+      <column name="LIFE_CYCLE_DURATION" precision="10" scale="0"/>
+    </property>
+    <property name="timeControlledItem" type="string">
+      <column name="TIME_CONTROLLED_ITEM" length="1" not-null="true" default="'F'"/>
+    </property>
+    <property name="softwareRequired" type="string">
+      <column name="SOFTWARE_REQUIRED" length="1" not-null="true" default="'F'"/>
+    </property>
+    <property name="itemType" type="string">
+      <column name="ITEM_TYPE" length="1" not-null="true" default = "'F'"/>
+    </property>
+    <property name="softwareType" type="string">
+      <column name="SOFTWARE_TYPE" length="1" not-null="true" default="'N'"/>
+    </property>
+    <property name="phantomNextAssembly" type="string">
+      <column name="PHANTOM_NEXT_ASSEMBLY" length="50"/>
+    </property>
+    <property name="ecpNumber" type="string">
+      <column name="ECP_NUMBER" length="30"/>
+    </property>
+    <property name="llCustMtsn" type="java.lang.Long">
+      <column name="LL_CUST_MTSN" precision="10" scale="0"/>
+    </property>
+    <property name="attachmentGrp" type="long">
+      <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true" default = "0"/>
+    </property>
+    <property name="stepOrder" type="java.lang.Long">
+      <column name="STEP_ORDER" precision="10" scale="0"/>
+    </property>
+    <property name="errorCode" type="java.lang.Integer">
+      <column name="ERROR_CODE" precision="1" scale="0"/>
+    </property>
+    <property name="errorMsgClob" type="clob">
+      <column name="ERROR_MSG"/>
+    </property>
+    <property name="llSupplyType" type="string">
+      <column name="LL_SUPPLY_TYPE" length="80">
+    	<comment>A Supply Type value where "Bulk" indicates to ignore a given Traceable Configuration row.</comment>
+      </column>
+    </property>
+
+    <property name="llHostLastModifiedDate" type="timestamp">
+      <column name="LL_HOST_LAST_MODIFIED_DATE" length="8"/>
+    </property>
+
+    <property name="hostLastImportDate" type="timestamp">
+      <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true" >
+        <comment>Date when record was last imported</comment>
+      </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "STG_BOM_LOWER_PK" ON "STG_BOM_LOWER" ("BOM_LOWER_ID")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "STG_BOM_LOWER001" ON "STG_BOM_LOWER" ("BUSINESS_UNIT", "BOM_UPPER_ID", "R_STATUS", "TRANS_TYPE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "STG_BOM_LOWER_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+
+        CREATE OR REPLACE TRIGGER "STG_BOM_LOWER_TRG"
+      BEFORE INSERT ON STG_BOM_LOWER
+      FOR EACH ROW
+       WHEN ((NEW.BOM_LOWER_ID IS NULL) OR (NEW.BOM_LOWER_ID &lt; 1)) BEGIN
+       :NEW.BOM_LOWER_ID := STG_BOM_LOWER_SEQ.NEXTVAL;
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

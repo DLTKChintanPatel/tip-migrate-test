@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.IpFirstReceipt" optimistic-lock="version" table="IP_FIRST_RECEIPT">
+    <comment>In-Process Inspection First Receipt Records.</comment>
+    <id name="ipFirstReceiptPk" type="long">
+      <column name="IP_FIRST_RECEIPT_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">IP_FIRST_RECEIPT_SEQ</param>
+        </generator>
+    </id>
+    <property name="partNumber" type="string">
+      <column length="50" name="PART_NUMBER" not-null="true"/>
+    </property>
+    <property name="partRevision" type="string">
+      <column length="20" name="PART_REVISION">
+        <comment>Part Revision: Revision number for the part number.</comment>
+      </column>
+    </property>
+    <property name="operationCode" type="string">
+      <column length="15" name="OPERATION_CODE" not-null="true">
+        <comment>Operation Code: The operation code is the user-defined code denoting the operation that will be used to collect data. or for which defects will be
+                recorded.</comment>
+      </column>
+    </property>
+    <property name="firstDate" type="timestamp">
+      <column length="7" name="FIRST_DATE">
+        <comment>Date First Receipt: The date the combination was first known to the system.</comment>
+      </column>
+    </property>
+    <property name="forceFiOnNextR" type="string">
+      <column length="1" name="FORCE_FI_ON_NEXT_R" not-null="true">
+        <comment>Reactivate First Receipt Checking.</comment>
+      </column>
+    </property>
+    <property name="ipFirstRecptId" type="long">
+      <column name="IP_FIRST_RECPT_ID" not-null="true" precision="10" scale="0">
+        <comment>Unique Internal ID for First Receipt Transactions</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="revision" type="long">
+      <column name="REVISION" not-null="true" precision="10" scale="0">
+        <comment>Revision: Numerical revision of the document.</comment>
+      </column>
+    </property>
+    <property name="whoModified" type="string">
+      <column length="8" name="WHO_MODIFIED">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
+    <property name="dateModified" type="timestamp">
+      <column length="7" name="DATE_MODIFIED">
+        <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="partType" type="string">
+      <column length="1" name="PART_TYPE" not-null="true">
+        <comment>Part Type. Indicates if the associated part number reflects a (D)etail part or an (A)ssembly FAI.</comment>
+      </column>
+    </property>
+    <property name="faiType" type="string">
+      <column length="1" name="FAI_TYPE" not-null="true">
+        <comment>First Article Inspection Type. The field indicates weather the FAI is (F)ull or (P)arital</comment>
+      </column>
+    </property>
+    <property name="reason" type="string">
+      <column length="30" name="REASON">
+        <comment>Reason for Partial. For a partial FAI the user would use this field to indicate baseline part number and the reason for the partial FAI.</comment>
+      </column>
+    </property>
+    <property name="ipsn" type="java.lang.Long">
+      <column name="IPSN" precision="10" scale="0">
+        <comment>IP Sequence Number: The In Process Inspection sequence number which excludes the Alpha characters and left most zeros in a IP number, i.e.: IP number
+                RR00000456 would show a 456.</comment>
+      </column>
+    </property>
+    <property name="serialNum" type="string">
+      <column length="40" name="SERIAL_NUM">
+        <comment>Internal Serial Number associated to a part number</comment>
+      </column>
+    </property>
+    <property name="reviewedBy" type="string">
+      <column length="8" name="REVIEWED_BY">
+        <comment>Reviewed By. Name of the person from the organization who approved FAI report.</comment>
+      </column>
+    </property>
+    <property name="reviewDate" type="timestamp">
+      <column length="7" name="REVIEW_DATE">
+        <comment>Date Reviewed. Date when the FAI report is approved.</comment>
+      </column>
+    </property>
+    <property name="faiOrgCode" type="string">
+      <column length="30" name="FAI_ORG_CODE">
+        <comment>First Article Organization Code. A unique number given by Customer to the Organization.</comment>
+      </column>
+    </property>
+    <property name="poNumber" type="string">
+      <column length="20" name="PO_NUMBER">
+        <comment>PO Number: Purchase Order Number (from Host).</comment>
+      </column>
+    </property>
+    <property name="faiComplete" type="string">
+      <column length="1" name="FAI_COMPLETE" not-null="true">
+        <comment>First Article Inspection Complete. When checked (True) indicates that the assocated criteria has satisfied FAI.</comment>
+      </column>
+    </property>
+    <property name="completedBy" type="string">
+      <column length="8" name="COMPLETED_BY">
+        <comment>Completed By: The Login ID of the person who completed the record.</comment>
+      </column>
+    </property>
+    <property name="dateCompleted" type="timestamp">
+      <column length="7" name="DATE_COMPLETED">
+        <comment>Date Completed: The date the item / action was completed.</comment>
+      </column>
+    </property>
+    <property name="hardCopy" type="string">
+      <column length="1" name="HARD_COPY" not-null="true">
+        <comment>Hard Copy on file. Indicates if a hard copy exists for the associated document.</comment>
+      </column>
+    </property>
+    <property name="reasonForReactivation" type="string">
+      <column length="60" name="REASON_FOR_REACTIVATION">
+        <comment>A 60 character text field stating the reason the first article inspection was reactivated.</comment>
+      </column>
+    </property>
+    <property name="originatingBusinessUnit" type="string">
+      <column length="3" name="ORIGINATING_BUSINESS_UNIT">
+        <comment>An alpha numeric user-defined code for the Originating Business Unit utilized by the site with a Master Business Unit. When a site is not using a Master
+                Business Unit the Originating Business Unit will have the same value as the Business Unit column.</comment>
+      </column>
+    </property>
+    <property name="supersededPartNumber" type="string">
+      <column length="50" name="SUPERSEDED_PART_NUMBER"/>
+    </property>
+    <property name="supersededPartRevision" type="string">
+      <column length="20" name="SUPERSEDED_PART_REVISION"/>
+    </property>
+    <property name="faiScopeMtsn" type="java.lang.Long">
+      <column name="FAI_SCOPE_MTSN" precision="10" scale="0"/>
+    </property>
+    <property name="faiScopeAttachGrp" type="long">
+      <column name="FAI_SCOPE_ATTACH_GRP" not-null="true" precision="10" scale="0"/>
+    </property>
+    <property name="isFaiScopeTextRevised" type="string">
+      <column length="1" name="IS_FAI_SCOPE_TEXT_REVISED" not-null="true"/>
+    </property>
+    <property name="isFaiAttachmentRevised" type="string">
+      <column length="1" name="IS_FAI_ATTACHMENT_REVISED" not-null="true"/>
+    </property>
+    <property name="configEffectiveDate" type="timestamp">
+      <column length="7" name="CONFIG_EFFECTIVE_DATE"/>
+    </property>
+    <property name="designChange" type="string">
+      <column length="1" name="DESIGN_CHANGE" not-null="true"/>
+    </property>
+    <property name="mfgSources" type="string">
+      <column length="1" name="MFG_SOURCES" not-null="true"/>
+    </property>
+    <property name="mfgProcesses" type="string">
+      <column length="1" name="MFG_PROCESSES" not-null="true"/>
+    </property>
+    <property name="mfgInspMethods" type="string">
+      <column length="1" name="MFG_INSP_METHODS" not-null="true"/>
+    </property>
+    <property name="mfgLocation" type="string">
+      <column length="1" name="MFG_LOCATION" not-null="true"/>
+    </property>
+    <property name="toolingMaterials" type="string">
+      <column length="1" name="TOOLING_MATERIALS" not-null="true"/>
+    </property>
+    <property name="naturalManMadeEvent" type="string">
+      <column length="1" name="NATURAL_MAN_MADE_EVENT" not-null="true"/>
+    </property>
+    <property name="productionLapse" type="string">
+      <column length="1" name="PRODUCTION_LAPSE" not-null="true"/>
+    </property>
+    <property name="faiOther" type="string">
+      <column length="255" name="FAI_OTHER"/>
+    </property>
+    <property name="customerApprovalReq" type="string">
+      <column length="1" name="CUSTOMER_APPROVAL_REQ" not-null="true"/>
+    </property>
+    <property name="customerEngEval" type="string">
+      <column length="1" name="CUSTOMER_ENG_EVAL" not-null="true"/>
+    </property>
+    <property name="customerOversightReq" type="string">
+      <column length="1" name="CUSTOMER_OVERSIGHT_REQ" not-null="true"/>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "IP_FIRST_RECEIPT_PK" ON "IP_FIRST_RECEIPT" ("IP_FIRST_RECEIPT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "IP_FIRST_RECEIPT01" ON "IP_FIRST_RECEIPT" ("IP_FIRST_RECPT_ID", "REVISION", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "IP_FIRST_RECEIPT02" ON "IP_FIRST_RECEIPT" ("PART_NUMBER", "PART_REVISION", "OPERATION_CODE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "IP_FIRST_RECEIPT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "IP_FIRST_RECEIPT_TRG" 
+      BEFORE INSERT ON IP_FIRST_RECEIPT
+      FOR EACH ROW 
+       WHEN ((NEW.IP_FIRST_RECEIPT_PK IS NULL) OR (NEW.IP_FIRST_RECEIPT_PK &lt; 1)) BEGIN
+        :NEW.IP_FIRST_RECEIPT_PK := IP_FIRST_RECEIPT_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

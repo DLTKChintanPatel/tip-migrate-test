@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.TCMInventoryStatus" table="TCM_INV_STAT">
+
+        <id name="tcmInvStatPk" type="long">
+            <column name="TCM_INV_STAT_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">TCM_INV_STAT_SEQ</param>
+            </generator>
+        </id>
+        <property name="title">
+            <column length="20" name="INVENTORY_STATUS"/>
+        </property>
+        <property name="status" type="string">
+            <column length="3" name="STATUS" not-null="true"/>
+        </property>
+        <property name="description" type="string">
+            <column length="80" name="DESCRIPTION"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+        </property>
+        <property name="author" type="string">
+            <column length="20" name="AUTHOR"/>
+        </property>
+        <property name="authoredAt" type="timestamp">
+            <column name="AUTHORED_AT"/>
+        </property>
+        <property name="preventCheckIn" type="string">
+            <column name="PREVENT_CHECK_IN" length="1" not-null="true"/>
+        </property>
+        <property name="preventCheckOut" type="string">
+            <column name="PREVENT_CHECK_OUT" length="1" not-null="true"/>
+        </property>
+        <property name="preReleaseState" type="string">
+            <column name="PRE_RELEASE" length="1" not-null="true"/>
+        </property>
+        <property name="defaultForNew" type="string">
+            <column name="DEFAULT_FOR_NEW" length="1" not-null="true"/>
+        </property>
+        <property name="inActive" type="string">
+            <column name="IN_ACTIVE" length="1" not-null="true"/>
+        </property>
+        <property name="active" type="string">
+            <column name="R_STATUS" length="1" not-null="true"/>
+        </property>
+        <property name="dfltOpnCntnrTransVal" type="string">
+            <column name="DFLT_OPN_CNTNR_TRNCTN" length="1"/>
+        </property>
+        <property name="alwTransAllocLabWorkOnly" type="string">
+            <column name="ALW_TRANS_ALLOC_LAB_WORK_ONLY" length="1" not-null="true" default="'F'"/>
+        </property>
+        <property name="defaultForTraceConfig" type="string">
+            <column name="DEFAULT_FOR_TRACE_CONFIG" length="1" default="'F'">
+                <comment> A checkbox value that determines if Inventory out transaction should initiate when traceable configuration completes </comment>
+            </column>
+        </property>
+        <property name="preventUseExpiredMaterial" type="string">
+            <column name="PREVENT_USE_EXPIRED_MATERIAL" length="1" default="'F'">
+                <comment> A checkbox value that prevent an Inventory to move to an inventory status of in or out if inventory has neither a shelf life expiration date or a provisional release number. </comment>
+            </column>
+        </property>
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TCM_INV_STAT0001" ON "TCM_INV_STAT" ("BUSINESS_UNIT", "INVENTORY_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TCM_INV_STAT_PK" ON "TCM_INV_STAT" ("TCM_INV_STAT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "TCM_INV_STAT002" ON "TCM_INV_STAT" ("BUSINESS_UNIT", "DEFAULT_FOR_TRACE_CONFIG", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "TCM_INV_STAT003" ON "TCM_INV_STAT" ("DEFAULT_FOR_NEW", "STATUS", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+    <create>
+      CREATE SEQUENCE  "TCM_INV_STAT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "TCM_ALLOC_STAT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE TRIGGER "TCM_ALLOC_STAT_TRG" BEFORE INSERT ON TCM_INV_STAT FOR EACH ROW  WHEN ((NEW.TCM_INV_STAT_PK IS NULL) OR (NEW.TCM_INV_STAT_PK = 0)) BEGIN :NEW.TCM_INV_STAT_PK := TCM_ALLOC_STAT_SEQ.NEXTVAL; END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

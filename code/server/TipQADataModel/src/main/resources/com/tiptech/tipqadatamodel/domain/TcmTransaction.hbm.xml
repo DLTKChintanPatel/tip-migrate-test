@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.TcmTransaction" optimistic-lock="version" table="TCM_TRANSACTION">
+        <comment></comment>
+        <id name="tcmTransactionPk" type="long">
+            <column name="TCM_TRANSACTION_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">TCM_TRANSACTION_SEQ</param>
+            </generator>
+        </id>
+        <property name="lotCode" type="string">
+            <column name="LOT_CODE" length="50"/>
+        </property>
+        <property name="container" type="string">
+            <column name="CONTAINER" length="50"/>
+        </property>
+        <property name="inventoryStatus" type="string">
+            <column name="INVENTORY_STATUS" length="50"/>
+        </property>
+        <property name="toolNum" type="string">
+            <column name="TOOL_NUM" length="50"/>
+        </property>
+        <property name="poNumber" type="string">
+            <column name="PO_NUMBER" length="50"/>
+        </property>
+        <property name="poReleaseNum" type="java.lang.Long">
+            <column name="PO_RELEASE_NUM" precision="18" scale="0"/>
+        </property>
+        <property name="poLine" type="java.lang.Long">
+            <column name="PO_LINE" precision="18" scale="0"/>
+        </property>
+        <property name="dateOfInventory" type="timestamp">
+            <column name="DATE_OF_INVENTORY" length="8"/>
+        </property>
+        <property name="receivedBy" type="string">
+            <column name="RECEIVED_BY" length="50"/>
+        </property>
+        <property name="shelfLifeExpirationDate" type="timestamp">
+            <column name="SHELF_LIFE_EXPIRATION_DATE" length="8"/>
+        </property>
+        <property name="requalificationPerformed" type="java.lang.Long">
+            <column name="REQUALIFICATION_PERFORMED" precision="18" scale="0"/>
+        </property>
+        <property name="remainingRoomMinutes" type="java.lang.Long">
+            <column name="REMAINING_ROOM_MINUTES" precision="18" scale="0"/>
+        </property>
+        <property name="receiverNumber" type="string">
+            <column name="RECEIVER_NUMBER" length="50"/>
+        </property>
+        <property name="dateReceiverCompleted" type="timestamp">
+            <column name="DATE_RECEIVER_COMPLETED" length="8"/>
+        </property>
+        <property name="inspectedBy" type="string">
+            <column name="INSPECTED_BY" length="50"/>
+        </property>
+        <property name="receiverDisposition" type="string">
+            <column name="RECEIVER_DISPOSITION" length="50"/>
+        </property>
+        <property name="certificateNumber" type="string">
+            <column name="CERTIFICATE_NUMBER" length="50"/>
+        </property>
+        <property name="preReleaseNumber" type="string">
+            <column name="PRE_RELEASE_NUMBER" length="50"/>
+        </property>
+        <property name="revisedBy" type="string">
+            <column name="REVISED_BY" length="50"/>
+        </property>
+        <property name="dateRevised" type="timestamp">
+            <column name="DATE_REVISED" length="8"/>
+        </property>
+        <property name="allocationStatus" type="string">
+            <column name="ALLOCATION_STATUS" length="50"/>
+        </property>
+        <property name="roomTemperatureExpirationDate" type="timestamp">
+            <column name="ROOM_TEMP_EXPIRATION" length="8"/>
+        </property>
+        <property name="statusType" type="string">
+            <column name="STATUS_TYPE" length="3"/>
+        </property>
+        <property name="inventoryItemNumber" type="string">
+            <column name="INVENTORY_ITEM_NUMBER" length="101" not-null="true"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="inDate" type="timestamp">
+            <column name="IN_DATE" length="8"/>
+        </property>
+        <property name="outDate" type="timestamp">
+            <column name="OUT_DATE" length="8"/>
+        </property>
+        <property name="locationCode" type="string">
+            <column name="LOCATION_CODE" length="60"/>
+        </property>
+        <property name="RStatus" type="string">
+            <column name="R_STATUS" length="1" not-null="true"/>
+        </property>
+        <property name="transactionSn" type="long">
+            <column name="TRANSACTION_SN" precision="15" scale="0" not-null="true"/>
+        </property>
+        <property name="storageType" type="string">
+            <column name="STORAGE_TYPE" length="7"/>
+        </property>
+        <property name="lifeLimitExpDate" type="timestamp">
+            <column name="LIFE_LIMIT_EXP_DATE" length="8"/>
+        </property>
+        <property name="stockRoomLocation" type="string">
+            <column name="STOCK_ROOM_LOCATION" length="25">
+                <comment> Stock Room Location of the Inventory</comment>
+            </column>
+        </property> 
+        <property name="partNumber" type="string">
+            <column name="PART_NUMBER" length="50">
+                <comment> Part NUmber of the Inventory</comment>
+            </column>
+        </property>
+        <property name="workOrder" type="string">
+            <column name="WORK_ORDER" length="50">
+                <comment> Work Order of the Inventory. Needs to be populated for Work Order (Transaction Type) while transaction IN and OUT</comment>
+            </column>
+        </property>
+        <property name="shelfLifeWipExpirationDate" type="timestamp">
+            <column name="SHELF_LIFE_WIP_EXPIRATION_DATE" length="8">
+                <comment>Expiration date for shelf wip life</comment>
+            </column>
+        </property>
+        <property name="remainingContainerQty" type="big_decimal">
+            <column name="REMAINING_CONTAINER_QTY" precision="14" scale="4">
+                <comment>Remaining Container Quantity for transaction of an Inventory</comment>
+            </column>
+        </property>
+        <property name="remainingHandlingLifeMinutes" type="java.lang.Long">
+            <column name="REMAINING_HANDLING_LIFE_MINUTES" precision="10" scale="0" default='0'>
+                <comment>Remaining Handling Life Minutes on the Transaction from the associated Inventory Master record</comment>
+            </column>
+        </property>
+        <property name="handlingLifeMinutes" type="java.lang.Long">
+            <column name="HANDLING_LIFE_MINUTES" precision="10" scale="0"/>
+        </property>
+        <property name="handlingLifeExpirationDate" type="timestamp">
+            <column name="HANDLING_LIFE_EXPIRATION_DATE" length="8"/>
+        </property>
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TCM_TRANSACTION_PK" ON "TCM_TRANSACTION" ("TCM_TRANSACTION_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TCM_TRANSACTION001" ON "TCM_TRANSACTION" ("TRANSACTION_SN", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+    <database-object>
+        <create>
+            CREATE  INDEX "TCM_TRANSACTION002" ON "TCM_TRANSACTION" ("BUSINESS_UNIT", "INVENTORY_ITEM_NUMBER", "STATUS_TYPE", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+
+
+
+    <database-object>
+    <create>
+      CREATE SEQUENCE  "TCM_TRANSACTION_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE TRIGGER "TCM_TRANSACTION_TRG" BEFORE INSERT ON TCM_TRANSACTION FOR EACH ROW  WHEN ((NEW.TCM_TRANSACTION_PK IS NULL) OR (NEW.TCM_TRANSACTION_PK = 0)) BEGIN :NEW.TCM_TRANSACTION_PK := TCM_TRANSACTION_SEQ.NEXTVAL; END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

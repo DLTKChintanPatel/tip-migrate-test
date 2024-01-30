@@ -1,0 +1,1 @@
+delete from AUTOTESTING.ncline_d;

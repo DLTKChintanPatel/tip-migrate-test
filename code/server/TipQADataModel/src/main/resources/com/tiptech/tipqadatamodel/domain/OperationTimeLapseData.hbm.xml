@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.OperationTimeLapseData" optimistic-lock="version" table="OPERATION_TIME_LAPSE_DATA">
+    <comment>OPERATION_TIME_LAPSE_DATA Table.</comment>
+    <id name="operationTimeLapseDataPk" type="long">
+        <column name="OPERATION_TIME_LAPSE_DATA_PK" precision="10" scale="0"/>
+        <generator class="native">
+          <param name="sequence">OPERATION_TIME_LAPSE_DATA_SEQ</param>
+        </generator>
+    </id>
+    <property name="gOperationPk" type="java.lang.Long">
+        <column name="G_OPERATION_PK" precision="10" scale="0" not-null="true"/>
+    </property>
+    <property name="opCodeRevision" type="java.lang.Long">
+        <column name="OP_CODE_REVISION" precision="10" scale="0" not-null="true"/>
+    </property>
+    <property name="gUiElementPk" type="java.lang.Long">
+        <column name="G_UI_ELEMENT_PK" precision="10" scale="0" not-null="true"/>
+    </property>
+    <property name="dataSegmentPk" type="java.lang.Long">
+        <column name="DATA_SEGMENT_PK" precision="10" scale="0" not-null="true"/>
+    </property>
+    <property name="operationCodeCollectionPk" type="java.lang.Long">
+        <column name="OPERATION_CODE_COLLECTION_PK" precision="10" scale="0" not-null="true"/>
+    </property>
+    <property name="stepOrder" type="java.lang.Long">
+        <column name="STEP_ORDER" precision="10" scale="0"  not-null="true"/>
+    </property>
+    <property name="subStepOrder" type="java.lang.Long">
+        <column name="SUB_STEP_ORDER" precision="10" scale="0"  not-null="true"/>
+    </property>
+    <property name="modulePk" type="java.lang.Long">
+        <column name="MODULE_PK" precision="10" scale="0">
+          <comment>Holds the primary key of the module record (e.g: specific instruction record) to which the time lapse segment gets associated</comment>
+        </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "OPERATION_TIME_LAPSE_DATA_PK" ON "OPERATION_TIME_LAPSE_DATA" ("OPERATION_TIME_LAPSE_DATA_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+    <database-object>
+        <create>
+            CREATE  INDEX "OPERATION_TIME_LAPSE_DATA001" ON "OPERATION_TIME_LAPSE_DATA" ("G_OPERATION_PK", "G_UI_ELEMENT_PK", "MODULE_PK", "OP_CODE_REVISION")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "OPERATION_TIME_LAPSE_DATA_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE TRIGGER "OPERATION_TIME_LAPSE_DATA_TRG" BEFORE INSERT ON OPERATION_TIME_LAPSE_DATA FOR EACH ROW  WHEN ((NEW.OPERATION_TIME_LAPSE_DATA_PK IS NULL) OR (NEW.OPERATION_TIME_LAPSE_DATA_PK = 0)) BEGIN :NEW.OPERATION_TIME_LAPSE_DATA_PK := OPERATION_TIME_LAPSE_DATA_SEQ.NEXTVAL; END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.IpSetup" optimistic-lock="version" table="IP_SETUP">
+    <comment>In-Process Inspection Module Setup Parameters.</comment>
+    <id name="ipSetupPk" type="long">
+      <column name="IP_SETUP_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">IP_SETUP_SEQ</param>
+        </generator>
+    </id>
+    <property name="ipsetupSn" type="long">
+      <column name="IPSETUP_SN" not-null="true" precision="10" scale="0">
+        <comment>A numeric identifier for each Setup Parameter revision.</comment>
+      </column>
+    </property>
+    <property name="skipactive" type="string">
+      <column length="1" name="SKIPACTIVE" not-null="true">
+        <comment>Activate Skip Lot Control Checking: When the 'Activate skip lot control' box is checked (true) the system will perform Skip Lot checking when processing
+                an inspection.If this parameter is unchecked (false) no Skip Lot checking will be performed in the designated module.If the box is checked (true), Skip Lot
+                parameters must be defined wihtin that module's setup parameters under the 'Administration - General - Skip Lot'.</comment>
+      </column>
+    </property>
+    <property name="ignorePartRev" type="string">
+      <column length="1" name="IGNORE_PART_REV" not-null="true">
+        <comment>Turn On / Off Use of Part Revision: Choices are:When checked (true), this parameter requires the system to ignore part revision as a key element.With this
+                parameter unchecked (false), a record for Part A and Part A Rev 2B would be treated as the same part.</comment>
+      </column>
+    </property>
+    <property name="revisionDate" type="timestamp">
+      <column length="7" name="REVISION_DATE">
+        <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="revisedBy" type="string">
+      <column length="8" name="REVISED_BY">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
+    <property name="dfltKeyValue" type="string">
+      <column length="3" name="DFLT_KEY_VALUE" not-null="true">
+        <comment>Substitute Value to be used when (Machine or Operation) Code is Null: This parameter establishes a default value for the data entity when it does not
+                exist in an Item master record, or if it is not to be used in the determination of Auto Sampling, Skip Lot, or First Article.</comment>
+      </column>
+    </property>
+    <property name="skipCoOfOrigin" type="string">
+      <column length="1" name="SKIP_CO_OF_ORIGIN" not-null="true">
+        <comment>Skip Country of Origin field: When checked (true), this parameter ignores input for country of origin</comment>
+      </column>
+    </property>
+    <property name="defUnits" type="string">
+      <column length="3" name="DEF_UNITS">
+        <comment>Unit of Measure: Establishes a default unit of measurement that will be filled in automatically when measurements are recorded as part of the planning
+                criteria unless overridden at the criteria level.</comment>
+      </column>
+    </property>
+    <property name="sampMthdDflt" type="string">
+      <column length="20" name="SAMP_MTHD_DFLT">
+        <comment>Sample Method: A user-defined field that indicates within an inspection criteria the selected sample method. This parameter establishes a default Sample
+                Method that will fill in automatically when generating a new Common or Specific criteria. If desired, the user can change the sample setup on the criteria screen.
+                This functionality is simply a time saving technique.</comment>
+      </column>
+    </property>
+    <property name="inspLevelDflt" type="string">
+      <column length="20" name="INSP_LEVEL_DFLT">
+        <comment>Inspection Level: The level of Inspection associated with Mil Std 105E or ANSI Spec for sampling inspection characteristics. This parameter establishes a
+                default Inspection Level that will fill in automatically when generating a new Common or Specific criteria. If desired, the user can change the sample setup on the
+                criteria screen. This functionality is simply a time saving technique.</comment>
+      </column>
+    </property>
+    <property name="aqlDflt" type="big_decimal">
+      <column name="AQL_DFLT" precision="6" scale="4">
+        <comment>AQL (Acceptable Quality Level): This parameter establishes a default AQL that will fill in automatically when generating a new Common or Specific
+                criteria. If desired, the user can change this default sample setup on the criteria maintenance screen. This functionality is simply a time saving
+                technique</comment>
+      </column>
+    </property>
+    <property name="dfltFirstarticle" type="string">
+      <column length="1" name="DFLT_FIRSTARTICLE" not-null="true">
+        <comment>Default Value for First Article: The first time material with a unique part number/supplier combination is received.</comment>
+      </column>
+    </property>
+    <property name="dfltLotByLot" type="string">
+      <column length="1" name="DFLT_LOT_BY_LOT" not-null="true">
+        <comment>Default Value for Standard Lot: Standard Lot inspections type.</comment>
+      </column>
+    </property>
+    <property name="dfltRework" type="string">
+      <column length="1" name="DFLT_REWORK" not-null="true">
+        <comment>Default Value for Rework: A type of inspection usually done after some additional work has been done on a part to bring it back into specification
+                limits.</comment>
+      </column>
+    </property>
+    <property name="dfltEngineering" type="string">
+      <column length="1" name="DFLT_ENGINEERING" not-null="true">
+        <comment>Default Value for Engineering: A selection option to denote a type of inspection desired by the user that is different than First Article, Lot by Lot,
+                Periodic or Rework inspections.</comment>
+      </column>
+    </property>
+    <property name="dfltClassification" type="string">
+      <column length="8" name="DFLT_CLASSIFICATION">
+        <comment>Default Value for Classification Code: User-defined Classification Codes for separating criteria into specific classes to facilitate user ad-hoc
+                reporting.</comment>
+      </column>
+    </property>
+    <property name="ipGoodRcpts" type="java.lang.Long">
+      <column name="IP_GOOD_RCPTS" precision="10" scale="0">
+        <comment>Number of Good Inspections required for greater confidence parameter sets the number of consecutive good receipts required before automatic sampling moves
+                to a higher confidence level. Good receipts are at the part number and receipt level and could affect multiple auto sampling steps for a given inspection
+                plan.</comment>
+      </column>
+    </property>
+    <property name="ipGoodDays" type="java.lang.Long">
+      <column name="IP_GOOD_DAYS" precision="10" scale="0">
+        <comment>Time Frame (in Days) in which Inspections, NC's or Scraps must occur (blank for don't care) defines the window of time in which they must occur in order
+                to move to a lower confidence. For example if the number of nonconformances required for lower confidence is 2 and the time frame is set to 730 days, the time
+                frame between the first and 2nd nonconformance must be no more than 730 days. This value is stated in days and can be up to ten numeric characters
+                (9999999999).</comment>
+      </column>
+    </property>
+    <property name="ncBadQty" type="java.lang.Long">
+      <column name="NC_BAD_QTY" precision="10" scale="0">
+        <comment>Number of Nonconformances Required for Reduced Confidence field determines how many nonconformances are required before automatic sampling moves to a
+                lower confidence level. Automatic sampling is at the part number level so when confidence is reduced, it will change the sampling method for all inspection / test
+                criteria that are set to auto.</comment>
+      </column>
+    </property>
+    <property name="ncBadDays" type="java.lang.Long">
+      <column name="NC_BAD_DAYS" precision="10" scale="0">
+        <comment>Time Frame (in Days) in which Inspections, NC's or Scraps must occur (blank for don't care) defines the window of time in which they must occur in order
+                to move to a lower confidence. For example if the number of nonconformances required for lower confidence is 2 and the time frame is set to 730 days, the time
+                frame between the first and 2nd nonconformance must be no more than 730 days. This value is stated in days and can be up to ten numeric characters
+                (9999999999).</comment>
+      </column>
+    </property>
+    <property name="dayOverrideTight" type="java.lang.Long">
+      <column name="DAY_OVERRIDE_TIGHT" precision="10" scale="0">
+        <comment>Number of Days after reduced confidence before a change to greater confidence is allowed determines how long a part must stay at its existing sample
+                method before it can be moved to a higher confidence level. This value is expressed in days and defines the minimum number of days a part number will stay at its
+                current sampling level after a nonconformance event has caused it to be moved to a lower confidence level. This will override the good receipts parameter if the
+                part satisfies its consecutive good receipts criteria in fewer days than this parameter is set for. This value is rated in days and can be up to ten numeric
+                characters (9999999999).</comment>
+      </column>
+    </property>
+    <property name="ipScrapRcpts" type="java.lang.Long">
+      <column name="IP_SCRAP_RCPTS" precision="10" scale="0">
+        <comment>Number of Scraps required for reduced confidence field determines how many scraps are required before automatic sampling moves to a lower confidence
+                level. Automatic sampling is at the part number level so when confidence is reduced, it will change the sampling method for all inspection / test criteria that are
+                set to auto.</comment>
+      </column>
+    </property>
+    <property name="ipScrapDays" type="java.lang.Long">
+      <column name="IP_SCRAP_DAYS" precision="10" scale="0">
+        <comment>Time Frame (in Days) in which Inspections, NC's or Scraps must occur (blank for don't care) defines the window of time in which they must occur in order
+                to move to a lower confidence. For example if the number of nonconformances required for lower confidence is 2 and the time frame is set to 730 days, the time
+                frame between the first and 2nd nonconformance must be no more than 730 days. This value is stated in days and can be up to ten numeric characters
+                (9999999999).</comment>
+      </column>
+    </property>
+    <property name="ipDfltInspLevel" type="string">
+      <column length="20" name="IP_DFLT_INSP_LEVEL">
+        <comment>Default Inspection Level if None on File parameter determines the inspection level to be used if inspection level was not inserted as part of the
+                automatic adjustment levels set-up.</comment>
+      </column>
+    </property>
+    <property name="ipInitAutoLevel" type="string">
+      <column length="20" name="IP_INIT_AUTO_LEVEL">
+        <comment>Initial Automatic Level to be Inserted for New Records drop down box defines what sampling level to be used for a first inspection of a part number
+                criteria with sample method auto. In order to complete this item sample methods and automatic sampling adjustment levels must be set-up. A value can then be
+                selected that defines the sample method to be used when a part number is inspected for the first time and the sample method on the criteria is set to auto. If
+                automatic sampling is not used then no value is required. If automatic sampling is utilized, a value is required for the system perform properly.</comment>
+      </column>
+    </property>
+    <property name="autoSampRunDate" type="timestamp">
+      <column length="7" name="AUTO_SAMP_RUN_DATE">
+        <comment>Date Last Successful Cron Run: The Last Successful Cron Run Date displays the last time the Automatic Sampling background process was successfully run.
+                The background process must be run in order for automatic sampling to work correctly.</comment>
+      </column>
+    </property>
+    <property name="z14StopSampling" type="string">
+      <column length="1" name="Z14_STOP_SAMPLING" not-null="true">
+        <comment>Discontinue Sampling if item remains on Z1.4T for specified number of consecutive inspections. When checked (true), if the number of consecutive lots are
+                completed and remain on tightened inspection, sampling of the next lots will be discontinued and 100% inspection will be indicated.</comment>
+      </column>
+    </property>
+    <property name="z14NumStopSamp" type="int">
+      <column name="Z14_NUM_STOP_SAMP" not-null="true" precision="5" scale="0">
+        <comment>Number of Consecutive Inspections under Z1.4T before discontinuation of sampling. This parameter sets the number of consecutive lots at which sampling
+                will be discontinued if the sample size remains at Tightened inspection.</comment>
+      </column>
+    </property>
+    <property name="z14InitSampLvl" type="string">
+      <column length="4" name="Z14_INIT_SAMP_LVL" not-null="true">
+        <comment>Initial Sample Level for Z1.4 Samplling.</comment>
+      </column>
+    </property>
+    <property name="lockoutZCritAql" type="string">
+      <column length="1" name="LOCKOUT_Z_CRIT_AQL" not-null="true">
+        <comment>When checked ture, this parameter will lock the user out of the AQL drop-down field on the IP and RI Criteria forms. Also, the AQL used in a started
+                inspection will come from the current z1.4 sampling setup. When the parameter is false, the AQL drop-down will be enabled for users. Thus the user can input their
+                own AQL for the criteria. Then when an inspection is started it will contain the specified AQL for the criteria and ignore the current z1.4 AQL for the specific
+                method.</comment>
+      </column>
+    </property>
+    <property name="commentsMtsn" type="java.lang.Long">
+      <column name="COMMENTS_MTSN" precision="10" scale="0">
+        <comment>Comments MTSN : numerical field which is used to point to the Comments memo.</comment>
+      </column>
+    </property>
+    <property name="attachmentGrp" type="long">
+      <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0">
+        <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="reqCritApproval" type="string">
+      <column length="1" name="REQ_CRIT_APPROVAL" not-null="true">
+        <comment>Require Criteria Approval: When set (T)rue, the system activates usage of the Criteria Approval system.</comment>
+      </column>
+    </property>
+    <property name="reqApprovalDiff" type="string">
+      <column length="1" name="REQ_APPROVAL_DIFF" not-null="true">
+        <comment>Require Approval Different: When set (T)rue, the system requires that he person modifying the criteria is different than the person who approves the
+                criteria.</comment>
+      </column>
+    </property>
+    <property name="approvalGroup" type="string">
+      <column length="8" name="APPROVAL_GROUP">
+        <comment>Approval Group: A user-defined alpha numeric ID that denotes the Group or Groups that would approve NC and/or CA actions. Individual people can be
+                assigned to one or many approval Groups.</comment>
+      </column>
+    </property>
+    <property name="activateIpOffline" type="string">
+      <column length="1" name="ACTIVATE_IP_OFFLINE" not-null="true"/>
+    </property>
+    <property name="pnValidate" type="string">
+      <column length="1" name="PN_VALIDATE">
+        <comment>Part Number Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the Part
+                Number field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query
+                the user 'The Part Number you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a Part Number
+                input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the Part Number
+                field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="operationValidate" type="string">
+      <column length="1" name="OPERATION_VALIDATE">
+        <comment>Operation Code Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input
+                in the Operation Code field will be accepted)L = Look up (any Operation Code, including blank, will be checked against the appropriate Master table within
+                TIPQA(TM) and if not found the system will query the user 'The Operation Code you are trying to validate is not on file OK to continue?'. The user can say OK and
+                continue or respond NO and correct the data.V = Validate (there must be an Operation Code and it must be accurate when validated against the table or the user
+                cannot continueN = Null (if anything is input in the Operation Code field it must be correct as validated against the table, however, a blank entry will be
+                acceptable).</comment>
+      </column>
+    </property>
+    <property name="partgroupValidate" type="string">
+      <column length="1" name="PARTGROUP_VALIDATE" not-null="true">
+        <comment>Part Group Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                the field will be accepted)L = Look up (any Part Group, including blank, will be checked against the appropriate Master table within TIPQA(TM) and if not found the
+                system will query the user 'The Part Group you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct
+                the data.V = Validate (there must be an input Part Group and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything
+                is input in the Part Group field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="pcValidate" type="string">
+      <column length="1" name="PC_VALIDATE" not-null="true">
+        <comment>Process Code Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                the Process Code field will be accepted)L = Look up (any Process Code, including blank, will be checked against the appropriate Master table within TIPQA(TM) and
+                if not found the system will query the user 'The Process Code you are trying to validate is not on file OK to continue?'. The user can say OK and continue or
+                respond NO and correct the data.V = Validate (there must be an Process Code and it must be accurate when validated against the table or the user cannot continueN =
+                Null (if anything is input in the Process Code field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="toolNumbersEntered" type="string">
+      <column length="1" name="TOOL_NUMBERS_ENTERED" not-null="true">
+        <comment>Validate Number of Tools entered</comment>
+      </column>
+    </property>
+    <property name="lockoutZCritInspLevel" type="string">
+      <column length="1" name="LOCKOUT_Z_CRIT_INSP_LEVEL" not-null="true"/>
+    </property>
+    <property name="reqNewCritReadyAppr" type="string">
+      <column length="1" name="REQ_NEW_CRIT_READY_APPR" not-null="true"/>
+    </property>
+    <property name="initMinorSampLvl1916" type="string">
+      <column length="8" name="INIT_MINOR_SAMP_LVL_1916">
+        <comment>Initial default sample level for MIL-STD-1916 sample method with minor criticality</comment>
+      </column>
+    </property>
+    <property name="initMajorSampLvl1916" type="string">
+      <column length="8" name="INIT_MAJOR_SAMP_LVL_1916">
+        <comment>Initial default sample level for MIL-STD-1916 sample method with major criticality</comment>
+      </column>
+    </property>
+    <property name="ipBadDays1916" type="java.lang.Long">
+      <column name="IP_BAD_DAYS_1916" precision="10" scale="0">
+      </column>
+    </property>
+    <property name="ipGoodDays1916" type="java.lang.Long">
+      <column name="IP_GOOD_DAYS_1916" precision="10" scale="0">
+      </column>
+    </property>
+    <property name="enableIpCriteriaImport" type="string">
+      <column length="1" name="ENABLE_IP_CRITERIA_IMPORT" default="'F'"/>
+    </property>
+    <property name="autoExpCritInstr" type="string">
+      <column length="1" name="AUTO_EXP_CRIT_INSTR" not-null="true" default="'F'"/>
+    </property>
+    <property name="inclIpSpecCritInSfe" type="string">
+      <column length="1" name="INCL_IP_SPEC_CRIT_IN_SFE" default="'T'"/>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "IP_SETUP_PK" ON "IP_SETUP" ("IP_SETUP_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "IP_SETUP001" ON "IP_SETUP" ("IPSETUP_SN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "IP_SETUP_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "IP_SETUP_TRG" 
+      BEFORE INSERT ON IP_SETUP
+      FOR EACH ROW 
+       WHEN ((NEW.IP_SETUP_PK IS NULL) OR (NEW.IP_SETUP_PK &lt; 1)) BEGIN
+        :NEW.IP_SETUP_PK := IP_SETUP_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

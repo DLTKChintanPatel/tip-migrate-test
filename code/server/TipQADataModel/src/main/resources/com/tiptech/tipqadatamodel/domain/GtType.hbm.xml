@@ -1,0 +1,779 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.GtType" optimistic-lock="version" table="GT_TYPE">
+    <comment>Gage and Tool Type Master Table.</comment>
+    <id name="gtTypePk" type="long">
+      <column name="GT_TYPE_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">GT_TYPE_SEQ</param>
+        </generator>
+    </id>
+    <property name="gtype" type="string">
+      <column length="4" name="GTYPE" not-null="true">
+        <comment>Gage and Tool Type: Field contains a user-defined code denoting the Tool Type established</comment>
+      </column>
+    </property>
+    <property name="gtypeDesc" type="string">
+      <column length="40" name="GTYPE_DESC">
+        <comment>Gage and Tool Type Description: An explanation of the Gage and Tool Type.</comment>
+      </column>
+    </property>
+    <property name="maintScreen" type="java.lang.Long">
+      <column name="MAINT_SCREEN" precision="10" scale="0">
+        <comment>Screen Layout Preferences: The screen preference buttons determine what screen mask is used for the tool type. Depending on the screen type button
+                selected, the associated screen mask will be presented when adding new Gage and Tool master records. This parameter is specific to tool type and can be different
+                for different tool types.</comment>
+      </column>
+    </property>
+    <property name="typeOrder" type="java.lang.Long">
+      <column name="TYPE_ORDER" precision="10" scale="0">
+        <comment>Display Order (Global): The display order field is used to indicate the sequencial listing of the data element that will be presented to the
+                user</comment>
+      </column>
+    </property>
+    <property name="locValidate" type="string">
+      <column length="1" name="LOC_VALIDATE">
+        <comment>Stock Room Location Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
+                input in the field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found
+                the system will query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct
+                the data.V = Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if
+                anything is input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="categoryValidate" type="string">
+      <column length="1" name="CATEGORY_VALIDATE">
+        <comment>Category Code Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                the field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system
+                will query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
+                Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="repairValidate" type="string">
+      <column length="1" name="REPAIR_VALIDATE">
+        <comment>Repair Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will
+                query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
+                Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="employeeValidate" type="string">
+      <column length="1" name="EMPLOYEE_VALIDATE">
+        <comment>Employee Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will
+                query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
+                Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="calDueConfig" type="string">
+      <column length="1" name="CAL_DUE_CONFIG">
+        <comment>Next Calibration Due Date is Based off of (T)oday or (C)urrent Calibration Due Date field determines how the system calculates the next calibration due
+                date after a calibration or inspection has been completed. This parameter is specific to tool type and can be different for different tool types. The possible
+                values are:T = Today's Date. The next calibration due date is calculated using the date the current calibration or inspection was completed.C = Current Calibration
+                Due Date. The next calibration due date is calculated using the Current Calibration due date no matter when the inspection or calibration is completed.</comment>
+      </column>
+    </property>
+    <property name="dfltNumInvTrans" type="java.lang.Long">
+      <column name="DFLT_NUM_INV_TRANS" precision="10" scale="0">
+        <comment>No Longer Used</comment>
+      </column>
+    </property>
+    <property name="calLabelPrint" type="string">
+      <column length="11" name="CAL_LABEL_PRINT">
+        <comment>Calibration Label Printer: The field allows you to input which windows printer driver to use when printing labels. This setting is by tool type and a
+                different printer driver can be set for each tool type. The windows printer driver has to be set-up on the client's machine before it can be used to print labels.
+                This setting will override the printer's normal default setting for labels.</comment>
+      </column>
+    </property>
+    <property name="usingNcTrace" type="string">
+      <column length="1" name="USING_NC_TRACE" not-null="true">
+        <comment>Is NC used within IP or RI or SN module:When checked (true), this parameter allows NCs to be generated from within the module.If unchecked (false), the
+                Generate Nonconformance Button on the appropriate screen will not be usable.Activate Inventory / Consumable Function: The Activate Inventory / Consumable Function
+                field determines whether the Inventory / Consumable features of the Gage and Tool module are activated. This parameter is specific to tool type and can be
+                different for different tool types. The possible values are:Checked (true) = The Inventory / Consumable features of the Gage and Tool module are
+                activated.Unchecked (false) = The Inventory / Consumable features of the Gage and Tool module are NOT activated.</comment>
+      </column>
+    </property>
+    <property name="calDueOnCkIn" type="string">
+      <column length="1" name="CAL_DUE_ON_CK_IN" not-null="true">
+        <comment>Display Message if Calibration Due: The indicator used by the system, when marked checked (true), that will display a message to the user upon check in of
+                the tool that the unit is due for calibration.</comment>
+      </column>
+    </property>
+    <property name="calDueBfCkOut" type="string">
+      <column length="1" name="CAL_DUE_BF_CK_OUT" not-null="true">
+        <comment>Allow Check Out if Calibration is Due parameter determines how the system validates against the calibration due date during the tool check out function.
+                This parameter is specific to tool type and can be different for different tool types. The possible values are:N = No Validation. If N is selected no checks
+                against the calibration due date will occur and no messages will be provided during the check out function.M = Message. If M is selected the calibration due date
+                will be checked against the date taken, and if the calibration due date is earlier than the date taken a warning message will be provided. The user will have the
+                option of overriding the warning and check out the tool or can stop the check out operation. This parameter will NOT prevent check out of tools that are past their
+                calibration due date.P = Prevent. If P is selected the calibration due date will be checked against the date taken, and if the calibration due date is earlier than
+                the date taken an error message will be provided. The user will have to stop the check out operation. This parameter will prevent check out of tools that are past
+                their calibration due date.</comment>
+      </column>
+    </property>
+    <property name="dfltNumDysCkO" type="java.lang.Long">
+      <column name="DFLT_NUM_DYS_CK_O" precision="10" scale="0">
+        <comment>Default Number of Days for Tools: The number of days a Tool Type can be checked out before being considered overdue. This is a setup parameter for each
+                Gage and Tool Type. The default number of days can be different on each tool type, if desired.</comment>
+      </column>
+    </property>
+    <property name="woValidate" type="string">
+      <column length="1" name="WO_VALIDATE">
+        <comment>Lookup Validation Work Order: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                the Work Order field will be accepted)L = Look up (any Work Order, including blank, will be checked against the appropriate Master table within TIPQA(TM) and if
+                not found the system will query the user 'The Work Order you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO
+                and correct the data.V = Validate (there must be a Work Order and it must be accurate when validated against the table or the user cannot continue)N = Null (if
+                anything is input in the Work Order field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="editCalEmployee" type="string">
+      <column length="1" name="EDIT_CAL_EMPLOYEE" not-null="true">
+        <comment>Allow Edit of Calibration Completed by Field for Internal Calibrations field determines whether a user can update the Completed By field during an
+                Internal Calibration or Inspection. This parameter is specific to tool type and can be different for different tool types. Possible values are:Checked (true) = The
+                user will be able to type over the system generated Completed By field during an internal Calibration or Inspection.Unchecked (false) = The user will NOT be able
+                to type over the system generated completed by field during an internal Calibration or Inspection.</comment>
+      </column>
+    </property>
+    <property name="supValidate" type="string">
+      <column length="1" name="SUP_VALIDATE">
+        <comment>Supplier Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will
+                query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
+                Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="poValidate" type="string">
+      <column length="1" name="PO_VALIDATE">
+        <comment>PO Number Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will
+                query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
+                Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="alwChkoutLtZero" type="string">
+      <column length="1" name="ALW_CHKOUT_LT_ZERO">
+        <comment>Display Advisory Message: The DISPLAY ADVISORY MESSAGE field is used to determine if the system provides a message when the checkout of consumable tools
+                brings the available balance below zero. Set-up parameters on this screen are unique by tool type, if there are no consumable tools for the tool type being setup,
+                this value will have no practical effect. The possible values are;N = No Message. If N is selected no messages will be provided if the consumable tool checkout
+                quantity brings the available balance below zero. The system will allow checkout and will not inform the operator of the condition.M = Message. If M is selected a
+                warning message will be provided if the consumable tool checkout quantity brings the available balance below zero. The user will have the option of correcting the
+                data or accepting the value. This setting will not prevent checkouts that bring the available balance below zero.P = Message. If P is selected an error message
+                will be provided if the consumable tool checkout quantity brings the available balance below zero. The user will have to correct the data before proceeding with
+                the transaction. This setting will prevent checkouts that bring the available balance below zero.</comment>
+      </column>
+    </property>
+    <property name="defaultStockRoom" type="string">
+      <column length="2" name="DEFAULT_STOCK_ROOM">
+        <comment>Default Stock Room: The field defines the default stockroom for this tool type. Different default stock rooms can be defined for each tool type in the
+                system. The values must first be defined in the stock room table using menu selection Administration - Lookup - Stock Rooms</comment>
+      </column>
+    </property>
+    <property name="typeRev" type="long">
+      <column name="TYPE_REV" not-null="true" precision="10" scale="0">
+        <comment>Revision: An alpha character denoting the number of times the type has been revised from one or more statuses and reprocessed in the system.</comment>
+      </column>
+    </property>
+    <property name="revDate" type="timestamp">
+      <column length="7" name="REV_DATE">
+        <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="whoModified" type="string">
+      <column length="8" name="WHO_MODIFIED">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
+    <property name="allowModDtTaken" type="string">
+      <column length="1" name="ALLOW_MOD_DT_TAKEN" not-null="true">
+        <comment>Allow Modification of Date Taken on Check / Transfer Screens field determines whether the Date Taken field is editable during the Check out and transfer
+                functions. This parameter is specific to tool type and can be different for different tool types. The possible values are:Checked (true) = The Date Taken field is
+                editable during the Check out and transfer functions.Unchecked (false) = The Date Taken field is NOT editable during the Check out and transfer functions</comment>
+      </column>
+    </property>
+    <property name="calScreenDesc" type="string">
+      <column length="16" name="CAL_SCREEN_DESC">
+        <comment>Calibration Screen Description field determines what description appears on each of the tabs while in the Calibration/Inspection function in the Gage and
+                Tool module. This parameter is specific to tool type and can be different for different tool types. The field is alpha numeric and can be up to 16
+                characters.</comment>
+      </column>
+    </property>
+    <property name="lockCalStartdate" type="string">
+      <column length="1" name="LOCK_CAL_STARTDATE" not-null="true">
+        <comment>Lock Field Date Calibration Started: The Calibration Start Date field determines whether the Calibration start date is editable once it has been entered.
+                The calibration start date is created when the Calibration / Inspection function is first initiated for a tool on the system. This parameter is specific to tool
+                type and can be different for different tool types. The possible values are;Checked (true) = The calibration start date is NOT editable after the system generates
+                the start date.Unchecked (false) = The calibration start date is editable after the system generates the start date.</comment>
+      </column>
+    </property>
+    <property name="lockCalDueMaint" type="string">
+      <column length="1" name="LOCK_CAL_DUE_MAINT" not-null="true">
+        <comment>Lock Field / Maintenance Form / Date Cailbration Inspection Due: The Calibration Due Date on Maintenance Form field determines whether the calibration due
+                date is editable on the gage and tool maintenance form when entering new gage and tool master records. This parameter is specific to tool type and can be different
+                for different tool types. The possible values are:Checked (true) = The calibration due date is NOT editable on the gage and tool maintenance form when entering new
+                gage and tool master records.Unchecked (false) = The calibration due date is editable on the gage and tool maintenance form when entering new gage and tool master
+                records.</comment>
+      </column>
+    </property>
+    <property name="lockCalDueRslt" type="string">
+      <column length="1" name="LOCK_CAL_DUE_RSLT" not-null="true">
+        <comment>Lock Field date calibration due: The Calibration Next Due Date field determines whether the calibration next due date is editable on the results screen
+                during Calibration / Inspection data entry. This parameter is specific to tool type and can be different for different tool types. The possible values are:Checked
+                (true) = The date calibration due is NOT editable on the results screen during Calibration / Inspection data entry.Unchecked (false) = The date calibration due is
+                editable on the results screen during Calibration / Inspection data entry.</comment>
+      </column>
+    </property>
+    <property name="lockNextCalDate" type="string">
+      <column length="1" name="LOCK_NEXT_CAL_DATE" not-null="true">
+        <comment>Lock Field / Calibration / Date Next Calibration Due: The Calibration Next Due Date field determines whether the calibration next due date is editable on
+                the results screen during Calibration / Inspection data entry. This parameter is specific to tool type and can be different for different tool types. The possible
+                values are:Checked (true) = The calibration next due date is NOT editable on the results screen during Calibration / Inspection data entry.Unchecked (false) = The
+                calibration next due date is editable on the results screen during Calibration / Inspection data entry.</comment>
+      </column>
+    </property>
+    <property name="calStdValidate" type="string">
+      <column length="1" name="CAL_STD_VALIDATE" not-null="true">
+        <comment>Calibration Standard Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
+                input in the field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found
+                the system will query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct
+                the data.V = Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if
+                anything is input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="issuedToValidate" type="string">
+      <column length="1" name="ISSUED_TO_VALIDATE">
+        <comment>Issued To(Location) Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
+                input in the field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found
+                the system will query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct
+                the data.V = Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if
+                anything is input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="reqResultText" type="string">
+      <column length="1" name="REQ_RESULT_TEXT" not-null="true">
+        <comment>Require Text to be Entered in Results Field determines how text entries for each criteria step are validated during an in process inspection. Possible
+                selections are:N = No validation. If this value is selected, the user can complete individual inspection criteria with no text entered in the free form text
+                results field. Text results are entered during on In process inspection using the Inspection Criteria tab.M = Message. If this value is selected, the user will see
+                a warning message window if no text is entered in the free form text results field. The user will have a choice of overriding the warning message and accepting the
+                data as is or entering text in the text results field.P = Prevent. If this value is selected, the user will see an error message window if no text is entered in
+                the free form text results field. The user will have to enter text in the text results field.</comment>
+      </column>
+    </property>
+    <property name="statusRequired" type="string">
+      <column length="1" name="STATUS_REQUIRED" not-null="true">
+        <comment>Require Criteria Status Field to be Filled in Before Completing Inspection or Audit: The filed determines if the system will require valid criteria status
+                to be entered for each inspection or audit criteria. This validation occurs when the Inspection Complete Button or Audit Complete is clicked during an in process
+                inspection or audit.If thisfield is false, the user will be allowed to complete an in process inspection or audit without entering a valid status for each criteria
+                step.If this field is true, the user will be required to enter a valid status for each criteria step. If valid statuses have not been entered, the user will be
+                given an error message informing him that the criteria status needs to be added prior to completing the inspection.</comment>
+      </column>
+    </property>
+    <property name="gtGoodDays" type="java.lang.Long">
+      <column name="GT_GOOD_DAYS" precision="10" scale="0">
+        <comment>No Longer Used</comment>
+      </column>
+    </property>
+    <property name="gtBadDays" type="java.lang.Long">
+      <column name="GT_BAD_DAYS" precision="10" scale="0">
+        <comment>No Longer Used</comment>
+      </column>
+    </property>
+    <property name="escNotifyCalib" type="java.lang.Integer">
+      <column name="ESC_NOTIFY_CALIB" precision="5" scale="0">
+        <comment>Warn User (GT): For each desired status below, input the desired number of days (either number of work days or calendar days, depending on how your
+                administrator set up Work Days parameters) allowed before a system generated email is sent to the assigned user that gage or tool is
+                overdue.CalibrationTransactionIf there is no 'Warn User' defined, then it goes straight to Escalation.Sample: GT Tool Type AA: Status Warn User Calibration = 3;
+                Status Escalation = 5GT Tool Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on GT Tool Type within
+                3 days, he receives a warning email. If he does not work on GT Tool Type within 5 days fom the original date, his supervisor, SAK, will received email. This
+                continues until it is escalated to a log-in id that has no supervisor.</comment>
+      </column>
+    </property>
+    <property name="escOverdueCalib" type="java.lang.Integer">
+      <column name="ESC_OVERDUE_CALIB" precision="5" scale="0">
+        <comment>Escalation (GT): For each desired status below, input the desired number of days (either number of work days or calendar days, depending on how your
+                administrator set up Work Days parameters) allowed after the assigned user has been sent an email notification that gage or tool is overdue before a system
+                generated email is sent to the assigned user's supervisor that gage or tool is overdue.CalibrationTransactionSample: GT Tool Type AA: Status Warn User Calibration
+                = 3; Status Escalation = 5GT Tool Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on GT Tool Type
+                within 3 days, he receives a warning email. If he does not act on GT Tool Type within 5 days from the original date, his supervisor, SAK, will received email. This
+                continues until it is escalated to a log-in id that has no supervisor.</comment>
+      </column>
+    </property>
+    <property name="escNotifyTran" type="java.lang.Integer">
+      <column name="ESC_NOTIFY_TRAN" precision="5" scale="0">
+        <comment>Warn User (GT): For each desired status below, input the desired number of days (either number of work days or calendar days, depending on how your
+                administrator set up Work Days parameters) allowed before a system generated email is sent to the assigned user that gage or tool is
+                overdue.CalibrationTransactionIf there is no 'Warn User' defined, then it goes straight to Escalation.Sample: GT Tool Type AA: Status Warn User Calibration = 3;
+                Status Escalation = 5GT Tool Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on GT Tool Type within
+                3 days, he receives a warning email. If he does not work on GT Tool Type within 5 days fom the original date, his supervisor, SAK, will received email. This
+                continues until it is escalated to a log-in id that has no supervisor.</comment>
+      </column>
+    </property>
+    <property name="escOverdueTran" type="java.lang.Integer">
+      <column name="ESC_OVERDUE_TRAN" precision="5" scale="0">
+        <comment>Escalation (GT): For each desired status below, input the desired number of days (either number of work days or calendar days, depending on how your
+                administrator set up Work Days parameters) allowed after the assigned user has been sent an email notification that gage or tool is overdue before a system
+                generated email is sent to the assigned user's supervisor that gage or tool is overdue.CalibrationTransactionSample: GT Tool Type AA: Status Warn User Calibration
+                = 3; Status Escalation = 5GT Tool Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on GT Tool Type
+                within 3 days, he receives a warning email. If he does not act on GT Tool Type within 5 days from the original date, his supervisor, SAK, will received email. This
+                continues until it is escalated to a log-in id that has no supervisor.</comment>
+      </column>
+    </property>
+    <property name="pnValidate" type="string">
+      <column length="1" name="PN_VALIDATE" not-null="true">
+        <comment>Part Number Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the Part
+                Number field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query
+                the user 'The Part Number you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a Part Number
+                input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the Part Number
+                field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="statusValidate" type="string">
+      <column length="1" name="STATUS_VALIDATE" not-null="true">
+        <comment>Status Code Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                Status Code field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will
+                query the user 'The Status Code you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a Status
+                Code and it must be accurate when validated against the table or the user cannot continue)N = Null (if a Status Code is input in the field it must be correct as
+                validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="procedureValidate" type="string">
+      <column length="1" name="PROCEDURE_VALIDATE" not-null="true">
+        <comment>Procedure Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                project field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query
+                the user 'The Procedure Code you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a Procedure
+                Code and it must be accurate when validated against the table or the user cannot continue)N = Null (if a Procedure Code is in the field it must be correct as
+                validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="reqPassFail" type="string">
+      <column length="1" name="REQ_PASS_FAIL" not-null="true">
+        <comment>Require Pass/Fail Total to be Greater Than or Equal the Recommended Sample check box is used to determine how the system validates pass/fail quantities
+                against the sample size during an In-Process Inspection. The possible selections are:N = No validation. If this value is selected, the user can enter any values in
+                the pass/fail block of Inspection Criteria and no validation will occur against the sample size.M = Message. If this value is selected the quantities in the
+                pass/fail block of Inspection Criteria will be validated against the sample size. The actual validation is Pass Quantity + Fail Quantity = Sample size. If this
+                validation creates an error condition a warning message window is provided and the user has a choice of overriding the warning and accepting the data as is or
+                correcting the data.P = Prevent. If this value is selected the quantities in the pass/fail block of Inspection Criteria will be validated against the sample size.
+                The actual validation is Pass Quantity + Fail Quantity = Sample size. If this validation creates an error condition an error message window is provided and the
+                user must correct the data.</comment>
+      </column>
+    </property>
+    <property name="editCompleteDate" type="string">
+      <column length="1" name="EDIT_COMPLETE_DATE" not-null="true">
+        <comment>Allow Edit of Date Calibration Completed: When checked, this parameter allows modification of the date the calibration was completed.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="transOutCaldue" type="string">
+      <column length="1" name="TRANS_OUT_CALDUE" not-null="true">
+        <comment>Allow Check Out if Calibration is Due: This parameter determines how the system validates against the calibration due date during the tool transfer out
+                function. This parameter is specific to tool type and can be different for different tool types. The possible values are:N = No Validation. If N is selected no
+                checks against the calibration due date will occur and no messages will be provided during the check out function.M = Message. If M is selected the calibration due
+                date will be checked against the date taken, and if the calibration due date is earlier than the date taken a warning message will be provided. The user will have
+                the option of overriding the warning and transfer out the tool or can stop the check out operation. This parameter will NOT prevent check out of tools that are
+                past their calibration due date.P = Prevent. If P is selected the calibration due date will be checked against the date taken, and if the calibration due date is
+                earlier than the date taken an error message will be provided. The user will have to stop the transfer out operation. This parameter will prevent transfer out of
+                tools that are past their calibration due date.</comment>
+      </column>
+    </property>
+    <property name="chkOutVCaldue" type="string">
+      <column length="1" name="CHK_OUT_V_CALDUE" not-null="true">
+        <comment>Allow Check Out if Calibration is Due: This parameter determines how the system validates against the calibration due date during the tool check out
+                function. This parameter is specific to tool type and can be different for different tool types. The possible values are:N = No Validation. If N is selected no
+                checks against the calibration due date will occur and no messages will be provided during the check out function.M = Message. If M is selected the calibration due
+                date will be checked against the date taken, and if the calibration due date is earlier than the date taken a warning message will be provided. The user will have
+                the option of overriding the warning and check out the tool or can stop the check out operation. This parameter will NOT prevent check out of tools that are past
+                their calibration due date.P = Prevent. If P is selected the calibration due date will be checked against the date taken, and if the calibration due date is
+                earlier than the date taken an error message will be provided. The user will have to stop the check out operation. This parameter will prevent check out of tools
+                that are past their calibration due date.</comment>
+      </column>
+    </property>
+    <property name="calDueReq" type="string">
+      <column length="1" name="CAL_DUE_REQ" not-null="true">
+        <comment>Require Date Next Calibration Due on Check In From Supplier Screen: The possible values are:N = No Validation. If N is selected no checks against the
+                calibration due date will occur and no messages will be provided during the check in function.M = Message. If M is selected the calibration due date will be
+                checked for blank, and if the calibration due date has not been entered a warning message will be provided. The user will have the option of overriding the warning
+                and check in the tool or can stop the check in operation. P = Prevent. If P is selected the calibration due date will be checked for null, and if the calibration
+                due date has not been entered an error message will be provided. The user will have to stop the check in operation.</comment>
+      </column>
+    </property>
+    <property name="certificateReq" type="string">
+      <column length="1" name="CERTIFICATE_REQ" not-null="true">
+        <comment>Require Certification Number on Check In From Supplier Screen: The possible values are:N = No Validation. If N is selected no checks against the
+                Certification Number will occur and no messages will be provided during the check in function.M = Message. If M is selected the Certification Number will be
+                checked, and if the Certification Number has not been entered a warning message will be provided. The user will have the option of overriding the warning and check
+                in the tool or can stop the check in operation. P = Prevent. If P is selected the Certification Numberwill be checked , and if the Certification Number has not
+                been entered an error message will be provided. The user will have to stop the check in operation.</comment>
+      </column>
+    </property>
+    <property name="toolClassValidate" type="string">
+      <column length="1" name="TOOL_CLASS_VALIDATE" not-null="true">
+        <comment>Tool Classification Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                the field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query the
+                user 'The Code you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a factory and it must be
+                accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it must be correct as validated against the
+                table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="fedSupplyCodeValidate" type="string">
+      <column length="1" name="FED_SUPPLY_CODE_VALIDATE" not-null="true">
+        <comment>Federal Supply Code Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                the field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query the
+                user 'The Code you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a factory and it must be
+                accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it must be correct as validated against the
+                table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="fedSupplyClassValidate" type="string">
+      <column length="1" name="FED_SUPPLY_CLASS_VALIDATE" not-null="true">
+        <comment>Federal Supply Classification Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
+                input in the field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will
+                query the user 'The Code you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a factory and it
+                must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it must be correct as validated against
+                the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="allowNullDateOfReturn" type="string">
+      <column length="1" name="ALLOW_NULL_DATE_OF_RETURN" not-null="true">
+        <comment>Allow Null: When checked (true), this parameter determines whether the Date of Return field can be left blank.</comment>
+      </column>
+    </property>
+    <property name="warnIfToolKitEmployee" type="string">
+      <column length="1" name="WARN_IF_TOOL_KIT_EMPLOYEE" not-null="true">
+        <comment>Warn if Tool is part of a Test Station upon Check Out By Employee: The possible values are:N = No Validation. If N is selected no checks against the Tool
+                will occur and no messages will be provided.M = Message. If M is selected the Tool will be checked, and if the Tool is part of a Test Station a warning message
+                will be provided. The user will have the option of overriding the warning and continue or can stop the operation. P = Prevent. If P is selected the Tool will be
+                checked, and if the Tool is part of a Test Station a warning message will be provided. The user will have to stop the operation.</comment>
+      </column>
+    </property>
+    <property name="warnIfToolKitSupplier" type="string">
+      <column length="1" name="WARN_IF_TOOL_KIT_SUPPLIER" not-null="true">
+        <comment>Warn if Tool is part of a Test Station upon Check Out to Supplier: The possible values are:N = No Validation. If N is selected no checks against the Tool
+                will occur and no messages will be provided.M = Message. If M is selected the Tool will be checked, and if the Tool is part of a Test Station a warning message
+                will be provided. The user will have the option of overriding the warning and continue or can stop the operation. P = Prevent. If P is selected the Tool will be
+                checked, and if the Tool is part of a Test Station a warning message will be provided. The user will have to stop the operation.</comment>
+      </column>
+    </property>
+    <property name="warnIfToolKitTransfer" type="string">
+      <column length="1" name="WARN_IF_TOOL_KIT_TRANSFER" not-null="true">
+        <comment>Warn if Tool is part of a Test Station upon Transfer Out: The possible values are:N = No Validation. If N is selected no checks against the Tool will
+                occur and no messages will be provided.M = Message. If M is selected the Tool will be checked, and if the Tool is part of a Test Station a warning message will be
+                provided. The user will have the option of overriding the warning and continue or can stop the operation. P = Prevent. If P is selected the Tool will be checked,
+                and if the Tool is part of a Test Station a warning message will be provided. The user will have to stop the operation.</comment>
+      </column>
+    </property>
+    <property name="warnDeletingCheckedOut" type="string">
+      <column length="1" name="WARN_DELETING_CHECKED_OUT" not-null="true">
+        <comment>Warn if Tool being deleted is Checked Out / Transferred Out:The possible values are:N = No Validation. If N is selected no checks against the Tool will
+                occur and no messages will be provided.M = Message. If M is selected the Tool will be checked, and if the Tool has been Checked Out / Transferred Out a warning
+                message will be provided. The user will have the option of overriding the warning and continue or can stop the operation. P = Prevent. If P is selected the Tool
+                will be checked, and if the Tool has been Checked Out / Transfered Out a warning message will be provided. The user will have to stop the operation.</comment>
+      </column>
+    </property>
+    <property name="commentsMtsn" type="java.lang.Long">
+      <column name="COMMENTS_MTSN" precision="10" scale="0">
+        <comment>Comments MTSN : numerical field which is used to point to the Comments memo.</comment>
+      </column>
+    </property>
+    <property name="attachmentGrp" type="long">
+      <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0">
+        <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
+      </column>
+    </property>
+    <property name="manufacturerValidate" type="string">
+      <column length="1" name="MANUFACTURER_VALIDATE" not-null="true">
+        <comment>Manufacturer Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                the field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system
+                will query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
+                Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="employeeValidateTrans" type="string">
+      <column length="1" name="EMPLOYEE_VALIDATE_TRANS" not-null="true">
+        <comment>Require Requesting Employee Field to be a valid Login ID on all Transaction Screens.</comment>
+      </column>
+    </property>
+    <property name="promptPasswd" type="string">
+      <column length="1" name="PROMPT_PASSWD" not-null="true">
+        <comment>Prompt Password. If Checked (True) prompt user for password if requesting employee is different than currently logged in user.</comment>
+      </column>
+    </property>
+    <property name="reqNcCalComplete" type="string">
+      <column length="1" name="REQ_NC_CAL_COMPLETE" not-null="true">
+        <comment>Require Nonconformance for Calibration Complete. When checked (True) the user is required to generate a Nonconformance to complete the
+                Calibration.</comment>
+      </column>
+    </property>
+    <property name="reqNcClsCalComplete" type="string">
+      <column length="1" name="REQ_NC_CLS_CAL_COMPLETE" not-null="true">
+        <comment>Require Nonconformance Closed for Calibration Complete. When checked (True) the user is required to generate a Nonconformance, processed to CLS (Closed)
+                to complete the Calibration.</comment>
+      </column>
+    </property>
+    <property name="escNotifyPm" type="java.lang.Integer">
+      <column name="ESC_NOTIFY_PM" precision="5" scale="0">
+        <comment>Warn User: For Preventative Maintances, input the desired number of days (either number of work days or calendar days, depending on how your administrator
+                set up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue.</comment>
+      </column>
+    </property>
+    <property name="escOverduePm" type="java.lang.Integer">
+      <column name="ESC_OVERDUE_PM" precision="5" scale="0">
+        <comment>Escalation: For PM (Preventative Maintenance) input the desired number of days (either number of work days or calendar days, depending on how your
+                administrator set up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue Preventative Maintenance before a system
+                generated email is sent to the assigned user's supervisor that Preventative Maintenance is overdue.</comment>
+      </column>
+    </property>
+    <property name="clearCalEscDue" type="string">
+      <column length="1" name="CLEAR_CAL_ESC_DUE" not-null="true">
+        <comment>Clear the Date Next Calibration / PM Escalation Due When Tool Status Changes to Inactive. T/F default is</comment>
+      </column>
+    </property>
+    <property name="clearTransEscDue" type="string">
+      <column length="1" name="CLEAR_TRANS_ESC_DUE" not-null="true">
+        <comment>Clear the Date Next Transaction Escalation Due When Tool Status Changes to Inactive. T/F default is</comment>
+      </column>
+    </property>
+    <property name="pmDueBfCkOut" type="string">
+      <column length="1" name="PM_DUE_BF_CK_OUT" not-null="true">
+        <comment>Preventative Mainenance Due Before Check Out.Warn if the due date of multiple PMs are eariler than today durring the tool check out function.The possible
+                values are:N = No Validation. If N is selected no checks against the PM will occur and no messages will be provided.M = Message. If M is selected the PM's Due Date
+                will be checked, and if the date is not correct a warning message will be provided. The user will have the option of overriding the warning and continue or can
+                stop the operation. P = Prevent. If P is selected the PM's Due Date will be checked, and if the date is not correct a warning message will be provided. The user
+                will have to stop the operation.</comment>
+      </column>
+    </property>
+    <property name="chkOutVPmdue" type="string">
+      <column length="1" name="CHK_OUT_V_PMDUE" not-null="true">
+        <comment>Allow Check Out if Preventative Mainenance is Due: This parameter determines how the system validates against the PM Due date during the tool check out
+                function. This parameter is specific to tool type and can be different for different tool types. The possible values are:N = No Validation. If N is selected no
+                checks against the PM Due date will occur and no messages will be provided during the check out function.M = Message. If M is selected the PM Due date will be
+                checked against today's date, and if the PM Due date is earlier than Today a warning message will be provided. The user will have the option of overriding the
+                warning and check out the tool or can stop the check out operation. This parameter will NOT prevent check out of tools that are past their PM due date.P = Prevent.
+                If P is selected the PM Due date will be checked against today's date, and if the PM Due date is earlier than Today an error message will be provided. The user
+                will have to stop the check out operation. This parameter will prevent check out of tools that are past their PM Due date.</comment>
+      </column>
+    </property>
+    <property name="transOutPmdue" type="string">
+      <column length="1" name="TRANS_OUT_PMDUE" not-null="true">
+        <comment>Allow Check Out if Preventative Mainenance is Due: This parameter determines how the system validates against the PM Due date during the transfer
+                function. This parameter is specific to tool type and can be different for different tool types. The possible values are:N = No Validation. If N is selected no
+                checks against the PM Due date will occur and no messages will be provided during the transfer out function.M = Message. If M is selected the PM Due date will be
+                checked against today's date, and if the PM Due date is earlier than Today a warning message will be provided. The user will have the option of overriding the
+                warning and transfer out the tool or can stop the transfer out operation. This parameter will NOT prevent transfer out of tools that are past their PM due date.P =
+                Prevent. If P is selected the PM Due date will be checked against today's date, and if the PM Due date is earlier than Today an error message will be provided. The
+                user will have to stop the transfer out operation. This parameter will prevent transfer out of tools that are past their PM due date.</comment>
+      </column>
+    </property>
+    <property name="pmDueOnCkIn" type="string">
+      <column length="1" name="PM_DUE_ON_CK_IN" not-null="true">
+        <comment>When set (T)rue, this param warns the user about Multiple PM due dates that are less than today's date upon check in.</comment>
+      </column>
+    </property>
+    <property name="toolMfgOnly" type="string">
+      <column length="1" name="TOOL_MFG_ONLY" not-null="true">
+        <comment>When set (T)rue, the Vendors are limited to Manufacturers only.</comment>
+      </column>
+    </property>
+    <property name="toolFamily" type="string">
+      <column length="80" name="TOOL_FAMILY"/>
+    </property>
+    <property name="toolFamilyValidate" type="string">
+      <column length="1" name="TOOL_FAMILY_VALIDATE" not-null="true"/>
+    </property>
+    <property name="toolNumbersEntered" type="string">
+      <column length="1" name="TOOL_NUMBERS_ENTERED" not-null="true">
+        <comment>Validate Number of Tools entered</comment>
+      </column>
+    </property>
+    <property name="alwPartialTstStationTrans" type="string">
+      <column length="1" name="ALW_PARTIAL_TST_STATION_TRANS" not-null="true"/>
+    </property>
+    <property name="sendWarnDirectToEscid" type="string">
+      <column length="1" name="SEND_WARN_DIRECT_TO_ESCID" not-null="true"/>
+    </property>
+    <property name="calculateToolUsage" type="string">
+      <column length="1" name="CALCULATE_TOOL_USAGE"/>
+    </property>
+    <property name="lockInDateCompleted" type="string">
+      <column length="1" name="LOCK_IN_DATE_COMPLETED" not-null="true"/>
+    </property>
+    <property name="lockCalDueInSup" type="string">
+      <column length="1" name="LOCK_CAL_DUE_IN_SUP" not-null="true"/>
+    </property>
+    <property name="calDueOnRecalcStatus" type="string">
+      <column length="1" name="CAL_DUE_ON_RECALC_STATUS" not-null="true"/>
+    </property>
+    <property name="certReportMtsn" type="java.lang.Long">
+      <column name="CERT_REPORT_MTSN" precision="10" scale="0"/>
+    </property>
+    <property name="gageValidate" type="string">
+      <column length="1" name="GAGE_VALIDATE" not-null="true">
+        <comment>Lookup Validation Tool Number: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                the field will be accepted)L = Look up (any tool, including blank, will be checked against the appropriate Master table within TIPQA(TM) and if not found the
+                system will query the user 'The tool you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the
+                data.V = Validate (there must be a tool and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in tool
+                the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="alwRecToolIfCalFail" type="string">
+      <column length="1" name="ALW_REC_TOOL_IF_CAL_FAIL" not-null="true"/>
+    </property>
+    <property name="chkOutIfCalFail" type="string">
+      <column length="1" name="CHK_OUT_IF_CAL_FAIL" not-null="true"/>
+    </property>
+    <property name="chkOutVIfCalFail" type="string">
+      <column length="1" name="CHK_OUT_V_IF_CAL_FAIL" not-null="true"/>
+    </property>
+    <property name="transOutIfCalFail" type="string">
+      <column length="1" name="TRANS_OUT_IF_CAL_FAIL" not-null="true"/>
+    </property>
+    <property name="hidePropertyRecordTab" type="string">
+      <column length="1" name="HIDE_PROPERTY_RECORD_TAB" not-null="true"/>
+    </property>
+    <property name="autoSequenceToolnumbers" type="string">
+      <column length="1" name="AUTO_SEQUENCE_TOOLNUMBERS" not-null="true"/>
+    </property>
+    <property name="forceAutoSequenceUse" type="string">
+      <column length="1" name="FORCE_AUTO_SEQUENCE_USE" not-null="true"/>
+    </property>
+    <property name="sendProgramNotification" type="string">
+      <column length="1" name="SEND_PROGRAM_NOTIFICATION" not-null="true"/>
+    </property>
+    <property name="toolNumPrefix" type="string">
+      <column length="12" name="TOOL_NUM_PREFIX"/>
+    </property>
+    <property name="toolNumIndex" type="long">
+      <column name="TOOL_NUM_INDEX" not-null="true" precision="10" scale="0"/>
+    </property>
+    <property name="chkOutCustomerCalDue" type="string">
+      <column length="1" name="CHK_OUT_CUSTOMER_CAL_DUE" not-null="true"/>
+    </property>
+    <property name="chkOutCustIfCalFail" type="string">
+      <column length="1" name="CHK_OUT_CUST_IF_CAL_FAIL" not-null="true"/>
+    </property>
+    <property name="chkOutCustomerPmDue" type="string">
+      <column length="1" name="CHK_OUT_CUSTOMER_PM_DUE" not-null="true"/>
+    </property>
+    <property name="warnIfToolKitCustomer" type="string">
+      <column length="1" name="WARN_IF_TOOL_KIT_CUSTOMER" not-null="true"/>
+    </property>
+    <property name="calcCalibFreqEndOfMonth" type="string">
+      <column length="1" name="CALC_CALIB_FREQ_END_OF_MONTH" not-null="true"/>
+    </property>
+    <property name="contractValidate" type="string">
+      <column length="1" name="CONTRACT_VALIDATE" not-null="true"/>
+    </property>
+    <property name="projectValidate" type="string">
+      <column length="1" name="PROJECT_VALIDATE" not-null="true"/>
+    </property>
+    <property name="editProject" type="string">
+      <column length="1" name="EDIT_PROJECT" not-null="true"/>
+    </property>
+    <property name="editContract" type="string">
+      <column length="1" name="EDIT_CONTRACT" not-null="true"/>
+    </property>
+    <property name="useProjectToProgram" type="string">
+      <column length="1" name="USE_PROJECT_TO_PROGRAM" not-null="true"/>
+    </property>
+    <property name="completedByValidate" type="string">
+      <column length="1" name="COMPLETED_BY_VALIDATE" not-null="true"/>
+    </property>
+    <property name="excludeManufacturerSn" type="string">
+      <column length="1" name="EXCLUDE_MANUFACTURER_SN" not-null="true"/>
+    </property>
+    <property name="ccPrimaryLocationContact" type="string">
+      <column length="1" name="CC_PRIMARY_LOCATION_CONTACT" not-null="true"/>
+    </property>
+    <property name="ccSecondaryLocationContact" type="string">
+      <column length="1" name="CC_SECONDARY_LOCATION_CONTACT" not-null="true"/>
+    </property>
+    <property name="ccAlternateLocationContact" type="string">
+      <column length="1" name="CC_ALTERNATE_LOCATION_CONTACT" not-null="true"/>
+    </property>
+    <property name="manageCalibByStatus" type="string">
+      <column length="1" name="MANAGE_CALIB_BY_STATUS" default="'N'"/>
+    </property>
+    <property name="lockWarehouse" type="string">
+      <column length="1" name="LOCK_WAREHOUSE" default="'F'" not-null="true">
+        <comment>If checked, warehouse field will be readonly</comment>
+      </column>
+    </property>
+    <property name="warehouseValidate" type="string">
+      <column length="1" name="WAREHOUSE_VALIDATE" default="'O'" not-null="true">
+          <comment>Lookup Validation Warehouse: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+              the field will be accepted)L = Look up (any warehouse, including blank, will be checked against the appropriate Master table within TIPQA(TM) and if not found the
+              system will query the user 'The warehouse you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the
+              data.V = Validate (there must be a warehouse and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in tool
+              the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="requireToolClass" type="string">
+      <column length="1" name="REQUIRE_TOOL_CLASS" not-null="true" default="'F'" >
+        <comment>
+            Define validation type required for 'Assset Classification'.
+        </comment>
+      </column>
+    </property>
+    <one-to-one name="gtTypeExt" cascade="all" />
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_TYPE_PK" ON "GT_TYPE" ("GT_TYPE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_TYPE001" ON "GT_TYPE" ("GTYPE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "GT_TYPE002" ON "GT_TYPE" ("GTYPE", "TYPE_REV") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "GT_TYPE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "GT_TYPE_TRG" 
+      BEFORE INSERT ON GT_TYPE
+      FOR EACH ROW 
+       WHEN ((NEW.GT_TYPE_PK IS NULL) OR (NEW.GT_TYPE_PK &lt; 1)) BEGIN
+        :NEW.GT_TYPE_PK := GT_TYPE_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

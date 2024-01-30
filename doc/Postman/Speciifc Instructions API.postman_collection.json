@@ -1,0 +1,120 @@
+{
+	"info": {
+		"_postman_id": "ab7aca1f-d34a-4035-b5c0-b03e48a16ca3",
+		"name": "Speciifc Instructions API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/createOrUpdateSpecificInstruction",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"businessUnit\": \"PRD\",\n    \"transType\": \"A\",\n    \"snSpecificInstructions\": [\n        {\n            \"operationCode\": \"MHS10.28.21.1\",\n            \"stepOrder\": 100,\n            \"stepOrderSub\": 1,\n            \"specificInstructionText\": \"This is a test 2\",\n            \"visibleAttachment\": {\n                \"filename\": \"visibleImage.jpg\",\n                \"url\" :\"https://images.unsplash.com/photo-1635100513069-5e89827da127?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=680&q=80\"\n            },\n            \"attachmentList\": [\n                {\n                \"filename\": \"normalImage1.jpg\",\n                \"url\" :\"https://images.unsplash.com/photo-1635100513069-5e89827da127?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=680&q=80\"\n                },\n                {\n                \"filename\": \"normalImage2.jpg\",\n                \"url\" :\"https://images.unsplash.com/photo-1635925088780-6c1c8e55a19e?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=687&q=80\"\n                }\n            ]\n        },\n        {\n            \"operationCode\": \"MHS10.28.21.1\",\n            \"stepOrder\": 100,\n            \"stepOrderSub\": 2,\n            \"specificInstructionText\": \"This is a test for 100 and 2\"\n        }\n    ]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/createOrUpdateSpecificInstruction",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"createOrUpdateSpecificInstruction"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/createOrUpdateSpecificInstruction Delete",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"businessUnit\": \"PRD\",\n    \"transType\": \"I\",\n    \"snSpecificInstructions\": [\n        {\n            \"operationCode\": \"MHS10.28.21.1\",\n            \"stepOrder\": 100,\n            \"stepOrderSub\": 2\n        }\n    ]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/createOrUpdateSpecificInstruction",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"createOrUpdateSpecificInstruction"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/querySpecificInstruction",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"businessUnit\": \"PRD\",\n    \"transType\": \"A\",\n    \"snSpecificInstructions\": [\n        {\n            \"operationCode\": \"MHS10.28.21.1\",\n            \"stepOrder\": 100,\n            \"stepOrderSub\": 1,\n            \"specificInstructionText\": \"This is a test\",\n            \"visibleAttachment\": {\n                \"filename\": \"visibleImage.jpg\",\n                \"url\" :\"https://images.unsplash.com/photo-1635100513069-5e89827da127?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=680&q=80\"\n            },\n            \"attachmentList\": [\n                {\n                \"filename\": \"normalImage1.jpg\",\n                \"url\" :\"https://images.unsplash.com/photo-1635100513069-5e89827da127?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=680&q=80\"\n                },\n                {\n                \"filename\": \"normalImage2.jpg\",\n                \"url\" :\"https://images.unsplash.com/photo-1635925088780-6c1c8e55a19e?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=687&q=80\"\n                }\n            ]\n        }\n    ]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/createOrUpdateSpecificInstruction",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"createOrUpdateSpecificInstruction"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

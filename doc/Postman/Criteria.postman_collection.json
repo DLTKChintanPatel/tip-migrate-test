@@ -1,0 +1,45 @@
+{
+	"info": {
+		"_postman_id": "cd43d213-d937-4ead-9784-06ac803ebcf0",
+		"name": "Criteria",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "updateRICriteriaRelation",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"criteriaCodesList\" : [\"CCC1\"],     //List of criteria codes\r\n    \"rStatus\"       : \"A\",              // Can only be either A or I\r\n    \"businessUnit\"  : \"PRD\",            //TIPQA business unit in upper case\r\n    \"clauseCode\"    : \"CLAUSE_CODE\",    //Uppercase value of an existing Commodity Code in TIPQA.. If provided the API will update the commodity to common criteria relation\r\n    \"commodityCode\" : \"COMM_CODE\",      //Uppercase value of an existing Commodity Code in TIPQA.. If provided the API will update the commodity to common criteria relation\r\n    \"partGroup\"     : \"PART_GROUP\",     //Uppercase value of an existing part group in TIPQA.. If provided the API will update the part group to common criteria relation\r\n    \"warehouse\"     :  \"WHOUSE\",        //Uppercase value of an existing warehouse in TIPQA. Optional - If not specified, the warehouse will be null in the relation records\r\n    \"critCodeOrder\" :   \"1\"             //The desired criteria display order when the relations are applied in RI. Optional and when not specified, the system will default to 0.\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/updateRICriteriaRelation",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"updateRICriteriaRelation"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

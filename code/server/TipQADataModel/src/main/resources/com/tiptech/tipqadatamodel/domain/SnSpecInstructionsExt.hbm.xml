@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated April 24, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt" optimistic-lock="version" table="SN_SPEC_INSTRUCTIONS_EXT">
+        <comment>SN_SPECIFIC_INSTRUCTIONS_EXT</comment>
+        <id name="snSpecInstructionsPk" type="long">
+            <column name="SN_SPEC_INSTRUCTIONS_PK" precision="10" scale="0"/>
+        </id>
+        <property name="specInstSn" type="long">
+            <column name="SPEC_INST_SN" precision="10" scale="0" not-null="true"/>
+        </property>
+        <property name="specInstRev" type="long">
+            <column name="SPEC_INST_REV" precision="10" scale="0" not-null="true"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="planNumber" type="java.lang.Long">
+            <column name="PLAN_NUMBER" precision="10" scale="0" not-null="true" default="0"/>
+        </property>
+        <property name="planApprovalStatus" type="string">
+            <column length="8" name="PLAN_APPROVAL_STATUS"/>
+        </property>
+        <property name="planRevision" type="java.lang.Long">
+            <column name="PLAN_REVISION" precision="10" scale="0" not-null="true" default="0"/>
+        </property>
+        <property name="approvalMtsn" type="java.lang.Long">
+            <column name="APPROVAL_MTSN" precision="10" scale="0">
+            </column>
+        </property>
+        <property name="attachGrpAppr" type="java.lang.Long">
+            <column name="ATTACH_GRP_APPR" precision="10" scale="0">
+            </column>
+        </property>
+        <property name="recordChanged" type="string">
+            <column name="RECORD_CHANGED" length="1" default="'F'">
+            </column>
+        </property>
+    </class>
+
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "SN_SPEC_INSTRUCTIONS_EXT_PK" ON "SN_SPEC_INSTRUCTIONS_EXT" ("SN_SPEC_INSTRUCTIONS_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SN_SPEC_INSTRUCTIONS_EXT001" ON "SN_SPEC_INSTRUCTIONS_EXT" ("SPEC_INST_SN", "SPEC_INST_REV", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "SN_SPEC_INSTRUCTIONS_EXT002" ON "SN_SPEC_INSTRUCTIONS_EXT" ("PLAN_NUMBER", "PLAN_REVISION")
+        </create>
+        <drop></drop>
+    </database-object>
+
+</hibernate-mapping>
