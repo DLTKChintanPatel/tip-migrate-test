@@ -1,0 +1,103 @@
+// LINT_TAG 235A6A2A7122E536AF2A3F12E4D6063C2DD2E7A8F9FA241D8A10B1CC68917F9E
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.DmAppr;
+import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
+import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
+import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+/**
+ *
+ * @author Pankaj
+ */
+@Repository(value="DmApprDAO")
+@Transactional
+public class DmApprDAO extends BaseDAO{
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    
+    public List<DmAppr> getDmAppr(List<String> businessUnits, long dmsn){
+       
+       Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmAppr.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("dmsn", dmsn));
+        cr.addOrder(Order.asc("asmntOrder"));
+        cr.addOrder(Order.asc("dmApprPk"));
+//        cr.addOrder(Order.asc("docRev"));
+//        cr.addOrder(Order.asc("presp"));
+       List<DmAppr> list = cr.list();
+        return list;
+   }
+    
+    public DmAppr getDmAppr(long dmsn, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmAppr.class);
+        cr.add(Restrictions.eq("dmsn", dmsn));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        //cr.add(Restrictions.eq("RStatus", "A"));
+        DmAppr response = (DmAppr) cr.uniqueResult();
+        return response;
+    }
+    
+    public DmAppr getDmAppr(long dmsn, String presp, String docRev, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmAppr.class);
+        cr.add(Restrictions.eq("dmsn", dmsn));
+        cr.add(Restrictions.eq("presp", presp));
+        cr.add(Restrictions.eq("docRev", docRev));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        //cr.add(Restrictions.eq("RStatus", "A"));
+        DmAppr response = (DmAppr) cr.uniqueResult();
+        return response;
+    }
+    
+     public Boolean deleteDmAppr(long dmsn,String presp,String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM DM_APPR \n"
+                + "WHERE   DMSN =:DMSN AND  PRESP = :PRESP AND BUSINESS_UNIT=:BUSINESSUNIT");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("DMSN", dmsn);
+        query.setParameter("PRESP", presp);
+        query.setParameter("BUSINESSUNIT", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
+     
+    public List<DmTypeToAprovals> getDmApprToType(List<String> businessUnits, String dmTypeCode){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmTypeToAprovals.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("dmTypeCode", dmTypeCode));
+        List<DmTypeToAprovals> list = cr.list();
+        return list;
+   }
+    
+    public List<DmCatToAprovals> getDmApprToCat(List<String> businessUnits, List<String> dmCategory){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmCatToAprovals.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.in("dmCategory", dmCategory));
+        List<DmCatToAprovals> list = cr.list();
+        return list;
+   }
+}

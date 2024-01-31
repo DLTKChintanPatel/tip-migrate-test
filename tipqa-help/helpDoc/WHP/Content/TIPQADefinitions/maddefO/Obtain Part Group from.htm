@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:lastBlockDepth="4" MadCap:lastHeight="305" MadCap:lastWidth="1341">
+    <head>&#160;</head>
+    <body>
+        <h1>
+            <MadCap:keyword term="Obtain" />Obtain Part Group from Item Master and Update Receiver When Starting an Inspection</h1>
+        <p style="color: #000000;font-weight: normal;">When <b>checked</b> (true) the system will look to the TIPQA™ Item Master to determine the Part Group for a receiver and update the receiver upon starting the inspection.</p>
+        <ol style="list-style-type: lower-alpha;">
+            <li style="color: #000000;font-weight: normal;">If the receiver has Part Group "X" and the Item Master for the Part Number says "Y".  The Part Group on the RI record would be changed to "Y" prior to determining any inspection requirements.  This would include Skip lot and common criteria.</li>
+            <li style="color: #000000;font-weight: normal;">If the Receive Part Group is NULL and the Item Master has Part Group "Y" the RI record will be updated to "Y" and all inspection criteria would be based off this Part Group.</li>
+            <li style="color: #000000;font-weight: normal;">If the receiver had Part Group "Z"  and the Item Master is NULL, the receiver would use part group "Null".</li>
+        </ol>
+        <p style="color: #000000;font-weight: normal;">When <b>unchecked</b> (false) the system will function as presently designed.</p>
+    </body>
+</html>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.ZNextId" optimistic-lock="version" table="Z_NEXT_ID">
+    <comment>System Table used to maintain the next unique ID for each of the specified tables. The TABLE_NAME.FIELD_NAME is usually a unique key within the system and can be
+        queried to find the maximum current value. For example: select max(FIELD_NAME) from TABLE_NAME;The exceptions to this rule are the criteria tables were the Common/Specific
+        Criteria ID's should not duplicate. For example: RI_CRITERIA.CRIT_SN and RI_COMM_CRIT.CRIT_SN will never be equal. CRIT_SN is unique between the 2 tables.NOTE: This table
+        used to be named G_NEXT_ID prior to 6.6.4 sp1.</comment>
+    <id name="ZNextIdPk" type="long">
+      <column name="Z_NEXT_ID_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">Z_NEXT_ID_SEQ</param>
+      </generator>
+    </id>
+    <property name="tableName" type="string">
+      <column length="32" name="TABLE_NAME" not-null="true">
+        <comment>TIPQA(tm) Application Table Name</comment>
+      </column>
+    </property>
+    <property name="fieldName" type="string">
+      <column length="32" name="FIELD_NAME" not-null="true">
+        <comment>TIPQA(tm) Application Field Name</comment>
+      </column>
+    </property>
+    <property name="nextId" type="long">
+      <column name="NEXT_ID" not-null="true" precision="10" scale="0">
+        <comment>The next unique id that will be used for the table/field combination. This can usually be calculated to be MAX(FIELD_NAME) + 1 from TABLE_NAME.Note that
+                if external data entry or data conversion is being performed, the appropriate NEXT_ID information should be updated.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "Z_NEXT_ID_PK" ON "Z_NEXT_ID" ("Z_NEXT_ID_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "Z_NEXT_ID001" ON "Z_NEXT_ID" ("TABLE_NAME", "FIELD_NAME", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "Z_NEXT_ID_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "Z_NEXT_ID_TRG" 
+      BEFORE INSERT ON Z_NEXT_ID
+      FOR EACH ROW 
+       WHEN ((NEW.Z_NEXT_ID_PK IS NULL) OR (NEW.Z_NEXT_ID_PK &lt; 1)) BEGIN
+        :NEW.Z_NEXT_ID_PK := Z_NEXT_ID_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

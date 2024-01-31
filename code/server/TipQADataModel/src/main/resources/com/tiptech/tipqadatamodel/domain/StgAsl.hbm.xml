@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.StgAsl" optimistic-lock="version" table="STG_ASL">
+        <id name="id" type="long">
+            <column name="ASL_ID" precision="10" scale="0" not-null="true"/>
+            <generator class="native">
+                <param name="sequence">STG_ASL_SEQ</param>
+            </generator>
+        </id>
+        <!--vendorNumber-->
+        <property name="supplierNumber" type="string">
+            <column length="30" name="SUPPLIER_NUMBER">
+                <comment>Supplier: The number denoting the Supplier associated with a material receipt.</comment>
+            </column>
+        </property>
+        <!--siteCode-->
+        <property name="siteCode" type="string">
+            <column length="15" name="SITE_CODE" not-null="true"/>
+        </property>
+        <!--partNumber-->
+        <property name="partNumber" type="string">
+            <column length="50" name="PART_NUMBER" not-null="true"/>
+        </property>
+        <property name="status" type="string">
+            <column length="20" name="SUPPLIER_STATUS" not-null="true"/>
+        </property>
+        <property name="commodityCode" type="string">
+            <column length="81" name="COMMODITY_CODE">
+                <comment>Commodity Code: A user-defined unique code to denote or group similar parts into a broader classification of inspection requirements. Usually, this code
+                    is passed over to TIPQA(TM) as part of the Item Master from the interface with the host MRP/ERP system.</comment>
+            </column>
+        </property>
+        <!--common-->
+        <!--transactionType-->
+        <property name="transType" type="string">
+            <column length="1" name="TRANS_TYPE" not-null="true" default="'A'">
+                <comment>Transaction Type.A = AddD = DeleteU = Update</comment>
+            </column>
+        </property>
+        <!--rStatus-->
+        <property name="rStatus" type="string">
+            <column length="1" name="R_STATUS" not-null="true" default="'A'"/>
+        </property>
+        <!--businessUnit-->
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+        </property>
+
+        <!--errorCode-->
+        <property name="errorCode" type="java.lang.Integer">
+            <column name="ERROR_CODE" precision="1" scale="0"/>
+        </property>
+        <!--errorMsg-->
+        <property name="errorMsgClob" type="clob">
+            <column name="ERROR_MSG"/>
+        </property>
+
+        <!--hostImportedAt-->
+        <property name="hostImportedAt" type="timestamp">
+            <column length="7" name="HOST_LAST_IMPORT_DATE" not-null="true"  />
+        </property>
+        <!--hostModifiedAt-->
+        <property name="hostModifiedAt" type="timestamp">
+            <column length="7" name="HOST_LAST_MODIFIED_DATE" />
+        </property>
+        <!--hostMrpType-->
+        <property name="hostMrpType" type="string">
+            <column length="20" name="HOST_MRP_TYPE" not-null="true" default="'TIPQA'"/>
+        </property>
+        <!--hostOrganization-->
+        <property name="hostOrganization" type="string">
+            <column length="10" name="HOST_ORGANIZATION"/>
+        </property>
+
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "STG_ASL_PK" ON "STG_ASL" ("ASL_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE INDEX "STG_ASL001" ON "STG_ASL" ("BUSINESS_UNIT", "R_STATUS", "TRANS_TYPE")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "STG_ASL_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "STG_ASL_TRG" 
+      BEFORE INSERT ON STG_ASL
+      FOR EACH ROW 
+       WHEN ((NEW.ASL_ID IS NULL) OR (NEW.ASL_ID &lt; 1)) BEGIN
+       :NEW.ASL_ID := STG_ASL_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.DmCustomData" table="DM_CUSTOM_DATA" optimistic-lock="version">
+        <id name="DmCustomDataPk" type="long">
+            <column name="DM_CUSTOM_DATA_PK" precision="10" scale="0" />
+            <generator class="native">
+                <param name="sequence">DM_CUSTOM_DATA_SEQ</param>
+            </generator>
+        </id>
+        <property name="textValue" type="string">
+            <column name="TEXT_VALUE" length="255"/>
+        </property>
+        <property name="numberValue" type="big_decimal">
+            <column name="NUMBER_VALUE" precision="14" scale="4"/>
+        </property>
+        <property name="dateValue" type="timestamp">
+            <column name="DATE_VALUE" />
+        </property>
+        <property name="textMtsn" type="long">
+            <column name="TEXT_MTSN" precision="10" scale="0" not-null="true"/>
+        </property>
+        <property name="attachmentGrp" type="long">
+            <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true"/>
+        </property>
+        <property name="startTime" type="timestamp">
+            <column name="START_TIME"/>
+        </property>
+        <property name="endTime" type="timestamp">
+            <column name="END_TIME"/>
+        </property>
+        <property name="elapsedTime" type="long">
+            <column name="ELAPSED_TIME" precision="10" scale="0"/>
+        </property>
+        <property name="whoModified" type="string">
+            <column name="WHO_MODIFIED" length="8" />
+        </property>
+        <property name="dateModified" type="timestamp">
+            <column name="DATE_MODIFIED" />
+        </property>
+        <property name="revision" type="long">
+            <column name="REVISION" precision="10" scale="0" not-null="true" />
+        </property>
+        <property name="dmsn" type="long">
+            <column name="DMSN" precision="10" scale="0" not-null="true" />
+        </property>
+        <property name="GUiElementsFk" type="long">
+            <column name="G_UI_ELEMENTS_FK" precision="10" scale="0" not-null="true" />
+        </property>
+        <property name="elementId" type="long">
+            <column name="ELEMENT_ID" precision="10" scale="0" not-null="true" />
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+        </property>
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "DM_CUSTOM_DATA_PK" ON "DM_CUSTOM_DATA" ("DM_CUSTOM_DATA_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "DM_CUSTOM_DATA001" ON "DM_CUSTOM_DATA" ("BUSINESS_UNIT", "DMSN", "ELEMENT_ID", "REVISION")
+        </create>
+        <drop></drop>
+    </database-object>
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "DM_CUSTOM_DATA_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE TRIGGER "DM_CUSTOM_DATA_TRG" BEFORE INSERT ON DM_CUSTOM_DATA FOR EACH ROW  WHEN ((NEW.DM_CUSTOM_DATA_PK IS NULL) OR (NEW.DM_CUSTOM_DATA_PK = 0)) BEGIN :NEW.DM_CUSTOM_DATA_PK := DM_CUSTOM_DATA_SEQ.NEXTVAL; END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

@@ -1,0 +1,2602 @@
+// LINT_TAG 49FFADBCCA67410B5777AED9F586A002D451F233F9240CF76908428FBDB7788
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.AcExportClassification;
+import com.tiptech.tipqadatamodel.domain.AcGtAccess;
+import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
+import com.tiptech.tipqadatamodel.domain.AcIdAssociationAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRel;
+import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRelAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRelAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRelAudit;
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExt;
+import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
+import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
+import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
+import com.tiptech.tipqadatamodel.domain.GCountryCode;
+import com.tiptech.tipqadatamodel.domain.GDepartments;
+import com.tiptech.tipqadatamodel.domain.GMotd;
+import com.tiptech.tipqadatamodel.domain.GMotdLastRead;
+import com.tiptech.tipqadatamodel.domain.GProgramCodeRel;
+import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
+import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
+import com.tiptech.tipqadatamodel.domain.TmWorkShift;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AcIdCountryCodeRelAuditDTO;
+import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdSecurityGroupDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessBusinessUnitDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessHistoryDTO;
+import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryRespObj;
+import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessBusinessUnitDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessHistoryDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessLoginIdDTO;
+import com.tiptech.tipqadatamodel.dto.ProjectAccessBusinessUnitDTO;
+import com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
+import com.tiptech.tipqadatamodel.dto.SecurityGroupAllBusinessUnitsDTO;
+import com.tiptech.tipqadatamodel.dto.SecurityGroupAuditTrailDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Criterion;
+import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.denull;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
+
+@Repository(value = "AccessControlDAO")
+@Transactional
+public class AccessControlDAO extends BaseDAO {
+
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    private final class IS_DEFAULT {
+        public static final String TRUE = "T";
+        public static final String FALSE = "F";
+    }
+
+    public final class RECORD_STATUS {
+        public static final String ADDED = "ADDED";
+        public static final String REMOVED = "REMOVED";
+        public static final String MODIFIED = "MODIFIED";
+    }
+
+    public List<LoginIdDTO> getLoginIdQueryResult(LoginIdQueryRequestDTO request, int limit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT AC_IDS.AC_IDS_PK, AC_IDS.LOGINID, AC_IDS_BUM.BUSINESS_UNIT, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.DFLT_BUSINESS_UNIT, AC_IDS_BUM.DEPT_NUM,")
+                .append(" AC_IDS_BUM.SUPERVISOR, AC_IDS.INSP_STAMP_ID, AC_IDS_BUM.RESTRICT_CUSTOMER, G_CUSTOMER.CUSTOMER_NAME, AC_IDS.LAST_LOGGED_IN_DATE, AC_IDS.FAILED_LOGINS,")
+                .append(" AC_IDS.CHG_PW_NEXT_LOGIN, AC_IDS.PART_BUYER, AC_IDS.PART_PLANNER, AC_IDS.LOGINID_ALIAS, AC_IDS.PERSONNEL_ID, AC_IDS_BUM.WORK_SHIFT, ")
+                .append(" AC_IDS_BUM.SHOW_PART_COST, AC_IDS_BUM.PRINT_PART_COST, AC_IDS.R_STATUS ")
+                .append(" FROM AC_IDS ")
+                .append(" LEFT OUTER JOIN AC_IDS_BUM ON AC_IDS.LOGINID = AC_IDS_BUM.LOGINID ")
+                .append(" LEFT OUTER JOIN G_CUSTOMER ON AC_IDS_BUM.RESTRICT_CUSTOMER = G_CUSTOMER.CUSTOMER_NUMBER ")
+                .append(" AND AC_IDS_BUM.BUSINESS_UNIT = G_CUSTOMER.BUSINESS_UNIT")
+                .append(" WHERE ")
+                .append(" (1 = 1) ");
+
+        if(!isNullorEmpty(request.getSecurityGroupId())) {
+            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SECGRP_REL WHERE (SECURITY_GROUP like :securityGroupId)");
+
+            if (isNullorEmpty(request.getAccesToBusinessUnit())) {
+                sql.append("))");
+            } else {
+                sql.append("  AND (BUSINESS_UNIT like :accesToBusinessUnit)))");
+            }
+        }
+
+        if (!isNullorEmpty(request.getCountryCodeId())) {
+            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_COUNTRY_CODE_REL WHERE (COUNTRY_CODE like :countryCodeId)))");
+        }
+
+        if (!isNullorEmpty(request.getProject())) {
+            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM G_PROJECT_ID_REL WHERE ");
+            if(request.getProject().contains("%") || request.getProject().contains("_")){
+                sql.append("(PROJECT like :project)");
+            }
+            else{
+                sql.append("(PROJECT = :project)");
+            }
+
+            if (isNullorEmpty(request.getAccesToBusinessUnit())) {
+                sql.append("))");
+            } else {
+                sql.append("  AND (BUSINESS_UNIT like :accesToBusinessUnit)))");
+            }
+        }
+
+        if (!isNullorEmpty(request.getSupplier())) {
+            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SUPPLIER_REL WHERE (SUPPLIER_NUMBER like :supplier)))");
+        }
+
+        if (!isNullorEmpty(request.getSiteCode())) {
+            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SUPPLIER_REL WHERE (SITE_CODE like :siteCode)))");
+        }
+
+        if (!isNullorEmpty(request.getAccesToBusinessUnit())) {
+            sql.append(" AND (AC_IDS_BUM.BUSINESS_UNIT like :accesToBusinessUnit)");
+        }
+
+        if (!isNullorEmpty(request.getDfltBusinessUnit())) {
+            sql.append(" AND (AC_IDS.DFLT_BUSINESS_UNIT like :dfltBusinessUnit)");
+        }
+
+        if (!isNullorEmpty(request.getLoginid())) {
+            sql.append(" AND (AC_IDS.LOGINID like :loginid)");
+        }
+
+        if (!isNullorEmpty(request.getFirstname())) {
+            sql.append(" AND (UPPER(AC_IDS.FIRSTNAME) like UPPER(:firstname))");
+        }
+
+        if (!isNullorEmpty(request.getLastname())) {
+            sql.append(" AND (UPPER(AC_IDS.LASTNAME) like UPPER(:lastname))");
+        }
+
+        if (request.getDepartmentNumber() != null) {
+            sql.append(" AND (AC_IDS_BUM.DEPT_NUM like :departmentNumber)");
+        }
+
+        if (!isNullorEmpty(request.getSupervisorId())) {
+            sql.append(" AND (AC_IDS_BUM.SUPERVISOR like :supervisorId)");
+        }
+
+        if (!isNullorEmpty(request.getRestrictAccessToCustomer())) {
+            sql.append(" AND (AC_IDS_BUM.RESTRICT_CUSTOMER like :restrictAccessToCustomer)");
+        }
+
+        if (!isNullorEmpty(request.getInspStampId())) {
+            sql.append(" AND (AC_IDS.INSP_STAMP_ID like :inspStampId)");
+        }
+
+        if (!isNullorEmpty(request.getEmail())) {
+            sql.append(" AND (AC_IDS.EMAIL like :email)");
+        }
+
+        if (!isNullorEmpty(request.getLoginidAlias())) {
+            sql.append(" AND (AC_IDS.LOGINID_ALIAS like :loginidAlias)");
+        }
+
+        if (request.getLastLoggedInDateFrom() != null) {
+            sql.append(" AND (AC_IDS.LAST_LOGGED_IN_DATE >= :lastLoggedInDateFrom)");
+        }
+
+        if (request.getLastLoggedInDateTo() != null) {
+            sql.append(" AND (AC_IDS.LAST_LOGGED_IN_DATE < :lastLoggedInDateTo)");
+        }
+
+        if (request.getFailedLogins() != null) {
+            sql.append(" AND (AC_IDS.FAILED_LOGINS = :failedLogins)");
+        }
+
+        if (!isNullorEmpty(request.getPersonnelId())) {
+            sql.append(" AND (AC_IDS.PERSONNEL_ID like :personnelId)");
+        }
+
+        if (!isNullorEmpty(request.getrStatus())) {
+            sql.append(" AND (AC_IDS.R_STATUS = :rStatus)");
+        }
+        //TWJ-7626-Requirement-3
+        if(!isNullorEmpty(request.getrStatus()) && "A".equals(request.getrStatus()) && isNullorEmpty((request.getAccesToBusinessUnit()))) {
+            sql.append(" AND (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
+        }
+        //sql.append(" AND (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
+
+        //sql.append(" ORDER BY AC_IDS.LOGINID");
+
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        if (!isNullorEmpty(request.getrStatus())) {
+            query.setParameter("rStatus", request.getrStatus());
+
+        }
+
+        if (!isNullorEmpty(request.getSecurityGroupId())) {
+            query.setParameter("securityGroupId", request.getSecurityGroupId());
+        }
+
+        if (!isNullorEmpty(request.getAccesToBusinessUnit())) {
+            query.setParameter("accesToBusinessUnit", request.getAccesToBusinessUnit());
+        }
+
+        if (!isNullorEmpty(request.getCountryCodeId())) {
+            query.setParameter("countryCodeId", request.getCountryCodeId());
+        }
+
+        if (!isNullorEmpty(request.getProject())) {
+            query.setParameter("project", request.getProject());
+        }
+
+        if (!isNullorEmpty(request.getSupplier())) {
+            query.setParameter("supplier", request.getSupplier());
+        }
+
+        if (!isNullorEmpty(request.getSiteCode())) {
+            query.setParameter("siteCode", request.getSiteCode());
+        }
+
+        if (!isNullorEmpty(request.getDfltBusinessUnit())) {
+            query.setParameter("dfltBusinessUnit", request.getDfltBusinessUnit());
+        }
+
+        if (!isNullorEmpty(request.getLoginid())) {
+            query.setParameter("loginid", request.getLoginid());
+        }
+
+        if (!isNullorEmpty(request.getFirstname())) {
+            query.setParameter("firstname", request.getFirstname());
+        }
+
+        if (!isNullorEmpty(request.getLastname())) {
+            query.setParameter("lastname", request.getLastname());
+        }
+
+        if (!isNullorEmpty(request.getDepartmentNumber())) {
+            query.setParameter("departmentNumber", request.getDepartmentNumber());
+        }
+
+        if (!isNullorEmpty(request.getSupervisorId())) {
+            query.setParameter("supervisorId", request.getSupervisorId());
+        }
+
+        if (!isNullorEmpty(request.getRestrictAccessToCustomer())) {
+            query.setParameter("restrictAccessToCustomer", request.getRestrictAccessToCustomer());
+        }
+
+        if (!isNullorEmpty(request.getInspStampId())) {
+            query.setParameter("inspStampId", request.getInspStampId());
+        }
+
+        if (!isNullorEmpty(request.getEmail())) {
+            query.setParameter("email", request.getEmail());
+        }
+
+        if (!isNullorEmpty(request.getLoginidAlias())) {
+            query.setParameter("loginidAlias", request.getLoginidAlias());
+        }
+
+        if (request.getLastLoggedInDateFrom() != null) {
+            query.setParameter("lastLoggedInDateFrom", request.getLastLoggedInDateFrom());
+        }
+
+        if (request.getLastLoggedInDateTo() != null) {
+            query.setParameter("lastLoggedInDateTo", request.getLastLoggedInDateTo());
+        }
+
+        if (request.getFailedLogins() != null) {
+            query.setParameter("failedLogins", request.getFailedLogins());
+        }
+
+        if (!isNullorEmpty(request.getPersonnelId())) {
+            query.setParameter("personnelId", request.getPersonnelId());
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
+
+        List<Object[]> queryResult = query.list();
+        List<LoginIdDTO> response = new ArrayList();
+        for (Object[] element : queryResult) {
+            LoginIdDTO record = new LoginIdDTO(element);
+            response.add(record);
+        }
+
+        return response;
+    }
+
+    public List<LoginIdSupplierAccessDTO> getLoginIdSupplierAccess(
+            String loginid, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT AISR.AC_ID_SUPPLIER_REL_PK, AISR.SUPPLIER_NUMBER, GV.V_NAME, ");
+        sql.append(" AISR.SITE_CODE, AISR.IS_DEFAULT, AISR.WHO_MODIFIED, AISR.DATE_MODIFIED ");
+        sql.append(" FROM AC_ID_SUPPLIER_REL AISR ");
+        sql.append(" LEFT JOIN G_VENDOR GV ON (AISR.SUPPLIER_NUMBER = GV.V_NUMBER) ");
+        sql.append(" AND (GV.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append(" WHERE AISR.LOGINID = :loginid ");
+        sql.append(" AND AISR.BUSINESS_UNIT = :businessUnit");
+        sql.append(" ORDER BY AISR.SUPPLIER_NUMBER ASC ");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnitList", businessUnitList);
+
+        List<Object[]> resultList = query.list();
+
+        List<LoginIdSupplierAccessDTO> result = resultList
+                .stream()
+                .map(loginIdSupplierSingleResult -> new LoginIdSupplierAccessDTO(loginIdSupplierSingleResult))
+                .collect(Collectors.toList());
+
+        return result;
+
+    }
+
+    public LoginIdSupplierAccessDTO saveLoginIdSupplierAccess
+            (String loginid, String businessUnit, String supplier, String siteCode, String whoModified, String isDefault) throws Exception {
+        boolean isFirst = isFirstSupplierAccess(loginid, businessUnit);
+
+        if (isFirst && (!isDefault.equals(IS_DEFAULT.TRUE))) {
+            throw new IllegalStateException("First supplier access must be default");
+        }
+
+        AcIdSupplierRel acIdSupplierRel = new AcIdSupplierRel();
+        acIdSupplierRel.setLoginid(loginid);
+        acIdSupplierRel.setSupplierNumber(supplier);
+        acIdSupplierRel.setSiteCode(siteCode);
+        acIdSupplierRel.setBusinessUnit(businessUnit);
+        acIdSupplierRel.setIsDefault(isDefault);
+        acIdSupplierRel.setDateModified(dateUtils.getCurrentUTCDate());
+        acIdSupplierRel.setWhoModified(whoModified);
+        acIdSupplierRel.setRecordStatus(RECORD_STATUS.ADDED);
+
+        AcIdSupplierRelAudit acIdSupplierRelAudit = new AcIdSupplierRelAudit(acIdSupplierRel);
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(acIdSupplierRel);
+            // updateAcIdSupplierAudit(supplier, businessUnit);
+
+            if (!isFirst && isDefault.equals(IS_DEFAULT.TRUE)) {
+                clearDefaultSupplierAccess(loginid, businessUnit, whoModified, session);
+            }
+            session.save(acIdSupplierRelAudit);
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+
+        LoginIdSupplierAccessDTO response = new LoginIdSupplierAccessDTO();
+        response.setAcIdSupplierRelPk(new BigDecimal(acIdSupplierRel.getaCIdSupplierRelPk()));
+        response.setSupplier(acIdSupplierRel.getSupplierNumber());
+        response.setSiteCode(acIdSupplierRel.getSiteCode());
+        response.setDateModified(acIdSupplierRel.getDateModified());
+        response.setWhoModified(acIdSupplierRel.getWhoModified());
+        response.setIsDefault(acIdSupplierRel.getIsDefault());
+
+        return response;
+    }
+
+    private boolean isFirstSupplierAccess(String loginid, String businessUnit) {
+        Criteria criteria = sessionFactory.getCurrentSession().createCriteria(AcIdSupplierRel.class);
+        criteria.add(Restrictions.eq("loginid", loginid));
+        criteria.add(Restrictions.eq("businessUnit", businessUnit));
+
+        return criteria.list().size() == 0;
+    }
+
+    public void deleteLoginIdSupplierAccess(Long acIdSupplierRelPk, String whoModified) throws Exception {
+        AcIdSupplierRel acIdSupplierRel = getAcIdSupplierRelByPk(acIdSupplierRelPk);
+        AcIdSupplierRelAudit acIdSupplierRelAudit = new AcIdSupplierRelAudit(acIdSupplierRel);
+
+        acIdSupplierRelAudit.setRecordStatus(RECORD_STATUS.REMOVED);
+        acIdSupplierRelAudit.setWhoModified(whoModified);
+        acIdSupplierRelAudit.setDateModified(dateUtils.getCurrentUTCDate());
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(acIdSupplierRel);
+            session.saveOrUpdate(acIdSupplierRelAudit);
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+    }
+
+    private AcIdSupplierRel getAcIdSupplierRelByPk(Long acIdSupplierRelPk) {
+        Criteria criteria = sessionFactory.getCurrentSession().createCriteria(AcIdSupplierRel.class);
+        criteria.add(Restrictions.eq("aCIdSupplierRelPk", acIdSupplierRelPk));
+        AcIdSupplierRel acIdSupplierRel = (AcIdSupplierRel) criteria.list().get(0);
+        return acIdSupplierRel;
+    }
+
+    public List<LoginIdSupplierAccessHistoryDTO> getLoginIdSupplierAccessHistory
+            (String loginid, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT SRA.DATE_MODIFIED, SRA.WHO_MODIFIED, SRA.SUPPLIER_NUMBER, ");
+        sql.append(" GV.V_NAME, SRA.SITE_CODE, SRA.RECORD_STATUS ");
+        sql.append(" FROM AC_ID_SUPPLIER_REL_AUDIT SRA, G_VENDOR GV ");
+        sql.append(" WHERE (SRA.SUPPLIER_NUMBER = GV.V_NUMBER) ");
+        sql.append(" AND (SRA.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append(" AND (SRA.LOGINID = :loginid) ");
+        sql.append(" ORDER BY SRA.DATE_MODIFIED ");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+        query.setParameterList("businessUnitList", businessUnitList);
+
+        List<Object[]> resultList = query.list();
+
+        List<LoginIdSupplierAccessHistoryDTO> result = resultList
+                .stream()
+                .map(loginIdSupplierAccessHistory -> new LoginIdSupplierAccessHistoryDTO(
+                        loginIdSupplierAccessHistory
+                ))
+                .collect(Collectors.toList());
+
+        return result;
+    }
+
+    public List<LoginIdSupplierAccessBusinessUnitDTO> getLoginIdSupplierAccessAllBusinessUnits
+            (String loginid, List<String> businessUnitList) throws Exception {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT REL.BUSINESS_UNIT, BUM.ALLOW_BU_ACCESS, REL.LOGINID, ");
+        sql.append(" REL.SUPPLIER_NUMBER, GV.V_NAME, REL.SITE_CODE ");
+        sql.append(" FROM AC_ID_SUPPLIER_REL REL, G_VENDOR GV, AC_IDS_BUM BUM ");
+        sql.append(" WHERE (REL.SUPPLIER_NUMBER = GV.V_NUMBER) ");
+        sql.append(" AND (REL.LOGINID = :loginid) ");
+        sql.append(" AND (REL.BUSINESS_UNIT = GV.BUSINESS_UNIT) ");
+        sql.append(" AND (BUM.BUSINESS_UNIT = REL.BUSINESS_UNIT) ");
+//        sql.append(" AND (BUM.ALLOW_BU_ACCESS = 'T'");
+        sql.append(" AND (BUM.LOGINID = :loginid) ");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+//        query.setParameterList("businessUnitList", businessUnitList);
+
+        List<Object[]> resultList = query.list();
+
+        List<LoginIdSupplierAccessBusinessUnitDTO> result = resultList
+                .stream()
+                .map(businessUnitRow -> new LoginIdSupplierAccessBusinessUnitDTO(businessUnitRow))
+                .collect(Collectors.toList());
+
+        return result;
+    }
+
+    private void clearDefaultSupplierAccess
+            (String loginid, String businessUnit, String whoModified, Session session) throws Exception {
+        AcIdSupplierRel acIdSupplierRel = getDefaultAcIdSupplierRel(loginid, businessUnit, session);
+        acIdSupplierRel.setWhoModified(whoModified);
+        acIdSupplierRel.setDateModified(dateUtils.getCurrentUTCDate());
+        acIdSupplierRel.setRecordStatus(RECORD_STATUS.MODIFIED);
+        acIdSupplierRel.setIsDefault(IS_DEFAULT.FALSE);
+
+        AcIdSupplierRelAudit acIdSupplierRelAudit = new AcIdSupplierRelAudit(acIdSupplierRel);
+
+        session.saveOrUpdate(acIdSupplierRel);
+        session.saveOrUpdate(acIdSupplierRelAudit);
+    }
+
+    private AcIdSupplierRel getDefaultAcIdSupplierRel(String loginid, String businessUnit, Session session) {
+        Criteria criteria = session.createCriteria(AcIdSupplierRel.class);
+        criteria
+                .add(Restrictions.eq("loginid", loginid))
+                .add(Restrictions.eq("businessUnit", businessUnit))
+                .add(Restrictions.eq("isDefault", IS_DEFAULT.TRUE));
+
+        return (AcIdSupplierRel) criteria.list().get(0);
+    }
+
+    public void setDefaultLoginIdSupplierAccess
+            (String loginid, String businessUnit, Long acIdSupplierRelPk, String whoModified) throws Exception {
+        AcIdSupplierRel acIdSupplierRel = getAcIdSupplierRelByPk(acIdSupplierRelPk);
+        acIdSupplierRel.setIsDefault(IS_DEFAULT.TRUE);
+        acIdSupplierRel.setRecordStatus(RECORD_STATUS.MODIFIED);
+        acIdSupplierRel.setWhoModified(whoModified);
+        acIdSupplierRel.setDateModified(dateUtils.getCurrentUTCDate());
+
+        AcIdSupplierRelAudit acIdSupplierRelAudit = new AcIdSupplierRelAudit(acIdSupplierRel);
+
+        Session session = sessionFactory.openSession();
+
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            clearDefaultSupplierAccess(loginid, businessUnit, whoModified, session);
+            session.saveOrUpdate(acIdSupplierRel);
+            session.saveOrUpdate(acIdSupplierRelAudit);
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+    }
+
+    public List<AcIdSupplierRel> getAcidSupplierRel(String supplier, String siteCode, String loginId, String businessUnit, Boolean siteCodeEnabled) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcIdSupplierRel> criteria = builder.createQuery(AcIdSupplierRel.class);
+        Root<AcIdSupplierRel> acIdSupplierRelRoot = criteria.from(AcIdSupplierRel.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(acIdSupplierRelRoot.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(acIdSupplierRelRoot.get("loginid"), loginId));
+        predicates.add(builder.equal(acIdSupplierRelRoot.get("supplierNumber"), supplier));
+        if (siteCodeEnabled) {
+            predicates.add(builder.equal(acIdSupplierRelRoot.get("siteCode"), siteCode));
+        }
+        criteria.select(acIdSupplierRelRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<AcIdSupplierRel> acIdSupplierRelList = session.createQuery(criteria).getResultList();
+
+        return acIdSupplierRelList;
+    }
+
+    public List<AcIdSupplierRel> getAcidDmSupplierRel(String loginId, String businessUnit, Boolean siteCodeEnabled, Long dmsn) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT AC.* \n");
+        sql.append(" FROM AC_ID_SUPPLIER_REL AC \n");
+        if (siteCodeEnabled) {
+            sql.append(" INNER JOIN G_DM_VENDOR_REL DM ON AC.SUPPLIER_NUMBER = DM.SUPPLIER AND AC.SITE_CODE = DM.SITE_CODE AND AC.BUSINESS_UNIT = DM.BUSINESS_UNIT \n");
+        } else {
+            sql.append(" INNER JOIN G_DM_VENDOR_REL DM ON AC.SUPPLIER_NUMBER = DM.SUPPLIER AND AC.BUSINESS_UNIT = DM.BUSINESS_UNIT \n");
+        }
+        sql.append(" WHERE AC.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" AND AC.LOGINID = :loginId \n");
+        sql.append(" AND DM.DMSN = :dmsn \n");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("loginId", loginId);
+        query.setParameter("dmsn", dmsn);
+
+        List<AcIdSupplierRel> acIdSupplierRelList = query.list();
+
+        return acIdSupplierRelList;
+    }
+
+    public List<SecurityGroupAllBusinessUnitsDTO> getLoginIdSecurityGroupListAllBusinessUnitsData(String loginid){
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT REL.BUSINESS_UNIT, BUM.ALLOW_BU_ACCESS, REL.SECURITY_GROUP, AC.SECURITY_DESC ");
+        sql.append(" FROM AC_ID_SECGRP_REL REL, AC_SECURITY_GROUP AC, AC_IDS_BUM BUM ");
+        sql.append(" WHERE REL.SECURITY_GROUP = AC.SECURITY_GROUP ");
+        sql.append(" AND REL.LOGINID = :LOGINID ");
+        sql.append(" AND REL.BUSINESS_UNIT = AC.BUSINESS_UNIT ");
+        sql.append(" AND BUM.BUSINESS_UNIT = REL.BUSINESS_UNIT ");
+        sql.append(" AND BUM.LOGINID = :LOGINID ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("LOGINID", loginid);
+        List<SecurityGroupAllBusinessUnitsDTO> allBusinessUnits = new ArrayList<SecurityGroupAllBusinessUnitsDTO>();
+
+        List<Object[]> resultList = query.list();
+        for(Object[] element: resultList) {
+            SecurityGroupAllBusinessUnitsDTO record = new SecurityGroupAllBusinessUnitsDTO(element);
+            allBusinessUnits.add(record);
+        }
+        return allBusinessUnits;
+    }
+
+    public List<SecurityGroupAuditTrailDTO> getLoginIdSecurityGroupListAuditTrailData(String loginid, String businessUnit){
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT a.WHO_MODIFIED, a.DATE_MODIFIED, a.SECURITY_GROUP, s.SECURITY_DESC, a.ALLOW_MAINTAIN_PUBLIC_GRIDS, a.RECORD_STATUS ");
+        sql.append(" FROM AC_ID_SECGRP_REL_AUDIT a, AC_SECURITY_GROUP s ");
+        sql.append(" WHERE a.SECURITY_GROUP = s.SECURITY_GROUP ");
+        sql.append(" AND a.BUSINESS_UNIT = s.BUSINESS_UNIT ");
+        sql.append(" AND a.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append(" AND a.LOGINID = :LOGINID ");
+        sql.append(" ORDER BY a.DATE_MODIFIED ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("LOGINID", loginid);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+
+        List<SecurityGroupAuditTrailDTO> auditTrail = new ArrayList<SecurityGroupAuditTrailDTO>();
+
+        List<Object[]> resultList = query.list();
+        for(Object[] element: resultList) {
+            SecurityGroupAuditTrailDTO record = new SecurityGroupAuditTrailDTO(element);
+            auditTrail.add(record);
+        }
+        return auditTrail;
+    }
+
+    public List<LoginIdSecurityGroupDTO> getLoginIdSecurityGroupListData(String loginid, String businessUnit){
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT a.WHO_MODIFIED, a.DATE_MODIFIED, a.SECURITY_GROUP, s.SECURITY_DESC, a.ALLOW_MAINTAIN_PUBLIC_GRIDS, a.AC_ID_SECGRP_REL_PK, a.BUSINESS_UNIT, a.LOGINID, s.AC_SECURITY_GROUP_PK, a.PRIMARY_SEC_GROUP ");
+        sql.append(" FROM AC_ID_SECGRP_REL a, AC_SECURITY_GROUP s ");
+        sql.append(" WHERE a.SECURITY_GROUP = s.SECURITY_GROUP ");
+        sql.append(" AND a.BUSINESS_UNIT = s.BUSINESS_UNIT ");
+        sql.append(" AND a.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append(" AND a.LOGINID = :LOGINID ");
+        sql.append(" ORDER BY a.DATE_MODIFIED ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("LOGINID", loginid);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+
+        List<LoginIdSecurityGroupDTO> securityGroupList = new ArrayList<LoginIdSecurityGroupDTO>();
+
+        List<Object[]> resultList = query.list();
+        for(Object[] element: resultList) {
+            LoginIdSecurityGroupDTO record = new LoginIdSecurityGroupDTO(element);
+            securityGroupList.add(record);
+        }
+        return securityGroupList;
+    }
+
+    public SaveLoginIdSecurityGroupListResponseDTO saveLoginIdSecurityGroupListData(SaveLoginIdSecurityGroupRequest request) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        SaveLoginIdSecurityGroupListResponseDTO response = new SaveLoginIdSecurityGroupListResponseDTO();
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+
+            List<SaveLoginIdSecurityGroupDTO> responseInsertedSecurityGroups = new ArrayList<SaveLoginIdSecurityGroupDTO>();
+            List<SaveLoginIdSecurityGroupDTO> responseUpdatedSecurityGroups = new ArrayList<SaveLoginIdSecurityGroupDTO>();
+
+            List<AcIdSecgrpRel> deletedSecurityGroups = request.getDeletedSecurityGroups();
+            for(AcIdSecgrpRel group : deletedSecurityGroups){
+                AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
+                PropertyHelper.copyProperties(group, audit, PropertyHelper.getNullPropertyNames(group));
+                audit.setAcIdSecgrpRelAuditPk(0);
+                audit.setRecordStatus("REMOVED");
+                session.delete(group);
+                session.save(audit);
+            }
+
+            List<AcIdSecgrpRel> insertedSecurityGroups = request.getInsertedSecurityGroups();
+            for(AcIdSecgrpRel group : insertedSecurityGroups){
+                if(!isNullorEmpty(group.getLoginid())) {
+                    AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
+                    SaveLoginIdSecurityGroupDTO responseGroup = new SaveLoginIdSecurityGroupDTO();
+                    PropertyHelper.copyProperties(group, audit, PropertyHelper.getNullPropertyNames(group));
+                    group.setAcIdSecgrpRelPk(0);
+                    audit.setAcIdSecgrpRelAuditPk(0);
+                    audit.setRecordStatus("ADDED");
+                    group.setRecordStatus("ADDED");
+                    session.save(group);
+                    session.save(audit);
+                    responseGroup.setAcIdSecgrpRelPk(group.getAcIdSecgrpRelPk() + 1);
+                    responseGroup.setDateModified(group.getDateModified());
+                    responseGroup.setWhoModified(group.getWhoModified());
+                    responseInsertedSecurityGroups.add(responseGroup);
+                }
+            }
+
+            List<AcIdSecgrpRel> updatedSecurityGroups = request.getUpdatedSecurityGroups();
+            for(AcIdSecgrpRel group : updatedSecurityGroups){
+                AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
+                SaveLoginIdSecurityGroupDTO responseGroup = new SaveLoginIdSecurityGroupDTO();
+                PropertyHelper.copyProperties(group, audit, PropertyHelper.getNullPropertyNames(group));
+                audit.setAcIdSecgrpRelAuditPk(0);
+                audit.setRecordStatus("MODIFIED");
+                group.setRecordStatus("MODIFIED");
+                session.update(group);
+                session.save(audit);
+                responseGroup.setAcIdSecgrpRelPk(group.getAcIdSecgrpRelPk());
+                responseGroup.setDateModified(group.getDateModified());
+                responseGroup.setWhoModified(group.getWhoModified());
+                responseUpdatedSecurityGroups.add(responseGroup);
+            }
+
+            transaction.commit();
+            session.close();
+            response.setInsertedSecurityGroups(responseInsertedSecurityGroups);
+            response.setUpdatedSecurityGroups(responseUpdatedSecurityGroups);
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+
+            session.close();
+            throw e;
+        }
+        return response;
+    }
+
+    public boolean saveLoginIdSecurityGroupData(AcIdSecgrpRel request) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean response = false;
+        transaction = session.beginTransaction();
+        try {
+            transaction.setTimeout(1000);
+
+            AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
+            PropertyHelper.copyProperties(request, audit, PropertyHelper.getNullPropertyNames(request));
+            session.save(request);
+            session.save(audit);
+            response = true;
+            transaction.commit();
+            session.close();
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            response = false;
+            session.close();
+            throw e;
+        }
+        return response;
+    }
+
+    public List<LoginIdExportLicenseDTO> getLoginIdExportLicenseList(String loginid, String businessUnit, String masterBusinessUnit) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT EXPORT_LICENSE, EXPORT_LICENSE_DESC, BUSINESS_UNIT ");
+        sql.append(" FROM AC_EXPORT_LICENSE ");
+        sql.append(" WHERE BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) ");
+        sql.append(" AND R_STATUS = :rstatus ");
+        sql.append(" AND (EXPORT_DATE_VALID IS NULL OR EXPORT_DATE_VALID >= :datevalid) ");
+        sql.append(" AND (ELSN IN (SELECT ELSN FROM AC_EXPORT_LICENSE_DETAIL " );
+        sql.append(" WHERE ((LOGINID = :loginid) OR (COUNTRY_CODE IN (SELECT " );
+        sql.append(" COUNTRY_CODE FROM AC_ID_COUNTRY_CODE_REL WHERE LOGINID = :loginid))) ");
+        sql.append(" AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)))");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        query.setParameter("rstatus", "A");
+
+        Calendar calendar = Calendar.getInstance(); // this would default to now
+        query.setParameter("datevalid", calendar.getTime());
+
+        List<Object[]> resultList = query.list();
+
+        List<LoginIdExportLicenseDTO> result = resultList
+                .stream()
+                .map(loginIdExportLicenseSingleResult -> new LoginIdExportLicenseDTO(loginIdExportLicenseSingleResult))
+                .collect(Collectors.toList());
+
+        return result;
+
+    }
+
+    public AcIds getLoginId(String loginid) {
+        Session session = sessionFactory.getCurrentSession();
+        return getLoginId(session, loginid);
+    }
+
+    public AcIds getLoginId(Session session, String loginid) {
+        Criteria cr = session.createCriteria(AcIds.class);
+        cr.add(Restrictions.eq("loginid", loginid));
+        AcIds acIds = (AcIds) cr.uniqueResult();
+        return acIds;
+    }
+
+    public List<AcIds> getLoginIdRecords(List<String> loginids) {
+        Session session = sessionFactory.getCurrentSession();
+        return getLoginIdRecords(session, loginids);
+    }
+
+    public List<AcIds> getLoginIdRecords(Session session, List<String> ids) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcIds> criteria = builder.createQuery(AcIds.class);
+        Root<AcIds> root = criteria.from(AcIds.class);
+        final List<Predicate> predicates = new ArrayList<>(1);
+        predicates.add(builder.in(root.get("loginid")).value(ids));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<AcIds> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+
+    public AcIds getLoginId(String loginid, String loginidAlias) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIds.class);
+        Criterion rest1= null;
+        Criterion rest2= null;
+
+        if (loginid != null && loginid.trim().length() > 0) {
+            rest1 = Restrictions.eq("loginid", loginid);
+        }
+        if (loginidAlias != null && loginidAlias.trim().length() > 0) {
+            rest2 = Restrictions.eq("loginidAlias", loginidAlias);
+        }
+        if (rest1 != null && rest2 != null) {
+            cr.add(Restrictions.or(rest1, rest2));
+        } else if (rest1 != null) {
+            cr.add(rest1);
+        } else if (rest2 != null) {
+            cr.add(rest2);
+        }
+
+        AcIds acIds = (AcIds) cr.uniqueResult();
+        return acIds;
+    }
+
+    public List<GCountryCode> getCountryCodeByLoginId(String loginid) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT GCC.COUNTRY_CODE, GCC.COUNTRY_NAME, GCC.G_COUNTRY_CODE_PK FROM  G_COUNTRY_CODE GCC, AC_ID_COUNTRY_CODE_REL REL")
+                .append(" WHERE (GCC.COUNTRY_CODE = REL.COUNTRY_CODE) and (REL.LOGINID =  :loginid )");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("loginid", loginid);
+        List<Object[]> queryResult = query.list();
+        List<GCountryCode> response = new ArrayList();
+
+        for(Object[] element : queryResult) {
+            GCountryCode gCountryCode = new GCountryCode();
+            gCountryCode.setCountryCode((String)element[0]);
+            gCountryCode.setCountryName((String)element[1]);
+            gCountryCode.setGCountryCodePk(((Number)element[2]).longValue());
+            response.add(gCountryCode);
+        }
+
+        return response;
+    }
+
+    public AcIdsBum getAcIdsBumByLoginIdAndBusinessUnit(String loginid, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAcIdsBumByLoginIdAndBusinessUnit(session, loginid, businessUnit);
+    }
+
+    public AcIdsBum getAcIdsBumByLoginIdAndBusinessUnit(Session session, String loginid, String businessUnit) {
+        Criteria cr = session.createCriteria(AcIdsBum.class);
+        cr.add(Restrictions.in("loginid", loginid));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        AcIdsBum acIdsBum = (AcIdsBum) cr.uniqueResult();
+
+        cr = session.createCriteria(AcIdsBumExt.class);
+        cr.add(Restrictions.in("loginid", loginid));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        AcIdsBumExt acIdsBumExt = (AcIdsBumExt)cr.uniqueResult();
+        if (acIdsBumExt!= null) {
+            acIdsBum.setMdAccess(acIdsBumExt.getMdAccess());
+            acIdsBum.setTcmAccess(acIdsBumExt.getTcmAccess());
+            acIdsBum.setApqAccess(acIdsBumExt.getApqAccess());
+            acIdsBum.setRskAccess(acIdsBumExt.getRskAccess());
+            acIdsBum.setFmeAccess(acIdsBumExt.getFmeAccess());
+            acIdsBum.setCmAccess(acIdsBumExt.getCmAccess());
+            acIdsBum.setDmViewerOnly(acIdsBumExt.getDmViewerOnly());
+            acIdsBum.setProgramCodeAccess(acIdsBumExt.getProgramCodeAccess());
+        }
+
+        return acIdsBum;
+    }
+
+    public boolean saveOrUpdateLoginId(AcIds acIds, boolean isNew) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout( 1000 );
+
+            saveOrUpdateLoginId(acIds, isNew, session);
+
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch ( Exception e ) {
+            if ( transaction != null ) {
+                transaction.rollback();
+            }
+
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+
+        return isSuccess;
+    }
+
+    public boolean saveOrUpdateLoginId(AcIds acIds, boolean isNew, Session session) {
+        if ( isNew ) {
+            session.save( acIds );
+        } else {
+            session.update( acIds );
+        }
+
+        AcIdsAudit acIdsAudit = new AcIdsAudit();
+        PropertyHelper.copyProperties(acIds, acIdsAudit, PropertyHelper.getNullPropertyNames(acIds));
+        acIdsAudit.setAcIdsAuditPk(0);
+        session.save(acIdsAudit);
+
+        if(acIds.getRStatus().equals("I")){
+            this.deleteLoginIdApprGrpRelatedInfo(session, acIds.getLoginid());
+        }
+        return true;
+    }
+
+    private void deleteLoginIdApprGrpRelatedInfo(Session session, String loginId){
+        StringBuilder sql = new StringBuilder();
+        sql.append(" DELETE FROM G_APPR_GROUPS_TO_LOGIN_REL WHERE LOGINID = :loginId");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        query.executeUpdate();
+    }
+
+    public void saveLoginIdWithSecurityGroups(AcIds acIds, List<AcIdSecgrpRel> securityGroups) throws Exception {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout( 1000 );
+
+            saveLoginIdWithSecurityGroups(acIds, securityGroups, session);
+
+            transaction.commit();
+            session.close();
+        } catch ( Exception e ) {
+            if ( transaction != null ) {
+                transaction.rollback();
+            }
+
+            session.close();
+            throw e;
+        }
+    }
+
+    public void saveLoginIdWithSecurityGroups(AcIds acIds, List<AcIdSecgrpRel> securityGroups, Session session) throws Exception {
+        AcIdsAudit acIdsAudit = new AcIdsAudit();
+        PropertyHelper.copyProperties(acIds, acIdsAudit, PropertyHelper.getNullPropertyNames(acIds));
+        acIdsAudit.setAcIdsAuditPk(0);
+
+        session.save( acIds );
+        session.save(acIdsAudit);
+        saveLoginIdSecurityGroups(securityGroups, session);
+    }
+
+    public void saveLoginIdSecurityGroups(List<AcIdSecgrpRel> securityGroups, Session session) {
+        if (securityGroups == null || securityGroups.size() == 0) {
+            throw new IllegalArgumentException();
+        }
+
+        for(AcIdSecgrpRel group : securityGroups){
+            AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
+            PropertyHelper.copyProperties(group, audit, PropertyHelper.getNullPropertyNames(group));
+            group.setAcIdSecgrpRelPk(0);
+            audit.setAcIdSecgrpRelAuditPk(0);
+            audit.setRecordStatus("ADDED");
+            group.setRecordStatus("ADDED");
+            session.save(group);
+            session.save(audit);
+        }
+    }
+
+    public boolean saveOrUpdateAcIdsBum(AcIdsBum acIdsBum, boolean isNew) throws Exception {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+
+            saveOrUpdateAcIdsBum(acIdsBum, isNew, session);
+
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+
+        return isSuccess;
+    }
+
+    public boolean saveOrUpdateAcIdsBum(AcIdsBum acIdsBum, boolean isNew, Session session) throws Exception {
+        if (isNew) {
+            session.save(acIdsBum);
+        } else {
+            session.update(acIdsBum);
+        }
+        saveOrUpdateAcIdsBumExtTable(session, acIdsBum);
+
+        AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
+        PropertyHelper.copyProperties(acIdsBum, acIdsBumAudit, PropertyHelper.getNullPropertyNames(acIdsBum));
+        acIdsBumAudit.setAcIdsBumAuditPk(0);
+        session.save(acIdsBumAudit);
+        saveAcIdsBumAuditExtTable(session, acIdsBumAudit);
+
+        return true;
+    }
+
+    public void saveOrUpdateAcIdsBumExtTable(Session session, AcIdsBum login) throws Exception {
+        Criteria cr = session.createCriteria(AcIdsBumExt.class);
+        cr.add(Restrictions.eq("loginid", login.getLoginid()));
+        cr.add(Restrictions.eq("businessUnit", login.getBusinessUnit()));
+        AcIdsBumExt acIdsBumExt = (AcIdsBumExt) cr.uniqueResult();
+        if (acIdsBumExt != null) {
+            acIdsBumExt.setMdAccess(login.getMdAccess());
+            acIdsBumExt.setTcmAccess(login.getTcmAccess());
+            acIdsBumExt.setApqAccess(login.getApqAccess());
+            acIdsBumExt.setRskAccess(login.getRskAccess());
+            acIdsBumExt.setFmeAccess(login.getFmeAccess());
+            acIdsBumExt.setCmAccess(login.getCmAccess());
+            acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
+            acIdsBumExt.setProgramCodeAccess(login.getProgramCodeAccess() == null ? "D" : login.getProgramCodeAccess());
+            session.update(acIdsBumExt);
+        } else {
+            acIdsBumExt = new AcIdsBumExt();
+            acIdsBumExt.setLoginid(login.getLoginid());
+            acIdsBumExt.setBusinessUnit(login.getBusinessUnit());
+            acIdsBumExt.setMdAccess(login.getMdAccess());
+            acIdsBumExt.setTcmAccess(login.getTcmAccess());
+            acIdsBumExt.setApqAccess(login.getApqAccess());
+            acIdsBumExt.setRskAccess(login.getRskAccess());
+            acIdsBumExt.setFmeAccess(login.getFmeAccess());
+            acIdsBumExt.setCmAccess(login.getCmAccess());
+            acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
+            acIdsBumExt.setProgramCodeAccess(login.getProgramCodeAccess() == null ? "D" : login.getProgramCodeAccess());
+            session.save(acIdsBumExt);
+        }
+    }
+
+    private void saveAcIdsBumAuditExtTable(Session session, AcIdsBumAudit acIdsBumAudit) {
+        AcIdsBumAuditExt bumAuditExt = new AcIdsBumAuditExt();
+        bumAuditExt.setLoginid(acIdsBumAudit.getLoginid());
+        bumAuditExt.setBusinessUnit(acIdsBumAudit.getBusinessUnit());
+        bumAuditExt.setMdAccess(acIdsBumAudit.getMdAccess());
+        bumAuditExt.setTcmAccess(acIdsBumAudit.getTcmAccess());
+        bumAuditExt.setApqAccess(acIdsBumAudit.getApqAccess());
+        bumAuditExt.setRskAccess(acIdsBumAudit.getRskAccess());
+        bumAuditExt.setFmeAccess(acIdsBumAudit.getFmeAccess());
+        bumAuditExt.setCmAccess(acIdsBumAudit.getCmAccess());
+        bumAuditExt.setDmViewerOnly(acIdsBumAudit.getDmViewerOnly());
+        bumAuditExt.setRevision(acIdsBumAudit.getRevision());
+        bumAuditExt.setProgramCodeAccess(!isNullorEmpty(acIdsBumAudit.getProgramCodeAccess()) ?
+                acIdsBumAudit.getProgramCodeAccess(): "D");
+        session.save(bumAuditExt);
+    }
+
+    public boolean massUpdateAcIdsBum(LoginIdMassUpdateRequestDTO request, String revisedBy) throws Exception {
+        boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        Transaction transaction = null;
+        try {
+
+            List<AcIdsBum> selectedLogins = request.getSelectedLoginids();
+            for (AcIdsBum login : selectedLogins) {
+                transaction = session.beginTransaction();
+                AcIdsBum acIdsBum = getAcIdsBumByLoginIdAndBusinessUnit(login.getLoginid(), login.getBusinessUnit());
+                if(request.getDepartmentNumber() != null) {
+                    acIdsBum.setDeptNum(request.getDepartmentNumber());
+                }
+                if(request.getSupervisor() != null) {
+                    acIdsBum.setSupervisor(request.getSupervisor());
+                }
+                acIdsBum.setShowPartCost(request.getWhenViewingScreen());
+                acIdsBum.setPrintPartCost(request.getWhenPrintingReport());
+
+                acIdsBum.setDateRevised(dateUtils.getCurrentUTCDate());
+                acIdsBum.setRevisedBy(revisedBy);
+                acIdsBum.setRevision(acIdsBum.getRevision() + 1);
+                AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
+                PropertyHelper.copyProperties(acIdsBum, acIdsBumAudit, PropertyHelper.getNullPropertyNames(acIdsBum));
+                acIdsBumAudit.setAcIdsBumAuditPk(0);
+
+                session.update(acIdsBum);
+                session.save(acIdsBumAudit);
+                if(acIdsBum.getMdAccess() != null || acIdsBum.getTcmAccess() != null || acIdsBum.getApqAccess() != null
+                        || acIdsBum.getFmeAccess() != null || acIdsBum.getCmAccess() != null || acIdsBum.getProgramCodeAccess() != null) {
+                    saveOrUpdateAcIdsBumExtTable(session, acIdsBum);
+                    saveAcIdsBumAuditExtTable(session, acIdsBumAudit);
+                }
+                transaction.commit();
+                transaction = null;
+            }
+
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+
+        return isSuccess;
+    }
+
+    public boolean addOrDeleteAcIdCountryCode(AcIdCountryCodeRel countryCode, boolean added) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+
+            addOrDeleteAcIdCountryCode(countryCode, added, session);
+
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch ( Exception e ) {
+            if ( transaction != null ) {
+                transaction.rollback();
+            }
+
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+
+        return isSuccess;
+    }
+
+    public boolean addOrDeleteAcIdCountryCode(AcIdCountryCodeRel countryCode, boolean added, Session session) {
+        if (added) {
+            session.save(countryCode);
+        } else {
+            session.delete(countryCode);
+        }
+
+        AcIdCountryCodeRelAudit countryCodeAudit = new AcIdCountryCodeRelAudit();
+        PropertyHelper.copyProperties(countryCode, countryCodeAudit, PropertyHelper.getNullPropertyNames(countryCode));
+        countryCodeAudit.setAcIdCntryCodeRelAuditPk(0);
+        session.save(countryCodeAudit);
+
+        return true;
+    }
+
+    public AcIdCountryCodeRel getAcIdCountryCodeRelByLoginIdAndCountryCode(String loginid, String countryCode, Session session) {
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        Criteria cr = session.createCriteria(AcIdCountryCodeRel.class);
+        cr.add(Restrictions.eq("loginid", loginid));
+        cr.add(Restrictions.eq("countryCode", countryCode));
+        AcIdCountryCodeRel acIdCountryCode = (AcIdCountryCodeRel) cr.uniqueResult();
+        return acIdCountryCode;
+    }
+
+    public List<AcIdCountryCodeRelAuditDTO> getAcIdCountryCodeRelAuditByLoginId(String loginid) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT AC_ID_COUNTRY_CODE_REL_AUDIT.LOGINID, AC_ID_COUNTRY_CODE_REL_AUDIT.COUNTRY_CODE, AC_ID_COUNTRY_CODE_REL_AUDIT.DATE_MODIFIED, ")
+                .append(" AC_ID_COUNTRY_CODE_REL_AUDIT.WHO_MODIFIED, AC_ID_COUNTRY_CODE_REL_AUDIT.RECORD_STATUS, AC_ID_COUNTRY_CODE_REL_AUDIT.AC_ID_CNTRY_CODE_REL_AUDIT_PK, ")
+                .append(" G_COUNTRY_CODE.COUNTRY_NAME FROM AC_ID_COUNTRY_CODE_REL_AUDIT LEFT JOIN G_COUNTRY_CODE")
+                .append(" ON (AC_ID_COUNTRY_CODE_REL_AUDIT.COUNTRY_CODE = G_COUNTRY_CODE.COUNTRY_CODE)")
+                .append(" WHERE (AC_ID_COUNTRY_CODE_REL_AUDIT.LOGINID = :loginid)")
+                .append(" ORDER BY AC_ID_COUNTRY_CODE_REL_AUDIT.DATE_MODIFIED, AC_ID_COUNTRY_CODE_REL_AUDIT.COUNTRY_CODE");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("loginid", loginid);
+
+        List<Object[]> queryResult = query.list();
+        List<AcIdCountryCodeRelAuditDTO> response = new ArrayList();
+        for(Object[] element: queryResult) {
+            AcIdCountryCodeRelAuditDTO record = new AcIdCountryCodeRelAuditDTO(element);
+            response.add(record);
+        }
+
+        return response;
+    }
+
+    public List<AcIdsDTO> getLoginIdAuditByLoginId(String loginid) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdsAudit.class);
+        cr.add(Restrictions.eq("loginid", loginid));
+        cr.addOrder(Order.desc("revision"));
+        List<AcIdsAudit> acIdsAuditList = cr.list();
+        List<AcIdsDTO> response = new ArrayList();
+        for(AcIdsAudit acIdsAudit: acIdsAuditList) {
+            AcIdsDTO acIdsDTO = new AcIdsDTO();
+            PropertyHelper.copyProperties(acIdsAudit, acIdsDTO, PropertyHelper.getNullPropertyNames(acIdsAudit));
+            response.add(acIdsDTO);
+        }
+        return response;
+    }
+
+    public AcPersonnelTitle getPersonnelTitle(String personnelTitle, List<String> businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcPersonnelTitle.class);
+        cr.add(Restrictions.eq("personnelTitle", personnelTitle));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        AcPersonnelTitle acPersonnelTitle = (AcPersonnelTitle) cr.uniqueResult();
+        return acPersonnelTitle;
+    }
+
+    public List<AcPersonnelTitle> getPersonnelTitles(String personnelTitle, String personnelTitleDesc, String rStatus, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcPersonnelTitle.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        if(!isNullorEmpty(personnelTitle)) {
+            if(personnelTitle.contains("%") || personnelTitle.contains("_")) {
+                cr.add(Restrictions.like("personnelTitle", personnelTitle));
+            } else {
+                cr.add(Restrictions.eq("personnelTitle", personnelTitle));
+            }
+        }
+
+        if(!isNullorEmpty(personnelTitleDesc)) {
+            if(personnelTitleDesc.contains("%") || personnelTitleDesc.contains("_")) {
+                cr.add(Restrictions.like("personnelTitleDesc", personnelTitleDesc));
+            } else {
+                cr.add(Restrictions.eq("personnelTitleDesc", personnelTitleDesc));
+            }
+        }
+
+        if(!isNullorEmpty(rStatus)) {
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }
+        cr.addOrder(Order.asc("personnelTitle"));
+        List<AcPersonnelTitle> acPersonnelTitle = cr.list();
+        return acPersonnelTitle;
+    }
+
+    public GDepartments getDepartmentByDepartmentNumber(String deptNumber,  List<String> businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDepartments.class);
+        cr.add(Restrictions.eq("deptNumber", deptNumber));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GDepartments gDepartments = (GDepartments) cr.uniqueResult();
+        return gDepartments;
+    }
+
+    public TmWorkShift getTmWorkShift(String workShift, List<String> businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmWorkShift.class);
+        cr.add(Restrictions.eq("workShift", workShift));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        TmWorkShift tmWorkShift = (TmWorkShift) cr.uniqueResult();
+        return tmWorkShift;
+    }
+
+    public List<TmWorkShift> getTmWorkShifts(String workShift, String workShiftDesc, String rStatus, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmWorkShift.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+
+        if(!isNullorEmpty(workShift)) {
+            if(workShift.contains("%") || workShift.contains("_")) {
+                cr.add(Restrictions.like("workShift", workShift));
+            } else {
+                cr.add(Restrictions.eq("workShift", workShift));
+            }
+        }
+
+        if(!isNullorEmpty(workShiftDesc)) {
+            if(workShiftDesc.contains("%") || workShiftDesc.contains("_")) {
+                cr.add(Restrictions.like("workShiftDesc", workShiftDesc));
+            } else {
+                cr.add(Restrictions.eq("workShiftDesc", workShiftDesc));
+            }
+        }
+
+        if(!isNullorEmpty(rStatus)) {
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }
+        cr.addOrder(Order.asc("workShift"));
+        List<TmWorkShift> tmWorkShifts = cr.list();
+        return tmWorkShifts;
+    }
+
+    public List<AcExportClassification> getExportClassifications(String exportClassification, String exportClassificationDesc, String rStatus, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcExportClassification.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+
+        if(!isNullorEmpty(exportClassification)) {
+            if(exportClassification.contains("%") || exportClassification.contains("_")) {
+                cr.add(Restrictions.like("exportClassification", exportClassification));
+            } else {
+                cr.add(Restrictions.eq("exportClassification", exportClassification));
+            }
+        }
+
+        if(!isNullorEmpty(exportClassificationDesc)) {
+            if(exportClassificationDesc.contains("%") || exportClassificationDesc.contains("_")) {
+                cr.add(Restrictions.like("exportClassificationDesc", exportClassificationDesc));
+            } else {
+                cr.add(Restrictions.eq("exportClassificationDesc", exportClassificationDesc));
+            }
+        }
+
+        if(!isNullorEmpty(rStatus)) {
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }
+        cr.addOrder(Order.asc("exportClassification"));
+        List<AcExportClassification> exportClassifications = cr.list();
+        return exportClassifications;
+    }
+
+    public AcExportClassification saveOrUpdateExportClassificationRecord(AcExportClassification record, boolean isNew) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNew){
+                session.save(record);
+            } else {
+                session.update(record);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        return record;
+    }
+
+    public List<AcIdsBumAudit> getCurrentBusinessUnitAuditTrail(String loginid, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdsBumAudit.class);
+        cr.add(Restrictions.eq("loginid", loginid));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.desc("revision"));
+        List<AcIdsBumAudit> response = cr.list();
+        //TODO: We need to do audit trail by AuditTrailService
+        for(AcIdsBumAudit acIdsBumAudit : response) {
+            cr = session.createCriteria(AcIdsBumAuditExt.class);
+            cr.add(Restrictions.eq("loginid", acIdsBumAudit.getLoginid()));
+            cr.add(Restrictions.eq("businessUnit", acIdsBumAudit.getBusinessUnit()));
+            cr.add(Restrictions.eq("revision", acIdsBumAudit.getRevision()));
+            AcIdsBumAuditExt acIdsBumAuditExt = (AcIdsBumAuditExt)cr.uniqueResult();
+            if(acIdsBumAuditExt != null) {
+                acIdsBumAudit.setMdAccess(acIdsBumAuditExt.getMdAccess());
+                acIdsBumAudit.setTcmAccess(acIdsBumAuditExt.getTcmAccess());
+                acIdsBumAudit.setApqAccess(acIdsBumAuditExt.getApqAccess());
+                acIdsBumAudit.setFmeAccess(acIdsBumAuditExt.getFmeAccess());
+                acIdsBumAudit.setCmAccess(acIdsBumAuditExt.getCmAccess());
+                acIdsBumAudit.setProgramCodeAccess(acIdsBumAuditExt.getProgramCodeAccess());
+            }
+        }
+        return response;
+    }
+
+    public List<ProjectAccessLoginIdDTO> getLoginIdProjectAccess
+            (String loginid, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT P.G_PROJECT_ID_REL_PK, P.PROJECT, C.CONTRACT, ");
+        sql.append(" P.WHO_MODIFIED, P.DATE_MODIFIED, C.PRIORITY_RATING, C.R_STATUS ");
+        sql.append(" FROM G_PROJECT_ID_REL P ");
+        sql.append(" LEFT JOIN G_PROJECT C ON (P.PROJECT = C.PROJECT) ");
+        sql.append(" AND (C.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append(" WHERE P.LOGINID = :loginid ");
+        sql.append(" AND P.BUSINESS_UNIT = :businessUnit");
+        sql.append(" ORDER BY P.PROJECT ASC ");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnitList", businessUnitList);
+
+        List<Object[]> resultList = query.list();
+
+        List<ProjectAccessLoginIdDTO> result = resultList
+                .stream()
+                .map(row -> new ProjectAccessLoginIdDTO(row))
+                .collect(Collectors.toList());
+
+        return result;
+    }
+
+    public List<GProjectIdRelAudit> getLoginIdProjectAccessHistory(String loginid, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT P.G_PROJECT_ID_REL_AUDIT_PK, P.PROJECT, C.CONTRACT, ");
+        sql.append(" P.WHO_MODIFIED, P.DATE_MODIFIED, C.PRIORITY_RATING, P.RECORD_STATUS ");
+        sql.append(" FROM G_PROJECT_ID_REL_AUDIT P ");
+        sql.append(" LEFT JOIN G_PROJECT C ON (P.PROJECT = C.PROJECT) ");
+        sql.append(" AND (C.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append(" WHERE P.LOGINID = :loginid ");
+        sql.append(" AND P.BUSINESS_UNIT = :businessUnit");
+        sql.append(" ORDER BY P.PROJECT ASC ");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnitList", businessUnitList);
+
+        List<Object[]> resultList = query.list();
+
+        List<GProjectIdRelAudit> result = resultList
+                .stream()
+                .map(row -> new GProjectIdRelAudit(row))
+                .collect(Collectors.toList());
+
+        return result;
+    }
+
+    public List<ProjectAccessBusinessUnitDTO> getLoginIdProjectAccessAllBusinessUnits(String loginid, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT P.BUSINESS_UNIT, BUM.PROJECT_ACCESS, P.PROJECT, ");
+        sql.append(" C.CONTRACT, C.PRIORITY_RATING ");
+        sql.append(" FROM G_PROJECT_ID_REL P, G_PROJECT C, AC_IDS_BUM BUM ");
+        sql.append(" WHERE (P.LOGINID = :loginid) ");
+        sql.append(" AND (P.PROJECT = C.PROJECT) ");
+        sql.append(" AND (P.BUSINESS_UNIT = C.BUSINESS_UNIT) ");
+        sql.append(" AND (BUM.LOGINID = :loginid) ");
+        sql.append(" AND (BUM.BUSINESS_UNIT = P.BUSINESS_UNIT) ");
+//        sql.append(" AND (P.BUSINESS_UNIT IN (:businessUnitList))");
+        sql.append(" ORDER BY P.PROJECT ");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+//        query.setParameterList("businessUnitList", businessUnitList);
+
+        List<Object[]> resultList = query.list();
+
+        List<ProjectAccessBusinessUnitDTO> result = resultList
+                .stream()
+                .map(row -> new ProjectAccessBusinessUnitDTO(row))
+                .collect(Collectors.toList());
+
+        return result;
+    }
+
+    public void deleteLoginIdProjectAccess(Long gProjectIdRelPk, String whoModified) throws Exception {
+        GProjectIdRel gProjectIdRel = getGProjectIdRelByPk(gProjectIdRelPk);
+        GProjectIdRelAudit gProjectIdRelAudit = new GProjectIdRelAudit(gProjectIdRel);
+
+        gProjectIdRelAudit.setRecordStatus(RECORD_STATUS.REMOVED);
+        gProjectIdRelAudit.setWhoModified(whoModified);
+        gProjectIdRelAudit.setDateModified(dateUtils.getCurrentUTCDate());
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(gProjectIdRel);
+            session.saveOrUpdate(gProjectIdRelAudit);
+            tx.commit();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+    }
+
+    private GProjectIdRel getGProjectIdRelByPk(Long gProjectIdRelPk) {
+        Criteria criteria = sessionFactory.getCurrentSession().createCriteria(GProjectIdRel.class);
+        criteria.add(Restrictions.eq("GProjectIdRelPk", gProjectIdRelPk));
+
+        return (GProjectIdRel) criteria.list().get(0);
+    }
+
+    public void saveLoginIdProjectAccess
+            (String loginid, String businessUnit, String project, String whoModified) throws Exception {
+        GProjectIdRel gProjectIdRel = new GProjectIdRel();
+
+        gProjectIdRel.setLoginid(loginid);
+        gProjectIdRel.setBusinessUnit(businessUnit);
+        gProjectIdRel.setProject(project);
+        gProjectIdRel.setWhoModified(whoModified);
+        gProjectIdRel.setDateModified(dateUtils.getCurrentUTCDate());
+        gProjectIdRel.setRecordStatus(RECORD_STATUS.ADDED);
+
+        GProjectIdRelAudit gProjectIdRelAudit = new GProjectIdRelAudit(gProjectIdRel);
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(gProjectIdRel);
+            session.saveOrUpdate(gProjectIdRelAudit);
+            tx.commit();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+    }
+
+//    public void allowOrDenyProjects(List<String> projects, String allowOrDeny, List<String> businessUnitList) throws Exception {
+//        List<GContract> gContractList = getContractsForAllowOrDeny(projects, allowOrDeny, businessUnitList);
+//
+//        Transaction tx = null;
+//        Session session = sessionFactory.openSession();
+//        try {
+//            tx = session.beginTransaction();
+//            tx.setTimeout(1000);
+//            for (GContract gContract: gContractList) {
+//                gContract.setRStatus(allowOrDeny);
+//                session.saveOrUpdate(gContract);
+//            }
+//            tx.commit();
+//            session.close();
+//        } catch (IllegalArgumentException e) {
+//            tx.rollback();
+//            session.close();
+//            Exception exception = new Exception(e);
+//            throw exception;
+//        } finally {
+//            session.close();
+//        }
+//
+//    }
+
+//    private List<GContract> getContractsForAllowOrDeny(List<String> projects, String allowOrDeny, List<String> businessUnitList) throws Exception {
+//        Criteria criteria = sessionFactory.getCurrentSession().createCriteria(GContract.class);
+//        criteria.add(Restrictions.in("project", projects));
+//        criteria.add(Restrictions.ne("RStatus", allowOrDeny));
+//        criteria.add(Restrictions.in("businessUnit", businessUnitList));
+//
+//        return criteria.list();
+//    }
+
+    public TmWorkShift saveOrUpdateWorkShiftRecord(TmWorkShift record, boolean isNew) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNew){
+                session.save(record);
+            } else {
+                session.update(record);
+            }
+            tx.commit();
+        } catch (Exception e) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        return record;
+    }
+
+    public AcPersonnelTitle saveOrUpdateTitleOccupationData(
+            Long acPersonnelTitlePk,
+            String personnelTitle,
+            String personnelTitleDesc,
+            String rStatus,
+            String businessUnit,
+            String revisedBy,
+            Date dateRevised) throws Exception {
+        AcPersonnelTitle acPersonnelTitle = new AcPersonnelTitle();
+
+        if (acPersonnelTitlePk != null && acPersonnelTitlePk > 0) {
+            acPersonnelTitle.setAcPersonnelTitlePk(acPersonnelTitlePk);
+        }
+        acPersonnelTitle.setPersonnelTitle(personnelTitle);
+        acPersonnelTitle.setPersonnelTitleDesc(personnelTitleDesc);
+        acPersonnelTitle.setRStatus(rStatus);
+        acPersonnelTitle.setBusinessUnit(businessUnit);
+        acPersonnelTitle.setRevisedBy(revisedBy);
+        acPersonnelTitle.setDateRevised(dateRevised);
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(acPersonnelTitlePk == 0 || acPersonnelTitlePk == null){
+                session.save(acPersonnelTitle);
+            }
+            else{
+                session.update(acPersonnelTitle);
+            }
+            tx.commit();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+
+        return acPersonnelTitle;
+    }
+
+    public List<AcIdsBum> getAllBusinessUnits(String loginId) {
+        Session session = sessionFactory.getCurrentSession();
+
+        List<AcIdsBum> acIdsBums = null;
+        try {
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<AcIdsBum> criteria = builder.createQuery(AcIdsBum.class);
+            Root<AcIdsBum> root = criteria.from(AcIdsBum.class);
+            criteria.select(root).where(
+                    builder.equal(root.get("loginid"), loginId));
+            acIdsBums = session.createQuery(criteria).getResultList();
+        } catch (Exception ex) {
+            throw ex;
+        }
+
+        if (acIdsBums == null) {
+            acIdsBums = new ArrayList<>();
+        }
+        return acIdsBums;
+    }
+
+    public List<String> getSupervisedLogins(String loginId) {
+        Session session = sessionFactory.getCurrentSession();
+        return getSupervisedLogins(session, loginId);
+    }
+
+    public List<String> getSupervisedLogins(Session session, String loginId) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT LOGINID \n");
+        sql.append(" FROM AC_IDS_BUM ");
+        sql.append(" WHERE (SUPERVISOR = :loginid) ");
+        sql.append(" AND (ALLOW_BU_ACCESS = 'T') ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("loginid", loginId);
+
+        List<String> result = (List<String>)query.list();
+        if(result == null) {
+            result = new ArrayList();
+        }
+        return result;
+    }
+
+    public MassDocReassignQueryResponseDTO getMassDocReassignQueryResult(Long seqNumber, String assignedTo, String author, List<String> moduleList, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        boolean isUnionApply = false;
+        if(moduleList.contains("AM")){
+            isUnionApply = true;
+            sql.append(" SELECT AMSN AS SEQUENCE,\n" +
+                            "       ASSIGNED_TO AS ASSIGNED,\n" +
+                            "       '        '  AS NEW_ASSIGNED,\n" +
+                            "       '        '  AS AUTHOR,\n" +
+                            "       '        '  AS NEW_AUTHOR,\n" +
+                            "       '        '  AS REVISED_BY,\n" +
+                            "       'AM'        AS MODULE,\n" +
+                            "       'F'         AS UPDATE_RECORD,\n" +
+                            "       REVISION,\n" +
+                            "       BUSINESS_UNIT\n" +
+                            "  FROM AM_RECORD\n" +
+                            " WHERE     1 = 1\n" +
+                            "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
+                            "       AND (AUDIT_STATUS NOT IN ('C'))\n" +
+                            "       AND R_STATUS = 'A'\n");
+            if(!isNullorEmpty(assignedTo)){
+                sql.append( "       AND ASSIGNED_TO = :assignedTo \n");
+            }
+            if(!isNull(seqNumber)){
+                sql.append( "       AND AMSN = :seqNumber \n");
+            }
+        }
+
+        if(moduleList.contains("CA")){
+            if(isUnionApply){
+                sql.append(" UNION \n");
+            }
+            isUnionApply = true;
+            sql.append(" SELECT CASN  AS SEQUENCE,\n" +
+                            "       CA_WHO_RESP  AS ASSIGNED,\n" +
+                            "       '        '   AS NEW_ASSIGNED,\n" +
+                            "       CA_INSPECTOR AS AUTHOR,\n" +
+                            "       '        '   AS NEW_AUTHOR,\n" +
+                            "       '        '   AS REVISED_BY,\n" +
+                            "       'CA'         AS MODULE,\n" +
+                            "       'F'          AS UPDATE_RECORD,\n" +
+                            "       REVISION,\n" +
+                            "       BUSINESS_UNIT\n" +
+                            "  FROM CORRECT\n" +
+                            " WHERE     1 = 1\n" +
+                            "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
+                            "       AND (CA_STATUS NOT IN ('VD', 'CLS'))\n" );
+            if(!isNullorEmpty(assignedTo)){
+                sql.append( "       AND CA_WHO_RESP = :assignedTo \n");
+            }
+            if(!isNullorEmpty(author)){
+                sql.append( "       AND CA_INSPECTOR = :author \n");
+            }
+            if(!isNull(seqNumber)){
+                sql.append( "       AND CASN = :seqNumber \n");
+            }
+        }
+
+        if(moduleList.contains("CH")){
+            if(isUnionApply){
+                sql.append(" UNION \n");
+            }
+            isUnionApply = true;
+            sql.append(" SELECT CHSN        AS SEQUENCE,\n" +
+                            "       CH_WHO_RESP AS ASSIGNED,\n" +
+                            "       '        '  AS NEW_ASSIGNED,\n" +
+                            "       CH_AUTHOR   AS AUTHOR,\n" +
+                            "       '        '  AS NEW_AUTHOR,\n" +
+                            "       '        '  AS REVISED_BY,\n" +
+                            "       'CH'        AS MODULE,\n" +
+                            "       'F'         AS UPDATE_RECORD,\n" +
+                            "       REVISION,\n" +
+                            "       BUSINESS_UNIT\n" +
+                            "  FROM CH_IDENTIFICATION\n" +
+                            " WHERE     1 = 1\n" +
+                            "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
+                            "       AND (CH_STATUS NOT IN ('VD', 'CLS'))\n" );
+            if(!isNullorEmpty(assignedTo)){
+                sql.append( "       AND CH_WHO_RESP = :assignedTo \n");
+            }
+            if(!isNullorEmpty(author)){
+                sql.append( "       AND CH_AUTHOR = :author \n");
+            }
+            if(!isNull(seqNumber)){
+                sql.append( "       AND CHSN = :seqNumber \n");
+            }
+        }
+
+        if(moduleList.contains("DM")){
+            if(isUnionApply){
+                sql.append(" UNION \n");
+            }
+            isUnionApply = true;
+            sql.append(" SELECT DMSN       AS SEQUENCE,\n" +
+                            "       WHO_RESP   AS ASSIGNED,\n" +
+                            "       '        ' AS NEW_ASSIGNED,\n" +
+                            "       DOC_AUTHOR AS AUTHOR,\n" +
+                            "       '        ' AS NEW_AUTHOR,\n" +
+                            "       '        ' AS REVISED_BY,\n" +
+                            "       'DM'       AS MODULE,\n" +
+                            "       'F'        AS UPDATE_RECORD,\n" +
+                            "       REVISION,\n" +
+                            "       BUSINESS_UNIT\n" +
+                            "  FROM DM_DOCUMENT\n" +
+                            " WHERE     1 = 1\n" +
+                            "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
+                            "       AND (DM_STATUS NOT IN ('VD', 'CLS'))\n" );
+            if(!isNullorEmpty(assignedTo)){
+                sql.append( "       AND WHO_RESP = :assignedTo \n");
+            }
+            if(!isNullorEmpty(author)){
+                sql.append( "       AND DOC_AUTHOR = :author \n");
+            }
+            if(!isNull(seqNumber)){
+                sql.append( "       AND DMSN = :seqNumber \n");
+            }
+        }
+
+        if(moduleList.contains("NC")){
+            if(isUnionApply){
+                sql.append(" UNION \n");
+            }
+            isUnionApply = true;
+            sql.append(" SELECT NCSN  AS SEQUENCE,\n" +
+                            "       NC_WHO_RESP  AS ASSIGNED,\n" +
+                            "       '        '   AS NEW_ASSIGNED,\n" +
+                            "       NC_INSPECTOR AS AUTHOR,\n" +
+                            "       '        '   AS NEW_AUTHOR,\n" +
+                            "       '        '   AS REVISED_BY,\n" +
+                            "       'NC'         AS MODULE,\n" +
+                            "       'F'          AS UPDATE_RECORD,\n" +
+                            "       REVISION,\n" +
+                            "       BUSINESS_UNIT\n" +
+                            "  FROM NONCONFORM\n" +
+                            " WHERE     1 = 1\n" +
+                            "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
+                            "       AND (NC_STATUS NOT IN ('VD', 'CLS'))\n" );
+            if(!isNullorEmpty(assignedTo)){
+                sql.append( "       AND NC_WHO_RESP = :assignedTo \n");
+            }
+            if(!isNullorEmpty(author)){
+                sql.append( "       AND NC_INSPECTOR = :author \n");
+            }
+            if(!isNull(seqNumber)){
+                sql.append( "       AND NCSN = :seqNumber \n");
+            }
+        }
+
+        if(moduleList.contains("SPR")){
+            if(isUnionApply){
+                sql.append(" UNION \n");
+            }
+
+            sql.append(" SELECT SPRSN         AS SEQUENCE,\n" +
+                            "       WHO_RESP      AS ASSIGNED,\n" +
+                            "       '        '    AS NEW_ASSIGNED,\n" +
+                            "       SPR_INSPECTOR AS AUTHOR,\n" +
+                            "       '        '    AS NEW_AUTHOR,\n" +
+                            "       '        '    AS REVISED_BY,\n" +
+                            "       'SPR'         AS MODULE,\n" +
+                            "       'F'           AS UPDATE_RECORD,\n" +
+                            "       REVISION,\n" +
+                            "       BUSINESS_UNIT\n" +
+                            "  FROM SPR_IDENTIFICATION\n" +
+                            " WHERE     1 = 1\n" +
+                            "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
+                            "       AND (SPR_STATUS NOT IN ('VD', 'CLS'))\n" );
+            if(!isNullorEmpty(assignedTo)){
+                sql.append( "       AND WHO_RESP = :assignedTo \n");
+            }
+            if(!isNullorEmpty(author)){
+                sql.append( "       AND SPR_INSPECTOR = :author \n");
+            }
+            if(!isNull(seqNumber)){
+                sql.append( "       AND SPRSN = :seqNumber \n");
+            }
+        }
+
+        sql.append(" ORDER BY MODULE, SEQUENCE \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnitList", businessUnitList);
+         if(!isNullorEmpty(assignedTo)){
+            query.setParameter("assignedTo", assignedTo);
+        }
+        if(!isNull(seqNumber)){
+            query.setParameter("seqNumber", seqNumber);
+        }
+        if(!isNullorEmpty(author)){
+            query.setParameter("author", author);
+        }
+
+        List<Object[]> result = query.list();
+        MassDocReassignQueryResponseDTO response = new MassDocReassignQueryResponseDTO();
+        List<MassDocReassignQueryRespObj> docList = new ArrayList<>();
+        for(Object[] element: result){
+            MassDocReassignQueryRespObj record = new MassDocReassignQueryRespObj(element);
+            docList.add(record);
+        }
+
+        response.setDocList(docList);
+
+        return response;
+    }
+
+    public List<AcIdsBum> getAcidsBum(List<String> liginIds) {
+        List<QueryCondition> conditions = new ArrayList();
+        if(liginIds.isEmpty()) {
+            return new ArrayList<>();
+        } else {
+            conditions.add(new QueryCondition(ConditionType.IN, "loginid", liginIds));
+            return queryList(AcIdsBum.class, conditions);
+        }
+    }
+
+    public List<AcIds> getAcIdsByPartPlanner(String partPlanner) {
+        List<QueryCondition> criteriaList = new ArrayList<>();
+        criteriaList.add(new QueryCondition(ConditionType.EQ, "partPlanner", partPlanner));
+        return queryList(AcIds.class, criteriaList);
+    }
+    public List<GMotd> getMotdQueryResult(
+            String businessUnit,
+            String motdTitle,
+            Date expireDateFrom,
+            Date expireDateTo,
+            String readEveryLogin,
+            String appliesToAc,
+            String appliesToCa,
+            String appliesToGt,
+            String appliesToIp,
+            String appliesToNc,
+            String appliesToRi,
+            String appliesToSn,
+            String appliesToSpc,
+            String appliesToSr,
+            String appliesToAm,
+            String appliesToCh,
+            String appliesToTm,
+            String appliesToDm,
+            String appliesToDmv,
+            String appliesToSpr,
+            String appliesToSfe,
+            String dmvUnrestricted,
+            String appliesToApq,
+            String appliesToFme,
+            String appliesToRsk,
+            String appliesToCm
+            ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GMotd.class, "GMotd");
+        cr.createAlias("GMotd.gMotdExt", "gMotdExt");
+        cr.add(Restrictions.eq("GMotd.businessUnit", businessUnit));
+
+        if (!isNullorEmpty(motdTitle)) {
+            cr.add(Restrictions.like("GMotd.motdTitle", motdTitle));
+        }
+
+        if (expireDateFrom != null) {
+            cr.add(Restrictions.ge("GMotd.expireDate", expireDateFrom));
+        }
+
+        if (expireDateTo != null) {
+            cr.add(Restrictions.lt("GMotd.expireDate", expireDateTo));
+        }
+
+        if (!isNullorEmpty(appliesToAc)) {
+            cr.add(Restrictions.eq("GMotd.appliesToAc", appliesToAc));
+        }
+
+        if (!isNullorEmpty(readEveryLogin)) {
+            cr.add(Restrictions.eq("GMotd.readEveryLogin", readEveryLogin));
+        }
+
+        if (!isNullorEmpty(appliesToCa)) {
+            cr.add(Restrictions.eq("GMotd.appliesToCa", appliesToCa));
+        }
+
+        if (!isNullorEmpty(appliesToGt)) {
+            cr.add(Restrictions.eq("GMotd.appliesToGt", appliesToGt));
+        }
+
+        if (!isNullorEmpty(appliesToIp)) {
+            cr.add(Restrictions.eq("GMotd.appliesToIp", appliesToIp));
+        }
+
+        if (!isNullorEmpty(appliesToNc)) {
+            cr.add(Restrictions.eq("GMotd.appliesToNc", appliesToNc));
+        }
+
+        if (!isNullorEmpty(appliesToRi)) {
+            cr.add(Restrictions.eq("GMotd.appliesToRi", appliesToRi));
+        }
+
+        if (!isNullorEmpty(appliesToSn)) {
+            cr.add(Restrictions.eq("GMotd.appliesToSn", appliesToSn));
+        }
+
+        if (!isNullorEmpty(appliesToSpc)) {
+            cr.add(Restrictions.eq("GMotd.appliesToSpc", appliesToSpc));
+        }
+
+        if (!isNullorEmpty(appliesToSr)) {
+            cr.add(Restrictions.eq("GMotd.appliesToSr", appliesToSr));
+        }
+
+        if (!isNullorEmpty(appliesToAm)) {
+            cr.add(Restrictions.eq("GMotd.appliesToAm", appliesToAm));
+        }
+
+        if (!isNullorEmpty(appliesToCh)) {
+            cr.add(Restrictions.eq("GMotd.appliesToCh", appliesToCh));
+        }
+
+        if (!isNullorEmpty(appliesToTm)) {
+            cr.add(Restrictions.eq("GMotd.appliesToTm", appliesToTm));
+        }
+
+        if (!isNullorEmpty(appliesToDm)) {
+            cr.add(Restrictions.eq("GMotd.appliesToDm", appliesToDm));
+        }
+
+        if (!isNullorEmpty(appliesToDmv)) {
+            cr.add(Restrictions.eq("GMotd.appliesToDmv", appliesToDmv));
+        }
+
+        if (!isNullorEmpty(appliesToSpr)) {
+            cr.add(Restrictions.eq("GMotd.appliesToSpr", appliesToSpr));
+        }
+
+        if (!isNullorEmpty(appliesToSfe)) {
+            cr.add(Restrictions.eq("GMotd.appliesToSfe", appliesToSfe));
+        }
+
+        if (!isNullorEmpty(dmvUnrestricted)) {
+            cr.add(Restrictions.eq("GMotd.dmvUnrestricted", dmvUnrestricted));
+        }
+
+        if (!isNullorEmpty(appliesToApq)) {
+            cr.add(Restrictions.eq("gMotdExt.appliesToApq", appliesToApq));
+        }
+
+        if (!isNullorEmpty(appliesToFme)) {
+            cr.add(Restrictions.eq("gMotdExt.appliesToFme", appliesToFme));
+        }
+
+        if (!isNullorEmpty(appliesToRsk)) {
+            cr.add(Restrictions.eq("gMotdExt.appliesToRsk", appliesToRsk));
+        }
+
+        if (!isNullorEmpty(appliesToCm)) {
+            cr.add(Restrictions.eq("gMotdExt.appliesToCm", appliesToCm));
+        }
+
+        List<GMotd> response = cr.list();
+        return response;
+    }
+
+    public List<GMotd> getMotdQueryResult(String businessUnit, Date expireDate) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GMotd.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.ge("expireDate", expireDate));
+        List<GMotd> response = cr.list();
+        return response;
+    }
+
+
+    public GMotd saveOrUpdateMotd(GMotd motd, boolean isDelete) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+
+        ZNextId zNextId = null;
+        if(motd.getMotdSn() == 0){
+            zNextId = getNext("G_MOTD", motd.getBusinessUnit(), "MOTD_SN");
+            motd.setMotdSn(zNextId.getNextId());
+        }
+        if(!isDelete) {
+            motd.getgMotdExt().setBusinessUnit(motd.getBusinessUnit());
+            motd.getgMotdExt().setMotdSn(motd.getMotdSn());
+            motd.getgMotdExt().setgMotd(motd);
+        }
+        //boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            if (!isDelete) {
+                session.saveOrUpdate(motd);
+            } else {
+                session.delete(motd);
+            }
+
+            transaction.commit();
+            session.close();
+            //isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            //isSuccess = false;
+            throw e;
+        }
+
+        return motd;
+    }
+
+    public GMotd getMotd(long sn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GMotd.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("motdSn", sn));
+        GMotd response = (GMotd) cr.uniqueResult();
+        return response;
+    }
+
+    public GMotd getMotdTitle(String motdTitle, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GMotd.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("motdTitle", motdTitle));
+        GMotd response = (GMotd) cr.uniqueResult();
+        return response;
+    }
+
+    public MotdLastReadResponseDTO getMotdLastRead(String businessUnit, String loginId, String moduleCode) throws SQLException {
+        MotdLastReadResponseDTO response = new MotdLastReadResponseDTO();
+        List<GMotd> motdList = null;
+        String moduleParam = null;
+        String lastModuleReadParam = null;
+        switch (moduleCode) {
+            case "AC":
+                moduleParam = "appliesToAc";
+                lastModuleReadParam = "lastAcMotdSn";
+                break;
+            case "CA":
+                moduleParam = "appliesToCa";
+                lastModuleReadParam = "lastCaMotdSn";
+                break;
+            case "GT":
+                moduleParam = "appliesToGt";
+                lastModuleReadParam = "lastGtMotdSn";
+                break;
+            case "IP":
+                moduleParam = "appliesToIp";
+                lastModuleReadParam = "lastIpMotdSn";
+                break;
+            case "NC":
+                moduleParam = "appliesToNc";
+                lastModuleReadParam = "lastNcMotdSn";
+                break;
+            case "RI":
+                moduleParam = "appliesToRi";
+                lastModuleReadParam = "lastRiMotdSn";
+                break;
+            case "SN":
+                moduleParam = "appliesToSn";
+                lastModuleReadParam = "lastSnMotdSn";
+                break;
+            case "SPC":
+                moduleParam = "appliesToSpc";
+                lastModuleReadParam = "lastSpcMotdSn";
+                break;
+            case "SR":
+                moduleParam = "appliesToSr";
+                lastModuleReadParam = "lastSrMotdSn";
+                break;
+            case "AM":
+                moduleParam = "appliesToAm";
+                lastModuleReadParam = "lastAmMotdSn";
+                break;
+            case "CH":
+                moduleParam = "appliesToCh";
+                lastModuleReadParam = "lastChMotdSn";
+                break;
+            case "TM":
+                moduleParam = "appliesToTm";
+                lastModuleReadParam = "lastTmMotdSn";
+                break;
+            case "DM":
+                moduleParam = "appliesToDm";
+                lastModuleReadParam = "lastDmMotdSn";
+                break;
+            case "DMV":
+                moduleParam = "appliesToDmv";
+                lastModuleReadParam = "lastDmvMotdSn";
+                break;
+            case "SPR":
+                moduleParam = "appliesToSpr";
+                lastModuleReadParam = "lastSprMotdSn";
+                break;
+            case "SFE":
+                moduleParam = "appliesToSfe";
+                lastModuleReadParam = "lastSfeMotdSn";
+                break;
+            case "APQ":
+                moduleParam = "appliesToApq";
+                lastModuleReadParam = "lastApqMotdSn";
+                break;
+            case "RSK":
+                moduleParam = "appliesToRsk";
+                lastModuleReadParam = "lastRskMotdSn";
+                break;
+            default:
+                moduleParam = null;
+                lastModuleReadParam = null;
+                break;
+        }
+
+        Long topSN = 0L;
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GMotdLastRead.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("loginId", loginId));
+        if (!isNullorEmpty(lastModuleReadParam)) {
+            cr.add(Restrictions.gt(lastModuleReadParam, 0L));
+            GMotdLastRead motdLastRead = (GMotdLastRead) cr.uniqueResult();
+            if (!isNull(motdLastRead)) {
+                switch (moduleCode) {
+                    case "AC":
+                        topSN = motdLastRead.getLastAcMotdSn();
+                        break;
+                    case "CA":
+                        topSN = motdLastRead.getLastCaMotdSn();
+                        break;
+                    case "GT":
+                        topSN = motdLastRead.getLastGtMotdSn();
+                        break;
+                    case "IP":
+                        topSN = motdLastRead.getLastIpMotdSn();
+                        break;
+                    case "NC":
+                        topSN = motdLastRead.getLastNcMotdSn();
+                        break;
+                    case "RI":
+                        topSN = motdLastRead.getLastRiMotdSn();
+                        break;
+                    case "SN":
+                        topSN = motdLastRead.getLastSnMotdSn();
+                        break;
+                    case "SPC":
+                        topSN = motdLastRead.getLastSpcMotdSn();
+                        break;
+                    case "SR":
+                        topSN = motdLastRead.getLastSrMotdSn();
+                        break;
+                    case "AM":
+                        topSN = motdLastRead.getLastAmMotdSn();
+                        break;
+                    case "CH":
+                        topSN = motdLastRead.getLastChMotdSn();
+                        break;
+                    case "TM":
+                        topSN = motdLastRead.getLastTmMotdSn();
+                        break;
+                    case "DM":
+                        topSN = motdLastRead.getLastDmMotdSn();
+                        break;
+                    case "DMV":
+                        topSN = motdLastRead.getLastDmvMotdSn();
+                        break;
+                    case "SPR":
+                        topSN = motdLastRead.getLastSprMotdSn();
+                        break;
+                    case "SFE":
+                        topSN = motdLastRead.getLastSfeMotdSn();
+                        break;
+                    case "APQ":
+                        topSN = motdLastRead.getLastApqMotdSn();
+                        break;
+                    case "RSK":
+                       // topSN = motdLastRead.getLastRskMotdSn();
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+
+        cr = session.createCriteria(GMotd.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.ge("expireDate", dateUtils.getCurrentUTCDate()));
+
+        // and ((readEveryLogin = T) OR (motdSN > topSN))
+        cr.add(Restrictions.and(Restrictions.or(Restrictions.eq("readEveryLogin", "T"), Restrictions.gt("motdSn", topSN))));
+
+        if (!isNullorEmpty(moduleParam)) {
+            cr.add(Restrictions.eq(moduleParam, "T"));
+            cr.addOrder(Order.asc("motdSn"));
+
+            motdList = cr.list();
+            if (!isNull(motdList) && !motdList.isEmpty()) {
+                response.setMotdList(motdList);
+                response.setLastMotdSn(topSN);
+            }
+        }
+
+        return response;
+    }
+
+    public boolean saveOrUpdateMotdLastRead(GMotdLastRead motdLastRead) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            session.saveOrUpdate(motdLastRead);
+
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+
+        return isSuccess;
+    }
+
+    public List<AcModuleAccess> getAcModuleAccessList(String secGroup, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAcModuleAccessList(session, secGroup, busUnit);
+    }
+
+    public List<AcModuleAccess> getAcModuleAccessList(Session session, String secGroup, String busUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcModuleAccess> criteria = builder.createQuery(AcModuleAccess.class);
+        Root<AcModuleAccess> root = criteria.from(AcModuleAccess.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("securityGroup"), secGroup));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.select(root).orderBy(
+            builder.asc(root.get("moduleType")),
+            builder.asc(root.get("menuId")),
+            builder.asc(root.get("acGtsn"))
+        );
+
+        List<AcModuleAccess> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
+
+    public AcModuleAccess getAcModuleAccessForCopyWizard(String securityGroup, long menuId, Long acGtsn, String moduleType, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcModuleAccess.class);
+        cr.add(Restrictions.eq("securityGroup", securityGroup));
+        cr.add(Restrictions.eq("menuId", menuId));
+        cr.add(Restrictions.eq("acGtsn", acGtsn));
+        cr.add(Restrictions.eq("moduleType", moduleType));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+        AcModuleAccess response = (AcModuleAccess) cr.uniqueResult();
+        return response;
+    }
+
+    public List<AcGtAccess> getAcGtAccessList(String secGroup, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAcGtAccessList(session, secGroup, busUnit);
+    }
+
+    public List<AcGtAccess> getAcGtAccessList(Session session, String secGroup, String busUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcGtAccess> criteria = builder.createQuery(AcGtAccess.class);
+        Root<AcGtAccess> root = criteria.from(AcGtAccess.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("securityGroup"), secGroup));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.select(root).orderBy(
+            builder.asc(root.get("gtype")),
+            builder.asc(root.get("stockRoom"))
+        );
+
+        List<AcGtAccess> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
+
+    public String getLoginIdFullName(String loginId) {
+        if(loginId == null) {
+            return "";
+        }
+        AcIds acIds = getLoginId(loginId);
+        if(acIds != null) {
+            return denull(acIds.getFirstname()) + " " + denull(acIds.getLastname());
+        }
+        return "";
+    }
+
+    public List<AcIdAssociation> getLoginAssociations(String loginID) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdAssociation.class);
+        cr.add(Restrictions.eq("loginid", loginID));
+        List<AcIdAssociation> response = cr.list();
+        return response;
+    }
+
+    public AcIdAssociation getLoginAssociation(String association, String associationType) {
+        Session session = sessionFactory.getCurrentSession();
+        return getLoginAssociation(association, associationType, session);
+    }
+
+    public AcIdAssociation getLoginAssociation(String association, String associationType, Session session) {
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        Criteria cr = session.createCriteria(AcIdAssociation.class);
+        cr.add(Restrictions.eq("association", association));
+        cr.add(Restrictions.eq("associationType", associationType));
+        AcIdAssociation response = (AcIdAssociation) cr.uniqueResult();
+        return response;
+    }
+
+    public boolean addOrDeleteAcIdAssociation(AcIdAssociation association, boolean added) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+
+            addOrDeleteAcIdAssociation(association, added, session);
+
+            transaction.commit();
+            isSuccess = true;
+        } catch ( Exception e ) {
+            if ( transaction != null ) {
+                transaction.rollback();
+            }
+
+            isSuccess = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+
+        return isSuccess;
+    }
+
+    public boolean addOrDeleteAcIdAssociation(AcIdAssociation association, boolean added, Session session) {
+        if (added) {
+            session.save(association);
+        } else {
+            session.delete(association);
+        }
+
+        AcIdAssociationAudit associationAudit = new AcIdAssociationAudit();
+        PropertyHelper.copyProperties(association, associationAudit, PropertyHelper.getNullPropertyNames(association));
+        associationAudit.setAcIdAssociationAuditPk(0);
+        associationAudit.setRecordStatus(added ? "ADDED" : "REMOVED");
+        session.save(associationAudit);
+
+        return true;
+    }
+
+    public List<AcIdAssociationAudit> getLoginAssociationsAudit(String loginID) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdAssociationAudit.class);
+        cr.add(Restrictions.eq("loginid", loginID));
+        List<AcIdAssociationAudit> response = cr.list();
+        return response;
+    }
+
+    public GProgramCodeRel getGProgramCodeByPk(Long gProgramCodeRelPk) {
+        List<BaseDAO.QueryCondition> criteriaList = new ArrayList<>();
+        criteriaList.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "GProgramCodeRelPk", gProgramCodeRelPk));
+        return querySingle(GProgramCodeRel.class, criteriaList);
+    }
+
+    public List<ProgramCodeAccessLoginIdDTO> getLoginIdProgramCodeAccess
+            (String loginid, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT P.G_PROGRAM_CODE_REL_PK, P.PROGRAM_CODE, C.PROGRAM_DESC, C.APPLIES_TO_FRACAS, \n");
+        sql.append(" C.USE_AUTOGEN_TRACE_IN_RI, C.USE_PROGRAM_MRB_APPR, \n");
+        sql.append(" P.WHO_MODIFIED, P.DATE_MODIFIED \n");
+        sql.append(" FROM G_PROGRAM_CODE_REL P \n");
+        sql.append(" LEFT JOIN G_PROGRAM_CODE C ON (P.PROGRAM_CODE = C.PROGRAM_CODE) \n");
+        sql.append(" AND (C.BUSINESS_UNIT IN (:businessUnitList)) \n");
+        sql.append(" WHERE P.LOGINID = :loginid \n");
+        sql.append(" AND P.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" ORDER BY P.PROGRAM_CODE ASC \n");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnitList", businessUnitList);
+
+        List<Object[]> resultList = query.list();
+
+        List<ProgramCodeAccessLoginIdDTO> result = resultList
+                .stream()
+                .map(row -> new ProgramCodeAccessLoginIdDTO(row))
+                .collect(Collectors.toList());
+
+        return result;
+    }
+
+    public List<ProgramCodeAccessHistoryDTO> getLoginIdProgramCodeAccessHistory(String loginid, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT P.PROGRAM_CODE, G.PROGRAM_DESC, P.RECORD_STATUS, P.WHO_MODIFIED, P.DATE_MODIFIED \n");
+        sql.append(" FROM G_PROGRAM_CODE_REL_AUDIT P \n");
+        sql.append(" LEFT JOIN G_PROGRAM_CODE G ON (P.PROGRAM_CODE = G.PROGRAM_CODE) \n");
+        sql.append(" AND (G.BUSINESS_UNIT IN (:businessUnitList)) \n");
+        sql.append(" WHERE P.LOGINID = :loginid \n");
+        sql.append(" AND P.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" ORDER BY P.PROGRAM_CODE ASC \n");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnitList", businessUnitList);
+
+        List<Object[]> resultList = query.list();
+
+        List<ProgramCodeAccessHistoryDTO> result = resultList
+                .stream()
+                .map(row -> new ProgramCodeAccessHistoryDTO(row))
+                .collect(Collectors.toList());
+
+        return result;
+    }
+
+    public List<ProgramCodeAccessBusinessUnitDTO> getLoginIdProgramCodeAccessAllBusinessUnits(String loginid) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT P.BUSINESS_UNIT, BUM.PROGRAM_CODE_ACCESS, P.PROGRAM_CODE, C.PROGRAM_DESC \n");
+        sql.append(" FROM G_PROGRAM_CODE_REL P, G_PROGRAM_CODE C, AC_IDS_BUM_EXT BUM \n");
+        sql.append(" WHERE (P.LOGINID = :loginid) \n");
+        sql.append(" AND (P.PROGRAM_CODE = C.PROGRAM_CODE) \n");
+        sql.append(" AND (P.BUSINESS_UNIT = C.BUSINESS_UNIT) \n");
+        sql.append(" AND (BUM.LOGINID = :loginid) \n");
+        sql.append(" AND (BUM.BUSINESS_UNIT = P.BUSINESS_UNIT) \n");
+        sql.append(" ORDER BY P.PROGRAM_CODE \n");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+
+        List<Object[]> resultList = query.list();
+
+        List<ProgramCodeAccessBusinessUnitDTO> result = resultList
+                .stream()
+                .map(row -> new ProgramCodeAccessBusinessUnitDTO(row))
+                .collect(Collectors.toList());
+
+        return result;
+    }
+}

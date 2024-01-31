@@ -1,0 +1,170 @@
+// LINT_TAG 311A1B5D8DEF90D43098A420039B49903722368A9C1AEDF0469566211A2431A3
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.StringJoiner;
+
+import static java.util.Objects.isNull;
+
+public class InterfaceERPToTipQaDAO extends BaseDAO{
+
+
+    final static Logger logger = LogManager.getLogger(InterfaceDeltekViewsToTipQaDAO.class);
+
+    @Autowired
+    private InterfaceDAO interfaceDAO;
+
+    public void getEBSConnection(EnumTypes.MRP_TYPE mrpType) throws Exception{
+        List<InterfaceProfileToBuDTO> interfaceProfiles = interfaceDAO.getInterfaceProfilesByMrp(mrpType);
+
+        for (InterfaceProfileToBuDTO interfaceProfile : interfaceProfiles) {
+            if (!HostConnectionUtils.generateConnectionFactories(interfaceProfile, false)) {
+                logger.error("Error generating connection factory for " + interfaceProfile.getSchemaName());
+            }
+        }
+    }
+
+    public Boolean isViewPresent(SessionFactory sessionFactory, String viewName, AgentInfoDTO agentInfo) {
+
+        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+
+        Session session = null;
+        try {
+            session = sessionFactory.openSession();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT * ");
+
+        if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
+            sql.append(" FROM all_views ");
+            sql.append(" WHERE view_name = :viewName ");
+        } else if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
+            sql.append(" FROM sys.all_views  ");
+            sql.append(" WHERE object_id=OBJECT_ID(:viewName) ");
+        }
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("viewName", viewName);
+
+        List<Object[]> viewList = query.list();
+
+        Boolean isPresent = true;
+        if (viewList.size() == 0) {
+            isPresent = false;
+        }
+        return isPresent;
+        } finally {
+            if (session != null ) {
+                session.close();
+            }
+
+        }
+    }
+
+    public StringBuilder appendLastRun(StringBuilder sql, Date lastRan) {
+        if (!isNull(lastRan)) {
+            sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");
+        }
+        return sql;
+    }
+
+    public List<String> getOrganizationIds(SessionFactory sessionFactoryORA, String[] orgCodes) {
+
+        List<String> organizationIds = new ArrayList<String>();
+        if(orgCodes != null && orgCodes.length > 0) {
+            Session session = null;
+            SQLQuery query;
+
+
+            try {
+                session = sessionFactoryORA.openSession();
+                StringJoiner sql = new StringJoiner(" ");
+
+                sql.add("SELECT ORGANIZATION_ID FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
+                query = session.createSQLQuery(sql.toString());
+                query.setParameterList("orgCodes", orgCodes);
+
+                organizationIds = (List<String>) query.list();
+            } finally {
+                if (session != null) {
+                    session.close();
+                }
+
+            }
+        }
+        return organizationIds;
+    }
+
+    public List<String> getOperatingUnits(SessionFactory sessionFactoryORA, String[] orgCodes) {
+ 
+        Session session = null;
+        SQLQuery query;
+        List<String> operatingUnits = new ArrayList<String>();
+        if(orgCodes != null && orgCodes.length > 0) {
+            try {
+                session = sessionFactoryORA.openSession();
+                StringJoiner sql = new StringJoiner(" ");
+
+                sql.add("select OPERATING_UNIT from APPS.ORG_ORGANIZATION_DEFINITIONS where ORGANIZATION_CODE in (:orgCodes)");
+                query = session.createSQLQuery(sql.toString());
+                query.setParameterList("orgCodes", orgCodes);
+
+                operatingUnits = (List<String>) query.list();
+
+            } finally {
+                if (session != null) {
+                    session.close();
+                }
+
+            }
+        }
+
+        return operatingUnits;
+    }
+    
+    public Map<String, String> getOrganizationIdsWithOrgCodes(SessionFactory sessionFactoryORA, String[] orgCodes) {
+        Session session = null;
+        Map<String, String> organizionIdCodeMap = new HashMap<>();
+        
+        try{
+            session = sessionFactoryORA.openSession();
+            StringJoiner sql = new StringJoiner(" ");
+
+            sql.add("SELECT ORGANIZATION_ID, ORGANIZATION_CODE FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameterList("orgCodes", orgCodes);
+
+            List<Object[]> result = (List<Object[]>) query.list();
+            for(Object[] item : result) {
+                String orgId = item[0] == null ? null : item[0].toString();
+                String ordCode = (String) item[1];
+                organizionIdCodeMap.put(orgId, ordCode);
+            }
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+
+        }
+        return organizionIdCodeMap;
+    }
+
+    public String getInterfaceTimeZoneId(AgentInfoDTO agentInfo) {
+        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+        return interfaceProfile.getTimeZoneId();
+    }
+}
