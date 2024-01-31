@@ -153,7 +153,7 @@ cd builds
 
 REM xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Help\Multimedia tipqa-help\helpDoc\WHP\Content\Resources\Multimedia /e /i /Y 
 xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Help\tipqa-help tipqa-help /e /i /Y 
-7z a  tipqa-help.zip tipqa-help
+zip -r -p tipqa-help.zip tipqa-help
 REM local Build change to 7z a 
 copy /B tipqa-help.zip build_root\tipqa-help.zip
 copy /B tipqa-help.zip product\tipqa-help.zip
