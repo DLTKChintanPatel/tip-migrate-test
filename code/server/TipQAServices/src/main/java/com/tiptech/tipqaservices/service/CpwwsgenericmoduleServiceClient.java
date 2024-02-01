@@ -233,12 +233,12 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
     }
 
     public static String processXMLStringForDocumentOfTestSoapConnection(String vendId) {
-        String xml = "<filter id='testconnection' xmlns='http://www.deltek.com/enterprise/integration/query/testconnection'>"
-                + "   <CPMVEND_VEND>"
-                + "       <CPMVEND_VEND_Condition>"
-                + "           <VEND_ID relation='=' value='%VEND_ID_VALUE%' />"
-                + "       </CPMVEND_VEND_Condition>"
-                + "   </CPMVEND_VEND>"
+        String xml = "<filter id='testconnection' xmlns='http://www.deltek.com/enterprise/integration/query/testconnection'>\n"
+                + "   <CPMVEND_VEND>\n"
+                + "       <CPMVEND_VEND_Condition>\n"
+                + "           <VEND_ID relation='=' value='%VEND_ID_VALUE%' />\n"
+                + "       </CPMVEND_VEND_Condition>\n"
+                + "   </CPMVEND_VEND>\n"
                 + "</filter>";
         xml = xml.replaceAll("%VEND_ID_VALUE%", vendId);
         return xml;
