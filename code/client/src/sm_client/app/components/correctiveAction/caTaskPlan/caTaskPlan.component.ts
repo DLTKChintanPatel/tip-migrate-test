@@ -203,7 +203,12 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				|| (this.caPwadmin.allowTaskPlanWca === "F" && this.caRecord.caStatus === "WCA")
 			)) {
 			this.recordIsViewOnly = true;
-			this.canCompleteReopen = false;
+			if(this.caPwadmin.alwEditTaskPlanFlw === "F" && this.caRecord.caStatus === "WFL"){
+				this.canCompleteReopen = true;
+				this.gridCanEdit = false;
+			}else{
+				this.canCompleteReopen = false;
+			}
 			this.canAddFollowupComments = false;
 			this.followUpAttachSettings.isViewOnly = true;
 		}

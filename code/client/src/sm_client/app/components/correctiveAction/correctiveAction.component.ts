@@ -1582,8 +1582,11 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         let dateAndAssgnToList:any[] = [];
         let dateList:any[] = [];
         let assignToList: any[] = [];
+        if(!this.caType){
+            this.caType = this.domain.getCaType();
+        }
         for (let i = 0; i < this.caTaskPlanGridData.length; i++) {
-            if(((this.caRecord.caStatus == 'WCA' && this.caTypeSelect.validateAssignedToDueDateWca == 'T') || (this.caRecord.caStatus == 'WFL' && this.caTypeSelect.validateAssignedToDueDateWfl == 'T')) && (isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) || isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue))){
+            if(((this.caRecord.caStatus == 'WCA' && this.caType.validateAssignedToDueDateWca == 'T') || (this.caRecord.caStatus == 'WFL' && this.caType.validateAssignedToDueDateWfl == 'T')) && (isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) || isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue))){
                     if(isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) && isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue))
                     {
                         dateAndAssgnToList.push(this.caTaskPlanGridData[i].correctCode +" Letter: [" +this.caTaskPlanGridData[i].caLetter +"]");
