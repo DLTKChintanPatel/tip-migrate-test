@@ -3072,8 +3072,10 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     if ( m.serialNumber ) {
                         critHeader = critHeader.concat( "<p>SN: " ).concat(m.serialNumber && m.serialNumber != "" ? m.serialNumber : "<blank>").concat( " | " );
                     }
+                    if(m.piece && m.measure){
                     critHeader = critHeader.concat( "Piece: " ).concat( m.piece )
                         .concat( " |  Variable: " ).concat( m.measure.toString() ).concat( "</p>\n" );
+                    }
                 } );
                 critHeader = critHeader.concat("\n");
             }
