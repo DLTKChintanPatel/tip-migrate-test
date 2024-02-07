@@ -11854,3 +11854,5 @@ NEW_REMAINING_HANDLING_LIFE_MINUTES=New Remaining Handling Life Minutes
 REMAINING_HANDLING_LIFE_MINUTES_UPDATE=Remaining Handling Life Minutes Update
 REMAINING_MECHANICAL_LIFE_MINUTES_AT_CURE=Remaining Mechanical Life Minutes at Cure
 VALID_OPERAITON_CODE_REQUIRED = A valid Operation code is required, please enter a valid operation code before continuing
+CURRENT_REMAINING_MECHANICAL_LIFE_MINUTES = Current Remaining Mechanical Life Minutes
+INVALID_NEW_REMAINING_MECHANICAL_LIFE_MINUTES = Please enter a New Remaining Mechanical Life Minutes
