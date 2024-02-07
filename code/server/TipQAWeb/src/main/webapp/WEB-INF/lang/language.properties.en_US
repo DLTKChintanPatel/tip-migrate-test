@@ -6402,7 +6402,6 @@ NEW_PROCESS_CODE=NEW - Process Code
 NEW_PROCESS_CODE_DESCRIPTION=NEW - Process Code Description
 NEW_QUERY=New Query
 NEW_RECORD_COUNT=New Record Count
-NEW_REMAINING_ROOM_MINUTES=New Remaining Room Minutes
 NEW_REVISION=New Revision
 NEW_ROUTE_CODE=New Route Code
 NEW_ROUTING_NUMBER=New Routing Number
