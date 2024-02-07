@@ -121,7 +121,7 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
 
 
     setAccess() {
-       this.relationIsScreenReadOnly = lodash.isEqual(this.domain.currentSelectedRecord, {}) || this.domain.screenIsViewOnly;
+       this.relationIsScreenReadOnly = lodash.isEqual(this.domain.currentSelectedRecord, {}) ;
     }
 
 
@@ -134,7 +134,8 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
             let params: ApprGroupsRequestDTO = {
                 "businessUnit":  this.domain.currentSelectedRecord.businessUnit,
                 "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
-                "queryLbu":      this.domain.usingChildren
+                "queryLbu":      this.domain.usingChildren,
+                "module":        this.appliesToModule
             };
 
             this.relationService.getRelationRecordList(params)
@@ -272,7 +273,7 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
      }
 
         openLoginIdFindForm(index: number) {
-        if (this.domain.screenIsViewOnly || index != this.selectedRelationIndex) {
+        if (index != this.selectedRelationIndex) {
             return;
         }
         let datagrid = this.dataGrid.getGridInstance();
