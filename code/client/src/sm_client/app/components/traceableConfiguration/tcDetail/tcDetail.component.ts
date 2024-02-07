@@ -5601,7 +5601,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
-                this.updateSnParams(this);
+                this.updateSnParams();
             };
         }
         if (elementToView.elementType === 'timeControlled') {
@@ -5826,7 +5826,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             },
             "stop": () => {
                 if (this.updating) {
-                    this.updateSnParams(this);
+                    this.updateSnParams();
                 }
                 this.updating = false;
             }
@@ -6001,15 +6001,14 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
     }
 
-    updateSnParams(scope) {
-        let self = scope;
-        self.removeInvalidElementFromLowerLevelView();
-        if (self.isWebAdminAndFromUiConfig()) {
-            self.updateCustomElementsValidations();
-            self.snParamsDomain.dataChanged = true;
-            self.snParamsDomain.saveDataDisable = false;
-            self.snParamsDomain.recordNotEditing = false;
-            self.snParamsDomain.isFromUIConfig = true;
+    updateSnParams() {
+        this.removeInvalidElementFromLowerLevelView();
+        if (this.isWebAdminAndFromUiConfig()) {
+            this.updateCustomElementsValidations();
+            this.snParamsDomain.dataChanged = true;
+            this.snParamsDomain.saveDataDisable = false;
+            this.snParamsDomain.recordNotEditing = false;
+            this.snParamsDomain.isFromUIConfig = true;
         }
     }
 
