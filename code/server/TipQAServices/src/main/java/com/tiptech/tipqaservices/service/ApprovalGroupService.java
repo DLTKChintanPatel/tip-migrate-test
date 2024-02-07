@@ -505,10 +505,14 @@ public class ApprovalGroupService {
         ApprGroupsLoginRelationResponseDTO response = new ApprGroupsLoginRelationResponseDTO();
 
         List<String> buList;
+
         if(req.getQueryLbu()){
             buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         } else {
             buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            if(userInfo!= null && userInfo.getBusinessUnit() != null && req.getModule() != null && !userInfo.getBusinessUnit().equals(req.getBusinessUnit()) && (req.getModule().equals(EnumTypes.MODULE_NAME.CA.toString()) || req.getModule().equals(EnumTypes.MODULE_NAME.NC.toString())) ) {
+                buList.add(userInfo.getBusinessUnit());
+            }
         }
 
         List<GApprGroupsToLoginRel> result = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
