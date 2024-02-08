@@ -260,7 +260,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
-                    let newElementToAdd = this.prepareElementToDisplay(newElement);
+                    let newElementToAdd = this.prepareElementToDisplay(newElement, true);
                     this.adminDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
@@ -273,7 +273,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     /**Load custom element in screen */
-    loadCustomElements(): Promise<void> {
+    loadCustomElements(isFieldsReadOnly: boolean = false): Promise<void> {
         let auditType = this.domain.getAmType();
         let params: CustomElementGetRequestDTO = {
             "moduleFk":     auditType.amTypeKey,
@@ -294,7 +294,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i]);
+                            this.prepareElementToDisplay(data.elements[i], isFieldsReadOnly);
                             let index = this.adminDrawerView.findIndex(element => element.id === data.elements[i].elementId);
                             if (index === -1) {
                                 this.adminDrawerView.push(data.elements[i]);
@@ -307,12 +307,12 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(element: CustomElementDTO) {
+    prepareElementToDisplay(element: CustomElementDTO, isFieldsReadOnly: boolean) {
         const elementToView: TipQaUiElement = element as unknown as TipQaUiElement;
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        elementToView.isReadOnly = isFieldsReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
@@ -333,10 +333,11 @@ export class AuditProcessCommonController extends BaseComponentController {
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         }
-
+        
         if (this.name == "auditIdentification") {
             elementToView.isFlowOverIconVisible = true;
         }
+
 
         //Convert String to JSON object
         if (elementToView.attributes) {
@@ -366,18 +367,18 @@ export class AuditProcessCommonController extends BaseComponentController {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
-            elementToView.attachmentSettings = this.getAttachmentSettings();
+            elementToView.attachmentSettings = this.getAttachmentSettings(isFieldsReadOnly);
             elementToView.attachmentSaveEvent = this.dataModified.bind(this);
         }
 
         return elementToView;
     }
     
-    getAttachmentSettings() {
+    getAttachmentSettings(isFieldsReadOnly: boolean) {
         let attachmentSetting = {
-            "isViewOnly":          false,
+            "isViewOnly":          isFieldsReadOnly,
             "moduleType":          "AM",
-            "canInsertAttachment": true,
+            "canInsertAttachment": isFieldsReadOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
