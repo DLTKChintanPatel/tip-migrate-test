@@ -57,6 +57,7 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
     followUpFrequencyList: string[];
     classPurposeAttachment: TipAttachmentBarComponent;
     instructorCommentsAttachment: TipAttachmentBarComponent;
+    canViewInstructorComment: boolean;
     
     constructor() {
         super();
@@ -87,6 +88,7 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
         this.originalRecord = {};
         this.allAttachmentBars = [];
         this.deptNumList = [];
+        this.canViewInstructorComment = false;
     }
 
     getOriginalGridData(): TmTrainingClassRecord[] {

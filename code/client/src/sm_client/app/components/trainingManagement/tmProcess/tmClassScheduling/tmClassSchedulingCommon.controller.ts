@@ -11,6 +11,7 @@ import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtil
 import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClassSchedulingRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 export class TmClassSchedulingCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
@@ -255,7 +256,11 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
 
     updateDmWhereUsedList(): void {
         this.domain.classPurposeAttachment.settings.prevAttachGrp = this.prevClassPurposeAttachGrp;
-        this.domain.instructorCommentsAttachment.settings.prevAttachGrp = this.prevInstructorAttachGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.classPurposeAttachment, this.domain.instructorCommentsAttachment]);
+        let attachmentList = [this.domain.classPurposeAttachment];
+        if (this.domain.canViewInstructorComment) {
+            this.domain.instructorCommentsAttachment.settings.prevAttachGrp = this.prevInstructorAttachGrp;
+            attachmentList.push(this.domain.instructorCommentsAttachment);
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList(attachmentList);
     }
 }
