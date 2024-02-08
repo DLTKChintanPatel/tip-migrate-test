@@ -128,6 +128,10 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     checkRecordLockStatus(lockSn: number, showInfoMessageIfLockedByOther: boolean) {
+        if (this.domain.doNotCheckRecordLockStatus) {
+            this.domain.doNotCheckRecordLockStatus = false;
+            return Promise.resolve(null);
+        }
         this.resetRecordLockInformation();
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -164,6 +168,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                         this.subscribeFmeRecord();
                     }
                 });
+        } else {
+            this.domain.doNotCheckRecordLockStatus = false;
         }
     }
 

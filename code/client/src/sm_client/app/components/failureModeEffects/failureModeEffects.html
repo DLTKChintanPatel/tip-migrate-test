@@ -32,7 +32,7 @@
             <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
         </div>
         <div class="pull-right">
-            <button id='failureModeEffectsButton1' class="btn btn-primary" [hidden]="!isCurrentRecordLocked()" attr.title="{{getRecordLockStatusMessage()}}"><i class="fa fa-lock fa-lg"></i></button>
+            <button id='failureModeEffectsButton1' class="btn btn-primary" [disabled]="isEditingRecord()" [hidden]="!isCurrentRecordLocked()" attr.title="{{getRecordLockStatusMessage()}}"><i class="fa fa-lock fa-lg"></i></button>
             <button id='failureModeEffectsButton2' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="isCurrentRecordLocked()"><i class="fa fa-unlock fa-lg"></i></button>
             <button id='failureModeEffectsButton3' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
             <button id='failureModeEffectsButton4' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
