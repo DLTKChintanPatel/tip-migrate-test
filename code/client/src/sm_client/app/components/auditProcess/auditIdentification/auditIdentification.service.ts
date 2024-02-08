@@ -19,6 +19,8 @@ import { FindFormProjectListRequestDTO } from './../../../common/dataservice/dto
 import { ReassignAuditRequestDTO } from './../../../common/dataservice/dto/reassignAuditRequestDTO.model';
 import { SupplierDefaultContactRequestDTO } from './../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model';
 import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
+import { Observable } from "rxjs";
+import { SupplierNameResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameResponseDTO.model";
 
 @Injectable({
     providedIn: 'root'
@@ -38,7 +40,7 @@ export class AuditIdentificationService {
         );
     }
 
-    validateSupplier(params: SupplierNameRequestDTO) {
+    validateSupplier(params: SupplierNameRequestDTO): Observable<SupplierNameResponseDTO> {
         return this.angularDataService.getSupplierName(params).pipe(
             map(res => res.body)
         );
