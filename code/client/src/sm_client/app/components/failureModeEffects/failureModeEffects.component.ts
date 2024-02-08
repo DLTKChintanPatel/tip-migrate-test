@@ -680,7 +680,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.saveDataCompleted(data.fmeData, data.fmeListRow, false);
-                this.domain.doNotCheckRecordLockStatus = true;
                 this.domain.dispatchEvent( this.BROADCAST_MESSAGES.FME_RECORD_CHANGED );
             }
         } );
@@ -851,7 +850,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                     this.showWarningMessage(data.message);
                 } else {
                     this.saveDataCompleted(data.fmeData, data.fmeListRow, false);
-                    this.domain.doNotCheckRecordLockStatus = true;
                     this.domain.dispatchEvent( this.BROADCAST_MESSAGES.FME_RECORD_CHANGED );
                     this.navigateToTabBasedOnStatus();
                 }

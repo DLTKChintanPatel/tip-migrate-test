@@ -543,7 +543,6 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 }
             } else {
                 this.saveDataCompleted(data.fmeData, data.fmeListRow, fmeRecordParams.isCreating);
-                this.domain.doNotCheckRecordLockStatus = true;
                 this.subscribeForRecordLockNotification();
                 this.fmeRecord = lodash.cloneDeep(this.domain.getFmeRecord());
                 this.saveCustomElementsData(this.domain.getFmeRecord())
