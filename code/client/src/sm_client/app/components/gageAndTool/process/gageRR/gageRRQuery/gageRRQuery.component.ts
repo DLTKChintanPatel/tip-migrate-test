@@ -123,7 +123,7 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
         };
         this.gageRRQueryService.getGageRrQueryResult(params).subscribe(data =>{
             $log.info("getGageRrQueryResult: ", data);
-            if ( data.message ) {
+            if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
