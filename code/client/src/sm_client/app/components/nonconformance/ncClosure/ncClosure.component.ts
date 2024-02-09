@@ -1909,8 +1909,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     isPhysicalQtyPositive(): void {
         if (this.ncData.nclinesCls[this.currentLetterScope.currentNumber].physicalQty < 0) {
             let warningMessage = this.getVariMessage("ONLY_POSITIVE_VALUES_ARE_ALLOWED");
-            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.doFocus("physicalQty");
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus("physicalQty");
+            });
         }
     }
 
