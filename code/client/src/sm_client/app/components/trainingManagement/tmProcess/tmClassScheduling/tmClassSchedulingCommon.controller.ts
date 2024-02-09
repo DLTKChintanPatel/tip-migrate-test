@@ -255,7 +255,11 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
 
     updateDmWhereUsedList(): void {
         this.domain.classPurposeAttachment.settings.prevAttachGrp = this.prevClassPurposeAttachGrp;
-        this.domain.instructorCommentsAttachment.settings.prevAttachGrp = this.prevInstructorAttachGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.classPurposeAttachment, this.domain.instructorCommentsAttachment]);
+        let attachmentList = [this.domain.classPurposeAttachment];
+        if (this.domain.canViewInstructorComment) {
+            this.domain.instructorCommentsAttachment.settings.prevAttachGrp = this.prevInstructorAttachGrp;
+            attachmentList.push(this.domain.instructorCommentsAttachment);
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList(attachmentList);
     }
 }

@@ -2375,7 +2375,7 @@ public class TrainingManagementService {
                 List<String> deptNumList = new ArrayList<>();
                 for (TmPersonnel personnelId : personnelIdList) {
                     TmPersonnelBum tmPersonnelBum = trainingManagementDAO.getTmPersonalBum(personnelId.getPisn(), req.getBusinessUnit());
-                    if (!isNullorEmpty(tmPersonnelBum.getDeptNum())) {
+                    if (!isNull(tmPersonnelBum) && !isNullorEmpty(tmPersonnelBum.getDeptNum())) {
                         deptNumList.add(tmPersonnelBum.getDeptNum().toUpperCase());
                     }
                 }
