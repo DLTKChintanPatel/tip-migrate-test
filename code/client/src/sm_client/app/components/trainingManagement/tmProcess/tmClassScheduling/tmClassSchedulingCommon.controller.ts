@@ -11,7 +11,6 @@ import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtil
 import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClassSchedulingRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 export class TmClassSchedulingCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
