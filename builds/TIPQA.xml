@@ -2466,7 +2466,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </substitution>
                 <substitution>
                     <pattern>JvmMx=20480</pattern>
-                    <value>JvmMs=${jvmMx}</value>
+                    <value>JvmMx=${jvmMx}</value>
                 </substitution>
             </substitutionList>
         </substitute>
