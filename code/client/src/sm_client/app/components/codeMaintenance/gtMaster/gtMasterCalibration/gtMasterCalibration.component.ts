@@ -785,7 +785,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.domain.gtMaster,
-                "dropdownselection":       this.siteCodeList,
+                "dropdownselection":       "siteCodeList",
                 "bindValue":               "siteCode",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
