@@ -112,7 +112,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
     setEditingAccess(): void {
         this.relationIsScreenReadOnly = this.domain.screenIsViewOnly;
         // Use Appropriate menu item key for relation tab
-        if (!this.domain.dmType || (this.userData.businessUnit != this.domain.dmType.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit)) {
+        if (!this.domain.dmType || this.userData.businessUnit != this.domain.dmType.businessUnit) {
             this.relationIsScreenReadOnly = true;
         }
     }
@@ -155,6 +155,12 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
                 this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelation);
             }
         };
+
+        if(this.relationIsScreenReadOnly) {
+            gridConfig.editing = {
+                "allowUpdating": false
+            };
+        }
 
         // Remove if not necessary
         gridConfig.onEditorPreparing = (e) => {

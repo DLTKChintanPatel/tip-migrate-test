@@ -108,7 +108,7 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
 
     setEditingAccess(): void {
         this.relationIsScreenReadOnly = this.domain.screenIsViewOnly;
-        if (!this.domain.dmType || (this.userData.businessUnit != this.domain.dmType.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit)) {
+        if (!this.domain.dmType || this.userData.businessUnit != this.domain.dmType.businessUnit) {
             this.relationIsScreenReadOnly = true;
         }
     }
@@ -153,6 +153,12 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
                 this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelation);
             }
         };
+        
+        if(this.relationIsScreenReadOnly) {
+            gridConfig.editing = {
+                "allowUpdating": false
+            };
+        }
 
         // Remove if not necessary
         gridConfig.onEditorPreparing = (e) => {
