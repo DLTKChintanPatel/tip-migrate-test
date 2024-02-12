@@ -177,7 +177,7 @@ export class MaterialAllocationService {
             {
                 "alignment": 'center',
                 "dataField": 'remainingRoomMinutes',
-                "caption":   lang['REMAINING_ROOM_MINUTES']
+                "caption":   lang['REMAINING_MECHANICAL_LIFE_MINUTES']
             },
             {
                 "alignment": 'center',
@@ -225,7 +225,7 @@ export class MaterialAllocationService {
             {
                 "alignment": 'center',
                 "dataField": 'remRoomMinAtCure',
-                "caption":   lang['REMAINING_ROOM_MINUTES_AT_CURE']
+                "caption":   lang['REMAINING_MECHANICAL_LIFE_MINUTES_AT_CURE']
             }
         ];
         return columns;

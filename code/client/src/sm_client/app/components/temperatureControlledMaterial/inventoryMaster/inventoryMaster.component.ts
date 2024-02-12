@@ -649,7 +649,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                     let warningMessage = this.vari[0].INVALID_NEW_SHELF_LIFE_WIP_EXPIRATION_DATE;
                     resolve({ "data": false, warningMessage, "focusElement": '#newShelfLifeWip' });
                 } else if (!record.newRemainingRoomMinutes) {
-                    let warningMessage = this.vari[0].INVALID_NEW_REMAINING_ROOM_MINUTES;
+                    let warningMessage = this.vari[0].INVALID_NEW_REMAINING_MECHANICAL_LIFE_MINUTES;
                     resolve({ "data": false, warningMessage, "focusElement": '#newRoomMinutes' });
                 } else if (!record.dateOfRequalification) {
                     let warningMessage = this.vari[0].PLEASE_ENTER_A_DATE_OF_REQUALIFICATION_VALUE;
