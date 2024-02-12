@@ -952,21 +952,21 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                     this.loadIntervalControl();
                 }
                 this.updateViews();
-                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                this.domain.allAttachmentBarComponents = this.getAllAttachmentBarComponents();
             });
         });
     }
 
-    getAllAttachmentBarSettings(): TipAttachmentBarComponent[] {
-        let attachmentSettingsArray: TipAttachmentBarComponent[] = [];
-        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentBarComponent));
-        this.revisionView.forEach(element => attachmentSettingsArray.push(element.attachmentBarComponent));
-        this.durationView.forEach(element => attachmentSettingsArray.push(element.attachmentBarComponent));
-        this.traceView.forEach(element => attachmentSettingsArray.push(element.attachmentBarComponent));
-        this.extraView.forEach(element => attachmentSettingsArray.push(element.attachmentBarComponent));
-        this.temperatureControlView.forEach(element => attachmentSettingsArray.push(element.attachmentBarComponent));
-        this.fleetManagementView.forEach(element => attachmentSettingsArray.push(element.attachmentBarComponent));
-        return attachmentSettingsArray.filter(settings => settings);
+    getAllAttachmentBarComponents(): TipAttachmentBarComponent[] {
+        let attachmentBarComponentArray: TipAttachmentBarComponent[] = [];
+        this.generalView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.revisionView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.durationView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.traceView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.extraView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.temperatureControlView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.fleetManagementView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        return attachmentBarComponentArray.filter(settings => settings);
     }
 
     // Look at code starting from here on Friday

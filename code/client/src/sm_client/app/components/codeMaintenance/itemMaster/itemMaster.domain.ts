@@ -68,7 +68,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     firstLoad: boolean;
     uiConfig: AcItemMasterUiConfig;
     uiConfigObject: AcItemMasterUiConfig;
-    allAttachmentBarSettings: TipAttachmentBarComponent[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
     snSetupObj: SnSetupDTO;
     headerData: HeaderDataType;
     headerDisable: boolean;
@@ -122,7 +122,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
 
 
         this.accessType = "";
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponents = [];
         this.clearUpdateTcBomModalProperties();
         this.clear();
     }
