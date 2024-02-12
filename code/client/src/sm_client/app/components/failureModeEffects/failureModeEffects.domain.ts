@@ -93,6 +93,7 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
     showDetailed: boolean;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     uiLayout: LoadLayoutResponseDTO;
+    doNotCheckRecordLockStatus: boolean;
 
     constructor() {
         super();

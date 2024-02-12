@@ -641,13 +641,13 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     canViewInstructorDetails(): boolean {
-        let canView: boolean = false;
-
         if (this.domain.tmPwadmin && (this.domain.tmPwadmin.editInstructorInfo == 'T' || this.userData.personnelId == this.record.instructorId)) {
-            canView = true;
+            this.domain.canViewInstructorComment = true;
+        } else {
+            this.domain.canViewInstructorComment = false;
         }
 
-        return canView;
+        return this.domain.canViewInstructorComment;
     }
 
     isApplyButtonDisable(): boolean {

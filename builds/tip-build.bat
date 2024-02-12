@@ -46,7 +46,7 @@ del .\src\sm_client\home.bak.html
 
 REM Tag app.js artifact with build info. 
 
-IF "%~2" == ""  (call :CHash %date%%time%) else (call :CHash %~2)
+IF "%~2" == ""  (call :CHash %date%%time%) else (call :Hashes %~1 %~2 %~3)
 goto :EOF
 
 :CHash

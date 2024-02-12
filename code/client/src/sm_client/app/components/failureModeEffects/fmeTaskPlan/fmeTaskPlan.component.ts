@@ -1280,6 +1280,9 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
                     return false;
                 }
+                if (this.fmeRecord && this.fmeRecord.fmesn > 0) {
+                    this.unlockFme(this.fmeRecord.fmesn);
+                }
                 break;
             case "unloadHandler":
             case "tip:logout":

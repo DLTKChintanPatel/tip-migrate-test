@@ -98,7 +98,7 @@ export class RiMaintainLocByInspectionQuery extends BaseComponentController impl
 
         this.riMaintainLocByInspectionQueryService.getRiMaintainLocByInspList( params )
             .subscribe( data => {
-                if ( data.message ) {
+                if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.riMaintainLocByInspList;

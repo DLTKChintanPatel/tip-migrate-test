@@ -8,9 +8,6 @@ import { SupplierMasterCommonController } from "../supplierMasterCommon.controll
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmRatingHistoryService } from "./smRatingHistory.svc";
 import $log from "hlog";
-import { TipPivotGridComponent } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
-import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
-import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
 import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
@@ -35,9 +32,6 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
     smRatingHistoryGridConfig: TipGridConfig<SupplierRatingDTO>;
     @ViewChild('smRatingHistoryGrid') smRatingHistoryGrid: GridComponent;
     smRatingHistoryGridHelper: GridHelper;
-    pivotGridHelper: TipPivotGridHelper;
-    pivotDataSource: PivotGridDataSource;
-    @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
     poRatingPct: TipQaUiElement[] = [];
     poRatingQty: TipQaUiElement[] = [];
     caRating: TipQaUiElement[] = [];
@@ -76,9 +70,6 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
     lookUp: any;
     userCanEdit: boolean;
     stateName: string;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
-    pivotGridConfig: any;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
@@ -218,7 +209,6 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         gridConfig.stateStoring = this.smRatingHistoryGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.smRatingHistoryGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0]));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
 
         return gridConfig;
     }
