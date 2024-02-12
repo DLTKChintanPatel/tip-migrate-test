@@ -109,7 +109,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
     initializeAttachment () {
         this.clauseCodeAttachmentSettings = {
             "isViewOnly":          true,
-            "moduleType":          "NC",
+            "moduleType":          "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -238,12 +238,12 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
         }
     }
 
-    loadComment(keyData) {
+    loadComment(keyData: CommCodeClauseCodeRelationDTO): void {
         let memoRequestDto = {
-            "moduleType":   "NC",
+            "moduleType":   "RI",
             "rStatus":      "A",
             "mtsn":         keyData.clauseMtsn,
-            "businessUnit": keyData.businessUnit
+            "businessUnit": keyData.origBusinessUnit
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
             this.riMaintenanceClauseCodeService.getMemo(memoRequestDto)
@@ -254,6 +254,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
             this.clauseCodeCommentsModel = "";
         }
         this.clauseCodeAttachmentSettings.attachmentGrp = keyData.attachmentGrp;
+        this.clauseCodeAttachmentSettings.businessUnit = keyData.origBusinessUnit;
         this.setupAttachBars(this.clauseCodeAttachmentSettings);
     }
 
