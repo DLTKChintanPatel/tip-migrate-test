@@ -285,7 +285,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             self.loadData();
         } );
 
-        this.subscribeToEventQueueService(this.domain,  'OPERATION_CHANGED', () => {
+        this.subscribeToEventQueueService(this.sfeDomain,  'OPERATION_CHANGED', () => {
             if (this.domain.isShopFloorTransaction) {
                 this.uiRouter.stateService.go('app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist');
             }
