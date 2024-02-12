@@ -128,6 +128,10 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     checkRecordLockStatus(lockSn: number, showInfoMessageIfLockedByOther: boolean) {
+        if (this.domain.doNotCheckRecordLockStatus) {
+            this.domain.doNotCheckRecordLockStatus = false;
+            return Promise.resolve(null);
+        }
         this.resetRecordLockInformation();
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -164,6 +168,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                         this.subscribeFmeRecord();
                     }
                 });
+        } else {
+            this.domain.doNotCheckRecordLockStatus = false;
         }
     }
 
@@ -377,7 +383,9 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 "lockSN":       lockSn,
                 "moduleCode":   "FME"
             };
-            this.tipSharedService.angularDataService.unLockRecord(params, cleanup).subscribe();
+            firstValueFrom(this.tipSharedService.angularDataService.unLockRecord(params, cleanup)).then(() => {
+                this.domain.doNotCheckRecordLockStatus = false;
+            });
             this.resetRecordLockInformation();
         }
     }
@@ -473,6 +481,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     saveDataCompleted(fmeData: FmeData, fmeListRow: FmeListResultDTO, insertNewRecord: boolean, unlock: boolean = true) {
+        this.domain.doNotCheckRecordLockStatus = true;
         this.resetEditFlags();
         if (!objectIsEmpty(fmeData)) {
             this.setFmeDataInScreen(fmeData);
