@@ -480,7 +480,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         if (!lodash.isEqual(formViewGridkey, this.selectedRelation)) {
             return;
         }
-        this.reassigneeFindFormComponent.openReassignModal(false);
+        this.reassigneeFindFormComponent.findAssignee(false);
     }
 
     reassignPersonGroup(data: string) {
