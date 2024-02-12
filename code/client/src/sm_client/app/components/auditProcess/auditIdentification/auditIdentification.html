@@ -249,6 +249,7 @@
                     <div class="col-sm-5">
                         <input id='auditIdentification2' class="form-control" type="text" [(ngModel)]="setParams.project" [disabled]="isProjectReadOnly" capitalize="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:2')" >
+                        <span (click)="!isProjectReadOnly && openProjectFindForm()" style="pointer-events: auto; cursor:pointer; left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

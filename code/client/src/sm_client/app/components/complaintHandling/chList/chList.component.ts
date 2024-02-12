@@ -469,12 +469,9 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
                 .subscribe(data => {
                     $log.info(`queryChList received: ${new Date().getTime() - this.domain.startMs}`);
                     $log.info('loadChListGrid Received: ', data);
-                    if (data.message && data.messageType != MESSAGE_TYPE.INFO) {
+                    if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        if (data.message) {
-                            this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                        }
                         this.pivotGridConfig = {};
                         this.loadPivotGrid = false;
                         let dataGrid = this.chListDataGrid.getGridInstance();

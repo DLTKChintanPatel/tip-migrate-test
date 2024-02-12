@@ -10,7 +10,7 @@ import { StateParams } from "@uirouter/core";
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { dateToFrmtDate, frmtDateDetailedToDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
@@ -682,8 +682,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     validateSupplierAndGetSiteCodes() {
-        // Somehow siteCode was getting cleared on this server request
-        let siteCode = this.auditIdentificationData.amRecord.siteCode;
         // Handle Supplier validation and site code population for preview and nonpreview state
         let supplier = "";
         let shouldVerifySupplier = false;
@@ -704,9 +702,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 let currentSiteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 if (!this.isFromPreview && !this.isFromInitiate) {
                     this.auditIdentificationData.amRecord.siteCodeList = currentSiteCodeList;
-                    this.auditIdentificationData.amRecord.vname = data.SupplierName;
-                    // Assign back previous site code
-                    this.auditIdentificationData.amRecord.siteCode = siteCode;
+                    this.auditIdentificationData.amRecord.vname = data.supplierName;
                 } else {
                     this.previewSiteCodeList = currentSiteCodeList;
                     this.setParams.siteCode = "";
@@ -717,11 +713,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.setParams.siteCode = "";
         } else {
             this.auditIdentificationData.amRecord.siteCodeList = [];
-            if (!isNullOrEmptyString(siteCode)) {
-                this.auditIdentificationData.amRecord.siteCodeList.push(siteCode);
-            } else {
-                this.auditIdentificationData.amRecord.siteCode = "";
-            }
+            this.auditIdentificationData.amRecord.siteCode = "";
             this.auditIdentificationData.amRecord.vname = "";
         }
     }
@@ -2647,7 +2639,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.lockAudit(this.domain.selectedListRow.amsn).then(data => {
                 if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
                     showModal('#setAuditParams');
-                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                     this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
@@ -2746,8 +2738,13 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     projectFindFormGridClickOK(projectRowData: ProjectFindFormEvent) {
         if (lodash.size(projectRowData) > 0) {
-            this.auditIdentificationData.amRecord.project = projectRowData[0].project;
-            this.populateProjectRelatedFields(projectRowData[0]);
+            if(this.isFromInitiate){
+                this.setParams.project = projectRowData[0].project;
+                return;
+            } else {
+                this.auditIdentificationData.amRecord.project = projectRowData[0].project;
+                this.populateProjectRelatedFields(projectRowData[0]);
+            }
         }
     }
 
