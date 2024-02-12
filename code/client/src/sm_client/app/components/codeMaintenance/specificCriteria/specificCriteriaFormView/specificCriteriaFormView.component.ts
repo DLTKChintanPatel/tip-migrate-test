@@ -213,6 +213,9 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                     this.setMemoAndAttachment();
                 });
         });
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.updateDmWhereUsedList();
+        })
         this.getAttachmentSettings();
     }
 
@@ -1614,5 +1617,15 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         if (this.externalScope) {
             this.externalScope.critRecordEdited = true;
         }
+    }
+
+     updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
+        dmAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+        });
+        this.instructionAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrp;
+        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }
