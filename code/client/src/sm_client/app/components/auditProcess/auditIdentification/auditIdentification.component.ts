@@ -2983,6 +2983,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             //set auditType record to edited
             this.amTypeDomain.recordEdited = true;
             this.amTypeDomain.saveDataDisable = false;
+
+            uiLayoutUtils.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.adminDrawerView, [this.criticalView, this.standardView]);
         }
     }
 

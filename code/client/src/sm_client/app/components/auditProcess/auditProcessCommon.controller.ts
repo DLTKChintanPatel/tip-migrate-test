@@ -370,6 +370,7 @@ export class AuditProcessCommonController extends BaseComponentController {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldsReadOnly);
             elementToView.attachmentSaveEvent = this.dataModified.bind(this);
         }
+        elementToView.isFlowOverIconDisabled = true;
 
         return elementToView;
     }
