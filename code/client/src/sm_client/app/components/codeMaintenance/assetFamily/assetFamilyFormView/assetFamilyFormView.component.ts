@@ -92,8 +92,12 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
                 rstatus: this.domain.newRecord ? "A" : this.record.status,
                 isNew:  this.domain.newRecord,
             };
-            if(params.revision) params.revision++;
-            else params.revision = 1;
+            if (params.revision) {
+                 params.revision++;
+            }
+            else {
+                params.revision = 1;
+            }
             params.whoModified = this.userData.loginId;
             if (!params.reqCalAdjustment) {
                 params.reqCalAdjustment = 'N';
