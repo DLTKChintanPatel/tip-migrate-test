@@ -27,6 +27,8 @@ import { AmCustomData } from '../../common/dataservice/domain/amCustomData.model
 import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
 import { EnableCustomDataCaptureRequestDTO } from '../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
 import { AmCustomDataSaveRequestDTO } from '../../common/dataservice/dto/amCustomDataSaveRequestDTO.model';
+import { viewAllocationsState } from '../temperatureControlledMaterial/viewAllocations/viewAllocations.state';
+import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
@@ -260,7 +262,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
-                    let newElementToAdd = this.prepareElementToDisplay(newElement, true);
+                    let newElementToAdd = this.prepareElementToDisplay(newElement, true, true);
                     this.adminDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
@@ -273,7 +275,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     /**Load custom element in screen */
-    loadCustomElements(isFieldsReadOnly: boolean = false): Promise<void> {
+    loadCustomElements(): Promise<void> {
         let auditType = this.domain.getAmType();
         let params: CustomElementGetRequestDTO = {
             "moduleFk":     auditType.amTypeKey,
@@ -294,11 +296,11 @@ export class AuditProcessCommonController extends BaseComponentController {
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i], isFieldsReadOnly);
                             let index = this.adminDrawerView.findIndex(element => element.id === data.elements[i].elementId);
                             if (index === -1) {
                                 this.adminDrawerView.push(data.elements[i]);
-                            }
+                            }                           
+                            this.prepareElementToDisplay(data.elements[i], this.tipSharedService.stateInfoService.getCurrentState().includes('amtypeuiconfig'), index === -1);
                         }
                     }
                 }
@@ -307,7 +309,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(element: CustomElementDTO, isFieldsReadOnly: boolean) {
+    prepareElementToDisplay(element: CustomElementDTO, isFieldsReadOnly: boolean, isAdminDrawerElement: boolean) {
         const elementToView: TipQaUiElement = element as unknown as TipQaUiElement;
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
@@ -370,8 +372,9 @@ export class AuditProcessCommonController extends BaseComponentController {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldsReadOnly);
             elementToView.attachmentSaveEvent = this.dataModified.bind(this);
         }
-        elementToView.isFlowOverIconDisabled = true;
-
+        if(isFieldsReadOnly){
+            uiLayoutUtils.updateVlidationIconAndFlowOverIconStatus(elementToView, isAdminDrawerElement);
+        }
         return elementToView;
     }
     

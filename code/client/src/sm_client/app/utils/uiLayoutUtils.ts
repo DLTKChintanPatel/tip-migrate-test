@@ -352,6 +352,22 @@ class UiLayoutUtils {
             });
         }
     }
+
+    updateVlidationIconAndFlowOverIconStatus(elementView: TipQaUiElement, isAdminDrowerElement: boolean ){
+        if(!isNullOrUndefined(elementView)){
+            if(isAdminDrowerElement){
+                elementView.isValidationIconDisabled = true;
+                elementView.isFlowOverIconDisabled = true;
+                elementView.canFlowOver = false;
+                elementView.orignalCanFlowOver = false;
+            }else{
+                elementView.isValidationIconDisabled = false;
+                elementView.isFlowOverIconDisabled = false;
+            }
+        }
+    }
+
+
 }
 
 export const uiLayoutUtils = new UiLayoutUtils();
