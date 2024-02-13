@@ -113,7 +113,7 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
 
     findEscalationId() {
         if (!this.readOnly) {
-            this.reassigneeFindFormComponent.openReassignModal();
+            this.reassigneeFindFormComponent.showPersonApprovalFindForm(false, null);
         }
     }
 
