@@ -191,6 +191,7 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
 
     resetDMType() {
         this.dmType = lodash.cloneDeep(this.dmTypeOriginal);
+        this.originalGridData[this.getCurrentRecordIndex()] = this.dmType;
         this.editedDMType = {};
         this.edited = false;
         this.saveDataDisable = true;
