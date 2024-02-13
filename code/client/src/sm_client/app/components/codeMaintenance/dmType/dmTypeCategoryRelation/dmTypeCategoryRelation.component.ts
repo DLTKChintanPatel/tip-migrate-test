@@ -68,12 +68,12 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
         this.selectedRelation = {};
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CATEGORY_DM_TYPE_LIST_GRID_CONTAINER;
         this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.CATEGORY_DM_TYPE_TYPE_LIST_GRID_GENERIC_NAME;
-        this.setEditingAccess();
         this.clearEditFlags();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
+            this.setEditingAccess();
         });
         
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
@@ -102,6 +102,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getGridConfig();
+        this.setEditingAccess();
         this.loadGridData();
     }
 
@@ -115,6 +116,18 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
         if (!this.domain.dmType || this.userData.businessUnit != this.domain.dmType.businessUnit) {
             this.relationIsScreenReadOnly = true;
         }
+
+        if(this.relationIsScreenReadOnly) {
+            this.gridConfig.editing = {
+                "mode": 'cell',
+                "allowUpdating": false
+            };
+        } else {
+            this.gridConfig.editing = {
+                "mode": 'cell',
+                "allowUpdating": true
+            };
+        } 
     }
 
     loadGridData(): void {
@@ -156,11 +169,6 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
             }
         };
 
-        if(this.relationIsScreenReadOnly) {
-            gridConfig.editing = {
-                "allowUpdating": false
-            };
-        }
 
         // Remove if not necessary
         gridConfig.onEditorPreparing = (e) => {
