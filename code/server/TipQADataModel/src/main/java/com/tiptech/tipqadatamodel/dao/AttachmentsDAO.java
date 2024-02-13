@@ -81,6 +81,7 @@ import java.util.Map;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
+
 /**
  *
  * @author rjw
@@ -1054,18 +1055,18 @@ public class AttachmentsDAO extends BaseDAO {
     
     @Transactional
     public AttachmentResponseDTO getDMDocumentFile(long dmsn, String businessUnit, boolean useDmDocument) throws SQLException {
-        return getDMDocumentFileByRev(dmsn, "", businessUnit, useDmDocument);
+        return getDMDocumentFileByRev(dmsn, "", businessUnit, useDmDocument,"");
     }
     
     @Transactional
-    public AttachmentResponseDTO getDMDocumentFileByRev(long dmsn, String docRev, String businessUnit, boolean useDmDocument) throws SQLException {
+    public AttachmentResponseDTO getDMDocumentFileByRev(long dmsn, String docRev, String businessUnit, boolean useDmDocument, String documentStoredAs) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
-        return getDMDocumentFileByRev(session, dmsn, docRev, businessUnit, useDmDocument);
+        return getDMDocumentFileByRev(session, dmsn, docRev, businessUnit, useDmDocument, documentStoredAs);
     }
 
-    public AttachmentResponseDTO getDMDocumentFileByRev(Session session, long dmsn, String docRev, String businessUnit, boolean useDmDocument) throws SQLException {
+    public AttachmentResponseDTO getDMDocumentFileByRev(Session session, long dmsn, String docRev, String businessUnit, boolean useDmDocument, String documentStoredAs) throws SQLException {
         logger.error("TWJ-8760: Starting  getDMDocumentFileByRev ");
-        List<DmRepository> resultList = getDMRepositoryByRev(session, dmsn, docRev, businessUnit);
+        List<DmRepository> resultList = getDMRepositoryByRev(session, dmsn, docRev, businessUnit, documentStoredAs);
 
         AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
         if (!resultList.isEmpty()) {
@@ -1101,24 +1102,24 @@ public class AttachmentsDAO extends BaseDAO {
 //        }
 //    }
 
-    public List<DmRepository> getDMRepositoryByRev(Session session, long dmsn, String docRev, String busUnit) {
+    public List<DmRepository> getDMRepositoryByRev(Session session, long dmsn, String docRev, String busUnit, String documentStoredAs) {
         logger.error("TWJ-8760: Starting  getDMRepositoryByRev ");
         StringBuilder sql = new StringBuilder(200);
-
+        List<DmRepository> resultList = new ArrayList<>();
         if (isNullorEmpty(docRev) || "null".equals(docRev)) {
             docRev = dmDocumentDAO.getLatestReleasedDocRev(session, busUnit, dmsn);
         }
-        
-        sql.append("select * ");
-        sql.append(" from DM_REPOSITORY ");
-        sql.append(" where (DMRSN = (select MAX(DMRSN) as DMRSN from DM_RELEASED where ");
-        sql.append(" DMSN = :DMSN ");
-        if(!isNullorEmpty(docRev)) {
-            sql.append(" AND DOC_REV = :DOC_REV ");
-        }
-        sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT))");
-        sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
-        
+        if(isNullorEmpty(documentStoredAs)) {
+            sql.append("select * ");
+            sql.append(" from DM_REPOSITORY ");
+            sql.append(" where (DMRSN = (select MAX(DMRSN) as DMRSN from DM_RELEASED where ");
+            sql.append(" DMSN = :DMSN ");
+            if (!isNullorEmpty(docRev)) {
+                sql.append(" AND DOC_REV = :DOC_REV ");
+            }
+            sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT))");
+            sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
+
 //        sql.append("select * ");
 //        sql.append(" from DM_REPOSITORY ");
 //        if(useDmDocument) {
@@ -1133,23 +1134,29 @@ public class AttachmentsDAO extends BaseDAO {
 //        sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT))");
 //        sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
 
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        logger.error("TWJ-8760: SqlQuery " + sql);
-        query.addEntity(DmRepository.class);
-        query.setParameter("DMSN", dmsn);
-        
-        if(!isNullorEmpty(docRev)) {
-            query.setParameter("DOC_REV", docRev);
-        }
-        query.setParameter("BUSINESS_UNIT", busUnit);
-                
-        List<DmRepository> resultList = query.list();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            logger.error("TWJ-8760: SqlQuery " + sql);
+            query.addEntity(DmRepository.class);
+            query.setParameter("DMSN", dmsn);
 
-        if (resultList.isEmpty()) {
+            if (!isNullorEmpty(docRev)) {
+                query.setParameter("DOC_REV", docRev);
+            }
+            query.setParameter("BUSINESS_UNIT", busUnit);
+
+             resultList = query.list();
+        }
+
+        if (resultList.isEmpty() || resultList.size() == 0) {
             sql = new StringBuilder(200);
             sql.append("select * ");
             sql.append(" from DM_REPOSITORY ");
-            sql.append(" where (DMRSN = (select DMRSN from DM_DOCUMENT where ");
+            sql.append(" where (DMRSN = ");
+            if("S".equals(documentStoredAs)){
+                sql.append("(select DMRSN_SECONDARY from DM_DOCUMENT where ");
+            }else{
+                sql.append("(select DMRSN from DM_DOCUMENT where ");
+            }
             sql.append(" DMSN = :DMSN ");
             if(!isNullorEmpty(docRev)) {
                 sql.append(" AND DOC_REV = :DOC_REV ");

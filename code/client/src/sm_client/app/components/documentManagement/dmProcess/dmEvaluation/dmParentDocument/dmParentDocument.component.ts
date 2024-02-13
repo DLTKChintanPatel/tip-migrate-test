@@ -977,6 +977,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "useDmDocument": true,
                 "_csrf": data._csrf,
                 "checkForCustomerRelation": true,
+                "documentStoredAs" : "P"
             };
             return this.tipDownloadFileComponent.downloadFileFromServer(
                 {method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
