@@ -654,7 +654,9 @@ export class ReassigneeFindFormComponent implements OnInit {
             this.parentScope.cancelReassignModal();
         }
         ($(this.reassignModel.nativeElement) as any).modal('hide');
-        this.removeNewlyAddedContact();
+        if(!isNullOrEmpty(this.defaultContacts)) {
+            this.removeNewlyAddedContact();
+        }
     }
     reassignCmntOkClick() {
         let modules: string[] = [ 'NC', 'CA', 'APQ', 'RSK', 'FME', 'CH', 'CM' ];
@@ -680,7 +682,9 @@ export class ReassigneeFindFormComponent implements OnInit {
             this.reassign();
         }
 
-        this.removeNewlyAddedContact();
+        if(!isNullOrEmpty(this.defaultContacts)) {
+            this.removeNewlyAddedContact();
+        }
     }
 
     reassign() {

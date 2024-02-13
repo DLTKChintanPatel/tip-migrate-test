@@ -324,8 +324,8 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
             this.insertMultiple = false;
             this.approvalGroupInsertMultiple(data);
         } else {
-            this.domain.currentSelectedRelation.approvalGroup = data[0].approver;
-            this.domain.currentSelectedRelation.origBusinessUnit = data[0].businessUnit;
+            this.domain.currentSelectedRelation.approvalGroup = data.approver;
+            this.domain.currentSelectedRelation.origBusinessUnit = data.businessUnit;
             this.domain.recordEdited = true;
         }
     }
