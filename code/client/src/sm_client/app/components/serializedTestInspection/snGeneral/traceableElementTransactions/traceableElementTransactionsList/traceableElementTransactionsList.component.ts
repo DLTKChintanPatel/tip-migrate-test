@@ -48,8 +48,8 @@ export class TraceableElementTransactionsList extends BaseComponentController im
     ngOnInit(): void {
         super.onInit();
         var self = this;
-
-        this.subscribeToEventQueueService(this.domain, 'OPERATION_CHANGED', () => {
+        
+        this.subscribeToEventQueueService(this.sfeDomain, 'OPERATION_CHANGED', () => {
             self.activateList();
         } );
 

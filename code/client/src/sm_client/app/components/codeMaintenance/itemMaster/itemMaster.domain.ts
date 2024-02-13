@@ -9,7 +9,7 @@ import {BusinessUnitDTO} from "../../../common/dataservice/dto/businessUnitDTO.m
 import {GetItemMasterQueryResponseObject} from "../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {GItemMasterIntControl} from "../../../common/dataservice/domain/gItemMasterIntControl.model";
 import {AcItemMasterUiConfig} from "../../../common/dataservice/domain/acItemMasterUiConfig.model";
-import {TipAttachmentSettings} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {TipAttachmentBarComponent} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {SnSetupDTO} from "../../../common/dataservice/dto/snSetupDTO.model";
 import {SnLowerLevelByPnDTO} from "../../../common/dataservice/dto/snLowerLevelByPnDTO.model";
 
@@ -68,7 +68,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     firstLoad: boolean;
     uiConfig: AcItemMasterUiConfig;
     uiConfigObject: AcItemMasterUiConfig;
-    allAttachmentBarSettings: TipAttachmentSettings[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
     snSetupObj: SnSetupDTO;
     headerData: HeaderDataType;
     headerDisable: boolean;
@@ -122,7 +122,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
 
 
         this.accessType = "";
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponents = [];
         this.clearUpdateTcBomModalProperties();
         this.clear();
     }

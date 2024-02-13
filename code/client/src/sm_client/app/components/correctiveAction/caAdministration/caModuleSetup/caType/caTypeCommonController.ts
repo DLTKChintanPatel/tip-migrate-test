@@ -148,21 +148,6 @@ class CaTypeCommonController extends BaseComponentController {
         item.useDateResponseReceived = item.useDateResponseReceivedValue == true ? 'T' : 'F';
         item.appliesToPs = item.appliesToPsValue == true ? 'T' : 'F';
         item.allowPortalViewWoCause = item.allowPortalViewWoCauseValue == true ? 'T' : 'F';
-        item.caShowCcDesc = item.caShowCcDescValue == true ? 'T' : 'F';
-        item.caShowCaDesc = item.caShowCaDescValue == true ? 'T' : 'F';
-        item.useCaToCc = item.useCaToCcValue == true ? 'T' : 'F';
-        item.useCaToCa = item.useCaToCaValue == true ? 'T' : 'F';
-        item.useCaToStdText = item.useCaToStdTextValue == true ? 'T' : 'F';
-        item.useCaToCategory = item.useCaToCategoryValue == true ? 'T' : 'F';
-        item.useCaToProcess = item.useCaToProcessValue == true ? 'T' : 'F';
-        item.useCaTypeToFactory = item.useCaTypeToFactoryValue == true ? 'T' : 'F';
-        item.useCaToDefectLocation = item.useCaToDefectLocationValue == true ? 'T' : 'F';
-        item.useProjectToProgram = item.useProjectToProgramValue == true ? 'T' : 'F';
-        item.enableApprovalRelation = item.enableApprovalRelationValue == true ? 'T' : 'F';
-        item.fillCatNew = item.fillCatNewValue == true ? 'T' : 'F';
-        item.fillPcNew = item.fillPcNewValue == true ? 'T' : 'F';
-        item.fillCcWca = item.fillCcWcaValue == true ? 'T' : 'F';
-        item.fillCaWca = item.fillCaWcaValue == true ? 'T' : 'F';
 
         item.alwVdFromNew = item.alwVdFromNewValue == true ? 'T' : 'F';
         item.alwVdFromWca = item.alwVdFromWcaValue == true ? 'T' : 'F';

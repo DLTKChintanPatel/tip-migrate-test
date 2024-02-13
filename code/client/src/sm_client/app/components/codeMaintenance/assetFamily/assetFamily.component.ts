@@ -68,7 +68,8 @@ export class AssetFamily extends BaseComponentController implements OnInit, OnDe
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : GtToolFamilyRequestDTO = {
             ...this.domain.currentSelectedRecord,
-            rstatus: 'I'
+            rstatus: 'I',
+            isNew: false
         };
 
         // Logic in the server DTO is flipped. Otherwise params.status would be getting set to 'I'.
