@@ -36,7 +36,6 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    relationDataEdited: boolean;
     dmCategoryApprovalGridConfig: TipGridConfig<DmCatToAprovals>;
     dmCategoryApprovalGridHelper: GridHelper;
     selectedRelation: DmCatToAprovals;
@@ -63,7 +62,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         this.domain = dmCategoryDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.relationDataEdited = false;
+        this.domain.relationDataEdited = false;
         this.currentDmCategoryApprovalGridData = [];
         this.dmCategoryApprovalGridData = [];
         
@@ -172,18 +171,18 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (this.relationDataEdited) {
+            if (this.domain.relationDataEdited) {
                 return;
             }
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (!this.relationDataEdited) {
+                if (!this.domain.relationDataEdited) {
                     this.setRelationRecord(e.data);
                 }
                 e.component.selectRows([this.selectedRelation], false);
             }
         };
         gridConfig.onCellClick = (e) => {
-            if (!this.relationDataEdited) {
+            if (!this.domain.relationDataEdited) {
                 this.setRelationRecord(e.data);
                 this.selectedRelationCopy = lodash.cloneDeep(e.data);
                 e.component.selectRows([this.selectedRelation], false);
@@ -191,7 +190,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            if (this.relationDataEdited && !lodash.isEqual(e.data, this.selectedRelation)) {
+            if (this.domain.relationDataEdited && !lodash.isEqual(e.data, this.selectedRelation)) {
                 return;
             } else {
                 e.component.selectRows([this.selectedRelation], false);
@@ -205,7 +204,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
                 } else {
                     e.editorOptions.onValueChanged = (args => {
                         if (lodash.isEqual(e.row.data, this.selectedRelation)) {
-                            if (!this.relationDataEdited) {
+                            if (!this.domain.relationDataEdited) {
                                 this.selectedRelationCopy = lodash.cloneDeep(e.row.data);
                             }
                             if (e.dataField == "asmntOrder") {
@@ -219,7 +218,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
                             }
                             this.setRelationRecord(e.row.data);
                             e.component.selectRowsByIndexes([e.row.rowIndex]);
-                            this.relationDataEdited = true;
+                            this.domain.relationDataEdited = true;
                         } else {
                             e.cancel = true;
                         }
@@ -231,7 +230,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     }
 
     addRelation() {
-        this.relationDataEdited = true;
+        this.domain.relationDataEdited = true;
         this.relationNewRecord = true;
         let params: DmCatToAprovals = {
             "dmCategory":        this.record.dmCategory,
@@ -354,7 +353,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);                    
                     this.setParamOnError();
                 } else {
-                    this.relationDataEdited = false;
+                    this.domain.relationDataEdited = false;
                     this.relationNewRecord = false;
                     this.loadDmCategoryData();
                 }
@@ -406,18 +405,17 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             this.dmCategoryApprovalGridData[this.selectedRelationIndex] = lodash.cloneDeep(this.selectedRelation);
             this.setRelationRecord(this.selectedRelation);
         }
-        this.relationDataEdited = false;
+        this.domain.relationDataEdited = false;
         this.relationNewRecord = false;
     }
 
     setParamOnError() {
-        this.relationDataEdited = true;
+        this.domain.relationDataEdited = true;
         this.relationNewRecord = true;
     }
 
     disabledCreateRelation() {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly() || this.domain.isRecordEdited() || this.readOnly
-            || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+        return this.domain.relationDataEdited || this.domain.isViewOnly() || !this.isRelationGridEditable();
     }
 
     disabledDeleteRelation() {
@@ -454,12 +452,12 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     }
 
     allowPrev() {
-        return !this.domain.isRecordEdited() && this.domain.getCurrentSelectedRecord() && !this.relationDataEdited &&
+        return !this.domain.isRecordEdited() && this.domain.getCurrentSelectedRecord() && !this.domain.relationDataEdited &&
             this.currentDmCategoryApprovalGridData && this.selectedRelationIndex > 0;
     }
 
     allowNext() {
-        return !this.relationDataEdited && !this.domain.isRecordEdited() && this.domain.getCurrentSelectedRecord() &&
+        return !this.domain.relationDataEdited && !this.domain.isRecordEdited() && this.domain.getCurrentSelectedRecord() &&
             this.currentDmCategoryApprovalGridData && this.selectedRelationIndex < this.currentDmCategoryApprovalGridData.length - 1;
     }
 
@@ -472,7 +470,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
 
     onApprovalGroupValueChanged(e: ValueChangedEvent) {
 		this.selectedRelation.approvalGroup = e.value;
-        this.relationDataEdited = true;
+        this.domain.relationDataEdited = true;
 	}
 
     openApprovalGroupFindForm(index?: number) {
@@ -486,7 +484,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     reassignPersonGroup(data: string) {
         if (data) {
             this.selectedRelation.approvalGroup = data;
-            this.relationDataEdited = true;
+            this.domain.relationDataEdited = true;
             this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         }
     }
@@ -506,7 +504,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             this.setRelationRecord(this.currentDmCategoryApprovalGridData[0]);
             this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         }
-        this.relationDataEdited = false;
+        this.domain.relationDataEdited = false;
     }
 
     validationCheck() {
@@ -553,7 +551,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if ((this.relationDataEdited || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if ((this.domain.relationDataEdited || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
