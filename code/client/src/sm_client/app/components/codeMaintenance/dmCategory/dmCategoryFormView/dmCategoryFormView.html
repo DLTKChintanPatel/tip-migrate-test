@@ -108,9 +108,9 @@
 
 <ng-template #approvalGroupEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedRelation.approvalGroup" [maxLength]="8" (onValueChanged)="onApprovalGroupValueChanged($event)" >
+        <dx-text-box [disabled]="!isRelationGridEditable()" [value]="selectedRelation.approvalGroup" [maxLength]="8" (onValueChanged)="onApprovalGroupValueChanged($event)" >
         </dx-text-box>
-        <i *ngIf="!readOnly && (options.data.businessUnit == userData.businessUnit)" 
+        <i *ngIf="isRelationGridEditable()" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
             (click)="openApprovalGroupFindForm(options.rowIndex)">
         </i>

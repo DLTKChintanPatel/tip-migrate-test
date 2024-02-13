@@ -191,7 +191,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             if (this.domain.relationDataEdited && !lodash.isEqual(e.data, this.selectedRelation)) {
-                return;
+                e.cancel = true;
             } else {
                 e.component.selectRows([this.selectedRelation], false);
             }
@@ -199,7 +199,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             if (e.parentType == 'dataRow') {
-                if (this.readOnly || this.domain.isRecordEdited()) {
+                if (!this.isRelationGridEditable()) {
                     e.editorOptions.disabled = true;
                 } else {
                     e.editorOptions.onValueChanged = (args => {
@@ -419,12 +419,14 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     }
 
     disabledDeleteRelation() {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly() || this.domain.isRecordEdited() || this.readOnly
-            || !this.currentDmCategoryApprovalGridData || this.currentDmCategoryApprovalGridData.length == 0 || (this.selectedRelation && this.userData.businessUnit != this.selectedRelation.businessUnit);
+        return this.domain.relationDataEdited  || this.domain.isViewOnly()
+            || !this.currentDmCategoryApprovalGridData || this.currentDmCategoryApprovalGridData.length == 0 
+            || !this.selectedRelation 
+            || !this.isRelationGridEditable();
     }
 
     disableSaveRelation() {
-        return !this.relationDataEdited || this.domain.isViewOnly() || this.domain.isRecordEdited() || this.readOnly;
+        return !this.domain.relationDataEdited || this.domain.isViewOnly() || !this.isRelationGridEditable();
     }
 
     prevRecord() {
@@ -461,6 +463,14 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             this.currentDmCategoryApprovalGridData && this.selectedRelationIndex < this.currentDmCategoryApprovalGridData.length - 1;
     }
 
+    isDmCategoryEditable() {
+        return this.isFormViewDetailsEditable() && this.domain.isNewRecord();
+    }
+
+    isFormViewDetailsEditable() {
+        return !(this.readOnly || this.domain.relationDataEdited || this.domain.getCurrentSelectedRecord().businessUnit !== this.userData.businessUnit);
+    }
+
     setRelationRecord(record: DmCatToAprovals) {
         if (record) {
             this.selectedRelation = record;
@@ -474,6 +484,10 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
 	}
 
     openApprovalGroupFindForm(index?: number) {
+        if(!this.isRelationGridEditable()) {
+            return;
+        }
+
         let formViewGridkey = this.dataGrid.getGridInstance().getKeyByRowIndex(index);
         if (!lodash.isEqual(formViewGridkey, this.selectedRelation)) {
             return;
@@ -569,5 +583,10 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) ||
             (!objectIsEmpty(record) && (record.businessUnit != this.userData.businessUnit|| record.rstatus == 'I'));
+    }
+
+    isRelationGridEditable() {
+        return !this.readOnly && !this.domain.isRecordEdited() && !this.domain.isNewRecord()
+            && (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().businessUnit === this.userData.businessUnit);
     }
 }
