@@ -1250,7 +1250,7 @@ public class SupplierMasterController {
         try {
             //if (req != null && req.validate()) {
             AttachmentResponseDTO attachment
-                    = attachmentsService.getDMDocumentFile( req.getDmsn(), req.getDocRev(), req.getFileName(), req.getBusinessUnit(), false );
+                    = attachmentsService.getDMDocumentFile( req.getDmsn(), req.getDocRev(), req.getFileName(), req.getBusinessUnit(), false , "");
 
             byte[] contents = attachment.getAttachment();
 
