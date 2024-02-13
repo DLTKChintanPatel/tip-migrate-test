@@ -56,20 +56,24 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
     }
 
     saveData() {
-        this.record.nextEscDate = dateToFrmtDate(this.record.nextEscDate);
-        let params = {
-            "dmDocument":   this.record,
-            "businessUnit": this.userData.businessUnit
-        };
+        this.validateEscalationId().then((resolved: boolean) => {
+            if(resolved) {
+                this.record.nextEscDate = dateToFrmtDate(this.record.nextEscDate);
+                let params = {
+                    "dmDocument":   this.record,
+                    "businessUnit": this.userData.businessUnit
+                };
 
-        this.dmEscalationFormViewService.updateRecord(params).subscribe(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.record = data.dmDocument;
-                this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
-                this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
-                this.domain.clearFlags();
+                this.dmEscalationFormViewService.updateRecord(params).subscribe(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.record = data.dmDocument;
+                        this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
+                        this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
+                        this.domain.clearFlags();
+                    }
+                });
             }
         });
     }
@@ -120,5 +124,30 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
     approvalGroupFindFormGridClickOK(newApprover) {
         this.record.lastEscLoginid = newApprover;
         this.codeMaintenanceFormViewComponent.valueChanged();
+    }
+
+    validateEscalationId() {
+        return new Promise<boolean>((resolve) => {
+            if (this.domain.isRecordEdited() && this.record.lastEscLoginid) {
+                let params = {
+                    "loginId":      this.record.lastEscLoginid,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.dmEscalationFormViewService.validateAssignToData( params )
+                    .subscribe( data =>{
+                        if ( data.message ) {
+                            if ( data.message.includes( "INVALID" ) ) {
+                                let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                resolve(false);
+                            }
+                        } else {
+                            resolve(true);
+                        }
+                    } );
+            } else {
+                resolve(true);
+            }
+        });
     }
 }
