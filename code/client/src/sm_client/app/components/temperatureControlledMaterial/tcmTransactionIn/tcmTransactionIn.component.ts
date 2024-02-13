@@ -220,7 +220,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
 
     validateLocationCode(): Promise<boolean> {
         return new Promise((resolve, reject) => {
-            if (isNullOrEmpty(this.currentRecord?.locationCode) && this.tcmSetup?.locateCodeValidate === 'V') {
+            if (isNullOrEmpty(this.currentRecord?.locationCode) && !this.inventoryOutStatusDisabled() && this.tcmSetup?.locateCodeValidate === 'V') {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('INVALID_LOCATION_CODE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     setTimeout(() => {
                         $('#locationCodeld').focus();
