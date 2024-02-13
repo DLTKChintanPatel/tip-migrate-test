@@ -37,7 +37,7 @@ Begin
 			INNER JOIN 
 				sys.columns AS cref ON fkc.referenced_object_id = cref.object_id AND fkc.referenced_column_id = cref.column_id
 			WHERE 
-				cpa.name = 'G_CUSTOMER_PK' AND OBJECT_NAME(fk.parent_object_id) = 'G_DM_CUSTOMER_REL';)
+				cpa.name = 'G_CUSTOMER_PK' AND OBJECT_NAME(fk.parent_object_id) = 'G_DM_CUSTOMER_REL')
 		ALTER TABLE G_DM_CUSTOMER_REL ADD CONSTRAINT FK_DMRELTOCUSTOMER FOREIGN KEY (G_CUSTOMER_PK) REFERENCES G_CUSTOMER(G_CUSTOMER_PK);
 		
 	
@@ -51,7 +51,7 @@ Begin
 			INNER JOIN 
 				sys.columns AS cref ON fkc.referenced_object_id = cref.object_id AND fkc.referenced_column_id = cref.column_id
 			WHERE 
-				cpa.name = 'DM_DOCUMENT_PK' AND OBJECT_NAME(fk.parent_object_id) = 'G_DM_CUSTOMER_REL';)
+				cpa.name = 'DM_DOCUMENT_PK' AND OBJECT_NAME(fk.parent_object_id) = 'G_DM_CUSTOMER_REL')
 		ALTER TABLE G_DM_CUSTOMER_REL ADD CONSTRAINT FK_DMRELTODOCUMENT FOREIGN KEY (DM_DOCUMENT_PK) REFERENCES DM_DOCUMENT(DM_DOCUMENT_PK);
 		
 		
@@ -68,7 +68,7 @@ Begin
 			INNER JOIN 
 				sys.columns AS cref ON fkc.referenced_object_id = cref.object_id AND fkc.referenced_column_id = cref.column_id
 			WHERE 
-				cpa.name = 'G_VENDOR_SITES_PK' AND OBJECT_NAME(fk.parent_object_id) = 'G_VENDOR_SUBTIERS';)
+				cpa.name = 'G_VENDOR_SITES_PK' AND OBJECT_NAME(fk.parent_object_id) = 'G_VENDOR_SUBTIERS')
 		ALTER TABLE G_VENDOR_SUBTIERS ADD CONSTRAINT FK_SUBTIERSITES FOREIGN KEY (G_VENDOR_SITES_PK) REFERENCES G_VENDOR_SITES(G_VENDOR_SITES_PK);
 
 
@@ -82,7 +82,7 @@ Begin
 			INNER JOIN 
 				sys.columns AS cref ON fkc.referenced_object_id = cref.object_id AND fkc.referenced_column_id = cref.column_id
 			WHERE 
-				cpa.name = 'G_VENDOR_PK' AND OBJECT_NAME(fk.parent_object_id) = 'G_VENDOR_SUBTIERS';)
+				cpa.name = 'G_VENDOR_PK' AND OBJECT_NAME(fk.parent_object_id) = 'G_VENDOR_SUBTIERS')
 		ALTER TABLE G_VENDOR_SUBTIERS ADD CONSTRAINT FK_SUBTIERSTOVENDORS FOREIGN KEY (G_VENDOR_PK) REFERENCES G_VENDOR(G_VENDOR_PK);
 
 
@@ -99,7 +99,7 @@ Begin
 			INNER JOIN 
 				sys.columns AS cref ON fkc.referenced_object_id = cref.object_id AND fkc.referenced_column_id = cref.column_id
 			WHERE 
-				cpa.name = 'G_VENDOR_SITES_PK' AND OBJECT_NAME(fk.parent_object_id) = 'G_VENDOR_SUBTIERS_HIST';)
+				cpa.name = 'G_VENDOR_SITES_PK' AND OBJECT_NAME(fk.parent_object_id) = 'G_VENDOR_SUBTIERS_HIST')
 		ALTER TABLE G_VENDOR_SUBTIERS_HIST ADD CONSTRAINT FK_SUBTIERSITES_HIST FOREIGN KEY (G_VENDOR_SITES_PK) REFERENCES G_VENDOR_SITES(G_VENDOR_SITES_PK);
 
 
@@ -113,7 +113,7 @@ Begin
 			INNER JOIN 
 				sys.columns AS cref ON fkc.referenced_object_id = cref.object_id AND fkc.referenced_column_id = cref.column_id
 			WHERE 
-				cpa.name = 'G_VENDOR_PK' AND OBJECT_NAME(fk.parent_object_id) = 'G_VENDOR_SUBTIERS_HIST';)
+				cpa.name = 'G_VENDOR_PK' AND OBJECT_NAME(fk.parent_object_id) = 'G_VENDOR_SUBTIERS_HIST')
 		ALTER TABLE G_VENDOR_SUBTIERS_HIST ADD CONSTRAINT FK_SUBTIERSTOVENDORS_HIST FOREIGN KEY (G_VENDOR_PK) REFERENCES G_VENDOR(G_VENDOR_PK);		
 															
 
@@ -129,7 +129,7 @@ Begin
 			INNER JOIN 
 				sys.columns AS cref ON fkc.referenced_object_id = cref.object_id AND fkc.referenced_column_id = cref.column_id
 			WHERE 
-				cpa.name = 'G_HOST_TRANS_DISP' AND OBJECT_NAME(fk.parent_object_id) = 'G_HOST_TRANS_PK';)
+				cpa.name = 'G_HOST_TRANS_PK' AND OBJECT_NAME(fk.parent_object_id) = 'G_HOST_TRANS_DISP')
 		ALTER TABLE G_HOST_TRANS_DISP ADD CONSTRAINT FK_G_HOST_TRANS FOREIGN KEY (G_HOST_TRANS_PK) REFERENCES G_HOST_TRANS(G_HOST_TRANS_PK);	
 
 		
@@ -138,3 +138,4 @@ Begin
 	-- ----------------------------------------------------------------------
   execute update_end_step @p_update_filename = @filename;
 end
+go
