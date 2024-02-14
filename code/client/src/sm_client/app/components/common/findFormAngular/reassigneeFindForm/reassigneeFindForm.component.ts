@@ -356,7 +356,6 @@ export class ReassigneeFindFormComponent implements OnInit {
     }
     assigneeModelClickCancel() {
         this.PersonApprovalFindFormComponent.hideFindForm();
-        ($(this.reassignModel.nativeElement) as any).modal('show');
     }
 
     validateReassignmentUser() {
