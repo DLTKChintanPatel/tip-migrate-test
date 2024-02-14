@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AmCustomData;
 import com.tiptech.tipqadatamodel.domain.QChoice;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QJoin;
@@ -26,6 +27,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.velocity.util.ArrayListWrapper;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -50,6 +52,7 @@ import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -81,6 +84,7 @@ public class QueryDAO extends BaseDAO {
     static Map<String, List<QOperation>> opMap = new ConcurrentHashMap<>();
     static Map<String, QOpGroup> groupMap = new ConcurrentHashMap<>();
     static Map<String, QField> fieldList = new ConcurrentHashMap<>();
+    static String businessUnit;
     
     private void loadAllFields() {
         Session session = sessionFactory.getCurrentSession();
@@ -199,14 +203,15 @@ public class QueryDAO extends BaseDAO {
         return result;
     }
     
-    public List<QFieldDTO> getQueryFields ( String queryType ) throws Exception {
+    public List<QFieldDTO> getQueryFields ( String queryType, String businessUnit ) throws Exception {
         List<QFieldDTO> response = null;
         if ( QueryDAO.fieldMap != null ) {
             response = QueryDAO.fieldMap.get( queryType );
         } else {
             QueryDAO.fieldMap = new ConcurrentHashMap<>();
         }
-        if ( response == null ) {
+        if ( response == null || !businessUnit.equals( QueryDAO.businessUnit )) {
+            QueryDAO.businessUnit = businessUnit;
             Session session = sessionFactory.getCurrentSession();
             StringBuilder sb = new StringBuilder( 1024 );
             sb.append( "SELECT Q_FIELD.ID, \n" );
@@ -243,7 +248,28 @@ public class QueryDAO extends BaseDAO {
                     response.add(dto);
                 }
             }
-            
+
+            // Filter Custom Data By Business Unit
+            String customDataTable = queryType + "_CUSTOM_DATA";
+            sb = new StringBuilder(1024);
+            sb.append("SELECT DISTINCT ELEMENT_ID FROM " + customDataTable + "\n");
+            sb.append("WHERE BUSINESS_UNIT = :businessUnit");
+
+            NativeQuery query2 = session.createNativeQuery( sb.toString() );
+            query2.setParameter("businessUnit", businessUnit);
+            List<BigDecimal> cdElementList = query2.list();
+
+            // Filter this better...
+            for(Iterator<QFieldDTO> iter = response.iterator(); iter.hasNext();) {
+                QFieldDTO o = iter.next();
+                if(o.getGroupingKey() != null && o.getGroupingKey().equals("CUSTOM_GROUP")) {
+                    String[] dbField = o.getDbField().split("\\.");
+                    BigDecimal toSearch = BigDecimal.valueOf(Integer.parseInt(dbField[2]));
+                    if (!cdElementList.contains(toSearch)) {
+                        iter.remove();
+                    }
+                }
+            }
             QueryDAO.fieldMap.put( queryType, response );
         }
         return response;
