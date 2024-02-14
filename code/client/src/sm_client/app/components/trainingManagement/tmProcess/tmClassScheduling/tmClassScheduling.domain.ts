@@ -58,6 +58,7 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
     classPurposeAttachment: TipAttachmentBarComponent;
     instructorCommentsAttachment: TipAttachmentBarComponent;
     canViewInstructorComment: boolean;
+    userPersonnelInfo: any;
     
     constructor() {
         super();
