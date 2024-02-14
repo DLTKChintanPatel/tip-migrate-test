@@ -388,7 +388,7 @@
 
 <ng-template #courseIdEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.courseId" [maxLength]="40" (onValueChanged)="onCourseIdValueChanged($event, options)"
+        <dx-text-box [value]="options.data.courseId" [maxLength]="20" (onValueChanged)="onCourseIdValueChanged($event, options)"
             [inputAttr]="{'style': 'text-transform: uppercase'}">   
         </dx-text-box>
         <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
