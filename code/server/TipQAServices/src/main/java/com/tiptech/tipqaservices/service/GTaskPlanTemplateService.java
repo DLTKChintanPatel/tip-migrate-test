@@ -213,11 +213,7 @@ public class GTaskPlanTemplateService {
     public GTaskPlanTemplateLowerListResponseDTO getGTaskPlanTemplateLowerList(GTaskPlanTemplateUpperRequestDTO req) {
         GTaskPlanTemplateLowerListResponseDTO response = new GTaskPlanTemplateLowerListResponseDTO();
         List<String> buList;
-        if(req.getQueryLbu()){
-            buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        } else {
-            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        }
+        buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GTaskPlanTemplateLowerDetailsDTO> result = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerList(req.getTemplateULSN(), buList);
         response.setLowerTemplateList(result);
         return response;

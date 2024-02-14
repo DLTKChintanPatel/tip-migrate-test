@@ -9,9 +9,9 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { ApprovalIdsComponent } from '../approvalIds/approvalIds.component';
-import lodash from 'lodash';
+import lodash, { isNull } from 'lodash';
 import { CommodityFindFormComponent } from '../commodityFindForm/commodityFindForm.component';
 import { ModelNumberFindFormComponent } from '../modelNumberFindForm/modelNumberFindForm.component';
 import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroups.model';
@@ -637,7 +637,9 @@ export class ReassigneeFindFormComponent implements OnInit {
     }
 
     removeNewlyAddedContact(){
-        this.defaultContacts.pop();
+        if (!isNullOrUndefined(this.defaultContacts) && this.defaultContacts.size() > 0) {
+            this.defaultContacts.pop();
+        }
     }
     reassignCmntCancelClick() {
         this.reassignComntText = "";
