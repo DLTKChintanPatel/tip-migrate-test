@@ -4558,6 +4558,7 @@ public class CommonCodeMaintService {
         response.setDateRevised(gtInterval.getDateRevised());
         response.setAlwInterQtyCheckInUpdate(gtInterval.getAlwInterQtyCheckInUpdate());
         response.setAlwInterQtyPmUpdate(gtInterval.getAlwInterQtyPmUpdate());
+        response.setBusinessUnit(gtInterval.getBusinessUnit());
 
         return response;
     }
