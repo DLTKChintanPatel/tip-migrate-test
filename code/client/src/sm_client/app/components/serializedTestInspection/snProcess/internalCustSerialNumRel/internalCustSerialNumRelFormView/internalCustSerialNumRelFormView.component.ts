@@ -111,9 +111,9 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", (event) => {
             this.internalCustSerialNumRelViewOnly = this.isInternalCustSerialNumRelViewOnly();
             this.loadCommentData();
+            this.initAttachmentBars();
         });
-
-        this.initAttachmentBars();
+        
         this.internalCustSerialNumRelViewOnly = this.isInternalCustSerialNumRelViewOnly();
     }
     ngAfterViewInit(): void {
@@ -140,7 +140,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
             "allowProprietary":    false,
             "canShowProprietary":  false,
             "businessUnit":        this.domain.selectedListRow.businessUnit,
-            "attachmentGrp":       this.domain.selectedListRow.attachmentGrp,
+            "attachmentGrp":       this.domain.selectedListRow.custSnAttachmentGrp,
             "viewingDoc":          false,
         };
 
