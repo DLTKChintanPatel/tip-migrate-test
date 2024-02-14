@@ -1724,8 +1724,8 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     supplierFindFormGridClickOK(supplierRowData) {
-        this.supplierUpdated();
         this.charManagementRecord.supplier = supplierRowData[0].supplierNumber;
+        this.supplierUpdated();
         if (supplierRowData[0] && supplierRowData[0].siteCode) {
             this.charManagementRecord.siteCode = supplierRowData[0].siteCode;
         }
@@ -1818,15 +1818,14 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     validateSupplierAndGetSiteCodes() {
-        let self = this;
         if (this.charManagementRecord && this.charManagementRecord.supplier) {
             let params : SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.charManagementRecord.supplier
             };
             this.charManagementFormViewService.validateSupplier(params).subscribe(data => {
-                self.charManagementRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-                self.charManagementRecord.siteCodeList.sort();
+                this.charManagementRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.charManagementRecord.siteCodeList.sort();
             });
         }
     }
