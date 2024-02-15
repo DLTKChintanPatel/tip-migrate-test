@@ -14,9 +14,11 @@ DECLARE
   object_exists EXCEPTION;
   object_not_exists EXCEPTION;
   column_list_indexed EXCEPTION;
+  duplicate_keys_found EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
   PRAGMA EXCEPTION_INIT(column_list_indexed, -1408);
+  PRAGMA EXCEPTION_INIT(duplicate_keys_found, -1452);
 BEGIN
   filename := 'o240118g';
   res := update_begin_step(filename, '10.18');
@@ -340,6 +342,8 @@ BEGIN
             NULL;
         WHEN column_list_indexed THEN
             NULL;
+        WHEN duplicate_keys_found THEN
+            RAISE_APPLICATION_ERROR(-20001, 'NC_TYPE_EXT table has multiple records for BUSINESS_UNIT, TYPE_CODE combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		--RI_SUB_TIER_ASSOCIATION
