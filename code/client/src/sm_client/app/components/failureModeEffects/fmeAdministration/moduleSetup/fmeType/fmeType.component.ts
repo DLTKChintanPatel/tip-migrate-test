@@ -20,7 +20,6 @@ import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.mod
     templateUrl: './fmeType.html'
 })
 export class FmeTypeComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
-    isScreenReadOnly: boolean;
     warningYesNoMessage: string;
 
     constructor(public domain: FmeTypeDomain,
@@ -84,6 +83,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
         this.domain.newRecord = true;
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
+        this.domain.isScreenReadOnly = false;
         this.domain.currentSelectedRecord = this.getNewFmeType();
         this.tipSharedService.uiRouter.stateService.go('app.fmetype.fmetypeactivation');
     }

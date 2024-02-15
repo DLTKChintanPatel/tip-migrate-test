@@ -54,7 +54,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
         this.validateUnAuthorizedAccess('SNfrmSnTransHist214');
         var self = this;
         this.subscribeToEventQueueService(this.domain, 'OPERATION_CHANGED', ()=> {
-            // self.activate();
+             // self.activate();
         });
         super.activate();
 

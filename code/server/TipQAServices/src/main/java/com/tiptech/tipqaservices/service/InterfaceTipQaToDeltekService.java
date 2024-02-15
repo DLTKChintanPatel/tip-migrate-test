@@ -220,7 +220,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             soapResponse = cpwwsgenericmoduleServiceClient.testSoapMethod(
                     companyId, systemName, wsTokenUserName, wsTokenPassword, wsTokenType, vendorId, soapMethodXml, agentInfo);
 
-            soapResponse.setSuccess(soapResponse.getMessage().toLowerCase().contains("row not found") ? true: false);
+            soapResponse.setSuccess(soapResponse.getMessage().toLowerCase().contains("testconnection") ? true: false);
             soapResponse.setSoapMethodResponse(soapResponse.getMessage());
 
 //            switch(soapResponse.getSeverity()) {

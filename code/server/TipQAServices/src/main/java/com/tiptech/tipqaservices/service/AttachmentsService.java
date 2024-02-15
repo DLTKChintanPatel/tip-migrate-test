@@ -175,7 +175,7 @@ public class AttachmentsService {
             } 
         }  else if(aRequest.getDmsn() !=0 && aRequest.getDmsnBusinessUnit() != null) {
 
-            response = attachmentsDAO.getDMDocumentFileByRev(session, aRequest.getDmsn(), aRequest.getDocRev(), aRequest.getDmsnBusinessUnit(), false);
+            response = attachmentsDAO.getDMDocumentFileByRev(session, aRequest.getDmsn(), aRequest.getDocRev(), aRequest.getDmsnBusinessUnit(), false, "");
             response.setFilename((isNull(response.getDocRev()) ? "" : "Rev_" + response.getDocRev() + "_") + response.getFilename());
             response.setStoreFile(attachmentsDAO.getAttachment(session, aRequest).getStoreFile());
 
@@ -244,8 +244,8 @@ public class AttachmentsService {
         return attachmentsDAO.updateAttachment(aRequest);
     }
     
-    public AttachmentResponseDTO getDMDocumentFile(long dmsn, String docRev, String fileName, String businessUnit, boolean useDmDocument) throws SQLException {
-        AttachmentResponseDTO response = attachmentsDAO.getDMDocumentFileByRev(dmsn, docRev, businessUnit, useDmDocument);
+    public AttachmentResponseDTO getDMDocumentFile(long dmsn, String docRev, String fileName, String businessUnit, boolean useDmDocument, String documentStoredAs) throws SQLException {
+        AttachmentResponseDTO response = attachmentsDAO.getDMDocumentFileByRev(dmsn, docRev, businessUnit, useDmDocument, documentStoredAs);
         
         //TODO lgh: we also need to updateRelation DM_NOTIFICATIONS?
 
@@ -404,7 +404,7 @@ public class AttachmentsService {
                 dto.setMasterBusinessUnit( masterBusinessUnit );
                 dto.setLoginId( loginID );
                 //dto.setDm(attachmentFrom.getDmsn());
-                AttachmentResponseDTO attachment = attachmentsDAO.getDMDocumentFileByRev(attachmentFrom.getDmsn(), null, attachmentFrom.getDmsnBusinessUnit(), false); //Need to get the latest rev of DM template
+                AttachmentResponseDTO attachment = attachmentsDAO.getDMDocumentFileByRev(attachmentFrom.getDmsn(), null, attachmentFrom.getDmsnBusinessUnit(), false, ""); //Need to get the latest rev of DM template
 
                 copyProperties( dto, updateRequest, getNullPropertyNames( dto ) );
                 updateRequest.setAttachment( attachment.getAttachment() );

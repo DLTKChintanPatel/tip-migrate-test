@@ -97,7 +97,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.domain.allAttachmentBarSettings = [];
+        this.domain.allAttachmentBarComponents = [];
         this.disableItemControlFields = true;
         this.isDataModified = false;
         this.currentHoldRecord = {};
@@ -259,7 +259,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     }
 
     cancelEdit(): void {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.itemHoldAttachment]).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.itemHoldAttachment, ...this.domain.allAttachmentBarComponents]).then(() => {
             this.domain.modifiedItemMasterRecord = null;
             this.domain.saveDataDisable = true;
             this.domain.createNewDisable = false;
@@ -315,7 +315,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     saveDataToDb(): void {
         $log.info("saveDataToDb");
         if (!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord) && !this.validateSnScreenFields(this.domain.modifiedItemMasterRecord) && this.intervalControlValidation()) {
-            TipAttachmentBarComponent.saveAttachmentBars([this.itemHoldAttachment]).then(() => {
+            TipAttachmentBarComponent.saveAttachmentBars([this.itemHoldAttachment, ...this.domain.allAttachmentBarComponents]).then(() => {
                 this.domain.modifiedItemMasterRecord.manufacturingPlanRequired = this.domain.headerData.manufacturingPlanRequired === 'T' ? 'T' : 'F';
                 this.domain.modifiedItemMasterRecord.planningApprovalType = this.domain.headerData.planningApprovalType;
                 this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber = this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F';
