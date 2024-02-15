@@ -43,7 +43,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AC_EXPORT_LICENSE table has multiple records for AC_EXPORT_LICENSE_PK. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. AC_EXPORT_LICENSE table has multiple records for AC_EXPORT_LICENSE_PK. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		BEGIN
@@ -54,7 +54,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AC_EXPORT_LICENSE table has multiple records for ELSN, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. AC_EXPORT_LICENSE table has multiple records for ELSN, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		BEGIN
@@ -64,8 +64,6 @@ BEGIN
             NULL;
         WHEN column_list_indexed THEN
             NULL;
-        WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AC_EXPORT_LICENSE table has multiple records for EXPORT_LICENSE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		--- 2. AC_EXPORT_LICENSE_AUDIT
@@ -77,7 +75,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AC_EXPORT_LICENSE_AUDIT table has multiple records for AC_EXPORT_LICENSE_AUDIT_PK. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. AC_EXPORT_LICENSE_AUDIT table has multiple records for AC_EXPORT_LICENSE_AUDIT_PK. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		BEGIN
@@ -88,7 +86,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AC_EXPORT_LICENSE_AUDIT table has multiple records for ELSN, REVISION, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. AC_EXPORT_LICENSE_AUDIT table has multiple records for ELSN, REVISION, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		--- 3. AC_EXPORT_LICENSE_DETAIL
@@ -100,7 +98,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AC_EXPORT_LICENSE_DETAIL table has multiple records for DETAIL_ELSN, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. AC_EXPORT_LICENSE_DETAIL table has multiple records for DETAIL_ELSN, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		BEGIN
@@ -111,7 +109,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AC_EXPORT_LICENSE_DETAIL table has multiple records for AC_EXPORT_LICENSE_DETAIL_PK. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. AC_EXPORT_LICENSE_DETAIL table has multiple records for AC_EXPORT_LICENSE_DETAIL_PK. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		BEGIN
@@ -159,7 +157,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AC_EXPORT_LICENSE_DETAIL_AUDIT table has multiple records for AC_EXPORT_LIC_DETAIL_AUDIT_PK. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. AC_EXPORT_LICENSE_DETAIL_AUDIT table has multiple records for AC_EXPORT_LIC_DETAIL_AUDIT_PK. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		BEGIN
@@ -170,7 +168,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AC_EXPORT_LICENSE_DETAIL_AUDIT table has multiple records for DETAIL_ELSN, REVISION, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. AC_EXPORT_LICENSE_DETAIL_AUDIT table has multiple records for DETAIL_ELSN, REVISION, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		---5. AC_GRP_TO_ATTACH
@@ -182,7 +180,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AC_GRP_TO_ATTACH table has multiple records for AC_GRP_TO_ATTACH_PK. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. AC_GRP_TO_ATTACH table has multiple records for AC_GRP_TO_ATTACH_PK. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		BEGIN
@@ -211,7 +209,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AC_GRP_TO_ATTACH table has multiple records for AT_SN, ATTACHMENT_GRP, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. AC_GRP_TO_ATTACH table has multiple records for AT_SN, ATTACHMENT_GRP, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		--- 6. AC_ID_COUNTRY_CODE_REL
@@ -224,7 +222,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AC_ID_COUNTRY_CODE_REL table has multiple records for AC_ID_COUNTRY_CODE_REL_PK. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. AC_ID_COUNTRY_CODE_REL table has multiple records for AC_ID_COUNTRY_CODE_REL_PK. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		BEGIN
@@ -235,7 +233,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AC_ID_COUNTRY_CODE_REL table has multiple records for LOGINID, COUNTRY_CODE combination. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. AC_ID_COUNTRY_CODE_REL table has multiple records for LOGINID, COUNTRY_CODE combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		--7. AC_ID_COUNTRY_CODE_REL_AUDIT
@@ -247,7 +245,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AC_ID_COUNTRY_CODE_REL_AUDIT table has multiple records for AC_ID_CNTRY_CODE_REL_AUDIT_PK. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. AC_ID_COUNTRY_CODE_REL_AUDIT table has multiple records for AC_ID_CNTRY_CODE_REL_AUDIT_PK. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		BEGIN
@@ -268,7 +266,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AC_PERSONNEL_TITLE table has multiple records for AC_PERSONNEL_TITLE_PK. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. AC_PERSONNEL_TITLE table has multiple records for AC_PERSONNEL_TITLE_PK. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		BEGIN
@@ -279,7 +277,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AC_PERSONNEL_TITLE table has multiple records for PERSONNEL_TITLE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. AC_PERSONNEL_TITLE table has multiple records for PERSONNEL_TITLE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		--9. AM_COMM_TO_CRIT
@@ -302,7 +300,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'CONDITIONAL_FORMAT table has multiple records for CONDITIONAL_FORMAT_ID. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. CONDITIONAL_FORMAT table has multiple records for CONDITIONAL_FORMAT_ID. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 
@@ -377,7 +375,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'NC_TYPE_EXT table has multiple records for BUSINESS_UNIT, TYPE_CODE combination. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. NC_TYPE_EXT table has multiple records for BUSINESS_UNIT, TYPE_CODE combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		--RI_SUB_TIER_ASSOCIATION
@@ -395,7 +393,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'RI_SUB_TIER_ASSOCIATION table has multiple records for RI_RECORD_PK, BUSINESS_UNIT, SUB_TIER_SUPPLIER_NAME, SUB_TIER_SUPPLIER_NUMBER combination. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. RI_SUB_TIER_ASSOCIATION table has multiple records for RI_RECORD_PK, BUSINESS_UNIT, SUB_TIER_SUPPLIER_NAME, SUB_TIER_SUPPLIER_NUMBER combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		--SN_LOG_EVENT_SUMMARY
@@ -413,7 +411,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'SN_LOG_EVENT_SUMMARY table has multiple records for PART_NUMBER, SERIAL_NUMBER, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. SN_LOG_EVENT_SUMMARY table has multiple records for PART_NUMBER, SERIAL_NUMBER, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		--SN_LOG_EVENT_SUMMARY_HIST
@@ -431,7 +429,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'SN_LOG_EVENT_SUMMARY_HIST table has multiple records for PART_NUMBER, SERIAL_NUMBER, BUSINESS_UNIT, REVISION combination. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. SN_LOG_EVENT_SUMMARY_HIST table has multiple records for PART_NUMBER, SERIAL_NUMBER, BUSINESS_UNIT, REVISION combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		--SR_ATTACHMENTS
@@ -460,7 +458,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AM_COMM_TO_CRIT_HIST table has multiple records for BUSINESS_UNIT, COMM_REF_NUM, CRIT_CODE combination. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. AM_COMM_TO_CRIT_HIST table has multiple records for BUSINESS_UNIT, COMM_REF_NUM, CRIT_CODE combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		--AM_OBJ_COMMENTS
@@ -472,7 +470,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AM_OBJ_COMMENTS table has multiple records for BUSINESS_UNIT, R_STATUS combination. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. AM_OBJ_COMMENTS table has multiple records for BUSINESS_UNIT, R_STATUS combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		--AM_TYPE_EXT
@@ -491,7 +489,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AM_TYPE_EXT table has multiple records for AM_TYPE_PK. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. AM_TYPE_EXT table has multiple records for AM_TYPE_PK. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		--CA_SUPREC_POP_HEADER
@@ -503,7 +501,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'CA_SUPREC_POP_HEADER table has multiple records for CASN, CA_LETTER, REVISION, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. CA_SUPREC_POP_HEADER table has multiple records for CASN, CA_LETTER, REVISION, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		--DATA_SEGMENT_SUP_OVERRIDE
@@ -515,7 +513,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'DATA_SEGMENT_SUP_OVERRIDE table has multiple records for DATA_SEGMENT_SUP_OVERRIDE_PK. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. DATA_SEGMENT_SUP_OVERRIDE table has multiple records for DATA_SEGMENT_SUP_OVERRIDE_PK. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		
@@ -528,7 +526,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'G_SN_TRANSACTIONS table has multiple records for G_SN_TRANSACTIONS_PK. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. G_SN_TRANSACTIONS table has multiple records for G_SN_TRANSACTIONS_PK. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		
@@ -547,7 +545,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'LABEL_CHECK_OUT_TOOL_NUM table has multiple records for LABEL_CHECK_OUT_TOOL_NUM_ID. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. LABEL_CHECK_OUT_TOOL_NUM table has multiple records for LABEL_CHECK_OUT_TOOL_NUM_ID. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		--LABEL_GT_CAL
@@ -565,7 +563,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'LABEL_GT_CAL table has multiple records for LABEL_GT_CAL_ID. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. LABEL_GT_CAL table has multiple records for LABEL_GT_CAL_ID. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		--LABEL_IP_INSP
@@ -583,7 +581,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'LABEL_IP_INSP table has multiple records for LABEL_IP_INSP_ID. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. LABEL_IP_INSP table has multiple records for LABEL_IP_INSP_ID. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		--LABEL_NC_DFCT
@@ -601,7 +599,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'LABEL_NC_DFCT table has multiple records for LABEL_NC_DFCT_ID. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. LABEL_NC_DFCT table has multiple records for LABEL_NC_DFCT_ID. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		--LABEL_RI_INSP
@@ -619,7 +617,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'LABEL_RI_INSP table has multiple records for LABEL_RI_INSP_ID. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. LABEL_RI_INSP table has multiple records for LABEL_RI_INSP_ID. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		--LABEL_SERIAL_ASSIGN
@@ -637,7 +635,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'LABEL_SERIAL_ASSIGN table has multiple records for LABEL_SERIAL_ASSIGN_ID. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. LABEL_SERIAL_ASSIGN table has multiple records for LABEL_SERIAL_ASSIGN_ID. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		--LABEL_SN_INSP
@@ -655,7 +653,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'LABEL_SN_INSP table has multiple records for LABEL_SN_INSP_ID. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. LABEL_SN_INSP table has multiple records for LABEL_SN_INSP_ID. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		--OP_CRIT_REQ_TOOLS
@@ -667,7 +665,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'OP_CRIT_REQ_TOOLS table has multiple records for OP_CRIT_REQ_TOOLS_PK. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. OP_CRIT_REQ_TOOLS table has multiple records for OP_CRIT_REQ_TOOLS_PK. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		
@@ -680,7 +678,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'RI_CLAUSE_TO_CRIT_EXT table has multiple records for RI_CLAUSE_TO_CRIT_PK. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. RI_CLAUSE_TO_CRIT_EXT table has multiple records for RI_CLAUSE_TO_CRIT_PK. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		--RI_COMM_TO_CRIT_EXT
@@ -692,7 +690,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'RI_COMM_TO_CRIT_EXT table has multiple records for RI_COMM_TO_CRIT_PK. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. RI_COMM_TO_CRIT_EXT table has multiple records for RI_COMM_TO_CRIT_PK. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		--RI_CUSTOM_DATA
@@ -724,7 +722,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'RI_PGRP_TO_CRIT_EXT table has multiple records for RI_PGRP_TO_CRIT_PK. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. RI_PGRP_TO_CRIT_EXT table has multiple records for RI_PGRP_TO_CRIT_PK. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		--SN_LOG_EVENT_HIST
@@ -746,7 +744,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'SN_LOG_EVENT_SUMMARY table has multiple records for PART_NUMBER, SERIAL_NUMBER, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. SN_LOG_EVENT_SUMMARY table has multiple records for PART_NUMBER, SERIAL_NUMBER, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		--SN_LOG_EVENT_SUMMARY_HIST
@@ -758,7 +756,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'SN_LOG_EVENT_SUMMARY_HIST table has multiple records for PART_NUMBER, SERIAL_NUMBER, BUSINESS_UNIT, REVISION combination. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. SN_LOG_EVENT_SUMMARY_HIST table has multiple records for PART_NUMBER, SERIAL_NUMBER, BUSINESS_UNIT, REVISION combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		--SN_SPEC_INST_REVIEW_HIST
@@ -770,7 +768,7 @@ BEGIN
         WHEN column_list_indexed THEN
             NULL;
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'SN_SPEC_INST_REVIEW_HIST table has multiple records for SN_SPEC_INST_REVIEW_HIST_PK. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. SN_SPEC_INST_REVIEW_HIST table has multiple records for SN_SPEC_INST_REVIEW_HIST_PK. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 		
 		--SR_LETTER_DISTRIBUTION
@@ -783,7 +781,7 @@ BEGIN
             NULL;
         
         WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'SR_LETTER_DISTRIBUTION table has multiple records for SR_LETTER_DISTRIBUTION_PK. This cannot be corrected by the script and need user intervention to manually correct.');
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. SR_LETTER_DISTRIBUTION table has multiple records for SR_LETTER_DISTRIBUTION_PK. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 	

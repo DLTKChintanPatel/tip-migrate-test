@@ -389,7 +389,7 @@ BEGIN
     WHEN object_exists THEN
         NULL;
     WHEN duplicate_keys_found THEN
-        RAISE_APPLICATION_ERROR(-20001, 'G_OPERATION_EXT table has multiple records for OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
+        RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. G_OPERATION_EXT table has multiple records for OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
     END;
 
 

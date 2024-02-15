@@ -68,7 +68,7 @@ BEGIN
 			EXCEPTION
 				WHEN object_exists THEN NULL;
 				WHEN duplicate_keys_found THEN
-					RAISE_APPLICATION_ERROR(-20001, 'DM_WHERE_USED table has multiple records for AT_SN, MODULE_CODE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
+					RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. DM_WHERE_USED table has multiple records for AT_SN, MODULE_CODE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 	  	  
 
