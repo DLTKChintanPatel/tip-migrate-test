@@ -177,6 +177,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
             "businessUnit":  data.businessUnit,
             "useDmDocument":  true,
             "checkForCustomerRelation": true,
+            "documentStoredAs": 'S'
         };
         let params: DmNotificationListRequestDTO = {
             "dmsn":  data.dmsn,

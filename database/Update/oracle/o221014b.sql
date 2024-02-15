@@ -12,6 +12,8 @@ DECLARE
   filename varchar(10);
   res NUMBER;
   column_exists EXCEPTION;
+  NO_DATA_FOUND EXCEPTION;
+  PRAGMA EXCEPTION_INIT(NO_DATA_FOUND, 100);
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
   AmResultPk NUMBER;
   CritCode  varchar2(20, char);
@@ -69,9 +71,13 @@ BEGIN
 				WHERE AM_RESULT_PK = AmResultPk AND BUSINESS_UNIT = BusinessUnit;
 			    Counter := Counter + 1;
 			ELSIF processCount = 1 THEN
-				
-				select PROCESS_CODE INTO processCode from AM_PROCESS_TO_CRIT where CRIT_CODE = CritCode and BUSINESS_UNIT = BusinessUnit and 
+				BEGIN
+					select PROCESS_CODE INTO processCode from AM_PROCESS_TO_CRIT where CRIT_CODE = CritCode and BUSINESS_UNIT = BusinessUnit and 
 				                           PROCESS_CODE IN ( select PROCESS_CODE from AM_AUDIT_TO_PROC where AMSN = Amsn_val and BUSINESS_UNIT = BusinessUnit);
+				  	EXCEPTION
+				  	   WHEN NO_DATA_FOUND THEN
+				  	   		processCode := NULL;
+				END;
 				UPDATE AM_RESULT SET PROCESS_CODE = processCode
 				WHERE AM_RESULT_PK = AmResultPk AND BUSINESS_UNIT = BusinessUnit;
 				Counter := Counter + 1;
@@ -87,8 +93,13 @@ BEGIN
 				WHERE AM_RESULT_PK = AmResultPk AND BUSINESS_UNIT = BusinessUnit;
 				Counter := Counter + 1;
 			ELSIF CommodityCount = 1 THEN
-				select COMM_REF_NUM INTO CommCode from AM_COMM_TO_CRIT where CRIT_CODE = CritCode and BUSINESS_UNIT = BusinessUnit and 
+				BEGIN
+					select COMM_REF_NUM INTO CommCode from AM_COMM_TO_CRIT where CRIT_CODE = CritCode and BUSINESS_UNIT = BusinessUnit and 
 				                           COMM_REF_NUM IN ( select COMM_REF_NUM from AM_AUDIT_TO_COMM where AMSN = Amsn_val and BUSINESS_UNIT = BusinessUnit);
+					EXCEPTION
+				  	   WHEN NO_DATA_FOUND THEN
+				  	   		CommCode := NULL;
+				END;
 				UPDATE AM_RESULT SET COMM_CODE = CommCode
 				WHERE AM_RESULT_PK = AmResultPk AND BUSINESS_UNIT = BusinessUnit;
 				Counter := Counter + 1;
@@ -104,8 +115,13 @@ BEGIN
 				WHERE AM_RESULT_PK = AmResultPk AND BUSINESS_UNIT = BusinessUnit;
 				Counter := Counter + 1;
 			ELSIF PartGroupCount = 1 THEN
-				select  PART_GROUP INTO PartGroup from AM_PGRP_TO_CRIT where CRIT_CODE = CritCode and BUSINESS_UNIT = BusinessUnit and 
+				BEGIN
+					select  PART_GROUP INTO PartGroup from AM_PGRP_TO_CRIT where CRIT_CODE = CritCode and BUSINESS_UNIT = BusinessUnit and 
 				                           PART_GROUP IN ( select PART_GROUP from AM_AUDIT_TO_PGRP where AMSN = Amsn_val and BUSINESS_UNIT = BusinessUnit);
+					EXCEPTION
+				  	   WHEN NO_DATA_FOUND THEN
+				  	   		PartGroup := NULL;
+				END;
 				UPDATE AM_RESULT SET PART_GROUP = PartGroup
 				WHERE AM_RESULT_PK = AmResultPk AND BUSINESS_UNIT = BusinessUnit;
 				Counter := Counter + 1;
@@ -124,7 +140,12 @@ BEGIN
 				UPDATE AM_RESULT SET CRIT_TYPE = 'I'
 				WHERE AM_RESULT_PK = AmResultPk AND BUSINESS_UNIT = BusinessUnit;
 			END IF;
-			select AUDIT_TYPE INTO AuditType from AM_RECORD where AMSN = Amsn_val AND BUSINESS_UNIT = BusinessUnit;
+			BEGIN
+				select AUDIT_TYPE INTO AuditType from AM_RECORD where AMSN = Amsn_val AND BUSINESS_UNIT = BusinessUnit;
+				EXCEPTION
+				  	   WHEN NO_DATA_FOUND THEN
+				  	   		AuditType := NULL;
+			END;
 			select  Count(*) INTO AuditTypeCount from AM_AUDIT_TO_CRIT where CRIT_CODE = CritCode and BUSINESS_UNIT = BusinessUnit and AUDIT_TYPE_CODE = AuditType;
 			IF AuditTypeCount > 0 THEN
 				Counter := Counter + 1;
@@ -146,10 +167,17 @@ BEGIN
 				UPDATE AM_RESULT SET CRIT_TYPE = 'G'
 				WHERE AM_RESULT_PK = AmResultPk AND BUSINESS_UNIT = BusinessUnit;
 			END IF;
-			
-			select  PROCESS_CODE, PART_GROUP, COMM_CODE, CRIT_TYPE INTO processCode,  PartGroup,  CommCode, CriteriaType
-				from AM_RESULT 
-				where AM_RESULT_PK = AmResultPk;
+			BEGIN
+				select  PROCESS_CODE, PART_GROUP, COMM_CODE, CRIT_TYPE INTO processCode,  PartGroup,  CommCode, CriteriaType
+					from AM_RESULT 
+					where AM_RESULT_PK = AmResultPk;
+				EXCEPTION
+				  	   WHEN NO_DATA_FOUND THEN
+				  	   		processCode := NULL;
+				  	   		PartGroup := NULL;
+				  	   		CommCode := NULL;
+				  	   		CriteriaType := NULL;
+			END;
 			
 			select max(REVISION) INTO MaxRevHist from AM_RESULT_HIST where AM_RESULT_PK = AmResultPk;
 			
@@ -175,4 +203,5 @@ BEGIN
 END;
 
 /
+
 EXIT;
