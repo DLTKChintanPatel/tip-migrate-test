@@ -73,7 +73,7 @@ BEGIN
 			EXCEPTION
 				WHEN object_exists THEN NULL;
 				WHEN duplicate_keys_found THEN
-					RAISE_APPLICATION_ERROR(-20001, 'G_LOCATION_FACTORY_REL table has multiple records for LOCATE_CODE, FACTORY_CODE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
+					RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. G_LOCATION_FACTORY_REL table has multiple records for LOCATE_CODE, FACTORY_CODE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
 		END;
 	  	  
 
@@ -116,7 +116,7 @@ BEGIN
 			EXCEPTION
 				WHEN object_exists THEN NULL;
 				WHEN duplicate_keys_found THEN
-					RAISE_APPLICATION_ERROR(-20001, 'G_LOCATION_WORK_CENTER_REL table has multiple records for LOCATE_CODE, WORK_CENTER, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
+					RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. G_LOCATION_WORK_CENTER_REL table has multiple records for LOCATE_CODE, WORK_CENTER, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
 		END;
 	  	  
 
