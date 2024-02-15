@@ -21,6 +21,8 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
 	column_list_indexed EXCEPTION;
 	PRAGMA EXCEPTION_INIT(column_list_indexed, -1408);
+	duplicate_keys_found EXCEPTION;
+	PRAGMA EXCEPTION_INIT(duplicate_keys_found, -1452);
 
 BEGIN
 	filename := 'o231101c';
@@ -117,6 +119,8 @@ BEGIN
         	EXCEPTION
 				WHEN object_exists THEN NULL;
 				WHEN column_list_indexed THEN NULL;
+				WHEN duplicate_keys_found THEN
+					RAISE_APPLICATION_ERROR(-20001, 'G_ROUTE_CODE table has multiple records for ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_REV, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV, ALTERNATE combination. This cannot be corrected by the script and need user intervention to manually correct.');
         	END;
         
         	-- MRP_ROUTE_REV column is in an index in G_ROUTE_OPERATION_STEPS. Dropping the index and creating it again after changing the column, to avoid unwanted issues.
@@ -136,6 +140,7 @@ BEGIN
         	EXCEPTION
 				WHEN object_exists THEN NULL;
 				WHEN column_list_indexed THEN NULL;
+				RAISE_APPLICATION_ERROR(-20001, 'G_ROUTE_OPERATION_STEPS table has multiple records for ROUTE_CODE, ROUTE_REV, ROUTE_NUMBER, STEP_ORDER, STEP_ORDER_SUB, ROUTING_SEQUENCE_ID, HOST_ITEMID, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV, ALTERNATE combination. This cannot be corrected by the script and need user intervention to manually correct.');
         	END;
 			
 			-- ----------------------------------------------------------------------
