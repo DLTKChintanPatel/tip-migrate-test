@@ -18,10 +18,12 @@ DECLARE
   primary_key_exist EXCEPTION;
   object_not_exists EXCEPTION;
   object_exists EXCEPTION;
+	duplicate_keys_found EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
   PRAGMA EXCEPTION_INIT(primary_key_exist, -2260);
   PRAGMA EXCEPTION_INIT(no_data_found, 100);
+  PRAGMA EXCEPTION_INIT(duplicate_keys_found, -1452);
 
 
 BEGIN
@@ -386,6 +388,8 @@ BEGIN
     EXCEPTION
     WHEN object_exists THEN
         NULL;
+    WHEN duplicate_keys_found THEN
+        RAISE_APPLICATION_ERROR(-20001, 'G_OPERATION_EXT table has multiple records for OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
     END;
 
 

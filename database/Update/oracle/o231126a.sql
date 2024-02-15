@@ -12,7 +12,9 @@ DECLARE
 	filename varchar(10);
 	res NUMBER;
 	object_exists EXCEPTION;
+	duplicate_keys_found EXCEPTION;
 	PRAGMA EXCEPTION_INIT(object_exists, -955);
+  	PRAGMA EXCEPTION_INIT(duplicate_keys_found, -1452);
 	
 BEGIN
 	filename := 'o231126a';
@@ -65,7 +67,9 @@ BEGIN
 				ON DM_WHERE_USED (AT_SN, MODULE_CODE, BUSINESS_UNIT)';
 			EXCEPTION
 				WHEN object_exists THEN NULL;
-		END;
+				WHEN duplicate_keys_found THEN
+					RAISE_APPLICATION_ERROR(-20001, 'DM_WHERE_USED table has multiple records for AT_SN, MODULE_CODE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
+        END;
 	  	  
 
         BEGIN
