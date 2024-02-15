@@ -577,6 +577,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 		record.caNcnumber = isNullOrEmpty(this.params.parentRecord.ncsn) ? undefined : this.params.parentRecord.ncsn.toString();
 		record.modLinkFrom = this.parentModule;
 		record.caWhoResp = this.userData.loginId;
+		record.modLinkSn = record.modLinkSn ?? this.params.moduleSn;
 
 		return record;
 	}

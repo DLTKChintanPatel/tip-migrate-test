@@ -169,12 +169,13 @@ public class AttachmentController {
 
     @RequestMapping(value = "/downloadDMDocument", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadDMDocument(@RequestParam(name = "dmsn", required = false) long dmsn, @RequestParam(name = "docRev", required = false) String docRev, @RequestParam(name = "fileName", required = false) String fileName, @RequestParam(name = "businessUnit", required = false) String businessUnit, @RequestParam(name = "useDmDocument", required = false) boolean useDmDocument,
-                                                     @RequestParam(name = "supplier", required = false) String supplier, @RequestParam(name = "siteCode", required = false) String siteCode, @RequestParam(name = "loginId", required = false) String loginId, @RequestParam(name = "customer", required = false) String customer, @RequestParam(name = "checkForCustomerRelation", required = false) boolean checkForCustomerRelation) throws Throwable{
+                                                     @RequestParam(name = "supplier", required = false) String supplier, @RequestParam(name = "siteCode", required = false) String siteCode, @RequestParam(name = "loginId", required = false) String loginId, @RequestParam(name = "customer", required = false) String customer, @RequestParam(name = "checkForCustomerRelation", required = false) boolean checkForCustomerRelation, @RequestParam(name = "documentStoredAs", required = false) String documentStoredAs) throws Throwable{
         ResponseEntity<byte[]> response = null;
         //this end-point is being called from document viewer
         try {
             if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
-                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, useDmDocument);
+
+                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, useDmDocument, documentStoredAs);
 
                 if(StringHelper.isNullorEmpty(loginId)){
                     loginId = userInfo.getLoginId();
@@ -244,13 +245,13 @@ public class AttachmentController {
     }
 
     @RequestMapping(value = "sm/DMDocumentGET", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.GET)
-    public ResponseEntity<byte[]> DMDocument (@RequestParam(name = "dmsn", required = false) long dmsn, @RequestParam(name = "docRev", required = false) String docRev, @RequestParam(name = "fileName", required = false) String fileName, @RequestParam(name = "businessUnit", required = false) String businessUnit) {
+    public ResponseEntity<byte[]> DMDocument (@RequestParam(name = "dmsn", required = false) long dmsn, @RequestParam(name = "docRev", required = false) String docRev, @RequestParam(name = "fileName", required = false) String fileName, @RequestParam(name = "businessUnit", required = false) String businessUnit , @RequestParam(name = "documentStoredAs", required = false) String documentStoredAs) {
         ResponseEntity<byte[]> response = null;
         //this end-point is not being called from front-end
         try {
             if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
-                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, false);
 
+                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, false, documentStoredAs);
                 byte[] contents = attachment.getAttachment();
 
                 HttpHeaders headers = new HttpHeaders();
@@ -349,7 +350,7 @@ public class AttachmentController {
         //this end-point is not being called from front-end
         try {
             if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
-                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, false);
+                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, false, "");
 
                 byte[] contents = attachment.getAttachment();
 
