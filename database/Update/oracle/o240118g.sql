@@ -64,8 +64,6 @@ BEGIN
             NULL;
         WHEN column_list_indexed THEN
             NULL;
-        WHEN duplicate_keys_found THEN
-            RAISE_APPLICATION_ERROR(-20001, 'AC_EXPORT_LICENSE table has multiple records for EXPORT_LICENSE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
         END;
 
 		--- 2. AC_EXPORT_LICENSE_AUDIT
