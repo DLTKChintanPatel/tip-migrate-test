@@ -212,16 +212,14 @@ public class GTaskPlanTemplateService {
     
     public GTaskPlanTemplateLowerListResponseDTO getGTaskPlanTemplateLowerList(GTaskPlanTemplateUpperRequestDTO req) {
         GTaskPlanTemplateLowerListResponseDTO response = new GTaskPlanTemplateLowerListResponseDTO();
-        List<String> buList;
-        buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GTaskPlanTemplateLowerDetailsDTO> result = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerList(req.getTemplateULSN(), buList);
+        List<GTaskPlanTemplateLowerDetailsDTO> result = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerList(req.getTemplateULSN(), Arrays.asList(req.getBusinessUnit()));
         response.setLowerTemplateList(result);
         return response;
     }
     
     public GTaskPlanTemplateLowerListResponseDTO saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(GTaskPlanTemplateLowerListResponseDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
         GTaskPlanTemplateLowerListResponseDTO response = new GTaskPlanTemplateLowerListResponseDTO();
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GTaskPlanTemplateLowerDetailsDTO> relationList = req.getLowerTemplateList();
         List<GTaskPlanTemplateLowerDetailsDTO> resultList = new ArrayList<>();
         for(GTaskPlanTemplateLowerDetailsDTO relation: relationList){
@@ -277,7 +275,7 @@ public class GTaskPlanTemplateService {
         }
         if (!isNull(relationList) && relationList.size() > 0) {
             long templateUlsn = relationList.get(0).getTemplateULSN();
-            resultList = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerList(templateUlsn, buList);
+            resultList = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerList(templateUlsn, Arrays.asList(req.getBusinessUnit()));
         }
         response.setLowerTemplateList(resultList);
         return response;
