@@ -11,4 +11,5 @@ export interface TCMInventoryFindFormQueryRequestDTO extends BaseRequestDTO {
     workOrder?: string;
     receiverNumber?: string;
     partNumber?: string;
+    statusType?: string;
 }

@@ -1474,6 +1474,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append(" , TCM_INV_STAT.STATUS ");
         sql.append(" FROM TCM_INVENTORY ");
         sql.append(" JOIN TCM_INV_STAT ON TCM_INVENTORY.INVENTORY_STATUS = TCM_INV_STAT.INVENTORY_STATUS AND TCM_INV_STAT.BUSINESS_UNIT IN ( :buList ) ");
+        if (!isNullorEmpty(req.getStatusType())) {
+            sql.append(" AND TCM_INV_STAT.STATUS = :statusType ");
+        }
         sql.append(" WHERE TCM_INVENTORY.BUSINESS_UNIT IN (:buList)\n");
 
         if (!isNullOrEmpty(inventoryItemNumber)) {
@@ -1582,6 +1585,9 @@ public class TcmInventoryDAO extends BaseDAO{
         }
         if(!isNullOrEmpty(rStatus)){
             query.setParameter("rStatus", rStatus);
+        }
+        if (!isNullOrEmpty(req.getStatusType())) {
+            query.setParameter("statusType", req.getStatusType());
         }
 
 
