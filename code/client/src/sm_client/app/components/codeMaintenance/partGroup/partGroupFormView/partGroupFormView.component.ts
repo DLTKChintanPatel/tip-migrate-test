@@ -104,7 +104,25 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
         super.onDestroy();
     }
 
+    validationCheck() {
+        let isValid = true;
+        if (!this.record.partGroup) {
+            isValid = false;
+            let warningMessage = this.vari[0].ENTER_PART_GROUP ? this.vari[0].ENTER_PART_GROUP : "Please enter a Part Group before continuing";
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
+                if (response == MESSAGE_DIALOG_BOX.OK) {
+                    $("#partGroup").focus();
+                }
+            });
+        }
+
+        return isValid;
+    }
+
     saveData(): void {
+        if (!this.validationCheck()) {
+            return;
+        }
         let params: PartGroupUpdateRequestDTO = {
             "isNew":           this.domain.newRecord,
             "partGroupRecord": this.record,
