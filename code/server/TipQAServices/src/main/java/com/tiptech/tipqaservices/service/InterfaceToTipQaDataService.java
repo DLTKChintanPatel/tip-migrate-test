@@ -10076,7 +10076,7 @@ stgSpecificCriteria.getSiteCode() : null,
                     boolean shouldProcessToNext = true;
                     if (maxProcess > 0) {
                         NcProcessToNextStatusResponseDTO statusChangeResponse = processNcToNextStatus(businessUnit, ncsn);
-                        if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType())) {
+                        if(!isNullorEmpty(statusChangeResponse.getMessage())) {
                             setErrorLogAndStatus(stgNcHeader, statusChangeResponse.getMessage(), logId, logs, agentInfo, stgNcDetails, serials);
                             continue;
                         }
