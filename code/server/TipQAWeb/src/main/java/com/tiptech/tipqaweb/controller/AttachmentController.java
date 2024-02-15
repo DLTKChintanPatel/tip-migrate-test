@@ -175,7 +175,7 @@ public class AttachmentController {
         try {
             if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
 
-                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, useDmDocument, documentStoredAs);
+                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, useDmDocument);
 
                 if(StringHelper.isNullorEmpty(loginId)){
                     loginId = userInfo.getLoginId();
@@ -251,7 +251,7 @@ public class AttachmentController {
         try {
             if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
 
-                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, false, documentStoredAs);
+                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, false);
                 byte[] contents = attachment.getAttachment();
 
                 HttpHeaders headers = new HttpHeaders();
@@ -350,7 +350,7 @@ public class AttachmentController {
         //this end-point is not being called from front-end
         try {
             if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
-                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, false, "");
+                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, false);
 
                 byte[] contents = attachment.getAttachment();
 
