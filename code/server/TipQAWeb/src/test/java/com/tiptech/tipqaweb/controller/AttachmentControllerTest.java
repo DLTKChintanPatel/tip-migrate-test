@@ -139,7 +139,7 @@ public class AttachmentControllerTest {
             String loginId = null;
             String customer = null;
             //Act
-            ResponseEntity result = instance.downloadDMDocument(dmsn, docRev, fileName, businessUnit, false, supplier, siteCode, loginId, customer, false);
+            ResponseEntity result = instance.downloadDMDocument(dmsn, docRev, fileName, businessUnit, false, supplier, siteCode, loginId, customer, false, "");
             //Assert
             assertEquals(expResult, result);
             System.out.println(testDownloadDMDocument + nullRequest + testPassed);
@@ -163,7 +163,7 @@ public class AttachmentControllerTest {
             AttachmentController instance = new AttachmentController();
             ResponseEntity expResult = null;
             //Act
-            ResponseEntity result = instance.DMDocument(dmsn, docRev, fileName, businessUnit);
+            ResponseEntity result = instance.DMDocument(dmsn, docRev, fileName, businessUnit,"");
             //Assert
             assertEquals(expResult, result);
             System.out.println(testDMDocument + nullRequest + testPassed);
@@ -328,7 +328,7 @@ public class AttachmentControllerTest {
             boolean fromfromDMViewer = false;
             AttachmentController instance = new AttachmentController();
             //Act
-            ResponseEntity result = instance.downloadDMDocument(dmsn, docRev, fileName, businessUnit, false, supplier, siteCode, loginId, customer, fromfromDMViewer);
+            ResponseEntity result = instance.downloadDMDocument(dmsn, docRev, fileName, businessUnit, false, supplier, siteCode, loginId, customer, fromfromDMViewer, "");
             
             resultValue = result.getStatusCode().toString();
 
@@ -355,7 +355,7 @@ public class AttachmentControllerTest {
             AttachmentController instance = new AttachmentController();
 
             //Act
-            ResponseEntity result = instance.DMDocument(dmsn, docRev, fileName, businessUnit);
+            ResponseEntity result = instance.DMDocument(dmsn, docRev, fileName, businessUnit, "");
             
             resultValue = result.getStatusCode().toString();
             
