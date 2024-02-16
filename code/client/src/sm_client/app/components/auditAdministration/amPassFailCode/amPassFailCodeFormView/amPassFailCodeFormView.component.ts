@@ -150,10 +150,7 @@ export class AmPassFailCodeFormView extends BaseComponentController implements O
 
     recordChanged(record: any) {
         this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
-    }
-
-    isRecordFromMbu() {
-        return this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord())
+                        || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && !this.domain.isNewRecord());
     }
 }
