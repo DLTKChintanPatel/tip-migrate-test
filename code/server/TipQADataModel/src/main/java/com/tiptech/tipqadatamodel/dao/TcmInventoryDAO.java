@@ -1080,6 +1080,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION \n");
         sql.append("        ON IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER\n");
         sql.append("        AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT\n");
+        sql.append("        AND IM_MATERIAL_ALLOCATION.TRANSACTION_SN = TCM_TRANSACTION.TRANSACTION_SN\n");
+        sql.append("        LEFT JOIN SN_LOWER_LEVEL ");
+        sql.append("        ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
 
         for(String join : qOptions.getJoins()) {
             sql.append(join);
@@ -1087,6 +1090,8 @@ public class TcmInventoryDAO extends BaseDAO{
         }
 
         sql.append("        WHERE TCM_TRANSACTION.BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) " +
+                "FROM SN_UPPER_LEVEL WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT)) ");
         if (limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sql.append(" AND ROWNUM < :maxRecordCount \n ");
         }
@@ -1192,9 +1197,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        IM_MATERIAL_ALLOCATION.CUSTOMER_CODE, ");
         sql.append("        IM_MATERIAL_ALLOCATION.TRANSACTION_TYPE, ");
         sql.append("        IM_MATERIAL_ALLOCATION.REASON_CODE, ");
-        sql.append("        IM_MATERIAL_ALLOCATION.REMAINING_HANDLING_LIFE_MINUTES, ");
-        sql.append("        IM_MATERIAL_ALLOCATION.HANDLING_LIFE_EXPIRATION_DATE, ");
-        sql.append("        IM_MATERIAL_ALLOCATION.HANDLING_LIFE_MINUTES, ");
+        sql.append("        TCM_TRANSACTION.REMAINING_HANDLING_LIFE_MINUTES, ");
+        sql.append("        TCM_TRANSACTION.HANDLING_LIFE_EXPIRATION_DATE, ");
+        sql.append("        TCM_TRANSACTION.HANDLING_LIFE_MINUTES, ");
         sql.append("        IM_MATERIAL_ALLOCATION.REM_STAGING_LIFE_MIN_CURE, ");
         sql.append("        TCM_TRANSACTION.LOCATION_CODE ");
 
