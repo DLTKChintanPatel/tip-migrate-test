@@ -10076,7 +10076,7 @@ stgSpecificCriteria.getSiteCode() : null,
                     boolean shouldProcessToNext = true;
                     if (maxProcess > 0) {
                         NcProcessToNextStatusResponseDTO statusChangeResponse = processNcToNextStatus(businessUnit, ncsn);
-                        if(!isNullorEmpty(statusChangeResponse.getMessage())) {
+                        if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType()) && !isNullorEmpty(statusChangeResponse.getMessage())) {
                             setErrorLogAndStatus(stgNcHeader, statusChangeResponse.getMessage(), logId, logs, agentInfo, stgNcDetails, serials);
                             continue;
                         }
@@ -10089,7 +10089,7 @@ stgSpecificCriteria.getSiteCode() : null,
                         }
                         if (shouldProcessToNext && maxProcess > 1) {
                             NcProcessToNextStatusResponseDTO statusChangeResponse = processNcToNextStatus(businessUnit, ncsn);
-                            if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType())) {
+                            if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType()) && !isNullorEmpty(statusChangeResponse.getMessage())) {
                                 setErrorLogAndStatus(stgNcHeader, statusChangeResponse.getMessage(), logId, logs, agentInfo, stgNcDetails, serials);
                                 continue;
                             }
@@ -10107,7 +10107,7 @@ stgSpecificCriteria.getSiteCode() : null,
                         }
                         if (shouldProcessToNext && maxProcess > 2) {
                             NcProcessToNextStatusResponseDTO statusChangeResponse = processNcToNextStatus(businessUnit, ncsn);
-                            if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType())) {
+                            if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType()) && !isNullorEmpty(statusChangeResponse.getMessage())) {
                                 setErrorLogAndStatus(stgNcHeader, statusChangeResponse.getMessage(), logId, logs, agentInfo, stgNcDetails, serials);
                                 continue;
                             }
@@ -10125,7 +10125,7 @@ stgSpecificCriteria.getSiteCode() : null,
                         }
                         if (shouldProcessToNext && maxProcess > 3) {
                             NcProcessToNextStatusResponseDTO statusChangeResponse = processNcToNextStatus(businessUnit, ncsn);
-                            if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType())) {
+                            if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType()) && !isNullorEmpty(statusChangeResponse.getMessage())) {
                                 setErrorLogAndStatus(stgNcHeader, statusChangeResponse.getMessage(), logId, logs, agentInfo, stgNcDetails, serials);
                                 continue;
                             }
