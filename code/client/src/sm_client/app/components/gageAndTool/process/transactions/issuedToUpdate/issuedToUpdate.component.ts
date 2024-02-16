@@ -300,7 +300,9 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
 
     loginIdFindFormGridClickCancel() {
         this.loginIdFindFormClicked = false;
-        this.doFocus("loginId");
+        setTimeout(() => {
+            this.doFocus("loginId");
+        }, 0);
     }
 
     openAssetNumberFindForm() {
