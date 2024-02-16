@@ -373,6 +373,7 @@ public class DatabaseConnection {
 
             try {
                 String fullOutputString = fileName + ": ";
+                boolean isErrorInInputStream = false;
                 while ((s = stdInput.readLine()) != null) {
                     fullOutputString = fullOutputString + s + " ";
                     if (s.toLowerCase().contains("skipped")) {
@@ -380,9 +381,11 @@ public class DatabaseConnection {
                         System.out.println(file.getName() + " : Skipped");
                         break;
                     } else if (s.toLowerCase().contains("error")) {
-                        Log.appendLog(file.getName() + "-" + s + ": INPUT Stream Error");
-                        System.out.println(file.getName() + "-" + s + ": INPUT Stream Error");
-                        //throw new Exception("SQL Error at " + file.getName() + "-" + s);
+                        if (!isErrorInInputStream) {
+                            isErrorInInputStream = true;
+                            Log.appendLog(file.getName() + "-" + s + ": INPUT Stream Error");
+                            System.out.println(file.getName() + "-" + s + ": INPUT Stream Error");
+                        }
                     } else if (s.toLowerCase().contains("execute")) {
                         String message = NotificationMessages.getMessageByFileName(file.getName());
                         if (!message.trim().isEmpty()) {
@@ -391,6 +394,9 @@ public class DatabaseConnection {
                         Log.appendLog(file.getName() + ": Executing");
                         System.out.println(file.getName() + ": Executing");
                     }
+                }
+                if (isErrorInInputStream) {
+                    Log.appendLog(fullOutputString);
                 }
                 System.out.println(fullOutputString);
             } catch (Throwable ex) {

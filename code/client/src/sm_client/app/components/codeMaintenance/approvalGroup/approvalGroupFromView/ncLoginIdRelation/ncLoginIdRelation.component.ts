@@ -60,6 +60,7 @@ export class NcLoginIdRelationComponent extends ApprovalGroupCommonController im
 
     @ViewChild("ncLoginIdRelationGrid") dataGrid: GridComponent;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    screenViewOnly: boolean;
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
         this.loginIdFindForm.componentSetter(element);
     }
@@ -75,6 +76,12 @@ export class NcLoginIdRelationComponent extends ApprovalGroupCommonController im
         this.relationService = relationService;
         this.domain = approvalGroupDomain;
         this.appliesToModule = "NC";
+        this.screenViewOnly = true;
+        if (this.userData.menuAccessMap.ACfrmGApprGroups330) {
+            if (this.userData.menuAccessMap.ACfrmGApprGroups330.accessType == "E") {
+                this.screenViewOnly = false;
+            }
+        }
     }
 
     ngOnInit(): void {
@@ -121,7 +128,7 @@ export class NcLoginIdRelationComponent extends ApprovalGroupCommonController im
 
 
     setAccess() {
-       this.relationIsScreenReadOnly = lodash.isEqual(this.domain.currentSelectedRecord, {});
+       this.relationIsScreenReadOnly = lodash.isEqual(this.domain.currentSelectedRecord, {}) || this.screenViewOnly;
     }
 
 
@@ -169,23 +176,28 @@ export class NcLoginIdRelationComponent extends ApprovalGroupCommonController im
         let gridColumns = this.relationService.getListGridColumns(this.vari[0]);
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<GApprGroupsToLoginRel,
             ApprovalGroupDomain, NcLoginIdRelationService>(this, gridColumns, this.domain);
-
-
+    
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != this.userData.businessUnit || this.domain.screenIsViewOnly) {
+            if (e.data && e.data.businessUnit != this.userData.businessUnit || this.screenViewOnly) {
                 this.disableDeleteButton = true;
                 e.component.columnOption("loginid", "allowEditing", false);
+                e.component.columnOption("useAsPrimary", "allowEditing", false);
+                e.component.columnOption("useAsEscalation", "allowEditing",false);
+                e.component.columnOption("appliesToApprovals", "allowEditing", false);
             } else {
                 this.disableDeleteButton = false;
                 e.component.columnOption("loginid", "allowEditing", true);
+                e.component.columnOption("useAsPrimary", "allowEditing", true);
+                e.component.columnOption("useAsEscalation", "allowEditing",true);
+                e.component.columnOption("appliesToApprovals", "allowEditing", true);
             }
            e.component.selectRowsByIndexes([e.rowIndex]);     
         };
-
+        
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             let index = this.gridData.indexOf(e.data);
-            if (this.domain.relationDataEdited == true && index != this.selectedRelationIndex) {
+            if (this.domain.relationDataEdited == true && index != this.selectedRelationIndex ||( e.data && e.data.businessUnit != this.userData.businessUnit) || this.screenViewOnly) {
                 e.cancel = true;
             } else {
                 if (index == this.selectedRelationIndex) {
@@ -213,6 +225,9 @@ export class NcLoginIdRelationComponent extends ApprovalGroupCommonController im
                 };
             }
         };
+
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }
@@ -484,8 +499,7 @@ export class NcLoginIdRelationComponent extends ApprovalGroupCommonController im
                     }
                     this.domain.relationDataEdited = false;
                     this.isCreatingNewRelation = false;
-                    this.gridData = this.getLoginIdRelationByModule(data.relations, this.appliesToModule);
-                    this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.gridData);
+                    this.loadgridData();
                     this.dataGrid.getGridInstance().refresh();
                 }
             });
