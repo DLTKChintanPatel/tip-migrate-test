@@ -11,12 +11,12 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { ApprovalIdsComponent } from '../approvalIds/approvalIds.component';
-import lodash, { isNull } from 'lodash';
+import lodash from 'lodash';
 import { CommodityFindFormComponent } from '../commodityFindForm/commodityFindForm.component';
 import { ModelNumberFindFormComponent } from '../modelNumberFindForm/modelNumberFindForm.component';
 import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroups.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import {  showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
   selector: 'tip-reassignee-find-form',
