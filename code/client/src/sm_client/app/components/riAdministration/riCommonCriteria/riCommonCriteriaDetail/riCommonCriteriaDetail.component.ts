@@ -197,6 +197,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             this.isDataModified = false;
             this.requiredToolChanged = false;
             this.emptyDescriptionFields();
+            this.initAttachmentBars();
             this.loadDataOnScreen();
         } );
 
@@ -299,6 +300,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         ];
         this.domain.instructionAttachmentBar = this.instructionAttachmentBar;
         this.domain.dmTemplateAttachmentBar = this.dmTemplateAttachmentBar;
+        this.domain.visibleAttachmentBar = this.visibleAttachmentBar;
     }
 
     precisionDataChanged(): void {

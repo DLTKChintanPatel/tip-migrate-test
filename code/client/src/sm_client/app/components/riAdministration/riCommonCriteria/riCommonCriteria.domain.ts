@@ -65,6 +65,7 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
     businessUnit: string;
     instructionAttachmentBar: TipAttachmentBarComponent;
     dmTemplateAttachmentBar: TipAttachmentBarComponent;
+    visibleAttachmentBar: TipAttachmentBarComponent;
 
 
     constructor () {
@@ -118,8 +119,8 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
     }
 
     setSelectedListRow(selectedListRow: ExtendedRiCommCrit): void {
-        this.originalRecord = lodash.cloneDeep(selectedListRow);
-        this.selectedListRow = selectedListRow;
+        this.originalRecord = selectedListRow;
+        this.selectedListRow = lodash.cloneDeep(this.originalRecord);
     }
 
     getCurrentGridResults(): ExtendedRiCommCrit[] {
