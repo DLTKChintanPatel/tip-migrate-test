@@ -1,6 +1,6 @@
 // LINT_TAG 9398B18F0EF4439CAD24BAA026FF1ECAEC39CD25A332FE47DF5EC0FBC5D5C302
 'use strict';
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -21,7 +21,7 @@ import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/ap
 import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../../../common/findFormAngular/programFindForm/programFindForm.component";
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
-import { isNullOrEmpty } from '../../../../../utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from '../../../../../utils/objectUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { GtMasterRequestDTO } from '../../../../../common/dataservice/dto/gtMasterRequestDTO.model';
 import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
@@ -32,7 +32,7 @@ import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoReques
 	templateUrl: './issuedToUpdate.html'
 })
 
-export class IssuedToUpdate extends BaseComponentController implements OnInit, OnDestroy{
+export class IssuedToUpdate extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     issuedToUpdateService: IssuedToUpdateService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -47,6 +47,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
     workOrderMRUValues: string[];
     workCenterMRUValues: string[];
     fieldLabels: any;
+    loginIdFindFormClicked: boolean = false;
 
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
@@ -110,13 +111,13 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
         this.domain.gtSetup = {};
         this.requestingEmployee = {};
         this.invalidHeader = true;
-        if (this.objectIsEmpty(this.domain.gtSetup) || this.domain.gtSetup.gtType) {
+        if (objectIsEmpty(this.domain.gtSetup) || this.domain.gtSetup.gtType) {
             this.getGtType();
         }
     }
 
     activate() {
-        $('#loginId').focus();
+        this.doFocus("loginId");
     }
 
     checkStockRoom(userData) {
@@ -129,7 +130,10 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
     }
 
     getRequestEmployee() {
-        if (!isNullOrEmpty(this.domain.header.loginId)) {
+        if(this.loginIdFindFormClicked){
+            // do nothing as we are trying to get the employee from the find form
+            // but the blur event being triggered as the find form is in  the span element
+        } else if (!isNullOrEmpty(this.domain.header.loginId)) {
             let params: FindFormLoginIdRequestDTO = {
                 "loginId":      this.domain.header.loginId,
                 "businessUnit": this.userData.businessUnit
@@ -200,7 +204,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
             if (result) {
                 if (result.message) {
                     this.showWarningMessage(result.message);
-                } else if (!this.objectIsEmpty(result.failsList)) {
+                } else if (!objectIsEmpty(result.failsList)) {
                     this.validateIssuedToUpdateServerSide(result.failsList);
                 } else {
                     this.clearQuery();
@@ -282,14 +286,23 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
     }
 
     openLoginIdFindForm() {
+        this.loginIdFindFormClicked = true;
         this.loginIdFindFormComponent.showFindForm();
     }
 
     loginIdFindFormGridClickOK(rowData: LoginIdFindFormEvent) {
+        this.loginIdFindFormClicked = false;
         this.domain.header = rowData[0];
         this.domain.requestingEmployee = {
             ...this.domain.header
         };
+    }
+
+    loginIdFindFormGridClickCancel() {
+        this.loginIdFindFormClicked = false;
+        setTimeout(() => {
+            this.doFocus("loginId");
+        }, 0);
     }
 
     openAssetNumberFindForm() {
@@ -421,7 +434,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
     }
 
     validateEmployee() {
-        if (this.domain.gtSetup.employeeValidateTrans == 'T' && this.objectIsEmpty(this.domain.requestingEmployee)) {
+        if (this.domain.gtSetup.employeeValidateTrans == 'T' && objectIsEmpty(this.domain.requestingEmployee)) {
             this.showWarningMessage('ENTER_VALID_LOGINID').then(res => {
                 this.invalidHeaderEmp();
             }).catch(err => {
@@ -432,7 +445,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
         } else if (this.domain.gtSetup.employeeValidate == this.enums.VALIDATION_TYPE.NULL_ALLOW && (this.domain.header.loginId == null || this.domain.header.loginId == '')) {
             this.domain.invalidHeader = false;
         } else {
-            if (this.objectIsEmpty(this.domain.requestingEmployee)) {
+            if (objectIsEmpty(this.domain.requestingEmployee)) {
                 if (this.domain.gtSetup.employeeValidate != this.enums.VALIDATION_TYPE.LOOKUP) {
                     this.showWarningMessage('ENTER_VALID_LOGINID').then(res => {
                         this.invalidHeaderEmp();
@@ -459,7 +472,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
         this.domain.invalidHeader = true;
         this.domain.header = {};
         this.domain.requestingEmployee = {};
-        $('#loginId').focus();
+        this.doFocus("loginId");
     }
 
     promptForPassword() {
@@ -488,7 +501,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
             if (warningMessage) {
                 this.domain.requestingEmployee.password = null;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                    $('#loginId').focus();
+                    this.doFocus("loginId");
                 });
             }
         });
@@ -496,7 +509,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
 
     closePasswordValidationModal() {
         hideModal("#authenticationModal");
-        $('#loginId').focus();
+        this.doFocus("loginId");
     }
 
     setEditorConfig() {
