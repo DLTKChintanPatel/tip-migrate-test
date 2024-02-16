@@ -1442,16 +1442,25 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     @Transactional
     public List<TcmInventory> getSplittedInventoryList(String businessUnit, String inventoryItemNumber) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.LIKE, "inventoryItemNumber", inventoryItemNumber + "[A-Z]%"));
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT * FROM TCM_INVENTORY \n");
+        sql.append(" WHERE BUSINESS_UNIT = :businessUnit \n");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append(" AND REGEXP_LIKE(INVENTORY_ITEM_NUMBER, :inventoryItemNumber || '[A-Z]') \n");
+        } else {
+            sql.append(" AND INVENTORY_ITEM_NUMBER LIKE :inventoryItemNumber + '[A-Z]%' \n");
+        }
+        sql.append(" ORDER BY INVENTORY_ITEM_NUMBER DESC \n");
 
-        List<OrderCondition> orderConditions = new ArrayList<>();
-        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "inventoryItemNumber"));
-        List<TcmInventory> inventoryList =  queryList(TcmInventory.class, conditions, orderConditions);
-
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(TcmInventory.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("inventoryItemNumber", inventoryItemNumber);
+        List<TcmInventory> inventoryList = query.list();
         return inventoryList;
     }
+
     @Transactional
     public List<TCMInventoryListFindFormRecordDTO> queryTcmInventoryFindFormList(List<String> buList, TCMInventoryFindFormQueryRequestDTO req) {
         List<TCMInventoryListFindFormRecordDTO> response = new ArrayList<>();
