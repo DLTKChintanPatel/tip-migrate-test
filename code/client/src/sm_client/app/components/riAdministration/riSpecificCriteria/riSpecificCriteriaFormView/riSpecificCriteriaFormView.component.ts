@@ -210,6 +210,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 .then(() => {
                     this.changeRecordTo(this.domain.getCurrentSelectedRecord());
                     this.setMemoAndAttachment();
+                    this.getAttachmentSettings();
                 });
         });
         this.getAttachmentSettings();
