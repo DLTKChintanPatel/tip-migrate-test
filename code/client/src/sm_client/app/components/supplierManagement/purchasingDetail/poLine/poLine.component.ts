@@ -19,6 +19,12 @@ import { TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComp
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { PurchasingDetailClauseListResponseDTO } from "src/sm_client/app/common/dataservice/dto/purchasingDetailClauseListResponseDTO.model";
+import { ClauseIdFindFormComponent } from "../../../common/findFormAngular/clauseCodeFindForm/clauseCodeFindForm.component";
+import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import dxDataGrid, { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
+import { PurchasingDetailRequestDTO } from "../../../../common/dataservice/dto/purchasingDetailRequestDTO.model";
+import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+
 
 @Component({
     selector: 'po-line',
@@ -46,12 +52,28 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     purchaseOrderLineNotes: any[];
     clauseNotes: any[];
     partNumber: any;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild('purchasingDetailsCLauseGrid') dataGrid: GridComponent;
     gridHelper: GridHelper;
 
     zoomMemoFormComponent = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
+    gridKey: any;
+    clauseCode: any;
+    clauseDesc: any;
+    origBusinessUnit: any;
+    businessUnit: any;
+    oldRecord: any;
+    selectedRelation: any;
+    selectedRelationIndex: number;
+    relationNewRecord: boolean;
+    relationDataEdited: boolean;
+    selectedRelationOriginalData: any;
     @ViewChild(TipZoomMemoFormComponent) set zoomMemoFormInit(element: TipZoomMemoFormComponent) {
         this.zoomMemoFormComponent.componentSetter(element);
+    }
+
+    clauseIdFindForm = new LazyLoadedChildHelper<ClauseIdFindFormComponent>();
+    @ViewChild(ClauseIdFindFormComponent) set clauseIdFindFormInit(element: ClauseIdFindFormComponent) {
+        this.clauseIdFindForm.componentSetter(element);
     }
 
     zoomElement: ZoomElementDataType;
@@ -74,12 +96,13 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             "O": this.vari[0].PURCHASE_ORDER,
             "S": this.vari[0].PURCHASE_SCHEDULE,
         };
+        let userData = this.angularDataService.getUser().getUserData();
         $log.info('this.poLineService.currentPOLine.clauses :' + (this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.clauses : []));
         this.mapSource = new DataSource({
             "store":    this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.clauses : [],
             "paginate": false
         });
-        $log.info('this.poLineService.clauseList :' + this.purchasingDetailService.clauseList);
+      //  $log.info('this.poLineService.clauseList :' + this.purchasingDetailService.clauseList);
         this.gridContainer = 'gridContainer';
         this.purchasePOLineGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PURCHASE_CLAUSE_GENERIC_NAME;
         this.MIN_MEASUREMENT = 0;
@@ -243,6 +266,10 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         let superCustomizeColumns = gridConfig['customizeColumns'];
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": true,
+        };
         gridConfig['customizeColumns'] = ( columns, refreshColumnOnly) => {
             superCustomizeColumns( columns );
             if (refreshColumnOnly) {
@@ -253,11 +280,31 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         gridConfig['onContentReady'] = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
-            this.mapSource.load();
+            //this.mapSource.load();
+            e.component.beginUpdate();
+            superOnContentReady(e);
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0 && !this.selectedRelationIndex) {
+                e.component.selectRowsByIndexes([0]);
+                this.selectedRelationIndex = 0;
+                this.selectedRelation = this.purchasingDetailService.currentPOLine.clauses[this.selectedRelationIndex];
+            } else {
+                e.component.selectRowsByIndexes([this.selectedRelationIndex]); 
+            }
+            e.component.endUpdate();
+
+
             $log.info('onContentReady', e);
         };
         gridConfig['onSelectionChanged'] = (e) => {
-            if (!this.objectIsEmpty(e.selectedRowsData[0])) {
+            if (!this.relationDataEdited) {
+                this.selectedRelationIndex = this.purchasingDetailService.currentPOLine.clauses.indexOf(e.selectedRowsData[0]);
+                this.selectedRelation = this.purchasingDetailService.currentPOLine.clauses[this.selectedRelationIndex];
+                this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelation);
+            } else {
+                e.component.selectRowsByIndexes([this.selectedRelationIndex]);
+            }
+            if (!this.objectIsEmpty(e.selectedRowsData[0]) && !this.relationDataEdited) {
                 let clauseInfo = this.purchasingDetailService.clauseList.find(element => element.clauseCode === e.selectedRowsData[0].clauseCode);
                 this.getClauseNote(clauseInfo);
                 this.clauseNotesAttachSettings.attachmentGrp = clauseInfo.attachmentGrp;
@@ -272,7 +319,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             if (e.dataField == "clauseCode") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    self.selectClause(args.value, e);
+                   this.onClauseCodeValueChanged(e);
                 };
             }
             if (e.parentType == 'dataRow' && e.dataField == 'shipmentNumber') {
@@ -420,6 +467,8 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                     this.selectedClauseNote.descriptionText = "";
                     dataGrid.refresh();
                     dataGrid.repaint();
+                    this.selectedRelationIndex = 0;
+                    this.selectedRelation = this.purchasingDetailService.currentPOLine.clauses[this.selectedRelationIndex];
                     this.purchasingDetailService.activeNew = true;
                     this.purchasingDetailService.activeDelete = false;
                     this.purchasingDetailService.activeSave = false;
@@ -430,14 +479,27 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     }
 
     newClause() {
-        let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.deselectAll();
-        dataGrid.addRow();
         $log.info('newClause');
+        setTimeout(() => {
+        let newRelation: any = {
+            "releaseNumber":      this.purchasingDetailService.currentPOLine.releaseNumber,
+            "poLine":             this.purchasingDetailService.currentPOLine.poLine,
+            "shipmentNumber":     (this.purchasingDetailService.currentPOLine.shipments && this.purchasingDetailService.currentPOLine.shipments.length > 0) ? this.purchasingDetailService.currentPOLine.shipments[0].shipmentNumber : 0
+        };
+        this.purchasingDetailService.currentPOLine.clauses.push(newRelation);
+        this.selectedRelation = newRelation;
+        this.selectedRelationIndex = this.purchasingDetailService.currentPOLine.clauses.length - 1;
+        let dataGrid: dxDataGrid = this.dataGrid.getGridInstance();
+        dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
+        }, 0);
+        
+        this.openClauseCodeFindForm(this.selectedRelationIndex);
         this.purchasingDetailService.activeNew = false;
         this.purchasingDetailService.activeDelete = false;
         this.purchasingDetailService.activeSave = true;
         this.purchasingDetailService.activeCancel = true;
+        this.relationNewRecord = true;
+        this.relationDataEdited = true; 
     }
 
     selectClause(val, e) {
@@ -481,15 +543,13 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         let self = this;
         var dataGrid = this.dataGrid.getGridInstance();
         // save to db
-        var params = self.purchasingDetailService.getParamBase();
-        var cc = dataGrid.cellValue(0, "clauseCode");
-        var po = self.purchasingDetailService.currentPOLine.poNumber;
-        var pol = self.purchasingDetailService.currentPOLine.poLine;
-        params.clauseCode = cc;
-        params.poLine = pol;
-        params.poNumber = po;
-        params.masterBusinessUnit = dataGrid.cellValue(0, "origBusinessUnit");
-        params.shipmentNum = dataGrid.cellValue(0, "shipmentNumber");
+        var params = this.purchasingDetailService.getParamBase();
+        params.clauseCode = this.selectedRelation.clauseCode;
+        params.poLine = this.selectedRelation.poLine;
+        params.poNumber = this.purchasingDetailService.currentPOLine.poNumber;
+        params.masterBusinessUnit = this.selectedRelation.origBusinessUnit;
+        params.shipmentNum = this.selectedRelation.shipmentNumber;
+        params.releaseNumber = this.selectedRelation.releaseNumber;
         if (!this.purchasingDetailService.currentPOLine.shipments && this.purchasingDetailService.currentPOLine.shipments.length > 0) {
             let found = this.purchasingDetailService.currentPOLine.shipments.find(element => element.shipmentNumber === params.shipmentNum);
             if (!found) {
@@ -509,12 +569,14 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                     var cl = self.purchasingDetailService.currentPOLine.clauses;
                     for (var i = 0; i < cl.length; i++) {
                         var c = cl[i];
-                        if (c.clauseCode !== cc) {
+                        if (c.clauseCode !== this.selectedRelation.clauseCode) {
                             continue;
                         }
                         c.riPoLineItemClausePk = response.riPoLineItemClausePk;
                         break;
                     }
+                    this.relationNewRecord = false;
+                    this.relationDataEdited = false;
                     this.purchasingDetailService.activeNew = true;
                     this.purchasingDetailService.activeDelete = false;
                     this.purchasingDetailService.activeSave = false;
@@ -526,12 +588,26 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
 
     cancelClause() {
         var dataGrid = this.dataGrid.getGridInstance();
+        if (this.relationNewRecord) {
+            this.purchasingDetailService.currentPOLine.clauses.splice(this.purchasingDetailService.currentPOLine.clauses.length - 1, 1);
+            if (lodash.size(this.purchasingDetailService.currentPOLine.clauses)) {
+                this.selectedRelationIndex = 0;
+                this.selectedRelation = this.purchasingDetailService.currentPOLine.clauses[this.selectedRelationIndex];
+                let dataGrid: dxDataGrid = this.dataGrid.getGridInstance();
+                dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
+            }
+        } else {
+            this.selectedRelation = this.selectedRelationOriginalData;
+            this.purchasingDetailService.currentPOLine.clauses[this.selectedRelationIndex] = this.selectedRelationOriginalData;
+        }
+        this.relationNewRecord = false;
+        this.relationDataEdited = false;
         $log.info('cancelClause');
-        dataGrid.cancelEditData();
+       // dataGrid.cancelEditData();
         this.purchasingDetailService.activeNew = true;
         this.purchasingDetailService.activeDelete = false;
         this.purchasingDetailService.activeSave = false;
-        this.purchasingDetailService.activeCancel = false
+        this.purchasingDetailService.activeCancel = false;
     }
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
@@ -541,6 +617,49 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             zoomMemoForm.openZoomMemoForm(this.zoomElement);
         });
     }
+
+    openClauseCodeFindForm(index: number) {
+        if (!this.relationDataEdited || this.purchasingDetailService.currentPOLine.clauses[index] == this.selectedRelation) {
+            this.clauseIdFindForm.loadComponent().then(element => {
+                element.showFindForm();
+              })
+        }
+    }
+
+    onClauseCodeValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData){
+        options.setValue(e.value ? e.value.toUpperCase() : '');
+        this.purchasingDetailService.activeNew = false;
+        this.purchasingDetailService.activeDelete = false;
+        this.purchasingDetailService.activeSave = true;
+        this.purchasingDetailService.activeCancel = true;
+    }
+
+    caluseIdFindFormGridClickOK(data: any){
+
+        if(data && data[0].clauseCode){
+            let userData = this.angularDataService.getUser().getUserData();
+            this.selectedRelation.clauseCode = data[0].clauseCode;
+            this.selectedRelation.clauseDesc = data[0].clauseDesc;
+            this.selectedRelation.businessUnit = userData.businessUnit;
+            this.selectedRelation.origBusinessUnit = data[0].businessUnit;
+            this.selectedRelation.clauseMtsn = data[0].clauseMtsn;
+            this.selectedRelation.attachmentGrp = data[0].attachmentGrp;
+            this.selectedRelation.gClauseCodePk = data[0].gClauseCodePk;
+            this.selectedRelation.riPoLineItemClausePk = 0;
+            this.selectedRelation.purchaseNotesMtsn = data[0].clauseMtsn;
+            this.relationDataEdited = true;
+
+            this.getClauseNote(data[0]);
+            this.selectedRelation.purchaseNotesMtsn = data[0].clauseMtsn;
+            this.selectedRelation.attachmentGrp = data[0].attachmentGrp;
+
+            this.purchasingDetailService.activeNew = false;
+            this.purchasingDetailService.activeDelete = false;
+            this.purchasingDetailService.activeSave = true;
+            this.purchasingDetailService.activeCancel = true;
+        }
+    }
+
 
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);
