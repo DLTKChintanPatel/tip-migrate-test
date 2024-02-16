@@ -38,18 +38,21 @@ export class Environment extends BaseComponentController implements OnInit, OnDe
         this.environmentService = environmentService;
         this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
-
-        this.validateUnAuthorizedAccess(this.domain.getMenuAccessKey(), "NOT_AUTHORIZED");
-        this.domain.viewOnly = this.userData.menuAccessMap.CHfrmChEnvironment509.accessType == 'E' ? false : true;
     }
 
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
+        this.validateAccess();
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    validateAccess() {
+        this.validateUnAuthorizedAccess(this.domain.getMenuAccessKey(), "NOT_AUTHORIZED");
+        this.domain.viewOnly = this.userData.menuAccessMap.CHfrmChEnvironment509.accessType == 'E' ? false : true;
     }
 
     reactivateSelectedRecord() {
