@@ -244,9 +244,9 @@ public class AttachmentsService {
         return attachmentsDAO.updateAttachment(aRequest);
     }
     
-    public AttachmentResponseDTO getDMDocumentFile(long dmsn, String docRev, String fileName, String businessUnit, boolean useDmDocument) throws SQLException {
+    public AttachmentResponseDTO getDMDocumentFile(long dmsn, String docRev, String fileName, String businessUnit, boolean useDmDocument, String documentStoredAs) throws SQLException {
         String newFileName = "Rev" + docRev + fileName;
-        AttachmentResponseDTO response = attachmentsDAO.getDMDocumentFileByRev(dmsn, docRev, businessUnit, useDmDocument);
+        AttachmentResponseDTO response = attachmentsDAO.getDMDocumentFileByRev(dmsn, docRev, businessUnit, useDmDocument, documentStoredAs);
         
         //TODO lgh: we also need to updateRelation DM_NOTIFICATIONS?
 
