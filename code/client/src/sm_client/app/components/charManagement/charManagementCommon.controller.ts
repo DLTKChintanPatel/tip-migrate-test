@@ -241,7 +241,7 @@ export class CharManagementCommonController extends BaseComponentController {
         }
     }
 
-    saveRecord(record, { savePartNumberRelList, partNumberRelList, partNumberListUpdateCallback } = {"savePartNumberRelList": null, "partNumberRelList": null,"partNumberListUpdateCallback": null},compareDrawings?: Function) {
+    saveRecord(record, { savePartNumberRelList, partNumberRelList, partNumberListUpdateCallback } = {"savePartNumberRelList": null, "partNumberRelList": null,"partNumberListUpdateCallback": null}, compareDrawings?: Function) {
         let self = this;
         if (this.validateHeader(record, partNumberRelList)) {
             if (savePartNumberRelList && partNumberRelList && partNumberRelList.length > 0) {
@@ -272,7 +272,7 @@ export class CharManagementCommonController extends BaseComponentController {
                                 .then(response => {
                                     if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
                                         if (compareDrawings) {
-                                            compareDrawings(data.bubbles);
+                                            compareDrawings(data.bubbles, this.domain.formViewScope);
                                         }
                                     } else {
                                         self.showWarningMessage("PLEASE_UPDATE_THE_DRAWING_REV_BEFORE_SAVING");

@@ -280,7 +280,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                     this.partNumberHeaderInfo.savePartNumberRelList = false;
                     this.partNumberHeaderInfo.partNumberList = updatedPartNumbers;
                 }
-            });
+            }, this.compareDrawings);
         });
 
         this.subscribeToEventQueueService(this.domain,'RECORD_CHANGED', () => {
@@ -2780,9 +2780,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.panZoomInstance.smoothMoveTo(0, 0);
     }
 
-    compareDrawings(existingBubbles) {
-        let self = this;
-        if (existingBubbles && existingBubbles.length > 0) {
+    compareDrawings(existingBubbles, scope) {
+        let self = scope;
+        if (scope && existingBubbles && existingBubbles.length > 0) {
             existingBubbles.forEach(b => {
                 let element = self.bubbleElements.find(elem => elem.value == b.bubbleText);
                 if (element) {
