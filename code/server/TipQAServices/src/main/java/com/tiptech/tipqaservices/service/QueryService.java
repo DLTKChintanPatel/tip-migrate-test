@@ -120,7 +120,8 @@ public class QueryService {
         }
         QuerySetupDTO response = new QuerySetupDTO();
         Set<String> opNeeded = new HashSet<>();
-        List<QFieldDTO> temp = queryDAO.getQueryFields(qType);
+
+        List<QFieldDTO> temp = queryDAO.getQueryFields(qType, userInfo.getBusinessUnit());
         if ("SFE_TI".equals(qType) || "SFE_WO".equals(qType)) {
             List<QFieldDTO> temp2 = temp.stream().filter( item -> item.getId() < 100000).collect( Collectors.toList());
             temp = temp2;
