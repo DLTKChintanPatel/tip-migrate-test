@@ -202,7 +202,7 @@ public class QueryDAO extends BaseDAO {
         short result = (short) query.uniqueResult();
         return result;
     }
-    
+
     public List<QFieldDTO> getQueryFields ( String queryType, String businessUnit ) throws Exception {
         List<QFieldDTO> response = null;
         if ( QueryDAO.fieldMap != null ) {
@@ -226,14 +226,14 @@ public class QueryDAO extends BaseDAO {
             sb.append( "INNER JOIN Q_TYPE_FIELDS ON Q_TYPE_FIELDS.Q_FIELD_ID = Q_FIELD.ID \n" );
             sb.append( "WHERE Q_TYPE_FIELDS.Q_TYPE = :qtype \n" );
             sb.append( "ORDER BY Q_TYPE_FIELDS.Q_ORDER" );
-            
+
             //logger.debug( sb.toString() );
             NativeQuery query = session.createNativeQuery( sb.toString() );
             query.setParameter( "qtype", queryType );
-            
+
             List<Object[]> qlist = query.list();
             response = new ArrayList<>();
-            
+
             for ( Object item[] : qlist ) {
                 QFieldDTO dto = new QFieldDTO();
                 dto.setId( ( (BigDecimal) item[0] ).longValue() );
@@ -250,23 +250,46 @@ public class QueryDAO extends BaseDAO {
             }
 
             // Filter Custom Data By Business Unit
-            String customDataTable = queryType + "_CUSTOM_DATA";
-            sb = new StringBuilder(1024);
-            sb.append("SELECT DISTINCT ELEMENT_ID FROM " + customDataTable + "\n");
-            sb.append("WHERE BUSINESS_UNIT = :businessUnit");
+            List<String> customDataOmissionList = Arrays.asList("SFE_WO", "SFE_TI", "AC", "TM", "TM_PM", "TM_PTS", "TM_CLS", "TM_CTP", "SM", "IM_VIEW_ALLOC", "SI", "SPC", "SFE_DS_EXP");
+            if(!customDataOmissionList.contains(queryType)) {
+                String customDataTable;
+                switch(queryType) {
+                    case "GT_PR":
+                    case "GT_MS":
+                    case "GT_AT":
+                        customDataTable = "GT_CUSTOM_DATA";
+                        break;
+                    case "SN_TC":
+                        customDataTable = "SN_CUSTOM_DATA";
+                        break;
+                    case "RI_M":
+                        customDataTable = "RI_CUSTOM_DATA";
+                        break;
+                    case "TCM":
+                    case "TCM_VIEW_TRANS":
+                    case "TCM_HOST_INV":
+                        customDataTable = "TRACEABLE_CUSTOM_DATA";
+                        break;
+                    default:
+                        customDataTable = queryType + "_CUSTOM_DATA";
+                }
+                sb = new StringBuilder(1024);
+                sb.append("SELECT DISTINCT ELEMENT_ID FROM " + customDataTable + "\n");
+                sb.append("WHERE BUSINESS_UNIT = :businessUnit");
 
-            NativeQuery query2 = session.createNativeQuery( sb.toString() );
-            query2.setParameter("businessUnit", businessUnit);
-            List<BigDecimal> cdElementList = query2.list();
+                NativeQuery query2 = session.createNativeQuery( sb.toString() );
+                query2.setParameter("businessUnit", businessUnit);
+                List<BigDecimal> cdElementList = query2.list();
 
-            // Filter this better...
-            for(Iterator<QFieldDTO> iter = response.iterator(); iter.hasNext();) {
-                QFieldDTO o = iter.next();
-                if(o.getGroupingKey() != null && o.getGroupingKey().equals("CUSTOM_GROUP")) {
-                    String[] dbField = o.getDbField().split("\\.");
-                    BigDecimal toSearch = BigDecimal.valueOf(Integer.parseInt(dbField[2]));
-                    if (!cdElementList.contains(toSearch)) {
-                        iter.remove();
+                // Filter this better...
+                for(Iterator<QFieldDTO> iter = response.iterator(); iter.hasNext();) {
+                    QFieldDTO o = iter.next();
+                    if(o.getGroupingKey() != null && o.getGroupingKey().equals("CUSTOM_GROUP")) {
+                        String[] dbField = o.getDbField().split("\\.");
+                        BigDecimal toSearch = BigDecimal.valueOf(Integer.parseInt(dbField[2]));
+                        if (!cdElementList.contains(toSearch)) {
+                            iter.remove();
+                        }
                     }
                 }
             }
