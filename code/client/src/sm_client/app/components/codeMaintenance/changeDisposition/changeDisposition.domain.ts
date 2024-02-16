@@ -153,7 +153,8 @@ export class ChangeDispositionDomain extends EventQueueService<ChangeDisposition
 
     clearQueryData(){
         this.queryData = {
-            active: true
+            active: true,
+            usingChildren: false
         };
     }
 
