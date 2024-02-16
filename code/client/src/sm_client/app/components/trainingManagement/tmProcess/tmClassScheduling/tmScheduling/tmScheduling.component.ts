@@ -472,11 +472,12 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     }
 
     openPersonnelIdFindFormModal(index: number): void {
-        if (this.newRelation && this.isPersonnelEditable() && (this.domain.recordEdited == false || index === this.tmClassSchedulingListData.indexOf(this.selectedRelationKey))) {
+        if (this.newRelation &&  (this.domain.recordEdited == false || index === this.tmClassSchedulingListData.indexOf(this.selectedRelationKey))) {
             let dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
-            this.gridDataKey = dataGrid.getKeyByRowIndex(index);
+            this.gridDataKey = dataGrid.getKeyByRowIndex(index); 
+            let params = { moduleName : "TM", allowOnlyDepartment: this.domain.tmPwadmin.personnelAccess === 1, deptNumber: this.userData.deptResp }
             this.personnelIdFindForm.loadComponent().then(element => {
-                element.showFindForm();
+                element.showFindForm(null, null, params);
             });
         }
     }
