@@ -76,7 +76,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. CA_6M_POPUP table has multiple records for CA_6M_POPUP_PK. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. CA_6M_POPUP table has multiple records for CA_6M_POPUP_PK. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX CA_6M_POPUP_PK ON CA_6M_POPUP (CA_6M_POPUP_PK);
     END;
@@ -98,7 +98,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. CM_APPROVALS table has multiple records for CM_TYPE, GROUP_ID, LOCATE_CODE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. CM_APPROVALS table has multiple records for CM_TYPE, GROUP_ID, LOCATE_CODE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX CM_APPROVALS001 ON CM_APPROVALS ( CM_TYPE, GROUP_ID, LOCATE_CODE, BUSINESS_UNIT );
     END;
@@ -120,7 +120,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. CM_TYPE_TASK_PLAN_TMPLT table has multiple records for CM_TYPE, TEMPLATE_NAME, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. CM_TYPE_TASK_PLAN_TMPLT table has multiple records for CM_TYPE, TEMPLATE_NAME, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX CM_TYPE_TASK_PLAN_TMPLT001 ON CM_TYPE_TASK_PLAN_TMPLT ( CM_TYPE, TEMPLATE_NAME, BUSINESS_UNIT );
     END;
@@ -142,7 +142,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. CM_TYPE_RPT_TYPE_REL table has multiple records for CM_TYPE, CM_RPT_TYPE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. CM_TYPE_RPT_TYPE_REL table has multiple records for CM_TYPE, CM_RPT_TYPE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX CM_TYPE_RPT_TYPE_REL001 ON CM_TYPE_RPT_TYPE_REL ( CM_TYPE, CM_RPT_TYPE, BUSINESS_UNIT );
     END;
@@ -159,7 +159,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. EXTERNAL_CLOCK_DATA table has multiple records for EXTERNAL_CLOCK_DATA_PK. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. EXTERNAL_CLOCK_DATA table has multiple records for EXTERNAL_CLOCK_DATA_PK. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX EXTERNAL_CLOCK_DATA_PK ON EXTERNAL_CLOCK_DATA (EXTERNAL_CLOCK_DATA_PK);
 	end;
@@ -194,7 +194,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_MANUFACTURING_CHANGE_RECORD table has multiple records for PLAN_NUMBER, PLAN_REVISION, CHANGE_EVENT, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_MANUFACTURING_CHANGE_RECORD table has multiple records for PLAN_NUMBER, PLAN_REVISION, CHANGE_EVENT, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX G_MANUFACTURING_CHANGE_REC001 ON G_MANUFACTURING_CHANGE_RECORD (PLAN_NUMBER, PLAN_REVISION, CHANGE_EVENT, BUSINESS_UNIT);
     END;
@@ -211,7 +211,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_OPERATION table has multiple records for OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_OPERATION table has multiple records for OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX GOPERATION001 ON G_OPERATION (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT);
 	end;
@@ -228,7 +228,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_OPERATION_HIST table has multiple records for OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_OPERATION_HIST table has multiple records for OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX G_OPERATION_HIST001 ON G_OPERATION_HIST (OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT);
 	end;
@@ -245,7 +245,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_OPERATION_TO_SKILL table has multiple records for OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, SKILL_LEVEL, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_OPERATION_TO_SKILL table has multiple records for OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, SKILL_LEVEL, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX G_OPERATION_TO_SKILL001 ON G_OPERATION_TO_SKILL (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, SKILL_LEVEL, BUSINESS_UNIT);
 	end;
@@ -262,7 +262,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_OPERATION_TO_SN_DEFECT table has multiple records for OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_OPERATION_TO_SN_DEFECT table has multiple records for OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX G_OPERATION_TO_SN_DEFECT001 ON G_OPERATION_TO_SN_DEFECT (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT);
 	end;
@@ -279,7 +279,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_OPERATION_TO_SN_DEFECT table has multiple records for OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_OPERATION_TO_SN_DEFECT table has multiple records for OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX G_OPERATION_TO_SN_DEFECT001 ON G_OPERATION_TO_SN_DEFECT (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT);
 	end;
@@ -332,7 +332,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. Q_SAVED_QUERY_AC_ID_REL table has multiple records for Q_SAVED_QUERY_AC_ID_REL_PK. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. Q_SAVED_QUERY_AC_ID_REL table has multiple records for Q_SAVED_QUERY_AC_ID_REL_PK. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX Q_SAVED_QUERY_AC_ID_REL_PK ON Q_SAVED_QUERY_AC_ID_REL (Q_SAVED_QUERY_AC_ID_REL_PK);
 	end;
@@ -349,7 +349,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. Q_SAVED_QUERY_SEC_GRP_REL table has multiple records for Q_SAVED_QUERY_SEC_GRP_REL_PK. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. Q_SAVED_QUERY_SEC_GRP_REL table has multiple records for Q_SAVED_QUERY_SEC_GRP_REL_PK. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX Q_SAVED_QUERY_SEC_GRP_REL_PK ON Q_SAVED_QUERY_SEC_GRP_REL (Q_SAVED_QUERY_SEC_GRP_REL_PK);
 	end;
@@ -366,7 +366,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. RI_CLAUSE_TO_CRIT_EXT table has multiple records for RI_CLAUSE_TO_CRIT_PK. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. RI_CLAUSE_TO_CRIT_EXT table has multiple records for RI_CLAUSE_TO_CRIT_PK. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX RI_CLAUSE_TO_CRIT_EXT_PK ON RI_CLAUSE_TO_CRIT_EXT (RI_CLAUSE_TO_CRIT_PK);
 	end;
@@ -420,7 +420,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. STG_GT_CAL_RESULT table has multiple records for STG_GT_CAL_RESULT_ID. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. STG_GT_CAL_RESULT table has multiple records for STG_GT_CAL_RESULT_ID. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX STG_GT_CAL_RESULT_PK ON STG_GT_CAL_RESULT (STG_GT_CAL_RESULT_ID);
     END;
@@ -437,7 +437,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. STG_GT_CAL_STD_USED table has multiple records for STG_GT_CAL_STD_USED_ID. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. STG_GT_CAL_STD_USED table has multiple records for STG_GT_CAL_STD_USED_ID. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX STG_GT_CAL_STD_USED_PK ON STG_GT_CAL_STD_USED (STG_GT_CAL_STD_USED_ID);
     END;
@@ -454,7 +454,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. STG_PERSONNEL_BUM_JOB table has multiple records for PERSONNEL_BUM_JOB_ID. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. STG_PERSONNEL_BUM_JOB table has multiple records for PERSONNEL_BUM_JOB_ID. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX STG_PERSONNEL_BUM_JOB_PK ON STG_PERSONNEL_BUM_JOB (PERSONNEL_BUM_JOB_ID);
     END;
@@ -489,7 +489,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. TCM_INVENTORY table has multiple records for INVENTORY_ITEM_NUMBER, PART_NUMBER, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. TCM_INVENTORY table has multiple records for INVENTORY_ITEM_NUMBER, PART_NUMBER, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX TCM_INVENTORY0001 ON TCM_INVENTORY (INVENTORY_ITEM_NUMBER, PART_NUMBER, BUSINESS_UNIT);
     END;
@@ -522,7 +522,7 @@ Begin
 		WHERE record_counts.counts > 1;
 		if @dupKey > 0
 		begin
-			THROW 50001, 'Cannot CREATE UNIQUE INDEX. Q_SAVED_QUERY_SEC_GRP_REL table has multiple records for Q_SAVED_QUERY_ID, AC_SECURITY_GROUP_PK combination. This cannot be corrected by the script and need user intervention to manually corrent.', 1;
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. Q_SAVED_QUERY_SEC_GRP_REL table has multiple records for Q_SAVED_QUERY_ID, AC_SECURITY_GROUP_PK combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 	    end;
 		CREATE UNIQUE INDEX Q_SAVED_QUERY_SEC_GRP_REL001 ON Q_SAVED_QUERY_SEC_GRP_REL (Q_SAVED_QUERY_ID, AC_SECURITY_GROUP_PK);
     END;
