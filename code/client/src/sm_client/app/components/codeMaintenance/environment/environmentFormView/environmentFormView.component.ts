@@ -165,7 +165,7 @@ export class EnvironmentFormView extends BaseComponentController implements OnIn
 
     recordChanged(record: any) {
         this.record = record;
-        this.domain.setViewOnly(this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        let isRecordBuDifferent = this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit;
+        this.readOnly = this.domain.isViewOnly() || isRecordBuDifferent || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 }
