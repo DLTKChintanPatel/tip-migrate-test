@@ -212,13 +212,17 @@
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-12">
-                    <tip-grid 
+                    <tip-grid #purchasingDetailsCLauseGrid
                         [gridContainer]="gridContainer"
                         [stateGenericName]="purchasePOLineGenericName"
                         [gridConfig]="gridConfig"
                         [results]="purchasingDetailService.currentPOLine.clauses"
                         [lang]="vari[0]"
-                        [gridHelper]="gridHelper">
+                        [gridHelper]="gridHelper"
+                        [templates]="[
+                        {templateName: 'clauseIdViewTemplate', template: clauseIdViewTemplate},
+                        {templateName: 'clauseIdEditTemplate', template: clauseIdEditTemplate},
+                    ]">
                     </tip-grid>
                 </div>
             </div>
@@ -230,9 +234,31 @@
                     </tip-qa-ui>
                 </div>
             </div>
+            <ng-template #clauseIdViewTemplate let-options="options">
+                <div class="cell-findform-editbox">
+                    {{options.value}}
+                    <i 
+                        class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                        (click)="openClauseCodeFindForm(options.rowIndex)">
+                    </i>
+                </div>
+            </ng-template>
+            
+            <ng-template #clauseIdEditTemplate let-options="options">
+                <div class="cell-findform-editbox">
+                    <dx-text-box [value]="options.data.clauseCode" [maxLength]="8" (onValueChanged)="onClauseCodeValueChanged($event, options)" 
+                        [inputAttr]="{'style': 'text-transform: lowercase'}">
+                    </dx-text-box>
+                    <i  
+                        class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                        (click)="openClauseCodeFindForm(options.rowIndex)">
+                    </i>
+                </div>
+            </ng-template>
         </div>
         <div class="col-sm-12">&nbsp;</div>
     </div>
 </div>
 
 <tip-zoom-memo-form [lang]='vari[0]' *ngIf="zoomMemoFormComponent.componentLoaded"></tip-zoom-memo-form>
+<tip-clause-id-find-form [lang]='vari[0]' *ngIf="clauseIdFindForm.componentLoaded" (onOkClicked)="caluseIdFindFormGridClickOK($event)" ></tip-clause-id-find-form>
