@@ -477,6 +477,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
             this.isFilteredOrSorted = true;
             this.loadMapSource();
             this.dataGrid.getGridInstance();
+            this.updateAttachmentGroup();
         });
     }
 
@@ -529,6 +530,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
             this.domain.lowerRelSaveDeleteEnabled = true;
             this.loadMapSource();
             this.dataGrid.getGridInstance().refresh();
+            this.updateAttachmentGroup();
         });
     }
 

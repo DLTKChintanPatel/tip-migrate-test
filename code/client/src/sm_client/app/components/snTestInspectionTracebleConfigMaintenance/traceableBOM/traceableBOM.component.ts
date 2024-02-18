@@ -711,6 +711,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
             this.domain.traceableBOMUpperListGridData = this.domain.traceableBOMUpperListOriginalGridData.slice();
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
             this.domain.currentRecordIndex = this.domain.currentSelectedRecord ? this.domain.traceableBOMUpperGridResults.findIndex(row => row.ulsn == this.domain.currentSelectedRecord.ulsn) : 0;
+            this.initAttachmentBars();
             this.loadTraceableConfiguration();
             this.domain.dispatchEvent('TRACEABLE_BOM_RECORD_CHANGED');
         });
