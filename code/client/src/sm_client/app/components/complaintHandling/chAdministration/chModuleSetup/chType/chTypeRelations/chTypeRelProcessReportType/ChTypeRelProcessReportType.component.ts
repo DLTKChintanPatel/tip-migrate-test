@@ -95,8 +95,8 @@ export class ChTypeRelProcessReportTypeComponent extends ChTypeCommonController 
     setEditingAccess(): void {
         let accessType: string = lodash.get(this, "userData.menuAccessMap.CHfrmChType506.accessType", "")
         if (accessType == 'E') {
-            if (this.domain.currentSelectedRecord) {
-                this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
+                this.relationIsScreenReadOnly = this.domain.showHistory;
             } else {
                 this.relationIsScreenReadOnly = true;
             }
