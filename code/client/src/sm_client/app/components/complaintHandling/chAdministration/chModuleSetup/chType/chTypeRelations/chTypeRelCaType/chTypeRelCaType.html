@@ -10,7 +10,7 @@
                     (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='chTypeRelCaTypeButton2' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.relationDataEdited == true || relationIsScreenReadOnly || disableDeleteButton"
+                <button id='chTypeRelCaTypeButton2' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.relationDataEdited == true || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
