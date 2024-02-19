@@ -154,7 +154,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             }
         });
 
-        this.subscribeToEventQueueService(this.domain,"SAVE_CONFIGURATION", () => {
+        this.subscribeToEventQueueService(this.eventsDomain,"SAVE_CONFIGURATION", () => {
             this.saveConfiguration();
         });
 
@@ -697,12 +697,12 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     updateRecordsToElementsRelation ( ) {
         let elementSpecData = [];
         for (let key of this.lookUpUIElementById.keys()) {
-            if ( this.lookUpUIElementById[key].isCustomElement ) {
+            if ( this.lookUpUIElementById.get(key).isCustomElement ) {
                 let spec:LooseObject = {};
-                spec.elementId = this.lookUpUIElementById[key].elementId;
-                spec.isRequired = this.lookUpUIElementById[key].isRequired ? "T" : "F";
-                spec.isLocked = this.lookUpUIElementById[key].isLocked ? "T" : "F";
-                spec.canFlowOver = this.lookUpUIElementById[key].canFlowOver ? "T" : "F";
+                spec.elementId = this.lookUpUIElementById.get(key).elementId;
+                spec.isRequired = this.lookUpUIElementById.get(key).isRequired ? "T" : "F";
+                spec.isLocked = this.lookUpUIElementById.get(key).isLocked ? "T" : "F";
+                spec.canFlowOver = this.lookUpUIElementById.get(key).canFlowOver ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }
