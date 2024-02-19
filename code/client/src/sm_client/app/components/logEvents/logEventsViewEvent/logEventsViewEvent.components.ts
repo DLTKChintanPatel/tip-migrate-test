@@ -148,7 +148,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 
-        this.subscribeToEventQueueService(this.domain,"RECORD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.eventsDomain,"RECORD_CHANGED", () => {
             if(this.stateName.includes('uiconfig')){
                 this.refreshUiConfig();
             }
