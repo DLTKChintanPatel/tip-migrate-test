@@ -369,10 +369,10 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
         if( this.multiSelectFindForm){
             this.saveSecGrpToDispCdRel(data);
         }else{
-            this.gridKey.disCode = data.disCode;
-            this.gridKey.dispCdDesc = data.disLongDesc;
+            this.gridKey.disCode = data[0].disCode;
+            this.gridKey.dispCdDesc = data[0].disLongDesc;
             this.gridKey.businessUnit = this.userData.businessUnit;
-            this.gridKey.origBusinessUnit = data.businessUnit;
+            this.gridKey.origBusinessUnit = data[0].businessUnit;
             this.gridKey.whoModified = this.userData.loginId;
             this.gridKey.dateRevised = this.getCurrentDate();
             this.relationDataEdited = true;

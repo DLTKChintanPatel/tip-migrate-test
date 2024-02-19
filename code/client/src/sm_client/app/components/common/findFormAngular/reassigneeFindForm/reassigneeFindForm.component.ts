@@ -329,7 +329,9 @@ export class ReassigneeFindFormComponent implements OnInit {
         "RSK_APPROVALS_NO_DEFAULT",
         "RSK_APPROVAL",
         "RSK_APPROVALS",
-        "CM_APPROVAL"];
+        "CM_APPROVAL",
+        "DM_DEPT_TO_APPROVAL",
+        "DM_ESC"];
         if (fromModuleScreens.includes(this.fromModuleScreen)) {
             this.PersonApprovalFindFormComponent.hideFindForm();
             if (this.fromModuleScreen == "CA_APPROVALS") {
@@ -656,7 +658,9 @@ export class ReassigneeFindFormComponent implements OnInit {
             this.parentScope.cancelReassignModal();
         }
         ($(this.reassignModel.nativeElement) as any).modal('hide');
-        this.removeNewlyAddedContact();
+        if(!isNullOrEmpty(this.defaultContacts)) {
+            this.removeNewlyAddedContact();
+        }
     }
     reassignCmntOkClick() {
         let modules: string[] = [ 'NC', 'CA', 'APQ', 'RSK', 'FME', 'CH', 'CM' ];
@@ -682,7 +686,9 @@ export class ReassigneeFindFormComponent implements OnInit {
             this.reassign();
         }
 
-        this.removeNewlyAddedContact();
+        if(!isNullOrEmpty(this.defaultContacts)) {
+            this.removeNewlyAddedContact();
+        }
     }
 
     reassign() {
