@@ -714,6 +714,8 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         if (this.multiSelectFormViewFindForm && this.isValidForMultipleInsert(rows)) {
             rows.forEach(item => {
                 item.dateModified = dateToFrmtDateYyyyMmDd(frmtDateToDate(item.dateModified));
+                item.taskCompletion = item.taskPlanCompletion;
+                item.businessUnit =  this.userData.businessUnit;
             });
             let selectedRow = this.dataGrid.getGridInstance().getSelectedRowsData();
             let lastSequence = selectedRow && selectedRow.length > 0 ? selectedRow[0].taskSequence : this.currentDmTaskPlanTemplateRelationGridData.length;
@@ -729,10 +731,10 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             this.selectedRelation.taskCode = rows[0].taskCode;
             this.selectedRelation.taskDesc = rows[0].taskDesc;
             this.selectedRelation.header = rows[0].header;
-            this.selectedRelation.taskCompletion = rows[0].taskCompletion;
+            this.selectedRelation.taskCompletion = rows[0].taskPlanCompletion;
             this.selectedRelation.taskPlanMtsn = rows[0].taskPlanMtsn;
             this.selectedRelation.attachGrpTaskPlan = rows[0].attachGrpTaskPlan;
-            this.selectedRelation.businessUnit = rows[0].businessUnit;
+            this.selectedRelation.businessUnit = this.userData.businessUnit;
             this.relationDataEdited = true;
             if (this.memoText != undefined && !isNullOrEmpty(this.memoText)) {
                 showModal('#dmWarningMemo');
@@ -763,13 +765,6 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                     component.openReassignModal(false);
                 });
         }
-    }
-
-    cancelReassignModal() {
-        this.reassigneeFindForm.loadComponent()
-            .then( component => {
-                component.assigneeModelClickCancel();
-            });
     }
 
     approvalGroupFindFormGridClickOK(newWhoResp: string) {
