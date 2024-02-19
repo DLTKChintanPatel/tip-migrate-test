@@ -373,7 +373,7 @@ export class GtProcessCommonController extends BaseComponentController {
         this.enableInitOk = hasCheckedPmType;
         let dataGrid: dxDataGrid = this.procedureListGridComponent.getGridInstance();
         if (dataGrid) {
-            dataGrid.selectRows([selectedRowsInInitModal], false);
+            dataGrid.selectRows(selectedRowsInInitModal, false);
         }
     }
 
