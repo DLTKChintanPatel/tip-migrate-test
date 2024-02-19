@@ -19,6 +19,7 @@ import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { ConditionalFormatSetupResultDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatSetupResultDTO.model';
 import { QueryChoiceDTO } from 'src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model';
 import { getListDelimiters } from 'src/sm_client/app/utils/tipUtils';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
   selector: 'tip-condition-format-detail',
@@ -246,16 +247,15 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     }
 
     openRecipientDeleteConfirmModal(): void {
-        let warningMessage = this.lang["DELETE_RECORD_CONFIRM"];
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteSelectedRecipientRecord();
-                }
-            });
+        showModal("#recipientDeleteConfirmModal");
+    }
+
+    closeRecipientDeleteConfirmModal(): void {
+        hideModal("#recipientDeleteConfirmModal");
     }
 
     deleteSelectedRecipientRecord(): void {
+        hideModal("#recipientDeleteConfirmModal");
         this.emailRecipientList = this.emailRecipientList.filter(item => item.loginId !== this.currentSelectedRecipientRecord.loginId);
         if (!this.emailRecipientList.length) {
             this.deleteDisable = true;
