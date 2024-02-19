@@ -17,6 +17,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  object_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
 BEGIN
   filename := 'o200508a';
   res := update_begin_step(filename, '10.0.0.12');
@@ -33,7 +35,12 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 		
-	  Execute Immediate 'DROP INDEX SFE_WORK_ORDER_PRIORITY001';
+    BEGIN
+	    Execute Immediate 'DROP INDEX SFE_WORK_ORDER_PRIORITY001';
+    EXCEPTION
+      WHEN object_not_exists THEN
+        NULL;
+    END;
 	  
 	  BEGIN
 	    Execute Immediate 'CREATE UNIQUE INDEX SFE_WORK_ORDER_PRIORITY001 ON SFE_WORK_ORDER_PRIORITY (PRIORITY,BUSINESS_UNIT)';
