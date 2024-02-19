@@ -15,6 +15,7 @@ import { PartGroup } from 'src/sm_client/app/common/dataservice/domain/partGroup
 import { PartGroupUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupUpdateRequestDTO.model';
 import lodash from 'lodash';
 import { PartGroupDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupDTO.model';
+import { isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'part-group-form-view',
@@ -106,12 +107,12 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
 
     validationCheck() {
         let isValid = true;
-        if (!this.record.partGroup) {
+        if (isNullOrEmptyZeroAsNotNull(this.record.partGroup)) {
             isValid = false;
             let warningMessage = this.vari[0].ENTER_PART_GROUP ? this.vari[0].ENTER_PART_GROUP : "Please enter a Part Group before continuing";
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.OK) {
-                    $("#partGroup").focus();
+                    this.doFocus('partGroup');
                 }
             });
         }
@@ -136,7 +137,11 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", this.vari[0].PART_GROUP);
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
+                        if (response == MESSAGE_DIALOG_BOX.OK) {
+                            this.doFocus('partGroup');
+                        }
+                    });;
                 } else {
                     let partGroup = data.partGroup;
                     if (this.domain.newRecord) {

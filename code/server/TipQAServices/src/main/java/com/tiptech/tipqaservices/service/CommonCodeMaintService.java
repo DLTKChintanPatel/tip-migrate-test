@@ -2615,7 +2615,7 @@ public class CommonCodeMaintService {
             gPartGroupDAO.updateSaveGPartGroup(updatedGPartGroup, request.isIsNew());
             response.setPartGroup(gPartGroupDAO.getPartGroupAsDTO(request.getPartGroupRecord().getPartGroup(), request.getBusinessUnit()));
         } else {
-            response.setMessage("MISSING_PART_GROUP");
+            response.setMessage("PLEASE_ENTER_A_VALID_PART_GROUP");
         }
         return response;
     }
