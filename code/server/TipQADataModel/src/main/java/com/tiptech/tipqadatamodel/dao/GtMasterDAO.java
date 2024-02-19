@@ -28,14 +28,11 @@ import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
 import com.tiptech.tipqadatamodel.interfaces.GtMasterIF;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -1747,7 +1744,6 @@ public class GtMasterDAO extends BaseDAO {
 
     public List<GtMaster> getGtListForEscalation(GtListEscalationRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtMaster.class);
         List<QueryCondition> conditions = new ArrayList<>();
 
         if (!isNullorEmpty(request.getToolNum())) {
@@ -1783,9 +1779,9 @@ public class GtMasterDAO extends BaseDAO {
             }
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        List<GtMaster> gtMaster = queryList(GtMaster.class, conditions, session);
-        return gtMaster;
+        return queryList(GtMaster.class, conditions, session);
     }
 
     public GtMaster getGtMaster(String toolNum, String businessUnit, String gtype, String stockRoom) {
