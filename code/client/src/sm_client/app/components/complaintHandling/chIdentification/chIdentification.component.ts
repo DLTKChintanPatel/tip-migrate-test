@@ -56,7 +56,7 @@ interface TraceSerialGridRecod extends ChSerialMaster {
 
 @Component({
     selector: 'ch-identification',
-    templateUrl: '/chIdentification.html'
+    templateUrl: './chIdentification.html'
 })
 export class ChIdentificationComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
