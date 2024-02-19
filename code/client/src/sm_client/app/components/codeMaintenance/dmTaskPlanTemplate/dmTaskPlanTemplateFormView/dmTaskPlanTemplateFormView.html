@@ -157,7 +157,7 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="selectedRelation.assignTo" [ngClass]="{'readOnly': selectedRelation.header != 'F' && domain.fromModule != 'CM'}" [maxLength]="8" (onValueChanged)="onAssignToValueChanged($event)" >
         </dx-text-box>
-        <i *ngIf="!readOnly && (options.data.businessUnit == userData.businessUnit) && (selectedRelation.header == 'F' || domain.fromModule == 'CM') && !this.domain.isRecordEdited()"
+        <i *ngIf="!readOnly && (options.data.businessUnit == userData.businessUnit) && !this.domain.isRecordEdited()"
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
             (click)="openAssignToFindForm(options.rowIndex)">
         </i>
@@ -166,7 +166,7 @@
 
 <ng-template #taskCompletionTemplate let-options="options">
     <div class="">
-        <dx-radio-group [items]="[vari[0]['PRE_APPROVAL'],  vari[0]['POST_APPROVAL']]" [value]="selectedRelation?.taskCompletion == 'T' ? vari[0]['POST_APPROVAL'] :  vari[0]['PRE_APPROVAL']" [disabled]="true" layout="horizontal"></dx-radio-group>
+        <dx-radio-group [items]="[vari[0]['PRE_APPROVAL'],  vari[0]['POST_APPROVAL']]" [value]="options.data?.taskCompletion == 'T' ? vari[0]['POST_APPROVAL'] :  vari[0]['PRE_APPROVAL']" [disabled]="true" layout="horizontal"></dx-radio-group>
     </div>
 </ng-template>
 
