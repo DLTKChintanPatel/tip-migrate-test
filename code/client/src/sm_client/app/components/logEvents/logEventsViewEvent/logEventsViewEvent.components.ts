@@ -158,6 +158,12 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             this.saveConfiguration();
         });
 
+        this.subscribeToEventQueueService(this.eventsDomain,"CANCEL_CHANGES", () => {
+            if(this.stateName.includes('uiconfig')){
+                this.refreshUiConfig();
+            }
+        });
+
         if (this.stateName.includes('uiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
