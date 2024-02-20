@@ -2578,43 +2578,45 @@ public class CommonCodeMaintService {
     @Transactional
     public PartGroupUpdateResponseDTO updateSavePartGroup(PartGroupUpdateRequestDTO request) throws Exception {
         PartGroupUpdateResponseDTO response = new PartGroupUpdateResponseDTO();
+        if (!isNullorEmpty(request.getPartGroupRecord().getPartGroup()) && !request.getPartGroupRecord().getPartGroup().trim().isEmpty()) {
+            if (request.isIsNew() || request.isReactivating()) {
+                String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                        GPartGroup.class,
+                        "partGroup",
+                        request.getPartGroupRecord().getPartGroup(),
+                        request.getBusinessUnit(),
+                        request.isIsNew(),
+                        request.isReactivating()
+                );
 
-        if (request.isIsNew() || request.isReactivating()) {
-            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                if (duplicateMessage != null) {
+                    response.setMessage(duplicateMessage);
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+            }
+            GPartGroup updatedGPartGroup = codeMaintenanceUtilDAO.querySingleCode(
                     GPartGroup.class,
                     "partGroup",
                     request.getPartGroupRecord().getPartGroup(),
-                    request.getBusinessUnit(),
-                    request.isIsNew(),
-                    request.isReactivating()
+                    request.getBusinessUnit()
             );
 
-            if (duplicateMessage != null) {
-                response.setMessage(duplicateMessage);
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                return response;
+            if (updatedGPartGroup == null) {
+                updatedGPartGroup = new GPartGroup();
+                updatedGPartGroup.setGPartGroupPk(request.getPartGroupRecord().getGPartGroupPk());
+                updatedGPartGroup.setPartGroup(request.getPartGroupRecord().getPartGroup());
             }
+            updatedGPartGroup.setPartGroupDesc(request.getPartGroupRecord().getPartGroupDesc());
+            updatedGPartGroup.setRStatus(request.getPartGroupRecord().getRStatus());
+            updatedGPartGroup.setBusinessUnit(request.getPartGroupRecord().getBusinessUnit());
+            updatedGPartGroup.setRevisedBy(userInfo.getLoginId());
+            updatedGPartGroup.setDateRevised(dateUtils.getCurrentUTCDate());
+            gPartGroupDAO.updateSaveGPartGroup(updatedGPartGroup, request.isIsNew());
+            response.setPartGroup(gPartGroupDAO.getPartGroupAsDTO(request.getPartGroupRecord().getPartGroup(), request.getBusinessUnit()));
+        } else {
+            response.setMessage("PLEASE_ENTER_A_VALID_PART_GROUP");
         }
-        GPartGroup updatedGPartGroup = codeMaintenanceUtilDAO.querySingleCode(
-                GPartGroup.class,
-                "partGroup",
-                request.getPartGroupRecord().getPartGroup(),
-                request.getBusinessUnit()
-        );
-
-        if (updatedGPartGroup == null) {
-            updatedGPartGroup = new GPartGroup();
-            updatedGPartGroup.setGPartGroupPk(request.getPartGroupRecord().getGPartGroupPk());
-            updatedGPartGroup.setPartGroup(request.getPartGroupRecord().getPartGroup());
-        }
-        updatedGPartGroup.setPartGroupDesc(request.getPartGroupRecord().getPartGroupDesc());
-        updatedGPartGroup.setRStatus(request.getPartGroupRecord().getRStatus());
-        updatedGPartGroup.setBusinessUnit(request.getPartGroupRecord().getBusinessUnit());
-        updatedGPartGroup.setRevisedBy(userInfo.getLoginId());
-        updatedGPartGroup.setDateRevised(dateUtils.getCurrentUTCDate());
-        gPartGroupDAO.updateSaveGPartGroup(updatedGPartGroup, request.isIsNew());
-        response.setPartGroup(gPartGroupDAO.getPartGroupAsDTO(request.getPartGroupRecord().getPartGroup(), request.getBusinessUnit()));
-
         return response;
     }
 
