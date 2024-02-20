@@ -475,7 +475,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         if (this.newRelation &&  (this.domain.recordEdited == false || index === this.tmClassSchedulingListData.indexOf(this.selectedRelationKey))) {
             let dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
             this.gridDataKey = dataGrid.getKeyByRowIndex(index); 
-            let params = { moduleName : "TM", allowOnlyDepartment: this.domain.tmPwadmin.personnelAccess === 1, deptNumber: this.userData.deptResp }
+            let params = { "moduleName" : "TM","allowOnlyDepartment": this.domain.tmPwadmin.personnelAccess === 1, "deptNumber": this.userData.deptResp };
             this.personnelIdFindForm.loadComponent().then(element => {
                 element.showFindForm(null, null, params);
             });
