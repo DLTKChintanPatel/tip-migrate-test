@@ -136,7 +136,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             "loginId":                     this.userData.loginId,
             "supplierNumber":              this.suppliermasterSelectedRow.supplier,
             "siteCode":                    this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null,
-            "businessUnit":                this.domain.supplierBusinessUnit,
+            "businessUnit":                this.userData.businessUnit,
             "masterBusinessUnit":          this.userData.masterBusinessUnit,
             "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
             "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode
