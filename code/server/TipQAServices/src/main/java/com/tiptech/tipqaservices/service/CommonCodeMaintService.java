@@ -5410,6 +5410,12 @@ public class CommonCodeMaintService {
         if (isNullorEmpty(newgtType.getPromptPasswd())) {
             newgtType.setPromptPasswd("F");
         }
+        if(isNullorEmpty(newgtType.getLockWarehouse())){
+            newgtType.setLockWarehouse("F");
+        }
+        if(isNullorEmpty(newgtType.getWarehouseValidate())){
+            newgtType.setWarehouseValidate("O");
+        }
         newgtType.getGtTypeExt().setGtType(newgtType);
         newgtType.getGtTypeExt().setBusinessUnit(newgtType.getBusinessUnit());
         newgtType.getGtTypeExt().setGtype(newgtType.getGtype());
