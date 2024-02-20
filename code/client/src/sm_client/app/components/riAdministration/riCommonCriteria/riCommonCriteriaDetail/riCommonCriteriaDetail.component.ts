@@ -1368,6 +1368,8 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                 showModal("#customDataCalcModal");
                 return;
             }
+            this.customDataCalcGridData = [];
+            this.domain.segmentRecord = {};
             this.riCommonCriteriaDetailService.getAllCustomElements(params).subscribe(data => {
                 showModal("#customDataCalcModal");
                 let message = data.message;
