@@ -14,7 +14,8 @@
 DECLARE @filename varchar(10);
 DECLARE @res int;
 DECLARE @cnt int;
-DECLARE @ex int
+DECLARE @ex int;
+DECLARE @dupKey int;
 
 SELECT @filename = 'm231103b';
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
