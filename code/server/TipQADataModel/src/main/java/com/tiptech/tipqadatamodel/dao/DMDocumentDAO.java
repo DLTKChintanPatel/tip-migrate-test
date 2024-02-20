@@ -3203,6 +3203,28 @@ public class DMDocumentDAO extends BaseDAO {
         return queryList(DmChildDocs.class, conditions, session);
     }
 
+    public boolean saveOrUpdateDmChildDMList( List <DmChildDocs> childDocsList ) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        boolean isSucess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            saveOrUpdateDmChildDocumentList(session, childDocsList);
+            tx.commit();
+            isSucess = true;
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+
+        return isSucess;
+    }
+
     public boolean saveOrUpdateDmChildDocumentList(Session session, List <DmChildDocs> childDocs) throws Exception {
         if (!isNull(childDocs) && !childDocs.isEmpty()) {
             for (DmChildDocs childDoc : childDocs) {
