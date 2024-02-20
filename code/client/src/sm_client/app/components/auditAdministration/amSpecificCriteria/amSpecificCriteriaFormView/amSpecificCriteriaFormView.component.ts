@@ -292,6 +292,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
                 $log.info('saveUpdateAmSpecificCriteria: ', data);
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace('%1%', 'Specific Criteria Code');
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.updateDmWhereUsedList();
