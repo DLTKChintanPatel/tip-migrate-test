@@ -75,8 +75,8 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
 
     setRecord(record: ExtendedPersonnelToSkillRelationObject) {
         // this.domain.modifiedCritRecord = null;
-        this.domain.selectedListRow = record;
-        this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
+        this.domain.selectedListRow = lodash.cloneDeep(record);
+        this.domain.originalRecord = record;
         this.domain.recordCreationInProcess = false;
         this.domain.dataChanged = false;
         this.domain.deleteDisable =  false;

@@ -615,12 +615,14 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.selectedRelationIndex = 0;
             this.disableAddRemove = false;
-            this.loadListData();
+            this.selectedSkillRowData.isCommentTextRevised = 'F';
+            this.loadListData(); 
         });
     }
 
     loadSkillRelatedData() {
         this.loadTestGridData();
+        this.initAttachmentBars();
         this.commentAttachmentSetting.attachmentGrp = !objectIsEmpty(this.selectedSkillRowData) ? this.selectedSkillRowData.attachmentGrp : 0;
         this.commentAttachmentSetting.businessUnit = !objectIsEmpty(this.selectedSkillRowData) ? this.selectedSkillRowData.businessUnit : this.userData.businessUnit;
         if (!objectIsEmpty(this.domain.selectedListRow) && !objectIsEmpty(this.selectedSkillRowData)) {
