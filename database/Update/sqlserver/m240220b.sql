@@ -26,34 +26,6 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------	
 	
-    -- AM_OBJ_COMMENTS
-	set @ex = dbo.indexExists('AM_OBJ_COMMENTS', 'AM_OBJ_COMMENTS002');
-	if @ex >= 1
-	begin
-	    DROP INDEX AM_OBJ_COMMENTS002 ON AM_OBJ_COMMENTS;
-	end;
-    
-	set @ex = dbo.indexExists('AM_OBJ_COMMENTS', 'AM_OBJ_COMMENTS002');
-    if @ex < 1
-    begin
-		CREATE INDEX AM_OBJ_COMMENTS002 ON AM_OBJ_COMMENTS ( BUSINESS_UNIT, R_STATUS );
-    end;
-
-    -- DM_TYPE_EXT_HIST
-	set @cnt = dbo.columnExists('DM_TYPE_EXT_HIST', 'REQUIRE_COMPLETE_CM');
-    if @cnt > 0
-	begin
-	    execute tipsp_RemoveDefault DM_TYPE_EXT_HIST, REQUIRE_COMPLETE_CM;
-		ALTER TABLE DM_TYPE_EXT_HIST ADD DEFAULT 'F' FOR REQUIRE_COMPLETE_CM;
-    end;
-
-    -- G_DEPARTMENTS
-    set @cnt = dbo.columnExists('G_DEPARTMENTS', 'HOST_MRP_TYPE');
-    if @cnt > 0
-	begin
-	    execute tipsp_RemoveDefault G_DEPARTMENTS, HOST_MRP_TYPE;
-		ALTER TABLE G_DEPARTMENTS ADD DEFAULT NULL FOR HOST_MRP_TYPE;
-    end;
 
     -- OP_CRIT_REQ_TOOLS
 	set @ex = dbo.indexExists('OP_CRIT_REQ_TOOLS', 'OP_CRIT_REQ_TOOLS001');
