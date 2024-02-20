@@ -290,9 +290,12 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
         this.amSpecificCriteriaFormViewService.updateAmSpecificCriteria(params)
             .subscribe(data => {
                 $log.info('saveUpdateAmSpecificCriteria: ', data);
-                if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                if (data.message == 'DUPLICATE_RECORD_IN_OTHER_BU') {
+                    let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace('%1%', 'Specific Criteria Code');
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.updateDmWhereUsedList();
