@@ -34,44 +34,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
-import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import com.tiptech.tipqadatamodel.domain.AmRecord;
-import com.tiptech.tipqadatamodel.domain.CmRecord;
-import com.tiptech.tipqadatamodel.domain.DmAging;
-import com.tiptech.tipqadatamodel.domain.DmAppr;
-import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
-import com.tiptech.tipqadatamodel.domain.DmChildDocs;
-import com.tiptech.tipqadatamodel.domain.DmDocument;
-import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
-import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
-import com.tiptech.tipqadatamodel.domain.DmNotifications;
-import com.tiptech.tipqadatamodel.domain.DmNotificationsHist;
-import com.tiptech.tipqadatamodel.domain.DmProcessReport;
-import com.tiptech.tipqadatamodel.domain.DmPwadmin;
-import com.tiptech.tipqadatamodel.domain.DmReleased;
-import com.tiptech.tipqadatamodel.domain.DmRepository;
-import com.tiptech.tipqadatamodel.domain.DmSubscriptionRelation;
-import com.tiptech.tipqadatamodel.domain.DmType;
-import com.tiptech.tipqadatamodel.domain.DmTypeExt;
-import com.tiptech.tipqadatamodel.domain.DmTypeHist;
-import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
-import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
-import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
-import com.tiptech.tipqadatamodel.domain.DmWhereUsed;
-import com.tiptech.tipqadatamodel.domain.GApprGroups;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
-import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
-import com.tiptech.tipqadatamodel.domain.GKeyword;
-import com.tiptech.tipqadatamodel.domain.GProgramCode;
-import com.tiptech.tipqadatamodel.domain.GSecToDmType;
-import com.tiptech.tipqadatamodel.domain.GSetup;
-import com.tiptech.tipqadatamodel.domain.GTaskPlan;
-import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
-import com.tiptech.tipqadatamodel.domain.RiRecord;
-import com.tiptech.tipqadatamodel.domain.GProject;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -221,7 +184,6 @@ import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
-import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 
 //import com.tiptech.tipqadatamodel.dao.GDepartmentToAprovalsDAO;
 //import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -1617,6 +1579,7 @@ public class DMDocumentService {
                     if(parentDmType.getEnableLinkedPc().equals("T")) {
                         DmDocument childDmDocument = dmDocumentDAO.getDmDocument(dmChildDoc.getBusinessUnit(), dmChildDoc.getChildDmsn());
                         childDmDocument.setWhoResp(parentDmDocument.getWhoResp());
+                        childDmDocument.setRevision(childDmDocument.getRevision() + 1);
                         dmDocumentDAO.saveDmDocument(childDmDocument);
                     }
 
@@ -3327,7 +3290,7 @@ public class DMDocumentService {
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
                 dmDocument.getWhoResp(), dmDocument.getDeptNumber(), dmDocument.getDocRev(), req.getComments(), userInfo.getLoginId(),
                 dmDocument.getBusinessUnit());
-        
+
         //updateRelation children
         if (req.isUpdateChildren()) {
             List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(),
@@ -3341,9 +3304,22 @@ public class DMDocumentService {
                     childRequest.setParentVal(false);
                     childRequest.setReqLevel(req.getReqLevel() + 1);
                     documentReverse(childRequest);
+
                 }
             }
         }
+
+        // Update child dm record
+        List<DmChildDocs> dmChildDocsList = dmDocumentDAO.getDmChildDocumentList(dmDocument.getDmsn(), businessUnits);
+        for(DmChildDocs childDocs : dmChildDocsList) {
+            childDocs.setDocRev(dmDocument.getDocRev());
+            childDocs.setWhoModified(userInfo.getLoginId());
+            childDocs.setDateModified(dateUtils.getCurrentUTCDate());
+        }
+
+        dmDocumentDAO.saveOrUpdateDmChildDMList(dmChildDocsList);
+
+
         
         // Update Parent
         DmChildDocs parentDoc = dmDocumentDAO.getDmOwningParentDocument(dmDocument.getDmsn(), businessUnits);
