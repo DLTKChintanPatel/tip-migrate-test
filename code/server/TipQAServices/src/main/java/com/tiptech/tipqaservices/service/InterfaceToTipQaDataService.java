@@ -7082,8 +7082,19 @@ public class InterfaceToTipQaDataService {
                     riRecord.setHostOrderNumber("MULTIPLE");
 
                     if (currentReceiverNum != null && riRecord.getReceiverNum() != null) {
-                        String[] currentRecevierNumArr = currentReceiverNum.split("-");
-                        String[] riRecordReceiverNumArr = riRecord.getReceiverNum().split("-");
+                        String[] currentRecevierNumArr;
+                        String[] riRecordReceiverNumArr;
+                        if (currentReceiverNum.contains("-AS")) {
+                            currentRecevierNumArr = currentReceiverNum.split("-AS");
+                        } else {
+                            currentRecevierNumArr = currentReceiverNum.split("-");
+                        }
+                        if (riRecord.getReceiverNum().contains("-AS")) {
+                            riRecordReceiverNumArr = riRecord.getReceiverNum().split("-AS");
+
+                        } else {
+                            riRecordReceiverNumArr = riRecord.getReceiverNum().split("-");
+                        }
                         int currentReceiverNumLast = Integer.parseInt(currentRecevierNumArr[(currentRecevierNumArr.length - 1)]);
                         int riRecordReceiverNumLast = Integer.parseInt(riRecordReceiverNumArr[(riRecordReceiverNumArr.length - 1)]);
                         if (currentReceiverNumLast  > riRecordReceiverNumLast) {
