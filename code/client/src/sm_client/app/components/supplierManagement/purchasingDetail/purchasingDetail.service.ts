@@ -265,18 +265,26 @@ export class PurchasingDetailService {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {    
+                 let promise1 = this.loadPoLineList(message, data);
+                Promise.all( [ promise1 ] ).then(() => {
+                    let element:HTMLElement = document.getElementById('tabGridView') as HTMLElement;
+                    element.click();
+                })
+                
+            }
+        });
+    }
+
+    loadPoLineList(message, data){
+        setTimeout(() => {
+            if (message) {
+                // this.warningMessage = this.getVariMessage(message)? this.vari[0][message] : message;
+                    this.messageDialogBoxService.show(this.vari[0][message], MESSAGE_DIALOG_BOX.OK);
                 }
                 this.poLineList = data;
                 this.listLoaded = true;
-                let element:HTMLElement = document.getElementById('tabGridView') as HTMLElement;
-                element.click();
-                // this.anyPurchaseOrders =  this.sortedFilteredGpoLineList.length > 1;
-            }
-        });
+        }, 100);  
     }
 
     getDefaultPurchaseData(userData) {

@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.AmCustomData;
 import com.tiptech.tipqadatamodel.domain.QChoice;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QJoin;
@@ -27,7 +26,6 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.velocity.util.ArrayListWrapper;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -69,14 +67,14 @@ import static java.util.Objects.isNull;
 @Repository( value = "QueryDAO" )
 @Transactional
 public class QueryDAO extends BaseDAO {
-    
+
     final static Logger logger = LogManager.getLogger( QueryDAO.class );
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
-    
-    
+
+
+
     static Map<Long, QField> allField = new ConcurrentHashMap<>();
     static Map<String, QOperation> allOps = new ConcurrentHashMap<>();
     static Map<String, List<QFieldDTO>> fieldMap = new ConcurrentHashMap<>();
@@ -85,7 +83,7 @@ public class QueryDAO extends BaseDAO {
     static Map<String, QOpGroup> groupMap = new ConcurrentHashMap<>();
     static Map<String, QField> fieldList = new ConcurrentHashMap<>();
     static String businessUnit;
-    
+
     private void loadAllFields() {
         Session session = sessionFactory.getCurrentSession();
         //Criteria cr = session.createCriteria( QField.class );
@@ -112,12 +110,12 @@ public class QueryDAO extends BaseDAO {
             }
         }
     }
-    
+
     private void loadStaticOps () {
         Session session = sessionFactory.getCurrentSession();
         //Criteria cr = session.createCriteria( QOperation.class );
         //List<QOperation> items = (List<QOperation>) cr.list();
-	List<QOperation> items = null;
+        List<QOperation> items = null;
         try {
             CriteriaBuilder builder = session.getCriteriaBuilder();
             CriteriaQuery<QOperation> criteria = builder.createQuery(QOperation.class);
@@ -135,7 +133,7 @@ public class QueryDAO extends BaseDAO {
             }
         }
     }
-    
+
     public List<QFieldDTO> getQuickFields(String queryType) throws Exception {
         List<QFieldDTO> response = null;
         if ( QueryDAO.quickMap != null ) {
@@ -156,14 +154,14 @@ public class QueryDAO extends BaseDAO {
             sb.append( "INNER JOIN Q_TYPE_QUICKFIELD ON Q_TYPE_QUICKFIELD.Q_FIELD_ID = Q_FIELD.ID \n" );
             sb.append( "WHERE Q_TYPE_QUICKFIELD.Q_TYPE = :qtype \n" );
             sb.append( "ORDER BY Q_TYPE_QUICKFIELD.Q_ORDER" );
-            
+
             logger.debug( sb.toString() );
             NativeQuery query = session.createNativeQuery( sb.toString() );
             query.setParameter( "qtype", queryType );
-            
+
             List<Object[]> qlist = query.list();
             response = new ArrayList<>();
-            
+
             for ( Object item[] : qlist ) {
                 QFieldDTO dto = new QFieldDTO();
                 dto.setId( ( (BigDecimal) item[0] ).longValue() );
@@ -172,129 +170,107 @@ public class QueryDAO extends BaseDAO {
                 dto.setMruName( (String) item[3] );
                 dto.setModalName( (String) item[4] );
                 dto.setForceUpper( "T".equals((String) item[5]) );
-                
+
                 response.add( dto );
             }
-            
+
             QueryDAO.quickMap.put( queryType, response );
         }
         return response;
     }
-    
+
     public int getMaxTypeFieldOrder(Session session, String qType) {
         StringBuilder sb = new StringBuilder( 256 );
         sb.append("SELECT MAX(Q_ORDER) FROM Q_TYPE_FIELDS WHERE Q_TYPE_FIELDS.Q_TYPE = :qtype");
         logger.debug( sb.toString() );
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameter( "qtype", qType );
-        
+
         int result = ((Number) query.uniqueResult()).intValue();
         return result;
     }
-    
+
     public short getMaxChoiceOrder(Session session, String opId) {
         StringBuilder sb = new StringBuilder( 256 );
         sb.append("SELECT MAX(Q_ORDER) FROM Q_CHOICE WHERE Q_CHOICE.OP_ID = :opid");
         logger.debug( sb.toString() );
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameter( "opid", opId );
-        
+
         short result = (short) query.uniqueResult();
         return result;
     }
 
     public List<QFieldDTO> getQueryFields ( String queryType, String businessUnit ) throws Exception {
         List<QFieldDTO> response = null;
-        if ( QueryDAO.fieldMap != null ) {
-            response = QueryDAO.fieldMap.get( queryType );
-        } else {
+        if ( QueryDAO.fieldMap == null ) {
             QueryDAO.fieldMap = new ConcurrentHashMap<>();
         }
-        if ( response == null || !businessUnit.equals( QueryDAO.businessUnit )) {
-            QueryDAO.businessUnit = businessUnit;
-            Session session = sessionFactory.getCurrentSession();
-            StringBuilder sb = new StringBuilder( 1024 );
-            sb.append( "SELECT Q_FIELD.ID, \n" );
-            sb.append( "Q_FIELD.DISPLAY_KEY, \n" );
-            sb.append( "COALESCE(Q_TYPE_FIELDS.GROUPING_KEY, Q_FIELD.GROUPING_KEY) GROUPING_KEY, \n" );
-            sb.append( "COALESCE(Q_TYPE_FIELDS.Q_OP_GROUP_NAME, Q_FIELD.Q_OP_GROUP_NAME) Q_OP_GROUP_NAME, \n" );
-            sb.append( "Q_TYPE_FIELDS.MRU_NAME, \n" );
-            sb.append( "Q_TYPE_FIELDS.MODAL_NAME, \n" );
-            sb.append( "Q_FIELD.FORCE_UPPER, \n" );
-            sb.append( "Q_FIELD.DB_FIELD \n" );
-            sb.append( "FROM Q_FIELD \n" );
-            sb.append( "INNER JOIN Q_TYPE_FIELDS ON Q_TYPE_FIELDS.Q_FIELD_ID = Q_FIELD.ID \n" );
-            sb.append( "WHERE Q_TYPE_FIELDS.Q_TYPE = :qtype \n" );
-            sb.append( "ORDER BY Q_TYPE_FIELDS.Q_ORDER" );
-
-            //logger.debug( sb.toString() );
-            NativeQuery query = session.createNativeQuery( sb.toString() );
-            query.setParameter( "qtype", queryType );
-
-            List<Object[]> qlist = query.list();
-            response = new ArrayList<>();
-
-            for ( Object item[] : qlist ) {
-                QFieldDTO dto = new QFieldDTO();
-                dto.setId( ( (BigDecimal) item[0] ).longValue() );
-                dto.setDisplayKey( (String) item[1] );
-                dto.setGroupingKey( (String) item[2] );
-                dto.setqOpGroupName( (String) item[3] );
-                dto.setMruName( (String) item[4] );
-                dto.setModalName( (String) item[5] );
-                dto.setForceUpper( "T".equals((String) item[6]) );
-                dto.setDbField((String)item[7]);
-                if(isValidDataSegmentRelation(dto, queryType)) {
-                    response.add(dto);
-                }
+        QueryDAO.businessUnit = businessUnit;
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 1024 );
+        sb.append( "SELECT Q_FIELD.ID, \n" );
+        sb.append( "Q_FIELD.DISPLAY_KEY, \n" );
+        sb.append( "COALESCE(Q_TYPE_FIELDS.GROUPING_KEY, Q_FIELD.GROUPING_KEY) GROUPING_KEY, \n" );
+        sb.append( "COALESCE(Q_TYPE_FIELDS.Q_OP_GROUP_NAME, Q_FIELD.Q_OP_GROUP_NAME) Q_OP_GROUP_NAME, \n" );
+        sb.append( "Q_TYPE_FIELDS.MRU_NAME, \n" );
+        sb.append( "Q_TYPE_FIELDS.MODAL_NAME, \n" );
+        sb.append( "Q_FIELD.FORCE_UPPER, \n" );
+        sb.append( "Q_FIELD.DB_FIELD \n" );
+        sb.append( "FROM Q_FIELD \n" );
+        sb.append( "INNER JOIN Q_TYPE_FIELDS ON Q_TYPE_FIELDS.Q_FIELD_ID = Q_FIELD.ID \n" );
+        sb.append( "WHERE Q_TYPE_FIELDS.Q_TYPE = :qtype \n" );
+        sb.append( "ORDER BY Q_TYPE_FIELDS.Q_ORDER" );
+        //logger.debug( sb.toString() );
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter( "qtype", queryType );
+        List<Object[]> qlist = query.list();
+        response = new ArrayList<>();
+        for ( Object item[] : qlist ) {
+            QFieldDTO dto = new QFieldDTO();
+            dto.setId( ( (BigDecimal) item[0] ).longValue() );
+            dto.setDisplayKey( (String) item[1] );
+            dto.setGroupingKey( (String) item[2] );
+            dto.setqOpGroupName( (String) item[3] );
+            dto.setMruName( (String) item[4] );
+            dto.setModalName( (String) item[5] );
+            dto.setForceUpper( "T".equals((String) item[6]) );
+            dto.setDbField((String)item[7]);
+            if(isValidDataSegmentRelation(dto, queryType)) {
+                response.add(dto);
             }
-
-            // Filter Custom Data By Business Unit
-            List<String> customDataOmissionList = Arrays.asList("SFE_WO", "SFE_TI", "AC", "TM", "TM_PM", "TM_PTS", "TM_CLS", "TM_CTP", "SM", "IM_VIEW_ALLOC", "SI", "SPC", "SFE_DS_EXP");
-            if(!customDataOmissionList.contains(queryType)) {
-                String customDataTable;
-                switch(queryType) {
-                    case "GT_PR":
-                    case "GT_MS":
-                    case "GT_AT":
-                        customDataTable = "GT_CUSTOM_DATA";
-                        break;
-                    case "SN_TC":
-                        customDataTable = "SN_CUSTOM_DATA";
-                        break;
-                    case "RI_M":
-                        customDataTable = "RI_CUSTOM_DATA";
-                        break;
-                    case "TCM":
-                    case "TCM_VIEW_TRANS":
-                    case "TCM_HOST_INV":
-                        customDataTable = "TRACEABLE_CUSTOM_DATA";
-                        break;
-                    default:
-                        customDataTable = queryType + "_CUSTOM_DATA";
-                }
-                sb = new StringBuilder(1024);
-                sb.append("SELECT DISTINCT ELEMENT_ID FROM " + customDataTable + "\n");
-                sb.append("WHERE BUSINESS_UNIT = :businessUnit");
-
-                NativeQuery query2 = session.createNativeQuery( sb.toString() );
-                query2.setParameter("businessUnit", businessUnit);
-                List<BigDecimal> cdElementList = query2.list();
-
-                // Filter this better...
-                for(Iterator<QFieldDTO> iter = response.iterator(); iter.hasNext();) {
-                    QFieldDTO o = iter.next();
-                    if(o.getGroupingKey() != null && o.getGroupingKey().equals("CUSTOM_GROUP")) {
-                        String[] dbField = o.getDbField().split("\\.");
-                        BigDecimal toSearch = BigDecimal.valueOf(Integer.parseInt(dbField[2]));
-                        if (!cdElementList.contains(toSearch)) {
-                            iter.remove();
-                        }
+        }
+        // Filter Custom Data By Business Unit
+        List<String> customDataOmissionList = Arrays.asList("SFE_WO", "SFE_TI", "AC", "TM", "TM_PM", "TM_PTS", "TM_CLS", "TM_CTP", "SM", "IM_VIEW_ALLOC", "SI", "SPC", "SFE_DS_EXP");
+        if(!customDataOmissionList.contains(queryType)) {
+            String customDataTable;
+            switch(queryType) {
+                case "GT_PR": case "GT_MS": case "GT_AT":
+                    customDataTable = "GT_CUSTOM_DATA";
+                    break; case "SN_TC": customDataTable = "SN_CUSTOM_DATA";
+                    break; case "RI_M": customDataTable = "RI_CUSTOM_DATA";
+                    break; case "TCM": case "TCM_VIEW_TRANS": case "TCM_HOST_INV": customDataTable = "TRACEABLE_CUSTOM_DATA";
+                    break; default: customDataTable = queryType + "_CUSTOM_DATA";
+            }
+            sb = new StringBuilder(1024);
+            sb.append("SELECT DISTINCT ELEMENT_ID FROM " + customDataTable + "\n");
+            sb.append("WHERE BUSINESS_UNIT = :businessUnit");
+            NativeQuery query2 = session.createNativeQuery( sb.toString() );
+            query2.setParameter("businessUnit", businessUnit);
+            List<BigDecimal> cdElementList = query2.list();
+            // Filter this better...
+            for(Iterator<QFieldDTO> iter = response.iterator(); iter.hasNext();) {
+                QFieldDTO o = iter.next();
+                if(o.getGroupingKey() != null && o.getGroupingKey().equals("CUSTOM_GROUP")) {
+                    String[] dbField = o.getDbField().split("\\.");
+                    BigDecimal toSearch = BigDecimal.valueOf(Integer.parseInt(dbField[2]));
+                    if (!cdElementList.contains(toSearch)) {
+                        iter.remove();
                     }
                 }
             }
-            QueryDAO.fieldMap.put( queryType, response );
         }
+        QueryDAO.fieldMap.put( queryType, response );
         return response;
     }
 
@@ -352,18 +328,18 @@ public class QueryDAO extends BaseDAO {
         }
         return response;
     }
-    
+
     public List<QOperation> getQueryOperations(String name) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         return getQueryOperations(session, name);
     }
-    
+
     public List<QOperation> getQueryOperations(Session session, String name) throws Exception {
         List<QOperation> response = null;
         if(QueryDAO.opMap != null) {
             response = QueryDAO.opMap.get(name);
         }
-        
+
         if (response == null) {
             // get the op_group
             //Criteria cr = session.createCriteria( QOperation.class );
@@ -386,7 +362,7 @@ public class QueryDAO extends BaseDAO {
         }
         return response;
     }
-    
+
     public List<QueryOperationDTO> getQueryOperations ( Set<String> needed, List<String> buList, List<String> securityGroups ) throws Exception {
         List<QueryOperationDTO> response = new ArrayList<>();
         // Iterate types needed
@@ -414,7 +390,7 @@ public class QueryDAO extends BaseDAO {
                     throw ex;
                 }
             }
-            
+
             String sql = grp.getQuery();
             List<QueryChoiceDTO> choices = null;
             if ( !isNullorEmpty(sql)) {
@@ -496,12 +472,12 @@ public class QueryDAO extends BaseDAO {
         }
         return response;
     }
-    
+
     public QOpGroup getOpGroup ( String name ) {
         Session session = sessionFactory.getCurrentSession();
         return getOpGroup(session, name);
     }
-    
+
     public QOpGroup getOpGroup ( Session session, String name ) {
         QOpGroup response = QueryDAO.groupMap.get( name );
         if ( response == null ) {
@@ -524,7 +500,7 @@ public class QueryDAO extends BaseDAO {
         }
         return response;
     }
-    
+
     public List<QSavedQuery> getSavedQueries ( String login, String qType, String businessUnit ) {
         logger.debug( "login: " + login );
         logger.debug( "qType: " + qType );
@@ -551,7 +527,7 @@ public class QueryDAO extends BaseDAO {
         }
         return response;
     }
-    
+
     public QSavedQuery getDefaultQuery ( String login, String qType, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
         //Criteria cr = session.createCriteria( QSavedQuery.class );
@@ -572,7 +548,7 @@ public class QueryDAO extends BaseDAO {
                             builder.isNull(root.get("businessUnit"))));
             response = session.createQuery(criteria).getSingleResult();
         } catch (NoResultException e) {
-                return null;
+            return null;
         } catch (Exception ex) {
             logger.error("No default query records in the database.", ex);
         }
@@ -585,7 +561,7 @@ public class QueryDAO extends BaseDAO {
         loginIdList.add(login);
         return clearDefaultQuery(session, loginIdList, qType);
     }
-    
+
     public int clearDefaultQuery (Session session, List<String> loginIdList, String qType ) {
         StringBuilder sql = new StringBuilder( 2048 );
         sql.append( "UPDATE Q_SAVED_QUERY \n" );
@@ -608,12 +584,12 @@ public class QueryDAO extends BaseDAO {
     }
 
     public QSavedQuery saveQuery (Session session, String login, Long id, String name, String qType, String qDefault,
-                                       String conditions, String savePublic, String businessUnit, String supervisedLoginId, String additionalProperties) {
+                                  String conditions, String savePublic, String businessUnit, String supervisedLoginId, String additionalProperties) {
         if ( "T".equals( qDefault ) ) {
             int changeCnt = clearDefaultQuery( login, qType );
             logger.debug( "QueryDAO.saveQuery.changeCnt: " + changeCnt );
         }
-        
+
         if ( id == null || id == 0 ) {
             // new query to save
             QSavedQuery newq = new QSavedQuery();
@@ -635,7 +611,7 @@ public class QueryDAO extends BaseDAO {
             //cr.add( Restrictions.eq( "ownerId", login ) );
             //cr.add( Restrictions.eq( "qType", qType ) );
             //QSavedQuery myq = (QSavedQuery) cr.uniqueResult();
-            
+
             QSavedQuery myq = null;
             try {
                 CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -673,7 +649,7 @@ public class QueryDAO extends BaseDAO {
             return myq;
         }
     }
-    
+
     public QSavedQuery getQueryById(long id) {
         Session session = sessionFactory.getCurrentSession();
         //Criteria cr = session.createCriteria( QSavedQuery.class );
@@ -687,7 +663,7 @@ public class QueryDAO extends BaseDAO {
             criteria.select(root).where(builder.equal(root.get("id"), id));
             userQuery = session.createQuery(criteria).getSingleResult();
         } catch (NoResultException e) {
-                return null;
+            return null;
         } catch (Exception ex) {
             logger.error("Unable to fetch query record by ID in the database. ", ex);
         }
@@ -715,7 +691,7 @@ public class QueryDAO extends BaseDAO {
         }
         return isSuccess;
     }
-    
+
     public QField getFieldById ( Long id ) {
         QField response = QueryDAO.allField.get( id );
         if ( response == null ) {
@@ -724,7 +700,7 @@ public class QueryDAO extends BaseDAO {
         }
         return response;
     }
-    
+
     public QField getFieldByDBKey ( String dbKey ) {
         QField response = QueryDAO.fieldList.get( dbKey );
         if ( response == null ) {
@@ -733,12 +709,12 @@ public class QueryDAO extends BaseDAO {
         }
         return response;
     }
-    
+
     public QField getCustomField ( String dbField ) throws Throwable {
         Session session = sessionFactory.getCurrentSession();
         return getCustomField(session, dbField);
     }
-    
+
     public QField getCustomField ( Session session, String dbField ) throws Throwable {
         QField qField = null;
         try {
@@ -750,21 +726,21 @@ public class QueryDAO extends BaseDAO {
                     builder.ge(root.get("id"), 100000));
             qField = session.createQuery(criteria).getSingleResult();
         } catch (NoResultException e) {
-                return null;
+            return null;
         } catch (Exception ex) {
             logger.error("Unable to fetch custom field record by DBField and id in the database. ", ex);
             throw ex;
         }
         return qField;
     }
-    
+
     public QTypeFields getTypeField ( String qType, Long fieldId ) throws Throwable {
         Session session = sessionFactory.getCurrentSession();
         return getTypeField(session, qType, fieldId);
     }
-    
+
     public QTypeFields getTypeField ( Session session, String qType, Long fieldId ) throws Exception {
-        
+
         //Criteria cr = session.createCriteria( QTypeFields.class );
         //cr.add( Restrictions.eq( "qType", qType ) );
         //cr.add( Restrictions.ge( "qFieldId", fieldId ) );
@@ -790,20 +766,20 @@ public class QueryDAO extends BaseDAO {
         }
         return qTypeField;
     }
-    
+
     public List<QChoice> getOperationChoices(String opId) {
         Session session = sessionFactory.getCurrentSession();
         return getOperationChoices(session, opId);
     }
-    
+
     public List<QChoice> getOperationChoices(Session session, String opId) {
-        
+
         List<QChoice> choices = null;
         try {
             String sql = "SELECT OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY FROM Q_CHOICE WHERE OP_ID = :opid ORDER BY Q_ORDER, Q_VALUE";
             TypedQuery query = session.createNativeQuery(sql, QChoice.class);
             query.setParameter("opid", opId);
-            
+
             choices = query.getResultList();
         } catch (Exception ex) {
             logger.error("Unable to fetch operation choices by op id from the database. ", ex);
@@ -813,17 +789,17 @@ public class QueryDAO extends BaseDAO {
         }
         return choices;
     }
-    
+
     public QOperation getOpById ( String id ) {
         QOperation qop = QueryDAO.allOps.get( id );
         if ( qop == null ) {
             loadStaticOps();
             qop = QueryDAO.allOps.get( id );
         }
-        
+
         return qop;
     }
-    
+
     public List<String> getJoinText ( String queryType, String tableName ) {
         List<String> jlist = new ArrayList<>();
         List<QJoin> joins = getJoin(queryType, tableName);
@@ -834,19 +810,19 @@ public class QueryDAO extends BaseDAO {
         }
         return jlist;
     }
-    
+
     public List<QJoin> getJoin (String queryType, String tableName ) {
         Session session = sessionFactory.getCurrentSession();
         //Criteria cr = session.createCriteria( QJoin.class );
         //cr.add( Restrictions.eq( "qType", queryType ) );
         //cr.add( Restrictions.eq( "joinTable", tableName ) );
         //List<QJoin> joins = (List<QJoin>) cr.list();
-        
+
         String sql = "SELECT * FROM Q_JOIN WHERE Q_TYPE = :qType AND JOIN_TABLE = :tableName";
         TypedQuery query = session.createNativeQuery(sql, QJoin.class);
         query.setParameter("qType", queryType);
         query.setParameter("tableName", tableName);
-        
+
         List<QJoin> joins = query.getResultList();
 //        try {
 //            CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -859,13 +835,13 @@ public class QueryDAO extends BaseDAO {
 //        } catch (Exception ex) {
 //            logger.error("Unable to fetch operation choices by op id from the database. ", ex);
 //        }
-        
+
         if ( joins == null ) {
             joins = new ArrayList<>();
         }
         return joins;
     }
-    
+
     public boolean saveField(Session session, QField qField, boolean isNew) {
         if (isNew) {
             session.persist(qField);
@@ -876,7 +852,7 @@ public class QueryDAO extends BaseDAO {
         QueryDAO.fieldList.put( qField.getDbField(), qField );
         return true;
     }
-    
+
     // API to add items to query
     public boolean saveField(QField qField, boolean isNew) throws Throwable {
         Transaction tx = null;
@@ -905,7 +881,7 @@ public class QueryDAO extends BaseDAO {
         }
         return true;
     }
-    
+
     public boolean deleteField(QField qField) throws Throwable {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -928,7 +904,7 @@ public class QueryDAO extends BaseDAO {
         }
         return true;
     }
-    
+
     public boolean saveOpGroup(QOpGroup opGroup, boolean isNew, Session session) throws Throwable {
         if (isNew) {
             session.persist(opGroup);
@@ -937,12 +913,12 @@ public class QueryDAO extends BaseDAO {
         }
         return true;
     }
-    
+
     public boolean deleteOpGroup(QOpGroup opGroup, Session session) throws Throwable {
         session.delete(opGroup);
         return true;
     }
-    
+
     public boolean saveOperation(QOperation op, boolean isNew, Session session) throws Throwable {
         if (isNew) {
             session.persist(op);
@@ -951,12 +927,12 @@ public class QueryDAO extends BaseDAO {
         }
         return true;
     }
-    
+
     public boolean deleteOperation(QOperation op, Session session) throws Throwable {
         session.delete(op);
         return true;
     }
-    
+
     public boolean saveChoice(QChoice choice, boolean isNew, Session session) throws Throwable {
         if ( isNew ) {
             session.persist(choice);
@@ -965,23 +941,23 @@ public class QueryDAO extends BaseDAO {
         }
         return true;
     }
-    
+
     public boolean deleteChoice(QChoice choice, Session session) throws Throwable {
         session.delete(choice);
         return true;
     }
-    
+
     public boolean saveJoin(QJoin join) throws Throwable {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
-            
+
             session.persist(join);
-            
+
             tx.commit();
-            
+
         } catch(Throwable e) {
             if ( tx != null ) {
                 tx.rollback();
@@ -995,7 +971,7 @@ public class QueryDAO extends BaseDAO {
         }
         return true;
     }
-    
+
     public boolean deleteJoin(QJoin join) throws Throwable {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -1017,7 +993,7 @@ public class QueryDAO extends BaseDAO {
         }
         return true;
     }
-    
+
     public boolean saveTypeField(Session session, QTypeFields typeField, boolean isNew) throws Exception {
         if (isNew) {
             session.persist(typeField);
@@ -1027,7 +1003,7 @@ public class QueryDAO extends BaseDAO {
         fieldMap.remove(typeField.getqType());
         return true;
     }
-    
+
     public boolean saveTypeField(QTypeFields typeField, boolean isNew) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -1039,7 +1015,7 @@ public class QueryDAO extends BaseDAO {
             } else {
                 session.update(typeField);
             }
-            
+
             tx.commit();
             fieldMap.remove(typeField.getqType());
         } catch(Throwable e) {
@@ -1055,7 +1031,7 @@ public class QueryDAO extends BaseDAO {
         }
         return true;
     }
-    
+
     public boolean deleteTypeField(QTypeFields typeField) throws Throwable {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -1064,7 +1040,7 @@ public class QueryDAO extends BaseDAO {
             tx.setTimeout( 1000 );
             session.delete(typeField);
             tx.commit();
-            
+
         } catch(Throwable e) {
             if ( tx != null ) {
                 tx.rollback();
@@ -1078,12 +1054,12 @@ public class QueryDAO extends BaseDAO {
         }
         return true;
     }
-    
+
     public List<QSavedQuerySecGrpRel> getActiveQSavedQuerySecGrpRelList(long id) throws Exception {
-	List<QueryCondition> conditions = new ArrayList<>();
-	conditions.add(new QueryCondition(ConditionType.EQ, "qSavedQueryId", id));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "qSavedQueryId", id));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
-	return queryList(QSavedQuerySecGrpRel.class, conditions);
+        return queryList(QSavedQuerySecGrpRel.class, conditions);
     }
     public int deavtivateAllSecGrp(long id) {
         Session session = sessionFactory.getCurrentSession();
@@ -1099,7 +1075,7 @@ public class QueryDAO extends BaseDAO {
         int changeCnt = query.executeUpdate();
         return changeCnt;
     }
-    
+
     public List<QSavedQuery> getPrivateAndPublicQueries(String login, String qType, List<Long> secGroupIdList,
                                                         String businessUnit) {
         List<QSavedQuery> response = null;
