@@ -579,7 +579,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                     this.relationNewRecord = false;
                     this.relationDataEdited = false;
                     this.purchasingDetailService.activeNew = true;
-                    this.purchasingDetailService.activeDelete = false;
+                    this.purchasingDetailService.activeDelete = true;
                     this.purchasingDetailService.activeSave = false;
                     this.purchasingDetailService.activeCancel = false;
                 }
