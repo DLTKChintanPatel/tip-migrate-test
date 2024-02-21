@@ -1746,6 +1746,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     saveResultRemarksAttachments(attachmentGrp) {
         this.dataModified();
         this.domain.selectedCriteria.resultAttachmentGrp = attachmentGrp;
+        this.currentModifiedRICriteriaPKList.push(this.domain.selectedCriteria.riNumResultPk);
         this.processResultsAttachment(this.domain.selectedCriteria);
         this.processResultsAttachment(this.domain.selectedCriteria);
     }
@@ -2742,6 +2743,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             this.unlockRecord(this.domain.currentSelectedRI.risn);
                         }
                         this.isInAutoAcceptMode = false;
+                        this.loadInspectionData();
                     }
                 });
             });
