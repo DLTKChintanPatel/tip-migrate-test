@@ -382,7 +382,7 @@ export  class ReceivingInspectionCriteriaService {
             "alignment":    'center',
             "minWidth":     100,
             "dataField":    'rejectQty',
-            "caption":      lang['C'],
+            "caption":      lang['C_QUOTE'],
             "allowEditing": false,
             "cssClass":     'readonly',
         },
