@@ -2077,7 +2077,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.showSaveCancelChangesWarningMessage();
             return;
         }
-        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()) {
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
+            && !this.domain.sfeViewOnly) {
             this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData,  !objectIsEmpty(groupManagementInfo)).then(result => {
                 $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
                 if (result.lessSerialValidationFailed) {
@@ -8134,7 +8135,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     checkTraceability(): void {
         if (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.gBusinessUnitExt &&
-            this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()) {
+            this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
+             && !this.domain.sfeViewOnly) {
             this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData).then(result => {
                 $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
                 if (result.lessSerialValidationFailed) {
