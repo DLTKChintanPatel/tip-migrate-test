@@ -54,6 +54,7 @@ import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWor
 import { WorkOrderQueryResult } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model';
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
 import { isValueInList } from 'src/sm_client/app/utils/listUtils';
+import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 
 @Component({
 	selector: 'tc-detail',
@@ -2273,15 +2274,14 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
     }
 
-    cleanup ( eventType, transitionInfo ) {
+    cleanup ( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
         $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
+        let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 if ((this.tcLowerLevelGrid && this.tcLowerLevelGrid.getGridInstance() && this.tcLowerLevelGrid.getGridInstance().hasEditData() && !this.continueWithoutSaving)
                         || (this.isFromUIConfig && this.snParamsDomain.dataChanged)) {
-                    this.goingToStateWithoutSaving = transitionInfo.getGoingToState();
-                    transitionInfo.preventDefault();
+                    this.goingToStateWithoutSaving = transitionInfo.goingToState;
                     doLogout = false;
                     if (this.isFromUIConfig) {
                         this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2291,7 +2291,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                         .then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                               
                                 this.changeState();
                             }
                         });
@@ -2301,10 +2300,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.unlockRecord(this.snUpperLevel.ulsn);
                     this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("SN" + this.snUpperLevel.ulsn + this.userData.businessUnit, this);
+                    doLogout = true;
                 }
                 super.cleanup();
-                return true;
-                break;
+                return doLogout;
             case "tip:download":
                 if ( this.lowerLevelAttachSettings.viewingDoc || this.upperLevelAttachSettings.viewingDoc ) {
                     this.lowerLevelAttachSettings.viewingDoc = false;
