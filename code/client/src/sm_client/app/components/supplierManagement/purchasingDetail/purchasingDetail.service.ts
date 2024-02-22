@@ -26,6 +26,7 @@ import { InspectionPlanRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { GRouteCodeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gRouteCodeResponseDTO.model';
 import { PurchasingDetailUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailUpdateResponseDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { showModal } from '../../../utils/htmlComponentUtils';
 
 @Injectable({
     providedIn: 'root',
@@ -247,7 +248,7 @@ export class PurchasingDetailService {
         }
     }
 
-    getPurchaseData() {
+     getPurchaseData() {
         let params: PurchasingDetailListRequestDTO = this.mapToQueryFields();
         let userData = this.angularDataService.getUser().getUserData();
         if (userData.restrictSupplier && userData.suppliers) {
@@ -255,7 +256,7 @@ export class PurchasingDetailService {
             params.manageSupplierBySiteCode = userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
         }
 
-        this.getPurchasingDetailList(params).subscribe(data => {
+        this.getPurchasingDetailList(params).subscribe(async data => {
             let response = data;
             let message = response[0] ? response[0].message : null;
             let messageType = response[0] ? response[0].messageType : null;
@@ -267,25 +268,26 @@ export class PurchasingDetailService {
                 }
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {    
-                 let promise1 = this.loadPoLineList(message, data);
-                Promise.all( [ promise1 ] ).then(() => {
-                    let element:HTMLElement = document.getElementById('tabGridView') as HTMLElement;
-                    element.click();
+                 await this.loadPoLineList(message, data);
+                 this.loadPoLineList(message, data).then(() => {
+                    this.navigateToGridView();
                 })
                 
             }
         });
     }
 
-    loadPoLineList(message, data){
+    loadPoLineList(message, data): Promise<any[]>{
+       return new Promise((resolve, reject) => {
         setTimeout(() => {
             if (message) {
-                // this.warningMessage = this.getVariMessage(message)? this.vari[0][message] : message;
-                    this.messageDialogBoxService.show(this.vari[0][message], MESSAGE_DIALOG_BOX.OK);
+                 this.messageDialogBoxService.show(this.vari[0][message], MESSAGE_DIALOG_BOX.OK);
                 }
                 this.poLineList = data;
                 this.listLoaded = true;
-        }, 100);  
+                resolve(this.poLineList);
+        }, 1000);  
+    });
     }
 
     getDefaultPurchaseData(userData) {
@@ -700,6 +702,10 @@ export class PurchasingDetailService {
     getInspectionPlans(params: InspectionPlanRequestDTO) {
         return this.angularDataService.getInspectionPlans(params).pipe(
             map(response => response.body));
+    }
+
+    navigateToGridView() {
+        this.uiRouter.stateService.go('app.suppliermanagement.purchasingdetail.gridview');
     }
 
     getPoAuditTrailListGridColumns(lang) {
