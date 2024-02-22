@@ -73,11 +73,8 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         this.subscribeToEventQueueService(this.domain, 'RECORD_DELETED', () => {
             self.createMapSource();
         });
-        $log.info('gvc:poLineList-' + this.purchasingDetailService.poLineList.length);
-        if ( !this.purchasingDetailService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.purchasingdetail") ) {
-            $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.size);
-            this.purchasingDetailService.getDefaultPurchaseData(this.angularDataService.getUser().getUserData());
-        }
+        console.log('gvc:poLineList-' + this.purchasingDetailService.poLineList.length);
+        
         this.createMapSource();
         this.purchasingDetailService.firstLoad = true;
         this.purchasingDetailService.shipFirst = false;
@@ -138,6 +135,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
             $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
+
             if (self.purchasingDetailService.poLineList && self.purchasingDetailService.poLineList.length > 0) {
                 if (self.purchasingDetailService.firstLoad) {
                     self.purchasingDetailService.firstLoad = false;
@@ -332,7 +330,6 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
                 dataGrid.selectRows([this.purchasingDetailService.origPoLine],false);
                 GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.purchasingDetailService.opLineIndex, this.purchasingDetailService.origPoLine);
             }, 800);
-            
         }
     }
 
