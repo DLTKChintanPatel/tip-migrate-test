@@ -1167,7 +1167,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         this.domain.stateChangeGoingState = goingToState;
                         this.domain.stateChangeParam = goingToStateParams;
                         this.domain.sfeClockWarningShownOnStateChange = true;
-                        this.takeActionOnClockSelection(true);
+                        if (!this.domain.sfeViewOnly) {
+                            this.takeActionOnClockSelection(true);
+                        }
                         return false;
                     }
                     if (this.notificationService) {
