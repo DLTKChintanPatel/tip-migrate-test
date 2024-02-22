@@ -233,15 +233,8 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
             this.skipCreatingTestInspect = true;
             return;
         }
-        this.warningMessage = this.vari[0].BEGIN_CHARGING_FOR_OPERATION;
-        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
-            if(res == MESSAGE_DIALOG_BOX.YES) {
-                this.initiateMultiClock();
-                this.createTestInspect();
-            } else {
-                this.createTestInspect();
-            }
-        });
+        this.initiateClockOn();
+        this.createTestInspect();
     }
 
     checkMatchStep(): boolean {

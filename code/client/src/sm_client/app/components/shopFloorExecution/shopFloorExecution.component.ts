@@ -2040,11 +2040,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.initiateMultiClock(true);
     }
 
-    initiateClockOn(): void {
-        this.domain.clockMode = "on";
-        this.takeActionOnClockSelection();
-    }
-
     initiateClockOff(): void {
         this.domain.clockMode = "off";
         this.takeActionOnClockSelection();
