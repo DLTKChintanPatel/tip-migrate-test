@@ -238,7 +238,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
         let data = rows[0]
         this.angularDataService.getCurrentDBTime().subscribe(result => {
             let isDuplicate = this.approvalGroupSupplierAccessGridData &&
-                this.approvalGroupSupplierAccessGridData.some(row => (row.supplierNumber === data.supplierNumber && row.siteCode === data.siteCode));
+                this.approvalGroupSupplierAccessGridData.some(row => (row.supplierNumber === data.supplierNumber && (this.activateBySiteCode? row.siteCode === data.siteCode: true)));
 
             if (isDuplicate) {
                 let warningMessage = this.vari[0].DUPLICATE_SUPPLIER_FOR_APPROVAL_GROUP;
