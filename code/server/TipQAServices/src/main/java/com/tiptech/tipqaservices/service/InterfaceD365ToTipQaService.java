@@ -1008,6 +1008,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             stgRoutingList.addAll(hostRoutingList.get(routeId).values());
         }
         stgRoutingList.sort((a, b) -> utilService.nullComparison(a.getHostLastModifiedDate(), b.getHostLastModifiedDate()));
+        stgRoutingList.forEach(stgRouting -> stgRouting.setOperationCode(stgRouting.getOperationCode().toUpperCase())); // since we are saving operation code in uppercase
 
         return stgRoutingList;
     }
