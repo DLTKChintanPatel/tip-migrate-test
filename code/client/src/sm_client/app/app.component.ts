@@ -147,6 +147,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
     sidebarClosed: boolean = false;
+    firstUpdatePwAdminForGt: boolean;
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
         this.tipSfeClockComponent.componentSetter(element);
     }
@@ -252,6 +253,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.vari[0].LOGOUT = "LOADING..";
         this.vari[0].WORKLIST = "LOADING...";
         this.vari[0].SERIAL_NUMBERS = "LOADING...";
+        this.firstUpdatePwAdminForGt = false;
         this.getFavoriteTreeView();
 
         this.buHomeScreenAttachSettings = {
@@ -6313,6 +6315,10 @@ export default class AppComponent extends BaseComponentController implements OnI
             } else {
                 this.userData.gtData.gtPwadmin = data.gtPwadmin;
                 this.angularDataService.getUser().setUserData(this.userData);
+                if(this.firstUpdatePwAdminForGt) {
+                    this.uiRouter.stateService.go('app.dashboard');
+                }
+                this.firstUpdatePwAdminForGt = this.firstUpdatePwAdminForGt ? this.firstUpdatePwAdminForGt : true;
             }
         });
     }
