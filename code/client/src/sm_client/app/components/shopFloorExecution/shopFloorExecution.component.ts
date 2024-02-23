@@ -1167,7 +1167,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         this.domain.stateChangeGoingState = goingToState;
                         this.domain.stateChangeParam = goingToStateParams;
                         this.domain.sfeClockWarningShownOnStateChange = true;
-                        this.takeActionOnClockSelection(true);
+                        if (!this.domain.sfeViewOnly) {
+                            this.takeActionOnClockSelection(true);
+                        }
                         return false;
                     }
                     if (this.notificationService) {
@@ -2040,11 +2042,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.initiateMultiClock(true);
     }
 
-    initiateClockOn(): void {
-        this.domain.clockMode = "on";
-        this.takeActionOnClockSelection();
-    }
-
     initiateClockOff(): void {
         this.domain.clockMode = "off";
         this.takeActionOnClockSelection();
@@ -2077,7 +2074,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.showSaveCancelChangesWarningMessage();
             return;
         }
-        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()) {
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
+            && !this.domain.sfeViewOnly) {
             this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData,  !objectIsEmpty(groupManagementInfo)).then(result => {
                 $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
                 if (result.lessSerialValidationFailed) {
@@ -8134,7 +8132,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     checkTraceability(): void {
         if (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.gBusinessUnitExt &&
-            this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()) {
+            this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
+             && !this.domain.sfeViewOnly) {
             this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData).then(result => {
                 $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
                 if (result.lessSerialValidationFailed) {
