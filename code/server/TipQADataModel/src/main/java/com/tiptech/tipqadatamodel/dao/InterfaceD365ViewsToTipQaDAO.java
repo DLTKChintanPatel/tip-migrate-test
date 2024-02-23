@@ -176,6 +176,9 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgPoLineItem.setHostLastModifiedDate(getDateObjectFromHostRecord(poLineItemObject.get("TTModifiedDateTime_PurchTable")));
         } else if (EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_LINE_V2.equals(agentName)) {
             stgPoLineItem.setPoNumber(poLineItemObject.get("PurchaseOrderNumber").asText());
+            if (isNullorEmpty(stgPoLineItem.getPoNumber())) {
+                stgPoLineItem.setPoNumber("Null value");
+            }
             stgPoLineItem.setPoLine(poLineItemObject.get("LineNumber").asLong());
             stgPoLineItem.setShipmentQty(getJsonNodeAsBigDecimal(poLineItemObject.get("OrderedPurchaseQuantity")));
             stgPoLineItem.setScheduleDate(getDateObjectFromHostRecord(poLineItemObject.get("DeliveryDate")));
