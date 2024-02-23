@@ -6162,7 +6162,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number(this.customElementData[key]);
+                            data.numberValue = !isNullOrEmptyZeroAsNotNull(this.customElementData[key])? Number(this.customElementData[key]): this.customElementData[key];
                             this.setRequiredCustomElementFieldLabelForWarning(data.numberValue, data.elementId);
                             this.toleranceValidation(data.numberValue, data.elementId);
                             break;
