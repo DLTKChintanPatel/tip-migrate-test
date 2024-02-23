@@ -3007,14 +3007,27 @@ public class ComplaintHandlingService {
             response.setMessage("THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES");
             return response;
         }
+        List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecordObj.getChsn(),
+                chRecordObj.getBusinessUnit(), false);
+        if (chProductComplaintList.isEmpty()) {
+            response.setMessage("PRODUCT_COMPLAINT_LETTER_NOT_FOUND");
+            return response;
+        }
+        if (ComplaintHandlingStatus.NEW.equals(originalStatus)) {
+            String resp = validateChProductComplaintData(chProductComplaintList, chTypeObj, req.isUserAcceptedAllWarnings());
+            if (!resp.isEmpty()) {
+                response.setMessage(resp);
+                return response;
+            }
+        }
 //        NonconformanceStatus tempStatus = originalStatus;
         boolean doSave= true;
         switch (finalStatus) {
             case WE:
-                chRecordObj = processChToWE(chRecordObj, response, chTypeObj, req.isUserAcceptedAllWarnings(), req);
+                chRecordObj = processChToWE(chRecordObj, chTypeObj, req, chProductComplaintList);
                 break;
             case WCA:
-                chRecordObj = processChToWCA(chRecordObj, response, chTypeObj, req);
+                chRecordObj = processChToWCA(chRecordObj, response, chTypeObj, req, chProductComplaintList);
                 break;
             case WA:
                 response = checkForApprovalGrp(chRecordObj, response, req);
@@ -3025,10 +3038,10 @@ public class ComplaintHandlingService {
                 }
                 break;
             case WCL:
-                chRecordObj = processChToWCL(chRecordObj, response, chTypeObj, req);
+                chRecordObj = processChToWCL(chRecordObj, response, chTypeObj, req, chProductComplaintList);
                 break;
             case CLS:
-                chRecordObj = processChToCLS(chRecordObj, response, chTypeObj, req);
+                chRecordObj = processChToCLS(chRecordObj, response, chTypeObj, req, chProductComplaintList);
                 break;
             default:
                 doSave = false;
@@ -3132,22 +3145,9 @@ public class ComplaintHandlingService {
 //                                        0, chRecord.getChQtyCh(), null, null, null, false, false, "", "", "", chRecord.getChSummary(), previousStatus, subscriptionNotificationType);
 //    }
 
-    private ChIdentification processChToWE(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, boolean userAcceptedAllWarnings, ChProcessToNextStatusRequestDTO req) throws Exception {
-        List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit(), false);
-        if(chProductComplaintList == null || chProductComplaintList.isEmpty()){
-            response.setMessage("PRODUCT_COMPLAINT_LETTER_NOT_FOUND");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            return chRecord;
-        }
-        else{
-            String resp = validateChProductComplaintData(chProductComplaintList, chTypeObj, userAcceptedAllWarnings);
-            if (!("".equals(resp))) {
-                response.setMessage(resp);
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                return null;
-            }
-           insertIntoChEvaluationFromChProductComplaint(chRecord, chProductComplaintList);
-        }
+    private ChIdentification processChToWE(ChIdentification chRecord, ChType chTypeObj, ChProcessToNextStatusRequestDTO req,
+                                           List<ChProductComplaintDTO> chProductComplaintList) throws Exception {
+        insertIntoChEvaluationFromChProductComplaint(chRecord, chProductComplaintList);
         chRecord.setChStatus("WE");
         chRecord.setLastEscLoginid(null);
         //Set next escalation date
@@ -3163,18 +3163,11 @@ public class ComplaintHandlingService {
         sendReassignmentEmailForCH(chRecord, chTypeObj, req, true);
         return chRecord;
     }
-    
-    private ChIdentification processChToWCA(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, ChProcessToNextStatusRequestDTO req) throws Exception {
+
+    private ChIdentification processChToWCA(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj,
+                                            ChProcessToNextStatusRequestDTO req, List<ChProductComplaintDTO> chProductComplaintList) throws Exception {
         if(hasRequiredNc(chRecord, chTypeObj)){
-            List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit(), false);
-            if(chProductComplaintList == null || chProductComplaintList.isEmpty()){
-                response.setMessage("PRODUCT_COMPLAINT_LETTER_NOT_FOUND");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                return chRecord;
-            } else {
-                insertIntoChCcaFromChProductComplaint(chRecord, chProductComplaintList);
-            }
-            
+            insertIntoChCcaFromChProductComplaint(chRecord, chProductComplaintList);
             chRecord.setChStatus("WCA");
             chRecord.setLastEscLoginid(null);
             //Set next escalation date
@@ -3197,22 +3190,8 @@ public class ComplaintHandlingService {
         }
         return chRecord;
     }
-    
+
     private ChIdentification processChToWA(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, List<ChApprovals> approvalGroups, ChProcessToNextStatusRequestDTO req) throws Exception {
-        List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit(), false);
-        if(chProductComplaintList == null || chProductComplaintList.isEmpty()){
-            response.setMessage("PRODUCT_COMPLAINT_LETTER_NOT_FOUND");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            return chRecord;
-        }
-        else{
-            String resp = validateChProductComplaintData(chProductComplaintList, chTypeObj, req.isUserAcceptedAllWarnings());
-            if (!("".equals(resp))) {
-                response.setMessage(resp);
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                return null;
-            }
-        }
         if(hasRequiredNc(chRecord, chTypeObj)){
             chRecord.setChStatus("WA");
             if (!isNull(approvalGroups) && !approvalGroups.isEmpty()) {
@@ -3382,99 +3361,85 @@ public class ComplaintHandlingService {
             chRecord.setNextEscDate(null);
         }
     }
-    
-    private ChIdentification processChToWCL(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, ChProcessToNextStatusRequestDTO req) throws Exception {
-        List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit(), false);
-        if(chProductComplaintList == null || chProductComplaintList.isEmpty()){
-            response.setMessage("PRODUCT_COMPLAINT_LETTER_NOT_FOUND");
+
+    private ChIdentification processChToWCL(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj,
+                                            ChProcessToNextStatusRequestDTO req, List<ChProductComplaintDTO> chProductComplaintList) throws Exception {
+        if(hasRequiredNc(chRecord, chTypeObj)){
+//          if(chRecord.getNcStatus().equals("NEW") || chRecord.getNcStatus().equals("SPR") || chRecord.getNcStatus().equals("WPD") || chRecord.getNcStatus().equals("WCA")){
+            insertIntoChClosureFromChProductComplaint(chRecord, chProductComplaintList);
+//          }
+        }else{
+            response.setMessage("NC_NOT_CREATED_FOR_CH_LETTER");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             return chRecord;
         }
-        else{
-            if(hasRequiredNc(chRecord, chTypeObj)){
-    //          if(chRecord.getNcStatus().equals("NEW") || chRecord.getNcStatus().equals("SPR") || chRecord.getNcStatus().equals("WPD") || chRecord.getNcStatus().equals("WCA")){
-                insertIntoChClosureFromChProductComplaint(chRecord, chProductComplaintList);
-    //          }
-            }else{
-                response.setMessage("NC_NOT_CREATED_FOR_CH_LETTER");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                return chRecord;
-            }
 
-            chRecord.setChStatus("WCL");
-            //Set next escalation date
-            if(chRecord.getChDateCreat() != null && chTypeObj.getEscNotifyWcl()!= null){
-                chRecord.setNextEscDate(nextDateInRange.calculateNextDate(chRecord.getChDateCreat(), chTypeObj.getEscNotifyWcl(), chRecord.getBusinessUnit()));
-            }
-            Date now = dateUtils.getCurrentUTCDate();
-            chRecord.setProcessDateWa(now);
-            if(chRecord.getProcessDateWca() == null) {
-                chRecord.setProcessDateWca(now);
-            }
-            if(chRecord.getProcessDateWc() == null) {
-                chRecord.setProcessDateWc(now);
-            }
-            if(chRecord.getProcessDateWe() == null) {
-                chRecord.setProcessDateWe(now);
-            }
-            if(chRecord.getProcessDateNew() == null) {
-                chRecord.setProcessDateNew(now);
-            }
-            //chRecord.setNcWhoResp(acIdsBumObj.getSupervisor());
-            sendReassignmentEmailForCH(chRecord, chTypeObj, req, true);
+        chRecord.setChStatus("WCL");
+        //Set next escalation date
+        if(chRecord.getChDateCreat() != null && chTypeObj.getEscNotifyWcl()!= null){
+            chRecord.setNextEscDate(nextDateInRange.calculateNextDate(chRecord.getChDateCreat(), chTypeObj.getEscNotifyWcl(), chRecord.getBusinessUnit()));
         }
+        Date now = dateUtils.getCurrentUTCDate();
+        chRecord.setProcessDateWa(now);
+        if(chRecord.getProcessDateWca() == null) {
+            chRecord.setProcessDateWca(now);
+        }
+        if(chRecord.getProcessDateWc() == null) {
+            chRecord.setProcessDateWc(now);
+        }
+        if(chRecord.getProcessDateWe() == null) {
+            chRecord.setProcessDateWe(now);
+        }
+        if(chRecord.getProcessDateNew() == null) {
+            chRecord.setProcessDateNew(now);
+        }
+        //chRecord.setNcWhoResp(acIdsBumObj.getSupervisor());
+        sendReassignmentEmailForCH(chRecord, chTypeObj, req, true);
         return chRecord;
     }
 
-    private ChIdentification processChToCLS(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, ChProcessToNextStatusRequestDTO req) throws Exception { //NOPMD
+    private ChIdentification processChToCLS(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj,
+                                            ChProcessToNextStatusRequestDTO req, List<ChProductComplaintDTO> chProductComplaintList) throws Exception { //NOPMD
         // rjw 5/2/18: Changes here need to be reviewed for changes also in
         //  nonconformanceTaskService.performActionBasedOnSetup
-        List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit(), false);
-        if(chProductComplaintList == null || chProductComplaintList.isEmpty()){
-            response.setMessage("PRODUCT_COMPLAINT_LETTER_NOT_FOUND");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            return chRecord;
-        }
-        else{
-            if(hasRequiredNc(chRecord, chTypeObj)){
-                List<Long> openLinkedItems = new ArrayList<>();
-                if(!hasOpenLinkedNc(chRecord, chTypeObj, openLinkedItems)){
-                    if(!hasOpenLinkedCa(chRecord, chTypeObj, openLinkedItems)) {
-                        insertIntoChClosureFromChProductComplaint(chRecord, chProductComplaintList);
-                        chRecord.setChStatus("CLS");
-                        chRecord.setNextEscDate(null);
-                        Date now = dateUtils.getCurrentUTCDate();
-                        chRecord.setProcessDateWcl(now);
-                        if(chRecord.getProcessDateWa() == null) {
-                            chRecord.setProcessDateWa(now);
-                        }
-                        if(chRecord.getProcessDateWca() == null) {
-                            chRecord.setProcessDateWca(now);
-                        }
-                        if(chRecord.getProcessDateWc() == null) {
-                            chRecord.setProcessDateWc(now);
-                        }
-                        if(chRecord.getProcessDateWe() == null) {
-                            chRecord.setProcessDateWe(now);
-                        }
-                        if(chRecord.getProcessDateNew() == null) {
-                            chRecord.setProcessDateNew(now);
-                        }
-                        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getChWhoResp(), "", true);
-                    } else {
-                        response.setMessage("LINKED_CA_MUST_BE_CLOSED_PRIOR_TO_CH_CLOSE");
-                        response.setOpenLinkedItems(openLinkedItems);
+        if(hasRequiredNc(chRecord, chTypeObj)){
+            List<Long> openLinkedItems = new ArrayList<>();
+            if(!hasOpenLinkedNc(chRecord, chTypeObj, openLinkedItems)){
+                if(!hasOpenLinkedCa(chRecord, chTypeObj, openLinkedItems)) {
+                    insertIntoChClosureFromChProductComplaint(chRecord, chProductComplaintList);
+                    chRecord.setChStatus("CLS");
+                    chRecord.setNextEscDate(null);
+                    Date now = dateUtils.getCurrentUTCDate();
+                    chRecord.setProcessDateWcl(now);
+                    if(chRecord.getProcessDateWa() == null) {
+                        chRecord.setProcessDateWa(now);
                     }
-                }
-                else{
-                    response.setMessage("LINKED_NC_MUST_BE_CLOSED_PRIOR_TO_CH_CLOSE");
+                    if(chRecord.getProcessDateWca() == null) {
+                        chRecord.setProcessDateWca(now);
+                    }
+                    if(chRecord.getProcessDateWc() == null) {
+                        chRecord.setProcessDateWc(now);
+                    }
+                    if(chRecord.getProcessDateWe() == null) {
+                        chRecord.setProcessDateWe(now);
+                    }
+                    if(chRecord.getProcessDateNew() == null) {
+                        chRecord.setProcessDateNew(now);
+                    }
+                    reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getChWhoResp(), "", true);
+                } else {
+                    response.setMessage("LINKED_CA_MUST_BE_CLOSED_PRIOR_TO_CH_CLOSE");
                     response.setOpenLinkedItems(openLinkedItems);
                 }
             }
             else{
-                response.setMessage("NC_NOT_CREATED_FOR_CH_LETTER");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setMessage("LINKED_NC_MUST_BE_CLOSED_PRIOR_TO_CH_CLOSE");
+                response.setOpenLinkedItems(openLinkedItems);
             }
+        }
+        else{
+            response.setMessage("NC_NOT_CREATED_FOR_CH_LETTER");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
         return chRecord;
     }
