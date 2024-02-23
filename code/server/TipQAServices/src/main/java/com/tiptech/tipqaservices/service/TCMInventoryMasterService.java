@@ -1271,7 +1271,7 @@ public class TCMInventoryMasterService {
             TCMAllocationStatus allocationStatus = tCMAllocationStatusDAO.getAllocationStatus(materialAllocation.getAllocationStatus(), businessUnitList);
             TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, llPartNumber, materialAllocation.getInventoryItemNumber(), null);
             SnLowerLevel snLowerLevel = getSnLowerLevelForMatAlloc(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
-            if(allocationStatus.getTransactionType().equals("N") && transactionQuantity.compareTo(snLowerLevel.getIssuedQuantity()) > 0) {
+            if(allocationStatus.getTransactionType().equals("N") && (snLowerLevel.getIssuedQuantity() == null || transactionQuantity.compareTo(snLowerLevel.getIssuedQuantity()) > 0)) {
                 throw new TIPException("CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED");
             }
 
