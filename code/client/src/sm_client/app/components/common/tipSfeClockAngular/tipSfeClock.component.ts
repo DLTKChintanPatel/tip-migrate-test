@@ -518,7 +518,9 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             }
             this.confirmButtonDisabled = !(this.sfeClockGridData.length > 0);
         } else {
-            let newRecord = this.getNewClockRec(currentDateTime, this.sfeDomain.selectedWorkOrderData, this.sfeDomain.currentOperationInfo.woOperationStepRecord);
+            let newRecord = this.getNewClockRec(currentDateTime, 
+                this.sfeDomain?.selectedWorkOrderData ? this.sfeDomain.selectedWorkOrderData : null, 
+                this.sfeDomain?.currentOperationInfo?.woOperationStepRecord ? this.sfeDomain.currentOperationInfo.woOperationStepRecord : null);
             if (this.isForExternalDataSend) {
                 newRecord.timeChargeType = this.timeChargeType;
                 if (this.timeChargeType == "L") {
@@ -795,7 +797,8 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     sfeMultiCLockSaveForInternalSingleClockIn(sfeClock): Promise<{clockedOnOperationStatus: string, message: string}> {
         let params = {
             "sfeClock":       sfeClock,
-            "gWorkOrderStep": this.getGWorkOrderStepForRequest(this.sfeDomain.selectedWorkOrderData, this.sfeDomain.currentOperationInfo.woOperationStepRecord),
+            "gWorkOrderStep": this.getGWorkOrderStepForRequest((this.sfeDomain?.selectedWorkOrderData ? this.sfeDomain.selectedWorkOrderData: null), 
+                (this.sfeDomain?.currentOperationInfo?.woOperationStepRecord ? this.sfeDomain.currentOperationInfo.woOperationStepRecord : null)),
             "loginAuthenticated": this.loginAuthenticated
         };
 
@@ -807,7 +810,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             } else {
                 if (data.clockedOnOperationStatusChanged
                     && data.clockedOnOperationStatus
-                    && ( data.clockedOnOperation == this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
+                    && ( data.clockedOnOperation == (this.sfeDomain?.currentOperationInfo?.woOperationStepRecord?.operationCode ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode : null))) {
                     clockedOnOperationStatus = data.clockedOnOperationStatus;
                 }
                 if (data.updatedSfeClockData) {
@@ -1152,16 +1155,16 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
     getGWorkOrderStepForRequest(wORelatedData, stepOrderRealtedData) {
         return {
-            "workOrder":       wORelatedData.workOrder,
-            "operationStatus": stepOrderRealtedData.operationStatus,
+            "workOrder":       wORelatedData?.workOrder ? wORelatedData.workOrder : null,
+            "operationStatus": stepOrderRealtedData?.operationStatus ? stepOrderRealtedData.operationStatus : null,
             "whoModifiedStep": this.loginid,
-            "stepOrder":       stepOrderRealtedData.stepOrder ? stepOrderRealtedData.stepOrder : 0,
-            "stepOrderSub":    stepOrderRealtedData.stepOrderSub ? stepOrderRealtedData.stepOrderSub : 0,
+            "stepOrder":       stepOrderRealtedData?.stepOrder ? stepOrderRealtedData.stepOrder : 0,
+            "stepOrderSub":    stepOrderRealtedData?.stepOrderSub ? stepOrderRealtedData.stepOrderSub : 0,
             "businessUnit":    this.userData.businessUnit,
-            "routeRev":        stepOrderRealtedData.routeRev ? stepOrderRealtedData.routeRev : 0,
+            "routeRev":        stepOrderRealtedData?.routeRev ? stepOrderRealtedData.routeRev : 0,
             "mfgQty":          null,
-            "partNumber":      wORelatedData.partNumber,
-            "operationCode":   stepOrderRealtedData.operationCode
+            "partNumber":      wORelatedData?.partNumber ? wORelatedData.partNumber : null,
+            "operationCode":   stepOrderRealtedData?.operationCode ? stepOrderRealtedData.operationCode : 0
         };
     }
 
@@ -1540,12 +1543,14 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         params["loginId"] = this.userId;
         params["businessUnit"] = this.userData.businessUnit;
         if (this.userData.businessUnitObj && this.userData.businessUnitObj.allowClockMultipleOp == 'T') {
-            params["workOrder"] = groupManagementInfo ? groupManagementInfo.workOrder : this.sfeDomain.selectedWorkOrderData.workOrder;
-            params["operationCode"] = groupManagementInfo ? groupManagementInfo.operationCode : this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode;
+            params["workOrder"] = groupManagementInfo ? groupManagementInfo.workOrder : 
+            (this.sfeDomain?.selectedWorkOrderData?.workOrder ? this.sfeDomain.selectedWorkOrderData.workOrder : null);
+            params["operationCode"] = groupManagementInfo ? groupManagementInfo.operationCode : 
+            (this.sfeDomain?.currentOperationInfo?.woOperationStepRecord?.operationCode ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode : 0 );
             params["stepOrder"] = groupManagementInfo ? ( groupManagementInfo.stepOrder ? groupManagementInfo.stepOrder : 0 )
-                : (this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0);
+                : (this.sfeDomain?.currentOperationInfo?.woOperationStepRecord?.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0);
                 params["stepOrderSub"] = groupManagementInfo ? (groupManagementInfo.stepOrderSub ? groupManagementInfo.stepOrderSub : null)
-                : (this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : null);
+                : (this.sfeDomain?.currentOperationInfo?.woOperationStepRecord?.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : null);
         }
 
         return firstValueFrom(this.angularDataService.getSfeClockState(params)).then(data => {
@@ -1657,7 +1662,9 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                     "businessUnit":                       this.userData.businessUnit,
                     "allowViewAllWorkOrderTime":          this.sfeDomain.sfePwAdmin.allowViewAllWorkOrderTime,
                     "loginId":                            this.userData.loginId,
-                    "operationCode":                      this.fromGroupManagement ? this.sfeDomain.groupManagementWoGridData[0].operationCode : this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode,
+                    "operationCode":                      this.fromGroupManagement ? 
+                    (this.sfeDomain?.groupManagementWoGridData[0]?.operationCode ? this.sfeDomain.groupManagementWoGridData[0].operationCode : 0) :
+                    (this.sfeDomain?.currentOperationInfo?.woOperationStepRecord?.operationCode ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode : 0),
                 };
                 
                 this.angularDataService.getClockedInForWOStep(params).subscribe( data => {
@@ -2122,9 +2129,9 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             }
         } else {
             let obj = {
-                "workOrder":    this.sfeDomain.selectedWorkOrderData.workOrder,
-                "stepOrder":    this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
-                "stepOrderSub": this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : null,
+                "workOrder":    this.sfeDomain?.selectedWorkOrderData?.workOrder ? this.sfeDomain.selectedWorkOrderData.workOrder : null,
+                "stepOrder":    this.sfeDomain.currentOperationInfo?.woOperationStepRecord?.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
+                "stepOrderSub": this.sfeDomain.currentOperationInfo?.woOperationStepRecord?.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : null,
             };
             paramsList.push(obj);
         }
