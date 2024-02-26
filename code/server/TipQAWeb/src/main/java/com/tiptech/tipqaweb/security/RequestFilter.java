@@ -10,7 +10,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpServletRequest;
 import org.springframework.stereotype.Component;
 import javax.servlet.Filter;
-import com.tiptech.tipqaweb.security.model.AESUtil;
+import com.tiptech.tipqadatamodel.util.AESUtil;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
 import javax.servlet.http.HttpSession;

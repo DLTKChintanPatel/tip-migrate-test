@@ -274,6 +274,7 @@ public class InterfaceService {
         List<InterfaceProfileToBuDTO> interfaceProfiles = session != null ?
                 interfaceDAO.getInterfaceProfiles(session, businessUnit)
                 : interfaceDAO.getInterfaceProfiles(businessUnit);
+
         response.setInterfaceProfileToBuDTO(interfaceProfiles);
         
         return response;

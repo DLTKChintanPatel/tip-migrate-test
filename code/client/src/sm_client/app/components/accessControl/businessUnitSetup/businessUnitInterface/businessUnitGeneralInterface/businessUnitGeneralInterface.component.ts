@@ -30,7 +30,7 @@ import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../../businessUnitSetup.service";
 import { BusinessUnitInterfaceCommonController } from "../businessUnitInterfaceCommon.controller";
 import { BusinessUnitGeneralInterfaceService } from "./businessUnitGeneralInterface.service";
-
+import { EncryptDecryptService } from "../../../../../sharedTools/encryptdecrypt.service";
 
 
 @Component({
@@ -67,6 +67,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     screenIsViewOnly: boolean;
     authTypes: {bearerSamlToken: string, basicAuth: string};
     samlProviders: {okta: string, azure: string, other: string};
+    encryptDecryptService: EncryptDecryptService;
    
 
     securityGroupFindForm = new LazyLoadedChildHelper<SecurityGroupFindFormComponent>();
@@ -81,9 +82,10 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     constructor(private businessUnitGeneralInterfaceService: BusinessUnitGeneralInterfaceService
         ,public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService,
-         businessUnitSetupService: BusinessUnitSetupService) {
-
+         businessUnitSetupService: BusinessUnitSetupService, encryptDecryptService : EncryptDecryptService) {
+        
         super("businessUnitGeneralInterface", domain, tipSharedService, businessUnitSetupService);
+        this.encryptDecryptService = encryptDecryptService;
     }
     ngOnInit(): void {
         super.onInit();
@@ -206,6 +208,10 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
                 if (this.interfaceProfiles) {
                     this.interfaceProfiles = this.interfaceProfiles.map(row => {
                         this.updateTimeZone(row);
+                        console.log("interface profile row ===>>", row);
+                        if(!isNullOrEmpty(row.schemaPassword)){
+                            row.schemaPassword = this.encryptDecryptService.decrypt("passphrase", row.schemaPassword);
+                        }
                         row.erpProperties = JSON.parse(row.erpPropertiesString);
                         if (row.mrpType === 'SAP' && !row.erpProperties) {
                             row.erpProperties = {
@@ -373,6 +379,9 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             }
             if (params.timeZoneInfo) {
                 params.timeZoneId = params.timeZoneInfo.zoneId;
+            }
+            if(params.schemaPassword){
+                params.schemaPassword = this.encryptDecryptService.encrypt("passphrase",params.schemaPassword);
             }
             params.notifiTemplt = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DEFAULT_ERROR_NOTIFICATION_TEMPLATE_FOR_INTERFACE;
             this.businessUnitGeneralInterfaceService.saveInterFaceProfile(params).subscribe(data => {
@@ -862,12 +871,17 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     notificationTemplateGridClickOK(template) {
         if (template) {
             this.interfaceProfileEdited.notifiTemplt = template.description;
+            if(!isNullOrEmpty(this.interfaceProfileEdited.schemaPassword)){
+                this.interfaceProfileEdited.schemaPassword = this.encryptDecryptService.encrypt("passphrase",this.interfaceProfileEdited.schemaPassword);
+            }
             let params = {
                 ...this.interfaceProfileEdited
             };
             this.businessUnitGeneralInterfaceService.saveInterFaceProfile(params).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }else {
+                    this.getInterfaceProfile();
                 }
             });
         }
