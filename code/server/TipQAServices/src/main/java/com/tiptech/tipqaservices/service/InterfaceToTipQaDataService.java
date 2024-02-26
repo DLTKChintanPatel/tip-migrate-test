@@ -3068,7 +3068,8 @@ public class InterfaceToTipQaDataService {
                     EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true)) ||
                     EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())
             || (agentInfo.getMrpType().equals(
-                    EnumTypes.MRP_TYPE.D365.getValue()) && d365ToQAOptions != null && d365ToQAOptions.traceabilityAssignment == true)) {
+                    EnumTypes.MRP_TYPE.D365.getValue()) && d365ToQAOptions != null &&
+                    d365ToQAOptions.traceabilityAssignment != null && d365ToQAOptions.traceabilityAssignment)) {
                 // Commented out this log as per discussion that we need to remove excessive logging
 //                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
 //                        "0 Records have been processed by the Work Order SN Agent");
