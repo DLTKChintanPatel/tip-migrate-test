@@ -364,12 +364,12 @@ public class WorkOrderDAO extends BaseDAO {
         if( stepOrder != null) {
             sql.append("  and (STEP_ORDER = :stepOrder) \n");
         } else {
-            sql.append("  and (STEP_ORDER IS NULL OR STEP_ORDER = '') \n");
+            sql.append("  and (STEP_ORDER IS NULL) \n");
         }
         if( stepOrderSub != null) {
             sql.append("  and (STEP_ORDER_SUB = :stepOrderSub) \n");
         } else {
-            sql.append("  and (STEP_ORDER_SUB IS NULL OR STEP_ORDER_SUB = '') \n");
+            sql.append("  and (STEP_ORDER_SUB IS NULL) \n");
         }
         sql.append("  and business_unit in (:businessUnit, :masterBusinessUnit) \n");
         sql.append("  ) \n");

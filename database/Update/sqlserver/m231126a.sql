@@ -12,6 +12,7 @@ DECLARE @filename varchar(10);
 DECLARE @res int;
 DECLARE @cnt int;
 DECLARE @ex int;
+DECLARE @dupKey int;
 
 SELECT @filename = 'm231126a';
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
@@ -60,6 +61,15 @@ BEGIN
 	SET @ex = dbo.indexExists('DM_WHERE_USED', 'DM_WHERE_USED001');
 	IF @ex < 1
 	BEGIN
+		SELECT @dupKey = COUNT(*)
+		FROM (
+		SELECT COUNT(*) as counts FROM DM_WHERE_USED  GROUP BY AT_SN, MODULE_CODE, BUSINESS_UNIT
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		IF @dupKey > 0
+			begin
+				THROW 50001, 'Cannot CREATE UNIQUE INDEX. DM_WHERE_USED table has multiple records for AT_SN, MODULE_CODE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+			end;
 	    CREATE UNIQUE INDEX DM_WHERE_USED001 ON DM_WHERE_USED (AT_SN, MODULE_CODE, BUSINESS_UNIT);
 	END;
 	

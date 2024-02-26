@@ -603,6 +603,8 @@ public class BusinessUnitService {
                 businessUnitExt.getPrvntNonHostStepLaborChrg() == null ? "F" : businessUnitExt.getPrvntNonHostStepLaborChrg());
         businessUnitExt.setEnableEmailAgent(
                 businessUnitExt.getEnableEmailAgent() == null ? "F" : businessUnitExt.getEnableEmailAgent());
+        businessUnitExt.setSuppHostOrderForCompleted(isNullorEmpty(businessUnitExt.getSuppHostOrderForCompleted()) ? "F" : businessUnitExt.getSuppHostOrderForCompleted());
+        businessUnitExt.setSuppHostOrderForWip(isNullorEmpty(businessUnitExt.getSuppHostOrderForWip()) ? "F" : businessUnitExt.getSuppHostOrderForWip());
     }
     
     public getToolForBuCreateRequestDTO getToolForBuCreate(BaseRequestDTO req){

@@ -5,13 +5,23 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.util.List;
+
 /**
  *
  * @author rs
  */
 public class NonconformListRequestDTO extends BaseRequestDTO{
     private String partNumber;
-    private String serialNumber;
+    private List<String> serialList;
+
+    public List<String> getSerialList() {
+        return serialList;
+    }
+
+    public void setSerialList(List<String> serialList) {
+        this.serialList = serialList;
+    }
 
     public String getPartNumber() {
         return partNumber;
@@ -19,13 +29,5 @@ public class NonconformListRequestDTO extends BaseRequestDTO{
 
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
-    }
-
-    public String getSerialNumber() {
-        return serialNumber;
-    }
-
-    public void setSerialNumber(String serialNumber) {
-        this.serialNumber = serialNumber;
     }
 }

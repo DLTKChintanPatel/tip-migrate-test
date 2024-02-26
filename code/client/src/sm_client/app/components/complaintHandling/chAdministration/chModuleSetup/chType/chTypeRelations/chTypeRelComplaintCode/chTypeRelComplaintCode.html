@@ -6,11 +6,11 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button id='chTypeRelComplaintCodeButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.relationDataEdited == true || (selectedRelation && selectedRelation.businessUnit != userData.businessUnit) || relationIsScreenReadOnly"
+                <button id='chTypeRelComplaintCodeButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.relationDataEdited == true ||  relationIsScreenReadOnly"
                     (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='chTypeRelComplaintCodeButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.relationDataEdited == true || relationIsScreenReadOnly || disableDeleteButton || (selectedRelation && selectedRelation.businessUnit != userData.businessUnit)"
+                <button id='chTypeRelComplaintCodeButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.relationDataEdited == true || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>

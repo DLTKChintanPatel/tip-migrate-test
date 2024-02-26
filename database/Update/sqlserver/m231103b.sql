@@ -14,7 +14,8 @@
 DECLARE @filename varchar(10);
 DECLARE @res int;
 DECLARE @cnt int;
-DECLARE @ex int
+DECLARE @ex int;
+DECLARE @dupKey int;
 
 SELECT @filename = 'm231103b';
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
@@ -63,6 +64,17 @@ BEGIN
 	SET @ex = dbo.indexExists('G_LOCATION_FACTORY_REL', 'G_LOCATION_FACTORY_REL001');
 	IF @ex < 1
 	BEGIN
+		SELECT @dupKey = COUNT(*)
+		FROM (
+		SELECT COUNT(*) as counts FROM G_LOCATION_FACTORY_REL  GROUP BY LOCATE_CODE, FACTORY_CODE, BUSINESS_UNIT
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+
+		IF @dupKey > 0
+			BEGIN
+				THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_LOCATION_FACTORY_REL table has multiple records for LOCATE_CODE, FACTORY_CODE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+			END;
+
 	    CREATE UNIQUE INDEX G_LOCATION_FACTORY_REL001 ON G_LOCATION_FACTORY_REL (LOCATE_CODE, FACTORY_CODE, BUSINESS_UNIT);
 	END;
 	
@@ -85,6 +97,17 @@ BEGIN
 	SET @ex = dbo.indexExists('G_LOCATION_WORK_CENTER_REL', 'G_LOCATION_WORK_CENTER_REL001');
 	IF @ex < 1
 	BEGIN
+		SELECT @dupKey = COUNT(*)
+		FROM (
+		SELECT COUNT(*) as counts FROM G_LOCATION_WORK_CENTER_REL  GROUP BY LOCATE_CODE, WORK_CENTER, BUSINESS_UNIT
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+
+		IF @dupKey > 0
+			BEGIN
+				THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_LOCATION_WORK_CENTER_REL table has multiple records for LOCATE_CODE, WORK_CENTER, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+			END;
+
 	    CREATE UNIQUE INDEX G_LOCATION_WORK_CENTER_REL001 ON G_LOCATION_WORK_CENTER_REL (LOCATE_CODE, WORK_CENTER, BUSINESS_UNIT);
 	END;
 	
