@@ -42,16 +42,8 @@ export class PoLineService {
                 "alignment": 'center',
                 "dataField": 'clauseCode',
                 "caption":   lang.CLAUSE_ID,
-                "lookup": {
-                    "dataSource": function (options) {
-                        var dataSourceConfiguration = {
-                            "store": purchasingDetailService.clauseList
-                        };
-                        return dataSourceConfiguration;
-                    },
-                    "valueExpr":   'clauseCode',
-                    "displayExpr": 'clauseCode'
-                }
+                "cellTemplate": "clauseIdViewTemplate",
+                "editCellTemplate": "clauseIdEditTemplate",
             },
             {
                 "alignment": 'center',

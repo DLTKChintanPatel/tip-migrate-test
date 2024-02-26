@@ -249,6 +249,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         //Now Populating all Stg Personnel Info into Database.
         for(StgPersonnel stgPersonnel: stgPersonnelList) {
             StgPersonnelBum stgPersonnelBum = relationalBumRec.get(stgPersonnel.getLoginid());
+            stgPersonnelBum.setHostLastImportDate(hostLastImportDate);
             saveStgPersonnel(stgPersonnel, logDTO, stgPersonnelBum);
             Date hostRecordDate = stgPersonnel.getHostLastModifiedDate();
             if(hostRecordDate!=null) {

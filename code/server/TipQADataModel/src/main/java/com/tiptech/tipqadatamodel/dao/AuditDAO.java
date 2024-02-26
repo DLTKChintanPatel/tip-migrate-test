@@ -1113,16 +1113,16 @@ public class AuditDAO extends BaseDAO{
         sql.append("AM_COMM_CRIT_PK \n");
         sql.append(" FROM AM_COMM_CRIT \n");
         sql.append(" WHERE AM_COMM_CRIT.BUSINESS_UNIT IN :businessUnitList \n");
-        
-        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            sql.append(" AND ROWNUM = 1 \n");
-        }
                 
         if(!StringHelper.isNullorEmpty(critCode)){
             sql.append("and AM_COMM_CRIT.CRIT_CODE = :critCode \n");
         }
  
         sql.append(" ORDER BY AM_COMM_CRIT.CRIT_REV desc \n");
+
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("FETCH FIRST 1 ROW ONLY\n");
+        }
         
          Session session = sessionFactory.getCurrentSession();
          NativeQuery query = session.createNativeQuery(sql.toString());

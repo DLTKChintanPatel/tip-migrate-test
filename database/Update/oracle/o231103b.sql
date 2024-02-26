@@ -16,8 +16,10 @@ DECLARE
 	res NUMBER;
 	object_exists EXCEPTION;
 	column_exists EXCEPTION;
+	duplicate_keys_found EXCEPTION;
 	PRAGMA EXCEPTION_INIT(object_exists, -955);
 	PRAGMA EXCEPTION_INIT(column_exists, -1430);
+	PRAGMA EXCEPTION_INIT(duplicate_keys_found, -1452);
 	
 BEGIN
 	filename := 'o231103b';
@@ -70,6 +72,8 @@ BEGIN
 				ON G_LOCATION_FACTORY_REL (LOCATE_CODE, FACTORY_CODE, BUSINESS_UNIT)';
 			EXCEPTION
 				WHEN object_exists THEN NULL;
+				WHEN duplicate_keys_found THEN
+					RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. G_LOCATION_FACTORY_REL table has multiple records for LOCATE_CODE, FACTORY_CODE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
 		END;
 	  	  
 
@@ -111,6 +115,8 @@ BEGIN
 				ON G_LOCATION_WORK_CENTER_REL (LOCATE_CODE, WORK_CENTER, BUSINESS_UNIT)';
 			EXCEPTION
 				WHEN object_exists THEN NULL;
+				WHEN duplicate_keys_found THEN
+					RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. G_LOCATION_WORK_CENTER_REL table has multiple records for LOCATE_CODE, WORK_CENTER, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.');
 		END;
 	  	  
 

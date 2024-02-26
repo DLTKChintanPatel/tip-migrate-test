@@ -3,7 +3,7 @@
     <div class="row ">
         <div class="col-md-8 col-xs-12">
             <button id='programToPlanApprovalRelationFormViewButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()"
-            (click)="openLoginIdFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            (click)="insertMultiplePlanApprRel()">{{vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
@@ -56,7 +56,7 @@
 
 <ng-template #loginIdEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedRelation.loginid" [maxLength]="8" (onValueChanged)="onLoginIdValueChanged($event)" >
+        <dx-text-box [value]="options.data.loginid" [maxLength]="8" (onValueChanged)="onLoginIdValueChanged($event)" >
         </dx-text-box>
         <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
