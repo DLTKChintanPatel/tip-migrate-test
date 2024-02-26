@@ -346,7 +346,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         };
         gridConfig.onRowUpdating = (e) =>{
             $log.info('onRowUpdating', e);
-            if ((e.oldData.assignTo != e.newData.assignTo) && e.newData.assignTo) {
+            if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
                 let params = {
                     "loginId":      e.newData.assignTo,
                     "businessUnit": this.userData.businessUnit
