@@ -52,6 +52,12 @@ public class DatabaseConnection {
     public static String severTimeZoneId = TimeZone.getDefault().getID();
     private static boolean checkConnectionFromDeployedCredential = true;
 
+    public static ResultSet executeSql(Connection connection, String sql) throws SQLException {
+        Statement stmt = connection.createStatement();
+        ResultSet resultSet = stmt.executeQuery(sql);
+        return resultSet;
+    }
+
     public static void runSql(Connection connection, String sql) throws SQLException {
         Statement stmt = connection.createStatement();
         stmt.execute(sql);
