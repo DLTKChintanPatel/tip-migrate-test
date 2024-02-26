@@ -50,7 +50,7 @@ public class TriggerService {
         if("oracle".equalsIgnoreCase(connectionSettings.getDatabaseType())) {
             sql = "SELECT COUNT(*) FROM ALL_TABLES WHERE OWNER = '" + connectionSettings.getUserName() + "' AND TABLE_NAME = '" + tableName + "'";
         } else {
-            sql = "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = '" + connectionSettings.getUserName() + "' AND TABLE_NAME = '" + tableName + "'";
+            sql = "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = '" + tableName + "'";
         }
         ResultSet rs = DatabaseConnection.executeSql(connection, sql);
         rs.next();
