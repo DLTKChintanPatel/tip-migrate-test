@@ -149,7 +149,8 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
     getNewRecord(userData: any) {
         return {
             "businessUnit":         userData.businessUnit,
-            "rstatus":              'A'
+            "rstatus":              'A',
+            "revisedBy":            userData.loginId
         };
     }
 

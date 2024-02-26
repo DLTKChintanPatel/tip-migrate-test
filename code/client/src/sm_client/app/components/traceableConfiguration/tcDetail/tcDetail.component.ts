@@ -5683,7 +5683,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         let upperLevelElementIdList = [];
         let lowerLevelElementIdList = [];
         if (this.lookUpUIElementById) {
-            for (let key in this.lookUpUIElementById) {
+            for (let key of this.lookUpUIElementById.keys()) {
                 if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
                     let upperLevelElement = this.upperLevelView.find(item => item.elementId && item.elementId == key);
                     let lowerLevelElement = this.lowerLevelView.find(item => item.elementId && item.elementId == key);
@@ -5735,7 +5735,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     assignCustomDataToElement(dataFromDb) {
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
-                for (let key in this.lookUpUIElementById) {
+                for (let key of this.lookUpUIElementById.keys()) {
                     if (dataFromDb[i].elementId == this.lookUpUIElementById.get(key).elementId) {
                         switch (this.lookUpUIElementById.get(key).elementType) {
                             case 'input':
@@ -6162,7 +6162,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number(this.customElementData[key]);
+                            data.numberValue = !isNullOrEmptyZeroAsNotNull(this.customElementData[key])? Number(this.customElementData[key]): this.customElementData[key];
                             this.setRequiredCustomElementFieldLabelForWarning(data.numberValue, data.elementId);
                             this.toleranceValidation(data.numberValue, data.elementId);
                             break;
@@ -6395,9 +6395,16 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             // Check Lower Level
             for (let id in this.domain.tcLowerLevelList) {
                 for (let key in this.domain.tcLowerLevelList[id]) {
-                    this.setRequiredCustomElementFieldLabelForWarning(this.domain.tcLowerLevelList[id][key], key);
-                    if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).elementType == "number") {
-                        this.toleranceValidation(this.domain.tcLowerLevelList[id][key], key);
+                    let elementkey;
+                    let lowerLevelCustomElementId = this.domain.lowerLevelCustomElementIds.find(item => item && item.toString() == key);
+                    if (lowerLevelCustomElementId) {
+                        elementkey = lowerLevelCustomElementId;
+                    } else {
+                        elementkey = key;
+                    }
+                    this.setRequiredCustomElementFieldLabelForWarning(this.domain.tcLowerLevelList[id][key], elementkey);
+                    if (this.lookUpUIElementById.get(elementkey) && this.lookUpUIElementById.get(elementkey).elementType == "number") {
+                        this.toleranceValidation(this.domain.tcLowerLevelList[id][key], elementkey);
                     }
                 }
             }

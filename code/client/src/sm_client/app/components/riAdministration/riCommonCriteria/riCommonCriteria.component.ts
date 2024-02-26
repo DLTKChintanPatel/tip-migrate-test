@@ -138,6 +138,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
             this.domain.headerDisable = false;
             this.domain.selectedListRow = lodash.cloneDeep(this.domain.originalRecord);
             this.domain.dispatchEvent('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED');
+            this.domain.customDataEdited = false;
         });
     }
 

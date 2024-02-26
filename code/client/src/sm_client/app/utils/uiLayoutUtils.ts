@@ -215,6 +215,22 @@ class UiLayoutUtils {
         });
     }
 
+    // disable flow over icon 
+    disableFlowOverIcon(elements: TipQaUiElement[]): void  {
+        elements.forEach(element => {
+            element.isFlowOverIconDisabled = true;
+            element.canFlowOver = false;
+            element.orignalCanFlowOver = false;
+        });
+    }
+
+    // enable flow over icon 
+    enableFlowOverIcon(elements: TipQaUiElement[]): void  {
+        elements.forEach(element => {
+            element.isFlowOverIconDisabled = false;
+        });
+    }
+
     // if dataSource for a element is null/undefined, setting and empty object; Also setting the default value in model if exist.
     setEmptyDataSourceIfNullAndDefaultValues(elements: TipQaUiElement[]): void {
         elements.forEach(element => {
@@ -327,13 +343,31 @@ class UiLayoutUtils {
     setValidationIconDisableForAdminDrawerAndEnableForOtherViews(drawerView, otherViews) {
         if (!isNullOrUndefined(drawerView)) {
             this.disableValidationIcons(drawerView);
+            this.disableFlowOverIcon(drawerView);
         }
         if (!isObjectNullOrEmpty(otherViews)) {
             otherViews.forEach(view => {
                 this.enableValidationIcons(view);
+                this.enableFlowOverIcon(view);
             });
         }
     }
+
+    updateVlidationIconAndFlowOverIconStatus(elementView: TipQaUiElement, isAdminDrowerElement: boolean ){
+        if(!isNullOrUndefined(elementView)){
+            if(isAdminDrowerElement){
+                elementView.isValidationIconDisabled = true;
+                elementView.isFlowOverIconDisabled = true;
+                elementView.canFlowOver = false;
+                elementView.orignalCanFlowOver = false;
+            }else{
+                elementView.isValidationIconDisabled = false;
+                elementView.isFlowOverIconDisabled = false;
+            }
+        }
+    }
+
+
 }
 
 export const uiLayoutUtils = new UiLayoutUtils();

@@ -118,3 +118,4 @@ code/tools/CleanDBTool/CleanDBToolApplication/target/
 code/tools/CryptoUtility/target/
 code/tools/DbUpdater/DBUpdaterApplication/target/
 code/tools/SQLViewUtilty/SQLViewUtiltyApplication/target/
+*.iml

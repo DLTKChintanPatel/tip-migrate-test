@@ -223,8 +223,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDownComponent.componentSetter(element);
     }
-    @ViewChild("htmlEditor") resultsHtmlEditor: DxHtmlEditorComponent;
-    @ViewChild("htmlEditor") remarksHtmlEditor: DxHtmlEditorComponent;
+    @ViewChild('resultsHtmlEditor') resultsHtmlEditor: DxHtmlEditorComponent;
+    @ViewChild('remarksHtmlEditor') remarksHtmlEditor: DxHtmlEditorComponent;
     operationFindFormParams: any = {};
     lookUpParams: any = {};
     inspectionQuantity: number;
@@ -272,7 +272,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.loadSnSetup();
         this.addNewDefCode = false;
         this.copyNewDefCode = false;
-        this.setEditorConfig();
+      
     }
 
     ngOnDestroy(): void {
@@ -281,6 +281,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     ngAfterViewInit(): void {
         this.initAttachSettingsObjects();
+        this.setEditorConfig();
     }
 
     initMiscProperties(): void {

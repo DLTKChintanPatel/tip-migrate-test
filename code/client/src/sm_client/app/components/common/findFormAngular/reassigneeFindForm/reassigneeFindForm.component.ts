@@ -9,14 +9,14 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { ApprovalIdsComponent } from '../approvalIds/approvalIds.component';
 import lodash from 'lodash';
 import { CommodityFindFormComponent } from '../commodityFindForm/commodityFindForm.component';
 import { ModelNumberFindFormComponent } from '../modelNumberFindForm/modelNumberFindForm.component';
 import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroups.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import {  showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
   selector: 'tip-reassignee-find-form',
@@ -329,7 +329,9 @@ export class ReassigneeFindFormComponent implements OnInit {
         "RSK_APPROVALS_NO_DEFAULT",
         "RSK_APPROVAL",
         "RSK_APPROVALS",
-        "CM_APPROVAL"];
+        "CM_APPROVAL",
+        "DM_DEPT_TO_APPROVAL",
+        "DM_ESC"];
         if (fromModuleScreens.includes(this.fromModuleScreen)) {
             this.PersonApprovalFindFormComponent.hideFindForm();
             if (this.fromModuleScreen == "CA_APPROVALS") {
@@ -637,7 +639,9 @@ export class ReassigneeFindFormComponent implements OnInit {
     }
 
     removeNewlyAddedContact(){
-        this.defaultContacts.pop();
+        if (!isNullOrUndefined(this.defaultContacts) && this.defaultContacts.size() > 0) {
+            this.defaultContacts.pop();
+        }
     }
     reassignCmntCancelClick() {
         this.reassignComntText = "";
@@ -654,7 +658,9 @@ export class ReassigneeFindFormComponent implements OnInit {
             this.parentScope.cancelReassignModal();
         }
         ($(this.reassignModel.nativeElement) as any).modal('hide');
-        this.removeNewlyAddedContact();
+        if(!isNullOrEmpty(this.defaultContacts)) {
+            this.removeNewlyAddedContact();
+        }
     }
     reassignCmntOkClick() {
         let modules: string[] = [ 'NC', 'CA', 'APQ', 'RSK', 'FME', 'CH', 'CM' ];
@@ -680,7 +686,9 @@ export class ReassigneeFindFormComponent implements OnInit {
             this.reassign();
         }
 
-        this.removeNewlyAddedContact();
+        if(!isNullOrEmpty(this.defaultContacts)) {
+            this.removeNewlyAddedContact();
+        }
     }
 
     reassign() {

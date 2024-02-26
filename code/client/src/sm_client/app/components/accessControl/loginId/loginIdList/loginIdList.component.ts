@@ -23,6 +23,7 @@ import { LoginIdService } from "../loginId.service";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import { LoginIdDTO } from "src/sm_client/app/common/dataservice/dto/loginIdDTO.model";
 import { LoginIdMassUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdMassUpdateRequestDTO.model";
+import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 
 
 
@@ -322,7 +323,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         };
 
         firstValueFrom(this.loginIdListService.massUpdateAcIdBum(params)).then(data => {
-            let message = data.message;
+            let message = !isNullOrUndefined(data)? data.message : null;
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

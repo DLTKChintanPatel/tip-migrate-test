@@ -14,6 +14,7 @@ import { IpCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/datase
 import { SaveMultipleIpSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleIpSpecCritRequestDTO.model';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { SpecificCriteriaService } from './specificCriteria.service';
+import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
  
 export class SpecificCriteriaCommonController extends BaseComponentController {
     domain: SpecificCriteriaDomain;
@@ -290,7 +291,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                         this.handleValidationErrors( data.message );
                     }
                 } else {
-                    this.updateDmWhereUsedList();
+                    this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
                     this.domain.currentSelectedRecord = data.critRecord;
                     this.domain.copycurrentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     this.updateRecordInGrid(data.critRecord, this.filterBy.bind(this));
@@ -498,15 +499,5 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
         this.domain.record.stepOrderSub = prevRecord.stepOrderSub;
         this.domain.record.partRevision = prevRecord.partRevision;
         this.domain.record.customerNumber = prevRecord.customerNumber;
-    }
-
-    updateDmWhereUsedList(): void {
-        let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
-        dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-        });
-        this.instructionAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrp;
-        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

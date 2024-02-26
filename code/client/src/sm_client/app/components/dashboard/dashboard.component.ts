@@ -2041,7 +2041,7 @@ export class DashboardComponent
             dataGrid.selectRows([findRow], false);
         } else {
             let params = {
-                loginid: this.userData.loginId,
+                loginid: this.reqLoginId,
                 businessUnit: this.userData.businessUnit,
                 displayOrder: this.trendGridData.length + 1,
                 itemId: selectedRow.itemId,

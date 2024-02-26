@@ -11,6 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
+DECLARE @dupKey int
 select @filename = 'm240118h'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
@@ -68,7 +69,16 @@ Begin
     SET @ex = dbo.indexExists('CA_6M_POPUP', 'CA_6M_POPUP_PK');
     IF @ex < 1
     BEGIN
-        CREATE UNIQUE INDEX CA_6M_POPUP_PK ON CA_6M_POPUP (CA_6M_POPUP_PK);
+        SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM CA_6M_POPUP GROUP BY CA_6M_POPUP_PK
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. CA_6M_POPUP table has multiple records for CA_6M_POPUP_PK. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX CA_6M_POPUP_PK ON CA_6M_POPUP (CA_6M_POPUP_PK);
     END;
 
 
@@ -81,7 +91,16 @@ Begin
     SET @ex = dbo.indexExists('CM_APPROVALS', 'CM_APPROVALS001');
     IF @ex < 1
     BEGIN
-        CREATE UNIQUE INDEX CM_APPROVALS001 ON CM_APPROVALS ( CM_TYPE, GROUP_ID, LOCATE_CODE, BUSINESS_UNIT );
+        SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM CM_APPROVALS GROUP BY CM_TYPE, GROUP_ID, LOCATE_CODE, BUSINESS_UNIT
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. CM_APPROVALS table has multiple records for CM_TYPE, GROUP_ID, LOCATE_CODE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX CM_APPROVALS001 ON CM_APPROVALS ( CM_TYPE, GROUP_ID, LOCATE_CODE, BUSINESS_UNIT );
     END;
 
 
@@ -94,7 +113,16 @@ Begin
     SET @ex = dbo.indexExists('CM_TYPE_TASK_PLAN_TMPLT', 'CM_TYPE_TASK_PLAN_TMPLT001');
     IF @ex < 1
     BEGIN
-        CREATE UNIQUE INDEX CM_TYPE_TASK_PLAN_TMPLT001 ON CM_TYPE_TASK_PLAN_TMPLT ( CM_TYPE, TEMPLATE_NAME, BUSINESS_UNIT );
+        SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM CM_TYPE_TASK_PLAN_TMPLT GROUP BY CM_TYPE, TEMPLATE_NAME, BUSINESS_UNIT
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. CM_TYPE_TASK_PLAN_TMPLT table has multiple records for CM_TYPE, TEMPLATE_NAME, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX CM_TYPE_TASK_PLAN_TMPLT001 ON CM_TYPE_TASK_PLAN_TMPLT ( CM_TYPE, TEMPLATE_NAME, BUSINESS_UNIT );
     END;
 
 
@@ -107,7 +135,16 @@ Begin
     SET @ex = dbo.indexExists('CM_TYPE_RPT_TYPE_REL', 'CM_TYPE_RPT_TYPE_REL001');
     IF @ex < 1
     BEGIN
-        CREATE UNIQUE INDEX CM_TYPE_RPT_TYPE_REL001 ON CM_TYPE_RPT_TYPE_REL ( CM_TYPE, CM_RPT_TYPE, BUSINESS_UNIT );
+        SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM CM_TYPE_RPT_TYPE_REL GROUP BY CM_TYPE, CM_RPT_TYPE, BUSINESS_UNIT
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. CM_TYPE_RPT_TYPE_REL table has multiple records for CM_TYPE, CM_RPT_TYPE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX CM_TYPE_RPT_TYPE_REL001 ON CM_TYPE_RPT_TYPE_REL ( CM_TYPE, CM_RPT_TYPE, BUSINESS_UNIT );
     END;
 
     
@@ -115,7 +152,16 @@ Begin
 	set @ex = dbo.indexExists('EXTERNAL_CLOCK_DATA', 'EXTERNAL_CLOCK_DATA_PK');
 	if @ex < 1
 	begin
-	    CREATE UNIQUE INDEX EXTERNAL_CLOCK_DATA_PK ON EXTERNAL_CLOCK_DATA (EXTERNAL_CLOCK_DATA_PK);
+	    SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM EXTERNAL_CLOCK_DATA GROUP BY EXTERNAL_CLOCK_DATA_PK
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. EXTERNAL_CLOCK_DATA table has multiple records for EXTERNAL_CLOCK_DATA_PK. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX EXTERNAL_CLOCK_DATA_PK ON EXTERNAL_CLOCK_DATA (EXTERNAL_CLOCK_DATA_PK);
 	end;
 
 
@@ -128,7 +174,7 @@ Begin
     SET @ex = dbo.indexExists('G_DM_VENDOR_REL_HIST', 'G_DM_VENDOR_REL_HIST001');
     IF @ex < 1
     BEGIN
-        CREATE UNIQUE INDEX G_DM_VENDOR_REL_HIST001 ON G_DM_VENDOR_REL_HIST (SUPPLIER, SITE_CODE, BUSINESS_UNIT, G_DM_VENDOR_REL_PK, SUPPLIER_REVISION);
+        CREATE INDEX G_DM_VENDOR_REL_HIST001 ON G_DM_VENDOR_REL_HIST (SUPPLIER, SITE_CODE, BUSINESS_UNIT, G_DM_VENDOR_REL_PK, SUPPLIER_REVISION);
     END;
 
 
@@ -141,7 +187,16 @@ Begin
     SET @ex = dbo.indexExists('G_MANUFACTURING_CHANGE_RECORD', 'G_MANUFACTURING_CHANGE_REC001');
     IF @ex < 1
     BEGIN
-        CREATE UNIQUE INDEX G_MANUFACTURING_CHANGE_REC001 ON G_MANUFACTURING_CHANGE_RECORD (PLAN_NUMBER, PLAN_REVISION, CHANGE_EVENT, BUSINESS_UNIT);
+        SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM G_MANUFACTURING_CHANGE_RECORD GROUP BY PLAN_NUMBER, PLAN_REVISION, CHANGE_EVENT, BUSINESS_UNIT
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_MANUFACTURING_CHANGE_RECORD table has multiple records for PLAN_NUMBER, PLAN_REVISION, CHANGE_EVENT, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX G_MANUFACTURING_CHANGE_REC001 ON G_MANUFACTURING_CHANGE_RECORD (PLAN_NUMBER, PLAN_REVISION, CHANGE_EVENT, BUSINESS_UNIT);
     END;
 
     
@@ -149,7 +204,16 @@ Begin
 	set @ex = dbo.indexExists('G_OPERATION', 'GOPERATION001');
 	if @ex < 1
 	begin
-        CREATE UNIQUE INDEX GOPERATION001 ON G_OPERATION (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT);
+        SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM G_OPERATION GROUP BY OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_OPERATION table has multiple records for OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX GOPERATION001 ON G_OPERATION (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT);
 	end;
 
 
@@ -157,7 +221,16 @@ Begin
 	set @ex = dbo.indexExists('G_OPERATION_HIST', 'G_OPERATION_HIST001');
 	if @ex < 1
 	begin
-        CREATE UNIQUE INDEX G_OPERATION_HIST001 ON G_OPERATION_HIST (OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT);
+        SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM G_OPERATION_HIST GROUP BY OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_OPERATION_HIST table has multiple records for OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX G_OPERATION_HIST001 ON G_OPERATION_HIST (OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT);
 	end;
 
 
@@ -165,7 +238,16 @@ Begin
 	set @ex = dbo.indexExists('G_OPERATION_TO_SKILL', 'G_OPERATION_TO_SKILL001');
 	if @ex < 1
 	begin
-        CREATE UNIQUE INDEX G_OPERATION_TO_SKILL001 ON G_OPERATION_TO_SKILL (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, SKILL_LEVEL, BUSINESS_UNIT);
+        SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM G_OPERATION_TO_SKILL GROUP BY OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, SKILL_LEVEL, BUSINESS_UNIT
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_OPERATION_TO_SKILL table has multiple records for OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, SKILL_LEVEL, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX G_OPERATION_TO_SKILL001 ON G_OPERATION_TO_SKILL (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, SKILL_LEVEL, BUSINESS_UNIT);
 	end;
 
 
@@ -173,7 +255,16 @@ Begin
 	set @ex = dbo.indexExists('G_OPERATION_TO_SN_DEFECT', 'G_OPERATION_TO_SN_DEFECT001');
 	if @ex < 1
 	begin
-        CREATE UNIQUE INDEX G_OPERATION_TO_SN_DEFECT001 ON G_OPERATION_TO_SN_DEFECT (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT);
+        SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM G_OPERATION_TO_SN_DEFECT GROUP BY OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_OPERATION_TO_SN_DEFECT table has multiple records for OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX G_OPERATION_TO_SN_DEFECT001 ON G_OPERATION_TO_SN_DEFECT (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT);
 	end;
 
 
@@ -181,7 +272,16 @@ Begin
 	set @ex = dbo.indexExists('G_OPERATION_TO_SN_DEFECT', 'G_OPERATION_TO_SN_DEFECT001');
 	if @ex < 1
 	begin
-        CREATE UNIQUE INDEX G_OPERATION_TO_SN_DEFECT001 ON G_OPERATION_TO_SN_DEFECT (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT);
+        SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM G_OPERATION_TO_SN_DEFECT GROUP BY OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_OPERATION_TO_SN_DEFECT table has multiple records for OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX G_OPERATION_TO_SN_DEFECT001 ON G_OPERATION_TO_SN_DEFECT (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT);
 	end;
 
 
@@ -225,7 +325,16 @@ Begin
     set @ex = dbo.indexExists('Q_SAVED_QUERY_AC_ID_REL', 'Q_SAVED_QUERY_AC_ID_REL_PK');
 	if @ex < 1
 	begin
-	    CREATE UNIQUE INDEX Q_SAVED_QUERY_AC_ID_REL_PK ON Q_SAVED_QUERY_AC_ID_REL (Q_SAVED_QUERY_AC_ID_REL_PK);
+	    SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM Q_SAVED_QUERY_AC_ID_REL GROUP BY Q_SAVED_QUERY_AC_ID_REL_PK
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. Q_SAVED_QUERY_AC_ID_REL table has multiple records for Q_SAVED_QUERY_AC_ID_REL_PK. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX Q_SAVED_QUERY_AC_ID_REL_PK ON Q_SAVED_QUERY_AC_ID_REL (Q_SAVED_QUERY_AC_ID_REL_PK);
 	end;
 
 
@@ -233,7 +342,16 @@ Begin
     set @ex = dbo.indexExists('Q_SAVED_QUERY_SEC_GRP_REL', 'Q_SAVED_QUERY_SEC_GRP_REL_PK');
 	if @ex < 1
 	begin
-	    CREATE UNIQUE INDEX Q_SAVED_QUERY_SEC_GRP_REL_PK ON Q_SAVED_QUERY_SEC_GRP_REL (Q_SAVED_QUERY_SEC_GRP_REL_PK);
+	    SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM Q_SAVED_QUERY_SEC_GRP_REL GROUP BY Q_SAVED_QUERY_SEC_GRP_REL_PK
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. Q_SAVED_QUERY_SEC_GRP_REL table has multiple records for Q_SAVED_QUERY_SEC_GRP_REL_PK. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX Q_SAVED_QUERY_SEC_GRP_REL_PK ON Q_SAVED_QUERY_SEC_GRP_REL (Q_SAVED_QUERY_SEC_GRP_REL_PK);
 	end;
 
 
@@ -241,7 +359,16 @@ Begin
     set @ex = dbo.indexExists('RI_CLAUSE_TO_CRIT_EXT', 'RI_CLAUSE_TO_CRIT_EXT_PK');
 	if @ex < 1
 	begin
-	    CREATE UNIQUE INDEX RI_CLAUSE_TO_CRIT_EXT_PK ON RI_CLAUSE_TO_CRIT_EXT (RI_CLAUSE_TO_CRIT_PK);
+	    SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM RI_CLAUSE_TO_CRIT_EXT GROUP BY RI_CLAUSE_TO_CRIT_PK
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. RI_CLAUSE_TO_CRIT_EXT table has multiple records for RI_CLAUSE_TO_CRIT_PK. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX RI_CLAUSE_TO_CRIT_EXT_PK ON RI_CLAUSE_TO_CRIT_EXT (RI_CLAUSE_TO_CRIT_PK);
 	end;
 
 
@@ -286,7 +413,16 @@ Begin
     SET @ex = dbo.indexExists('STG_GT_CAL_RESULT', 'STG_GT_CAL_RESULT_PK');
     IF @ex < 1
     BEGIN
-        CREATE UNIQUE INDEX STG_GT_CAL_RESULT_PK ON STG_GT_CAL_RESULT (STG_GT_CAL_RESULT_ID);
+        SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM STG_GT_CAL_RESULT GROUP BY STG_GT_CAL_RESULT_ID
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. STG_GT_CAL_RESULT table has multiple records for STG_GT_CAL_RESULT_ID. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX STG_GT_CAL_RESULT_PK ON STG_GT_CAL_RESULT (STG_GT_CAL_RESULT_ID);
     END;
 
 
@@ -294,7 +430,16 @@ Begin
     SET @ex = dbo.indexExists('STG_GT_CAL_STD_USED', 'STG_GT_CAL_STD_USED_PK');
     IF @ex < 1
     BEGIN
-        CREATE UNIQUE INDEX STG_GT_CAL_STD_USED_PK ON STG_GT_CAL_STD_USED (STG_GT_CAL_STD_USED_ID);
+        SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM STG_GT_CAL_STD_USED GROUP BY STG_GT_CAL_STD_USED_ID
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. STG_GT_CAL_STD_USED table has multiple records for STG_GT_CAL_STD_USED_ID. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX STG_GT_CAL_STD_USED_PK ON STG_GT_CAL_STD_USED (STG_GT_CAL_STD_USED_ID);
     END;
 
 
@@ -302,7 +447,16 @@ Begin
     SET @ex = dbo.indexExists('STG_PERSONNEL_BUM_JOB', 'STG_PERSONNEL_BUM_JOB_PK');
     IF @ex < 1
     BEGIN
-        CREATE UNIQUE INDEX STG_PERSONNEL_BUM_JOB_PK ON STG_PERSONNEL_BUM_JOB (PERSONNEL_BUM_JOB_ID);
+        SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM STG_PERSONNEL_BUM_JOB GROUP BY PERSONNEL_BUM_JOB_ID
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. STG_PERSONNEL_BUM_JOB table has multiple records for PERSONNEL_BUM_JOB_ID. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX STG_PERSONNEL_BUM_JOB_PK ON STG_PERSONNEL_BUM_JOB (PERSONNEL_BUM_JOB_ID);
     END;
 
 
@@ -328,7 +482,16 @@ Begin
     SET @ex = dbo.indexExists('TCM_INVENTORY', 'TCM_INVENTORY0001');
     IF @ex < 1
     BEGIN
-        CREATE UNIQUE INDEX TCM_INVENTORY0001 ON TCM_INVENTORY (INVENTORY_ITEM_NUMBER, PART_NUMBER ,BUSINESS_UNIT);
+        SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM TCM_INVENTORY GROUP BY INVENTORY_ITEM_NUMBER, PART_NUMBER, BUSINESS_UNIT
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. TCM_INVENTORY table has multiple records for INVENTORY_ITEM_NUMBER, PART_NUMBER, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX TCM_INVENTORY0001 ON TCM_INVENTORY (INVENTORY_ITEM_NUMBER, PART_NUMBER, BUSINESS_UNIT);
     END;
 
     --G_VENDOR_SUBTIERS_HIST
@@ -352,7 +515,16 @@ Begin
     SET @ex = dbo.indexExists('Q_SAVED_QUERY_SEC_GRP_REL', 'Q_SAVED_QUERY_SEC_GRP_REL001');
     IF @ex < 1
     BEGIN
-        CREATE UNIQUE INDEX Q_SAVED_QUERY_SEC_GRP_REL001 ON Q_SAVED_QUERY_SEC_GRP_REL (Q_SAVED_QUERY_ID, AC_SECURITY_GROUP_PK);
+        SELECT @dupKey = COUNT(*)
+		FROM (
+		    SELECT COUNT(*) as counts FROM Q_SAVED_QUERY_SEC_GRP_REL GROUP BY Q_SAVED_QUERY_ID, AC_SECURITY_GROUP_PK
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		if @dupKey > 0
+		begin
+			THROW 50001, 'Cannot CREATE UNIQUE INDEX. Q_SAVED_QUERY_SEC_GRP_REL table has multiple records for Q_SAVED_QUERY_ID, AC_SECURITY_GROUP_PK combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+	    end;
+		CREATE UNIQUE INDEX Q_SAVED_QUERY_SEC_GRP_REL001 ON Q_SAVED_QUERY_SEC_GRP_REL (Q_SAVED_QUERY_ID, AC_SECURITY_GROUP_PK);
     END;
 
 

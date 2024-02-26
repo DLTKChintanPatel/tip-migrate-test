@@ -3068,7 +3068,8 @@ public class InterfaceToTipQaDataService {
                     EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true)) ||
                     EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())
             || (agentInfo.getMrpType().equals(
-                    EnumTypes.MRP_TYPE.D365.getValue()) && d365ToQAOptions != null && d365ToQAOptions.traceabilityAssignment == true)) {
+                    EnumTypes.MRP_TYPE.D365.getValue()) && d365ToQAOptions != null &&
+                    d365ToQAOptions.traceabilityAssignment != null && d365ToQAOptions.traceabilityAssignment)) {
                 // Commented out this log as per discussion that we need to remove excessive logging
 //                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
 //                        "0 Records have been processed by the Work Order SN Agent");
@@ -7131,8 +7132,19 @@ public class InterfaceToTipQaDataService {
                     riRecord.setHostOrderNumber("MULTIPLE");
 
                     if (currentReceiverNum != null && riRecord.getReceiverNum() != null) {
-                        String[] currentRecevierNumArr = currentReceiverNum.split("-");
-                        String[] riRecordReceiverNumArr = riRecord.getReceiverNum().split("-");
+                        String[] currentRecevierNumArr;
+                        String[] riRecordReceiverNumArr;
+                        if (currentReceiverNum.contains("-AS")) {
+                            currentRecevierNumArr = currentReceiverNum.split("-AS");
+                        } else {
+                            currentRecevierNumArr = currentReceiverNum.split("-");
+                        }
+                        if (riRecord.getReceiverNum().contains("-AS")) {
+                            riRecordReceiverNumArr = riRecord.getReceiverNum().split("-AS");
+
+                        } else {
+                            riRecordReceiverNumArr = riRecord.getReceiverNum().split("-");
+                        }
                         int currentReceiverNumLast = Integer.parseInt(currentRecevierNumArr[(currentRecevierNumArr.length - 1)]);
                         int riRecordReceiverNumLast = Integer.parseInt(riRecordReceiverNumArr[(riRecordReceiverNumArr.length - 1)]);
                         if (currentReceiverNumLast  > riRecordReceiverNumLast) {
@@ -10076,7 +10088,7 @@ stgSpecificCriteria.getSiteCode() : null,
                     boolean shouldProcessToNext = true;
                     if (maxProcess > 0) {
                         NcProcessToNextStatusResponseDTO statusChangeResponse = processNcToNextStatus(businessUnit, ncsn);
-                        if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType())) {
+                        if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType()) && !isNullorEmpty(statusChangeResponse.getMessage())) {
                             setErrorLogAndStatus(stgNcHeader, statusChangeResponse.getMessage(), logId, logs, agentInfo, stgNcDetails, serials);
                             continue;
                         }
@@ -10089,7 +10101,7 @@ stgSpecificCriteria.getSiteCode() : null,
                         }
                         if (shouldProcessToNext && maxProcess > 1) {
                             NcProcessToNextStatusResponseDTO statusChangeResponse = processNcToNextStatus(businessUnit, ncsn);
-                            if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType())) {
+                            if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType()) && !isNullorEmpty(statusChangeResponse.getMessage())) {
                                 setErrorLogAndStatus(stgNcHeader, statusChangeResponse.getMessage(), logId, logs, agentInfo, stgNcDetails, serials);
                                 continue;
                             }
@@ -10107,7 +10119,7 @@ stgSpecificCriteria.getSiteCode() : null,
                         }
                         if (shouldProcessToNext && maxProcess > 2) {
                             NcProcessToNextStatusResponseDTO statusChangeResponse = processNcToNextStatus(businessUnit, ncsn);
-                            if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType())) {
+                            if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType()) && !isNullorEmpty(statusChangeResponse.getMessage())) {
                                 setErrorLogAndStatus(stgNcHeader, statusChangeResponse.getMessage(), logId, logs, agentInfo, stgNcDetails, serials);
                                 continue;
                             }
@@ -10125,7 +10137,7 @@ stgSpecificCriteria.getSiteCode() : null,
                         }
                         if (shouldProcessToNext && maxProcess > 3) {
                             NcProcessToNextStatusResponseDTO statusChangeResponse = processNcToNextStatus(businessUnit, ncsn);
-                            if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType())) {
+                            if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType()) && !isNullorEmpty(statusChangeResponse.getMessage())) {
                                 setErrorLogAndStatus(stgNcHeader, statusChangeResponse.getMessage(), logId, logs, agentInfo, stgNcDetails, serials);
                                 continue;
                             }

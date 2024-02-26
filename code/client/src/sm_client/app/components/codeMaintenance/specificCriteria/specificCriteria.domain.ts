@@ -13,7 +13,7 @@ import { IpCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain
 import { IpSetup } from 'src/sm_client/app/common/dataservice/domain/ipSetup.model';
 import { IpPwadmin } from 'src/sm_client/app/common/dataservice/domain/ipPwadmin.model';
 
-export type SpecificCriteriaDomainEventTypes = DomainEventTypes;
+export type SpecificCriteriaDomainEventTypes = DomainEventTypes ;
 
 @Injectable({
   providedIn: 'root',

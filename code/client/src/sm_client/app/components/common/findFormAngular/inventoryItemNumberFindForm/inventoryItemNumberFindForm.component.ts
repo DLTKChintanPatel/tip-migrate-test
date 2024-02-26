@@ -10,12 +10,13 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { PartNumberFindFormComponent } from "../partNumberFindForm/partNumberFindForm.component";
 import { PoNumberFindFormComponent } from "../poNumberFindForm/poNumberFindForm.component";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../workOrderFindForm/workOrderFindForm.component";
-import { ReceiverFindFormComponent } from "../receiverFindForm/receiverFindForm.component";
+import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "../receiverFindForm/receiverFindForm.component";
 import { TCMInventoryFindFormQueryRequestDTO } from "../../../../common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model";
 import { TcmInventoryStatusByStatusTypeRequestDTO } from "../../../../common/dataservice/dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
 import { TCMInventoryListFindFormRecordDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryListFindFormRecordDTO.model';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../assetNumberFindForm/assetNumberFindForm.component';
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import lodash from 'lodash';
 
 @Component({
   selector: 'tip-inventory-item-number-find-form',
@@ -25,6 +26,7 @@ import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 export class InventoryItemNumberFindFormComponent implements OnInit {
 	@Input() lang: any;
 	@Input() forcedPartNumber: string;
+    @Input() statusType: string;
     @Output() onOkClicked= new EventEmitter<InventoryItemNumberFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
@@ -54,7 +56,6 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.getInventoryStatus();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
         this.forcedPartNumber = this.forcedPartNumber ? this.forcedPartNumber : null;
@@ -76,7 +77,8 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
 
     getInventoryStatus() {
         let params : TcmInventoryStatusByStatusTypeRequestDTO = {
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "statusType":   this.statusType
         };
         this.angularDataService.getInventoryStatusByStatusType(params)
             .subscribe(data => {
@@ -175,7 +177,8 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
             "receiverNumber":      this.findFormData.receiverNumber,
             "partNumber":          this.findFormData.partNumber,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
-            "rStatus":             inventoryRStatus
+            "rStatus":             inventoryRStatus,
+            "statusType":          this.statusType
         };
         this.angularDataService.findInventoryItemNumberList(params).subscribe(data => {
             if (data.message) {
@@ -208,6 +211,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
         this.multiSelect = multiSelect ? multiSelect : false;
         this.findFormComponent.showFindForm();
         this.findFormQueryInventoryActiveStatus = findFormQueryInventoryActiveStatus;
+        this.getInventoryStatus();
     }
 
     isOkDisable() {
@@ -238,8 +242,10 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
         this.findFormData.poNumber = data[0].poNumber;
     }
 
-    receiverFindFormGridClickOK ( selectedRow ) {
-        this.findFormData.receiverNumber = selectedRow.receiverNum;
+    receiverFindFormGridClickOK(selectedRows: ReceiverFindFormEvent): void {
+        if (lodash.size(selectedRows) > 0) {
+            this.findFormData.receiverNumber = selectedRows[0].receiverNum;
+        }
     }
 
     workOrderFindFormGridClickOK (selectedRow: WorkOrderFindFormEvent) {
