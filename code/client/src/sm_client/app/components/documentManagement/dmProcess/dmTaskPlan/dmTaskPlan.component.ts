@@ -1107,7 +1107,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         }
         this.domain.reassignFindForm.loadComponent()
             .then(element => {
-                element.openReassignModal(false);
+                element.showPersonApprovalFindForm(false);
             })
     }
 

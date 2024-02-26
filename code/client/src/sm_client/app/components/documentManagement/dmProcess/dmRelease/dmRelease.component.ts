@@ -388,7 +388,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 			}
 			this.domain.reassignFindForm.loadComponent()
 				.then(element => {
-					element.openReassignModal(false);
+					element.showPersonApprovalFindForm(false);
 				})
         }
     }
