@@ -829,8 +829,8 @@ public class TrainingManagementService {
                     return response;
                 }
             boolean isDateCompletedUpdated = false;
-            if (!isNull(tmClassScheduleDTO.getDateCompleted())) {
-                if (!isNull(tmTrainingClassOld.getDateCompleted())) {
+            if (!isNull(tmClassScheduleDTO) && !isNull(tmClassScheduleDTO.getDateCompleted())) {
+                if (!isNull(tmTrainingClassOld) && !isNull(tmTrainingClassOld.getDateCompleted())) {
                     SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd");
                     isDateCompletedUpdated = !sdf.format(tmTrainingClassOld.getDateCompleted()).equals(sdf.format(tmClassScheduleDTO.getDateCompleted()));
                 } else {

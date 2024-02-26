@@ -37,7 +37,8 @@
                 <button id='ipInspectButton8' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextIP() || !noSaveCancel()" (click)="lastIP()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button id='ipInspectButton9' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canEditIP() || !noSaveCancel()" (click)="createIPInspect()">
+                <button id='ipInspectButton9' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canEditIP() || !noSaveCancel()" 
+                    (click)="domain.isShopFloorIP ? ipCreateSfeClockOnCheck() : createIPInspect()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button id='ipInspectButton10' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.ipPwadmin?.allowInspDelete != 'T' || domain.lockedByOther || !noSaveCancel() || !canEditIP()" (click)="deleteRecord()">
@@ -860,7 +861,7 @@
 
 <tip-download-file [vari]="vari"></tip-download-file>
 <tip-item-master-control-find-form [lang]="vari[0]" [loginId]="userData.loginid" [businessUnit]="userData.businessUnit"></tip-item-master-control-find-form>
-<tip-sfe-clock [lang]="vari"></tip-sfe-clock>
+<tip-sfe-clock *ngIf="domain.tipSfeClockComponent.componentLoaded" [lang]="vari"></tip-sfe-clock>
 
 <div class="modal" id="ipDocumentReversalMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">

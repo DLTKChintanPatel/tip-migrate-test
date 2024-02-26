@@ -8129,7 +8129,7 @@ public class NonconformanceService {
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         GItemMaster part = getItemMaster(req.getPartNumber(), req.getBusinessUnit());
         String partNumber = !isNull(part) && "P".equals(part.getSerialNumberUniqueness()) ? part.getPartNumber() : null;
-        List<NcSerialList> serialMasterList = nonconformanceDAO.getNcSerialList(businessUnits, partNumber, req.getSerialNumber());
+        List<NcSerialList> serialMasterList = nonconformanceDAO.getNcSerialList(businessUnits, partNumber, req.getSerialList());
         List<Long> ncsnList = new ArrayList<>();
         for (NcSerialList serialMasterList1 : serialMasterList) {
             ncsnList.add(serialMasterList1.getNcsn());

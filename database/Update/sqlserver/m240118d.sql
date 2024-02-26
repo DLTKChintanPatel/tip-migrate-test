@@ -12,6 +12,7 @@ DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
 DECLARE @cname  NVARCHAR(128)
+DECLARE @dupKey int
 select @filename = 'm240118d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
@@ -387,6 +388,15 @@ Begin
 	set @ex = dbo.indexExists('G_OPERATION_EXT', 'G_OPERATION_EXT001');
 	if @ex < 1
 	begin
+		SELECT @dupKey = COUNT(*)
+		FROM (
+		SELECT COUNT(*) as counts FROM G_OPERATION_EXT  GROUP BY OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		IF @dupKey > 0
+			begin
+				THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_OPERATION_EXT table has multiple records for OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+			end;
         CREATE UNIQUE INDEX G_OPERATION_EXT001 ON G_OPERATION_EXT (OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT);
 	end;
 	----------------------------------------- END

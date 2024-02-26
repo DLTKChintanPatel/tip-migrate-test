@@ -300,7 +300,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         if (!uiElement) {
             return;
         }
-        uiElement.isReadOnly = this.isTrueValue(readOnlyValue) || this.readOnlyBasedOnSupplier(element);
+        uiElement.isReadOnly = this.isTrueValue(readOnlyValue) || this.readOnlyBasedOnSupplier(element) || this.defaultReadOnlyField(element);
         uiElement.validationType = validateValue;
         uiElement.isRequired = (validateValue == 'V' || this.isTrueValue(isRequired) || this.isTrueValue(forceRequired));
         uiElement.isLocked = this.isTrueValue(readOnlyValue);
@@ -1833,5 +1833,9 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                     }
                 });
         }
+    }
+
+    defaultReadOnlyField(element: TipQaUiElementId): boolean {
+        return element == "cmCommodity" || element == "cmModelNumber";
     }
 }

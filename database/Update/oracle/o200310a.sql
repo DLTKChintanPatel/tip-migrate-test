@@ -19,6 +19,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
   already_not_null EXCEPTION;
   PRAGMA EXCEPTION_INIT(already_not_null, -1442);
+  object_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
 BEGIN
   filename := 'o200310a';
   res := update_begin_step(filename, '10.0.0.11');
@@ -65,8 +67,13 @@ BEGIN
 		  NULL;
 	  END;	
 		
+	  BEGIN
 	  Execute Immediate		
 		'DROP INDEX G_WORK_ORDERS_AUDIT001';
+	  EXCEPTION 
+	    WHEN object_not_exists THEN
+			NULL;
+	  END;
 	  
 	  BEGIN
 	    Execute Immediate 'CREATE UNIQUE INDEX G_WORK_ORDERS_AUDIT001 ON G_WORK_ORDERS_AUDIT (WORK_ORDER, BUSINESS_UNIT, WORK_ORDER_REVISION)';

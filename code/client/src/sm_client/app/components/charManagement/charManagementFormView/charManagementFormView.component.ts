@@ -280,7 +280,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                     this.partNumberHeaderInfo.savePartNumberRelList = false;
                     this.partNumberHeaderInfo.partNumberList = updatedPartNumbers;
                 }
-            });
+            }, this.compareDrawings);
         });
 
         this.subscribeToEventQueueService(this.domain,'RECORD_CHANGED', () => {
@@ -1724,8 +1724,8 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     supplierFindFormGridClickOK(supplierRowData) {
-        this.supplierUpdated();
         this.charManagementRecord.supplier = supplierRowData[0].supplierNumber;
+        this.supplierUpdated();
         if (supplierRowData[0] && supplierRowData[0].siteCode) {
             this.charManagementRecord.siteCode = supplierRowData[0].siteCode;
         }
@@ -1818,15 +1818,14 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     validateSupplierAndGetSiteCodes() {
-        let self = this;
         if (this.charManagementRecord && this.charManagementRecord.supplier) {
             let params : SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.charManagementRecord.supplier
             };
             this.charManagementFormViewService.validateSupplier(params).subscribe(data => {
-                self.charManagementRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-                self.charManagementRecord.siteCodeList.sort();
+                this.charManagementRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.charManagementRecord.siteCodeList.sort();
             });
         }
     }
@@ -2780,9 +2779,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.panZoomInstance.smoothMoveTo(0, 0);
     }
 
-    compareDrawings(existingBubbles) {
-        let self = this;
-        if (existingBubbles && existingBubbles.length > 0) {
+    compareDrawings(existingBubbles, scope) {
+        let self = scope;
+        if (scope && existingBubbles && existingBubbles.length > 0) {
             existingBubbles.forEach(b => {
                 let element = self.bubbleElements.find(elem => elem.value == b.bubbleText);
                 if (element) {
