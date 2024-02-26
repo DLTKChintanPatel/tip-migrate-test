@@ -64,6 +64,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+import com.tiptech.tipqadatamodel.util.AESUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -144,9 +145,18 @@ public class InterfaceController {
     public @ResponseBody
     InterfaceProfileListResponseDTO getInterfaceProfiles(@RequestBody InterfaceProfileRequestDTO request) {
         InterfaceProfileListResponseDTO response = null;
+        AESUtil aesUtil = new AESUtil();
         try {
             if (request != null && request.validate()) {
                 response = interfaceService.getInterfaceProfiles(null, request.getBusinessUnit());
+                List<InterfaceProfileToBuDTO> interfaceProfileToBuDTOList = response.getInterfaceProfileToBuDTO();
+                if(interfaceProfileToBuDTOList != null && interfaceProfileToBuDTOList.size() > 0) {
+                    for (InterfaceProfileToBuDTO interfaceProfileToBuDTO : interfaceProfileToBuDTOList) {
+                        if(interfaceProfileToBuDTO.getSchemaPassword()!= null && !interfaceProfileToBuDTO.getSchemaPassword().isEmpty()) {
+                            interfaceProfileToBuDTO.setSchemaPassword(aesUtil.encrypt("passphrase", interfaceProfileToBuDTO.getSchemaPassword()));
+                        }
+                    }
+                }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -159,8 +169,12 @@ public class InterfaceController {
     @RequestMapping(value = "/interface/saveProfile", method = RequestMethod.PUT)
     public ResponseDTO saveInterfaceProfile(@RequestBody InterfaceProfileRequestDTO request) {
         ResponseDTO response = new ResponseDTO();
+        AESUtil aesUtil = new AESUtil();
         try {
             if (request != null && request.validate()) {
+                if(request.getSchemaPassword()!= null &&!request.getSchemaPassword().isEmpty()) {
+                    request.setSchemaPassword(aesUtil.decrypt("passphrase", request.getSchemaPassword()));
+                }
                 response.setData(interfaceService.saveInterfaceProfile(request));
             }
         } catch (Exception e) {
