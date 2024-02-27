@@ -805,7 +805,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
         this.getAssociatedrecordNumbers().then(result => {
             this.domain.associatedContainerQty = result.associatedContainerQty;
-            this.domain.associatedRecordQty = result.associatedRecordQty;
+            this.domain.associatedRecordQty = result.associatedRecordQty ?? 0;
             this.updateCopyModalCalculation(0, 0); // updates grandTotal value in copy modal
             showModal('#copyRecordModal');
         });

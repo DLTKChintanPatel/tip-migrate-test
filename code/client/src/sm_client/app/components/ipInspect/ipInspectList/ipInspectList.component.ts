@@ -91,6 +91,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     }
 
     ngOnInit(): void {
+        super.onInit();
         this.domain.preventIPInspectionCreation = false;
         this.domain.preventIPInspectionCompletion = false;
         this.partHoldChecks = [ this.enums.ITEM_MASTER_HOLD.BEGINIPINSPECTION, this.enums.ITEM_MASTER_HOLD.COMPLETEIPINSPECTION ];

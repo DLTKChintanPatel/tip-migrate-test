@@ -31,7 +31,8 @@ export class PersonnelIdFindFormComponent implements OnInit {
     ignoreFld: string;
     isInstructor: boolean;
     stateInfoService: StateInfoService;
-    
+    moduleName: string;
+    allowOnlyDepartment: boolean = false;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, stateInfoService: StateInfoService) {
 		this.findForm = {}
         this.angularDataService = angularDataService;
@@ -176,14 +177,24 @@ export class PersonnelIdFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
     }
 
-    showFindForm(multiSelect?: boolean, isInstructor?: boolean) {
+    showFindForm(multiSelect?: boolean, isInstructor?: boolean, moduleInfo?: ModuleInfo) {
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.isInstructor = isInstructor ? isInstructor: false;
+        if(moduleInfo && moduleInfo.allowOnlyDepartment) {
+            this.moduleName = moduleInfo.moduleName;
+            this.allowOnlyDepartment = moduleInfo.allowOnlyDepartment;
+            this.findForm.deptNumber = moduleInfo.deptNumber;
+        }
+ 
+
     }
 
     isOkDisable() {
         return !(this.gridInfo?.gridData?.length > 0);
+    }
+    shouldDisableDept () {
+        return (this.moduleName == "TM" && this.allowOnlyDepartment);
     }
 }
 
@@ -198,6 +209,12 @@ type PersonnelIdFindFormDataType = {
     instructorType?: string;
     supplier?: string;
     pIdExist?: boolean;
+}
+
+type ModuleInfo = {
+    allowOnlyDepartment: boolean;
+    moduleName: string;
+    deptNumber: string;
 }
 
 export type PersonnelIdFindFormEvent = PersonnelIdResponseDTO[];

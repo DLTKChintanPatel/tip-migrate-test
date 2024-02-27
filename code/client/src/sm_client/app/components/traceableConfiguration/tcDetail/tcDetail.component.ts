@@ -3551,10 +3551,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     async isSaveable () {
-        let allowEmptyField = await this.checkEmptyFields();
-        if (!allowEmptyField) {
-            return false;
-        } else if (!this.isFailedLowerLevelValidation) {
+        if (this.domain.currentLowerRecord) {
+            let allowEmptyField = await this.checkEmptyFields();
+            if (!allowEmptyField) {
+                return false;
+            }
+        }
+        if (!this.isFailedLowerLevelValidation) {
             return true;
         } else {
             return this.tcDetailService.validateChanges(false, this);
@@ -6162,7 +6165,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number(this.customElementData[key]);
+                            data.numberValue = !isNullOrEmptyZeroAsNotNull(this.customElementData[key])? Number(this.customElementData[key]): this.customElementData[key];
                             this.setRequiredCustomElementFieldLabelForWarning(data.numberValue, data.elementId);
                             this.toleranceValidation(data.numberValue, data.elementId);
                             break;

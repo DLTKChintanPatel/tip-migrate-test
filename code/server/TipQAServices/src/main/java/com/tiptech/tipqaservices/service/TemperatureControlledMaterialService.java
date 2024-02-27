@@ -1315,13 +1315,13 @@ public class TemperatureControlledMaterialService {
         label.setAllocationStatus((isNullorEmpty(bondingMaterialInfo.getAllocationStatus()) ? "-"
                 : bondingMaterialInfo.getAllocationStatus() +"/"+bondingMaterialInfo.getAllocDescription()));
         label.setInventoryItemNumber(isNullorEmpty(bondingMaterialInfo.getInventoryItemNumber()) ? "-" : bondingMaterialInfo.getInventoryItemNumber());
-        DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy hh:mm a");
         String dateOfInventory = "-";
         if (!isNull(bondingMaterialInfo.getDateOfInventory())) {
             dateOfInventory = df.format(getTimeZoneConvertedDate(bondingMaterialInfo.getDateOfInventory()));
         }
         label.setDateOfInventory(dateOfInventory);
-        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        df = new SimpleDateFormat("MM/dd/yyyy hh:mm a");
         label.setRoomTemperatureExpirationDate("-");
         String roomTemperatureExpirationDate = "-";
         if (bondingMaterialInfo.getRoomTemperatureExpirationDate() != null) {
@@ -1365,7 +1365,7 @@ public class TemperatureControlledMaterialService {
         label.setMinimumWarmUpMinutes(Double.toString(minimumWarmUpMinutues) + " minutes");
 
         label.setRemainingHandlingLifeMinutes(bondingMaterialInfo.getRemainingHandlingLifeMinutes() == null ? "-" : bondingMaterialInfo.getRemainingHandlingLifeMinutes().toString());
-        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        df = new SimpleDateFormat("MM/dd/yyyy hh:mm a");
         if(bondingMaterialInfo.getStorageLifeExpirationDate() != null){
             String storageLifeExpirationDate = df.format(getTimeZoneConvertedDate(bondingMaterialInfo.getStorageLifeExpirationDate()));
             label.setStorageLifeExpirationDate(storageLifeExpirationDate);
@@ -1376,7 +1376,7 @@ public class TemperatureControlledMaterialService {
 
         try{
             Date minDate = dateUtils.addOrSubtractSeconds(bondingMaterialInfo.getOutDate(), minimumWarmUpMinutues.intValue()*60);
-            df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+            df = new SimpleDateFormat("MM/dd/yyyy hh:mm a");
             label.setMinDate(df.format(getTimeZoneConvertedDate(minDate)));
         } catch(Exception e) {
             label.setMinDate("-");
@@ -1451,7 +1451,7 @@ public class TemperatureControlledMaterialService {
             label.setHandlingLifeMinutes("-");
         }
 
-        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        df = new SimpleDateFormat("MM/dd/yyyy hh:mm a");
         if(!isNull(bondingMaterialInfo.getHandlingLifeExpirationDate())) {
             label.setHandlingLifeExpirationDate(df.format(bondingMaterialInfo.getHandlingLifeExpirationDate()));
         } else{
