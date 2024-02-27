@@ -6,6 +6,7 @@ import { AngularDataService } from '../../../../../common/dataservice/angularDat
 import { GtLocationRequestDTO } from '../../../../../common/dataservice/dto/gtLocationRequestDTO.model';
 import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
 import { GtInventorySaveUpdateRequestDTO } from '../../../../../common/dataservice/dto/gtInventorySaveUpdateRequestDTO.model';
+import { GtConsumablesListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtConsumablesListRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -34,6 +35,10 @@ export class ConsumableInventoryFormViewService {
         return this.angularDataService.saveOrUpdateConsumableInventory(params).pipe(
             map(response => response.body)
         );
+    }
+
+    getConsumableItemList(params : GtConsumablesListRequestDTO) {
+        return this.angularDataService.getConsumableItemList(params);
     }
 }
 
