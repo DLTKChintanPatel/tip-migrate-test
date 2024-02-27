@@ -9,7 +9,8 @@ import { TipQaUiLabelModule } from "src/sm_client/app/components/tipBasicCompone
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { ClauseIdFindFormModule } from "../../../common/findFormAngular/clauseCodeFindForm/clauseCodeFindForm.module";
+import { ClauseIdFindFormModule } from "../../../common/findFormAngular/clause/clauseCodeFindForm.module";
+
 
 
 @NgModule({
@@ -26,7 +27,7 @@ import { ClauseIdFindFormModule } from "../../../common/findFormAngular/clauseCo
         TipQaUiModule,
         TipZoomMemoFormModule,
         DxCheckBoxModule,
-        ClauseIdFindFormModule,
+        ClauseIdFindFormModule
     ],
     declarations: [ PoLine ]
 })
