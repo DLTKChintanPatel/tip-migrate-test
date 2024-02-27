@@ -278,9 +278,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
                 } else {
                     let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_PROGRAM_TO_APPROVAL_RELATION);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                    if (this.relationNewRecord) {
-                        this.setParamOnError();
-                    } else {
+                    if (!this.relationNewRecord) {
                         this.multiSelectFormViewFindForm = false;
                     }
                     break;
@@ -292,7 +290,6 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
                     .then(() => {
                         this.focusGridLoginIdField();
                     });
-                this.setParamOnError();
                 break;
             }
         }
@@ -317,14 +314,8 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
                             .then(() => {
                                 this.focusGridLoginIdField();
                             });
-                        if (!this.relationNewRecord) {
-                            this.loadProgramToPlanApprovalRelationData();
-                        }
                     } else {
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                    }
-                    if (!this.multiSelectFormViewFindForm) {
-                        this.setParamOnError();
                     }
                 } else {
                     this.relationDataEdited = false;
@@ -376,14 +367,10 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
         } else {
             this.selectedRelation = lodash.cloneDeep(this.selectedRelationCopy);
             this.programToPlanApprovalRelationGridData[this.selectedRelationIndex] = this.selectedRelationCopy;
+            this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         }
         this.relationDataEdited = false;
         this.relationNewRecord = false;
-    }
-
-    setParamOnError() {
-        this.relationDataEdited = true;
-        this.relationNewRecord = true;
     }
 
     onLoginIdValueChanged(e: ValueChangedEvent) {
@@ -405,8 +392,12 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
         return !this.relationDataEdited || this.domain.isViewOnly();
     }
 
-    openLoginIdFindForm(index?: number) {
+    insertMultiplePlanApprRel() {
         this.multiSelectFormViewFindForm = true;
+        this.openLoginIdFindForm();
+    }
+
+    openLoginIdFindForm(index?: number) {
         if (index != undefined) {
             this.formViewGridkey = this.dataGrid.getGridInstance().getKeyByRowIndex(index);
             if (this.formViewGridkey != this.selectedRelation) {
@@ -452,6 +443,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
             this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         }
         this.relationDataEdited = false;
+        this.multiSelectFormViewFindForm = false;
     }
     
     cleanup(eventType, transitionInfo?) {

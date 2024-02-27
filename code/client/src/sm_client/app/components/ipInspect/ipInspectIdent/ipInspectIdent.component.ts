@@ -318,6 +318,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 } else {
                     this.loadUiLayOutAandSetEnumTypes();
                 }
+                if(this.stateParams.isInitiating) {
+                    this.domain.dispatchEvent("INITIATE_IP");
+                    this.stateParams.isInitiating = false;
+                }
             });
         } else {
             this.domain.inspectDetails = {};

@@ -238,7 +238,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
         let data = rows[0]
         this.angularDataService.getCurrentDBTime().subscribe(result => {
             let isDuplicate = this.approvalGroupSupplierAccessGridData &&
-                this.approvalGroupSupplierAccessGridData.some(row => (row.supplierNumber === data.supplierNumber && row.siteCode === data.siteCode));
+                this.approvalGroupSupplierAccessGridData.some(row => (row.supplierNumber === data.supplierNumber && (this.activateBySiteCode? row.siteCode === data.siteCode: true)));
 
             if (isDuplicate) {
                 let warningMessage = this.vari[0].DUPLICATE_SUPPLIER_FOR_APPROVAL_GROUP;
@@ -249,7 +249,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
                     "supplierName":   data.vName,
                     "whoModified":    this.angularDataService.getUser().getUserData().loginId,
                     "dateModified":   result.currentDate,
-                    "siteCode":       this.activateBySiteCode ? data.siteCode : null,
+                    "siteCode":       this.activateBySiteCode ? data.siteCode : 'N/A',
                     "deleted":        false,
                     "approvalGroup":  this.domain.currentSelectedRecord.approvalGroup,
                     "businessUnit":   this.userData.businessUnit
@@ -258,7 +258,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
                 this.addOrDeleteSupplierAccessData.push({
                     "approvalGroup":  this.domain.currentSelectedRecord.approvalGroup,
                     "supplierNumber": data.supplierNumber,
-                    "siteCode":       this.activateBySiteCode ? data.siteCode : null,
+                    "siteCode":       this.activateBySiteCode ? data.siteCode : 'N/A',
                     "deleted":        false,
                     "businessUnit":   this.userData.businessUnit
                 });

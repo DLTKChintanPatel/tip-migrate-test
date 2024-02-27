@@ -4530,7 +4530,7 @@ public class CommonCodeMaintService {
             gtInterval = new GtInterval(0, req.getIntervalType(), req.getIntervalDesc(),
                     req.getAlwInterQtyCheckInUpdate(), req.getAlwInterQtyPmUpdate(),
                     req.getBusinessUnit(), req.getRstatus());
-            if (isNullorEmpty(gtInterval.getAlwInterQtyPmUpdate())) {
+            if (isNullorEmpty(gtInterval.getAlwInterQtyCheckInUpdate())) {
                 gtInterval.setAlwInterQtyCheckInUpdate("F");
             }
             if (isNullorEmpty(gtInterval.getAlwInterQtyPmUpdate())) {
