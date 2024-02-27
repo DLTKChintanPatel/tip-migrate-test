@@ -148,14 +148,20 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 
-        this.subscribeToEventQueueService(this.domain,"RECORD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.eventsDomain,"RECORD_CHANGED", () => {
             if(this.stateName.includes('uiconfig')){
                 this.refreshUiConfig();
             }
         });
 
-        this.subscribeToEventQueueService(this.domain,"SAVE_CONFIGURATION", () => {
+        this.subscribeToEventQueueService(this.eventsDomain,"SAVE_CONFIGURATION", () => {
             this.saveConfiguration();
+        });
+
+        this.subscribeToEventQueueService(this.eventsDomain,"CANCEL_CHANGES", () => {
+            if(this.stateName.includes('uiconfig')){
+                this.refreshUiConfig();
+            }
         });
 
         if (this.stateName.includes('uiconfig')) {
@@ -660,33 +666,32 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     }
 
     // /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
-    // updateType(scope) : void {
-    //     let self = scope;
-    //     if (self.userData.isWebAdmin) {
-    //         self.updateCustomElementsValidations(self);
-    //     }
-    // }
+    updateType() : void {
+        if (this.userData.isWebAdmin) {
+            this.updateCustomElementsValidations();
+        }
+    }
 
-    // updateCustomElementsValidations(self) {
-    //     if (self.lookUpUIElementById) {
-    //         for (let key in self.lookUpUIElementById) {
-    //             if (self.lookUpUIElementById[key].isCustomElement) {
-    //                 if (self.lookUpUIElementById[key].isRequired != self.lookUpUIElementById[key].forceRequired) {
-    //                     self.lookUpUIElementById[key].isRequired = self.lookUpUIElementById[key].forceRequired;
-    //                     self.isCustomElementUpdated = true;
-    //                 }
-    //                 if (self.lookUpUIElementById[key].orignalIsLocked != self.lookUpUIElementById[key].isLocked) {
-    //                     self.lookUpUIElementById[key].orignalIsLocked = self.lookUpUIElementById[key].isLocked;
-    //                     self.isCustomElementUpdated = true;
-    //                 }
-    //                 if (self.lookUpUIElementById[key].orignalCanFlowOver != self.lookUpUIElementById[key].canFlowOver) {
-    //                     self.lookUpUIElementById[key].orignalCanFlowOver = self.lookUpUIElementById[key].canFlowOver;
-    //                     self.isCustomElementUpdated = true;
-    //                 }
-    //             }
-    //         }
-    //     }
-    // }
+    updateCustomElementsValidations(): void {
+        if (!isNullOrEmpty(this.lookUpUIElementById)) {
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (this.lookUpUIElementById.get(key).isCustomElement) {
+                    if (this.lookUpUIElementById.get(key).isRequired != this.lookUpUIElementById.get(key).forceRequired) {
+                        this.lookUpUIElementById.get(key).isRequired = this.lookUpUIElementById.get(key).forceRequired;
+                    }
+                    if (this.lookUpUIElementById.get(key).orignalIsLocked != this.lookUpUIElementById.get(key).isLocked) {
+                        this.lookUpUIElementById.get(key).orignalIsLocked = this.lookUpUIElementById.get(key).isLocked;
+                        this.isCustomElementUpdated = true;
+                    }
+                    if (this.lookUpUIElementById.get(key).orignalCanFlowOver != this.lookUpUIElementById.get(key).canFlowOver) {
+                        this.lookUpUIElementById.get(key).orignalCanFlowOver = this.lookUpUIElementById.get(key).canFlowOver;
+                        this.isCustomElementUpdated = true;
+                    }
+                }
+            }
+            this.updateUiConfig();
+        }
+    }
 
     defaultUiFields(): void {
         this.adminDrawerView = [];
@@ -697,12 +702,12 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     updateRecordsToElementsRelation ( ) {
         let elementSpecData = [];
         for (let key of this.lookUpUIElementById.keys()) {
-            if ( this.lookUpUIElementById[key].isCustomElement ) {
+            if ( this.lookUpUIElementById.get(key).isCustomElement ) {
                 let spec:LooseObject = {};
-                spec.elementId = this.lookUpUIElementById[key].elementId;
-                spec.isRequired = this.lookUpUIElementById[key].isRequired ? "T" : "F";
-                spec.isLocked = this.lookUpUIElementById[key].isLocked ? "T" : "F";
-                spec.canFlowOver = this.lookUpUIElementById[key].canFlowOver ? "T" : "F";
+                spec.elementId = this.lookUpUIElementById.get(key).elementId;
+                spec.isRequired = this.lookUpUIElementById.get(key).isRequired ? "T" : "F";
+                spec.isLocked = this.lookUpUIElementById.get(key).isLocked ? "T" : "F";
+                spec.canFlowOver = this.lookUpUIElementById.get(key).canFlowOver ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }
@@ -999,7 +1004,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() : void {
         let combinedArrayOfAllSection = [ this.generalView, this.adminDrawerView ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateUiConfig);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateType.bind(this));
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */

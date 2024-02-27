@@ -36,6 +36,7 @@ import com.tiptech.tipqaservices.dto.RefreshDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
 import com.tiptech.tipqaservices.service.DashboardService;
+import com.tiptech.tipqaservices.service.BusinessUnitService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -72,6 +73,9 @@ public class DashboardController {
 
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
 
 //    @Autowired
 //    private SchedulerService schedulerService;
@@ -310,7 +314,7 @@ public class DashboardController {
 //        response.setFields(fieldsForQueryType);
         try {
 //            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
-                return queryDAO.getQueryFields(request.getQueryType());
+                return queryDAO.getQueryFields(request.getQueryType(), userInfo.getBusinessUnit());
 //            }else{
 //                throw new IllegalStateException("Unauthorized Access");
 //            }

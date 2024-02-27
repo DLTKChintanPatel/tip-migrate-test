@@ -1907,8 +1907,11 @@ public class ShopFloorService {
         boolean checkChangeEventNumber = (!isNull(gWorkOrders)) && req.isCheckChangeEventNumber() && req.getChangeEventNumber() != null;
         GWorkOrderOperationSteps opStep = new GWorkOrderOperationSteps();
         if(!isBeforeOpStarted && instructions.isEmpty()) {
+            // String.valueOf(null) -> "null"; this causes exception in Long.valueOf("null"); https://docs.oracle.com/javase/8/docs/api/java/lang/String.html#valueOf-java.lang.Object-
+            // Objects.toString(value, default) can handle this; https://docs.oracle.com/javase/8/docs/api/java/util/Objects.html#toString-java.lang.Object-
             opStep = workOrderDAO.getGWorkOrderOperationStep(req.getWorkOrder(), req.getOperationCode(),
-                    String.valueOf(req.getStepOrder()), String.valueOf(req.getSubStepOrder()),req.getBusinessUnit(), "");
+                    Objects.toString(req.getStepOrder(), null), Objects.toString(req.getSubStepOrder(), null),
+                    req.getBusinessUnit(), "");
         }
         if(instructions.isEmpty()  && (checkChangeEventNumber || req.isIgnoreTransHistRelation() || (isBeforeOpStarted ||
                 (!isNull(opStep) && ("W".equals(opStep.getOperationStatus()) || "A".equals(opStep.getOperationStatus())))))) {

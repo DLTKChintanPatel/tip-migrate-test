@@ -18,7 +18,7 @@
                                    (blur)="getRequestEmployee()"
                                    (ngModelChange)="requestEmployeeChanged()" [disabled]="viewOnly" name="loginId" autocomplete="off"
                                    (focus)="helpModalListener(vari[0].REQUESTING_EMPLOYEE, 'Requesting_Employee_Login_ID', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:0')" >
-                            <span (click)="openLoginIdFindForm()" [hidden]="viewOnly"
+                            <span (mousedown)="openLoginIdFindForm()" [hidden]="viewOnly"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 73px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -213,7 +213,7 @@
 </div>
 
 <!-- Find Form -->
-<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)" (onCancelClicked)="loginIdFindFormGridClickCancel()"></tip-login-id-find-form>
 <tip-work-order-find-form [lang]="vari[0]" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
 <tip-asset-number-find-form [lang]="vari[0]" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
 <tip-work-center-find-form [lang]="vari[0]" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
