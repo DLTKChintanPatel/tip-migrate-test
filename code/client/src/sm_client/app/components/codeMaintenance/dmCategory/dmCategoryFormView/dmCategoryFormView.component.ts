@@ -468,7 +468,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     }
 
     isFormViewDetailsEditable() {
-        return !(this.readOnly || this.domain.relationDataEdited || this.domain.getCurrentSelectedRecord().businessUnit !== this.userData.businessUnit);
+        return !(this.readOnly || this.domain.relationDataEdited || (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().businessUnit !== this.userData.businessUnit));
     }
 
     setRelationRecord(record: DmCatToAprovals) {
@@ -484,15 +484,11 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
 	}
 
     openApprovalGroupFindForm(index?: number) {
-        if(!this.isRelationGridEditable()) {
-            return;
-        }
-
         let formViewGridkey = this.dataGrid.getGridInstance().getKeyByRowIndex(index);
-        if (!lodash.isEqual(formViewGridkey, this.selectedRelation)) {
+        if (!lodash.isEqual(formViewGridkey, this.selectedRelation) || !this.isRelationGridEditable()) {
             return;
         }
-        this.reassigneeFindFormComponent.findAssignee(false);
+        this.reassigneeFindFormComponent.showPersonApprovalFindForm(false);
     }
 
     reassignPersonGroup(data: string) {
