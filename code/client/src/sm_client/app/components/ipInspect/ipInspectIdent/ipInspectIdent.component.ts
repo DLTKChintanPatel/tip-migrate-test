@@ -312,6 +312,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 if (this.domain.ncHoldStatusWorkflow != true) {
                     this.checkNcWorkFlowValidation().then(() => {
                         this.loadUiLayOutAandSetEnumTypes();
+                        if(this.stateParams.isInitiating) {
+                            this.domain.dispatchEvent("INITIATE_IP");
+                            this.stateParams.isInitiating = false;
+                        }
                     }).catch(()=>{
                         this.loadUiLayOutAandSetEnumTypes();
                     });

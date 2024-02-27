@@ -780,9 +780,13 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     openProcessCodeGridFindForm(): void {
+
+        let params = {
+            name: "ipInspect"
+        }
       
         this.processCodeFindForm.loadComponent().then(element => {
-            element.showFindForm();
+            element.showFindForm(params);
         })
     }
 
