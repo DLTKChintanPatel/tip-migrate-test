@@ -1144,8 +1144,8 @@ export class IpInspectCommonController extends BaseComponentController {
         });
     }
 
-    navigateToIdentTab () {
-        let params = {};
+    navigateToIdentTab (isInitiating?: boolean) {
+        let params = { isInitiating: isInitiating};
         if ( this.domain.locus === 'SFE' ) {
             this.uiRouter.stateService.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectident', params );
         } else {
