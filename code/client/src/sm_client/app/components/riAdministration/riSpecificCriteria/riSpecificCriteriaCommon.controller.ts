@@ -291,7 +291,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             isCreating:           this.domain.isNewRecord(),
             isUpdating:           recordCopy.riCriteriaPk > 0 ? true : false,
             userAcceptedWarnings: this.domain.userAcceptedWarnings,
-            customElement:        this.domain.customDataEdited ? this.domain.segmentRecord : null
+            customElement:        this.domain.customDataEdited && recordCopy.toleranceType == 'C' ? this.domain.segmentRecord : null
         };
         this.riSpecificCriteriaService.saveRiCriteriaRecord(params)
             .subscribe(data => {
@@ -314,6 +314,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                     this.updateRecordInGrid(data.critRecord, this.filterBy.bind(this));
                     this.changeRecordTo(data.critRecord);
                     this.domain.clearFlags();
+                    this.domain.customDataEdited = false;
                 }
             });
     }
