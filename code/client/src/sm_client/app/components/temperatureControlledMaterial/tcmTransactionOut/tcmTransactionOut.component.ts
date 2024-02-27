@@ -484,10 +484,25 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
         });
     }
 
-    validateLocationCode () {
-        return new Promise((resolve, reject) => {
-            if (isNullOrEmpty(this.currentRecord?.locationCode) && this.tcmSetup?.locateCodeValidate === 'V') {
-                this.messageDialogBoxService.show(this.getVariMessage('INVALID_LOCATION_CODE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+    validateLocationCode(): Promise<boolean> {
+        return new Promise((resolve) => {
+            if (!isNullOrEmpty(this.currentRecord?.locationCode)) {
+                resolve(true);
+            } else if (this.tcmSetup?.locateCodeValidate === 'L') {
+                let message = this.getVariMessage('INVALID_LOCATION_CODE_WARN');
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        resolve(true);
+                    } else {
+                        setTimeout(() => {
+                            $('#locationCodeld').focus();
+                            resolve(false);
+                        }, 100);
+                    }
+                });
+            } else if (this.tcmSetup?.locateCodeValidate === 'V') {
+                let message = this.getVariMessage('INVALID_LOCATION_CODE');
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     setTimeout(() => {
                         $('#locationCodeld').focus();
                         resolve(false);

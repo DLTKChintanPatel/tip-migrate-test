@@ -164,25 +164,15 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
     handleSavingErrors(arg) : void {
         if (arg) {
             if (arg.includes("PART_FAMILY")) {
-                setTimeout(function () {
-                    this.doFocus("partFamily");
-                }, 300);
+                setTimeout(() => this.doFocus("partFamily"), 300);
             } else if (arg.includes("SERIAL_NUMBER_PATTERN")) {
-                setTimeout(function () {
-                    this.doFocus("snPattern");
-                }, 300);
+                setTimeout(() => this.doFocus("snPattern"),300);
             } else if (arg.includes("PATTERN_FIRST_SN") || arg.includes("START_SN") || arg == "ENTER_VALID_SERIAL_NUMBER" || arg == "ENTER_VALID_STARTING_SERIAL_NUMBER") {
-                setTimeout(function () {
-                    this.doFocus("startSn");
-                }, 300);
+                setTimeout(() => this.doFocus("startSn"), 300);
             } else if (arg.includes("PATTERN_LAST_SN") || arg.includes("LAST_SN")) {
-                setTimeout(function () {
-                    this.doFocus("lastSn");
-                }, 300);
+                setTimeout(() => this.doFocus("lastSn"), 300);
             } else if (arg.includes("PATTERN_END_SN") || arg.includes("END_SN")) {
-                setTimeout(function () {
-                    this.doFocus("endSn");
-                }, 300);
+                setTimeout(() => this.doFocus("endSn"), 300);
             }
         }
     }
