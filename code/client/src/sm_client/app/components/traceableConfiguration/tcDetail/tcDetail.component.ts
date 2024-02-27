@@ -3551,10 +3551,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     async isSaveable () {
-        let allowEmptyField = await this.checkEmptyFields();
-        if (!allowEmptyField) {
-            return false;
-        } else if (!this.isFailedLowerLevelValidation) {
+        if (this.domain.currentLowerRecord) {
+            let allowEmptyField = await this.checkEmptyFields();
+            if (!allowEmptyField) {
+                return false;
+            }
+        }
+        if (!this.isFailedLowerLevelValidation) {
             return true;
         } else {
             return this.tcDetailService.validateChanges(false, this);
