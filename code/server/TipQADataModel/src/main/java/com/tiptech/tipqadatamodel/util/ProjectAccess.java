@@ -16,6 +16,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
+import java.sql.SQLException;
+
 /**
  *
  * @author Dhaivat
@@ -105,6 +107,15 @@ public class ProjectAccess {
         query.setParameter( "businessUnit", businessUnit );
 
         return query;
+    }
+
+    public String getProjectAccess(GBusinessUnit busUnit, String loginId) throws SQLException {
+        AcIdsBum userBuInfo = businessUnitDAO.getAcIdsBumByBusinessUnitAndLoginId(busUnit.getBusinessUnit(), loginId, busUnit.getRevisedBy());
+        if ( userBuInfo == null ) {
+            return "";
+        } else {
+            return userBuInfo.getProjectAccess();
+        }
     }
 
 }
