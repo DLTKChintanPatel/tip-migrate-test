@@ -45,13 +45,31 @@ public class TriggerService {
         }
     }
 
+    public boolean isTableExistsInDb(String tableName, ConnectionSettings connectionSettings, Connection connection) throws SQLException {
+        String sql = null;
+        if("oracle".equalsIgnoreCase(connectionSettings.getDatabaseType())) {
+            sql = "SELECT COUNT(*) FROM ALL_TABLES WHERE OWNER = '" + connectionSettings.getUserName() + "' AND TABLE_NAME = '" + tableName + "'";
+        } else {
+            sql = "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = '" + tableName + "'";
+        }
+        ResultSet rs = DatabaseConnection.executeSql(connection, sql);
+        rs.next();
+        return rs.getInt(1) > 0;
+    }
+
     public void enableTriggers() throws Exception {
         List<TriggerDTO> disabledTriggers = getDisabledTriggers();
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
         Connection connection = DatabaseConnection.makeConnection(connectionSettings);
         try {
             for (TriggerDTO trigger : disabledTriggers) {
-                enableDisableTrigger(trigger, connectionSettings, connection, true);
+                try {
+                    enableDisableTrigger(trigger, connectionSettings, connection, true);
+                } catch (Exception e) {
+                    if (isTableExistsInDb(trigger.getTableName(), connectionSettings, connection)) {
+                        throw e;
+                    }
+                }
                 removeDisabledTriggerFromFile(trigger);
             }
         } finally {
@@ -201,7 +219,7 @@ public class TriggerService {
     }
 
     public void removeDisabledTriggerFromFile(TriggerDTO triggerDTO) throws Exception {
-        String trigger = triggerDTO.getTriggerName() + "#" + triggerDTO.getTableName() + "\n";
+        String trigger = triggerDTO.getTriggerName() + "#" + triggerDTO.getTableName() + "\r\n";
         Path triggerFilePath = Paths.get(TRIGGER_FILE_PATH);
         String text = Files.readString(triggerFilePath);
         text = text.replace(trigger, "");
