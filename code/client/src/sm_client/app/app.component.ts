@@ -6319,7 +6319,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 if(this.firstUpdatePwAdminForGt) {
                     this.uiRouter.stateService.go('app.dashboard');
                 }
-                this.firstUpdatePwAdminForGt = this.firstUpdatePwAdminForGt ? this.firstUpdatePwAdminForGt : true;
+                this.firstUpdatePwAdminForGt = true;
             }
         });
     }
