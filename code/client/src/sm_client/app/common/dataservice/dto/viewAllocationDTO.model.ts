@@ -67,4 +67,5 @@ export interface ViewAllocationDTO {
     remainingHandlingLifeMinutes?: number;
     remStagingLifeMinCure?: number;
     locationCode?: string;
+    snIssuedQuantity?: number;
 }
