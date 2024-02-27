@@ -2285,6 +2285,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     doLogout = false;
                     if (this.isFromUIConfig) {
                         this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return doLogout;
                     } else {
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
                        
@@ -2300,10 +2301,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.unlockRecord(this.snUpperLevel.ulsn);
                     this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("SN" + this.snUpperLevel.ulsn + this.userData.businessUnit, this);
-                    doLogout = true;
                 }
                 super.cleanup();
-                return doLogout;
+                return true;
             case "tip:download":
                 if ( this.lowerLevelAttachSettings.viewingDoc || this.upperLevelAttachSettings.viewingDoc ) {
                     this.lowerLevelAttachSettings.viewingDoc = false;
