@@ -158,6 +158,7 @@ import { SfeBatchDataLabelRequestDTO } from '../../common/dataservice/dto/sfeBat
 import { TcmInventoryWorkOrderDataDTO } from '../../common/dataservice/dto/TcmInventoryWorkOrderDataDTO.model';
 import { isValueInList } from '../../utils/listUtils';
 import { removeTrailingZeros } from '../../utils/numberUtils';
+import { TcFilterRequestDTO } from '../../common/dataservice/dto/tcFilterRequestDTO.model';
 
 
 @Component({
@@ -11353,28 +11354,26 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
      * @returns false if none of the work orders has any active open traceable configurations
      * Otherwise will return true
      */
-     loadOpenTraceableConfigurationsForWorkOrders(workOrders: SfeWorkOrderDTO[]): Promise<boolean> {
+     async loadOpenTraceableConfigurationsForWorkOrders(workOrders: SfeWorkOrderDTO[]): Promise<boolean> {
         let oneOrMoreWorkOrderHasOpenTc = false;
         for (let workOrder of workOrders) {
-            let params: any = {
+            let params: TcFilterRequestDTO = {
                 "workOrder":                      workOrder.workOrder,
                 "businessUnit":                   this.userData.businessUnit,
                 "excludeCompletedConfigurations": true
             };
-            return firstValueFrom(this.tcDetailService.filterTraceableConfiguration(params)).then(data =>{
-                if (!data.message && data.itemList) {
-                    const hasTc = data.itemList.filter(item => item && item.lowerConfigurationList && item.lowerConfigurationList.length).length;
-                    if (hasTc) {
-                        this.tcDetailService.updateTcDetailData(data.itemList, this, workOrder, true);
-                        this.addCustomElementDataToLowerLevelRecords();
-                        this.addCustomElementColumnsToLowerLevelGrid();
-                        oneOrMoreWorkOrderHasOpenTc = true;
-                    }
+            const data = await firstValueFrom(this.tcDetailService.filterTraceableConfiguration(params));
+            if (!data.message && data.itemList) {
+                const hasTc = data.itemList.filter(item => item && item.lowerConfigurationList && item.lowerConfigurationList.length).length;
+                if (hasTc) {
+                    this.tcDetailService.updateTcDetailData(data.itemList, this, workOrder, true);
+                    this.addCustomElementDataToLowerLevelRecords();
+                    this.addCustomElementColumnsToLowerLevelGrid();
+                    oneOrMoreWorkOrderHasOpenTc = true;
                 }
-
-               return oneOrMoreWorkOrderHasOpenTc;
-            });
+            }
         }
+        return oneOrMoreWorkOrderHasOpenTc;
     }
 
     //Moving time lapse batch select grid columns to controller
