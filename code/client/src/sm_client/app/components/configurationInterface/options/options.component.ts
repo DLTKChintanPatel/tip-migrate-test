@@ -24,7 +24,7 @@ import { OptionsService } from "./options.service";
 
 @Component({
     selector: 'options',
-    templateUrl: '/options.html'
+    templateUrl: './options.html'
 })
 export class OptionsComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 

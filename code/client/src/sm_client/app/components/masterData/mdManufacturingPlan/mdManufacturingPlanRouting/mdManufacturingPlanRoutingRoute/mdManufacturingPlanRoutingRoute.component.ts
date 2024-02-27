@@ -37,11 +37,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends BaseComponentContr
         this.mdManufacturingPlanRoutingRouteService = mdManufacturingPlanRoutingRouteService;
         this.mdManufacturingPlanRoutingComponent = mdManufacturingPlanRoutingComponent;
         this.domain = mdManufacturingPlanDomain;
-        if ( this.domain.routingData && this.domain.routingData.gRouteCode ) {
-            this.gRouteCode = this.domain.routingData.gRouteCode;
-        } else {
-            this.gRouteCode = {};
-        }
+        this.setGRouteCode();
 
         this.historyRecord = {};
         this.domain.routingList = [];
@@ -56,12 +52,12 @@ export class MdManufacturingPlanRoutingRouteComponent extends BaseComponentContr
         let self = this;
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CREATE', () => {
-            this.gRouteCode = self.domain.routingData.gRouteCode;
+            this.setGRouteCode();
             this.domain.routeRecordEdited = true;
         });
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CHANGED', () => {
-            this.gRouteCode = self.domain.routingData.gRouteCode;
+            this.setGRouteCode();
             this.domain.routeCodeDataLoaded = true;
         });
 
@@ -173,7 +169,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends BaseComponentContr
                     this.domain.routingData.gRouteCode = data.routeCode;
                     this.domain.routingData.operationSteps = data.operationSteps;
                     this.domain.clonedRoutingData = lodash.cloneDeep(this.domain.routingData);
-                    this.gRouteCode = data.routeCode;
+                    this.setGRouteCode();
                     if (!this.domain.newRouteRecord) {
                         this.domain.currentScreenName = this.name;
                         this.domain.dispatchEvent("MASS_UPDATE_WORK_ORDER");
@@ -210,7 +206,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends BaseComponentContr
                     //There are few cases where the application wants to access gRouteCode property from
                     // routinData object but in case of reactivation, routingData object does not have gRouteCode object as property
                     this.domain.routingData.gRouteCode = data.routeCode;
-                    this.gRouteCode = data.routeCode;
+                    this.setGRouteCode();
                     if (this.gRouteCode) {
                         this.mdManufacturingPlanRoutingComponent.populateRouteFieldsOfCurrentSelectedPlan(this.gRouteCode);
                     }
@@ -229,5 +225,12 @@ export class MdManufacturingPlanRoutingRouteComponent extends BaseComponentContr
         && this.domain.routingData.gRouteCode.planApprovalStatus == 'NEW';
     }
 
+    setGRouteCode(): void {
+        if (this.domain.routingData?.gRouteCode) {
+            this.gRouteCode = this.domain.routingData.gRouteCode;
+        } else {
+            this.gRouteCode = {};
+        }
+    }
 }
 

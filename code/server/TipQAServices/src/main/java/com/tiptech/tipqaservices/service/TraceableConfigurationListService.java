@@ -1635,9 +1635,8 @@ public class TraceableConfigurationListService {
             imMaterialAllocation.setInvAbbr(gSnTransactions.getInvAbbr());
             imMaterialAllocation.setWarehouse(gSnTransactions.getWarehouse());
         }
-        
-        TCMAllocationStatus tcmAllocationStatus = tCMAllocationStatusDAO.getAllocationStatus(allocStatus, Arrays.asList(businessUnit));
-        imMaterialAllocation.setTransactionType(tcmAllocationStatus.getTransactionType());
+
+        TCMAllocationStatus tcmAllocationStatus = tCMAllocationStatusDAO.getAllocationStatus(imMaterialAllocation.getAllocationStatus(), Arrays.asList(businessUnit));
         imMaterialAllocation.setCustomerCode(newSnLowerLevel.getLlCustCode());
 
         logger.warn(userInfo.getLoginId() + " from business unit " + userInfo.getBusinessUnit()
@@ -1685,6 +1684,8 @@ public class TraceableConfigurationListService {
             //Allocation status is a required. Its a fail-safe check to prevent database level exception
             throw new Exception("ALLOCATION_STATUS_NOT_FOUND");
         }
+        TCMAllocationStatus tcmAllocationStatus = tCMAllocationStatusDAO.getAllocationStatus(allocStatus, Arrays.asList(businessUnit));
+        imMaterialAllocation.setTransactionType(tcmAllocationStatus.getTransactionType());
         imMaterialAllocation.setWhoModified(loginId);
         imMaterialAllocation.setDateModified(now);
     }

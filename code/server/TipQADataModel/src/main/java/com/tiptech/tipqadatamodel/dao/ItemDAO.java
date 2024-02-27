@@ -1495,7 +1495,7 @@ public class ItemDAO extends BaseDAO {
         sql.append("    AND R_STATUS = :rStatus \n");
         sql.append("ORDER BY PART_NUMBER ASC \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && maxRecordCount > 0) {
-            sql.append("FETCH FIRST :numberOfRows ONLY \n");
+            sql.append("FETCH FIRST :numberOfRows ROWS ONLY \n");
         }
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("buList", buList);
