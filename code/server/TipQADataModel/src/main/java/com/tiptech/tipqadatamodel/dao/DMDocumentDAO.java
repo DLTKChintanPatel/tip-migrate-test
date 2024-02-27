@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.domain.DmWhereUsed;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
+import com.tiptech.tipqadatamodel.domain.GProgramCodeRel;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -2826,6 +2827,64 @@ public class DMDocumentDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("businessUnit"), businessUnitList));
         predicates.add(builder.equal(root.get("dmsn"), dmsn));
+        return getDmDocumentRecord(dmsn, businessUnitList, null, null, null, null, null, 0L);
+    }
+
+    public DmDocument getDmDocumentRecord(long dmsn, String businessUnit, String loginId, String programCodeAccess, String projectNumberAccess, String activateAcByProgCode, String activateProjAccs, long leftProjectDigits) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmDocument> criteria = builder.createQuery(DmDocument.class);
+        Root<DmDocument> root = criteria.from(DmDocument.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("dmsn"), dmsn));
+
+        Predicate programCodePredicate = null;
+        if(!isNull(programCodeAccess) && "T".equals(activateAcByProgCode)) {
+            Subquery<String> subquery = criteria.subquery(String.class);
+            Root<GProgramCodeRel> subRoot = subquery.from(GProgramCodeRel.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            Predicate subPredicate = null;
+            Predicate nullPredicate = null;
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnit));
+            subPredicates.add(builder.equal(subRoot.get("loginid"), loginId));
+            subquery.select(subRoot.get("programCode"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("programCode"));
+            if ("D".equals(programCodeAccess)) {
+                subPredicate = builder.not(builder.in(root.get("programCode")).value(subquery));
+            } else if ("A".equals(programCodeAccess)) {
+                subPredicate = builder.in(root.get("programCode")).value(subquery);
+            }
+            nullPredicate = builder.isNull(root.get("programCode"));
+            programCodePredicate = builder.or(subPredicate, nullPredicate);
+            predicates.add(programCodePredicate);
+        }
+
+        Predicate projectNumberPredicate = null;
+        if(!isNull(projectNumberAccess) && "T".equals(activateProjAccs)) {
+            Subquery<String> subquery = criteria.subquery(String.class);
+            Root<GProjectIdRel> subRoot = subquery.from(GProjectIdRel.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            Predicate subPredicate = null;
+            Predicate nullPredicate = null;
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnit));
+            subPredicates.add(builder.equal(subRoot.get("loginid"), loginId));
+            subquery.select(leftProjectDigits > 0L ?
+                            builder.substring(subRoot.get("project"), 1, (int) leftProjectDigits)
+                            : subRoot.get("project"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("project"));
+            if ("D".equals(programCodeAccess)) {
+                subPredicate = builder.not(builder.in(root.get("project")).value(subquery));
+            } else if ("A".equals(programCodeAccess)) {
+                subPredicate = builder.in(root.get("project")).value(subquery);
+            }
+            nullPredicate = builder.isNull(root.get("project"));
+            projectNumberPredicate = builder.or(subPredicate, nullPredicate);
+            predicates.add(projectNumberPredicate);
+        }
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         DmDocument dmDocument =(DmDocument) session.createQuery(criteria).uniqueResult();
