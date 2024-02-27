@@ -6166,6 +6166,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     selectAssetTypeStockRoom () {
         this.assetTypeStockRoomSelect.loadComponent().then(element => {
             this.updateGtFlag = false;
+            this.firstUpdatePwAdminForGt = false;
 			element.openAssetTypeStockRoomSelect(false);
 		});
     }
