@@ -2652,9 +2652,12 @@ public class InspectionService {
              * refactored to send one collection instead of two due to
              * difference in parameters
              */
-            criteriaFromThisPass.addAll( inspectionDAO.getCommonCriteria( processCodes, buList, ipRec.getOperationCode(),
-                    ipSetup.getReqCritApproval(), criteriaType.name(), ipRec.getCommRefNum(),
-                    ipRec.getPartGroup(), true, ipRec.getIptype(), ipRec.getWarehouse() ) );
+
+            if(!"R".equals(criteriaType.name())) {
+                criteriaFromThisPass.addAll( inspectionDAO.getCommonCriteria( processCodes, buList, ipRec.getOperationCode(),
+                        ipSetup.getReqCritApproval(), criteriaType.name(), ipRec.getCommRefNum(),
+                        ipRec.getPartGroup(), true, ipRec.getIptype(), ipRec.getWarehouse() ) );
+            }
 
             criteriaFromThisPass.addAll( inspectionDAO.getCommonCriteria( processCodes, buList, null,
                     ipSetup.getReqCritApproval(), criteriaType.name(), ipRec.getCommRefNum(),

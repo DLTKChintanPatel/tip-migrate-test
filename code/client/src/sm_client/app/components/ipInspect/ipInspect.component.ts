@@ -350,6 +350,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.ipTraceGridConfig = this.getTraceGridConfig( this.vari[0], isSerializedData );
             this.ipTraceGridData = this.domain.ipDto && this.domain.ipDto.serialList ? lodash.cloneDeep( this.domain.ipDto.serialList ) : [];
 		});
+
+        this.subscribeToEventQueueService(this.domain, "INITIATE_IP", () => {
+            this.processIPInitiate();
+        })
     }
 
     ngAfterViewInit(): void {
@@ -1281,9 +1285,14 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     openProcessCodeFindFormModal () {
+
+        let params = {
+            name: "ipInspect"
+        }
+
         this.domain.processFindForm.loadComponent().then(element => {
             this.findFormLoaded.processCode = true;
-            element.showFindForm(null, true);
+            element.showFindForm(params, true);
         });
         this.performNextOperation = this.addProcessCodesToInspectionProcessCode;
     }
@@ -1796,9 +1805,18 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     //Initiate IP
     initiateIPModal() {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
+        if(this.tipSharedService.stateInfoService.getCurrentState().includes("app.ipinspect.ipinspectident")) {
+            this.processIPInitiate();
+        } else {
+            this.navigateToIdentTab(true);
+        }
+        
+    }
+
+    processIPInitiate() {
+         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.domain.processCodeByOperationStep = null;
-            this.inspectionProcessCodeGridData = [];
+            this.inspectionProcessCodeGridData = lodash.cloneDeep(this.domain.inspectDetails.processCodeRel);
             this.lockRecord();
             this.isInitiating =  true;
             this.setDataForNewRecord(true);
