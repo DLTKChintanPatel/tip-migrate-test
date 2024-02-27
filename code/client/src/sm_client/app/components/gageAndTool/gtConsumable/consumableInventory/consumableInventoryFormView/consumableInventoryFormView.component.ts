@@ -20,6 +20,7 @@ import { GtInventorySaveUpdateRequestDTO } from '../../../../../common/dataservi
 import { dateToFrmtDate } from '../../../../../utils/dateUtils'
 import { ConsumableItemFindFormComponent } from '../../../../common/findFormAngular/consumableItemFindForm/consumableItemFindForm.component';
 import { GtConsumables } from 'src/sm_client/app/common/dataservice/domain/gtConsumables.model';
+import { GtConsumablesListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtConsumablesListRequestDTO.model';
 
 @Component({
     selector: 'consumable-inventory-form-view',
@@ -283,6 +284,34 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     */
     filterBy(record, item) {
         return item.gtInventoryPk == record.gtInventoryPk;
+    }
+
+    consumableItemChange(): void {
+        if (!isNullOrEmpty(this.record.itemNumber)) {
+            let params : GtConsumablesListRequestDTO = {
+                "itemNumber":   this.record.itemNumber,
+                "rStatus":      "A",
+                "businessUnit": this.userData.businessUnit
+            };
+    
+            this.consumableInventoryFormViewService.getConsumableItemList(params).subscribe(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if(data?.consumableItemList?.length > 0) {
+                        this.record.itemNumber = data.consumableItemList[0].itemNumber;
+                        this.record.itemDesc = data.consumableItemList[0].itemDesc;
+                        this.record.cost = data.consumableItemList[0].cost;
+                    } else {
+                        this.record.itemDesc = "";
+                        this.record.cost = "";
+                    }
+                }
+            });
+        } else {
+            this.record.itemDesc = "";
+            this.record.cost = "";
+        }
     }
 
 

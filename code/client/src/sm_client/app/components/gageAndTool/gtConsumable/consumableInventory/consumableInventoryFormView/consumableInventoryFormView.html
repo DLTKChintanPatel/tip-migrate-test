@@ -8,7 +8,7 @@
             <div class="row">
                 <div class="col-md-2">
                     <div class="equal-margin has-feedback">
-                        <input id="itemNumber" type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="record.itemNumber" [disabled]="!canEdit() || record.gtInventoryPk" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" capitalize="true" />
+                        <input id="itemNumber" type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="record.itemNumber" [disabled]="!canEdit() || record.gtInventoryPk" (change)="codeMaintenanceFormViewComponent.valueChanged()" (blur)="consumableItemChange()" autocomplete="off" capitalize="true" />
                         <span *ngIf="canEdit() && !record.gtInventoryPk" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openConsumableItemFindForm()">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
