@@ -241,7 +241,7 @@ public class QueryDAO extends BaseDAO {
             }
         }
         // Filter Custom Data By Business Unit
-        List<String> customDataOmissionList = Arrays.asList("SFE_WO", "SFE_TI", "AC", "TM", "TM_PM", "TM_PTS", "TM_CLS", "TM_CTP", "SM", "IM_VIEW_ALLOC", "SI", "SPC", "SFE_DS_EXP");
+        List<String> customDataOmissionList = Arrays.asList("MANUFAC", "MANUFAC_PLAN", "SFE_WO", "SFE_TI", "AC", "TM", "TM_PM", "TM_PTS", "TM_CLS", "TM_CTP", "SM", "IM_VIEW_ALLOC", "SI", "SPC", "SFE_DS_EXP");
         if(!customDataOmissionList.contains(queryType)) {
             String customDataTable;
             switch(queryType) {
