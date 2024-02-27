@@ -494,7 +494,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
             var dataGrid = e.component;
-            var lastSelectedRow = this.ipResultTransRow;
+            var lastSelectedRow = !isObjectNullOrEmpty(this.ipResultTransRow)? this.ipResultTransRow: null;
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 && lastSelectedRow == null ) {
                 e.component.selectRowsByIndexes( [0] );
@@ -1588,9 +1588,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         $log.info( "checkOpenNc", this.inspectionData.ipTypeObj.checkForOpenNc );
         //Check for open Nc's
 
+        let serialList = [];
+        serialList = this.ipInspectResultGridData.map(item => item.serialNum);
+        
         let params = {
             "partNumber":   this.inspectionData.ipRec.partNumber,
-            "serialNumber": this.ipResultTransRow ? this.ipResultTransRow.serialNum : null,
+            "serialList": serialList,
             "businessUnit": this.userData.businessUnit
         };
 

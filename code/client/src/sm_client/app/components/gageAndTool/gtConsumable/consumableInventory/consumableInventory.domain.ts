@@ -117,7 +117,8 @@ export class ConsumableInventoryDomain extends EventQueueService<ConsumableInven
 
     getNewRecord(userData: any) {
         return {
-            "whoModified": userData.loginId
+            "whoModified": userData.loginId,
+            "businessUnit": userData.businessUnit
         };
     }
 

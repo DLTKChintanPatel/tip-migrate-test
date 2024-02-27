@@ -211,6 +211,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                     this.changeRecordTo(this.domain.getCurrentSelectedRecord());
                     this.setMemoAndAttachment();
                     this.getAttachmentSettings();
+                    this.domain.customDataEdited = false;
                 });
         });
         this.getAttachmentSettings();
@@ -1255,16 +1256,20 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     loadCustomElements() {
-        this.domain.segmentRecord = {};
-        this.customDataCalcGridData = [];
         this.editCustomDataRow = false;
         let params: CustomElementGetRequestDTO = {
             "moduleFk":   this.domain.record.riCriteriaPk,
             "moduleRev":  this.domain.record.critRev,
-            "moduleName": "IPS",
+            "moduleName": "RIS",
         };
         this.customDataCaptureView = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            if (this.domain.customDataEdited) {
+                showModal("#customDataCalcModal");
+                return;
+            }
+            this.customDataCalcGridData = [];
+            this.domain.segmentRecord = {};
             this.riSpecificCriteriaFormViewService.getAllCustomElements(params).subscribe(data => {
                 showModal('#customDataCalcModal');
                 if (data.message) {

@@ -211,7 +211,7 @@ export class RiCommonCriteriaCommonController extends BaseComponentController {
                 "isDeleting":        isDeleting ? true : false,
                 "isReactivating":    isReactivating ? true : false,
                 "useHistory":        useHistory ? true : false,
-                "customElement":     this.domain.customDataEdited ? this.domain.segmentRecord : null
+                "customElement":     ( this.domain.customDataEdited && this.domain.selectedListRow.toleranceType == 'C' ) ? this.domain.segmentRecord : null
             };
             return this.riCommonCriteriaService.saveUpdateDeleteRiCommonCriteriaRecord( params ).subscribe( data =>{
                 $log.info( "saveDataToDb result: ", data );
