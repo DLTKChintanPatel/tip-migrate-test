@@ -1790,7 +1790,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     public StgBomLower populateBomLowerFromJSON(JsonNode lowerBomObject, AgentInfoDTO agentInfo, Long upperBomId) {
         StgBomLower stgBomLower = new StgBomLower();
-        BigDecimal componentConfigId = getJsonNodeAsBigDecimal(lowerBomObject.get("Stlkn"));
+        BigDecimal componentConfigId = new BigDecimal(lowerBomObject.get("Stlkn").asLong());
 
         if (componentConfigId != null) {
             String llComponentBomConfigId = componentConfigId.toString();
