@@ -841,6 +841,34 @@ export  class IpInspectInspectService {
                     "valueExpr": 'findingCode',
                     "displayExpr": 'findingCode'
                 }
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'planCode',
+                "caption":      lang["DELTEK_METHOD"],
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'stddev',
+                "caption":      lang["STANDARD_DEVIATION"],
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'aql',
+                "caption":      lang["AQL"],
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'inspectionLevel',
+                "caption":      lang["INSPECTION_LEVEL"],
+                "allowEditing": false,
+                "cssClass":     'readonly',
             }
         ];
 

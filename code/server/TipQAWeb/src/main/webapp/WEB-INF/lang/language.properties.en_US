@@ -11857,3 +11857,4 @@ THE_PERSON_OR_APPROVAL_GROUP_ENTERED_IS_NOT_VALID = The Person or Approval Group
 CURRENT_REMAINING_MECHANICAL_LIFE_MINUTES = Current Remaining Mechanical Life Minutes
 INVALID_NEW_REMAINING_MECHANICAL_LIFE_MINUTES = Please enter a New Remaining Mechanical Life Minutes
 C_QUOTE="C"
+STANDARD_DEVIATION=Standard Deviation
