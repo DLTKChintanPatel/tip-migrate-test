@@ -97,6 +97,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     operationStepInfo: any;
     operationInfo: any;
     workOrderInfo: any;
+    hasSelectedWorkOrder: boolean;
 
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
         this.angularDataService = angularDataService;
@@ -114,6 +115,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         this.fromAppHeader = false;
         this.sfeClockGridContainer = "sfeClockGridContainer";
         this.incompleteOpCodeGridId = "incompOpGridContainerSfeClock";
+        this.hasSelectedWorkOrder = (this.sfeDomain?.selectedWorkOrderData?.workOrder ? true : false);
     }
 
 	ngAfterViewInit(): void {
@@ -2135,6 +2137,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             };
             paramsList.push(obj);
         }
+        this.hasSelectedWorkOrder = (this.sfeDomain?.selectedWorkOrderData?.workOrder ? true : false);
         return paramsList;
     }
 

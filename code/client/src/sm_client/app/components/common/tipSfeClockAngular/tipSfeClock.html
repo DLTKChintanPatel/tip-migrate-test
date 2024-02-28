@@ -25,13 +25,13 @@
                         </label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='tipSfeClock2' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(true)" [disabled]="laborTypeDisable" value="SET"><label> {{lang[0].SETUP}}</label>
+                        <input id='tipSfeClock2' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(true)" [disabled]="laborTypeDisable || !hasSelectedWorkOrder" value="SET"><label> {{lang[0].SETUP}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='tipSfeClock3' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(true)" [disabled]="laborTypeDisable" value="REG"><label> {{lang[0].REGULAR}}</label>
+                        <input id='tipSfeClock3' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(true)" [disabled]="laborTypeDisable || !hasSelectedWorkOrder" value="REG"><label> {{lang[0].REGULAR}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='tipSfeClock4' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(false)" [disabled]="laborTypeDisable" value="REW"><label> {{lang[0].REWORK}}</label>
+                        <input id='tipSfeClock4' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(false)" [disabled]="laborTypeDisable || !hasSelectedWorkOrder" value="REW"><label> {{lang[0].REWORK}}</label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -69,10 +69,10 @@
                     <div class="col-md-3">
                         <h5 class="modal-title">{{lang[0].CURRENT_CLOCKED_IN_USERS}}</h5>
                         <div class="row margin-btn-rows">
-                            <button id='tipSfeClockButton3' type="button" class="btn btn-sm btn-default btn-primary" [disabled]="sfeMultiClockScreenViewOnly" (click)="sfeClockMultiOn()">{{lang[0].CLOCK_ON}}</button>
-                            <button id='tipSfeClockButton4' type="button" [disabled]="sfeClockGridData.length < 1 || sfeMultiClockScreenViewOnly" class="btn btn-sm btn-default btn-primary" (click)="sfeClockMultiOff()">{{lang[0].CLOCK_OFF}}</button>
+                            <button id='tipSfeClockButton3' type="button" class="btn btn-sm btn-default btn-primary" [disabled]="sfeMultiClockScreenViewOnly || !hasSelectedWorkOrder " (click)="sfeClockMultiOn()">{{lang[0].CLOCK_ON}}</button>
+                            <button id='tipSfeClockButton4' type="button" [disabled]="sfeClockGridData.length < 1 || sfeMultiClockScreenViewOnly || !hasSelectedWorkOrder " class="btn btn-sm btn-default btn-primary" (click)="sfeClockMultiOff()">{{lang[0].CLOCK_OFF}}</button>
                             <button id='tipSfeClockButton5' type="button" class="btn btn-sm btn-default btn-primary" (click)="sfeClockMultiCancel()">{{lang[0].CANCEL}}</button>
-                            <button id='tipSfeClockButton6' type="button" [disabled]="!loginid || sfeMultiClockScreenViewOnly|| confirmButtonDisabled"
+                            <button id='tipSfeClockButton6' type="button" [disabled]="!loginid || sfeMultiClockScreenViewOnly|| confirmButtonDisabled || !hasSelectedWorkOrder"
                                     class="btn btn-sm btn-default btn-primary" (click)="sfeClockMultiOK()">{{lang[0].CONFIRM}}</button>
                         </div>
                     </div>
@@ -84,7 +84,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col-md-6 pull-right text-right text-bold"><label style="font-style: italic;">External API Enabled:<input id='tipSfeClock6' type="checkbox" style="transform: translateY(1px);" disabled [checked]="externalApiEnabled">
+                    <div class="col-md-6 pull-right text-right text-bold"><label style="font-style: italic;">External API Enabled:<input id='tipSfeClock6' type="checkbox" style="transform: translateY(1px);" disabled [checked]="externalApiEnabled || !hasSelectedWorkOrder">
                     </label></div>
                 </div>
             </div>
@@ -94,14 +94,14 @@
                         <div>
                             <label>{{lang[0].LOGIN_ID}}</label>
                             <input id='tipSfeClock7' type="text" [(ngModel)]="loginid" class="form-control input-sm" [disabled]="isLoginDisabled ||
-                                sfeMultiClockScreenViewOnly" name="none" autocomplete="off" (ngModeChange)="loginChanged()"/>
+                                sfeMultiClockScreenViewOnly || !hasSelectedWorkOrder" name="none" autocomplete="off" (ngModeChange)="loginChanged()"/>
                         </div>
                     </div>
                     <div class="col-md-5 col-sm-12">
                         <div>
                             <label>{{lang[0].PASSWORD}}</label>
                             <input id="pwInput" type="password" [(ngModel)]="password" class="form-control input-sm" [disabled]="isPwDisabled || (loginid && loginAuthenticated == loginid) ||
-                                sfeMultiClockScreenViewOnly" name="none" autocomplete="off"/>
+                                sfeMultiClockScreenViewOnly || !hasSelectedWorkOrder" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="col-md-3 col-sm-12">
@@ -134,7 +134,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 has-feedback">
                         <label>{{lang[0].NC_NUMBER}}</label>
-                        <input id='tipSfeClock11' type="text" [(ngModel)]="ncNumber" class="form-control input-sm" [disabled]="isLoginDisabled || laborTypeDisable || isNcNumberDisabled || sfeMultiClockScreenViewOnly" name="none" autocomplete="off"/>
+                        <input id='tipSfeClock11' type="text" [(ngModel)]="ncNumber" class="form-control input-sm" [disabled]="isLoginDisabled || laborTypeDisable || isNcNumberDisabled || sfeMultiClockScreenViewOnly || !hasSelectedWorkOrder " name="none" autocomplete="off"/>
                         <span (click)="!isNcNumberDisabled && openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
