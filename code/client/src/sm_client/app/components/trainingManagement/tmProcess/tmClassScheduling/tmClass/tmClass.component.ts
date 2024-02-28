@@ -17,7 +17,7 @@ import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from 'src/sm_c
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
@@ -634,7 +634,8 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         let canEdit: boolean = false;
 
         if (this.domain.tmPwadmin && (this.domain.tmPwadmin.editInstructorInfo == 'T' || 
-                                     (this.domain.tmPwadmin.editInstructorInfo == 'F' && this.userData.loginId == this.record.instructorId))) {
+                                     (this.domain.tmPwadmin.editInstructorInfo == 'F' && 
+                                     (isNullOrEmptyString(this.domain.originalRecord.instructorId) || this.userData.loginId == this.domain.originalRecord.instructorId)))) {
             canEdit = true;
         } 
  

@@ -333,7 +333,7 @@
             </fieldset>
         </div>
     </div>
-    <div class="row" *ngIf="canViewInstructorDetails()">
+    <div class="row" [hidden]="!canViewInstructorDetails()">
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].INSTRUCTOR_COMMENTS}}">{{vari[0].INSTRUCTOR_COMMENTS}}</legend>
