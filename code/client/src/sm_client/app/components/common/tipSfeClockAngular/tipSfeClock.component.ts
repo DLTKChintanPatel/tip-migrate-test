@@ -116,6 +116,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         this.sfeClockGridContainer = "sfeClockGridContainer";
         this.incompleteOpCodeGridId = "incompOpGridContainerSfeClock";
         this.hasSelectedWorkOrder = (this.sfeDomain?.selectedWorkOrderData?.workOrder ? true : false);
+        this.sfeMultiClockScreenViewOnly = (this.sfeDomain?.selectedWorkOrderData?.workOrder ? false : true);
     }
 
 	ngAfterViewInit(): void {
@@ -2138,6 +2139,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             paramsList.push(obj);
         }
         this.hasSelectedWorkOrder = (this.sfeDomain?.selectedWorkOrderData?.workOrder ? true : false);
+        this.sfeMultiClockScreenViewOnly = (this.sfeDomain?.selectedWorkOrderData?.workOrder ? false : true);
         return paramsList;
     }
 
