@@ -3825,7 +3825,7 @@
         *ngIf="domain.itemMasterControlFindFormComponent.componentLoaded" ></tip-item-master-control-find-form>
 
     <!-- Work Order Find Form -->
-    <tip-work-order-find-form [lang]="vari[0]" *ngIf="domain.workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+    <tip-work-order-find-form [lang]="vari[0]" *ngIf="domain.workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)" (onOkClickedMultiple)="selectWorkOrderFind($event)"></tip-work-order-find-form>
     
     <tip-work-center-find-form [lang]="vari[0]" *ngIf="domain.workCenterFindFormComponent.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
     <tip-project-find-form [lang]="vari[0]" *ngIf="domain.projectFindFormComponent.componentLoaded" (onOkClicked)="projectFindFormOkClicked($event)"></tip-project-find-form>

@@ -23,6 +23,9 @@ import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.typ
 import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 import { TcDetail } from './tcDetail.component';
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
+import { Observable } from 'rxjs';
+import { TcFilterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcFilterRequestDTO.model';
+import { TcFilterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcFilterResponseDTO.model';
 @Injectable({
     providedIn: 'root' 
 })
@@ -33,7 +36,7 @@ export class TcDetailService {
     constructor (public angularDataService: AngularDataService ) {
     }
 
-    filterTraceableConfiguration ( params ) {
+    filterTraceableConfiguration(params: TcFilterRequestDTO): Observable<TcFilterResponseDTO> {
        return this.angularDataService.filterTraceableConfiguration(params).pipe(map(response => response.body));
     }
 

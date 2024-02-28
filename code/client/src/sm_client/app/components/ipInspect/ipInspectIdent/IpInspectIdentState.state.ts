@@ -9,5 +9,6 @@ export const IpInspectIdentState: Ng2StateDeclaration = { // declares that 'cont
         "ipsn": null,
         "stateToReturn": null,
         "sessionSn": null,
+        "isInitiating": null
     }
 };
