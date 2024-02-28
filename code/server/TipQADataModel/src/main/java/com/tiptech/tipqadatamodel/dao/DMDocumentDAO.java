@@ -2877,9 +2877,9 @@ public class DMDocumentDAO extends BaseDAO {
                     .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
                     .groupBy(subRoot.get("project"));
             if ("D".equals(programCodeAccess)) {
-                subPredicate = builder.not(builder.in(root.get("project")).value(subquery));
+                subPredicate = builder.not(builder.in(leftProjectDigits > 0L ? builder.substring(root.get("project"), 1, (int) leftProjectDigits) : root.get("project")).value(subquery));
             } else if ("A".equals(programCodeAccess)) {
-                subPredicate = builder.in(root.get("project")).value(subquery);
+                subPredicate = builder.in(leftProjectDigits > 0L ? builder.substring(root.get("project"), 1, (int) leftProjectDigits) : root.get("project")).value(subquery);
             }
             nullPredicate = builder.isNull(root.get("project"));
             projectNumberPredicate = builder.or(subPredicate, nullPredicate);
