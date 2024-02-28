@@ -61,6 +61,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     gridKey: WoOpStepResultTextDTO;
     index: number;
     lookUpParams: any = {};
+    isApplyed: boolean;
 
     @ViewChild(GridComponent) woOpStepGridComponent: GridComponent;
 
@@ -122,6 +123,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     onConstructor(): void {
         this.isScreenReadOnly = true;
         this.viewOnly = false;
+        this.isApplyed = true;
       
 
         if (this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CMP'
@@ -307,6 +309,12 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
     updateSaveStepsList(selectedStep: WoOpStepResultTextDTO): void {
+        if(selectedStep.RStatus == "A"){
+            this.updatedOpSteps =  this.updatedOpSteps.filter((opStep) => {
+                opStep.RStatus != "I" && opStep.stepOrder != selectedStep.stepOrder && opStep.operationCode != selectedStep.operationCode
+            });
+        }
+        
         if (this.opNewRecord) {
             this.updatedOpSteps.push(lodash.cloneDeep(selectedStep));
         } else {
@@ -325,6 +333,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
         this.opRecordedEdited = false;
         this.opNewRecord = false;
+        this.isApplyed = false;
     }
 
     rowCancelChanges(): void {
@@ -457,7 +466,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                         this.opStepListGridData = data.woOperationStepsList;
                         this.opStepListGridDataCopy = lodash.cloneDeep(this.opStepListGridData);
                         this.domain.newRecord = false;
-                        this.opRecordedEdited = false;
 
                         for (var j = 0; j < this.opStepListGridData.length; j++) {
                             if (this.selectedStep.stepOrder == this.opStepListGridData[j].stepOrder) {
@@ -468,6 +476,8 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                         this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
                         this.newRec = this.selectedStepIndex;
                         this.updatedOpSteps = [];
+                        this.opRecordedEdited = false;
+                        this.isApplyed = true;
                     }
                 });
         }
