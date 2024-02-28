@@ -1164,7 +1164,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             "routeRev":        stepOrderRealtedData?.routeRev ? stepOrderRealtedData.routeRev : 0,
             "mfgQty":          null,
             "partNumber":      wORelatedData?.partNumber ? wORelatedData.partNumber : null,
-            "operationCode":   stepOrderRealtedData?.operationCode ? stepOrderRealtedData.operationCode : 0
+            "operationCode":   stepOrderRealtedData?.operationCode ? stepOrderRealtedData.operationCode : null
         };
     }
 
@@ -1546,7 +1546,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             params["workOrder"] = groupManagementInfo ? groupManagementInfo.workOrder : 
             (this.sfeDomain?.selectedWorkOrderData?.workOrder ? this.sfeDomain.selectedWorkOrderData.workOrder : null);
             params["operationCode"] = groupManagementInfo ? groupManagementInfo.operationCode : 
-            (this.sfeDomain?.currentOperationInfo?.woOperationStepRecord?.operationCode ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode : 0 );
+            (this.sfeDomain?.currentOperationInfo?.woOperationStepRecord?.operationCode ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode : null );
             params["stepOrder"] = groupManagementInfo ? ( groupManagementInfo.stepOrder ? groupManagementInfo.stepOrder : 0 )
                 : (this.sfeDomain?.currentOperationInfo?.woOperationStepRecord?.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0);
                 params["stepOrderSub"] = groupManagementInfo ? (groupManagementInfo.stepOrderSub ? groupManagementInfo.stepOrderSub : null)
@@ -1663,8 +1663,8 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                     "allowViewAllWorkOrderTime":          this.sfeDomain.sfePwAdmin.allowViewAllWorkOrderTime,
                     "loginId":                            this.userData.loginId,
                     "operationCode":                      this.fromGroupManagement ? 
-                    (this.sfeDomain?.groupManagementWoGridData[0]?.operationCode ? this.sfeDomain.groupManagementWoGridData[0].operationCode : 0) :
-                    (this.sfeDomain?.currentOperationInfo?.woOperationStepRecord?.operationCode ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode : 0),
+                    (this.sfeDomain?.groupManagementWoGridData[0]?.operationCode ? this.sfeDomain.groupManagementWoGridData[0].operationCode : null) :
+                    (this.sfeDomain?.currentOperationInfo?.woOperationStepRecord?.operationCode ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode : null),
                 };
                 
                 this.angularDataService.getClockedInForWOStep(params).subscribe( data => {
