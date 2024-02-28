@@ -16,6 +16,7 @@ import { WorkOrderQueryResult } from "../../../common/dataservice/dto/workOrderQ
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import angular from 'angular';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 
 
@@ -75,6 +76,10 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                  this.routeListGridConfig = this.getRouteListGridConfig(this);
              })
          }       
+
+        if(!this.woListGridData || (this.woListGridData && this.woListGridData.length == 0) || objectIsEmpty(this.domain.workInstructions.selectedWo)) {
+            this.domain.planningApprovalType = '';
+        }    
      }
 
     ngOnDestroy(): void {
