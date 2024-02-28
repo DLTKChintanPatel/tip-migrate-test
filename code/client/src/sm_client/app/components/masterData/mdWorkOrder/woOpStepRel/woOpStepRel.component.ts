@@ -61,7 +61,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     gridKey: WoOpStepResultTextDTO;
     index: number;
     lookUpParams: any = {};
-    isApplyed: boolean;
+    isApplied: boolean;
 
     @ViewChild(GridComponent) woOpStepGridComponent: GridComponent;
 
@@ -123,7 +123,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     onConstructor(): void {
         this.isScreenReadOnly = true;
         this.viewOnly = false;
-        this.isApplyed = true;
+        this.isApplied = true;
       
 
         if (this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CMP'
@@ -333,7 +333,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
         this.opRecordedEdited = false;
         this.opNewRecord = false;
-        this.isApplyed = false;
+        this.isApplied = false;
     }
 
     rowCancelChanges(): void {
@@ -477,7 +477,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                         this.newRec = this.selectedStepIndex;
                         this.updatedOpSteps = [];
                         this.opRecordedEdited = false;
-                        this.isApplyed = true;
+                        this.isApplied = true;
                     }
                 });
         }
