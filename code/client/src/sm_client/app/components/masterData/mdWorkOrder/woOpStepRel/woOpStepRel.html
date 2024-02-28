@@ -11,8 +11,8 @@
         </div>  
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div style="padding-bottom: 10px" class="pull-right">
-                <button id='woOpStepRelButton1' class="btn btn-md btn-primary" [disabled]="opRecordedEdited == true || isApplyed == true || domain.active == false || domain.screenIsViewOnly == true || viewOnly" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
-                <button id='woOpStepRelButton2' class="btn btn-md btn-primary" [disabled]="opRecordedEdited == true || isApplyed == true || domain.active == false || domain.screenIsViewOnly == true || viewOnly" (click)="applyRequest()">{{vari[0].APPLY}}</button>
+                <button id='woOpStepRelButton1' class="btn btn-md btn-primary" [disabled]="opRecordedEdited == true || isApplied == true || domain.active == false || domain.screenIsViewOnly == true || viewOnly" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
+                <button id='woOpStepRelButton2' class="btn btn-md btn-primary" [disabled]="opRecordedEdited == true || isApplied == true || domain.active == false || domain.screenIsViewOnly == true || viewOnly" (click)="applyRequest()">{{vari[0].APPLY}}</button>
 				<button id='woOpStepRelButton3' class="btn" attr.title="{{vari[0].NEW}}" 
                     [disabled]="domain.selectedListRow.planNumber != 0 || opRecordedEdited == true
                         || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnly || viewOnly" 
