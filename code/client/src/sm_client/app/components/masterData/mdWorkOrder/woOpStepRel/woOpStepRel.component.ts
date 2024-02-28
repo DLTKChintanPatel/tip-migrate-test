@@ -213,7 +213,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
     addStepRelation(): void {
-        this.domain.recordEdited = true;
         this.opRecordedEdited = true;
         this.opNewRecord = true;
         let params: WoOpStepResultTextDTO = {
@@ -382,7 +381,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 if (doesNcExist) {
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].NC_RECORDS_ASSOCIATED_SO_OPERATION_STEP_CANNOT_BE_DELETED, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.recordEdited = true;
                     this.selectedStep.RStatus = 'I';
                     this.updateSaveStepsList(this.selectedStep);
                     this.opStepListGridData.splice(this.selectedStepIndex, 1);
@@ -459,7 +457,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                         this.opStepListGridData = data.woOperationStepsList;
                         this.opStepListGridDataCopy = lodash.cloneDeep(this.opStepListGridData);
                         this.domain.newRecord = false;
-                        this.domain.recordEdited = false;
+                        this.opRecordedEdited = false;
 
                         for (var j = 0; j < this.opStepListGridData.length; j++) {
                             if (this.selectedStep.stepOrder == this.opStepListGridData[j].stepOrder) {
@@ -578,7 +576,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
                         e.row.data.priorityOverrideType = args.value.toUpperCase();
-                        this.domain.recordEdited = true;
                         this.opRecordedEdited = true;
                     };
                 } else if (e.dataField == "altOperation") {
@@ -589,7 +586,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
                         e.row.data.altOperation = args.value.toUpperCase();
-                        this.domain.recordEdited = true;
                         this.opRecordedEdited = true;
                     };
                 } else if (e.dataField == "operationHours") {
@@ -600,7 +596,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
                         e.row.data.operationHours = args.value;
-                        this.domain.recordEdited = true;
                         this.opRecordedEdited = true;
                     };
                 } else if (e.dataField == "reworkType") {
@@ -611,7 +606,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
                         e.row.data.reworkType = args.value.toUpperCase();
-                        this.domain.recordEdited = true;
                         this.opRecordedEdited = true;
                     };
                 } else if (e.dataField == "reworkStep") {
@@ -622,7 +616,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
                         e.row.data.reworkStep = args.value.toUpperCase();
-                        this.domain.recordEdited = true;
                         this.opRecordedEdited = true;
                     };
                    
@@ -634,7 +627,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
                         e.row.data.opControlOsp = args.value.toUpperCase();
-                        this.domain.recordEdited = true;
                         this.opRecordedEdited = true;
                     };
                 } else if (e.dataField == "opControlManufacturing") {
@@ -645,7 +637,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
                         e.row.data.opControlManufacturing = args.value.toUpperCase();
-                        this.domain.recordEdited = true;
                         this.opRecordedEdited = true;
                     };
                 } else if (e.dataField == "opControlInspection") {
@@ -656,7 +647,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
                         e.row.data.opControlInspection = args.value.toUpperCase();
-                        this.domain.recordEdited = true;
                         this.opRecordedEdited = true;
                     };
                 } else if (e.dataField == "qtyMfg") {
@@ -666,7 +656,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
                         e.row.data.qtyMfg = args.value;
-                        this.domain.recordEdited = true;
                         this.opRecordedEdited = true;
                     };
                 } else if (e.dataField == "qtyNcr") {
@@ -676,7 +665,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
                         e.row.data.qtyNcr = args.value;
-                        this.domain.recordEdited = true;
                         this.opRecordedEdited = true;
                     };
                 } else if (e.dataField == "qtyScrap") {
@@ -686,7 +674,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
                         e.row.data.qtyScrap = args.value;
-                        this.domain.recordEdited = true;
                         this.opRecordedEdited = true;
                     };
                 } else if (e.dataField == "qtyAccepted") {
@@ -696,7 +683,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
                         e.row.data.qtyAccepted = args.value;
-                        this.domain.recordEdited = true;
                         this.opRecordedEdited = true;
                     };
                 } else if (e.dataField == "launchExternalType") {
@@ -707,7 +693,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
                         e.row.data.launchExternalType = args.value.toUpperCase();
-                        this.domain.recordEdited = true;
                         this.opRecordedEdited = true;
                     };
                 } else if (e.dataField == "operationStatus") {
@@ -718,7 +703,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
                         e.row.data.operationStatus = args.value.toUpperCase();
-                        this.domain.recordEdited = true;
                         this.opRecordedEdited = true;
                     };
                 } else if (e.dataField == "stepOrderSub") {
@@ -728,7 +712,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
                         e.row.data.stepOrderSub = args.value;
-                        this.domain.recordEdited = true;
                         this.opRecordedEdited = true;
                     };
                 } else if (e.dataField == "stepOrderDesc") {
@@ -738,7 +721,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
                         e.row.data.stepOrderDesc = args.value;
-                        this.domain.recordEdited = true;
                         this.opRecordedEdited = true;
                     };
                 } else if (e.dataField == "stepOrder") {
@@ -748,7 +730,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
                         e.row.data.stepOrder = args.value;
-                        this.domain.recordEdited = true;
                         this.opRecordedEdited = true;
                     };
                 } else if (e.dataField == "mfgPercentageCmplt") {
@@ -758,7 +739,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
                         e.row.data.mfgPercentageCmplt = args.value;
-                        this.domain.recordEdited = true;
                         this.opRecordedEdited = true;
                     };
                     e.editorOptions.format = "#0";
@@ -836,7 +816,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             this.gridKey.planRevision = rows[0].planRevision;
             this.gridKey.goperationHistPk = rows[0].goperationHistPk;
             this.opRecordedEdited = true;
-            this.domain.recordEdited = true;
         }
     }
 
@@ -871,7 +850,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         }
         let column = options.column.name;
         options.data[column] = lodash.upperCase(e.value);
-        this.domain.recordEdited = true;
         this.opRecordedEdited = true;
     }
 
@@ -919,7 +897,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         if (rows[0].deptCode != this.opStepListGridData[this.index].deptCode) {
             this.opStepListGridData[this.index].deptCode = rows[0].deptCode;
             this.opRecordedEdited = true;
-            this.domain.recordEdited = true;
         }
     }
 
@@ -935,7 +912,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         if (selectedRow[0].processCode != this.opStepListGridData[this.index].processCode) {
             this.opStepListGridData[this.index].processCode = selectedRow[0].processCode;
             this.opRecordedEdited = true;
-            this.domain.recordEdited = true;
         }
     }
 
@@ -952,7 +928,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         if (selectedRows && selectedRows.length > 0 && selectedRows[0].toolNum != this.opStepListGridData[this.index].toolNum) {
             this.opStepListGridData[this.index].toolNum = selectedRows[0].toolNum;
             this.opRecordedEdited = true;
-            this.domain.recordEdited = true;
         }
     }
 
@@ -983,7 +958,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         if (row.workCenter != this.opStepListGridData[this.index].workCenter) {
             this.opStepListGridData[this.index].workCenter = row.workCenter;
             this.opRecordedEdited = true;
-            this.domain.recordEdited = true;
         }
     }
 
@@ -993,7 +967,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         }
         this.selectedStep.text = this.operationNotes;
         this.selectedStep.textEdited = true;
-        this.domain.recordEdited = true;
         this.opRecordedEdited = true;
     }
 
@@ -1003,7 +976,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         }
         this.selectedStep.stepOrderAttachmentGrp = grp;
         this.stepOrderAttachSettings.attachmentGrp = grp;
-        this.domain.recordEdited = true;
         this.opRecordedEdited = true;
     }
 
