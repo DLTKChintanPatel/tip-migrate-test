@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dto.DMCatToApprovalsUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMCategoryUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmCategoryDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmCategoryUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -34,6 +35,8 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -74,6 +77,9 @@ public class DMCategoryService {
 
     @Autowired
     private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
+    @Autowired
+    private NonconformanceService nonconformanceService;
 
     //#DM CATEGORY CRUDE
     public DMCategoryListResponseDTO getDmCategory(DMCategoryRequestDTO req) {
@@ -210,6 +216,12 @@ public class DMCategoryService {
         DmCatToAprovals dmCatToAprovals = dmCategoryDAO.getDMCatToApprovalRecord(dcta.getDmCategory(), dcta.getApprovalGroup(), dcta.getBusinessUnit());
         if(dmCatToAprovals != null && (dmCatToAprovals.getDmCatToAprovalsPk() != dcta.getDmCatToAprovalsPk())) {
             response.setMessage("DUPLICATE_RECORD_EXIST");
+            return response;
+        }
+
+        validationAssignToDataResponseDTO assigneeValidationResponse = nonconformanceService.validateAssignToData(dcta.getApprovalGroup(), "", "");
+        if(!isNullorEmpty(assigneeValidationResponse.getMessage())) {
+            response.setMessage("THE_PERSON_OR_APPROVAL_GROUP_ENTERED_IS_NOT_VALID");
             return response;
         }
         
