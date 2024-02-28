@@ -261,7 +261,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         }
         this.domain.reassignFindForm.loadComponent()
             .then(element => {
-                element.openReassignModal(false);
+                element.showPersonApprovalFindForm(false);
             })
     }
 
