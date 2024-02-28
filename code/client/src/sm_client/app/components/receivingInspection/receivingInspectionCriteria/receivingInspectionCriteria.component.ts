@@ -17,7 +17,7 @@ import {MemoTextFindFormComponent, MemoTextFindFormResponse} from "../../common/
 import {IpFirstReceipt} from "../../../common/dataservice/domain/ipFirstReceipt.model";
 import {TipSkillValidationComponent} from "../../common/tipSkillValidation/tipSkillValidation.component";
 import {TipSkillLevelOverrideComponent} from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.component";
-import {isNullOrEmpty, isNullOrUndefined} from "../../../utils/objectUtils";
+import {isNullOrEmpty, isNullOrUndefined, objectIsEmpty} from "../../../utils/objectUtils";
 import {CommonCriteriaFindFormComponent} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
 import {AssetNumberFindFormComponent} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../utils/dxUtils/dxHtmlUtils";
@@ -234,8 +234,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.domain.RICriteriaListData = [];
         }
         this.canEditCriteriaGridAndResults = false;
-        this.editAccessBasedOnModuleSetup = this.isEditAllowedBasedOnInspectionOrigin() && (this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.currentSelectedRI.startedBy == this.userData.loginId));
-        if (!this.objectIsEmpty(this.domain.currentSelectedRI) && !this.domain.previewCriteria) {
+        this.editAccessBasedOnModuleSetup = this.isEditAllowedBasedOnInspectionOrigin() && (this.domain.allowViewEditInspections || (!objectIsEmpty(this.domain.currentSelectedRI) && this.domain.currentSelectedRI.startedBy == this.userData.loginId));
+        if (!objectIsEmpty(this.domain.currentSelectedRI) && !this.domain.previewCriteria) {
             this.setEditingStatus();
             this.loadData();
         }
@@ -465,7 +465,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     setEditingStatus() {
-        this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
+        this.fieldReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
                             (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
         this.canEditCriteriaGridAndResults = !this.fieldReadOnly;
         this.fieldReadOnly = this.fieldReadOnly || this.getInspStatus() == 'W';
@@ -539,7 +539,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
                             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                             this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
-                                if (!this.objectIsEmpty(data)) {
+                                if (!objectIsEmpty(data)) {
                                     if (data.message) {
                                         this.showWarningMessages(data.message);
                                     } else if ( data.isLocked && this.domain.lockedByOther) {
@@ -584,7 +584,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         };
         let promise = new Promise((resolve1, reject1) => {
             let identPromise = new Promise((resolve, reject) => {
-                if (!this.objectIsEmpty(this.domain.riIdentRec) && this.domain.riIdentRec.riRecord.risn == this.domain.currentSelectedRI.risn) {
+                if (!objectIsEmpty(this.domain.riIdentRec) && this.domain.riIdentRec.riRecord.risn == this.domain.currentSelectedRI.risn) {
                     this.setEditingStatus();
                     resolve(this.domain.riIdentRec);
                 }
