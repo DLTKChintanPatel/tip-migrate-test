@@ -167,7 +167,7 @@ rmdir /s /q .\tipqa-help\helpDoc\WHP\Content\Resources\Multimedia
 xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Operations\thirdparty\tomcat\apache-tomcat.zip build_root\apache-tomcat.zip* /Y
 
 
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=product/ project.version="10.18.0"
+call builder-cli build TIPQA.xml --setvars project.outputDirectory=product/ project.version="10.16.3"
 
 del .\build_root\apache-tomcat.zip
 
