@@ -64,6 +64,7 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     recordAssetGroupsGridData: any;
     newRecord: boolean;
     active: boolean;
+    gridSettings: any;
 
     // 4619
     serialNumbers: any;
@@ -99,7 +100,7 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
 
         // this.enums = new Enums();
         this.planningApprovalType = '';
-        // this.gridSettings = {};
+        this.gridSettings = {};
 
         // this.infoTI = {
         //     "queryType":      'SFE_TI',
