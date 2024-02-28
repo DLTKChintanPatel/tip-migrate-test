@@ -55,16 +55,6 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         if (!this.domain.startMs) {
             this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
         }
-
-        let params = {
-            "loginId":        this.userData.loginId,
-            "businessUnit":   this.userData.businessUnit
-        };
-        this.angularDataService.getPersonnelMasterList(params).subscribe(data => {
-            if (data.body && !data.body.message && data.body.tmPersonnelDTO && data.body.tmPersonnelDTO.length > 0) {
-               this.domain.userPersonnelInfo = data.body.tmPersonnelDTO[0];
-            }
-        });
     }
 
     ngOnDestroy(): void {

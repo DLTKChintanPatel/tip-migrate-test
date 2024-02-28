@@ -1313,13 +1313,7 @@ public class TrainingManagementDAO extends BaseDAO {
                 + "  LEFT JOIN AC_IDS AC_IDS1 \n"
                 + "  ON     TM_PERSONNEL_BUM.SUPERVISOR = AC_IDS1.LOGINID \n");
         sb.append("WHERE     (TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit)\n");
-
-        if(!isNullorEmpty(req.getPersonnelId())) {
-            sb.append(" AND (TM_PERSONNEL.PERSONNEL_ID = :personnelId) \n");
-        }
-        if(!isNullorEmpty(req.getLoginId())) {
-            sb.append(" AND (TM_PERSONNEL.LOGINID = :loginId) \n");
-        }
+        sb.append( " AND (TM_PERSONNEL.PERSONNEL_ID = :personnelId) \n");
 //        if(personnelAccess == 0){
 //            sb.append( " AND ((TM_PERSONNEL.LOGINID = :loginId AND AND TM_PERSONNEL.LOGINID IS NOT NULL) OR (TM_PERSONNEL.PERSONNEL_ID = :personnelId AND TM_PERSONNEL.PERSONNEL_ID IS NOT NULL )) \n");
 //        }
@@ -1331,13 +1325,7 @@ public class TrainingManagementDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("businessUnit", req.getBusinessUnit());
-
-        if(!isNullorEmpty(req.getPersonnelId())) {
-            query.setParameter("personnelId", req.getPersonnelId());
-        }
-        if(!isNullorEmpty(req.getLoginId())) {
-            query.setParameter("loginId", req.getLoginId());
-        }
+        query.setParameter("personnelId", req.getPersonnelId());
 
         List<TmPersonnelDTO> response = new ArrayList<>();
         List<Object[]> result = query.list();
