@@ -65,13 +65,18 @@ export class TipDxListHelper {
         });
     }
 
-    initGridStateStoring(predefinedState?) {
+    initGridStateStoring(predefinedState?, setSelectedRowKeysEmpty?: boolean) {
         let config: CommonStateStoringConfig = {
             "enabled": true,
             "savingTimeout": 5000,
             "type": 'custom',
             "customLoad": () => {
-                return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null);
+                if (!setSelectedRowKeysEmpty) {
+                    return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null);
+                } else {
+                    return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null).then((state)=>state.selectedRowKeys = []);
+                }
+                
             },
             "customSave": (e) => {
                 return this.angularDataService.setGridLayout(this.angularDataService.getUser(), this.genericConfigName, null, e);
