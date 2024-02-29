@@ -107,7 +107,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
                     this.navigateToDetailPage();
                 } else {
                     this.domain.currentInternalCustSerialNumRelRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                    this.domain.originalRecord = this.domain.currentGridResults[this.domain.currentInternalCustSerialNumRelRecordIndex];
+                    this.domain.originalRecord = lodash.cloneDeep(this.domain.currentGridResults[this.domain.currentInternalCustSerialNumRelRecordIndex]);
                     this.domain.selectedListRow = lodash.cloneDeep(this.domain.originalRecord);
                     this.changeSelectedRow();
                 }
