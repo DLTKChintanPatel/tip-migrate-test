@@ -75,6 +75,10 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                  this.routeListGridConfig = this.getRouteListGridConfig(this);
              })
          }       
+
+        if(!this.woListGridData || (this.woListGridData && this.woListGridData.length == 0) || isObjectNullOrEmpty(this.domain.workInstructions.selectedWo)) {
+            this.domain.planningApprovalType = '';
+        }    
      }
 
     ngOnDestroy(): void {
