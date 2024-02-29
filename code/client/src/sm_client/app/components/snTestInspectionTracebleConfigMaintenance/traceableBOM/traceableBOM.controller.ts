@@ -94,7 +94,7 @@ export class TraceableBOMCommonController extends BaseComponentController {
     }
 
     setRecord(record: SnBomUpper) {
-        this.domain.currentSelectedRecordOriginalData = record;
+        this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(record);
         this.domain.currentSelectedRecord = lodash.cloneDeep(record);
         this.domain.dispatchEvent('TRACEABLE_BOM_RECORD_CHANGED');
         this.loadTraceableConfiguration();
