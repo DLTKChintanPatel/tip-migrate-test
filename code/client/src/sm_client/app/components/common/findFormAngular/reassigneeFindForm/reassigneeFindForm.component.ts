@@ -780,7 +780,6 @@ export class ReassigneeFindFormComponent implements OnInit {
                     $("#ccLoginId").css("border-color", "");
                     this.isNewAssigneeValid = this.newWhoResp ? true : false;
                     this.errorShow2 = false;
-                    this.isFromCC = false;
                 } else {
                     this.newWhoResp = assigneeRowData.loginId;
                 }
@@ -898,7 +897,8 @@ export class ReassigneeFindFormComponent implements OnInit {
                     ($(this.reassignModel.nativeElement) as any).modal('show');
                     this.isFromCC = false;
                 }
-                this.clearFieldsForAssigneeFindForm();
+                this.clearFieldsForAssigneeFindForm();                
+                this.isFromCC = false;
             } );
         }
     }
