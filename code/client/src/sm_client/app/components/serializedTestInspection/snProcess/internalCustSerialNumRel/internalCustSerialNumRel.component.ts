@@ -109,7 +109,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
 
     setRecord (record, doBroadcast = true) {
         this.domain.selectedListRow = lodash.cloneDeep(record);
-        this.domain.originalRecord = record;
+        this.domain.originalRecord = lodash.cloneDeep(record);
         this.domain.dataChanged = false;
         this.domain.deleteDisable =  false;
         this.domain.createNewDisable =  false;
