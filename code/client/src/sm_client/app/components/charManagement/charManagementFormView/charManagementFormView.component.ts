@@ -1,5 +1,5 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Component, OnDestroy, OnInit, Self, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CharManagementFormViewService } from './charManagementFormView.service';
@@ -1103,6 +1103,14 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 self.getHighestSegments();
             }
         };
+
+        image.onerror = function() {
+            self.showWarningMessage("An error has occured while loading the image. Please try again");
+            self.cancelChanges();
+            self.hideLoadPanel();
+            return;
+        };
+
         image.src = url;
     }
 
