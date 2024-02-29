@@ -346,7 +346,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         };
         gridConfig.onRowUpdating = (e) =>{
             $log.info('onRowUpdating', e);
-            if ((e.oldData.assignTo != e.newData.assignTo) && e.newData.assignTo) {
+            if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
                 let params = {
                     "loginId":      e.newData.assignTo,
                     "businessUnit": this.userData.businessUnit
@@ -1107,7 +1107,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         }
         this.domain.reassignFindForm.loadComponent()
             .then(element => {
-                element.openReassignModal(false);
+                element.showPersonApprovalFindForm(false);
             })
     }
 
