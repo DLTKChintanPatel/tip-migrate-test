@@ -84,6 +84,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     disableSecondary: boolean;
     personAndApprovalOnlyFindForm: boolean;
     vari: any;
+    openedReassignModal: boolean = false;
     
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.assigneeFindForm = {}
@@ -358,7 +359,9 @@ export class ReassigneeFindFormComponent implements OnInit {
     }
     assigneeModelClickCancel() {
         this.PersonApprovalFindFormComponent.hideFindForm();
-        ($(this.reassignModel.nativeElement) as any).modal('show');
+        if(this.openedReassignModal) {
+            ($(this.reassignModel.nativeElement) as any).modal('show');
+        }
     }
 
     validateReassignmentUser() {
@@ -650,6 +653,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         this.errorShow = false;
         this.ccLoginId = "";
         this.isFromCC = false;
+        this.openedReassignModal = false;
         $("#newAssigneeId").css("border-color", "");
         ($(this.reassignModel.nativeElement) as any).modal('hide');
         if (this.fromModuleScreen == "MASS_CA_NC_COMM" || this.fromModuleScreen == "APQ" || this.fromModuleScreen == "FME" || this.fromModuleScreen == "CM") {
@@ -679,6 +683,7 @@ export class ReassigneeFindFormComponent implements OnInit {
             return;
         }
 
+        this.openedReassignModal = false;
         ($(this.reassignModel.nativeElement) as any).modal('hide');
         if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
             this.getAppIds();
@@ -910,7 +915,9 @@ export class ReassigneeFindFormComponent implements OnInit {
     }
 
     assigneeGridClickCancel() {
-        ($(this.reassignModel.nativeElement) as any).modal('show');
+        if(this.openedReassignModal) {
+            ($(this.reassignModel.nativeElement) as any).modal('show');
+        }
     }
     getAppIds() {
         this.approvalIdsComponent.getAppIds(this.appGroup).then(()=>{
@@ -1004,6 +1011,7 @@ export class ReassigneeFindFormComponent implements OnInit {
      * @param multiSelect 
      */
     openReassignModal(multiSelect?: boolean, supplierRestObj?: any) {
+        this.openedReassignModal = true;
         ($(this.reassignModel.nativeElement) as any).modal('show');
         this.multiSelect = multiSelect ? multiSelect : false;
         this.includeInternalContact = false;
