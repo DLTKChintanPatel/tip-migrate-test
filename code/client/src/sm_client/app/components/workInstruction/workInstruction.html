@@ -83,7 +83,7 @@
                     <button id='workInstructionButton5' class="btn btn-primary" type="button" [disabled]="!massUpdateAllowed()" title="{{vari[0].MASS_UPDATE}}" (click)="massUpdate()">
                         {{vari[0].MASS_UPDATE}}
                     </button>
-                    <button id='workInstructionButton6' class="btn btn-primary" [disabled]="changeEventEnabled()" 
+                    <button id='workInstructionButton6' class="btn btn-primary" [disabled]="changeEventDisabled()" 
                         *ngIf="domain.workInstructions.queryType != 'routing' && (domain.workInstructions.selectedWo &&
                         domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" (click)="changeEvent()">
                         {{vari[0].CHANGE_EVENT}}

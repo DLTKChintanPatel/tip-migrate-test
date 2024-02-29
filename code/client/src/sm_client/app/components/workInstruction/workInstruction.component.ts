@@ -524,7 +524,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.displayDetail = !this.displayDetail;
     }
 
-    changeEventEnabled() {
+    changeEventDisabled() {
         let disabled = true;
         if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
             this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus == "APPROVED")) {

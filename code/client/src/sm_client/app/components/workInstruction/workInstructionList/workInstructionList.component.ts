@@ -16,7 +16,7 @@ import { WorkOrderQueryResult } from "../../../common/dataservice/dto/workOrderQ
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import angular from 'angular';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { isObjectNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 
 @Component({
@@ -76,7 +76,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
              })
          }       
 
-        if(!this.woListGridData || (this.woListGridData && this.woListGridData.length == 0) || objectIsEmpty(this.domain.workInstructions.selectedWo)) {
+        if(!this.woListGridData || (this.woListGridData && this.woListGridData.length == 0) || isObjectNullOrEmpty(this.domain.workInstructions.selectedWo)) {
             this.domain.planningApprovalType = '';
         }    
      }
