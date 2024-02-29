@@ -1103,7 +1103,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         };
 
         image.onerror = () => {
-            this.showWarningMessage("An error has occured while loading the image. Please try again");
+            this.showWarningMessage("AN_ERROR_HAS_OCCURED_WHILE_LOADING_THE_IMAGE_PLEASE_TRY_AGAIN");
             this.cancelChanges();
             this.hideLoadPanel();
             return;
