@@ -17,6 +17,7 @@ import { ModelNumberFindFormComponent } from '../modelNumberFindForm/modelNumber
 import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroups.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import {  showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { LoginIdFindFormEvent } from '../loginIdFindForm/loginIdFindForm.component';
 
 @Component({
   selector: 'tip-reassignee-find-form',
@@ -779,6 +780,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                     $("#ccLoginId").css("border-color", "");
                     this.isNewAssigneeValid = this.newWhoResp ? true : false;
                     this.errorShow2 = false;
+                    this.isFromCC = false;
                 } else {
                     this.newWhoResp = assigneeRowData.loginId;
                 }
@@ -863,6 +865,8 @@ export class ReassigneeFindFormComponent implements OnInit {
                     this.parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else if (this.fromModuleScreen == 'DM') {
                     this.parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
+                } else if (this.fromModuleScreen == 'DM_REASSIGN_CC') {
+                    this.parentScope.loginIdFindFormGridClickOK([{loginId: this.ccLoginId}]);
                 } else if (this.fromModuleScreen == 'DM_OWNER') {
                     this.parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else if (this.fromModuleScreen == "MASS_DOC_REASSIGNMENT" || this.fromModuleScreen == "DM_ESC") {
