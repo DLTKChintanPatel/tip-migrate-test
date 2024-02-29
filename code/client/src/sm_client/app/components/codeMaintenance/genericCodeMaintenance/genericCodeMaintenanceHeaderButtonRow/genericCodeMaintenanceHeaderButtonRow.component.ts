@@ -28,6 +28,7 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     @Input() disableNavigation: boolean = false;
     @Input() disableNewButton: boolean = false;
     @Input() disableDeleteButton: boolean = false;
+    @Input() disalbeSaveCancelButton: boolean = false;
     @Output() onDelete = new EventEmitter();
     @Output() onReactivate = new EventEmitter();
 
@@ -58,11 +59,11 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     isSaveDisable() {
-        return !this.domain.isRecordEdited() || this.domain.isViewOnly();
+        return !this.domain.isRecordEdited() || this.domain.isViewOnly() || this.disalbeSaveCancelButton;
     }
 
     isCancelDisable() {
-        return !this.domain.isRecordEdited();
+        return !this.domain.isRecordEdited() || this.disalbeSaveCancelButton;
     }
 
     isReactiveDisable() {
