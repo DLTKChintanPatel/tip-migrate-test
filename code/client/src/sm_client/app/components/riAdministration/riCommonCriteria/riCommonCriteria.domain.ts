@@ -119,8 +119,8 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
     }
 
     setSelectedListRow(selectedListRow: ExtendedRiCommCrit): void {
-        this.originalRecord = selectedListRow;
-        this.selectedListRow = lodash.cloneDeep(this.originalRecord);
+        this.originalRecord = lodash.cloneDeep(selectedListRow);
+        this.selectedListRow = lodash.cloneDeep(selectedListRow);
     }
 
     getCurrentGridResults(): ExtendedRiCommCrit[] {
