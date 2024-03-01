@@ -35,4 +35,5 @@ export interface QueryRequestDTO extends RequestDTO {
     isWitnessQuery?: boolean;
     isInspectionQuery?: boolean;
     supplierSiteCodeMap?: any;
+    allowViewRecordsInpectedByOthers?: boolean;
 }
