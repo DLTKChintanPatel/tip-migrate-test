@@ -1,14 +1,7 @@
 // LINT_TAG E9379E6C06A82E2E8E7A68768680B417659B0DC381EDA86C1501443ACA3F4B58
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
-import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
-import com.tiptech.tipqadatamodel.domain.RiTransact;
-import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
-import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
-import com.tiptech.tipqadatamodel.domain.TcmInventory;
-import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -728,6 +721,35 @@ public class TcmInventoryDAO extends BaseDAO{
             inventory =  queryList(ImMaterialAllocation.class, conditions);
         }
         return inventory;
+    }
+
+    public List<ImMaterialAllocation> getMaterialAllocationByWorkOrderMaxLl(String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getMaterialAllocationByWorkOrderMaxLl(session, workOrder, businessUnit);
+    }
+    public List<ImMaterialAllocation> getMaterialAllocationByWorkOrderMaxLl(Session session, String workOrder, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT distinct IM_MATERIAL_ALLOCATION.* ");
+        sql.append(" FROM IM_MATERIAL_ALLOCATION ");
+        sql.append("LEFT JOIN SN_LOWER_LEVEL ");
+        sql.append("ON IM_MATERIAL_ALLOCATION.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK ");
+        sql.append("WHERE IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) " +
+                "FROM SN_UPPER_LEVEL WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT)) ");
+        sql.append("AND IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder ");
+
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.addEntity(ImMaterialAllocation.class);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+
+        List imMaterialAllocation = query.list();
+        return imMaterialAllocation;
     }
 
     @Transactional
