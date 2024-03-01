@@ -2529,8 +2529,12 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
             let ncType = selectedRows[0];
             this.domain.setSelectedListRow(null);
+            let ncResults = this.domain.getNcList();
+            let currentGridResults = this.domain.getCurrentGridResults();
             this.domain.clear();
             hideModal('#NcTypeList');
+            this.domain.setNcList(ncResults);
+            this.domain.setCurrentGridResults(currentGridResults);
 
             // WR-II-35481-0174.04, WR-II-35481-0174.05
             if (this.domain.isShopFloorNc) {

@@ -29,6 +29,7 @@ export class DmCategoryDomain extends EventQueueService<DmCategoryDomainEventTyp
     tabInfoList: TabInfo[];
     viewOnly: boolean;
     dmCatToAprovalsList: DmCatToAprovals[];
+    relationDataEdited: boolean;
 
     constructor () {
         super();
