@@ -21,6 +21,7 @@ import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataserv
 import { Properties } from 'devextreme/ui/html_editor';
 import { TmParametersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmParametersRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { TmPersonnelMasterQueryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterQueryListRequestDTO.model';
 
 @Component({
     selector: 'tm-class-scheduling',
@@ -56,7 +57,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
             this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
         }
 
-        let params = {
+        let params: TmPersonnelMasterQueryListRequestDTO = {
             "loginId":        this.userData.loginId,
             "businessUnit":   this.userData.businessUnit
         };
