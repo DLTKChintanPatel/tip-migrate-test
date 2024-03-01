@@ -1610,7 +1610,12 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     emailIdFindForm(): void {
-        this.domain.loginIdFindForm.loadComponent().then(element => element.showFindForm());
+        this.domain.reassignFindFormSettings = {
+            context: this,
+            fromModule: "DM_REASSIGN_CC"
+        };
+
+        this.domain.reassignFindForm.loadComponent().then(element => element.findAssignee(true));
         this.loginIdFindFormField = "email";
     }
 

@@ -4485,7 +4485,7 @@ public class InspectionService {
 
         SnProcRequestDTO snProcRequestDTO = new SnProcRequestDTO();
         boolean isReinspect = ( "T".equals( ipRecord.getReinspect() ) || (ipTransact.getChildNcsn() != null && !mrbQtyHasBeenAccepted) );
-        if ( !"".equals( ipTransact.getSerialNum() ) ) {
+        if ( !"".equals( ipTransact.getSerialNum() ) && !isNullorEmpty( ipTransact.getSerialNum() ) ) {
             snProcRequestDTO.getSerialnum().add( ipTransact.getSerialNum() );
             if ( isReinspect ) {
                 isReinspect = snProcService.getIsReinspect( ipRecord.getWorkOrder(),
