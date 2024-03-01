@@ -307,7 +307,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
 
     setIsFieldReadOnly() {
-        this.isFieldsReadOnly = this.isEditAllowedBasedOnInspectionOrigin() && (this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord ||
+        this.isFieldsReadOnly = !this.isEditAllowedBasedOnInspectionOrigin() || (this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord ||
                                 (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F'));
     }
 
