@@ -63,7 +63,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         };
         this.angularDataService.getPersonnelMasterList(params).subscribe(data => {
             if (data.body && !data.body.message && data.body.tmPersonnelDTO && data.body.tmPersonnelDTO.length > 0) {
-               this.domain.userPersonnelInfo = data.body.tmPersonnelDTO[0];
+               this.domain.userPersonnelInfo = data.body.tmPersonnelDTO;
             }
         });
     }
