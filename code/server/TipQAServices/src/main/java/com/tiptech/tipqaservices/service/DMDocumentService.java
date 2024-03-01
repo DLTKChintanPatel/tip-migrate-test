@@ -3140,7 +3140,7 @@ public class DMDocumentService {
         GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         String programCodeAccess = programAccess.getProgramCodeAccess(busUnit, req.getLoginId());
         String projectNumberAccess = projectAccess.getProjectAccess(busUnit, req.getLoginId());
-        dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getRowBu(), req.getLoginId(), programCodeAccess, projectNumberAccess, busUnit.getgBusinessUnitExt().getActivateAcByProgCode(), busUnit.getActivateProjAccs(), busUnit.getSigNumOfPrjCh());
+        dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getRowBu(), req.getLoginId(), programCodeAccess, projectNumberAccess, busUnit.getgBusinessUnitExt().getActivateAcByProgCode(), busUnit.getActivateProjAccs(), busUnit.getInclNullProjects(), busUnit.getSigNumOfPrjCh());
         if(isNull(dmRecord)) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
             response.setMessage("ACCESS_DENIED_DO_NOT_HAVE_PERMISSION_TO_VIEW_DOCUMENT");
