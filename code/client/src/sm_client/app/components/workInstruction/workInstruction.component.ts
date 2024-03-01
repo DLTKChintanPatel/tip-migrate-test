@@ -145,7 +145,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "active":       true
         }).pipe(map(res => res.body))
             .subscribe(data => {
-                this.planApprovalTypes = data.approvalList.map(approval => approval.planningApprovalType).sort();
+                this.planApprovalTypes = [''].concat(data.approvalList.map(approval => approval.planningApprovalType).sort());
             });
     }
 
@@ -524,7 +524,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.displayDetail = !this.displayDetail;
     }
 
-    changeEventEnabled() {
+    changeEventDisabled() {
         let disabled = true;
         if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
             this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus == "APPROVED")) {
@@ -543,7 +543,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             });
     }
 
-    cancelChangeEventEnabled() {
+    cancelChangeEventDisabled() {
         let disabled = true;
         if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
             this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW") && !this.hasChangeEventParent()) {
@@ -874,7 +874,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     planApprovalTypeSave() {
         //auto saving aplan approval type
         if (this.approvalTypeChanged) {
-            this.domain.workInstructions.selectedWo.planningApprovalType = lodash.cloneDeep(this.domain.planningApprovalType);
+            this.domain.workInstructions.selectedWo.planningApprovalType = this.domain.planningApprovalType == '' ? null : lodash.cloneDeep(this.domain.planningApprovalType);
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "qryResult":    this.domain.workInstructions.selectedWo
@@ -1047,6 +1047,10 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.domain.workInstructions.header.changeEventNum = lodash.cloneDeep(this.domain.workInstructions.selectedWo.changeEventNum);
         this.domain.workInstructions.header.holdStepOrder = lodash.cloneDeep(this.domain.workInstructions.selectedWo.holdStepOrder);
         this.domain.workInstructions.header.holdStepOrderSub = lodash.cloneDeep(this.domain.workInstructions.selectedWo.holdStepOrderSub);
+    }
+
+    planApprovalTypeDisabled() {
+        return this.cancelChangeEventDisabled() || this.domain.sfeSetup.sfePwAdmin.alwEditApprType == 'F';
     }
 }
 

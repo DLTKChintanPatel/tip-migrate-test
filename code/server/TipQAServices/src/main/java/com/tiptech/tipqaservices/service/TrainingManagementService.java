@@ -2336,6 +2336,12 @@ public class TrainingManagementService {
             gSkillsToEmp.setDateExtended(null);
             gSkillsToEmp.setDateModified(today);
             gSkillsToEmp.setWhoModified(userInfo.getLoginId());
+            updateEscalationFields(gSkillsToEmp);
+
+            if(!isNew && gSkillsToEmp.getDateSkillObtained() == null) {
+                gSkillsToEmp.setNextEscDate(null);
+                gSkillsToEmp.setLastEscLoginid(null);
+            }
 
             inspSkillLevelDAO.saveOrUpdatePersonnelToSkillLevel(gSkillsToEmp, isNew);
 
