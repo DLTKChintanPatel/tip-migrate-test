@@ -5012,6 +5012,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         this.traceabilityEdited = true;
                     };
                 
+                } else if(e.dataField == "allowRevDifference") {
+                    e.editorOptions.onValueChanged =  (args) => {
+                        let value = args.value ? 'T' : 'F';
+                        e.row.data.allowRevDifference = value;
+                        e.row.data.isModified = true;
+                        this.traceabilityEdited = true;
+                    }
                 } else {
                     e.editorOptions.onValueChanged = (args) => {
                         if (!isNullOrUndefined(e.dataField)) {
