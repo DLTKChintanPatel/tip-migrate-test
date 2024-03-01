@@ -197,7 +197,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
                     this.selectFirstRowInLowerGrid();
                 } else {
                     let selectedKeys = e.component.getSelectedRowKeys();
-                    if (selectedKeys.length == 0) {
+                    if (selectedKeys.length == 0 && this.domain.currentSelectedLowerRecord.snBomLowerPk != 0) {
                         this.selectFirstRowInLowerGrid();
                     }
                 }
@@ -274,8 +274,13 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
     }
 
     selectFirstRowInLowerGrid() {
-        this.domain.currentSelectedLowerRecord = this.domain.traceableBOMLowerGridResults[0];
-        this.domain.currentRecordLowerIndex = 0;
+        if (this.domain.traceableBOMLowerGridResults.length > 0) {
+            this.domain.currentSelectedLowerRecord = this.domain.traceableBOMLowerGridResults[0];
+            this.domain.currentRecordLowerIndex = 0;
+        } else {
+            this.domain.currentSelectedLowerRecord = {};
+            this.domain.currentRecordLowerIndex = -1;
+        }
         this.changeSelectedRow();
     }
 
