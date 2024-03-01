@@ -251,7 +251,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             let keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 && !this.newRecIndex) {
                 this.selectedRelationIndex = this.tmSkillRelationListGridData?.length > 0? 0: -1;
-                if (this.selectedRelationIndex) {
+                if (this.selectedRelationIndex >= 0) {
                     e.component.selectRowsByIndexes([this.selectedRelationIndex]);
                 }
                 this.selectedSkillRowData = this.tmSkillRelationListGridData?.length > 0? this.tmSkillRelationListGridData[this.selectedRelationIndex]: {};
@@ -269,7 +269,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                         this.tmSkillRelationListGridData = items;
                         if (this.newRecIndex == -1) {
                             this.newRecIndex = this.tmSkillRelationListGridData?.length > 0? 0: -1;
-                            if (this.selectedRelationIndex) {
+                            if (this.newRecIndex >= 0) {
                                 e.component.selectRowsByIndexes([this.newRecIndex]);
                             }
                             this.selectedSkillRowData = this.tmSkillRelationListGridData?.length > 0? this.tmSkillRelationListGridData[this.newRecIndex]: {};
