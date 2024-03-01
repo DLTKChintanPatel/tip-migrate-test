@@ -1,8 +1,7 @@
 REM build iframe to dist/tipiframe and copy to source views folder for packaging in the WAR file.   
 echo on
 Echo "TeamCity SQM Build version : " %DATE%
-cd ..
-cd code\client
+cd TIP\code\client
 call npm install
 call jspm i
 
@@ -55,7 +54,7 @@ del .\src\sm_client\home.bak.html
 
 REM Tag app.js artifact with build info. 
 
-IF "%~2" == ""  (call :CHash %date%%time%) else (call :CHash %~2)
+IF "%~2" == ""  (call :CHash %date%%time%) else (call :CHash %~1 %~2 %~3)
 goto :EOF
 
 :CHash
@@ -156,7 +155,7 @@ cd ..
 cd ..
 cd builds
 
-xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Help\Multimedia tipqa-help\helpDoc\WHP\Content\Resources\Multimedia /e /i /Y 
+xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Help\tipqa-help tipqa-help /e /i /Y 
 zip -r -p tipqa-help.zip tipqa-help
 REM local Build change to 7z a 
 copy /B tipqa-help.zip build_root\tipqa-help.zip
@@ -167,19 +166,19 @@ rmdir /s /q .\tipqa-help\helpDoc\WHP\Content\Resources\Multimedia
 xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Operations\thirdparty\tomcat\apache-tomcat.zip build_root\apache-tomcat.zip* /Y
 
 
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=product/ project.version="10.18.0"
+call builder-cli build TIPQA.xml --setvars project.outputDirectory=product/ project.version="10.16.0"
 
 del .\build_root\apache-tomcat.zip
 
 
 cd product
-mkdir domainXmlFiles
-mkdir dbupdater
-icacls domainXmlFiles /grant Everyone:F
-icacls dbupdater /grant Everyone:F 
+REM mkdir domainXmlFiles
+REM mkdir dbupdater
+REM icacls domainXmlFiles /grant Everyone:F
+REM icacls dbupdater /grant Everyone:F 
 REM icacls TipQAWeb /grant Everyone:F 
 REM zip -r -p TipQAApplication.zip  TipQAWeb domainXmlFiles dbupdater DB-Updater.jar TipQAWeb.war tipqa-help.zip
-RMDIR /S /Q  .\dbupdater .\domainXmlFiles .\TipQAWeb
+REM RMDIR /S /Q  .\dbupdater .\domainXmlFiles .\TipQAWeb
 del .\tipqa-help.zip
 
 goto :EOF
