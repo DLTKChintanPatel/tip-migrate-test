@@ -18,7 +18,7 @@ import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLow
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
-import { isObjectNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 
 
 @Component({
@@ -194,11 +194,11 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
             } else if (lodash.size(this.domain.traceableBOMLowerGridResults) > 0) {
                 let index = this.domain.traceableBOMLowerGridResults.findIndex((data) => data.snBomLowerPk === this.domain.currentSelectedLowerRecord.snBomLowerPk);
                 if (index < 0) {
-                    this.selectFirstRowInLowerGrid();
+                    this.setSelectedRowAndIndexInLowerGrid(0);
                 } else {
                     let selectedKeys = e.component.getSelectedRowKeys();
                     if (selectedKeys.length == 0 && this.domain.currentSelectedLowerRecord.snBomLowerPk != 0) {
-                        this.selectFirstRowInLowerGrid();
+                        this.setSelectedRowAndIndexInLowerGrid(index);
                     }
                 }
             }
@@ -273,9 +273,9 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
         return gridConfig;
     }
 
-    selectFirstRowInLowerGrid() {
-        if (this.domain.traceableBOMLowerGridResults.length > 0) {
-            this.domain.currentSelectedLowerRecord = this.domain.traceableBOMLowerGridResults[0];
+    setSelectedRowAndIndexInLowerGrid(index: number) {
+        if (this.domain.traceableBOMLowerGridResults.length > 0 && index >= 0) {
+            this.domain.currentSelectedLowerRecord = this.domain.traceableBOMLowerGridResults[index];
             this.domain.currentRecordLowerIndex = 0;
         } else {
             this.domain.currentSelectedLowerRecord = {};
