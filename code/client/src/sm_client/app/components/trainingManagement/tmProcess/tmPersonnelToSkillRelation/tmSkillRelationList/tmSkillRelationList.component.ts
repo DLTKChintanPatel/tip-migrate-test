@@ -251,7 +251,9 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             let keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 && !this.newRecIndex) {
                 this.selectedRelationIndex = this.tmSkillRelationListGridData?.length > 0? 0: -1;
-                e.component.selectRowsByIndexes([this.selectedRelationIndex]);
+                if (this.selectedRelationIndex) {
+                    e.component.selectRowsByIndexes([this.selectedRelationIndex]);
+                }
                 this.selectedSkillRowData = this.tmSkillRelationListGridData?.length > 0? this.tmSkillRelationListGridData[this.selectedRelationIndex]: {};
                 this.loadSkillRelatedData();
             }
@@ -267,7 +269,9 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                         this.tmSkillRelationListGridData = items;
                         if (this.newRecIndex == -1) {
                             this.newRecIndex = this.tmSkillRelationListGridData?.length > 0? 0: -1;
-                            e.component.selectRowsByIndexes([this.newRecIndex]);
+                            if (this.selectedRelationIndex) {
+                                e.component.selectRowsByIndexes([this.newRecIndex]);
+                            }
                             this.selectedSkillRowData = this.tmSkillRelationListGridData?.length > 0? this.tmSkillRelationListGridData[this.newRecIndex]: {};
                             this.loadSkillRelatedData();
                         }
@@ -319,9 +323,9 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     }
                 }
 
-                this.newRecIndex = this.tmSkillRelationListGridData ? this.tmSkillRelationListGridData.indexOf(e.data) : this.tmSkillRelationListGridData.indexOf(e.data);
+                this.newRecIndex = this.tmSkillRelationListGridData ? this.tmSkillRelationListGridData.indexOf(e.data) : 0;
                 this.selectedSkillRowData = e.data ? e.data : {};
-                e.component.selectRows(e.data, false);
+                e.component.selectRows([this.selectedSkillRowData], false);
             } else {
                 if (e.rowIndex != this.selectedRelationIndex) {
                     e.component.selectRowsByIndexes([this.selectedRelationIndex]);
@@ -573,7 +577,6 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
     cancelChange() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            // this.selectedSkillRowData = this.domain.tmSkillRelationListData[this.selectedRelationIndex];
             this.disableAddRemove = false;
             this.selectedSkillRowData.isCommentTextRevised = 'F';
             this.loadListData(this.selectedRelationIndex, this.newRecIndex); 
