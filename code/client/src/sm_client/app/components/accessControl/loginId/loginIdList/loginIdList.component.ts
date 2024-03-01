@@ -340,6 +340,12 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
 
                         updatedLogin.departmentNum = lodash.isEmpty(this.massUpdateDepartmentNumber) ? updatedLogin.departmentNum
                             : this.massUpdateDepartmentNumber;
+                        
+                            updatedLogin.showPartCost = isNullOrUndefined(this.massUpdateWhenViewingScreen) ? updatedLogin.showPartCost
+                                : params.whenViewingScreen
+                            
+                            updatedLogin.printPartCost = isNullOrUndefined(this.massUpdateWhenPrintingReport) ? updatedLogin.printPartCost
+                                : params.whenPrintingReport
                     }
                 }
                 this.clearMassUpdate();
