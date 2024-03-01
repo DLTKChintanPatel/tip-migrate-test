@@ -186,7 +186,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.defaultUiFields = this.defaultNonTraceableResultUiFields.bind(this);
         this.getSelectedMrbSerials = this.getNonTraceableResultSelectedMrbSerials.bind(this);
         this.initUISortingOptions = this.initNonTraceableResultUISortingOptions.bind(this);
-        this.fieldReadOnly = this.isEditAllowedBasedOnInspectionOrigin();
+        this.fieldReadOnly = !this.isEditAllowedBasedOnInspectionOrigin();
         
         this.getSnSetup().then(() => {
             this.canCreateConfig = this.canCreateConfiguration();
