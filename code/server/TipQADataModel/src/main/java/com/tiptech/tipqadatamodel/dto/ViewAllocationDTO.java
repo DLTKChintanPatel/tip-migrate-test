@@ -118,6 +118,9 @@ public class ViewAllocationDTO {
     private Date dateRevised;
     private String locationCode;
 
+    //SN_LOWER_LEVEL
+    private BigDecimal snIssuedQuantity;
+
     //Additional fields
     private boolean requalificationsAllowed;
 
@@ -220,5 +223,7 @@ public class ViewAllocationDTO {
         this.remStagingLifeMinCure = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
         this.locationCode = (String)element[i++];
+        this.snIssuedQuantity =  element[i] != null ? ((BigDecimal)element[i]) : null;
+        i++;
     }
 }
