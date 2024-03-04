@@ -13,7 +13,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX, INFO_DRILLDOWN_TYPE } from '../../../common/enums-angular';
 import { DmDocument } from 'src/sm_client/app/common/dataservice/domain/dmDocument.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 
 @Component({
@@ -32,7 +32,7 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;
+    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 
     constructor(dmEscalationFormViewService: DmEscalationFormViewService, angularDataService: AngularDataService,
@@ -56,20 +56,24 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
     }
 
     saveData() {
-        this.record.nextEscDate = dateToFrmtDate(this.record.nextEscDate);
-        let params = {
-            "dmDocument":   this.record,
-            "businessUnit": this.userData.businessUnit
-        };
+        this.validateEscalationId().then((resolved: boolean) => {
+            if(resolved) {
+                this.record.nextEscDate = dateToFrmtDate(this.record.nextEscDate);
+                let params = {
+                    "dmDocument":   this.record,
+                    "businessUnit": this.userData.businessUnit
+                };
 
-        this.dmEscalationFormViewService.updateRecord(params).subscribe(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.record = data.dmDocument;
-                this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
-                this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
-                this.domain.clearFlags();
+                this.dmEscalationFormViewService.updateRecord(params).subscribe(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.record = data.dmDocument;
+                        this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
+                        this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
+                        this.domain.clearFlags();
+                    }
+                });
             }
         });
     }
@@ -113,12 +117,37 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
 
     findEscalationId() {
         if (!this.readOnly) {
-            this.reassigneeFindFormComponent.openReassignModal();
+            this.loginIdFindFormComponent.showFindForm();
         }
     }
 
-    approvalGroupFindFormGridClickOK(newApprover) {
-        this.record.lastEscLoginid = newApprover;
+    loginIdFindFormOkClicked(rows: LoginIdFindFormEvent) {
+        this.record.lastEscLoginid = rows[0].loginId;
         this.codeMaintenanceFormViewComponent.valueChanged();
+    }
+
+    validateEscalationId() {
+        return new Promise<boolean>((resolve) => {
+            if (this.domain.isRecordEdited() && this.record.lastEscLoginid) {
+                let params = {
+                    "loginId":      this.record.lastEscLoginid,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.dmEscalationFormViewService.validateAssignToData( params )
+                    .subscribe( data =>{
+                        if ( data.message ) {
+                            if ( data.message.includes( "INVALID" ) ) {
+                                let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                resolve(false);
+                            }
+                        } else {
+                            resolve(true);
+                        }
+                    } );
+            } else {
+                resolve(true);
+            }
+        });
     }
 }
