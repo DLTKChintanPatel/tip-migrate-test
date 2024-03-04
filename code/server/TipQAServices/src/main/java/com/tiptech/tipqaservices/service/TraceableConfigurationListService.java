@@ -1656,7 +1656,7 @@ public class TraceableConfigurationListService {
                                                            TCMAllocationStatus tcmAllocationStatus,
                                                            BigDecimal issuedQuantity) throws Exception {
         // Skip old inventory record that does not have remaining container quantity
-        if (isNull(inventory.getRemainingContainerQty())) {
+        if (isNull(inventory.getRemainingContainerQty()) || isNull(issuedQuantity)) {
             return;
         }
         
@@ -1685,7 +1685,9 @@ public class TraceableConfigurationListService {
             throw new Exception("ALLOCATION_STATUS_NOT_FOUND");
         }
         TCMAllocationStatus tcmAllocationStatus = tCMAllocationStatusDAO.getAllocationStatus(allocStatus, Arrays.asList(businessUnit));
-        imMaterialAllocation.setTransactionType(tcmAllocationStatus.getTransactionType());
+        if(!isNull(tcmAllocationStatus)) {
+            imMaterialAllocation.setTransactionType(tcmAllocationStatus.getTransactionType());
+        }
         imMaterialAllocation.setWhoModified(loginId);
         imMaterialAllocation.setDateModified(now);
     }
