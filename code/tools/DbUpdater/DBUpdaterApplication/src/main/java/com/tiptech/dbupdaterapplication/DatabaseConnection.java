@@ -63,7 +63,7 @@ public class DatabaseConnection {
         stmt.execute(sql);
     }
 
-    public static void runSqlWithStatementClose(Connection connection, String sql) throws SQLException {
+    public static void runAndCloseSql(Connection connection, String sql) throws SQLException {
         Statement stmt = connection.createStatement();
         stmt.execute(sql);
         stmt.close();

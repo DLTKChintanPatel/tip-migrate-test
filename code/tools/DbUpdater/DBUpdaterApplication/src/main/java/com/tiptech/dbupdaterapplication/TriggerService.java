@@ -88,7 +88,7 @@ public class TriggerService {
         } else {
             sql = triggerStatus + " TRIGGER " + trigger.getTriggerName() + " ON " + trigger.getTableName();
         }
-        DatabaseConnection.runSqlWithStatementClose(connection, sql);
+        DatabaseConnection.runAndCloseSql(connection, sql);
     }
 
     private List<String> getIgnoredTriggerList() {
