@@ -46,6 +46,7 @@ public class TriggerService {
     }
 
     public boolean isTableExistsInDb(String tableName, ConnectionSettings connectionSettings, Connection connection) throws SQLException {
+        boolean isTableExists = false;
         String sql = null;
         if("oracle".equalsIgnoreCase(connectionSettings.getDatabaseType())) {
             sql = "SELECT COUNT(*) FROM ALL_TABLES WHERE OWNER = '" + connectionSettings.getUserName() + "' AND TABLE_NAME = '" + tableName + "'";
@@ -54,7 +55,9 @@ public class TriggerService {
         }
         ResultSet rs = DatabaseConnection.executeSql(connection, sql);
         rs.next();
-        return rs.getInt(1) > 0;
+        isTableExists = rs.getInt(1) > 0;
+        rs.close();
+        return isTableExists;
     }
 
     public void enableTriggers() throws Exception {
@@ -85,7 +88,7 @@ public class TriggerService {
         } else {
             sql = triggerStatus + " TRIGGER " + trigger.getTriggerName() + " ON " + trigger.getTableName();
         }
-        DatabaseConnection.runSql(connection, sql);
+        DatabaseConnection.runSqlWithStatementClose(connection, sql);
     }
 
     private List<String> getIgnoredTriggerList() {
@@ -219,7 +222,7 @@ public class TriggerService {
     }
 
     public void removeDisabledTriggerFromFile(TriggerDTO triggerDTO) throws Exception {
-        String trigger = triggerDTO.getTriggerName() + "#" + triggerDTO.getTableName() + "\r\n";
+        String trigger = triggerDTO.getTriggerName() + "#" + triggerDTO.getTableName() + "\n";
         Path triggerFilePath = Paths.get(TRIGGER_FILE_PATH);
         String text = Files.readString(triggerFilePath);
         text = text.replace(trigger, "");
