@@ -273,8 +273,8 @@ export class RiCommonCriteriaCommonController extends BaseComponentController {
     }
 
     setRecord(record: RiCommCrit): void {
-        this.domain.selectedListRow = record;
-        this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
+        this.domain.selectedListRow = lodash.cloneDeep(record);
+        this.domain.originalRecord = lodash.cloneDeep(record);
         this.domain.recordCreationInProcess = false;
         this.domain.recordModfied = false;
         this.domain.deleteDisable = this.domain.accessType != "E" ? true : false;

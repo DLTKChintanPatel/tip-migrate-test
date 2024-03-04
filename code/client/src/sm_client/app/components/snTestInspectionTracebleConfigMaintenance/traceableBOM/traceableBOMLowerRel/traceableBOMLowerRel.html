@@ -116,7 +116,7 @@
 
 <ng-template #partNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="domain.currentSelectedLowerRecord[options.column.name]"   (onValueChanged)="onPartNumValueChanged($event, options)" 
+        <dx-text-box [value]="options.value"   (onValueChanged)="onPartNumValueChanged($event, options)" 
             [inputAttr]="{'style': 'text-transform: uppercase'}">
         </dx-text-box>
         <i 
