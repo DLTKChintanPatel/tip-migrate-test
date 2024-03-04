@@ -552,6 +552,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         });
     }
 
+    
+
     //Set the header information
     setHeaderInfo(rowData: ShopFloorWorkOrderItem): void {
         $log.info("setHeaderInfo enter");
