@@ -259,6 +259,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 this.selectedSkillRowData = this.tmSkillRelationListGridData?.length > 0? this.tmSkillRelationListGridData[this.selectedRelationIndex]: {};
                 this.loadSkillRelatedData();
             } else if (this.listDataUpdated) {
+                // This block is accessed when the list data is updated after selected row change is saved or cancelled
                 this.listDataUpdated = false;
                 if (this.tmSkillRelationListGridData?.length > 0) {
                     this.selectedRelationIndex = this.tmSkillRelationListGridData?.length > this.selectedRelationIndex? this.selectedRelationIndex: 0;
