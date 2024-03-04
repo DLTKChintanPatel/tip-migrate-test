@@ -25,13 +25,13 @@
                         </label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='tipSfeClock2' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(true)" [disabled]="laborTypeDisable" value="SET"><label> {{lang[0].SETUP}}</label>
+                        <input id='tipSfeClock2' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(true)" [disabled]="laborTypeDisable || !hasSelectedWorkOrder" value="SET"><label> {{lang[0].SETUP}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='tipSfeClock3' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(true)" [disabled]="laborTypeDisable" value="REG"><label> {{lang[0].REGULAR}}</label>
+                        <input id='tipSfeClock3' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(true)" [disabled]="laborTypeDisable || !hasSelectedWorkOrder" value="REG"><label> {{lang[0].REGULAR}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='tipSfeClock4' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(false)" [disabled]="laborTypeDisable" value="REW"><label> {{lang[0].REWORK}}</label>
+                        <input id='tipSfeClock4' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(false)" [disabled]="laborTypeDisable || !hasSelectedWorkOrder" value="REW"><label> {{lang[0].REWORK}}</label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
