@@ -7206,7 +7206,7 @@ public class ShopFloorService {
                     : shopFloorDAO.getItemMasterExtAssociatedWithInventory(matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList);
             inventoryAndBuToGItemMasterExtMap.put(keyForItemMasterExtAgainstBuAndInv, itemMasterExtRecord);
         }
-        if(itemMasterExtRecord != null && itemMasterExtRecord.getMatHandlingLifeMinutes() != null) {
+        if(itemMasterExtRecord != null && itemMasterExtRecord.getMatHandlingLifeMinutes() != null && itemMasterExtRecord.getMatHandlingLifeMinutes() > 0) {
             matAllocRecToUpdate.setMatHandlingExpLifeDate(dateUtils.addOrSubtractMinutes(now, itemMasterExtRecord.getMatHandlingLifeMinutes().intValue()));
             return true;
         }
