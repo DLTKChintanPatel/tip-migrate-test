@@ -251,7 +251,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
             let dataGrid = this.tmSkillRelationListGridComponent.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 && !this.newRecIndex) {
+            if ( keys.length == 0) {
                 this.selectedRelationIndex = this.tmSkillRelationListGridData?.length > 0? 0: -1;
                 if (this.selectedRelationIndex >= 0) {
                     e.component.selectRowsByIndexes([this.selectedRelationIndex]);
@@ -260,8 +260,11 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 this.loadSkillRelatedData();
             } else if (this.listDataUpdated) {
                 this.listDataUpdated = false;
-                this.selectedSkillRowData = this.tmSkillRelationListGridData?.length > 0? this.tmSkillRelationListGridData[this.selectedRelationIndex]: {};
-                this.loadSkillRelatedData();
+                if (this.tmSkillRelationListGridData?.length > 0) {
+                    this.selectedRelationIndex = this.tmSkillRelationListGridData?.length > this.selectedRelationIndex? this.selectedRelationIndex: 0;
+                    this.selectedSkillRowData = this.selectedRelationIndex >= 0? this.tmSkillRelationListGridData[this.selectedRelationIndex]: {};
+                    this.loadSkillRelatedData();
+                }
             }
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -352,9 +355,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         };
 
         gridConfig.onEditingStart = (e) => {
-            if (!this.domain.dataChanged || !e.data.gskillsToEmpPk) {
-                this.selectedSkillRowData = e.data ? e.data : {};
-            } else if (e.data.gskillsToEmpPk != this.tmSkillRelationListGridData[this.selectedRelationIndex].gskillsToEmpPk) {
+            if (e.data.gskillsToEmpPk != this.tmSkillRelationListGridData[this.selectedRelationIndex].gskillsToEmpPk) {
                 e.cancel = true;
             }
         };
