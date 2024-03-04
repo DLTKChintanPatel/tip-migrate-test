@@ -628,11 +628,11 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                         }
                         this.domain.traceableBOMUpperListOriginalGridData = this.domain.traceableBOMUpperListGridData.slice();
                         this.domain.traceableBOMUpperListGridData = this.domain.traceableBOMUpperListOriginalGridData.slice(); //this line add to select row after updating value through Modify key data.
-                        if (data.lowerLevels) {
-                            this.domain.traceableBOMLowerRelGridData = data.lowerLevels;
-                            this.domain.traceableBOMLowerRelOriginalGridData = lodash.cloneDeep(this.domain.traceableBOMLowerRelGridData);
-                            this.domain.currentSelectedLowerRecord = {};
-                        }
+                        
+                        this.domain.traceableBOMLowerRelGridData = data.lowerLevels? data.lowerLevels: [];
+                        this.domain.traceableBOMLowerRelOriginalGridData = data.lowerLevels? lodash.cloneDeep(this.domain.traceableBOMLowerRelGridData): [];
+                        
+                        this.domain.currentSelectedLowerRecord = {};
                         this.domain.clearFlags();
                         this.domain.lowerRelDataEdited = false;
                         this.loadBomUpperMapSource();
@@ -711,6 +711,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
             this.domain.traceableBOMUpperListGridData = this.domain.traceableBOMUpperListOriginalGridData.slice();
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
             this.domain.currentRecordIndex = this.domain.currentSelectedRecord ? this.domain.traceableBOMUpperGridResults.findIndex(row => row.ulsn == this.domain.currentSelectedRecord.ulsn) : 0;
+            this.initAttachmentBars();
             this.loadTraceableConfiguration();
             this.domain.dispatchEvent('TRACEABLE_BOM_RECORD_CHANGED');
         });
