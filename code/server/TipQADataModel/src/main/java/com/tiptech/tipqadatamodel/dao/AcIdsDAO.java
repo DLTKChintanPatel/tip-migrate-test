@@ -11,9 +11,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -22,7 +20,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
-import javax.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,9 +29,6 @@ import static java.util.Objects.isNull;
 @Repository(value = "AcIdsDAO")
 public class AcIdsDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(AcIdsDAO.class);
-
-    @Autowired
-    private SessionFactory sessionFactory;
 
     @Autowired
     private AgentLog agentLog;

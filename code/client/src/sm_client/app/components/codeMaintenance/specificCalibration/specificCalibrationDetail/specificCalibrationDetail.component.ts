@@ -492,7 +492,8 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
 
     loadDataOnScreen (): void {
         let self = this;
-        this.dataLoading = true;this.preloadQtyType = true;this.toleranceControlDisable = true;
+        this.dataLoading = true;
+        this.preloadQtyType = true;
         this.measurementReqDisable = true;
         this.measurementShowDisable = false;
         this.critRecord = this.domain.modifiedCritRecord ? lodash.cloneDeep( this.domain.modifiedCritRecord ) : lodash.cloneDeep( this.domain.selectedListRow ); // TODO: taking this to onInit()
@@ -520,6 +521,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             this.toolNumberBtnDisable.add = !this.critRecord || this.critRecord.toolNumbersRequired === 'F';
             this.domain.allowCopyHeader = true;
             this.enableDisableMeasurmentReq();
+            this.changeMeasurementReq();
         } else {
             this.domain.deleteDisable = true;
             this.domain.allowCopyHeader = false;

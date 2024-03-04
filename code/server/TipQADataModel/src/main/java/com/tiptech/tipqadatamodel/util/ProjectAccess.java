@@ -9,12 +9,23 @@ package com.tiptech.tipqadatamodel.util;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -105,6 +116,40 @@ public class ProjectAccess {
         query.setParameter( "businessUnit", businessUnit );
 
         return query;
+    }
+
+    public <T> Predicate getProjectIdRelation(CriteriaBuilder builder, Root<T> root, Subquery<String> subquery, String loginId, String businessUnit, String projectNumberAccess, String inclNullProjects, Long leftProjectDigits) {
+        Root<GProjectIdRel> subRoot = subquery.from(GProjectIdRel.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        Predicate projectNumberPredicate = null;
+        Predicate subPredicate = null;
+        Predicate nullPredicate = null;
+        subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnit));
+        subPredicates.add(builder.equal(subRoot.get("loginid"), loginId));
+        subquery.select(leftProjectDigits > 0L ?
+                        builder.substring(subRoot.get("project"), 1, Math.toIntExact(leftProjectDigits))
+                        : subRoot.get("project"))
+                .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                .groupBy(subRoot.get("project"));
+        if ("D".equals(projectNumberAccess)) {
+            subPredicate = builder.not(builder.in(leftProjectDigits > 0L ? builder.substring(root.get("project"), 1, Math.toIntExact(leftProjectDigits)) : root.get("project")).value(subquery));
+        } else if ("A".equals(projectNumberAccess)) {
+            subPredicate = builder.in(leftProjectDigits > 0L ? builder.substring(root.get("project"), 1, Math.toIntExact(leftProjectDigits)) : root.get("project")).value(subquery);
+        }
+        if("T".equals(inclNullProjects)) {
+            nullPredicate = builder.isNull(root.get("project"));
+        }
+        projectNumberPredicate = !isNull(nullPredicate) ? builder.or(subPredicate, nullPredicate) : subPredicate;
+        return projectNumberPredicate;
+    }
+
+    public String getProjectAccess(GBusinessUnit busUnit, String loginId) throws SQLException {
+        AcIdsBum userBuInfo = businessUnitDAO.getAcIdsBumByBusinessUnitAndLoginId(busUnit.getBusinessUnit(), loginId, busUnit.getRevisedBy());
+        if ( userBuInfo == null ) {
+            return "";
+        } else {
+            return userBuInfo.getProjectAccess();
+        }
     }
 
 }

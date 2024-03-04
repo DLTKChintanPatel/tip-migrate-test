@@ -325,7 +325,7 @@ export class ViewAllocationsListService {
           },
           {
               "alignment": 'center',
-              "dataField": 'issuedQuantity',
+              "dataField": 'snIssuedQuantity',
               "dataType":  'number',
               "caption":   lang["ISSUED_QUANTITY"]
           },
@@ -375,7 +375,6 @@ export class ViewAllocationsListService {
             "alignment": 'center',
             "dataField": 'handlingLifeExpirationDate', 
             "dataType":  'datetime',
-            "format":    'MM/dd/yyyy HH:mm:ss',
             "caption":   lang["HANDLING_LIFE_EXPIRATION_DATE"]
           },
           {
@@ -416,9 +415,12 @@ export class ViewAllocationsListService {
         },
         {
 				"id":	'viewAllocationsListGrid43',
-            "alignment": 'center',
-            "dataField": 'comments',
-            "caption":   lang["COMMENTS"]
+            "alignment":    'center',
+            "dataField":    'comments',
+            "caption":      lang["COMMENTS"],
+            "cellTemplate": (container, options) => {
+                $('<div>').html(options.data.comments).appendTo(container);
+            }
         },
     ];
     return columns;

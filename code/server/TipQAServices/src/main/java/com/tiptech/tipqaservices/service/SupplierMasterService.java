@@ -1589,6 +1589,9 @@ public class SupplierMasterService {
 
         //Update status in G_VENDOR
         GVendor vendor = gVendorDAO.getGVendor( req.getSupplierNumber(), req.getBusinessUnit() );
+        if (isNull(vendor)) {
+            vendor = gVendorDAO.getGVendor( req.getSupplierNumber(), req.getMasterBusinessUnit() );
+        }
         if( !req.isManageSupplierBySiteCode()) {
             vendor.setVStatus( supplierStatus.getNewStatus() );
             vendor.setSupplierStatus(supplierStatus.getSupplierStatus());

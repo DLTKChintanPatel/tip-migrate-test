@@ -10,6 +10,7 @@ import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryR
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
+import { TmPersonnelMasterQueryListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterQueryListResponseDTO.model';
 
 export type TmClassSchedulingDomainEventTypes = DOMAIN_EVENT_TYPES;
 
@@ -58,6 +59,7 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
     classPurposeAttachment: TipAttachmentBarComponent;
     instructorCommentsAttachment: TipAttachmentBarComponent;
     canViewInstructorComment: boolean;
+    userPersonnelInfo: TmPersonnelMasterQueryListResponseDTO;
     
     constructor() {
         super();
