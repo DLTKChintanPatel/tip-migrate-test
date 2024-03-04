@@ -38,6 +38,7 @@ import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetail
 import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { map } from 'rxjs/operators';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 // For handling the common functionality
 @Component({
@@ -189,22 +190,22 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     setAccess() {
-        this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
-        this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup
+        this.editAccessBasedOnModuleSetup = this.isEditAllowedBasedOnInspectionOrigin() && (this.domain.allowViewEditInspections || (!objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId));
+        this.fieldReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup
                                 || this.isFromRiUIConfig || this.domain.readOnlyRiRecord || (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
     }
 
     // Being called from child ngAfterInit function
     RiResultControllerFunctionalities() {
-        if (!this.objectIsEmpty(this.domain.currentSelectedRI) && (this.objectIsEmpty(this.domain.modifiedRiIdentRec) || this.domain.modifiedRiIdentRec.riRecord.risn != this.domain.currentSelectedRI.risn)) {
-            if (this.objectIsEmpty(this.domain.riPwAdmin)) {
+        if (!objectIsEmpty(this.domain.currentSelectedRI) && (objectIsEmpty(this.domain.modifiedRiIdentRec) || this.domain.modifiedRiIdentRec.riRecord.risn != this.domain.currentSelectedRI.risn)) {
+            if (objectIsEmpty(this.domain.riPwAdmin)) {
                 this.getPwAdmin().then(()=> {
                     this.loadData();
                 });
             } else {
                 this.loadData();
             }
-        } else if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
+        } else if (!objectIsEmpty(this.domain.currentSelectedRI)) {
             this.loadResultRemarks();
             this.getRIResultAttachmentSettings();
             setTimeout(() => {
@@ -306,7 +307,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
-                        if (!this.objectIsEmpty(data)) {
+                        if (!objectIsEmpty(data)) {
                             if (data.message) {
                                 this.warningMessage = this.getVariMessage(data.message);
                                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
