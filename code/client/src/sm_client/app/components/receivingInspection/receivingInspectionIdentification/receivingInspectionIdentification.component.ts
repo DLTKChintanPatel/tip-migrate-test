@@ -173,7 +173,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.savedManufacturer = null;
         this.state = this.tipSharedService.stateInfoService.stateInfo.currentState;
 
-        this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
+        this.editAccessBasedOnModuleSetup = this.isEditAllowedBasedOnInspectionOrigin() && (this.domain.allowViewEditInspections || (!objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId));
 
         this.isFieldsReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
                                 (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
@@ -307,8 +307,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
 
     setIsFieldReadOnly() {
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord ||
-                                (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
+        this.isFieldsReadOnly = !this.isEditAllowedBasedOnInspectionOrigin() || (this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord ||
+                                (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F'));
     }
 
     formatDate(riRecord) {
