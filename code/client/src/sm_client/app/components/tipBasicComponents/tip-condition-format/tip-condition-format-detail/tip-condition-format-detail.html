@@ -111,6 +111,26 @@
     </div>
 </div>
 
+<!-- Delete Warning yes/no Modal -->
+<div class="modal2" id="recipientDeleteConfirmModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{lang['DELETE_RECORD_CONFIRM']}}
+            </div>
+            <div class="modal-footer">
+                <button id='tip-condition-format-detailButton10' type="button" class="btn-sm btn-primary"
+                    (click)="closeRecipientDeleteConfirmModal()">
+                    {{lang['NO']}}
+                </button>
+                <button id='tip-condition-format-detailButton11' type="button" class="btn-sm btn-primary"
+                    (click)="deleteSelectedRecipientRecord()">
+                    {{lang['YES']}}
+                </button>
+            </div>
+        </div>
+    </div>
+ </div>
 
 <tip-login-id-find-form
     [lang]="lang" (onOkClicked)="loginIdFindFormGridClickOK($event)" *ngIf="loginIdFindForm.componentLoaded">

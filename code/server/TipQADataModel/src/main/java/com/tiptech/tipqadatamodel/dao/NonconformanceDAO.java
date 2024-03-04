@@ -6606,6 +6606,47 @@ public class NonconformanceDAO extends BaseDAO {
         return response;
     }
 
+    public List<NcSerialList> getNcSerialList(List<String> busUnitList, String partNumber, List<String> serialNumberList){
+        StringBuilder sql = new StringBuilder(512);
+
+        sql.append("SELECT \n");
+        sql.append("NONCONFORM.NCSN, \n");
+        sql.append("NONCONFORM.NC_PN, \n");
+        sql.append("NONCONFORM.NC_STATUS, \n");
+        sql.append("NC_SERIAL_MASTER.SN, \n");
+        sql.append("NONCONFORM.NC_DATE_CREAT \n");
+        sql.append("FROM NONCONFORM \n");
+        sql.append("INNER JOIN NC_SERIAL_MASTER ON (NONCONFORM.NCSN = NC_SERIAL_MASTER.NCSN) ");
+        sql.append("AND (NONCONFORM.BUSINESS_UNIT = NC_SERIAL_MASTER.BUSINESS_UNIT) \n");
+
+        sql.append("WHERE NONCONFORM.BUSINESS_UNIT IN :busUnitList \n");
+        if (!StringHelper.isNullorEmpty(partNumber)) {
+            sql.append("AND (NONCONFORM.NC_PN = :partNumber) \n");
+        }
+        sql.append("AND (NC_SERIAL_MASTER.SN IN (:serialNumberList)) \n");
+
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("busUnitList", busUnitList);
+        if (!StringHelper.isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+        query.setParameter("serialNumberList", serialNumberList);
+        List<Object[]> queryResponse = query.list();
+        List<NcSerialList> response = new ArrayList<>();
+        for (Object[] item : queryResponse) {
+            NcSerialList dto = new NcSerialList();
+            dto.setNcsn(((Number) item[0]).longValue());
+            dto.setNcPn((String) item[1]);
+            dto.setNcStatus((String) item[2]);
+            dto.setSn((String) item[3]);
+            dto.setNcDateCreat((Date) item[4]);
+            response.add(dto);
+        }
+        return response;
+    }
+
     public Boolean getMarkNoNaAppr(Session session, long ncsn, String businessUnit, List<String> buList) {
         if(session == null){
             session = sessionFactory.getCurrentSession();

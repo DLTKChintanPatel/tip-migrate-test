@@ -7,7 +7,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import javax.servlet.ServletInputStream;
 import java.io.ByteArrayInputStream;
-import com.tiptech.tipqaweb.security.model.AESUtil;
+import com.tiptech.tipqadatamodel.util.AESUtil;
 import javax.servlet.ReadListener;
 import javax.servlet.http.HttpSession;
 

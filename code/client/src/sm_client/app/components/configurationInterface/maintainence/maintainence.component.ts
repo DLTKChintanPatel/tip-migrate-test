@@ -22,7 +22,7 @@ import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 
 @Component({
     selector: 'maintainence',
-    templateUrl: '/maintainence.html'
+    templateUrl: './maintainence.html'
 })
 export class MaintainenceComponent extends ConfigurationInterfaceCommonController implements OnInit, AfterViewInit, OnDestroy {
     

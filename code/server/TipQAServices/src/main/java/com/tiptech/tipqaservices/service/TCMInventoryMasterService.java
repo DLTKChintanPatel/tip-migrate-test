@@ -1271,7 +1271,7 @@ public class TCMInventoryMasterService {
             TCMAllocationStatus allocationStatus = tCMAllocationStatusDAO.getAllocationStatus(materialAllocation.getAllocationStatus(), businessUnitList);
             TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, llPartNumber, materialAllocation.getInventoryItemNumber(), null);
             SnLowerLevel snLowerLevel = getSnLowerLevelForMatAlloc(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
-            if(allocationStatus.getTransactionType().equals("N") && transactionQuantity.compareTo(snLowerLevel.getIssuedQuantity()) > 0) {
+            if(allocationStatus.getTransactionType().equals("N") && (snLowerLevel.getIssuedQuantity() == null || transactionQuantity.compareTo(snLowerLevel.getIssuedQuantity()) > 0)) {
                 throw new TIPException("CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED");
             }
 
@@ -2217,7 +2217,7 @@ public class TCMInventoryMasterService {
         String expirationDate = materialExpirationDate == null ? "-" : df.format(materialExpirationDate);
         label.setExpirationDate(expirationDate);
 
-        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        df = new SimpleDateFormat("MM/dd/yyyy hh:mm a");
         logger.debug("Inv Date: "+ request.getDateOfInventory());
         String dateOfInventory = ((inventoryDate == null) ? "-" : df.format(inventoryDate));
         label.setDateOfInventory(dateOfInventory);
@@ -2814,7 +2814,7 @@ public class TCMInventoryMasterService {
                 materialLabelInfo.getAllocationStatus()) + "/" +
                 (isNull(materialLabelInfo.getAllocStatDesc()) ? "-" : materialLabelInfo.getAllocStatDesc()));
 
-        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        df = new SimpleDateFormat("MM/dd/yyyy hh:mm a");
         if (materialLabelInfo.getInAt() != null) {
             String dateOfInventory = df.format(getTimeZoneConvertedDate(materialLabelInfo.getInAt()));
             label.setDateOfInventory(dateOfInventory);
@@ -2886,7 +2886,7 @@ public class TCMInventoryMasterService {
         label.setComments(isNullorEmpty(comment) ? "-" : comment);
 
         String dateReceiverCompleted = "-";
-        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        df = new SimpleDateFormat("MM/dd/yyyy hh:mm a");
         if(materialLabelInfo.getDateReceiverCompleted() != null){
             dateReceiverCompleted = df.format(getTimeZoneConvertedDate(materialLabelInfo.getDateReceiverCompleted()));
         }
@@ -3076,6 +3076,16 @@ public class TCMInventoryMasterService {
         TcmTransaction transactionRecord = new TcmTransaction();
         //check if already out, no need to make multiple out records
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        //Finding Transaction out by work order
+        transactionRecord = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList, null, oldSnTransactionSn);
+        //return transaction record if no update is needed ie update is for another row and bom is updating
+        if(!isNull(transactionRecord) && oldSnTransactionSn != null && oldSnTransactionSn != 0 && !insertedLower) {
+            // need make copy of old record with new allocation
+            ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", inventory.getBusinessUnit(), "TRANSACTION_SN");
+            transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
+            transactionRecord.setTcmTransactionPk(0);
+            return transactionRecord;
+        }
 
         //Finding original transaction out record to copy propertys to WO
         TcmTransaction transactionRecordInv = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), null, inventory.getPartNumber(), businessUnitList, null, null);

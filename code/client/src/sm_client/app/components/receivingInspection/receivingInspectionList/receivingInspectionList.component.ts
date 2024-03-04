@@ -273,6 +273,9 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         } else if ( this.domain.queryCheckBoxData.skippable === false) {
             params.skippable = "F";
         }
+
+        params.allowViewRecordsInpectedByOthers = (this.domain.riPwAdmin.allowViewEditInspections === 'T');
+
         this.savedQuery = lodash.cloneDeep(params);
         this.loadRIListGrid(params);
     }

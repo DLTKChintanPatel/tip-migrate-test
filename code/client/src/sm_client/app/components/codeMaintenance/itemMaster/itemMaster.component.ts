@@ -349,9 +349,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                         } else if (data.message.includes("ENTER_VALID_WO_DASH_NUMBER")) {
                             this.showWarningMessage(this.vari[0][data.message]).then(() => {
                                 this.domain.dispatchEvent('ERROR_ON_SAVE', data.message);
-                                setTimeout(function () {
-                                    this.doFocus("dashNumSuff");
-                                }, 0);
+                                setTimeout(() =>this.doFocus("dashNumSuff"), 0);
                             });
                         } else if (data.message.includes("A_DUPLICATE_PART_NUMBER_RECORD_ALREADY_EXISTS")) {
                             let key = data.message.substr(0, 45);
@@ -568,9 +566,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             error = true;
         } else if (record.routeCodeSn && !(record.routeNumber > 0)) {
             this.messageDialogBoxService.show(this.getVariMessage("ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                setTimeout(function () {
-                    this.doFocus("routeNumber");
-                }, 0);
+                setTimeout(() => this.doFocus("routeNumber"), 0);
             });
             error = true;
         } else if(record.temperatureControlledItem == "T" &&   this.checkValidatioinIfTempControlledItemTrue(record)) {
@@ -847,18 +843,14 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             error = true;
             let message = this.getVariMessage("MAXIMUM_NUMBER_ALLOWED_PER_SERIAL_NUMBER_NEEDS_TO_BE_GREATER_THAN_ZERO");
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                setTimeout(function () {
-                    this.doFocus("maxAllowedSn");
-                }, 0);
+                setTimeout(() => this.doFocus("maxAllowedSn"), 0);
             });
         }
         if (record.autoGenSnWorkOrder == 'T' && isNullOrEmpty(record.woSnSuffPattern)) {
             error = true;
             let message = this.getVariMessage("ENTER_VALID_WO_DASH_NUMBER");
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                setTimeout(function () {
-                    this.doFocus("dashNumSuff");
-                }, 0);
+                setTimeout(() => this.doFocus("dashNumSuff"), 0);
             });
         }
         return error;
