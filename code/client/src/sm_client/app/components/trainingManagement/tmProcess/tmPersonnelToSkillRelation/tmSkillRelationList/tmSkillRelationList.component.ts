@@ -74,6 +74,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     tmSkillRelationListGridHelper: GridHelper;
     tmTestResultListGridHelper: GridHelper;
     tmEmpToSkillHistListGridHelper: GridHelper;
+    listDataUpdated: boolean = false;
 
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("commentsAttachment") commentsAttachmentmentComponent: TipAttachmentBarComponent;
@@ -217,6 +218,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
+                    this.listDataUpdated = true;
                     this.tmSkillRelationListGridData = data.skillRealtionList ? data.skillRealtionList : [];
                     this.domain.tmSkillRelationListData = lodash.cloneDeep(this.tmSkillRelationListGridData);
                     this.refreshMapSource();
@@ -254,6 +256,10 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 if (this.selectedRelationIndex >= 0) {
                     e.component.selectRowsByIndexes([this.selectedRelationIndex]);
                 }
+                this.selectedSkillRowData = this.tmSkillRelationListGridData?.length > 0? this.tmSkillRelationListGridData[this.selectedRelationIndex]: {};
+                this.loadSkillRelatedData();
+            } else if (this.listDataUpdated) {
+                this.listDataUpdated = false;
                 this.selectedSkillRowData = this.tmSkillRelationListGridData?.length > 0? this.tmSkillRelationListGridData[this.selectedRelationIndex]: {};
                 this.loadSkillRelatedData();
             }
