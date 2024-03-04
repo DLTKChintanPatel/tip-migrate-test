@@ -276,7 +276,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
     setSelectedRowAndIndexInLowerGrid(index: number) {
         if (this.domain.traceableBOMLowerGridResults.length > 0 && index >= 0) {
             this.domain.currentSelectedLowerRecord = this.domain.traceableBOMLowerGridResults[index];
-            this.domain.currentRecordLowerIndex = 0;
+            this.domain.currentRecordLowerIndex = index;
         } else {
             this.domain.currentSelectedLowerRecord = {};
             this.domain.currentRecordLowerIndex = -1;
