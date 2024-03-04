@@ -13,7 +13,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX, INFO_DRILLDOWN_TYPE } from '../../../common/enums-angular';
 import { DmDocument } from 'src/sm_client/app/common/dataservice/domain/dmDocument.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 
 @Component({
@@ -32,7 +32,7 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;
+    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 
     constructor(dmEscalationFormViewService: DmEscalationFormViewService, angularDataService: AngularDataService,
@@ -117,12 +117,12 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
 
     findEscalationId() {
         if (!this.readOnly) {
-            this.reassigneeFindFormComponent.showPersonApprovalFindForm(false, null);
+            this.loginIdFindFormComponent.showFindForm(null, null);
         }
     }
 
-    approvalGroupFindFormGridClickOK(newApprover) {
-        this.record.lastEscLoginid = newApprover;
+    loginIdFindFormOkClicked(rows) {
+        this.record.lastEscLoginid = rows[0].loginId;
         this.codeMaintenanceFormViewComponent.valueChanged();
     }
 

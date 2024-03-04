@@ -5,7 +5,7 @@ import { dmEscalationFormViewState } from './dmEscalationFormView.state';
 import { DmEscalationFormView } from './dmEscalationFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
-import { ReassigneeFindFormModule } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipInfoDrilldownModule } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.module';
 import { CommonModule } from '@angular/common';
 import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
@@ -15,7 +15,7 @@ import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/t
     FormsModule,
     CommonModule,
     TipAttributeDirectivesModule,
-    ReassigneeFindFormModule,
+    LoginIdFindFormModule,
     TipInfoDrilldownModule,
     GenericCodeMaintenanceFormViewModule,
     TipDateFieldModule,
