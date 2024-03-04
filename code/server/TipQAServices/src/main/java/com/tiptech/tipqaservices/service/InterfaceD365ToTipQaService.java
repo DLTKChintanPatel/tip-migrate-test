@@ -1803,8 +1803,25 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 ArrayNode hostTTPurchaseReturnOrderHeaders = getHostRecords(restService, tTPurchaseReturnOrderHeadersUrl, interfaceAgentLogDTO);
                 ArrayNode hostTTPurchaseReturnOrderLines = getHostRecords(restService, tTPurchaseReturnOrderLinesUrl, interfaceAgentLogDTO);
                 Map<String, StgRepairOrder> hostRepairOrderList = new HashMap<>();
+                Map<String, Boolean> commonNodes = new HashMap<>();
+
+                for(JsonNode hostRecord : hostTTPurchaseReturnOrderLines){
+                    String purchaseOrderNumber = hostRecord.get("PurchaseOrderNumber").asText();
+                    commonNodes.put(purchaseOrderNumber, Boolean.FALSE);
+                }
+
+                for(JsonNode hostRecord: hostTTPurchaseReturnOrderHeaders){
+                    String purchaseOrderNumber = hostRecord.get("PurchaseOrderNumber").asText();
+                    if(commonNodes.containsKey(purchaseOrderNumber)){
+                        commonNodes.put(purchaseOrderNumber, Boolean.TRUE);
+                    }
+                }
+
                 for (JsonNode hostRecord : hostTTPurchaseReturnOrderHeaders) {
                     String purchaseOrderNumber = hostRecord.get("PurchaseOrderNumber").asText();
+                    if (!commonNodes.containsKey(purchaseOrderNumber) || commonNodes.get(purchaseOrderNumber) == Boolean.FALSE) {
+                        continue;
+                    }
                     if (!hostRepairOrderList.containsKey(purchaseOrderNumber)) {
                         StgRepairOrder stgRepairOrder = new StgRepairOrder();
                         hostRepairOrderList.put(purchaseOrderNumber, stgRepairOrder);
@@ -1816,7 +1833,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                 for (JsonNode hostRecord : hostTTPurchaseReturnOrderLines) {
                     String purchaseOrderNumber = hostRecord.get("PurchaseOrderNumber").asText();
-                    if (!hostRepairOrderList.containsKey(purchaseOrderNumber)) {
+                    if (!commonNodes.containsKey(purchaseOrderNumber) || commonNodes.get(purchaseOrderNumber) == Boolean.FALSE) {
                         continue;
                     }
                     StgRepairOrder stgRepairOrder = interfaceD365ViewsToTipQaDAO.populateRepairOrderFromJSON(hostRecord,
