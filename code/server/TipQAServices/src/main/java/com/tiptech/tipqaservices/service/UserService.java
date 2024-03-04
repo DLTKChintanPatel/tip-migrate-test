@@ -631,8 +631,12 @@ public class UserService {
         List<com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO> interfaceProfilesForCurrentBU = interfaceService.getInterfaceProfiles(null, businessUnitName).getInterfaceProfileToBuDTO();
         if(interfaceProfilesForCurrentBU!= null &&!interfaceProfilesForCurrentBU.isEmpty()) {
             for(com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO interfaceProfile: interfaceProfilesForCurrentBU){
-                if(interfaceProfile.getSchemaPassword()!= null && !interfaceProfile.getSchemaPassword().isEmpty()) {
+                if(interfaceProfile.getSchemaPassword()!= null && !interfaceProfile.getSchemaPassword().isEmpty() && interfaceProfile.getSchemaName() != null && !interfaceProfile.getSchemaName().isEmpty()) {
+                   interfaceProfile.setSchemaName(aesUtil.encrypt("passphrase", interfaceProfile.getSchemaName()));
                    interfaceProfile.setSchemaPassword(aesUtil.encrypt("passphrase",interfaceProfile.getSchemaPassword()));
+                }
+                if(interfaceProfile.getDbConnUrl() != null && !interfaceProfile.getDbConnUrl().isEmpty() && !interfaceProfile.getDbConnUrl().equalsIgnoreCase("N/A")) {
+                    interfaceProfile.setDbConnUrl(aesUtil.encrypt("passphrase", interfaceProfile.getDbConnUrl()));
                 }
             }
         }

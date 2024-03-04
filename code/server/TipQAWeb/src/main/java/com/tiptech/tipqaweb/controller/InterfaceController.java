@@ -155,6 +155,12 @@ public class InterfaceController {
                         if(interfaceProfileToBuDTO.getSchemaPassword()!= null && !interfaceProfileToBuDTO.getSchemaPassword().isEmpty()) {
                             interfaceProfileToBuDTO.setSchemaPassword(aesUtil.encrypt("passphrase", interfaceProfileToBuDTO.getSchemaPassword()));
                         }
+                        if(interfaceProfileToBuDTO.getDbConnUrl()!= null && !interfaceProfileToBuDTO.getDbConnUrl().isEmpty() && !interfaceProfileToBuDTO.getDbConnUrl().equalsIgnoreCase("N/A")) {
+                            interfaceProfileToBuDTO.setDbConnUrl(aesUtil.encrypt("passphrase", interfaceProfileToBuDTO.getDbConnUrl()));
+                        }
+                        if(interfaceProfileToBuDTO.getSchemaName() != null && !interfaceProfileToBuDTO.getSchemaName().isEmpty()) {
+                            interfaceProfileToBuDTO.setSchemaName(aesUtil.encrypt("passphrase", interfaceProfileToBuDTO.getSchemaName()));
+                        }
                     }
                 }
             }
@@ -172,9 +178,16 @@ public class InterfaceController {
         AESUtil aesUtil = new AESUtil();
         try {
             if (request != null && request.validate()) {
-                if(request.getSchemaPassword()!= null &&!request.getSchemaPassword().isEmpty()) {
+                if(request.getSchemaName()!= null && !request.getSchemaName().isEmpty()) {
+                    request.setSchemaName(aesUtil.decrypt("passphrase", request.getSchemaName()));
+                }
+                if(request.getSchemaPassword()!= null && !request.getSchemaPassword().isEmpty()) {
                     request.setSchemaPassword(aesUtil.decrypt("passphrase", request.getSchemaPassword()));
                 }
+                if(request.getDbConnUrl()!= null && !request.getDbConnUrl().isEmpty()  && !request.getDbConnUrl().equalsIgnoreCase("N/A")) {
+                    request.setDbConnUrl(aesUtil.decrypt("passphrase", request.getDbConnUrl()));
+                }
+
                 response.setData(interfaceService.saveInterfaceProfile(request));
             }
         } catch (Exception e) {
