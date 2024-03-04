@@ -197,7 +197,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
                     this.setSelectedRowAndIndexInLowerGrid(0);
                 } else {
                     let selectedKeys = e.component.getSelectedRowKeys();
-                    if (selectedKeys.length == 0 && this.domain.currentSelectedLowerRecord.snBomLowerPk != 0) {
+                    if (selectedKeys.length == 0) {
                         this.setSelectedRowAndIndexInLowerGrid(index);
                     }
                 }
