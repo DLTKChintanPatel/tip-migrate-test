@@ -1391,6 +1391,16 @@ public class ReceivingInspectionService {
             qOptions.getCriteria().add(sb.toString());
         }
 
+        if(!req.isAllowViewRecordsInpectedByOthers()) {
+            StringBuilder sb =  new StringBuilder(256);
+            sb.append(" AND ");
+            sb.append("( RI_RECORD.INSP_STATUS = 'W' OR RI_RECORD.INSP_BY = '");
+            sb.append(userInfo.getLoginId());
+            sb.append("' )");
+
+            qOptions.getCriteria().add(sb.toString());
+        }
+
         List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, userInfo.getRestrictCustomer(), qOptions, riSetup.getDfltKeyRelVal(), riSetup.getSubstPartRev(), req.getrStatus(), maxplus);
         if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
