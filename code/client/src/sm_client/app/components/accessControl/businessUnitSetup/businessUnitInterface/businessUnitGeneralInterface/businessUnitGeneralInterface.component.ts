@@ -212,6 +212,12 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
                         if(!isNullOrEmpty(row.schemaPassword)){
                             row.schemaPassword = this.encryptDecryptService.decrypt("passphrase", row.schemaPassword);
                         }
+                        if(!isNullOrEmpty(row.schemaName)){
+                            row.schemaName = this.encryptDecryptService.decrypt("passphrase", row.schemaName);
+                        }
+                        if(!isNullOrEmpty(row.dbConnUrl) && row.dbConnUrl != "N/A"){
+                            row.dbConnUrl = this.encryptDecryptService.decrypt("passphrase", row.dbConnUrl);
+                        }
                         row.erpProperties = JSON.parse(row.erpPropertiesString);
                         if (row.mrpType === 'SAP' && !row.erpProperties) {
                             row.erpProperties = {
@@ -379,6 +385,12 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             }
             if (params.timeZoneInfo) {
                 params.timeZoneId = params.timeZoneInfo.zoneId;
+            }
+            if(params.schemaName){
+                params.schemaName = this.encryptDecryptService.encrypt("passphrase", params.schemaName);
+            }
+            if(params.dbConnUrl && params.dbConnUrl != "N/A"){
+                params.dbConnUrl = this.encryptDecryptService.encrypt("passphrase", params.dbConnUrl);
             }
             if(params.schemaPassword){
                 params.schemaPassword = this.encryptDecryptService.encrypt("passphrase",params.schemaPassword);
@@ -873,6 +885,12 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             this.interfaceProfileEdited.notifiTemplt = template.description;
             if(!isNullOrEmpty(this.interfaceProfileEdited.schemaPassword)){
                 this.interfaceProfileEdited.schemaPassword = this.encryptDecryptService.encrypt("passphrase",this.interfaceProfileEdited.schemaPassword);
+            }
+            if(!isNullOrEmpty(this.interfaceProfileEdited.schemaName)){
+                this.interfaceProfileEdited.schemaName = this.encryptDecryptService.encrypt("passphrase", this.interfaceProfileEdited.schemaName);
+            }
+            if(!isNullOrEmpty(this.interfaceProfileEdited.dbConnUrl) && this.interfaceProfileEdited.dbConnUrl != "N/A"){
+                this.interfaceProfileEdited.dbConnUrl = this.encryptDecryptService.encrypt("passphrase", this.interfaceProfileEdited.dbConnUrl);
             }
             let params = {
                 ...this.interfaceProfileEdited
