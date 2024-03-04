@@ -52,7 +52,6 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
     selectedRelation: RiSampLevel;
     selectedRelationIndex: number;
     gridDataSource: TipGridDataSource<RiSampLevel>;
-    relationDataEdited: boolean;
     disabledDeleteRelationBtn: boolean;
     selectedRelationCopy: RiSampLevel;
     relationNewRecord: boolean;
@@ -296,14 +295,14 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            if (this.relationDataEdited && !lodash.isEqual(e.data, this.selectedRelation)) {
+            if (this.domain.relationDataEdited && !lodash.isEqual(e.data, this.selectedRelation)) {
                 e.cancel = true;
             }
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (!this.relationDataEdited) {
+                if (!this.domain.relationDataEdited) {
                     this.setRelationRecord(e.data);
                 }
                 e.component.selectRows([this.selectedRelation], false);
@@ -330,7 +329,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
                     e.component.columnOption("planCode", "allowEditing", false);
                 }
             }
-            if (!this.relationDataEdited) {
+            if (!this.domain.relationDataEdited) {
                 this.setRelationRecord(e.data);
                 this.selectedRelationCopy = lodash.cloneDeep(e.data);
                 e.component.selectRows([this.selectedRelation], false);
@@ -340,7 +339,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            if (this.relationDataEdited == false) {
+            if (this.domain.relationDataEdited == false) {
                 let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
                 if (data) {
                     this.selectedRelationIndex = this.currentRiMasterRelationRelationGridData.indexOf(data);
@@ -356,7 +355,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
                 e.newData.prevLevel = e.oldData.currLevel ? e.oldData.currLevel : null;
             }
             e.newData.isEdited = 'T';
-            this.relationDataEdited = true;
+            this.domain.relationDataEdited = true;
         };
         gridConfig.stateStoring = this.riMasterRelationSamplingGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.riMasterRelationSamplingGridHelper.getToolBarConfig(gridConfig.columns);
@@ -364,7 +363,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
     }
 
     addRelation() {
-        this.relationDataEdited = true;
+        this.domain.relationDataEdited = true;
         this.relationNewRecord = true;
         let params: RiSampLevel = {
             "riMasterPk":   0,
@@ -491,7 +490,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.loadData(this.riMasterRelationRelationGridData);
-                    this.relationDataEdited = false;
+                    this.domain.relationDataEdited = false;
                     this.relationNewRecord = false;
                 }
             });
@@ -501,24 +500,24 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
     rowCancelChanges() {
         this.selectedRelation = null;
         this.loadData(this.domain.riMasterRelationSamplingList);
-        this.relationDataEdited = false;
+        this.domain.relationDataEdited = false;
         this.relationNewRecord = false;
         this.dataGrid.getGridInstance().refresh();
         
     }
 
     disabledCreateRelation() {
-        return !this.domain.record || this.relationDataEdited || this.domain.isViewOnly() || this.domain.isRecordEdited() || this.readOnly
+        return !this.domain.record || this.domain.relationDataEdited || this.domain.isViewOnly() || this.domain.isRecordEdited() || this.readOnly
             || (this.userData.businessUnit != this.domain.record.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
     }
 
     disabledDeleteRelation() {
-        return !this.domain.record || this.relationDataEdited  || this.domain.isViewOnly() || this.domain.isRecordEdited() || this.readOnly || this.disabledDeleteRelationBtn
+        return !this.domain.record || this.domain.relationDataEdited  || this.domain.isViewOnly() || this.domain.isRecordEdited() || this.readOnly || this.disabledDeleteRelationBtn
             || !this.currentRiMasterRelationRelationGridData || this.currentRiMasterRelationRelationGridData.length == 0 || (this.selectedRelation && this.userData.businessUnit != this.selectedRelation.businessUnit);
     }
 
     disableSaveRelation() {
-        return !this.relationDataEdited || this.domain.isViewOnly() || this.domain.isRecordEdited() || this.readOnly;
+        return !this.domain.relationDataEdited || this.domain.isViewOnly() || this.domain.isRecordEdited() || this.readOnly;
     }
 
     setRelationRecord(record: RiSampLevel) {
@@ -540,7 +539,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
                 this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
             }
         }
-        this.relationDataEdited = false;
+        this.domain.relationDataEdited = false;
     }
 
     getSamplingHistory() {
