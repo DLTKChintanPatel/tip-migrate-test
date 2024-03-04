@@ -154,8 +154,8 @@ export class RiMasterRelationCommonController extends BaseComponentController {
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState && !(transitionInfo.goingToState.includes("rimasterrelationformview") ||
-                    transitionInfo.goingToState.includes("rimasterrelationsampling") || transitionInfo.goingToState.includes("rimasterrelationfirstreceipt"))) {
+                if ((this.domain.isNewRecord() && transitionInfo.goingToState != transitionInfo.leavingState && !(transitionInfo.goingToState.includes("rimasterrelationformview")))
+                    || (!this.domain.isNewRecord() && (this.domain.recordEdited || this.domain.relationDataEdited) && transitionInfo.goingToState != transitionInfo.leavingState )) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
