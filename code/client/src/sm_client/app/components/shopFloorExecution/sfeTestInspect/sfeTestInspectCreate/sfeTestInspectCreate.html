@@ -247,8 +247,9 @@
             </div>
             <div>
                 <!-- Single Defect -->
-                <div class="form-horizontal" id="singleDefect" [hidden]="!(!isMultiple && !hideSingle)">
-                    <div class="form-group" style="margin-left: 15px; margin-right: 15px;" [hidden]="hideComponentdetail">
+                <div class="form-horizontal" id="singleDefect" [hidden]="!(!isMultiple && !hideSingle)"> 
+                    <!-- Adding margin-left and margin-right as inline style to counter effects of .form-horizontal .form group in bootstrap.css file -->
+                    <div class="form-group" style="margin-left: 15px; margin-right: 15px;" [hidden]="hideComponentdetail"> 
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label style="font-size:12pt;">{{vari[0].COMPONENT_DETAILS}}</label> 
