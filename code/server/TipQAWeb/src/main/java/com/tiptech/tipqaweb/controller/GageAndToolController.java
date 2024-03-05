@@ -249,7 +249,7 @@ public class GageAndToolController {
         GtTypeRespDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"GTfrmGtRepair233", "GTfrmGtMaintBase231", "GTfrmCheckInCustomer233", "GTfrmCheckInEmp233", "GTfrmCheckInSupplier233", "'GTfrmTransferInEmp233", "GTfrmCheckOutCustomer233",
-            "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233", "GTfrmConsumableTransaction231", "GTfrmGtIssuedToUpdate233", "GTfrmGtMassInventoryUpdate233"};
+            "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233", "GTfrmConsumableTransaction1156", "GTfrmGtIssuedToUpdate233", "GTfrmGtMassInventoryUpdate233"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -2060,7 +2060,7 @@ public class GageAndToolController {
     public GtInventoryListResponseDTO getConsumableInventoryList(@RequestBody GtInventoryListRequestDTO request) {
         GtInventoryListResponseDTO response = new GtInventoryListResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"GTfrmConsumableInventory1150", "GTfrmConsumableTransaction231"};
+        String[] menuAccessMapValues = {"GTfrmConsumableInventory1150", "GTfrmConsumableTransaction1156"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -2081,7 +2081,7 @@ public class GageAndToolController {
     public GtInventorySaveUpdateResponseDTO saveOrUpdateConsumableInventory(@RequestBody GtInventorySaveUpdateRequestDTO request) {
         GtInventorySaveUpdateResponseDTO response = new GtInventorySaveUpdateResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"GTfrmConsumableInventory1150", "GTfrmConsumableTransaction231"};
+        String[] menuAccessMapValues = {"GTfrmConsumableInventory1150", "GTfrmConsumableTransaction1156"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -2123,7 +2123,7 @@ public class GageAndToolController {
     public ConsumableTransactionResponseDTO checkOutConsumableTransaction(@RequestBody ConsumableTransactionRequestDTO request) {
         ConsumableTransactionResponseDTO response = new ConsumableTransactionResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"GTfrmConsumableTransaction231"};
+        String[] menuAccessMapValues = {"GTfrmConsumableTransaction1156"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -2144,7 +2144,7 @@ public class GageAndToolController {
     public ConsumableTransactionResponseDTO checkInConsumableTransaction(@RequestBody ConsumableTransactionRequestDTO request) {
         ConsumableTransactionResponseDTO response = new ConsumableTransactionResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"GTfrmConsumableTransaction231"};
+        String[] menuAccessMapValues = {"GTfrmConsumableTransaction1156"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
