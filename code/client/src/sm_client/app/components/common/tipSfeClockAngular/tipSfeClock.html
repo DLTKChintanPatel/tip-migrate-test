@@ -79,8 +79,8 @@
                     <div *ngIf="isForExternalDataSend" class="col-md-3">
                         <h5 class="modal-title" style="margin-left: -10px;">{{lang[0].CHARGE_TYPE}}</h5>
                         <div class="row margin-btn-rows">
-                            <select id='tipSfeClockDropdown1' class="form-control" style="width: 150px;" [(ngModel)]="timeChargeType">
-                                <option *ngFor="let option of timeChargeType" value="{{option.value}}">{{option.label}}</option>
+                            <select id='tipSfeClockDropdown1' class="form-control" style="width: 150px;" [disabled]="sfeMultiClockScreenViewOnly" [(ngModel)]="timeChargeType">
+                                <option *ngFor="let option of chargeTypeList" value="{{option.value}}">{{option.label}}</option>
                             </select>
                         </div>
                     </div>
