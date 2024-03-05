@@ -72,9 +72,9 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
     @ViewChild('changeCommentsContainer') changeCommentsEditor: DxHtmlEditorComponent;
     @ViewChild('planCommentsContainer') planCommentsEditor: DxHtmlEditorComponent;
     @ViewChild('checkBoxTemplate') checkBoxTemplate: ElementRef;
-    @ViewChild('sfHeaderText') sfHeaderAttachment: TipAttachmentBarComponent;
-    @ViewChild('changeComments') changeCommentsAttachment: TipAttachmentBarComponent;
-    @ViewChild('planComments') planCommentsAttachment: TipAttachmentBarComponent;
+    @ViewChild('sfHeaderText') sfHeaderAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('changeComments') changeCommentsAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('planComments') planCommentsAttachmentComponent: TipAttachmentBarComponent;
 
     constructor(mdManufacturingPlanFormViewService : MdManufacturingPlanFormViewService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanComponent: MdManufacturingPlanComponent) {
         super("mdManufacturingPlanFormView", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
@@ -100,9 +100,7 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
         this.hasSavedAttachmentBars = false;
 
         this.loading = false;
-        this.initCommentsAndAttachmentBar();
         this.loadSummeryChanges();
-        this.getSfHeaderEnableState();
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_MANUFACTURING_PLAN_RECORD_CHANGES', () => {
             this.domain.currentSelectedRecord.dateModified = frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
@@ -144,7 +142,9 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
         this.mdManufacturingPlanAuditTrailListGridConfig = this.listAuditTrailGetGridConfig(this);
         this.setSfHeaderEditorConfig();
         this.setChangeCommentsEditorConfig();
-        this.setPlanCommentsEditorConfig();
+        this.setPlanCommentsEditorConfig();        
+        this.initCommentsAndAttachmentBar();        
+        this.getSfHeaderEnableState();
     }
 
     loadSummeryChanges() {
@@ -185,10 +185,10 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
         this.initializePlanCommentsAttachmentBar();
         this.loadManufacturingPlanComments('#sfHeaderText');
         this.initializeSfHeaderAttachmentBar();
-        this.domain.allAttachmentBarSettings = [
-            this.changeCommentsAttachmentSettings,
-            this.planCommentsAttachmentSettings,
-            this.sfHeaderAttachmentSettings
+        this.domain.allAttachmentBarComponents = [
+            this.changeCommentsAttachmentComponent,
+            this.planCommentsAttachmentComponent,
+            this.sfHeaderAttachmentComponent
         ];
     }
 
@@ -699,14 +699,14 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
     }
 
     updateDmWhereUsedList(): void {
-        let dmAttachmentBarComponents = [this.changeCommentsAttachment, this.planCommentsAttachment];
+        let dmAttachmentBarComponents = [this.changeCommentsAttachmentComponent, this.planCommentsAttachmentComponent];
         dmAttachmentBarComponents.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.planNumber = this.domain.currentSelectedRecord.planNumber;
             att.settings.planRevision = this.domain.currentSelectedRecord.planRevision;
         });
-        this.changeCommentsAttachment.settings.attachmentGrp = this.domain.currentSelectedRecord.changeCommentsAttachmentGrp;
-        this.planCommentsAttachment.settings.attachmentGrp = this.domain.currentSelectedRecord.planCommentsAttachmentGrp;
+        this.changeCommentsAttachmentComponent.settings.attachmentGrp = this.domain.currentSelectedRecord.changeCommentsAttachmentGrp;
+        this.planCommentsAttachmentComponent.settings.attachmentGrp = this.domain.currentSelectedRecord.planCommentsAttachmentGrp;
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }
