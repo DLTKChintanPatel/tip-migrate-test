@@ -1096,7 +1096,8 @@ public class InterfaceToTipQaDataService {
     
             Long hostItemId = null;
             errorMessage = null;
-            if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agentInfo.getMrpType())) {
+            if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agentInfo.getMrpType()) ||
+                        EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())) {
                 hostItemId = 0L;
             }
             
@@ -1309,8 +1310,10 @@ public class InterfaceToTipQaDataService {
     
         Boolean shouldProcessSnLower = !"D".equals(stgBomlower.getTransType()) || (!isNullorEmpty(stgBomlower.getLlRefDesignator()) && !isWOSubAgent);
     
-        if (!newLowerRecord && !isNull(snBomLower.getLastModifiedDate()) && !isNull(stgBomlower.getLlHostLastModifiedDate())) {
-            shouldProcessSnLower = shouldProcessSnLower && stgBomlower.getLlHostLastModifiedDate().compareTo(snBomLower.getLastModifiedDate()) > 0;
+        if (!newLowerRecord && !isNull(snBomLower.getLastModifiedDate()) && !isNull(stgBomlower.getLlHostLastModifiedDate()) && shouldProcessSnLower) {
+            String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, null, snBomLower);
+            processedLowerBomRecordMap.remove(bomLowerKey);
+            shouldProcessSnLower = stgBomlower.getLlHostLastModifiedDate().compareTo(snBomLower.getLastModifiedDate()) > 0;
         }
         String recordStatus = getRecordStatus(newLowerRecord,shouldProcessSnLower, stgBomlower.getTransType());
     
