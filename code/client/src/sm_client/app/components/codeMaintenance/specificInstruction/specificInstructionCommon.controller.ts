@@ -114,27 +114,13 @@ export class SpecificInstructionCommonController extends BaseComponentController
                     this.domain.specificInstructionGridData = data.specificInstructionList;
                     setTimeout(() => {
                         this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData.length > 0? lodash.cloneDeep(this.domain.specificInstructionGridData[0]) : {};
-                        if(fromTabName === "Details") {
-                            this.setDataFieldsofDetailstab(self);
-                        }
-                        if(fromTabName === "Approvals") {
-                            setTimeout(() => {
-                                this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
-                            }, 300);
-                        }
+                        this.setValuesOfDetailsAndApprovalTab(fromTabName, self);
                     }, 300);     
                 } else {
                     this.domain.specificInstructionGridData = [];
                     setTimeout(() => {
                         this.domain.currentSelectedSpecificInstructionRecord = {};
-                        if(fromTabName === "Details") {
-                            this.setDataFieldsofDetailstab(self);
-                        }
-                        if(fromTabName === "Approvals") {
-                            setTimeout(() => {
-                                this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
-                            }, 300);
-                        }
+                        this.setValuesOfDetailsAndApprovalTab(fromTabName, self);
                     }, 300);
                 }
                 if(fromTabName === "List") {
@@ -148,6 +134,17 @@ export class SpecificInstructionCommonController extends BaseComponentController
         });
     }
 
+    setValuesOfDetailsAndApprovalTab(fromTabName: string, self: any) {
+        if(fromTabName === "Details") {
+            this.setDataFieldsofDetailstab(self);
+        }
+        if(fromTabName === "Approvals") {
+            setTimeout(() => {
+                this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
+            }, 300);
+        }
+    }
+    
     setDataFieldsofDetailstab(self: any) {
         self.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         self.dateModified = self.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( self.specificInstructionRecord.dateModified ) : null; 

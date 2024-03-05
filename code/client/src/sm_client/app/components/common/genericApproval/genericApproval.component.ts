@@ -197,6 +197,8 @@ export class GenericApprovalComponent extends BaseComponentController implements
           
             this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
             this.gaApprovalsGridData = [];
+            this.memoText = null;
+            this.commentsAttachSettings.attachmentGrp = 0;
         }
 
         this.setAttachmentBars();
