@@ -7173,10 +7173,9 @@ public class ShopFloorService {
         if(matHandlingLifeExpDate != null) {
             matAllocRecToUpdate.setRemStagingLifeMinCure(dateUtils.getDifferenceBetweenDatesInMinutes(now, matHandlingLifeExpDate));
             matAllocRecToUpdate.setMatHandlingExpLifeDate(null);
-            if(!isNull(tcmTransaction)) {
-                tcmTransaction.setRoomTemperatureExpirationDate(null);
-            }
-
+        }
+        if(!isNull(tcmTransaction)) {
+            tcmTransaction.setRoomTemperatureExpirationDate(null);
         }
         return true;
     }
