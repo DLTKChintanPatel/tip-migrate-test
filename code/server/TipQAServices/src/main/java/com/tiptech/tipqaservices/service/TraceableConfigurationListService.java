@@ -1614,12 +1614,15 @@ public class TraceableConfigurationListService {
         if (isNull(oldMaterialAllocation) || updateSpecificMatAllocationInfoWithNewOne) {
             try {
                 setSpecificMaterialAllocationFields(imMaterialAllocation, allocStatus, businessUnit, now, userInfo.getLoginId());
+                imMaterialAllocation.setReasonCode(reasonCode);
             } catch (BeanCreationException ex) {
                 setSpecificMaterialAllocationFields(imMaterialAllocation, allocStatus, businessUnit, now, EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                imMaterialAllocation.setReasonCode(reasonCode);
             }
         } else {
             setSpecificMaterialAllocationFields(imMaterialAllocation, oldMaterialAllocation.getAllocationStatus(),
                     oldMaterialAllocation.getBusinessUnit(), oldMaterialAllocation.getDateModified() ,oldMaterialAllocation.getWhoModified());
+            imMaterialAllocation.setReasonCode(isNullorEmpty(oldMaterialAllocation.getReasonCode()) ? null : oldMaterialAllocation.getReasonCode());
         }
         
         if (!isNull(saveMaterialAllocationDTO) && saveMaterialAllocationDTO.getgLotTransactionsPk() > 0) {
