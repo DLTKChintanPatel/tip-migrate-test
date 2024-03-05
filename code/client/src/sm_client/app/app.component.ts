@@ -6591,7 +6591,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.setInfoForExternalDataSend();
         this.getPwadmin().then(() => {
             this.domain.sfePwAdmin = this.sfePwadmin;
-            this.tipSfeClockComponent.loadComponent().then(element => element.runMultiClock(this.userData, this.domain));
+            this.tipSfeClockComponent.loadComponent().then(element => element.runMultiClock(this.userData, this.domain, true, true));
         });
     }
 

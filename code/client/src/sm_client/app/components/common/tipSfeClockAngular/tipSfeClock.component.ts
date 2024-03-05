@@ -452,7 +452,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         if(this.fromAppHeader) {
             this.currentWorkOrderChargesOnly = false;
             this.currentWorkOrderChargesOnlyViewOnly = true;
-            if(!this.uiRouter.globals.current.name.includes('app.shopfloorexecution')) {
+            if(!this?.uiRouter?.globals?.current?.name.includes('app.shopfloorexecution')) {
                 this.currentWorkOrderChargesOnlyViewOnly = true;
             } else {
                 if(this.sfeDomain.selectedWorkOrderData && this.sfeDomain.selectedWorkOrderData.workOrder) {
@@ -1116,7 +1116,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
         if(this.fromAppHeader) {
             this.currentWorkOrderChargesOnly = false;
-            if(!this.uiRouter.globals.current.name.includes('app.shopfloorexecution')) {
+            if(!this?.uiRouter?.globals?.current?.name.includes('app.shopfloorexecution')) {
                 this.currentWorkOrderChargesOnlyViewOnly = true;
             } else {
                 if(this.sfeDomain.selectedWorkOrderData && this.sfeDomain.selectedWorkOrderData.workOrder) {
@@ -2228,6 +2228,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             this.fromAppHeader = false;
         }
         this.fromGroupManagement = clockOnFromGroupManagement;
+        this.sfeMultiClockScreenViewOnly = (this.sfeDomain?.selectedWorkOrderData?.workOrder ? false : true);
         return firstValueFrom(this.clockMulti(isForExternalDataSend));
     }
 
