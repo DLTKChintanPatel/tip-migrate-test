@@ -24,6 +24,7 @@ import { PartNumberFindFormComponent } from "../../../common/findFormAngular/par
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { map } from "rxjs/operators";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentSettings } from '../../../../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
 	selector: 'md-manufacturing-plan-form-view',
@@ -100,9 +101,7 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
         this.hasSavedAttachmentBars = false;
 
         this.loading = false;
-        this.initCommentsAndAttachmentBar();
         this.loadSummeryChanges();
-        this.getSfHeaderEnableState();
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_MANUFACTURING_PLAN_RECORD_CHANGES', () => {
             this.domain.currentSelectedRecord.dateModified = frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
@@ -144,7 +143,9 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
         this.mdManufacturingPlanAuditTrailListGridConfig = this.listAuditTrailGetGridConfig(this);
         this.setSfHeaderEditorConfig();
         this.setChangeCommentsEditorConfig();
-        this.setPlanCommentsEditorConfig();
+        this.setPlanCommentsEditorConfig();        
+        this.initCommentsAndAttachmentBar();        
+        this.getSfHeaderEnableState();
     }
 
     loadSummeryChanges() {
@@ -185,10 +186,10 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
         this.initializePlanCommentsAttachmentBar();
         this.loadManufacturingPlanComments('#sfHeaderText');
         this.initializeSfHeaderAttachmentBar();
-        this.domain.allAttachmentBarSettings = [
-            this.changeCommentsAttachmentSettings,
-            this.planCommentsAttachmentSettings,
-            this.sfHeaderAttachmentSettings
+        this.domain.allAttachmentBar = [
+            this.changeCommentsAttachment,
+            this.planCommentsAttachment,
+            this.sfHeaderAttachment
         ];
     }
 

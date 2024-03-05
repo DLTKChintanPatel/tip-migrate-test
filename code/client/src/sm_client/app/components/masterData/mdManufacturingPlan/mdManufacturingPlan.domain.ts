@@ -45,7 +45,7 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
     routeCodeDataLoaded: boolean;
     summeryChanges: any[];
     selectedRouteStepForNavigationPurpose: any;
-    allAttachmentBarSettings: TipAttachmentBarComponent[];
+    allAttachmentBar: TipAttachmentBarComponent[];
     includeAttachments: any;
     includeGraphicImage: any;
     allowedOpMethods: string[];
@@ -107,7 +107,7 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
 
         this.summeryChanges = [];
         this.selectedRouteStepForNavigationPurpose = null;
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBar = [];
         this.includeAttachments = false;
         this.includeGraphicImage = false;
         if (typeof (window.Storage) !== "undefined") {
