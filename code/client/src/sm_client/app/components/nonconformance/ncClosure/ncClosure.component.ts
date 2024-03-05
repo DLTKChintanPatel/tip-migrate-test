@@ -346,6 +346,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     checkIfTaskPlanExist(): void {
+        this.ncLineItem.isTaskPlanEnable = false;
         if (!this.isFromNcUIConfig && this.ncData && ((this.ncType.activateDis == 'F' && this.ncData.nclines) || (this.ncType.activateDis == 'T' && this.ncData.nclinesD))) {
             if (this.ncType.activateDispositionManager == 'T') {
                 if (this.ncLineItem) {
@@ -354,14 +355,16 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             } else {
                 if (this.ncType.activateDis == 'F') {
                     for (let i = 0;i < this.ncData.nclines.length;i++) {
-                        if (this.ncData.nclines[i].detailTaskPlanReq == 'T' && this.ncData.nclinesCls[i]) {
+                        if (this.ncData.nclines[i].detailTaskPlanReq == 'T' && this.ncData.nclines[i].ncLetter == this.ncLineItem.ncLetter) {
                             this.ncLineItem.isTaskPlanEnable = true;
+                            break;
                         }
                     }
                 } else {
                     for (let i = 0;i < this.ncData.nclinesD.length;i++) {
-                        if (this.ncData.nclinesD[i].detailTaskPlanReq == 'T' && this.ncData.nclinesCls[i]) {
+                        if (this.ncData.nclinesD[i].detailTaskPlanReq == 'T' && (this.ncData.nclinesD[i].ncLetter == this.ncLineItem.ncLetter  && this.ncData.nclinesD[i].lineNumber == this.ncLineItem.lineNumber))  {
                             this.ncLineItem.isTaskPlanEnable = true;
+                            break;
                         }
                     }
                 }
@@ -924,6 +927,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
                     this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
                     this.getAllocatedBasedOnLetter();
+                    this.checkIfTaskPlanExist();
                     this.updateViews();
                 });
             } else {
@@ -932,6 +936,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
                 this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
                 this.getAllocatedBasedOnLetter();
+                this.checkIfTaskPlanExist();
                 this.updateViews();
             }
         }
