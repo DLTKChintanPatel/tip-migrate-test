@@ -7332,7 +7332,9 @@ public class InterfaceToTipQaDataService {
                         ", Receiver Num: " + stgReceiver.getReceiverNum() +
                         ". Unable to process since the receiving inspection has already been started.";
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, infoMsg, logs);
-                interfaceAgentNotificationService.handleAgentNotifications(infoMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications(), true);
+                // Receiver record's timestamp is updated in costpoint when ReceiverOut agent runs.
+                // This is why already processed record is still being fetched.
+                // TFS-2080990: no need to send email for this scenario.
             }
             response = false;
         }
