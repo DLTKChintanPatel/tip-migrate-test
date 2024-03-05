@@ -1803,23 +1803,28 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 ArrayNode hostTTPurchaseReturnOrderHeaders = getHostRecords(restService, tTPurchaseReturnOrderHeadersUrl, interfaceAgentLogDTO);
                 ArrayNode hostTTPurchaseReturnOrderLines = getHostRecords(restService, tTPurchaseReturnOrderLinesUrl, interfaceAgentLogDTO);
                 Map<String, StgRepairOrder> hostRepairOrderList = new HashMap<>();
+
                 for (JsonNode hostRecord : hostTTPurchaseReturnOrderHeaders) {
                     String purchaseOrderNumber = hostRecord.get("PurchaseOrderNumber").asText();
+                    StgRepairOrder stgRepairOrder;
                     if (!hostRepairOrderList.containsKey(purchaseOrderNumber)) {
-                        StgRepairOrder stgRepairOrder = new StgRepairOrder();
+                        stgRepairOrder = new StgRepairOrder();
                         hostRepairOrderList.put(purchaseOrderNumber, stgRepairOrder);
+                    } else {
+                        stgRepairOrder = hostRepairOrderList.get(purchaseOrderNumber);
                     }
-                    StgRepairOrder stgRepairOrder = interfaceD365ViewsToTipQaDAO.populateRepairOrderFromJSON(hostRecord,
+                    interfaceD365ViewsToTipQaDAO.populateRepairOrderFromJSON(hostRecord,
                             hostRepairOrderList.get(purchaseOrderNumber), EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_HEADERS);
                     hostRepairOrderList.put(purchaseOrderNumber, stgRepairOrder);
                 }
 
                 for (JsonNode hostRecord : hostTTPurchaseReturnOrderLines) {
                     String purchaseOrderNumber = hostRecord.get("PurchaseOrderNumber").asText();
-                    if (!hostRepairOrderList.containsKey(purchaseOrderNumber)) {
+                    StgRepairOrder stgRepairOrder = hostRepairOrderList.get(purchaseOrderNumber);
+                    if (isNull(stgRepairOrder)) {
                         continue;
                     }
-                    StgRepairOrder stgRepairOrder = interfaceD365ViewsToTipQaDAO.populateRepairOrderFromJSON(hostRecord,
+                    interfaceD365ViewsToTipQaDAO.populateRepairOrderFromJSON(hostRecord,
                             hostRepairOrderList.get(purchaseOrderNumber), EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_LINES);
                     hostRepairOrderList.put(purchaseOrderNumber, stgRepairOrder);
                 }
@@ -1831,6 +1836,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 for (StgRepairOrder stgRepairOrder : sortedHostRepairOrderList) {
                     if (AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
+                    }
+                    if(isNullorEmpty(stgRepairOrder.getPartNumber())) {
+                        continue;
                     }
                     agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Repair Order record: " + stgRepairOrder.getRepairNumber());
                     stgRepairOrder.setBusinessUnit(agentInfo.getBusinessUnit());
