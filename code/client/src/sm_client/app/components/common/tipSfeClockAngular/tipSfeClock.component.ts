@@ -99,11 +99,12 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     workOrderInfo: any;
     hasSelectedWorkOrder: boolean;
 
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter) {
         this.angularDataService = angularDataService;
 		this.angularDataService = angularDataService;
 		this.messageDialogBoxService = messageDialogBoxService;
         this.userData = angularDataService.getUser().getUserData();
+        this.uiRouter = uiRouter;
     }
     
     ngOnInit(): void {
