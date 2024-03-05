@@ -329,7 +329,9 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
                     acceptedWarnings.push(field);
                     this.showNextWarningMessage(failList, acceptedWarnings);
                 } else {
-                    this.doFocus(failList[0]);
+                    setTimeout(() => {
+                        this.doFocus(failList[0]);
+                    }, 0);
                 }
             });
         }

@@ -89,7 +89,7 @@
                         <span class="required" [hidden]="!(domain.gtSetup.woValidate == 'V')">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="workOrder" id="workOrderMRUList" class="form-control" capitalize="true" [(ngModel)]="domain.info.workOrder" 
+                        <input type="text" id="workOrder" class="form-control" capitalize="true" [(ngModel)]="domain.info.workOrder" 
                             (blur)="setProjectAndContractFromWorkOrder()" autocomplete="off" [disabled]="!getEditAccess()">
                         <span (click)="openWorkOrderFindForm()" [hidden]="!getEditAccess()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
