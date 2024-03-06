@@ -1403,11 +1403,17 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     if (this.ncType.activateDis == 'T' && (this.ncRecord.ncStatus == 'SPR' || this.ncRecord.ncStatus == 'WPD')) {
                         this.lookUpUIElementById.get("detailTaskPlanReq").isVisible = false;
                     } else  if (this.ncLineItem.detailTaskPlanReq === 'T' && this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates)
-                        && this.lookUpUIElementById.get("detailTaskPlanReq").isVisible) {
-                        this.ncLineItem.ncDesc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+                        && this.isVisibleDetailTaskPlanReq() && !(this.ncType.activatePre === 'T' && this.ncType.activateTaskPlanningDis === 'T')) {
+                        this.ncLineItem.ncDesc = this.getNcDescText();
                         this.ncLineItem.isTextRevised = 'T';
-                    } else if (this.ncLineItem.ncDesc === this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
-                        this.ncLineItem.ncDesc = "";
+                    } else if (this.ncLineItem.ncDesc && (this.ncLineItem.ncDesc.includes(this.vari[0].NC_DESCRIPTION_TASK_PLAN) || this.ncLineItem.ncDesc === this.vari[0].NC_DESCRIPTION_TASK_PLAN)) {
+                        let formattedTaskPlanText = '<p>' + this.vari[0].NC_DESCRIPTION_TASK_PLAN + '</p>';
+                        if (this.ncLineItem.ncDesc.includes(formattedTaskPlanText)) {
+                            this.ncLineItem.ncDesc = this.ncLineItem.ncDesc.replace(formattedTaskPlanText, '');
+                        } else {
+                            this.ncLineItem.ncDesc = this.ncLineItem.ncDesc.replace(this.vari[0].NC_DESCRIPTION_TASK_PLAN, '');
+                        }
+                        this.ncLineItem.ncDesc = this.ncLineItem.ncDesc.replace('<p><br></p>', '');
                         this.ncLineItem.isTextRevised = 'T';
                     }
                 }
@@ -2004,14 +2010,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         ncLineList[i].ndate = dateToFrmtDate(ncLineList[i].ndate);
                         if (ncLineList[i].ncDesc) {
                             ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt;blank&gt;", 'g'), "<blank>");
-                        }
-                        if (ncLineList[i].detailTaskPlanReq === 'T' && this.isNCDescriptionTaskPlanTextRequired(ncLineList[i].detailTaskPlanReq, ncLineList[i].disposition, this.ncTypeTaskPlanTemplates)
-                        && this.lookUpUIElementById.get('detailTaskPlanReq').validationType != 'D' && this.lookUpUIElementById.get('detailTaskPlanReq').isVisible) {
-                            ncLineList[i].ncDesc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
-                            ncLineList[i].isTextRevised = 'T';
-                        } else if (this.ncLineItem.ncDesc === this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
-                            this.ncLineItem.ncDesc = "";
-                            this.ncLineItem.isTextRevised = 'T';
                         }
                         if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
                             ncLineList[i].isLetterUpdating = "T";
@@ -5149,21 +5147,27 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.ncLineItem.ncDefectCodes.findIndex(code => code.defectCode == this.ncLineItem.defectCode) == -1;
     }
 
-    detailTaskPlanReqValue(disposition: string): string {
+    detailTaskPlanReqValue(disposition) {
         if (!this.isVisibleDetailTaskPlanReq()) return 'F';
-        return (this.ncType.activatePre === 'F') ? 'F'
-            : ((this.ncType.activateTaskPlanningDis === 'T') ? 'T'
-                : (this.ncType.activateDis === 'F' && this.checkDispositionCodeTaskPlanRelExists(disposition, this.ncTypeTaskPlanTemplates) === 'T') ? 'T' : 'F');
+        return (this.ncType.activatePre === 'T' && this.ncType.activateTaskPlanningDis === 'T') ? 'T'
+            : (this.ncType.activateDis === 'F' && this.checkDispositionCodeTaskPlanRelExists(disposition, this.ncTypeTaskPlanTemplates) === 'T') ? 'T' : 'F';
     }
     
     changeDisposition(): void {
         this.ncLineItem.detailTaskPlanReq = this.detailTaskPlanReqValue(this.ncLineItem.disposition);
         if (this.ncLineItem.detailTaskPlanReq === 'T'
-        && this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates))  {
-            this.ncLineItem.ncDesc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+        && this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates)
+        && !(this.ncType.activatePre === 'T' && this.ncType.activateTaskPlanningDis === 'T'))  {
+            this.ncLineItem.ncDesc = this.getNcDescText();
             this.ncLineItem.isTextRevised = 'T';
-        } else if (this.ncLineItem.ncDesc === this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
-            this.ncLineItem.ncDesc = "";
+        } else if (this.ncLineItem.ncDesc && (this.ncLineItem.ncDesc.includes(this.vari[0].NC_DESCRIPTION_TASK_PLAN) || this.ncLineItem.ncDesc === this.vari[0].NC_DESCRIPTION_TASK_PLAN)) {
+            let formattedTaskPlanText = '<p>' + this.vari[0].NC_DESCRIPTION_TASK_PLAN + '</p>';
+            if (this.ncLineItem.ncDesc.includes(formattedTaskPlanText)) {
+                this.ncLineItem.ncDesc = this.ncLineItem.ncDesc.replace(formattedTaskPlanText, '');
+            } else {
+                this.ncLineItem.ncDesc = this.ncLineItem.ncDesc.replace(this.vari[0].NC_DESCRIPTION_TASK_PLAN, '');
+            }
+            this.ncLineItem.ncDesc = this.ncLineItem.ncDesc.replace('<p><br></p>', '');
             this.ncLineItem.isTextRevised = 'T';
         }
         this.checkForTaskPlan = (this.ncLineItem.detailTaskPlanReq === 'T');
@@ -5620,5 +5624,19 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         } else if (this.warningMessage == "SUBASSY_COMPONENT_PART_NUMBER_WARN") {
             $("#dispPn").trigger("focus");
         }
+    }
+
+    getNcDescText() {
+        let desc = '';
+        if (this.ncType.activateDis === 'F') {
+            if (this.ncLineItem.ncDesc && this.ncLineItem.ncDesc.includes(this.vari[0].NC_DESCRIPTION_TASK_PLAN)) {
+                return this.ncLineItem.ncDesc;
+            }
+            desc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+            desc += (this.ncLineItem.ncDesc) ? ('<br><br>' + this.ncLineItem.ncDesc) : '';
+        } else {
+            desc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+        }
+        return desc;
     }
 }
