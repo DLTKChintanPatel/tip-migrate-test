@@ -1608,18 +1608,23 @@ public class TraceableConfigurationListService {
         if(!isNull(issuedQuantity)) {
             imMaterialAllocation.setIssuedQuantity(issuedQuantity);
         }
-        if (!isNullorEmpty(reasonCode)) {
-            imMaterialAllocation.setReasonCode(reasonCode);
-        }
+
         if (isNull(oldMaterialAllocation) || updateSpecificMatAllocationInfoWithNewOne) {
             try {
                 setSpecificMaterialAllocationFields(imMaterialAllocation, allocStatus, businessUnit, now, userInfo.getLoginId());
+                if (!isNullorEmpty(reasonCode)) {
+                    imMaterialAllocation.setReasonCode(reasonCode);
+                }
             } catch (BeanCreationException ex) {
                 setSpecificMaterialAllocationFields(imMaterialAllocation, allocStatus, businessUnit, now, EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                if (!isNullorEmpty(reasonCode)) {
+                    imMaterialAllocation.setReasonCode(reasonCode);
+                }
             }
         } else {
             setSpecificMaterialAllocationFields(imMaterialAllocation, oldMaterialAllocation.getAllocationStatus(),
                     oldMaterialAllocation.getBusinessUnit(), oldMaterialAllocation.getDateModified() ,oldMaterialAllocation.getWhoModified());
+            imMaterialAllocation.setReasonCode(isNullorEmpty(oldMaterialAllocation.getReasonCode()) ? null : oldMaterialAllocation.getReasonCode());
         }
         
         if (!isNull(saveMaterialAllocationDTO) && saveMaterialAllocationDTO.getgLotTransactionsPk() > 0) {
