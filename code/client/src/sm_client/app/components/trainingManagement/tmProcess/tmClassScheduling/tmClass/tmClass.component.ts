@@ -635,7 +635,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
         if (this.domain.tmPwadmin && (this.domain.tmPwadmin.editInstructorInfo == 'T' || 
                                      (this.domain.tmPwadmin.editInstructorInfo == 'F' && 
-                                     (this.domain.newRecord == true || this.userData.loginId == this.domain.originalRecord.instructorId)))) {
+                                     (this.domain.newRecord == true || ( this.domain.userPersonnelInfo && this.domain.userPersonnelInfo[0].personnelId == this.domain.originalRecord.instructorId))))) {
             canEdit = true;
         } 
  

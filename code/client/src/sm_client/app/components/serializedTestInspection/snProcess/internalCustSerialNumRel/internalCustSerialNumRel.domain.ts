@@ -105,7 +105,7 @@ export class InternalCustSerialNumRelDomain extends EventQueueService<InternalCu
 
     setSelectedListRow(selectedListRow) {
         this.originalRecord = lodash.cloneDeep(selectedListRow);
-        this.selectedListRow = selectedListRow;
+        this.selectedListRow = lodash.cloneDeep(selectedListRow);
     }
     getCurrentSelectedIndex(){
         return this.currentInternalCustSerialNumRelRecordIndex;

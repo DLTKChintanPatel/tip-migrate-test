@@ -1164,13 +1164,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.domain.clockMode = null;
                     this.domain.reloadExistingGridData = false;
                     if (!this.domain.sfeClockWarningShownOnStateChange
-                        && !(this.sfeEntryStateParams && this.sfeEntryStateParams.fromState == "app.testinspect.testinspectcreate")) {
+                        && !(this.sfeEntryStateParams && this.sfeEntryStateParams.fromState == "app.testinspect.testinspectcreate")
+                        && !this.isSfeViewOnlyInMenuItemAccess()) {
                         this.domain.stateChangeGoingState = goingToState;
                         this.domain.stateChangeParam = goingToStateParams;
                         this.domain.sfeClockWarningShownOnStateChange = true;
-                        if (!this.domain.sfeViewOnly) {
-                            this.takeActionOnClockSelection(true);
-                        }
+                        this.takeActionOnClockSelection(true);
                         return false;
                     }
                     if (this.notificationService) {

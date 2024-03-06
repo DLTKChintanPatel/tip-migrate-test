@@ -7,8 +7,11 @@ import { MdManufacturingPlanDomain } from "../../masterData/mdManufacturingPlan/
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import lodash from "lodash";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { isNullOrEmpty } from "../../../utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined } from "../../../utils/objectUtils";
 import { map } from "rxjs/operators";
+import { SpecificInstructionListService } from "./specificInstructionList/specificInstructionList.service";
+import DataSource from "devextreme/data/data_source";
+import { SnSpecInstructions } from "src/sm_client/app/common/dataservice/domain/snSpecInstructions.model";
 
 export class SpecificInstructionCommonController extends BaseComponentController {
 
@@ -23,12 +26,16 @@ export class SpecificInstructionCommonController extends BaseComponentController
     operationStepsGridContainer: string;
     operationStepsGridGenericName: string;
     operationStepsGridConfig: any;
+    specificInstructionListService: SpecificInstructionListService;
+    mapSource: DataSource;
+    
 
-    constructor(name: string, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain){
+    constructor(name: string, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService){
         super(name, angularDataService, uiRouter, specificInstructionDomain, tipSharedService);
         this.tipSharedService = tipSharedService;
         this.domain = specificInstructionDomain;
         this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
+        this.specificInstructionListService = specificInstructionListService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
         this.operationStepsGridContainer = "specInstSplitScreenOpStepGridContainer";
@@ -88,6 +95,60 @@ export class SpecificInstructionCommonController extends BaseComponentController
                 this.domain.operationStepsGridData = [];
             }
         }
+    }
+
+    getSpecificInstructionForPlan(fromTabName: string, self?: any) {
+        if (this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit == null) {
+            return;
+        }
+        let params = {
+            "planNumber":   this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
+            "planRevision": this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
+            "businessUnit": this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit,
+            "rStatus":      "A"
+        };
+        this.specificInstructionListService.getSpecificInstructiosForPlan(params).subscribe(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.setValuesOfSpecificInstruction(fromTabName, self, data.specificInstructionList);              
+                if(fromTabName === "List") {
+                    this.mapSource = new DataSource({
+                        "store":    this.domain.specificInstructionGridData.slice(),
+                        "paginate": false
+                    });
+                    self.filterSpecInstGrid(true);
+                }
+            }
+        });
+    }
+
+    setValuesOfSpecificInstruction(fromTabName: string, self: any, specificInstructionList: SnSpecInstructions[]) {
+        this.domain.specificInstructionGridData = specificInstructionList? specificInstructionList : [];
+        setTimeout(() => {
+            this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData.length > 0? lodash.cloneDeep(this.domain.specificInstructionGridData[0]) : {};
+            if(fromTabName === "Details") {
+                this.setDataFieldsofDetailstab(self);
+            }
+            if(fromTabName === "Approvals") {
+                setTimeout(() => {
+                    this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
+                }, 300);
+            }
+        }, 300);   
+    }
+    
+    setDataFieldsofDetailstab(self: any) {
+        self.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
+        self.dateModified = self.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( self.specificInstructionRecord.dateModified ) : null; 
+        if(!isNullOrUndefined(self.specificInstructionAttachmentSettings)) {
+            self.specificInstructionAttachmentSettings.attachmentGrp  = self.specificInstructionRecord.attachmentGrp? self.specificInstructionRecord.attachmentGrp : 0;
+        }
+        if(!isNullOrUndefined(self.visibleAttachmentSettings)) {
+            self.visibleAttachmentSettings.attachmentGrp = self.specificInstructionRecord.attachmentGrpViewable? self.specificInstructionRecord.attachmentGrpViewable : 0;
+        }
+        self.loadSpecificInstrucion();
+        self.firstLoad = true;
     }
 
     canCreateSpecificInstruction() {

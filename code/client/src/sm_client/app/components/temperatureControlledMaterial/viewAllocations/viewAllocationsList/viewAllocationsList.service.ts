@@ -325,7 +325,7 @@ export class ViewAllocationsListService {
           },
           {
               "alignment": 'center',
-              "dataField": 'issuedQuantity',
+              "dataField": 'snIssuedQuantity',
               "dataType":  'number',
               "caption":   lang["ISSUED_QUANTITY"]
           },

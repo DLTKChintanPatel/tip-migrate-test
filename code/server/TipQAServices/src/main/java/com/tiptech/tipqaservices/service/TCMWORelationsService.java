@@ -379,7 +379,7 @@ public class TCMWORelationsService {
                 .add("AND")
                 .add("IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN (:businessUnits)")
                 .add("AND")
-                .add("IM_MATERIAL_ALLOCATION.TRANSACTION_TYPE = 'P' ");
+                .add("SN_LOWER_LEVEL.ISSUED_QUANTITY > 0 ");
 
         sql.add(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) ")
                 .add("FROM SN_UPPER_LEVEL WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT)) ");
