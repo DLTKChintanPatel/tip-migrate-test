@@ -71,4 +71,17 @@ public class PopupMigrationController {
         }
         return responseDTO;
     }
+
+    @RequestMapping(value = "/migration/popupMigration", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO migratePopups(@RequestBody PopupMigrationRequestDTO requestDTO) throws Exception {
+        BaseDTO responseDTO = null;
+        try {
+            responseDTO = popupMigrationService.migratePopups(requestDTO);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            responseDTO = new BaseDTO();
+            responseDTO.setMessage(e.getMessage());
+        }
+        return responseDTO;
+    }
 }
