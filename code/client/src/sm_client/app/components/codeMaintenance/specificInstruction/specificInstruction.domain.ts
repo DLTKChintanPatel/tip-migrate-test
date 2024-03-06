@@ -72,7 +72,6 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
         this.firstLoad = true;
         this.currentRecordIndex = 0;
         this.currentSelectedSpecificInstructionRecord = {};
-        this.currentSelectedSpecificInstructionRecord.RStatus = 'A';
         this.currentSpecificInstructionGridResults = [];
         this.saveDataDisable = true;
         this.isDataModified = false;
