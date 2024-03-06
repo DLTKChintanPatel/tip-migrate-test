@@ -35,6 +35,7 @@ import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHe
 import { NgxSummernoteDirective } from 'ngx-summernote';
 import { SfeTipQaUiElement } from '../../../shopFloorExecution/shopFloorExecution.types';
 import { ncTypeSetupDefectCodeRelationState } from '../../../nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.state';
+import { SpecificInstructionListService } from '../specificInstructionList/specificInstructionList.service';
 
 @Component({
 	selector: 'specific-instruction-details',
@@ -42,6 +43,7 @@ import { ncTypeSetupDefectCodeRelationState } from '../../../nonconformance/ncAd
 })
 export class SpecificInstructionDetailsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy, AfterViewChecked {
     specificInstructionDetailsService: SpecificInstructionDetailsService;
+    specificInstructionListService: SpecificInstructionListService;
     inputObj: any;
     angularDataService: AngularDataService;
     domain: SpecificInstructionDomain;
@@ -137,12 +139,13 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     // @ViewChild('visibleAttachment') visibleAttachmentComponent: TipAttachmentBarComponent;
     // @ViewChild('specificInstructionAttachment') specificInstructionAttachmentComponent: TipAttachmentBarComponent;
 
-constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, renderer : Renderer2, elementRef: ElementRef,
+constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, renderer : Renderer2, elementRef: ElementRef,
     private changeDetectorRef: ChangeDetectorRef) {
-        super("specificinstructiondetails", angularDataService,  specificInstructionDomain, uiRouter, tipSharedService, mdManufacturingPlanDomain);
+        super("specificinstructiondetails", angularDataService,  specificInstructionDomain, uiRouter, tipSharedService, mdManufacturingPlanDomain, specificInstructionListService);
         super.activate();
         let self = this;
         this.specificInstructionDetailsService = specificInstructionDetailsService;
+        this.specificInstructionListService = specificInstructionListService;
         this.domain = specificInstructionDomain;
         this.angularDataService = angularDataService;
         this.domain.reactivateDisable = false;
@@ -231,7 +234,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
        
         this.subscribeToEventQueueService(this.domain, "MANUFACTURING_PLAN_RECORD_CHANGED", () => {
             self.domain.clearDomain();
-            self.getOperationStepsOfRoutingUnderMFGPlan();
+            this.performPostNavigationOperationOnMfgPlan(self);
+        });
+
+        this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
+            this.performPostNavigationOperationOnMfgPlan(self);
+            this.getSpecificInstructionForPlan("Details",this);
         });
 
         this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
@@ -287,6 +295,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.opCodeCustomDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent.getGridInstance());
             this.initializeCustomVariable();
         }
+    }
+
+    performPostNavigationOperationOnMfgPlan(self: any) {
+        self.getOperationStepsOfRoutingUnderMFGPlan();
     }
 
     getSummerNoteConfig() {
