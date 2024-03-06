@@ -1008,6 +1008,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             stgRoutingList.addAll(hostRoutingList.get(routeId).values());
         }
         stgRoutingList.sort((a, b) -> utilService.nullComparison(a.getHostLastModifiedDate(), b.getHostLastModifiedDate()));
+        stgRoutingList.forEach(stgRouting -> stgRouting.setOperationCode(stgRouting.getOperationCode().toUpperCase())); // since we are saving operation code in uppercase
 
         return stgRoutingList;
     }
@@ -1092,32 +1093,33 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 ArrayNode hostPurchaseOrderlines = getHostRecords(restService, purchaseOrderlineV2Url, logDTO);
                 ArrayNode hostTTQualityAssociationEntities = getHostRecords(restService, qualityAssociationEntityUrl, logDTO);
                 Map<String, StgPoLineItem> hostPoLineList = new HashMap<>();
+                Map<String, StgPoLineItem> hostPoLineListFromHeader = new HashMap<>();
                 Map<String, Date> partNumberUpdateMap = new HashMap<>();
                 Map<String, String> partNumberInspRequiredMap = new HashMap<>();
         
                 for (JsonNode poHeaderObject : hostpurchaseOrderHeaders) {
                     String purchaseOrderNumber = poHeaderObject.get("PurchaseOrderNumber").asText();
-                    if (!hostPoLineList.containsKey(purchaseOrderNumber)) {
+                    if (!hostPoLineListFromHeader.containsKey(purchaseOrderNumber)) {
                         StgPoLineItem stgPoLineItem = new StgPoLineItem();
-                        hostPoLineList.put(purchaseOrderNumber, stgPoLineItem);
+                        hostPoLineListFromHeader.put(purchaseOrderNumber, stgPoLineItem);
                     }
                     StgPoLineItem stgPoLineItem = interfaceD365ViewsToTipQaDAO.populatePoLineFromJSON(poHeaderObject,
-                            hostPoLineList.get(purchaseOrderNumber),
+                            hostPoLineListFromHeader.get(purchaseOrderNumber),
                             EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_HEADER_V2);
             
-                    hostPoLineList.put(purchaseOrderNumber, stgPoLineItem);
+                    hostPoLineListFromHeader.put(purchaseOrderNumber, stgPoLineItem);
                 }
         
                 for (JsonNode poLineObject : hostPurchaseOrderlines) {
                     String purchaseOrderNumber = poLineObject.get("PurchaseOrderNumber").asText();
-                    if (!hostPoLineList.containsKey(purchaseOrderNumber)) {
+                    if (!hostPoLineListFromHeader.containsKey(purchaseOrderNumber)) {
                         // Since We are filtering base on HostLastModifiedDate value from the Header table,
                         // we are only joining data with reference to that table
                         continue;
                     }
                     
                     StgPoLineItem stgPoLineItem = interfaceD365ViewsToTipQaDAO.populatePoLineFromJSON(poLineObject,
-                            hostPoLineList.get(purchaseOrderNumber),
+                            hostPoLineListFromHeader.get(purchaseOrderNumber),
                             EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_LINE_V2);
             
                     hostPoLineList.put(purchaseOrderNumber, stgPoLineItem);
@@ -1150,7 +1152,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                     if (AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
-            
                     stgPoLineItem.generateDefaultValues(agentInfo);
                     stgPoLineItem.setReleaseNum(0L);
                     stgPoLineItem.setShipmentNum(1L);
@@ -1213,37 +1214,41 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 ArrayNode hostPurchaseOrderLines = getHostRecords(restService, purchaseOrderLineV2Url, logDTO);
                 ArrayNode hostPurchaseOrderLineNotes = getHostRecords(restService, purchaseOrderLineNotesUrl, logDTO);
                 Map<String, StgPoLineItemClause> hostPoLineItemClauseList = new HashMap<>();
-            
-                for (JsonNode poLineNoteObject : hostPurchaseOrderLineNotes) {
-                    String purchaseOrderNumber = poLineNoteObject.get("PurchId").asText();
+                Map<String, StgPoLineItemClause> hostPoLineItemClauseListFromNotes = new HashMap<>();
+
+                for (JsonNode poLineObject : hostPurchaseOrderLines) {
+                    String purchaseOrderNumber = poLineObject.get("PurchaseOrderNumber").asText();
                     if (!hostPoLineItemClauseList.containsKey(purchaseOrderNumber)) {
                         StgPoLineItemClause stgPoLineItem = new StgPoLineItemClause();
                         hostPoLineItemClauseList.put(purchaseOrderNumber, stgPoLineItem);
                     }
-                    StgPoLineItemClause stgPoLineItemClause = interfaceD365ViewsToTipQaDAO.populatePoLineItemClauseFromJSON(
-                            poLineNoteObject, hostPoLineItemClauseList.get(purchaseOrderNumber),
-                            EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_ORDER_LINE_NOTES);
-    
-                    hostPoLineItemClauseList.put(purchaseOrderNumber, stgPoLineItemClause);
-                }
-            
-                for (JsonNode poLineObject : hostPurchaseOrderLines) {
-                    String purchaseOrderNumber = poLineObject.get("PurchaseOrderNumber").asText();
-                    if (!hostPoLineItemClauseList.containsKey(purchaseOrderNumber)) {
-                        // Since We are filtering base on HostLastModifiedDate value from the Line Notes table,
-                        // we are only joining data with reference to that table
-                        continue;
-                    }
-    
+
                     StgPoLineItemClause stgPoLineItemClause = interfaceD365ViewsToTipQaDAO.populatePoLineItemClauseFromJSON(
                             poLineObject, hostPoLineItemClauseList.get(purchaseOrderNumber),
                             EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_LINE_V2);
-    
+
                     hostPoLineItemClauseList.put(purchaseOrderNumber, stgPoLineItemClause);
+                }
+
+                for (JsonNode poLineNoteObject : hostPurchaseOrderLineNotes) {
+                    String purchaseOrderNumber = poLineNoteObject.get("PurchId").asText();
+                    String clauseCode = poLineNoteObject.get("TypeId").asText();
+                    if (isNullorEmpty(clauseCode) || !hostPoLineItemClauseList.containsKey(purchaseOrderNumber)) {
+                        // Since We are filtering base on HostLastModifiedDate value from the Line Notes table,
+                        // we are only joining data with reference to that table
+                        // also clause code is a not nullable field in Base table
+                        // so we are ignoring records where clause code is not populated
+                        continue;
+                    }
+                    StgPoLineItemClause stgPoLineItemClause = interfaceD365ViewsToTipQaDAO.populatePoLineItemClauseFromJSON(
+                            poLineNoteObject, hostPoLineItemClauseList.get(purchaseOrderNumber),
+                            EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_ORDER_LINE_NOTES);
+
+                    hostPoLineItemClauseListFromNotes.put(purchaseOrderNumber, stgPoLineItemClause);
                 }
             
                 List<StgPoLineItemClause> sortedHostPoLineClausesItemList =
-                        hostPoLineItemClauseList.entrySet().stream()
+                        hostPoLineItemClauseListFromNotes.entrySet().stream()
                                 .sorted(Map.Entry.comparingByValue(compareFunctionForPoLineItemClause()))
                                 .map(item -> item.getValue()).collect(Collectors.toList());
             

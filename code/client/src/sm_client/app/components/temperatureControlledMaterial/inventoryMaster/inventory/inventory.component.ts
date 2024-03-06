@@ -1248,7 +1248,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.siteCode = selectedRow.siteCode;
             this.record.partNumber = selectedRow.partNumber;
             this.record.purchasingUom = selectedRow.purchasingUom;
-            this.domain.associatedRecordQty = selectedRow.lotQty;
+            this.domain.associatedRecordQty = selectedRow.lotQty  ?? 0;
             this.domain.risn = selectedRow.risn;
             this.record.purchasingUom = selectedRow.unitOfMeasure;
             this.record.receiverQuantity = selectedRow.lotQty;
@@ -1280,7 +1280,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                         this.record.siteCode = receiverData.siteCode;
                         this.record.partNumber = receiverData.partNumber;
                         this.record.purchasingUom = receiverData.purchasingUom;
-                        this.domain.associatedRecordQty = receiverData.lotQty;
+                        this.domain.associatedRecordQty = receiverData.lotQty  ?? 0;
                         this.domain.risn = receiverData.risn;
                         this.record.purchasingUom = receiverData.unitOfMeasure;
                         this.record.receiverQuantity = receiverData.lotQty;
@@ -1311,7 +1311,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.inventoryService.getWorkOrder(params).subscribe(data => {
                 if (data.workOrder) {
                     this.record.partNumber = data.workOrder.partNumber;
-                    this.domain.associatedRecordQty =  data.workOrder.orderQty;
+                    this.domain.associatedRecordQty =  data.workOrder.orderQty  ?? 0;
                     if (data.workOrder.lotCode) {
                         this.record.lotCode = data.workOrder.lotCode;
                     }
@@ -1401,7 +1401,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         this.record.partNumber = selectedRow.partNumber;
         this.record.customerId = selectedRow.customerId;
         this.record.project = selectedRow.project;
-        this.domain.associatedRecordQty = selectedRow.orderQty;
+        this.domain.associatedRecordQty = selectedRow.orderQty  ?? 0;
         if (selectedRow.lotCode) {
             this.record.lotCode = selectedRow.lotCode;
         }

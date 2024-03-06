@@ -54,6 +54,7 @@ import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWor
 import { WorkOrderQueryResult } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model';
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
 import { isValueInList } from 'src/sm_client/app/utils/listUtils';
+import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 
 @Component({
 	selector: 'tc-detail',
@@ -2273,25 +2274,24 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
     }
 
-    cleanup ( eventType, transitionInfo ) {
+    cleanup ( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
         $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
+        let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 if ((this.tcLowerLevelGrid && this.tcLowerLevelGrid.getGridInstance() && this.tcLowerLevelGrid.getGridInstance().hasEditData() && !this.continueWithoutSaving)
                         || (this.isFromUIConfig && this.snParamsDomain.dataChanged)) {
-                    this.goingToStateWithoutSaving = transitionInfo.getGoingToState();
-                    transitionInfo.preventDefault();
+                    this.goingToStateWithoutSaving = transitionInfo.goingToState;
                     doLogout = false;
                     if (this.isFromUIConfig) {
                         this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return doLogout;
                     } else {
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
                        
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                         .then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                               
                                 this.changeState();
                             }
                         });
@@ -2304,7 +2304,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 }
                 super.cleanup();
                 return true;
-                break;
             case "tip:download":
                 if ( this.lowerLevelAttachSettings.viewingDoc || this.upperLevelAttachSettings.viewingDoc ) {
                     this.lowerLevelAttachSettings.viewingDoc = false;
@@ -3551,10 +3550,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     async isSaveable () {
-        let allowEmptyField = await this.checkEmptyFields();
-        if (!allowEmptyField) {
-            return false;
-        } else if (!this.isFailedLowerLevelValidation) {
+        if (this.domain.currentLowerRecord) {
+            let allowEmptyField = await this.checkEmptyFields();
+            if (!allowEmptyField) {
+                return false;
+            }
+        }
+        if (!this.isFailedLowerLevelValidation) {
             return true;
         } else {
             return this.tcDetailService.validateChanges(false, this);
@@ -6162,7 +6164,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number(this.customElementData[key]);
+                            data.numberValue = !isNullOrEmptyZeroAsNotNull(this.customElementData[key])? Number(this.customElementData[key]): this.customElementData[key];
                             this.setRequiredCustomElementFieldLabelForWarning(data.numberValue, data.elementId);
                             this.toleranceValidation(data.numberValue, data.elementId);
                             break;

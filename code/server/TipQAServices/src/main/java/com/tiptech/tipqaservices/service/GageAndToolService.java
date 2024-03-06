@@ -3085,7 +3085,7 @@ public class GageAndToolService {
            }
            dto.setTrial(t);
            details.add(dto);
-
+           session.detach(det);
        }
 
        response.setDetails(details);
@@ -4985,6 +4985,16 @@ public class GageAndToolService {
         List<GtRrResults> t1 = null;
         List<GtRrResults> t2 = null;
         List<GtRrResults> t3 = null;
+
+        if(req.getDetails().size() == 0 && req.getHeader() != null && req.getHeader().getBusinessUnit() != null) {
+            GageRRDetailsRequestDTO gageRRDetailsReq = new GageRRDetailsRequestDTO();
+            gageRRDetailsReq.setGtrrsn(req.getHeader().getGtrrsn());
+            gageRRDetailsReq.setBusinessUnit(req.getHeader().getBusinessUnit());
+            GageRRDetailsResponseDTO gageRRDetailsResponse  = this.getGageRrDetailsResults(gageRRDetailsReq);
+            if(gageRRDetailsResponse != null) {
+                req.setDetails(gageRRDetailsResponse.getDetails());
+            }
+        }
 
         for(GtRrDetailsResultsDTO detail : req.getDetails()) {
 

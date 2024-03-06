@@ -47,7 +47,7 @@
                     <div class="col-sm-12  has-feedback">
                         <label>{{vari[0].PLANNING_APPROVAL_TYPE}}</label>
                         <span>
-                            <select [(ngModel)]="domain.planningApprovalType" (change)="planApprovalTypeChanged()" (blur)="planApprovalTypeSave()"  [disabled]="domain.workInstructions.header.approvalStatus != 'NEW' || (domain.sfeSetup.sfePwAdmin.alwEditApprType == 'F')" class="form-control input" id="approvalTypeList">
+                            <select [(ngModel)]="domain.planningApprovalType" (change)="planApprovalTypeChanged()" (blur)="planApprovalTypeSave()"  [disabled]="planApprovalTypeDisabled()" class="form-control input" id="approvalTypeList">
                                 <option *ngFor="let approvalType of planApprovalTypes">{{approvalType}}</option>
                             </select>
                         </span>
@@ -83,12 +83,12 @@
                     <button id='workInstructionButton5' class="btn btn-primary" type="button" [disabled]="!massUpdateAllowed()" title="{{vari[0].MASS_UPDATE}}" (click)="massUpdate()">
                         {{vari[0].MASS_UPDATE}}
                     </button>
-                    <button id='workInstructionButton6' class="btn btn-primary" [disabled]="changeEventEnabled()" 
+                    <button id='workInstructionButton6' class="btn btn-primary" [disabled]="changeEventDisabled()" 
                         *ngIf="domain.workInstructions.queryType != 'routing' && (domain.workInstructions.selectedWo &&
                         domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" (click)="changeEvent()">
                         {{vari[0].CHANGE_EVENT}}
                     </button>
-                    <button id='workInstructionButton7' class="btn btn-md btn-primary ng-binding" [disabled]="cancelChangeEventEnabled()"
+                    <button id='workInstructionButton7' class="btn btn-md btn-primary ng-binding" [disabled]="cancelChangeEventDisabled()"
                         *ngIf="domain.workInstructions.queryType != 'routing' && (domain.workInstructions.selectedWo &&
                         domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" (mousedown)="cancelChangeEvent()"
                         attr.title="{{vari[0].CANCEL_CHANGE_EVENT}}">
@@ -182,13 +182,15 @@
                     </a>
                 </li>
                 <li id="workInstructionOperationStepRelation" role="presentation" uiSrefActive="active" style="max-width:18em" [hidden]="domain.workInstructions.queryType != 'routing'">
+                    <span uiSref="app.workinstruction.workinstructionsteprelation" style="display: none"></span>
                     <a id="sfe_workinstruction_operationsteprelation" attr.title="{{vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist"
                         aria-controls="tab_disposition"
                         role="tab">
                         {{vari[0].WORK_INSTRUCTIONS}}
                     </a>
                 </li>
-                <li id="workOrderOperationStepRelation" role="presentation" uiSrefActive="{'active': 'app.workinstruction.workordersteprelation.workorderstepspecificinstructions.**'}" style="max-width:18em" [hidden]="domain.workInstructions.queryType != 'workOrder'">
+                <li id="workOrderOperationStepRelation" role="presentation" uiSrefActive="active" style="max-width:18em" [hidden]="domain.workInstructions.queryType != 'workOrder'">
+                    <span uiSref="app.workinstruction.workordersteprelation" style="display: none"></span>
                     <a id="sfe_workorder_operationsteprelation" attr.title="'Work Order Operation Step Relation'" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist"
                         aria-controls="tab_disposition"
                         role="tab">

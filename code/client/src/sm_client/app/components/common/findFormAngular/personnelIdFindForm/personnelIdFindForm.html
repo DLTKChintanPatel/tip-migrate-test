@@ -45,7 +45,7 @@
                     <label >{{lang.DEPARTMENT_NUMBER}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input id='personnelIdFindForm5' type="text" class="form-control input-sm " [(ngModel)]="findForm.deptNumber"  name="deptNumber" autocomplete="off"/>
+                    <input id='personnelIdFindForm5' type="text" class="form-control input-sm " [disabled]="shouldDisableDept()" [(ngModel)]="findForm.deptNumber"  name="deptNumber" autocomplete="off"/>
                 </div>
             </div>       
             <div class="row margin-btn-rows">

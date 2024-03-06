@@ -76,6 +76,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRespo
 import com.tiptech.tipqaservices.dto.TraceableElementDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
+import com.tiptech.tipqaservices.service.utils.AgentInfoException;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import org.apache.commons.collections.map.HashedMap;
 import org.apache.commons.lang.SerializationUtils;
@@ -3068,7 +3069,8 @@ public class InterfaceToTipQaDataService {
                     EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true)) ||
                     EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())
             || (agentInfo.getMrpType().equals(
-                    EnumTypes.MRP_TYPE.D365.getValue()) && d365ToQAOptions != null && d365ToQAOptions.traceabilityAssignment == true)) {
+                    EnumTypes.MRP_TYPE.D365.getValue()) && d365ToQAOptions != null &&
+                    d365ToQAOptions.traceabilityAssignment != null && d365ToQAOptions.traceabilityAssignment)) {
                 // Commented out this log as per discussion that we need to remove excessive logging
 //                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
 //                        "0 Records have been processed by the Work Order SN Agent");
@@ -6537,6 +6539,7 @@ public class InterfaceToTipQaDataService {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,uniqueIdentifier, logs);
                 Boolean saveResult = true;
                 String errorMessage = null;
+                Boolean updateRStatus = true;
                 try {
                     if (EnumTypes.RECEIVER_TRANSACTION_TYPE.CORRECT.getValue().equals(stgReceiver.getTransactionType())) {
                         processTransactionTypeCorrect(agentInfo, stgReceiver, businessUnit, logId, logs);
@@ -6556,12 +6559,16 @@ public class InterfaceToTipQaDataService {
                             }
                         }
                     }
+                } catch (AgentInfoException e) {
+                    updateRStatus = false;
                 } catch (Exception e) {
                     saveResult = false;
                     errorMessage = e.getMessage();
                     logger.error("Exception in InterfaceToTipQaDataService.processSubAgentReceiver[4299]", e);
                 }
-                stgReceiver.setrStatus(saveResult ? "C" : "E");
+                if (updateRStatus) {
+                    stgReceiver.setrStatus(saveResult ? "C" : "E");
+                }
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgReceiver);
                 interfaceAgentNotificationService.handleAgentNotifications(stgReceiver, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                 stgReceiverDAO.saveReceiver(stgReceiver, false, logId, agentInfo, logs);
@@ -7131,8 +7138,19 @@ public class InterfaceToTipQaDataService {
                     riRecord.setHostOrderNumber("MULTIPLE");
 
                     if (currentReceiverNum != null && riRecord.getReceiverNum() != null) {
-                        String[] currentRecevierNumArr = currentReceiverNum.split("-");
-                        String[] riRecordReceiverNumArr = riRecord.getReceiverNum().split("-");
+                        String[] currentRecevierNumArr;
+                        String[] riRecordReceiverNumArr;
+                        if (currentReceiverNum.contains("-AS")) {
+                            currentRecevierNumArr = currentReceiverNum.split("-AS");
+                        } else {
+                            currentRecevierNumArr = currentReceiverNum.split("-");
+                        }
+                        if (riRecord.getReceiverNum().contains("-AS")) {
+                            riRecordReceiverNumArr = riRecord.getReceiverNum().split("-AS");
+
+                        } else {
+                            riRecordReceiverNumArr = riRecord.getReceiverNum().split("-");
+                        }
                         int currentReceiverNumLast = Integer.parseInt(currentRecevierNumArr[(currentRecevierNumArr.length - 1)]);
                         int riRecordReceiverNumLast = Integer.parseInt(riRecordReceiverNumArr[(riRecordReceiverNumArr.length - 1)]);
                         if (currentReceiverNumLast  > riRecordReceiverNumLast) {
@@ -11132,9 +11150,9 @@ stgSpecificCriteria.getSiteCode() : null,
         if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue()) &&
                 (!receiverDatesCountMap.containsKey(stgReceiver.getReceiverNum())  || receiverDatesCountMap.get(stgReceiver.getReceiverNum()) == 0)) {
             String logtrace = "could not be processed due to missing child records in STG_RECEIVER_DATES";
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
                     "Receiver " + stgReceiver.getReceiverNum() + " " + logtrace , logs);
-            throw new Exception(logtrace);
+            throw new AgentInfoException(logtrace);
 
         }
         return true;

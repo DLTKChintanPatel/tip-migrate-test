@@ -226,6 +226,7 @@ import java.math.BigInteger;
 import java.net.UnknownHostException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
@@ -1948,7 +1949,7 @@ public class AuditService {
                 }
                 //if current record is active
                 else if(amCrit.getRStatus().equals("A")){
-                    response.setMessage("DUPLICATE_SPECIFIC_CRITERIA_CODE_EXISTS");
+                    response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
                 }
                 else{
                     if(!isNullorEmpty(request.getHistReactivate())){
@@ -2043,9 +2044,9 @@ public class AuditService {
 
     public String specificCriteriaValidation(String auditType, String location, String supplier, String siteCode, String partNumber, List<String> businessUnitList, String processCode){
         String response = new String();
-        if(!isNullorEmpty(auditType)){
-            AmType amType = auditDAO.getAmType(auditType, 0, businessUnitList);
-            if(amType == null){
+        if (!isNullorEmpty(auditType)) {
+            List<AmType> amTypes = auditDAO.getAmTypeList(Arrays.asList(auditType),  businessUnitList, "A");
+            if (amTypes == null || amTypes.isEmpty()) {
                 response = "ENTER_VALID_AUDIT_TYPE";
                 return response;
             }

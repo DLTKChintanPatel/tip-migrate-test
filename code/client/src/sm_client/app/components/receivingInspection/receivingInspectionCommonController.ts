@@ -1769,6 +1769,14 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
             
         });
     }
+
+    isEditAllowedBasedOnInspectionOrigin(): boolean {
+        if(this.domain.currentSelectedRI && this.domain.currentSelectedRI.inspOrigin === 'S') {
+            return this.domain.riPwadmin.allowUserToEditSrcInsp === 'T';
+        }        
+
+        return true;
+    }
 }
 
 

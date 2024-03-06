@@ -19,11 +19,12 @@ import { TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComp
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { PurchasingDetailClauseListResponseDTO } from "src/sm_client/app/common/dataservice/dto/purchasingDetailClauseListResponseDTO.model";
-import { ClauseIdFindFormComponent } from "../../../common/findFormAngular/clauseCodeFindForm/clauseCodeFindForm.component";
+
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import dxDataGrid, { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { PurchasingDetailRequestDTO } from "../../../../common/dataservice/dto/purchasingDetailRequestDTO.model";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { ClauseIdFindFormComponent } from "../../../common/findFormAngular/clause/clauseCodeFindForm.component";
 
 
 @Component({
@@ -579,7 +580,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                     this.relationNewRecord = false;
                     this.relationDataEdited = false;
                     this.purchasingDetailService.activeNew = true;
-                    this.purchasingDetailService.activeDelete = false;
+                    this.purchasingDetailService.activeDelete = true;
                     this.purchasingDetailService.activeSave = false;
                     this.purchasingDetailService.activeCancel = false;
                 }
