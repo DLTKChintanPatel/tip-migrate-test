@@ -239,6 +239,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.performPostNavigationOperationOnMfgPlan(self);
+            this.initAttachmentBars();
             this.getSpecificInstructionForPlan("Details",this);
         });
 
