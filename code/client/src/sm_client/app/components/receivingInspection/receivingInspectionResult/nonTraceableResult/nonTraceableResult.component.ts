@@ -43,6 +43,7 @@ import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponent
 import { map } from 'rxjs/operators';
 import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { MemoTextFindFormComponent } from '../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
+import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     templateUrl: './nonTraceableResult.html',
@@ -1536,6 +1537,11 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
     
     isConfigurationCreatedForCurrentRecord() {
+        if(!this.domain.currentSelectedRI || isNullOrEmptyString(this.domain.currentSelectedRI.receiverNum)) {
+            this.canCreateConfig = false;
+            return;
+        }
+        
         this.isConfigurationCreated = false;
         let params = {
             "receiverNumber": this.domain.currentSelectedRI.receiverNum,
