@@ -43,6 +43,7 @@ import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponent
 import { map } from 'rxjs/operators';
 import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { MemoTextFindFormComponent } from '../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
+import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     templateUrl: './nonTraceableResult.html',
@@ -131,6 +132,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     opFindParams: any;
     snPwadmin: any;
     tccData: any;
+    isConfigurationCreated: boolean;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
@@ -187,6 +189,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.getSelectedMrbSerials = this.getNonTraceableResultSelectedMrbSerials.bind(this);
         this.initUISortingOptions = this.initNonTraceableResultUISortingOptions.bind(this);
         this.fieldReadOnly = !this.isEditAllowedBasedOnInspectionOrigin();
+        this.isConfigurationCreatedForCurrentRecord();
         
         this.getSnSetup().then(() => {
             this.canCreateConfig = this.canCreateConfiguration();
@@ -226,6 +229,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             this.updateRINonTraceResult(this);
         });
         
+        this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_RECORD_CHANGED', () => {
+            this.isConfigurationCreatedForCurrentRecord();
+        });
     }
 
     ngAfterViewInit(): void {
@@ -1478,12 +1484,18 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     canCreateConfiguration() {
-        let canCreate = false;
+        let enableConfigButton = false;
         if (!(this.domain.riPwAdmin && this.domain.riSetup && this.snSetup)) {
             return false;
         }
-        canCreate = (this.domain.riPwAdmin.allowConfigUpdate === 'T' && this.domain.riSetup.enableConfigUpdate == 'T') ? true : false;
-        return canCreate ;
+        
+        if(this.isConfigurationCreated) {
+            enableConfigButton = (this.domain.riPwAdmin.allowConfigUpdate === 'T' && this.domain.riSetup.enableConfigUpdate == 'T') ? true : false;
+        } else {
+            enableConfigButton = (this.domain.riPwAdmin.allowConfigCreate === 'T');
+        }
+
+        return enableConfigButton;
     }
 
     openOperationFind () {
@@ -1522,5 +1534,28 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.spcResultDetailsComponent.loadComponent().then(element => {
             element.openStandaloneSpcPastResultsDetails(params);
         })
+    }
+    
+    isConfigurationCreatedForCurrentRecord() {
+        if(!this.domain.currentSelectedRI || isNullOrEmptyString(this.domain.currentSelectedRI.receiverNum)) {
+            this.canCreateConfig = false;
+            return;
+        }
+        
+        this.isConfigurationCreated = false;
+        let params = {
+            "receiverNumber": this.domain.currentSelectedRI.receiverNum,
+            "businessUnit":   this.userData.businessUnit,
+        };
+        
+        firstValueFrom(this.nonTraceableResultService.getConfigurationForNonTraceableRI( params )).then( data =>{
+            if ( data.message ) {
+                this.isConfigurationCreated = false;
+            } else {
+                this.isConfigurationCreated = data.snUpperLevel ? true : false; 
+            }
+            
+            this.canCreateConfig = this.canCreateConfiguration();
+        });
     }
 }
