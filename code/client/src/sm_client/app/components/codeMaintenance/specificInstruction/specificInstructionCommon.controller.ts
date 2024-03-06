@@ -11,6 +11,7 @@ import { isNullOrEmpty, isNullOrUndefined } from "../../../utils/objectUtils";
 import { map } from "rxjs/operators";
 import { SpecificInstructionListService } from "./specificInstructionList/specificInstructionList.service";
 import DataSource from "devextreme/data/data_source";
+import { SnSpecInstructions } from "src/sm_client/app/common/dataservice/domain/snSpecInstructions.model";
 
 export class SpecificInstructionCommonController extends BaseComponentController {
 
@@ -110,19 +111,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.specificInstructionList) {
-                    this.domain.specificInstructionGridData = data.specificInstructionList;
-                    setTimeout(() => {
-                        this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData.length > 0? lodash.cloneDeep(this.domain.specificInstructionGridData[0]) : {};
-                        this.setValuesOfDetailsAndApprovalTab(fromTabName, self);
-                    }, 300);     
-                } else {
-                    this.domain.specificInstructionGridData = [];
-                    setTimeout(() => {
-                        this.domain.currentSelectedSpecificInstructionRecord = {};
-                        this.setValuesOfDetailsAndApprovalTab(fromTabName, self);
-                    }, 300);
-                }
+                this.setValuesOfSpecificInstruction(fromTabName, self, data.specificInstructionList);              
                 if(fromTabName === "List") {
                     this.mapSource = new DataSource({
                         "store":    this.domain.specificInstructionGridData.slice(),
@@ -134,15 +123,19 @@ export class SpecificInstructionCommonController extends BaseComponentController
         });
     }
 
-    setValuesOfDetailsAndApprovalTab(fromTabName: string, self: any) {
-        if(fromTabName === "Details") {
-            this.setDataFieldsofDetailstab(self);
-        }
-        if(fromTabName === "Approvals") {
-            setTimeout(() => {
-                this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
-            }, 300);
-        }
+    setValuesOfSpecificInstruction(fromTabName: string, self: any, specificInstructionList: SnSpecInstructions[]) {
+        this.domain.specificInstructionGridData = specificInstructionList? specificInstructionList : [];
+        setTimeout(() => {
+            this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData.length > 0? lodash.cloneDeep(this.domain.specificInstructionGridData[0]) : {};
+            if(fromTabName === "Details") {
+                this.setDataFieldsofDetailstab(self);
+            }
+            if(fromTabName === "Approvals") {
+                setTimeout(() => {
+                    this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
+                }, 300);
+            }
+        }, 300);   
     }
     
     setDataFieldsofDetailstab(self: any) {
