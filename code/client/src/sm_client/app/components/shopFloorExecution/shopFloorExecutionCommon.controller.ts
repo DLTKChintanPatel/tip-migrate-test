@@ -306,6 +306,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     warningClickOk(message?: string): void {
+        hideModal("#warningModalParent");
         this.warningMessage = message ? message : this.warningMessage;
         if (this.warningMessage == this.vari[0].SUPPERVISOR_COMMENT_WARNING) {
             showModal("#supervisorOverride")
