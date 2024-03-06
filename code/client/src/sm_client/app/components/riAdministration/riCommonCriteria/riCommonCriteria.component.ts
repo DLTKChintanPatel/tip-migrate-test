@@ -120,11 +120,11 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
     }
 
     allowPrev(): boolean {
-        return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentCritRecordIndex > 0;
+        return this.checkSaveDataFlag() && this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentCritRecordIndex > 0;
     }
 
     allowNext(): boolean {
-        return this.domain.currentGridResults && this.domain.currentGridResults.length 
+        return this.checkSaveDataFlag() && this.domain.currentGridResults && this.domain.currentGridResults.length 
 				&& this.domain.currentCritRecordIndex < (this.domain.currentGridResults.length - 1);
     }
 

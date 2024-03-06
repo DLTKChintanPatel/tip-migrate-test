@@ -76,6 +76,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRespo
 import com.tiptech.tipqaservices.dto.TraceableElementDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
+import com.tiptech.tipqaservices.service.utils.AgentInfoException;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import org.apache.commons.collections.map.HashedMap;
 import org.apache.commons.lang.SerializationUtils;
@@ -1095,7 +1096,8 @@ public class InterfaceToTipQaDataService {
     
             Long hostItemId = null;
             errorMessage = null;
-            if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agentInfo.getMrpType())) {
+            if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agentInfo.getMrpType()) ||
+                        EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())) {
                 hostItemId = 0L;
             }
             
@@ -1308,8 +1310,10 @@ public class InterfaceToTipQaDataService {
     
         Boolean shouldProcessSnLower = !"D".equals(stgBomlower.getTransType()) || (!isNullorEmpty(stgBomlower.getLlRefDesignator()) && !isWOSubAgent);
     
-        if (!newLowerRecord && !isNull(snBomLower.getLastModifiedDate()) && !isNull(stgBomlower.getLlHostLastModifiedDate())) {
-            shouldProcessSnLower = shouldProcessSnLower && stgBomlower.getLlHostLastModifiedDate().compareTo(snBomLower.getLastModifiedDate()) > 0;
+        if (!newLowerRecord && !isNull(snBomLower.getLastModifiedDate()) && !isNull(stgBomlower.getLlHostLastModifiedDate()) && shouldProcessSnLower) {
+            String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, null, snBomLower);
+            processedLowerBomRecordMap.remove(bomLowerKey);
+            shouldProcessSnLower = stgBomlower.getLlHostLastModifiedDate().compareTo(snBomLower.getLastModifiedDate()) > 0;
         }
         String recordStatus = getRecordStatus(newLowerRecord,shouldProcessSnLower, stgBomlower.getTransType());
     
@@ -6538,6 +6542,7 @@ public class InterfaceToTipQaDataService {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,uniqueIdentifier, logs);
                 Boolean saveResult = true;
                 String errorMessage = null;
+                Boolean updateRStatus = true;
                 try {
                     if (EnumTypes.RECEIVER_TRANSACTION_TYPE.CORRECT.getValue().equals(stgReceiver.getTransactionType())) {
                         processTransactionTypeCorrect(agentInfo, stgReceiver, businessUnit, logId, logs);
@@ -6557,12 +6562,16 @@ public class InterfaceToTipQaDataService {
                             }
                         }
                     }
+                } catch (AgentInfoException e) {
+                    updateRStatus = false;
                 } catch (Exception e) {
                     saveResult = false;
                     errorMessage = e.getMessage();
                     logger.error("Exception in InterfaceToTipQaDataService.processSubAgentReceiver[4299]", e);
                 }
-                stgReceiver.setrStatus(saveResult ? "C" : "E");
+                if (updateRStatus) {
+                    stgReceiver.setrStatus(saveResult ? "C" : "E");
+                }
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgReceiver);
                 interfaceAgentNotificationService.handleAgentNotifications(stgReceiver, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                 stgReceiverDAO.saveReceiver(stgReceiver, false, logId, agentInfo, logs);
@@ -7326,7 +7335,9 @@ public class InterfaceToTipQaDataService {
                         ", Receiver Num: " + stgReceiver.getReceiverNum() +
                         ". Unable to process since the receiving inspection has already been started.";
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, infoMsg, logs);
-                interfaceAgentNotificationService.handleAgentNotifications(infoMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications(), true);
+                // Receiver record's timestamp is updated in costpoint when ReceiverOut agent runs.
+                // This is why already processed record is still being fetched.
+                // TFS-2080990: no need to send email for this scenario.
             }
             response = false;
         }
@@ -11144,9 +11155,9 @@ stgSpecificCriteria.getSiteCode() : null,
         if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue()) &&
                 (!receiverDatesCountMap.containsKey(stgReceiver.getReceiverNum())  || receiverDatesCountMap.get(stgReceiver.getReceiverNum()) == 0)) {
             String logtrace = "could not be processed due to missing child records in STG_RECEIVER_DATES";
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
                     "Receiver " + stgReceiver.getReceiverNum() + " " + logtrace , logs);
-            throw new Exception(logtrace);
+            throw new AgentInfoException(logtrace);
 
         }
         return true;

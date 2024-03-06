@@ -552,6 +552,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         });
     }
 
+    
+
     //Set the header information
     setHeaderInfo(rowData: ShopFloorWorkOrderItem): void {
         $log.info("setHeaderInfo enter");
@@ -9255,5 +9257,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         } else {
             this.transactMaterialModalTransactionQuantity = getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
         }
+    }
+
+    isSfeViewOnlyInMenuItemAccess() {
+        return this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType != 'E';
     }
 }

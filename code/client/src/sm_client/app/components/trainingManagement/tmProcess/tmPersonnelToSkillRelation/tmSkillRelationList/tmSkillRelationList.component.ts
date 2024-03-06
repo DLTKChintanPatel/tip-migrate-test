@@ -74,6 +74,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     tmSkillRelationListGridHelper: GridHelper;
     tmTestResultListGridHelper: GridHelper;
     tmEmpToSkillHistListGridHelper: GridHelper;
+    listDataUpdated: boolean = false;
 
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("commentsAttachment") commentsAttachmentmentComponent: TipAttachmentBarComponent;
@@ -217,7 +218,9 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
+                    this.listDataUpdated = true;
                     this.tmSkillRelationListGridData = data.skillRealtionList ? data.skillRealtionList : [];
+                    this.domain.tmSkillRelationListData = lodash.cloneDeep(this.tmSkillRelationListGridData);
                     this.refreshMapSource();
                 }
             });
@@ -248,91 +251,43 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
             let dataGrid = this.tmSkillRelationListGridComponent.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 && !this.newRecIndex) {
-                this.selectedRelationIndex = 0;
-                e.component.selectRowsByIndexes([0]);
+            if ( keys.length == 0) {
+                this.selectedRelationIndex = this.tmSkillRelationListGridData?.length > 0? 0: -1;
+                if (this.selectedRelationIndex >= 0) {
+                    e.component.selectRowsByIndexes([this.selectedRelationIndex]);
+                }
+                this.selectedSkillRowData = this.tmSkillRelationListGridData?.length > 0? this.tmSkillRelationListGridData[this.selectedRelationIndex]: {};
+                this.loadSkillRelatedData();
+            } else if (this.listDataUpdated) {
+                // This block is accessed when the list data is updated after selected row change is saved or cancelled
+                this.listDataUpdated = false;
+                if (this.tmSkillRelationListGridData?.length > 0) {
+                    this.selectedRelationIndex = this.tmSkillRelationListGridData?.length > this.selectedRelationIndex? this.selectedRelationIndex: 0;
+                    this.selectedSkillRowData = this.selectedRelationIndex >= 0? this.tmSkillRelationListGridData[this.selectedRelationIndex]: {};
+                    this.loadSkillRelatedData();
+                }
             }
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
-            this.domain.tmSkillRelationListData = (this.mapSource.store() as any)._array;
+            this.tmSkillRelationListGridData = (this.mapSource.store() as any)._array;
             if (filter || sortOptions) {
                 this.mapSource.load()
                     .then((items) => {
                         $log.info('My filtered datasource', items);
-                        this.domain.tmSkillRelationListData = items;
-                        if (this.newRecIndex == -1 && this.domain.tmSkillRelationListData && this.domain.tmSkillRelationListData.length > 0) {
-                            this.newRecIndex = 0;
-                            e.component.selectRowsByIndexes([this.newRecIndex]);
+                        this.tmSkillRelationListGridData = items;
+                        if (this.newRecIndex == -1) {
+                            this.newRecIndex = this.tmSkillRelationListGridData?.length > 0? 0: -1;
+                            if (this.newRecIndex >= 0) {
+                                e.component.selectRowsByIndexes([this.newRecIndex]);
+                            }
+                            this.selectedSkillRowData = this.tmSkillRelationListGridData?.length > 0? this.tmSkillRelationListGridData[this.newRecIndex]: {};
+                            this.loadSkillRelatedData();
                         }
                     });
             }
         };
-        // let superCustomizeColumns = gridConfig.customizeColumns;
-        // gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
-        //     superCustomizeColumns( columns );
-        //     if ( refreshColumnOnly ) {
-        //         return;
-        //     }
-
-        //     $.each( columns, ( index, col ) => {
-        //         if (col.dataField === 'skillLevel') {
-        //             col.cellTemplate = (container, options) => {
-        //                 if (options.data.skillLevel) {
-        //                     container.append(`${options.data.skillLevel} `);
-        //                 } else {
-        //                     container.append(`${""} `);
-        //                 }
-        //                 if (this.domain.selectedListRow.businessUnit == this.userData.businessUnit) {
-        //                     container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openSkillLevelFindFormModal(${options.rowIndex})"></i>`)(this.scope));
-        //                 }
-        //             };
-        //             col.editCellTemplate = (cellElement, options) => {
-        //                 $('<div>')
-        //                     .appendTo(cellElement)
-        //                     .dxTextBox({
-        //                         "value":     options.data.skillLevel,
-        //                         "maxLength": 10,
-        //                         "inputAttr": {
-        //                             'style': "text-transform: uppercase"
-        //                         },
-        //                         "onValueChanged": (e) => {
-        //                             options.setValue(e.value ? e.value.toUpperCase() : '');
-        //                             this.dataChanged();
-        //                             let params = {
-        //                                 "skillLevel":   options.value,
-        //                                 "businessUnit": this.userData.businessUnit
-        //                             };
-        //                             let index = options.rowIndex;
-        //                             this.tipSharedService.angularDataService.findSkillLevelList(params).subscribe(data =>{
-        //                                 if (data.message) {
-        //                                     this.warningMessage = data.message;
-        //                                     angular.element('#tmSkillRelationWarningModal').modal('show');
-        //                                 } else {
-        //                                     if (data.skillLevelList && data.skillLevelList.length > 0) {
-        //                                         let datagrid = getGridInstance(this.tmSkillRelationListGridContainer);
-        //                                         this.gridDataKey = datagrid.getKeyByRowIndex(index);
-        //                                         if (this.gridDataKey && !this.gridDataKey.gskillsToEmpPk) {
-        //                                             this.skillLevelFindFormGridClickOK(data.skillLevelList[0]);
-        //                                         }
-        //                                     }
-        //                                 }
-        //                             });
-        //                         }
-        //                     });
-        //                 if (options.data.businessUnit == this.userData.businessUnit) {
-        //                     $(cellElement).css("position", "relative");
-        //                     let template = "";
-        //                     template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openSkillLevelFindFormModal(${options.rowIndex})">`;
-        //                     template += `</i>`;
-        //                     cellElement.append(this.$compile(template)(this.scope));
-        //                 }
-        //             };
-        //         }
-        //     });
-        // };
 
         gridConfig.onRowUpdated = (e) =>{
             $log.info('onRowUpdated', e);
@@ -378,37 +333,54 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     }
                 }
 
-                this.newRecIndex = this.domain.tmSkillRelationListData ? this.domain.tmSkillRelationListData.indexOf(e.data) : this.tmSkillRelationListGridData.indexOf(e.data);
+                this.newRecIndex = this.tmSkillRelationListGridData ? this.tmSkillRelationListGridData.indexOf(e.data) : 0;
                 this.selectedSkillRowData = e.data ? e.data : {};
-                e.component.selectRows(e.data, false);
+                e.component.selectRows([this.selectedSkillRowData], false);
             } else {
+                if (e.rowIndex != this.selectedRelationIndex) {
+                    e.component.selectRowsByIndexes([this.selectedRelationIndex]);
+                    return;
+                }
                 if (e.data && e.data.gskillsToEmpPk > 0) {
                     e.component.columnOption("skillLevel", "allowEditing", false);
                 } else if (e.data && e.data.GSkillsToEmpPk == 0) {
                     e.component.columnOption("skillLevel", "allowEditing", true);
                 }
                 if (e.data && this.tmSkillRelationListGridData.length > 0) {
-                    this.selectedRelationIndex = this.domain.tmSkillRelationListData ? this.domain.tmSkillRelationListData.indexOf(e.data) : this.tmSkillRelationListGridData.indexOf(e.data);
+                    this.selectedRelationIndex = this.tmSkillRelationListGridData ? this.tmSkillRelationListGridData.indexOf(e.data): 0;
                     this.newRecIndex = this.selectedRelationIndex;
                 }
                 e.component.selectRowsByIndexes([this.selectedRelationIndex]);
+                this.selectedSkillRowData = e.component.getSelectedRowsData()? e.component.getSelectedRowsData()[0]: {};
             }
         };
 
         gridConfig.onEditingStart = (e) => {
-            if (!this.domain.dataChanged) {
-                this.selectedSkillRowData = e.data ? e.data : {};
+            if (e.data.gskillsToEmpPk != this.tmSkillRelationListGridData[this.selectedRelationIndex].gskillsToEmpPk) {
+                e.cancel = true;
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
+            if (this.domain.dataChanged) {
+                e.component.selectRows([this.selectedSkillRowData], false);
+                return;
+            }
+
             let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
             if (data) {
-                this.selectedRelationIndex = this.domain.tmSkillRelationListData ? this.domain.tmSkillRelationListData.indexOf(data) : this.tmSkillRelationListGridData.indexOf(data);
+                this.selectedRelationIndex = this.tmSkillRelationListGridData.indexOf(data);
+                this.selectedSkillRowData = data;
             } else {
-                this.selectedRelationIndex = this.domain.tmSkillRelationListData ? this.domain.tmSkillRelationListData.length - 1 : this.tmSkillRelationListGridData.length - 1;
+                if (this.tmSkillRelationListGridData && this.tmSkillRelationListGridData.length > 0) {
+                    this.selectedRelationIndex = this.tmSkillRelationListGridData.length <= this.selectedRelationIndex ? 0: this.selectedRelationIndex;
+                    this.selectedSkillRowData = this.tmSkillRelationListGridData[this.selectedRelationIndex];
+                    e.component.selectRows([this.selectedSkillRowData], false);
+                } else {
+                    this.selectedSkillRowData = {};
+                    this.selectedRelationIndex = -1;
+                }
             }
             this.newRecIndex = this.selectedRelationIndex;
-            this.selectedSkillRowData = data ? data : {};
             this.loadSkillRelatedData();
         };
 
@@ -470,7 +442,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             };
             setTimeout(() => {
                 this.tmSkillRelationListGridData.push(row);
-                this.domain.tmSkillRelationListData.push(row);
+                this.domain.tmSkillRelationListData.push(lodash.cloneDeep(row));
                 this.refreshMapSource();
                 this.selectedRelationIndex = this.tmSkillRelationListGridData.length - 1;
                 this.newRecIndex = this.selectedRelationIndex;
@@ -517,8 +489,8 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         this.isMultiSelectedSkillLevel = false;
         if (!this.isTmSkillRelationByPersonnelViewOnly()) {
             this.gridDataKey = undefined;
-            if (this.selectedRelationIndex >= 0 && this.selectedRelationIndex < this.domain.tmSkillRelationListData.length) {
-                this.gridDataKey = this.domain.tmSkillRelationListData[this.selectedRelationIndex];
+            if (this.selectedRelationIndex >= 0 && this.selectedRelationIndex < this.tmSkillRelationListGridData.length) {
+                this.gridDataKey = this.tmSkillRelationListGridData[this.selectedRelationIndex];
             }
             if (this.gridDataKey && !this.gridDataKey.gskillsToEmpPk) {
                 setTimeout(() => {
@@ -613,14 +585,15 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
     cancelChange() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            this.selectedRelationIndex = 0;
             this.disableAddRemove = false;
-            this.loadListData();
+            this.selectedSkillRowData.isCommentTextRevised = 'F';
+            this.loadListData(this.selectedRelationIndex, this.newRecIndex); 
         });
     }
 
     loadSkillRelatedData() {
         this.loadTestGridData();
+        this.initAttachmentBars();
         this.commentAttachmentSetting.attachmentGrp = !objectIsEmpty(this.selectedSkillRowData) ? this.selectedSkillRowData.attachmentGrp : 0;
         this.commentAttachmentSetting.businessUnit = !objectIsEmpty(this.selectedSkillRowData) ? this.selectedSkillRowData.businessUnit : this.userData.businessUnit;
         if (!objectIsEmpty(this.domain.selectedListRow) && !objectIsEmpty(this.selectedSkillRowData)) {

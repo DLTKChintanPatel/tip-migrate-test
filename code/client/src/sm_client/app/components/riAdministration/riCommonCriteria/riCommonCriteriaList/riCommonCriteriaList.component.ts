@@ -119,8 +119,9 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
-                this.domain.selectedListRow = e.selectedRowsData[0];
                 this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+                this.domain.originalRecord = lodash.cloneDeep(e.selectedRowsData[0]);
+                this.domain.selectedListRow = lodash.cloneDeep(this.domain.originalRecord);
             } else {
                 this.clearGridSelection();
             }
@@ -131,8 +132,8 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
                     this.navigateToDetailPage();
                 } else {
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentCritRecordIndex];
-                    this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
+                    this.domain.originalRecord = lodash.cloneDeep(this.domain.currentGridResults[this.domain.currentCritRecordIndex]);
+                    this.domain.selectedListRow = lodash.cloneDeep(this.domain.currentGridResults[this.domain.currentCritRecordIndex]);
                     this.changeSelectedRow();
                 }
             }

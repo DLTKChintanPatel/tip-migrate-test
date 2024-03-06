@@ -237,7 +237,6 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         } catch (Exception ex) {
             logExceptionForAgent(ex, "InterfaceTipQaToSAPService.processAgentReceiverOut", logDTO);
         } finally {
-            agentLog.pushAgentLog(logDTO.getLogs(), true);
             completeAgentLogForAgent("Receiver Out", logDTO);
         }
 
@@ -654,7 +653,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         return new Pair<>(responseStatus, errorMessage);
     }
 
-    private void addRequestHeadersForOutboundAgent(InterfaceRestService restService, String url) {
+    private void addRequestHeadersForOutboundAgent(InterfaceRestService restService, String url) throws Exception {
         HttpHeaders httpHeaders = null;
         String CSRF_TOKEN_KEY = "x-csrf-token";
         String COOKIE_KEY = "Cookie";
@@ -675,7 +674,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
             }
         } catch (Exception ex) {
             logger.error("Error: InterfaceTipQaToSAPService.addRequestHeadersForOutboundAgent", ex);
-            throw ex;
+            throw new Exception(EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg());
         }
     }
 }
