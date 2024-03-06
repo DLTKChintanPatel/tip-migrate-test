@@ -9258,4 +9258,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.transactMaterialModalTransactionQuantity = getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
         }
     }
+
+    isSfeViewOnlyInMenuItemAccess() {
+        return this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType != 'E';
+    }
 }
