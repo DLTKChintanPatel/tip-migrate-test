@@ -23,6 +23,7 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpStatusCodeException;
@@ -628,7 +629,8 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 responseStatus = "C";
             }
         } catch (HttpStatusCodeException ex) {
-            if (ex.getStatusCode().is5xxServerError()) {
+            HttpStatus statusCode = ex.getStatusCode();
+            if (isConnectionErrorStatusCode(statusCode)) {
                 responseStatus = "N";
                 errorMessage = EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg();
                 logLevel = EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION;
@@ -651,6 +653,13 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
             agentLog.addNextAgentLog(logDTO, logLevel, "Agent Error : " + errorMessage);
         }
         return new Pair<>(responseStatus, errorMessage);
+    }
+
+    /*
+       Here we are only checking for HTTP Status codes between 502-511 for the ticket 2064708 where we are skipping record processing for later due to network connectivity issue.
+    */
+    private boolean isConnectionErrorStatusCode(HttpStatus statusCode) {
+        return ( statusCode.is5xxServerError() && statusCode != HttpStatus.INTERNAL_SERVER_ERROR && statusCode != HttpStatus.NOT_IMPLEMENTED );
     }
 
     private void addRequestHeadersForOutboundAgent(InterfaceRestService restService, String url) throws Exception {
