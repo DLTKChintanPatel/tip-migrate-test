@@ -139,7 +139,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
 
     trainingClassDescChanged(value){
         if(this.domain.currentSelectedRecord){
-            this.domain.currentSelectedRecord.trainingClassDesc = value;
+            this.domain.currentSelectedRecord.trainingClassDesc = value.currentTarget.value;
         }
     }
 
