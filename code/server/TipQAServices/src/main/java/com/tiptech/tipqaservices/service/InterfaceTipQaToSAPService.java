@@ -630,7 +630,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
             }
         } catch (HttpStatusCodeException ex) {
             HttpStatus statusCode = ex.getStatusCode();
-            if (statusCode.is5xxServerError() && isConnectionErrorStatusCode(statusCode)) {
+            if (isConnectionErrorStatusCode(statusCode)) {
                 responseStatus = "N";
                 errorMessage = EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg();
                 logLevel = EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION;
@@ -659,7 +659,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
        Here we are only checking for HTTP Status codes between 502-511 for the ticket 2064708 where we are skipping record processing for later due to network connectivity issue.
     */
     private boolean isConnectionErrorStatusCode(HttpStatus statusCode) {
-        return ( statusCode != HttpStatus.INTERNAL_SERVER_ERROR && statusCode != HttpStatus.NOT_IMPLEMENTED );
+        return ( statusCode.is5xxServerError() && statusCode != HttpStatus.INTERNAL_SERVER_ERROR && statusCode != HttpStatus.NOT_IMPLEMENTED );
     }
 
     private void addRequestHeadersForOutboundAgent(InterfaceRestService restService, String url) throws Exception {
