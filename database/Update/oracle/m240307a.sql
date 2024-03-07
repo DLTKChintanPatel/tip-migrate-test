@@ -26,7 +26,7 @@ Begin
 	-- ----------------------------------------------------------------------
 
 	IF COL_LENGTH('G_SKILLS_TO_EMP_TEST','COURSE_ID') IS NOT NULL
-	    ALTER TABLE G_SKILLS_TO_EMP_TEST ALTER COLUMN COURSE_ID nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL;
+	    ALTER TABLE G_SKILLS_TO_EMP_TEST ALTER COLUMN COURSE_ID nvarchar(20) NULL;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
