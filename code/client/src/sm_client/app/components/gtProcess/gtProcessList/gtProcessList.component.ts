@@ -68,14 +68,11 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         this.gtTypeList = [ '' ];
         this.stockroomList = [ '' ];
 
-        this.gtype = this.userData.gtData.gtype;
-        this.stockRoom = this.userData.gtData.stockRoom;
-
         this.addCol = {};
         this.addCol.gtTypeStockroom = {
             "display":        true,
-            "gtType":         this.gtype,
-            "stockroom":      this.stockRoom,
+            "gtType":         this.domain.gtData.gtype,
+            "stockroom":      this.domain.gtData.stockroom,
             "gtTypeList":     this.gtTypeList,
             "stockroomList":  this.stockroomList,
             "gtTypeLabel":    'GTYPE',
@@ -135,20 +132,29 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
     initialization(): void {
         super.initialize();
-        if ( this.userData.gtData && this.userData.gtData.gtPwadmin) {
-            this.initialLoad();
-        }
+        this.updatePwAdminForGt().then(() =>{
+            if ( this.domain.gtData && this.domain.gtData.gtPwadmin) {
+                this.initialLoad();
+            } else {
+                this.clearChoices();
+            }
+        });
     }
 
     initialLoad(): void {
         $log.info("initialLoad");
         this.buildProcessChoices();
-        if (this.userData.gtData.gtPwadmin.allowCalibrationInspection == 'T') {
+        if (this.domain.gtData.gtPwadmin?.allowCalibrationInspection == 'T') {
             this.buildCalStatusChoices();
+        } else {
+            this.domain.calStatusChoices = [];
         }
-        if (this.userData.gtData.gtPwadmin.allowPreventMaint == 'T') {
+        if (this.domain.gtData.gtPwadmin?.allowPreventMaint == 'T') {
             this.buildPmStatusChoices();
             this.buildPmTypeChoices();
+        } else {
+            this.domain.pmStatusChoices = [];
+            this.domain.pmTypeChoices = [];
         }
         // setTimeout(() => {
             this.changeProcessChoice();
@@ -211,7 +217,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         let lang: any = this.vari[0];
         this.domain.processChoices = [];
         for (let i = 0; i < gtProcessChoice.length; i++) {
-            if (gtProcessChoice[i].key == 'C' && this.userData.gtData.gtPwadmin.allowCalibrationInspection == 'T') {
+            if (gtProcessChoice[i].key == 'C' && this.domain.gtData.gtPwadmin?.allowCalibrationInspection == 'T') {
                 let entry: any = {};
                 entry.id = gtProcessChoice[i].key;
                 entry.name = lang[gtProcessChoice[i].display];
@@ -220,7 +226,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                     this.domain.processChoice = 'C';
                 }
             }
-            if (gtProcessChoice[i].key == 'P' && this.userData.gtData.gtPwadmin.allowPreventMaint == 'T') {
+            if (gtProcessChoice[i].key == 'P' && this.domain.gtData.gtPwadmin?.allowPreventMaint == 'T') {
                 let entry: any = {};
                 entry.id = gtProcessChoice[i].key;
                 entry.name = lang[gtProcessChoice[i].display];
@@ -411,9 +417,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             params.strList = this.domain.pmTypes;
         }
         this.domain.lastQuery = params;
-        if (qsource == 'QB' && this.userData && this.userData.gtData) {
-            params.stockRoom = this.userData.gtData.stockRoom;
-            params.toolType = this.userData.gtData.gtype;
+        if (qsource == 'QB' && this.domain.gtData) {
+            params.stockRoom = this.domain.gtData.stockroom;
+            params.toolType = this.domain.gtData.gtype;
         }
         params.scheduledAssetsOnly = lodash.get(this.addCol.scheduledAssetsOnly, 'val', true);
         this.gtProcessListService.queryGtProcessList(params).subscribe( data => {
@@ -511,5 +517,19 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     warningClickOk(): void {
         hideModal('#warningMessGtList');
         // TODO: placeholder function used only in html
+    }
+
+    changeGTAssetType(gtData) {
+        this.domain.gtData.gtype = gtData.gtype;
+        this.domain.gtData.stockroom = gtData.stockroom;
+        this.domain.gtProcessListGridData = [];
+        this.navigateToState("app.gtprocess.gtprocesslist", {}, true);
+    }
+
+    clearChoices() {
+        this.domain.processChoices = [];
+        this.domain.pmTypeChoices = [];
+        this.domain.pmStatusChoices = [];
+        this.domain.calStatusChoices = [];
     }
 }

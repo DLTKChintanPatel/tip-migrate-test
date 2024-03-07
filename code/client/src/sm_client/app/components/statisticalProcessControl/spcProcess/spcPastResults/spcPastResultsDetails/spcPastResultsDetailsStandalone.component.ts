@@ -1108,4 +1108,5 @@ export type StandaloneSpcPastResultDetailParams = {
     "workCenter"?:    string,
     "operationCode"?: string,
     "critSn"?:        any[],
+    "workOrder"?:  string
 }
