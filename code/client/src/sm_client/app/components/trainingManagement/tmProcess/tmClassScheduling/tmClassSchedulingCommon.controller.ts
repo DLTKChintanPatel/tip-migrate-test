@@ -11,7 +11,7 @@ import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtil
 import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClassSchedulingRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 export class TmClassSchedulingCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
@@ -182,7 +182,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
                 }
             }
         }
-        if(this.canViewInstructorDetails(record) && !isNullOrEmpty(record.dateCompleted) && record.tmSchedulingDTO.length > 0 && isNullOrEmpty(record.skillLevel)) {
+        if(this.canViewInstructorDetails(record) && !isNullOrEmpty(record.dateCompleted) && !isNullOrUndefined(record.tmSchedulingDTO) && record.tmSchedulingDTO?.length > 0 && isNullOrEmpty(record.skillLevel)) {
             let warningMessage: string = this.getVariMessage('PLEASE_ENTER_A_SKILL_LEVEL_BEFORE_CONTINUING');
             msgList.push(warningMessage);
         }
