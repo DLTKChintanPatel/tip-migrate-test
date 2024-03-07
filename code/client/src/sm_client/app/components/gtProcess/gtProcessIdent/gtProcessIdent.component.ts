@@ -94,8 +94,8 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
             self.domain.gtProcessIdent.toolNumDesc = self.domain.gtSelectRow.toolNumDesc;
             if (self.domain.gtProcessIdent.gtsn
                 && (self.domain.gtSelectRow.inspStatus != 'C'
-                || (self.domain.currentProcessChoice == 'P' && self.domain.gtSelectRow.inspStatus == 'C' && self.userData.gtData.gtPwadmin.allowEditClosedPm == 'T')
-                || (self.domain.currentProcessChoice == 'C' && self.domain.gtSelectRow.inspStatus == 'C' && self.userData.gtData.gtPwadmin.editClosedCal == 'T'))) {
+                || (self.domain.currentProcessChoice == 'P' && self.domain.gtSelectRow.inspStatus == 'C' && self.domain.gtData.gtPwadmin?.allowEditClosedPm == 'T')
+                || (self.domain.currentProcessChoice == 'C' && self.domain.gtSelectRow.inspStatus == 'C' && self.domain.gtData.gtPwadmin?.editClosedCal == 'T'))) {
                 this.sro = false;
             }
         }
