@@ -417,7 +417,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             params.strList = this.domain.pmTypes;
         }
         this.domain.lastQuery = params;
-        if (qsource == 'QB' && this.userData && this.domain.gtData) {
+        if (qsource == 'QB' && this.domain.gtData) {
             params.stockRoom = this.domain.gtData.stockroom;
             params.toolType = this.domain.gtData.gtype;
         }
