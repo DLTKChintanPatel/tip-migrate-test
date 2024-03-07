@@ -6448,7 +6448,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         }
         TipAttachmentBarComponent.updateDmWhereUsedList([this.ncTaskPlanTemplateAttachment]);
     }
-}
 
     getNcDescText() {
         let desc = '';
