@@ -18,6 +18,9 @@ DECLARE
   res NUMBER;
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  no_data_found EXCEPTION;
+  PRAGMA EXCEPTION_INIT(no_data_found, 100);
+
 BEGIN
   filename := 'o230503b';
   res := update_begin_step(filename, '10.0.0.17');
@@ -34,14 +37,16 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 		
     BEGIN
-	SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
-	JOIN user_cons_columns c ON
-		c.table_name = x.table_name AND c.CONSTRAINT_NAME = x.CONSTRAINT_NAME
-	WHERE x.TABLE_NAME = 'SR_VENDOR_RATE_ACTIVITY' AND x.CONSTRAINT_TYPE = 'P' AND c.column_name NOT IN ('RATING_TYPE', 'V_NUMBER', 'SITE_CODE', 'PART_NUMBER', 'COMM_REF', 'R_YR', 'R_MNT', 'BUSINESS_UNIT', 'RI_ACTIVITY', 'PO_ACTIVITY', 'NC_ACTIVITY');
-		IF cName IS NOT NULL THEN
-			EXECUTE IMMEDIATE 'alter table SR_VENDOR_RATE_ACTIVITY drop constraint "' || cName || '"';
-		END IF;
-	END;
+      SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+      JOIN user_cons_columns c ON
+        c.table_name = x.table_name AND c.CONSTRAINT_NAME = x.CONSTRAINT_NAME
+      WHERE x.TABLE_NAME = 'SR_VENDOR_RATE_ACTIVITY' AND x.CONSTRAINT_TYPE = 'P' AND c.column_name NOT IN ('RATING_TYPE', 'V_NUMBER', 'SITE_CODE', 'PART_NUMBER', 'COMM_REF', 'R_YR', 'R_MNT', 'BUSINESS_UNIT', 'RI_ACTIVITY', 'PO_ACTIVITY', 'NC_ACTIVITY');
+      
+        EXECUTE IMMEDIATE 'alter table SR_VENDOR_RATE_ACTIVITY drop constraint "' || cName || '"';
+      EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+          NULL;
+	  END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
