@@ -3957,7 +3957,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             "businessUnit":  this.inspectionData.ipRec.businessUnit,
             "workCenter":    this.inspectionData.ipRec.workCenter,
             "operationCode": this.inspectionData.ipRec.operationCode,
-            "critSn":        spcCritSn
+            "critSn":        spcCritSn,
+            "workOrder":    this.inspectionData.ipRec.workOrder
         };
         this.spcResultDetailsComponent.loadComponent().then(element => {
             element.openStandaloneSpcPastResultsDetails(params);
