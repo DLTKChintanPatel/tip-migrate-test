@@ -33,6 +33,7 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
 import { GtProcessReportRequestDTO } from '../../common/dataservice/dto/gtProcessReportRequestDTO.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { dateToFrmtDate } from '../../utils/dateUtils';
+import { isNullOrEmpty } from '../../utils/objectUtils';
 
  
 type PmType = {
@@ -81,6 +82,10 @@ export class GtProcessCommonController extends BaseComponentController {
     onInit() : void {
         super.onInit();
         
+        if (isNullOrEmpty(this.domain.gtData.gtype)) {
+            this.domain.gtData.gtype = this.userData.gtData.gtype;
+            this.domain.gtData.stockroom = this.userData.gtData.stockRoom;
+        }
         this.name = "gtProcess";
         this.domain.allAttachmentBarSettings = [];
         this.procedureCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROCEDURE_CODE_LIST_GRID_CONTAINER;
@@ -132,9 +137,9 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     getGtType() : Subscription {
-        if (this.userData.gtData && this.userData.gtData.gtype) {
+        if (this.domain.gtData && this.domain.gtData.gtype) {
             let params : GtTypeGetRequestDTO = {
-                "gtType":       this.userData.gtData.gtype,
+                "gtType":       this.domain.gtData.gtype,
                 "businessUnit": this.userData.businessUnit
             };
             return this.gtProcessService.getGtType(params).subscribe(data => {
@@ -932,5 +937,20 @@ export class GtProcessCommonController extends BaseComponentController {
     updateLockStatus(lockSn, lockByOther) {
         this.domain.lockedSn = lockSn;
         this.domain.lockedByOther = lockByOther;
+    }
+
+    updatePwAdminForGt() {
+        let params: any = {};
+        params.businessUnit = this.userData.businessUnit;
+        params.gtype = this.domain.gtData.gtype;
+        params.stockRoom = this.domain.gtData.stockroom;
+        return firstValueFrom(this.angularDataService.getGtPwadmin(params)).then(data => {
+            $log.info("updatePwAdminForGt: ", data);
+            if (data?.message) {
+                this.uiRouter.stateService.go('error', { "data": data.message });
+            } else {
+                this.domain.gtData.gtPwadmin = data.gtPwadmin;
+            }
+        });
     }
 }
