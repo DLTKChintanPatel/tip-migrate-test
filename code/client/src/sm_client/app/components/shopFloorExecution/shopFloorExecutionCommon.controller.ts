@@ -5493,9 +5493,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     openWarningModel() {
-        this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK).then(() =>{
-            this.warningClickOk(this.getVariMessage(this.warningMessage));
-        });
+        this.showWarningMessageOk(this.warningMessage);
     }
 
     continueOperationCompletion(): void {
@@ -5601,10 +5599,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.clearTemporaryFlagsUsedForOpCompletion();
             console.log("qty completion response:", data);
             if (data.message == "NOT_SAVED") {
-                this.warningMessage = "NOT_SAVED";
-                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK).then(() =>{
-                    this.warningClickOk(this.getVariMessage(this.warningMessage));
-                });
+                this.showWarningMessageOk(data.message);
                 //reload operation list if warning exists
                 this.resolveSingleStepCompletionPromise(false);
                 this.loadWoOperationsList(this.domain.selectedWorkOrderData, false, false, true);
