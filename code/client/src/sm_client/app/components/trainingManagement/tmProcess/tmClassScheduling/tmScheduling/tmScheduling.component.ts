@@ -311,7 +311,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     }
 
     saveData(): void {
-        if (this.domain.recordEdited) {
+        if (this.domain.recordEdited && this.validateData(this.domain.currentSelectedRecord)) {
             let dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
                 let locList: TmSchedulingDTO[] = [];
