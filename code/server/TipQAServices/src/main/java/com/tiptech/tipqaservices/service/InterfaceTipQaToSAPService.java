@@ -359,10 +359,9 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         Date dateCompleted = gHostTrans.getDateCompleted() == null ? dateUtils.getCurrentUTCDate() : gHostTrans.getDateCompleted();
         Date dateCompletedInInterfaceTimeZone = dateUtils.convertTimeZone(dateCompleted, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
         gHostTransJSONObject.put("DateCompleted", timeStampFormatter.format(dateCompletedInInterfaceTimeZone));
-        gHostTransJSONObject.put("PersonnelId", convertToString(gHostTrans.getPersonnelId()));
+        setNumericPropertyToJsonNodeIfStringIsActuallyNumeric(gHostTransJSONObject, "PersonnelId", gHostTrans.getPersonnelId(), null);
         gHostTransJSONObject.put("Warehouse", convertToString(gHostTrans.getHostOrganization()));
         gHostTransJSONObject.put("StepOrder", convertToString(gHostTrans.getStepOrder()));
-        gHostTransJSONObject.put("StepOrderSub", convertToString(gHostTrans.getStepOrderSub()));
         return gHostTransJSONObject;
     }
 
