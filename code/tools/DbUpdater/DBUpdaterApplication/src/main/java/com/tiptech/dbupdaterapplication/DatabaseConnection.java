@@ -51,6 +51,7 @@ public class DatabaseConnection {
     public static final String CONVERT_RI_RESULT_JAR = "ConvertRiResult.jar";
     public static String severTimeZoneId = TimeZone.getDefault().getID();
     private static boolean checkConnectionFromDeployedCredential = true;
+    public static boolean isProcessCompletedWithError = false;
 
     public static ResultSet executeSql(Connection connection, String sql) throws SQLException {
         Statement stmt = connection.createStatement();
@@ -186,6 +187,7 @@ public class DatabaseConnection {
                 if (file.getName().contains("221219b") && "Update".equals(directoryName)
                         && duplicatePersonnelIdExists(connectionSettings,tmPersonnelMasterUtil)) {
                     Log.appendLog(tmPersonnelMasterUtil.getDuplicatePersonnelIdWarningMessage(file.getName()));
+                    isProcessCompletedWithError = true;
                     continue;
                 }
                 runSQLFile(connectionSettings, serverName, file);
@@ -395,6 +397,7 @@ public class DatabaseConnection {
                     } else if (s.toLowerCase().contains("error")) {
                         if (!isErrorInInputStream) {
                             isErrorInInputStream = true;
+                            isProcessCompletedWithError = true;
                             Log.appendLog(file.getName() + "-" + s + ": INPUT Stream Error");
                             System.out.println(file.getName() + "-" + s + ": INPUT Stream Error");
                         }
@@ -422,6 +425,7 @@ public class DatabaseConnection {
                 while ((s = stdError.readLine()) != null) {
                     if(!s.isEmpty()) {
                         isErrorInErrorStream = true;
+                        isProcessCompletedWithError = true;
                         String message = file.getName() + "-" +s +": Error";
                         Log.appendLog(message);
                         errorBuilder.append(message);
