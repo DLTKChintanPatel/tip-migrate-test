@@ -11,6 +11,7 @@ import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attac
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { TmPersonnelMasterQueryListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterQueryListResponseDTO.model';
+import { TmSchedulingDTO } from 'src/sm_client/app/common/dataservice/dto/tmSchedulingDTO.model';
 
 export type TmClassSchedulingDomainEventTypes = DOMAIN_EVENT_TYPES;
 
@@ -60,6 +61,7 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
     instructorCommentsAttachment: TipAttachmentBarComponent;
     canViewInstructorComment: boolean;
     userPersonnelInfo: TmPersonnelMasterQueryListResponseDTO;
+    tmClassSchedulingListData: TmSchedulingDTO[];
     
     constructor() {
         super();
@@ -91,6 +93,7 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
         this.allAttachmentBars = [];
         this.deptNumList = [];
         this.canViewInstructorComment = false;
+        this.tmClassSchedulingListData = [];
     }
 
     getOriginalGridData(): TmTrainingClassRecord[] {
