@@ -13,6 +13,8 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o240307a';
   res := update_begin_step(filename, '10.18');
@@ -27,8 +29,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE G_SKILLS_TO_EMP_TEST MODIFY COURSE_ID VARCHAR2(20) NULL';
+	  
+    BEGIN
+		Execute Immediate 'ALTER TABLE G_SKILLS_TO_EMP_TEST MODIFY COURSE_ID VARCHAR2(20) NULL';
+	  EXCEPTION
+	    WHEN column_not_exists THEN
+		  NULL;
+	  END;
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
