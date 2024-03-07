@@ -73,6 +73,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     @Output() clearQuery = new EventEmitter();
     @Output() query = new EventEmitter<QueryParamsType>();
     @Output() barCodeHandle = new EventEmitter();
+    @Output() assetTypeChanged = new EventEmitter();
 
 	@ViewChild('deleteQueryModal', { static: false }) deleteQueryModal: ElementRef;
 	@ViewChild('quickFindTab', { static: false }) quickFindTabElement: ElementRef;
@@ -2252,5 +2253,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
+    }
+
+    changeGTAssetType() {
+        this.assetTypeChanged.emit({"gtype": this.queryBuilderConfig.addCol.gtTypeStockroom.gtType, "stockroom": this.queryBuilderConfig.addCol.gtTypeStockroom.stockroom});
     }
 }
