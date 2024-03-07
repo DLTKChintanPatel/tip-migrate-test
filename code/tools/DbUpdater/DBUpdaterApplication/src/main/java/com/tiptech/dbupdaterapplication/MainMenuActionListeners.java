@@ -947,7 +947,7 @@ public class MainMenuActionListeners implements ActionListener {
     // The column type was updated to TIMESTAMP under TWJ-10064 to support millisecond.
     private boolean allowTimeStampForSpecialCases(String tableName, DatabaseColumnProperties columnProperties) {
         boolean allowForSpecialCases = false;
-        if(tableName.equalsIgnoreCase("G_HOST_TABLE_DATES")
+        if ((tableName.equalsIgnoreCase("G_HOST_TABLE_DATES") || tableName.equalsIgnoreCase("IM_MATERIAL_ALLOCATION"))
                 && columnProperties.getColumnName().equalsIgnoreCase("DATE_MODIFIED")
                 && columnProperties.getColmunType().equalsIgnoreCase("timestamp(6)")) {
             allowForSpecialCases = true;
