@@ -23,6 +23,7 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpStatusCodeException;
@@ -628,7 +629,8 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 responseStatus = "C";
             }
         } catch (HttpStatusCodeException ex) {
-            if (ex.getStatusCode().is5xxServerError()) {
+            HttpStatus statusCode = ex.getStatusCode();
+            if (isConnectionStatusCode(statusCode)) {
                 responseStatus = "N";
                 errorMessage = EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg();
                 logLevel = EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION;
@@ -651,6 +653,13 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
             agentLog.addNextAgentLog(logDTO, logLevel, "Agent Error : " + errorMessage);
         }
         return new Pair<>(responseStatus, errorMessage);
+    }
+
+    private boolean isConnectionStatusCode(HttpStatus statusCode) {
+        return ( statusCode == HttpStatus.BAD_GATEWAY || statusCode == HttpStatus.SERVICE_UNAVAILABLE || statusCode == HttpStatus.GATEWAY_TIMEOUT ||
+                 statusCode == HttpStatus.HTTP_VERSION_NOT_SUPPORTED || statusCode == HttpStatus.VARIANT_ALSO_NEGOTIATES || statusCode == HttpStatus.INSUFFICIENT_STORAGE ||
+                 statusCode == HttpStatus.LOOP_DETECTED || statusCode == HttpStatus.BANDWIDTH_LIMIT_EXCEEDED || statusCode == HttpStatus.NOT_EXTENDED ||
+                 statusCode == HttpStatus.NETWORK_AUTHENTICATION_REQUIRED );
     }
 
     private void addRequestHeadersForOutboundAgent(InterfaceRestService restService, String url) throws Exception {
