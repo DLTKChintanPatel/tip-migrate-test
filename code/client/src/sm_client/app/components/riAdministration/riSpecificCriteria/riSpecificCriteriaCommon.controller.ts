@@ -87,26 +87,14 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     saveRecord () {
         if ( this.domain.record ) {
             this.domain.record.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.record.instText );
-            if ( this.domain.isNewRecord() ) {
-                this.mergeHeaderInfoToDataToBeSaved( this.domain.record, this.domain.record );
-                if ( !this.domain.record.critCode || this.domain.record.critCode.trim() == '' ) {
-                    let warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.handleFocus(warningMessage);
-                    });
-                    return;
-                } else if ( this.checkIfHeaderValuesEmpty() ) {
-                    let warningMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.saveDataToDb();
-                        } else {
-                            this.handleFocus(warningMessage);
-                        }
-                    });
-                    return;
-                }
+            if ( !this.domain.record.critCode || this.domain.record.critCode.trim() == '' ) {
+                let warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.handleFocus(warningMessage);
+                });
+                return;
             }
+            
             if (this.checkIfInspectionTypesSelected()) {
                 let warningMessage = this.vari[0].NONE_OF_INSPECTION_TYPES_SELECTED;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
@@ -142,6 +130,21 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                 });
                 return;
             }
+
+            if ( this.domain.isNewRecord() ) {
+                this.mergeHeaderInfoToDataToBeSaved( this.domain.record, this.domain.record );
+                if ( this.checkIfHeaderValuesEmpty() ) {
+                    let warningMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.saveDataToDb();
+                        } else {
+                            this.handleFocus(warningMessage);
+                        }
+                    });
+                    return;
+                }
+            } 
             this.domain.userAcceptedWarnings = [];
             this.checkCustomTolerance(true);
         }
