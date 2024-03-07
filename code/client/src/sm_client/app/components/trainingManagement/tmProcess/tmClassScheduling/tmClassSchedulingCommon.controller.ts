@@ -182,7 +182,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
                 }
             }
         }
-        if(this.canViewInstructorDetails(record) && !isNullOrEmpty(record.dateCompleted) && (this.domain.tmClassSchedulingListData?.length > 0 || record.tmSchedulingDTO.length > 0) && isNullOrEmpty(record.skillLevel)) {
+        if(this.canViewInstructorDetails(record) && !isNullOrEmpty(record.dateCompleted) && record.tmSchedulingDTO.length > 0 && isNullOrEmpty(record.skillLevel)) {
             let warningMessage: string = this.getVariMessage('PLEASE_ENTER_A_SKILL_LEVEL_BEFORE_CONTINUING');
             msgList.push(warningMessage);
         }
