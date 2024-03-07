@@ -11,6 +11,7 @@ import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtil
 import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClassSchedulingRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 export class TmClassSchedulingCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
@@ -107,7 +108,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
                 record.instructorComments = this.removeHeadAndBodyTagsFromHTML(record.instructorComments);
                 record.businessUnit = this.userData.businessUnit;
                 this.convertDateBackToDbCompatible(record);
-                record.trainingClassDesc = lodash.cloneDeep(record.courseDesc);
+                record.trainingClassDesc = !isNullOrEmpty(this.domain.currentSelectedRecord?.trainingClassDesc) ? this.domain.currentSelectedRecord?.trainingClassDesc : lodash.cloneDeep(record.courseDesc);
                 let params: SaveClassSchedulingRequestDTO = {
                     "isNew":                 this.domain.newRecord,
                     "tmClassScheduleDTO":    record as TmClassScheduleDTO,
