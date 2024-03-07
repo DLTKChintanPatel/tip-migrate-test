@@ -659,10 +659,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
        Here we are only checking for HTTP Status codes between 502-511 for the ticket 2064708 where we are skipping record processing for later due to network connectivity issue.
     */
     private boolean isConnectionErrorStatusCode(HttpStatus statusCode) {
-        return ( statusCode == HttpStatus.BAD_GATEWAY || statusCode == HttpStatus.SERVICE_UNAVAILABLE || statusCode == HttpStatus.GATEWAY_TIMEOUT ||
-                 statusCode == HttpStatus.HTTP_VERSION_NOT_SUPPORTED || statusCode == HttpStatus.VARIANT_ALSO_NEGOTIATES || statusCode == HttpStatus.INSUFFICIENT_STORAGE ||
-                 statusCode == HttpStatus.LOOP_DETECTED || statusCode == HttpStatus.BANDWIDTH_LIMIT_EXCEEDED || statusCode == HttpStatus.NOT_EXTENDED ||
-                 statusCode == HttpStatus.NETWORK_AUTHENTICATION_REQUIRED );
+        return ( statusCode != HttpStatus.INTERNAL_SERVER_ERROR && statusCode != HttpStatus.NOT_IMPLEMENTED );
     }
 
     private void addRequestHeadersForOutboundAgent(InterfaceRestService restService, String url) throws Exception {
