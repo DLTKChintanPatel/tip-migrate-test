@@ -630,7 +630,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
             }
         } catch (HttpStatusCodeException ex) {
             HttpStatus statusCode = ex.getStatusCode();
-            if (isConnectionStatusCode(statusCode)) {
+            if (isConnectionErrorStatusCode(statusCode)) {
                 responseStatus = "N";
                 errorMessage = EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg();
                 logLevel = EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION;
@@ -655,7 +655,10 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         return new Pair<>(responseStatus, errorMessage);
     }
 
-    private boolean isConnectionStatusCode(HttpStatus statusCode) {
+    /*
+       Here we are only checking for HTTP Status codes between 502-511 for the ticket 2064708 where we are skipping record processing for later due to network connectivity issue.
+    */
+    private boolean isConnectionErrorStatusCode(HttpStatus statusCode) {
         return ( statusCode == HttpStatus.BAD_GATEWAY || statusCode == HttpStatus.SERVICE_UNAVAILABLE || statusCode == HttpStatus.GATEWAY_TIMEOUT ||
                  statusCode == HttpStatus.HTTP_VERSION_NOT_SUPPORTED || statusCode == HttpStatus.VARIANT_ALSO_NEGOTIATES || statusCode == HttpStatus.INSUFFICIENT_STORAGE ||
                  statusCode == HttpStatus.LOOP_DETECTED || statusCode == HttpStatus.BANDWIDTH_LIMIT_EXCEEDED || statusCode == HttpStatus.NOT_EXTENDED ||
