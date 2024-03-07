@@ -872,6 +872,7 @@ public class MainMenuActionListeners implements ActionListener {
 
     private boolean update(DbUpdaterSwingWorker swingWorker)  throws Exception{
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
+        DatabaseConnection.isProcessCompletedWithError = false;
         try {
             String timeZoneScriptFileName = connectionSettings.getDatabaseType().equals(Enums.DATABASE_TYPE.ORACLE.getValue()) ?
                     "o210902b" : "m210902b";
@@ -882,7 +883,7 @@ public class MainMenuActionListeners implements ActionListener {
             MainMenu.initiateIndeterminateProgressBar("Disabling triggers");
             triggerService.disableTriggers();
             DatabaseConnection.runSQLScripts(connectionSettings,connectionSettings.getDatabaseType(),"Update", swingWorker);
-            Log.appendLog("Database update process has been completed.");
+            writeUpdateProcessCompletedLog(DatabaseConnection.isProcessCompletedWithError);
             return true;
         } catch (Exception ex) {
             if(ex.getMessage().contains("Directory Not Found")) {
@@ -899,6 +900,7 @@ public class MainMenuActionListeners implements ActionListener {
             MainMenu.initiateIndeterminateProgressBar("Re Enabling Triggers");
             triggerService.enableTriggers();
             Notifications.showNotification();
+            DatabaseConnection.isProcessCompletedWithError = false;
         }
     }
 
@@ -953,6 +955,14 @@ public class MainMenuActionListeners implements ActionListener {
             allowForSpecialCases = true;
         }
         return allowForSpecialCases;
+    }
+    
+    private void writeUpdateProcessCompletedLog(boolean gotException) {
+        if (!gotException) {
+            Log.appendLog("Database update process has been completed.");
+        } else {
+            Log.appendLog("Database update process has been completed with error. Please review the log file for more details.");
+        }
     }
 
 }
