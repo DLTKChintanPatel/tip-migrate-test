@@ -79,7 +79,7 @@
         <div class="col-md-12">
             <button id='gtProcessCaliResultsButton7' type="button" class="btn btn-primary" (click)="openStandardRemarks()" [disabled]="isReadOnlyOrNoEditClsAccess()"> {{vari[0].STANDARD_REMARK}} </button>
             <button id='gtProcessCaliResultsButton8' type="button" class="btn btn-primary" (click)="handlePrintLabelOption()" *ngIf="domain.gtSelectRow.inspStatus == 'C'"> {{vari[0].PRINT_LABELS}} </button>
-            <button id='gtProcessCaliResultsButton9' type="button" class="btn btn-primary" (click)="printCert()" [disabled]="domain.gtSelectRow.inspStatus != 'C' || userData.gtData.gtPwadmin.allowPrintCert == 'F'"> {{vari[0].PRINT_CERTIFICATE}} </button>
+            <button id='gtProcessCaliResultsButton9' type="button" class="btn btn-primary" (click)="printCert()" [disabled]="domain.gtSelectRow.inspStatus != 'C' || domain.gtData.gtPwadmin?.allowPrintCert == 'F'"> {{vari[0].PRINT_CERTIFICATE}} </button>
             <button id='gtProcessCaliResultsButton10' type="button" class="btn btn-primary" (click)="validateBeforeCompletion()" [disabled]="screenIsReadOnly() || domain.gtSelectRow.inspStatus == 'C'"> {{completeLabel}} </button>
             <button id='gtProcessCaliResultsButton11' type="button" class="btn btn-primary" (click)="generateNc()" [disabled]="!allowGenerateNc() || screenIsReadOnly()"> {{vari[0].GENERATE_NC}} </button>
         </div>
