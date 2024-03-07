@@ -182,12 +182,26 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
                 }
             }
         }
+        if(this.canViewInstructorDetails(record) && !isNullOrEmpty(record.dateCompleted) && (this.domain.tmClassSchedulingListData?.length > 0 || record.tmSchedulingDTO.length > 0) && isNullOrEmpty(record.skillLevel)) {
+            let warningMessage: string = this.getVariMessage('PLEASE_ENTER_A_SKILL_LEVEL_BEFORE_CONTINUING');
+            msgList.push(warningMessage);
+        }
 
         if (msgList.length > 0) {
             isValid = false;
             this.showMessageBox(msgList.join("\n"), MESSAGE_DIALOG_BOX.OK);
         }
         return isValid;
+    }
+
+    canViewInstructorDetails(record : TmTrainingClassRecord): boolean {
+        if (this.domain.tmPwadmin && (this.domain.tmPwadmin.editInstructorInfo == 'T' || this.userData.personnelId == record.instructorId)) {
+            this.domain.canViewInstructorComment = true;
+        } else {
+            this.domain.canViewInstructorComment = false;
+        }
+
+        return this.domain.canViewInstructorComment;
     }
 
     handleValidationErrors(message: string, record: TmTrainingClassRecord): void {
