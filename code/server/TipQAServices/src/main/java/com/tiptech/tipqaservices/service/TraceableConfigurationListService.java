@@ -1272,6 +1272,7 @@ public class TraceableConfigurationListService {
         List<LowerLevelResponseDTO> deletedLowerLevelConfigurations = new ArrayList<>();
         List<LowerConfigurationDTO> addedLowerLevelConfigurations = new ArrayList<>();
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit());
+        Map<String, Boolean> inventoryUpdateOnceMap = new HashMap<>();
         if(oldSnUpperLevel == null) {
             response.setSuccess("F");
             response.setErrorMessage("No old upper level found.");
@@ -1320,7 +1321,6 @@ public class TraceableConfigurationListService {
     
             SaveMaterialAllocationDTO saveMaterialAllocationDTO = new SaveMaterialAllocationDTO();
             copyProperties(requestDTO, saveMaterialAllocationDTO);
-            boolean updateInventoryOnce = true;
             
             for(LowerConfigurationDTO lowerConfigurationDTO : requestDTO.getLowerConfigurationList()) {
                 LowerConfigurationDTO responseConfig = new LowerConfigurationDTO();
@@ -1407,13 +1407,15 @@ public class TraceableConfigurationListService {
                     BeanUtils.copyProperties(responseConfig, newSnLowerLevel);
                     responseConfigList.add(responseConfig);
                     if(isMaterialAllocationNeededToAdd(newSnLowerLevel)) {
+                        String llInventoryNumber = newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber();
+                        inventoryUpdateOnceMap.putIfAbsent(llInventoryNumber, Boolean.TRUE);
                         BigDecimal issuedQuantity = chooseIssuedQuantityForMaterialAllocation(newSnLowerLevel, null, requestDTO.getIssuedQuantity());
                         saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
                                 newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
                                 requestDTO.getBusinessUnit(), now, businessUnits, true, null,
                                 agentInfo, logId, logs, requestDTO.getReasonCode(), requestDTO.getgLotLocatorId(),
-                                issuedQuantity, null, true, updateInventoryOnce, saveMaterialAllocationDTO);
-                        updateInventoryOnce = false;
+                                issuedQuantity, null, true, inventoryUpdateOnceMap.get(llInventoryNumber), saveMaterialAllocationDTO);
+                        inventoryUpdateOnceMap.put(llInventoryNumber, Boolean.FALSE);
                     }
                 } else if(lowerConfigurationDTO.isIsModified()) {
                     SnLowerLevel oldSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlsn());
@@ -1469,13 +1471,18 @@ public class TraceableConfigurationListService {
                     if(isMaterialAllocationNeededToAdd(newSnLowerLevel) ) {
                         ImMaterialAllocation imMaterialAllocation = tcmInventoryDAO.getMaterialAllocationByLowerLevelPk(oldSnLowerLevel.getSnLowerLevelPk());
                         BigDecimal issuedQuantity = chooseIssuedQuantityForMaterialAllocation(newSnLowerLevel, oldSnLowerLevel, requestDTO.getIssuedQuantity());
+                        String llInventoryNumber = newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber();
+                        inventoryUpdateOnceMap.putIfAbsent(llInventoryNumber, Boolean.TRUE);
+                        Boolean hasMaterialAllocationInfoChanged = materialAllocationInfoChanged(newSnLowerLevel, oldSnLowerLevel);
                         saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
                                 newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
                                 requestDTO.getBusinessUnit(), now, businessUnits, false,
                                 (imMaterialAllocation != null && imMaterialAllocation.getTransactionSn() != 0) ? imMaterialAllocation.getTransactionSn() : null,
                                 agentInfo, logId, logs, requestDTO.getReasonCode(), requestDTO.getgLotLocatorId(), issuedQuantity,
-                                imMaterialAllocation, materialAllocationInfoChanged(newSnLowerLevel, oldSnLowerLevel), updateInventoryOnce, saveMaterialAllocationDTO);
-                        updateInventoryOnce = false;
+                                imMaterialAllocation, hasMaterialAllocationInfoChanged, inventoryUpdateOnceMap.get(llInventoryNumber), saveMaterialAllocationDTO);
+                        if (hasMaterialAllocationInfoChanged) {
+                            inventoryUpdateOnceMap.put(llInventoryNumber, Boolean.FALSE);
+                        }
                     }
 
                 }
@@ -1652,7 +1659,7 @@ public class TraceableConfigurationListService {
         ignoreSnLowerLevelPkList.add(newSnLowerLevel.getSnLowerLevelPk());
         
         // After Successful Transaction updating Inventory remaining qty once if Interface Profile is CostPoint
-        if (updateInventoryOnce) {
+        if (updateSpecificMatAllocationInfoWithNewOne && updateInventoryOnce) {
             updateInventoryAfterSuccessfulTransaction(businessUnit, inventory, tcmAllocationStatus, saveMaterialAllocationDTO.getIssuedQuantity());
         }
     }
