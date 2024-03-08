@@ -19,7 +19,6 @@ import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.GDllForms;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.NcDisPopup;
-import com.tiptech.tipqadatamodel.domain.NcPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.PopupMigrationStatus;
@@ -33,7 +32,6 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.criteria.Predicate;
 import org.hibernate.Criteria;
 import org.hibernate.criterion.Restrictions;
-import org.hibernate.query.NativeQuery;
 
 @Repository(value = "PopupMigrationDAO")
 @Transactional
@@ -190,25 +188,5 @@ public class PopupMigrationDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         List<PopupMigrationStatus> migrationStatus = cr.list();
         return migrationStatus;
-    }
-
-    public List<NcPopup> getNcPopup13(String businessUnit, Session session) {
-        StringBuilder sql = new StringBuilder(2048);
-
-        sql.append("SELECT NCPOP.* \n");
-        sql.append("FROM NC_POPUP NCPOP \n");
-        sql.append("INNER JOIN NONCONFORM NC ON NCPOP.NCSN = NC.NCSN AND NCPOP.BUSINESS_UNIT = NC.BUSINESS_UNIT \n");
-        sql.append("INNER JOIN NC_TYPE_HIST NCT ON NC.NC_TYPE = NCT.TYPE_CODE AND NC.NC_TYPE_REV = NCT.TYPE_REV AND NC.BUSINESS_UNIT = NCT.BUSINESS_UNIT \n");
-        sql.append("WHERE NCPOP.BUSINESS_UNIT = :businessUnit \n");
-        sql.append(" AND  NCT.TYPE_PRE_POPUP = 13 \n");
-
-        NativeQuery query = session.createNativeQuery(sql.toString());
-
-        query.addEntity(NcPopup.class);
-
-        query.setParameter("businessUnit", businessUnit);
-
-        List<NcPopup> popupsByBusinessUnit = query.getResultList();
-        return popupsByBusinessUnit;
     }
 }

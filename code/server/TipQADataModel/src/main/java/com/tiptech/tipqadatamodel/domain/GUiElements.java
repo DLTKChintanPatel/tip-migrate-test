@@ -113,11 +113,7 @@ public class GUiElements  extends DomainBase {
         this.carryForwardData = "F";
     }
 
-    public GUiElements(String label, String elementType, long revision, String RStatus, String mruCapable, String groupName, String whoModified,
-                       Date dateModified, String businessUnit, String appliesToOperation, String appliesToNC, String appliesToCH, String appliesToRI,
-                       String appliesToIP, String appliesToCA, String appliesToAM, String appliesToDM, String appliesToGT, String appliesToSR,
-                       String appliesToAPQ, String appliesToRSK, String appliesToFME, String dataCaptureLevel, String carryForwardData,
-                       String toleranceValidation, String appliesToCM, String appliesToFleetManagement, String appliesToSN) {
+    public GUiElements(String label, String elementType, long revision, String RStatus, String mruCapable, String groupName, String whoModified, Date dateModified, String businessUnit, String appliesToOperation, String appliesToNC, String appliesToCH, String appliesToRI, String appliesToIP, String appliesToCA, String appliesToAM, String appliesToDM, String appliesToGT, String appliesToSR, String appliesToAPQ, String appliesToRSK, String appliesToFME, String dataCaptureLevel, String carryForwardData) {
         this.label = label;
         this.elementType = elementType;
         this.revision = revision;
@@ -142,10 +138,6 @@ public class GUiElements  extends DomainBase {
         this.appliesToFME = appliesToFME;
         this.dataCaptureLevel = dataCaptureLevel;
         this.carryForwardData = carryForwardData;
-        this.appliesToCM = appliesToCM;
-        this.appliesToFleetManagement = appliesToFleetManagement;
-        this.appliesToSN = appliesToSN;
-        this.toleranceValidation = toleranceValidation;
     }
 
     public long getGUiElementsPk() {
