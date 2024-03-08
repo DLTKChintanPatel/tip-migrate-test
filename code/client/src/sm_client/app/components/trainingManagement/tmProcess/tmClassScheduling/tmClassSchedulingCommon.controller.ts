@@ -11,6 +11,8 @@ import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtil
 import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClassSchedulingRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { TmSchedulingDTO } from 'src/sm_client/app/common/dataservice/dto/tmSchedulingDTO.model';
 
 export class TmClassSchedulingCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
@@ -107,7 +109,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
                 record.instructorComments = this.removeHeadAndBodyTagsFromHTML(record.instructorComments);
                 record.businessUnit = this.userData.businessUnit;
                 this.convertDateBackToDbCompatible(record);
-                record.trainingClassDesc = lodash.cloneDeep(record.courseDesc);
+                record.trainingClassDesc = !isNullOrEmpty(this.domain.currentSelectedRecord?.trainingClassDesc) ? this.domain.currentSelectedRecord?.trainingClassDesc : lodash.cloneDeep(record.courseDesc);
                 let params: SaveClassSchedulingRequestDTO = {
                     "isNew":                 this.domain.newRecord,
                     "tmClassScheduleDTO":    record as TmClassScheduleDTO,
@@ -144,7 +146,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
         }
     }
 
-    validateData(record: TmTrainingClassRecord): boolean {
+    validateData(record: TmTrainingClassRecord, tmClassSchedulingListData?: TmSchedulingDTO[]): boolean {
         let isValid: boolean = true;
         let msgList: string[] = [];
         if ((this.domain.tmSetup && this.domain.tmSetup.trainingMethodValidate == 'V') && !record.trainingMethod) {
@@ -181,12 +183,26 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
                 }
             }
         }
+        if(this.canViewInstructorDetails(record) && !isNullOrEmpty(record.dateCompleted) && ((!isNullOrUndefined(record.tmSchedulingDTO) && record.tmSchedulingDTO?.length > 0) || (!isNullOrUndefined(tmClassSchedulingListData) && tmClassSchedulingListData?.length > 0)) && isNullOrEmpty(record.skillLevel)) {
+            let warningMessage: string = this.getVariMessage('PLEASE_ENTER_A_SKILL_LEVEL_BEFORE_CONTINUING');
+            msgList.push(warningMessage);
+        }
 
         if (msgList.length > 0) {
             isValid = false;
             this.showMessageBox(msgList.join("\n"), MESSAGE_DIALOG_BOX.OK);
         }
         return isValid;
+    }
+
+    canViewInstructorDetails(record : TmTrainingClassRecord): boolean {
+        if (this.domain.tmPwadmin && (this.domain.tmPwadmin.editInstructorInfo == 'T' || this.userData.personnelId == record.instructorId)) {
+            this.domain.canViewInstructorComment = true;
+        } else {
+            this.domain.canViewInstructorComment = false;
+        }
+
+        return this.domain.canViewInstructorComment;
     }
 
     handleValidationErrors(message: string, record: TmTrainingClassRecord): void {

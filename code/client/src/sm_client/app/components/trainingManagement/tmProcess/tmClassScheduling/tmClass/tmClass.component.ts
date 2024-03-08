@@ -642,16 +642,6 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         return canEdit;
     }
 
-    canViewInstructorDetails(): boolean {
-        if (this.domain.tmPwadmin && (this.domain.tmPwadmin.editInstructorInfo == 'T' || this.userData.personnelId == this.record.instructorId)) {
-            this.domain.canViewInstructorComment = true;
-        } else {
-            this.domain.canViewInstructorComment = false;
-        }
-
-        return this.domain.canViewInstructorComment;
-    }
-
     isApplyButtonDisable(): boolean {
         return (this.isTmClassReadOnly()
             || this.record.updatePersonnelToSkillRel == 'F'
