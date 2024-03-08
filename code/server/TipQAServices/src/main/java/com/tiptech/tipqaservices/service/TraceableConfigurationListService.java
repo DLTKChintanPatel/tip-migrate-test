@@ -1414,7 +1414,7 @@ public class TraceableConfigurationListService {
                                 newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
                                 requestDTO.getBusinessUnit(), now, businessUnits, true, null,
                                 agentInfo, logId, logs, requestDTO.getReasonCode(), requestDTO.getgLotLocatorId(),
-                                issuedQuantity, null, true, inventoryUpdateOnceMap.get(llInventoryNumber), saveMaterialAllocationDTO);
+                                issuedQuantity, null, true, true, saveMaterialAllocationDTO);
                         inventoryUpdateOnceMap.put(llInventoryNumber, Boolean.FALSE);
                     }
                 } else if(lowerConfigurationDTO.isIsModified()) {
