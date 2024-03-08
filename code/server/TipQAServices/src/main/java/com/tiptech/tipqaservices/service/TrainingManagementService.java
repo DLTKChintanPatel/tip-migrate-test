@@ -2461,9 +2461,15 @@ public class TrainingManagementService {
         gSkillsToEmp.setLastEscLoginid(userInfo.getLoginId());
         TmSetup tmSetup = tmCodeMaintDAO.getTmSetupRecord(gSkillsToEmp.getBusinessUnit());
         Integer escONotify = tmSetup.getEscNotify();
+        Date date = null;
+        if(gSkillsToEmp.getDateExtended() != null) {
+            date = gSkillsToEmp.getDateExtended();
+        } else if(gSkillsToEmp.getDateSkillExpires() != null) {
+            date = gSkillsToEmp.getDateSkillExpires();
+        }
         if (escONotify != null && escONotify != 0) {
-            if (gSkillsToEmp.getDateSkillExpires() != null) {
-                Date dateEscalationDue = nextDateInRange.calculateNextDate(gSkillsToEmp.getDateSkillExpires(), escONotify.intValue(), gSkillsToEmp.getBusinessUnit());
+            if (date != null) {
+                Date dateEscalationDue = nextDateInRange.calculateNextDate(date, escONotify.intValue(), gSkillsToEmp.getBusinessUnit());
                 gSkillsToEmp.setNextEscDate(dateEscalationDue);
             }
             gSkillsToEmp.setLastEscLoginid(null);
