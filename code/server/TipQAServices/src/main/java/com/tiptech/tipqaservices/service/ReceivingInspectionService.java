@@ -8088,6 +8088,7 @@ public class ReceivingInspectionService {
                 gHostTransDisp.setBusinessUnit(riRecord.getBusinessUnit());
                 gHostTransDisp.setDateModified(dateUtils.getCurrentUTCDate());
                 //gHostTransDisp.setgHostTransPk(gHostTransPk);
+                gHostTransDisp.setgHostTrans(null);
                 gHostTransDisp.setNcsn(gHostTransDisp.getNcsn() != null ? gHostTransDisp.getNcsn() : null);
                 if (MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())) {
                     timeZoneConvertService.convertTimeZoneForGHostTransDisp(gHostTransDisp);
