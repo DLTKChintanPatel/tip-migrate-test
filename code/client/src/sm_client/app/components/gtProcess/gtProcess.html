@@ -18,7 +18,7 @@
             <button id='gtProcessButton1' type="button" class="btn btn-md btn-primary" attr.title="{{vari[0].INITIATE}}" [disabled]="!canInitiate()" (click)="initiate()">
                 {{vari[0].INITIATE }}
             </button>
-            <button id='gtProcessButton2' class="btn btn-md btn-primary" attr.title="{{vari[0].REVERSE}}" [disabled]="!isReverseEnabled()" *ngIf="(domain.processChoice == 'C' && userData.gtData.gtPwadmin.alwRvrsRvsCal == 'T') || (domain.processChoice == 'P' && userData.gtData.gtPwadmin.alwRvrsRvsPm == 'T')" (click)="reverseGT()">
+            <button id='gtProcessButton2' class="btn btn-md btn-primary" attr.title="{{vari[0].REVERSE}}" [disabled]="!isReverseEnabled()" *ngIf="(domain.processChoice == 'C' && domain.gtData.gtPwadmin?.alwRvrsRvsCal == 'T') || (domain.processChoice == 'P' && domain.gtData.gtPwadmin?.alwRvrsRvsPm == 'T')" (click)="reverseGT()">
             {{ vari[0].REVERSE }}
             </button>
             <button id='gtProcessButton3' class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordEdited || !canInitiate()" attr.title="{{vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vari[0].PREVIEW_CRITERIA}}</button>
@@ -85,9 +85,9 @@
     </div>
     <ui-view></ui-view>
     <div class="white-bk">
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].TOOL_TYPE}}">{{userData.gtData.gtype}} : &nbsp; {{userData.gtData.gtTypeDesc}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].TOOL_TYPE}}">{{domain.gtData.gtype}} : &nbsp; {{domain.gtType?.gtypeDesc}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].STOCK_ROOM}}">{{userData.gtData.stockRoom}}: &nbsp; {{userData.gtData.stockRoomDesc}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].STOCK_ROOM}}">{{domain.gtData.stockroom}}: &nbsp; {{domain.gtData.stockRoomDesc}}</div>
     </div>
 </div>
 

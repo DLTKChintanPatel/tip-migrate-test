@@ -1456,6 +1456,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                         }
                     }
                 }
+                this.isConfigurationCreated = true;
                 self.canCreateConfig = self.canCreateConfiguration();
             }
         });

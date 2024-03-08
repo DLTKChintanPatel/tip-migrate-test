@@ -485,7 +485,10 @@ public class WorkOrderService {
         List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request, userInfo.getBusinessUnit(), businessUnitList, "F");
         for(WorkOrderOperationsResponseDTO opStep: resultList) {
             GOperation operationData = operationDAO.getOperationByPk(opStep.getGOperationPk());
-            GUiCustomRecords gUiCustomRecords = customElementDao.getMaxVersionedCustomRecord(operationData.getGOperationPk(), operationData.getRevision(), "SN");
+            GUiCustomRecords gUiCustomRecords = null;
+            if (operationData != null) {
+                gUiCustomRecords = customElementDao.getMaxVersionedCustomRecord(operationData.getGOperationPk(), operationData.getRevision(), "SN");
+            }
             if((gUiCustomRecords != null  && "T".equals(gUiCustomRecords.getEnableCustomDataCapture())) || specificInstructionHasDataSegment(opStep.getWorkOrder(), opStep.getOperationCode(),businessUnitList )) {
                 opStep.setDataCapture("T");
             } else {
