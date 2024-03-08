@@ -12,7 +12,6 @@ import java.util.List;
 public class PopupMigrationRequestDTO {
     
     private List<String> businessUnits;
-    private List<Integer> popupIds;
 
     public List<String> getBusinessUnits() {
         return businessUnits;
@@ -21,12 +20,5 @@ public class PopupMigrationRequestDTO {
     public void setBusinessUnits(List<String> businessUnits) {
         this.businessUnits = businessUnits;
     }
-
-    public List<Integer> getPopupIds() {
-        return popupIds;
-    }
-
-    public void setPopupIds(List<Integer> popupIds) {
-        this.popupIds = popupIds;
-    }
+    
 }
