@@ -2834,7 +2834,7 @@ public class ReceivingInspectionService {
                     riRecord.setSrcDateInserted(sourceInspection.getSrcDateInserted());
                 }
             }
-            if("T".equals(riRecord.getFromHost())) {
+            if("T".equals(riRecord.getFromHost()) && !"D365".equals(riRecord.getHostMrpType())) {
                 riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : riRecord.getHostInspId() + 1);
             }
             if (doSave) {
@@ -4267,7 +4267,7 @@ public class ReceivingInspectionService {
             if(isNew) {
                 riRecord.setDateCreated(utilDAO.getCurrentUTCDate());
             }
-            if("T".equals(riRecord.getFromHost())) {
+            if("T".equals(riRecord.getFromHost())  && !"D365".equals(riRecord.getHostMrpType())) {
                 riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : riRecord.getHostInspId() + 1);
             }
             //TWJ-5875 auto complete on save if no inspection is required.
@@ -6343,7 +6343,7 @@ public class ReceivingInspectionService {
             updateInventoryOnInspectionComplete(riRecord, req.getTransactList(), businessUnit);
         }
         riRecord.setWhoModified(userInfo.getLoginId());
-        if("T".equals(riRecord.getFromHost())) {
+        if("T".equals(riRecord.getFromHost())  && !"D365".equals(riRecord.getHostMrpType())) {
             riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : riRecord.getHostInspId() + 1);
         }
         session.clear();
