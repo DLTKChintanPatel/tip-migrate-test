@@ -309,8 +309,8 @@ class TreeListHelpers {
   }
 
   addIndentColumn() {
-    this.worksheet.spliceColumns(1, 0, []);
-    let colMaxWidth = 10;
+    this.worksheet.spliceColumns(1, 0, ['Indentation Level']);
+    let colMaxWidth = 20;
     this.worksheet.getColumn(1).eachCell({ includeEmpty: true }, (cell, rowNumber) => {
         let rowDepth = this.depthMap.get(rowNumber) * 2;
         let indentationNumber = this.depthMap.get(rowNumber);
@@ -318,7 +318,7 @@ class TreeListHelpers {
           indent: rowDepth,
           vertical: 'top', horizontal: 'left'
         }
-        if (isNullOrUndefined(cell.value)) {
+        if (rowNumber > 1) {
           cell.value = indentationNumber;
         }
         let valueLength = this.getValueLength(cell.value);
