@@ -38,6 +38,8 @@ class TreeListHelpers {
 
   private readonly dataStructure: DataStructure;
 
+  depthMap : Map<number, number>;
+
   constructor(component: TreeList, worksheet: Worksheet) {
     this.component = component;
     this.worksheet = worksheet;
@@ -48,7 +50,7 @@ class TreeListHelpers {
     this.lookupColumns = this.columns.filter(
       (column) => column.lookup !== undefined,
     );
-
+    this.depthMap = new Map<number, number>();
     this.rootValue = this.component.option('rootValue');
     this.parentIdExpr = this.component.option('parentIdExpr') as string;
     this.keyExpr = (this.component.option('keyExpr')
@@ -146,9 +148,14 @@ class TreeListHelpers {
       insertedRow.cellToColorMap = row.cellToColorMap;
     }
     insertedRow.outlineLevel = row.depth;
-    this.worksheet.getCell(`A${insertedRow.number}`).alignment = {
-      indent: row.depth * 4, // For 4 spaces
-    };
+    this.worksheet.getRow(insertedRow.number).eachCell((cell, colNumber) => {
+      let cellIndent = row.depth;
+      cell.alignment = {
+           //indent: cellIndent, // For 4 spaces
+           vertical: 'top', horizontal: 'left'
+      }
+      this.depthMap.set(insertedRow.number, cellIndent);
+    });
   }
 
   private formatDates(row: any): void {
@@ -185,33 +192,16 @@ class TreeListHelpers {
   private autoFitColumnsWidth(): void {
     this.worksheet.columns.forEach((column: Partial<ExcelColumn>) => {
       let maxLength: number = MIN_COLUMN_WIDTH;
-
-      // first column
-      if (column.number === 1 && column.eachCell !== undefined) {
+      if (column.eachCell !== undefined) {
         column.eachCell((cell: Cell) => {
-          const indent: number = cell.alignment?.indent
-            ? cell.alignment.indent
-              * (PIXELS_PER_INDENT / PIXELS_PER_EXCEL_WIDTH_UNIT)
-            : 0;
-
+          if (cell.value === null || cell.value === undefined) return;
           let valueLength = this.getValueLength(cell.value);
 
-          if (indent + valueLength > maxLength) {
-            maxLength = indent + valueLength;
+          if (valueLength > maxLength) {
+            maxLength = valueLength;
           }
         });
       }
-
-      // other columns
-      if (column.number !== 1) {
-        column.values?.forEach((value: CellValue) => {
-          if (value === null || value === undefined) return;
-          let valueLength = this.getValueLength(value);
-
-          if (valueLength > maxLength) maxLength = valueLength;
-        });
-      }
-
       column.width = maxLength + CELL_PADDING;
     });
   }
@@ -318,6 +308,27 @@ class TreeListHelpers {
     });
   }
 
+  addIndentColumn() {
+    this.worksheet.spliceColumns(1, 0, ['Indentation Level']);
+    let colMaxWidth = 20;
+    this.worksheet.getColumn(1).eachCell({ includeEmpty: true }, (cell, rowNumber) => {
+        let rowDepth = this.depthMap.get(rowNumber) * 2;
+        let indentationNumber = this.depthMap.get(rowNumber);
+        cell.alignment = {
+          indent: rowDepth,
+          vertical: 'top', horizontal: 'left'
+        }
+        if (rowNumber > 1) {
+          cell.value = indentationNumber;
+        }
+        let valueLength = this.getValueLength(cell.value);
+        if (rowDepth + valueLength > colMaxWidth) {
+          colMaxWidth = rowDepth + valueLength;
+        }
+    });
+    this.worksheet.getColumn(1).width = colMaxWidth + 4;
+  }
+
   public export(): Promise<void> {
     this.component.beginCustomLoading('Exporting to Excel...');
 
@@ -327,6 +338,7 @@ class TreeListHelpers {
       this.autoFitColumnsWidth();
       this.applyConditionalFormattingOnRows();
       this.applyConditionalFormattingOnCells();
+      this.addIndentColumn();
       this.component.endCustomLoading();
     });
   }
