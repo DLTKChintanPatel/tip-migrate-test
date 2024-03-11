@@ -193,7 +193,7 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
                     if(gHostTransDisp.getGHostTransDispPk() > 0) {
                         gHostTransDAO.saveOrUpdate(gHostTransDisp);
                     }
-                    gHostTrans.setHostInspId(!isNullorEmpty(outboundResponse.getQualityOrder()) ? Long.parseLong(outboundResponse.getQualityOrder()) : null);
+                    gHostTrans.setHostInspId(!isNullorEmpty(outboundResponse.getQualityOrder()) ? Long.parseLong(outboundResponse.getQualityOrder()) : gHostTrans.getHostInspId());
                 }
 
                 if(!shouldProcessNextRecord) {
