@@ -208,6 +208,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     clear() {
         // General
         this.recordIsEdited = false;
+        this.riPwAdmin = {};
 
         // List Tab
         this.receivingInspectionListData = [];
