@@ -3364,6 +3364,8 @@ public class DMDocumentService {
             childDocs.setDocRev(dmDocument.getDocRev());
             childDocs.setWhoModified(userInfo.getLoginId());
             childDocs.setDateModified(dateUtils.getCurrentUTCDate());
+            DmDocument dmDocumentChild = dmDocumentDAO.getDmDocument(childDocs.getBusinessUnit(), childDocs.getChildDmsn());
+            childDocs.setChildDocRev(dmDocumentChild.getDocRev());
         }
 
         dmDocumentDAO.saveOrUpdateDmChildDMList(dmChildDocsList);
