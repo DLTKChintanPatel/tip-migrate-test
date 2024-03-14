@@ -8,7 +8,7 @@ import { InventoryMasterDomain } from "../inventoryMaster.domain";
 import { InventoryMasterService } from "../inventoryMaster.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd, dateToFrmtLocalDateTime, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -1708,5 +1708,17 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 
     isNullOrUndefined(field: any): boolean {
         return isNullOrUndefined(field);
+    }
+
+    isWorkOrderDisabled() {
+        return this.disableFldBasedOnCondition() || this.record.receiverNumber || !isNullOrEmpty(this.record.poNumber) || this.domain.partNumberOnly || this.domain.supplierRestricted;
+    }
+
+    isPartNumberDisabled() {
+        return !this.domain.partNumberOnly || (!this.domain.newRecord && this.record.partNumber) || this.disableFldBasedOnCondition();
+    }
+
+    isPoNumberDisabled() {
+        return this.disablePoNumberFields() || this.domain.partNumberOnly || this.domain.supplierRestricted;
     }
 }
