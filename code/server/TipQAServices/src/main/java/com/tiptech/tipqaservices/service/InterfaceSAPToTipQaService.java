@@ -463,7 +463,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             String[] plantCodes = sapOptions.itemMasterAllowablePlants.split(";");
             agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ITEM_MASTER");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ITEM_MASTER", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
             InterfaceRestService restService = getSAPRestService(agentInfo);
@@ -506,6 +506,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     currentDate = getMinimumHostDate(currentDate, maxDateForCurrentPlantCode);
                 }
             }  finally {
+                currentDate = dateUtils.convertTimeZone(currentDate, TimeZone.getDefault().getID(), interfaceTimeZoneId);
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
         } catch (Exception ex) {
