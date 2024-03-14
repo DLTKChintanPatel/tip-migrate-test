@@ -6628,6 +6628,18 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             TipAttachmentBarComponent.updateDmWhereUsedList([lowerLevelAttachment]);
         }
     }
+
+    isLowerLevelAddDisable() {
+        return this.hasEditData() || this.domain.snPwadmin.allowLowerConfigInsert != 'T' 
+        || (this.domain.externalDomain == null && this.domain.accessType != 'E') || 
+        this.isScreenViewOnly || this.snUpperLevel.rstatus == 'D' || this.snUpperLevel.isConfigComplete == 'T'
+    }
+
+    isLowerLevelDeleteDisable() {
+        return this.hasEditData() || this.domain.snPwadmin.lowerConfigDel != 'T' || 
+        (this.domain.externalDomain == null && this.domain.accessType != 'E') || 
+        this.isScreenViewOnly || this.snUpperLevel.rstatus == 'D' || this.snUpperLevel.isConfigComplete == 'T'
+    }
 }
 
 
