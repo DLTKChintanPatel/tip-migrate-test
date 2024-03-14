@@ -36,6 +36,7 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 import { CaStdLines } from "src/sm_client/app/common/dataservice/domain/caStdLines.model";
 import { CaStdLinesRequestDTO } from "src/sm_client/app/common/dataservice/dto/caStdLinesRequestDTO.model";
 import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
+import { isNullOrUndefined } from '../../../utils/objectUtils';
 
 @Component({
 	selector: 'ca-follow-up',
@@ -79,10 +80,12 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	changeDetectorRef: ChangeDetectorRef;
 	continueWithoutSaving: boolean;
 	prevFollowUpAttachGrp: number;
+    comingfromProcess: boolean = false;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 	@ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    
 	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
 		this.dataSegmentFindForm.componentSetter(element)
 	}
@@ -928,12 +931,20 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		this.domain.setProcessEnabled(!disabled);
 	}
 
-	process (reassignTo?: string) {
-        if ( this.validateCaFlw() ) {
-            this.saveData().then( () => {
-                this.processToWCL(reassignTo);
-            } );
+	async process (reassignTo?: string) : Promise<void> {
+        if(this.validateCaFlw())
+        {
+            this.comingfromProcess = true;
+            this.saveDatatoDB().then( async () => {
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                    this.validateRequiredFields().then((result: boolean) => {
+                        if(result){
+                            this.processToWCL(reassignTo);
+                        }
+                    })   
+            });
         }
+		return Promise.resolve();
     }
 
 	processToWCL (reassignTo?: string): void {
@@ -1119,59 +1130,72 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         }
     }
 
-	saveData ( cleanup: boolean = false ): Promise<void> {
-        if ( this.validateRequiredFields() ) {
-            return this.saveCustomElementsData().then(() => {
-                    let coRecordParams = lodash.clone( this.caRecord );
-                    coRecordParams.correct = lodash.clone(this.caRecord);
-                    this.formatDatesDB ( coRecordParams );
-                    this.formatDatesDB ( coRecordParams.correct );
-                    coRecordParams.loginId = this.userData.loginId;
-                    coRecordParams.isCaCreating = false;
-                    coRecordParams.isCaUpdating = true;
-                    coRecordParams.userAcceptedAllWarnings = true; // don't want server to validate Identification values again, which has both client & server warning validations
-                    coRecordParams.businessUnit = this.userData.businessUnit;
-                    coRecordParams.followupText = this.caRecord.followupText;
 
-                    this.domain.clearMemoText();
-
-                    if ( cleanup ) {
-                        super.saveAndCleanup( coRecordParams, cleanup );
-						return Promise.resolve();
-                    } else {
-                        return firstValueFrom(this.caFollowUpService.saveCaRecord( coRecordParams ))
-                            .then( data => {
-                                let message = data.message;
-                                if ( message ) {
-                                    if (this.vari[0][message]) {
-                                        this.warningMessage = this.vari[0][message];
+    async saveData(cleanup: boolean = false ): Promise<void>{
+        this.comingfromProcess = false;
+        this.validateRequiredFields().then((result: boolean) => {
+            if(result){
+                return this.saveDatatoDB(cleanup);
+            }else{
+                return Promise.resolve();
+            }
+        })   
+    }
+	 saveDatatoDB ( cleanup: boolean = false ): Promise<void> {
+                return this.saveCustomElementsData().then(() => {
+                        let coRecordParams = lodash.clone( this.caRecord );
+                        coRecordParams.correct = lodash.clone(this.caRecord);
+                        this.formatDatesDB ( coRecordParams );
+                        this.formatDatesDB ( coRecordParams.correct );
+                        coRecordParams.loginId = this.userData.loginId;
+                        coRecordParams.isCaCreating = false;
+                        coRecordParams.isCaUpdating = true;
+                        coRecordParams.userAcceptedAllWarnings = true; // don't want server to validate Identification values again, which has both client & server warning validations
+                        coRecordParams.businessUnit = this.userData.businessUnit;
+                        coRecordParams.followupText = this.caRecord.followupText;
+    
+                        this.domain.clearMemoText();
+    
+                        if ( cleanup ) {
+                            super.saveAndCleanup( coRecordParams, cleanup );
+                            return Promise.resolve();
+                        } else {
+                            return firstValueFrom(this.caFollowUpService.saveCaRecord( coRecordParams ))
+                                .then(data => {
+                                    let message = data.message;
+                                    if ( message ) {
+                                        if (this.vari[0][message]) {
+                                            this.warningMessage = this.vari[0][message];
+                                        } else {
+                                            this.warningMessage = message;
+                                        }
+                                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage , this.enums.MESSAGE_DIALOG_BOX.OK);
+                                        
                                     } else {
-                                        this.warningMessage = message;
+                                        this.updateDmWhereUsedList();
+                                        this.domain.setIsCaCreating( false );
+                                        this.domain.setIsCaUpdating( false );
+                                        this.caRecord = this.caData.caResults = lodash.clone( data.caRecord );
+                                        this.prevFollowUpAttachGrp = this.caRecord?.attachGrpFlw;
+                                        this.domain.setCaRecord( this.caRecord );
+                                        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
+                                            this.unlockCa(this.domain.getCaRecord().casn);
+                                        }
+                                        this.domain.setHeaderInfo( this.caRecord);
+                                        this.updateViews();
+                                        return Promise.resolve();
                                     }
-                                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                } else {
-									this.updateDmWhereUsedList();
-                                    this.domain.setIsCaCreating( false );
-                                    this.domain.setIsCaUpdating( false );
-                                    this.caRecord = this.caData.caResults = lodash.clone( data.caRecord );
-                                    this.prevFollowUpAttachGrp = this.caRecord?.attachGrpFlw;
-                                    this.domain.setCaRecord( this.caRecord );
-                                    if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
-                                        this.unlockCa(this.domain.getCaRecord().casn);
-                                    }
-                                    this.domain.setHeaderInfo( this.caRecord);
-                                    this.updateViews();
-                                }
-                            } );
-                    }
-                });
-        }
+                                } ); 
+                        }  
+                    }); 
+            
     }
 
-	validateRequiredFields () {
+	 validateRequiredFields () { 
         this.warningMessage = '';
         this.savedDataWarningMsgs = [];
 
+        return new Promise<boolean>((resolve, reject) => {
         if ( this.lookUpUIElementById.get("caFlwActionDue").isRequired && isNullOrEmpty( this.caRecord.caFlwActionDue ) ) {
             this.warningMessage = this.vari[0].ENTER_ACTION_DUE_DATE;
         }
@@ -1180,7 +1204,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         }
         if ( this.warningMessage ) {
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return false;
+            resolve(false);
         }
 
         // now create warning message list for "M" (warning message) types that can be skipped by user
@@ -1191,25 +1215,41 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         }
 
         if ( this.savedDataWarningMsgs.length > 0 ) {
-            this.showNextWarningMessage();
-            return false;
-        }
-
-        return true;
+             this.showNextWarningMessage();
+             resolve(false);
+        }  
+         resolve(true);
+        });
     }
 
-	showNextWarningMessage () {
+
+	 showNextWarningMessage () {
         if ( this.savedDataWarningMsgs.length ) {
             let key = this.savedDataWarningMsgs[0];
             this.focusId = key;
-            this.warningMessage = (key == "followupText") ? this.vari[0].YES_NO_VARIABLE_EMPTY : this.vari[0].YES_NO_VARIABLE;
-            this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0][this.lookUpUIElementById.get(key).displayLabelID] );
-			showModal('#warningMessYesNoCaFlw');
+            setTimeout(() => {
+                this.warningMessage = (key == "followupText") ? this.vari[0].YES_NO_VARIABLE_EMPTY : this.vari[0].YES_NO_VARIABLE;
+                this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0][this.lookUpUIElementById.get(key).displayLabelID] );
+               this.tipSharedService.messageDialogBoxService.show( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response =>{
+                if ( response == this.enums.MESSAGE_DIALOG_BOX.YES ) {
+                    let index = this.savedDataWarningMsgs.indexOf( this.focusId );
+                    if ( index > -1 ) {
+                        this.savedDataWarningMsgs.splice( index, 1 );
+                    }
+                    this.showNextWarningMessage();
+                } 
+               })
+            }, 0); 
             return false;
+          
         } else {
             this.userAcceptedClientWarnings = true;
-            this.saveData();
-            return true;
+            if(!this.comingfromProcess){
+                this.saveDatatoDB();
+            }else{
+                this.processToWCL();
+                return true;
+            }
         }
     }
 
@@ -1219,8 +1259,17 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             this.savedDataWarningMsgs.splice( index, 1 );
         }
 
-		hideModal('#warningMessYesNoCaFlw');
-        this.showNextWarningMessage();
+       this.closeModal().then((result: void) => {
+        this.showNextWarningMessage(); 
+       });
+        
+    }
+
+    closeModal() : Promise<void> {
+        return new Promise<void>((resolve) => {
+            hideModal('#warningMessYesNoCaFlw');
+            resolve();
+        });   
     }
 
     clickWarningNo () {
