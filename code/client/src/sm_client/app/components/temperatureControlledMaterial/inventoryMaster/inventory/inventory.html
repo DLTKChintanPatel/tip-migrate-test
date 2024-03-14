@@ -61,7 +61,7 @@
                 <!-- <span class="required">*</span> -->
             </div>
             <div class="row">
-                <input [disabled]="disableFldBasedOnCondition() || record.receiverNumber || !isNullOrEmpty(record.poNumber) || domain.partNumberOnly || domain.supplierRestricted" id="woInput"
+                <input [disabled]="isWorkOrderDisabled()" id="woInput"
                         (ngModelChange)="dataChanged();clearWorkOrderFields();" class="form-control" type="text"
                         [(ngModel)]="record.workOrder"  maxlength="50"
                         (blur)="findWoOnBlur()"
@@ -70,7 +70,7 @@
                             <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}">{{mruData}}</option>
                         </datalist>
                         <span
-                [hidden]="disableFldBasedOnCondition() || record.receiverNumber || poNumChanged || domain.supplierRestricted"
+                [hidden]="isWorkOrderDisabled() || poNumChanged"
                 (click)="openWorkOrderFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -100,13 +100,13 @@
                 <span class="required" [hidden]="disablePoNumberFields() || domain.partNumberOnly || isPoNumberFieldsEmpty()">*</span>
             </div>
             <div class="row">
-                <input [disabled]="disablePoNumberFields() || domain.partNumberOnly || domain.supplierRestricted" id="poNumberInput"
+                <input [disabled]="isPoNumberDisabled()" id="poNumberInput"
                        (ngModelChange)="dataChanged(); enableDisableWoRecFld();clearPoNumberFields(); " class="form-control" type="text"
                        [(ngModel)]="record.poNumber" maxlength="50"
                        (blur)="getDataByPoNumber()"
                        style="width:80%" name="poNumberInput" autocomplete="off"
                        [ngClass]="{'required-field': !disablePoNumberFields() && !isPoNumberFieldsEmpty()}" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:5')"><span
-                [hidden]="disablePoNumberFields()"
+                [hidden]="isPoNumberDisabled()"
                 (click)="openPoNumberFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -243,12 +243,12 @@
                     <span class="required" [hidden]="!domain.partNumberOnly || (!domain.newRecord && record.partNumber)">*</span>
                 </div>
                 <div class="row">
-                    <input class="form-control" [disabled]="!domain.partNumberOnly || (!domain.newRecord && record.partNumber) || disableFldBasedOnCondition()" capitalize="true" type="text" [(ngModel)]="record.partNumber" (ngModelChange)="clearPartNumberFields();"  (blur)="findPartNumberOnBlur()" id="partNumberInput" list="partNumberMRUList" style="width:80%" name="none" autocomplete="off"
+                    <input class="form-control" [disabled]="isPartNumberDisabled()" capitalize="true" type="text" [(ngModel)]="record.partNumber" (ngModelChange)="clearPartNumberFields();"  (blur)="findPartNumberOnBlur()" id="partNumberInput" list="partNumberMRUList" style="width:80%" name="none" autocomplete="off"
                     [ngClass]="{'required-field': domain.partNumberOnly && (domain.newRecord || !record.partNumber)}" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:16')">
                         <datalist id="partNumberMRUList">
                             <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
                         </datalist>
-                        <span [hidden]="disableFldBasedOnCondition() || !domain.partNumberOnly"
+                        <span [hidden]="isPartNumberDisabled()"
                         (click)="insertPartNumber()"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
