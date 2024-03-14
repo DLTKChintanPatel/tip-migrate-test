@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.StgWorkOrder" optimistic-lock="version" table="STG_WORK_ORDER">
+        <comment></comment>
+        <id name="workOrderId" type="long">
+            <column name="WORK_ORDER_ID" precision="10" scale="0" not-null="true"/>
+            <generator class="native">
+                <param name="sequence">STG_WORK_ORDER_SEQ</param>
+            </generator>
+        </id>
+        <property name="workOrder" type="string">
+            <column name="WORK_ORDER" length="50" not-null="true"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="partNumber" type="string">
+            <column name="PART_NUMBER" length="50"/>
+        </property>
+        <property name="orderQty" type="big_decimal">
+            <column name="ORDER_QTY" precision="14" scale="4"/>
+        </property>
+        <property name="project" type="string">
+            <column name="PROJECT" length="50"/>
+        </property>
+        <property name="planner" type="string">
+            <column name="PLANNER" length="12"/>
+        </property>
+        <property name="partRevision" type="string">
+            <column name="PART_REVISION" length="20"/>
+        </property>
+        <property name="transType" type="string">
+            <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
+        </property>
+        <property name="rStatus" type="string">
+            <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
+        </property>
+        <property name="partStdCost" type="big_decimal">
+            <column name="PART_STD_COST" precision="15" scale="4"/>
+        </property>
+        <property name="bomConfigId" type="string">
+            <column name="BOM_CONFIG_ID" length="20"/>
+        </property>
+        <property name="productGroup" type="string">
+            <column name="PRODUCT_GROUP" length="16"/>
+        </property>
+        <property name="productSubgroup" type="string">
+            <column name="PRODUCT_SUBGROUP" length="10"/>
+        </property>
+        <property name="fracasIdentifier" type="string">
+            <column name="FRACAS_IDENTIFIER" length="15"/>
+        </property>
+        <property name="actualCost" type="big_decimal">
+            <column name="ACTUAL_COST" precision="15" scale="4"/>
+        </property>
+        <property name="workSupervisor" type="string">
+            <column name="WORK_SUPERVISOR" length="8"/>
+        </property>
+        <property name="workOrderType" type="string">
+            <column name="WORK_ORDER_TYPE" length="10" not-null="true" default="'P'"/>
+        </property>
+        <property name="acctClassCode" type="string">
+            <column name="ACCT_CLASS_CODE" length="20"/>
+        </property>
+        <property name="repairNumber" type="string">
+            <column name="REPAIR_NUMBER" length="30"/>
+        </property>
+        <property name="workOrderStatus" type="string">
+            <column name="WORK_ORDER_STATUS" length="3" not-null="true" default="'REL'" />
+        </property>
+        <property name="warehouse" type="string">
+            <column name="WAREHOUSE" length="8"/>
+        </property>
+        <property name="totalIncurredCost" type="big_decimal">
+            <column name="TOTAL_INCURRED_COST" precision="15" scale="4"/>
+        </property>
+        <property name="contract" type="string">
+            <column name="CONTRACT" length="130"/>
+        </property>
+        <property name="jobDate" type="timestamp">
+            <column length="7" name="JOB_DATE"/>
+        </property>
+        <property name="schCompleteDate" type="timestamp">
+            <column length="7" name="SCH_COMPLETE_DATE"/>
+        </property>
+        <property name="configEffDate" type="timestamp">
+            <column length="7" name="CONFIG_EFF_DATE"/>
+        </property>
+                
+        <property name="errorCode" type="java.lang.Integer">
+            <column name="ERROR_CODE" precision="1" scale="0"/>
+        </property>
+        <property name="errorMsgClob" type="clob">
+            <column name="ERROR_MSG"/>
+        </property>
+        <property name="hostLastImportDate" type="timestamp">
+            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true" />
+        </property>
+        <property name="hostLastModifiedDate" type="timestamp">
+            <column length="7" name="HOST_LAST_MODIFIED_DATE"/>
+        </property>
+        <property name="hostMrpType" type="string">
+            <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'"/>
+        </property>
+        <property name="hostOrganization" type="string">
+            <column name="HOST_ORGANIZATION" length="10"/>
+        </property>
+        <property name="completionSubinventory" type="string">
+            <column name="COMPLETION_SUBINVENTORY" length="10"/>
+        </property>
+        <property name="planningGroup" type="string">
+            <column name="PLANNING_GROUP" length="30"/>
+        </property>
+        <property name="projectId" type="java.lang.Long">
+            <column name="PROJECT_ID" precision="10" scale="0"/>
+        </property>
+        <property name="taskId" type="java.lang.Long">
+            <column name="TASK_ID" precision="10" scale="0"/>
+        </property>
+        <property name="mrpRouteRev" type="string">
+            <column name="MRP_ROUTE_REV" length="20"/>
+        </property>
+        <property name="alternate" type="string">
+            <column name="ALTERNATE" length="60"/>
+        </property>
+        <property name="lotCode" type="string">
+            <column name="LOT_CODE" length="80"/>
+        </property>
+        <property name="hostWorkOrderPriority" type="java.lang.Long">
+            <column name="HOST_WORK_ORDER_PRIORITY" precision="10" scale="0"/>
+        </property>
+        <property name="workOrderNoteMtsn" type="long">
+            <column name="WORK_ORDER_NOTE_MTSN" not-null="true" precision="10" scale="0" default="0"/>
+        </property>
+        <property name="bldInvtAbbrv" type="string">
+            <column name="BLD_INVT_ABBRV" length="20"/>
+        </property>
+        <property name="bldProjAbbvr" type="string">
+            <column name="BLD_PROJ_ABBRV" length="6"/>
+        </property>
+        <property name="sasyInvtAbbrv" type="string">
+            <column name="SASY_INVT_ABBRV" length="20"/>
+        </property>
+        <property name="rmInvtAbbrv" type="string">
+            <column name="RM_INVT_ABBRV" length="20"/>
+        </property>
+        <property name="csInvtAbbrv" type="string">
+            <column name="CS_INVT_ABBRV" length="20"/>
+        </property>
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "STG_WORK_ORDER_PK" ON "STG_WORK_ORDER" ("WORK_ORDER_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+    <database-object>
+        <create>
+            CREATE  INDEX "STG_WORK_ORDER001" ON "STG_WORK_ORDER" ("WORK_ORDER", "BUSINESS_UNIT", "HOST_LAST_IMPORT_DATE", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE  INDEX "STG_WORK_ORDER002" ON "STG_WORK_ORDER" ("BUSINESS_UNIT", "TRANS_TYPE", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+    <create>
+      CREATE SEQUENCE  "STG_WORK_ORDER_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "STG_WORK_ORDER_SEQ_TR" 
+      BEFORE INSERT ON STG_WORK_ORDER
+      FOR EACH ROW 
+       WHEN ((NEW.WORK_ORDER_ID IS NULL) OR (NEW.WORK_ORDER_ID &lt; 1)) BEGIN
+       :NEW.WORK_ORDER_ID := STG_WORK_ORDER_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

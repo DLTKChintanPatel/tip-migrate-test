@@ -1,0 +1,60 @@
+[
+    {
+      "function": "nonconformance",
+      "displayKey" : "NONCONFORMANCE",
+      "id": "nc",
+      "columnDetails" : [
+            {
+              "id": "1",
+              "displayOrder": "1",
+              "tableName": "NONCONFORM",
+              "columnName": "NCSN",
+              "displayKey ": "NC_NUMBER",
+              "dataType": "Integer"
+            },
+            {
+              "id": "2",
+              "displayOrder": "2",
+              "tableName": "NONCONFORM",
+              "columnName": "NC_PN",
+              "displayKey ": "PART_NUMBER",
+              "dataType": "String"
+            },
+            {
+              "id": "3",
+              "displayOrder": "3",
+              "tableName": "NCLINE",
+              "columnName": "DEFECT_CODE",
+              "displayKey ": "DEFECT_CODE",
+              "dataType": "String",
+              "joinRequired" : "true",
+              "joinedTo" : "NONCONFORM",
+              "joinedColumns" : ["NCSN" , "BUSINESS_UNIT"]
+            }
+        ]
+    },
+    
+    {
+      "function": "corrective_action",
+      "displayKey" : "CORRECTIVE_ACTION",
+      "id": "ca",
+      "columnDetails" : [
+            {
+              "id": "3",
+              "displayOrder": "1",
+              "tableName": "CORRECT",
+              "columnName": "CA_WHO_RESP",
+              "displayKey ": "ASSIGNED_TO",
+              "dataType": "String"
+            },
+            {
+              "id": "4",
+              "displayOrder": "2",
+              "tableName": "CORRECT",
+              "columnName": "CA_WHO_REQ",
+              "displayKey ": "DUE_DATE",
+              "dataType": "Date"
+            }
+      ]
+    }
+] 

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GGrpToAttach" optimistic-lock="version" table="G_GRP_TO_ATTACH">
+        <comment>Global Attachment Group to Attachment Table.</comment>
+        <id name="gGrpToAttachPk" type="long">
+            <column name="G_GRP_TO_ATTACH_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">G_GRP_TO_ATTACH_SEQ</param>
+            </generator>
+        </id>
+        <property name="attachmentGrp" type="long">
+            <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0">
+                <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
+            </column>
+        </property>
+        <property name="atSn" type="long">
+            <column name="AT_SN" not-null="true" precision="10" scale="0">
+                <comment>A numerical value used to reference the attachment information.</comment>
+            </column>
+        </property>
+        <property name="atRev" type="long">
+            <column name="AT_REV" not-null="true" precision="10" scale="0">
+                <comment>Attachment Revision Number.</comment>
+            </column>
+        </property>
+        <property name="RStatus" type="string">
+            <column length="1" name="R_STATUS" not-null="true"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                    system.</comment>
+            </column>
+        </property>
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_GRP_TO_ATTACH_PK" ON "G_GRP_TO_ATTACH" ("G_GRP_TO_ATTACH_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_GRP_TO_ATTACH01" ON "G_GRP_TO_ATTACH" ("AT_SN", "ATTACHMENT_GRP", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_GRP_TO_ATTACH02" ON "G_GRP_TO_ATTACH" ("AT_SN", "AT_REV", "ATTACHMENT_GRP") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_GRP_TO_ATTACH03" ON "G_GRP_TO_ATTACH" ("ATTACHMENT_GRP") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "G_GRP_TO_ATTACH04" ON "G_GRP_TO_ATTACH" ("ATTACHMENT_GRP", "R_STATUS", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_GRP_TO_ATTACH_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "G_GRP_TO_ATTACH_TRG" 
+      BEFORE INSERT ON G_GRP_TO_ATTACH
+      FOR EACH ROW 
+       WHEN ((NEW.G_GRP_TO_ATTACH_PK IS NULL) OR (NEW.G_GRP_TO_ATTACH_PK &lt; 1)) BEGIN
+        :NEW.G_GRP_TO_ATTACH_PK := G_GRP_TO_ATTACH_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

@@ -1,0 +1,1 @@
+delete from AUTOTESTING.sr_del_scale;

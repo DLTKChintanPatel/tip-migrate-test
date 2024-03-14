@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="rskTaskPlanDetails" pageWidth="555" pageHeight="752" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="07cedfbd-6ff7-415a-b991-1baad712f7b4">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.4641000000000006"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="rskSummaryList" class="java.util.ArrayList"/>
+	<field name="rskTreeList" class="java.util.ArrayList"/>
+	<detail>
+		<band height="39" splitType="Immediate">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{rskTreeList} != null && !$F{rskTreeList}.isEmpty()]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="18" width="555" height="18" uuid="187af96e-8fb9-4274-9376-8f5edd968c7e"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{rskTreeList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["taskPlanSubReport.jasper"]]></subreportExpression>
+			</subreport>
+			<textField textAdjust="ScaleFont">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="1" width="555" height="16" backcolor="#A1A1A1" uuid="feddbe98-09ec-4386-ad17-1f2f91611de6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" markup="none">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Task Plan Summary"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="44">
+			<printWhenExpression><![CDATA[$F{rskTreeList}!=null  && !$F{rskTreeList}.isEmpty()]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="18" width="555" height="22" uuid="91171f1a-9958-4fa1-b85c-8a3cd03f8804"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{rskTreeList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["taskPlanDetailsL1.jasper"]]></subreportExpression>
+			</subreport>
+			<textField textAdjust="ScaleFont">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="1" width="555" height="16" backcolor="#A1A1A1" uuid="c5e495fd-3a3b-429a-b3c6-bf4ae9bb398b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" markup="none">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Task Plan Details"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="44">
+			<printWhenExpression><![CDATA[$F{rskTreeList}!=null  && !$F{rskTreeList}.isEmpty()]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="18" width="555" height="22" uuid="41a362a2-55f4-4699-8b7e-5042f7d9cc9b"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{rskTreeList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["taskPlanDetailsL2.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="44">
+			<printWhenExpression><![CDATA[$F{rskTreeList}!=null  && !$F{rskTreeList}.isEmpty()]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="18" width="555" height="22" uuid="6a30f7a2-034b-4143-9bb2-ff2f2bc6c038"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{rskTreeList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["taskPlanDetailsL3.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band>
+			<printWhenExpression><![CDATA[$F{rskTreeList}!=null  && !$F{rskTreeList}.isEmpty()]]></printWhenExpression>
+		</band>
+	</detail>
+</jasperReport>

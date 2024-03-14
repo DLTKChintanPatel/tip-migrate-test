@@ -1,0 +1,69 @@
+// LINT_TAG B2A39B61968BB0C47D761839590439F44A0FB694A8A1E7BAC031DDB42C0A9D1E
+package com.tiptech.tipqadatamodel.util;
+
+import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+@Repository(value = "CodeMaintenanceUtilDAO")
+@Transactional
+public class CodeMaintenanceUtilDAO extends BaseDAO {
+    
+    @Autowired
+    SessionFactory sessionFactory;
+    
+    public <T> T querySingleCode(Class<T> domain, String propertyName, Object propertyValue, Object businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, propertyName, propertyValue));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        return querySingle(domain, conditions);
+    }
+
+    public <T> T querySingleWithCompositeKeyField(Class<T> domain, String propertyName, Object propertyValue, Object businessUnit, String compositeIdName) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, propertyName, propertyValue, compositeIdName));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit, compositeIdName));
+        return querySingle(domain, conditions);
+    }
+
+
+    public <T> List<T> queryCode(Class<T> domain, String propertyName, Object propertyValue, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, propertyName, propertyValue));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        
+        List<T> result = queryList(domain, conditions);
+        return result;
+    }
+    
+    public <T> List<T> queryCodeWithCompositeKeyField(Class<T> domain, String propertyName, Object propertyValue, List<String> businessUnitList, String compositeKeyFieldName,
+                                                      boolean isPropertyPartOfCompositeKey) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        if(isPropertyPartOfCompositeKey) {
+            conditions.add(new QueryCondition(ConditionType.EQ, propertyName, propertyValue, compositeKeyFieldName));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.EQ, propertyName, propertyValue));
+        }
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList, compositeKeyFieldName));
+        return queryList(domain, conditions);
+    }
+    
+    public <T> List<T> queryWithMultipleProperty(Class<T> domain, Map<String, String> propertyPair, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        for (Map.Entry propertyValue : propertyPair.entrySet()) {
+            conditions.add(new QueryCondition(ConditionType.EQ, (String) propertyValue.getKey(), propertyValue.getValue()));
+        }
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        
+        List<T> result = queryList(domain, conditions);
+        return result;
+    }
+}

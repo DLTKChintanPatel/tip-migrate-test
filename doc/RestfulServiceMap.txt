@@ -1,0 +1,5096 @@
+TipQA Restful Service Map
+
+This document is subject to change without notice.  Please be sure to pull the most recent version from Basecamp.
+
+
+------------------------------------------------------------
+Login
+-----
+
+Endpoint: /login
+
+Example Endpoint URL: http://localhost:8080/TipQAWeb/login
+
+Request:
+{
+  "loginId": "jpc",
+  "password": "jpc"
+} 
+
+Response:
+{
+  "message": null,
+  "isAuthenticated": true,
+  "businessUnit": "DEM",
+  "masterBusinessUnit": null,
+  "restrictCustomer": null,
+  "restrictSupplier": "222",
+  "restrictSupplierSite": null,
+  "loginId": "jpc",
+  "lastName": "Chojnacki",
+  "firstName": "Jeff",
+  "securityGroupMap": {
+    "17": {
+      "acSecurityGroupPk": 17,
+      "securityGroup": "INUYASHA",
+      "securityDesc": null,
+      "businessUnit": "DEM",
+      "itarAllowFindPartForm": "T",
+      "itarAllowFindProcessForm": "T",
+      "allowDashboardConfig": "T",
+      "allowProprietaryAttachments": "T",
+      "allowDenyCaType": "F",
+      "allowDenyChType": "F",
+      "allowDenyDmType": "F",
+      "allowDenyNcType": "F",
+      "allowDenyAmType": "F",
+      "allowDenySprType": "F",
+      "allowEnterpriseIdChange": "T",
+      "allowToReprintSerialnum": "T",
+      "enablePartControl": "F",
+      "allowPartHoldRelease": "F",
+      "allowCombAccessToTooltypes": "F",
+      "allowWoCloseVerification": "T",
+      "allowAmUseCriteriaStatus": "F",
+      "allowGtUseCriteriaStatus": "F",
+      "allowIpUseCriteriaStatus": "F",
+      "allowRiUseCriteriaStatus": "F",
+      "allowViewArchive": "T",
+      "allowQueryLbuCodeMaint": "F",
+      "allowModifyAltOperation": "T",
+      "limitUserToCurrOp": "T",
+      "rstatus": "A"
+    },
+    "71": {
+      "acSecurityGroupPk": 71,
+      "securityGroup": "SUPERUSER",
+      "securityDesc": null,
+      "businessUnit": "DEM",
+      "itarAllowFindPartForm": "T",
+      "itarAllowFindProcessForm": "T",
+      "allowDashboardConfig": "T",
+      "allowProprietaryAttachments": "T",
+      "allowDenyCaType": "F",
+      "allowDenyChType": "F",
+      "allowDenyDmType": "F",
+      "allowDenyNcType": "F",
+      "allowDenyAmType": "F",
+      "allowDenySprType": "F",
+      "allowEnterpriseIdChange": "T",
+      "allowToReprintSerialnum": "T",
+      "enablePartControl": "T",
+      "allowPartHoldRelease": "T",
+      "allowCombAccessToTooltypes": "T",
+      "allowWoCloseVerification": "T",
+      "allowAmUseCriteriaStatus": "F",
+      "allowGtUseCriteriaStatus": "F",
+      "allowIpUseCriteriaStatus": "T",
+      "allowRiUseCriteriaStatus": "F",
+      "allowViewArchive": "T",
+      "allowQueryLbuCodeMaint": "F",
+      "allowModifyAltOperation": "T",
+      "limitUserToCurrOp": "T",
+      "rstatus": "A"
+    },
+    "84": {
+      "acSecurityGroupPk": 84,
+      "securityGroup": "AAA",
+      "securityDesc": null,
+      "businessUnit": "DEM",
+      "itarAllowFindPartForm": "T",
+      "itarAllowFindProcessForm": "T",
+      "allowDashboardConfig": "T",
+      "allowProprietaryAttachments": "T",
+      "allowDenyCaType": "F",
+      "allowDenyChType": "F",
+      "allowDenyDmType": "F",
+      "allowDenyNcType": "F",
+      "allowDenyAmType": "F",
+      "allowDenySprType": "F",
+      "allowEnterpriseIdChange": "F",
+      "allowToReprintSerialnum": "F",
+      "enablePartControl": "F",
+      "allowPartHoldRelease": "F",
+      "allowCombAccessToTooltypes": "F",
+      "allowWoCloseVerification": "T",
+      "allowAmUseCriteriaStatus": "F",
+      "allowGtUseCriteriaStatus": "F",
+      "allowIpUseCriteriaStatus": "F",
+      "allowRiUseCriteriaStatus": "F",
+      "allowViewArchive": "T",
+      "allowQueryLbuCodeMaint": "F",
+      "allowModifyAltOperation": "T",
+      "limitUserToCurrOp": "T",
+      "rstatus": "A"
+    }
+  },
+  "menuAccessMap": {
+    "frmNcProcess": {
+      "accessType": "E",
+      "menuItem": "frmNcProcess",
+      "moduleType": "NC",
+      "parentMenuId": 65
+    },
+    "tsApprovals": {
+      "accessType": "E",
+      "menuItem": "tsApprovals",
+      "moduleType": "CA",
+      "parentMenuId": 336
+    },
+    "frmCalcRating": {
+      "accessType": "E",
+      "menuItem": "frmCalcRating",
+      "moduleType": "SR",
+      "parentMenuId": 3
+    },
+    "tsSummary": {
+      "accessType": "E",
+      "menuItem": "tsSummary",
+      "moduleType": "PS",
+      "parentMenuId": 7
+    },
+    "tsPnCertifications": {
+      "accessType": "E",
+      "menuItem": "tsPnCertifications",
+      "moduleType": "SR",
+      "parentMenuId": 7
+    },
+    "tsCreatePreNew": {
+      "accessType": "E",
+      "menuItem": "tsCreatePreNew",
+      "moduleType": "NC",
+      "parentMenuId": 349
+    },
+    "tsDiscrepancy": {
+      "accessType": "E",
+      "menuItem": "tsDiscrepancy",
+      "moduleType": "CA",
+      "parentMenuId": 336
+    },
+    "tsStatusUpdates": {
+      "accessType": "E",
+      "menuItem": "tsStatusUpdates",
+      "moduleType": "SR",
+      "parentMenuId": 7
+    },
+    "frmSupplier": {
+      "accessType": "E",
+      "menuItem": "frmSupplier",
+      "moduleType": "SR",
+      "parentMenuId": 3
+    },
+    "frmRiPoLineItem": {
+      "accessType": "E",
+      "menuItem": "frmRiPoLineItem",
+      "moduleType": "SR",
+      "parentMenuId": 3
+    },
+    "tsDisposition": {
+      "accessType": "E",
+      "menuItem": "tsDisposition",
+      "moduleType": "NC",
+      "parentMenuId": 349
+    },
+    "tsCauseCorrect": {
+      "accessType": "E",
+      "menuItem": "tsCauseCorrect",
+      "moduleType": "CA",
+      "parentMenuId": 336
+    },
+    "tsProcessCapability": {
+      "accessType": "E",
+      "menuItem": "tsProcessCapability",
+      "moduleType": "SR",
+      "parentMenuId": 7
+    },
+    "tsCreatePrePredis": {
+      "accessType": "E",
+      "menuItem": "tsCreatePrePredis",
+      "moduleType": "NC",
+      "parentMenuId": 349
+    },
+    "tsAssocDox": {
+      "accessType": "E",
+      "menuItem": "tsAssocDox",
+      "moduleType": "SR",
+      "parentMenuId": 7
+    },
+    "tsClosure": {
+      "accessType": "E",
+      "menuItem": "tsClosure",
+      "moduleType": "CA",
+      "parentMenuId": 336
+    },
+    "frmCaProcess": {
+      "accessType": "E",
+      "menuItem": "frmCaProcess",
+      "moduleType": "CA",
+      "parentMenuId": 1
+    },
+    "frmRIInspect": {
+      "accessType": "E",
+      "menuItem": "frmRIInspect",
+      "moduleType": "RI",
+      "parentMenuId": 2
+    },
+    "tsFollowup": {
+      "accessType": "E",
+      "menuItem": "tsFollowup",
+      "moduleType": "CA",
+      "parentMenuId": 336
+    },
+    "tsCreatePreSupRvw": {
+      "accessType": "E",
+      "menuItem": "tsCreatePreSupRvw",
+      "moduleType": "NC",
+      "parentMenuId": 349
+    }
+  },
+  "allowDenyMap": {
+    "NCTypesClose": [
+      "PD",
+      "IP",
+      "RI",
+      "A2",
+      "AA",
+      "BP",
+      "JM",
+      "LP",
+      "LS",
+      "P4",
+      "PQ",
+      "PS",
+      "QS",
+      "RN",
+      "SD",
+      "SN",
+      "SR",
+      "X1",
+      "XM",
+      "A1",
+      "AD",
+      "CA",
+      "DN",
+      "ES",
+      "GF",
+      "IS",
+      "PH",
+      "PK",
+      "PR",
+      "RE",
+      "RG",
+      "RT",
+      "RV",
+      "SP",
+      "SU",
+      "AC",
+      "B1",
+      "B4",
+      "DD",
+      "EL",
+      "EP",
+      "FR",
+      "JJ",
+      "M2",
+      "MA",
+      "NM",
+      "P1",
+      "PB",
+      "PE",
+      "PF",
+      "PJ",
+      "RR",
+      "TD",
+      "TE",
+      "TK",
+      "VA",
+      "CC",
+      "CS",
+      "GG",
+      "GT",
+      "IY",
+      "JO",
+      "LC",
+      "LL",
+      "M3",
+      "P2",
+      "PO",
+      "VM",
+      "BK",
+      "CK",
+      "DL",
+      "GK",
+      "LB",
+      "MB",
+      "ME",
+      "MM",
+      "P3",
+      "P6",
+      "PG",
+      "QV",
+      "RM",
+      "SE",
+      "SQ",
+      "XX",
+      "ZA",
+      "ZP",
+      "B",
+      "B3",
+      "BA",
+      "CX",
+      "DE",
+      "DF",
+      "DH",
+      "EW",
+      "LI",
+      "PW",
+      "PZ",
+      "QU",
+      "RO",
+      "SC",
+      "IN",
+      "JC",
+      "LA",
+      "M1",
+      "MS",
+      "NV",
+      "PC",
+      "PI",
+      "PL",
+      "SF",
+      "SM",
+      "UA",
+      "AG",
+      "AI",
+      "B2",
+      "EC",
+      "ET",
+      "G",
+      "IR",
+      "JA",
+      "LD",
+      "NC",
+      "P5",
+      "PA",
+      "PP",
+      "RW",
+      "TS"
+    ],
+    "CATypesCreate": [
+      "SB",
+      "RA",
+      "JM",
+      "AA",
+      "VO",
+      "SU",
+      "ES",
+      "IS",
+      "TA",
+      "CA",
+      "TL",
+      "BH",
+      "EN",
+      "GF",
+      "TE",
+      "PB",
+      "QA",
+      "TK",
+      "JJ",
+      "VN",
+      "PD",
+      "VV",
+      "QB",
+      "CS",
+      "IY",
+      "MB",
+      "TT",
+      "SQ",
+      "QV",
+      "CP",
+      "BK",
+      "ZM",
+      "EA",
+      "LH",
+      "VL",
+      "QC",
+      "T",
+      "IA",
+      "SC",
+      "C",
+      "SA",
+      "LA",
+      "MQ",
+      "PC",
+      "QD",
+      "MO",
+      "CI",
+      "BI",
+      "AG",
+      "CR",
+      "FC",
+      "RW",
+      "TP",
+      "JA",
+      "TS",
+      "PA",
+      "F",
+      "TB"
+    ],
+    "NCTypesView": [
+      "PD",
+      "IP",
+      "RI",
+      "A2",
+      "AA",
+      "BP",
+      "JM",
+      "LP",
+      "LS",
+      "P4",
+      "PQ",
+      "PS",
+      "QS",
+      "RN",
+      "SD",
+      "SN",
+      "SR",
+      "X1",
+      "XM",
+      "A1",
+      "AD",
+      "CA",
+      "DN",
+      "ES",
+      "GF",
+      "IS",
+      "PH",
+      "PK",
+      "PR",
+      "RE",
+      "RG",
+      "RT",
+      "RV",
+      "SP",
+      "SU",
+      "AC",
+      "B1",
+      "B4",
+      "DD",
+      "EL",
+      "EP",
+      "FR",
+      "JJ",
+      "M2",
+      "MA",
+      "NM",
+      "P1",
+      "PB",
+      "PE",
+      "PF",
+      "PJ",
+      "RR",
+      "TD",
+      "TE",
+      "TK",
+      "VA",
+      "CC",
+      "CS",
+      "GG",
+      "GT",
+      "IY",
+      "JO",
+      "LC",
+      "LL",
+      "M3",
+      "P2",
+      "PO",
+      "VM",
+      "BK",
+      "CK",
+      "DL",
+      "GK",
+      "LB",
+      "MB",
+      "ME",
+      "MM",
+      "P3",
+      "P6",
+      "PG",
+      "QV",
+      "RM",
+      "SE",
+      "SQ",
+      "XX",
+      "ZA",
+      "ZP",
+      "B",
+      "B3",
+      "BA",
+      "CX",
+      "DE",
+      "DF",
+      "DH",
+      "EW",
+      "LI",
+      "PW",
+      "PZ",
+      "QU",
+      "RO",
+      "SC",
+      "IN",
+      "JC",
+      "LA",
+      "M1",
+      "MS",
+      "NV",
+      "PC",
+      "PI",
+      "PL",
+      "SF",
+      "SM",
+      "UA",
+      "AG",
+      "AI",
+      "B2",
+      "EC",
+      "ET",
+      "G",
+      "IR",
+      "JA",
+      "LD",
+      "NC",
+      "P5",
+      "PA",
+      "PP",
+      "RW",
+      "TS"
+    ],
+    "CATypesView": [
+      "SB",
+      "RA",
+      "JM",
+      "AA",
+      "VO",
+      "SU",
+      "ES",
+      "IS",
+      "TA",
+      "CA",
+      "TL",
+      "BH",
+      "EN",
+      "GF",
+      "TE",
+      "PB",
+      "QA",
+      "TK",
+      "JJ",
+      "VN",
+      "PD",
+      "VV",
+      "QB",
+      "CS",
+      "IY",
+      "MB",
+      "TT",
+      "SQ",
+      "QV",
+      "CP",
+      "BK",
+      "ZM",
+      "EA",
+      "LH",
+      "VL",
+      "QC",
+      "T",
+      "IA",
+      "SC",
+      "C",
+      "SA",
+      "LA",
+      "MQ",
+      "PC",
+      "QD",
+      "MO",
+      "CI",
+      "BI",
+      "AG",
+      "CR",
+      "FC",
+      "RW",
+      "TP",
+      "JA",
+      "TS",
+      "PA",
+      "F",
+      "TB"
+    ],
+    "CATypesClose": [
+      "SB",
+      "RA",
+      "JM",
+      "AA",
+      "VO",
+      "SU",
+      "ES",
+      "IS",
+      "TA",
+      "CA",
+      "TL",
+      "BH",
+      "EN",
+      "GF",
+      "TE",
+      "PB",
+      "QA",
+      "TK",
+      "JJ",
+      "VN",
+      "PD",
+      "VV",
+      "QB",
+      "CS",
+      "IY",
+      "MB",
+      "TT",
+      "SQ",
+      "QV",
+      "CP",
+      "BK",
+      "ZM",
+      "EA",
+      "LH",
+      "VL",
+      "QC",
+      "T",
+      "IA",
+      "SC",
+      "C",
+      "SA",
+      "LA",
+      "MQ",
+      "PC",
+      "QD",
+      "MO",
+      "CI",
+      "BI",
+      "AG",
+      "CR",
+      "FC",
+      "RW",
+      "TP",
+      "JA",
+      "TS",
+      "PA",
+      "F",
+      "TB"
+    ],
+    "NCTypesCreate": [
+      "PD",
+      "IP",
+      "RI",
+      "A2",
+      "AA",
+      "BP",
+      "JM",
+      "LP",
+      "LS",
+      "P4",
+      "PQ",
+      "PS",
+      "QS",
+      "RN",
+      "SD",
+      "SN",
+      "SR",
+      "X1",
+      "XM",
+      "A1",
+      "AD",
+      "CA",
+      "DN",
+      "ES",
+      "GF",
+      "IS",
+      "PH",
+      "PK",
+      "PR",
+      "RE",
+      "RG",
+      "RT",
+      "RV",
+      "SP",
+      "SU",
+      "AC",
+      "B1",
+      "B4",
+      "DD",
+      "EL",
+      "EP",
+      "FR",
+      "JJ",
+      "M2",
+      "MA",
+      "NM",
+      "P1",
+      "PB",
+      "PE",
+      "PF",
+      "PJ",
+      "RR",
+      "TD",
+      "TE",
+      "TK",
+      "VA",
+      "CC",
+      "CS",
+      "GG",
+      "GT",
+      "IY",
+      "JO",
+      "LC",
+      "LL",
+      "M3",
+      "P2",
+      "PO",
+      "VM",
+      "BK",
+      "CK",
+      "DL",
+      "GK",
+      "LB",
+      "MB",
+      "ME",
+      "MM",
+      "P3",
+      "P6",
+      "PG",
+      "QV",
+      "RM",
+      "SE",
+      "SQ",
+      "XX",
+      "ZA",
+      "ZP",
+      "B",
+      "B3",
+      "BA",
+      "CX",
+      "DE",
+      "DF",
+      "DH",
+      "EW",
+      "LI",
+      "PW",
+      "PZ",
+      "QU",
+      "RO",
+      "SC",
+      "IN",
+      "JC",
+      "LA",
+      "M1",
+      "MS",
+      "NV",
+      "PC",
+      "PI",
+      "PL",
+      "SF",
+      "SM",
+      "UA",
+      "AG",
+      "AI",
+      "B2",
+      "EC",
+      "ET",
+      "G",
+      "IR",
+      "JA",
+      "LD",
+      "NC",
+      "P5",
+      "PA",
+      "PP",
+      "RW",
+      "TS"
+    ],
+    "NCTypesEdit": [
+      "PD",
+      "IP",
+      "RI",
+      "A2",
+      "AA",
+      "BP",
+      "JM",
+      "LP",
+      "LS",
+      "P4",
+      "PQ",
+      "PS",
+      "QS",
+      "RN",
+      "SD",
+      "SN",
+      "SR",
+      "X1",
+      "XM",
+      "A1",
+      "AD",
+      "CA",
+      "DN",
+      "ES",
+      "GF",
+      "IS",
+      "PH",
+      "PK",
+      "PR",
+      "RE",
+      "RG",
+      "RT",
+      "RV",
+      "SP",
+      "SU",
+      "AC",
+      "B1",
+      "B4",
+      "DD",
+      "EL",
+      "EP",
+      "FR",
+      "JJ",
+      "M2",
+      "MA",
+      "NM",
+      "P1",
+      "PB",
+      "PE",
+      "PF",
+      "PJ",
+      "RR",
+      "TD",
+      "TE",
+      "TK",
+      "VA",
+      "CC",
+      "CS",
+      "GG",
+      "GT",
+      "IY",
+      "JO",
+      "LC",
+      "LL",
+      "M3",
+      "P2",
+      "PO",
+      "VM",
+      "BK",
+      "CK",
+      "DL",
+      "GK",
+      "LB",
+      "MB",
+      "ME",
+      "MM",
+      "P3",
+      "P6",
+      "PG",
+      "QV",
+      "RM",
+      "SE",
+      "SQ",
+      "XX",
+      "ZA",
+      "ZP",
+      "B",
+      "B3",
+      "BA",
+      "CX",
+      "DE",
+      "DF",
+      "DH",
+      "EW",
+      "LI",
+      "PW",
+      "PZ",
+      "QU",
+      "RO",
+      "SC",
+      "IN",
+      "JC",
+      "LA",
+      "M1",
+      "MS",
+      "NV",
+      "PC",
+      "PI",
+      "PL",
+      "SF",
+      "SM",
+      "UA",
+      "AG",
+      "AI",
+      "B2",
+      "EC",
+      "ET",
+      "G",
+      "IR",
+      "JA",
+      "LD",
+      "NC",
+      "P5",
+      "PA",
+      "PP",
+      "RW",
+      "TS"
+    ],
+    "CATypesEdit": [
+      "SB",
+      "RA",
+      "JM",
+      "AA",
+      "VO",
+      "SU",
+      "ES",
+      "IS",
+      "TA",
+      "CA",
+      "TL",
+      "BH",
+      "EN",
+      "GF",
+      "TE",
+      "PB",
+      "QA",
+      "TK",
+      "JJ",
+      "VN",
+      "PD",
+      "VV",
+      "QB",
+      "CS",
+      "IY",
+      "MB",
+      "TT",
+      "SQ",
+      "QV",
+      "CP",
+      "BK",
+      "ZM",
+      "EA",
+      "LH",
+      "VL",
+      "QC",
+      "T",
+      "IA",
+      "SC",
+      "C",
+      "SA",
+      "LA",
+      "MQ",
+      "PC",
+      "QD",
+      "MO",
+      "CI",
+      "BI",
+      "AG",
+      "CR",
+      "FC",
+      "RW",
+      "TP",
+      "JA",
+      "TS",
+      "PA",
+      "F",
+      "TB"
+    ]
+  }
+}
+
+------------------------------------------------------------
+Receiving Corrective Action
+---------------------------
+
+
+Endpoint: /receivingCorrectiveAction
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/receivingCorrectiveAction
+
+Request:
+{
+    "businessUnit": "DEM",
+    "restrictCustomer": "", -- or null works as well
+    "restrictSupplier": "222",
+    "restrictSupplierSite": "", -- or null works as well
+    "loginId": "vps",
+    "recordStatus": "Open"
+}
+
+Response:
+[
+    {
+        "siteCode": null,
+        "canumber": "FC00000063",
+        "businessUnit": "DEM",
+        "caType": "FC",
+        "caStatus": "NEW",
+        "caPn": "ASSEMBLY 2A",
+        "caDateCreat": 931842000000,
+        "caDateReq": 932014800000,
+        "processDateCls": null,
+        "caLocation": null,
+        "caProgramcode": null,
+        "caSummary": "Late Shipments"
+    },
+   {
+        "siteCode": "DFLT",
+        "canumber": "EA00000239",
+        "businessUnit": "DEM",
+        "caType": "EA",
+        "caStatus": "NEW",
+        "caPn": "ASSEMBLY 1A",
+        "caDateCreat": 1216739856000,
+        "caDateReq": 1220936400000,
+        "processDateCls": null,
+        "caLocation": "NORTHPORT FAC",
+        "caProgramcode": "MILITARY 1",
+        "caSummary": "This is a CA test"
+    }
+]
+
+-------------------------------------------------------
+Inspection Listing
+------------------
+
+Endpoint: /IPInspectionListing
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/IPInspectionListing
+
+Request:
+{
+	"businessUnit": "DEM",
+	"masterBusinessUnit": "MBU",
+	"orderNum": "IP WO"
+	"operation": "SIMPLE IP",
+	"stepOrder": null,
+	"subStepOrder": null,
+	"serials": ["B15060107", "B15060108", "B15060109", "B15060110"],
+	"ipType": "DEFAULT",
+	"lotQty": null,
+	"location": null,
+	"factory": null,
+	"workCenter": null,
+	"drawingRev": null,
+	"releaseNum": null,
+	"warehouse": null,
+	"programCode": null,
+	"processCodes": null
+}
+
+Response:
+[
+  {
+    "serialNum": "B15060107",
+    "ispn": 199,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 10,
+    "stepOrderSub": 1,
+    "dateInsp": 1433942922000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "lmh",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060108",
+    "ispn": 199,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 10,
+    "stepOrderSub": 1,
+    "dateInsp": 1433942922000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "lmh",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060109",
+    "ispn": 199,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 10,
+    "stepOrderSub": 1,
+    "dateInsp": 1433942922000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "lmh",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060110",
+    "ispn": 199,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 10,
+    "stepOrderSub": 1,
+    "dateInsp": 1433942922000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "lmh",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060107",
+    "ispn": 201,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 20,
+    "stepOrderSub": 1,
+    "dateInsp": 1433944284000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "jdj",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060108",
+    "ispn": 201,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 20,
+    "stepOrderSub": 1,
+    "dateInsp": 1433944284000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "jdj",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060109",
+    "ispn": 201,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 20,
+    "stepOrderSub": 1,
+    "dateInsp": 1433944284000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "jdj",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  },
+  {
+    "serialNum": "B15060110",
+    "ispn": 201,
+    "ispnStatus": "S",
+    "operationCode": "SIMPLE IP",
+    "stepOrder": 20,
+    "stepOrderSub": 1,
+    "dateInsp": 1433944284000,
+    "startedBy": "lmh",
+    "dateCompleted": null,
+    "inspBy": "jdj",
+    "partNumber": "SN",
+    "partDesc": "Part from SN storage."
+  }
+]
+
+
+-------------------------------------------------------
+Inspection 
+------------------
+
+Endpoint: /IPInspection
+
+Example Endpoint URL: http://localhost:8080/TipQAWeb/IPInspection
+
+Request:
+{
+    "businessUnit": "DEM",
+    "masterBusinessUnit": "MBU",
+    "orderNum": "BOB100",
+    "operation": "0300",
+    "stepOrder": 1,
+    "subStepOrder": 1,
+    "serials": ["B15060107", "B15060108", "B15060109", "B15060110"],
+    "ipType": "DEFAULT",
+    "lotQty": 1,
+    "location": null,
+    "factory": null,
+    "workCenter": null,
+    "drawingRev": null,
+    "releaseNum": null,
+    "warehouse": null,
+    "programCode": null,
+    "processCodes": ["CLEAN","EXTERNAL"],
+    "partGroup": null,
+  	"commRefNum": "4GL",
+    "restrictCustomer": "N/A",
+    "restrictSupplier": "222",
+    "restrictSupplierSite": null,
+    "loginId": "vps",
+    "lastName": "Systems",
+    "firstName": "Portal",
+    "securityGroupMap": {
+        "80": {
+            "acSecurityGroupPk": 80,
+            "securityGroup": "SUPPLIER",
+            "securityDesc": null,
+            "businessUnit": "DEM",
+            "itarAllowFindPartForm": "T",
+            "itarAllowFindProcessForm": "T",
+            "allowDashboardConfig": "F",
+            "allowProprietaryAttachments": "F",
+            "allowDenyCaType": "F",
+            "allowDenyChType": "F",
+            "allowDenyDmType": "F",
+            "allowDenyNcType": "F",
+            "allowDenyAmType": "F",
+            "allowDenySprType": "F",
+            "allowEnterpriseIdChange": "F",
+            "allowToReprintSerialnum": "F",
+            "enablePartControl": "F",
+            "allowPartHoldRelease": "F",
+            "allowCombAccessToTooltypes": "F",
+            "allowWoCloseVerification": "T",
+            "allowAmUseCriteriaStatus": "F",
+            "allowGtUseCriteriaStatus": "F",
+            "allowIpUseCriteriaStatus": "F",
+            "allowRiUseCriteriaStatus": "F",
+            "allowViewArchive": "T",
+            "allowQueryLbuCodeMaint": "F",
+            "allowModifyAltOperation": "T",
+            "limitUserToCurrOp": "T",
+            "rstatus": "A"
+        }
+    }
+}
+Response:
+{
+    "message": null,
+    "isAuthenticated": false,
+    "businessUnit": "DEM",
+    "masterBusinessUnit": "MBU",
+    "restrictCustomer": "N/A",
+    "restrictSupplier": "222",
+    "restrictSupplierSite": null,
+    "activateSupplierBySiteCode": false,
+    "loginId": "vps",
+    "lastName": "Systems",
+    "firstName": "Portal",
+    "securityGroupMap": {
+        "80": {
+            "acSecurityGroupPk": 80,
+            "securityGroup": "SUPPLIER",
+            "securityDesc": null,
+            "businessUnit": "DEM",
+            "itarAllowFindPartForm": "T",
+            "itarAllowFindProcessForm": "T",
+            "allowDashboardConfig": "F",
+            "allowProprietaryAttachments": "F",
+            "allowDenyCaType": "F",
+            "allowDenyChType": "F",
+            "allowDenyDmType": "F",
+            "allowDenyNcType": "F",
+            "allowDenyAmType": "F",
+            "allowDenySprType": "F",
+            "allowEnterpriseIdChange": "F",
+            "allowToReprintSerialnum": "F",
+            "enablePartControl": "F",
+            "allowPartHoldRelease": "F",
+            "allowCombAccessToTooltypes": "F",
+            "allowWoCloseVerification": "T",
+            "allowAmUseCriteriaStatus": "F",
+            "allowGtUseCriteriaStatus": "F",
+            "allowIpUseCriteriaStatus": "F",
+            "allowRiUseCriteriaStatus": "F",
+            "allowViewArchive": "T",
+            "allowQueryLbuCodeMaint": "F",
+            "allowModifyAltOperation": "T",
+            "limitUserToCurrOp": "T",
+            "rstatus": "A"
+        }
+    },
+    "menuAccessMap": null,
+    "allowDenyMap": null,
+    "orderNum": "BOB100",
+    "partNumber": "20-8988",
+    "partRevision": "A",
+    "dueDate": null,
+    "orderDate": "2002-06-12",
+    "project": null,
+    "contract": null,
+    "partPlanner": null,
+    "workSupervisor": null,
+    "fracasIdentifier": null,
+    "productGroup": null,
+    "productSubgroup": null,
+    "hostOrganization": null,
+    "customerNumber": null,
+    "operation": "0300",
+    "stepOrder": 1,
+    "subStepOrder": 1,
+    "serialList": [
+        "B15060107",
+        "B15060108",
+        "B15060109",
+        "B15060110"
+    ],
+    "ipType": "DEFAULT",
+    "lotQty": 1,
+    "location": null,
+    "factory": null,
+    "workCenter": null,
+    "drawingRev": null,
+    "releaseNum": null,
+    "warehouse": null,
+    "programCode": null,
+    "processCodeList": [
+        "CLEAN",
+        "EXTERNAL"
+    ],
+    "specificCriteriaDTOList": [
+        {
+            "critSN": 24,
+            "critCode": "COMMON7",
+            "critType": "Process Code",
+            "critRev": 1,
+            "critDesc": "COMMON7",
+            "blankCritDesc": null,
+            "businessUnit": "DEM",
+            "originatingBusinessUnit": null,
+            "revision": 0,
+            "loginID": null,
+            "skillLevel": null,
+            "sampleSize": 0,
+            "measurementRequired": false,
+            "toleranceType": "T",
+            "measurementType": "A",
+            "preloadQtyType": "1",
+            "numberRowsPerPiece": null,
+            "specMin": null,
+            "specMax": null,
+            "target": null,
+            "measure": null,
+            "attribute": null,
+            "numResultSN": null,
+            "serialNumber": null,
+            "piece": null,
+            "passQty": 0,
+            "failQty": 0,
+            "operationStatus": null,
+            "defectCode": null,
+            "result": null,
+            "resultMTSN": null,
+            "instructions": null,
+            "instructionsMTSN": null,
+            "blankInstructionsMTSN": null,
+            "blankInstructions": null,
+            "revisionDate": null,
+            "critGroupOrder": 3,
+            "critCodeOrder": null,
+            "attachmentGrp": 0,
+            "periodType": null,
+            "internalCritType": "N",
+            "resultAttachmentGrp": null,
+            "attachmentGrpViewable": 0,
+            "whoModified": "bkb",
+            "dateModified": null,
+            "rowOrder": null,
+            "pk": 24
+        },
+        {
+            "critSN": 22,
+            "critCode": "COMMON5",
+            "critType": "Process Code",
+            "critRev": 1,
+            "critDesc": "COMMON5",
+            "blankCritDesc": null,
+            "businessUnit": "DEM",
+            "originatingBusinessUnit": null,
+            "revision": 0,
+            "loginID": null,
+            "skillLevel": null,
+            "sampleSize": 0,
+            "measurementRequired": false,
+            "toleranceType": "T",
+            "measurementType": "A",
+            "preloadQtyType": "1",
+            "numberRowsPerPiece": null,
+            "specMin": null,
+            "specMax": null,
+            "target": null,
+            "measure": null,
+            "attribute": null,
+            "numResultSN": null,
+            "serialNumber": null,
+            "piece": null,
+            "passQty": 0,
+            "failQty": 0,
+            "operationStatus": null,
+            "defectCode": null,
+            "result": null,
+            "resultMTSN": null,
+            "instructions": null,
+            "instructionsMTSN": null,
+            "blankInstructionsMTSN": null,
+            "blankInstructions": null,
+            "revisionDate": null,
+            "critGroupOrder": 3,
+            "critCodeOrder": null,
+            "attachmentGrp": 0,
+            "periodType": null,
+            "internalCritType": "N",
+            "resultAttachmentGrp": null,
+            "attachmentGrpViewable": 0,
+            "whoModified": "bkb",
+            "dateModified": null,
+            "rowOrder": null,
+            "pk": 22
+        },
+        {
+            "critSN": 28,
+            "critCode": "CRIT01B",
+            "critType": "H",
+            "critRev": 6,
+            "critDesc": "IP Crit Test",
+            "blankCritDesc": null,
+            "businessUnit": "DEM",
+            "originatingBusinessUnit": "DEM",
+            "revision": 0,
+            "loginID": null,
+            "skillLevel": null,
+            "sampleSize": 1,
+            "measurementRequired": true,
+            "toleranceType": "U",
+            "measurementType": "V",
+            "preloadQtyType": "1",
+            "numberRowsPerPiece": 1,
+            "specMin": 1.611111,
+            "specMax": 5.111111,
+            "target": 2.111111,
+            "measure": null,
+            "attribute": null,
+            "numResultSN": null,
+            "serialNumber": null,
+            "piece": null,
+            "passQty": 0,
+            "failQty": 0,
+            "operationStatus": null,
+            "defectCode": null,
+            "result": null,
+            "resultMTSN": null,
+            "instructions": null,
+            "instructionsMTSN": null,
+            "blankInstructionsMTSN": null,
+            "blankInstructions": null,
+            "revisionDate": null,
+            "critGroupOrder": 1,
+            "critCodeOrder": null,
+            "attachmentGrp": 0,
+            "periodType": "Q",
+            "internalCritType": "N",
+            "resultAttachmentGrp": null,
+            "attachmentGrpViewable": 0,
+            "whoModified": "jdj",
+            "dateModified": null,
+            "rowOrder": null,
+            "pk": 28
+        },
+        {
+            "critSN": 17,
+            "critCode": "SDO4",
+            "critType": "Process Code",
+            "critRev": 1,
+            "critDesc": "TEST3",
+            "blankCritDesc": null,
+            "businessUnit": "DEM",
+            "originatingBusinessUnit": null,
+            "revision": 0,
+            "loginID": null,
+            "skillLevel": "TESTER",
+            "sampleSize": 0,
+            "measurementRequired": false,
+            "toleranceType": "T",
+            "measurementType": "A",
+            "preloadQtyType": "1",
+            "numberRowsPerPiece": null,
+            "specMin": null,
+            "specMax": null,
+            "target": null,
+            "measure": null,
+            "attribute": null,
+            "numResultSN": null,
+            "serialNumber": null,
+            "piece": null,
+            "passQty": 0,
+            "failQty": 0,
+            "operationStatus": null,
+            "defectCode": null,
+            "result": null,
+            "resultMTSN": null,
+            "instructions": null,
+            "instructionsMTSN": null,
+            "blankInstructionsMTSN": null,
+            "blankInstructions": null,
+            "revisionDate": null,
+            "critGroupOrder": 3,
+            "critCodeOrder": null,
+            "attachmentGrp": 0,
+            "periodType": null,
+            "internalCritType": "N",
+            "resultAttachmentGrp": null,
+            "attachmentGrpViewable": 0,
+            "whoModified": "bkb",
+            "dateModified": null,
+            "rowOrder": null,
+            "pk": 17
+        },
+        {
+            "critSN": 20,
+            "critCode": "COMMON3",
+            "critType": "Process Code",
+            "critRev": 1,
+            "critDesc": "COMMON3",
+            "blankCritDesc": null,
+            "businessUnit": "DEM",
+            "originatingBusinessUnit": null,
+            "revision": 0,
+            "loginID": null,
+            "skillLevel": null,
+            "sampleSize": 0,
+            "measurementRequired": false,
+            "toleranceType": "T",
+            "measurementType": "A",
+            "preloadQtyType": "1",
+            "numberRowsPerPiece": null,
+            "specMin": null,
+            "specMax": null,
+            "target": null,
+            "measure": null,
+            "attribute": null,
+            "numResultSN": null,
+            "serialNumber": null,
+            "piece": null,
+            "passQty": 0,
+            "failQty": 0,
+            "operationStatus": null,
+            "defectCode": null,
+            "result": null,
+            "resultMTSN": null,
+            "instructions": null,
+            "instructionsMTSN": null,
+            "blankInstructionsMTSN": null,
+            "blankInstructions": null,
+            "revisionDate": null,
+            "critGroupOrder": 3,
+            "critCodeOrder": null,
+            "attachmentGrp": 0,
+            "periodType": null,
+            "internalCritType": "N",
+            "resultAttachmentGrp": null,
+            "attachmentGrpViewable": 0,
+            "whoModified": "bkb",
+            "dateModified": null,
+            "rowOrder": null,
+            "pk": 20
+        },
+        {
+            "critSN": 28,
+            "critCode": "COMMON14",
+            "critType": "Process Code",
+            "critRev": 1,
+            "critDesc": "COMMON14",
+            "blankCritDesc": null,
+            "businessUnit": "DEM",
+            "originatingBusinessUnit": null,
+            "revision": 0,
+            "loginID": null,
+            "skillLevel": null,
+            "sampleSize": 0,
+            "measurementRequired": false,
+            "toleranceType": "T",
+            "measurementType": "A",
+            "preloadQtyType": "1",
+            "numberRowsPerPiece": null,
+            "specMin": null,
+            "specMax": null,
+            "target": null,
+            "measure": null,
+            "attribute": null,
+            "numResultSN": null,
+            "serialNumber": null,
+            "piece": null,
+            "passQty": 0,
+            "failQty": 0,
+            "operationStatus": null,
+            "defectCode": null,
+            "result": null,
+            "resultMTSN": null,
+            "instructions": null,
+            "instructionsMTSN": null,
+            "blankInstructionsMTSN": null,
+            "blankInstructions": null,
+            "revisionDate": null,
+            "critGroupOrder": 3,
+            "critCodeOrder": null,
+            "attachmentGrp": 0,
+            "periodType": null,
+            "internalCritType": "N",
+            "resultAttachmentGrp": null,
+            "attachmentGrpViewable": 0,
+            "whoModified": "bkb",
+            "dateModified": null,
+            "rowOrder": null,
+            "pk": 28
+        },
+        {
+            "critSN": 15,
+            "critCode": "SD01",
+            "critType": "Process Code",
+            "critRev": 4,
+            "critDesc": "Post Solder Insp",
+            "blankCritDesc": null,
+            "businessUnit": "DEM",
+            "originatingBusinessUnit": null,
+            "revision": 0,
+            "loginID": null,
+            "skillLevel": null,
+            "sampleSize": 1,
+            "measurementRequired": false,
+            "toleranceType": "T",
+            "measurementType": "A",
+            "preloadQtyType": "1",
+            "numberRowsPerPiece": null,
+            "specMin": null,
+            "specMax": null,
+            "target": null,
+            "measure": null,
+            "attribute": null,
+            "numResultSN": null,
+            "serialNumber": null,
+            "piece": null,
+            "passQty": 0,
+            "failQty": 0,
+            "operationStatus": null,
+            "defectCode": null,
+            "result": null,
+            "resultMTSN": null,
+            "instructions": null,
+            "instructionsMTSN": null,
+            "blankInstructionsMTSN": null,
+            "blankInstructions": null,
+            "revisionDate": null,
+            "critGroupOrder": 3,
+            "critCodeOrder": null,
+            "attachmentGrp": 72,
+            "periodType": null,
+            "internalCritType": "N",
+            "resultAttachmentGrp": null,
+            "attachmentGrpViewable": 0,
+            "whoModified": "jpc",
+            "dateModified": null,
+            "rowOrder": null,
+            "pk": 15
+        },
+        {
+            "critSN": 18,
+            "critCode": "SDO5",
+            "critType": "Process Code",
+            "critRev": 1,
+            "critDesc": "TEST4",
+            "blankCritDesc": null,
+            "businessUnit": "DEM",
+            "originatingBusinessUnit": null,
+            "revision": 0,
+            "loginID": null,
+            "skillLevel": null,
+            "sampleSize": 0,
+            "measurementRequired": false,
+            "toleranceType": "T",
+            "measurementType": "A",
+            "preloadQtyType": "1",
+            "numberRowsPerPiece": null,
+            "specMin": null,
+            "specMax": null,
+            "target": null,
+            "measure": null,
+            "attribute": null,
+            "numResultSN": null,
+            "serialNumber": null,
+            "piece": null,
+            "passQty": 0,
+            "failQty": 0,
+            "operationStatus": null,
+            "defectCode": null,
+            "result": null,
+            "resultMTSN": null,
+            "instructions": null,
+            "instructionsMTSN": null,
+            "blankInstructionsMTSN": null,
+            "blankInstructions": null,
+            "revisionDate": null,
+            "critGroupOrder": 3,
+            "critCodeOrder": null,
+            "attachmentGrp": 0,
+            "periodType": null,
+            "internalCritType": "N",
+            "resultAttachmentGrp": null,
+            "attachmentGrpViewable": 0,
+            "whoModified": "bkb",
+            "dateModified": null,
+            "rowOrder": null,
+            "pk": 18
+        },
+        {
+            "critSN": 19,
+            "critCode": "COMMON2",
+            "critType": "Process Code",
+            "critRev": 1,
+            "critDesc": "COMMON2",
+            "blankCritDesc": null,
+            "businessUnit": "DEM",
+            "originatingBusinessUnit": null,
+            "revision": 0,
+            "loginID": null,
+            "skillLevel": null,
+            "sampleSize": 0,
+            "measurementRequired": false,
+            "toleranceType": "T",
+            "measurementType": "A",
+            "preloadQtyType": "1",
+            "numberRowsPerPiece": null,
+            "specMin": null,
+            "specMax": null,
+            "target": null,
+            "measure": null,
+            "attribute": null,
+            "numResultSN": null,
+            "serialNumber": null,
+            "piece": null,
+            "passQty": 0,
+            "failQty": 0,
+            "operationStatus": null,
+            "defectCode": null,
+            "result": null,
+            "resultMTSN": null,
+            "instructions": null,
+            "instructionsMTSN": null,
+            "blankInstructionsMTSN": null,
+            "blankInstructions": null,
+            "revisionDate": null,
+            "critGroupOrder": 3,
+            "critCodeOrder": null,
+            "attachmentGrp": 0,
+            "periodType": null,
+            "internalCritType": "N",
+            "resultAttachmentGrp": null,
+            "attachmentGrpViewable": 0,
+            "whoModified": "bkb",
+            "dateModified": null,
+            "rowOrder": null,
+            "pk": 19
+        },
+        {
+            "critSN": 26,
+            "critCode": "COMMON12",
+            "critType": "Process Code",
+            "critRev": 2,
+            "critDesc": "COMMON12",
+            "blankCritDesc": null,
+            "businessUnit": "DEM",
+            "originatingBusinessUnit": null,
+            "revision": 0,
+            "loginID": null,
+            "skillLevel": null,
+            "sampleSize": 0,
+            "measurementRequired": false,
+            "toleranceType": "T",
+            "measurementType": "A",
+            "preloadQtyType": "1",
+            "numberRowsPerPiece": null,
+            "specMin": null,
+            "specMax": null,
+            "target": null,
+            "measure": null,
+            "attribute": null,
+            "numResultSN": null,
+            "serialNumber": null,
+            "piece": null,
+            "passQty": 0,
+            "failQty": 0,
+            "operationStatus": null,
+            "defectCode": null,
+            "result": null,
+            "resultMTSN": null,
+            "instructions": null,
+            "instructionsMTSN": null,
+            "blankInstructionsMTSN": null,
+            "blankInstructions": null,
+            "revisionDate": null,
+            "critGroupOrder": 3,
+            "critCodeOrder": null,
+            "attachmentGrp": 0,
+            "periodType": null,
+            "internalCritType": "N",
+            "resultAttachmentGrp": null,
+            "attachmentGrpViewable": 0,
+            "whoModified": "jpc",
+            "dateModified": null,
+            "rowOrder": null,
+            "pk": 26
+        },
+        {
+            "critSN": 23,
+            "critCode": "COMMON6",
+            "critType": "Process Code",
+            "critRev": 1,
+            "critDesc": "COMMON6",
+            "blankCritDesc": null,
+            "businessUnit": "DEM",
+            "originatingBusinessUnit": null,
+            "revision": 0,
+            "loginID": null,
+            "skillLevel": null,
+            "sampleSize": 0,
+            "measurementRequired": false,
+            "toleranceType": "T",
+            "measurementType": "A",
+            "preloadQtyType": "1",
+            "numberRowsPerPiece": null,
+            "specMin": null,
+            "specMax": null,
+            "target": null,
+            "measure": null,
+            "attribute": null,
+            "numResultSN": null,
+            "serialNumber": null,
+            "piece": null,
+            "passQty": 0,
+            "failQty": 0,
+            "operationStatus": null,
+            "defectCode": null,
+            "result": null,
+            "resultMTSN": null,
+            "instructions": null,
+            "instructionsMTSN": null,
+            "blankInstructionsMTSN": null,
+            "blankInstructions": null,
+            "revisionDate": null,
+            "critGroupOrder": 3,
+            "critCodeOrder": null,
+            "attachmentGrp": 0,
+            "periodType": null,
+            "internalCritType": "N",
+            "resultAttachmentGrp": null,
+            "attachmentGrpViewable": 0,
+            "whoModified": "bkb",
+            "dateModified": null,
+            "rowOrder": null,
+            "pk": 23
+        },
+        {
+            "critSN": 21,
+            "critCode": "COMMON4",
+            "critType": "Process Code",
+            "critRev": 1,
+            "critDesc": "COMMON4",
+            "blankCritDesc": null,
+            "businessUnit": "DEM",
+            "originatingBusinessUnit": null,
+            "revision": 0,
+            "loginID": null,
+            "skillLevel": null,
+            "sampleSize": 0,
+            "measurementRequired": false,
+            "toleranceType": "T",
+            "measurementType": "A",
+            "preloadQtyType": "1",
+            "numberRowsPerPiece": null,
+            "specMin": null,
+            "specMax": null,
+            "target": null,
+            "measure": null,
+            "attribute": null,
+            "numResultSN": null,
+            "serialNumber": null,
+            "piece": null,
+            "passQty": 0,
+            "failQty": 0,
+            "operationStatus": null,
+            "defectCode": null,
+            "result": null,
+            "resultMTSN": null,
+            "instructions": null,
+            "instructionsMTSN": null,
+            "blankInstructionsMTSN": null,
+            "blankInstructions": null,
+            "revisionDate": null,
+            "critGroupOrder": 3,
+            "critCodeOrder": null,
+            "attachmentGrp": 0,
+            "periodType": null,
+            "internalCritType": "N",
+            "resultAttachmentGrp": null,
+            "attachmentGrpViewable": 0,
+            "whoModified": "bkb",
+            "dateModified": null,
+            "rowOrder": null,
+            "pk": 21
+        },
+        {
+            "critSN": 14,
+            "critCode": "CT01",
+            "critType": "Process Code",
+            "critRev": 15,
+            "critDesc": "Conf Coating",
+            "blankCritDesc": null,
+            "businessUnit": "DEM",
+            "originatingBusinessUnit": null,
+            "revision": 0,
+            "loginID": null,
+            "skillLevel": null,
+            "sampleSize": 1,
+            "measurementRequired": false,
+            "toleranceType": "T",
+            "measurementType": "V",
+            "preloadQtyType": "M",
+            "numberRowsPerPiece": null,
+            "specMin": -0.00005,
+            "specMax": 0.00005,
+            "target": 0,
+            "measure": null,
+            "attribute": null,
+            "numResultSN": null,
+            "serialNumber": null,
+            "piece": null,
+            "passQty": 0,
+            "failQty": 0,
+            "operationStatus": null,
+            "defectCode": null,
+            "result": null,
+            "resultMTSN": null,
+            "instructions": null,
+            "instructionsMTSN": null,
+            "blankInstructionsMTSN": null,
+            "blankInstructions": null,
+            "revisionDate": null,
+            "critGroupOrder": 3,
+            "critCodeOrder": null,
+            "attachmentGrp": 37,
+            "periodType": null,
+            "internalCritType": "N",
+            "resultAttachmentGrp": null,
+            "attachmentGrpViewable": 0,
+            "whoModified": "jpc",
+            "dateModified": null,
+            "rowOrder": null,
+            "pk": 14
+        },
+        {
+            "critSN": 12,
+            "critCode": "VAL",
+            "critType": "Process Code",
+            "critRev": 17,
+            "critDesc": "Valid Paper 2",
+            "blankCritDesc": null,
+            "businessUnit": "DEM",
+            "originatingBusinessUnit": null,
+            "revision": 0,
+            "loginID": null,
+            "skillLevel": null,
+            "sampleSize": 1,
+            "measurementRequired": false,
+            "toleranceType": "D",
+            "measurementType": "V",
+            "preloadQtyType": "S",
+            "numberRowsPerPiece": 1,
+            "specMin": null,
+            "specMax": null,
+            "target": null,
+            "measure": null,
+            "attribute": null,
+            "numResultSN": null,
+            "serialNumber": null,
+            "piece": null,
+            "passQty": 0,
+            "failQty": 0,
+            "operationStatus": null,
+            "defectCode": null,
+            "result": null,
+            "resultMTSN": null,
+            "instructions": null,
+            "instructionsMTSN": null,
+            "blankInstructionsMTSN": null,
+            "blankInstructions": null,
+            "revisionDate": null,
+            "critGroupOrder": 3,
+            "critCodeOrder": null,
+            "attachmentGrp": 29,
+            "periodType": null,
+            "internalCritType": "N",
+            "resultAttachmentGrp": null,
+            "attachmentGrpViewable": 0,
+            "whoModified": "jdj",
+            "dateModified": null,
+            "rowOrder": null,
+            "pk": 12
+        },
+        {
+            "critSN": 25,
+            "critCode": "COMMON9",
+            "critType": "Process Code",
+            "critRev": 1,
+            "critDesc": "COMMON9",
+            "blankCritDesc": null,
+            "businessUnit": "DEM",
+            "originatingBusinessUnit": null,
+            "revision": 0,
+            "loginID": null,
+            "skillLevel": null,
+            "sampleSize": 0,
+            "measurementRequired": false,
+            "toleranceType": "T",
+            "measurementType": "A",
+            "preloadQtyType": "1",
+            "numberRowsPerPiece": null,
+            "specMin": null,
+            "specMax": null,
+            "target": null,
+            "measure": null,
+            "attribute": null,
+            "numResultSN": null,
+            "serialNumber": null,
+            "piece": null,
+            "passQty": 0,
+            "failQty": 0,
+            "operationStatus": null,
+            "defectCode": null,
+            "result": null,
+            "resultMTSN": null,
+            "instructions": null,
+            "instructionsMTSN": null,
+            "blankInstructionsMTSN": null,
+            "blankInstructions": null,
+            "revisionDate": null,
+            "critGroupOrder": 3,
+            "critCodeOrder": null,
+            "attachmentGrp": 0,
+            "periodType": null,
+            "internalCritType": "N",
+            "resultAttachmentGrp": null,
+            "attachmentGrpViewable": 0,
+            "whoModified": "bkb",
+            "dateModified": null,
+            "rowOrder": null,
+            "pk": 25
+        },
+        {
+            "critSN": 27,
+            "critCode": "COMMON13",
+            "critType": "Process Code",
+            "critRev": 1,
+            "critDesc": "COMMON13",
+            "blankCritDesc": null,
+            "businessUnit": "DEM",
+            "originatingBusinessUnit": null,
+            "revision": 0,
+            "loginID": null,
+            "skillLevel": null,
+            "sampleSize": 0,
+            "measurementRequired": false,
+            "toleranceType": "T",
+            "measurementType": "A",
+            "preloadQtyType": "1",
+            "numberRowsPerPiece": null,
+            "specMin": null,
+            "specMax": null,
+            "target": null,
+            "measure": null,
+            "attribute": null,
+            "numResultSN": null,
+            "serialNumber": null,
+            "piece": null,
+            "passQty": 0,
+            "failQty": 0,
+            "operationStatus": null,
+            "defectCode": null,
+            "result": null,
+            "resultMTSN": null,
+            "instructions": null,
+            "instructionsMTSN": null,
+            "blankInstructionsMTSN": null,
+            "blankInstructions": null,
+            "revisionDate": null,
+            "critGroupOrder": 3,
+            "critCodeOrder": null,
+            "attachmentGrp": 0,
+            "periodType": null,
+            "internalCritType": "N",
+            "resultAttachmentGrp": null,
+            "attachmentGrpViewable": 0,
+            "whoModified": "bkb",
+            "dateModified": null,
+            "rowOrder": null,
+            "pk": 27
+        }
+    ],
+    "serialNum": null,
+    "mrpStatus": "O",
+    "dateTransact": null,
+    "ipTransactSn": 0,
+    "ipTypeObj": {
+        "ipTypePk": 48,
+        "typeCode": "DEFAULT",
+        "typeRev": 98,
+        "typeDesc": "Default IP Type",
+        "typeOrder": 1,
+        "typeAdmin": "system",
+        "usingNcTrace": "T",
+        "dispIpNcBthHst": "N",
+        "holdOpenInMrb": "F",
+        "reqResultText": "N",
+        "reqPassFail": "M",
+        "alwPfEdAftMeas": "P",
+        "country": "USA",
+        "pnValidate": "O",
+        "contractValidate": "O",
+        "projectValidate": "O",
+        "snValidate": null,
+        "gageValidate": "O",
+        "srStatusNotify": null,
+        "srStatusPrevent": null,
+        "useDefIfnoCrit": "T",
+        "wcValidate": "O",
+        "woValidate": "O",
+        "allowModPartRev": "F",
+        "noCritCmnt1": "There are no electronic plans or procedures for this item",
+        "noCritCmnt2": "Revert to existing paper plans and procedures to complete",
+        "noCritCmnt3": "the operation(s).  Notify your supervisor no plans exist.",
+        "editExpirDate": "F",
+        "dfltNewInspType": "L",
+        "saveNumInIpSpc": "F",
+        "wdsBarCode": "F",
+        "revisionDate": "2015-06-08",
+        "revisedBy": "jmw",
+        "alwDtEntOnLot": "T",
+        "allowNcWoMrb": "F",
+        "lblPrntSetupCom": null,
+        "lblPrntActivPnt": null,
+        "prmptBfLblPrint": "F",
+        "dispLotNmbrLabl": "F",
+        "activateTimeTrac": "T",
+        "pgrpGrpOrd": 2,
+        "commGrpOrd": 4,
+        "specGrpOrd": 1,
+        "statusRequired": "F",
+        "factoryValidate": "O",
+        "asSampMthdDflt": null,
+        "asAqlDflt": null,
+        "inspTypeDflt": null,
+        "labelSn": 0,
+        "labelPrinter": null,
+        "labelPrompt": "F",
+        "prvntInspCmplt": "T",
+        "checkPartRev": "T",
+        "typeLotPopup": "N",
+        "frcCmpltLotPop": "F",
+        "operationValidate": "O",
+        "pcValidate": "O",
+        "lockProcessCode": "T",
+        "processGrpOrd": 3,
+        "prvntCmpltOnNcr": "T",
+        "useSerialFromSn": "T",
+        "programValidate": "O",
+        "locationValidate": "O",
+        "editPn": "T",
+        "partgroupValidate": "O",
+        "businessUnit": "DEM",
+        "allowDefectCode": "T",
+        "useDefectLocRel": "F",
+        "critInstToNc": "T",
+        "dfltCritStatus": null,
+        "requireSerialMeasurements": "T",
+        "forceWoSn": "T",
+        "commentsMtsn": 226,
+        "attachmentGrp": 0,
+        "critAutoSaveFreq": 1,
+        "critInstHeaderToNc": "T",
+        "critRmrkToNc": "T",
+        "critRmrkHeaderToNc": "T",
+        "allowCauseCode": "T",
+        "checkForOpenNc": "N",
+        "warnIpCantComplete": "F",
+        "warehouseValidate": "O",
+        "createSnTransRecord": "T",
+        "enableConfigUpdate": "T",
+        "preventCompleteWoNc": "T",
+        "pageHeaderMtsn": 919,
+        "pageFooterMtsn": 920,
+        "addPageHeader": "T",
+        "addPageFooter": "T",
+        "lockInspectedBy": "T",
+        "firstReceipt": "F",
+        "faiProcessType": "A",
+        "forceFiIfFirst": "T",
+        "notifyFai": "T",
+        "activateFaiRslt": "T",
+        "lockWorkSupervisorFld": "F",
+        "workSupervisorValidate": "O",
+        "createTraceableTransRecord": "T",
+        "createWorkorderTransRecord": "T",
+        "defaultReportLayout": "S",
+        "commCodeValidate": "D",
+        "hostOrderNumValidate": "O",
+        "plannerValidate": "D",
+        "manProcessRefValidate": "D",
+        "supplierPartNumValidate": "D",
+        "manPartNumValidate": "D",
+        "fracasIdValidate": "D",
+        "productGroupValidate": "O",
+        "productSubGroupValidate": "D",
+        "defPassCritFaiComplete": "F",
+        "prevFailCritFaiComplete": "F",
+        "reqInspectRemarkAttach": "F",
+        "filterOpcodeFindForm": "T",
+        "activateSupersededParts": "F",
+        "activateFaiButton": "F",
+        "useProcessToDefect": "F",
+        "dfltCritStatusOnPass": "COMP",
+        "dfltCritStatusOnFail": "COMP",
+        "activateCompReplacement": "F",
+        "defaultManProcRefToWo": "F",
+        "lockManProcRef": "F",
+        "salesOrdNumValidate": "O",
+        "salesOrdLineNumValidate": "O",
+        "firstArticleKeyRel": "O",
+        "operationGrpOrd": null,
+        "frcDefectCodeFailCrit": "N",
+        "editProject": "F",
+        "editContract": "F",
+        "useProjectToProgram": "F",
+        "requireStepOrder": "F",
+        "requireStepOrderSub": "F",
+        "rstatus": "A",
+        "rnmbrValidate": "M"
+    },
+    "ipSetup": {
+        "ipSetupPk": 280,
+        "ipsetupSn": 106,
+        "skipactive": "T",
+        "ignorePartRev": "T",
+        "revisionDate": "2015-06-05",
+        "revisedBy": "mwi",
+        "dfltKeyValue": "N/A",
+        "skipCoOfOrigin": "F",
+        "defUnits": "EAC",
+        "sampMthdDflt": "F",
+        "inspLevelDflt": "I",
+        "aqlDflt": null,
+        "dfltFirstarticle": "T",
+        "dfltLotByLot": "T",
+        "dfltRework": "T",
+        "dfltEngineering": "T",
+        "dfltClassification": "PROCESS",
+        "ipGoodRcpts": 2,
+        "ipGoodDays": 730,
+        "ncBadQty": 1,
+        "ncBadDays": null,
+        "dayOverrideTight": null,
+        "ipScrapRcpts": 2,
+        "ipScrapDays": 60,
+        "ipDfltInspLevel": "II",
+        "ipInitAutoLevel": "NORM",
+        "autoSampRunDate": "2015-12-08",
+        "z14StopSampling": "T",
+        "z14NumStopSamp": 10,
+        "z14InitSampLvl": "Z14N",
+        "lockoutZCritAql": "F",
+        "commentsMtsn": 793,
+        "attachmentGrp": 0,
+        "businessUnit": "DEM",
+        "reqCritApproval": "F",
+        "reqApprovalDiff": "F",
+        "approvalGroup": null,
+        "activateIpOffline": "T",
+        "pnValidate": "O",
+        "operationValidate": "O",
+        "partgroupValidate": "O",
+        "pcValidate": "N",
+        "toolNumbersEntered": "N",
+        "lockoutZCritInspLevel": "T",
+        "reqNewCritReadyAppr": "F",
+        "cleanDfltKeyValue": "N/A"
+    },
+    "partGroup": "DIODES-01",
+    "commRefNum": "HARDWARE",
+    "partCriticalityCode": "CATASTROPHIC",
+    "inspStatus": "S",
+    "fromHost": "F",
+    "isSerialized": "T",
+    "serializedFrmHst": "F",
+    "isLotControlled": "F",
+    "lotResultMtsn": 0,
+    "typeRev": 98,
+    "inspBy": "vps",
+    "startedBy": "vps",
+    "whoModified": "vps",
+    "rStatus": "A",
+    "attachmentGrp": 0,
+    "reinspect": "F",
+    "usedInZ14Samp": "F",
+    "isKeyDataModified": "F",
+    "checkedOut": "F",
+    "copiedOffline": "F",
+    "gOperationStatusList": [
+        {
+            "statusCode": "234234",
+            "statusCodeDesc": "234234234234234",
+            "riComplete": "F",
+            "ipComplete": "F",
+            "gtComplete": "F",
+            "amComplete": "F",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "qrs",
+            "dateModified": "2014-11-24",
+            "revision": 2,
+            "rstatus": "I",
+            "goperationStatusPk": 106
+        },
+        {
+            "statusCode": "28936",
+            "statusCodeDesc": "28936 critria status",
+            "riComplete": "T",
+            "ipComplete": "T",
+            "gtComplete": "T",
+            "amComplete": "T",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "T",
+            "excludeCriteriaReportsIp": "T",
+            "excludeCriteriaReportsRi": "T",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "T",
+            "suppressCriteriaMeasureRi": "T",
+            "whoModified": "qrs",
+            "dateModified": "2014-11-21",
+            "revision": 1,
+            "rstatus": "A",
+            "goperationStatusPk": 81
+        },
+        {
+            "statusCode": "342342",
+            "statusCodeDesc": "34234234",
+            "riComplete": "T",
+            "ipComplete": "F",
+            "gtComplete": "F",
+            "amComplete": "F",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "qrs",
+            "dateModified": "2014-11-24",
+            "revision": 3,
+            "rstatus": "A",
+            "goperationStatusPk": 107
+        },
+        {
+            "statusCode": "CALIBR",
+            "statusCodeDesc": "Calibration Criteria Status",
+            "riComplete": "T",
+            "ipComplete": "T",
+            "gtComplete": "T",
+            "amComplete": "T",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "system",
+            "dateModified": "2013-03-05",
+            "revision": 1,
+            "rstatus": "A",
+            "goperationStatusPk": 11
+        },
+        {
+            "statusCode": "COMP",
+            "statusCodeDesc": "Operation is complete as recorded",
+            "riComplete": "T",
+            "ipComplete": "T",
+            "gtComplete": "T",
+            "amComplete": "T",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "system",
+            "dateModified": "2013-03-05",
+            "revision": 1,
+            "rstatus": "A",
+            "goperationStatusPk": 6
+        },
+        {
+            "statusCode": "CST",
+            "statusCodeDesc": "criteria status",
+            "riComplete": "T",
+            "ipComplete": "T",
+            "gtComplete": "T",
+            "amComplete": "T",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "system",
+            "dateModified": "2013-03-05",
+            "revision": 1,
+            "rstatus": "A",
+            "goperationStatusPk": 12
+        },
+        {
+            "statusCode": "CSTA",
+            "statusCodeDesc": "criteria status",
+            "riComplete": "F",
+            "ipComplete": "F",
+            "gtComplete": "F",
+            "amComplete": "F",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "system",
+            "dateModified": "2013-03-05",
+            "revision": 1,
+            "rstatus": "A",
+            "goperationStatusPk": 15
+        },
+        {
+            "statusCode": "EQEQE",
+            "statusCodeDesc": "weqewweqeqwe",
+            "riComplete": "T",
+            "ipComplete": "T",
+            "gtComplete": "F",
+            "amComplete": "F",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "T",
+            "excludeCriteriaReportsRi": "T",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "T",
+            "whoModified": "qrs",
+            "dateModified": "2014-11-23",
+            "revision": 4,
+            "rstatus": "A",
+            "goperationStatusPk": 105
+        },
+        {
+            "statusCode": "FLAT",
+            "statusCodeDesc": "Flat Tire",
+            "riComplete": "T",
+            "ipComplete": "T",
+            "gtComplete": "T",
+            "amComplete": "T",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "T",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "T",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "jdj",
+            "dateModified": "2015-03-12",
+            "revision": 3,
+            "rstatus": "A",
+            "goperationStatusPk": 22
+        },
+        {
+            "statusCode": "HOLD",
+            "statusCodeDesc": "Operation On Hold Pending Resolution by Engineerin",
+            "riComplete": "F",
+            "ipComplete": "F",
+            "gtComplete": "F",
+            "amComplete": "F",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "system",
+            "dateModified": "2013-03-05",
+            "revision": 1,
+            "rstatus": "A",
+            "goperationStatusPk": 4
+        },
+        {
+            "statusCode": "INCOMP",
+            "statusCodeDesc": "Operation is Incomplete",
+            "riComplete": "F",
+            "ipComplete": "F",
+            "gtComplete": "F",
+            "amComplete": "F",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "system",
+            "dateModified": "2013-03-05",
+            "revision": 1,
+            "rstatus": "A",
+            "goperationStatusPk": 7
+        },
+        {
+            "statusCode": "MRB",
+            "statusCodeDesc": "Item was sent to MRB at this operation",
+            "riComplete": "F",
+            "ipComplete": "T",
+            "gtComplete": "F",
+            "amComplete": "F",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "system",
+            "dateModified": "2013-03-05",
+            "revision": 1,
+            "rstatus": "A",
+            "goperationStatusPk": 8
+        },
+        {
+            "statusCode": "N/A",
+            "statusCodeDesc": "Not Applicable to this activity",
+            "riComplete": "T",
+            "ipComplete": "T",
+            "gtComplete": "T",
+            "amComplete": "T",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "system",
+            "dateModified": "2013-03-05",
+            "revision": 1,
+            "rstatus": "A",
+            "goperationStatusPk": 9
+        },
+        {
+            "statusCode": "NEW LM",
+            "statusCodeDesc": "NEW LMH CODE",
+            "riComplete": "F",
+            "ipComplete": "F",
+            "gtComplete": "F",
+            "amComplete": "F",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "system",
+            "dateModified": "2013-03-05",
+            "revision": 1,
+            "rstatus": "A",
+            "goperationStatusPk": 2
+        },
+        {
+            "statusCode": "PK1",
+            "statusCodeDesc": "testaaaaa",
+            "riComplete": "F",
+            "ipComplete": "F",
+            "gtComplete": "F",
+            "amComplete": "F",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "mwi",
+            "dateModified": "2014-11-23",
+            "revision": 2,
+            "rstatus": "A",
+            "goperationStatusPk": 103
+        },
+        {
+            "statusCode": "SAM",
+            "statusCodeDesc": "I do not like green eggs and ham",
+            "riComplete": "F",
+            "ipComplete": "F",
+            "gtComplete": "F",
+            "amComplete": "F",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "tnp",
+            "dateModified": "2013-03-28",
+            "revision": 1,
+            "rstatus": "A",
+            "goperationStatusPk": 23
+        },
+        {
+            "statusCode": "SAMIAM",
+            "statusCodeDesc": "Have you ever tried them",
+            "riComplete": "F",
+            "ipComplete": "F",
+            "gtComplete": "F",
+            "amComplete": "F",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "tnp",
+            "dateModified": "2013-03-28",
+            "revision": 1,
+            "rstatus": "A",
+            "goperationStatusPk": 24
+        },
+        {
+            "statusCode": "SCRAP",
+            "statusCodeDesc": "Scrap per NC",
+            "riComplete": "F",
+            "ipComplete": "T",
+            "gtComplete": "F",
+            "amComplete": "F",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "system",
+            "dateModified": "2013-03-05",
+            "revision": 1,
+            "rstatus": "A",
+            "goperationStatusPk": 3
+        },
+        {
+            "statusCode": "SHINE",
+            "statusCodeDesc": "Shining of Jewels of Power",
+            "riComplete": "T",
+            "ipComplete": "T",
+            "gtComplete": "T",
+            "amComplete": "T",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "system",
+            "dateModified": "2013-03-05",
+            "revision": 1,
+            "rstatus": "A",
+            "goperationStatusPk": 16
+        },
+        {
+            "statusCode": "SKIP",
+            "statusCodeDesc": "Operation Step Is To Be Skipped",
+            "riComplete": "T",
+            "ipComplete": "T",
+            "gtComplete": "T",
+            "amComplete": "T",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "T",
+            "suppressCriteriaMeasureRi": "T",
+            "whoModified": "jmw",
+            "dateModified": "2015-06-12",
+            "revision": 2,
+            "rstatus": "A",
+            "goperationStatusPk": 5
+        },
+        {
+            "statusCode": "TBKCRI",
+            "statusCodeDesc": "test criteria status",
+            "riComplete": "T",
+            "ipComplete": "T",
+            "gtComplete": "T",
+            "amComplete": "T",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "system",
+            "dateModified": "2013-03-05",
+            "revision": 1,
+            "rstatus": "A",
+            "goperationStatusPk": 1
+        },
+        {
+            "statusCode": "TCS7.0",
+            "statusCodeDesc": "Testing Criteir status",
+            "riComplete": "T",
+            "ipComplete": "T",
+            "gtComplete": "T",
+            "amComplete": "T",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "T",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "jdj",
+            "dateModified": "2014-01-15",
+            "revision": 5,
+            "rstatus": "A",
+            "goperationStatusPk": 21
+        },
+        {
+            "statusCode": "V7.CST",
+            "statusCodeDesc": "test",
+            "riComplete": "F",
+            "ipComplete": "F",
+            "gtComplete": "F",
+            "amComplete": "F",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "T",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "jdj",
+            "dateModified": "2015-11-19",
+            "revision": 2,
+            "rstatus": "A",
+            "goperationStatusPk": 490
+        },
+        {
+            "statusCode": "W-SCAR",
+            "statusCodeDesc": "Windscar of the Tetsaiga",
+            "riComplete": "T",
+            "ipComplete": "T",
+            "gtComplete": "T",
+            "amComplete": "T",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "T",
+            "excludeCriteriaReportsIp": "T",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "system",
+            "dateModified": "2013-03-28",
+            "revision": 3,
+            "rstatus": "A",
+            "goperationStatusPk": 17
+        },
+        {
+            "statusCode": "WCRST",
+            "statusCodeDesc": "WDR-AM Criteria Status",
+            "riComplete": "F",
+            "ipComplete": "F",
+            "gtComplete": "F",
+            "amComplete": "F",
+            "businessUnit": "DEM",
+            "appliesToAm": "T",
+            "appliesToGt": "T",
+            "appliesToIp": "T",
+            "appliesToRi": "T",
+            "excludeCriteriaReportsAm": "F",
+            "excludeCriteriaReportsGt": "F",
+            "excludeCriteriaReportsIp": "F",
+            "excludeCriteriaReportsRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "whoModified": "system",
+            "dateModified": "2013-03-05",
+            "revision": 1,
+            "rstatus": "I",
+            "goperationStatusPk": 18
+        }
+    ],
+    "gSkillsToEmpList": [
+        {
+            "skillLevel": "28811T SKI",
+            "loginid": "vps",
+            "businessUnit": "DEM",
+            "dateSkillObtained": "2015-12-01",
+            "dateSkillExpires": "2016-12-14",
+            "revision": 3,
+            "dateExtended": null,
+            "reasonModified": "Test",
+            "dateModified": "2015-12-01",
+            "whoModified": "jpc",
+            "testScore": null,
+            "dateTested": null,
+            "testResult": null,
+            "skillRelMtsn": 0,
+            "attachmentGrp": 0,
+            "nextEscDate": "2016-12-15",
+            "lastEscLoginid": null,
+            "pisn": 63,
+            "skillReq": "F",
+            "courseOfStudy": null,
+            "schoolName": null,
+            "dateAttended": null,
+            "documentAchieved": null,
+            "designationAchieved": null,
+            "escsn": 6,
+            "origBusinessUnit": "DEM",
+            "rstatus": "A",
+            "gskillsToEmpPk": 1478
+        },
+        {
+            "skillLevel": "28811TS",
+            "loginid": "vps",
+            "businessUnit": "DEM",
+            "dateSkillObtained": "2015-12-01",
+            "dateSkillExpires": "2016-02-01",
+            "revision": 2,
+            "dateExtended": null,
+            "reasonModified": "Test",
+            "dateModified": "2015-12-01",
+            "whoModified": "jpc",
+            "testScore": "100",
+            "dateTested": "2015-12-01",
+            "testResult": "P",
+            "skillRelMtsn": 0,
+            "attachmentGrp": 0,
+            "nextEscDate": "2016-02-02",
+            "lastEscLoginid": null,
+            "pisn": 63,
+            "skillReq": "F",
+            "courseOfStudy": null,
+            "schoolName": null,
+            "dateAttended": null,
+            "documentAchieved": null,
+            "designationAchieved": null,
+            "escsn": 4,
+            "origBusinessUnit": "DEM",
+            "rstatus": "A",
+            "gskillsToEmpPk": 1479
+        },
+        {
+            "skillLevel": "16396",
+            "loginid": "vps",
+            "businessUnit": "DEM",
+            "dateSkillObtained": "2015-12-01",
+            "dateSkillExpires": "2016-12-01",
+            "revision": 2,
+            "dateExtended": null,
+            "reasonModified": "Prerequisite skill required",
+            "dateModified": "2015-12-01",
+            "whoModified": "jpc",
+            "testScore": "100",
+            "dateTested": "2015-12-01",
+            "testResult": "P",
+            "skillRelMtsn": null,
+            "attachmentGrp": 0,
+            "nextEscDate": "2016-12-02",
+            "lastEscLoginid": null,
+            "pisn": 63,
+            "skillReq": "T",
+            "courseOfStudy": null,
+            "schoolName": null,
+            "dateAttended": null,
+            "documentAchieved": null,
+            "designationAchieved": null,
+            "escsn": 2,
+            "origBusinessUnit": "DEM",
+            "rstatus": "A",
+            "gskillsToEmpPk": 1480
+        },
+        {
+            "skillLevel": "17586",
+            "loginid": "vps",
+            "businessUnit": "DEM",
+            "dateSkillObtained": "2015-12-01",
+            "dateSkillExpires": "2017-12-01",
+            "revision": 2,
+            "dateExtended": null,
+            "reasonModified": "Prerequisite skill required",
+            "dateModified": "2015-12-01",
+            "whoModified": "jpc",
+            "testScore": null,
+            "dateTested": null,
+            "testResult": null,
+            "skillRelMtsn": null,
+            "attachmentGrp": 0,
+            "nextEscDate": "2017-12-02",
+            "lastEscLoginid": null,
+            "pisn": 63,
+            "skillReq": "T",
+            "courseOfStudy": null,
+            "schoolName": null,
+            "dateAttended": null,
+            "documentAchieved": null,
+            "designationAchieved": null,
+            "escsn": 3,
+            "origBusinessUnit": "DEM",
+            "rstatus": "A",
+            "gskillsToEmpPk": 1481
+        },
+        {
+            "skillLevel": "TESTER",
+            "loginid": "vps",
+            "businessUnit": "DEM",
+            "dateSkillObtained": "2015-11-29",
+            "dateSkillExpires": "2017-12-12",
+            "revision": 2,
+            "dateExtended": null,
+            "reasonModified": "testing",
+            "dateModified": "2015-12-01",
+            "whoModified": "jpc",
+            "testScore": null,
+            "dateTested": null,
+            "testResult": null,
+            "skillRelMtsn": 0,
+            "attachmentGrp": 0,
+            "nextEscDate": "2017-12-13",
+            "lastEscLoginid": null,
+            "pisn": 63,
+            "skillReq": "F",
+            "courseOfStudy": null,
+            "schoolName": null,
+            "dateAttended": null,
+            "documentAchieved": null,
+            "designationAchieved": null,
+            "escsn": 7,
+            "origBusinessUnit": "DEM",
+            "rstatus": "A",
+            "gskillsToEmpPk": 1482
+        }
+    ]
+}
+
+
+
+-------------------------------------------------------
+WO Status
+------------------
+
+Endpoint: /getWOStatus
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/getWOStatus
+
+Request (IP):
+{
+  "businessUnit": "DEM",
+  "masterBusinessUnit": "MBU",
+  "orderNum": "IP WO",
+  "operation": "SIMPLE IP",
+  "stepOrder": 20,
+  "subStepOrder": 1,
+  "serials": [
+    "B15060107", "B15060108", "B15060109", "B15060110"
+  ],
+  "partNum": ""
+}
+
+Response:
+{
+    "ip": [
+        {
+            "serialNum": "B15060107",
+            "ipsn": 201,
+            "inspStatus": "S",
+            "operationCode": "SIMPLE IP",
+            "stepOrder": 20,
+            "subStepOrder": 1,
+            "dateInsp": 1433944284000,
+            "startedBy": "lmh",
+            "dateCompleted": null,
+            "inspBy": "jdj",
+            "partNumber": "SN",
+            "partDesc": "Part from SN storage.",
+            "ncNumber": null,
+            "ncStatus": null
+        },
+        {
+            "serialNum": "B15060110",
+            "ipsn": 201,
+            "inspStatus": "S",
+            "operationCode": "SIMPLE IP",
+            "stepOrder": 20,
+            "subStepOrder": 1,
+            "dateInsp": 1433944284000,
+            "startedBy": "lmh",
+            "dateCompleted": null,
+            "inspBy": "jdj",
+            "partNumber": "SN",
+            "partDesc": "Part from SN storage.",
+            "ncNumber": null,
+            "ncStatus": null
+        },
+        {
+            "serialNum": "B15060109",
+            "ipsn": 201,
+            "inspStatus": "S",
+            "operationCode": "SIMPLE IP",
+            "stepOrder": 20,
+            "subStepOrder": 1,
+            "dateInsp": 1433944284000,
+            "startedBy": "lmh",
+            "dateCompleted": null,
+            "inspBy": "jdj",
+            "partNumber": "SN",
+            "partDesc": "Part from SN storage.",
+            "ncNumber": null,
+            "ncStatus": null
+        },
+        {
+            "serialNum": "B15060108",
+            "ipsn": 201,
+            "inspStatus": "S",
+            "operationCode": "SIMPLE IP",
+            "stepOrder": 20,
+            "subStepOrder": 1,
+            "dateInsp": 1433944284000,
+            "startedBy": "lmh",
+            "dateCompleted": null,
+            "inspBy": "jdj",
+            "partNumber": "SN",
+            "partDesc": "Part from SN storage.",
+            "ncNumber": null,
+            "ncStatus": null
+        }
+    ],
+    "nc": [],
+    "tc": []
+}
+
+Request (NC):
+{
+  "businessUnit": "DEM",
+  "masterBusinessUnit": "MBU",
+  "orderNum": "J100714-01",
+  "operation": "INSP02",
+  "stepOrder": 10,
+  "subStepOrder": 1,
+  "serials": [
+    "1007-001", "1007-002", "1007-003", "1007-004", "1007-005"
+  ],
+  "partNum": ""
+}
+
+Response:
+{
+    "ip": [],
+    "nc": [
+        {
+            "sn": "1007-005",
+            "operationCode": "INSP02",
+            "stepOrder": 10,
+            "ncnumber": "JO00012550",
+            "ncStatus": "WD",
+            "ncDateCreat": 1412695950000,
+            "ncInspector": "jdj",
+            "ncDateCls": null,
+            "whoModified": "system"
+        },
+        {
+            "sn": "1007-004",
+            "operationCode": "INSP02",
+            "stepOrder": 10,
+            "ncnumber": "JO00012550",
+            "ncStatus": "WD",
+            "ncDateCreat": 1412695950000,
+            "ncInspector": "jdj",
+            "ncDateCls": null,
+            "whoModified": "system"
+        },
+        {
+            "sn": "1007-001",
+            "operationCode": "INSP02",
+            "stepOrder": 10,
+            "ncnumber": "JO00012550",
+            "ncStatus": "WD",
+            "ncDateCreat": 1412695950000,
+            "ncInspector": "jdj",
+            "ncDateCls": null,
+            "whoModified": "system"
+        },
+        {
+            "sn": "1007-002",
+            "operationCode": "INSP02",
+            "stepOrder": 10,
+            "ncnumber": "JO00012550",
+            "ncStatus": "WD",
+            "ncDateCreat": 1412695950000,
+            "ncInspector": "jdj",
+            "ncDateCls": null,
+            "whoModified": "system"
+        },
+        {
+            "sn": "1007-003",
+            "operationCode": "INSP02",
+            "stepOrder": 10,
+            "ncnumber": "JO00012550",
+            "ncStatus": "WD",
+            "ncDateCreat": 1412695950000,
+            "ncInspector": "jdj",
+            "ncDateCls": null,
+            "whoModified": "system"
+        }
+    ],
+    "tc": []
+}
+
+Request (TC):
+{
+  "businessUnit": "DEM",
+  "masterBusinessUnit": "MBU",
+  "orderNum": "W20345-2",
+  "operation": "",
+  "stepOrder": "",
+  "subStepOrder": "",
+  "serials": [
+    "20-002", "20-003", "20-001", "20-004"
+  ],
+  "partNum": ""
+}
+
+Response:
+{
+    "ip": [],
+    "nc": [],
+    "tc": [
+        {
+            "ulSerialNumber": "20-001",
+            "isConfigComplete": "F",
+            "deviceApproved": "F",
+            "ulOperation": "INSP01",
+            "dateModified": 1288733181000,
+            "whoModified": "jdj"
+        },
+        {
+            "ulSerialNumber": "20-002",
+            "isConfigComplete": "F",
+            "deviceApproved": "F",
+            "ulOperation": "INSP01",
+            "dateModified": 1288733181000,
+            "whoModified": "jdj"
+        },
+        {
+            "ulSerialNumber": "20-003",
+            "isConfigComplete": "F",
+            "deviceApproved": "F",
+            "ulOperation": "INSP01",
+            "dateModified": 1288733181000,
+            "whoModified": "jdj"
+        },
+        {
+            "ulSerialNumber": "20-004",
+            "isConfigComplete": "F",
+            "deviceApproved": "F",
+            "ulOperation": "INSP01",
+            "dateModified": 1288733181000,
+            "whoModified": "jdj"
+        }
+    ]
+}
+
+-----------------------
+Memo Hist Text
+------------------
+
+Endpoint: /getMemoHistText
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/getMemoHistTest
+
+Request:
+{
+    
+	"moduleType": "IP",
+
+	"businessUnit": "DEM",
+    
+	"mtsn": "420"
+
+}
+
+Response
+{
+  "message": null,
+  "isAuthenticated": false,
+  "businessUnit": null,
+  "masterBusinessUnit": null,
+  "restrictCustomer": null,
+  "restrictSupplier": null,
+  "restrictSupplierSite": null,
+  "activateSupplierBySiteCode": false,
+  "loginId": null,
+  "lastName": null,
+  "firstName": null,
+  "securityGroupMap": null,
+  "menuAccessMap": null,
+  "allowDenyMap": null,
+  "moduleType": null,
+  "rStatus": null,
+  "mtsn": 0,
+  "ipMemoTextPk": 0,
+  "text": "{\rtf1\ansi\ansicpg1252\deff0\deflang1033{\fonttbl{\f0\fnil MS Sans Serif;}}\r\n\viewkind4\uc1\pard\f0\fs16 1.  Compare the work data package presented with the material and validate:\r\n\par     a.  Work Order Quantity versus material issued is correct\r\n\par     b.  Sufficient Serial Numbers, if any, have been allocated to the work order\r\n\par     c.  Drawing package provided i1.  Compare the work data package presented with the material and validate:\r\n\par     d.  Job Work Instructions are current and complete to accomplish the task.\r\n\par 2.  Record results as acceptable if all items above are correct.\r\n\par 3.  Generate a Nonconformance type 'IP' for any or all items aboves for the work order and material in hand\r\n\par 4.  Contact your Supervisor if Job Work Instructions are not adequate to accomplish the task. \r\n\par  that are not correct.\r\n\par \r\n\par }\r\n\u0000\r\n"
+}
+
+-----------------------
+Find Person or Approval Group
+------------------
+
+Endpoint: /findPersonOrApprGrp
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/findPersonOrApprGrp
+
+Request:
+{
+
+    "searchItem": 1,
+
+    "moduleType": "",
+
+    "businessUnit": "DEM",
+
+    "masterBusinessUnit": "MBU",
+
+    "approvalGroup": "",
+
+    "description": null,
+
+    "loginId": "",
+
+    "firstName": "",
+
+    "lastName": "",
+
+    "department": "",
+
+    "email": ""
+
+}
+
+Response:
+{
+    "message": null,
+    "searchItem": 1,
+    "findPersonResponse": null,
+    "findApprGrpResponse": [
+        {
+            "approvalGroup": "16414GE",
+            "description": "GE Aviation issue",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "28827APP",
+            "description": "j",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "998.",
+            "description": "Test Approval Group 998.",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "999.",
+            "description": "www",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AC-01",
+            "description": "AC-TEST-Description",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AC-03",
+            "description": "AC-TEST-Description-M",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AC-04",
+            "description": "AC-TEST-Description",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AG-ASSY",
+            "description": "Approval Group - Assembly",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AG-DE",
+            "description": "Approval Group - Design Engineerin",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AG-ME",
+            "description": "Manufacturing Engineering",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AG-MS",
+            "description": "Approval Group - Machine Shop",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AG-QA",
+            "description": "Approval Group - Quality Assurance",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AG-RI",
+            "description": "Appoval Group - Receiving Inspection",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "AP16284",
+            "description": "Force Login ID Entry When Reassigning",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "APPROVER",
+            "description": null,
+            "loginId": null,
+            "businessUnit": "MBU"
+        },
+        {
+            "approvalGroup": "BAE_SBCH",
+            "description": "MBU Approval Group 4 RI",
+            "loginId": null,
+            "businessUnit": "MBU"
+        },
+        {
+            "approvalGroup": "BOBNEW",
+            "description": "Bob's New Group for testing 16457",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "CUSTOMER",
+            "description": "Customer - Gov't or Non Company Group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "DAEMON",
+            "description": "InuYasha approval group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "DBADMIN",
+            "description": "Database Administrator",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "DCHAPPRV",
+            "description": "DCH Test",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "DEMGAF",
+            "description": "Dem Approval Group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "DESIGN",
+            "description": "Design Engineering",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "DM",
+            "description": "Doc Management test group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "DOC RVW",
+            "description": "Documentation Review",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "ENGINEER",
+            "description": "Engineering Organization",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "ESAPPROV",
+            "description": "Escalation approval groups",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "ESCALATE",
+            "description": "User for Module Login ID Relation Test",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "FORCE",
+            "description": "Force Login ID to be used = T",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "GAF16457",
+            "description": "Test OT 16457",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "GAFAP",
+            "description": "test for ap group to WA",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "GETEST",
+            "description": "test for the approval group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "GTDESIGN",
+            "description": "Gage & Tool Design Engineering",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "INSTALL",
+            "description": "Installation approval for infrastructure",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "ISOAUDIT",
+            "description": "ISO 9001 Audit Group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "JDJTEST",
+            "description": "JDJ Test Approval  Group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "JDJTEST1",
+            "description": "JDJTEST1 Approval Group Desc",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "L3 TEST",
+            "description": "L3 Test Group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "MBUAG",
+            "description": "Master Approval Group",
+            "loginId": null,
+            "businessUnit": "MBU"
+        },
+        {
+            "approvalGroup": "MBUAPPRV",
+            "description": "MBU Test Approval Group - JDJ",
+            "loginId": null,
+            "businessUnit": "MBU"
+        },
+        {
+            "approvalGroup": "MBUDMAPV",
+            "description": "MBU DM Approval Group",
+            "loginId": null,
+            "businessUnit": "MBU"
+        },
+        {
+            "approvalGroup": "MBU_APPR",
+            "description": "MBU_APPR",
+            "loginId": null,
+            "businessUnit": "MBU"
+        },
+        {
+            "approvalGroup": "MBU_SECR",
+            "description": "MBU_SECR",
+            "loginId": null,
+            "businessUnit": "MBU"
+        },
+        {
+            "approvalGroup": "MFG",
+            "description": "Manufacturing Organization",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "MRKTNG",
+            "description": "Sales and Marketing",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "MTEST101",
+            "description": null,
+            "loginId": null,
+            "businessUnit": "MBU"
+        },
+        {
+            "approvalGroup": "MWI",
+            "description": "test",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "NOESCALA",
+            "description": "This was Grayed Out until after I posted",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "PROCURE",
+            "description": "Procurement Personnel",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "PRODINSP",
+            "description": "In Process Inspection Personnel",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "QAUTO",
+            "description": "Automation testing group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "QE",
+            "description": "Quality Engineer",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "QRS",
+            "description": "QRS Test Approval group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "QUALITY",
+            "description": "Quality Control/Assurance Organization",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "RECINSP",
+            "description": "Receiving Inspection",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "RECTEST",
+            "description": "Receiving Test Personnel",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "REWORK",
+            "description": "TEST REPAIR / REWORK",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "RI LIMIT",
+            "description": "RI with Limted Access",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "SAKAG1",
+            "description": "SAK AG test",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "SUPPORT",
+            "description": "Thanks for your Support",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "TAPP",
+            "description": "aptest",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "TAPPR",
+            "description": "test approval group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "TEST",
+            "description": "In Process Test Personnel",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "TEST101",
+            "description": "test",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "TESTGRP",
+            "description": "Test NC Login ID Relation",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "TIP EDU",
+            "description": "TIPQA Training and Education",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "TNPTEST",
+            "description": "Tonia Test Approval Group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "TOOLING",
+            "description": "Tooling Control",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "UKAPPROV",
+            "description": "U.K. Approval Group (MBU) Level",
+            "loginId": null,
+            "businessUnit": "MBU"
+        },
+        {
+            "approvalGroup": "VENDOR",
+            "description": "Supplier / Vendor Review",
+            "loginId": null,
+            "businessUnit": "DEM"
+        },
+        {
+            "approvalGroup": "WDRJOYFL",
+            "description": "Test Approval Group",
+            "loginId": null,
+            "businessUnit": "DEM"
+        }
+    ]
+}
+
+-----------------------
+Nonconformance List
+------------------
+
+Endpoint: /getNonconformanceList
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/getNonconformanceList
+
+Request:
+{
+
+    "businessUnit": "DEM",
+
+    "masterBusinessUnit": "MBU",
+
+    "orderNum": "J100714-01",
+
+    "operation": "INSP02",
+
+    "stepOrder": "10",
+
+    "subStepOrder": "1",
+
+    "partNum": "JDJTST01",
+
+    "serialsList": ["1007-001", "1007-002", "1007-003", "1007-004", "1007-005"]
+
+}
+
+Response:
+{
+    "nonconformanceList": [
+        {
+            "sn": "1007-005",
+            "ncnumber": "JO00012550",
+            "ncStatus": "WD",
+            "operationCode": "INSP02",
+            "stepOrder": 10,
+            "ncDateCreat": 1412695950000,
+            "ncInspector": "jdj",
+            "ncDateCls": null,
+            "whoModified": "system",
+            "ncPn": "JDJTST01",
+            "partDesc": "JDJ Test Part 01",
+            "subOrderOrder": 1
+        },
+        {
+            "sn": "1007-004",
+            "ncnumber": "JO00012550",
+            "ncStatus": "WD",
+            "operationCode": "INSP02",
+            "stepOrder": 10,
+            "ncDateCreat": 1412695950000,
+            "ncInspector": "jdj",
+            "ncDateCls": null,
+            "whoModified": "system",
+            "ncPn": "JDJTST01",
+            "partDesc": "JDJ Test Part 01",
+            "subOrderOrder": 1
+        },
+        {
+            "sn": "1007-001",
+            "ncnumber": "JO00012550",
+            "ncStatus": "WD",
+            "operationCode": "INSP02",
+            "stepOrder": 10,
+            "ncDateCreat": 1412695950000,
+            "ncInspector": "jdj",
+            "ncDateCls": null,
+            "whoModified": "system",
+            "ncPn": "JDJTST01",
+            "partDesc": "JDJ Test Part 01",
+            "subOrderOrder": 1
+        },
+        {
+            "sn": "1007-002",
+            "ncnumber": "JO00012550",
+            "ncStatus": "WD",
+            "operationCode": "INSP02",
+            "stepOrder": 10,
+            "ncDateCreat": 1412695950000,
+            "ncInspector": "jdj",
+            "ncDateCls": null,
+            "whoModified": "system",
+            "ncPn": "JDJTST01",
+            "partDesc": "JDJ Test Part 01",
+            "subOrderOrder": 1
+        },
+        {
+            "sn": "1007-003",
+            "ncnumber": "JO00012550",
+            "ncStatus": "WD",
+            "operationCode": "INSP02",
+            "stepOrder": 10,
+            "ncDateCreat": 1412695950000,
+            "ncInspector": "jdj",
+            "ncDateCls": null,
+            "whoModified": "system",
+            "ncPn": "JDJTST01",
+            "partDesc": "JDJ Test Part 01",
+            "subOrderOrder": 1
+        }
+    ]
+}
+
+-----------------------
+Traceable Configuration List
+------------------
+
+Endpoint: /getTraceableConfigurationList
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/getTraceableConfigurationList
+
+Request:
+{
+    "businessUnit": "DEM",
+    "masterBusinessUnit": "MBU",
+    "orderNum": "W20345-2",
+    "serialsList": [ "20-002", "20-003", "20-001", "20-004" ]
+}
+
+Response:
+{
+    "tclist": [
+        {
+            "ulSerialNumber": "20-001",
+            "ulOperation": "INSP01",
+            "isConfigComplete": "F",
+            "deviceApproved": "F",
+            "dateModified": 1288733181000,
+            "whoModified": "jdj",
+            "ulPartNumber": "20345-2",
+            "partDesc": "Test Part Serial number unique 2"
+        },
+        {
+            "ulSerialNumber": "20-002",
+            "ulOperation": "INSP01",
+            "isConfigComplete": "F",
+            "deviceApproved": "F",
+            "dateModified": 1288733181000,
+            "whoModified": "jdj",
+            "ulPartNumber": "20345-2",
+            "partDesc": "Test Part Serial number unique 2"
+        },
+        {
+            "ulSerialNumber": "20-003",
+            "ulOperation": "INSP01",
+            "isConfigComplete": "F",
+            "deviceApproved": "F",
+            "dateModified": 1288733181000,
+            "whoModified": "jdj",
+            "ulPartNumber": "20345-2",
+            "partDesc": "Test Part Serial number unique 2"
+        },
+        {
+            "ulSerialNumber": "20-004",
+            "ulOperation": "INSP01",
+            "isConfigComplete": "F",
+            "deviceApproved": "F",
+            "dateModified": 1288733181000,
+            "whoModified": "jdj",
+            "ulPartNumber": "20345-2",
+            "partDesc": "Test Part Serial number unique 2"
+        }
+    ]
+}
+
+-----------------------
+Common Criteria Lookup
+------------------
+
+Endpoint: /commonCriteriaLookup
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/commonCriteriaLookup
+
+Request:
+{
+
+    "businessUnit": "DEM",
+
+    "masterBusinessUnit": "MBU"
+
+}
+
+Response:
+{
+    "message": null,
+    "commonCriteriaList": [
+        {
+            "message": null,
+            "critCode": "AS9102 FORM 1",
+            "critDesc": "AS9102 Data Listing Form 1"
+        },
+        {
+            "message": null,
+            "critCode": "AS9102 FORM 2",
+            "critDesc": "AS9102 Data Listing Form 2"
+        },
+        {
+            "message": null,
+            "critCode": "AS9102 FORM 3",
+            "critDesc": "AS9102 Data Listing Form 3"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON CHAR",
+            "critDesc": "Common Criteria Acct Type Char"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON PROD",
+            "critDesc": "Common Criteria Product (dflt)"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON12",
+            "critDesc": "COMMON12"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON13",
+            "critDesc": "COMMON13"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON14",
+            "critDesc": "COMMON14"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON2",
+            "critDesc": "COMMON2"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON3",
+            "critDesc": "COMMON3"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON4",
+            "critDesc": "COMMON4"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON5",
+            "critDesc": "COMMON5"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON6",
+            "critDesc": "COMMON6"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON7",
+            "critDesc": "COMMON7"
+        },
+        {
+            "message": null,
+            "critCode": "COMMON9",
+            "critDesc": "COMMON9"
+        },
+        {
+            "message": null,
+            "critCode": "CT01",
+            "critDesc": "Conf Coating"
+        },
+        {
+            "message": null,
+            "critCode": "FAI P INSERT",
+            "critDesc": "Partial FAI w/ Inserted Criter"
+        },
+        {
+            "message": null,
+            "critCode": "GAF IP SAMPLE CODE",
+            "critDesc": "Test sampling method"
+        },
+        {
+            "message": null,
+            "critCode": "GAF1",
+            "critDesc": "test for attachments url"
+        },
+        {
+            "message": null,
+            "critCode": "HOLD STATUS",
+            "critDesc": "Part Number Control"
+        },
+        {
+            "message": null,
+            "critCode": "INSERT COMMON",
+            "critDesc": "insert common criteria"
+        },
+        {
+            "message": null,
+            "critCode": "INSERT MINI",
+            "critDesc": null
+        },
+        {
+            "message": null,
+            "critCode": "INSP02",
+            "critDesc": "Common Criteria w/max descript"
+        },
+        {
+            "message": null,
+            "critCode": "LILNELL'S TEST",
+            "critDesc": "MBU CHARACTERISTIC"
+        },
+        {
+            "message": null,
+            "critCode": "MBU CHARACTERISTIC",
+            "critDesc": "MBU CHARACTERISTIC"
+        },
+        {
+            "message": null,
+            "critCode": "MBU COMMON CRITERIA",
+            "critDesc": "CRITERIA 1"
+        },
+        {
+            "message": null,
+            "critCode": "MBU IP COMMON TEST",
+            "critDesc": "MBU IP COMMON TEST"
+        },
+        {
+            "message": null,
+            "critCode": "MBUCOMMONTEST1",
+            "critDesc": null
+        },
+        {
+            "message": null,
+            "critCode": "MONONOKE",
+            "critDesc": "MBU Common Criteria"
+        },
+        {
+            "message": null,
+            "critCode": "NEW 716 TEST",
+            "critDesc": "testing in 716"
+        },
+        {
+            "message": null,
+            "critCode": "OPERATION COMMONRELA",
+            "critDesc": "v7.6 release"
+        },
+        {
+            "message": null,
+            "critCode": "OPERATION TO COMT2",
+            "critDesc": null
+        },
+        {
+            "message": null,
+            "critCode": "PARTGROUPCOMMONRELAT",
+            "critDesc": "v7.6 part group common relatio"
+        },
+        {
+            "message": null,
+            "critCode": "PAUL",
+            "critDesc": null
+        },
+        {
+            "message": null,
+            "critCode": "PAUL TEST 2",
+            "critDesc": "test"
+        },
+        {
+            "message": null,
+            "critCode": "PAULTEST",
+            "critDesc": "Testing"
+        },
+        {
+            "message": null,
+            "critCode": "PAULTEST3",
+            "critDesc": "test"
+        },
+        {
+            "message": null,
+            "critCode": "PROCESSTOCOMMONCRITE",
+            "critDesc": "v7.6 release test"
+        },
+        {
+            "message": null,
+            "critCode": "PULSATE",
+            "critDesc": "Crit of the Shikon Jewel"
+        },
+        {
+            "message": null,
+            "critCode": "RADIATE",
+            "critDesc": "Passive escape of power"
+        },
+        {
+            "message": null,
+            "critCode": "REPORTS",
+            "critDesc": "Report Verification"
+        },
+        {
+            "message": null,
+            "critCode": "SAK1234",
+            "critDesc": null
+        },
+        {
+            "message": null,
+            "critCode": "SD01",
+            "critDesc": "Post Solder Insp"
+        },
+        {
+            "message": null,
+            "critCode": "SD02",
+            "critDesc": "TEST"
+        },
+        {
+            "message": null,
+            "critCode": "SDO4",
+            "critDesc": "TEST3"
+        },
+        {
+            "message": null,
+            "critCode": "SDO5",
+            "critDesc": "TEST4"
+        },
+        {
+            "message": null,
+            "critCode": "SETUP",
+            "critDesc": "AS9102 - 4"
+        },
+        {
+            "message": null,
+            "critCode": "SN COMMON",
+            "critDesc": null
+        },
+        {
+            "message": null,
+            "critCode": "TEST7.0 COMMON",
+            "critDesc": "test 7.0 common"
+        },
+        {
+            "message": null,
+            "critCode": "TESTBKCOMMON",
+            "critDesc": null
+        },
+        {
+            "message": null,
+            "critCode": "UEF",
+            "critDesc": "Update Error Fix Verification"
+        },
+        {
+            "message": null,
+            "critCode": "V7.6COMMONCRITERIA",
+            "critDesc": "testing for v7.6"
+        },
+        {
+            "message": null,
+            "critCode": "VAL",
+            "critDesc": "Valid Paper 2"
+        },
+        {
+            "message": null,
+            "critCode": "VIS",
+            "critDesc": "Visual"
+        },
+        {
+            "message": null,
+            "critCode": "WDR-CC03",
+            "critDesc": "Tst Common Criteria Code"
+        }
+    ]
+}
+
+-----------------------
+Single Common Criteria Lookup
+------------------
+
+Endpoint: /singleCommonCriteriaLookup
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/singleCommonCriteriaLookup
+
+Request:
+{
+
+    "businessUnit": "DEM",
+
+    "critCode": "RADIATE",
+
+    "lotQty": "20"
+
+}
+
+Response:
+{
+    "message": null,
+    "critCode": "RADIATE",
+    "critRev": 35,
+    "critDesc": "Passive escape of power",
+    "businessUnit": "DEM",
+    "measurementRequired": true,
+    "specMin": 6.333333,
+    "specMax": 6.999999,
+    "target": 6.666666,
+    "instructionsMTSN": 566,
+    "skillLevel": null,
+    "attachmentGrp": 0,
+    "measurementType": "V",
+    "toleranceType": "B",
+    "preloadQtyType": "1",
+    "numberRowsPerPiece": null,
+    "attachmentGrpViewable": 118,
+    "sampleSize": 5
+}
+
+-----------------------
+Load Nonconformance Task Plan
+------------------
+
+Endpoint: /loadNonconformanceTask
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/loadNonconformanceTask
+
+Request:
+{
+
+    "businessUnit": "DEM",
+
+    "masterBusinessUnit": "MBU",
+
+    "loginId": "kjk",
+
+    "ncsn": 777
+
+}
+
+Response:
+{
+    "message": null,
+    "skillLevels": [
+        "14618",
+        "663SKILLS",
+        "TIPQA",
+        "TQA-AC",
+        "TQA-QACNSL",
+        "TQA-AM",
+        "TQA-CA",
+        "662SP1",
+        "TQA-CH-M",
+        "TQA-CH-S",
+        "TQA-DM",
+        "TQA-GT",
+        "TQA-IP",
+        "TQA-NC",
+        "TQA-PS",
+        "TQA-RI",
+        "FISHING",
+        "TQA-SPC",
+        "TQA-SPR",
+        "TQA-SR",
+        "TQA-TM",
+        "16394",
+        "RI",
+        "TESTER",
+        "664137A",
+        "ASQ - QAE",
+        "TQA-SN"
+    ],
+    "taskPlanData": [
+        {
+            "message": null,
+            "taskCode": "16454",
+            "taskDesc": "Assign Tasks to Individuals",
+            "ncLetter": "A",
+            "taskComplete": "T",
+            "completedBy": "mpm",
+            "inspectComplete": "T",
+            "assignTo": "help",
+            "dateActionDue": 1225429200000,
+            "dateExtended": 1226037600000,
+            "dateCompleted": 1449777488000,
+            "dateInspected": 1223590136000,
+            "inspectedBy": "mpm",
+            "taskPlanMtsn": 1785,
+            "attachGrpTaskPlan": 0,
+            "attachGrpResult": 0,
+            "taskSequence": 1,
+            "skillLevel": null,
+            "escsn": null,
+            "isResultTextRevised": "T",
+            "preventPriorTaskEditSeq": "N",
+            "taskPlanType": "B",
+            "disposition": "SR",
+            "disLongDesc": "Standard Repair per approved procedureXX",
+            "ncTaskPlanPk": 18,
+            "tpsn": 38,
+            "ncsn": 777
+        },
+        {
+            "message": null,
+            "taskCode": "MBUTASK",
+            "taskDesc": "Master Task Code",
+            "ncLetter": "A",
+            "taskComplete": "T",
+            "completedBy": "mpm",
+            "inspectComplete": "T",
+            "assignTo": "ISOAUDIT",
+            "dateActionDue": 1225342800000,
+            "dateExtended": 1225429200000,
+            "dateCompleted": 1449777775000,
+            "dateInspected": null,
+            "inspectedBy": "mpm",
+            "taskPlanMtsn": 1787,
+            "attachGrpTaskPlan": 3,
+            "attachGrpResult": 0,
+            "taskSequence": 1,
+            "skillLevel": null,
+            "escsn": null,
+            "isResultTextRevised": "T",
+            "preventPriorTaskEditSeq": "N",
+            "taskPlanType": "B",
+            "disposition": "SR",
+            "disLongDesc": "Standard Repair per approved procedureXX",
+            "ncTaskPlanPk": 20,
+            "tpsn": 40,
+            "ncsn": 777
+        },
+        {
+            "message": null,
+            "taskCode": "TASK",
+            "taskDesc": "This is a task",
+            "ncLetter": "A",
+            "taskComplete": "T",
+            "completedBy": null,
+            "inspectComplete": "T",
+            "assignTo": "testbu",
+            "dateActionDue": 1225342800000,
+            "dateExtended": null,
+            "dateCompleted": null,
+            "dateInspected": null,
+            "inspectedBy": "help",
+            "taskPlanMtsn": 1786,
+            "attachGrpTaskPlan": 0,
+            "attachGrpResult": 0,
+            "taskSequence": 1,
+            "skillLevel": null,
+            "escsn": null,
+            "isResultTextRevised": "F",
+            "preventPriorTaskEditSeq": "N",
+            "taskPlanType": "B",
+            "disposition": "SR",
+            "disLongDesc": "Standard Repair per approved procedureXX",
+            "ncTaskPlanPk": 19,
+            "tpsn": 39,
+            "ncsn": 777
+        }
+    ],
+    "approvalGroups": [
+        "CUSTOMER",
+        "CUSTOMER",
+        "DESIGN",
+        "ENGINEER",
+        "ESCALATE",
+        "GAF16457",
+        "GAFAP",
+        "GETEST",
+        "ISOAUDIT",
+        "MFG",
+        "PROCURE",
+        "PRODINSP",
+        "QUALITY",
+        "RECINSP",
+        "RECTEST",
+        "TEST",
+        "TOOLING",
+        "kjk"
+    ]
+}
+
+-----------------------
+Save Nonconformance Task Plan
+------------------
+
+Endpoint: /saveNonconformanceTask
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/saveNonconformanceTask
+
+Request:
+{
+
+    "tpsn":"40",
+
+    "ncsn":"777",
+
+    "ncTaskPlanPk":"20",
+
+    "businessUnit":"DEM",
+
+    "resultsText":"This is only a test, do not be alarmed.",
+
+    "updateDateCompleted":true,
+
+    "updateDateInspected":false,
+
+    "isResultTextRevised":"T",
+
+    "revision":"47",
+
+    "taskComplete":"T",
+
+    "completedBy":"mpm",
+
+    "inspectComplete":"T",
+
+    "inspectedBy":"mpm"
+
+}
+
+Response: 
+{
+    "message": null,
+    "tpsn": 40,
+    "resultMtsn": 7709,
+    "dateCompleted": 1449777775000,
+    "dateInspected": null
+}
+
+-----------------------
+Get IP Standard Remarks
+------------------
+
+Endpoint: /getStandardRemarks
+
+Example Endpoint URL: /localhost:8080/TipQAWeb/getStandardRemarks
+
+Request:
+{
+
+    "businessUnit":"DEM",
+
+    "masterBusinessUnit":"MBU"
+
+}
+
+Response:
+{
+    "message": null,
+    "standardRemarks": [
+        {
+            "shortDesc": "Courtesy Copy suggestions",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 202,
+            "attachmentGrp": 26
+        },
+        {
+            "shortDesc": "InuYasha Text",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 149,
+            "attachmentGrp": 0
+        },
+        {
+            "shortDesc": "NEW LMH CODE",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 226,
+            "attachmentGrp": 0
+        },
+        {
+            "shortDesc": "Proprietary",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 204,
+            "attachmentGrp": 30
+        },
+        {
+            "shortDesc": "QA Cosole Email/Escalation Verification",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 138,
+            "attachmentGrp": 0
+        },
+        {
+            "shortDesc": "RTF Standard test",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 198,
+            "attachmentGrp": 0
+        },
+        {
+            "shortDesc": "WDR-Standard Test Text",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 155,
+            "attachmentGrp": 0
+        },
+        {
+            "shortDesc": "ip result text & remarks",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 108,
+            "attachmentGrp": 6
+        },
+        {
+            "shortDesc": "ip text 2",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 112,
+            "attachmentGrp": 10
+        },
+        {
+            "shortDesc": "test 7.0 standard text",
+            "businessUnit": "DEM",
+            "standardTextMtsn": null,
+            "attachmentGrp": 0
+        },
+        {
+            "shortDesc": "test7.0 standard text",
+            "businessUnit": "DEM",
+            "standardTextMtsn": 199,
+            "attachmentGrp": 45
+        }
+    ]
+}}
+
+
+-----------------------------
+Delete Inspection Row
+--------------
+Endpoint: /IPInspection/delete
+
+Example Endpoint URL: http://localhost:8080/TipQAWeb/IPInspection/delete
+
+Request:
+{
+    "message": null,
+    "isAuthenticated": true,
+    "businessUnit": "DEM",
+    "masterBusinessUnit": "MBU",
+    "restrictCustomer": null,
+    "restrictSupplier": "222",
+    "restrictSupplierSite": null,
+    "activateSupplierBySiteCode": true,
+    "loginId": "vps",
+    "lastName": "Systems",
+    "firstName": "Portal",
+    "numResultSn":"584",
+    "ipsn": "149",
+    "critCode": "XXXX",
+    "critRev": "2",
+    "critSn": "2"
+}
+
+Response:
+{
+    "message": null,
+    "isAuthenticated": true,
+    "businessUnit": "DEM",
+    "masterBusinessUnit": "MBU",
+    "restrictCustomer": null,
+    "restrictSupplier": "222",
+    "restrictSupplierSite": null,
+    "activateSupplierBySiteCode": true,
+    "loginId": "vps",
+    "lastName": "Systems",
+    "firstName": "Portal",
+    "securityGroupMap": null,
+    "menuAccessMap": null,
+    "allowDenyMap": null,
+    "numResultSn": 584,
+    "ipsn": 149,
+    "critCode": "XXXX",
+    "critRev": 2,
+    "critSn": 2
+}
+
+
+
+-----------------------------
+View Tracable Configuration
+--------------
+Endpoint: /viewTracableConfiguration
+
+Example Endpoint URL: http://localhost:8080/TipQAWeb/viewTracableConfiguration
+
+Request:
+{
+
+    "businessUnit":"MK1",
+
+    "partNumber":"MK-UPPER",
+
+    "serialNumber":"MK0012",
+
+    "workOrder":"15.10.6.6",
+
+    "includeNCs": true
+
+}
+
+Response:
+{
+    "message": null,
+    "viewConfigurationList": [
+        {
+            "levelNumber": 1,
+            "ulsn": 3323,
+            "parentUlsn": 0,
+            "serialNumber": "MK0012",
+            "partNumber": "MK-UPPER",
+            "lotCode": null,
+            "heatCode": null,
+            "llRefDesignator": "",
+            "ncnumber": null,
+            "ncStatus": null
+        },
+        {
+            "levelNumber": 2,
+            "ulsn": 3386,
+            "parentUlsn": 3323,
+            "serialNumber": "MK0013",
+            "partNumber": "MK-LOWER-1",
+            "lotCode": null,
+            "heatCode": null,
+            "llRefDesignator": null,
+            "ncnumber": null,
+            "ncStatus": null
+        },
+        {
+            "levelNumber": 3,
+            "ulsn": 6663,
+            "parentUlsn": 3386,
+            "serialNumber": "NONCONFORM",
+            "partNumber": null,
+            "lotCode": null,
+            "heatCode": null,
+            "llRefDesignator": null,
+            "ncnumber": "NV00003334",
+            "ncStatus": "CLS"
+        }
+    ]
+}
+
+------------------------------
+Nonconoformance Closure Info
+---
+
+Endpoint: /getNonconformanceClosureInfo
+
+Example Endpoint URL: http://localhost:8080/TipQAWeb/getNonconformanceClosureInfo
+
+Request:
+{
+
+    "ncNumber":"JO00012688",
+
+    "businessUnit":"DEM",
+
+    "masterBusinessUnit":"MBU",
+
+    "loginId":"jpc",
+
+    "ncsn":"",
+
+    "securityGroups":["SUPERUSER"]
+
+}
+
+------------------------------
+Configuration Apply Changes
+----------------------
+
+Endpoint: /configurationApplyChanges
+
+Example Endpoint URL: http://localhost:8080/TipQAWeb/traceableConfiguration/configurationApplyChanges
+
+Request
+{
+
+    "ulSerialNumber": "YY1003",
+
+    "ulPartNumber": "WEB_TEST_2",
+
+    "ulOperation": "ASBLT",
+
+    "ulsn": 282,
+
+    "ulRev": 2.002,
+
+    "whoModified": "jmw",
+
+    "ulConfigMTSN": 0,
+
+    "configText": "Testing!!!",
+
+    "isTextRevised" : true,
+
+    "attachmentGrp": 2,
+
+    "isAttachmentRevised" : "T",
+
+    "businessUnit" : "ORA",
+
+    "completingConfig": true,
+
+    "loginId" : "mpm",
+
+    "lowerConfigurationList": [
+
+    {
+
+      "llSerialNumber": "TT1001",
+
+      "lotCode": null,
+
+      "heatCode": null,
+
+      "llQuantity": 1,
+
+      "llPartNumber": "WEB_TEST_LEVEL_2C",
+
+      "llPartDesc": null,
+
+      "llRefDesignator": null,
+
+      "llDesignRevision": "A",
+
+      "llCustMtsn": 0,
+
+      "attachmentGrp": 0,
+
+      "traceBySerialNumber": "T",
+
+      "traceByLotCode": "F",
+
+      "traceByHeatCode": "F",
+
+      "llUlsn": 282,
+
+      "llsn": 5452,
+
+      "ulRev": 1.002,
+
+      "llcustText": null,
+
+      "isTextRevised": false,
+
+      "llComponentBomConfigID": null,
+
+      "isDeleted": false,
+
+      "isModified": true,
+
+      "isInserted": false
+
+    },
+
+    {
+
+      "llSerialNumber": null,
+
+
+      "lotCode": "TST1234",
+
+      "heatCode": null,
+
+      "llQuantity": 1,
+
+      "llPartNumber": "WEB_TEST_LEVEL_2B",
+
+      "llPartDesc": null,
+
+      "llRefDesignator": null,
+
+      "llDesignRevision": "A",
+
+      "llCustMtsn": 0,
+
+      "attachmentGrp": 0,
+
+      "traceBySerialNumber": "F",
+
+      "traceByLotCode": "T",
+
+      "traceByHeatCode": "F",
+
+      "llUlsn": 282,
+
+      "llsn": 5451,
+
+      "ulRev": 1.002,
+
+      "llcustText": null,
+
+      "isTextRevised": false,
+
+      "llComponentBomConfigID": null,
+
+      "isDeleted": false,
+
+      "isModified": false,
+
+      "isInserted": true
+    },
+
+    {
+
+      "llSerialNumber": "MMW5002",
+
+      "lotCode": null,
+
+      "heatCode": null,
+
+      "llQuantity": 1,
+
+      "llPartNumber": "WEB_TEST_LEVEL_2A",
+
+      "llPartDesc": null,
+
+      "llRefDesignator": null,
+
+      "llDesignRevision": "A",
+
+      "llCustMtsn": 0,
+
+      "attachmentGrp": 0,
+
+      "traceBySerialNumber": "T",
+
+      "traceByLotCode": "F",
+
+      "traceByHeatCode": "F",
+
+      "llUlsn": 282,
+
+      "llsn": 5450,
+
+      "ulRev": 1.002,
+
+      "llcustText": null,
+
+      "isTextRevised": false,
+
+      "llComponentBomConfigID": null,
+
+      "isDeleted": true,
+
+      "isModified": false,
+
+      "isInserted": false
+
+    }
+
+  ]
+
+}
+
+Response:
+{
+    "message": null,
+    "success": "T",
+    "errorMessage": null,
+    "ulRev": 2.002,
+    "ulConfigMTSN": 5,
+    "whoModified": "mpm",
+    "lowerConfigurationDTOList": [
+        {
+            "llSerialNumber": "TT1001",
+            "lotCode": null,
+            "heatCode": null,
+            "llQuantity": 1,
+            "llPartNumber": "WEB_TEST_LEVEL_2C",
+            "llPartDesc": null,
+            "llRefDesignator": null,
+            "llDesignRevision": "A",
+            "llCustMtsn": 0,
+            "attachmentGrp": 0,
+            "traceBySerialNumber": "T",
+            "traceByLotCode": "F",
+            "traceByHeatCode": "F",
+            "llUlsn": 282,
+            "llsn": 5452,
+            "ulRev": 1.002,
+            "llcustText": null,
+            "isTextRevised": false,
+            "llComponentBomConfigID": null,
+            "isDeleted": false,
+            "isModified": false,
+            "isInserted": false
+        },
+        {
+            "llSerialNumber": null,
+            "lotCode": "TST1234",
+            "heatCode": null,
+            "llQuantity": 1,
+            "llPartNumber": "WEB_TEST_LEVEL_2B",
+            "llPartDesc": null,
+            "llRefDesignator": null,
+            "llDesignRevision": "A",
+            "llCustMtsn": 0,
+            "attachmentGrp": 0,
+            "traceBySerialNumber": "F",
+            "traceByLotCode": "T",
+            "traceByHeatCode": "F",
+            "llUlsn": 282,
+            "llsn": 5860,
+            "ulRev": 1.002,
+            "llcustText": null,
+            "isTextRevised": false,
+            "llComponentBomConfigID": null,
+            "isDeleted": false,
+            "isModified": false,
+            "isInserted": false
+        }
+    ]
+}

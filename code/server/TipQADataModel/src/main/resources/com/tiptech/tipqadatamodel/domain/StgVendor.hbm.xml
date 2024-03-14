@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.StgVendor" optimistic-lock="version" table="STG_VENDOR">
+        <comment></comment>
+        <id name="vendorId" type="long">
+            <column name="VENDOR_ID" precision="10" scale="0" not-null="true"/>
+            <generator class="native">
+                <param name="sequence">STG_VENDOR_SEQ</param>
+            </generator>
+        </id>
+        <property name="VNumber" type="string">
+            <column name="V_NUMBER" length="30" not-null="true"/>
+        </property>
+        <property name="VName" type="string">
+            <column name="V_NAME" length="80"/>
+        </property>
+        <property name="poYrToDateAmt" type="big_decimal">
+            <column name="PO_YR_TO_DATE_AMT" precision="15" scale="4"/>
+        </property>
+        <property name="pymntYrToDateAmt" type="big_decimal">
+            <column name="PYMNT_YR_TO_DATE_AMT" precision="15" scale="4"/>
+        </property>
+        <property name="prevsYrPoTotalAmt" type="big_decimal">
+            <column name="PREVS_YR_PO_TOTAL_AMT" precision="15" scale="4"/>
+        </property>
+        <property name="parentVNumber" type="string">
+            <column name="PARENT_V_NUMBER" length="30"/>
+        </property>
+        <property name="subtierType" type="string">
+            <column name="SUBTIER_TYPE" length="1" not-null="true" default="'P'"/>
+        </property>
+        <property name="VType" type="string">
+            <column name="V_TYPE" length="25"/>
+        </property>
+        <property name="rStatus" type="string">
+            <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="transType" type="string">
+            <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
+        </property>
+        <property name="errorCode" type="java.lang.Integer">
+            <column name="ERROR_CODE" precision="1" scale="0"/>
+        </property>
+        <property name="errorMsgClob" type="clob">
+            <column name="ERROR_MSG"/>
+        </property>
+        <property name="hostMrpType" type="string">
+            <column name="HOST_MRP_TYPE" length="20" default="'TIPQA'" not-null="true"/>
+        </property>
+        <property name="hostOrganization" type="string">
+            <column name="HOST_ORGANIZATION" length="10"/>
+        </property>
+        <property name="hostLastImportDate" type="timestamp">
+            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true" />
+        </property>
+        <property name="hostLastModifiedDate" type="timestamp">
+            <column name="HOST_LAST_MODIFIED_DATE" length="7"/>
+        </property>
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "STG_VENDOR_PK" ON "STG_VENDOR" ("VENDOR_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+    <database-object>
+        <create>
+            CREATE  INDEX "STG_VENDOR001" ON "STG_VENDOR" ("BUSINESS_UNIT", "TRANS_TYPE", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+    <create>
+      CREATE SEQUENCE  "STG_VENDOR_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "STG_VENDOR_TRG" 
+      BEFORE INSERT ON STG_VENDOR
+      FOR EACH ROW 
+       WHEN ((NEW.VENDOR_ID IS NULL) OR (NEW.VENDOR_ID &lt; 1)) BEGIN
+       :NEW.VENDOR_ID := STG_VENDOR_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

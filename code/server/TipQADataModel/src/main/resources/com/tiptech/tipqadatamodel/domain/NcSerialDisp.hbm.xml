@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.NcSerialDisp" optimistic-lock="version" table="NC_SERIAL_DISP">
+    <comment>Nonconformance Serial Number Allocations at status of Disposition (WD)</comment>
+    <id name="ncSerialDispPk" type="long">
+      <column name="NC_SERIAL_DISP_PK" precision="10" scale="0"/>
+      <generator class="native">
+<!--      <generator class="native">-->
+          <param name="sequence">NC_SERIAL_DISP_SEQ</param>
+      </generator>
+    </id>
+    <property name="ncsn" type="long">
+      <column name="NCSN" not-null="true" precision="10" scale="0">
+        <comment>Unique Nonconformance Number. Key field. Notes Section</comment>
+      </column>
+    </property>
+    <property name="ncLetter" type="string">
+      <column length="2" name="NC_LETTER" not-null="true">
+        <comment>Letter: Each line letter denotes a single issue being described.</comment>
+      </column>
+    </property>
+    <property name="lineNumber" type="long">
+      <column name="LINE_NUMBER" not-null="true" precision="10" scale="0">
+        <comment>PO Line Number: The number of the line item on the purchase order associated with a material receipt (Purchase Order Line Number from Host).</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="ncTransactSn" type="long">
+      <column name="NC_TRANSACT_SN" not-null="true" precision="10" scale="0">
+        <comment>Unique numeric identifier for each record.</comment>
+      </column>
+    </property>
+    <property name="quantity" type="big_decimal">
+      <column name="QUANTITY" precision="14" scale="4">
+        <comment>Quantity: A numeric value to indicate a specific number of items. For example, The quantity of the data code that passed/failed. Or the number of Pieces
+                or Lots.</comment>
+      </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "NC_SERIAL_DISP_PK" ON "NC_SERIAL_DISP" ("NC_SERIAL_DISP_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "NCSERIALDISP001" ON "NC_SERIAL_DISP" ("NCSN", "NC_TRANSACT_SN", "NC_LETTER", "LINE_NUMBER", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+    <database-object>
+        <create>
+            CREATE  INDEX "NCSERIALDISP002" ON "NC_SERIAL_DISP" ("NCSN", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE  INDEX "NCSERIALDISP003" ON "NC_SERIAL_DISP" ("NCSN", "NC_LETTER", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE  INDEX "NCSERIALDISP004" ON "NC_SERIAL_DISP" ("NCSN", "NC_LETTER", "LINE_NUMBER", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "NC_SERIAL_DISP_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "NC_SERIAL_DISP_TRG" 
+      BEFORE INSERT ON NC_SERIAL_DISP
+      FOR EACH ROW 
+       WHEN ((NEW.NC_SERIAL_DISP_PK IS NULL) OR (NEW.NC_SERIAL_DISP_PK &lt; 1)) BEGIN
+        :NEW.NC_SERIAL_DISP_PK := NC_SERIAL_DISP_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

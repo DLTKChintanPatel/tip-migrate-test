@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated May 05, 2019-->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GPlanAppr" optimistic-lock="version" table="G_PLAN_APPR">
+        <comment>G Plan Appr.</comment>
+        <id name="gPlanApprPk" type="long">
+            <column name="G_PLAN_APPR_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">G_PLAN_APPR_SEQ</param>
+            </generator>
+        </id>
+        <property name="revision" type="string">
+            <column length="10" name="REVISION"/>
+        </property>
+        <property name="approvedBy" type="string">
+            <column length="8" name="APPROVEDBY"/>
+        </property>
+        <property name="asmntOrder" type="java.lang.Long">
+          <column name="ASMNT_ORDER" precision="10" scale="0">
+          </column>
+        </property>
+        <property name="planApprovalStatus" type="string">
+            <column length="8" name="PLAN_APPROVAL_STATUS"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+        </property>
+        <property name="transactedBy" type="string">
+            <column length="8" name="TRANSACTED_BY"/>
+        </property>
+        <property name="transactionCompleted" type="timestamp">
+            <column length="23" name="TRANSACTION_COMPLETED"/>
+        </property>
+        <property name="planItem" type="string">
+            <column length="20" name="PLAN_ITEM" not-null="true"/>
+        </property>
+        <property name="itemValue" type="string">
+            <column length="50" name="ITEM_VALUE" not-null="true"/>
+        </property>
+        <property name="planNumber" type="long">
+            <column name="PLAN_NUMBER" precision="10" scale="0" not-null="true"/>
+        </property>
+        <property name="planRevision" type="long">
+            <column name="PLAN_REVISION" precision="10" scale="0" not-null="true"/>
+        </property>
+        <property name="specInstSn" type="long">
+            <column name="SPEC_INST_SN" precision="10" scale="0"/>
+        </property>
+        
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_PLAN_APPR_PK" ON "G_PLAN_APPR" ("G_PLAN_APPR_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_PLAN_APPR_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE TRIGGER "G_PLAN_APPR_TRG" BEFORE INSERT ON G_PLAN_APPR FOR EACH ROW  WHEN ((NEW.G_PLAN_APPR_PK IS NULL) OR (NEW.G_PLAN_APPR_PK = 0)) BEGIN :NEW.G_PLAN_APPR_PK := G_PLAN_APPR_SEQ.NEXTVAL; END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "G_PLAN_APPR001" ON "G_PLAN_APPR" ("BUSINESS_UNIT", "PLAN_NUMBER", "PLAN_REVISION")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "G_PLAN_APPR002" ON "G_PLAN_APPR" ("BUSINESS_UNIT", "ITEM_VALUE", "PLAN_ITEM")
+        </create>
+        <drop></drop>
+    </database-object>
+
+</hibernate-mapping>

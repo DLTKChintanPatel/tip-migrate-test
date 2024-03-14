@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated April 21, 2019-->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GManufacturingPlan" optimistic-lock="version" table="G_MANUFACTURING_PLAN">
+        <comment>Gd Program To Login.</comment>
+        <id name="gManufacturingPlanPk" type="long">
+            <column name="G_MANUFACTURING_PLAN_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">G_MANUFACTURING_PLAN_SEQ</param>
+            </generator>
+        </id>
+        <property name="planNumber" type="long">
+            <column precision="10" scale="0" name="PLAN_NUMBER" not-null="true"/>
+        </property>
+        <property name="planRevision" type="long">
+            <column precision="10" scale="0" name="PLAN_REVISION" not-null="true"/>
+        </property>
+        <property name="partNumber" type="string">
+            <column length="50" name="PART_NUMBER" not-null="true"/>
+        </property>
+        <property name="partRevision" type="string">
+            <column length="20" name="PART_REVISION" not-null="true"/>
+        </property>
+        <property name="priorPlanOnHold" type="string">
+            <column length="1" name="PRIOR_PLAN_ON_HOLD" not-null="true"/>
+        </property>
+        <property name="auditRevision" type="long">
+            <column precision="10" scale="0" name="AUDIT_REVISION" not-null="true"/>
+        </property>
+        <property name="rStatus" type="string">
+            <column length="1" name="R_STATUS" not-null="true"/>
+        </property>
+        <property name="changeCommentsMtsn" type="long">
+            <column precision="10" scale="0" name="CHANGE_COMMENTS_MTSN"/>
+        </property>
+        <property name="changeCommentsAttachmentGrp" type="long">
+            <column precision="10" scale="0" name="CHANGE_COMMENTS_ATTACHMENT_GRP" not-null="true"/>
+        </property>
+        <property name="planCommentsMtsn" type="long">
+            <column precision="10" scale="0" name="PLAN_COMMENTS_MTSN"/>
+        </property>
+        <property name="planCommentsAttachmentGrp" type="long">
+            <column precision="10" scale="0" name="PLAN_COMMENTS_ATTACHMENT_GRP" not-null="true"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+        </property>
+        <property name="planApprovalStatus" type="string">
+            <column length="8" name="PLAN_APPROVAL_STATUS" not-null="true"/>
+        </property>
+        <property name="planningApprovalType" type="string">
+            <column name="PLANNING_APPROVAL_TYPE" length="50" not-null="true"/>
+        </property>
+        <property name="planningType" type="string">
+            <column length="20" name="PLANNING_TYPE"/>
+        </property>
+        <property name="dateModified" type="timestamp">
+            <column length="7" name="DATE_MODIFIED"/>
+        </property>
+        <property name="whoModified" type="string">
+            <column length="8" name="WHO_MODIFIED"/>
+        </property>
+        <property name="alternate" type="string">
+            <column length="60" name="ALTERNATE"/>
+        </property>
+        <property name="approvalMtsn" type="java.lang.Long">
+            <column name="APPROVAL_MTSN" precision="10" scale="0">
+            </column>
+        </property>
+        <property name="attachGrpAppr" type="java.lang.Long">
+            <column name="ATTACH_GRP_APPR" precision="10" scale="0">
+            </column>
+        </property>
+        <property name="mrpRouteRev" type="string">
+            <column length="20" name="MRP_ROUTE_REV"/>
+        </property>
+        <property name="cmRecordPk" type="java.lang.Long">
+            <column name="CM_RECORD_PK" precision="10" scale="0">
+                <comment>A numerical value used to reference the associated CM record.</comment>
+            </column>
+        </property>
+        <property name="shopFloorHeaderMtsn" type="java.lang.Long">
+            <column precision="10" scale="0" name="SHOP_FLOOR_HEADER_MTSN">
+                <comment>A numerical value used to reference the Shop Floor Header memo field.</comment>
+            </column>
+        </property>
+        <property name="shopFloorHeaderAttachGrp" type="long">
+            <column precision="10" scale="0" name="SHOP_FLOOR_HEADER_ATTACH_GRP" not-null="true" default="0">
+                <comment>A numerical value used to reference the Shop Floor Header attachments.</comment>
+            </column>
+        </property>
+        <property name="shopFloorHeaderEnable" type="string">
+            <column length="1" name="SHOP_FLOOR_HEADER_ENABLE">
+                <comment>Value used to determine whether or not the Shop Floor Header text will be shown in SFE.</comment>
+            </column>
+        </property>
+        <property name="routeNumber" type="long">
+            <column name="ROUTE_NUMBER" not-null="true" precision="10" scale="0" default="1">
+                <comment>Route number of the plan, will be populated from route code and user can also edit at status new.
+                    Will be used to match work order and apply the plan to work order.</comment>
+            </column>
+        </property>
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_MANUFACTURING_PLAN_PK" ON "G_MANUFACTURING_PLAN" ("G_MANUFACTURING_PLAN_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_MANUFACTURING_PLAN001" ON "G_MANUFACTURING_PLAN" ("PLAN_NUMBER", "PLAN_REVISION", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_MANUFACTURING_PLAN_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE TRIGGER "G_MANUFACTURING_PLAN_TRG" BEFORE INSERT ON G_MANUFACTURING_PLAN FOR EACH ROW  WHEN ((NEW.G_MANUFACTURING_PLAN_PK IS NULL) OR (NEW.G_MANUFACTURING_PLAN_PK = 0)) BEGIN :NEW.G_MANUFACTURING_PLAN_PK := G_MANUFACTURING_PLAN_SEQ.NEXTVAL; END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

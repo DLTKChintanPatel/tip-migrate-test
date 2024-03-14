@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.CalineCls" optimistic-lock="version" table="CALINE_CLS">
+    <comment>Corrective Action Closure Tab data. This data corresponds to the Corrective Action status of 'WCL'</comment>
+    <id name="calineClsPk" type="long">
+      <column name="CALINE_CLS_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">CALINE_CLS_SEQ</param>
+      </generator>
+    </id>
+    <property name="casn" type="long">
+      <column name="CASN" not-null="true" precision="10" scale="0">
+        <comment>The Corrective Action number which excludes the Alpha characters and left most zeros in a CA number, i.e.: CA number IS00000456 would show a
+                456.</comment>
+      </column>
+    </property>
+    <property name="caLetter" type="string">
+      <column length="2" name="CA_LETTER" not-null="true"/>
+    </property>
+    <property name="closureMtsn" type="java.lang.Long">
+      <column name="CLOSURE_MTSN" precision="10" scale="0">
+        <comment>A numerical value used to reference the Close memo.</comment>
+      </column>
+    </property>
+    <property name="revisedBy" type="string">
+      <column length="8" name="REVISED_BY">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
+    <property name="revisedDate" type="timestamp">
+      <column length="7" name="REVISED_DATE">
+        <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="attachmentGrp" type="long">
+      <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0">
+        <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="revision" type="long">
+      <column name="REVISION" not-null="true" precision="10" scale="0">
+        <comment>Revision: Numerical revision of the document.</comment>
+      </column>
+    </property>
+    <property name="isTextRevised" type="string">
+      <column length="1" name="IS_TEXT_REVISED">
+        <comment>Is Text Revised: When set (T)rue this field indicates that the text field of a memo has been modified.</comment>
+      </column>
+    </property>
+    <property name="caLetterOrd" type="java.lang.Long">
+      <column name="CA_LETTER_ORD" precision="10" scale="0">
+        <comment>The order of the defect line letter (CA_LETTER). This order is determined by taking the ASCII value of the line letter. For example, if:CA_LETTER=A, then
+                CA_LETTER_ORD=65CA_LETTER=B, then CA_LETTER_ORD=66CA_LETTER=AA, then CA_LETTER_ORD=6565CA_LETTER=AZ, then CA_LETTER_ORD=6590</comment>
+      </column>
+    </property>
+    <property name="isAttachmentRevised" type="string">
+      <column length="1" name="IS_ATTACHMENT_REVISED" not-null="true">
+        <comment>Is Attachment Revised: When set (T)rue this field indicates that the Attachment has been modified.</comment>
+      </column>
+    </property>
+    <property name="teamRecognized" type="string">
+      <column length="1" name="TEAM_RECOGNIZED" not-null="true">
+        <comment>Team Recognized: True/False field indicating if the Team has been recognized.</comment>
+      </column>
+    </property>
+    <property name="teamRecognizedBy" type="string">
+      <column length="8" name="TEAM_RECOGNIZED_BY">
+        <comment>Team Recognized By: The Login ID of the person who recognized the Team.</comment>
+      </column>
+    </property>
+    <property name="dateTeamRecognized" type="timestamp">
+      <column length="7" name="DATE_TEAM_RECOGNIZED">
+        <comment>Date Team Recognized: The date the Team was recognized.</comment>
+      </column>
+    </property>
+    <property name="isLetterDeleted" type="string">
+      <column length="1" name="IS_LETTER_DELETED" not-null="true">
+        <comment>True / False field (Default = False) indicating in an audit trail table if the record has been deleted.</comment>
+      </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CALINE_CLS_PK" ON "CALINE_CLS" ("CALINE_CLS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CALINE_CLS001" ON "CALINE_CLS" ("CASN", "CA_LETTER", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "CALINE_CLS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "CALINE_CLS_TRG" 
+      BEFORE INSERT ON CALINE_CLS
+      FOR EACH ROW 
+       WHEN ((NEW.CALINE_CLS_PK IS NULL) OR (NEW.CALINE_CLS_PK &lt; 1)) BEGIN
+        :NEW.CALINE_CLS_PK := CALINE_CLS_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

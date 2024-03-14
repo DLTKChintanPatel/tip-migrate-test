@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.GInspSkillLevelAudit" optimistic-lock="version" table="G_INSP_SKILL_LEVEL_AUDIT">
+    <id name="GInspSkillLevelAuditPk" type="long">
+      <column name="G_INSP_SKILL_LEVEL_AUDIT_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">G_INSP_SKILL_LEVEL_AUDIT_SEQ</param>
+      </generator>
+    </id>
+    <property name="skillLevel" type="string">
+      <column length="10" name="SKILL_LEVEL" not-null="true">
+        <comment>Skill Level: User-defined levels of skill that can be associated with criteria to insure proper assignment of trained personnel.</comment>
+      </column>
+    </property>
+    <property name="skillDesc" type="string">
+      <column length="50" name="SKILL_DESC">
+        <comment>Skill Level Description : An explanation of the skill level.</comment>
+      </column>
+    </property>
+    <property name="appliesToRi" type="string">
+      <column length="1" name="APPLIES_TO_RI" not-null="true">
+        <comment>Applies To RI : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the RI module. When false it is not used in
+                RI module.</comment>
+      </column>
+    </property>
+    <property name="appliesToIp" type="string">
+      <column length="1" name="APPLIES_TO_IP" not-null="true">
+        <comment>Applies To IP : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the IP module. When false it is not used in
+                IP module.</comment>
+      </column>
+    </property>
+    <property name="appliesToGt" type="string">
+      <column length="1" name="APPLIES_TO_GT" not-null="true">
+        <comment>Applies To GT : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the GT module. When false it is not used in
+                GT module.</comment>
+      </column>
+    </property>
+    <property name="appliesToAm" type="string">
+      <column length="1" name="APPLIES_TO_AM" not-null="true">
+        <comment>Applies To AM : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the AM module. When false it is not used in
+                AM module.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="frequencyType" type="string">
+      <column length="1" name="FREQUENCY_TYPE" not-null="true">
+        <comment>Frequency Type: Choices are:D = DaysW = WeeksM = MonthsY = Years</comment>
+      </column>
+    </property>
+    <property name="frequency" type="java.lang.Long">
+      <column name="FREQUENCY" precision="10" scale="0">
+        <comment>Current Frequency: A numeric value used in conjunction with Frequency Types to indicate the calibration cycle for a tool, every 12 months, 6 weeks,
+                etc.</comment>
+      </column>
+    </property>
+    <property name="whoModified" type="string">
+      <column length="8" name="WHO_MODIFIED">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
+    <property name="dateModified" type="timestamp">
+      <column length="7" name="DATE_MODIFIED">
+        <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="skillLevelMtsn" type="java.lang.Long">
+      <column name="SKILL_LEVEL_MTSN" precision="10" scale="0">
+        <comment>A numerical value used to reference the Skill Level memo field.</comment>
+      </column>
+    </property>
+    <property name="attachmentGrp" type="long">
+      <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0">
+        <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
+      </column>
+    </property>
+    <property name="appliesToSn" type="string">
+      <column length="1" name="APPLIES_TO_SN" not-null="true">
+        <comment>Applies To SN : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the SN module. When false it is not used in
+                SN module.</comment>
+      </column>
+    </property>
+    <property name="revision" type="long">
+      <column name="REVISION" not-null="true" precision="10" scale="0">
+        <comment>Revision: Numerical revision of the document.</comment>
+      </column>
+    </property>
+    <property name="appliesToTm" type="string">
+      <column length="1" name="APPLIES_TO_TM">
+        <comment>Applies To TM: When the field is (T)rue it denotes that this setup parameter, code, type, etc., can be used in the TMmodule. When (F)alse it is not used
+                in TM module.</comment>
+      </column>
+    </property>
+    <property name="skillSortCode" type="string">
+      <column length="10" name="SKILL_SORT_CODE">
+        <comment>Skill Level Sort Code: Alphanumeric user defined code to enable grouping of skills for reporting.</comment>
+      </column>
+    </property>
+    <property name="trainingType" type="string">
+      <column length="20" name="TRAINING_TYPE">
+        <comment>Training Type: The type of training for personnel, such as Orientation, Standard, etc.</comment>
+      </column>
+    </property>
+    <property name="trainingTypeCode" type="string">
+      <column length="1" name="TRAINING_TYPE_CODE">
+        <comment>Training Type Code: Indicator for (M)andatory or (O)ptional training.</comment>
+      </column>
+    </property>
+    <property name="initTrainingFreq" type="big_decimal">
+      <column name="INIT_TRAINING_FREQ" precision="12">
+        <comment>Initial Training Frequency: A numeric value used in conjunction with Frequency Types to indicate the training cycle, every 12 months, 6 weeks,
+                etc.</comment>
+      </column>
+    </property>
+    <property name="initTrainingFreqType" type="string">
+      <column length="1" name="INIT_TRAINING_FREQ_TYPE">
+        <comment>Initial Training Frequency Type: Choices are:D = DaysW = WeeksM = MonthsY = Years</comment>
+      </column>
+    </property>
+    <property name="refreshReq" type="string">
+      <column length="10" name="REFRESH_REQ">
+        <comment>Refresher Training Required: (T)rue/(F)alse indicator if refresher training is required for a specific skill.</comment>
+      </column>
+    </property>
+    <property name="refreshFreq" type="big_decimal">
+      <column name="REFRESH_FREQ" precision="12">
+        <comment>Refresher Required: A numeric value used in conjunction with Frequency Types to indicate the refresher training cycle, every 12 months, 6 weeks,
+                etc.</comment>
+      </column>
+    </property>
+    <property name="refreshFreqType" type="string">
+      <column length="1" name="REFRESH_FREQ_TYPE">
+        <comment>Refresher Frequency Type: Choices are:D = DaysW = WeeksM = MonthsY = Years</comment>
+      </column>
+    </property>
+    <property name="refreshGrace" type="java.lang.Short">
+      <column name="REFRESH_GRACE" precision="4" scale="0">
+        <comment>Refresher Grace Days: Number of days allowed after skill expiration.</comment>
+      </column>
+    </property>
+    <property name="refreshTrainDurFreq" type="java.lang.Long">
+      <column name="REFRESH_TRAIN_DUR_FREQ" precision="10" scale="0">
+        <comment>Refresher Training Duration Frequency: A numeric value used in conjunction with Frequency Types to indicate the refresher training duration, every 12
+                months, 6 weeks, etc.</comment>
+      </column>
+    </property>
+    <property name="refreshTrainDurFreqType" type="string">
+      <column length="1" name="REFRESH_TRAIN_DUR_FREQ_TYPE">
+        <comment>Refresher Training Duration Frequency Type: Choices are:D = DaysW = WeeksM = MonthsY = Years</comment>
+      </column>
+    </property>
+    <property name="testingReq" type="string">
+      <column length="1" name="TESTING_REQ">
+        <comment>Testing Required: (T)rue/(F)alse indicator if testing is required.</comment>
+      </column>
+    </property>
+    <property name="gradeReq" type="string">
+      <column length="1" name="GRADE_REQ">
+        <comment>Grade Required: (T)rue/(F)alse indicator if grading is required.</comment>
+      </column>
+    </property>
+    <property name="gradeParams" type="string">
+      <column length="10" name="GRADE_PARAMS">
+        <comment>Grade Parameters: Parameters to determine passing grade for the specific skill.</comment>
+      </column>
+    </property>
+    <property name="certificateReq" type="string">
+      <column length="1" name="CERTIFICATE_REQ">
+        <comment>Require Certification Number on Check In From Supplier Screen: The possible values are:N = No Validation. If N is selected no checks against the
+                Certification Number will occur and no messages will be provided during the check in function.M = Message. If M is selected the Certification Number will be
+                checked, and if the Certification Number has not been entered a warning message will be provided. The user will have the option of overriding the warning and check
+                in the tool or can stop the check in operation. P = Prevent. If P is selected the Certification Numberwill be checked , and if the Certification Number has not
+                been entered an error message will be provided. The user will have to stop the check in operation.</comment>
+      </column>
+    </property>
+    <property name="attachmentGrp2" type="long">
+      <column name="ATTACHMENT_GRP2" not-null="true" precision="10" scale="0">
+        <comment>Attachment Group: A numeric value used to reference the second attachment information for a specific form.In AM this refers to the Audit Scheduling
+                attachment information.</comment>
+      </column>
+    </property>
+    <property name="skillTrainMtsn" type="java.lang.Long">
+      <column name="SKILL_TRAIN_MTSN" precision="10" scale="0">
+        <comment>A numerical value used to reference the Skill Training memo field.</comment>
+      </column>
+    </property>
+    <property name="appliesToNc" type="string">
+      <column length="1" name="APPLIES_TO_NC" not-null="true">
+        <comment>Applies To NC : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the NC module. When false it is not used in
+                NC module.</comment>
+      </column>
+    </property>
+    <property name="classesReq" type="string">
+      <column length="1" name="CLASSES_REQ" not-null="true"/>
+    </property>
+    <property name="appliesToCa" type="string">
+      <column length="1" name="APPLIES_TO_CA" not-null="true"/>
+    </property>
+    <property name="skillClass" type="string">
+      <column length="20" name="SKILL_CLASS"/>
+    </property>
+    <property name="RStatus" type="string">
+      <column length="1" name="R_STATUS" not-null="true"/>
+    </property>
+    <property name="GInspSkillLevelPk" type="java.lang.Long">
+      <column name="G_INSP_SKILL_LEVEL_PK" precision="10" scale="0"/>
+    </property>
+    <property name="allowSupervisorOverride" type="string">
+      <column length="1" name="ALLOW_SUPERVISOR_OVERRIDE" not-null="true" default="'T'">
+        <comment>Allow user to override skill level</comment>
+      </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_INSP_SKILL_LEVEL_AUDIT_PK" ON "G_INSP_SKILL_LEVEL_AUDIT" ("G_INSP_SKILL_LEVEL_AUDIT_PK")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GINSPSKILLLEVEL_AUDIT01" ON "G_INSP_SKILL_LEVEL_AUDIT" ("SKILL_LEVEL", "BUSINESS_UNIT", "REVISION")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "GINSPSKILLLEVEL_AUDIT02" ON "G_INSP_SKILL_LEVEL_AUDIT" ("SKILL_LEVEL", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_INSP_SKILL_LEVEL_AUDIT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+
+        CREATE OR REPLACE TRIGGER "G_INSP_SKILL_LEVEL_AUDIT_TRG"
+      BEFORE INSERT ON G_INSP_SKILL_LEVEL_AUDIT
+      FOR EACH ROW
+       WHEN ((NEW.G_INSP_SKILL_LEVEL_AUDIT_PK IS NULL) OR (NEW.G_INSP_SKILL_LEVEL_AUDIT_PK &lt; 1)) BEGIN
+        :NEW.G_INSP_SKILL_LEVEL_AUDIT_PK := G_INSP_SKILL_LEVEL_AUDIT_SEQ.NEXTVAL;
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

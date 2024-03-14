@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.CaLetter" optimistic-lock="version" table="CA_LETTER">
+    <comment>Corrective Action Letter Setup Table.</comment>
+    <id name="caLetterPk" type="long">
+      <column name="CA_LETTER_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">CA_LETTER_SEQ</param>
+      </generator>
+    </id>
+    <property name="configName" type="string">
+      <column length="10" name="CONFIG_NAME" not-null="true">
+        <comment>Letter Setup Type: Choice of which letter type to print from the original setup parameters</comment>
+      </column>
+    </property>
+    <property name="addressLine1" type="string">
+      <column length="40" name="ADDRESS_LINE1">
+        <comment>Supplier Address Line 1</comment>
+      </column>
+    </property>
+    <property name="addressLine2" type="string">
+      <column length="40" name="ADDRESS_LINE2">
+        <comment>Supplier Address Line 2</comment>
+      </column>
+    </property>
+    <property name="addressLine3" type="string">
+      <column length="40" name="ADDRESS_LINE3">
+        <comment>Supplier Address Line 3.</comment>
+      </column>
+    </property>
+    <property name="attention" type="string">
+      <column length="30" name="ATTENTION">
+        <comment>Attention Line: input the introduction line for the letter, such as,</comment>
+      </column>
+    </property>
+    <property name="salutation" type="string">
+      <column length="30" name="SALUTATION">
+        <comment>Salutation: A Quality Contact's First Name will appear after the Salutation.</comment>
+      </column>
+    </property>
+    <property name="subjectLine" type="string">
+      <column length="76" name="SUBJECT_LINE">
+        <comment>Subject Line: A Standard Subject Line may be added if desired such as: SUBJECT: Monthly Supplier Rating Letter; this line will appear just as entered.
+                NOTE: Don't include the quotes or any special characters.</comment>
+      </column>
+    </property>
+    <property name="compClose" type="string">
+      <column length="30" name="COMP_CLOSE">
+        <comment>Complimentary Close to the letter</comment>
+      </column>
+    </property>
+    <property name="allowSign" type="string">
+      <column length="1" name="ALLOW_SIGN">
+        <comment>No Longer Used</comment>
+      </column>
+    </property>
+    <property name="author" type="string">
+      <column length="40" name="AUTHOR">
+        <comment>Author: The default name of the person that wrote the document. This may or may not be the person who created the document.</comment>
+      </column>
+    </property>
+    <property name="authTitle" type="string">
+      <column length="60" name="AUTH_TITLE">
+        <comment>Author's Title: This setup prints the job title for the person shown as the Author.</comment>
+      </column>
+    </property>
+    <property name="introMtsn" type="java.lang.Long">
+      <column name="INTRO_MTSN" precision="10" scale="0">
+        <comment>a numerical value used to reference the Introduction memo.</comment>
+      </column>
+    </property>
+    <property name="closeMtsn" type="java.lang.Long">
+      <column name="CLOSE_MTSN" precision="10" scale="0">
+        <comment>A numerical value used to reference the Close memo.</comment>
+      </column>
+    </property>
+    <property name="revisedBy" type="string">
+      <column length="8" name="REVISED_BY">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
+    <property name="revisionDate" type="timestamp">
+      <column length="7" name="REVISION_DATE">
+        <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="actionOrResponse" type="string">
+      <column length="1" name="ACTION_OR_RESPONSE">
+        <comment>Letter Setup Type: Choice of which letter type to print from the original setup parameters</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CA_LETTER_PK" ON "CA_LETTER" ("CA_LETTER_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CA_LETTER001" ON "CA_LETTER" ("CONFIG_NAME", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "CA_LETTER_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "CA_LETTER_TRG" 
+      BEFORE INSERT ON CA_LETTER
+      FOR EACH ROW 
+       WHEN ((NEW.CA_LETTER_PK IS NULL) OR (NEW.CA_LETTER_PK &lt; 1)) BEGIN
+        :NEW.CA_LETTER_PK := CA_LETTER_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>
