@@ -56,10 +56,7 @@ export class DocumentViewerListService {
               "alignment":    "center",
               "dataField":    'documentRevision',
               "caption":      lang["DOCUMENT_REVISION"],
-              "calculateCellValue": function (data) {
-                  let cellvalue = (data.docSuperseded == 'T' || data.docSuperseded == true) ? true : false;
-                  return cellvalue;
-              }
+              "dataType":  'string'
           },
           {
               "alignment": "center",
