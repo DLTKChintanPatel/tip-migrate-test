@@ -984,6 +984,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     currentDate = getMinimumHostDate(currentDate, maxDateForCurrentVendorOrg);
                 }
             }  finally {
+                currentDate = dateUtils.convertTimeZone(currentDate, TimeZone.getDefault().getID(), interfaceTimeZoneId);
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
         } catch (Exception ex) {
