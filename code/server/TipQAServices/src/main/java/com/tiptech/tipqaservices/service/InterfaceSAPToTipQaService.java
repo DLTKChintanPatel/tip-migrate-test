@@ -232,14 +232,12 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return url.replace("%lastRanDate%", timeStampFormatter.format(lastRanDate));
     }
 
+
     public List<JsonNode> sortJSONByDate(ArrayNode jsonArray, String dateField1, String dateField2) {
-        return sortJSONByDate(jsonArray, dateField1, dateField2, null);
-    }
-    public List<JsonNode> sortJSONByDate(ArrayNode jsonArray, String dateField1, String dateField2, String interfaceTimeZoneId) {
         List<JsonNode> jsonNodeList = new ArrayList<>();
         for(JsonNode jsonNode : jsonArray) {
-            Date date1 = isNullorEmpty(dateField1) ? null : parseDateFromJSON(jsonNode.get(dateField1).asText(), interfaceTimeZoneId);
-            Date date2 = isNullorEmpty(dateField2) ? null : parseDateFromJSON(jsonNode.get(dateField2).asText(), interfaceTimeZoneId);
+            Date date1 = isNullorEmpty(dateField1) ? null : parseDateFromJSON(jsonNode.get(dateField1).asText());
+            Date date2 = isNullorEmpty(dateField2) ? null : parseDateFromJSON(jsonNode.get(dateField2).asText());
             Date maxDate = getMaxDate(date1, date2);
             ((ObjectNode) jsonNode).put("hostLastModifiedDate", maxDate == null ? null : maxDate.getTime());
             jsonNodeList.add(jsonNode);
@@ -962,7 +960,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     maxDateForCurrentVendorOrg = lastRan;
                     String url = originalUrl.replace("%companyCode%", companyCode);
                     ArrayNode hostVendors = getHostRecords(restService, url, logDTO);
-                    List<JsonNode> hostVendorList = sortJSONByDate(hostVendors, "Updat", "Erdat", interfaceTimeZoneId);
+                    List<JsonNode> hostVendorList = sortJSONByDate(hostVendors, "Updat", "Erdat");
                     for (JsonNode vendor : hostVendorList) {
                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                             break;
@@ -1012,9 +1010,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     private Date parseDateFromJSON(String dateString) {
-        return parseDateFromJSON(dateString, null);
-    }
-    private Date parseDateFromJSON(String dateString, String interfaceTimeZoneId) {
         if(isNullorEmpty(dateString)) {
             return null;
         }
@@ -1023,9 +1018,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         Matcher matcher = pattern.matcher(dateString);
         if(matcher.find()) {
             date = new Date(Long.valueOf(matcher.group()));
-            if(!isNullorEmpty(interfaceTimeZoneId)) {
-                date = dateUtils.convertTimeZone(date, TimeZone.getDefault().getID(), interfaceTimeZoneId);
-            }
         }
         return date;
     }
