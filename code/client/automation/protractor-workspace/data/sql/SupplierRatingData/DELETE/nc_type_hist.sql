@@ -1,1 +1,0 @@
-delete from AUTOTESTING.nc_type_hist;
