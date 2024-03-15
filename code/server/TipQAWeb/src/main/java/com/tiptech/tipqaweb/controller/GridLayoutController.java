@@ -39,16 +39,14 @@ public class GridLayoutController {
     @RequestMapping(value = "/getGridLayout", method = RequestMethod.PUT)
     public GridLayoutDTO getGridLayout(@RequestBody GetGridLayoutRequestDTO req){
         GridLayoutDTO response = null;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
+        //Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        //String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                if (req != null && req.validate()) {
-                    //GridLayoutDTO gridLayoutDTO = gridLayoutService.getGridLayout(req);
-                    //return gridLayoutDTO;
-                    response = gridLayoutService.getGridLayout(req);
-                    return response;
-                }
+            if (req != null && req.validate()) {
+                //GridLayoutDTO gridLayoutDTO = gridLayoutService.getGridLayout(req);
+                //return gridLayoutDTO;
+                response = gridLayoutService.getGridLayout(req);
+                return response;
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
