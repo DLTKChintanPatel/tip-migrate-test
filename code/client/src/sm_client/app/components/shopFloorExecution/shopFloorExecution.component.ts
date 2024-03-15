@@ -2150,7 +2150,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         //Load operation notes data
         this.domain.materialExpirViewOverrideGridData = [];
         this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this, this.materialExpirViewOverrideGridContainer);
-        this.filterChange;
+        this.filterChange();
         this.activateActionItemsTab();
     }
 
@@ -6656,12 +6656,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     toggleOpenQuantityOnly(): void {
         this.showOpenQuantityOnly = !this.showOpenQuantityOnly;
-        this.filterChange;
+        this.filterChange();
     }
 
     toggleShowTcmItemsOnly(): void {
         this.showTcmItemsOnly = !this.showTcmItemsOnly;
-        this.filterChange;
+        this.filterChange();
     }
 
     updateTotalIssuedQuantities(): void {
