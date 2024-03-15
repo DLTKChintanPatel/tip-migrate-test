@@ -302,6 +302,10 @@ import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -9283,6 +9287,7 @@ public class ReceivingInspectionService {
 
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
+        //CriteriaQuery<String> criteria = builder.createQuery(String.class);
         CriteriaQuery<String> criteria = builder.createQuery(String.class);
         Root<GItemMaster> root = criteria.from(GItemMaster.class);
         List<Predicate> predicates = new ArrayList<>();

@@ -860,9 +860,9 @@
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.config.CustomSamlEntryPoint" level="ERROR">
-            <AppenderRef ref="AcRollingFile"/>
-        </Logger>
+<!--        <Logger name="com.tiptech.tipqaweb.config.CustomSamlEntryPoint" level="ERROR">-->
+<!--            <AppenderRef ref="AcRollingFile"/>-->
+<!--        </Logger>-->
 
         <Logger name="com.tiptech.tipqaweb.config.EncryptedPasswordsKeyManager" level="ERROR">
             <AppenderRef ref="AcRollingFile"/>
