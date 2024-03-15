@@ -309,6 +309,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -2596,6 +2597,12 @@ public class InspectionService {
 //                    inspectionCriteriaWithMeasurementDTO.setRowOrder(ipNumResult.getDisplayNumber() == null ? rowOrder :ipNumResult.getDisplayNumber());
                     inspectionCriteriaWithMeasurementDTO.setRowOrder( rowOrder++ );
                     inspectionCriteriaWithMeasurementDTO.setIpNumResultPk(ipNumResult.getIpNumResultPk());
+                    Optional<SerialDTO> optionalSerialDTO = serialList.stream().filter(dto ->
+                            dto.getSerialNum() != null && dto.getSerialNum().equals(ipNumResult.getSerialNum())).findAny();
+                    optionalSerialDTO.ifPresent(serialDTO -> {
+                        inspectionCriteriaWithMeasurementDTO.setNcStatus(serialDTO.getChildNcsnStatus());
+                        inspectionCriteriaWithMeasurementDTO.setNcNumber(serialDTO.getChildNcNumber());
+                    });
                     criteriaAndMeasurementCombinedList.add( inspectionCriteriaWithMeasurementDTO );
                 }
             }
