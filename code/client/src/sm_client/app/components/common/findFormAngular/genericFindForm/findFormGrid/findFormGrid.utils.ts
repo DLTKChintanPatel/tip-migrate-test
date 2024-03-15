@@ -13,22 +13,22 @@ export class FindFormGridUtils {
     }
 
     getDefaultFindFormGridConfig(gridContainer: string, columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function, onRowSelected?: Function) {
-        let gridConfig = GridComponent.getGridDefaultConfig(gridContainer);   
+        let gridConfig = GridComponent.getGridDefaultConfig(gridContainer);
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 320;
         gridConfig.selection = {
             "mode":                 multiSelect ? 'multiple' : 'single',
-            "showCheckBoxesMode":   multiSelect ? 'always' : 'none'
+            "showCheckBoxesMode":   multiSelect ? 'always' : 'none',
         }
     
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && !multiSelect) {
-                 e.component.selectRowsByIndexes([0]);
+            if (keys.length == 0 && gridConfig.selection.mode !== 'multiple') {
+                e.component.selectRowsByIndexes([0]);
                 if (onRowSelected) {
                     let rowdata = e.component.getSelectedRowsData()[0];
                     if (rowdata) {
