@@ -1753,7 +1753,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     }
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     Date maxDateForCurrentPlantCode = lastRan;
-                    ArrayNode hostBomUpperList = getHostRecords(restService, url, logDTO);
+                    ArrayNode hostBomUppers = getHostRecords(restService, url, logDTO);
+                    List<JsonNode> hostBomUpperList = sortJSONByDate(hostBomUppers, "Andat", "Aedat");
                     Date hostLastImportDate = dateUtils.getDateTime();
                     for (JsonNode bomUpper : hostBomUpperList) {
                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
