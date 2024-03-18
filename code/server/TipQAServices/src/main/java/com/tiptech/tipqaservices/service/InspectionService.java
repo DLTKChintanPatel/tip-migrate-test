@@ -309,7 +309,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -2597,12 +2596,24 @@ public class InspectionService {
 //                    inspectionCriteriaWithMeasurementDTO.setRowOrder(ipNumResult.getDisplayNumber() == null ? rowOrder :ipNumResult.getDisplayNumber());
                     inspectionCriteriaWithMeasurementDTO.setRowOrder( rowOrder++ );
                     inspectionCriteriaWithMeasurementDTO.setIpNumResultPk(ipNumResult.getIpNumResultPk());
-                    Optional<SerialDTO> optionalSerialDTO = serialList.stream().filter(dto ->
-                            dto.getSerialNum() != null && dto.getSerialNum().equals(ipNumResult.getSerialNum())).findAny();
-                    optionalSerialDTO.ifPresent(serialDTO -> {
+
+                    // Find serialDTO by serialNum (Serialized IP)
+                    SerialDTO serialDTO = serialList.stream()
+                            .filter(dto -> dto.getSerialNum() != null && dto.getSerialNum().equals(ipNumResult.getSerialNum()))
+                            .findAny()
+                            .orElseGet(() ->
+                                    // If not found by serialNum, find by childNcsn (Non-serialized IP)
+                                    serialList.stream()
+                                            .filter(dto -> dto.getChildNcsn() != null && dto.getChildNcsn().equals(inspectionCriteriaDTO.getChildNcsn()))
+                                            .findAny()
+                                            .orElse(null)
+                            );
+
+                    if (serialDTO != null) {
                         inspectionCriteriaWithMeasurementDTO.setNcStatus(serialDTO.getChildNcsnStatus());
                         inspectionCriteriaWithMeasurementDTO.setNcNumber(serialDTO.getChildNcNumber());
-                    });
+                    }
+
                     criteriaAndMeasurementCombinedList.add( inspectionCriteriaWithMeasurementDTO );
                 }
             }
