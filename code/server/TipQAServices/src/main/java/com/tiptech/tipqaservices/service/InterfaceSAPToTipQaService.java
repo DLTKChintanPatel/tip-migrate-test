@@ -1748,7 +1748,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         break;
                     }
                     String url = originalUrl.replace("%plantCode%", plantCode);
-                    ArrayNode hostBomUpperList = getHostRecords(restService, url, logDTO);
+                    ArrayNode hostBomUppers = getHostRecords(restService, url, logDTO);
+                    List<JsonNode> hostBomUpperList = sortJSONByDate(hostBomUppers, "Andat", "Aedat");
                     Date hostLastImportDate = dateUtils.getDateTime();
                     for (JsonNode bomUpper : hostBomUpperList) {
                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
