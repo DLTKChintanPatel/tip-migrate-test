@@ -529,13 +529,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             let self = this;
             if (e.parentType == 'dataRow') {
                 $log.info( 'onEditorPreparing', e );
-                if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1
+                if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize >= 0
                     && (e.row.data.measurementType == 'A' || (e.row.data.measurementType == 'V' && e.row.data.measurementRequired))
                     && this.countResultRows(e.row.data.pk) == 1)) {
                     e.cancel = true;
                     return;
                 }
-                if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1
+                if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize >= 0
                     && (e.row.data.measurementType == 'A' || (e.row.data.measurementType == 'V' && e.row.data.measurementRequired))
                     && this.countResultRows(e.row.data.pk) == 1)) {
                     e.cancel = true;
