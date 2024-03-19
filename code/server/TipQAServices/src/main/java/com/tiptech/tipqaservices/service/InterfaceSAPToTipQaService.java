@@ -1356,7 +1356,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     }
 
-    private StgSerialNum populateReceiverLotFromJSON(StgReceiver stgReceiver, AgentInfoDTO agentInfo) {
+    private StgSerialNum populateReceiverLotFromRiRecord(StgReceiver stgReceiver, AgentInfoDTO agentInfo) {
         StgSerialNum stgSerialNum = new StgSerialNum();
         stgSerialNum.generateDefaultValues(agentInfo);
         stgSerialNum.setReceiverNum(stgReceiver.getReceiverNum());
@@ -1383,7 +1383,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     response = stgSerialNumDAO.saveSerialNum(stgSerialNum, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
                 }
             } else if( !isNullorEmpty(stgReceiver.getLotNumber()) ){
-                StgSerialNum stgSerialNum = populateReceiverLotFromJSON(stgReceiver, logDTO.getAgentInfo());
+                StgSerialNum stgSerialNum = populateReceiverLotFromRiRecord(stgReceiver, logDTO.getAgentInfo());
                 agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Serial Number record,  Receiver Number: " + stgSerialNum.getReceiverNum() + " Serial Number: " + stgSerialNum.getSerialNumber());
                 response = stgSerialNumDAO.saveSerialNum(stgSerialNum, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
