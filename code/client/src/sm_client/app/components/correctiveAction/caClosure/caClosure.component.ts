@@ -801,7 +801,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			let effectMemoText = this.domain.getMemoText(effectivenessMemoReqDto.mtsn);
 
 			if (effectMemoText != null) {
-				this.caRecord.followupText = effectMemoText;
+				this.caRecord.effectivenessText = effectMemoText;
 			} else {
 				this.caClosureService.getMemoText(effectivenessMemoReqDto)
 					.subscribe(data => {
@@ -856,6 +856,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			}
 		}
 		this.caRecord.isEffectAttachmentRevised = 'F';
+		this.caRecord.isEffectTextRevised = 'F';
 	}
 
 	drawAsterisks() {
@@ -991,7 +992,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 							if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
 								this.unlockCa(this.domain.getCaRecord().casn);
 							}
-							this.updateEffectivenessText();
+							
 							this.saveCAData().then(() => {
 								this.resetMemoTextFlags();
 							});
