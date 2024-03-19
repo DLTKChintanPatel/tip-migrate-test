@@ -18,6 +18,16 @@
                 [gridConfig]="ncApprovalsGridConfig"
                 [lang]="vari[0]"
                 [results]="ncApprovalsGridData"
+                [templates]="[
+                                {
+                                    templateName: 'approvedbyDrillDown',
+                                    template: approvedbyDrillDown
+                                },
+                                {
+                                    templateName: 'prespDrillDown',
+                                    template: prespDrillDown
+                                }
+                            ]"
             ></tip-grid>
         </div>
         <br/>
@@ -241,3 +251,4 @@
             class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownRespFor(options.rowIndex)"></i>
     </div>
 </ng-template>
+
