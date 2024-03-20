@@ -39,8 +39,6 @@ public class GridLayoutController {
     @RequestMapping(value = "/getGridLayout", method = RequestMethod.PUT)
     public GridLayoutDTO getGridLayout(@RequestBody GetGridLayoutRequestDTO req){
         GridLayoutDTO response = null;
-        //Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        //String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
         try {
             if (req != null && req.validate()) {
                 //GridLayoutDTO gridLayoutDTO = gridLayoutService.getGridLayout(req);
