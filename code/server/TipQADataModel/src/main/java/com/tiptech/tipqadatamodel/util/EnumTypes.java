@@ -9,6 +9,8 @@ import java.util.Map;
 import java.util.TimeZone;
 import java.util.concurrent.ConcurrentHashMap;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 public final class EnumTypes {
     
     public static enum MESSAGE_TYPE {
@@ -1337,4 +1339,29 @@ public final class EnumTypes {
             return result;
         }
     };
+
+    public static enum  SHELF_LIFE_CALC_DATE_TYPE{
+        I(PropertyUtil.getString("DATE_OF_INVENTORY")),
+        M(PropertyUtil.getString("DATE_OF_MANUFACTURE")),
+        R(PropertyUtil.getString("DATE_OF_RECEIPT")),
+        S(PropertyUtil.getString("DATE_OF_SHIPPED"));
+
+        private final String displayValue;
+
+        SHELF_LIFE_CALC_DATE_TYPE(String displayValue) {
+            this.displayValue = displayValue;
+        }
+
+        public static String getDisplayValue(String shelfLifeCalcDateType) {
+            if (isNullorEmpty(shelfLifeCalcDateType)) {
+                return "-";
+            }
+
+            try {
+                return SHELF_LIFE_CALC_DATE_TYPE.valueOf(shelfLifeCalcDateType).displayValue;
+            } catch (IllegalArgumentException e) {
+                return "-";
+            }
+        }
+    }
 }

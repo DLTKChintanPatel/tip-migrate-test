@@ -51,6 +51,7 @@ public class BondingMaterialLabel {
     private String remainingHandlingLifeMinutes;
 
     private String remainingContainerQty;
+    private String shelfLifeCalcDateTypeDisplayValue;
 
 
     public BondingMaterialLabel() {
@@ -69,6 +70,14 @@ public class BondingMaterialLabel {
         this.qrCode = qrCode;
         this.minimumWarmUpMinutes = minimumWarmUpMinutes;
         this.roomTemperatureExpirationDate = roomTemperatureExpirationDate;
+    }
+
+    public String getShelfLifeCalcDateTypeDisplayValue() {
+        return shelfLifeCalcDateTypeDisplayValue;
+    }
+
+    public void setShelfLifeCalcDateTypeDisplayValue(String shelfLifeCalcDateTypeDisplayValue) {
+        this.shelfLifeCalcDateTypeDisplayValue = shelfLifeCalcDateTypeDisplayValue;
     }
 
     public String getRemainingContainerQty() {
