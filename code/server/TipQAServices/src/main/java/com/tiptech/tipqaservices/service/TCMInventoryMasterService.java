@@ -2248,6 +2248,12 @@ public class TCMInventoryMasterService {
             label.setRequalificationPerformed("0");
         }
 
+        if(isNullorEmpty(request.getShelfLifeCalcDateTypeDisplayValue())){
+            label.setShelfLifeCalcDateTypeDisplayValue("-");
+        }else{
+            label.setShelfLifeCalcDateTypeDisplayValue(request.getShelfLifeCalcDateTypeDisplayValue());
+        }
+
         Date storageLifeExpirationDate = null;
         storageLifeExpirationDate = isNullorEmpty(request.getStorageLifeExpirationDate()) ? null : new SimpleDateFormat("MM/dd/yyyy").parse(request.getStorageLifeExpirationDate());
         df = new SimpleDateFormat("MM/dd/yyyy");
