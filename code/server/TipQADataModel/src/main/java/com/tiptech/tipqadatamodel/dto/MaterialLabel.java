@@ -38,6 +38,7 @@ public class MaterialLabel {
     private String handlingLifeMinutes;
 
     private String shelfLifeExpirationDate;
+    private String shelfLifeCalcDateTypeDisplayValue;
 
 
 
@@ -57,6 +58,14 @@ public class MaterialLabel {
         this.qrCode = qrCode;
         this.remainingRoomMinutes = remainingRoomMinutes;
         this.workOrder = workOrder;
+    }
+
+    public String getShelfLifeCalcDateTypeDisplayValue() {
+        return shelfLifeCalcDateTypeDisplayValue;
+    }
+
+    public void setShelfLifeCalcDateTypeDisplayValue(String shelfLifeCalcDateTypeDisplayValue) {
+        this.shelfLifeCalcDateTypeDisplayValue = shelfLifeCalcDateTypeDisplayValue;
     }
 
     public String getShelfLifeExpirationDate() {
