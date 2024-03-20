@@ -476,7 +476,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
-                    maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostItemMasters = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostItemMasterList = sortJSONByDate(hostItemMasters, "Laeda", "Ersda");
@@ -550,8 +549,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return stgAltItem;
     }
 
-    private Date processPersonnel(InterfaceRestService restService, String url, InterfaceAgentLogDTO logDTO, Date hostLastImportDate, Date lastRanDate) throws Exception {
-        Date maxDateForCurrentPersonnel = lastRanDate;
+    private Date processPersonnel(InterfaceRestService restService, String url, InterfaceAgentLogDTO logDTO, Date hostLastImportDate) throws Exception {
+        Date maxDateForCurrentPersonnel = null;
         ArrayNode hostPersonnel = getHostRecords(restService, url, logDTO);
         List<JsonNode> hostPersonnelList = sortJSONByDate(hostPersonnel, "Aedtm", null);
         for (JsonNode personnelObject : hostPersonnelList) {
@@ -602,12 +601,12 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     originalUrl = originalUrl.replace("%personnelNumberFilter%", "and Pernr eq '%personnelNumber%'");
                     for(String personnelNumber : personnelNumbers) {
                         String url = originalUrl.replace("%personnelNumber%", personnelNumber);
-                        Date maxDateForCurrentPersonnel = processPersonnel(restService, url, logDTO, hostLastImportDate, lastRan);
+                        Date maxDateForCurrentPersonnel = processPersonnel(restService, url, logDTO, hostLastImportDate);
                         currentDate = getMinimumHostDate(currentDate, maxDateForCurrentPersonnel);
                     }
                 } else {
                     originalUrl = originalUrl.replace("%personnelNumberFilter%", "");
-                    currentDate = processPersonnel(restService, originalUrl, logDTO, hostLastImportDate, lastRan);
+                    currentDate = processPersonnel(restService, originalUrl, logDTO, hostLastImportDate);
                 }
             }  finally {
                 currentDate = dateUtils.convertTimeZone(currentDate, TimeZone.getDefault().getID(), interfaceTimeZoneId);
@@ -741,6 +740,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             InterfaceRestService restService = getSAPRestService(agentInfo);
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             try {
+                Date maxDateForCurrentCompanyCode = null;
                 for(String companyCode : companyCodeList) {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
@@ -748,7 +748,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     String url = originalUrl.replace("%companyCode%", companyCode);
                     ArrayNode hostCustomer = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostCustomerList = sortJSONByDate(hostCustomer, "Updat", "Erdat");
-                    Date maxDateForCurrentCompanyCode = lastRan;
                     for (JsonNode customer : hostCustomerList) {
                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                             break;
@@ -960,7 +959,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
-                    maxDateForCurrentVendorOrg = lastRan;
                     String url = originalUrl.replace("%companyCode%", companyCode);
                     ArrayNode hostVendors = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostVendorList = sortJSONByDate(hostVendors, "Updat", "Erdat");
@@ -1113,11 +1111,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             originalUrl = originalUrl.replace("%purchaseTypeParam%", getMultiOrConditionalParamForAgentsRequestUrl("Bsart", purchaseType));
             originalUrl = originalUrl.replace("%companyCode%", getMultiOrConditionalParamForAgentsRequestUrl("Bukrs", companyCodes));
             try{
+                Date maxDateForCurrentPlantCode = null;
                 for(String plantCode: plantCodes) {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
-                    Date maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostPoLineItems = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostPoLineItemList = sortJSONByDate(hostPoLineItems, "Aedat", null);
@@ -1210,7 +1208,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
-                    maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostReceivers = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostReceiverList = sortJSONByDate(hostReceivers, "Bldat", null);
@@ -1428,7 +1425,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
-                    maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostProjects = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostProjectList = sortJSONByDate(hostProjects, "Aedat", "Erdat");
@@ -1502,7 +1498,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
-                    maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostWorkCenters = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostWorkCenterList = sortJSONByDate(hostWorkCenters, "Aedat", null);
@@ -1613,7 +1608,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
-                    maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostRoutings = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostRoutingLost = sortJSONByDate(hostRoutings, "Andat", "Aedat");
@@ -1747,13 +1741,14 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             InterfaceRestService restService = getSAPRestService(agentInfo);
             SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
             try {
+                Date maxDateForCurrentPlantCode = null;
                 for(String plantCode : plantCodes) {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
                     String url = originalUrl.replace("%plantCode%", plantCode);
-                    Date maxDateForCurrentPlantCode = lastRan;
-                    ArrayNode hostBomUpperList = getHostRecords(restService, url, logDTO);
+                    ArrayNode hostBomUppers = getHostRecords(restService, url, logDTO);
+                    List<JsonNode> hostBomUpperList = sortJSONByDate(hostBomUppers, "Andat", "Aedat");
                     Date hostLastImportDate = dateUtils.getDateTime();
                     for (JsonNode bomUpper : hostBomUpperList) {
                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
@@ -2027,7 +2022,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
-                    maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostWorkOrders = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostWorkOrderList = sortJSONByDate(hostWorkOrders, "Aedat", null);
@@ -2356,7 +2350,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
-                    maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostWorkOrders = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostWorkOrderList = sortJSONByDate(hostWorkOrders, "Aedat", null);
@@ -2434,7 +2427,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
-                    maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostWorkOrders = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostWorkOrderList = sortJSONByDate(hostWorkOrders, "Aedat", null);
@@ -2563,7 +2555,14 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     private Date getMinimumHostDate(Date currentDate, Date hostRecordDate) {
-        return (currentDate == null || hostRecordDate.before(currentDate)) ? hostRecordDate : currentDate;
+        if(isNull(currentDate)){
+            return hostRecordDate;
+        } else if(isNull(hostRecordDate) || hostRecordDate.after(currentDate)) {
+            return currentDate;
+        } else {
+            return hostRecordDate;
+        }
+        // return (currentDate == null || hostRecordDate.before(currentDate)) ? hostRecordDate : currentDate;
     }
 
     private void handleForAutoAssignSerialWarningNotification(StgWorkOrder stgWorkOrder, InterfaceAgentLogDTO logDTO) throws Exception {
