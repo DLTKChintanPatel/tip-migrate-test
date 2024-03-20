@@ -164,6 +164,10 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         ncSubscriptionNcsn?: number;
         keyDataNcsn?: number;
         ncRev?: string;
+        ncLotQty?: number;
+        ncRecNum?: string;
+        ncPn?: string;
+        workOrder?: string;
     };
     lineItemUpdated: boolean;
     ignoreUrl: boolean;
