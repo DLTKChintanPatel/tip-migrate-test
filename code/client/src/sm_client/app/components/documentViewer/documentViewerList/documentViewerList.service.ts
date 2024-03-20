@@ -55,8 +55,7 @@ export class DocumentViewerListService {
           {
               "alignment":    "center",
               "dataField":    'documentRevision',
-              "caption":      lang["DOCUMENT_REVISION"],
-              "dataType":  'string'
+              "caption":      lang["DOCUMENT_REVISION"]
           },
           {
               "alignment": "center",
