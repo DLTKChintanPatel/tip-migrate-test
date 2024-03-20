@@ -572,6 +572,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     };
                 } else if (e.dataField == 'passQty' || e.dataField == 'failQty') {
                     e.editorOptions.onKeyDown = (args) => {
+                        if (args.event.key == '-') {
+                            args.event.preventDefault();
+                            args.event.stopPropagation();
+                        }
                         if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
                             if (e.row.data.measurementType == 'V' && (this.ipType.alwPfEdAftMeas == 'P' || this.ipType.alwPfEdAftMeas == 'M')) {
                                 this.isUpDownOrEnterKeyPressed = true;
