@@ -1973,7 +1973,8 @@ public class TCMInventoryMasterService {
                 .add("TCM_INVENTORY.INVENTORY_STATUS, ")
                 .add("TCM_TRANSACTION.ALLOCATION_STATUS, ")
                 .add("TCM_INV_STAT.DESCRIPTION as InvStatDesc, ")
-                .add("TCM_ALLOC_STAT.DESCRIPTION as AllocStatDesc ");
+                .add("TCM_ALLOC_STAT.DESCRIPTION as AllocStatDesc ")
+                .add("TCM_INVENTORY.SHELF_LIFE_CALC_DATE_TYPE ");
 
 
         sql.add("FROM TCM_TRANSACTION");
@@ -2909,6 +2910,8 @@ public class TCMInventoryMasterService {
         }else{
             label.setRequalificationPerformed("0");
         }
+
+        label.setShelfLifeCalcDateTypeDisplayValue(materialLabelInfo.getShelfLifeCalcDateTypeDisplayValue());
 
         labelContents.add(label);
         JRBeanCollectionDataSource materialLabelDataSource = new JRBeanCollectionDataSource(labelContents);
