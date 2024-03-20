@@ -114,8 +114,8 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
     private JsonNode prepareGHostTransJSONForReceiverOutForEcc6(GHostTrans gHostTrans, String interfaceTimeZoneId){
         ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
 
-        setStringPropertyToJsonNode(gHostTransJSONObject, "BusinessUnit", gHostTrans.getBusinessUnit(), null, 4);
-        gHostTransJSONObject.put("DateCompleted", getFormattedDate(gHostTrans.getDateCompleted(), interfaceTimeZoneId)); // mandatory field
+        //setStringPropertyToJsonNode(gHostTransJSONObject, "BusinessUnit", gHostTrans.getBusinessUnit(), null, 4); // removing this as SAP has no use of this, and causing unwanted error.
+        gHostTransJSONObject.put("DateCompleted", getFormattedTimeInMilliseconds(gHostTrans.getDateCompleted(), interfaceTimeZoneId)); // mandatory field
         setStringPropertyToJsonNode(gHostTransJSONObject, "HostOrderNumber", gHostTrans.getHostOrderNumber(), null, 12);
         setStringPropertyToJsonNode(gHostTransJSONObject, "HostOrganization", gHostTrans.getHostOrganization(), "", 4); // mandatory field
         setNumericPropertyToJsonNode(gHostTransJSONObject, "HostPoKey", gHostTrans.getHostPoKey(), 0L); // mandatory field
@@ -521,6 +521,14 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         }
         Date dateCompletedInInterfaceTimeZone = dateUtils.convertTimeZone(date, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
         return timeStampFormatter.format(dateCompletedInInterfaceTimeZone);
+    }
+
+    private String getFormattedTimeInMilliseconds(Date date, String interfaceTimeZoneId) {
+        if(date == null){
+            date = dateUtils.getCurrentUTCDate();
+        }
+        Date dateCompletedInInterfaceTimeZone = dateUtils.convertTimeZone(date, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
+        return "/Date(" + dateCompletedInInterfaceTimeZone.getTime() + ")/";
     }
 
     private JsonNode prepareGHostTransDispJSONForMaterialTransction(ObjectNode gHostTransJSONObject, GHostTransDisp gHostTransDisp, String mrpVersion) {
