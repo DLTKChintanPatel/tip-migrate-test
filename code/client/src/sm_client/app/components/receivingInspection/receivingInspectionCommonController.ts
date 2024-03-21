@@ -28,6 +28,7 @@ import { objectIsEmpty } from '../../utils/objectUtils';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LocationCodeListRequestDTO } from '../../common/dataservice/dto/locationCodeListRequestDTO.model';
 import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFactoryRelDTO.model';
+import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
@@ -346,7 +347,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldReadOnly);
-            elementToView.attachmentSaveEvent = this.valueChanged.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
     }
 
@@ -478,6 +479,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
                                         let previousMemoText = this.domain.customElementData[ dataFromDb[i].elementId ];
                                         this.domain.customElementData[ dataFromDb[i].elementId ] = data.text;
                                         this.domain.lookUpUIElementById.get(key).memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.domain.customElementData[ dataFromDb[i].elementId ]);
+                                        this.domain.lookUpUIElementById.get(key).textMtsn = dataFromDb[i].textMtsn;
                                     });
                                 } else {
                                     this.domain.customElementData[ dataFromDb[i].elementId ] = "";
@@ -571,47 +573,51 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
                 }
             }
             for ( let key in this.domain.customElementData ) {
-                if (!key.includes('ev2') && !key.includes('ev3') && this.domain.lookUpUIElementById.get(key)) {
+                if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data: any = {};
-                    data.elementId = key;
-                    data.guiElementsFk = this.domain.lookUpUIElementById.get(key).guiElementsPk;
-                    switch ( this.domain.lookUpUIElementById.get(key).elementType ) {
-                        case 'input':
-                        case 'dropdown':
-                        case 'radiogroup':
-                        case 'receiverInterface':
-                            data.textValue = this.domain.customElementData[key];
-                            break;
-                        case 'checkbox':
-                            data.textValue = (this.domain.customElementData[key] == "T") ? "T" : "F";
-                            break;
-                        case 'textarea':
-                        case 'attachmentbarWithTextarea':
-                            data.memoText = this.domain.customElementData[key];
-                            if (data.memoText != this.domain.lookUpUIElementById.get(key).memoTextOriginal) {
-                                data.isMemoTextChanged = true;
-                            }
-                            if ( this.domain.lookUpUIElementById.get(key).attachmentSettings && this.domain.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp ) {
-                                data.attachmentGrp = this.domain.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
-                            }
-                            break;
-                        case 'number':
-                            data.numberValue = Number( this.domain.customElementData[key] );
-                            break;
-                        case 'date':
-                        case 'datetime':
-                        case 'datetimewithstamp':
-                            data.dateValue = this.domain.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm( this.domain.customElementData[key], true ) : null;
-                            break;
-                        case 'timeControlled':
-                            data.startTime = this.domain.customElementData[key + 'ev2']? frmtDateToDate( this.domain.customElementData[key + 'ev2'], true ) : null;
-                            data.endTime = this.domain.customElementData[key + 'ev3']? frmtDateToDate( this.domain.customElementData[key + 'ev3'], true ) : null;
-                            data.elapsedTime = this.domain.customElementData[key]? frmtDateToDate( this.domain.customElementData[key], true ) : null;
-                            break;
-                        default:
-                            break;
+                    data.elementId = parseInt(key);
+                    if (this.domain.lookUpUIElementById.get(data.elementId)) {
+                        data.guiElementsFk = this.domain.lookUpUIElementById.get(data.elementId).guiElementsPk;
+                        switch ( this.domain.lookUpUIElementById.get(data.elementId).elementType ) {
+                            case 'input':
+                            case 'dropdown':
+                            case 'radiogroup':
+                            case 'receiverInterface':
+                                data.textValue = this.domain.customElementData[key];
+                                break;
+                            case 'checkbox':
+                                data.textValue = (this.domain.customElementData[key] == "T") ? "T" : "F";
+                                break;
+                            case 'textarea':
+                            case 'attachmentbarWithTextarea':
+                                data.memoText = this.domain.customElementData[key];
+                                if (data.memoText != this.domain.lookUpUIElementById.get(data.elementId).memoTextOriginal) {
+                                    data.isMemoTextChanged = true;
+                                } else {
+                                    data.textMtsn = this.domain.lookUpUIElementById.get(data.elementId).textMtsn;
+                                }
+                                if ( this.domain.lookUpUIElementById.get(data.elementId).attachmentSettings && this.domain.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp ) {
+                                    data.attachmentGrp = this.domain.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp;
+                                }
+                                break;
+                            case 'number':
+                                data.numberValue = Number( this.domain.customElementData[key] );
+                                break;
+                            case 'date':
+                            case 'datetime':
+                            case 'datetimewithstamp':
+                                data.dateValue = this.domain.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm( this.domain.customElementData[key], true ) : null;
+                                break;
+                            case 'timeControlled':
+                                data.startTime = this.domain.customElementData[key + 'ev2']? frmtDateToDate( this.domain.customElementData[key + 'ev2'], true ) : null;
+                                data.endTime = this.domain.customElementData[key + 'ev3']? frmtDateToDate( this.domain.customElementData[key + 'ev3'], true ) : null;
+                                data.elapsedTime = this.domain.customElementData[key]? frmtDateToDate( this.domain.customElementData[key], true ) : null;
+                                break;
+                            default:
+                                break;
+                        }
+                        customElementDataDTO.push( data );
                     }
-                    customElementDataDTO.push( data );
                 }
             }
         }
@@ -1776,6 +1782,18 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
         }        
 
         return true;
+    }
+    
+    attachmentModifiedCustomElement(customElement: CustomElementDTO, attachmentGrp: number): void {
+        const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.domain.isIdentificationTabEdited = true;
+        if (this.domain.modifiedRiIdentRec.riRecord 
+            && this.domain.modifiedRiIdentRec.riRecord.risn 
+            && this.domain.lockedSn != this.domain.modifiedRiIdentRec.riRecord.risn) {
+            this.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn);
+        }
+        this.valueChanged();
     }
 }
 
