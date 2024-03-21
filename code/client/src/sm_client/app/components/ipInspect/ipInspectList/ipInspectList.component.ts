@@ -377,6 +377,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                         this.pivotGridConfig = {};
                         this.loadPivotGrid = false;
                         this.domain.ipInspectListGridData = data.records;
+                        this.domain.currentIpGridResults = lodash.cloneDeep(this.domain.ipInspectListGridData);
                         this.domain.ipInspectListGridDataSource.refreshMapSource();
                         this.domain.currentIpInspectInspectionGridData = lodash.cloneDeep(this.domain.ipInspectListGridData);
                         this.updatePivotDataSource();

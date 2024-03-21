@@ -184,22 +184,11 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT TIPQA_VIEW_VERSION FROM ");
         sql.append(viewName);
-        sql.append(" WHERE 1=1 ");
-        sql = appendLastRun(sql, lastRan);
         Session session = null;
         List<String> hostRecords;
         try {
             session = sessionFactory.openSession();
             NativeQuery query = session.createNativeQuery(sql.toString());
-            InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
-            String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
-            if("MSSQL".equals(databaseType)) {
-                SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
-                String lastRanString = dateFormatter.format(lastRan);
-                query.setParameter("lastRan", lastRanString);
-            } else {
-                query.setParameter("lastRan", lastRan);
-            }
             hostRecords = query.list();
 
             if (hostRecords.size()> 0 && hostRecords.get(0) != null ) {

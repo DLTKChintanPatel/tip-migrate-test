@@ -188,6 +188,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.subscribeToEventQueueService(this.domain, "SFE_RECORD_CHANGED", () => {
             this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
             this.domain.setSelectedListRow(null);
+            this.emptyHeaderInfo();
             if (this.domain.lastQuery) {
                 this.loadNcListGrid(this.domain.lastQuery);
             }
@@ -564,6 +565,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     this.domain.setNcList(this.ncListGridData);
                     this.domain.currentNcRecordIndex = 0;
                     this.domain.setSelectedListRow(null);
+                    this.emptyHeaderInfo();
                     this.ncRowData = null;
                     this.firstLoad = true;
                     this.domain.setNcData({});
