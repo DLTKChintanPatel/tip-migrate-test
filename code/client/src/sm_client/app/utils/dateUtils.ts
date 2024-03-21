@@ -113,7 +113,7 @@ export function compareDateWithoutTime(dateObj1, dateObj2) {
 
     if ( dateWithoutTime1 > dateWithoutTime2 ) {
         return 1;
-    } else if ( dateWithoutTime1 > dateWithoutTime2 ) {
+    } else if ( dateWithoutTime1 < dateWithoutTime2 ) {
         return -1;
     } else {
         return 0;
