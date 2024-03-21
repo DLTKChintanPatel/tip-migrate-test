@@ -4512,7 +4512,7 @@ public class ReceivingInspectionService {
         if(riSetup.getSpecGrpOrd() == null) {
             riSetup.setSpecGrpOrd(Long.valueOf(1));
         }
-        if(isNull(riSetup.getSubstPartRev())) {
+        if(isNullorEmpty(riSetup.getSubstPartRev())) {
             riSetup.setSubstPartRev("N/A");
         }
         if(StringUtils.isEmpty(riSetup.getSupplierValidate())) {
