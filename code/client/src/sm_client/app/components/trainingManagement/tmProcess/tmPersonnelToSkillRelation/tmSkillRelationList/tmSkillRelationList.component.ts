@@ -12,13 +12,13 @@ import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import DataSource from 'devextreme/data/data_source';
 import { SkillRelationListByPersonnelCommonRequestDTO } from 'src/sm_client/app/common/dataservice/dto/skillRelationListByPersonnelCommonRequestDTO.model';
-import { GridComponent, getGridInstance } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { PersonnelToSkillRelationSaveUpdateDelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/personnelToSkillRelationSaveUpdateDelRequestDTO.model';
-import { dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd, frmtDateDetailedToDate } from 'src/sm_client/app/utils/dateUtils';
+import { compareDateWithoutTime, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { FindFormSkillLevelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormSkillLevelRequestDTO.model';
@@ -692,6 +692,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
     dateSkilledObtainedValidate(record: SkillRelationRecord) {
         if (record.dateSkillObtained || record.dateSkillExpires || record.dateExtended) {
+
             if (record.testingReq == 'T' && (record.testResult == 'F' || !record.dateTested)) {
                 let warningMessage = this.getVariMessage('SKILL_LEVEL_REQS_THAT_A_TEST_RESULT_OTHER_THAN_FAIL');
                 warningMessage = warningMessage.replace("%1%", record.skillLevel);
@@ -707,7 +708,14 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 warningMessage = warningMessage.replace("%1%", record.skillLevel);
                 this.showWarningMessage(warningMessage);
                 return false;
+            } else if (compareDateWithoutTime(record.dateSkillObtained, new Date()) == 1 ) {
+                let warningMessage = this.getVariMessage('DATE_SKILL_OBTAINED_CANNOT_EXCEED_TODAY');
+                this.showWarningMessage(warningMessage);
+                return false;
             }
+
+
+            
         }
         return true;
     }
