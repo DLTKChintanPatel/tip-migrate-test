@@ -1,0 +1,78 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2023
+    mods by: Enosis
+       date: 03/21/2024
+   versions: 10.19.1
+      issue: 2069420
+       desc: Setting default value and NOT NULL to following columns of STG_ROUTE_CODE
+       			OP_CONTROL_INSPECTION
+       			OP_CONTROL_MANUFACTURING
+       			OP_CONTROL_OSP
+       			STEP_ORDER_SUB
+*/
+
+DECLARE @filename varchar(10)
+DECLARE @res int
+DECLARE @cnt int
+select @filename = 'm240321a'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19.1';
+if @res = 1
+Begin
+	PRINT 'skipped ' + @filename 
+	RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	
+	set @cnt = dbo.columnExists('STG_ROUTE_CODE', 'OP_CONTROL_INSPECTION');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_ROUTE_CODE' and column_name = 'OP_CONTROL_INSPECTION' and column_default is not null)
+		begin
+			ALTER TABLE STG_ROUTE_CODE ADD DEFAULT ('F') FOR OP_CONTROL_INSPECTION;
+		end;
+		ALTER TABLE STG_ROUTE_CODE ALTER COLUMN OP_CONTROL_INSPECTION nvarchar(1) NOT NULL;
+	end;
+
+	set @cnt = dbo.columnExists('STG_ROUTE_CODE', 'OP_CONTROL_MANUFACTURING');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_ROUTE_CODE' and column_name = 'OP_CONTROL_MANUFACTURING' and column_default is not null)
+		begin
+			ALTER TABLE STG_ROUTE_CODE ADD DEFAULT ('F') FOR OP_CONTROL_MANUFACTURING;
+		end;
+		ALTER TABLE STG_ROUTE_CODE ALTER COLUMN OP_CONTROL_MANUFACTURING nvarchar(1) NOT NULL;
+	end;
+
+	set @cnt = dbo.columnExists('STG_ROUTE_CODE', 'OP_CONTROL_OSP');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_ROUTE_CODE' and column_name = 'OP_CONTROL_OSP' and column_default is not null)
+		begin
+			ALTER TABLE STG_ROUTE_CODE ADD DEFAULT ('F') FOR OP_CONTROL_OSP;
+		end;
+		ALTER TABLE STG_ROUTE_CODE ALTER COLUMN OP_CONTROL_OSP nvarchar(1) NOT NULL;
+	end;
+
+	set @cnt = dbo.columnExists('STG_ROUTE_CODE', 'STEP_ORDER_SUB');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_ROUTE_CODE' and column_name = 'STEP_ORDER_SUB' and column_default is not null)
+		begin
+			ALTER TABLE STG_ROUTE_CODE ADD DEFAULT (1) FOR STEP_ORDER_SUB;
+		end;
+		ALTER TABLE STG_ROUTE_CODE ALTER COLUMN STEP_ORDER_SUB numeric(10, 0) NOT NULL;
+	end;
+	
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+--	execute update_end_step @p_update_filename = @filename;
+End
+--GO
