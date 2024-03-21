@@ -869,6 +869,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         };
                     } else if (e.dataField == 'passQty' || e.dataField == 'failQty') {
                         e.editorOptions.onKeyDown = (args) => {
+                            if (args.event.key == '-') {
+                                args.event.preventDefault();
+                                args.event.stopPropagation();
+                            }
                             if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
                                 if (e.row.data.measurementType == 'V' && (this.domain.riSetup.alwPfEdAftMeas == 'P' || this.domain.riSetup.alwPfEdAftMeas == 'M')) {
                                     this.isUpDownOrEnterKeyPressed = true;

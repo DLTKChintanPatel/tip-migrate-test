@@ -208,7 +208,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 }
                 for(GHostTransDisp gHostTransDisp : gHostTransDispList) {
                     JsonNode receiverOutJson = prepareGHostTransDispJSONForReceiverOut((ObjectNode) gHostTransJSONObject, gHostTransDisp, interfaceTimeZoneId, agentInfo.getMrpVersion());
-                    updateReceiverOutQuantityInJSON((ObjectNode) receiverOutJson, gHostTrans, gHostTransDisp.getDisposition(), agentInfo.getMrpVersion());
+                    updateReceiverOutQuantityInJSON((ObjectNode) receiverOutJson, gHostTrans, gHostTransDisp.getDisposition(), agentInfo.getMrpVersion(), gHostTransDisp);
                     logger.debug("Receiver Out Record :");
                     logger.debug(gHostTransJSONObject.toString());
                     agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver Out Record \n" + receiverOutJson.toString() , logDTO.getLogs());
@@ -244,9 +244,10 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         return response;
     }
 
-    private void updateReceiverOutQuantityInJSON(ObjectNode receiverOutJson, GHostTrans gHostTrans, String disposition, String mrpVersion) {
+    private void updateReceiverOutQuantityInJSON(ObjectNode receiverOutJson, GHostTrans gHostTrans, String disposition,
+                                                 String mrpVersion, GHostTransDisp gHostTransDisp) {
         if(mrpVersion.equals(EnumTypes.MRP_VERSION.ECC60EHP7.getValue())){
-            updateReceiverOutQuantityInJSONForEcc6(receiverOutJson, gHostTrans, disposition);
+            updateReceiverOutQuantityInJSONForEcc6(receiverOutJson, gHostTrans, disposition, gHostTransDisp);
         } else{
             updateReceiverOutQuantityInJSONForHana(receiverOutJson, gHostTrans, disposition);
         }
@@ -274,26 +275,30 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         }
     }
 
-    private void updateReceiverOutQuantityInJSONForEcc6(ObjectNode receiverOutJson, GHostTrans gHostTrans, String disposition){
+    private void updateReceiverOutQuantityInJSONForEcc6(ObjectNode receiverOutJson, GHostTrans gHostTrans, String disposition, GHostTransDisp gHostTransDisp) {
         switch (disposition) {
             case "A":
-                setNumericPropertyToJsonNode(receiverOutJson, "QtyAccepted", gHostTrans.getQtyAccepted(), BigDecimal.ZERO);
+                setNumericPropertyToJsonNode(receiverOutJson, "QtyAccepted", getQtyFromTransOrDisp( gHostTransDisp.getQuantity(), gHostTrans.getQtyAccepted()), BigDecimal.ZERO);
                 break;
             case "R":
-                setNumericPropertyToJsonNode(receiverOutJson, "QtyRejected", gHostTrans.getQtyRejected(), BigDecimal.ZERO);
+                setNumericPropertyToJsonNode(receiverOutJson, "QtyRejected", getQtyFromTransOrDisp( gHostTransDisp.getQuantity(), gHostTrans.getQtyRejected()), BigDecimal.ZERO);
                 break;
             case "S":
-                setNumericPropertyToJsonNode(receiverOutJson, "QtyScrap", gHostTrans.getQtyScrap(), BigDecimal.ZERO);
+                setNumericPropertyToJsonNode(receiverOutJson, "QtyScrap", getQtyFromTransOrDisp( gHostTransDisp.getQuantity(),gHostTrans.getQtyScrap()), BigDecimal.ZERO);
                 break;
             case "N":
-                setNumericPropertyToJsonNode(receiverOutJson, "QtyMrb", gHostTrans.getQtyMrb(), BigDecimal.ZERO);
+                setNumericPropertyToJsonNode(receiverOutJson, "QtyMrb", getQtyFromTransOrDisp( gHostTransDisp.getQuantity(),gHostTrans.getQtyMrb()), BigDecimal.ZERO);
                 break;
             case "D":
-                setNumericPropertyToJsonNode(receiverOutJson, "QtyDestroyed", gHostTrans.getQtyDestroyed(), BigDecimal.ZERO);
+                setNumericPropertyToJsonNode(receiverOutJson, "QtyDestroyed", getQtyFromTransOrDisp( gHostTransDisp.getQuantity(),gHostTrans.getQtyDestroyed()), BigDecimal.ZERO);
                 break;
             default:
                 break;
         }
+    }
+
+    BigDecimal getQtyFromTransOrDisp(BigDecimal dispQty, BigDecimal transQty) {
+        return dispQty == null ? transQty : dispQty;
     }
 
     private List<GHostTransDisp> generateDispositionFromGHostTrans (GHostTrans gHostTrans) {
