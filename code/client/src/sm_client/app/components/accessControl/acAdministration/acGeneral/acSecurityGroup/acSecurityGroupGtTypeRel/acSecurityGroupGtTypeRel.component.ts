@@ -258,13 +258,16 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
             e.component.beginUpdate();
             superOnContentReady( e );
             $log.info('onContentReady', e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes([0]);
-                self.selectedRelationIndex = 0;
-                self.selectedRelation = self.secGrpToGtTypeRelationGridData[self.selectedRelationIndex];
-            } else {
-                e.component.selectRows([self.selectedRelation], false);
+            if (lodash.size(self.secGrpToGtTypeRelationGridData)) {
+                let keys = e.component.getSelectedRowKeys();
+                if (keys.length == 0 && (!self.selectedRelationIndex || self.selectedRelationIndex < 0)) {
+                    e.component.selectRowsByIndexes([0]);
+                    self.selectedRelationIndex = 0;
+                    self.selectedRelation = self.secGrpToGtTypeRelationGridData[self.selectedRelationIndex];
+                } else {
+                    self.selectedRelation = self.secGrpToGtTypeRelationGridData[self.selectedRelationIndex];
+                    e.component.selectRows([self.selectedRelation], false);
+                }
             }
             e.component.endUpdate();
         };
