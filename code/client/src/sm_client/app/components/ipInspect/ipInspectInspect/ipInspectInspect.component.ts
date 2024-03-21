@@ -536,13 +536,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     e.cancel = true;
                     return;
                 }
-                if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1
+                if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize >= 0
                     && (e.row.data.measurementType == 'A' || (e.row.data.measurementType == 'V' && e.row.data.measurementRequired))
                     && this.countResultRows(e.row.data.pk) == 1)) {
                     e.cancel = true;
                     return;
                 }
-                if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1
+                if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize >= 0
                     && (e.row.data.measurementType == 'A' || (e.row.data.measurementType == 'V' && e.row.data.measurementRequired))
                     && this.countResultRows(e.row.data.pk) == 1)) {
                     e.cancel = true;
@@ -579,6 +579,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     };
                 } else if (e.dataField == 'passQty' || e.dataField == 'failQty') {
                     e.editorOptions.onKeyDown = (args) => {
+                        if (args.event.key == '-') {
+                            args.event.preventDefault();
+                            args.event.stopPropagation();
+                        }
                         if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
                             if (e.row.data.measurementType == 'V' && (this.ipType.alwPfEdAftMeas == 'P' || this.ipType.alwPfEdAftMeas == 'M')) {
                                 this.isUpDownOrEnterKeyPressed = true;
