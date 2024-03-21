@@ -279,10 +279,10 @@
                             <button id='tcDetailButton32' class="btn btn-default btn-sm" (click)="clickLast()">
                                 <span class="glyphicon glyphicon-step-forward "></span>
                             </button> -->
-                            <button id='tcDetailButton33' *ngIf="!massDataEntry" class="btn btn-default btn-md" [disabled]="hasEditData() || domain.snPwadmin.allowLowerConfigInsert != 'T' || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly || snUpperLevel.rstatus == 'D'"  (click)="clickAddLower()">
+                            <button id='tcDetailButton33' *ngIf="!massDataEntry" class="btn btn-default btn-md" [disabled]="isLowerLevelAddDisable()"  (click)="clickAddLower()">
                                 <span class="glyphicon glyphicon-plus"></span>
                             </button>
-                            <button id='tcDetailButton34' class="btn btn-default btn-md" [disabled]="hasEditData() || domain.snPwadmin.lowerConfigDel != 'T' || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly || snUpperLevel.rstatus == 'D'"  (click)="clickDeleteLower()">
+                            <button id='tcDetailButton34' class="btn btn-default btn-md" [disabled]="isLowerLevelDeleteDisable()"  (click)="clickDeleteLower()">
                                 <span class="glyphicon glyphicon-minus"></span>
                             </button>
                             <button id='tcDetailButton35' class="btn btn-default btn-md" (click)="saveGridChanges()" [disabled]="!hasEditData() || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly || snUpperLevel.rstatus == 'D'">
