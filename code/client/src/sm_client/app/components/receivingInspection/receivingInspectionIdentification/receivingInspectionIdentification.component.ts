@@ -247,14 +247,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.initializeUILayout();
-        this.zoomMemoForm = this.zoomMemoFormIdent
-        if (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
-            this.initializeRiIdentificationFields();
-        }
-
-        this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(this);
-        
         if (this.stateInfoService.getCurrentState().includes('uiconfiguration')) {
             this.isFromRiUIConfig = true;
             this.domain.clear();
@@ -265,6 +257,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(this);        
         
         this.initializeUILayout();
+        this.zoomMemoForm = this.zoomMemoFormIdent;
         if (!objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
             this.initializeRiIdentificationFields();
         }

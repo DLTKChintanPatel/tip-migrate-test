@@ -166,7 +166,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     constructor( public receivingInspectionService: ReceivingInspectionService,  public receivingInspectionDomain : ReceivingInspectionDomain, 
         public notificationService: NotificationService, public tipShardService: TipSharedService) {
-        super('receivingInpspection',  receivingInspectionService, receivingInspectionDomain, notificationService, tipShardService, false);
+        super('receivingInspection',  receivingInspectionService, receivingInspectionDomain, notificationService, tipShardService, false);
     }
 
     ngOnInit(): void {
