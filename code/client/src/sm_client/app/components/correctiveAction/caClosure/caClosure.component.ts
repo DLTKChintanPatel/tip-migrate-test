@@ -1003,7 +1003,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		});
 	}
 
-	saveCAData() {        
+	saveCAData(): Promise<void> {        
 		//if auto processing flags are not resetting properly. setting default to false as closure does not have follow  up editability.
 		this.caRecord.isFollowupTextRevised = "F";
 		this.caRecord.isFollowupAttachmentRevised = "F";
