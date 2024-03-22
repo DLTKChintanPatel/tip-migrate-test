@@ -2597,6 +2597,24 @@ public class InspectionService {
 //                    inspectionCriteriaWithMeasurementDTO.setRowOrder(ipNumResult.getDisplayNumber() == null ? rowOrder :ipNumResult.getDisplayNumber());
                     inspectionCriteriaWithMeasurementDTO.setRowOrder( rowOrder++ );
                     inspectionCriteriaWithMeasurementDTO.setIpNumResultPk(ipNumResult.getIpNumResultPk());
+
+                    // Find serialDTO by serialNum (Serialized IP)
+                    SerialDTO serialDTO = serialList.stream()
+                            .filter(dto -> dto.getSerialNum() != null && dto.getSerialNum().equals(ipNumResult.getSerialNum()))
+                            .findAny()
+                            .orElseGet(() ->
+                                    // If not found by serialNum, find by childNcsn (Non-serialized IP)
+                                    serialList.stream()
+                                            .filter(dto -> dto.getChildNcsn() != null && dto.getChildNcsn().equals(inspectionCriteriaDTO.getChildNcsn()))
+                                            .findAny()
+                                            .orElse(null)
+                            );
+
+                    if (serialDTO != null) {
+                        inspectionCriteriaWithMeasurementDTO.setNcStatus(serialDTO.getChildNcsnStatus());
+                        inspectionCriteriaWithMeasurementDTO.setNcNumber(serialDTO.getChildNcNumber());
+                    }
+
                     criteriaAndMeasurementCombinedList.add( inspectionCriteriaWithMeasurementDTO );
                 }
             }

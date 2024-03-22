@@ -264,6 +264,12 @@ export class ipInspectResultService {
             },
             {
                 "alignment":    "center",
+                "dataField":    'childNcsnStatus',
+                "caption":      lang.NC_STATUS,
+                "allowEditing": false
+            },
+            {
+                "alignment":    "center",
                 "dataField":    'storedUid', //IP_TRANSACT.STORED_UID
                 "caption":      lang.STORED_UID,
                 "allowEditing": false
