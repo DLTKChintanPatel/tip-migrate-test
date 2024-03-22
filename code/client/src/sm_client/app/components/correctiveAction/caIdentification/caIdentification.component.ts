@@ -1370,7 +1370,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 resolve(false);
 			}
 
-			if (this.caRecord.caQtyNc > this.caRecord.caLotQty) {
+			if (Number(this.caRecord.caQtyNc) > Number(this.caRecord.caLotQty)) {
                 this.warningMessage = this.vari[0].QUANTITY_NONCONFORMING_MUST_BE_LESS_THAN_OR_EQUAL_TO_LOT_QUANTITY;
                 this.focusId = 'caQtyNc';
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -1379,7 +1379,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 resolve(false);
             } 
     
-            if (this.caRecord.caQtyInsp > this.caRecord.caLotQty) {
+            if (Number(this.caRecord.caQtyInsp) > Number(this.caRecord.caLotQty)) {
                 this.warningMessage = this.vari[0].QUANTITY_INSPECTED_MUST_BE_LESS_THAN_OR_EQUAL_TO_LOT_QUANTITY;
                 this.focusId = 'caQtyInsp';
 				this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
