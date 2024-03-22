@@ -502,7 +502,7 @@ public class TCMInventoryMasterService {
 
         req.setUpdateQtySn(true);
 
-        if(!req.isNew() && req.getInventory().getInitialContainerQty().equals(inventory.getInitialContainerQty())) {
+        if(!req.isNew() && inventory != null && req.getInventory().getInitialContainerQty().equals(inventory.getInitialContainerQty())) {
             req.setUpdateQtySn(false);
         }
 
