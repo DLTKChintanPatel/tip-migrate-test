@@ -505,7 +505,8 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
             "useLocationFactoryRel":      "F",
             "useLocationWorkCenterRel":   "F",
             "validateAssignedToDueDateWd": "F",
-            "validateAssignedToDueDateWcl": "F"
+            "validateAssignedToDueDateWcl": "F",
+            "dfltCustomerReportableVal" : "T"
         };
         this.originalNcType = {};
     }

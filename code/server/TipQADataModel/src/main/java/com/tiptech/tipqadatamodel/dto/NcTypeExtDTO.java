@@ -417,6 +417,7 @@ public class NcTypeExtDTO {
     private String dispositionDesc;
     private String editOwnerWoReverse;
     private String validateResponsibleUser;
+    private String dfltCustomerReportableVal;
     
     //Non DB Field
     private String isCommentRevised;
@@ -3666,4 +3667,11 @@ public class NcTypeExtDTO {
         this.validateAssignedToDueDateWcl = validateAssignedToDueDateWcl;
     }
 
+    public String getDfltCustomerReportableVal() {
+        return dfltCustomerReportableVal;
+    }
+
+    public void setDfltCustomerReportableVal(String dfltCustomerReportableVal) {
+        this.dfltCustomerReportableVal = dfltCustomerReportableVal;
+    }
 }
