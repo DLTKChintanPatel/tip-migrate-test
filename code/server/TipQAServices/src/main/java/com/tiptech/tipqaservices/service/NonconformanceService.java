@@ -3,6 +3,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -119,7 +120,6 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseNonconformanceDTO;
@@ -211,7 +211,6 @@ import com.tiptech.tipqaservices.dto.ValidatePartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateSerialAllotmentResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidationReportDTO;
-import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
 import com.tiptech.tipqaservices.enums.NonconformanceStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
@@ -500,6 +499,9 @@ public class NonconformanceService {
 
     @Autowired
     private CorrectiveActionService correctiveActionService;
+
+    @Autowired
+    private AcIdsDAO acIdsDAO;
 
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -3786,6 +3788,7 @@ public class NonconformanceService {
                 }
                
             }
+            nonconformance.setAssignedToName(getLoginIdOrApprovalGroupDescription(nonconformance.getNcWhoResp(), nonconformance.getBusinessUnit()));
         }
 
         ncResponse.setNcRecord(nonconformance);
@@ -4848,7 +4851,7 @@ public class NonconformanceService {
                 List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(nonconformRes.getBusinessUnit(), nonconformRes.getNcsn(), null, null);
                 initiateAssigneeEmailNotification(ncTaskPlansFromDb, nonconformRes, ncTypeHistObj);
             }
-
+            nonconformRes.setAssignedToName(getLoginIdOrApprovalGroupDescription(nonconformRes.getNcWhoResp(), req.getBusinessUnit()));
             response.setNcRecord(nonconformRes);
         }
         return response;
@@ -6870,6 +6873,7 @@ public class NonconformanceService {
 
         updateNc(session, ncRecord, req.getReassignComntText(), true, "REASSIGN", req.getCcLoginId(), false, false);
         Nonconform nonconform = nonconformanceDAO.getNonconformance(session, req.getNcsn(), req.getBusinessUnit());
+        nonconform.setAssignedToName(getLoginIdOrApprovalGroupDescription(nonconform.getNcWhoResp(), req.getBusinessUnit()));
         response.setNcRecord(nonconform);
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(nonconform.getBusinessUnit(), session);
         if(ncTypeObj.getUseEmailForNc() == null || ncTypeObj.getUseEmailForNc().isEmpty()) {
@@ -6881,6 +6885,22 @@ public class NonconformanceService {
         }
         return response;
 
+    }
+
+    public String getLoginIdOrApprovalGroupDescription(String assignedTo, String businessUnit){
+        String assignedToName;
+        if (assignedTo.equals(assignedTo.toLowerCase())) {
+            assignedToName = acIdsDAO.getLoginIdFullNameById(assignedTo);
+        } else {
+            List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
+            GApprGroups gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(buList, assignedTo);
+            if ( gApprGroups == null ) {
+                assignedToName = "";
+            } else {
+                assignedToName = gApprGroups.getGroupName();
+            }
+        }
+        return assignedToName;
     }
 
     public validationAssignToDataResponseDTO validateLoginId(String loginId) throws Exception{
@@ -7418,7 +7438,9 @@ public class NonconformanceService {
             ncApprNew.setMarkNoNaAppr(markNoNaAppr ? "T" : "F");
             nonconformanceDAO.saveOrUpdate(ncApprNew);
         }
-
+        if (nonconform != null) {
+            nonconform.setAssignedToName(getLoginIdOrApprovalGroupDescription(nonconform.getNcWhoResp(), req.getBusinessUnit()));
+        }
         response.setNcRecord(nonconform);
         response.setIsCreateApprovalGroup(Boolean.TRUE);
         return response;

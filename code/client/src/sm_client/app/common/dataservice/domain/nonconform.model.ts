@@ -129,4 +129,5 @@ export interface Nonconform extends BaseInterface {
     supplierName?: string;
     physicalAccountability?: boolean;
     ncProjectDesc?: string;
+    assignedToName?: string;
 }
