@@ -692,7 +692,6 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
     dateSkilledObtainedValidate(record: SkillRelationRecord) {
         if (record.dateSkillObtained || record.dateSkillExpires || record.dateExtended) {
-
             if (record.testingReq == 'T' && (record.testResult == 'F' || !record.dateTested)) {
                 let warningMessage = this.getVariMessage('SKILL_LEVEL_REQS_THAT_A_TEST_RESULT_OTHER_THAN_FAIL');
                 warningMessage = warningMessage.replace("%1%", record.skillLevel);
@@ -713,9 +712,6 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 this.showWarningMessage(warningMessage);
                 return false;
             }
-
-
-            
         }
         return true;
     }
