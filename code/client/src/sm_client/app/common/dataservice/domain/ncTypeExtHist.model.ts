@@ -37,4 +37,8 @@ export interface NcTypeExtHist {
     discrepancyDesc?: string;
     dispositionDesc?: string;
     editOwnerWoReverse?: string;
+    forceCustNcNum?: string;
+    forceSalesOrderNum?: string;
+    forceSalesOrderLineNum?: string;
+    forceEndItemSn?: string;
 }
