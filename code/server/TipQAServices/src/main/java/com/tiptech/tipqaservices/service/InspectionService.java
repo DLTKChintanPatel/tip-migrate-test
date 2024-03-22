@@ -141,6 +141,7 @@ import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeIPCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.SerialDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.as9102DTO;
 import com.tiptech.tipqadatamodel.dto.as9102form1DTO;
@@ -6036,6 +6037,15 @@ public class InspectionService {
             ipRecord.setDateInsp(dateUtils.getCurrentUTCDate());
             ipRecord.setDateCompleted(null);
             inspectionDAO.saveIpRecord(ipRecord);
+            if ( ipRecord.getStepOrder() != null && ipRecord.getStepOrderSub() != null ) {
+                GWorkOrderOperationSteps gWorkOrderOperationStep = workOrderDAO.getGWorkOrderOperationStep(ipRecord.getWorkOrder(),
+                        ipRecord.getOperationCode(), ipRecord.getStepOrder().toString(), ipRecord.getStepOrderSub().toString(), ipRecord.getBusinessUnit(), null);
+                if ( !isNull(gWorkOrderOperationStep) && !isNullorEmpty(gWorkOrderOperationStep.getOperationStatus()) && "C".equals(gWorkOrderOperationStep.getOperationStatus()) ) {
+                    UpdateWorkOrderOperationStepsRequestDTO gWorkOrderStep = new UpdateWorkOrderOperationStepsRequestDTO();
+                    copyProperties(gWorkOrderOperationStep, gWorkOrderStep);
+                    shopFloorService.reverseWorkOrderOperation(gWorkOrderStep);
+                }
+            }
         }
         else if(request.getIpRecordNewStatus().equals("W")){
             ipRecord.setInspStatus(request.getIpRecordNewStatus());
