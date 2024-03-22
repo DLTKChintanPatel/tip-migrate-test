@@ -93,6 +93,8 @@ export interface InspectionCriteriaDTO {
     actionCode?: string;
     findingCode?: string;
     accountability?: string;
+    ncStatus?: string;
+    ncNumber?: string;
     minMeasure?: number;
     maxMeasure?: number;
     avgMeasure?: number;
