@@ -693,7 +693,8 @@ public class ReceivingDAO extends BaseDAO {
         }
         sql.append("AND G_VENDOR_SURVEY.BUSINESS_UNIT IN ( :buList ) ");
 
-        logger.debug(sql.toString() + "\n'" + supplier + "'\n'" + siteCode + "'\n'" + buList + "'");
+        logger.error("Joby VENDOR CERT Supplier "+supplier + "'\n' SiteCode " + siteCode + "'\n' BusinessUnit List" + buList + "'");
+        logger.error("Joby VENDOR CERT QUERY 697 "+sql.toString());
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("supplier", supplier);
         query.setParameterList("buList", buList);
@@ -729,6 +730,7 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         logger.debug(sql.toString());
+        logger.error("Joby CERT QUERY 732 "+sql.toString());
         query = session.createNativeQuery(sql.toString());
 
         query.setParameterList("buList", buList);
@@ -1452,7 +1454,7 @@ public class ReceivingDAO extends BaseDAO {
 //            }
 
             sql.append("ORDER BY DISPLAY_ORDER");
-
+            logger.error("Joby Default Criteria Query 1455 "+ sql.toString());
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameterList("businessUnits", businessUnits);
             query.setParameter("parentBU", parentBU);
@@ -1493,7 +1495,7 @@ public class ReceivingDAO extends BaseDAO {
                 response.add(dto);
             });
 //        }
-
+        logger.error("Joby Default Criteria Query Response "+ response.toString());
         return response;
     }
 
@@ -1992,6 +1994,7 @@ public class ReceivingDAO extends BaseDAO {
 
             result.add(dto);
         }
+        logger.error("Joby Query getPoLineClauseCodes Result "+result.toString());
 
         return result;
     }

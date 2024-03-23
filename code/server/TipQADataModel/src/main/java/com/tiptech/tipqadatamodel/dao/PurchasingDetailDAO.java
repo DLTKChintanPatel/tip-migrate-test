@@ -1054,8 +1054,10 @@ public class PurchasingDetailDAO extends BaseDAO {
 //            }
 
             sql.append("ORDER BY DISPLAY_ORDER");
-
+            logger.error("Joby SpecificCriteria Query Requestt 1057: " + request.toString());
+            logger.error("Joby SpecificCriteria Query 1058: " + sql.toString());
             NativeQuery query = session.createNativeQuery(sql.toString());
+
             query.setParameterList("businessUnits", businessUnits);
 
             if (("F".equals(ignorePartRev)) && !StringHelper.isNullorEmpty(request.getPartRev())) {
@@ -1082,6 +1084,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             if (StringUtils.isNotEmpty(request.getCustomer())) {
                 query.setParameter("customer", request.getCustomer());
             }
+            logger.error("Joby SpecificCriteria Query restrictCustomer: " + customer);
             if (StringUtils.isNotEmpty(customer)) {
                 query.setParameter("restrictCustomer", customer);
             }
@@ -1089,13 +1092,14 @@ public class PurchasingDetailDAO extends BaseDAO {
                 query.setParameterList("faiIncomplete", faiIncomplete);
             }
 
+
             List<Object[]> qryResponse = query.list();
 
             qryResponse.stream().map((item) -> new InspectionPlanDTO(item)).forEachOrdered((dto) -> {
                 response.add(dto);
             });
 //        }
-
+        logger.error("Joby SpecificCriteria Query Response: " + response.toString());
         return response;
     }
     
@@ -1227,11 +1231,13 @@ public class PurchasingDetailDAO extends BaseDAO {
 
 //        if (("T").equals(reqCritApproval)) {
         sql.append(getCommonCriteriaApprovalSql());
-//        }
+//
 
         sql.append("ORDER BY CRT.CRIT_CODE_ORDER");
         
         logger.debug(sql.toString());
+        logger.error("Joby CommonCriteria Query Request 1238: " + request.toString());
+        logger.error("Joby "+criteriaRelationTable+" Query 1239: "+sql.toString());
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnits", businessUnits);
@@ -1239,6 +1245,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(request.getWarehouse())){
             query.setParameter("warehouse", request.getWarehouse());
         }
+        logger.error("Joby faiIncomplete: " + faiIncomplete);
         if(!isNull(faiIncomplete)) {
             query.setParameterList("faiIncomplete", faiIncomplete);
         }
@@ -1248,6 +1255,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         qryResponse.stream().map((item) -> new InspectionPlanDTO(item)).forEachOrdered((dto) -> {
             response.add(dto);
         });
+        logger.error("Joby Common Criteria Query Response: " + response.toString());
 
         return response;
     } 
@@ -1320,7 +1328,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append(" AND RELEASE_NUM = :releaseNum ");
         }
         sql.append("ORDER BY CLAUSE_CODE ");
-
+        logger.error("Joby ClauseCode Query 1325: " + sql.toString());
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("poNumber", poNumber);
@@ -1349,10 +1357,11 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append(" AND PART_GROUP = :partGroup ");
         sql.append("order by CLAUSE_CODE ");
 
+        logger.error("Joby PartGroup ClauseCode Query 1354: " + sql.toString());
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("buList", buList);
         query.setParameter("partGroup", partGroup);
-        
+
         List<String> qryResponse = query.list();
         
         return qryResponse;

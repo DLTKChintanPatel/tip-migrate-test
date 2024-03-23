@@ -870,6 +870,7 @@ public class ReceivingInspectionService {
                 inspectLevel = dto.getInspectionLevel();
                 break;
         }
+        logger.error("Joby DTO 873 "+dto.toString());
         return inspectLevel;
     }
 
@@ -902,6 +903,7 @@ public class ReceivingInspectionService {
                 aql = dto.getAql() != null ? dto.getAql() : BigDecimal.ZERO;
                 break;
         }
+        logger.error("Joby DTO 906 "+dto.toString());
         return aql;
     }
 
@@ -984,6 +986,7 @@ public class ReceivingInspectionService {
 
         switch(planCode) {
             case "%":
+                logger.error("Joby DTO Percent Qty 987 "+dto.getPercentQty());
                 pq = new BigDecimal(dto.getPercentQty());
                 //allows lotqty of 100% to be decimal place
                 if(pq.equals(BigDecimal.valueOf(100))){
@@ -1461,10 +1464,12 @@ public class ReceivingInspectionService {
 
     private void addInspectionPlanDTOList(List<InspectionPlanDTO> main, List<InspectionPlanDTO> toMerge) {
         for(InspectionPlanDTO newDto : toMerge) {
+            logger.error("Joby DTO 1464 "+newDto);
             if(main.contains(newDto)) {
                 continue;
             }
             if(newDto.getCritCodeOrder() == null) {
+                logger.error("Joby DTO 1469 "+newDto);
                 main.add(newDto);
                 continue;
             }
@@ -1473,16 +1478,19 @@ public class ReceivingInspectionService {
             for(int i = 0; i < main.size(); i++) {
                 Long curOrder = main.get(i).getCritCodeOrder();
                 if(curOrder == null) {
+                    logger.error("Joby DTO 1478 "+newDto);
                     main.add(i, newDto);
                     added = true;
                     break;
                 } else if(newOrder < curOrder) {
+                    logger.error("Joby DTO 1483 "+newDto);
                     main.add(i, newDto);
                     added = true;
                     break;
                 }
             }
             if(!added) {
+                logger.error("Joby DTO 1490 "+newDto);
                 main.add(newDto);
             }
         }
@@ -1527,7 +1535,7 @@ public class ReceivingInspectionService {
                                 LinkedHashMap::new));
 
         String[] certs = receivingDAO.getRiRecordCertInfo(session, buList, riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getPartNumber(), riRecord.getMfgPartNumber(), riRecord.getHostOrganization());
-
+        logger.error("Joby certs result 1538: "+ java.util.Arrays.toString(certs));
         List<InspectionPlanDTO> res = new ArrayList<>();
 
         InspectionPlanRequestDTO critReq = new InspectionPlanRequestDTO();
@@ -1618,6 +1626,7 @@ public class ReceivingInspectionService {
                     List<InspectionPlanDTO> t1 = purchasingDetailDAO.getInspectionPlanForSpecificCriteria(session, buList, riSetup.getIgnorePartRev(), riSetup.getReqCritApproval(), critReq, isFromInterface ? "" : userInfo.getRestrictCustomer(), faiIncompleteCriteria);
                     for(InspectionPlanDTO item : t1) {
                         item.setCritGroupOrder(groupOrd);
+                        logger.error("Joby DTO 1629 "+item);
                         res.add(item);
                     }
                     break;
@@ -1644,6 +1653,7 @@ public class ReceivingInspectionService {
                     }
                     for(InspectionPlanDTO item : t2) {
                         item.setCritGroupOrder(groupOrd);
+                        logger.error("Joby DTO 1656 "+item);
                         res.add(item);
                     }
                     break;
@@ -1655,6 +1665,7 @@ public class ReceivingInspectionService {
                     List<InspectionPlanDTO> t3 = purchasingDetailDAO.getInspectionPlanForPartGroupToCommonCriteria(session, buList, riSetup.getReqCritApproval(), critReq, faiIncompleteCriteria);
                     for(InspectionPlanDTO item : t3) {
                         item.setCritGroupOrder(groupOrd);
+                        logger.error("Joby DTO 1668 "+item);
                         res.add(item);
                     }
                     break;
@@ -1666,6 +1677,7 @@ public class ReceivingInspectionService {
                     List<InspectionPlanDTO> t4 = purchasingDetailDAO.getInspectionPlanForCommodityToCommonCriteria(session, buList, riSetup.getReqCritApproval(), critReq, faiIncompleteCriteria);
                     for(InspectionPlanDTO item : t4) {
                         item.setCritGroupOrder(groupOrd);
+                        logger.error("Joby DTO 1680 "+item);
                         res.add(item);
                     }
                     break;
@@ -1685,10 +1697,11 @@ public class ReceivingInspectionService {
                 }
             }
             if (!found) {
+                logger.error("Joby DTO 1700 "+item);
                 filteredRes.add(item);
             }
         }
-
+        logger.error("Joby ALL Specific/Common Criteria filteredRes "+filteredRes.toString());
         return filteredRes;
     }
 
@@ -2358,10 +2371,12 @@ public class ReceivingInspectionService {
 
         logger.debug(" RiRecord: " + riRecord);
         logger.debug(" InspectionPlanDTO: " + dto);
+        logger.error(" Joby DTO 2371 "+dto.toString());
         logger.debug(" receiverResult" + receiverResult);
         logger.debug(" copyProperties start");
         copyProperties(dto, receiverResult);
         logger.debug(" copyProperties end");
+        logger.error(" Joby DTO 2376 "+dto.toString());
         logger.debug(" InspectionPlanDTO: " + dto.toString());
         logger.debug(" RiResult" + receiverResult.toString());
         BigDecimal quantityCount = new BigDecimal(0L);
@@ -2404,6 +2419,7 @@ public class ReceivingInspectionService {
         //
         receiverResult.setSkillLevel(dto.getSkillLevel());
         receiverResult.setDefectLocation(dto.getDefectLocation());
+        logger.error(" Joby DTO Percent Qty 2419 "+dto.getPercentQty());
         receiverResult.setPercentQty(dto.getPercentQty());
         logger.debug(" RiResult manual update 2");
         String planCode = dto.getPlanCode();
@@ -2447,6 +2463,7 @@ public class ReceivingInspectionService {
         BigDecimal aql = this.getAql(session, planCode, currentLevel, businessUnit, dto);
         logger.debug(" aql: " + aql);
         receiverResult.setAql(aql);
+        logger.error("Joby DTO 2463 "+dto.toString());
         BigDecimal sampleSize = this.getSampleSize(session, planCode, currentLevel, inspectLevel, aql, businessUnit, dto, riRecord.getLotQty());
         logger.debug(" sampleSize: " + sampleSize);
         receiverResult.setSampleSize(sampleSize);
@@ -2610,7 +2627,7 @@ public class ReceivingInspectionService {
         RiRecord riRecord = receivingDAO.getRiRecord(session, businessUnit, req.getRisn(), null);
 
         GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
-
+        logger.error("Joby Item Master 2630 "+itemMaster.toString());
         Date now = utilDAO.getCurrentUTCDate();
 
         boolean doSave = false;
@@ -2891,6 +2908,8 @@ public class ReceivingInspectionService {
             /**
              *
              */
+            logger.error("Joby RI RECORD "+riRecord.toString());
+            logger.error("Joby RI SETUP "+riSetup.toString());
             List<InspectionPlanDTO> res = getCriteriaList(session, buList, riSetup, riRecord, "T".equals(req.getFaiIncomplete()), isFromInterface);
             if(res == null || res.isEmpty()) {
                 // get default?
@@ -2907,7 +2926,9 @@ public class ReceivingInspectionService {
                     critReq.setPartGroup(partGroup);
                     critReq.setCommodity(commRefNum);
                     String parentBu = isNullorEmpty(gBusinessUnit.getParentBu())? businessUnit : gBusinessUnit.getParentBu();
+                    logger.error("Joby CRIT REQ before Default Criteria Query "+critReq.toString());
                     res = receivingDAO.getInspectionPlanForDefaultCriteria(session, buList, parentBu, riSetup.getIgnorePartRev(), critReq);
+                    logger.error("Joby RES 2928 "+res.toString());
                 } else {
                     StringBuilder sb = new StringBuilder(184);
                     if(StringUtils.isNotEmpty(riSetup.getNoCritCmnt1())) {
@@ -2938,6 +2959,7 @@ public class ReceivingInspectionService {
             }
 
             RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "A");
+            logger.error("Joby RI Master Record"+riMaster.toString());
             if(riMaster == null){
                 String riMasterBU = "T".equals(gBusinessUnit.getControlInspectionsAtMbu()) ?
                         businessUnitService.getValidParentBu(gBusinessUnit) : businessUnit;
@@ -2950,8 +2972,10 @@ public class ReceivingInspectionService {
             long ordCnt = 0;
 
             //filter
+            logger.error("Joby RES 2971 "+res.toString());
             this.filterSpecificCriteria(res, riRecord.getLotQty());
             for(InspectionPlanDTO dto : res) {
+                logger.error("Joby DTO 2974 "+dto.toString());
                 ReceiverResult receiverResult;
                 if ("S".equals(riRecord.getInspOrigin())) {
                     receiverResult = new RiSrcResult();
@@ -5783,7 +5807,7 @@ public class ReceivingInspectionService {
             copyProperties(newCrit, dto, PropertyHelper.getNullPropertyNames(newCrit));
             dto.setCritType("I");
         }
-
+        logger.error("Joby DTO 5806 "+dto.toString());
         // get riSetup
         RiSetup riSetup = riSetupDAO.getSiConfig(session, businessUnit);
 
@@ -8573,6 +8597,7 @@ public class ReceivingInspectionService {
         long critPk = 0;
         String moduleName = "";
         String screenName = "";
+        logger.error("Joby DTO 8596 "+dto.toString());
         if(dto.getCritSn() != null && dto.getCritSn() > 0) {
             //This is  a specific criteria
             RiCriteria specificCriteria = receivingDAO.getRiCriteriaRecord(dto.getCritRev(), dto.getCritSn(), dto.getBusinessUnit());
