@@ -986,7 +986,7 @@ public class ReceivingInspectionService {
 
         switch(planCode) {
             case "%":
-                logger.error("Joby DTO Percent Qty 987 "+dto.getPercentQty());
+
                 pq = new BigDecimal(dto.getPercentQty());
                 //allows lotqty of 100% to be decimal place
                 if(pq.equals(BigDecimal.valueOf(100))){
@@ -1464,12 +1464,12 @@ public class ReceivingInspectionService {
 
     private void addInspectionPlanDTOList(List<InspectionPlanDTO> main, List<InspectionPlanDTO> toMerge) {
         for(InspectionPlanDTO newDto : toMerge) {
-            logger.error("Joby DTO 1464 "+newDto);
+            logger.error("Joby DTO 1464 "+newDto.toString());
             if(main.contains(newDto)) {
                 continue;
             }
             if(newDto.getCritCodeOrder() == null) {
-                logger.error("Joby DTO 1469 "+newDto);
+                logger.error("Joby DTO 1469 "+newDto.toString());
                 main.add(newDto);
                 continue;
             }
@@ -1478,19 +1478,19 @@ public class ReceivingInspectionService {
             for(int i = 0; i < main.size(); i++) {
                 Long curOrder = main.get(i).getCritCodeOrder();
                 if(curOrder == null) {
-                    logger.error("Joby DTO 1478 "+newDto);
+                    logger.error("Joby DTO 1478 "+newDto.toString());
                     main.add(i, newDto);
                     added = true;
                     break;
                 } else if(newOrder < curOrder) {
-                    logger.error("Joby DTO 1483 "+newDto);
+                    logger.error("Joby DTO 1483 "+newDto.toString());
                     main.add(i, newDto);
                     added = true;
                     break;
                 }
             }
             if(!added) {
-                logger.error("Joby DTO 1490 "+newDto);
+                logger.error("Joby DTO 1490 "+newDto.toString());
                 main.add(newDto);
             }
         }
@@ -1535,7 +1535,9 @@ public class ReceivingInspectionService {
                                 LinkedHashMap::new));
 
         String[] certs = receivingDAO.getRiRecordCertInfo(session, buList, riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getPartNumber(), riRecord.getMfgPartNumber(), riRecord.getHostOrganization());
-        logger.error("Joby certs result 1538: "+ java.util.Arrays.toString(certs));
+        if(certs.length > 0) {
+            logger.error("Joby certs result 1539: "+ java.util.Arrays.toString(certs));
+        }
         List<InspectionPlanDTO> res = new ArrayList<>();
 
         InspectionPlanRequestDTO critReq = new InspectionPlanRequestDTO();
@@ -1626,7 +1628,7 @@ public class ReceivingInspectionService {
                     List<InspectionPlanDTO> t1 = purchasingDetailDAO.getInspectionPlanForSpecificCriteria(session, buList, riSetup.getIgnorePartRev(), riSetup.getReqCritApproval(), critReq, isFromInterface ? "" : userInfo.getRestrictCustomer(), faiIncompleteCriteria);
                     for(InspectionPlanDTO item : t1) {
                         item.setCritGroupOrder(groupOrd);
-                        logger.error("Joby DTO 1629 "+item);
+                        logger.error("Joby DTO 1629 "+item.toString());
                         res.add(item);
                     }
                     break;
@@ -1653,7 +1655,7 @@ public class ReceivingInspectionService {
                     }
                     for(InspectionPlanDTO item : t2) {
                         item.setCritGroupOrder(groupOrd);
-                        logger.error("Joby DTO 1656 "+item);
+                        logger.error("Joby DTO 1656 "+item.toString());
                         res.add(item);
                     }
                     break;
@@ -1665,7 +1667,7 @@ public class ReceivingInspectionService {
                     List<InspectionPlanDTO> t3 = purchasingDetailDAO.getInspectionPlanForPartGroupToCommonCriteria(session, buList, riSetup.getReqCritApproval(), critReq, faiIncompleteCriteria);
                     for(InspectionPlanDTO item : t3) {
                         item.setCritGroupOrder(groupOrd);
-                        logger.error("Joby DTO 1668 "+item);
+                        logger.error("Joby DTO 1668 "+item.toString());
                         res.add(item);
                     }
                     break;
@@ -1677,7 +1679,7 @@ public class ReceivingInspectionService {
                     List<InspectionPlanDTO> t4 = purchasingDetailDAO.getInspectionPlanForCommodityToCommonCriteria(session, buList, riSetup.getReqCritApproval(), critReq, faiIncompleteCriteria);
                     for(InspectionPlanDTO item : t4) {
                         item.setCritGroupOrder(groupOrd);
-                        logger.error("Joby DTO 1680 "+item);
+                        logger.error("Joby DTO 1680 "+item.toString());
                         res.add(item);
                     }
                     break;
@@ -1697,7 +1699,7 @@ public class ReceivingInspectionService {
                 }
             }
             if (!found) {
-                logger.error("Joby DTO 1700 "+item);
+                logger.error("Joby DTO 1700 "+item.toString());
                 filteredRes.add(item);
             }
         }
@@ -2419,7 +2421,7 @@ public class ReceivingInspectionService {
         //
         receiverResult.setSkillLevel(dto.getSkillLevel());
         receiverResult.setDefectLocation(dto.getDefectLocation());
-        logger.error(" Joby DTO Percent Qty 2419 "+dto.getPercentQty());
+        logger.error(" Joby DTO Percent Qty 2419 "+dto.toString());
         receiverResult.setPercentQty(dto.getPercentQty());
         logger.debug(" RiResult manual update 2");
         String planCode = dto.getPlanCode();

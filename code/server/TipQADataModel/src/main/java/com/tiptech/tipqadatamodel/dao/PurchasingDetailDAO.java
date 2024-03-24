@@ -1083,8 +1083,9 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
             if (StringUtils.isNotEmpty(request.getCustomer())) {
                 query.setParameter("customer", request.getCustomer());
+                logger.error("Joby SpecificCriteria Query restrictCustomer: " + customer);
             }
-            logger.error("Joby SpecificCriteria Query restrictCustomer: " + customer);
+
             if (StringUtils.isNotEmpty(customer)) {
                 query.setParameter("restrictCustomer", customer);
             }
@@ -1255,6 +1256,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         qryResponse.stream().map((item) -> new InspectionPlanDTO(item)).forEachOrdered((dto) -> {
             response.add(dto);
         });
+
         logger.error("Joby Common Criteria Query Response: " + response.toString());
 
         return response;

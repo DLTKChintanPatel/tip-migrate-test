@@ -101,19 +101,19 @@ public class PoLineClauseCodeRelationDTO {
         this.attachmentGrp = attachmentGrp;
     }
 
-    @Override
-    public String toString() {
-        return "PoLineClauseCodeRelationDTO{" +
-                "poNumber='" + poNumber + '\'' +
-                ", poLine=" + poLine +
-                ", releaseNum=" + releaseNum +
-                ", shipmentNum=" + shipmentNum +
-                ", businessUnit='" + businessUnit + '\'' +
-                ", origBusinessUnit='" + origBusinessUnit + '\'' +
-                ", clauseCode='" + clauseCode + '\'' +
-                ", clauseDesc='" + clauseDesc + '\'' +
-                ", clauseMtsn=" + clauseMtsn +
-                ", attachmentGrp=" + attachmentGrp +
-                '}';
-    }
+//    @Override
+//    public String toString() {
+//        return "PoLineClauseCodeRelationDTO{" +
+//                "poNumber='" + poNumber + '\'' +
+//                ", poLine=" + poLine +
+//                ", releaseNum=" + releaseNum +
+//                ", shipmentNum=" + shipmentNum +
+//                ", businessUnit='" + businessUnit + '\'' +
+//                ", origBusinessUnit='" + origBusinessUnit + '\'' +
+//                ", clauseCode='" + clauseCode + '\'' +
+//                ", clauseDesc='" + clauseDesc + '\'' +
+//                ", clauseMtsn=" + clauseMtsn +
+//                ", attachmentGrp=" + attachmentGrp +
+//                '}';
+//    }
 }
