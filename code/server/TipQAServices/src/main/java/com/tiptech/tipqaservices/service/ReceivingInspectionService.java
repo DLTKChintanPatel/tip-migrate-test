@@ -2959,13 +2959,15 @@ public class ReceivingInspectionService {
             }
 
             RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "A");
-            logger.error("Joby RI Master Record"+riMaster.toString());
+
             if(riMaster == null){
                 String riMasterBU = "T".equals(gBusinessUnit.getControlInspectionsAtMbu()) ?
                         businessUnitService.getValidParentBu(gBusinessUnit) : businessUnit;
                 RiSampleLevelSaveUpdateRequestDTO riMasterCreateRequest = riCodeMaintenanceService.buildRiMasterSampleLevelDTO(riRecord, riSetup, riMasterBU, true, null);
                 RiSampleLevelSaveUpdateRequestDTO riMasterCreateResponse = riCodeMaintenanceService.saveUpdateRiSampleLevel(riMasterCreateRequest);
                 riMaster = riMasterCreateResponse.getRiMaster();
+            }else{
+                logger.error("Joby RI Master Record "+riMaster.toString());
             }
 
             //
