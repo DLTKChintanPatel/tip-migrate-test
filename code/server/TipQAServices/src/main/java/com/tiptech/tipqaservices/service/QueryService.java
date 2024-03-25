@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
+import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
@@ -25,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
 import com.tiptech.tipqadatamodel.domain.QSavedQuerySecGrpRel;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
+import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChoicePairDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSecurityGroupDTO;
@@ -37,6 +39,7 @@ import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.QueryDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.QuerySaveRequestDTO;
@@ -115,6 +118,9 @@ public class QueryService {
     @Autowired
     private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
 
+    @Autowired
+    private RiSetupDAO riSetupDAO;
+
     public QuerySetupDTO getQuerySetup(String qType) throws Exception {
         if ("RI_M".equals(qType)) {
             qType = "RI";
@@ -148,6 +154,25 @@ public class QueryService {
                 temp = temp2;
             }
         }
+        if("RI".equalsIgnoreCase(qType)) {
+            RiSetup riSetup = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());
+            List<QFieldDTO> temp2 = temp.stream().map(item -> {
+                if(item.getId() == 1430) {
+                    item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom1Label()) ? "Custom 1" : riSetup.getCustom1Label());
+                }
+                if(item.getId() == 1431) {
+                    item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom2Label()) ? "Custom 2" : riSetup.getCustom2Label());
+                }
+                if(item.getId() == 1432) {
+                    item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom3Label()) ? "Custom 3" : riSetup.getCustom3Label());
+                }
+
+                return item;
+            }).collect(Collectors.toList());
+
+            temp = temp2;
+        }
+
         response.setFields(temp);
         for(QFieldDTO qf : temp) {
             opNeeded.add(qf.getqOpGroupName());
