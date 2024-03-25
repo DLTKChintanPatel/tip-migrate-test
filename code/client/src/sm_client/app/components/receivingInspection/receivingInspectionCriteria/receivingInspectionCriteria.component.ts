@@ -920,6 +920,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                                 if (this.checkPieceSerialCombo(e.row.data.serialNum, args.value, e.row.data.critCode, e.row.data.critType)) {
                                     e.row.data.piece = args.value;
                                     this.dataModified();
+                                    for (let row of this.domain.RICriteriaListData) {
+                                        this.calculatePassFailQty(row);
+                                    }
                                 }
                             }
 
@@ -1112,9 +1115,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.domain.selectedCriteria = selectedRowsData[0] ?? {};
             this.loadInspectionData();
         } else if (this.reqSerialMeasurement() && this.domain.getFlagChange() == false && selectedRowsData.length > 0) {
-            let currentRow = this.domain.RICriteriaListData.findIndex( data => {
-                return data.riResultPk == selectedRowsData[0].riResultPk;
-            });
+            let currentRow = this.domain.RICriteriaListData.indexOf( selectedRowsData[0]);
             if ((currentRow != this.domain.selectedCriteriaIndex || this.firstLoad) && currentRow != -1) {
                 this.validatedCriteria = false;
                 if (this.getInspStatus() != 'W' && !this.hasValidationPassed(selectedRowsData[0].critCode, selectedRowsData[0].riResultPk)) {
@@ -1204,7 +1205,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
                 }
-                if (this.domain.RICriteriaListData[i].piece == piece && this.domain.RICriteriaListData[i].piece != "" && this.domain.RICriteriaListData[i].piece != null && piece != "" && piece != null && this.domain.RICriteriaListData[i].serialNum != serialNumber && this.domain.RICriteriaListData[i].serialNum != "" && serialNumber != "") {
+                if (this.domain.RICriteriaListData[i].piece == piece && this.domain.RICriteriaListData[i].piece != "" && this.domain.RICriteriaListData[i].piece != null && piece != "" && piece != null && this.domain.RICriteriaListData[i].serialNum != serialNumber && this.domain.RICriteriaListData[i].serialNum != "" && serialNumber != "" && this.domain.selectedCriteriaIndex != i) {
                     result = false;
                     let message = this.vari[0].INVALID_SN_PIECE_COMBO;
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1406,12 +1407,16 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         let row = this.dataGrid.getGridInstance().getSelectedRowsData();
         let insertCopyRow = row[0];
         let rowIndex = this.domain.RICriteriaListData.indexOf(insertCopyRow);
+        let  newRow: any = lodash.merge( {}, this.domain.RICriteriaListData[rowIndex] ); //SHALLOW COPY the row.
+        this.appendMeasurement( newRow, rowIndex );
+        newRow.isNewMeasurement = true;
+        this.calculatePassFailQty(newRow);
         //copy the values from the current row.
         $log.info("Insert row.  Previous row is:", insertCopyRow);
         let params: RIInspectSaveRequestDTO = {
             "businessUnit":         this.userData.businessUnit,
             "risn":                 this.domain.currentSelectedRI.risn,
-            "riCriteriaRecords":    [ insertCopyRow ],
+            "riCriteriaRecords":    [ newRow ],
             "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : []
         };
         this.receivingInspectionCriteriaService.riAddCriteriaRow(params).subscribe(data => {
@@ -1460,8 +1465,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 newRow.serialNum = this.inspectionData.transactList[0].beginningSn;
             }
         }
-        this.domain.RICriteriaListData.splice(rowIndex + 1, 0, newRow); //Insert row into the grid after the selected row.
-        this.recalculateRowOrder();
     }
 
     deleteMeasurement() {
@@ -2008,7 +2011,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     let failures = [];
                     for (let j = 0; j < dupRows.length; j++) {
                         let pair = {
-                            "serialNumber": dupRows[j].serialNumber,
+                            "serialNumber": dupRows[j].serialNum,
                             "piece":        dupRows[j].piece
                         };
                         if (dupRows[j].measure != null && this.isMeasurementPass(dupRows[j].measure, dupRows[j].specMin, dupRows[j].specMax, dupRows[j].target, dupRows[j].toleranceType)) {
@@ -2071,7 +2074,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     let failures = [];
                     for (let j = 0; j < dupRows.length; j++) {
                         let pair = {
-                            "serialNumber": dupRows[j].serialNumber,
+                            "serialNumber": dupRows[j].serialNum,
                             "piece":        dupRows[j].piece
                         };
                         if (dupRows[j].attribute == "PASS") {
