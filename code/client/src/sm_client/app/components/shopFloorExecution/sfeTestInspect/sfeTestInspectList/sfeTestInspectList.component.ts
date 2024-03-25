@@ -211,10 +211,11 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
                 //this.checkClockOn();this.checkClockOn();
                 this.performClockOn();
             } else {
-                this.checkClockOn();
-                if (!this.skipCreatingTestInspect) {
-                    this.createTestInspect();
-                }
+                this.checkClockOn().then (() => {
+                    if (!this.skipCreatingTestInspect) {
+                        this.createTestInspect();
+                    }
+                });
             }
         } else if (this.validateLessSerialNumerOnWorkOrder()) {
             this.createTestInspect();
@@ -227,14 +228,15 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
         this.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', { "data": parms });
     }
 
-    checkClockOn(): void {
+    checkClockOn(): Promise<void> {
         this.skipCreatingTestInspect = false;
         if (!this.validateLessSerialNumerOnWorkOrder()) {
             this.skipCreatingTestInspect = true;
-            return;
+            return Promise.resolve();
         }
-        this.initiateClockOn();
-        this.createTestInspect();
+        return this.initiateClockOn().then(res => {
+            this.createTestInspect();
+        });
     }
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) : void{
