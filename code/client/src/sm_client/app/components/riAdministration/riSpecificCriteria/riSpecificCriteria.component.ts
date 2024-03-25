@@ -256,7 +256,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     initializeWizardObjs() {
         this.domain.copyWizQuery = {};
         this.specCritWizList = [];
-        this.domain.newHeaderObj = {};
+        this.clearNewHeader();
         this.selectedCritCopyFromList = [];
         this.domain.isCritCreated = false;
         this.prevSpecCritList = [];
@@ -298,7 +298,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
             } else {
                 $("#critQueryResultTab").show();
                 this.specCritWizList = [];
-                this.domain.newHeaderObj = {};
+                this.clearNewHeader();
                 this.selectedCritCopyFromList = [];
                 this.domain.isCritCreated = false;
                 this.specCritWizList = data.riCriteriaRecords ?  data.riCriteriaRecords : [];
@@ -381,6 +381,9 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
 
     clearNewHeader() {
         this.domain.newHeaderObj = {};
+        if (this.domain.riSetup?.ignorePartRev == 'T') {
+            this.domain.newHeaderObj.partRevision = this.domain.riSetup.substPartRev;
+        }
     }
 
     openCopyCritResult() {
