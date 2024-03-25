@@ -166,26 +166,5 @@ public class InspectionPlanRequestDTO extends BaseRequestDTO {
         this.warehouse = warehouse;
     }
 
-    @Override
-    public String toString() {
-        return "InspectionPlanRequestDTO{" +
-                "partNumber='" + partNumber + '\'' +
-                ", partRev='" + partRev + '\'' +
-                ", poNumber='" + poNumber + '\'' +
-                ", poLine=" + poLine +
-                ", supplier='" + supplier + '\'' +
-                ", siteCode='" + siteCode + '\'' +
-                ", commodity='" + commodity + '\'' +
-                ", partGroup='" + partGroup + '\'' +
-                ", manufacturer='" + manufacturer + '\'' +
-                ", customer='" + customer + '\'' +
-                ", warehouse='" + warehouse + '\'' +
-                ", firstarticle='" + firstarticle + '\'' +
-                ", lotByLot='" + lotByLot + '\'' +
-                ", periodicInsp='" + periodicInsp + '\'' +
-                ", engineering='" + engineering + '\'' +
-                ", sourceInsp='" + sourceInsp + '\'' +
-                ", appliesToCertify='" + appliesToCertify + '\'' +
-                '}';
-    }
+   
 }
