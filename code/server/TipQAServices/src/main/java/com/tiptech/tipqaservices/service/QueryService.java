@@ -157,13 +157,13 @@ public class QueryService {
         if("RI".equalsIgnoreCase(qType)) {
             RiSetup riSetup = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());
             List<QFieldDTO> temp2 = temp.stream().map(item -> {
-                if(item.getId() == 1430) {
+                if (item.getId() == 1430) {
                     item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom1Label()) ? "Custom 1" : riSetup.getCustom1Label());
                 }
-                if(item.getId() == 1431) {
+                if (item.getId() == 1431) {
                     item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom2Label()) ? "Custom 2" : riSetup.getCustom2Label());
                 }
-                if(item.getId() == 1432) {
+                if (item.getId() == 1432) {
                     item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom3Label()) ? "Custom 3" : riSetup.getCustom3Label());
                 }
 
