@@ -29,7 +29,7 @@ export class ChIntegrationComponent extends ChTypeCommonController implements On
     }
 
     loadNcTypes(): void {
-        if (!this.domain.ncTypes) {
+        if (!this.domain.ncTypes || this.domain.ncTypes.length == 0) {
             let params: NcTypeRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "modLinkFrom":  "CH"
