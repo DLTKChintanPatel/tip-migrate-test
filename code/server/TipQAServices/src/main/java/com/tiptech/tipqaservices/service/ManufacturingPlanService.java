@@ -2114,38 +2114,8 @@ public class ManufacturingPlanService {
             return response;
         }
 
-        Set<String> opCodeSet = new HashSet<>();
-        List<SnSpecInstructions> snSpecInstructionsListOfNonPlan = new ArrayList<>();
-        RoutingStepRelationResponseDTO resp = getRouteCodeByManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit());
-        if (resp != null && resp.getOperationSteps() != null) {
-            for (GRouteOperationSteps step : resp.getOperationSteps()) {
-                SnSpecInstructions inst = snSpecInstructionsList.stream().filter(x ->
-                        x.getOperationCode().equals(step.getOperationCode()) &&
-                                x.getStepOrder() != null && x.getStepOrder() == step.getStepOrder() &&
-                                x.getStepOrderSub() == step.getStepOrderSub()).
-                        findFirst().orElse(null);
-
-                // Getting planNumber = 0 instructions for common operations whose cloning is disabled if no plan specific instruction exists
-                if (isNull(inst) && "T".equals(step.getCommonOperation()) && "F".equals(step.getCloneAssociatedSpecInst()) && !opCodeSet.contains(step.getOperationCode())) {
-                    List<SnSpecInstructions> snSpecList = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(step.getOperationCode(),
-                            null,
-                            null,
-                            0,
-                            0,
-                            null,
-                            null,
-                            null,
-                            null,
-                            businessUnitList,
-                            snSetup.getSubstWorkOrder());
-
-                    if (snSpecList != null) {
-                        snSpecInstructionsListOfNonPlan.addAll(snSpecList);
-                    }
-                    opCodeSet.add(step.getOperationCode());
-                }
-            }
-        }
+        List<SnSpecInstructions> copiedInstructionList = new ArrayList<>(snSpecInstructionsList);
+        List<SnSpecInstructions> snSpecInstructionsListOfNonPlan = getSnSpecificInstrunctionsOfNonPlan(copiedInstructionList, request.getPlanNumber(), request.getPlanRevision(), snSetup.getSubstWorkOrder(), businessUnitList, false);
 
         snSpecInstructionsList.addAll(snSpecInstructionsListOfNonPlan);
         response.setSpecificInstructionList(snSpecInstructionsList);
@@ -4290,7 +4260,7 @@ public class ManufacturingPlanService {
         }
         List<SnSpecInstructionsReportDTO> specificInstructionData = new ArrayList<>();
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
-        List<SnSpecInstructions> specificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits, true, snSetup.getSubstWorkOrder());
+        List<SnSpecInstructions> specificInstructionList = getSnSpecificInstrunctionsForPlanReport(request.getPlanNumber(), request.getPlanRevision(), snSetup.getSubstWorkOrder(), businessUnits);
         specificInstructionList = timeZoneConvertService.convertTimeZoneForSpecInstruction(specificInstructionList);
         Collections.sort(specificInstructionList, SnSpecInstructions.snSpecInstrucComparatorByStepSubStep);
 
@@ -5215,6 +5185,73 @@ public class ManufacturingPlanService {
         if (!instructionsToInactivate.isEmpty()) {
             shopFloorDAO.saveOrUpdateSpecificInstructionList(instructionsToInactivate);
         }
+    }
+
+    private List<SnSpecInstructions> getSnSpecificInstrunctionsForPlanReport (long planNumber, long planRevision, String substWorkOrder, List<String> businessUnitList) {
+        List<SnSpecInstructions> specificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(planNumber, planRevision, businessUnitList, true, substWorkOrder);
+        List<SnSpecInstructions> copiedList = new ArrayList<>(specificInstructionList);
+        List<SnSpecInstructions> snSpecInstructionsListOfNonPlan = getSnSpecificInstrunctionsOfNonPlan(copiedList, planNumber, planRevision, substWorkOrder, businessUnitList, true);
+        specificInstructionList.addAll(snSpecInstructionsListOfNonPlan);
+
+        return specificInstructionList;
+    }
+
+    private List<SnSpecInstructions> getSnSpecificInstrunctionsOfNonPlan (List<SnSpecInstructions> takenSnSpecInstructionsList,
+                                                      long planNumber, long planRevision, String substWorkOrder, List<String> businessUnitList, boolean isForReport) {
+        Set<String> opCodeSet = new HashSet<>();
+        List<SnSpecInstructions> snSpecInstructionsListOfNonPlan = new ArrayList<>();
+        RoutingStepRelationResponseDTO resp = getRouteCodeByManufacturingPlan(planNumber, planRevision, userInfo.getBusinessUnit());
+        if (resp != null && resp.getOperationSteps() != null) {
+            for (GRouteOperationSteps step : resp.getOperationSteps()) {
+                SnSpecInstructions inst = takenSnSpecInstructionsList.stream().filter(x ->
+                                x.getOperationCode().equals(step.getOperationCode()) &&
+                                        x.getStepOrder() != null && x.getStepOrder() == step.getStepOrder() &&
+                                        x.getStepOrderSub() == step.getStepOrderSub()).
+                        findFirst().orElse(null);
+
+                // Getting planNumber = 0 instructions for common operations whose cloning is disabled if no plan specific instruction exists
+                if (isNull(inst) && "T".equals(step.getCommonOperation()) && "F".equals(step.getCloneAssociatedSpecInst()) && (isForReport || !opCodeSet.contains(step.getOperationCode()))) {
+                    List<SnSpecInstructions> snSpecList = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(step.getOperationCode(),
+                            null,
+                            null,
+                            0,
+                            0,
+                            null,
+                            null,
+                            null,
+                            null,
+                            businessUnitList,
+                            substWorkOrder);
+
+                    if (snSpecList != null) {
+                        if(isForReport) {
+                            for(SnSpecInstructions ins : snSpecList) {
+                                if(isNull(ins.getStepOrder())) {
+                                    ins.setStepOrder(step.getStepOrder());
+                                }
+                                if(isNull(ins.getStepOrderSub())) {
+                                    ins.setStepOrderSub(step.getStepOrderSub());
+                                }
+
+                                SnSpecInstructions dupIns = takenSnSpecInstructionsList.stream().filter(x -> x.getStepOrder() == ins.getStepOrder()
+                                        && x.getStepOrderSub() == ins.getStepOrderSub() && x.getOperationCode().equals(ins.getOperationCode())).findFirst().orElse(null);
+
+                                if(isNull(dupIns)) {
+                                    snSpecInstructionsListOfNonPlan.add(ins);
+                                    takenSnSpecInstructionsList.add(ins);
+                                }
+                            }
+                        } else {
+                            snSpecInstructionsListOfNonPlan.addAll(snSpecList);
+                        }
+
+                        opCodeSet.add(step.getOperationCode());
+                    }
+                }
+            }
+        }
+
+        return snSpecInstructionsListOfNonPlan;
     }
 }
 
