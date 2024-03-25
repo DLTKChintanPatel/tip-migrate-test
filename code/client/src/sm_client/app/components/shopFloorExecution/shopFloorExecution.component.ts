@@ -4807,19 +4807,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             let row = this.getSelectedRow();
             this.currentLowerRecord = row;
 
-            let filters = e.component.getCombinedFilter(true);
             if (this.tcGridLoaded) {
                 // TWJ-8497 - By default the "Traceable/Bulk Items Only" switch default to the 'On' position and until the user chooses to turn it off, the switch shall not change
                 //this.tiOnly = true;                
                 if(row && this.isTcLowerGridFirstLoad) {
                     this.isTcLowerGridFirstLoad = false;
                     this.filterChange();
-                }
-
-                if(isNullOrUndefined(filters) || filters.length == 0) {
-                    this.showTcmItemsOnly = false;
-                    this.showOpenQuantityOnly = false;
-                    this.showCurrentOperationSelected = false;
                 }
             }
         };
@@ -5430,6 +5423,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     filterChange(): void {
+        window.localStorage.setItem('tiOnly', this.tiOnly.toString());
+        window.localStorage.setItem('showTcmItemsOnly', this.showTcmItemsOnly.toString());
+        window.localStorage.setItem('showOpenQuantityOnly', this.showOpenQuantityOnly.toString());
+        window.localStorage.setItem('showCurrentOperationSelected', this.showCurrentOperationSelected.toString());
         let opFilter = null;
         let tiOnlyFilter = null;
         let comboFilter = [];
@@ -8177,6 +8174,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     recordTraceability(): void {
+        this.tiOnly = window.localStorage.getItem('tiOnly') == "false" ? false : true;
+        this.showTcmItemsOnly = window.localStorage.getItem('showTcmItemsOnly') == "true" ? true : false;
+        this.showOpenQuantityOnly = window.localStorage.getItem('showOpenQuantityOnly') == "true" ? true : false;
+        this.showCurrentOperationSelected = window.localStorage.getItem('showCurrentOperationSelected') == "true" ? true : false;
         this.traceableItemOptions = [
             {
                 "value": 'lotCode',
@@ -8220,10 +8221,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.getSnSetup();
         }
         this.tcGridLoaded = false;
-        this.showCurrentOperationSelected = true;
-        this.showOpenQuantityOnly = false;
-        this.showTcmItemsOnly = false;
-        this.tiOnly = true;
         this.isOperationalizedBom = false; //Initializing this flag
         this.recordIsViewOnly = this.recordIsViewOnly || !this.doesUserHaveSkill();
         this.gridCanEdit = !this.recordIsViewOnly;
@@ -8276,13 +8273,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.domain.tcLowerLevelList = [];
             this.tcOldLowerLevelList = [];
             this.tcModifiedLowerLevelList = [];
-            this.tiOnly = true;
             this.tcMultipleWorkOrders = [];
             this.tcWorkOrderMap = new Map();
             this.traceableItemSelected = null;
-            this.showTcmItemsOnly = false;
-            this.showOpenQuantityOnly = false;
-            this.showCurrentOperationSelected = false;
             this.lowerLevelComments = '';
             this.lowerLevelAttachSettings.attachmentGrp = 0;
             this.domain.tcLowerLevelDataChanged = false;
