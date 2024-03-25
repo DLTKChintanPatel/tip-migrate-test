@@ -58,6 +58,7 @@ import { ReassigneeFindFormComponent, ReassignFindFormPersonApprovalEvent } from
 import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { equals } from 'angular';
 
 
 @Component({
@@ -522,7 +523,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         return list.map(item => {
             let newCriteria: QueryFieldType = {
                 "id":           item.id,
-                "name":         this.getVariMessage(item.displayKey),
+                "name":         this.isRiCustomField(item.id) ? item.displayKey : this.getVariMessage(item.displayKey),
                 "group":        this.getVariMessage(item.groupingKey),
                 "qOpGroupName": item.qOpGroupName,
                 "modalName":    item.modalName,
@@ -2257,5 +2258,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     changeGTAssetType() {
         this.assetTypeChanged.emit({"gtype": this.queryBuilderConfig.addCol.gtTypeStockroom.gtType, "stockroom": this.queryBuilderConfig.addCol.gtTypeStockroom.stockroom});
+    }
+
+    isRiCustomField(fieldId: number): boolean {
+        return this.queryBuilderConfig.queryType === "RI" && fieldId >= 1430 && fieldId <= 1432;
     }
 }
