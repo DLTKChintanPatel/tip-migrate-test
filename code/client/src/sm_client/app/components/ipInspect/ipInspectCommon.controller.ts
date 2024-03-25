@@ -41,6 +41,7 @@ import { WorkCenterFindFormEvent } from "../common/findFormAngular/workCenterFin
 import { IPInspectDetailRequestDTO } from "../../common/dataservice/dto/iPInspectDetailRequestDTO.model";
 import { LocationFactoryRelDTO } from "../../common/dataservice/dto/locationFactoryRelDTO.model";
 import { LocationCodeListRequestDTO } from "../../common/dataservice/dto/locationCodeListRequestDTO.model";
+import { InspectionSaveCritDTO } from "../../common/dataservice/dto/inspectionSaveCritDTO.model";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -3940,5 +3941,56 @@ export class IpInspectCommonController extends BaseComponentController {
 
     showMessageBox(msg: string, modalMode: string): Promise<string> {
         return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), modalMode);
+    }
+
+    setMeasurementFailed(inpectionCriteriaList: InspectionSaveCritDTO[]): void {
+        for (let row of inpectionCriteriaList) {
+            if (row.measurementType == "V") {
+                if ((row.measure != null || row.dataCollection || row.dateCapture) && this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.toleranceType, row.validateAlphanumVal, row.alphaNumericTarget, row.dataCollection, row.dateCapture)) {
+                    row.isMeasurementFailed = false;
+                } else if (row.measure != null || (row.validateAlphanumVal == 'T' && row.dataCollection)) {
+                    row.isMeasurementFailed = true;
+                }
+            }
+        }
+    }
+
+    isMeasurementPass(measure: number, specMin: number, specMax: number, toleranceType: string, validateAlphanumVal: string, alphaNumericTarget: string, dataCollection: string, dateCapture: Date): boolean {
+        let measurementPass = true;
+        if (toleranceType == null) toleranceType = "T"; //JPC - Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
+        switch (toleranceType.toUpperCase()) {
+            case "B":
+            case "U":
+            case "M": // Strict
+                measurementPass = ((specMin <= measure) && (measure <= specMax)); // || (measure == target);
+                break;
+            case "N": //Min only
+                measurementPass = (measure >= specMin); // || (measure == target);
+                break;
+            case "X": //Max only
+                measurementPass = (measure <= specMax); // || (measure == target);
+                break;
+            case "T":
+            case "D":
+                measurementPass = true;
+                break;
+            case "A":
+                if (validateAlphanumVal == 'T') {
+                    if (alphaNumericTarget) {
+                        measurementPass = dataCollection === alphaNumericTarget;
+                    } else {
+                        measurementPass = true;
+                    }
+                } else {
+                    measurementPass = dataCollection ? true : false;
+                }
+                break;
+            case "K":
+                measurementPass = dateCapture ? true : false;
+                break;
+            default:
+                $log.warn("Unknown Tolernace type when evaluating new measurement.");
+        }
+        return measurementPass;
     }
 }
