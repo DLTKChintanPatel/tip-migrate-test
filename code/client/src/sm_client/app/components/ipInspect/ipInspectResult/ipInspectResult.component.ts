@@ -455,6 +455,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.ipInspectResultgridCanEdit = (this.canEditIP() && this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T');
                 this.checkNcWorkFlowValidation();
                 this.checkToDisableIpCompletionButtons();
+                this.setMeasurementFailed(this.specificCriteriaDTOList);
             } );
         } else {
             return Promise.resolve();
@@ -2491,7 +2492,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
             let criteriaHasNoChildNcsn = lodash.isUndefined( c.childNcsn ) || c.childNcsn == null || c.childNcsn <= 0;
             //return c.defectCode && c.failQty > 0 && ( criteriaHasNoChildNcsn || serialAvailable ) && !c.failed; //JPC 4/6/16 ID#31949
-            if (c.failQty > 0 && ( criteriaHasNoChildNcsn || serialAvailable )) {
+            if (c.failQty > 0 && (criteriaHasNoChildNcsn || serialAvailable) 
+                && (c.isMeasurementFailed || (c.measurementType == 'A' && c.attribute == 'FAIL'))) {
                 failedCriteriaTemp.push(c);
             }
         } );

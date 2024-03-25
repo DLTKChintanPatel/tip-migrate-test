@@ -11859,3 +11859,6 @@ INVALID_NEW_REMAINING_MECHANICAL_LIFE_MINUTES = Please enter a New Remaining Mec
 C_QUOTE="C"
 AN_ERROR_HAS_OCCURED_WHILE_LOADING_THE_IMAGE_PLEASE_TRY_AGAIN = An error has occurred while loading the image. Please try again.
 ACCESS_DENIED_DO_NOT_HAVE_PERMISSION_TO_VIEW_DOCUMENT=Access Denied. You do not have sufficient permissions to view this document, If this is an error please contact your System Administrator.
+DATE_SKILL_OBTAINED_CANNOT_EXCEED_TODAY=The Date Skill Obtained cannot exceed today’s date.
+QUANTITY_NONCONFORMING_MUST_BE_LESS_THAN_OR_EQUAL_TO_LOT_QUANTITY = Quantity Nonconforming must be less than or equal to Lot Quantity.
+QUANTITY_INSPECTED_MUST_BE_LESS_THAN_OR_EQUAL_TO_LOT_QUANTITY = Quantity Inspected must be less than or equal to Lot Quantity.
