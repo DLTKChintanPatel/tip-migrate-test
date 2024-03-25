@@ -3,7 +3,7 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
-import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
+import { SrValidStatusExt, SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmStatusUpdateService } from "./smStatusUpdate.svc";
 import $log from 'hlog';
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -13,7 +13,6 @@ import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { BaseSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model";
 import { CodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/codeRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, STATUS_CODE_TYPE } from "../../common/enums-angular";
-import { SrValidStatus } from "src/sm_client/app/common/dataservice/domain/srValidStatus.model";
 import { SupplierStatusUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierStatusUpdateRequestDTO.model";
 import { SupplierStatusDTO } from "src/sm_client/app/common/dataservice/dto/supplierStatusDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -21,6 +20,7 @@ import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfo
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import dxDataGrid, { EditorPreparingEvent, InitNewRowEvent, RowInsertedEvent, RowInsertingEvent, RowRemovedEvent } from 'devextreme/ui/data_grid';
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     templateUrl: './smStatusUpdate.html',
@@ -33,7 +33,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     smSupStatusGridHelper: GridHelper;
     smSupplierStatusGridData: SupplierStatusDTO[];
     suppliermasterSelectedRow: any;
-    statusCodes: SrValidStatus[];
+    statusCodes: SrValidStatusExt[];
     userCanEdit: boolean;
     isSmStatusUpdateViewOnly: boolean;
     gridCanEdit: boolean;
@@ -167,6 +167,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
         $log.info('Received: ', data);
         this.statusCodes = data.supplierStatusCodes;
         this.statusCodes.sort((a, b) => (a.supplierStatus > b.supplierStatus) ? 1 : -1);
+        this.statusCodes.forEach((statusCode) => {statusCode.supplierStatusAndDescription = isNullOrEmpty(statusCode.statusDesc) ? statusCode.supplierStatus : statusCode.supplierStatus + " - " + statusCode.statusDesc});
     }
 
     isGridEditable(): boolean {
