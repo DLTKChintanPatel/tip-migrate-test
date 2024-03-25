@@ -31,6 +31,9 @@
                     <span *ngIf="partIsOnHold">{{partNumber}} : {{vari[0].PART_ON_HOLD}}</span>
                     <span *ngIf="!partIsOnHold">{{partNumber}}</span>
                 </div>
+                <div class="col-sm-2" [ngClass]="{'tip-red-background': partIsOnHold}">
+                    <span >{{partNumberDesc}}</span>
+                </div>
                 <div class="col-sm-4">
                     <div class="row">
                         <div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="margin-left: 0;margin-right: -18px">
@@ -3171,7 +3174,7 @@
     </div>
 
     <!-- Record Traceability Modal -->
-    <div class="modal modal-auto-scroll" id="recordTraceabilityModal" style="z-index: 1049;" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal modal-auto-scroll" id="recordTraceabilityModal" style="z-index: 1049; margin-top: 80px;" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:100%;">
             <div class="modal-content">
                 <div class="modal-header">
