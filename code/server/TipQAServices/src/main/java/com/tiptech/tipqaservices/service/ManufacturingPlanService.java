@@ -5205,8 +5205,8 @@ public class ManufacturingPlanService {
             for (GRouteOperationSteps step : resp.getOperationSteps()) {
                 SnSpecInstructions inst = takenSnSpecInstructionsList.stream().filter(x ->
                                 x.getOperationCode().equals(step.getOperationCode()) &&
-                                        x.getStepOrder() != null && x.getStepOrder() == step.getStepOrder() &&
-                                        x.getStepOrderSub() == step.getStepOrderSub()).
+                                        x.getStepOrder() != null && Objects.equals(x.getStepOrder(), step.getStepOrder()) &&
+                                        Objects.equals(x.getStepOrderSub(),  step.getStepOrderSub())).
                         findFirst().orElse(null);
 
                 // Getting planNumber = 0 instructions for common operations whose cloning is disabled if no plan specific instruction exists
@@ -5224,25 +5224,21 @@ public class ManufacturingPlanService {
                             substWorkOrder);
 
                     if (snSpecList != null) {
-                        if(isForReport) {
-                            for(SnSpecInstructions ins : snSpecList) {
-                                if(isNull(ins.getStepOrder())) {
-                                    ins.setStepOrder(step.getStepOrder());
-                                }
-                                if(isNull(ins.getStepOrderSub())) {
-                                    ins.setStepOrderSub(step.getStepOrderSub());
-                                }
-
-                                SnSpecInstructions dupIns = takenSnSpecInstructionsList.stream().filter(x -> x.getStepOrder() == ins.getStepOrder()
-                                        && x.getStepOrderSub() == ins.getStepOrderSub() && x.getOperationCode().equals(ins.getOperationCode())).findFirst().orElse(null);
-
-                                if(isNull(dupIns)) {
-                                    snSpecInstructionsListOfNonPlan.add(ins);
-                                    takenSnSpecInstructionsList.add(ins);
-                                }
+                        for(SnSpecInstructions ins : snSpecList) {
+                            if(isForReport && isNull(ins.getStepOrder())) {
+                                ins.setStepOrder(step.getStepOrder());
                             }
-                        } else {
-                            snSpecInstructionsListOfNonPlan.addAll(snSpecList);
+                            if(isForReport && isNull(ins.getStepOrderSub())) {
+                                ins.setStepOrderSub(step.getStepOrderSub());
+                            }
+
+                            SnSpecInstructions dupIns = takenSnSpecInstructionsList.stream().filter(x -> Objects.equals(x.getStepOrder(), ins.getStepOrder())
+                                    && Objects.equals(x.getStepOrderSub(), ins.getStepOrderSub()) && x.getOperationCode().equals(ins.getOperationCode())).findFirst().orElse(null);
+
+                            if(isNull(dupIns)) {
+                                snSpecInstructionsListOfNonPlan.add(ins);
+                                takenSnSpecInstructionsList.add(ins);
+                            }
                         }
 
                         opCodeSet.add(step.getOperationCode());
