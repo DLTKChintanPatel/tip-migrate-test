@@ -3008,7 +3008,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings();
-            elementToView.attachmentSaveEvent = this.dataChanged.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
 
         if (elementToView.elementType == 'datetime') {
@@ -3016,6 +3016,11 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             elementToView.startStampClickEventName = 'startStampClickEvent';
         }
         return elementToView;
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataChanged();
     }
 
     getAttachmentSettings(): TipAttachmentSettings {
