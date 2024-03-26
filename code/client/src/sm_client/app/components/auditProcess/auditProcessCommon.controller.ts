@@ -370,12 +370,17 @@ export class AuditProcessCommonController extends BaseComponentController {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldsReadOnly);
-            elementToView.attachmentSaveEvent = this.dataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
         if(isFieldsReadOnly){
             uiLayoutUtils.updateVlidationIconAndFlowOverIconStatus(elementToView, isAdminDrawerElement);
         }
         return elementToView;
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataModified();
     }
     
     getAttachmentSettings(isFieldsReadOnly: boolean) {
