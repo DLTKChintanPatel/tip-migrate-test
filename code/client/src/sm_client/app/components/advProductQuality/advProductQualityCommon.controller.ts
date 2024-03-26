@@ -313,8 +313,13 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
-            elementToView.attachmentSaveEvent = this.tipUiDataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.tipUiDataModified();
     }
 
     getAttachmentSettings(isReadOnly: boolean) {

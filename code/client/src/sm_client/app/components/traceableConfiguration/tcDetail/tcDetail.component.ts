@@ -5578,8 +5578,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
-            elementToView.attachmentSaveEvent = this.dataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataModified();
     }
 
     processUILayoutString(uiLayoutObj) {

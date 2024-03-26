@@ -344,8 +344,13 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldReadOnly);
-            elementToView.attachmentSaveEvent = this.valueChanged.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.valueChanged();
     }
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {

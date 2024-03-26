@@ -363,7 +363,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings();
-            elementToView.attachmentSaveEvent = this.dataChanged.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
 
         if (elementToView.elementType == 'datetime') {
@@ -371,6 +371,11 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             elementToView.startStampClickEventName = 'startStampClickEvent';
         }
         return elementToView;
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataChanged();
     }
 
     dataChanged () : void {
