@@ -574,7 +574,8 @@ public class GVendorDAO extends BaseDAO{
                         " G_VENDOR.TOOL_MFG_ONLY, \n" +
                         " G_VENDOR.SUBTIER_TYPE, \n" +
                         " G_VENDOR.SUPPLIER_STATUS, \n" +
-                        " G_VENDOR.G_VENDOR_PK \n" +
+                        " G_VENDOR.G_VENDOR_PK, \n" +
+                        " G_VENDOR_SITES.SITE_CODE \n" +
                         " FROM G_VENDOR \n" +
                         "   LEFT JOIN G_VENDOR_SURVEY \n" +
                         "     ON (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER) \n" +
@@ -666,6 +667,14 @@ public class GVendorDAO extends BaseDAO{
                             }
                         }
 
+                        if(!StringHelper.isNullorEmpty(req.getSiteCode())){
+                            if(req.getSiteCode().contains("%")){
+                                query.append(" AND (G_VENDOR_SITES.SITE_CODE like :siteCode) \n");
+                            }
+                            else{
+                                query.append(" AND (G_VENDOR_SITES.SITE_CODE = :siteCode) \n");
+                            }
+                        }
 
                         if(!Objects.isNull(req.getDateLastSurvayedFrom())){
                             query.append(" AND ( (G_VENDOR_SURVEY.SURVEY_NEXT >= :dateLastSurvayedFrom) \n");

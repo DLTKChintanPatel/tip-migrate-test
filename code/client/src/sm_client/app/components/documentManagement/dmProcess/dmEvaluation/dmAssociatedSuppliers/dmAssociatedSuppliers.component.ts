@@ -50,7 +50,6 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     userData: any;
     angularDataService: AngularDataService;
-    visible: boolean;
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
         this.supplierFindForm.componentSetter(element);
     }
