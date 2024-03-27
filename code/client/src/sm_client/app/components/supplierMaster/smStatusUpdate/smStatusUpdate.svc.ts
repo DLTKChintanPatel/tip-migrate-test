@@ -25,14 +25,6 @@ export class SmStatusUpdateService {
                 "alignment":    'center',
                 "dataField":    'supplierStatus',
                 "caption":      lang['SM_SUPPLIER_STATUS'],
-                "cellTemplate": (container, options) => {
-                    $(container)[0].innerText = options.data.supplierStatus ? options.data.supplierStatus : "";
-                },
-                "lookup": {
-                    "dataSource":  statusCodes,
-                    "valueExpr":   'supplierStatus',
-                    "displayExpr": 'supplierStatus'
-                },
             },
             {
                 "allowEditing": false,

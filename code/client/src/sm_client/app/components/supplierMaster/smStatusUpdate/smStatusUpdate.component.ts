@@ -208,6 +208,27 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             $log.info('onRowInserted', e);
             this.saveSupplierStatus(e.data);
         };
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns) => {
+            superCustomizeColumns(columns);
+            columns.forEach( (column) => {
+                column.allowEditing = false;
+                if (column.dataField === 'creason') {
+                    column.allowEditing = true;
+                } else if (column.dataField === 'supplierStatus') {
+                    column.allowEditing = true;
+                    column.lookup = {
+                        "dataSource": this.statusCodes,
+                        "valueExpr":   'supplierStatus',
+                        "displayExpr": (item) => {
+                            if (item) {
+                                return item.supplierStatus + (item.statusDesc ? " - " + item.statusDesc : "");
+                            }
+                        }
+                    };
+                }
+            });
+        };
         gridConfig.stateStoring = this.smSupStatusGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.smSupStatusGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
