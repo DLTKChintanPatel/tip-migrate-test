@@ -138,7 +138,7 @@ export  class TraceableResultService {
             "alignment":    'center',
             "dataField":    'ncStatus',
             "allowEditing": false,
-            "caption":      lang['STATUS']
+            "caption":      lang['NC_STATUS']
         },
         {
             "alignment":    'center',
