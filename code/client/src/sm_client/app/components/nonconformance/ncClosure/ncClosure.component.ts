@@ -391,10 +391,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     dataModified(): void {
         if (this.ncRecord && this.ncRecord.ncsn && !this.dataLoading) {
             this.domain.isNcUpdating = true;
-            //Lock the record
-            if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
-                super.lockNc(this.ncRecord.ncsn);
-            }
+            this.checkIftheRecordAlreadyLocked(this.ncRecord.ncsn);
         }
     }
 
