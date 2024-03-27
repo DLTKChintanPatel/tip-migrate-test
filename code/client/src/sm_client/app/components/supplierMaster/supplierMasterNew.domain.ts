@@ -11,7 +11,6 @@ import { SrSetup } from '../../common/dataservice/domain/srSetup.model';
 import { SupplierListResultDTO } from '../../common/dataservice/dto/supplierListResultDTO.model';
 import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { SrValidStatus } from '../../common/dataservice/domain/srValidStatus.model';
 const AP = new WeakMap();
 export type SmDomainEvents = "DELETE_DATA" | "SET_WARNING_MESS" | "SR_RECORD_CANCEL" | "SR_RECORD_CREATE" | "CREATE_SM" | "SR_RECORD_SAVE" | "SUPPLIER_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS" | 'SITE_CODE_CHANGED';
 
@@ -22,9 +21,6 @@ export interface SupplierListResultDTOExt extends SupplierListResultDTO {
 }
 export interface GVendorSitesExt extends GVendorSites {
     supplier?: string;
-}
-export interface SrValidStatusExt extends SrValidStatus {
-    supplierStatusAndDescription?: string;
 }
 @Injectable({
     providedIn: 'root',

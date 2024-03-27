@@ -1,9 +1,9 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { SrValidStatus } from "src/sm_client/app/common/dataservice/domain/srValidStatus.model";
 import { SupplierStatusUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierStatusUpdateRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { SrValidStatusExt } from "../supplierMasterNew.domain";
 
 @Injectable({
     providedIn: "root"
@@ -12,7 +12,7 @@ export class SmStatusUpdateService {
     constructor ( private angularDataService: AngularDataService) {
     }
 
-    getSupplierStatusGridColumns (lang: Map<string, string>, statusCodes: SrValidStatusExt[]): TipGridColumn[] {
+    getSupplierStatusGridColumns (lang: Map<string, string>, statusCodes: SrValidStatus[]): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "allowEditing": false,
@@ -31,7 +31,7 @@ export class SmStatusUpdateService {
                 "lookup": {
                     "dataSource":  statusCodes,
                     "valueExpr":   'supplierStatus',
-                    "displayExpr": 'supplierStatusAndDescription'
+                    "displayExpr": 'supplierStatus'
                 },
             },
             {
