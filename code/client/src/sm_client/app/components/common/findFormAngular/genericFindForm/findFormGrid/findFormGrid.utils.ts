@@ -20,7 +20,7 @@ export class FindFormGridUtils {
         gridConfig.height = 320;
         gridConfig.selection = {
             "mode":                 multiSelect ? 'multiple' : 'single',
-            "showCheckBoxesMode":   multiSelect ? 'always' : 'none',
+            "showCheckBoxesMode":   multiSelect ? 'always' : 'none'
         }
     
         let superOnContentReady = gridConfig.onContentReady;
