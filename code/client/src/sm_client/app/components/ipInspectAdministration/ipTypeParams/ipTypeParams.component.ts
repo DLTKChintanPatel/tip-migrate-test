@@ -467,6 +467,10 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                 this.warningMessage = data.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                this.domain.savedCurrentIpTypeParamsRecordIndex = lodash.cloneDeep(this.domain.currentIpTypeParamsRecordIndex);
+                this.domain.savedSelectedListRow = lodash.cloneDeep(this.domain.selectedListRow);
+                this.domain.savedCurrentGridResults = lodash.cloneDeep(this.domain.currentGridResults);
+                this.domain.savedIpTypeParamsGridData = lodash.cloneDeep(this.domain.ipTypeParamsGridData);
                 this.domain.showIpTypeHistory = true;
                 this.domain.ipTypeParamsGridData = data.types ? data.types : [];
                 this.domain.selectedListRow = {};
@@ -478,11 +482,12 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
 
     getIpTypeList() {
         this.domain.showIpTypeHistory = false;
-        this.domain.selectedListRow = {};
+        this.domain.currentIpTypeParamsRecordIndex = lodash.cloneDeep(this.domain.savedCurrentIpTypeParamsRecordIndex);
+        this.domain.selectedListRow = lodash.cloneDeep(this.domain.savedSelectedListRow);
+        this.domain.currentGridResults = lodash.cloneDeep(this.domain.savedCurrentGridResults);
+        this.domain.ipTypeParamsGridData = lodash.cloneDeep(this.domain.savedIpTypeParamsGridData);
         this.domain.originalRecord = null;
-        this.domain.ipTypeParamsGridData = [];
-        this.domain.currentGridResults = [];
-        this.uiRouter.stateService.go('app.iptypeparams.iptypeparamslist', {},  { "reload": 'app.iptypeparams.iptypeparamslist' });
+        this.domain.dispatchEvent('IP_SHOW_HISTORY_CHANGED');
     }
 
     getOperationStatusList() {
