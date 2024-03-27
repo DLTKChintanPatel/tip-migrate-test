@@ -1408,11 +1408,16 @@ public class ReceivingInspectionService {
         }
         // clear dups
         List<ReceivingInspectionRecordDTO> dedupList = new LinkedList<>();
-        Map<Long,Integer> pkSet = new HashMap<>();
+        Map<Pair<Long, Long>, Integer> pkSet = new HashMap<>();
         int idx = 0;
         for(ReceivingInspectionRecordDTO item : tlist) {
-            if (!pkSet.containsKey(item.getRiRecordPk()) ) {
-                pkSet.put(item.getRiRecordPk(), idx++);
+            Long riTransactSn = 0L;
+            if (item.getAdditionalFields().size() >= 7 && "RI_TRANSACT_SN".equals(item.getAdditionalFields().get(6).getName())) {
+                riTransactSn = Long.parseLong(item.getAdditionalFields().get(6).getCustomValue().toString());
+            }
+            Pair<Long, Long> riTransactSnSet = new Pair<>(item.getRiRecordPk(), riTransactSn);
+            if (!pkSet.containsKey(riTransactSnSet) ) {
+                pkSet.put(riTransactSnSet, idx++);
                 dedupList.add(item);
             }
         }
