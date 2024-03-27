@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
        date: 03/27/2024
-   versions: 10.18.1
+   versions: 10.19
       issue: 1922044
        desc: Add columns to enforce required value in "Customer NC Number", "Sales Order number",
              "Sales order Line number", "End Item Serial number" fields in NC_TYPE, and NC_TYPE_HIST tables.
@@ -17,7 +17,7 @@ filename varchar(10);
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o240327c';
-  res := update_begin_step(filename, '10.18.1');
+  res := update_begin_step(filename, '10.19');
   if res = 1 then
 Begin
       dbms_output.put_line(concat('skipped ', filename));
