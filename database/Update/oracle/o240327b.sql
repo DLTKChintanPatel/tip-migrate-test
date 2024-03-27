@@ -2,17 +2,18 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 03/20/2024
+   date: 03/27/2024
    versions: 10.19.1
    issue: 1913518
-   desc: Added Assigned To in Quick find of NC.
+   desc: Change order of Personnel Id and Login Id in TM > PM > Quick Find
 */
+
 DECLARE 
 	filename varchar(10);
 	res NUMBER;
 	
 BEGIN
-	filename := 'o240320b';
+	filename := 'o240327b';
 	res := update_begin_step(filename, '10.19.1');
 	
 	IF res = 1 THEN
