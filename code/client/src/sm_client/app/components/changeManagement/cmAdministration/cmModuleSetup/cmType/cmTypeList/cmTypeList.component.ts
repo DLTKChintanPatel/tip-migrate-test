@@ -45,7 +45,6 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
         });
 
         this.subscribeToEventQueueService(this.domain, "CM_SHOW_HISTORY_CHANGED", () => {
-            this.clearSortAndFilter();
             this.cmTypeListGridDataSource.refreshMapSource();
             this.changeSelectedRow();
         });
@@ -85,7 +84,12 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
                     this.showWarningMessage(data.message);
                 } else {
                     if (data.cmTypeList) {
-                        data.cmTypeList.forEach(record => record.dateModified = dateToFrmtDateDetailed(record.dateModified));
+                        data.cmTypeList.forEach(function(record) {
+                            record.dateModified = dateToFrmtDateDetailed(record.dateModified);
+                            if (record.cmStyle != 'documentManagementChangeRequest') {
+                                record.reqDmNumber = 'F';
+                            }
+                        });
                         this.domain.cmTypeGridData = lodash.cloneDeep(data.cmTypeList);
                         this.domain.cmTypeGridResults = lodash.cloneDeep(data.cmTypeList);
 
@@ -112,7 +116,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         gridConfig.paging = {
             "enabled":  false,

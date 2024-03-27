@@ -33,11 +33,10 @@ export class CmTypeCommonController extends BaseComponentController {
 
     setRecord(record: CmType, afterRecordSaved?: boolean): void {
         if (record) {
-            this.domain.currentSelectedRecord = lodash.cloneDeep(record);
+            this.domain.currentSelectedRecord = record;
             this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(record);
             this.domain.isStyleEngineering = this.domain.currentSelectedRecord.cmStyle == 'engineeringChangeRequest';
             if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.cmStyle != 'documentManagementChangeRequest') {
-                this.domain.currentSelectedRecord.reqDmNumber = 'F';
                 this.domain.dmNumberReadOnly = true;
             } else {
                 this.domain.dmNumberReadOnly = false;

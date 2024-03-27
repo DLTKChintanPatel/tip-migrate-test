@@ -59,7 +59,6 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
 
         this.ipTypeParamsListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_SETUP_TYPE_LIST_GRID_CONTAINER;
         this.ipTypeParamsListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_SETUP_TYPE_LIST_GRID_GENERIC_NAME;
-        this.domain.currentGridResults = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
 
@@ -74,6 +73,10 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
 
         this.subscribeToEventQueueService(this.domain, "NAV_TO_ACTIVATION", () => {
             this.navigateToActivationPage();
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'IP_SHOW_HISTORY_CHANGED', () => {
+            this.changeSelectedRow();
         });
     }
     
@@ -100,11 +103,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     loadListData() {
         this.firstLoad = true;
         this.ipTypeParamsListGridConfig = this.listGetGridConfig();
-        if (this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0 
-            && this.tipSharedService.stateInfoService.getPreviousState().includes("iptypeparams")) {
-            this.domain.currentGridResults = this.domain.ipTypeParamsGridData ? this.domain.ipTypeParamsGridData : [];
-            this.domain.refreshMapSource();
-        } else {
+        if(lodash.size(this.domain.ipTypeParamsGridData) < 1) {
             this.ipTypeParamsListService.getIPTypeList().subscribe(data =>{
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

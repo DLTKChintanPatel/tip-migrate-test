@@ -49,6 +49,7 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
         this.subscribeToEventQueueService(this.domain, 'CH_SHOW_HISTORY_CHANGED', () => {
             this.chTypeFilter();
             this.chTypeListDataGrid.getGridInstance().refresh();
+            this.changeSelectedRow();
         });
     }
     ngOnDestroy(): void {
@@ -106,7 +107,7 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
 
@@ -146,8 +147,11 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
 
     changeSelectedRow(): void {
         let dataGrid: dxDataGrid = this.chTypeListDataGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+        dataGrid.selectRows([ this.domain.currentSelectedRecord ], false).then(() => {
+            setTimeout(() => {
+                GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+            }, 0);
+        });
         this.setAccess();
     }
 
