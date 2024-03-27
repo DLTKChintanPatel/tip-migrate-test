@@ -31,7 +31,7 @@ BEGIN
 	  
 		UPDATE G_SAMPLE_PLANS
 		SET TIP_DEFAULT = 'F'
-		WHERE TIP_DEFAULT = NULL;
+		WHERE TIP_DEFAULT IS NULL;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
