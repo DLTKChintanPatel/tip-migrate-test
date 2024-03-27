@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 03/20/2024
+   date: 03/27/2024
    versions: 10.19.1
    issue: 1979600
    desc: Added Assigned To in Quick find of NC.
@@ -11,7 +11,7 @@ DECLARE
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'o240320a';
+  filename := 'o240327a';
   res := update_BEGIN_step(filename, '10.19.1');
   IF res = 1 then
     BEGIN
