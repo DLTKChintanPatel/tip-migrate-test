@@ -26,7 +26,7 @@ export class SmStatusUpdateService {
                 "dataField":    'supplierStatus',
                 "caption":      lang['SM_SUPPLIER_STATUS'],
                 "cellTemplate": (container, options) => {
-                    $(container)[0].innerText = options.displayValue ? options.displayValue : "";
+                    $(container)[0].innerText = options.data.supplierStatus ? options.data.supplierStatus : "";
                 },
                 "lookup": {
                     "dataSource":  statusCodes,
