@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
    date: 03/27/2024
-   versions: 10.19.1
+   versions: 10.19
    issue: 1979600
    desc: Added Assigned To in Quick find of NC.
 */
@@ -12,7 +12,7 @@ DECLARE @res int
 DECLARE @cnt int
 select @filename = 'm240327a'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19.1';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename 

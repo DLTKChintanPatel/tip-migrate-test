@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
    date: 03/27/2024
-   versions: 10.19.1
+   versions: 10.19
    issue: 1979600
    desc: Added Assigned To in Quick find of NC.
 */
@@ -12,7 +12,7 @@ DECLARE
   res NUMBER;
 BEGIN
   filename := 'o240327a';
-  res := update_BEGIN_step(filename, '10.19.1');
+  res := update_BEGIN_step(filename, '10.19');
   IF res = 1 then
     BEGIN
       dbms_output.put_line(concat('skipped ', filename));
