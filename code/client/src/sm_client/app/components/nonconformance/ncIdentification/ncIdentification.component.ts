@@ -2745,7 +2745,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let statusList = [ "WA", "WCL", "CLS" ];
         let allStatusList = [ "WA", "WCL", "WCA", "WD", "WPD", "SPR", "CLS" ];
         this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
-        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F", this.checkEditableAccess("T", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
+        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, this.ncType.forceCustNcNum, this.checkEditableAccess("T", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
         this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F", this.checkEditableAccess(this.ncType.editCustomerWoReverse, allStatusList));
         this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F", this.checkEditableAccess(this.ncType.editDateDueWoReverse, allStatusList));
         this.setElementState("dmDocRev", "T", "O", "F");
@@ -2759,7 +2759,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.setElementState("ncDocumentPriority", this.ncPwAdmin.allowMaintainPriority == "T" ? 'F' : 'T', "O", "F", this.checkEditableAccess(this.ncType.editNcPriorityWoReverse, allStatusList));
         this.setElementState("ncDrawNum", "F", this.ncType.drawingNumValidate, this.ncType.forceDrawingNum, "F");
         this.setElementState("ncDrawRev", "F", this.ncType.drawingRevValidate, this.ncType.forceDrawingRev, "F");
-        this.setElementState("ncEndItemSn", this.ncType.lockNcEndItemSn, this.ncType.enditemSnValidate, "F");
+        this.setElementState("ncEndItemSn", this.ncType.lockNcEndItemSn, this.ncType.enditemSnValidate, this.ncType.forceEndItemSn);
         this.setElementState("ncFactoryCode", "F", this.ncType.factryCdValidate, "F", this.checkEditableAccess(this.ncType.editFactoryWoReverse, allStatusList));
         this.setElementState("ncLocation", this.ncType.lockLocationFld, this.ncType.locationValidate, "F", this.checkEditableAccess(this.ncType.editLocationCodeWoReverse, allStatusList));
         this.setElementState("ncLotQty", lotQtyReadonly, "O", lotQtyReadonly == 'T' ? 'F' : 'T');
@@ -2780,8 +2780,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.setElementState("processCode", this.ncType.lockProcessFld, this.ncType.processValidate, "F", this.checkEditableAccess(this.ncType.editProcessCodeWoReverse, allStatusList));
         this.setElementState("productGroup", this.ncType.lockProdGroup, this.ncType.productGroupValidate, "F");
         this.setElementState("productSubgroup", this.ncType.lockProdSubgroup, this.ncType.productSubGroupValidate, "F");
-        this.setElementState("salesOrderLineNumber", "F", this.ncType.salesOrdLineNumValidate, "F");
-        this.setElementState("salesOrderNumber", "F", this.ncType.salesOrdNumValidate, "F");
+        this.setElementState("salesOrderLineNumber", "F", this.ncType.salesOrdLineNumValidate, this.ncType.forceSalesOrderLineNum);
+        this.setElementState("salesOrderNumber", "F", this.ncType.salesOrdNumValidate, this.ncType.forceSalesOrderNum);
         this.setElementState("stepOrder", this.ncType.lockStepOrder, this.ncType.stepOrderValidate, this.ncType.requireStepOrder);
         this.setElementState("stepOrderSub", this.ncType.lockSubstepOrder, this.ncType.stepOrderSubValidate, this.ncType.requireStepOrderSub);
         this.setElementState("unitOfMeasure", "T", this.ncType.unitOfMeasureValidate, "F");
@@ -2897,6 +2897,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.updateCustomElementValidations();
         this.ncType.binLocationValidate = this.lookUpUIElementById.get("binLocationCode").validationType;
         this.ncType.custNcNumberValidate = this.lookUpUIElementById.get("customerNcnumber").validationType;
+        this.ncType.forceCustNcNum = this.lookUpUIElementById.get("customerNcnumber").forceRequired ? "T" : "F";
         this.ncType.customerNumberValidate = this.lookUpUIElementById.get("customerNumber").validationType;
         this.ncType.lockCustomerNumber = this.lookUpUIElementById.get("customerNumber").isLocked ? "T" : "F";
         this.ncType.lockDueDate = this.lookUpUIElementById.get("dueDate").isLocked ? "T" : "F";
@@ -2919,6 +2920,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncType.forceDrawingRev = this.lookUpUIElementById.get("ncDrawRev").forceRequired ? "T" : "F";
         this.ncType.lockNcEndItemSn = this.lookUpUIElementById.get("ncEndItemSn").isLocked ? "T" : "F";
         this.ncType.enditemSnValidate = this.lookUpUIElementById.get("ncEndItemSn").validationType;
+        this.ncType.forceEndItemSn = this.lookUpUIElementById.get("ncEndItemSn").forceRequired ? "T" : "F";
         this.ncType.factryCdValidate = this.lookUpUIElementById.get("ncFactoryCode").validationType;
         this.ncType.locationValidate = this.lookUpUIElementById.get("ncLocation").validationType;
         this.ncType.lockLocationFld = this.lookUpUIElementById.get("ncLocation").isLocked ? "T" : "F";
@@ -2953,7 +2955,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncType.lockProdSubgroup = this.lookUpUIElementById.get("productSubgroup").isLocked ? "T" : "F";
         this.ncType.productSubGroupValidate = this.lookUpUIElementById.get("productSubgroup").validationType;
         this.ncType.salesOrdLineNumValidate = this.lookUpUIElementById.get("salesOrderLineNumber").validationType;
+        this.ncType.forceSalesOrderLineNum = this.lookUpUIElementById.get("salesOrderLineNumber").forceRequired ? "T" : "F";
         this.ncType.salesOrdNumValidate = this.lookUpUIElementById.get("salesOrderNumber").validationType;
+        this.ncType.forceSalesOrderNum = this.lookUpUIElementById.get("salesOrderNumber").forceRequired ? "T" : "F";
         this.ncType.lockStepOrder = this.lookUpUIElementById.get("stepOrder").isLocked ? "T" : "F";
         this.ncType.stepOrderValidate = this.lookUpUIElementById.get("stepOrder").validationType;
         this.ncType.requireStepOrder = this.lookUpUIElementById.get("stepOrder").forceRequired ? "T" : "F";
@@ -3993,7 +3997,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "ngChangeEvent":           this.dataModified.bind(this),
             "maxlength":               40,
             "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
+            "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
@@ -4075,7 +4079,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "ngChangeEvent":           this.dataModified.bind(this),
             "maxlength":               40,
             "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
+            "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
@@ -4231,7 +4235,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "ngChangeEvent":           this.dataModified.bind(this),
             "maxlength":               20,
             "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
+            "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
@@ -4250,7 +4254,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "ngChangeEvent":           this.dataModified.bind(this),
             "maxlength":               10,
             "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
+            "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
