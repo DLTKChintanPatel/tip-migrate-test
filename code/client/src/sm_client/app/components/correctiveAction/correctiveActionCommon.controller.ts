@@ -672,6 +672,10 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.showWarningMessage(this.warningMessage);
+                    return Promise.reject();
+                }
+                else{
+                    return Promise.resolve();
                 }
             });
         } else {
