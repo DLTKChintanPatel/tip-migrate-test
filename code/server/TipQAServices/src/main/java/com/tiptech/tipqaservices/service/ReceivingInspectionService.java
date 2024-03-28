@@ -1412,7 +1412,7 @@ public class ReceivingInspectionService {
         int idx = 0;
         for(ReceivingInspectionRecordDTO item : tlist) {
             Long riTransactSn = 0L;
-            if (item.getAdditionalFields().size() >= 7 && "RI_TRANSACT_SN".equals(item.getAdditionalFields().get(6).getName())) {
+            if (item.getAdditionalFields().size() >= 7 && "RI_TRANSACT_SN".equals(item.getAdditionalFields().get(6).getName()) && item.getAdditionalFields().get(6).getCustomValue() != null) {
                 riTransactSn = Long.parseLong(item.getAdditionalFields().get(6).getCustomValue().toString());
             }
             Pair<Long, Long> riTransactSnSet = new Pair<>(item.getRiRecordPk(), riTransactSn);
