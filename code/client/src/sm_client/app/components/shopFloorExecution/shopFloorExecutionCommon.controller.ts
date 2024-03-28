@@ -7757,9 +7757,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.takeActionOnClockSelection();
     }
 
-    initiateClockOn(): void {
+    initiateClockOn(): Promise<void>  {
         this.domain.clockMode = "on";
-        this.takeActionOnClockSelection();
+        return this.takeActionOnClockSelection();
     }
 
     takeActionOnClockSelection(fromStateChange: boolean = false): Promise<void> {

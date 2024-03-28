@@ -1168,6 +1168,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgReceiver.setShipmentNum(1L);
         stgReceiver.setAttachmentOnlyUpdate("F");
         stgReceiver.setHostLastModifiedDate(new Date(receiverObject.get("hostLastModifiedDate").asLong()));
+        stgReceiver.setLotNumber(receiverObject.get("Charg").asText());
         return stgReceiver;
     }
 
@@ -1355,11 +1356,34 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     }
 
+    private StgSerialNum populateReceiverLotFromRiRecord(StgReceiver stgReceiver, AgentInfoDTO agentInfo) {
+        StgSerialNum stgSerialNum = new StgSerialNum();
+        stgSerialNum.generateDefaultValues(agentInfo);
+        stgSerialNum.setReceiverNum(stgReceiver.getReceiverNum());
+        stgSerialNum.setQuantity(stgReceiver.getLotQty());
+        if(stgSerialNum.getQuantity() == null || BigDecimal.ZERO.compareTo(stgSerialNum.getQuantity()) == 0) {
+            stgSerialNum.setQuantity(BigDecimal.ONE);
+        }
+        stgSerialNum.setLotCode(stgReceiver.getLotNumber());
+        stgSerialNum.setHostLastImportDate(stgReceiver.getHostLastImportDate());
+        stgSerialNum.setHostOrganization(stgReceiver.getHostOrganization());
+        return stgSerialNum;
+
+    }
+
     private Boolean processSubAgentSerialNumbers(ArrayNode serialNumberList, StgReceiver stgReceiver, InterfaceAgentLogDTO logDTO) throws Exception {
         Boolean response = true;
         try {
-            for(JsonNode serialNumbers : serialNumberList) {
-                StgSerialNum stgSerialNum = populateReceiverSerialNumberFromJSON(serialNumbers, stgReceiver, logDTO.getAgentInfo());
+            if(!isNull(serialNumberList) && serialNumberList.size() > 0) {
+
+                for (JsonNode serialNumbers : serialNumberList) {
+                    StgSerialNum stgSerialNum = populateReceiverSerialNumberFromJSON(serialNumbers, stgReceiver, logDTO.getAgentInfo());
+                    agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Serial Number record,  Receiver Number: " + stgSerialNum.getReceiverNum() + " Serial Number: " + stgSerialNum.getSerialNumber());
+                    response = stgSerialNumDAO.saveSerialNum(stgSerialNum, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+                }
+            } else if( !isNullorEmpty(stgReceiver.getLotNumber()) ){
+                StgSerialNum stgSerialNum = populateReceiverLotFromRiRecord(stgReceiver, logDTO.getAgentInfo());
                 agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Serial Number record,  Receiver Number: " + stgSerialNum.getReceiverNum() + " Serial Number: " + stgSerialNum.getSerialNumber());
                 response = stgSerialNumDAO.saveSerialNum(stgSerialNum, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());

@@ -187,6 +187,7 @@
                     </a>
             </li> -->
             <li id="sfeTestInspect" role="presentation" uiSrefActive="active" style="max-width:19em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord?.launchExternalType === 'S' && sfeTestAccess">
+                <span uiSref="app.shopfloorexecution.sfetestinspect" style="display: none"></span>
                 <a id="testInspect" attr.title="{{vari[0].SFE_TEST_INSPECTION}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfetestinspect.sfetestinspectlist"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].SFE_TEST_INSPECTION}}
