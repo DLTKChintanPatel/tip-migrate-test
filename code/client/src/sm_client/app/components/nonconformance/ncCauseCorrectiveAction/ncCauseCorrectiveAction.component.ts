@@ -2,7 +2,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash from "lodash";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
@@ -23,7 +22,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { NclineCListDTO } from "src/sm_client/app/common/dataservice/dto/nclineCListDTO.model";
 import { NcLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncLetterRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { NcProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusRequestDTO.model";
 import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
 import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
@@ -67,6 +66,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     sortableOptionsPopupView: TipUiSortableOptions;
 	causeAttachSettings: TipAttachmentSettings;
 	correctiveActionAttachSettings: TipAttachmentSettings;
+    ncDescAttachmentSettings: TipAttachmentSettings;
 
 	stateName: string;
 	processClick: boolean = false;
@@ -254,8 +254,21 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             "viewingDoc":          false
         };
 
+        this.ncDescAttachmentSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "NC",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
         this.setupAttachBars(this.causeAttachSettings);
         this.setupAttachBars(this.correctiveActionAttachSettings);
+        this.setupAttachBars(this.ncDescAttachmentSettings);
     }
 
     setEmptyDataSourceIfNullAndDefaultValues(generalView: TipQaUiElement[], NCDrawerView: TipQaUiElement[], popupView: TipQaUiElement[]): void {
@@ -302,7 +315,28 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     defaultUiFields(): void {
-        this.NCDrawerView = [];
+        this.NCDrawerView = [
+            {
+                "id":                      "ncDesc",
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "NC_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "dataSource":              this.ncLineItem,
+                "dataSourceName":          "ncLineItem",
+                "bindValue":               "ncDesc",
+                "attachmentSettings":      this.ncDescAttachmentSettings,
+                "drawRedBorder":           false,
+                "zoomMemoEvent":           this.openZoomMemoFormCaCo.bind(this),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "NC_DESC"
+            }
+        ];
 
         this.popupView = [];
 
@@ -470,10 +504,11 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             currentLetter = this.domain.currentSelectedLetter;
         }
         this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, currentLetter);
-        if (!this.objectIsEmpty(this.ncLineItem)) {
+        if (!objectIsEmpty(this.ncLineItem)) {
             this.currentLetterScope.currentNumber = this.getNumberFromLetter(this.ncLineItem.ncLetter);
             this.currentLetterScope.letterHighest = this.getHighestNCLine(this.ncDomainData.nclinesCaCo).ncLetter;
             this.ncLineItemOrig = lodash.cloneDeep(this.ncLineItem);
+            this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
         }
         this.updateWithNcRecord(this.ncDomainData.ncRecord);
         //If user is coming from NC Type then don't worry about the NC data
@@ -565,6 +600,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 							super.ncDataWasSaved();
 							this.dataLoading = true;
 							this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+                            this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
 							this.checkModifyNclineC();
 							this.updateViews();
 							this.resetMemoTextFlags();
@@ -596,6 +632,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.loadCustomElementsData(this.ncLineItem.ncLetter);
             this.checkModifyNclineC();
             this.updateViews();
+            this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
         } else {
             this.saveData().then(() => {
                 this.currentLetterScope.currentNumber = index;
@@ -605,6 +642,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 this.checkModifyNclineC();
                 this.updateViews();
+                this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
             });
         }
     }
@@ -882,6 +920,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             if (this.currentLetterScope.currentNumber != i) {
                 this.currentLetterScope.currentNumber = i;
                 this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+                this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
             }
             if (this.isRequired("caCode", this.ncLineItem.caCode, this.vari[0].CAUSE_CODE_REQUIRED)) {
                 this.checkModifyNclineC();
@@ -921,6 +960,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         if (this.currentLetterScope.currentNumber != this.origIdx) {
             this.currentLetterScope.currentNumber = this.origIdx;
             this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+            this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
         }
         return true;
     }
@@ -1409,6 +1449,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 this.domain.isNcCreating = false;
                 this.domain.isNcCreateInit = false;
                 this.ncLineItem = this.ncDomainData.nclinesCaCo[this.currentLetterScope.currentNumber] = lodash.cloneDeep(this.ncLineItemOrig);
+                this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
                 if (this.ncRecord.ncsn) {
                     super.unlockNc(this.ncRecord.ncsn, true);
                     if (this.ncRecord) {
@@ -1589,6 +1630,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 	getAllAttachments() {
         this.causeAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCause;
         this.correctiveActionAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCa;
+        this.ncDescAttachmentSettings.attachmentGrp = this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter);
 	}
 
     updateDmWhereUsedList(): void {

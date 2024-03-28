@@ -47,6 +47,10 @@ public class NcTypeExt {
     private String dispositionDesc;
     private String editOwnerWoReverse;
     private String validateResponsibleUser;
+    private String forceCustNcNum;
+    private String forceSalesOrderNum;
+    private String forceSalesOrderLineNum;
+    private String forceEndItemSn;
             
     @JsonIgnore
     private NcType ncType;
@@ -72,6 +76,10 @@ public class NcTypeExt {
         this.notiTempltWarnUser = "Default NC Escalation Template";
         this.notiTempltEscalation = "Default NC Escalation Template";
         this.notiTempltReassigned = "Default NC Notification Template";
+        this.forceCustNcNum = "F";
+        this.forceSalesOrderNum = "F";
+        this.forceSalesOrderLineNum = "F";
+        this.forceEndItemSn = "F";
     }
 
     public long getNcTypePk() {
@@ -368,5 +376,37 @@ public class NcTypeExt {
 
     public void setValidateResponsibleUser(String validateResponsibleUser) {
         this.validateResponsibleUser = validateResponsibleUser;
+    }
+    
+    public String getForceCustNcNum() {
+        return forceCustNcNum;
+    }
+    
+    public void setForceCustNcNum(String forceCustNcNum) {
+        this.forceCustNcNum = forceCustNcNum;
+    }
+    
+    public String getForceSalesOrderNum() {
+        return forceSalesOrderNum;
+    }
+    
+    public void setForceSalesOrderNum(String forceSalesOrderNum) {
+        this.forceSalesOrderNum = forceSalesOrderNum;
+    }
+    
+    public String getForceSalesOrderLineNum() {
+        return forceSalesOrderLineNum;
+    }
+    
+    public void setForceSalesOrderLineNum(String forceSalesOrderLineNum) {
+        this.forceSalesOrderLineNum = forceSalesOrderLineNum;
+    }
+    
+    public String getForceEndItemSn() {
+        return forceEndItemSn;
+    }
+    
+    public void setForceEndItemSn(String forceEndItemSn) {
+        this.forceEndItemSn = forceEndItemSn;
     }
 }
