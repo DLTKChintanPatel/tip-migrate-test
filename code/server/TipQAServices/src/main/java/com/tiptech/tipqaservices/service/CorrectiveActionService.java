@@ -4028,7 +4028,8 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 break;
             case WFL:
-                if (caType.getEscNotifyWfl() != null && caType.getEscNotifyWfl() > 0) {
+                if (caType.getEscNotifyWfl() != null) {
+                    escDate = ((correct.getCaFlwActionDue() == null) ? escDate : correct.getCaFlwActionDue());
                     escDelay = caType.getEscNotifyWfl();
                 }
                 break;

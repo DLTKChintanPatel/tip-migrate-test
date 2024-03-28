@@ -446,6 +446,30 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
     }
 
+    getNcDescription(currentLetter: string): string {
+        if (currentLetter != '') {
+            if (!listNullOrEmpty(this.ncData.ncline)) {
+                let ncLineTemp = this.ncData.ncline.find(line => line.ncLetter === currentLetter);
+                if (ncLineTemp) {
+                    return ncLineTemp.description;
+                }
+            }
+        }
+        return "";
+    }
+
+    getNcDescriptionAttachmentGrp(currentLetter: string): number {
+        if (currentLetter != '') {
+            if (!listNullOrEmpty(this.ncData.ncline)) {
+                let ncLineTemp = this.ncData.ncline.find(line => line.ncLetter === currentLetter);
+                if (ncLineTemp) {
+                    return ncLineTemp.attachmentGrp;
+                }
+            }
+        }
+        return 0;
+    }
+
     getNCLine(lines: NcLineAny[], currentLetter: string) {
         if (currentLetter != '') {
             if (!listNullOrEmpty(lines)) {

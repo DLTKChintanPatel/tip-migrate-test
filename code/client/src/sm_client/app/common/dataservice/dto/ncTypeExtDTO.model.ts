@@ -400,6 +400,10 @@ export interface NcTypeExtDTO extends BaseDTO {
     discrepancyDesc?: string;
     dispositionDesc?: string;
     editOwnerWoReverse?: string;
+    forceCustNcNum?: string;
+    forceSalesOrderNum?: string;
+    forceSalesOrderLineNum?: string;
+    forceEndItemSn?: string;
     // Non DB fields
     isCommentRevised?: string;
     isAttachmentModified?: string;
