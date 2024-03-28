@@ -70,11 +70,11 @@ BEGIN
 			-- ----------------------------------------------------------------------
 			-- This EXECUTE MUST be here to prevent this batch from running again
 			-- ----------------------------------------------------------------------
---			update_end_step(filename);
---			commit;
+			update_end_step(filename);
+			commit;
 		END;
 	END If;
 END;
---/
+/
 
---Exit;
+Exit;
