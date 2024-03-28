@@ -418,6 +418,10 @@ public class NcTypeExtDTO {
     private String editOwnerWoReverse;
     private String validateResponsibleUser;
     private String dfltCustomerReportableVal;
+    private String forceCustNcNum;
+    private String forceSalesOrderNum;
+    private String forceSalesOrderLineNum;
+    private String forceEndItemSn;
     
     //Non DB Field
     private String isCommentRevised;
@@ -3673,5 +3677,37 @@ public class NcTypeExtDTO {
 
     public void setDfltCustomerReportableVal(String dfltCustomerReportableVal) {
         this.dfltCustomerReportableVal = dfltCustomerReportableVal;
+    }
+    
+    public String getForceCustNcNum() {
+        return forceCustNcNum;
+    }
+    
+    public void setForceCustNcNum(String forceCustNcNum) {
+        this.forceCustNcNum = forceCustNcNum;
+    }
+    
+    public String getForceSalesOrderNum() {
+        return forceSalesOrderNum;
+    }
+    
+    public void setForceSalesOrderNum(String forceSalesOrderNum) {
+        this.forceSalesOrderNum = forceSalesOrderNum;
+    }
+    
+    public String getForceSalesOrderLineNum() {
+        return forceSalesOrderLineNum;
+    }
+    
+    public void setForceSalesOrderLineNum(String forceSalesOrderLineNum) {
+        this.forceSalesOrderLineNum = forceSalesOrderLineNum;
+    }
+    
+    public String getForceEndItemSn() {
+        return forceEndItemSn;
+    }
+    
+    public void setForceEndItemSn(String forceEndItemSn) {
+        this.forceEndItemSn = forceEndItemSn;
     }
 }
