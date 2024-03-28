@@ -272,7 +272,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     dataModified(): void {
         if (this.ncRecord.ncsn && !this.dataLoading) {
             this.domain.isNcUpdating = true;
-            this.checkIftheRecordAlreadyLocked(this.ncRecord.ncsn);
+            this.lockNcRecord(this.ncRecord.ncsn);
         }
     }
 

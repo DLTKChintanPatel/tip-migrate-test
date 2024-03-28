@@ -3021,7 +3021,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (this.ncRecord && !this.ncRecord.ncWhoResp) {
                 this.ncRecord.ncWhoResp = this.userData.loginId;
             }
-            this.checkIftheRecordAlreadyLocked(this.ncRecord.ncsn);
+            this.lockNcRecord(this.ncRecord.ncsn);
         }
         setTimeout( () => {
             if (this.ncRecord.ncLotQty && Number(this.ncRecord.ncLotQty) == 1) {

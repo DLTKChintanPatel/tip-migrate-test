@@ -906,7 +906,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     dataModified(): void {
         if (this.ncRecord.ncsn && !this.dataLoading && !this.navigateBtnClick) {
             this.domain.isNcUpdating = true;
-            this.checkIftheRecordAlreadyLocked(this.ncRecord.ncsn);
+            this.lockNcRecord(this.ncRecord.ncsn);
         }
         setTimeout(() => {
             this.navigateBtnClick = false;
