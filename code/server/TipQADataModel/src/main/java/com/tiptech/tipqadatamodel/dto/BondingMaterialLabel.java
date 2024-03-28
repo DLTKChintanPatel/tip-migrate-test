@@ -72,8 +72,6 @@ public class BondingMaterialLabel {
         this.roomTemperatureExpirationDate = roomTemperatureExpirationDate;
     }
 
-
-
     public String getRemainingContainerQty() {
         return remainingContainerQty;
     }

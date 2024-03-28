@@ -60,7 +60,6 @@ public class MaterialLabel {
         this.workOrder = workOrder;
     }
 
-
     public String getShelfLifeExpirationDate() {
         return shelfLifeExpirationDate;
     }

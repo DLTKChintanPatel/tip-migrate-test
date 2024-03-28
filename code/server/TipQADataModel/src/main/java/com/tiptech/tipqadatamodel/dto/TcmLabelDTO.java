@@ -33,8 +33,6 @@ public class TcmLabelDTO extends BaseRequestDTO {
     private String shelfLifeCalcDateType;
     private String shelfLifeCalcDateTypeDisplayValue;
 
-
-
     public String getHandlingLifeMinutes() {
         return handlingLifeMinutes;
     }
