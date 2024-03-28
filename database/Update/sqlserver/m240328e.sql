@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 03/21/2024
+       date: 03/28/2024
    versions: 10.19.1
       issue: 2069420
        desc: Setting default value and NOT NULL to following columns of STG_ROUTE_CODE
@@ -15,7 +15,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'm240321a'
+select @filename = 'm240328e'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19.1';
 if @res = 1
