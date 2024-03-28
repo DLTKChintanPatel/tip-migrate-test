@@ -308,12 +308,12 @@
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <tip-grid 
                         #tcLowerLevelGrid
-                        [gridContainer]= "tcLowerLevelGridContainer" 
-                        [gridConfig]= "tcLowerLevelGridConfig" 
+                        [gridContainer]="tcLowerLevelGridContainer" 
+                        [gridConfig]="tcLowerLevelGridConfig" 
                         [gridHelper]="tcLowerLevelListGridHelper"
-                        [results]= "domain.tcLowerLevelList" 
-                        [stateGenericName]= "tcLowerLevelConfigGenericName"
-                        [lang]= "vari[0]"
+                        [results]="domain.tcLowerLevelList" 
+                        [stateGenericName]="tcLowerLevelConfigGenericName"
+                        [lang]="vari[0]"
                         [templates]="[
                         {templateName: 'storedUidEditTemplate', template: storedUidEditTemplate},
                         {templateName: 'storedUidViewTemplate', template: storedUidViewTemplate}, 
