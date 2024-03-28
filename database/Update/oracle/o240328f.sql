@@ -1,9 +1,9 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2023
+   Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
        date: 03/28/2024
-   versions: 10.19.1
+   versions: 10.19
       issue: 2105574
        desc: Add new column (DFLT_CUSTOMER_REPORTABLE_VAL) in Table: NC_TYPE
        		 Remove DEFAULLT constraint from NCLINE_D(CUSTOMER_REPORTABLE)
@@ -22,7 +22,7 @@ DECLARE
 
 BEGIN
 	filename := 'o240328f';
-	res := update_begin_step(filename, '10.19.1');
+	res := update_begin_step(filename, '10.19');
 	IF res = 1 THEN
 		BEGIN
 			dbms_output.put_line(concat('skipped ', filename));
