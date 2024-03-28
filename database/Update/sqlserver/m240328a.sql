@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 03/27/2024
+   date: 03/28/2024
    versions: 10.18.1
    issue: 2075282
    desc: script to add default value ATTACHMENT_GRP_SIGNATURE column of AC_IDS and AC_IDS_AUDIT tables and update existing null values
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-SELECT @filename = 'm240327xx'
+SELECT @filename = 'm240328a'
 
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18.1';
 IF @res = 0

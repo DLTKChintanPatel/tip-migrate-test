@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 03/27/2024
+   date: 03/28/2024
    versions: 10.18.1
    issue: 2075282
    desc: script to add default value ATTACHMENT_GRP_SIGNATURE column of AC_IDS and AC_IDS_AUDIT tables and update existing null values
@@ -17,7 +17,7 @@ DECLARE
     PRAGMA EXCEPTION_INIT(table_not_exists, -942);
   
 BEGIN
-    filename := 'o240327xx';
+    filename := 'o240328a';
     res := update_begin_step(filename, '10.18.1');
     IF res = 1 THEN
         BEGIN
