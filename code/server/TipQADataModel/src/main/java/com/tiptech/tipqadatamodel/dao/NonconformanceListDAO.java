@@ -621,11 +621,19 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append("\n");
             }
             sql.append("LEFT JOIN G_WORK_CENTER ON (G_WORK_CENTER.WORK_CENTER = NONCONFORM.WORK_CENTER AND G_WORK_CENTER.BUSINESS_UNIT IN (:buList)) \n");
-            sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (NONCONFORM.NC_WHO_RESP = AC_IDS1.LOGINID) \n");
+            sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (NONCONFORM.NC_WHO_RESP ");
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+            }
+            sql.append(" = AC_IDS1.LOGINID) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (NONCONFORM.NC_INSPECTOR = AC_IDS2.LOGINID) \n");
             sql.append("LEFT JOIN G_VENDOR ON (NONCONFORM.NC_SUPPLIER = G_VENDOR.V_NUMBER) \n");
             sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (:buList)) \n");
-            sql.append("LEFT JOIN G_APPR_GROUPS G_APPR_GROUP ON (NONCONFORM.NC_WHO_RESP = G_APPR_GROUP.APPROVAL_GROUP) \n");
+            sql.append("LEFT JOIN G_APPR_GROUPS G_APPR_GROUP ON (NONCONFORM.NC_WHO_RESP ");
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+            }
+            sql.append(" = G_APPR_GROUP.APPROVAL_GROUP) \n");
             sql.append("        AND (G_APPR_GROUP.BUSINESS_UNIT IN (:buList)) \n");
             sql.append("LEFT JOIN G_CUSTOMER ON (NONCONFORM.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) \n");
