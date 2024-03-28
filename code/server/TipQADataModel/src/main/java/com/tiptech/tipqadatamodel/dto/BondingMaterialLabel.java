@@ -72,13 +72,7 @@ public class BondingMaterialLabel {
         this.roomTemperatureExpirationDate = roomTemperatureExpirationDate;
     }
 
-    public String getShelfLifeCalcDateTypeDisplayValue() {
-        return shelfLifeCalcDateTypeDisplayValue;
-    }
 
-    public void setShelfLifeCalcDateTypeDisplayValue(String shelfLifeCalcDateTypeDisplayValue) {
-        this.shelfLifeCalcDateTypeDisplayValue = shelfLifeCalcDateTypeDisplayValue;
-    }
 
     public String getRemainingContainerQty() {
         return remainingContainerQty;
@@ -438,5 +432,13 @@ public class BondingMaterialLabel {
 
     public void setRemainingQuantity(String remainingQuantity) {
         this.remainingQuantity = remainingQuantity;
+    }
+
+    public String getShelfLifeCalcDateTypeDisplayValue() {
+        return shelfLifeCalcDateTypeDisplayValue;
+    }
+
+    public void setShelfLifeCalcDateTypeDisplayValue(String shelfLifeCalcDateTypeDisplayValue) {
+        this.shelfLifeCalcDateTypeDisplayValue = shelfLifeCalcDateTypeDisplayValue;
     }
 }

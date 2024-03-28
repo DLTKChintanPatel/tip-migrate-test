@@ -60,13 +60,6 @@ public class MaterialLabel {
         this.workOrder = workOrder;
     }
 
-    public String getShelfLifeCalcDateTypeDisplayValue() {
-        return shelfLifeCalcDateTypeDisplayValue;
-    }
-
-    public void setShelfLifeCalcDateTypeDisplayValue(String shelfLifeCalcDateTypeDisplayValue) {
-        this.shelfLifeCalcDateTypeDisplayValue = shelfLifeCalcDateTypeDisplayValue;
-    }
 
     public String getShelfLifeExpirationDate() {
         return shelfLifeExpirationDate;
@@ -323,5 +316,13 @@ public class MaterialLabel {
 
     public void setHandlingLifeMinutes(String handlingLifeMinutes) {
         this.handlingLifeMinutes = handlingLifeMinutes;
+    }
+
+    public String getShelfLifeCalcDateTypeDisplayValue() {
+        return shelfLifeCalcDateTypeDisplayValue;
+    }
+
+    public void setShelfLifeCalcDateTypeDisplayValue(String shelfLifeCalcDateTypeDisplayValue) {
+        this.shelfLifeCalcDateTypeDisplayValue = shelfLifeCalcDateTypeDisplayValue;
     }
 }

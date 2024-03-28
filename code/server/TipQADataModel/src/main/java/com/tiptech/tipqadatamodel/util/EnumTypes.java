@@ -9,8 +9,6 @@ import java.util.Map;
 import java.util.TimeZone;
 import java.util.concurrent.ConcurrentHashMap;
 
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-
 public final class EnumTypes {
     
     public static enum MESSAGE_TYPE {
@@ -1353,10 +1351,6 @@ public final class EnumTypes {
         }
 
         public static String getDisplayValue(String shelfLifeCalcDateType) {
-            if (isNullorEmpty(shelfLifeCalcDateType)) {
-                return "-";
-            }
-
             try {
                 return SHELF_LIFE_CALC_DATE_TYPE.valueOf(shelfLifeCalcDateType).displayValue;
             } catch (IllegalArgumentException e) {

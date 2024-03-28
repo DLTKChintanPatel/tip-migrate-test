@@ -33,21 +33,7 @@ public class TcmLabelDTO extends BaseRequestDTO {
     private String shelfLifeCalcDateType;
     private String shelfLifeCalcDateTypeDisplayValue;
 
-    public String getShelfLifeCalcDateTypeDisplayValue() {
-        return shelfLifeCalcDateTypeDisplayValue;
-    }
 
-    public void setShelfLifeCalcDateTypeDisplayValue(String shelfLifeCalcDateTypeDisplayValue) {
-        this.shelfLifeCalcDateTypeDisplayValue = shelfLifeCalcDateTypeDisplayValue;
-    }
-
-    public String getShelfLifeCalcDateType() {
-        return shelfLifeCalcDateType;
-    }
-
-    public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
-        this.shelfLifeCalcDateType = shelfLifeCalcDateType;
-    }
 
     public String getHandlingLifeMinutes() {
         return handlingLifeMinutes;
@@ -223,5 +209,21 @@ public class TcmLabelDTO extends BaseRequestDTO {
 
     public void setRequalificationPerformed(String requalificationPerformed) {
         this.requalificationPerformed = requalificationPerformed;
+    }
+
+    public String getShelfLifeCalcDateTypeDisplayValue() {
+        return shelfLifeCalcDateTypeDisplayValue;
+    }
+
+    public void setShelfLifeCalcDateTypeDisplayValue(String shelfLifeCalcDateTypeDisplayValue) {
+        this.shelfLifeCalcDateTypeDisplayValue = shelfLifeCalcDateTypeDisplayValue;
+    }
+
+    public String getShelfLifeCalcDateType() {
+        return shelfLifeCalcDateType;
+    }
+
+    public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
+        this.shelfLifeCalcDateType = shelfLifeCalcDateType;
     }
 }
