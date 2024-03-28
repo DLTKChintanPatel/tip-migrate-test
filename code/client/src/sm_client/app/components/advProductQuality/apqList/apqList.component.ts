@@ -116,7 +116,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             setTimeout(() => {
                 this.buildAdditionalGridColumns();
             }, 0);
-            this.domain.currentGridResults = this.apqListGridData;
+            this.domain.currentGridResults = lodash.cloneDeep(this.domain.originalApqGridData);
         } else {
             this.refreshData();
         }
@@ -286,7 +286,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
                         "paginate": false,
                         "pageSize": this.pageSize
                     } );
-                    this.domain.currentGridResults = this.apqListGridData;
+                    this.domain.currentGridResults = lodash.cloneDeep(this.apqListGridData);
                     this.domain.currentApqRecordIndex = 0;
                     this.domain.selectedApqListRow = this.apqListGridData[0];
                     this.domain.setHeaderInfo(this.domain.selectedApqListRow);

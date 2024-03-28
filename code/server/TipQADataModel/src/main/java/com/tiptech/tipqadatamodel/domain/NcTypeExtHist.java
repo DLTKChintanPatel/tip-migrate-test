@@ -54,6 +54,10 @@ public class NcTypeExtHist {
     private String dispositionDesc;
     private String editOwnerWoReverse;
     private String validateResponsibleUser;
+    private String forceCustNcNum;
+    private String forceSalesOrderNum;
+    private String forceSalesOrderLineNum;
+    private String forceEndItemSn;
 
     // one-to-one
     @JsonIgnore
@@ -387,5 +391,37 @@ public class NcTypeExtHist {
 
     public void setValidateResponsibleUser(String validateResponsibleUser) {
         this.validateResponsibleUser = validateResponsibleUser;
+    }
+    
+    public String getForceCustNcNum() {
+        return forceCustNcNum;
+    }
+    
+    public void setForceCustNcNum(String forceCustNcNum) {
+        this.forceCustNcNum = forceCustNcNum;
+    }
+    
+    public String getForceSalesOrderNum() {
+        return forceSalesOrderNum;
+    }
+    
+    public void setForceSalesOrderNum(String forceSalesOrderNum) {
+        this.forceSalesOrderNum = forceSalesOrderNum;
+    }
+    
+    public String getForceSalesOrderLineNum() {
+        return forceSalesOrderLineNum;
+    }
+    
+    public void setForceSalesOrderLineNum(String forceSalesOrderLineNum) {
+        this.forceSalesOrderLineNum = forceSalesOrderLineNum;
+    }
+    
+    public String getForceEndItemSn() {
+        return forceEndItemSn;
+    }
+    
+    public void setForceEndItemSn(String forceEndItemSn) {
+        this.forceEndItemSn = forceEndItemSn;
     }
 }
