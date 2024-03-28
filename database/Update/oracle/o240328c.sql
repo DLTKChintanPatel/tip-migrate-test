@@ -2,7 +2,7 @@
     Quality Database Modification SQL Script
     Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-    date: 03/20/2024
+    date: 03/28/2024
     versions: 10.18.1
     issue: 2087190
     desc: Add RI Custom fields as new query builder fields for RI Process screens.
@@ -12,7 +12,7 @@ DECLARE
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'o240320xx';
+  filename := 'o240328c';
   res := update_BEGIN_step(filename, '10.18.1');
   IF res = 1 then
     BEGIN
