@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 03/22/2024
+       date: 03/28/2024
    versions: 10.19.1
       issue: 2105574
        desc: Add new column (DFLT_CUSTOMER_REPORTABLE_VAL) in Table: NC_TYPE
@@ -14,7 +14,7 @@ DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
 DECLARE @ConstraintName varchar(1000)
-SELECT @filename = 'm240322a'
+SELECT @filename = 'm240328f'
 
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19.1';
 IF @res = 1
@@ -57,6 +57,6 @@ ELSE
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again
 		-- ----------------------------------------------------------------------
-	--	execute update_end_step @p_update_filename = @filename;
+	execute update_end_step @p_update_filename = @filename;
 	END
---GO
+GO

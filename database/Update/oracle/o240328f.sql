@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 03/22/2024
+       date: 03/28/2024
    versions: 10.19.1
       issue: 2105574
        desc: Add new column (DFLT_CUSTOMER_REPORTABLE_VAL) in Table: NC_TYPE
@@ -21,7 +21,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 
 BEGIN
-	filename := 'o240322a';
+	filename := 'o240328f';
 	res := update_begin_step(filename, '10.19.1');
 	IF res = 1 THEN
 		BEGIN
@@ -60,11 +60,11 @@ BEGIN
 			-- ----------------------------------------------------------------------
 			-- This EXECUTE MUST be here to prevent this batch from running again
 			-- ----------------------------------------------------------------------
---			update_end_step(filename);
---			commit;
+			update_end_step(filename);
+			commit;
 		END;
 	END If;
 END;
---/
+/
 
---Exit;
+Exit;
