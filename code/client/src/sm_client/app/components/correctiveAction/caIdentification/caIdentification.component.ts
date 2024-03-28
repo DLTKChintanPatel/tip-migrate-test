@@ -1370,6 +1370,24 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 resolve(false);
 			}
 
+			if (Number(this.caRecord.caQtyNc) > Number(this.caRecord.caLotQty)) {
+                this.warningMessage = this.vari[0].QUANTITY_NONCONFORMING_MUST_BE_LESS_THAN_OR_EQUAL_TO_LOT_QUANTITY;
+                this.focusId = 'caQtyNc';
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+					this.doFocus();
+				});
+                resolve(false);
+            } 
+    
+            if (Number(this.caRecord.caQtyInsp) > Number(this.caRecord.caLotQty)) {
+                this.warningMessage = this.vari[0].QUANTITY_INSPECTED_MUST_BE_LESS_THAN_OR_EQUAL_TO_LOT_QUANTITY;
+                this.focusId = 'caQtyInsp';
+				this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+					this.doFocus();
+				});
+                resolve(false);
+            } 
+
 			if (this.caRecord.caExtension && this.caRecord.caDateReq ) {
 				let caExtensionDate =  new Date(this.caRecord.caExtension).getTime();
 				let caDateReq =  new Date(this.caRecord.caDateReq).getTime();
