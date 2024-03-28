@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
+import clone from 'clone';
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
@@ -1399,7 +1400,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             }
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
-                let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
+                let elmentToMove = clone.clonePrototype(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
                 this.criticalView = this.criticalView.filter(function (el) {
