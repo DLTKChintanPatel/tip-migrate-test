@@ -60,12 +60,10 @@ export class NotificationService {
     }
 
     unsubscribeTopicIfAlreadySubscribed(topic) {
-        let temp = [];
-        temp = this.TopicSubscibers.filter(item=>item.topic!=topic);
-        let index = this.TopicSubscibers.findLastIndex(item=>item.topic==topic);
+        let index = this.TopicSubscibers.findIndex(item => item.topic === topic);
         if (index != -1) {
             this.unsubscribe(this.TopicSubscibers[index].topic, this.TopicSubscibers[index].scope);
-            this.TopicSubscibers = temp;
+            this.TopicSubscibers.splice(index, 1);
         }
     }
 

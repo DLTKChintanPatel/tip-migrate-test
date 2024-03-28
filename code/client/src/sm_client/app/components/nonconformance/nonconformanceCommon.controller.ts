@@ -322,11 +322,11 @@ export class NonconformanceCommonController extends BaseComponentController {
     dataModified(): void {
         if ( this.domain.ncRecord.ncsn) {
             this.domain.isNcUpdating = true;
-            this.checkIftheRecordAlreadyLocked(this.domain.ncRecord.ncsn);
+            this.lockNcRecord(this.domain.ncRecord.ncsn);
         }
     }
 
-    checkIftheRecordAlreadyLocked(ncsn) {
+    lockNcRecord(ncsn) {
         if (this.domain.lockedNcsn != this.ncRecord.ncsn && !this.recordLockIsProcessing) {
             this.recordLockIsProcessing = true;
             this.lockNc(ncsn).then(()=>{
