@@ -145,7 +145,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService) {
         super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
-        this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CAfrmCaType416.accessType') == 'E';
+        this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CAtsDiscrepancy336.accessType') == 'E';
     }
 
     onInit(): void {
