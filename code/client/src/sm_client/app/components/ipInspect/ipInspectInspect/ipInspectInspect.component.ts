@@ -516,6 +516,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.ipOperationToCommRelGridDataSource.applyFilterAndSortingChanges(e.component,{
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             });
+            e.component.selectRowsByIndexes([this.domain.selectedRowIndex]);
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
