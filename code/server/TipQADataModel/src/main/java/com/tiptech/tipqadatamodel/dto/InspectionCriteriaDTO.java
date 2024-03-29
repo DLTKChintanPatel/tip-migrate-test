@@ -119,6 +119,7 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private BigDecimal minMeasure;
     private BigDecimal maxMeasure;
     private BigDecimal avgMeasure;
+    private BigDecimal stddev;
 
     public long getIpNumResultPk() {
         return ipNumResultPk;
@@ -905,6 +906,14 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     public void setAvgMeasure(BigDecimal avgMeasure) {
         this.avgMeasure = avgMeasure;
+    }
+
+    public BigDecimal getStddev() {
+        return stddev;
+    }
+
+    public void setStddev(BigDecimal stddev) {
+        this.stddev = stddev;
     }
 
     @Override
