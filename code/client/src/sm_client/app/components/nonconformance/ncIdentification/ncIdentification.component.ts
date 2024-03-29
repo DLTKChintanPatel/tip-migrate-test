@@ -2870,9 +2870,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
             }
         }
-        if(!isNullOrUndefined(this.ncRecord.modLinkFrom)){
-          this.lookUpUIElementById.get('ncLotQty').isReadOnly = true;
-        } else if (this.canEditThisStatus && this.ncRecord.ncStatus == 'NEW'){
+        
+        if (this.canEditThisStatus && this.ncRecord.ncStatus == 'NEW'){
             this.lookUpUIElementById.get('ncLotQty').isReadOnly = false;
             this.doLockedLotQty();
         }
