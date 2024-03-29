@@ -38,7 +38,7 @@
             </div>
             <div class="pull-right">
                 <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].NONCONFORMING}}">{{vari[0].NONCONFORMING}} : &nbsp;</div>
-                <div class="blue-text" style="max-width: 10em; display: inline-block;" attr.title="{{domain.headerInfo.ncLotQty}}">{{domain.headerInfo.ncLotQty}}</div>
+                <div class="blue-text" style="max-width: 10em; display: inline-block;" attr.title="{{domain.headerInfo.ncQtyNc}}">{{domain.headerInfo.ncQtyNc}}</div>
                 <div class="header-contents fixed-length" style="display: inline-block;">&ensp;&ensp;</div>
                 <button id='nonconformanceButton2' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedNcsn == 0 && !domain.lockedByOther" [disabled] = "isNullOrEmpty(domain.selectedListRow)"><i class="fa fa-lock fa-lg"></i></button>
                 <button id='nonconformanceButton3' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedNcsn != 0 || domain.lockedByOther" [disabled] = "isNullOrEmpty(domain.selectedListRow)"><i class="fa fa-unlock fa-lg"></i></button>
