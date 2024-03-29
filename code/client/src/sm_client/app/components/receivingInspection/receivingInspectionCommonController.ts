@@ -347,7 +347,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldReadOnly);
-            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
+            elementToView.attachmentSaveEvent = this.valueChanged.bind(this);
         }
     }
 
@@ -1781,18 +1781,6 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         }        
 
         return true;
-    }
-    
-    attachmentModifiedCustomElement(customElement: CustomElementDTO, attachmentGrp: number): void {
-        const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
-        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
-        this.domain.isIdentificationTabEdited = true;
-        if (this.domain.modifiedRiIdentRec.riRecord 
-            && this.domain.modifiedRiIdentRec.riRecord.risn 
-            && this.domain.lockedSn != this.domain.modifiedRiIdentRec.riRecord.risn) {
-            this.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn);
-        }
-        this.valueChanged();
     }
 }
 
