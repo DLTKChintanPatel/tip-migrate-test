@@ -14,7 +14,7 @@ import { GNotificationTemplate } from 'src/sm_client/app/common/dataservice/doma
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { setHtmlConfigToComponent,getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 
 @Component({
@@ -118,7 +118,11 @@ export class NotificationTemplateFindFormComponent implements OnInit {
         this.getNotificationTemplates().then(() => {
             this.setEditorConfig();
             if (this.templateList.length > 0) {
-                this.clickOnTemplate(this.templateDescriptionFromParent ? this.templateList.find(element => element.description === this.templateDescriptionFromParent) : this.templateList[0]);
+                let alreadySelectedTemplate = this.templateDescriptionFromParent ? this.templateList.find(element => element.description === this.templateDescriptionFromParent) : this.templateList[0];
+                if(isNullOrUndefined(alreadySelectedTemplate)) {
+                    alreadySelectedTemplate = this.templateList[0];
+                }
+                this.clickOnTemplate(alreadySelectedTemplate);
             }
         });
     }
