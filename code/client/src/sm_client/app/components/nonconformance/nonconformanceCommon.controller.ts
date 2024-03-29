@@ -2015,7 +2015,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                         } else {
                             // this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
                             this.domain.ncData.ncRecord = data?.ncRecord;
-                            this.setHeaderInfo(data?.ncRecord);
+                            this.updateWithNcRecord(data?.ncRecord);
                             this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data?.ncRecord?.ncWhoResp;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.domain.dispatchEvent('NC_RECORD_CHANGED');
