@@ -243,7 +243,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             superCustomizeColumns(columns);
             let detailedColumns = self.caListService.getDetailedPartListGridColumns(vari[0]);
             if (gridConfig.columns) {
-                for (let column of gridConfig.columns) {
+                for (let column of columns) {
                     for (let detailedColumn of detailedColumns) {
                         if (column['dataField'] == detailedColumn.dataField) {
                             column['visible'] = self.domain.showDetailed;
@@ -449,6 +449,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                     if (data.body.message) {
                         this.showWarningMessage(data.body.message);
                     }
+                    this.domain.showDetailed = params.showLine;
                     this.pivotGridConfig = {};
                     this.loadPivotGrid = false;
                     $log.info("loadCAList.messageType: " + data.body.messageType);
@@ -473,7 +474,6 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                             this.getDataAndGo(this.domain.getSelectedListRow());
                         }
                     }
-                    this.updateColumns(params.showLine, this.vari);
                     setTimeout(() => {
                         this.loadPivotGrid = true;
                         this.setPivotGridConfig();
@@ -500,24 +500,6 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     updatePivotDataSource() {
         this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.caListGridData,
             this.buildAdditionalGridColumns());
-    }
-
-    updateColumns(showDetailed, vari) {
-        this.domain.showDetailed = showDetailed;
-        let datagrid = this.caListGrid.getGridInstance();
-        datagrid.beginUpdate();
-        let detailedColumns = this.caListService.getDetailedPartListGridColumns(vari[0]);
-        if (this.caListGridConfig && this.caListGridConfig.columns) {
-            for (let column of this.caListGridConfig.columns) {
-                for (let detailedColumn of detailedColumns) {
-                    if (column['dataField'] == detailedColumn.dataField) {
-                        datagrid.columnOption(column['dataField'], 'visible', this.domain.showDetailed);
-                        break;
-                    }
-                }
-            }
-        }
-        datagrid.endUpdate();
     }
 
     getDataAndGo(source) {
