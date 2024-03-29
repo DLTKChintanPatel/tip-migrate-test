@@ -933,6 +933,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.woNumber = "";
         this.orderQty = 0;
         this.partNumber = "";
+        this.partNumberDesc = "";
         this.partIsOnHold = false;
         this.partHoldChecks = [ITEM_MASTER_HOLD.BEGINSFEOPERATION, ITEM_MASTER_HOLD.COMPLETESFEOPERATION];
         this.domain.canInitiateOp = true;
