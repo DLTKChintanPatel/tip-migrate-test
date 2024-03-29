@@ -2184,7 +2184,7 @@ public class TCMInventoryMasterService {
 
     public JasperPrint fillTcmLabel(String compiledReportFilePath, TcmLabelDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, ParseException {
         List<MaterialLabel> labelContents = new ArrayList<>();
-
+        request.setShelfLifeCalcDateTypeDisplayValue(EnumTypes.SHELF_LIFE_CALC_DATE_TYPE.getDisplayValue(request.getShelfLifeCalcDateType()));
         MaterialLabel label = new MaterialLabel();
         InvStateAllocStatInfoDTO invStateAllocStatInfoDTO = temperatureControlledMaterialDAO.getStatusDescOfInvStatAndAllocStat(request.getInventoryItemNumber(),
                                                            request.getPartNumber(), request.getBusinessUnit());

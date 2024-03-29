@@ -186,8 +186,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 "remainingHandlingLifeMinutes":this.selectedInventoryData[inventoryItem].remainingHandlingLifeMinutes ? this.selectedInventoryData[inventoryItem].remainingHandlingLifeMinutes : '',
                 "remainingContainerQty":this.selectedInventoryData[inventoryItem].remainingContainerQty ? this.selectedInventoryData[inventoryItem].remainingContainerQty : '',
                 "handlingLifeMinutes":this.selectedInventoryData[inventoryItem].handlingLifeMinutes ? this.selectedInventoryData[inventoryItem].handlingLifeMinutes : '', 
-                "shelfLifeCalcDateType": this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType ? this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType : '', 
-                "shelfLifeCalcDateTypeDisplayValue":  this.getShelfLifeCalcDateTypeOptions().filter(d => d.displayKey == this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType)[0].displayValue
+                "shelfLifeCalcDateType": this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType ? this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType : ''
                // "dateOfReceiptCompletion": this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion ? moment(this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion).format("MM/DD/YYYY").toString() : ''
             };
             inventoryList.push(params);
