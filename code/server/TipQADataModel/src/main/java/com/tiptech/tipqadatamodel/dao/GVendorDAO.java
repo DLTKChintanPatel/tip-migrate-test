@@ -792,6 +792,10 @@ public class GVendorDAO extends BaseDAO{
                 sql.setParameter("parentSupplierId", req.getParentSupplierId());
             }
 
+            if(!StringHelper.isNullorEmpty(req.getSiteCode())){
+                sql.setParameter("siteCode", req.getSiteCode());
+            }
+
             List<Object[]> supplierList = sql.list();
 
 
