@@ -59,7 +59,7 @@
         </property>
         <property name="critTaskSerial" type="string">
             <column length="40" name="CRIT_TASK_SERIAL">
-                <comment>It represents ether Criteria code or Serial number or task code.</comment>
+                <comment>It represents either Criteria code or Serial number or task code.</comment>
             </column>
         </property>
         <property name="paramTypeCode" type="string">

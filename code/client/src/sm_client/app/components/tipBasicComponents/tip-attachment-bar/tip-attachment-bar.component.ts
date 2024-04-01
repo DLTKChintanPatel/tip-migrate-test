@@ -26,6 +26,27 @@ export interface TipAttachmentCoreSetting {
   attachmentGrpList?: number[],
 }
 
+export interface AdditionalDmWhereUsedData {
+  /**
+   * Represents either part number or asset number of DM Where used data
+   */
+  partAssetNum?: string,
+  /**
+   * Represents either Criteria code or Serial number or task code, generally stored in the DM_WHERE_USED data
+   */
+  critTaskSerial?: string,
+  /**
+  * Type code of modules, generally stored in the DM_WHERE_USED data
+  */
+  paramTypeCode?: string,
+    /**
+   * Name of the attachment bar on which attachment is added, generally stored in the DM_WHERE_USED data
+   */
+  attachBarName?: string,
+
+  moduleSn?: string;
+}
+
 export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
   /**
    * The file types that are allowed to uploaded in the attachment bar.
@@ -128,6 +149,10 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
    * dmWhereUsedDTOList to update DM_WHERE_USED data.
    */
   dmWhereUsedDTOList?: DmWhereUsedDTO[],
+  /**
+   * additional data for DM where used like part number, asset number, attachbar name
+   */
+  additionalDmWhereUsedData?: AdditionalDmWhereUsedData,
 }
 
 // This component is a wrapper to support changes in the reference of attachment settings
@@ -205,6 +230,11 @@ export class TipAttachmentBarComponent implements OnChanges {
             planNumber:    att.settings.planNumber,
             planRevision:  att.settings.planRevision,
             operationCode: att.settings.operationCode,
+            partAssetNum:   att.settings.additionalDmWhereUsedData?.partAssetNum,
+            critTaskSerial: att.settings.additionalDmWhereUsedData?.critTaskSerial,
+            paramTypeCode:  att.settings.additionalDmWhereUsedData?.paramTypeCode,
+            attachBarName:  att.settings.additionalDmWhereUsedData?.attachBarName,
+            moduleSn: att.settings.additionalDmWhereUsedData?.moduleSn,
           });
         }
       }
