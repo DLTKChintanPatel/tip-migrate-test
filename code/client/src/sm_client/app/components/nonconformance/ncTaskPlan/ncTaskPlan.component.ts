@@ -255,6 +255,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
     }
 
+    clickOnTaskPlanOrResultText() {
+        if (this.isRowUpdated) {
+            this.saveButtonClick();
+        }
+    }
+
     initAttachmentBars(): void {
         this.dispoTaskInsAttachSettings = {
             "isViewOnly":          false,
@@ -468,7 +474,15 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     e.editorOptions.readOnly = true;
                 }
             }
+
+            e.editorOptions.onFocusIn = () => {
+                if (e.editorName === 'dxTextBox' && this.isRowUpdated) {
+                    this.saveButtonClick();
+                }
+            };
+           
         };
+
         gridConfig.onEditingStart = (e) =>{
             $log.info('onEditingStart', e);
             let editAccess = true;
@@ -601,6 +615,22 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 return;
             }
         };
+
+        gridConfig.onFocusedCellChanged = (e) => {
+            if ( this.isRowUpdated && (e.column.dataField === 'assignTo' && !(e.row.data.taskComplete === 'T' && this.ncType.reqAssignBeforeComplete != "N") 
+                || e.column.dataField === 'taskSequence')) {
+                 this.saveButtonClick();
+            }
+         };
+
+        gridConfig.onKeyDown = (e) => {
+            $log.info('onKeyDown', e.event.key);
+            if (this.isRowUpdated && (e.event.key == 'Enter' || e.event.key == 'Tab')) {
+                e.handled = true;
+                this.saveButtonClick();
+            }
+        };
+        
         gridConfig.stateStoring = this.ncTaskPlanGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.ncTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.hoverStateEnabled = true;

@@ -48,6 +48,7 @@
                             [(value)]="taskPlanText"
                             [readOnly]="instructionReadOnly"
                             [height]="250"
+                            (click)="clickOnTaskPlanOrResultText()"
                         ></dx-html-editor>
                         <tip-attachment-bar #taskInsAttachment
                             [vari]="vari"
@@ -66,6 +67,7 @@
                             [(value)]="resultsText"
                             [readOnly]="resultReadOnly"
                             [height]="250"
+                            (click)="clickOnTaskPlanOrResultText()"
                         ></dx-html-editor>
                         <tip-attachment-bar #resultsAttachment
                             [vari]="vari"
