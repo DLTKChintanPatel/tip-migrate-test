@@ -3286,7 +3286,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "letterAndLine":              this.selectedLetter + lineNum.toString(),
                 "dispDescription":            '',
                 "ncInvestigation":            '',
-                "customerReportable":         'T'
+                "customerReportable":         this.domain.ncType.dfltCustomerReportableVal
             };
         this.addedNewLine = true;
         this.getAllocatedBasedOnLetter().then(() => {

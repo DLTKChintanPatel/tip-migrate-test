@@ -413,4 +413,5 @@ export interface NcTypeExtDTO extends BaseDTO {
     //Non DB fields end
     validateAssignedToDueDateWd?: string;
     validateAssignedToDueDateWcl?: string;
+    dfltCustomerReportableVal?: string;
 }
