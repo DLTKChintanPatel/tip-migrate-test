@@ -44,6 +44,8 @@ public class FindSupplierRequestDTO {
     private String subtierType;
     private Map<String, Set<String>> supplierSiteCodeMap;
     private boolean useReqBuOnly;
+    private String calibrationSupplier;
+    private String suppressEscalationEmail;
 
     public String getSupplier() {
         return supplier;
@@ -203,6 +205,22 @@ public class FindSupplierRequestDTO {
 
     public void setUseReqBuOnly(boolean useReqBuOnly) {
         this.useReqBuOnly = useReqBuOnly;
+    }
+
+    public String getCalibrationSupplier() {
+        return calibrationSupplier;
+    }
+
+    public void setCalibrationSupplier(String calibrationSupplier) {
+        this.calibrationSupplier = calibrationSupplier;
+    }
+
+    public String getSuppressEscalationEmail() {
+        return suppressEscalationEmail;
+    }
+
+    public void setSuppressEscalationEmail(String suppressEscalationEmail) {
+        this.suppressEscalationEmail = suppressEscalationEmail;
     }
 
     public boolean validate() throws Exception {

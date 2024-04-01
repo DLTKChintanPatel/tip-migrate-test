@@ -50,6 +50,11 @@ ELSE
 				ALTER TABLE G_VENDOR_HIST ADD SUPPRESS_ESCALATION_EMAIL  NVARCHAR(1) DEFAULT 'F' WITH VALUES NOT NULL;
 			END;
 		
+		BEGIN
+			UPDATE Q_FIELD SET DISPLAY_KEY='ASSET_MANUFACTURER' WHERE ID=322;
+		END
+		
+		
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again
 		-- ----------------------------------------------------------------------

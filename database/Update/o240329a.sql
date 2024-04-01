@@ -15,6 +15,8 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 	column_exists EXCEPTION;
 	PRAGMA EXCEPTION_INIT(column_exists, -1430);
+	column_not_exists EXCEPTION;
+	PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 
 BEGIN
 	filename := 'o240329a';
@@ -57,6 +59,13 @@ BEGIN
             	EXCEPTION
 					WHEN table_not_exists THEN NULL;
 					WHEN column_exists THEN NULL;
+			END;
+		
+			BEGIN
+				EXECUTE IMMEDIATE 'UPDATE Q_FIELD SET DISPLAY_KEY=''ASSET_MANUFACTURER'' WHERE ID=322';
+				EXCEPTION
+					WHEN table_not_exists THEN NULL;
+					WHEN column_not_exists THEN NULL;
 			END;
 			
 			-- ----------------------------------------------------------------------
