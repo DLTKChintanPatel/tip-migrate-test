@@ -404,4 +404,5 @@ export interface NcType extends DomainBase {
     isAttachmentModified?: string;
     commentText?: string;
     limitSpecificOperationSteps?: string;
+    dfltCustomerReportableVal?: string;
 }
