@@ -88,7 +88,7 @@ import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
-import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportToolsStatusDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRAnalysisReportRequestDTO;

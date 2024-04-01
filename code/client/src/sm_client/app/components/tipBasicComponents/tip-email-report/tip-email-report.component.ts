@@ -10,6 +10,7 @@ import { ReceivingInspectionRecordRequestDTO } from 'src/sm_client/app/common/da
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { Enums } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { GtMasterReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterReportRequestDTO.model';
 
 type EmailClassParamsType = { emailClass: "AmReportRequestDTO", emailParams: AmReportRequestDTO }
   | { emailClass: "CaReportRequestDTO", emailParams: CaReportRequestDTO }
@@ -17,6 +18,7 @@ type EmailClassParamsType = { emailClass: "AmReportRequestDTO", emailParams: AmR
   | { emailClass: "IpReportRequestDTO", emailParams: IpReportRequestDTO }
   | { emailClass: "NcReportRequestDTO", emailParams: NcReportRequestDTO }
   | { emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: ReceivingInspectionRecordRequestDTO }
+  | { emailClass: "GtMasterReportRequestDTO", emailParams: GtMasterReportRequestDTO }
 
 export type EmailDataType = {
   emailTo?: string,
@@ -125,6 +127,9 @@ export class TipEmailReportComponent implements OnInit {
     }
     if (emailClass == "ReceivingInspectionRecordRequestDTO") {
       params.receivingInspectionRecordRequestDTO = emailParams;
+    }
+    if (emailClass == "GtMasterReportRequestDTO") {
+      params.gtMasterReportRequestDTO = emailParams;
     }
     return params;
   }

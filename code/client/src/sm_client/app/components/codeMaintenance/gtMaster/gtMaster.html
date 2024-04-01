@@ -166,6 +166,7 @@
                 <h5 class="modal-title text-center">{{vari[0].GT_MASTER}}</h5>
                 <div class="modal-title text-right">
                     <button id='gtMasterButton20' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='gtMasterButton25' type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
                     <button id='gtMasterButton21' type="button" class="btn-sm btn-primary" (click)="downloadReport()"><i
                             class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
@@ -239,3 +240,4 @@
 <tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
 <tip-download-file [vari]="vari"></tip-download-file>
 <tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
+<tip-email-report [vari]="vari"></tip-email-report>
