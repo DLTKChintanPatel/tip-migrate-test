@@ -2,16 +2,17 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 03/29/2024
+       date: 04/01/2024
    versions: 10.19
       issue: 1991478
        desc: Add new columns (CALIBRATION_SUPPLIER, SUPPRESS_ESCALATION_EMAIL) to tables (G_VENDOR, G_VENDOR_HIST)
+       		 Update Query Paramter Language
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-SELECT @filename = 'm240329a'
+SELECT @filename = 'm240401a'
 
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19';
 IF @res = 1
@@ -58,6 +59,6 @@ ELSE
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again
 		-- ----------------------------------------------------------------------
-	--	execute update_end_step @p_update_filename = @filename;
+		execute update_end_step @p_update_filename = @filename;
 	END
---GO
+GO
