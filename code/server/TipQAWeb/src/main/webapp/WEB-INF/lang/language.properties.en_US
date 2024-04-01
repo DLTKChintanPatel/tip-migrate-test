@@ -11863,3 +11863,7 @@ DATE_SKILL_OBTAINED_CANNOT_EXCEED_TODAY=The Date Skill Obtained cannot exceed to
 QUANTITY_NONCONFORMING_MUST_BE_LESS_THAN_OR_EQUAL_TO_LOT_QUANTITY = Quantity Nonconforming must be less than or equal to Lot Quantity.
 QUANTITY_INSPECTED_MUST_BE_LESS_THAN_OR_EQUAL_TO_LOT_QUANTITY = Quantity Inspected must be less than or equal to Lot Quantity.
 STANDARD_DEVIATION=Standard Deviation
+PART_ASSET_NUM = Part Number / Asset Number
+CRIT_TASK_SERIAL = Criteria / Task Code / Serial Number
+PARAMETER_TYPE_CODE = Parameter / Type Code
+ATTACH_BAR_NAME = Attach Bar Name

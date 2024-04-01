@@ -24,6 +24,10 @@ public class DmWhereUsed extends DomainBase {
     private String operationCode;
     private String linked;
     private String businessUnit;
+    private String partAssetNum;
+    private String critTaskSerial;
+    private String paramTypeCode;
+    private String attachBarName;
 
     public long getDmWhereUsedPk() {
         return dmWhereUsedPk;
@@ -119,5 +123,37 @@ public class DmWhereUsed extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getAttachBarName() {
+        return attachBarName;
+    }
+
+    public void setAttachBarName(String attachBarName) {
+        this.attachBarName = attachBarName;
+    }
+
+    public String getParamTypeCode() {
+        return paramTypeCode;
+    }
+
+    public void setParamTypeCode(String paramTypeCode) {
+        this.paramTypeCode = paramTypeCode;
+    }
+
+    public String getCritTaskSerial() {
+        return critTaskSerial;
+    }
+
+    public void setCritTaskSerial(String critTaskSerial) {
+        this.critTaskSerial = critTaskSerial;
+    }
+
+    public String getPartAssetNum() {
+        return partAssetNum;
+    }
+
+    public void setPartAssetNum(String partAssetNum) {
+        this.partAssetNum = partAssetNum;
     }
 }
