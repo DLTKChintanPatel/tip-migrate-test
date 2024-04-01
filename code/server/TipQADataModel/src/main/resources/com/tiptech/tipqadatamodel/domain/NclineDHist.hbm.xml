@@ -170,7 +170,7 @@
       <column length="30" name="SUBTIER_SUPPLIER"/>
     </property>
       <property name="customerReportable" type="string">
-          <column length="1" name="CUSTOMER_REPORTABLE"  default="'T'" />
+          <column length="1" name="CUSTOMER_REPORTABLE"/>
       </property>
   </class>
 
