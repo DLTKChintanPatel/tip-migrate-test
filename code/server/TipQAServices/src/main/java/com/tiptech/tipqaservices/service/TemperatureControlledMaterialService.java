@@ -1373,6 +1373,7 @@ public class TemperatureControlledMaterialService {
             label.setStorageLifeExpirationDate("-");
         }
         label.setRemainingContainerQty(label.getRemainingQuantity());
+        label.setShelfLifeCalcDateTypeDisplayValue(bondingMaterialInfo.getShelfLifeCalcDateTypeDisplayValue());
 
         try{
             Date minDate = dateUtils.addOrSubtractSeconds(bondingMaterialInfo.getOutDate(), minimumWarmUpMinutues.intValue()*60);
