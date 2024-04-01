@@ -174,6 +174,13 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     findElementMulti: boolean;
     findFormModuleType: string;
     scope: QueryBuilderComponent;
+
+    // Constants
+    readonly RI_CUSTOM_FIELD_IDS: Map<string, number> = new Map([
+        ["CUSTOM1", 1430],
+        ["CUSTOM2", 1431],
+        ["CUSTOM3", 1432]
+    ]);
 	
     constructor(uiRouter : UIRouter, tipSharedService: TipSharedService, 
             messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
@@ -2261,6 +2268,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     isRiCustomField(fieldId: number): boolean {
-        return this.queryBuilderConfig.queryType === "RI" && fieldId >= 1430 && fieldId <= 1432;
+        return this.queryBuilderConfig.queryType === "RI" && (fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM1") || fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM2") 
+            || fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM3"));
     }
 }
