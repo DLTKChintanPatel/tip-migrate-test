@@ -76,6 +76,7 @@ import java.util.Stack;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
+import static java.util.Map.entry;
 import static java.util.Objects.isNull;
 
 /**
@@ -121,6 +122,12 @@ public class QueryService {
     @Autowired
     private RiSetupDAO riSetupDAO;
 
+    private final Map<String, Long> RI_CUSTOM_FIELD_IDS = Map.ofEntries(
+            entry("CUSTOM1", 1430L),
+            entry("CUSTOM2", 1431L),
+            entry("CUSTOM3", 1432L)
+    );
+
     public QuerySetupDTO getQuerySetup(String qType) throws Exception {
         if ("RI_M".equals(qType)) {
             qType = "RI";
@@ -156,21 +163,21 @@ public class QueryService {
         }
         if("RI".equalsIgnoreCase(qType)) {
             RiSetup riSetup = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());
-            List<QFieldDTO> temp2 = temp.stream().map(item -> {
-                if (item.getId() == 1430) {
+            List<QFieldDTO> updateRIFields = temp.stream().map(item -> {
+                if (item.getId() == RI_CUSTOM_FIELD_IDS.get("CUSTOM1")) {
                     item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom1Label()) ? "Custom 1" : riSetup.getCustom1Label());
                 }
-                if (item.getId() == 1431) {
+                if (item.getId() == RI_CUSTOM_FIELD_IDS.get("CUSTOM2")) {
                     item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom2Label()) ? "Custom 2" : riSetup.getCustom2Label());
                 }
-                if (item.getId() == 1432) {
+                if (item.getId() == RI_CUSTOM_FIELD_IDS.get("CUSTOM3")) {
                     item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom3Label()) ? "Custom 3" : riSetup.getCustom3Label());
                 }
 
                 return item;
             }).collect(Collectors.toList());
 
-            temp = temp2;
+            temp = updateRIFields;
         }
 
         response.setFields(temp);
