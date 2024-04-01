@@ -141,6 +141,8 @@ export type TipGridConfig<TRowData> = {
     onOptionChanged?:($event: OptionChangedEvent) => any;
     onInitialized?: ($event: InitializedEvent) => any;
     onFocusedCellChanging?: ($event: FocusedCellChangingEvent) => any;
+    onFocusedCellChanged?: ($event:  FocusedCellChangedEvent) => any;
+
 
     // Other types
     columnChooser?: ColumnChooser,
