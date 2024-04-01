@@ -11860,3 +11860,4 @@ C_QUOTE="C"
 AN_ERROR_HAS_OCCURED_WHILE_LOADING_THE_IMAGE_PLEASE_TRY_AGAIN = An error has occurred while loading the image. Please try again.
 ACCESS_DENIED_DO_NOT_HAVE_PERMISSION_TO_VIEW_DOCUMENT=Access Denied. You do not have sufficient permissions to view this document, If this is an error please contact your System Administrator.
 DATE_SKILL_OBTAINED_CANNOT_EXCEED_TODAY=The Date Skill Obtained cannot exceed today’s date.
+ENTER_SN_NUMBER=Please enter a Serial Number before continuing.
