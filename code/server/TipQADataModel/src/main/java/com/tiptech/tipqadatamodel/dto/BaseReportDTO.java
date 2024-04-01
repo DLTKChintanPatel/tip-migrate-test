@@ -18,6 +18,15 @@ public class BaseReportDTO {
     private IpReportRequestDTO ipReportRequestDTO;
     private NcReportRequestDTO ncReportRequestDTO;
     private ReceivingInspectionRecordRequestDTO receivingInspectionRecordRequestDTO;
+    private GtMasterReportRequestDTO gtMasterReportRequestDTO;
+
+    public GtMasterReportRequestDTO getGtMasterReportRequestDTO() {
+        return gtMasterReportRequestDTO;
+    }
+
+    public void setGtMasterReportRequestDTO(GtMasterReportRequestDTO gtMasterReportRequestDTO) {
+        this.gtMasterReportRequestDTO = gtMasterReportRequestDTO;
+    }
 
     public ReceivingInspectionRecordRequestDTO getReceivingInspectionRecordRequestDTO() {
         return receivingInspectionRecordRequestDTO;
