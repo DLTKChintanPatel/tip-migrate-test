@@ -113,7 +113,7 @@ IF EXISTS (select * from sysobjects where name = 'columnExists')
   DROP FUNCTION columnExists;
 GO
 
-create function columnExists ( @tname nvarchar(30), @cname nvarchar(30) )
+create function columnExists ( @tname nvarchar(30), @cname nvarchar(128) )
 returns int
 as
 begin
