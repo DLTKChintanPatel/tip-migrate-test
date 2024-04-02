@@ -113,6 +113,50 @@ public class SupplierManagementController {
         return response;
     }
 
+    @RequestMapping(value = "/SupplierManagement/getPurchasingDetailDataShipment", method = RequestMethod.PUT)
+    public @ResponseBody
+    PurchasingDetailResponseDTO getPurchasingDetailShipment(@RequestBody PurchasingDetailRequestDTO req) {
+        PurchasingDetailResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2","RIfrmRiRecord70", "RIfrmRiPoLineItem2"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return purchasingDetailService.getPurchasingDetailShipment(req);
+            }
+          }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PurchasingDetailResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/SupplierManagement/getPurchasingDetailDataReceipts", method = RequestMethod.PUT)
+    public @ResponseBody
+    PurchasingDetailResponseDTO getPurchasingDetailReceipts(@RequestBody PurchasingDetailRequestDTO req) {
+        PurchasingDetailResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2","RIfrmRiRecord70", "RIfrmRiPoLineItem2"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return purchasingDetailService.getPuchasingDetailReceiptsMbuCbuEnabled(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PurchasingDetailResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/SupplierManagement/deletePO", method = RequestMethod.PUT)
     public @ResponseBody
     BaseDTO deletePO (@RequestBody PurchasingDetailRequestDTO req) {

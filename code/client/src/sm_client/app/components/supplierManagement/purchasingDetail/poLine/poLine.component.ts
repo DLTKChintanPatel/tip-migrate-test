@@ -25,6 +25,7 @@ import dxDataGrid, { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid'
 import { PurchasingDetailRequestDTO } from "../../../../common/dataservice/dto/purchasingDetailRequestDTO.model";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { ClauseIdFindFormComponent } from "../../../common/findFormAngular/clause/clauseCodeFindForm.component";
+import { isNullOrUndefined } from "../../../../utils/objectUtils";
 
 
 @Component({
@@ -552,7 +553,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         params.masterBusinessUnit = this.selectedRelation.origBusinessUnit;
         params.shipmentNum = this.selectedRelation.shipmentNumber;
         params.releaseNumber = this.selectedRelation.releaseNumber;
-        if (!this.purchasingDetailService.currentPOLine.shipments && this.purchasingDetailService.currentPOLine.shipments.length > 0) {
+        if (!isNullOrUndefined(this.purchasingDetailService.currentPOLine.shipments) && this.purchasingDetailService.currentPOLine.shipments.length > 0) {
             let found = this.purchasingDetailService.currentPOLine.shipments.find(element => element.shipmentNumber === params.shipmentNum);
             if (!found) {
                 let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SHIPMENT_NUMBER;
