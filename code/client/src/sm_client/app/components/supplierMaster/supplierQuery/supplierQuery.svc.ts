@@ -211,7 +211,7 @@ export class SupplierQueryService {
                 "alignment": 'center',
                 "dataField": 'supplierLimitedToToolManufacturing',
                 "dataType":  'string',
-                "caption":   lang['SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING']
+                "caption":   lang['ASSET_MANUFACTURER']
             },
             {
                 "alignment": 'center',

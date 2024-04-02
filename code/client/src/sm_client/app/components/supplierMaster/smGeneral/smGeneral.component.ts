@@ -547,7 +547,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             {
                 "id":             "supplierLimitedToToolManufacturing",
                 "elementType":    "checkbox",
-                "displayLabelID": "SM_SUPPLIER_LIMITED_TO_TOOL_MFG_ONLY",
+                "displayLabelID": "ASSET_MANUFACTURER",
                 "isVisible":      true,
                 "isReadOnly":     false,
                 "isRequired":     false,
@@ -744,6 +744,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     "subtierType":              this.smRecord.subtierType,
                     "appliesToFracas":          this.smRecord.appliesToFracas,
                     "toolMfgOnly":              this.smRecord.toolMfgOnly,
+                    "suppressEscalationEmail":  this.smRecord.suppressEscalationEmail,
+                    "calibrationSupplier":      this.smRecord.calibrationSupplier,
                     "isSmUpdating":             this.domain.isCreating ? "F" : "T",
                     "isSmCreating":             this.domain.isCreating ? "T" : "F",
                     "isCommentsRevised":        this.smRecord.isCommentsRevised,
@@ -1402,6 +1404,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.smRecord.appliesToFracas = 'F';
         this.smRecord.fromHost = 'F';
         this.smRecord.toolMfgOnly = 'F';
+        this.smRecord.suppressEscalationEmail = 'F';
+        this.smRecord.calibrationSupplier = 'F';
         this.smRecord.supplierStatus = 'U';
         this.tempCurrSiteCode = this.domain.getCurrentSiteCode();
 

@@ -475,6 +475,13 @@ public class GVendorDAO extends BaseDAO{
                         } else{
                            query.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') ");
                         }
+                        if (!StringHelper.isNullorEmpty(req.getCalibrationSupplier())){
+                            if (req.getCalibrationSupplier().contains("%")){
+                                query.append(" AND (G_VENDOR.CALIBRATION_SUPPLIER like :calibrationSupplier) \n");
+                            } else {
+                                query.append(" AND (G_VENDOR.CALIBRATION_SUPPLIER = :calibrationSupplier) \n");
+                            }
+                        }
                         query.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "G_VENDOR_SITES", "V_NUMBER", "SITE_CODE", true));
                         query.append(" AND G_VENDOR.R_STATUS = 'A' \n" +
                         " AND G_VENDOR_SITES.R_STATUS = 'A' \n" +
@@ -550,6 +557,10 @@ public class GVendorDAO extends BaseDAO{
 
             if(!StringHelper.isNullorEmpty(req.getParentSupplierId())){
                 sql.setParameter("parentSupplierId", req.getParentSupplierId());
+            }
+
+            if(!StringHelper.isNullorEmpty(req.getCalibrationSupplier())){
+                sql.setParameter("calibrationSupplier", req.getCalibrationSupplier());
             }
 
             List<Object[]> supplierList = sql.list();
@@ -719,6 +730,15 @@ public class GVendorDAO extends BaseDAO{
                         } else{
                            query.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') ");
                         }
+
+                        if (!StringHelper.isNullorEmpty(req.getCalibrationSupplier())){
+                            if (req.getCalibrationSupplier().contains("%")){
+                                query.append(" AND (G_VENDOR.CALIBRATION_SUPPLIER like :calibrationSupplier) \n");
+                            } else {
+                                query.append(" AND (G_VENDOR.CALIBRATION_SUPPLIER = :calibrationSupplier) \n");
+                            }
+                        }
+
                         query.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "G_VENDOR_SITES","V_NUMBER", "SITE_CODE", false));
                         query.append(" AND G_VENDOR.R_STATUS = 'A' \n" +
                         " AND G_VENDOR_SITES.R_STATUS = 'A' \n" +
@@ -794,6 +814,10 @@ public class GVendorDAO extends BaseDAO{
 
             if(!StringHelper.isNullorEmpty(req.getParentSupplierId())){
                 sql.setParameter("parentSupplierId", req.getParentSupplierId());
+            }
+
+            if(!StringHelper.isNullorEmpty(req.getCalibrationSupplier())){
+                sql.setParameter("calibrationSupplier", req.getCalibrationSupplier());
             }
 
             List<Object[]> supplierList = sql.list();
