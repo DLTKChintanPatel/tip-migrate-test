@@ -4053,7 +4053,7 @@ public class DMDocumentService {
                 dmWhereUsed.setAttachBarName(dto.getAttachBarName());
                 dmWhereUsed.setCritTaskSerial(dto.getCritTaskSerial());
                 dmWhereUsed.setPartAssetNum(dto.getPartAssetNum());
-                //dmWhereUsed.setModuleSn(dto.getModuleSn)
+                dmWhereUsed.setSeqSuppNum(dto.getSeqSuppNum());
                 attachmentsDAO.saveOrUpdate(dmWhereUsed);
             }
         }

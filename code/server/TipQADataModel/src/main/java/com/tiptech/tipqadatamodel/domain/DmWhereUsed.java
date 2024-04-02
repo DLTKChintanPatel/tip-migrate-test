@@ -29,6 +29,8 @@ public class DmWhereUsed extends DomainBase {
     private String paramTypeCode;
     private String attachBarName;
 
+    private String seqSuppNum;
+
     public long getDmWhereUsedPk() {
         return dmWhereUsedPk;
     }
@@ -155,5 +157,13 @@ public class DmWhereUsed extends DomainBase {
 
     public void setPartAssetNum(String partAssetNum) {
         this.partAssetNum = partAssetNum;
+    }
+
+    public String getSeqSuppNum() {
+        return seqSuppNum;
+    }
+
+    public void setSeqSuppNum(String seqSuppNum) {
+        this.seqSuppNum = seqSuppNum;
     }
 }

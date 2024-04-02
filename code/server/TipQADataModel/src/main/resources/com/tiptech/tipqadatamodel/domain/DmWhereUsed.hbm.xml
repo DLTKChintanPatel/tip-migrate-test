@@ -68,8 +68,14 @@
             </column>
         </property>
         <property name="attachBarName" type="string">
-            <column length="50" name="ATTACH_BAR_NAME">
+            <column length="60" name="ATTACH_BAR_NAME">
                 <comment>Name of the attachment bar on which attachment is added.</comment>
+            </column>
+        </property>
+
+        <property name="seqSuppNum" type="string">
+            <column length="30" name="SEQ_SUPP_NUM">
+                <comment>Module Sn or Supplier Number.</comment>
             </column>
         </property>
     </class>
