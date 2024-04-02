@@ -11095,6 +11095,14 @@ export class AngularDataService {
         return this.doPut<PurchasingDetailResponseDTO>('SupplierManagement/getPurchasingDetail', params);
     }
 
+    getPurchasingDetailShipment(params: PurchasingDetailRequestDTO){
+        return this.doPut<PurchasingDetailResponseDTO>('SupplierManagement/getPurchasingDetailDataShipment', params);
+    }
+
+    getPurchasingDetailReceipts(params: PurchasingDetailRequestDTO){
+        return this.doPut<PurchasingDetailResponseDTO>('SupplierManagement/getPurchasingDetailDataReceipts', params);
+    }
+
     processMassUpdate(params: PurchasingDetailMassUpdateRequestDTO) {
         return this.doPut<PurchasingDetailMassUpdateResponseDTO>('SupplierManagement/purchasingDetailMassUpdate', params);
     }
