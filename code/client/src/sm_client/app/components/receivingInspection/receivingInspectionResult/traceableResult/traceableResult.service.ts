@@ -188,19 +188,19 @@ export  class TraceableResultService {
                 "alignment":    "center",
                 "dataField":    "custom1",
                 "allowEditing": !(riSetup.custom1Lock === null || riSetup.custom1Lock === 'T'),
-                "caption":      riSetup.custom1Label || 'Custom 1'
+                "caption":      riSetup.custom1Label || lang['CUSTOM1_LABEL']
             },
             {
                 "alignment":    "center",
                 "dataField":    "custom2",
                 "allowEditing": !(riSetup.custom2Lock === null || riSetup.custom2Lock === 'T'),
-                "caption":      riSetup.custom2Label || 'Custom 2'
+                "caption":      riSetup.custom2Label || lang['CUSTOM2_LABEL']
             },
             {
                 "alignment":    "center",
                 "dataField":    "custom3",
                 "allowEditing": !(riSetup.custom3Lock === null || riSetup.custom3Lock === 'T'),
-                "caption":      riSetup.custom3Label || 'Custom 3'
+                "caption":      riSetup.custom3Label || lang['CUSTOM3_LABEL']
             }
         ];
         return columns;
