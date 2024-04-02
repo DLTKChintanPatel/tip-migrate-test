@@ -84,7 +84,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
                     this.showWarningMessage(data.message);
                 } else {
                     if (data.cmTypeList) {
-                        data.cmTypeList.forEach(function(record) {
+                        data.cmTypeList.forEach((record) => {
                             record.dateModified = dateToFrmtDateDetailed(record.dateModified);
                             if (record.cmStyle != 'documentManagementChangeRequest') {
                                 record.reqDmNumber = 'F';
