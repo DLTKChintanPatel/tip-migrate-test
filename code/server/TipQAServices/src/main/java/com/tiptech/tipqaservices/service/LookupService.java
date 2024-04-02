@@ -699,7 +699,13 @@ public class LookupService {
     public GetContractListRequestDTO getContractList(GetContractRequestDTO gContractReq) {
         GetContractListRequestDTO response = new GetContractListRequestDTO();
         List<GProject> contractList = new ArrayList<>();
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         List<String> businessUnitList;
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
         if(gContractReq.getQueryLbu()) {
             businessUnitList = businessUnitService.getChildParentBusinessUnitList(gContractReq.getBusinessUnit());
         } else {
@@ -709,6 +715,13 @@ public class LookupService {
             gContractReq.setLoginId(userInfo.getLoginId());
         }
         contractList = projectDAO.getContractList(gContractReq, businessUnitList);
+
+        if (max > 0 && contractList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            contractList.subList(max, contractList.size()).clear();
+        }
+
         response.setContractList(contractList);
         return response;
     }
