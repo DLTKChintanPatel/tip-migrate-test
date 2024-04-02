@@ -4826,20 +4826,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncIdentificationService.validatePO(params)
                 .subscribe(data => {
                     let message = data.message;
-                    if (message) {
+                    if (message && shouldDisplayValidation) {
                         if (message.indexOf("exception") >= 0) {
                             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.poValidationFailure();
                         } else {
-                            this.ncRecord.ncPn = "";
-                            this.ncRecord.ncPnDesc = "";
-                            this.ncRecord.mfgPartNumber = "";
-                            this.ncRecord.ncCommodity = "";
-                            this.ncRecord.ncPnRev = "";
-                            this.ncRecord.mslLevel = "";
-                            this.ncRecord.ncBuyer = "";
-                            this.ncRecord.ncModelNumber = "";
-                            this.ncRecord.ncPartCriticality = "";
+                            this.clearPartNumberAndRelatedFields();
 
                             if (this.ncType.poNumberValidate === 'L') {
                                 this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
@@ -4862,7 +4854,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         this.poValidationSuccess(data);
                     }
                 });
-        }
     }
 
     poValidationFailure(): void {
