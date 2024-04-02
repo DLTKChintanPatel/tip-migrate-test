@@ -2480,7 +2480,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     attributeUpdate (row: RICriteriaRecordDTO) {
-        if ( row.sampleSize > 1 && this.countResultRows(row.riNumResultPk) == 1 ) {
+        if ( row.sampleSize > 1 && this.countResultRows(row.riResultPk) == 1 ) {
             if (row.failQty && row.failQty > 0) {
                 row.attribute = 'FAIL';
             } else if (row.passQty && row.passQty > 0) {
