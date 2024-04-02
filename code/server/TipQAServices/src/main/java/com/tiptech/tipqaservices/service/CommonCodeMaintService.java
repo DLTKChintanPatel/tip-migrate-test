@@ -7472,6 +7472,9 @@ public class CommonCodeMaintService {
         } else {
             GSamplePlans samplePlan = new GSamplePlans();
             copyProperties(request.getSampleMethod(), samplePlan);
+            if(samplePlan.getTipDefault() == null) {
+                samplePlan.setTipDefault("F");
+            }
             gSamplePlanDAO.saveOrUpdate(samplePlan);
             GSamplePlansExt ext = new GSamplePlansExt();
             samplePlan = gSamplePlanDAO.getSamplePlan(samplePlan.getBusinessUnit(), samplePlan.getPlanCode());
