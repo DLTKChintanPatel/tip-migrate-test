@@ -97,6 +97,26 @@ public class RiResultDAO extends BaseDAO {
         List<RiNumResult> response = session.createQuery(criteria).getResultList();
         return response;
     }
+
+    @Transactional
+    public List<RiNumResult> getRiNumResults(long risn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiNumResult> criteria = builder.createQuery(RiNumResult.class);
+        Root<RiNumResult> root = criteria.from(RiNumResult.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("risn"), risn));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<RiNumResult> list = session.createQuery(criteria).getResultList();
+
+        return list;
+    }
     
     public RiNumResult getRiNumResultForImport ( RiNumResult request) {
         StringBuilder sb = new StringBuilder( 256 );
