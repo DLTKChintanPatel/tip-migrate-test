@@ -47,7 +47,13 @@ Begin
     set @ex = dbo.columnExists('DM_WHERE_USED', 'ATTACH_BAR_NAME');
 	if @ex < 1
 	begin
-	  ALTER TABLE DM_WHERE_USED ADD ATTACH_BAR_NAME nvarchar(50);
+	  ALTER TABLE DM_WHERE_USED ADD ATTACH_BAR_NAME nvarchar(60);
+	end;
+
+	set @ex = dbo.columnExists('DM_WHERE_USED', 'SEQ_SUPP_NUM');
+	if @ex < 1
+	begin
+	  ALTER TABLE DM_WHERE_USED ADD SEQ_SUPP_NUM nvarchar(30);
 	end;
 	
 	

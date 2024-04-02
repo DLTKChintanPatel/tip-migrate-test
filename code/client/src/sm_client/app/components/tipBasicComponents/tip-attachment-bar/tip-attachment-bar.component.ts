@@ -43,8 +43,10 @@ export interface AdditionalDmWhereUsedData {
    * Name of the attachment bar on which attachment is added, generally stored in the DM_WHERE_USED data
    */
   attachBarName?: string,
-
-  moduleSn?: string;
+    /**
+   * Module Sn or Supplier Number, generally stored in the DM_WHERE_USED data
+   */
+  seqSuppNum?: string,
 }
 
 export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
@@ -234,7 +236,7 @@ export class TipAttachmentBarComponent implements OnChanges {
             critTaskSerial: att.settings.additionalDmWhereUsedData?.critTaskSerial,
             paramTypeCode:  att.settings.additionalDmWhereUsedData?.paramTypeCode,
             attachBarName:  att.settings.additionalDmWhereUsedData?.attachBarName,
-            moduleSn: att.settings.additionalDmWhereUsedData?.moduleSn,
+            seqSuppNum: att.settings.additionalDmWhereUsedData?.seqSuppNum,
           });
         }
       }

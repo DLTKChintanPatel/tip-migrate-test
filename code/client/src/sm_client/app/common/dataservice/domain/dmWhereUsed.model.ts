@@ -16,5 +16,5 @@ export interface DmWhereUsed extends DomainBase {
     critTaskSerial?: string;
     paramTypeCode?: string;
     attachBarName?: string;
-    moduleSn?: string;
+    seqSuppNum?: string;
 }

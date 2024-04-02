@@ -178,13 +178,13 @@ export function storeState(dataGrid: dxDataGrid, setter: (state: any) => void) {
 }
 
 export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum: string, critTaskSerial: string, 
-    attachBarName: string, moduleSn: string | number) : AdditionalDmWhereUsedData {
+    attachBarName: string, seqSuppNum: string | number) : AdditionalDmWhereUsedData {
     let additionalDmWhereUsedData : AdditionalDmWhereUsedData = {
         paramTypeCode: paramTypeCode,
         partAssetNum: partAssetNum,
         critTaskSerial: critTaskSerial,
         attachBarName: attachBarName,
-        moduleSn: moduleSn.toString()
+        seqSuppNum: seqSuppNum.toString()
     };
     return additionalDmWhereUsedData;
 }
