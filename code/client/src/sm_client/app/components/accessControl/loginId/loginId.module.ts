@@ -15,6 +15,7 @@ import { LoginIdProjectAccessModule } from "./loginIdProjectAccess/loginIdProjec
 import { LoginIdQueryModule } from "./loginIdQuery/loginIdQuery.module";
 import { LoginIdSupplierAccessModule } from "./loginIdSupplierAccess/loginIdSupplierAccess.module";
 import { SecurityGroupListModule } from "./securityGroupList/securityGroupList.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
@@ -31,6 +32,7 @@ import { SecurityGroupListModule } from "./securityGroupList/securityGroupList.m
         LoginIdProgramCodeAccessModule,
         SecurityGroupListModule,
         ExportLicenseListModule,
+        TipAttributeDirectivesModule,
         UIRouterModule.forChild({
             states: [
               loginIdState
