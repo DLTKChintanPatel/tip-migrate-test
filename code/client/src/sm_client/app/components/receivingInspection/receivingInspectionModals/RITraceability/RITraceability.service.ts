@@ -113,19 +113,19 @@ export class RITraceabilityService {
                 "alignment":    "center",
                 "dataField":    "custom1",
                 "allowEditing": true,
-                "caption":      riSetup.custom1Label || 'Custom 1'
+                "caption":      riSetup.custom1Label || lang['CUSTOM1_LABEL']
             },
             {
                 "alignment":    "center",
                 "dataField":    "custom2",
                 "allowEditing": true,
-                "caption":      riSetup.custom2Label || 'Custom 2'
+                "caption":      riSetup.custom2Label || lang['CUSTOM2_LABEL']
             },
             {
                 "alignment":    "center",
                 "dataField":    "custom3",
                 "allowEditing": true,
-                "caption":      riSetup.custom3Label || 'Custom 3'
+                "caption":      riSetup.custom3Label || lang['CUSTOM3_LABEL']
             },
         ];
         return columns;
