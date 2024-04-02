@@ -3137,8 +3137,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncIdentificationService.getItemMaster(params).subscribe(data => {
                 if (data.itemMaster) {
                     this.partInfoFromItemMaster(data.itemMaster, modLink);
+                } else {
+                    this.partInfoFromItemMaster({partNumber: partNumber});
                 }
             });
+        } else {
+            this.partInfoFromItemMaster({});
         }
     }
 
@@ -4874,6 +4878,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.siteCode = "";
         this.lookUpUIElementById.get("ncSupplier").isReadOnly = this.ncType.lockSupplierFld === 'T' ? true : false;
         this.lookUpUIElementById.get("siteCode").isReadOnly = this.lookUpUIElementById.get("ncSupplier").isReadOnly == true ? true : false;
+        this.loadPartNumberDetails(null);
     }
 
     poValidationSuccess(data: PartNumberResponseDTO): void {
@@ -4897,6 +4902,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.lookUpUIElementById.get("ncSupplier").isReadOnly = this.lookUpUIElementById.get("ncSupplier").isVisible == true ? true : this.lookUpUIElementById.get("ncSupplier").isReadOnly;
         this.lookUpUIElementById.get("siteCode").isReadOnly = this.lookUpUIElementById.get("siteCode").isVisible == true ? true : this.lookUpUIElementById.get("siteCode").isReadOnly;
         this.isPoValid = true;
+        this.loadPartNumberDetails(this.ncRecord.ncPn);
     }
 
     setTraceabilityDisabled(data: PartNumberResponseDTO): void {
@@ -7200,6 +7206,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncIdentificationService.getItemMaster(params).subscribe(data =>{
                     if (data.itemMaster) {
                         this.partInfoFromItemMaster(data.itemMaster, null, data.flowableCustomElements);
+                    } else {
+                        this.partInfoFromItemMaster({partNumber: this.ncRecord.ncPn});
                     }
                 } );
             } else {
