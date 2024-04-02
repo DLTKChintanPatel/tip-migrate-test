@@ -417,6 +417,7 @@ public class NcTypeExtDTO {
     private String dispositionDesc;
     private String editOwnerWoReverse;
     private String validateResponsibleUser;
+    private String dfltCustomerReportableVal;
     private String forceCustNcNum;
     private String forceSalesOrderNum;
     private String forceSalesOrderLineNum;
@@ -3668,6 +3669,14 @@ public class NcTypeExtDTO {
 
     public void setValidateAssignedToDueDateWcl(String validateAssignedToDueDateWcl) {
         this.validateAssignedToDueDateWcl = validateAssignedToDueDateWcl;
+    }
+
+    public String getDfltCustomerReportableVal() {
+        return dfltCustomerReportableVal;
+    }
+
+    public void setDfltCustomerReportableVal(String dfltCustomerReportableVal) {
+        this.dfltCustomerReportableVal = dfltCustomerReportableVal;
     }
     
     public String getForceCustNcNum() {
