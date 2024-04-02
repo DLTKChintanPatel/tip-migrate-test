@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.QueryDeleteRequestDTO;
@@ -165,13 +166,13 @@ public class QueryService {
             RiSetup riSetup = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());
             List<QFieldDTO> updateRIFields = temp.stream().map(item -> {
                 if (item.getId() == RI_CUSTOM_FIELD_IDS.get("CUSTOM1")) {
-                    item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom1Label()) ? "Custom 1" : riSetup.getCustom1Label());
+                    item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom1Label()) ? PropertyUtil.getString("CUSTOM1_LABEL") : riSetup.getCustom1Label());
                 }
                 if (item.getId() == RI_CUSTOM_FIELD_IDS.get("CUSTOM2")) {
-                    item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom2Label()) ? "Custom 2" : riSetup.getCustom2Label());
+                    item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom2Label()) ? PropertyUtil.getString("CUSTOM2_LABEL") : riSetup.getCustom2Label());
                 }
                 if (item.getId() == RI_CUSTOM_FIELD_IDS.get("CUSTOM3")) {
-                    item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom3Label()) ? "Custom 3" : riSetup.getCustom3Label());
+                    item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom3Label()) ? PropertyUtil.getString("CUSTOM3_LABEL") : riSetup.getCustom3Label());
                 }
 
                 return item;

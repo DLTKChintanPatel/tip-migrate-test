@@ -11868,3 +11868,6 @@ NC_DESC_NOT_ENTERED=A Nonconformance Description has not been entered for line: 
 NC_INVEST_NOT_ENTERED=An Investigation has not been entered for line: %1%. \n Do you wish to continue?
 QTY_OF_TRACEABLE_IS_GREATER_THAN_ORIGINALLY_ALLOCATED = The quantity on the traceable is greater than the quantity of the original lot allocated to the NC record.
 PLEASE_ENTER_A_VALID_CAUSE_CODE_FOR_LINE=Please enter a valid Cause Code for Line
+CUSTOM1_LABEL = CUSTOM1
+CUSTOM2_LABEL = CUSTOM2
+CUSTOM3_LABEL = CUSTOM3
