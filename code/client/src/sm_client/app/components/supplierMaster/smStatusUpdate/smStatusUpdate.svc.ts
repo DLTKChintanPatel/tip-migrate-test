@@ -26,12 +26,16 @@ export class SmStatusUpdateService {
                 "dataField":    'supplierStatus',
                 "caption":      lang['SM_SUPPLIER_STATUS'],
                 "cellTemplate": (container, options) => {
-                    $(container)[0].innerText = options.data.supplierStatus ? options.data.supplierStatus : "";
+                    $(container)[0].innerText = options.data.statusDescription ? options.data.supplierStatus + ' - ' + options.data.statusDescription : options.data.supplierStatus;
                 },
                 "lookup": {
                     "dataSource":  statusCodes,
                     "valueExpr":   'supplierStatus',
-                    "displayExpr": 'supplierStatus'
+                    "displayExpr": (item) => {
+                        if (item) {
+                            return item.supplierStatus + (item.statusDesc ? " - " + item.statusDesc : "");
+                        }
+                    }
                 },
             },
             {

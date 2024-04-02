@@ -289,7 +289,9 @@ public class NonconformanceTaskService {
         } else {
             response.setNcRecord(ncRecord);
         }
-
+        if (response.getNcRecord() != null) {
+            response.getNcRecord().setAssignedToName(nonconformanceService.getLoginIdOrApprovalGroupDescription(response.getNcRecord().getNcWhoResp(), request.getBusinessUnit()));
+        }
         return response;
     }
     

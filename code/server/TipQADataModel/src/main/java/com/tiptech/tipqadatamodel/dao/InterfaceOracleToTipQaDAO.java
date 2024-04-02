@@ -4831,6 +4831,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     //hostRecordDate = (Date) queryResult[0];
                     List<Date> hostRecordDateList = new ArrayList<>();
                     hostRecordDateList.add((Date) queryResult[0]);
+                    String asnFlag = "N";
                     if(!isSalesOrder) {
                         BigDecimal releaseNum = (BigDecimal) queryResult[6];
                         BigDecimal lineNumber = (BigDecimal) queryResult[4];
@@ -4842,6 +4843,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgReceiver.setLineNumber(isNull(lineNumber) ? null : lineNumber.longValue());
                         stgReceiver.setInspOrigin("R");
                         hostRecordDateList.add((Date) queryResult[10]);
+                        asnFlag = (String) queryResult[33];
                     } else {
                         stgReceiver.setReleaseNum( Long.parseLong(queryResult[5].toString()));
                         BigDecimal orderNumber = (BigDecimal) queryResult[3];
@@ -4856,7 +4858,17 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     hostRecordDate = dateUtils.getGreatestDate(hostRecordDateList);
 
                     stgReceiver.setReceiptNum((String) queryResult[1]);
-                    String receiverNum = (String) queryResult[2];
+                    String receiverNum;
+                    if ("Y".equals(asnFlag)) {
+                        Long asnRowNumber = getAsnReceiverRowNumber(sessionFactoryORA, (BigDecimal) queryResult[8], (BigDecimal) queryResult[27]);
+                        if (asnRowNumber != null) {
+                            receiverNum = stgReceiver.getReceiptNum().concat("-AS").concat(String.valueOf(asnRowNumber));
+                        } else {
+                            receiverNum = (String) queryResult[2];
+                        }
+                    } else{
+                        receiverNum = (String) queryResult[2];
+                    }
 
                     if(isSalesOrder) {
                         salesOrderIndex = 1;
@@ -5041,6 +5053,34 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return  null;
     }
 
+    private Long getAsnReceiverRowNumber(SessionFactory sessionFactoryORA, BigDecimal hostOrderNumber, BigDecimal poHeaderId) throws Exception {
+        Session session = null;
+        try {
+            session = sessionFactoryORA.openSession();
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("select ROW_NUM_VALUE " +
+                    " from (select TRANSACTION_ID, ROWNUM as ROW_NUM_VALUE " +
+                    "       from (select TRANSACTION_ID " +
+                    "             from APPS.RCV_TRANSACTIONS RCV2 " +
+                    "             where PO_HEADER_ID = :poHeaderId " +
+                    "             order by RCV2.CREATION_DATE ASC) RNLU) RNV " +
+                    " where RNV.TRANSACTION_ID = :hostOrderNumber ");
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("poHeaderId", poHeaderId);
+            query.setParameter("hostOrderNumber", hostOrderNumber);
+            List<BigDecimal> hostRecords = query.list();
+            if (hostRecords != null && !hostRecords.isEmpty()) {
+                return hostRecords.get(0).longValue();
+            }
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+
+        return  null;
+    }
+
     private String getReceiverViewColums(String viewName) {
         StringBuilder viewColumns = new StringBuilder(1024);
         if("TIPQA_RECEIVER_V".equals(viewName)) {
@@ -5076,7 +5116,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             viewColumns.append(" PO_LINE_LOCATION_ID, ");
             viewColumns.append(" WORK_ORDER, ");
             viewColumns.append(" STEP_ORDER, ");
-            viewColumns.append(" STEP_ORDER_DESC ");
+            viewColumns.append(" STEP_ORDER_DESC, ");
+            viewColumns.append(" ASN_FLAG ");
         } else if("TIPQA_INTERNAL_RECEIVER_V".equals(viewName)) {
             viewColumns.append(" LAST_UPDATE_DATE, ");
             viewColumns.append(" RECEIPT_NUM, ");
