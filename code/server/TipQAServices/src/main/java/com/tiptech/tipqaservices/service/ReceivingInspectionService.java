@@ -2911,42 +2911,9 @@ public class ReceivingInspectionService {
              *
              */
             List<InspectionPlanDTO> res = getCriteriaList(session, buList, riSetup, riRecord, "T".equals(req.getFaiIncomplete()), isFromInterface);
-            if(res == null || res.isEmpty()) {
-                // get default?
-                if("T".equals(riSetup.getUseDefIfnoCrit())) {
-                    InspectionPlanRequestDTO critReq = new InspectionPlanRequestDTO();
-                    critReq.setPartNumber(riRecord.getPartNumber());
-                    critReq.setPartRev(riRecord.getPartRevision());
-                    critReq.setSupplier(riRecord.getSupplier());
-                    critReq.setSiteCode(riRecord.getSiteCode());
-                    critReq.setPoNumber(riRecord.getPoNumber());
-                    critReq.setPoLine(riRecord.getLineNumber());
-                    critReq.setManufacturer(riRecord.getManufacturer());
-                    critReq.setCustomer(riRecord.getCustomerNumber());
-                    critReq.setPartGroup(partGroup);
-                    critReq.setCommodity(commRefNum);
-                    String parentBu = isNullorEmpty(gBusinessUnit.getParentBu())? businessUnit : gBusinessUnit.getParentBu();
-                    res = receivingDAO.getInspectionPlanForDefaultCriteria(session, buList, parentBu, riSetup.getIgnorePartRev(), critReq);
-                } else {
-                    StringBuilder sb = new StringBuilder(184);
-                    if(StringUtils.isNotEmpty(riSetup.getNoCritCmnt1())) {
-                        sb.append(riSetup.getNoCritCmnt1());
-                    }
-                    if(StringUtils.isNotEmpty(riSetup.getNoCritCmnt2())) {
-                        if(sb.length() > 0) {
-                            sb.append("\n");
-                        }
-                        sb.append(riSetup.getNoCritCmnt2());
-                    }
-                    if(StringUtils.isNotEmpty(riSetup.getNoCritCmnt3())) {
-                        if(sb.length() > 0) {
-                            sb.append("\n");
-                        }
-                        sb.append(riSetup.getNoCritCmnt3());
-                    }
-                    response.setMessage(sb.toString());
-                    return response;
-                }
+            response = checkIfInspectionPlanDTOisEmptyOrNot(res, riSetup, riRecord, gBusinessUnit, businessUnit, session, buList, itemMaster);
+            if(!isNullorEmpty(response.getMessage())) {
+                return response;
             }
 
             String busUnit;
@@ -3032,6 +2999,48 @@ public class ReceivingInspectionService {
 
         response.setRiCriteriaRecords(recList);
 
+        return response;
+    }
+
+    private RICriteriaListResponseDTO checkIfInspectionPlanDTOisEmptyOrNot(List<InspectionPlanDTO> res, RiSetup riSetup, RiRecord riRecord, GBusinessUnit gBusinessUnit, String businessUnit, Session session, List<String> buList, GItemMaster itemMaster) {
+       RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
+        if(res == null || res.isEmpty()) {
+            // get default?
+            if("T".equals(riSetup.getUseDefIfnoCrit())) {
+                InspectionPlanRequestDTO critReq = new InspectionPlanRequestDTO();
+                critReq.setPartNumber(riRecord.getPartNumber());
+                critReq.setPartRev(riRecord.getPartRevision());
+                critReq.setSupplier(riRecord.getSupplier());
+                critReq.setSiteCode(riRecord.getSiteCode());
+                critReq.setPoNumber(riRecord.getPoNumber());
+                critReq.setPoLine(riRecord.getLineNumber());
+                critReq.setManufacturer(riRecord.getManufacturer());
+                critReq.setCustomer(riRecord.getCustomerNumber());
+                critReq.setPartGroup(itemMaster.getPartGroup());
+                critReq.setCommodity(itemMaster.getCommRefNum());
+                String parentBu = isNullorEmpty(gBusinessUnit.getParentBu())? businessUnit : gBusinessUnit.getParentBu();
+                res = receivingDAO.getInspectionPlanForDefaultCriteria(session, buList, parentBu, riSetup.getIgnorePartRev(), critReq);
+            } else {
+                StringBuilder sb = new StringBuilder(184);
+                if(StringUtils.isNotEmpty(riSetup.getNoCritCmnt1())) {
+                    sb.append(riSetup.getNoCritCmnt1());
+                }
+                if(StringUtils.isNotEmpty(riSetup.getNoCritCmnt2())) {
+                    if(sb.length() > 0) {
+                        sb.append("\n");
+                    }
+                    sb.append(riSetup.getNoCritCmnt2());
+                }
+                if(StringUtils.isNotEmpty(riSetup.getNoCritCmnt3())) {
+                    if(sb.length() > 0) {
+                        sb.append("\n");
+                    }
+                    sb.append(riSetup.getNoCritCmnt3());
+                }
+                response.setMessage(sb.toString());
+                return response;
+            }
+        }
         return response;
     }
 
