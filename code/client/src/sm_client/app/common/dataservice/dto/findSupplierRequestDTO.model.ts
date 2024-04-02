@@ -20,5 +20,4 @@ export interface FindSupplierRequestDTO extends BaseRequestDTO {
     subtierType?: string;
     useReqBuOnly?: boolean;
     calibrationSupplier?: string;
-    suppressEscalationEmail?: string;
 }

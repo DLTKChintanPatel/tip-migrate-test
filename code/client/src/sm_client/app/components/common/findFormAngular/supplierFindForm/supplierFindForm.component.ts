@@ -149,7 +149,6 @@ export class SupplierFindFormComponent implements OnInit {
             mrpStatus:            this.findFormData.mrpStatus,
             mfgOnly:              this.findFormData.mfgOnly == true ? 'T' : (this.findFormData.mfgOnly == false ? 'F' : this.findFormData.mfgOnly),
             calibrationSupplier:  this.findFormData.calibrationSupplier == true ? 'T' : (this.findFormData.calibrationSupplier == false ? 'F' : this.findFormData.calibrationSupplier),
-            suppressEscalationEmail: this.findFormData.suppressEscalationEmail == true ? 'T' : (this.findFormData.suppressEscalationEmail == false ? 'F' : this.findFormData.suppressEscalationEmail),
             parentSupplierId:     this.findFormData.parentSupplierId,
             businessUnit:         this.userData.businessUnit,
             subtierType:          null,
@@ -218,7 +217,6 @@ export class SupplierFindFormComponent implements OnInit {
         this.siteReturn = siteReturn;
         this.findFormData.mfgOnly = undefined;
         this.findFormData.calibrationSupplier = undefined;
-        this.findFormData.suppressEscalationEmail = undefined;
         this.mfgReadOnly = false;
         this.readOnlySupplierAndSite = false;
         if (params ) {
@@ -269,7 +267,6 @@ type FindFormDataType = {
     supplierSiteCodeMap?:  string;
     useReqBuOnly?:  boolean;
     calibrationSupplier?: boolean;
-    suppressEscalationEmail?: boolean;
 }
 
 type SupplierDetailsType = {

@@ -482,13 +482,6 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR.CALIBRATION_SUPPLIER = :calibrationSupplier) \n");
                             }
                         }
-                        if (!StringHelper.isNullorEmpty(req.getSuppressEscalationEmail())){
-                            if (req.getSuppressEscalationEmail().contains("%")){
-                                query.append(" AND (G_VENDOR.SUPPRESS_ESCALATION_EMAIL like :suppressEscalationEmail) \n");
-                            } else {
-                                query.append(" AND (G_VENDOR.SUPPRESS_ESCALATION_EMAIL = :suppressEscalationEmail) \n");
-                            }
-                        }
                         query.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "G_VENDOR_SITES", "V_NUMBER", "SITE_CODE", true));
                         query.append(" AND G_VENDOR.R_STATUS = 'A' \n" +
                         " AND G_VENDOR_SITES.R_STATUS = 'A' \n" +
@@ -568,10 +561,6 @@ public class GVendorDAO extends BaseDAO{
 
             if(!StringHelper.isNullorEmpty(req.getCalibrationSupplier())){
                 sql.setParameter("calibrationSupplier", req.getCalibrationSupplier());
-            }
-
-            if(!StringHelper.isNullorEmpty(req.getSuppressEscalationEmail())){
-                sql.setParameter("suppressEscalationEmail", req.getSuppressEscalationEmail());
             }
 
             List<Object[]> supplierList = sql.list();
@@ -749,13 +738,6 @@ public class GVendorDAO extends BaseDAO{
                                 query.append(" AND (G_VENDOR.CALIBRATION_SUPPLIER = :calibrationSupplier) \n");
                             }
                         }
-                        if (!StringHelper.isNullorEmpty(req.getSuppressEscalationEmail())){
-                            if (req.getSuppressEscalationEmail().contains("%")){
-                                query.append(" AND (G_VENDOR.SUPPRESS_ESCALATION_EMAIL like :suppressEscalationEmail) \n");
-                            } else {
-                                query.append(" AND (G_VENDOR.SUPPRESS_ESCALATION_EMAIL = :suppressEscalationEmail) \n");
-                            }
-                        }
 
                         query.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "G_VENDOR_SITES","V_NUMBER", "SITE_CODE", false));
                         query.append(" AND G_VENDOR.R_STATUS = 'A' \n" +
@@ -836,10 +818,6 @@ public class GVendorDAO extends BaseDAO{
 
             if(!StringHelper.isNullorEmpty(req.getCalibrationSupplier())){
                 sql.setParameter("calibrationSupplier", req.getCalibrationSupplier());
-            }
-
-            if(!StringHelper.isNullorEmpty(req.getSuppressEscalationEmail())){
-                sql.setParameter("suppressEscalationEmail", req.getSuppressEscalationEmail());
             }
 
             List<Object[]> supplierList = sql.list();
