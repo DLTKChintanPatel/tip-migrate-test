@@ -139,19 +139,13 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
             this.rskTypeListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
         };
 
-        gridConfig.onSelectionChanged = (e) => {
-            if (!this.domain.recordEdited) {
-                this.domain.currentSelectedRecord = e.selectedRowsData[0];
-            } 
-        }
-
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navigateToActivationTab();
                 } else {
-                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentSelectedRecord = lodash.cloneDeep(e.data);
                     this.domain.currentRecordIndex = this.domain.rskTypeGridResults.findIndex(row => {
                         return row.type == e.data.type && row.typeRev == e.data.typeRev && row.businessUnit == e.data.businessUnit;
                     });

@@ -471,10 +471,12 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                 this.domain.savedSelectedListRow = lodash.cloneDeep(this.domain.selectedListRow);
                 this.domain.savedCurrentGridResults = lodash.cloneDeep(this.domain.currentGridResults);
                 this.domain.savedIpTypeParamsGridData = lodash.cloneDeep(this.domain.ipTypeParamsGridData);
+                this.domain.savedGridSettings = lodash.cloneDeep(this.domain.gridSettings);
                 this.domain.showIpTypeHistory = true;
                 this.domain.ipTypeParamsGridData = data.types ? data.types : [];
                 this.domain.selectedListRow = {};
                 this.resetFlags();
+                this.domain.ipTypeParamsGridDataSource.refreshMapSource();
                 this.uiRouter.stateService.go('app.iptypeparams.iptypeparamslist', {},  { "reload": 'app.iptypeparams.iptypeparamslist' });
             }
         });
@@ -486,6 +488,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         this.domain.selectedListRow = lodash.cloneDeep(this.domain.savedSelectedListRow);
         this.domain.currentGridResults = lodash.cloneDeep(this.domain.savedCurrentGridResults);
         this.domain.ipTypeParamsGridData = lodash.cloneDeep(this.domain.savedIpTypeParamsGridData);
+        this.domain.gridSettings = lodash.cloneDeep(this.domain.savedGridSettings);
         this.domain.originalRecord = null;
         this.domain.dispatchEvent('IP_SHOW_HISTORY_CHANGED');
     }

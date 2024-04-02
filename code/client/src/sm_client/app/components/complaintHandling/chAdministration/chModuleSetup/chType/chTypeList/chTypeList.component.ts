@@ -47,7 +47,6 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
         });
 
         this.subscribeToEventQueueService(this.domain, 'CH_SHOW_HISTORY_CHANGED', () => {
-            this.chTypeFilter();
             this.chTypeListDataGrid.getGridInstance().refresh();
             this.changeSelectedRow();
         });
@@ -133,7 +132,7 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
                 if (gridDoubleClick(e)) {
                     this.navToActivationTab();
                 } else {
-                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentSelectedRecord = lodash.cloneDeep(e.data);
                     this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     this.domain.currentRecordIndex = this.domain.chTypeGridData.findIndex(record => record.chTypePk == e.data.chTypePk);
                     this.changeSelectedRow();
