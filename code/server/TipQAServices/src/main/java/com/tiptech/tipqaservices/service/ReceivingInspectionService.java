@@ -2629,6 +2629,7 @@ public class ReceivingInspectionService {
         Date now = utilDAO.getCurrentUTCDate();
 
         boolean doSave = false;
+        boolean isRiNumResultEmpty = (riResultDAO.getRiNumResults(req.getRisn(), req.getBusinessUnit()).size() == 0) && !req.isInitialize();
         if(req.isInitialize() || req.isPreview()) {
             doSave = req.isInitialize();
 
