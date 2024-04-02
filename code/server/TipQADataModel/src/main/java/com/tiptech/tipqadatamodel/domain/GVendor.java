@@ -62,6 +62,8 @@ public class GVendor  extends DomainBase {
      private String riActivity;
      private String poActivity;
      private String ncActivity;
+     private String calibrationSupplier;
+     private String suppressEscalationEmail;
  
     public GVendor() {
     }
@@ -491,5 +493,21 @@ public class GVendor  extends DomainBase {
 
     public void setNcActivity(String ncActivity) {
         this.ncActivity = ncActivity;
+    }
+
+    public String getCalibrationSupplier() {
+        return calibrationSupplier;
+    }
+
+    public void setCalibrationSupplier(String calibrationSupplier) {
+        this.calibrationSupplier = calibrationSupplier;
+    }
+
+    public String getSuppressEscalationEmail() {
+        return suppressEscalationEmail;
+    }
+
+    public void setSuppressEscalationEmail(String suppressEscalationEmail) {
+        this.suppressEscalationEmail = suppressEscalationEmail;
     }
 }

@@ -56,6 +56,8 @@ public class SmCreateOrUpdateRequestDTO {
     private BigDecimal VPercentGoal;
     private BigDecimal VNumberGoal;
     private boolean acceptWarning;
+    private String calibrationSupplier;
+    private String suppressEscalationEmail;
 
     public BigDecimal getVPercentGoal() {
         return VPercentGoal;
@@ -316,6 +318,22 @@ public class SmCreateOrUpdateRequestDTO {
 
     public void setAcceptWarning(boolean acceptWarning) {
         this.acceptWarning = acceptWarning;
+    }
+
+    public String getCalibrationSupplier() {
+        return calibrationSupplier;
+    }
+
+    public void setCalibrationSupplier(String calibrationSupplier) {
+        this.calibrationSupplier = calibrationSupplier;
+    }
+
+    public String getSuppressEscalationEmail() {
+        return suppressEscalationEmail;
+    }
+
+    public void setSuppressEscalationEmail(String suppressEscalationEmail) {
+        this.suppressEscalationEmail = suppressEscalationEmail;
     }
 
     public boolean validate() throws Exception {
