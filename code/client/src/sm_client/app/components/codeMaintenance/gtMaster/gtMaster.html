@@ -30,7 +30,7 @@
                     (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
                 <button id='gtMasterButton14' class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.businessUnit != userData.businessUnit"
                     [hidden]="domain.currentSelectedRecord?.rstatus != 'I'" (click)="reactivateSegment()"> {{vari[0].REACTIVATE }} </button>
-                <button id='gtMasterButton15' class="btn" title="Report" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button id='gtMasterButton15' class="btn" title="Report" [disabled]="!(domain.currentSelectedRecord && domain.currentSelectedRecord.toolNum)" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
