@@ -53,7 +53,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
     }
 
     setRecord(record: ChType): void {
-        this.domain.currentSelectedRecord = record;
+        this.domain.currentSelectedRecord = lodash.cloneDeep(record);
         this.setAccess();
         this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
         this.domain.dispatchEvent('CH_TYPE_RECORD_CHANGED');

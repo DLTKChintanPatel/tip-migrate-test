@@ -68,6 +68,7 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
     savedSelectedListRow: IpType;
     savedCurrentGridResults: IpType[];
     savedIpTypeParamsGridData: IpType[];
+    savedGridSettings: any;
 
     constructor () {
         super();
@@ -111,6 +112,7 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
         this.savedSelectedListRow = {};
         this.savedIpTypeParamsGridData = [];
         this.savedCurrentGridResults = [];
+        this.savedGridSettings = {};
     }
 
     onBusinessUnitUpdated(userData: any) {
