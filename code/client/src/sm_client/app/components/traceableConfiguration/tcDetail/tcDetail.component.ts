@@ -53,6 +53,7 @@ import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
 import { WorkOrderQueryResult } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model';
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
+import { stringifyWithCircularReference } from 'src/sm_client/app/utils/stringUtils';
 import { isValueInList } from 'src/sm_client/app/utils/listUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
@@ -1155,7 +1156,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.upperLevelTextArea = {
             "id":            "upperLevelTextArea",
             "isReadOnly":    this.isUpperCommentReadOnly(),
-            "dataSource":    this,
+            "dataSource":    this.domain,
             "bindValue":     "upperLevelComments",
             "ngChangeEvent": "updateUpperLevelCommentsText"
         };
@@ -1303,7 +1304,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             });
             // }
 
-            let element = this.lookUpUIElementById.get('lowerLevelComments');
+            let element = this.lookUpUIElementById?.get('lowerLevelComments');
             element.isReadOnly = this.isLowerCommentReadOnly();
         };
 
@@ -5654,7 +5655,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         let upperLevelElementIdList = [];
         let lowerLevelElementIdList = [];
         if (this.lookUpUIElementById) {
-            for (let key of this.lookUpUIElementById.keys()) {
+            this.lookUpUIElementById.forEach((value, key) => {
                 if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
                     let upperLevelElement = this.upperLevelView.find(item => item.elementId && item.elementId == key);
                     let lowerLevelElement = this.lowerLevelView.find(item => item.elementId && item.elementId == key);
@@ -5665,7 +5666,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         lowerLevelElementIdList.push(this.lookUpUIElementById.get(key).elementId);
                     }
                 }
-            }
+            })
         }
         if (this.snUpperLevel && this.snUpperLevel.ulsn) {
             let params = {
@@ -5989,7 +5990,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         let upperLevelView = uiLayoutUtils.getViewWithoutDataSources(this.upperLevelView,true);
         let lowerLevelView = uiLayoutUtils.getViewWithoutDataSources(this.lowerLevelView,true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "upperLevelView": upperLevelView, "lowerLevelView": lowerLevelView };
-        let uiLayoutString = JSON.stringify(uiLayout);
+        let uiLayoutString = stringifyWithCircularReference(uiLayout);
         let params = {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,

@@ -40,6 +40,23 @@ export function isNumericString(str): boolean {
            !isNaN(parseFloat(str)) // ...and ensure strings of whitespace fail
 }
 
+// Will return JSON.stringify of object with circular reference.
+export function stringifyWithCircularReference(obj): string {
+    let cache = [];
+        let str = JSON.stringify(obj, function(key, value){
+            if(typeof value === "object" && value !== null) {
+                if(cache.indexOf(value) !== -1) {
+                    // Circular Reference Found
+                    return;
+                }
+                cache.push(value);
+            }
+            return value;
+        });
+        cache = null;
+        return str;
+}
+
 export function areNonEmptyEqualStrings(a: string, b:string): boolean {
     return !isNullOrEmptyString(a) && !isNullOrEmptyString(b) && a === b;
 }
