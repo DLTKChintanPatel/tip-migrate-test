@@ -346,6 +346,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldReadOnly);
+
             elementToView.attachmentSaveEvent = this.attachmentbarWithTextareaSegmentModified.bind(this);
         }
     }
