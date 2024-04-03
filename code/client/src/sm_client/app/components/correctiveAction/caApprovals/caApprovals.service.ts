@@ -72,7 +72,8 @@ export class CaApprovalsService {
                 "alignment":    'center',
                 "dataField":    'presp',
                 "dataType":     'string',
-                "caption":      lang["RESPONSIBLE_APPRO"]
+                "caption":      lang["RESPONSIBLE_APPRO"],
+                "cellTemplate": "prespDrillDown"
             },
             {
                 "alignment": 'center',
@@ -84,7 +85,8 @@ export class CaApprovalsService {
                 "alignment":    'center',
                 "dataField":    'approvedby',
                 "dataType":     'string',
-                "caption":      lang["APPROVED_BY"]
+                "caption":      lang["APPROVED_BY"],
+                "cellTemplate": "approvedbyDrillDown"
             },
             {
                 "alignment": 'center',
