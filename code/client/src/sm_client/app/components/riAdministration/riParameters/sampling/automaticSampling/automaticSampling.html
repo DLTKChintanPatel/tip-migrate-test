@@ -135,6 +135,7 @@
                         <select id='automaticSamplingDropdown3' [disabled]="isFieldDisabled() || isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.initMinorSampLvl1916" class="form-control"
                              style="width: 50%;"
                             (focus)="helpModalListener(vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MILSTD1916_SAMPLE_METHOD_FOR_MINOR_CRITICALITY, 'Initial_Default_Sample_MIL', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:12')" >
+                        <option [ngValue]="null"></option>
                         <option *ngFor="let type of initMinorSampLvl1916Options" [value]="type.level">{{type.label}}</option>
                         </select>
                     </div>
@@ -145,6 +146,7 @@
                         <select id='automaticSamplingDropdown4' [disabled]="isFieldDisabled() || isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.initMajorSampLvl1916" class="form-control"
                              style="width: 50%;"
                             (focus)="helpModalListener(vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MILSTD1916_SAMPLE_METHOD_FOR_MAJOR_CRITICALITY, 'Initial_Default_Sample_MIL', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:13')" >
+                        <option [ngValue]="null"></option>
                         <option *ngFor="let type of initMajorSampLvl1916Options" [value]="type.level">{{type.label}}</option>
                         </select>
                     </div>
