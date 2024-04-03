@@ -11,7 +11,7 @@ import $log from 'hlog';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import lodash from 'lodash';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
-import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyString } from '../../utils/objectUtils';
+import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyZeroAsNotNull } from '../../utils/objectUtils';
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { frmtDateToDate } from '../../utils/dateUtils';
@@ -2231,6 +2231,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         });
     }
 
+    hasEmptySerials() : boolean {
+        if(isNullOrEmptyZeroAsNotNull(this.keyDataModifiedRow.serialNum)) {
+            this.tipSharedService.messageDialogBoxService.show("ENTER_SN_NUMBER", this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        }
+        return false;
+    }
+
     modifyKeyDataClickCancel(): void {
         hideModal('#modifyKeyDataModal');
         this.unlockNc(this.domain.ncData.ncsn, false);
@@ -2393,7 +2401,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     saveKeyData(): void {
-        if (this.canSaveKeyData()) {
+        if (!this.hasEmptySerials() && this.canSaveKeyData()) {
             for (let i = 0; i < this.keyDataCurrentData.length; i++) {
                 if (this.keyDataCurrentData[i].index === this.keyDataModifiedRow.index) {
                     this.keyDataCurrentData[i] = lodash.cloneDeep(this.keyDataModifiedRow);
