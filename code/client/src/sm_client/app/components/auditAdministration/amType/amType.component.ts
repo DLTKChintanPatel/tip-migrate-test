@@ -365,8 +365,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.auditTypeCode
-                , null, 
-            null, "AM Type Comments", null);
+                , null, null, "AM Type Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
