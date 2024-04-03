@@ -650,6 +650,10 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.domain.headerInfo.ncsn = rowData.ncsn;
             this.domain.headerInfo.ncSubscriptionNcsn = rowData.ncsn;
             this.domain.headerInfo.keyDataNcsn = rowData.ncsn;
+            this.domain.headerInfo.ncQtyNc = rowData.ncQtyNc;
+            this.domain.headerInfo.ncRecNum = rowData.ncRecNum;
+            this.domain.headerInfo.ncPn = rowData.ncPn;
+            this.domain.headerInfo.workOrder = rowData.workOrder;
         }
     }
 
