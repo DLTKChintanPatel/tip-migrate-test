@@ -333,6 +333,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         );
         this.ipInspectInspectionGridConfig = this.getGridConfig( this.vari[0] );
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
+        this.changeSelectedRow();
     }
 
     activate () {
@@ -777,6 +778,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             this.checkSkillValidation(params);
                         }
                     }
+                    e.component.selectRows([ e.row.data ], false);
                 };
             }
         };
@@ -1487,6 +1489,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.image = this.sanitizer.bypassSecurityTrustUrl(objectURL);
         }
         this.tryAutoExpandInstructions();
+        this.changeSelectedRow();
     }
 
     openInsertCriteria () {
