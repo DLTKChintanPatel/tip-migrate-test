@@ -304,7 +304,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         } else if (elementToView.elementType == 'datetime') {
             elementToView.elementType = 'datetimewithstamp';
-            elementToView.startStampClickEventName = 'startStampClickEvent';
+            elementToView.startStampClickEvent = this.startStampClickEvent.bind(this);
         }
 
         if (this.name == "receivingInspectionIdentification") {
@@ -561,7 +561,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         });
     }
 
-    /**Creat custom element data dto for save request*/
+    /**Create custom element data dto for save request*/
     createCustomElemenetDataDto () {
         let customElementDataDTO = [];
         if ( this.domain.customElementData ) {
@@ -576,51 +576,50 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
                 }
             }
             for ( let key in this.domain.customElementData ) {
-                if (!key.includes('ev2') && !key.includes('ev3')) {
+                const parsedKey = parseInt(key);
+                if (!key.includes('ev2') && !key.includes('ev3') && this.domain.lookUpUIElementById.get(parsedKey)) {
                     let data: any = {};
-                    data.elementId = parseInt(key);
-                    if (this.domain.lookUpUIElementById.get(data.elementId)) {
-                        data.guiElementsFk = this.domain.lookUpUIElementById.get(data.elementId).guiElementsPk;
-                        switch ( this.domain.lookUpUIElementById.get(data.elementId).elementType ) {
-                            case 'input':
-                            case 'dropdown':
-                            case 'radiogroup':
-                            case 'receiverInterface':
-                                data.textValue = this.domain.customElementData[key];
-                                break;
-                            case 'checkbox':
-                                data.textValue = (this.domain.customElementData[key] == "T") ? "T" : "F";
-                                break;
-                            case 'textarea':
-                            case 'attachmentbarWithTextarea':
-                                data.memoText = this.domain.customElementData[key];
-                                if (data.memoText != this.domain.lookUpUIElementById.get(data.elementId).memoTextOriginal) {
-                                    data.isMemoTextChanged = true;
-                                } else {
-                                    data.textMtsn = this.domain.lookUpUIElementById.get(data.elementId).textMtsn;
-                                }
-                                if ( this.domain.lookUpUIElementById.get(data.elementId).attachmentSettings && this.domain.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp ) {
-                                    data.attachmentGrp = this.domain.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp;
-                                }
-                                break;
-                            case 'number':
-                                data.numberValue = Number( this.domain.customElementData[key] );
-                                break;
-                            case 'date':
-                            case 'datetime':
-                            case 'datetimewithstamp':
-                                data.dateValue = this.domain.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm( this.domain.customElementData[key], true ) : null;
-                                break;
-                            case 'timeControlled':
-                                data.startTime = this.domain.customElementData[key + 'ev2']? frmtDateToDate( this.domain.customElementData[key + 'ev2'], true ) : null;
-                                data.endTime = this.domain.customElementData[key + 'ev3']? frmtDateToDate( this.domain.customElementData[key + 'ev3'], true ) : null;
-                                data.elapsedTime = this.domain.customElementData[key]? frmtDateToDate( this.domain.customElementData[key], true ) : null;
-                                break;
-                            default:
-                                break;
-                        }
-                        customElementDataDTO.push( data );
+                    data.elementId = parsedKey;
+                    data.guiElementsFk = this.domain.lookUpUIElementById.get(parsedKey).guiElementsPk;
+                    switch ( this.domain.lookUpUIElementById.get(parsedKey).elementType ) {
+                        case 'input':
+                        case 'dropdown':
+                        case 'radiogroup':
+                        case 'receiverInterface':
+                            data.textValue = this.domain.customElementData[key];
+                            break;
+                        case 'checkbox':
+                            data.textValue = (this.domain.customElementData[key] == "T") ? "T" : "F";
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+                            data.memoText = this.domain.customElementData[key];
+                            if (data.memoText != this.domain.lookUpUIElementById.get(parsedKey).memoTextOriginal) {
+                                data.isMemoTextChanged = true;
+                            } else {
+                                data.textMtsn = this.domain.lookUpUIElementById.get(parsedKey).textMtsn;
+                            }
+                            if ( this.domain.lookUpUIElementById.get(parsedKey).attachmentSettings && this.domain.lookUpUIElementById.get(parsedKey).attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = this.domain.lookUpUIElementById.get(parsedKey).attachmentSettings.attachmentGrp;
+                            }
+                            break;
+                        case 'number':
+                            data.numberValue = Number( this.domain.customElementData[key] );
+                            break;
+                        case 'date':
+                        case 'datetime':
+                        case 'datetimewithstamp':
+                            data.dateValue = this.domain.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm( this.domain.customElementData[key], true ) : null;
+                            break;
+                        case 'timeControlled':
+                            data.startTime = this.domain.customElementData[key + 'ev2']? frmtDateToDate( this.domain.customElementData[key + 'ev2'], true ) : null;
+                            data.endTime = this.domain.customElementData[key + 'ev3']? frmtDateToDate( this.domain.customElementData[key + 'ev3'], true ) : null;
+                            data.elapsedTime = this.domain.customElementData[key]? frmtDateToDate( this.domain.customElementData[key], true ) : null;
+                            break;
+                        default:
+                            break;
                     }
+                    customElementDataDTO.push( data );
                 }
             }
         }
@@ -1446,7 +1445,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         this.assignCustomDataToElement(flowableCustomElementsData, "G", true);
     }
 
-    startStampClickEvent(element) {
+    startStampClickEvent(e: Event, element: TipQaUiElement): void {
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
@@ -1777,18 +1776,6 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
             }
             
         });
-    }
-    
-    attachmentModifiedCustomElement(customElement: CustomElementDTO, attachmentGrp: number): void {
-        const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
-        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
-        this.domain.isIdentificationTabEdited = true;
-        if (this.domain.modifiedRiIdentRec.riRecord 
-            && this.domain.modifiedRiIdentRec.riRecord.risn 
-            && this.domain.lockedSn != this.domain.modifiedRiIdentRec.riRecord.risn) {
-            this.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn);
-        }
-        this.valueChanged();
     }
 }
 
