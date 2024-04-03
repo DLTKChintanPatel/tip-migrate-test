@@ -171,15 +171,6 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
         });
     }
 
-    clearSortAndFilter(): void {
-        let dataGrid = this.dataGrid.getGridInstance();
-        if (dataGrid) {
-            dataGrid.clearSorting();
-            dataGrid.clearFilter();
-            this.cmTypeListGridHelper.flashSelectedGridConfig();
-        }
-    }
-
     openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
         this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('CM', businessUnit, selectedModuleType);
     }
