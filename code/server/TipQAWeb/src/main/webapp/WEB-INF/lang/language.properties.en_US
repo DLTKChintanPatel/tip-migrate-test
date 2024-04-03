@@ -11867,3 +11867,4 @@ DATE_OF_SHIPPED=Date of Shipped
 NC_DESC_NOT_ENTERED=A Nonconformance Description has not been entered for line: %1%. \n Do you wish to continue?
 NC_INVEST_NOT_ENTERED=An Investigation has not been entered for line: %1%. \n Do you wish to continue?
 QTY_OF_TRACEABLE_IS_GREATER_THAN_ORIGINALLY_ALLOCATED = The quantity on the traceable is greater than the quantity of the original lot allocated to the NC record.
+ENTERED_CAUSE_CODE_DOES_NOT_APPLY_TO_THIS_SCREEN_PLEASE_ENTER_A_VALID_CAUSE_CODE=Entered Cause Code does not apply to this screen. Please Enter a valid Cause Code.

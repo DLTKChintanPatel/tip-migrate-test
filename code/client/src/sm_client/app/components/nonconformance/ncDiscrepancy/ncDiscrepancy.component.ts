@@ -289,6 +289,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     splittedWarningMsgs: string[];
     prevCauseAttachGrp: number;
     prevCaAttachGrp: number;
+    ncLineItemCauseCodesList: GCauseCodesExtended[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -1269,6 +1270,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             if (selectedCauseCode && isNullOrUndefined(selectedCauseCode.causeLongDesc)) {
                 selectedCauseCode.causeLongDesc = this.ncData.allNcCauseCodes?.find(x => x.causeCode == this.ncLineItem.causeCode)?.causeLongDesc;
             }
+            this.ncLineItemCauseCodesList = this.ncLineItem.ncCauseCodes;
 
             this.ncLineItem.ncPreDispCodes = [];
             if (this.ncData.ncPreDispCodes) {
@@ -1760,6 +1762,17 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             }
             if (this.isRequiredQty("defectQty", this.ncLineItem.defectQty, this.vari[0].DEFECT_QTY_REQUIRED)) {
                 this.checkModifyNcline();
+                return Promise.reject("nclines validation failed");
+            }
+
+            if(!this.validateNCLineCauseCode(this.ncLineItem.causeCode, this.ncLineItemCauseCodesList)) {
+                let warningMessage = this.vari[0].ENTERED_CAUSE_CODE_DOES_NOT_APPLY_TO_THIS_SCREEN_PLEASE_ENTER_A_VALID_CAUSE_CODE + ": " + this.ncLineItem.ncLetter;
+                this.focusId = "causeCode";
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.doFocus();
+                });
+                this.checkModifyNcline();
+                this.checkViewUpdate();
                 return Promise.reject("nclines validation failed");
             }
 
