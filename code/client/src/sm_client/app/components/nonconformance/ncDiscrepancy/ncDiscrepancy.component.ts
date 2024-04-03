@@ -3270,8 +3270,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 e.component.cancelEditData();
                 this.qtyError = true;
                 return;
-            } else if (e.newData.quantity > this.ncRecord.ncQtyNc) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].QUANTITY_NC_FOR_DEFECT_LINE_CANNOT_EXCEED_THE_TOTAL_NONCONFORMING_FOR_THE_DOCUMENT, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (this.isQuantityGreaterThanActualTraceableQty(e.key, e.newData.quantity)) {
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0].QTY_OF_TRACEABLE_IS_GREATER_THAN_ORIGINALLY_ALLOCATED, this.enums.MESSAGE_DIALOG_BOX.OK);
                 e.component.cancelEditData();
                 this.qtyError = true;
                 return;
@@ -4305,7 +4305,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.saveCancelQtyDisable = true;
                 return false;
             } else if (this.qtyError) {
-                this.saveCancelQtyDisable = true;
+                this.cancelQtyEditChanges();
                 return false;
             }
         }
@@ -5767,5 +5767,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             desc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
         }
         return desc;
+    }
+
+    isQuantityGreaterThanActualTraceableQty(editingRow: NcSerialDiscrepancy, newQuantity: number) {
+        let traceableRow = this.ncData.serialMaster.find(item => item.transactSn == editingRow.ncTransactSn);
+        return newQuantity > traceableRow.quantity;
     }
 }
