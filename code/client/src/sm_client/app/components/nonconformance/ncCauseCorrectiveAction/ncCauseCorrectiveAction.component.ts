@@ -1212,9 +1212,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
-                                if (this.notificationService) {
-                                    this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
-                                }
+                                this.manageSubscriptionForNC("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                             }
                         }
                     });

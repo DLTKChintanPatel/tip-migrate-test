@@ -58,17 +58,8 @@ export class NotificationService {
     isOpen() {
         return this.ws.ws.readyState === this.ws.ws.OPEN;
     }
-
-    unsubscribeTopicIfAlreadySubscribed(topic) {
-        let index = this.TopicSubscibers.findIndex(item => item.topic === topic);
-        if (index != -1) {
-            this.unsubscribe(this.TopicSubscibers[index].topic, this.TopicSubscibers[index].scope);
-            this.TopicSubscibers.splice(index, 1);
-        }
-    }
-
+    
     subscribe(topic, scope) {
-        this.unsubscribeTopicIfAlreadySubscribed(topic);
         this.TopicSubscibers.push({ "topic": topic, "scope": scope });
         console.log("Websocket: (subscribe)connection status: " + this.ws.ws.readyState);
         if (this.connected && this.isOpen()) {
