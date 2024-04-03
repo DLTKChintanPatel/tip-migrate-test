@@ -7626,7 +7626,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "risn":                 parentRecord.risn,
             "businessUnit":         parentRecord.businessUnit,
             "riCriteriaRecords":    [],
-            "userAcceptedWarnings": []
+            "userAcceptedWarnings": [],
+            "disableValidation": true
         };
         let saveChecks = {
             "isNewCriteriaRow":             false,
