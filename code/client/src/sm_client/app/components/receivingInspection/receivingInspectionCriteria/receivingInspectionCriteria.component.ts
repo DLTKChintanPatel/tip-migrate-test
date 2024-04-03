@@ -780,6 +780,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.riCriteriaGridDataSource.applyFilterAndSortingChanges(e.component,{
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             });
+            e.component.selectRowsByIndexes([this.domain.selectedCriteriaIndex]);
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -2483,7 +2484,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     attributeUpdate (row: RICriteriaRecordDTO) {
-        if ( row.sampleSize > 1 && this.countResultRows(row.riNumResultPk) == 1 ) {
+        if ( row.sampleSize > 1 && this.countResultRows(row.riResultPk) == 1 ) {
             if (row.failQty && row.failQty > 0) {
                 row.attribute = 'FAIL';
             } else if (row.passQty && row.passQty > 0) {
