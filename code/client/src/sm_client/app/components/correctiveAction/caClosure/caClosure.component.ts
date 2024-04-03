@@ -801,7 +801,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			let effectMemoText = this.domain.getMemoText(effectivenessMemoReqDto.mtsn);
 
 			if (effectMemoText != null) {
-				this.caRecord.followupText = effectMemoText;
+				this.caRecord.effectivenessText = effectMemoText;
 			} else {
 				this.caClosureService.getMemoText(effectivenessMemoReqDto)
 					.subscribe(data => {

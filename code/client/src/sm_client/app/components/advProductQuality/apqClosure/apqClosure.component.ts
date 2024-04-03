@@ -27,6 +27,7 @@ import { LoadLayoutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { stringifyWithCircularReference } from 'src/sm_client/app/utils/stringUtils';
 
 
 interface ApqClosureApqRecord extends ExtendedApqRecord {
@@ -339,7 +340,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
         let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
         let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView };
-        let uiLayoutString = JSON.stringify(uiLayout);
+        let uiLayoutString = stringifyWithCircularReference(uiLayout);
 
         let params = {
             "loginId":      this.userData.loginId,
@@ -422,11 +423,14 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
                     this.showWarningMessage(message);
                 }
             } else {
-                this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
-                this.subscribeForRecordLockNotification();
-                this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
-                this.saveCustomElementsData(this.domain.getApqRecord())
-                    .then( () => this.initializeApqClosureFields() );
+                let apqData = data?.apqData?.apqRecord ? lodash.cloneDeep(data.apqData.apqRecord) : this.domain.getApqRecord();
+                this.saveCustomElementsData(apqData)
+                    .then( () => {
+                        this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
+                        this.subscribeForRecordLockNotification();
+                        this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
+                        this.initializeApqClosureFields() 
+                    });
             }
         });
     }

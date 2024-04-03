@@ -688,6 +688,7 @@ public class SupplierMasterService {
                 response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
                 return response;
             }
+            this.updateSmMemoText( request );
             smRecord = new GVendor();
             canSave = true;
         }
