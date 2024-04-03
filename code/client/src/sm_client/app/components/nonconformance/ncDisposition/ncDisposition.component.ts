@@ -3729,12 +3729,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                                 if (data.lockedBy != this.userData.loginId) {
                                     this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
                                     this.displayErrorMessage();
-                                    this.displayErrorMessage();
                                 }
                             } else {
-                                if (this.notificationService) {
-                                    this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
-                                }
+                                this.manageSubscriptionForNC("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                             }
                         }
                     });
