@@ -13452,4 +13452,8 @@ saveOrUpdateAccessControlModule(params) {
     updateDmWhereUsedList(params: DmWhereUsedRequestDTO) {
         return this.doPut<BaseDTO>('dm/updateDmWhereUsedList', params);
     }
+
+    testMethod2FromMainBranch() {
+        console.log("this is test method from main branch");
+    }
 }
