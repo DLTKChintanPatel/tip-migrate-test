@@ -201,7 +201,7 @@
       </column>
     </property>
     <property name="attachmentGrpSignature" type="long">
-      <column name="ATTACHMENT_GRP_SIGNATURE" precision="10" scale="0">
+      <column name="ATTACHMENT_GRP_SIGNATURE" precision="10" scale="0" default="0">
         <comment>Attachment Group: Digital Signature.</comment>
       </column>
     </property>
