@@ -163,6 +163,12 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                 } else {
                     dataGrid.columnOption('siteCode', 'allowEditing', false);
                 }
+                dataGrid.columnOption('siteCode', 'visible', true)
+            }else{
+                if(dataGrid.columnOption('siteCode')){
+                    dataGrid.columnOption('siteCode', 'visible', false);
+                }
+                
             }
 
             if (this.loginIdSupplierAccessGridData.length > 0) {
