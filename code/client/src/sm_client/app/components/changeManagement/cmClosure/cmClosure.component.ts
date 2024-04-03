@@ -231,7 +231,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
             "allowProprietary":    false,
             "canShowProprietary":  false,
             "businessUnit":        "",
-            "attachmentGrp":       0,
+            "attachmentGrp":       this.cmRecord?.closureAttachmentGrp ? this.cmRecord.closureAttachmentGrp : 0,
             "viewingDoc":          false
         };
 
@@ -362,13 +362,16 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
                     this.showWarningMessage(message);
                 }
             } else {
-                this.saveDataCompleted(data.cmData, data.cmListRow, cmRecordParams.isCreating);
-                this.domain.doNotCheckRecordLockStatus = true;
-                this.subscribeForRecordLockNotification();
-                this.cmRecord = lodash.cloneDeep(this.domain.getCmRecord());
-                this.saveCustomElementsData(this.domain.getCmRecord())
-                    .then( () => this.initializeCmClosureFields() );
                 this.updateDmWhereUsedList();
+				let cmData = data?.cmData?.cmRecord ? lodash.cloneDeep(data.cmData.cmRecord) : this.domain.getCmRecord();
+                this.saveCustomElementsData(cmData)
+                    .then( () => {
+                        this.saveDataCompleted(data.cmData, data.cmListRow, cmRecordParams.isCreating);
+                        this.domain.doNotCheckRecordLockStatus = true;
+                        this.subscribeForRecordLockNotification();
+                        this.cmRecord = lodash.cloneDeep(this.domain.getCmRecord());
+                        this.initializeCmClosureFields() 
+                    });
             }
         });
     }
@@ -493,7 +496,8 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
                 "isReadOnly":              this.isClosureViewOnly(),
                 "attachmentSettings":      this.closureAttachSettings,
                 "attachmentSaveEvent":     this.saveClosureAttachments.bind(this),
-                "dataSource":               this.cmRecord,
+                "dataSource":              this.cmRecord,
+                "dataSourceName":          "cmRecord", 
                 "bindValue":               "closureComment",
                 "width":                   "col-md-12",
                 "ngChangeEvent":           this.updateClosureComment.bind(this),
