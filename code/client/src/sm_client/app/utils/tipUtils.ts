@@ -184,7 +184,7 @@ export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum
         partAssetNum: partAssetNum,
         critTaskSerial: critTaskSerial,
         attachBarName: attachBarName,
-        seqSuppNum: seqSuppNum.toString()
+        seqSuppNum: seqSuppNum ? seqSuppNum.toString() : null
     };
     return additionalDmWhereUsedData;
 }
