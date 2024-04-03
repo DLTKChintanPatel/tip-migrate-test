@@ -3,7 +3,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
 
-public class GtMasterReportRequestDTO extends BaseRequestDTO{
+public class GtMasterReportRequestDTO extends BaseRequestDTO {
     private String toolNum;
     private String reportOption;
     private boolean showSqlQueryOnReport;
