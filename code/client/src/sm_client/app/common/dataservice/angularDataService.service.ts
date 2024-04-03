@@ -13456,4 +13456,8 @@ saveOrUpdateAccessControlModule(params) {
     testMethodFromTicketBranch() {
         console.log("this is a test method from ticket branch");
     }
+
+    testMethod2FromMainBranch() {
+        console.log("this is test method from main branch");
+    }
 }
