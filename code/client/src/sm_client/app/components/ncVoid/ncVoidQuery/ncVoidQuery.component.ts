@@ -23,6 +23,7 @@ import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNu
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 
 import { uiLayoutUtils } from '../../../utils/uiLayoutUtils';
+import { NonconformanceFindFormComponent } from '../../common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
 
 @Component({
 	selector: 'nc-void-query',
@@ -45,6 +46,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
     @ViewChild(CommodityFindFormComponent) commodityFindFormComponent: CommodityFindFormComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;
+    @ViewChild(NonconformanceFindFormComponent) nonconformanceFindFormComponent: NonconformanceFindFormComponent;
 
     criticalView?: TipQaUiElement[];
     constructor(ncVoidQueryService: NcVoidQueryService, angularDataService: AngularDataService, 
@@ -110,7 +112,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
         this.criticalView = [
             {
                 "id":             "ncnumber",
-                "elementType":    "input",
+                "elementType":    "searchableinput",
                 "displayLabelID": "NC_NUMBER",
                 "showLabel":      true,
                 "isVisible":      true,
@@ -120,6 +122,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "dataSource":     this.domain.queryData,
                 "bindValue":      "ncnumber",
                 "helpdoc_key":    "NC_NUMBER",
+                "ngClickEvent":     this.openCaNumberFindForm.bind(this),
                 "maxlength":      10
             },
             {
@@ -375,6 +378,16 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
 
     clearNcStatus() {
         this.domain.queryData.ncStatus = [];
+    }
+
+    openCaNumberFindForm() {
+        this.nonconformanceFindFormComponent.showFindForm();
+    }
+
+    nonconformanceFindFormGridClickOK(data) {
+        if ( data && data[0].ncnumber) {
+            this.domain.queryData.ncnumber = data[0].ncnumber;
+        }
     }
 
 }
