@@ -242,7 +242,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         gridConfig.customizeColumns = (columns) => {
             superCustomizeColumns(columns);
             let detailedColumns = self.caListService.getDetailedPartListGridColumns(vari[0]);
-            if (gridConfig.columns) {
+            if (columns) {
                 for (let column of columns) {
                     for (let detailedColumn of detailedColumns) {
                         if (column['dataField'] == detailedColumn.dataField) {
