@@ -46,6 +46,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
 
         this.subscribeToEventQueueService(this.domain, "CM_SHOW_HISTORY_CHANGED", () => {
             this.cmTypeListGridDataSource.refreshMapSource();
+            this.cmTypeListGridHelper.clearSortAndFilter(this.dataGrid, this.cmTypeListGridHelper);
             this.changeSelectedRow();
         });
 

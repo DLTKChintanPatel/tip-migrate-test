@@ -52,7 +52,7 @@ export class TipGridDataSource<T> {
                 this.setResultantList(resultantList);
                 if (!objectIsEmpty(resultantList)) {
                     currentSelectedIndex = this.getNewSelectedIndexIfNothingSelected();
-                    currentSelectedRecord = lodash.cloneDeep(resultantList[currentSelectedIndex]);
+                    currentSelectedRecord = resultantList[currentSelectedIndex];
                     this.setCurrentSelectedRecord(currentSelectedRecord);
                 } else {
                     currentSelectedIndex = -1;
@@ -63,7 +63,7 @@ export class TipGridDataSource<T> {
                 }
             } else if (options.forceSelection && keys.length === 0 && !objectIsEmpty(this.getResultantList())){
                 currentSelectedIndex = this.getNewSelectedIndexIfNothingSelected();
-                currentSelectedRecord = lodash.cloneDeep(this.getResultantList()[currentSelectedIndex]);
+                currentSelectedRecord = this.getResultantList()[currentSelectedIndex];
                 this.setCurrentSelectedRecord(currentSelectedRecord);
                 this.setCurrentSelectedIndex(currentSelectedIndex);
                 options.changeRecordSelection(currentSelectedRecord);
@@ -85,40 +85,13 @@ export class TipGridDataSource<T> {
         if(currentSelectedRecord) {
            let resultantList = this.getResultantList();
            for (let i = 0; i < resultantList.length; i++) {
-                if (this.isEqual(resultantList[i], currentSelectedRecord)) {
+                if (lodash.isEqual(resultantList[i], currentSelectedRecord)) {
                     currentSelectedIndex = i;
                     break;
                 }
             }
         }
         return currentSelectedIndex < 0 ? 0: currentSelectedIndex;
-    }
-
-    isEqual(obj1, obj2): boolean {
-        if (!obj1 || !obj2) {
-            return obj1 === obj2;
-        }
-    
-        if (Object.keys(obj1).length !== Object.keys(obj2).length) {
-            return false;
-        }
-    
-        for (let key in obj1) {
-            if (obj1.hasOwnProperty(key)) {
-                if (!obj2.hasOwnProperty(key)) {
-                    return false;
-                }
-                if (typeof obj1[key] === 'object' && typeof obj2[key] === 'object') {
-                    if (!this.isEqual(obj1[key], obj2[key])) {
-                        return false;
-                    }
-                } else if (obj1[key] !== obj2[key]) {
-                    return false;
-                }
-            }
-        }
-    
-        return true;
     }
 
     applyFilterAndSortingChanges(dataGrid: dxDataGrid, options: ApplyFilterSortingOptions<T>) {

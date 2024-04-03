@@ -53,7 +53,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
     }
 
     setRecord(record: ChType): void {
-        this.domain.currentSelectedRecord = lodash.cloneDeep(record);
+        this.domain.currentSelectedRecord = record;
         this.setAccess();
         this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
         this.domain.dispatchEvent('CH_TYPE_RECORD_CHANGED');
@@ -242,6 +242,16 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
 
     cancelChanges(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+            if(this.domain.currentSelectedRecordOriginalData) {
+                let rowIndex = this.domain.chTypeGridOriginalData.findIndex(chType => chType.chTypePk == this.domain.currentSelectedRecordOriginalData.chTypePk);
+                if(rowIndex > -1) {
+                    this.domain.chTypeGridOriginalData[rowIndex] = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                }
+                rowIndex = this.domain.chTypeGridData.findIndex(chType => chType.chTypePk == this.domain.currentSelectedRecordOriginalData.chTypePk);
+                if(rowIndex > -1) {
+                    this.domain.chTypeGridData[rowIndex] = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                }
+            }
             this.domain.currentSelectedRecord = !lodash.isEmpty(this.domain.currentSelectedRecordOriginalData) ? lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData) : this.getNewCHType();
             this.setAccess();
             this.domain.clearFlags();

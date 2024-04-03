@@ -46,6 +46,7 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
         this.subscribeToEventQueueService(this.domain, "RSK_SHOW_HISTORY_CHANGED", () => {
             this.rskTypeListGridDataSource.refreshMapSource();
             this.handleGridColumnOnRskShowHistoryChanged();
+            this.rskTypeListGridHelper.clearSortAndFilter(this.dataGrid, this.rskTypeListGridHelper);
             this.changeSelectedRow();
         });
 
@@ -145,7 +146,7 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
                 if (gridDoubleClick(e)) {
                     this.navigateToActivationTab();
                 } else {
-                    this.domain.currentSelectedRecord = lodash.cloneDeep(e.data);
+                    this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.rskTypeGridResults.findIndex(row => {
                         return row.type == e.data.type && row.typeRev == e.data.typeRev && row.businessUnit == e.data.businessUnit;
                     });

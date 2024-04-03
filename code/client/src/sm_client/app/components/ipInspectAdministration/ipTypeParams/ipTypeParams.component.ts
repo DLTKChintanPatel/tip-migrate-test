@@ -476,7 +476,6 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                 this.domain.ipTypeParamsGridData = data.types ? data.types : [];
                 this.domain.selectedListRow = {};
                 this.resetFlags();
-                this.domain.ipTypeParamsGridDataSource.refreshMapSource();
                 this.uiRouter.stateService.go('app.iptypeparams.iptypeparamslist', {},  { "reload": 'app.iptypeparams.iptypeparamslist' });
             }
         });

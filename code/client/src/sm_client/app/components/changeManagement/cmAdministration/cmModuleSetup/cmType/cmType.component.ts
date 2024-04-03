@@ -283,6 +283,16 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
             this.useHistory = null;
             this.domain.clearFlags();
             this.domain.localizationService?.cancelChanges();
+            if(this.domain.currentSelectedRecordOriginalData) {
+                let rowIndex = this.domain.cmTypeGridData.findIndex(cmType => cmType.cmTypePk == this.domain.currentSelectedRecordOriginalData.cmTypePk);
+                if(rowIndex > -1) {
+                    this.domain.cmTypeGridData[rowIndex] = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                }
+                rowIndex = this.domain.cmTypeGridResults.findIndex(cmType => cmType.cmTypePk == this.domain.currentSelectedRecordOriginalData.cmTypePk);
+                if(rowIndex > -1) {
+                    this.domain.cmTypeGridResults[rowIndex] = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                }
+            }
             this.setRecord(this.domain.currentSelectedRecordOriginalData);
         });
     }
