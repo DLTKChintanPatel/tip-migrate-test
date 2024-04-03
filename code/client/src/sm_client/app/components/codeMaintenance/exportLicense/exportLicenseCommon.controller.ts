@@ -15,6 +15,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { ExportLicenseGetResponseDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseGetResponseDTO.model';
 import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export class ExportLicenseCommonController extends BaseComponentController {
     exportLicenseService: any;
@@ -175,6 +176,8 @@ export class ExportLicenseCommonController extends BaseComponentController {
         if (this.domain.commentAttachment) {
             this.domain.commentAttachment.settings.prevAttachGrp = this.prevAttachGrp;
             this.domain.commentAttachment.settings.attachmentGrp = this.domain.record.attachmentGrp;
+            this.domain.commentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null, 
+                "Export License", this.domain.record.exportLicense);
             TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.commentAttachment]);
         }
     }

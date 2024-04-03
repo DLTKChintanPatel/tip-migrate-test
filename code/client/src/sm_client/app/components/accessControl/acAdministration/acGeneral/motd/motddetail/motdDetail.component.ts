@@ -13,6 +13,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/
 import { MotdPopUp } from '../motdPopUp/motdPopUp.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'motd-detail',
@@ -544,6 +545,8 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
     updateDmWhereUsedList(): void {
         this.motdDetailAttachments.settings.prevAttachGrp = this.motdDetailAttachments.settings.attachmentGrp;
         this.motdDetailAttachments.settings.attachmentGrp = this.domain.selectedRow.attachmentGrp;
+        this.motdDetailAttachments.settings.additionalDmWhereUsedData = lodash.cloneDeep(getAdditionalDmWhereUsedData(null,
+            null, null, "Message of the Day", this.record.motdTitle));
         TipAttachmentBarComponent.updateDmWhereUsedList([this.motdDetailAttachments]);
     }
 }
