@@ -5589,7 +5589,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.loadedPn = this.ncRecord.ncPn;
             this.ncRecord.ncDrawNum = this.ncRecord.ncDrawNum ? this.ncRecord.ncDrawNum : rec.drawingNumber;
             this.ncRecord.ncPnCost = this.ncRecord.ncPnCost ? this.ncRecord.ncPnCost : rec.partStdCost;
-            this.loadedRecNum = this.ncRecord.ncRecNum;
         } else {
             this.ncRecord.ncPn = rec.partNumber;
             this.ncRecord.ncPnDesc = rec.partDesc;
@@ -5612,7 +5611,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.loadedPn = this.ncRecord.ncPn;
             this.ncRecord.ncDrawNum = rec.drawingNumber;
             this.ncRecord.ncPnCost = rec.partStdCost;
-            this.loadedRecNum = this.ncRecord.ncRecNum;
         }
         if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
             this.ncRecord.partExtendedCost = this.roundDecimal(this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc);
@@ -5771,6 +5769,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncRecord.planner = selectedRow.planner;
             this.ncRecord.ncPnDesc = selectedRow.partDesc;
             this.ncRecord.customerNumber = selectedRow.customerNumber;
+            this.loadedRecNum = this.ncRecord.ncRecNum;
             if (this.ncRecord.ncFactoryCode != selectedRow.factoryCode) {
                 this.ncRecord.ncFactoryCode = selectedRow.factoryCode;
                 this.locationFactoryWorkCenterChanged();
@@ -5816,6 +5815,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.ncRecord.planner = receiverData.planner;
                     this.ncRecord.ncPnDesc = receiverData.partDesc;
                     this.ncRecord.customerNumber = receiverData.customerNumber;
+                    this.loadedRecNum = this.ncRecord.ncRecNum;
                     if (this.ncRecord.ncFactoryCode != receiverData.factoryCode) {
                         this.ncRecord.ncFactoryCode = receiverData.factoryCode;
                         this.locationFactoryWorkCenterChanged();
