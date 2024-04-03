@@ -3137,8 +3137,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncIdentificationService.getItemMaster(params).subscribe(data => {
                 if (data.itemMaster) {
                     this.partInfoFromItemMaster(data.itemMaster, modLink);
-                } else {
-                    this.partInfoFromItemMaster({partNumber: partNumber});
                 }
             });
         } else {
