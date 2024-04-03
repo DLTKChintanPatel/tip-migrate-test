@@ -2070,4 +2070,16 @@ export class NonconformanceCommonController extends BaseComponentController {
              });
         });
     }
+
+    manageSubscriptionForNC(topic , scope) {
+        if (this.notificationService) {
+            let index = this.domain.topicSubscribersForNC.findIndex(item => item.topic === topic);
+            if (index != -1) {
+                this.notificationService.unsubscribe(this.domain.topicSubscribersForNC[index].topic, this.domain.topicSubscribersForNC[index].scope);
+                this.domain.topicSubscribersForNC.splice(index,1);
+            }
+            this.domain.topicSubscribersForNC.push({topic, scope});
+            this.notificationService.subscribe(topic, scope);
+        }
+    }
 }
