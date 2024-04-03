@@ -78,6 +78,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
 
         this.subscribeToEventQueueService(this.domain, 'IP_SHOW_HISTORY_CHANGED', () => {
             this.domain.ipTypeParamsGridDataSource.refreshMapSource();
+            this.ipTypeParamsGridHelper.clearSortAndFilter(this.dataGrid, this.ipTypeParamsGridHelper);
             this.changeSelectedRow();
         });
     }

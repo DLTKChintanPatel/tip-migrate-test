@@ -237,6 +237,16 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
             this.useHistory = null;
             this.domain.clearFlags();
             this.domain.localizationService?.cancelChanges();
+            if(this.domain.currentSelectedRecordOriginalData) {
+                let rowIndex = this.domain.rskTypeGridData.findIndex(rskType => rskType.rskTypePk == this.domain.currentSelectedRecordOriginalData.rskTypePk);
+                if(rowIndex > -1) {
+                    this.domain.rskTypeGridData[rowIndex] = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                }
+                rowIndex = this.domain.rskTypeGridResults.findIndex(rskType => rskType.rskTypePk == this.domain.currentSelectedRecordOriginalData.rskTypePk);
+                if(rowIndex > -1) {
+                    this.domain.rskTypeGridResults[rowIndex] = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                }
+            }
             this.setRecord(this.domain.currentSelectedRecordOriginalData);
         });
     }
