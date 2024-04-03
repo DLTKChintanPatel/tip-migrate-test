@@ -2212,7 +2212,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     modifyKeyDataClickOk(): void {
-        this.saveKeyData();
+        if(!this.saveKeyData()) {
+            return;
+        }
         for (let row of this.keyDataCurrentData) {
             if (row.fromHost) {
                 this.tipSharedService.messageDialogBoxService.show("FROM_HOST_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -2232,7 +2234,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     hasEmptySerials() : boolean {
-        if(isNullOrEmptyZeroAsNotNull(this.keyDataModifiedRow.serialNum)) {
+        if(this.keyDataModified && isNullOrEmptyZeroAsNotNull(this.keyDataModifiedRow.serialNum)) {
             this.tipSharedService.messageDialogBoxService.show("ENTER_SN_NUMBER", this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -2400,8 +2402,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.getFilteredKeyDataGridData().length - 1), false);
     }
 
-    saveKeyData(): void {
-        if (!this.hasEmptySerials() && this.canSaveKeyData()) {
+    saveKeyData(): boolean {
+        if(this.hasEmptySerials()) {
+            return false;
+        }
+        if (this.canSaveKeyData()) {
             for (let i = 0; i < this.keyDataCurrentData.length; i++) {
                 if (this.keyDataCurrentData[i].index === this.keyDataModifiedRow.index) {
                     this.keyDataCurrentData[i] = lodash.cloneDeep(this.keyDataModifiedRow);
@@ -2411,6 +2416,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.keyDataModifiedRow = null;
             this.keyDataSavedRow = null;
         }
+        return true;
     }
 
     cancelKeyDataChanges(): void {
