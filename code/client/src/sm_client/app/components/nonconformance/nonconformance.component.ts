@@ -11,7 +11,7 @@ import $log from 'hlog';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import lodash from 'lodash';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
-import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull } from '../../utils/objectUtils';
+import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyZeroAsNotNull } from '../../utils/objectUtils';
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { frmtDateToDate } from '../../utils/dateUtils';
