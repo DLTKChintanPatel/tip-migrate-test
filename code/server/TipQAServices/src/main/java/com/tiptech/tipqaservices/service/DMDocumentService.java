@@ -4049,6 +4049,11 @@ public class DMDocumentService {
                 dmWhereUsed.setDateRevised(dateUtils.getCurrentUTCDate());
                 dmWhereUsed.setRevisedBy(userInfo.getLoginId());
                 dmWhereUsed.setLinked(att.getStoreDoc());
+                dmWhereUsed.setParamTypeCode(dto.getParamTypeCode());
+                dmWhereUsed.setAttachBarName(dto.getAttachBarName());
+                dmWhereUsed.setCritTaskSerial(dto.getCritTaskSerial());
+                dmWhereUsed.setPartAssetNum(dto.getPartAssetNum());
+                dmWhereUsed.setSeqSuppNum(dto.getSeqSuppNum());
                 attachmentsDAO.saveOrUpdate(dmWhereUsed);
             }
         }

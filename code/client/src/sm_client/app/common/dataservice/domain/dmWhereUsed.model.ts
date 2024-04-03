@@ -12,4 +12,9 @@ export interface DmWhereUsed extends DomainBase {
     operationCode?: string;
     linked?: string;
     businessUnit?: string;
+    partAssetNum?: string;
+    critTaskSerial?: string;
+    paramTypeCode?: string;
+    attachBarName?: string;
+    seqSuppNum?: string;
 }
