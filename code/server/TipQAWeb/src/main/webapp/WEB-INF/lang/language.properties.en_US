@@ -11864,3 +11864,4 @@ QUANTITY_NONCONFORMING_MUST_BE_LESS_THAN_OR_EQUAL_TO_LOT_QUANTITY = Quantity Non
 QUANTITY_INSPECTED_MUST_BE_LESS_THAN_OR_EQUAL_TO_LOT_QUANTITY = Quantity Inspected must be less than or equal to Lot Quantity.
 STANDARD_DEVIATION=Standard Deviation
 DATE_OF_SHIPPED=Date of Shipped
+ENTERED_CAUSE_CODE_DOES_NOT_APPLY_TO_THIS_SCREEN_PLEASE_ENTER_A_VALID_CAUSE_CODE=Entered Cause Code does not apply to this screen. Please Enter a valid Cause Code.
