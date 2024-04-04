@@ -480,7 +480,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                 this.uiRouter.stateService.go('app.iptypeparams.iptypeparamslist', {},  { "reload": 'app.iptypeparams.iptypeparamslist' });
                 setTimeout(() => {
                     this.domain.dispatchEvent('IP_SHOW_HISTORY_CHANGED');
-                }, 500);
+                }, 300);
             }
         });
     }
@@ -492,7 +492,6 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         this.domain.currentGridResults = this.domain.savedCurrentGridResults;
         this.domain.ipTypeParamsGridData = this.domain.savedIpTypeParamsGridData;
         this.domain.gridSettings = this.domain.savedGridSettings;
-        this.domain.originalRecord = null;
         this.domain.dispatchEvent('IP_SHOW_HISTORY_CHANGED');
     }
 
