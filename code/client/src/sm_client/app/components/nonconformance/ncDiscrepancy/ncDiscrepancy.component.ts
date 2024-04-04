@@ -19,7 +19,7 @@ import lodash from "lodash";
 import { NcSQMListDTO } from "src/sm_client/app/common/dataservice/dto/ncSQMListDTO.model";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { sortByLetter } from "src/sm_client/app/utils/tipUtils";
+import { getAdditionalDmWhereUsedData, sortByLetter } from "src/sm_client/app/utils/tipUtils";
 import $log from 'hlog';
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -5694,12 +5694,15 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             dmAttachmentBarComponents = [this.causeAttachment, this.caAttachment];
             this.causeAttachment.settings.prevAttachGrp = this.prevCauseAttachGrp;
             this.caAttachment.settings.prevAttachGrp = this.prevCaAttachGrp;
+            this.causeAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Cause Description", this.ncRecord.ncsn);
+            this.caAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Corrective Action Description", this.ncRecord.ncsn);
         }
         let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncDesc");
         if (discrepancyAttachment) {
             dmAttachmentBarComponents.push(discrepancyAttachment);
             discrepancyAttachment.settings.prevAttachGrp = discrepancyAttachment.settings.attachmentGrp;
             discrepancyAttachment.settings.dmWhereUsedDTOList = [];
+            discrepancyAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Nonconformance Description", this.ncRecord.ncsn);
         }
         let investigationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncInvestigation");
         if (investigationAttachment) {

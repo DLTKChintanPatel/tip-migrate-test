@@ -17,7 +17,7 @@ import { DefectCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { DispositionCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/dispositionCodeResponseDTO.model";
 import lodash from "lodash";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import {getVariMessage, sortByLetter} from "src/sm_client/app/utils/tipUtils";
+import {getAdditionalDmWhereUsedData, getVariMessage, sortByLetter} from "src/sm_client/app/utils/tipUtils";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { NcTypeTaskPlanTemplate } from "src/sm_client/app/common/dataservice/domain/ncTypeTaskPlanTemplate.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -1874,7 +1874,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 }
             } else {
                 this.updateDmWhereUsedListForNonDispositionManager();
-                
                 if (data.ncLineCls) {
                     this.ncData.nclinesCls = data.ncLineCls;
                     this.domain.lineItemUpdated = true;
@@ -6386,6 +6385,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	
 	updateDmWhereUsedListForNcDescAttach(): void {
 		this.ncDescriptionAttachment.settings.prevAttachGrp = this.previousNcDescriptionAttachmentGrp;
+        this.ncDescriptionAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Nonconformance Description", this.ncRecord.ncsn);
         this.addLetterNcDescriptionAttachSettings.prevAttachGrp = 0;
         TipAttachmentBarComponent.updateDmWhereUsedList([this.ncDescriptionAttachment, this.addLetterNcDescriptionAttachment]);
     }
@@ -6401,12 +6401,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (this.ncLineItem.closureCommentsEdited) {
             dmAttachmentBarComponents = [this.closureAttachment];
             this.closureAttachment.settings.prevAttachGrp = this.prevClsAttachGrp;
+            this.closureAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Closure Comments", this.ncRecord.ncsn);
         }
         let dispositionAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "dispDescription");
         if (dispositionAttachment) {
             dmAttachmentBarComponents.push(dispositionAttachment);
             dispositionAttachment.settings.dmWhereUsedDTOList = [];
             dispositionAttachment.settings.prevAttachGrp = dispositionAttachment.settings.attachmentGrp;
+            dispositionAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Instruction", this.ncRecord.ncsn);
         }
         let investigationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncInvestigation");
         if (investigationAttachment) {

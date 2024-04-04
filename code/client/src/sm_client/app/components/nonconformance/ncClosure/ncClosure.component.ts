@@ -21,7 +21,7 @@ import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import lodash from "lodash";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { sortByLetter } from "src/sm_client/app/utils/tipUtils";
+import { getAdditionalDmWhereUsedData, sortByLetter } from "src/sm_client/app/utils/tipUtils";
 import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { NclineClsListDTO } from "src/sm_client/app/common/dataservice/dto/nclineClsListDTO.model";
@@ -2023,6 +2023,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         if (clsAttachment) {
             clsAttachment.settings.prevAttachGrp = clsAttachment.settings.attachmentGrp;
             clsAttachment.settings.dmWhereUsedDTOList = [];
+            clsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Closure Comments", this.ncRecord.ncsn);
             for (let savedLine of this.ncData.nclinesCls) {
                 let prevLine = this.ncDataCopy.nclinesCls?.find(row => row.nclineClsPk == savedLine.nclineClsPk);
                 if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {

@@ -31,6 +31,7 @@ import { TaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice/d
 import { NcTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/ncTaskPlanTemplateUpper.model';
 import { NcTaskPlanTemplateNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTaskPlanTemplateNameRequestDTO.model';
 import { SaveNcTaskPlanTemplateUpperDTO } from 'src/sm_client/app/common/dataservice/dto/saveNcTaskPlanTemplateUpperDTO.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'nc-task-plan-template-form-view',
@@ -774,6 +775,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     updateDmWhereUsedList(savedData: TaskPlanTemplateLowerDTO[]): void {
         this.ncTaskCodeAttachment.settings.prevAttachGrp = this.ncTaskCodeAttachment.settings.attachmentGrp;
         this.ncTaskCodeAttachment.settings.dmWhereUsedDTOList = [];
+        this.ncTaskCodeAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.selectedRelation.taskCode, "Corrective Action/Preventive Action Description", null);
         for (let savedRow of savedData) {
             let prevRow = this.domain.ncTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {

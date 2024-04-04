@@ -35,6 +35,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/number_box";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'nc-task-plan',
@@ -1720,10 +1721,13 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     updateDmWhereUsedList(): void {
+        let row = this.getSelectedRow();
         this.taskInsAttachment.settings.prevAttachGrp = this.taskInsAttachment.settings.attachmentGrp;
         this.resultsAttachment.settings.prevAttachGrp = this.resultsAttachment.settings.attachmentGrp;
         this.taskInsAttachment.settings.dmWhereUsedDTOList = [];
         this.resultsAttachment.settings.dmWhereUsedDTOList = [];
+        this.taskInsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, row.taskCode, "Disposition Task Instructions", this.ncRecord.ncsn);
+        this.resultsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, row.taskCode, "Task Plan Results", this.ncRecord.ncsn);
         for (let savedRow of this.ncTaskPlanGridData) {
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.ncTaskPlanPk == savedRow.ncTaskPlanPk);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
