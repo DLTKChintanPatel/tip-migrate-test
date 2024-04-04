@@ -11,7 +11,7 @@ import $log from 'hlog';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import lodash from 'lodash';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
-import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyString } from '../../utils/objectUtils';
+import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyZeroAsNotNull } from '../../utils/objectUtils';
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { frmtDateToDate } from '../../utils/dateUtils';
@@ -2212,7 +2212,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     modifyKeyDataClickOk(): void {
-        this.saveKeyData();
+        if(!this.saveKeyData()) {
+            return;
+        }
         for (let row of this.keyDataCurrentData) {
             if (row.fromHost) {
                 this.tipSharedService.messageDialogBoxService.show("FROM_HOST_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -2229,6 +2231,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.tipSharedService.messageDialogBoxService.show("PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
             this.saveKeyDataToDb();
         });
+    }
+
+    hasEmptySerials() : boolean {
+        if(this.keyDataModified && isNullOrEmptyZeroAsNotNull(this.keyDataModifiedRow.serialNum)) {
+            this.tipSharedService.messageDialogBoxService.show("ENTER_SN_NUMBER", this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        }
+        return false;
     }
 
     modifyKeyDataClickCancel(): void {
@@ -2392,7 +2402,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.getFilteredKeyDataGridData().length - 1), false);
     }
 
-    saveKeyData(): void {
+    saveKeyData(): boolean {
+        if(this.hasEmptySerials()) {
+            return false;
+        }
         if (this.canSaveKeyData()) {
             for (let i = 0; i < this.keyDataCurrentData.length; i++) {
                 if (this.keyDataCurrentData[i].index === this.keyDataModifiedRow.index) {
@@ -2403,6 +2416,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.keyDataModifiedRow = null;
             this.keyDataSavedRow = null;
         }
+        return true;
     }
 
     cancelKeyDataChanges(): void {

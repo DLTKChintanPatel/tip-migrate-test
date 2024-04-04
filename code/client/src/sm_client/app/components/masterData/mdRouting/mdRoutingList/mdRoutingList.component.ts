@@ -276,26 +276,6 @@ export class MdRoutingListComponent extends BaseComponentController implements O
             },
             {
                 "alignment": 'center',
-                "dataField": 'ncnumber',
-                "caption":   lang["NC_NUMBER"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'ncsn',
-                "caption":   lang["NCSN"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'ncLetter',
-                "caption":   lang["NC_LETTER"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'lineNumber',
-                "caption":   lang["LINE_NUMBER"]
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'whoModified',
                 "caption":   lang["REVISED_BY"]
             },

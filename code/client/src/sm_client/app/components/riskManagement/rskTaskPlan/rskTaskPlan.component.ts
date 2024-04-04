@@ -238,6 +238,12 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                     };
                 }
             }
+
+            e.editorOptions.onFocusIn = () => {
+                if (e.editorName === 'dxTextBox' && this.isModified) {
+                    this.saveButtonClick();
+                }
+            };
         };
 
         gridConfig.onEditingStart = (e) => {
@@ -300,6 +306,20 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         gridConfig.customizeColumns = (columns) => {
             for (let i: number = 0; i < columns.length; i++) {
                 columns[i].visibleIndex = i;
+            }
+        };
+
+        gridConfig.onFocusedCellChanged = (e) => {
+            if ( this.isModified && (e.column.dataField === 'assignTo' || e.column.dataField === 'owner'))  {
+                 this.saveButtonClick();
+            }
+         };
+
+         gridConfig.onKeyDown = (e) => {
+            $log.info('onKeyDown', e.event.key);
+            if (e.event.key == 'Enter' || e.event.key == 'Tab') {
+                e.handled = true;
+                this.saveButtonClick();
             }
         };
 
@@ -1077,6 +1097,13 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         } else {
             return '#00ff00';
         }
+    }
+
+    clickOnRiskComment() {
+        if (this.isModified) {
+            this.saveButtonClick();
+        }
+
     }
 
 

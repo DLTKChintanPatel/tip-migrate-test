@@ -3178,7 +3178,7 @@ public class ReceivingInspectionService {
                 return false;
             }
         }
-        if("V".equals(rec.getMeasurementReq())) {
+        if("T".equals(rec.getMeasurementReq())) {
             BigDecimal measure = rec.getMeasure();
             BigDecimal min = rec.getSpecMin();
             BigDecimal max = rec.getSpecMax();

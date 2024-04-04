@@ -55,11 +55,6 @@
                     </div>
                     <div class="row" *ngIf="domain.displayDetail">
                         <div class="col-md-6">
-                            <label class="wrap-lablel" attr.title="{{vari[0].NC_NUMBER}}">{{vari[0].NC_NUMBER}}</label>
-                            <input id='mdManufacturingPlanRoutingRoute5' type="text" class="form-control"  [disabled]="domain.routeScreenReadOnly || !domain.newRouteRecord" maxlength="10" name="none"
-                            [(ngModel)]="gRouteCode.ncnumber"  (ngModelChange)="startedEditing()" (focus)="helpModalListener(vari[0].NC_NUMBER, 'NC_Number', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:6')" >
-                        </div>
-                        <div class="col-md-6">
                             <label class="wrap-lablel" attr.title="{{vari[0].BUSINESS_UNIT}}">{{vari[0].BUSINESS_UNIT}}</label>
                             <input id='mdManufacturingPlanRoutingRoute6' type="text" class="form-control" [value]="gRouteCode.businessUnit" readonly
                             (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:7')" >

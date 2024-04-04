@@ -1,10 +1,9 @@
 // LINT_TAG E03069C91E87793B26566ECE622800653EA92C79FD8F2A855A4DDE4D193D3B0
-package com.tiptech.tipqaservices.dto;
+package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import java.util.List;
 
-public class GtMasterReportRequestDTO extends BaseRequestDTO{
+public class GtMasterReportRequestDTO extends BaseRequestDTO {
     private String toolNum;
     private String reportOption;
     private boolean showSqlQueryOnReport;
