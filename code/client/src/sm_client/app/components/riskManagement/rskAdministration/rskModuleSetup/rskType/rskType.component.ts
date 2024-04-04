@@ -263,10 +263,10 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
                         this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.showHistory = true;
-                        this.domain.savedCurrentRecordIndex = this.domain.currentRecordIndex;
+                        this.domain.savedCurrentRecordIndex = this.domain.rskTypeGridData.findIndex(rskType => rskType.rskTypePk == this.domain.currentSelectedRecord.rskTypePk);
                         this.domain.savedCurrentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                         this.domain.savedRskTypeGridData = lodash.cloneDeep(this.domain.rskTypeGridData);
-                        this.domain.savedRskTypeGridResults = lodash.cloneDeep(this.domain.rskTypeGridResults);
+                        this.domain.savedRskTypeGridResults = lodash.cloneDeep(this.domain.rskTypeGridData);
                         this.domain.savedIsScreenReadOnly = lodash.cloneDeep(this.domain.isScreenReadOnly);
                         this.domain.savedGridSettings = lodash.cloneDeep(this.domain.gridSettings);
                         this.domain.rskTypeGridData = lodash.cloneDeep(data.rskTypeHistList);

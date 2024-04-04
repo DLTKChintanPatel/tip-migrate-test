@@ -83,8 +83,8 @@ export class TipGridDataSource<T> {
         let currentSelectedIndex = 0;
         const currentSelectedRecord = this.getCurrentSelectedRecord();
         if(currentSelectedRecord) {
-           let resultantList = this.getResultantList();
-           currentSelectedIndex = this.getIndexOf(resultantList, currentSelectedRecord);
+            let resultantList = this.getResultantList();
+            currentSelectedIndex = this.getIndexOf(resultantList, currentSelectedRecord);
         }
         return currentSelectedIndex < 0 ? 0: currentSelectedIndex;
     }

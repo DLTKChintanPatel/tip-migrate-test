@@ -163,6 +163,7 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
         if (previousLength != this.domain.chTypeGridData.length) {
             let dataGrid: dxDataGrid = this.chTypeListDataGrid.getGridInstance();
             dataGrid.clearSelection();
+            this.domain.currentSelectedRecord = {};
         }
         this.domain.refreshMapSource();
     }
