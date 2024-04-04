@@ -121,6 +121,10 @@ export class ExportLicenseCommonController extends BaseComponentController {
                     } else {
                         this.updateDmWhereUsedList();
                         this.convertDataForUI(data.exportLicenseRecord);
+                        if(!params.isNew && this.domain.currentSelectedRecord.attachmentGrp == data.exportLicenseRecord.attachmentGrp && this.domain.currentSelectedRecord.exportLicense != data.exportLicenseRecord.exportLicense) {
+                            this.applyDmWhereUsedChanges(this.userData.businessUnit, "AC", data.exportLicenseRecord.exportLicense,
+                            this.domain.currentSelectedRecord.exportLicense, null);
+                        }
                         this.domain.currentSelectedRecord = data.exportLicenseRecord;
                         this.domain.exportLicenseRelations = data.exportLicenseRelations;
                         this.domain.orignialExportLicenseRelations = lodash.cloneDeep(this.domain.exportLicenseRelations);

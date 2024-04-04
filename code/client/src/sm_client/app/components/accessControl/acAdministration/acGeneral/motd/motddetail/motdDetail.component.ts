@@ -403,6 +403,10 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
 
                 this.domain.selectedRow = motd;
                 this.updateDmWhereUsedList();
+                if(this.record.motdSn > 0 && this.motdDetailAttachments.settings.prevAttachGrp ==
+                     this.motdDetailAttachments.settings.attachmentGrp && this.record.motdTitle != motd.motdTitle) {
+                        this.applyDmWhereUsedChanges(this.userData.businessUnit, "AC", motd.motdTitle, this.record.motdTitle, null);
+                     }
                 this.changeRecordTo(this.domain.selectedRow);
                 this.clearDomainFlags();
             }
