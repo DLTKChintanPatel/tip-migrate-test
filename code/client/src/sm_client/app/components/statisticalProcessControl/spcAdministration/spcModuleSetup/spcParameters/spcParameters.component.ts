@@ -8,6 +8,7 @@ import lodash from "lodash";
 import {SpcSetupSaveRequestDTO} from "../../../../../common/dataservice/dto/spcSetupSaveRequestDTO.model";
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'spc-parameters',
@@ -179,6 +180,16 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
         this.domain.allAttachmentBarComponents.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+            att.settings.dmWhereUsedDTOList = [];
+            att.settings.dmWhereUsedDTOList.push({
+                attachmentGrp:    att.settings.attachmentGrp ?? 0,
+                prevAttachGrp:    att.settings.prevAttachGrp ?? 0,
+                attachmentModule: att.settings.moduleType,
+                moduleType:       "SPC(CA)",
+                businessUnit:     att.settings.businessUnit,
+                paramTypeCode:    "SPC",
+                attachBarName:    "SPC Parameter Comments",
+            });
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
