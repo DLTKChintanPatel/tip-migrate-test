@@ -1,5 +1,6 @@
 import { AmReportRequestDTO } from "./amReportRequestDTO.model";
 import { CaReportRequestDTO } from "./caReportRequestDTO.model";
+import { GtMasterReportRequestDTO } from "./gtMasterReportRequestDTO.model";
 import { GtProcessReportRequestDTO } from "./gtProcessReportRequestDTO.model";
 import { IpReportRequestDTO } from "./ipReportRequestDTO.model";
 import { NcReportRequestDTO } from "./ncReportRequestDTO.model";
@@ -22,4 +23,5 @@ export interface BaseReportDTO {
    ipReportRequestDTO?: IpReportRequestDTO;
    ncReportRequestDTO?: NcReportRequestDTO;
    receivingInspectionRecordRequestDTO?: ReceivingInspectionRecordRequestDTO;
+   gtMasterReportRequestDTO?: GtMasterReportRequestDTO;
 }

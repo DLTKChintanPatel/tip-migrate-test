@@ -59,7 +59,6 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
 
         this.ipTypeParamsListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_SETUP_TYPE_LIST_GRID_CONTAINER;
         this.ipTypeParamsListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_SETUP_TYPE_LIST_GRID_GENERIC_NAME;
-        this.domain.currentGridResults = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
 
@@ -69,11 +68,18 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
+            this.domain.ipTypeParamsGridDataSource.refreshMapSource();
             this.changeSelectedRow();
         });
 
         this.subscribeToEventQueueService(this.domain, "NAV_TO_ACTIVATION", () => {
             this.navigateToActivationPage();
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'IP_SHOW_HISTORY_CHANGED', () => {
+            this.domain.ipTypeParamsGridDataSource.refreshMapSource();
+            this.ipTypeParamsGridHelper.clearSortAndFilter(this.dataGrid, this.ipTypeParamsGridHelper);
+            this.changeSelectedRow();
         });
     }
     
@@ -100,11 +106,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     loadListData() {
         this.firstLoad = true;
         this.ipTypeParamsListGridConfig = this.listGetGridConfig();
-        if (this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0 
-            && this.tipSharedService.stateInfoService.getPreviousState().includes("iptypeparams")) {
-            this.domain.currentGridResults = this.domain.ipTypeParamsGridData ? this.domain.ipTypeParamsGridData : [];
-            this.domain.refreshMapSource();
-        } else {
+        if( (lodash.size(this.domain.ipTypeParamsGridData) < 1 && !this.domain.showIpTypeHistory) || !this.tipSharedService?.stateInfoService?.getPreviousState()?.includes("iptypeparams")) {
             this.ipTypeParamsListService.getIPTypeList().subscribe(data =>{
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -159,6 +161,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
             e.component.endUpdate();
             this.domain.ipTypeParamsGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
         };
+        gridConfig.stateStoring = this.ipTypeParamsGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -182,8 +185,11 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
 
     changeSelectedRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.domain.selectedListRow as any[], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.getCurrentRecordIndex(), this.domain.getSelectedListRow());
+        dataGrid.selectRows([ this.domain.selectedListRow ], false).then(() => {
+            setTimeout(() => {
+                GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentIpTypeParamsRecordIndex, this.domain.selectedListRow);
+            }, 0);
+        });
     }
 
     navigateToActivationPage() {

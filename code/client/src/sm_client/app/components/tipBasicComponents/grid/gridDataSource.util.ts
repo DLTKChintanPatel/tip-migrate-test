@@ -83,7 +83,8 @@ export class TipGridDataSource<T> {
         let currentSelectedIndex = 0;
         const currentSelectedRecord = this.getCurrentSelectedRecord();
         if(currentSelectedRecord) {
-           currentSelectedIndex = this.getResultantList().indexOf(currentSelectedRecord)
+            let resultantList = this.getResultantList();
+            currentSelectedIndex = this.getIndexOf(resultantList, currentSelectedRecord);
         }
         return currentSelectedIndex < 0 ? 0: currentSelectedIndex;
     }
@@ -116,7 +117,7 @@ export class TipGridDataSource<T> {
     }
 
     setRecordAfterSortOrFilterChanged(items: T[], dataGrid: dxDataGrid, options: ApplyFilterSortingOptions<T>) {
-        let currentSelectedIndex = items.indexOf(this.getCurrentSelectedRecord());
+        let currentSelectedIndex = this.getIndexOf(items, this.getCurrentSelectedRecord());
         if (currentSelectedIndex == -1) {
             if (items.length > 0) {
                 this.setCurrentSelectedIndex(0);
@@ -158,5 +159,16 @@ export class TipGridDataSource<T> {
         let isFilterChanged = !lodash.isEqual(previousFilter, newFilter);
         let isSortChanged = !lodash.isEqual(previousSortOption, newSortOption);
         return isFilterChanged || isSortChanged;
+    }
+
+    getIndexOf(list: any[], currentSelectedRecord: any): number {
+        let currentSelectedIndex: number = -1;
+        for (let i = 0; i < list.length; i++) {
+            if (lodash.isEqual(list[i], currentSelectedRecord)) {
+                currentSelectedIndex = i;
+                break;
+            }
+        }
+        return currentSelectedIndex;
     }
 }
