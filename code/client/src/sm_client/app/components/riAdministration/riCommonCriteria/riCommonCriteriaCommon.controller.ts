@@ -12,6 +12,7 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { SaveDeleteRiCommonCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiCommonCritRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import $log from 'hlog';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export class RiCommonCriteriaCommonController extends BaseComponentController {
 
@@ -292,7 +293,9 @@ export class RiCommonCriteriaCommonController extends BaseComponentController {
             });
             this.domain.instructionAttachmentBar.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             this.domain.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrpTemplate;
-            TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+            this.domain.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+                this.domain.selectedListRow.critCode, "Criteria Instructions", null);
+            TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);    
         }
     }
 }

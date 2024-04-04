@@ -3207,20 +3207,27 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.resultsCommentsAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.domain.RICriteriaListData) {
             let prevRow = this.domain.originalCriteriaGridData?.find(row => row.riResultPk == savedRow.riResultPk);
+            let tempObjForDmWhereDTO = {
+                moduleType:     this.resultsCommentsAttachment.settings.moduleType,
+                businessUnit:   this.resultsCommentsAttachment.settings.businessUnit,
+                partAssetNum:   this.domain.currentSelectedRI.partNumber,
+                critTaskSerial: this.domain.selectedCriteria.critCode,
+                seqSuppNum:     this.domain.currentSelectedRI.risn.toString(), 
+                attachBarName:  "Result",
+            }
+            
             if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
                 this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
-                    attachmentGrp: savedRow.resultAttachmentGrp,
-                    moduleType:    this.resultsCommentsAttachment.settings.moduleType,
-                    businessUnit:  this.resultsCommentsAttachment.settings.businessUnit,
+                    prevAttachGrp:  prevRow ? prevRow.resultAttachmentGrp : 0,
+                    attachmentGrp:  savedRow.resultAttachmentGrp,
+                    ...tempObjForDmWhereDTO
                 });
             }
             if (!prevRow || savedRow.overrideAttachmentGrp != prevRow.overrideAttachmentGrp) {
                 this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: 0,
-                    attachmentGrp: savedRow.overrideAttachmentGrp,
-                    moduleType:    this.resultsCommentsAttachment.settings.moduleType,
-                    businessUnit:  this.resultsCommentsAttachment.settings.businessUnit,
+                    prevAttachGrp:  0,
+                    attachmentGrp:  savedRow.overrideAttachmentGrp,
+                    ...tempObjForDmWhereDTO
                 });
             }
         }
