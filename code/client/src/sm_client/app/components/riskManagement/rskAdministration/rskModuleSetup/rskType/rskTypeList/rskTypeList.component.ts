@@ -79,26 +79,24 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
         if (this.domain.showHistory) {
             return;
         }
-        if (lodash.size(this.domain.rskTypeGridData) < 1) {
-            let params: BaseRequestDTO = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.rskTypeListService.getRskTypeCurrentList(params).subscribe(data => {
-                if (data.message) {
-                    this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
+        let params: BaseRequestDTO = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.rskTypeListService.getRskTypeCurrentList(params).subscribe(data => {
+            if (data.message) {
+                this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.rskTypeList) {
+                    this.domain.rskTypeGridData = lodash.cloneDeep(data.rskTypeList);
+                    this.domain.rskTypeGridResults = lodash.cloneDeep(data.rskTypeList);
                 } else {
-                    if (data.rskTypeList) {
-                        this.domain.rskTypeGridData = lodash.cloneDeep(data.rskTypeList);
-                        this.domain.rskTypeGridResults = lodash.cloneDeep(data.rskTypeList);
-                    } else {
-                        this.domain.rskTypeGridData = [];
-                        this.domain.rskTypeGridResults = [];
-                    }
-                    this.rskTypeListGridDataSource.refreshMapSource();
-                    this.setAccess();
+                    this.domain.rskTypeGridData = [];
+                    this.domain.rskTypeGridResults = [];
                 }
-            });
-        }
+                this.rskTypeListGridDataSource.refreshMapSource();
+                this.setAccess();
+            }
+        });
     }
 
     handleGridColumnOnRskShowHistoryChanged(): void {
