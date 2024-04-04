@@ -517,6 +517,8 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         this.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;
         this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
             this.domain.record.critCode, "Criteria Instructions", null);
+        this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+                this.domain.record.critCode, "DM Template Toolbar", null);
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

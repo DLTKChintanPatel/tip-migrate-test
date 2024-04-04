@@ -18,6 +18,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'ri-fai-inspect',
@@ -455,6 +456,8 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
     updateDmWhereUsedList(): void {
         this.faiScopeAttachmentComponent.settings.prevAttachGrp = this.faiScopeAttachmentComponent.settings.attachmentGrp;
         this.faiScopeAttachmentComponent.settings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
+        this.faiScopeAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentRecord.partNumber,
+            null, "Scope of First Article Inspection", this.domain.currentRecord.risn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.faiScopeAttachmentComponent]);
     }
 

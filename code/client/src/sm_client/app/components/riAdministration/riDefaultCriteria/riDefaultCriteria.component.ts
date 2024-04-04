@@ -966,6 +966,8 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
         this.dmTemplateToolBar.settings.attachmentGrp = this.domain.critRecord.attachmentGrpTemplate;
         this.instAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
             this.critRecord.critCode, "Criteria Instructions", null);
+        this.dmTemplateToolBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+            this.critRecord.critCode, "DM Template Toolbar", null);
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }
