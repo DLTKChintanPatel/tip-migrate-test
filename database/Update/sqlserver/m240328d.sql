@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
        date: 03/28/2024
-   versions: 10.17.1
+   versions: 10.18.1
       issue: BUG 2101179
        desc: Increase the length of the SCHEMA_NAME column in the G_INTERFACE_PROFILE table to 128 characters  
 */
@@ -13,7 +13,7 @@ DECLARE @res int
 DECLARE @ex int
 select @filename = 'm240328d'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.17.1';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18.1';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename 
