@@ -615,6 +615,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "isRequired":          false,
                 "drawRedBorder":       false,
                 "dataSource":          this.smRecord,
+                "dataSourceName":      "smRecord",
                 "bindValue":           "comments",
                 "width":               "col-xs-12 col-sm-12 col-md-12",
                 "attachmentSettings":  this.commentsAttachSettings,

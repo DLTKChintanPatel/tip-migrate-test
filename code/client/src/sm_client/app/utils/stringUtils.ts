@@ -38,3 +38,20 @@ export function isNumericString(str): boolean {
     return !isNaN(+str) && // use type coercion to parse the _entirety_ of the string (`parseFloat` alone does not do this)...
            !isNaN(parseFloat(str)) // ...and ensure strings of whitespace fail
 }
+
+// Will return JSON.stringify of object with circular reference.
+export function stringifyWithCircularReference(obj): string {
+    let cache = [];
+        let str = JSON.stringify(obj, function(key, value){
+            if(typeof value === "object" && value !== null) {
+                if(cache.indexOf(value) !== -1) {
+                    // Circular Reference Found
+                    return;
+                }
+                cache.push(value);
+            }
+            return value;
+        });
+        cache = null;
+        return str;
+}
