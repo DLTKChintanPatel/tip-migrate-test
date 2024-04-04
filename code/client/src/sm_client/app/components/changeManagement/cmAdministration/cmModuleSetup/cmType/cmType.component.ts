@@ -310,10 +310,10 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
                     } else {
                         this.domain.showHistory = true;
 
-                        this.domain.savedCurrentRecordIndex = this.domain.currentRecordIndex;
+                        this.domain.savedCurrentRecordIndex = this.domain.cmTypeGridData.findIndex(cmType => cmType.cmTypePk == this.domain.currentSelectedRecord.cmTypePk);
                         this.domain.savedCurrentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                         this.domain.savedCmTypeGridData = lodash.cloneDeep(this.domain.cmTypeGridData);
-                        this.domain.savedCmTypeGridResults = lodash.cloneDeep(this.domain.cmTypeGridResults);
+                        this.domain.savedCmTypeGridResults = lodash.cloneDeep(this.domain.cmTypeGridData);
                         this.domain.savedIsScreenReadOnly = lodash.cloneDeep(this.domain.isScreenReadOnly);
                         this.domain.savedGridSettings = lodash.cloneDeep(this.domain.gridSettings);
 
