@@ -474,6 +474,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                 this.domain.savedGridSettings = lodash.cloneDeep(this.domain.gridSettings);
                 this.domain.showIpTypeHistory = true;
                 this.domain.ipTypeParamsGridData = data.types ? data.types : [];
+                this.domain.currentGridResults = lodash.cloneDeep(this.domain.ipTypeParamsGridData);
                 this.domain.selectedListRow = {};
                 this.resetFlags();
                 this.uiRouter.stateService.go('app.iptypeparams.iptypeparamslist', {},  { "reload": 'app.iptypeparams.iptypeparamslist' });
