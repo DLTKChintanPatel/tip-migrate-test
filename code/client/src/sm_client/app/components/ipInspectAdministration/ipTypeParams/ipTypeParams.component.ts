@@ -480,7 +480,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                 this.uiRouter.stateService.go('app.iptypeparams.iptypeparamslist', {},  { "reload": 'app.iptypeparams.iptypeparamslist' });
                 setTimeout(() => {
                     this.domain.dispatchEvent('IP_SHOW_HISTORY_CHANGED');
-                }, 300);
+                }, 400);
             }
         });
     }

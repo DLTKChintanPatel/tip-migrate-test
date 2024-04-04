@@ -106,7 +106,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     loadListData() {
         this.firstLoad = true;
         this.ipTypeParamsListGridConfig = this.listGetGridConfig();
-        if( (lodash.size(this.domain.ipTypeParamsGridData) < 1 && !this.domain.showIpTypeHistory) || !this.tipSharedService.stateInfoService.getPreviousState().includes("iptypeparams")) {
+        if( (lodash.size(this.domain.ipTypeParamsGridData) < 1 && !this.domain.showIpTypeHistory) || !this.tipSharedService?.stateInfoService?.getPreviousState()?.includes("iptypeparams")) {
             this.ipTypeParamsListService.getIPTypeList().subscribe(data =>{
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
