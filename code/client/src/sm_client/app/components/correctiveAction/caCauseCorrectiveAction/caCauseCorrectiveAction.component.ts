@@ -39,6 +39,7 @@ import { Ca6mPopUpComponent } from "../ca6mPopUp/ca6mPopUp.component";
 import { CaSupplierRecoveryPopUpComponent, CaSupRecPopUpInitParamType } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.component";
 import { SupplierRecoveryDocTypeResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model";
 import { stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
 	selector: 'ca-cause-corrective-action',
@@ -2735,16 +2736,22 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         if (causeAttachment) {
             dmAttachmentBarComponents.push(causeAttachment);
 			causeAttachment.settings.prevAttachGrp = causeAttachment.settings.attachmentGrp;
+            causeAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,  
+            "Root Cause Analysis", this.domain.getCaRecord().casn);
         }
         let correctiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "correctiveActionDescription");
         if (correctiveAttachment) {
             dmAttachmentBarComponents.push(correctiveAttachment);
 			correctiveAttachment.settings.prevAttachGrp = correctiveAttachment.settings.attachmentGrp;
+            correctiveAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,  
+            "Corrective Action Description", this.domain.getCaRecord().casn);
         }
         let preventiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "preventiveActionDescription");
         if (preventiveAttachment) {
             dmAttachmentBarComponents.push(preventiveAttachment);
 			preventiveAttachment.settings.prevAttachGrp = preventiveAttachment.settings.attachmentGrp;
+            preventiveAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,  
+            "Preventive Action Description", this.domain.getCaRecord().casn);
         }
         let containmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "containmentText");
         if (containmentAttachment) {
@@ -2760,6 +2767,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     attachmentGrp: savedLine.attachGrpCause ?? 0,
                     moduleType:    causeAttachment.settings.moduleType,
                     businessUnit:  causeAttachment.settings.businessUnit,
+                    ...causeAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (correctiveAttachment && (!prevLine || savedLine.attachGrpCa != prevLine.attachGrpCa)) {
@@ -2768,6 +2776,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     attachmentGrp: savedLine.attachGrpCa ?? 0,
                     moduleType:    correctiveAttachment.settings.moduleType,
                     businessUnit:  correctiveAttachment.settings.businessUnit,
+                    ...correctiveAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (preventiveAttachment && (!prevLine || savedLine.attachGrpPa != prevLine.attachGrpPa)) {
@@ -2776,6 +2785,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     attachmentGrp: savedLine.attachGrpPa ?? 0,
                     moduleType:    preventiveAttachment.settings.moduleType,
                     businessUnit:  preventiveAttachment.settings.businessUnit,
+                    ...preventiveAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (containmentAttachment && (!prevLine || savedLine.containAttachmentGrp != prevLine.containAttachmentGrp)) {

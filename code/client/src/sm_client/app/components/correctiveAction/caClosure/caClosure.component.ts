@@ -28,6 +28,7 @@ import { dateToFrmtDate } from "../../../utils/dateUtils";
 import { firstValueFrom } from "../../../utils/observableUtils";
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
 	selector: 'ca-follow-up',
@@ -1444,6 +1445,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
 		this.effectivenessAttachSettings.attachmentGrp = this.caRecord.effectAttachmentGrp;
+		this.effectivenessAttachSettings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null , 
+			null, null, "Effectiveness Comments", this.domain.getCaRecord().casn);
 		this.closureAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
