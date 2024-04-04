@@ -3002,24 +3002,7 @@ public class ReceivingInspectionService {
                 }
                 //filter
                 this.filterSpecificCriteria(res, riRecord.getLotQty());
-                for (InspectionPlanDTO dto : res) {
-                    ReceiverResult receiverResult;
-                    if ("S".equals(riRecord.getInspOrigin())) {
-                        receiverResult = new RiSrcResult();
-                    } else {
-                        receiverResult = new RiResult();
-                    }
-
-                    List<RiNumResult> numList = new ArrayList<>();
-                    if (riRecord.getInspOrigin() == "S") {
-                        RiSrcResult riSrcResult = riResultDAO.getRiSrcResult(businessUnit, riRecord.getRisn(), dto.getCritCode());
-                        copyProperties(riSrcResult, receiverResult, PropertyHelper.getNullPropertyNames(riSrcResult));
-                    } else {
-                        RiResult riResult = riResultDAO.getRiResult(businessUnit, riRecord.getRisn(), dto.getCritCode());
-                        copyProperties(riResult, receiverResult, PropertyHelper.getNullPropertyNames(riResult));
-                    }
-                    getNumResults(session, true, numList, receiverResult, dto, transactList, riRecord.getRisn(), isFromInterface);
-                }
+                populateRiNumResultForRiRecordsWithStartedState(session, doSave, riRecord, businessUnit, res, transactList, isFromInterface);
             }
             // Pull from RI_RESULT
             recList = receivingDAO.getRiCriteriaRecords(session, buList, req.getRisn(), "T".equals(riSetup.getReqCritApproval()), riRecord.getInspOrigin());
@@ -3028,6 +3011,24 @@ public class ReceivingInspectionService {
         response.setRiCriteriaRecords(recList);
 
         return response;
+    }
+
+    private void populateRiNumResultForRiRecordsWithStartedState(Session session, boolean doSave, RiRecord riRecord, String businessUnit, List<InspectionPlanDTO> res, List<RiTransact> transactList, boolean isFromInterface) throws Throwable {
+        for (InspectionPlanDTO dto : res) {
+            ReceiverResult receiverResult;
+            if ("S".equals(riRecord.getInspOrigin())) {
+                receiverResult = new RiSrcResult();
+                RiSrcResult riSrcResult = riResultDAO.getRiSrcResult(businessUnit, riRecord.getRisn(), dto.getCritCode());
+                copyProperties(riSrcResult, receiverResult, PropertyHelper.getNullPropertyNames(riSrcResult));
+            } else {
+                receiverResult = new RiResult();
+                RiResult riResult = riResultDAO.getRiResult(businessUnit, riRecord.getRisn(), dto.getCritCode(), dto.getCritSn(), dto.getCritType());
+                copyProperties(riResult, receiverResult, PropertyHelper.getNullPropertyNames(riResult));
+            }
+
+            List<RiNumResult> numList = new ArrayList<>();
+            getNumResults(session, true, numList, receiverResult, dto, transactList, riRecord.getRisn(), isFromInterface);
+        }
     }
 
     private RICriteriaListResponseDTO checkIfInspectionPlanDTOisEmptyOrNot(List<InspectionPlanDTO> res, RiSetup riSetup, RiRecord riRecord, GBusinessUnit gBusinessUnit, String businessUnit, Session session, List<String> buList, GItemMaster itemMaster) {
