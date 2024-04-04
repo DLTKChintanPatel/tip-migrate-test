@@ -333,7 +333,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         );
         this.ipInspectInspectionGridConfig = this.getGridConfig( this.vari[0] );
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
-        this.changeSelectedRow();
     }
 
     activate () {
