@@ -232,6 +232,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     fiveWhyPopUpTitle: string;
     moduleName: string;
+    recordLockIsProcessing: boolean = false;
     
    
 
@@ -319,10 +320,16 @@ export class NonconformanceCommonController extends BaseComponentController {
     dataModified(): void {
         if ( this.domain.ncRecord.ncsn) {
             this.domain.isNcUpdating = true;
-            //Lock the record
-            if (this.domain.lockedNcsn != this.domain.ncRecord.ncsn) {
-                this.lockNc(this.domain.ncRecord.ncsn);
-            }
+            this.lockNcRecord(this.domain.ncRecord.ncsn);
+        }
+    }
+
+    lockNcRecord(ncsn) {
+        if (this.domain.lockedNcsn != this.ncRecord.ncsn && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            this.lockNc(ncsn).then(()=>{
+                this.recordLockIsProcessing = false;
+            });
         }
     }
 
@@ -2090,5 +2097,17 @@ export class NonconformanceCommonController extends BaseComponentController {
                 resolve('');
              });
         });
+    }
+
+    manageSubscriptionForNC(topic , scope) {
+        if (this.notificationService) {
+            let index = this.domain.topicSubscribersForNC.findIndex(item => item.topic === topic);
+            if (index != -1) {
+                this.notificationService.unsubscribe(this.domain.topicSubscribersForNC[index].topic, this.domain.topicSubscribersForNC[index].scope);
+                this.domain.topicSubscribersForNC.splice(index,1);
+            }
+            this.domain.topicSubscribersForNC.push({topic, scope});
+            this.notificationService.subscribe(topic, scope);
+        }
     }
 }
