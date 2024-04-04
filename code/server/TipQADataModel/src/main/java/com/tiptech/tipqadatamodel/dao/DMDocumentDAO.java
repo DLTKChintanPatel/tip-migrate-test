@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmItemDTO;
 import com.tiptech.tipqadatamodel.dto.DmSubscriptionDTO;
 import com.tiptech.tipqadatamodel.dto.DmSupplierDTO;
+import com.tiptech.tipqadatamodel.dto.DmWhereUsedChangeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRecordDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
@@ -3255,6 +3256,15 @@ public class DMDocumentDAO extends BaseDAO {
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "moduleType", moduleType));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(DmWhereUsed.class, conditions, session);
+    }
+
+    public List<DmWhereUsed> getDmWhereUsedList(DmWhereUsedChangeRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", req.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "moduleType", req.getModuleType()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "seqSuppNum", req.getPrevSeqSuppNum()));
         return queryList(DmWhereUsed.class, conditions, session);
     }
 }

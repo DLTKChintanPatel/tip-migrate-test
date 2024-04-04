@@ -122,6 +122,7 @@ import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmUpdateSubscriptionRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmValidateFilesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmWhereUsedChangeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyNodeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyTreeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
@@ -129,8 +130,6 @@ import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
-import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
@@ -4056,6 +4055,18 @@ public class DMDocumentService {
                 dmWhereUsed.setSeqSuppNum(dto.getSeqSuppNum());
                 attachmentsDAO.saveOrUpdate(dmWhereUsed);
             }
+        }
+        return response;
+    }
+
+    public BaseDTO applyDmWhereUsedChanges(DmWhereUsedChangeRequestDTO req) {
+        BaseDTO response = new BaseDTO();
+        List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(req);
+        for (DmWhereUsed dmWhereUsed: dmWhereUsedList) {
+            PropertyHelper.copyProperties(req, dmWhereUsed);
+            dmWhereUsed.setDateRevised(dateUtils.getCurrentUTCDate());
+            dmWhereUsed.setRevisedBy(userInfo.getLoginId());
+            attachmentsDAO.saveOrUpdate(dmWhereUsed);
         }
         return response;
     }
