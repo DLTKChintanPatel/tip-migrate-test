@@ -19,7 +19,7 @@ import lodash from "lodash";
 import { NcSQMListDTO } from "src/sm_client/app/common/dataservice/dto/ncSQMListDTO.model";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { sortByLetter } from "src/sm_client/app/utils/tipUtils";
+import { getAdditionalDmWhereUsedData, sortByLetter } from "src/sm_client/app/utils/tipUtils";
 import $log from 'hlog';
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -5694,6 +5694,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             dmAttachmentBarComponents = [this.causeAttachment, this.caAttachment];
             this.causeAttachment.settings.prevAttachGrp = this.prevCauseAttachGrp;
             this.caAttachment.settings.prevAttachGrp = this.prevCaAttachGrp;
+            this.causeAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Cause Description", this.ncRecord.ncsn);
+            this.caAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Corrective Action Description", this.ncRecord.ncsn);
         }
         let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncDesc");
         if (discrepancyAttachment) {
@@ -5710,19 +5712,33 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         for (let savedLine of this.ncData.nclines) {
             let prevLine = this.ncDataCopy.nclines?.find(row => row.nclinePk == savedLine.nclinePk);
             if (discrepancyAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
+                let tempObjForDmWhereDTO = {
+                    moduleType:     discrepancyAttachment.settings.moduleType,
+                    businessUnit:   discrepancyAttachment.settings.businessUnit,
+                    partAssetNum:   this.domain.ncData.ncPn,
+                    critTaskSerial: null,
+                    seqSuppNum:     this.ncRecord.ncsn.toString(), 
+                    attachBarName:  "Nonconformance Description",
+                };
                 discrepancyAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
                     attachmentGrp: savedLine.attachmentGrp ?? 0,
-                    moduleType:    discrepancyAttachment.settings.moduleType,
-                    businessUnit:  discrepancyAttachment.settings.businessUnit,
+                    ...tempObjForDmWhereDTO,
                 });
             }
             if (investigationAttachment && (!prevLine || savedLine.attachmentGrpInvestigation != prevLine.attachmentGrpInvestigation)) {
+                let tempObjForDmWhereDTO = {
+                    moduleType:     investigationAttachment.settings.moduleType,
+                    businessUnit:   investigationAttachment.settings.businessUnit,
+                    partAssetNum:   this.domain.ncData.ncPn,
+                    critTaskSerial: null,
+                    seqSuppNum:     this.ncRecord.ncsn.toString(), 
+                    attachBarName:  "Discrepancy Investigation",
+                };
                 investigationAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0,
                     attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0,
-                    moduleType:    investigationAttachment.settings.moduleType,
-                    businessUnit:  investigationAttachment.settings.businessUnit,
+                    ...tempObjForDmWhereDTO,
                 });
             }
         };
