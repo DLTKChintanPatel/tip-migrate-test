@@ -1503,6 +1503,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             },
             {
                 "alignment": 'center',
+                "dataField": 'serialNum',
+                "caption":   lang["SERIAL_NUMBER"]
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'passQty',
                 "caption":   lang["PASS_QUANTITY"]
             },
