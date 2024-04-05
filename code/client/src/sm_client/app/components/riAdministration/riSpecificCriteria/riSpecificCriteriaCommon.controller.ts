@@ -14,6 +14,7 @@ import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { SaveMultipleRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleRiSpecCritRequestDTO.model';
 import { SaveDeleteRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiSpecCritRequestDTO.model';
 import { frmtDateToDate } from '../../../utils/dateUtils';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
  
 export class RiSpecificCriteriaCommonController extends BaseComponentController {
     domain: RiSpecificCriteriaDomain;
@@ -514,6 +515,10 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         });
         this.instructionAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrp;
         this.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;
+        this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+            this.domain.record.critCode, "Criteria Instructions", null);
+        this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+                this.domain.record.critCode, "DM Template Toolbar", null);
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

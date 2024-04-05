@@ -19,6 +19,7 @@ import { Enums } from "../../../common/enums-angular";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../utils/dxUtils/dxHtmlUtils";
 import lodash from "lodash";
 import {MemoRequestDTO} from "../../../../common/dataservice/dto/memoRequestDTO.model";
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'ri-clause-form-view',
@@ -274,6 +275,8 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     updateDmWhereUsedList(): void {
         this.clauseAttachmentBar.settings.prevAttachGrp = this.clauseAttachmentBar.settings.attachmentGrp;
         this.clauseAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
+        this.clauseAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData("Clause ID", null, null,
+        "Clause ID", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.clauseAttachmentBar]);
     }
 }

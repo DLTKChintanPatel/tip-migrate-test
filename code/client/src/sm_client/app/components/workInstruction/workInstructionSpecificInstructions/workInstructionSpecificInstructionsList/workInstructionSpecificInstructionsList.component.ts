@@ -202,6 +202,11 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
                 "dataField": 'routeNumber',
                 "caption":   lang.ROUTING_NUMBER
             },
+            {
+                "alignment": 'center',
+                "dataField": 'specInstSn',
+                "caption":   lang.SEQUENCE_NUMBER
+            }
         ];
         return columns;
     }
