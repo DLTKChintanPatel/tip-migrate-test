@@ -414,7 +414,7 @@ export  class ReceivingInspectionCriteriaService {
             "cssClass":     'readonly',
             "cellTemplate": (cellElement, options) => {
                 const container = $(cellElement);
-                if (options.data && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
+                if (options?.data?.ncNumber && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
                     container[0].innerText = options.data.ncNumber;
                 } else {
                     container[0].innerText = '';
