@@ -1360,7 +1360,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 
     updateDmWhereUsedList(): void {
-        this.updateCommentsAttachment.settings.prevAttachGrp = this.previousMemoAttachement;
+        this.updateCommentsAttachment.settings.prevAttachGrp = this.updateCommentsAttachment.settings.attachmentGrp;
         this.updateCommentsAttachment.settings.attachmentGrp = this.ncRecord.attachGrpAppr;
         this.updateCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Approval Comments", this.ncRecord.ncsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);

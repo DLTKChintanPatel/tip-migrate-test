@@ -5702,7 +5702,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             dmAttachmentBarComponents.push(discrepancyAttachment);
             discrepancyAttachment.settings.prevAttachGrp = discrepancyAttachment.settings.attachmentGrp;
             discrepancyAttachment.settings.dmWhereUsedDTOList = [];
-            discrepancyAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Nonconformance Description", this.ncRecord.ncsn);
         }
         let investigationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncInvestigation");
         if (investigationAttachment) {
@@ -5713,19 +5712,37 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         for (let savedLine of this.ncData.nclines) {
             let prevLine = this.ncDataCopy.nclines?.find(row => row.nclinePk == savedLine.nclinePk);
             if (discrepancyAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
+                let tempObjForDmWhereDTO = {
+                    moduleType:     discrepancyAttachment.settings.moduleType,
+                    businessUnit:   discrepancyAttachment.settings.businessUnit,
+                    partAssetNum:   this.domain.ncData.ncPn,
+                    critTaskSerial: null,
+                    seqSuppNum:     this.ncRecord.ncsn.toString(), 
+                    attachBarName:  "Nonconformance Description",
+                };
                 discrepancyAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
                     attachmentGrp: savedLine.attachmentGrp ?? 0,
                     moduleType:    discrepancyAttachment.settings.moduleType,
                     businessUnit:  discrepancyAttachment.settings.businessUnit,
+                    ...tempObjForDmWhereDTO,
                 });
             }
             if (investigationAttachment && (!prevLine || savedLine.attachmentGrpInvestigation != prevLine.attachmentGrpInvestigation)) {
+                let tempObjForDmWhereDTO = {
+                    moduleType:     investigationAttachment.settings.moduleType,
+                    businessUnit:   investigationAttachment.settings.businessUnit,
+                    partAssetNum:   this.domain.ncData.ncPn,
+                    critTaskSerial: null,
+                    seqSuppNum:     this.ncRecord.ncsn.toString(), 
+                    attachBarName:  "Discrepancy Investigation",
+                };
                 investigationAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0,
                     attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0,
                     moduleType:    investigationAttachment.settings.moduleType,
                     businessUnit:  investigationAttachment.settings.businessUnit,
+                    ...tempObjForDmWhereDTO,
                 });
             }
         };

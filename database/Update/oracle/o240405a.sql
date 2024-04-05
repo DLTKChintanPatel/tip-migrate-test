@@ -1,11 +1,16 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2023
+   Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 11/03/2023
-   versions: 10.18
-   issue: 1994962
-   desc:  Add column 'WAREHOUSE' in GT_MASTER, GT_MASTER_HIST and STG_GAGE_MASTER table and columns 'WAREHOUSE_VALIDATE' and 'LOCK_WAREHOUSE' in GT_TYPE and GT_TYPE_HIST tables.
+   date: 04/05/2024
+   versions: 10.18.1
+   issue: 2102314
+   desc:  Add following columns  in DM_WHERE_USED table
+   PART_ASSET_NUM,
+   CRIT_TASK_SERIAL,
+   PARAM_TYPE_CODE,
+   ATTACH_BAR_NAME,
+   SEQ_SUPP_NUM
 */
 
 DECLARE 
@@ -14,8 +19,8 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o231103z';
-  res := update_begin_step(filename, '10.18');
+  filename := 'o240405a';
+  res := update_begin_step(filename, '10.18.1');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));

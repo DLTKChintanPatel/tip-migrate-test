@@ -2023,15 +2023,23 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         if (clsAttachment) {
             clsAttachment.settings.prevAttachGrp = clsAttachment.settings.attachmentGrp;
             clsAttachment.settings.dmWhereUsedDTOList = [];
-            clsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Closure Comments", this.ncRecord.ncsn);
             for (let savedLine of this.ncData.nclinesCls) {
                 let prevLine = this.ncDataCopy.nclinesCls?.find(row => row.nclineClsPk == savedLine.nclineClsPk);
                 if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
+                    let tempObjForDmWhereDTO = {
+                        moduleType:     clsAttachment.settings.moduleType,
+                        businessUnit:   clsAttachment.settings.businessUnit,
+                        partAssetNum:   this.domain.ncData.ncPn,
+                        critTaskSerial: null,
+                        seqSuppNum:     this.ncRecord.ncsn.toString(), 
+                        attachBarName:  "Closure Comments",
+                    };
                     clsAttachment.settings.dmWhereUsedDTOList.push({
                         prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
                         attachmentGrp: savedLine.attachmentGrp ?? 0,
                         moduleType:    clsAttachment.settings.moduleType,
                         businessUnit:  clsAttachment.settings.businessUnit,
+                        ...tempObjForDmWhereDTO,
                     });
                 }
             };
