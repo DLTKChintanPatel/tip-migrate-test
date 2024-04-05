@@ -5127,6 +5127,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				prevAttachGrp:  0,
 				moduleType:     "CA",
 				businessUnit:   this.userData.businessUnit,
+				partAssetNum:   this.domain.getCaRecord().caPn,
+				critTaskSerial: null,
+				paramTypeCode:  null,
+				attachBarName: "Discrepancy Description",
+				seqSuppNum :    this.domain.getCaRecord().casn.toString(),
 			  }
 		}).filter(att => att.attachmentGrp);
 		if (lodash.size(dmWhereUsedDTOList)) {
