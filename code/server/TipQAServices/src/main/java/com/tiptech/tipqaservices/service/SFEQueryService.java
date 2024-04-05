@@ -92,7 +92,7 @@ public class SFEQueryService {
                     relsToSave.addAll(updateSecGrpRel(session, sq.getId(), req.getSecurityGroups(), currentDate));
                 }
             } else {
-                queryDAO.deavtivateAllSecGrp(session, sq.getId());
+                queryDAO.deleteAllSecGrp(session, sq.getId());
             }
 
             if ("T".equals(req.getSupervisedLoginId())) {
@@ -100,7 +100,7 @@ public class SFEQueryService {
                     relsToSave.addAll(updateAcIdRel(session, sq.getId(), req.getLoginIds(), currentDate, sq.getBusinessUnit()));
                 }
             } else {
-                queryDAO.deactivateAllAcIdRel(session, sq.getId());
+                queryDAO.deleteAllAcIdRel(session, sq.getId());
             }
             if (!relsToSave.isEmpty()) {
                 queryDAO.saveOrUpdateObjects(session, relsToSave);

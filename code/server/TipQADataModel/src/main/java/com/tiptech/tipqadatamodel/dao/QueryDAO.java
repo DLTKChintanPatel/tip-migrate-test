@@ -1061,19 +1061,22 @@ public class QueryDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         return queryList(QSavedQuerySecGrpRel.class, conditions);
     }
-    public int deavtivateAllSecGrp(long id) {
+
+
+    public int deleteAllSecGrp(long id){
         Session session = sessionFactory.getCurrentSession();
-        return deavtivateAllSecGrp(session, id);
+        return deleteAllSecGrp(session, id);
     }
-    public int deavtivateAllSecGrp(Session session, long id) {
-        StringBuilder sql = new StringBuilder( 2048 );
-        sql.append( "UPDATE Q_SAVED_QUERY_SEC_GRP_REL \n" );
-        sql.append( "SET R_STATUS = 'I' \n" );
-        sql.append( "WHERE Q_SAVED_QUERY_ID = :id \n" );
+
+    public int deleteAllSecGrp(Session session, long id) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("DELETE FROM Q_SAVED_QUERY_SEC_GRP_REL ");
+        sql.append("WHERE Q_SAVED_QUERY_ID = :id ");
+
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("id", id);
-        int changeCnt = query.executeUpdate();
-        return changeCnt;
+        int deleteCount = query.executeUpdate();
+        return deleteCount;
     }
 
     public List<QSavedQuery> getPrivateAndPublicQueries(String login, String qType, List<Long> secGroupIdList,
@@ -1459,22 +1462,24 @@ public class QueryDAO extends BaseDAO {
         return response;
     }
 
-    public int deactivateAllAcIdRel(long id) {
+
+    public int deleteAllAcIdRel(long id){
         Session session = sessionFactory.getCurrentSession();
-        return deactivateAllAcIdRel(session, id);
+        return deleteAllAcIdRel(session, id);
     }
 
-    public int deactivateAllAcIdRel(Session session, long id) {
-        StringBuilder sql = new StringBuilder( 2048 );
-        sql.append( "UPDATE Q_SAVED_QUERY_AC_ID_REL \n" );
-        sql.append( "SET R_STATUS = 'I' \n" );
-        sql.append( "WHERE Q_SAVED_QUERY_ID = :id \n" );
+    public int deleteAllAcIdRel(Session session, long id) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("DELETE FROM Q_SAVED_QUERY_AC_ID_REL ");
+        sql.append("WHERE Q_SAVED_QUERY_ID = :id ");
+
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("id", id);
-        int changeCnt = query.executeUpdate();
-        logger.info("Deactivating Query to Ac Id Relation for query ID: " + id);
-        return changeCnt;
+        int deleteCount = query.executeUpdate();
+        logger.info("Deleted Query to Account Id Relation for query ID: " + id);
+        return deleteCount;
     }
+
     public List<String> getSpecialFieldsByModule(String module) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder( 2048 );

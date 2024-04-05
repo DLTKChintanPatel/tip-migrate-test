@@ -306,8 +306,8 @@ public class QueryService {
         boolean result = false;
         if(userQuery.getOwnerId().equals(userInfo.getLoginId()) && userQuery.getqType().equals(req.getQueryType())) {
             result = queryDAO.deleteUserQuery(userQuery);
-            queryDAO.deavtivateAllSecGrp(req.getId());
-            queryDAO.deactivateAllAcIdRel(req.getId());
+            queryDAO.deleteAllSecGrp(req.getId());
+            queryDAO.deleteAllAcIdRel(req.getId());
         }
         response.setSuccess(result);
         return response;
