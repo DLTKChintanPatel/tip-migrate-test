@@ -3016,14 +3016,28 @@ public class ReceivingInspectionService {
     private void populateRiNumResultForRiRecordsWithStartedState(Session session, boolean doSave, RiRecord riRecord, String businessUnit, List<InspectionPlanDTO> res, List<RiTransact> transactList, boolean isFromInterface) throws Throwable {
         for (InspectionPlanDTO dto : res) {
             ReceiverResult receiverResult;
+            boolean isNewCriteria = false;
             if ("S".equals(riRecord.getInspOrigin())) {
                 receiverResult = new RiSrcResult();
                 RiSrcResult riSrcResult = riResultDAO.getRiSrcResult(businessUnit, riRecord.getRisn(), dto.getCritCode());
-                copyProperties(riSrcResult, receiverResult, PropertyHelper.getNullPropertyNames(riSrcResult));
+                if(riSrcResult == null) {
+                    isNewCriteria = true;
+                }
+                if(!isNewCriteria) {
+                    copyProperties(riSrcResult, receiverResult, PropertyHelper.getNullPropertyNames(riSrcResult));
+                }
             } else {
                 receiverResult = new RiResult();
                 RiResult riResult = riResultDAO.getRiResult(businessUnit, riRecord.getRisn(), dto.getCritCode(), dto.getCritSn(), dto.getCritType());
-                copyProperties(riResult, receiverResult, PropertyHelper.getNullPropertyNames(riResult));
+                if(riResult == null) {
+                    isNewCriteria = true;
+                }
+                if(!isNewCriteria) {
+                    copyProperties(riResult, receiverResult, PropertyHelper.getNullPropertyNames(riResult));
+                }
+            }
+            if(isNewCriteria) {
+                continue;
             }
 
             List<RiNumResult> numList = new ArrayList<>();
