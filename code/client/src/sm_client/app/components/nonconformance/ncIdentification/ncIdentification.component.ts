@@ -5609,7 +5609,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     insertPoNumber(): void {
         this.poNumberFindForm.loadComponent().then(element => {
-            element.showFindForm(this, true);
+            element.showFindForm(this, false);
         });
     }
 
@@ -7625,7 +7625,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "risn":                 parentRecord.risn,
             "businessUnit":         parentRecord.businessUnit,
             "riCriteriaRecords":    [],
-            "userAcceptedWarnings": []
+            "userAcceptedWarnings": [],
+            "disableValidation": true
         };
         let saveChecks = {
             "isNewCriteriaRow":             false,
