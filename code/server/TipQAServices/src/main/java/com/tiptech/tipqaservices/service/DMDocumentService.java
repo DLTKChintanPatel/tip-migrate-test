@@ -4017,7 +4017,7 @@ public class DMDocumentService {
         for (DmWhereUsedDTO dto: req.getDmWhereUsedDTOList()) {
             List<AttachmentResponseDTO> currentDmAttachList;
             if (dto.getAttachmentGrp() > 0) {
-                AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO(dto.getModuleType(), "A",
+                AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO(dto.getAttachmentModule(), "A",
                         dto.getBusinessUnit(), dto.getAttachmentGrp(), true);
                 currentDmAttachList = attachmentsDAO.getAttachmentList(attachmentRequestDTO);
             } else {
