@@ -1112,19 +1112,22 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 if (data.message) {
                     this.handleValidationErrors(data.message);
                 } else {
-                    this.updateDmWhereUsedList();
-                    this.resultAcceptedWarnings = [];
-                    // angular.element('#faiCompletionModal').modal('hide');
-                    hideModal(this.faiCompletionModal.nativeElement);
-                    this.domain.setFlagChange(false);
-                    if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
-                        this.unlockRecord(this.domain.currentSelectedRI.risn);
-                    }
-                    // this.scope.$broadcast('RELOAD_RI_RESULT');
-                    this.domain.dispatchEvent("RELOAD_RI_RESULT");
+					this.updateDmWhereUsedList();
+                    this.saveCustomElementsData().then(() => {
+                        this.resultAcceptedWarnings = [];
+                        // angular.element('#faiCompletionModal').modal('hide');
+                        hideModal(this.faiCompletionModal.nativeElement);
+                        this.domain.setFlagChange(false);
+                        if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                            this.unlockRecord(this.domain.currentSelectedRI.risn);
+                        }
+                        // this.scope.$broadcast('RELOAD_RI_RESULT');
+                        this.domain.dispatchEvent("RELOAD_RI_RESULT");
+                    });
                 }
             });
         }).catch(err => {
+            console.log("RIResultController.saveRiResult failure : " + err);
         });
     }
 
