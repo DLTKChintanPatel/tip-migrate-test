@@ -232,7 +232,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     fiveWhyPopUpTitle: string;
     moduleName: string;
-    dmWhereUsedDataChanged: any;
+    dmWhereUsedDataChanged: boolean;
     
    
 

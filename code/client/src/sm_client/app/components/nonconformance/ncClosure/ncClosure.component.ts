@@ -21,7 +21,7 @@ import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import lodash from "lodash";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { getAdditionalDmWhereUsedData, sortByLetter } from "src/sm_client/app/utils/tipUtils";
+import { sortByLetter } from "src/sm_client/app/utils/tipUtils";
 import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { NclineClsListDTO } from "src/sm_client/app/common/dataservice/dto/nclineClsListDTO.model";
@@ -2037,8 +2037,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     clsAttachment.settings.dmWhereUsedDTOList.push({
                         prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
                         attachmentGrp: savedLine.attachmentGrp ?? 0,
-                        moduleType:    clsAttachment.settings.moduleType,
-                        businessUnit:  clsAttachment.settings.businessUnit,
                         ...tempObjForDmWhereDTO,
                     });
                 }

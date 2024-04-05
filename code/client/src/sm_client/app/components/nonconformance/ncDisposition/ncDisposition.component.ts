@@ -6431,8 +6431,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 dispositionAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
                     attachmentGrp: savedLine.attachmentGrp ?? 0,
-                    moduleType:    dispositionAttachment.settings.moduleType,
-                    businessUnit:  dispositionAttachment.settings.businessUnit,
                     ...tempObjForDmWhereDTO
                 });
             }
@@ -6448,8 +6446,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 investigationAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0,
                     attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0,
-                    moduleType:    investigationAttachment.settings.moduleType,
-                    businessUnit:  investigationAttachment.settings.businessUnit,
                     ...tempObjForDmWhereDTO
                 });
             }

@@ -673,7 +673,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncRecord.workOrder = this.domain.sfeWorkOrder.workOrder;
                 this.ncRecord.lotCode = this.domain.sfeWorkOrder.lotCode;
                 this.ncRecord.ncPn = this.domain.sfeWorkOrder.partNumber;
-                this.dmWhereUsedDataChanged = true;
                 this.ncRecord.ncPnRev = this.domain.sfeWorkOrder.partRevision;
                 this.ncRecord.ncPnDesc = this.domain.sfeWorkOrder.partDesc;
                 this.ncRecord.modLinkFrom = 'SFE';

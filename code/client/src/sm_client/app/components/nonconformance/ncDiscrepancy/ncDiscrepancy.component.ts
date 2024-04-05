@@ -5723,8 +5723,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 discrepancyAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
                     attachmentGrp: savedLine.attachmentGrp ?? 0,
-                    moduleType:    discrepancyAttachment.settings.moduleType,
-                    businessUnit:  discrepancyAttachment.settings.businessUnit,
                     ...tempObjForDmWhereDTO,
                 });
             }
@@ -5740,8 +5738,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 investigationAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0,
                     attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0,
-                    moduleType:    investigationAttachment.settings.moduleType,
-                    businessUnit:  investigationAttachment.settings.businessUnit,
                     ...tempObjForDmWhereDTO,
                 });
             }

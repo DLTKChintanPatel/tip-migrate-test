@@ -35,7 +35,6 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/number_box";
-import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'nc-task-plan',
@@ -1721,7 +1720,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     updateDmWhereUsedList(): void {
-        let row = this.getSelectedRow();
         this.taskInsAttachment.settings.prevAttachGrp = this.taskInsAttachment.settings.attachmentGrp;
         this.resultsAttachment.settings.prevAttachGrp = this.resultsAttachment.settings.attachmentGrp;
         this.taskInsAttachment.settings.dmWhereUsedDTOList = [];
@@ -1740,8 +1738,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 this.taskInsAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
                     attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType:    this.taskInsAttachment.settings.moduleType,
-                    businessUnit:  this.taskInsAttachment.settings.businessUnit,  
                     ...tempObjForDmWhereDTO              
                 });
             }
@@ -1757,8 +1753,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 this.resultsAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0,
                     attachmentGrp: savedRow.attachGrpResult ?? 0,
-                    moduleType:    this.resultsAttachment.settings.moduleType,
-                    businessUnit:  this.resultsAttachment.settings.businessUnit,
                     ...tempObjForDmWhereDTO
                 });
             }
