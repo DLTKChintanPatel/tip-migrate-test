@@ -296,6 +296,8 @@ export class TmSkillLevelCommonController extends BaseComponentController {
             dmAttachmentBarComponents.push(this.domain.commentTextAttachComponent);
             this.domain.commentTextAttachComponent.settings.prevAttachGrp = this.domain.commentTextAttachComponent.settings.attachmentGrp;
             this.domain.commentTextAttachComponent.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+            this.domain.commentTextAttachComponent.settings.attachmentModule = "G";
+            this.domain.commentTextAttachComponent.settings.moduleType = "TM";
             this.domain.commentTextAttachComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null,
                 this.domain.currentSelectedRecord.skillLevel, null, "Skill Level Comments", null);
         }
