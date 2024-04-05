@@ -208,10 +208,11 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             this.emptySiteInfo();
         }
         let vendorSurveyRequestDTO: VendorSurveyRequestDTO = {
-            "businessUnit":             curBU,
-            "siteCode":                 curSite,
-            "supplierNumber":           curSup,
-            "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
+            "businessUnit":                curBU,
+            "siteCode":                    curSite,
+            "supplierNumber":              curSup,
+            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+            "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode
         };
         this.smSurveyResultsService.getSurveyRecord(vendorSurveyRequestDTO)
             .subscribe(data => {
@@ -584,6 +585,8 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             smRecordParams.siteCode = this.domain.getCurrentSiteCode();
             smRecordParams.supplier = this.domain.getCurrentSupplierNumber();
             smRecordParams.businessUnit = this.domain.getSupplierBusinessUnit();
+            smRecordParams.manageSupplierBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false;
+            smRecordParams.defaultBusinessUnitSiteCode = this.userData.businessUnitObj.defaultSiteCode;
             this.smSurveyResultsService.saveSurveyRecord(smRecordParams)
                 .subscribe(data => {
                     $log.info('survey Received: ', data);
