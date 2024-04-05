@@ -2759,6 +2759,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         if (this.caLineItem.closureCommentsEdited) {
             dmAttachmentBarComponents = [this.closureAttachment];
             this.closureAttachment.settings.prevAttachGrp = this.prevClsAttachGrp;
+			this.closureAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null,
+			 this.domain.getCaRecord().caPn, null, "Closure Comments", this.domain.getCaRecord().casn);
         }
         let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "descriptionText");
         if (discrepancyAttachment) {

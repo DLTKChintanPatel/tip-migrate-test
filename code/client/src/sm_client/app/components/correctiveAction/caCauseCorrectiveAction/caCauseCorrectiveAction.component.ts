@@ -2757,6 +2757,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         if (containmentAttachment) {
             dmAttachmentBarComponents.push(containmentAttachment);
 			containmentAttachment.settings.prevAttachGrp = containmentAttachment.settings.attachmentGrp;
+            containmentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,  
+            "Containment Comments", this.domain.getCaRecord().casn);
         }
         dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);
         for (let savedLine of this.caData.calineCaCo) {
@@ -2794,6 +2796,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     attachmentGrp: savedLine.containAttachmentGrp ?? 0,
                     moduleType:    containmentAttachment.settings.moduleType,
                     businessUnit:  containmentAttachment.settings.businessUnit,
+                    ...containmentAttachment.settings.additionalDmWhereUsedData
                 });
             }
         };

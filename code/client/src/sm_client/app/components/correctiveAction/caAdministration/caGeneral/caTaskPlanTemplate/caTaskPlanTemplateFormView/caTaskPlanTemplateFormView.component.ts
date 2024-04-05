@@ -31,6 +31,7 @@ import { CaTaskPlanTemplateNameRequestDTO } from 'src/sm_client/app/common/datas
 import { CaTaskPlanCaCodeTemplateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanCaCodeTemplateDeleteRequestDTO.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'ca-task-plan-template-form-view',
@@ -767,6 +768,11 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                     attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
                     moduleType:    this.caCodeAttachment.settings.moduleType,
                     businessUnit:  this.caCodeAttachment.settings.businessUnit,
+                    paramTypeCode: null,
+                    partAssetNum: null,
+                    critTaskSerial: savedRow.correctCode,
+                    attachBarName: "Corrective Action/Preventive Action",
+                    seqSuppNum: null
                 });
             }
         };
