@@ -13,12 +13,15 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  cName varchar2(255 char);
   object_not_exists EXCEPTION;
   nonexistent_constraint EXCEPTION;
   primary_key_exist EXCEPTION;
+  no_data_found EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
   PRAGMA EXCEPTION_INIT(nonexistent_constraint, -2443);
   PRAGMA EXCEPTION_INIT(primary_key_exist, -2260);
+  PRAGMA EXCEPTION_INIT(no_data_found, 100);
 BEGIN
   filename := 'o240104a';
   res := update_begin_step(filename, '10.18');
@@ -34,18 +37,27 @@ BEGIN
         --			Put all SQL statements here
         -- ----------------------------------------------------------------------
 
-        BEGIN
-		Execute Immediate 'Alter Table Q_JOIN Drop Constraint Q_JOIN_PK';
-		EXCEPTION
-		WHEN nonexistent_constraint THEN
-			NULL;
-		END;
+    BEGIN
+      SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+      WHERE x.TABLE_NAME = 'Q_JOIN' AND x.CONSTRAINT_TYPE = 'P';
+        EXECUTE IMMEDIATE 'alter table Q_JOIN drop constraint "' || cName || '"';
+      EXCEPTION
+      WHEN no_data_found THEN
+        NULL;
+    END;
 	
 		BEGIN
 		Execute IMMEDIATE 'DROP INDEX Q_JOIN_IDX';
 		EXCEPTION
 		WHEN object_not_exists THEN
 			NULL;
+		END;
+
+    BEGIN
+    Execute IMMEDIATE 'DROP INDEX Q_JOIN_PK';
+    EXCEPTION
+    WHEN object_not_exists THEN
+      NULL;
 		END;
 	
 		BEGIN
