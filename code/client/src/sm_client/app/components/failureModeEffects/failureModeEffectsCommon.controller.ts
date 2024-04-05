@@ -47,6 +47,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     goingToStateWithoutSaving: string;
     zoomElement: TipQaUiElement;
     requireGroupForProcess: boolean;
+    dmWhereUsedDataChanged: boolean;
     nextTaskAfterApprovalGroupFindFormClickOk: string;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
