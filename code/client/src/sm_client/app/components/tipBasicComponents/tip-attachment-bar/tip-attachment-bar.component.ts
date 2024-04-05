@@ -18,6 +18,8 @@ export interface TipAttachmentCoreSetting {
   businessUnit: string,
   /**
    * The module type of the attachment, an eligible module type should have an associated <moduleType>_CRIT_ATTACH and <moduleType>_GRP_TO_ATTACH table.
+   * 
+   * Also, used as the MODULE_CODE in the DM_WHERE_USED table.
    */
   moduleType: TipAttachmentModuleType,
   /**
@@ -148,6 +150,11 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
    */
   operationCode?: string,
   /**
+   * The module type of the attachment, used when updaing DM_WHERE_USED data.
+   * This additional property is used instead of original moduleType property as they can be different in some cases. E.g: APQ > Task Code
+   */
+  attachmentModule?: string,
+  /**
    * dmWhereUsedDTOList to update DM_WHERE_USED data.
    */
   dmWhereUsedDTOList?: DmWhereUsedDTO[],
@@ -225,23 +232,25 @@ export class TipAttachmentBarComponent implements OnChanges {
           dmWhereUsedDTOList = dmWhereUsedDTOList.concat(att.settings.dmWhereUsedDTOList);
         } else {
           dmWhereUsedDTOList.push({
-            attachmentGrp: att.settings.attachmentGrp ?? 0,
-            prevAttachGrp: att.settings.prevAttachGrp ?? 0,
-            moduleType:    att.settings.moduleType,
-            businessUnit:  att.settings.businessUnit,
-            planNumber:    att.settings.planNumber,
-            planRevision:  att.settings.planRevision,
-            operationCode: att.settings.operationCode,
-            partAssetNum:   att.settings.additionalDmWhereUsedData?.partAssetNum,
-            critTaskSerial: att.settings.additionalDmWhereUsedData?.critTaskSerial,
-            paramTypeCode:  att.settings.additionalDmWhereUsedData?.paramTypeCode,
-            attachBarName:  att.settings.additionalDmWhereUsedData?.attachBarName,
-            seqSuppNum: att.settings.additionalDmWhereUsedData?.seqSuppNum,
+            attachmentGrp:    att.settings.attachmentGrp ?? 0,
+            prevAttachGrp:    att.settings.prevAttachGrp ?? 0,
+            attachmentModule: att.settings.attachmentModule,
+            moduleType:       att.settings.moduleType,
+            businessUnit:     att.settings.businessUnit,
+            planNumber:       att.settings.planNumber,
+            planRevision:     att.settings.planRevision,
+            operationCode:    att.settings.operationCode,
+            partAssetNum:     att.settings.additionalDmWhereUsedData?.partAssetNum,
+            critTaskSerial:   att.settings.additionalDmWhereUsedData?.critTaskSerial,
+            paramTypeCode:    att.settings.additionalDmWhereUsedData?.paramTypeCode,
+            attachBarName:    att.settings.additionalDmWhereUsedData?.attachBarName,
+            seqSuppNum:       att.settings.additionalDmWhereUsedData?.seqSuppNum,
           });
         }
       }
 
-      dmWhereUsedDTOList = dmWhereUsedDTOList.filter(att => att.attachmentGrp != att.prevAttachGrp);
+      dmWhereUsedDTOList.forEach(dto => dto.attachmentModule = dto.attachmentModule ?? dto.moduleType);
+      dmWhereUsedDTOList = dmWhereUsedDTOList.filter(dto => dto.attachmentGrp != dto.prevAttachGrp);
       if (lodash.size(dmWhereUsedDTOList)) {
         let req: DmWhereUsedRequestDTO = {
           dmWhereUsedDTOList: dmWhereUsedDTOList
