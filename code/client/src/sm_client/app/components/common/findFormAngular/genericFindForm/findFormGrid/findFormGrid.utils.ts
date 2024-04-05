@@ -2,6 +2,7 @@ import { HiddenEvent, ShownEvent } from "devextreme/ui/popup";
 import { GridComponent, gridDoubleClick } from "../../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn } from "../../../../tipBasicComponents/grid/grid.types";
 import { removeNegativeTabIndexFromExistingModals } from "src/sm_client/app/utils/htmlComponentUtils";
+import { calculateTimeDifferenceInSeconds } from "src/sm_client/app/utils/dateUtils";
 
 export class FindFormGridUtils {
     clickTimer: Date = null;
@@ -59,7 +60,7 @@ export class FindFormGridUtils {
                 // standard gridDoubleClick doesn't work, as we need both single & double click.
                 // the only difference is whether or not we navigate to the new page
                 this.currentTimer = new Date();
-                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex && this.calculateTimeDifferenceInSeconds(this.clickTimer,this.currentTimer) < 2 ) {
+                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex && calculateTimeDifferenceInSeconds(this.clickTimer,this.currentTimer) < 2 ) {
                     this.clickTimer = null;
                     this.lastRowCLickedId = e.rowIndex;
                     // console.log('double');
@@ -81,10 +82,6 @@ export class FindFormGridUtils {
             };
         }
         return gridConfig;
-    }
-
-    calculateTimeDifferenceInSeconds(startTime: Date, endTime: Date): number{
-        return (endTime.getTime()-startTime.getTime())/1000;
     }
 
 }
