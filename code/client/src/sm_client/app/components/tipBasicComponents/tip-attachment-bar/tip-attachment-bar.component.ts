@@ -153,7 +153,7 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
    * The module type of the attachment, used when updaing DM_WHERE_USED data.
    * This additional property is used instead of original moduleType property as they can be different in some cases. E.g: APQ > Task Code
    */
-  attachmentModule?: string,
+  whereUsedModule?: string,
   /**
    * dmWhereUsedDTOList to update DM_WHERE_USED data.
    */
@@ -234,7 +234,7 @@ export class TipAttachmentBarComponent implements OnChanges {
           dmWhereUsedDTOList.push({
             attachmentGrp:    att.settings.attachmentGrp ?? 0,
             prevAttachGrp:    att.settings.prevAttachGrp ?? 0,
-            attachmentModule: att.settings.attachmentModule,
+            whereUsedModule:  att.settings.whereUsedModule ?? att.settings.moduleType,
             moduleType:       att.settings.moduleType,
             businessUnit:     att.settings.businessUnit,
             planNumber:       att.settings.planNumber,
@@ -248,8 +248,6 @@ export class TipAttachmentBarComponent implements OnChanges {
           });
         }
       }
-
-      dmWhereUsedDTOList.forEach(dto => dto.attachmentModule = dto.attachmentModule ?? dto.moduleType);
       dmWhereUsedDTOList = dmWhereUsedDTOList.filter(dto => dto.attachmentGrp != dto.prevAttachGrp);
       if (lodash.size(dmWhereUsedDTOList)) {
         let req: DmWhereUsedRequestDTO = {
