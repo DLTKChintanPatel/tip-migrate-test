@@ -12,7 +12,7 @@ DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
 DECLARE @dupKey int
-SELECT @filename = 'm230405a'
+SELECT @filename = 'm240405a'
 
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18.1';
 IF @res = 1
