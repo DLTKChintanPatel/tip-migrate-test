@@ -5610,7 +5610,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     insertPoNumber(): void {
         this.poNumberFindForm.loadComponent().then(element => {
-            element.showFindForm(this, true);
+            element.showFindForm(this, false);
         });
     }
 
