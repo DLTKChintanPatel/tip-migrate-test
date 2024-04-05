@@ -429,6 +429,8 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
             businessUnit = this.domain.riIdentRec.riRecord.businessUnit;
         }
 
+        this.clearCustomDataElementValues(this.domain.lookUpUIElementById);
+
         if (risn != null && elementIdList.length > 0) {
             let params = {
                 "elementId":    elementIdList,
@@ -456,6 +458,46 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         }
     }
 
+    /** Clears the values for custom data elements */
+    clearCustomDataElementValues(elementIdList) {
+        for (let i = 0; i < elementIdList.length; i++) {
+            for (let key of this.domain.lookUpUIElementById.keys()) {
+                if (elementIdList[i] == this.domain.lookUpUIElementById.get(key).elementId) {
+                    switch (this.domain.lookUpUIElementById.get(key).elementType) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            this.domain.customElementData[elementIdList[i]] = '';
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+
+                            this.domain.customElementData[elementIdList[i]] = "";
+                            if (this.domain.lookUpUIElementById.get(key).attachmentSettings) {
+                                this.domain.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = null;
+                            }
+                            break;
+                        case 'number':
+                            this.domain.customElementData[elementIdList[i]] = "";
+                            break;
+                        case 'date':
+                        case 'datetime':
+                            this.domain.customElementData[elementIdList[i]] = "";
+                            break;
+                        case 'timeControlled':
+                            this.domain.customElementData[elementIdList[i]] = "";
+                            this.domain.customElementData[elementIdList[i].elementId + 'ev2'] = "";
+                            this.domain.customElementData[elementIdList[i].elementId + 'ev3'] = "";
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+        }
+    }
+
     /**Assign database data to element to display on screen */
     assignCustomDataToElement ( dataFromDb, moduleName, isFromOtherModule ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
@@ -473,7 +515,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoText( dataFromDb[i].textMtsn, isFromOtherModule ? moduleName : "RI" ).then( data => {
+                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn).then( data => {
                                         let previousMemoText = this.domain.customElementData[ dataFromDb[i].elementId ];
                                         this.domain.customElementData[ dataFromDb[i].elementId ] = data.text;
                                         this.domain.lookUpUIElementById.get(key).memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.domain.customElementData[ dataFromDb[i].elementId ]);
@@ -517,17 +559,17 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
 
     /**Return memotext for mtsn*/
     getMemoTextByMtsn( mtsn ) {
-        let riParams = {
+        let params = {
             "businessUnit": this.userData.businessUnit,
             "moduleType":   'RI',
             "rStatus":      'A',
             "mtsn":         mtsn
         };
-        return this.receivingInspectionService.getMemoText( riParams ).subscribe( data => {
-            if ( data ) {
+        return firstValueFrom(this.receivingInspectionService.getMemoText(params)).then( data => {
+            if (data) {
                 return data;
             }
-        } );
+        });
     }
 
     /**Save custom element data in DB*/
@@ -1554,18 +1596,20 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
                             preventCancelChanges = true;
                             resolve([]);
                         } else {
-                            this.saveCustomElementsData().then(() => {
-                                let oldMemo = this.domain.riIdentRec.riRecord.resultText;
-                                this.domain.riIdentRec = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
-                                this.domain.recordIsEdited = false;
-                                if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
-                                    this.unlockRecord(this.domain.currentSelectedRI.risn);
-                                }
-                                this.domain.clearIdentificationTab();
-                                this.domain.clearResultsTab();
-                                this.domain.riIdentRec.riRecord.resultText = oldMemo;
-                                resolve([]);
-                            });
+                            let oldMemo = this.domain.riIdentRec.riRecord.resultText;
+                            this.domain.riIdentRec = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
+                            this.domain.recordIsEdited = false;
+                            if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                                this.unlockRecord(this.domain.currentSelectedRI.risn);
+                            }
+                            this.domain.clearIdentificationTab();
+                            this.domain.clearResultsTab();
+                            this.domain.riIdentRec.riRecord.resultText = oldMemo;
+                            this.domain.dispatchEvent('RECEIVING_INSPECTION_IDENTIFICATION_SAVE_CUSTOM_ELEMENTS');
+                            resolve([]);
+                            // this.saveCustomElementsData().then(() => {
+                                
+                            // });
                         }
                     });
                 });
@@ -1773,11 +1817,9 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
             
         });
     }
-    
-    attachmentModifiedCustomElement(customElement: CustomElementDTO, attachmentGrp: number): void {
-        const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
         elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
-        this.domain.isIdentificationTabEdited = true;
         if (this.domain.modifiedRiIdentRec.riRecord 
             && this.domain.modifiedRiIdentRec.riRecord.risn 
             && this.domain.lockedSn != this.domain.modifiedRiIdentRec.riRecord.risn) {
@@ -1785,6 +1827,18 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         }
         this.valueChanged();
     }
+    
+    // attachmentModifiedCustomElement(customElement: CustomElementDTO, attachmentGrp: number): void {
+    //     const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
+    //     elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+    //     this.domain.isIdentificationTabEdited = true;
+    //     if (this.domain.modifiedRiIdentRec.riRecord 
+    //         && this.domain.modifiedRiIdentRec.riRecord.risn 
+    //         && this.domain.lockedSn != this.domain.modifiedRiIdentRec.riRecord.risn) {
+    //         this.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn);
+    //     }
+    //     this.valueChanged();
+    // }
 }
 
 

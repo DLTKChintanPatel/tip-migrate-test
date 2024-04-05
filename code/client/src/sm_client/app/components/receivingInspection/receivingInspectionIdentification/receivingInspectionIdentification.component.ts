@@ -188,6 +188,10 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_INITIALIZE_LAYOUT', () => {
             this.initializeUILayout();
         });
+
+        this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_IDENTIFICATION_SAVE_CUSTOM_ELEMENTS', () => {
+            this.saveCustomElementsData();
+        });
         
         this.subscribeToEventQueueService(this.domain, 'CANCEL_RECEIVING_INSPECTION_CHANGES', () => {
             this.initializeUILayout();
