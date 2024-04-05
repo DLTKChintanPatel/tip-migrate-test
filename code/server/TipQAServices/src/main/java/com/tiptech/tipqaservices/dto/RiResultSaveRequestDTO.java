@@ -41,6 +41,7 @@ public class RiResultSaveRequestDTO extends RequestDTO {
     // For NC to RI Closing only
     private Boolean userAcceptedAllWarnings;
     private Boolean isFromNC;
+    private String editClosedComment;
 
     private String editClosedComment;
 
@@ -183,6 +184,9 @@ public class RiResultSaveRequestDTO extends RequestDTO {
         this.approvalToggle = approvalToggle;
     }
 
+    public String getEditClosedComment() { return editClosedComment; }
+
+    public void setEditClosedComment(String editClosedComment) { this.editClosedComment = editClosedComment; }
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;
