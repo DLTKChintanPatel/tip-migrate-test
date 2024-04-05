@@ -333,6 +333,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
+        let prevTitle = this.domain.selectedRow ? this.domain.selectedRow.motdTitle : null;
         let params = {
             "motd": {
                 ...this.record,
@@ -403,10 +404,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
 
                 this.domain.selectedRow = motd;
                 this.updateDmWhereUsedList();
-                if(this.record.motdSn > 0 && this.motdDetailAttachments.settings.prevAttachGrp ==
-                     this.motdDetailAttachments.settings.attachmentGrp && this.record.motdTitle != motd.motdTitle) {
-                        this.applyDmWhereUsedChanges(this.userData.businessUnit, "AC", motd.motdTitle, this.record.motdTitle, null);
-                     }
+                this.updateDmWhereAfterTitleUpdate(prevTitle, motd.motdTitle)
                 this.changeRecordTo(this.domain.selectedRow);
                 this.clearDomainFlags();
             }
@@ -554,6 +552,13 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         this.motdDetailAttachments.settings.moduleType = "AC";
         this.motdDetailAttachments.settings.attachmentModule = "G"
         TipAttachmentBarComponent.updateDmWhereUsedList([this.motdDetailAttachments]);
+    }
+
+    updateDmWhereAfterTitleUpdate(prevTitle?: string, currTitle?: string): void {
+        if(this.record.motdSn > 0 && this.motdDetailAttachments.settings.prevAttachGrp ==
+            this.motdDetailAttachments.settings.attachmentGrp && prevTitle != currTitle) {
+               this.applyDmWhereUsedChanges(this.userData.businessUnit, "AC", currTitle, prevTitle, null);
+        }
     }
 }
 

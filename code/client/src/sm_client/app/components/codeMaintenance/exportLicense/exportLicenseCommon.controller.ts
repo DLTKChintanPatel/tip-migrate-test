@@ -121,9 +121,8 @@ export class ExportLicenseCommonController extends BaseComponentController {
                     } else {
                         this.updateDmWhereUsedList();
                         this.convertDataForUI(data.exportLicenseRecord);
-                        if(!params.isNew && this.domain.currentSelectedRecord.attachmentGrp == data.exportLicenseRecord.attachmentGrp && this.domain.currentSelectedRecord.exportLicense != data.exportLicenseRecord.exportLicense) {
-                            this.applyDmWhereUsedChanges(this.userData.businessUnit, "AC", data.exportLicenseRecord.exportLicense,
-                            this.domain.currentSelectedRecord.exportLicense, null);
+                        if(!params.isNew) {
+                            this.updateDmWhereAfterLicenseUpdate(this.domain.currentSelectedRecord.exportLicense, data.exportLicenseRecord.exportLicense);
                         }
                         this.domain.currentSelectedRecord = data.exportLicenseRecord;
                         this.domain.exportLicenseRelations = data.exportLicenseRelations;
@@ -183,6 +182,12 @@ export class ExportLicenseCommonController extends BaseComponentController {
             this.domain.commentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null, 
                 "Export License", this.domain.record.exportLicense);
             TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.commentAttachment]);
+        }
+    }
+
+    updateDmWhereAfterLicenseUpdate(prevLicense?:string, currLicense?: string): void {
+        if(this.domain.commentAttachment.settings.prevAttachGrp == this.domain.commentAttachment.settings.attachmentGrp && prevLicense != currLicense) {
+            this.applyDmWhereUsedChanges(this.userData.businessUnit, "AC", currLicense,prevLicense, null);
         }
     }
 
