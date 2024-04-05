@@ -16,6 +16,7 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '.
 import { openSpecificCalibrationCopyWizard } from './specificCalibrationCopyWizardModal/specificCalibrationCopyWizardModal.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'specific-calibration',
@@ -529,7 +530,11 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
         });
         this.domain.instructionsAttachmentComponent.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrp;
+        this.domain.instructionsAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+            this.domain.modifiedCritRecord.critCode, "Criteria Instructions", null);
         this.domain.dmTemplateAttachmentComponent.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrpTemplate;
+        this.domain.dmTemplateAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+            this.domain.modifiedCritRecord.critCode, "DM Template Toolbar", null);
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }
