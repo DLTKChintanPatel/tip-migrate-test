@@ -432,6 +432,19 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         });
     }
 
+    handleValidationErrors(message: string) {
+        let errorAndWarningMessageObj = super.handleValidationErrors(message);
+        let errorMessage = errorAndWarningMessageObj['errorMessage'];
+        let warningMessage = errorAndWarningMessageObj['warningMessage'];
+
+        this.isUserAcceptedWarning(errorMessage, warningMessage).then(accept => {
+            if (accept) {
+                this.saveData(accept);
+            }
+        });
+        return errorAndWarningMessageObj;
+    }
+
     isClosureViewOnly() {
         return this.isFromUIConfig || this.isScreenReadOnly() || !this.isApqStatusWCL() 
             || this.isClsAssignedToUser(this.domain.getApqRecord(), this.domain.getApqType());
