@@ -51,7 +51,8 @@ export type ReceivingInspectionDomainEventTypes =
 | "CREATE_RI_PARAMETER_REVISION"
 | "UI_CONFIG_LANGUAGE_CHANGED"
 | "EDIT_RECEIVING_INSPECTION_IDENTIFICATION"
-| "SHOW_EDIT_CLOSED_COMMENT_MODAL";
+| "SHOW_EDIT_CLOSED_COMMENT_MODAL"
+| "RECEIVING_INSPECTION_IDENTIFICATION_SAVE_CUSTOM_ELEMENTS";
 export interface ExtendedRIIdentificationRecordDTO extends RIIdentificationRecordDTO {
     isSerialized?: string;
     isLotControlled?: string;

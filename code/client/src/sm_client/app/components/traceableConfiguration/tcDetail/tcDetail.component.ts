@@ -2201,6 +2201,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                              
                                 snUpperLevel.isUpperLevelCommentsChange = this.isUpperLevelCommentsChange;
                                 snUpperLevel.businessUnit = this.userData.businessUnit;
+                                if (this.domain.upperLevelComments) {
+                                    snUpperLevel.upperLevelComments = this.domain.upperLevelComments;
+                                }
                             
                                 return new Promise((resolve, reject) => {
                                     this.tcDetailService.updateSnUpperLevel( snUpperLevel ).subscribe( data =>{
@@ -5677,7 +5680,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     assignCustomDataToElement(dataFromDb) {
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
-                for (let key in this.lookUpUIElementById) {
+                this.lookUpUIElementById.forEach((value, key) => {
                     if (dataFromDb[i].elementId == this.lookUpUIElementById.get(key).elementId) {
                         switch (this.lookUpUIElementById.get(key).elementType) {
                             case 'input':
@@ -5717,7 +5720,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                                 break;
                         }
                     }
-                }
+                });
             }
         }
     }
