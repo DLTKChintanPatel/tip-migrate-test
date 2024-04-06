@@ -351,6 +351,11 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         }
     }
 
+    // attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+    //     elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+    //     this.valueChanged();
+    // }
+
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
         this.zoomMemoForm.openZoomMemoForm(element)
