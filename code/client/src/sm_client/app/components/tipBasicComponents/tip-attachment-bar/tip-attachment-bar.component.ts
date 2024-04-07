@@ -18,8 +18,6 @@ export interface TipAttachmentCoreSetting {
   businessUnit: string,
   /**
    * The module type of the attachment, an eligible module type should have an associated <moduleType>_CRIT_ATTACH and <moduleType>_GRP_TO_ATTACH table.
-   * 
-   * Also, used as the MODULE_CODE in the DM_WHERE_USED table.
    */
   moduleType: TipAttachmentModuleType,
   /**
@@ -150,7 +148,7 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
    */
   operationCode?: string,
   /**
-   * The module type of the attachment, used when updaing DM_WHERE_USED data.
+   * The Module Code, generally stored in the DM_WHERE_USED table.
    * This additional property is used instead of original moduleType property as they can be different in some cases. E.g: APQ > Task Code
    */
   whereUsedModule?: string,
