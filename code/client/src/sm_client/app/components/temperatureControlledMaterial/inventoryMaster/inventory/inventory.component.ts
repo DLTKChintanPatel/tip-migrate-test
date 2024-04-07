@@ -45,6 +45,7 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TCMTransactionUpdateLocationCodeDTO } from 'src/sm_client/app/common/dataservice/dto/tCMTransactionUpdateLocationCodeDTO.model';
 import { FindFormLocationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLocationCodeRequestDTO.model';
 import { TCMInventorySaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 interface TcmInventoryExtenedType extends TcmInventory {
     siteCode?: string;
@@ -650,11 +651,11 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                                         this.clearRecordMultipleCopyChanges();
                                         $('#containerInput').focus();
                                     } else if (data.inventory) {
-                                        this.updateDmWhereUsedList([data.inventory.attachmentGrp]);
+                                        this.updateDmWhereUsedList([data.inventory]);
                                         this.handleLastSavedInventory(data);
                                         this.domain.partNumberOnly = this.isPartNumberOnly();
                                     } else if (data.inventoryList && data.inventoryList.length > 1) {
-                                        this.updateDmWhereUsedList(data.inventoryList.map(inv => inv.attachmentGrp));
+                                        this.updateDmWhereUsedList(data.inventoryList);
                                         this.inventoryList = lodash.cloneDeep(data.inventoryList);
                                         for ( let inventoryItem = 0 ; inventoryItem <  this.inventoryList.length; inventoryItem++) {
                                             this.inventoryList[inventoryItem].siteCode = this.record.siteCode;
@@ -1659,16 +1660,18 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         }
     }
 
-    updateDmWhereUsedList(attachmentGrpList: number[]): void {
-        if (lodash.size(attachmentGrpList)) {
-            this.inventoryMasterAttachmentComponent.settings.prevAttachGrp = this.inventoryMasterAttachmentComponent.settings.attachmentGrp;
+    updateDmWhereUsedList(inventoryList: TcmInventory[]): void {
+        if (lodash.size(inventoryList)) {
             this.inventoryMasterAttachmentComponent.settings.dmWhereUsedDTOList = [];
-            for (let attachmentGrp of attachmentGrpList) {
+            for (let inventory of inventoryList) {
                 this.inventoryMasterAttachmentComponent.settings.dmWhereUsedDTOList.push({
-                    attachmentGrp: attachmentGrp ?? 0,
-                    prevAttachGrp: 0,
+                    attachmentGrp: inventory.attachmentGrp ?? 0,
+                    prevAttachGrp: this.domain.copyRecordWIP ? 0 : this.inventoryMasterAttachmentComponent.settings.attachmentGrp,
                     moduleType:    this.inventoryMasterAttachmentComponent.settings.moduleType,
                     businessUnit:  this.inventoryMasterAttachmentComponent.settings.businessUnit,
+                    seqSuppNum:    inventory.inventoryItemNumber,
+                    partAssetNum:  inventory.partNumber,
+                    attachBarName: "Inventory Master Comments"
                 });
             }
             TipAttachmentBarComponent.updateDmWhereUsedList([this.inventoryMasterAttachmentComponent]);
