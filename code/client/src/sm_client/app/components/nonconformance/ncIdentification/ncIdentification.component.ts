@@ -142,6 +142,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     stepQty: number;
+    loadedRecNum: string;
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
         this.poNumberFindForm.componentSetter(element);
     }
@@ -524,6 +525,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         if(this.ncRecord.workOrder){
             this.oldWorkOrder = this.ncRecord.workOrder;
+        }
+
+        if(this.ncRecord.ncRecNum){
+            this.loadedRecNum = this.ncRecord.ncRecNum;
         }
 
         if(this.ncRecord.ncPo){
@@ -2620,9 +2625,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
-                                if (this.notificationService) {
-                                    this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
-                                }
+                                this.manageSubscriptionForNC("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                             }
                         }
                     });
@@ -3025,10 +3028,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (this.ncRecord && !this.ncRecord.ncWhoResp) {
                 this.ncRecord.ncWhoResp = this.userData.loginId;
             }
-            //Lock the record
-            if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
-                super.lockNc(this.ncRecord.ncsn);
-            }
+            this.lockNcRecord(this.ncRecord.ncsn);
         }
         setTimeout( () => {
             if (this.ncRecord.ncLotQty && Number(this.ncRecord.ncLotQty) == 1) {
@@ -3134,6 +3134,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.partInfoFromItemMaster(data.itemMaster, modLink);
                 }
             });
+        } else {
+            this.partInfoFromItemMaster({});
         }
     }
 
@@ -3341,7 +3343,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "bindValue":               "ncPo",
             "cssClass":                'uppercase',
             "ngChangeEvent":           this.poModified.bind(this),
-            "ngBlurEvent":             this.lookUpPO.bind(this),
+            "ngBlurEvent":             this.lookUpPODetails.bind(this),
             "ngClickEvent":            this.insertPoNumber.bind(this),
             "maxlength":               20,
             "isLockIconVisible":       true,
@@ -3361,7 +3363,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "dataSource":              this.ncRecord,
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncLn",
-            "ngBlurEvent":             this.lookUpPO.bind(this),
+            "ngBlurEvent":             this.lookUpPODetails.bind(this),
             "ngChangeEvent":           this.dataModified.bind(this),
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
@@ -3382,7 +3384,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "dataSource":              this.ncRecord,
             "dataSourceName":          "ncRecord",
             "bindValue":               "releaseNum",
-            "ngBlurEvent":             this.lookUpPO.bind(this),
+            "ngBlurEvent":             this.lookUpPODetails.bind(this),
             "ngChangeEvent":            this.dataModified.bind(this),
             "minimum":                 0,
             "isLockIconVisible":       true,
@@ -4762,6 +4764,16 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         return currentDate;
     }
 
+    lookUpPODetails() {
+        if (this.ncRecord.ncPo && this.ncRecord.ncLn != null && this.ncRecord.releaseNum != null) {
+            this.loadPOAndAssociatedDetails([ "V", "N", "L" ].includes(this.ncType.poNumberValidate));
+        } else {
+            this.ncRecord.ncSupplier = "";
+            this.ncRecord.siteCode = "";
+            this.clearPartNumberAndRelatedFields();
+        }
+    }
+
     lookUpPO(): void {
         if(!this.ncRecord.ncPo ){
             this.oldPoNumber = this.ncRecord.ncPo;
@@ -4778,6 +4790,25 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
 
         if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && [ "V", "N", "L" ].includes(this.ncType.poNumberValidate)) {
+            this.loadPOAndAssociatedDetails([ "V", "N", "L" ].includes(this.ncType.poNumberValidate));
+        }
+    }
+
+    clearPartNumberAndRelatedFields() {
+        this.ncRecord.ncPn = "";
+        this.ncRecord.ncPnDesc = "";
+        this.ncRecord.mfgPartNumber = "";
+        this.ncRecord.ncCommodity = "";
+        this.ncRecord.ncPnRev = "";
+        this.ncRecord.mslLevel = "";
+        this.ncRecord.ncBuyer = "";
+        this.ncRecord.ncModelNumber = "";
+        this.ncRecord.ncPartCriticality = "";
+        this.ncRecord.unitOfMeasure = "";
+        this.ncRecord.ncDrawNum = "";
+    }
+
+    loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "poNumber":     (this.ncRecord.ncPo).toUpperCase(),
@@ -4788,20 +4819,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncIdentificationService.validatePO(params)
                 .subscribe(data => {
                     let message = data.message;
-                    if (message) {
+                    if (message && shouldDisplayValidation) {
                         if (message.indexOf("exception") >= 0) {
                             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.poValidationFailure();
                         } else {
-                            this.ncRecord.ncPn = "";
-                            this.ncRecord.ncPnDesc = "";
-                            this.ncRecord.mfgPartNumber = "";
-                            this.ncRecord.ncCommodity = "";
-                            this.ncRecord.ncPnRev = "";
-                            this.ncRecord.mslLevel = "";
-                            this.ncRecord.ncBuyer = "";
-                            this.ncRecord.ncModelNumber = "";
-                            this.ncRecord.ncPartCriticality = "";
+                            this.clearPartNumberAndRelatedFields();
 
                             if (this.ncType.poNumberValidate === 'L') {
                                 this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
@@ -4824,7 +4847,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         this.poValidationSuccess(data);
                     }
                 });
-        }
     }
 
     poValidationFailure(): void {
@@ -4840,6 +4862,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.siteCode = "";
         this.lookUpUIElementById.get("ncSupplier").isReadOnly = this.ncType.lockSupplierFld === 'T' ? true : false;
         this.lookUpUIElementById.get("siteCode").isReadOnly = this.lookUpUIElementById.get("ncSupplier").isReadOnly == true ? true : false;
+        this.loadPartNumberDetails(null);
     }
 
     poValidationSuccess(data: PartNumberResponseDTO): void {
@@ -4863,6 +4886,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.lookUpUIElementById.get("ncSupplier").isReadOnly = this.lookUpUIElementById.get("ncSupplier").isVisible == true ? true : this.lookUpUIElementById.get("ncSupplier").isReadOnly;
         this.lookUpUIElementById.get("siteCode").isReadOnly = this.lookUpUIElementById.get("siteCode").isVisible == true ? true : this.lookUpUIElementById.get("siteCode").isReadOnly;
         this.isPoValid = true;
+        this.loadPartNumberDetails(this.ncRecord.ncPn);
     }
 
     setTraceabilityDisabled(data: PartNumberResponseDTO): void {
@@ -5614,7 +5638,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     insertPoNumber(): void {
         this.poNumberFindForm.loadComponent().then(element => {
-            element.showFindForm(this, true);
+            element.showFindForm(this, false);
         });
     }
 
@@ -5738,6 +5762,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncRecord.planner = selectedRow.planner;
             this.ncRecord.ncPnDesc = selectedRow.partDesc;
             this.ncRecord.customerNumber = selectedRow.customerNumber;
+            this.loadedRecNum = this.ncRecord.ncRecNum;
             if (this.ncRecord.ncFactoryCode != selectedRow.factoryCode) {
                 this.ncRecord.ncFactoryCode = selectedRow.factoryCode;
                 this.locationFactoryWorkCenterChanged();
@@ -5752,7 +5777,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     lookUpReceiver(): void {
-        if (this.ncRecord && this.ncRecord.ncRecNum) {
+        if (this.ncRecord && this.ncRecord.ncRecNum && this.loadedRecNum !== this.ncRecord.ncRecNum) {
             let params = {
                 "receiverNumber":  this.ncRecord.ncRecNum,
                 "businessUnit":    this.ncRecord.businessUnit || this.userData.businessUnit,
@@ -5783,6 +5808,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.ncRecord.planner = receiverData.planner;
                     this.ncRecord.ncPnDesc = receiverData.partDesc;
                     this.ncRecord.customerNumber = receiverData.customerNumber;
+                    this.loadedRecNum = this.ncRecord.ncRecNum;
                     if (this.ncRecord.ncFactoryCode != receiverData.factoryCode) {
                         this.ncRecord.ncFactoryCode = receiverData.factoryCode;
                         this.locationFactoryWorkCenterChanged();
@@ -7164,6 +7190,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncIdentificationService.getItemMaster(params).subscribe(data =>{
                     if (data.itemMaster) {
                         this.partInfoFromItemMaster(data.itemMaster, null, data.flowableCustomElements);
+                    } else {
+                        this.partInfoFromItemMaster({partNumber: this.ncRecord.ncPn});
                     }
                 } );
             } else {
