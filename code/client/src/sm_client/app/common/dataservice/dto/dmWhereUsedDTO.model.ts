@@ -1,5 +1,5 @@
 import { DmWhereUsed } from '../domain/dmWhereUsed.model';
 export interface DmWhereUsedDTO extends DmWhereUsed {
     prevAttachGrp?: number;
-    attachmentModule?: string
+    whereUsedModule?: string;
 }

@@ -2,18 +2,23 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 11/03/2023
-   versions: 10.18
-   issue: 1994962
-   desc:  Add column 'WAREHOUSE' in GT_MASTER, GT_MASTER_HIST and STG_GAGE_MASTER table and columns 'WAREHOUSE_VALIDATE' and 'LOCK_WAREHOUSE' in GT_TYPE and GT_TYPE_HIST tables.
+   date: 04/05/2024
+   versions: 10.18.1
+   issue: 2102314
+   desc:  Add following columns  in DM_WHERE_USED table
+   PART_ASSET_NUM,
+   CRIT_TASK_SERIAL,
+   PARAM_TYPE_CODE,
+   ATTACH_BAR_NAME,
+   SEQ_SUPP_NUM
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm231103z'
+select @filename = 'm240405b'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18.1';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename 

@@ -19,7 +19,7 @@ import lodash from "lodash";
 import { NcSQMListDTO } from "src/sm_client/app/common/dataservice/dto/ncSQMListDTO.model";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { sortByLetter } from "src/sm_client/app/utils/tipUtils";
+import { getAdditionalDmWhereUsedData, sortByLetter } from "src/sm_client/app/utils/tipUtils";
 import $log from 'hlog';
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -1783,7 +1783,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             } else if (this.ncType.mustEnterNonconformDesc == "M" && isNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.ncLineItem.ncDesc))) {
                 if (!this.userClickedOkayForNcDescWarning.includes(index)) {
                     this.lookUpUIElementById.get("ncDesc").drawRedBorder = true;
-                    this.warningMessage = this.vari[0].NC_DESC_NOT_ENTERED + ": " + this.ncLineItem.ncLetter + '\n' + this.getVariMessage("DO_YOU_WISH_TO_CONTINUE");
+                    this.warningMessage = this.getVariMessage("NC_DESC_NOT_ENTERED").replace("%1%", this.ncLineItem.ncLetter);
                     this.currentLineIndex = index;
                     this.focusId = "ncDesc";
                     this.onProcess = onProcess;
@@ -1800,7 +1800,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 } else if (this.ncType.mustEnterInvestigation == "M" && isNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.ncLineItem.ncInvestigation))) {
                     if (!this.userClickedOkayForNcInvestWarning.includes(index)) {
                         this.lookUpUIElementById.get("ncInvestigation").drawRedBorder = true;
-                        this.warningMessage = this.vari[0].NC_INVEST_NOT_ENTERED + ": " + this.ncLineItem.ncLetter + '\n' + this.getVariMessage("DO_YOU_WISH_TO_CONTINUE");
+                        this.warningMessage = this.getVariMessage("NC_INVEST_NOT_ENTERED ").replace("%1%", this.ncLineItem.ncLetter);
                         this.currentLineIndex = index;
                         this.focusId = "ncInvestigation";
                         this.onProcess = onProcess;
@@ -3257,8 +3257,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 e.component.cancelEditData();
                 this.qtyError = true;
                 return;
-            } else if (e.newData.quantity > this.ncRecord.ncQtyNc) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].QUANTITY_NC_FOR_DEFECT_LINE_CANNOT_EXCEED_THE_TOTAL_NONCONFORMING_FOR_THE_DOCUMENT, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (this.isQuantityGreaterThanActualTraceableQty(e.key, e.newData.quantity)) {
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0].QTY_OF_TRACEABLE_IS_GREATER_THAN_ORIGINALLY_ALLOCATED, this.enums.MESSAGE_DIALOG_BOX.OK);
                 e.component.cancelEditData();
                 this.qtyError = true;
                 return;
@@ -4292,7 +4292,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.saveCancelQtyDisable = true;
                 return false;
             } else if (this.qtyError) {
-                this.saveCancelQtyDisable = true;
+                this.cancelQtyEditChanges();
                 return false;
             }
         }
@@ -5694,6 +5694,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             dmAttachmentBarComponents = [this.causeAttachment, this.caAttachment];
             this.causeAttachment.settings.prevAttachGrp = this.prevCauseAttachGrp;
             this.caAttachment.settings.prevAttachGrp = this.prevCaAttachGrp;
+            this.causeAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Cause Description", this.ncRecord.ncsn);
+            this.caAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Corrective Action Description", this.ncRecord.ncsn);
         }
         let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncDesc");
         if (discrepancyAttachment) {
@@ -5710,19 +5712,33 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         for (let savedLine of this.ncData.nclines) {
             let prevLine = this.ncDataCopy.nclines?.find(row => row.nclinePk == savedLine.nclinePk);
             if (discrepancyAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
+                let tempObjForDmWhereDTO = {
+                    moduleType:     discrepancyAttachment.settings.moduleType,
+                    businessUnit:   discrepancyAttachment.settings.businessUnit,
+                    partAssetNum:   this.domain.ncData.ncPn,
+                    critTaskSerial: null,
+                    seqSuppNum:     this.ncRecord.ncsn.toString(), 
+                    attachBarName:  "Nonconformance Description",
+                };
                 discrepancyAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
                     attachmentGrp: savedLine.attachmentGrp ?? 0,
-                    moduleType:    discrepancyAttachment.settings.moduleType,
-                    businessUnit:  discrepancyAttachment.settings.businessUnit,
+                    ...tempObjForDmWhereDTO,
                 });
             }
             if (investigationAttachment && (!prevLine || savedLine.attachmentGrpInvestigation != prevLine.attachmentGrpInvestigation)) {
+                let tempObjForDmWhereDTO = {
+                    moduleType:     investigationAttachment.settings.moduleType,
+                    businessUnit:   investigationAttachment.settings.businessUnit,
+                    partAssetNum:   this.domain.ncData.ncPn,
+                    critTaskSerial: null,
+                    seqSuppNum:     this.ncRecord.ncsn.toString(), 
+                    attachBarName:  "Discrepancy Investigation",
+                };
                 investigationAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0,
                     attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0,
-                    moduleType:    investigationAttachment.settings.moduleType,
-                    businessUnit:  investigationAttachment.settings.businessUnit,
+                    ...tempObjForDmWhereDTO,
                 });
             }
         };
@@ -5754,5 +5770,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             desc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
         }
         return desc;
+    }
+
+    isQuantityGreaterThanActualTraceableQty(editingRow: NcSerialDiscrepancy, newQuantity: number) {
+        let traceableRow = this.ncData.serialMaster.find(item => item.transactSn == editingRow.ncTransactSn);
+        return newQuantity > traceableRow.quantity;
     }
 }

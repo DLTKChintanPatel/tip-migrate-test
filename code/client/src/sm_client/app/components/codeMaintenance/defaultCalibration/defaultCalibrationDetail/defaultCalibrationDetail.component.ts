@@ -204,6 +204,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
             this.dmTemplateAttachmentBar,
             this.visibleAttachmentBar,
         ];
+        this.domain.dmTemplateAttachmentBar = this.dmTemplateAttachmentBar;
     }
 
     loadDataOnScreen () {

@@ -39,6 +39,7 @@ import { NcProcessToNextStatusResponseDTO } from "src/sm_client/app/common/datas
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { StateParams } from "@uirouter/core";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'nc-cause-corrective-action',
@@ -1587,12 +1588,23 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         }
     }
 	getAllAttachments() {
+        this.domain.allAttachmentBarComponents = [];
+        this.elementComponentList.forEach(component => {
+            if (component.getElement().elementType.startsWith("attachmentbar")) {
+                if (component.getElement().id == "causeDescription") {
+                    component.getAttachmentBarComponent().settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Cause Description", this.ncRecord.ncsn);
+                } else if (component.getElement().id == "correctiveActionDescription") {
+                    component.getAttachmentBarComponent().settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Corrective Action Description", this.ncRecord.ncsn);
+                }
+                this.domain.allAttachmentBarComponents.push(component.getAttachmentBarComponent());
+            }
+        });
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
         this.causeAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCause;
         this.correctiveActionAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCa;
 	}
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
         this.getAllAttachments();
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
