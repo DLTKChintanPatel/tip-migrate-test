@@ -314,8 +314,18 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
     }
 
     updateDmWhereUsedList(): void {
-        this.dmTemplateAttachmentBar.settings.prevAttachGrp = this.dmTemplateAttachmentBar.settings.attachmentGrp;
-        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrpTemplate;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.dmTemplateAttachmentBar]);
+        this.domain.dmTemplateAttachmentBar.settings.prevAttachGrp = this.domain.dmTemplateAttachmentBar.settings.attachmentGrp;
+        this.domain.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrpTemplate;
+        this.domain.dmTemplateAttachmentBar.settings.dmWhereUsedDTOList = [];
+        this.domain.dmTemplateAttachmentBar.settings.dmWhereUsedDTOList.push({
+            attachmentGrp:    this.domain.dmTemplateAttachmentBar.settings.attachmentGrp ?? 0,
+            prevAttachGrp:    this.domain.dmTemplateAttachmentBar.settings.prevAttachGrp ?? 0,
+            attachmentModule: this.domain.dmTemplateAttachmentBar.settings.moduleType,
+            moduleType:       "GT",
+            businessUnit:     this.domain.dmTemplateAttachmentBar.settings.businessUnit,
+            critTaskSerial:   this.domain.modifiedCritRecord.critCode,
+            attachBarName:    "DM Template Toolbar",
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.dmTemplateAttachmentBar]);
     }
 }

@@ -963,7 +963,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
         });
         this.instAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrp;
-        this.dmTemplateToolBar.settings.attachmentGrp = this.domain.critRecord.attachmentGrpTemplate;
+        this.dmTemplateToolBar.settings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
         this.instAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
             this.critRecord.critCode, "Criteria Instructions", null);
         this.dmTemplateToolBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
