@@ -12,9 +12,6 @@ DECLARE @filename VARCHAR(10);
 DECLARE @res INT;
 select @filename = 'm210524a';
 
-DECLARE @db_cursor CURSOR;
-DECLARE @sn_lower_pk NUMERIC(10,0);
-
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
 Begin
@@ -28,20 +25,14 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	SET @db_cursor = CURSOR FOR SELECT SLL.SN_LOWER_LEVEL_PK FROM SN_LOWER_LEVEL SLL 
-								LEFT JOIN SN_LOWER_LEVEL_EXT SLLE 
-								ON SLL.SN_LOWER_LEVEL_PK = SLLE.SN_LOWER_LEVEL_PK 
-								WHERE SLLE.SN_LOWER_LEVEL_PK IS NULL;
-								
-	OPEN @db_cursor;
-	FETCH NEXT FROM @db_cursor INTO @sn_lower_pk;
-	WHILE @@FETCH_STATUS = 0  
-		BEGIN
-			INSERT INTO SN_LOWER_LEVEL_EXT (SN_LOWER_LEVEL_PK, TRACE_BY_INVENTORY_ITEM_NUMBER) VALUES (@sn_lower_pk, 'F');
-			FETCH NEXT FROM @db_cursor INTO @sn_lower_pk;
-		END;
-	CLOSE @db_cursor;
-	DEALLOCATE @db_cursor;
+	BEGIN		
+		INSERT INTO SN_LOWER_LEVEL_EXT (SN_LOWER_LEVEL_PK, TRACE_BY_INVENTORY_ITEM_NUMBER) 
+		SELECT SLL.SN_LOWER_LEVEL_PK, 'F'
+		FROM SN_LOWER_LEVEL SLL 
+		LEFT JOIN SN_LOWER_LEVEL_EXT SLLE 
+		ON SLL.SN_LOWER_LEVEL_PK = SLLE.SN_LOWER_LEVEL_PK 
+		WHERE SLLE.SN_LOWER_LEVEL_PK IS NULL;
+	END;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

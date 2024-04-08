@@ -18,6 +18,7 @@ import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-
 import { AuditListResultDTO } from 'src/sm_client/app/common/dataservice/dto/auditListResultDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 @Component({
     selector: 'audit-list',
     templateUrl: './auditList.html'
@@ -324,6 +325,8 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                     setTimeout(() => {
                         if (this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')) {
                             this.loadPivotGrid = true;
+                            this.buildAdditionalGridColumns();
+                            this.setPivotGridConfig();
                             this.setPivotGridConfig();
                         }
                     }, 100);
@@ -359,7 +362,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         let dataGrid = this.auditListGridComponent.getGridInstance();
         let columns = this.auditListService.getAuditListGridColumns(this.vari[0]);
         let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.auditListGridData, columns, []);
-        additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
+        additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }
 
