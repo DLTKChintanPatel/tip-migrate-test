@@ -58,6 +58,7 @@ import { FindingCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { ActionCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/actionCodeListRequestDTO.model';
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 import { DomSanitizer } from '@angular/platform-browser';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 let inputElem = null;
 
 @Component({
@@ -302,7 +303,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 if (reason) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(reason), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
+            }).finally(()=>{
+                this.changeSelectedRow();
             });
+
         });
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_RECEIVING_INSPECTION_CHANGES", (event) => {
@@ -780,7 +784,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.riCriteriaGridDataSource.applyFilterAndSortingChanges(e.component,{
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             });
-            e.component.selectRowsByIndexes([this.domain.selectedCriteriaIndex]);
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -1179,7 +1182,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             this.domain.selectedCriteria = this.domain.RICriteriaListData[currentRow] ?? {};
                             if (currentRow != this.domain.selectedCriteriaIndex && currentRow != -1) {
                                 this.domain.selectedCriteriaIndex = currentRow;
-                                this.validatedCriteria = false;
                                 this.loadInspectionData();
                             }
                         }
@@ -2481,7 +2483,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     attributeUpdate (row: RICriteriaRecordDTO) {
-        if ( row.sampleSize > 1 && this.countResultRows(row.riNumResultPk) == 1 ) {
+        if ( row.sampleSize > 1 && this.countResultRows(row.riResultPk) == 1 ) {
             if (row.failQty && row.failQty > 0) {
                 row.attribute = 'FAIL';
             } else if (row.passQty && row.passQty > 0) {
@@ -3203,24 +3205,33 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     updateDmWhereUsedList(): void {
         this.instructionEditAttachment.settings.prevAttachGrp = this.instructionEditAttachment.settings.attachmentGrp;
         this.instructionEditAttachment.settings.attachmentGrp = this.insertCriteriaObj.attachmentGrp;
+        this.instructionEditAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRI.partNumber,
+            null, "Inserted Criteria Instructions", this.domain.currentSelectedRI.risn);
         this.resultsCommentsAttachment.settings.prevAttachGrp = this.resultsCommentsAttachment.settings.attachmentGrp;
         this.resultsCommentsAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.domain.RICriteriaListData) {
             let prevRow = this.domain.originalCriteriaGridData?.find(row => row.riResultPk == savedRow.riResultPk);
+            let tempObjForDmWhereDTO = {
+                moduleType:     this.resultsCommentsAttachment.settings.moduleType,
+                businessUnit:   this.resultsCommentsAttachment.settings.businessUnit,
+                partAssetNum:   this.domain.currentSelectedRI.partNumber,
+                critTaskSerial: this.domain.selectedCriteria.critCode,
+                seqSuppNum:     this.domain.currentSelectedRI.risn.toString(), 
+                attachBarName:  "Result",
+            }
+            
             if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
                 this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
-                    attachmentGrp: savedRow.resultAttachmentGrp,
-                    moduleType:    this.resultsCommentsAttachment.settings.moduleType,
-                    businessUnit:  this.resultsCommentsAttachment.settings.businessUnit,
+                    prevAttachGrp:  prevRow ? prevRow.resultAttachmentGrp : 0,
+                    attachmentGrp:  savedRow.resultAttachmentGrp,
+                    ...tempObjForDmWhereDTO
                 });
             }
             if (!prevRow || savedRow.overrideAttachmentGrp != prevRow.overrideAttachmentGrp) {
                 this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: 0,
-                    attachmentGrp: savedRow.overrideAttachmentGrp,
-                    moduleType:    this.resultsCommentsAttachment.settings.moduleType,
-                    businessUnit:  this.resultsCommentsAttachment.settings.businessUnit,
+                    prevAttachGrp:  0,
+                    attachmentGrp:  savedRow.overrideAttachmentGrp,
+                    ...tempObjForDmWhereDTO
                 });
             }
         }

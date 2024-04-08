@@ -48,6 +48,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import {  SaveGSkillLevelOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DmWhereUsedDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedDTO.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'gt-process-query',
@@ -1773,6 +1774,9 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     updateDmWhereUsedList(): void {
         this.instructionEditAttachmentBar.settings.prevAttachGrp = this.instructionEditAttachmentBar.settings.attachmentGrp;
         this.instructionEditAttachmentBar.settings.attachmentGrp = this.insertCriteriaObj.attachmentGroup;
+        this.instructionEditAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow.toolNum,
+            null, "Inserted Criteria Instructions", this.domain.gtSelectRow.gtsn);
+
         this.resultRemarksAttachmentBar.settings.prevAttachGrp = this.resultRemarksAttachmentBar.settings.attachmentGrp;
         this.resultRemarksAttachmentBar.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.gtToolCriteriaGridData) {
@@ -1783,6 +1787,10 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     attachmentGrp: savedRow.resultAttachmentGrp,
                     moduleType:    this.resultRemarksAttachmentBar.settings.moduleType,
                     businessUnit:  this.resultRemarksAttachmentBar.settings.businessUnit,
+                    attachBarName: "Result",
+                    critTaskSerial:savedRow.critCode,
+                    partAssetNum:  this.domain.gtSelectRow.toolNum,
+                    seqSuppNum:    this.domain.gtSelectRow.gtsn,
                 });
             }
         }
@@ -1792,6 +1800,8 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     updateDmWhereUsedListForSkillOverride(attachmentGrp: number): void {
         this.instructionEditAttachmentBar.settings.prevAttachGrp = 0;
         this.instructionEditAttachmentBar.settings.attachmentGrp = attachmentGrp;
+        this.instructionEditAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow.toolNum,
+            null, "Inserted Criteria Instructions", this.domain.gtSelectRow.gtsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.instructionEditAttachmentBar]);
     }
 }

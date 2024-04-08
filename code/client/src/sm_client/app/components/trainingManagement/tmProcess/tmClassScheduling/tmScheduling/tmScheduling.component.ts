@@ -28,6 +28,7 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 
 @Component({
@@ -621,6 +622,8 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     updateDmWhereUsedList(): void {
         this.tmSchedulingAttachment.settings.prevAttachGrp = this.tmSchedulingAttachment.settings.attachmentGrp;
         this.tmSchedulingAttachment.settings.attachmentGrp = this.selectedRelationKey?.attachmentGrp;
+        this.tmSchedulingAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+            null, "Class Schedule Comments", this.domain.currentSelectedRecord.trainingClassSn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.tmSchedulingAttachment]);
     }
 }

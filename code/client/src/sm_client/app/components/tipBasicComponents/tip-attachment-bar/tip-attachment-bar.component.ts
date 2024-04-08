@@ -18,6 +18,8 @@ export interface TipAttachmentCoreSetting {
   businessUnit: string,
   /**
    * The module type of the attachment, an eligible module type should have an associated <moduleType>_CRIT_ATTACH and <moduleType>_GRP_TO_ATTACH table.
+   * 
+   * Also, used as the MODULE_CODE in the DM_WHERE_USED table.
    */
   moduleType: TipAttachmentModuleType,
   /**
