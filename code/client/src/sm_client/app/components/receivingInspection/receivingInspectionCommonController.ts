@@ -306,7 +306,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         } else if (elementToView.elementType == 'datetime') {
             elementToView.elementType = 'datetimewithstamp';
-            elementToView.startStampClickEventName = 'startStampClickEvent';
+            elementToView.startStampClickEvent = this.startStampClickEvent.bind(this);
         }
 
         if (this.name == "receivingInspectionIdentification") {
@@ -1442,7 +1442,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         this.assignCustomDataToElement(flowableCustomElementsData, "G", true);
     }
 
-    startStampClickEvent(element) {
+    startStampClickEvent(e: Event, element: TipQaUiElement): void {
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
