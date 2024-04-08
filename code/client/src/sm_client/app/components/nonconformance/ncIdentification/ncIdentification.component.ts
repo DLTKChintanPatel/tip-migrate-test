@@ -2870,9 +2870,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
             }
         }
-        if(!isNullOrUndefined(this.ncRecord.modLinkFrom)){
-          this.lookUpUIElementById.get('ncLotQty').isReadOnly = true;
-        } else if (this.canEditThisStatus && this.ncRecord.ncStatus == 'NEW'){
+        
+        if (this.canEditThisStatus && this.ncRecord.ncStatus == 'NEW'){
             this.lookUpUIElementById.get('ncLotQty').isReadOnly = false;
             this.doLockedLotQty();
         }
@@ -5610,7 +5609,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     insertPoNumber(): void {
         this.poNumberFindForm.loadComponent().then(element => {
-            element.showFindForm(this, true);
+            element.showFindForm(this, false);
         });
     }
 
@@ -7626,7 +7625,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "risn":                 parentRecord.risn,
             "businessUnit":         parentRecord.businessUnit,
             "riCriteriaRecords":    [],
-            "userAcceptedWarnings": []
+            "userAcceptedWarnings": [],
+            "disableValidation": true
         };
         let saveChecks = {
             "isNewCriteriaRow":             false,
