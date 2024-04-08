@@ -903,7 +903,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 return false;
             }
             if(!this.validateNCLineCauseCode(this.ncLineItem.caCode, this.ncLineItemCauseCodesList)) {
-                let warningMessage = this.vari[0].ENTERED_CAUSE_CODE_DOES_NOT_APPLY_TO_THIS_SCREEN_PLEASE_ENTER_A_VALID_CAUSE_CODE + ": " + this.ncLineItem.ncLetter;
+                let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_CAUSE_CODE_FOR_LINE + " " + this.ncLineItem.ncLetter;
                 this.focusId = "caCode";
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus();

@@ -11865,4 +11865,4 @@ QUANTITY_INSPECTED_MUST_BE_LESS_THAN_OR_EQUAL_TO_LOT_QUANTITY = Quantity Inspect
 STANDARD_DEVIATION=Standard Deviation
 DATE_OF_SHIPPED=Date of Shipped
 QTY_OF_TRACEABLE_IS_GREATER_THAN_ORIGINALLY_ALLOCATED = The quantity on the traceable is greater than the quantity of the original lot allocated to the NC record.
-ENTERED_CAUSE_CODE_DOES_NOT_APPLY_TO_THIS_SCREEN_PLEASE_ENTER_A_VALID_CAUSE_CODE=Entered Cause Code does not apply to this screen. Please Enter a valid Cause Code.
+PLEASE_ENTER_A_VALID_CAUSE_CODE_FOR_LINE=Please enter a valid Cause Code for Line
