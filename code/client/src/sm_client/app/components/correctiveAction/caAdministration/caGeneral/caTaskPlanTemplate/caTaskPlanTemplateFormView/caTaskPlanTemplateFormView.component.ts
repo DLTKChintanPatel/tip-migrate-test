@@ -188,7 +188,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             canShowProprietary:  true,
             businessUnit:        lodash.get(this.selectedRelation, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.selectedRelation, 'attachGrpTaskPlan', 0),
-            viewingDoc:          false
+            viewingDoc:          false,
+            whereUsedModule:     "CA"
         };
         this.setupAttachBars(this.caCodeAttachmentSettings);
     }
