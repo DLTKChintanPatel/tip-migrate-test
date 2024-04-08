@@ -1796,7 +1796,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             } else if (this.ncType.mustEnterNonconformDesc == "M" && isNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.ncLineItem.ncDesc))) {
                 if (!this.userClickedOkayForNcDescWarning.includes(index)) {
                     this.lookUpUIElementById.get("ncDesc").drawRedBorder = true;
-                    this.warningMessage = this.vari[0].NC_DESC_NOT_ENTERED + ": " + this.ncLineItem.ncLetter + '\n' + this.getVariMessage("DO_YOU_WISH_TO_CONTINUE");
+                    this.warningMessage = this.getVariMessage("NC_DESC_NOT_ENTERED").replace("%1%", this.ncLineItem.ncLetter);
                     this.currentLineIndex = index;
                     this.focusId = "ncDesc";
                     this.onProcess = onProcess;
@@ -1813,7 +1813,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 } else if (this.ncType.mustEnterInvestigation == "M" && isNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.ncLineItem.ncInvestigation))) {
                     if (!this.userClickedOkayForNcInvestWarning.includes(index)) {
                         this.lookUpUIElementById.get("ncInvestigation").drawRedBorder = true;
-                        this.warningMessage = this.vari[0].NC_INVEST_NOT_ENTERED + ": " + this.ncLineItem.ncLetter + '\n' + this.getVariMessage("DO_YOU_WISH_TO_CONTINUE");
+                        this.warningMessage = this.getVariMessage("NC_INVEST_NOT_ENTERED ").replace("%1%", this.ncLineItem.ncLetter);
                         this.currentLineIndex = index;
                         this.focusId = "ncInvestigation";
                         this.onProcess = onProcess;
