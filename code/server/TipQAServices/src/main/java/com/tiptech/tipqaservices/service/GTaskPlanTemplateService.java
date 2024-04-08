@@ -6,14 +6,12 @@ import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GTaskPlanTemplateLowerDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.GTaskPlanTemplateUpperRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.GTaskPLanTemplateListRequestDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateListResponseDTO;
@@ -269,12 +267,8 @@ public class GTaskPlanTemplateService {
                 lowerRecord.setTaskPlanMtsn(handleMemoTextForSaveOrUpdateTaskPlanLower(lowerRecord, currentTaskCode, req));
                 lowerRecord.setOrigBusinessUnit(currentTaskCode.getBusinessUnit());
                 if (currentTaskCode.getAttachGrpTaskPlan() != 0) {
-                    AttachmentRequestDTO copyToAttachmentDTO = new AttachmentRequestDTO("G", "A",
-                            0, lowerRecord.getBusinessUnit());
-                    AttachmentRequestDTO copyFromAttachmentDTO = new AttachmentRequestDTO("G", "A",
-                            currentTaskCode.getAttachGrpTaskPlan(), currentTaskCode.getBusinessUnit());
-                    AttachmentCopyRequestDTO copyAttachmentsDTO = new AttachmentCopyRequestDTO(copyFromAttachmentDTO, copyToAttachmentDTO);
-                    lowerRecord.setAttachGrpTaskPlan(attachmentsService.copyAttachments(copyAttachmentsDTO));
+                    lowerRecord.setAttachGrpTaskPlan(attachmentsService.copyAttachments("G", currentTaskCode.getBusinessUnit(),
+                            currentTaskCode.getAttachGrpTaskPlan(), "G", lowerRecord.getBusinessUnit()));
                 }
                 if (!"T".equals(relation.getIsUpdating()) && (req.isIsNew() || req.isMultipleInsert())) {
                     ZNextId gTaskPlanTemplateLowerNext = null;
