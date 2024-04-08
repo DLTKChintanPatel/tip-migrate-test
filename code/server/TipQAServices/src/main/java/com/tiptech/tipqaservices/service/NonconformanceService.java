@@ -8968,13 +8968,13 @@ public class NonconformanceService {
 
             if (ncType.getMustEnterNonconformDesc().equals("M") && !userAcceptedAllWarnings &&
                     (isNull(ncline.getNclineMtsn()) || ncline.getNclineMtsn() == 0)) {
-                message = PropertyUtil.getString("NC_DESC_NOT_ENTERED").concat(": ").concat(ncline.getNcLetter());
+                message = PropertyUtil.getString("NC_DESC_NOT_ENTERED").replace("%1%", ncline.getNcLetter());
                 validationReportList.add(new ValidationReportDTO(ncRecord.getNcnumber(), message, true));
             }
 
             if (investigationVisible && ncType.getMustEnterInvestigation().equals("M") && !userAcceptedAllWarnings &&
                     (isNull(ncline.getInvestigationMtsn()) || ncline.getInvestigationMtsn() == 0)) {
-                message = PropertyUtil.getString("NC_INVEST_NOT_ENTERED").concat(": ").concat(ncline.getNcLetter());
+                message = PropertyUtil.getString("NC_INVEST_NOT_ENTERED").replace("%1%", ncline.getNcLetter());
                 validationReportList.add(new ValidationReportDTO(ncRecord.getNcnumber(), message, true));
             }
         }
