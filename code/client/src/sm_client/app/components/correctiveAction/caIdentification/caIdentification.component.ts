@@ -1205,7 +1205,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					coRecordParams.initialLinkedDocuments = this.caLinkedDocumentGridData.concat(this.caLinkedDocumentGridDataDeleteData);
 					coRecordParams.caLinkedDocumentModified = this.caLinkedDocToBeSaved;
 
-					let oldPn = coRecordParams.isCaUpdating ? this.caRecordOrig.caPn : null;
+					let prevPn = coRecordParams.isCaUpdating ? this.caRecordOrig.caPn : null;
 					
 					if (cleanup) {
 						if (!coRecordParams.isCaCreating) {
@@ -1302,7 +1302,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 										this.saveCustomDataFromOtherModule = false;
 									}
 
-									if(oldPn && oldPn != this.caRecord.caPn) {
+									if(prevPn != this.caRecord.caPn) {
 										this.applyDmWhereUsedChanges(this.userData.businessUnit, "CA", this.caRecord.casn, 
                                         this.caRecord.casn, this.caRecord.caPn);
 									}

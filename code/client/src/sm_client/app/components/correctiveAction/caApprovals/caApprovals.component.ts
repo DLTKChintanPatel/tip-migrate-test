@@ -1222,7 +1222,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
     updateDmWhereUsedList(): void {
         this.updateCommentsAttachment.settings.prevAttachGrp = this.previousMemoAttachement;
         this.updateCommentsAttachment.settings.attachmentGrp = this.caRecord.attachGrpAppr;
-		this.updateCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().capn,
+		this.updateCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
 		null, "Approval Comments", this.domain.getCaRecord().casn);	
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
