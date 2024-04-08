@@ -116,7 +116,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
         this.domain.setIsStateFromCaUIConfig(false);
-        // this.applyMenuItemAccess ();
+        this.applyMenuItemAccess ();
         $log.info("autoload: ", this.autoload);
 
         this.addCol = {};

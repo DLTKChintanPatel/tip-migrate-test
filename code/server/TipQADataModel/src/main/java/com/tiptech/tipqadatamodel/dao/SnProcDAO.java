@@ -250,7 +250,7 @@ public class SnProcDAO extends BaseDAO {
         session.saveOrUpdate( snTransCurr );
         session.flush();
 
-        SnTransCurr savedCurr = getSnTranCurrRecord(snTransCurr.getPartNumber(), snTransCurr.getSerialnum(), snTransCurr.getBusinessUnit(), session);
+        SnTransCurr savedCurr = getSnTransCurrRec(snTransCurr.getBusinessUnit(), snTransCurr.getSnsn(), session);
         
         SnTransCurrAudit snTransCurrAudit = new SnTransCurrAudit();
         PropertyHelper.copyProperties( savedCurr, snTransCurrAudit );
@@ -1795,9 +1795,13 @@ public class SnProcDAO extends BaseDAO {
         response.setTraceElementStatusList(recordList);
         return response;
     }
-    
-    public SnTransCurr getSnTransCurrRec ( String businessUnit, long snsn) {
+
+    public SnTransCurr getSnTransCurrRec (String businessUnit, long snsn) {
         Session session = sessionFactory.getCurrentSession();
+        return getSnTransCurrRec(businessUnit, snsn, session);
+    }
+    
+    public SnTransCurr getSnTransCurrRec (String businessUnit, long snsn, Session session) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
