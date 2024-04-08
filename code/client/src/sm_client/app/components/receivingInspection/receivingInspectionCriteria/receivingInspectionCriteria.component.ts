@@ -302,7 +302,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 if (reason) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(reason), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
+            }).finally(()=>{
+                this.changeSelectedRow();
             });
+
         });
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_RECEIVING_INSPECTION_CHANGES", (event) => {
@@ -780,7 +783,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.riCriteriaGridDataSource.applyFilterAndSortingChanges(e.component,{
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             });
-            e.component.selectRowsByIndexes([this.domain.selectedCriteriaIndex]);
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -1179,7 +1181,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             this.domain.selectedCriteria = this.domain.RICriteriaListData[currentRow] ?? {};
                             if (currentRow != this.domain.selectedCriteriaIndex && currentRow != -1) {
                                 this.domain.selectedCriteriaIndex = currentRow;
-                                this.validatedCriteria = false;
                                 this.loadInspectionData();
                             }
                         }
@@ -2481,7 +2482,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     attributeUpdate (row: RICriteriaRecordDTO) {
-        if ( row.sampleSize > 1 && this.countResultRows(row.riNumResultPk) == 1 ) {
+        if ( row.sampleSize > 1 && this.countResultRows(row.riResultPk) == 1 ) {
             if (row.failQty && row.failQty > 0) {
                 row.attribute = 'FAIL';
             } else if (row.passQty && row.passQty > 0) {
