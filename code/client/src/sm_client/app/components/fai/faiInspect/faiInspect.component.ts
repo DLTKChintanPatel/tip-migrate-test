@@ -26,6 +26,7 @@ import { FaiDTO } from './../../../common/dataservice/dto/faiDTO.model';
 import { TipAttachmentBarSaveAttachmentGrpEvent } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CleanUpEvents, StateTransitionInfo } from './../../baseComponent.controller';
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'fai-inspect',
@@ -1247,6 +1248,10 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
 
     updateDmWhereUsedList(): void {
         this.faiScopeAttachSettings.prevAttachGrp = this.prevFaiScopeAttachGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        let faiScopeAttachmentBarComponent: TipAttachmentBarComponent = this.elementComponentList.find(component => component.getElement().id == "faiScope").getAttachmentBarComponent();
+        faiScopeAttachmentBarComponent.settings.prevAttachGrp = this.prevFaiScopeAttachGrp;
+        faiScopeAttachmentBarComponent.settings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
+        faiScopeAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentRecord.partNumber, null, "Scope of First Article Inspection", this.domain.currentRecord.ipsn);
+        TipAttachmentBarComponent.updateDmWhereUsedList([faiScopeAttachmentBarComponent]);
     }
 }
