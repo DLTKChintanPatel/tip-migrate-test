@@ -17,7 +17,7 @@ import {MemoTextFindFormComponent, MemoTextFindFormResponse} from "../../common/
 import {IpFirstReceipt} from "../../../common/dataservice/domain/ipFirstReceipt.model";
 import {TipSkillValidationComponent} from "../../common/tipSkillValidation/tipSkillValidation.component";
 import {TipSkillLevelOverrideComponent} from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.component";
-import {isNullOrEmpty, isNullOrUndefined, objectIsEmpty} from "../../../utils/objectUtils";
+import {isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty} from "../../../utils/objectUtils";
 import {CommonCriteriaFindFormComponent} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
 import {AssetNumberFindFormComponent} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../utils/dxUtils/dxHtmlUtils";
@@ -58,6 +58,8 @@ import { FindingCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { ActionCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/actionCodeListRequestDTO.model';
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 import { DomSanitizer } from '@angular/platform-browser';
+import { areNonEmptyEqualStrings } from 'src/sm_client/app/utils/stringUtils';
+import { isValueInList } from 'src/sm_client/app/utils/listUtils';
 let inputElem = null;
 
 @Component({
@@ -1198,16 +1200,21 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     checkPieceSerialCombo(serialNumber, piece, critCode, critType) {
         let result = true;
+        let notAllowedCritType: string[] = ['X', 'I'];
+        
         if (this.inspectionData.riRecord.isSerialized === "T") {
             for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
-                if (this.domain.RICriteriaListData[i].piece == piece && this.domain.RICriteriaListData[i].piece != null && this.domain.RICriteriaListData[i].piece != "" && this.domain.RICriteriaListData[i].critCode == critCode && this.domain.RICriteriaListData[i].serialNum == serialNumber && this.domain.RICriteriaListData[i].serialNum != "" && this.domain.RICriteriaListData[i].serialNum != null && this.domain.selectedCriteriaIndex != i && critType != "X" && critType != "I" && this.domain.RICriteriaListData[i].critType != "I" && this.domain.RICriteriaListData[i].critType != "X") {
+                if (this.domain.selectedCriteriaIndex != i && this.domain.RICriteriaListData[i].critCode == critCode
+                    && areNonEmptyEqualStrings(this.domain.RICriteriaListData[i].piece, piece) && areNonEmptyEqualStrings(this.domain.RICriteriaListData[i].serialNum, serialNumber)
+                    && !isValueInList(critType, notAllowedCritType) && !isValueInList(this.domain.RICriteriaListData[i].critType, notAllowedCritType)) {
                     result = false;
                     this.domain.RICriteriaListData[i].serialNum = "";
                     let message = this.vari[0].DUPLICATE_SN_PIECE_COMBO;
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
                 }
-                if (this.domain.RICriteriaListData[i].piece == piece && this.domain.RICriteriaListData[i].piece != "" && this.domain.RICriteriaListData[i].piece != null && piece != "" && piece != null && this.domain.RICriteriaListData[i].serialNum != serialNumber && this.domain.RICriteriaListData[i].serialNum != "" && serialNumber != "" && this.domain.selectedCriteriaIndex != i) {
+                if (this.domain.selectedCriteriaIndex != i && !isNullOrEmptyString(this.domain.RICriteriaListData[i].serialNum) && !isNullOrEmptyString(serialNumber)
+                    && this.domain.RICriteriaListData[i].serialNum != serialNumber && areNonEmptyEqualStrings(this.domain.RICriteriaListData[i].piece, piece)) {
                     result = false;
                     let message = this.vari[0].INVALID_SN_PIECE_COMBO;
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
