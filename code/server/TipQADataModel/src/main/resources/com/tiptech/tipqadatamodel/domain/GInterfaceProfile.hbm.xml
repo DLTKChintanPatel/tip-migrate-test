@@ -35,7 +35,7 @@
             <column length="250" name="DB_CONN_URL" not-null="true"/>
         </property>
         <property name="schemaName" type="string">
-            <column length="20" name="SCHEMA_NAME"/>
+            <column length="128" name="SCHEMA_NAME"/>
         </property>
         <property name="schemaPassword" type="string">
             <column length="128" name="SCHEMA_PASSWORD">
