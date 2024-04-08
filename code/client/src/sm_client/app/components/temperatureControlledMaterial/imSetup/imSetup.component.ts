@@ -116,6 +116,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
             "allowShelfLifeExpirationEntry": "F",
             "autoGenLabel": 'F',
             "matlAllocProjectValidate": "T",
+            "defaultTotalQtyToAllocate": "L"
         };
     }
 
