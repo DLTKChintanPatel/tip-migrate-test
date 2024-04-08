@@ -14,7 +14,8 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o240404';
   res := update_begin_step(filename, '17.7');
@@ -28,16 +29,15 @@ BEGIN
 	  dbms_output.put_line(concat('execute ', filename));
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
-	  -- ----------------------------------------------------------------------
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'SCREEN_NAME'
-		  and upper(table_name) = 'RI_CUSTOM_DATA';
+	  -- ----------------------------------------------------------------------	  
 	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'ALTER TABLE RI_CUSTOM_DATA ADD SCREEN_NAME NVARCHAR(80)';
-	  end if;
-	  
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE RI_CUSTOM_DATA ADD SCREEN_NAME VARCHAR2(80)';
+	  EXCEPTION
+		WHEN column_exists THEN
+		  NULL;
+	  END;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
@@ -45,7 +45,7 @@ BEGIN
 	  commit;
 	  
     end;
-  End If;	 
+  End If;
 END;
 /
 
