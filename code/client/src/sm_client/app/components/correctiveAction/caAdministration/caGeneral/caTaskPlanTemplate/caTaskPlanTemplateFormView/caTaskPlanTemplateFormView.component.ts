@@ -32,6 +32,7 @@ import { CaTaskPlanCaCodeTemplateDeleteRequestDTO } from 'src/sm_client/app/comm
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { DmWhereUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model';
 
 @Component({
     selector: 'ca-task-plan-template-form-view',
@@ -773,9 +774,27 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                     partAssetNum: null,
                     critTaskSerial: savedRow.correctCode,
                     attachBarName: "Corrective Action/Preventive Action",
-                    seqSuppNum: null
+                    seqSuppNum: null,
+                    whereUsedModule: "CA"
                 });
-            }
+            } else if(prevRow && prevRow.attachGrpTaskPlan > 0 && prevRow.attachGrpTaskPlan == savedRow.attachGrpTaskPlan
+                && prevRow.correctCode != savedRow.correctCode) {
+                    let req: DmWhereUsedRequestDTO = {
+                        dmWhereUsedDTOList: [{
+                            prevAttachGrp: prevRow.attachGrpTaskPlan,
+                            attachmentGrp: savedRow.attachGrpTaskPlan,
+                            moduleType:    this.caCodeAttachment.settings.moduleType,
+                            businessUnit:  this.caCodeAttachment.settings.businessUnit,
+                            paramTypeCode: null,
+                            partAssetNum: null,
+                            critTaskSerial: savedRow.correctCode,
+                            attachBarName: "Corrective Action/Preventive Action",
+                            seqSuppNum: null   ,
+                            whereUsedModule: "CA" 
+                        }]
+                    }
+                    this.caTaskPlanTemplateFormViewService.updateDmWhereUsedList(req).subscribe();  
+                }  
         };
         TipAttachmentBarComponent.updateDmWhereUsedList([this.caCodeAttachment]);
     }
