@@ -2110,7 +2110,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.notificationService.subscribe(topic, scope);
         }
     }
-}
+
     validateNCLineCauseCode(causeCode: string, ncCauseCodes: GCauseCodesExtended[]): boolean {
         let findIndex: number = ncCauseCodes.findIndex(data => data.causeCode == causeCode && data.isItemDeleted != true);
 
