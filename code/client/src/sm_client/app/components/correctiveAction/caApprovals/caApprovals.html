@@ -19,6 +19,15 @@
                 [gridConfig]="caApprovalsGridConfig"
                 [lang]="vari[0]"
                 [results]="caApprovalsGridData"
+                [templates]="[
+                    {
+                        templateName: 'approvedbyDrillDown',
+                        template: approvedbyDrillDown
+                    },
+                    {
+                        templateName: 'prespDrillDown',
+                        template: prespDrillDown
+                    }]"
             ></tip-grid>
         </div>
         <br/>

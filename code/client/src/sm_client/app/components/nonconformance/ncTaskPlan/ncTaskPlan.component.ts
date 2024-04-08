@@ -572,11 +572,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         $log.info('taskComplete', e.data.taskComplete);
                     } else if (e.column.dataField === 'ncLetter') {
                         e.cancel = (this.ncType.consolidateTaskPlan != 'T') || !(this.ncRecord.ncStatus != 'WCL' || this.ncPwAdmin.allowEditKeyTaskData != 'T');
-                    } else if (e.column.dataField === 'dateActionDue' || e.column.dataField === 'dateExtended') {
-                       // e.cancel = !(this.ncRecord.ncStatus != 'WCL' || this.ncPwAdmin.allowEditKeyTaskData != 'T');
-                        e.cancel = (this.ncPwAdmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus != 'WCL');
-                    } else if (e.column.dataField === 'assignTo') {
-                        e.cancel = !(this.ncRecord.ncStatus != 'WCL' || this.ncPwAdmin.allowEditKeyTaskData != 'T');
                     } else if ((this.ncRecord.ncStatus != 'WCL' || (this.ncPwAdmin.allowEditDescTaskPlanTemp == 'T'))) {
                         e.cancel = false;
                     }
@@ -1674,15 +1669,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     openPersonApprovalGroupModal(rowIndex: number) {
-        if ((this.ncRecord.ncStatus == 'WCL' && this.ncPwAdmin.allowEditKeyTaskData == 'T') || this.ncPwAdmin.allowEditKeyTaskData != 'T') {
-            let datagrid = this.ncTaskPlanGrid.getGridInstance();
-            let key = datagrid.getKeyByRowIndex(rowIndex);
-            this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == key.tpsn));
-            this.reassignFindForm.loadComponent()
-            .then(element => {
-                element.showPersonApprovalFindForm(false);
-            })
-        }
+        let datagrid = this.ncTaskPlanGrid.getGridInstance();
+        let key = datagrid.getKeyByRowIndex(rowIndex);
+        this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == key.tpsn));
+        this.reassignFindForm.loadComponent().then(element => {
+            element.showPersonApprovalFindForm(false);
+        });
     }
 
     approvalGroupFindFormGridClickOK(selectedRow: AssigneeRecordDataDTO[]): void {
@@ -1723,7 +1715,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     canEditAssignTo(data: NcTaskPlanExtended) {
-        return data.isEditable == true && this.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit;
+        return data.isEditable == true && this.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit 
+            && !(this.ncRecord.ncStatus == 'WCL' && this.ncPwAdmin.allowEditKeyTaskData == 'T');
     }
 
     taskSequenceChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {

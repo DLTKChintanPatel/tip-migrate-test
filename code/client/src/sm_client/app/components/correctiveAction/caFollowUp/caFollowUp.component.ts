@@ -165,10 +165,10 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 			this.saveData();
 		});
 
-		this.subscribeToEventQueueService(this.domain, "CA_RECORD_PROCESS", (assignTo) => {
-			if (assignTo && typeof assignTo === 'string') {
-				console.log("child", assignTo);
-				this.process(assignTo);
+		this.subscribeToEventQueueService(this.domain, "CA_RECORD_PROCESS", (req) => {
+			if (req && req.payload && req.payload.assignTo && typeof req.payload.assignTo === 'string') {
+				console.log("child", req.payload.assignTo);
+				this.process(req.payload.assignTo);
 			} else {
 				this.process();
 			}
