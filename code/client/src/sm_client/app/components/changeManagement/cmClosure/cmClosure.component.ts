@@ -232,7 +232,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
             "allowProprietary":    false,
             "canShowProprietary":  false,
             "businessUnit":        "",
-            "attachmentGrp":       0,
+            "attachmentGrp":       lodash.get(this, "cmRecord.closureAttachmentGrp", 0),
             "viewingDoc":          false
         };
 
