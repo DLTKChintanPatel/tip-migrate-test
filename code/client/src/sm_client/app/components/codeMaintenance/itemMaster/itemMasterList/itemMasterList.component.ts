@@ -66,6 +66,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     partFamily: string;
     clearPartFamily: string;
     cotsItem: string;
+    firstLoad: boolean;
 
     gridInfo: CodeMaintenanceGridInfo<GetItemMasterQueryResponseObject> = {};
     gridContainer: string;
@@ -205,6 +206,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     getListGridConfig() : TipGridConfig<GetItemMasterQueryResponseObject>{
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
+        this.firstLoad = true;
         gridConfig.columns = this.itemMasterListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -241,7 +243,12 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
                     changeRecordSelection: this.changeSelectedRow.bind(this),
                 });
             }
-            this.setRecord(this.domain.currentSelectedRecord);
+
+            if(this.domain?.currentSelectedRecord && this.firstLoad) {
+                this.firstLoad = false;
+                this.setRecord(this.domain.currentSelectedRecord);
+            }
+
             e.component.endUpdate();
             this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };

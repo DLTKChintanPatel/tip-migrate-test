@@ -216,6 +216,7 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
             machineCapable:             "F",
             machineDataRetrievalMethod: "S",
             critDate:                   null,
+            partRevision:               this.riSetup?.ignorePartRev == 'T' ? this.riSetup.substPartRev : null
         };
     }
 
