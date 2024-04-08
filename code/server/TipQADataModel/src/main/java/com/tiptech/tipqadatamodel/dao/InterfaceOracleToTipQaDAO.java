@@ -4025,6 +4025,21 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return query.list();
     }
 
+    private StgRouting populateDefaultValuesForStgRouting(AgentInfoDTO agentInfo) {
+        StgRouting stgRouting = new StgRouting();
+        stgRouting.generateDefaultValues(agentInfo);
+        stgRouting.setAltOperation("N");
+        stgRouting.setLaunchExternalType("N");
+        stgRouting.setOpControlInspection("F");
+        stgRouting.setOpControlManufacturing("F");
+        stgRouting.setOpControlOsp("F");
+        stgRouting.setRouteReleased("F");
+        stgRouting.setRouteType("S");
+        stgRouting.setStepOrderSub(1L);
+        stgRouting.setSupersedePrev("F");
+        return stgRouting;
+    }
+
     public Boolean processAgentRouting(InterfaceAgentLogDTO interfaceAgentLogDTO) throws  Exception {
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
@@ -4105,20 +4120,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         hostRecordDate = (Date) queryResult[0];
 
-                        StgRouting stgRouting = new StgRouting();
+                        StgRouting stgRouting = populateDefaultValuesForStgRouting(agentInfo);
                         stgRouting.setTransType(queryResult[1].toString());
-                        stgRouting.setrStatus("A");
-
-                        stgRouting.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgRouting.setHostLastModifiedDate(hostRecordDate);
                         Date currentDateTime = dateUtils.getDateTime();
                         stgRouting.setHostLastImportDate(currentDateTime);
-                        stgRouting.setHostMrpType(agentInfo.getMrpType());
                         String orgId = queryResult[3].toString();
                         stgRouting.setHostOrganization(orgIdCodeMap.get(orgId));
                         stgRouting.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         stgRouting.setDateModified(currentDateTime);
-
                         stgRouting.setTypeRecord((queryResult[2] != null)? queryResult[2].toString() : "");
                         stgRouting.setRouteCode((String) queryResult[4]);
                         stgRouting.setRouteDesc((String) queryResult[5]);
@@ -4129,12 +4139,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgRouting.setDeptCode((queryResult[10] != null)? queryResult[10].toString() : "");
                         stgRouting.setRoutingSequenceId((queryResult[11] != null)? ((BigDecimal)queryResult[11]).longValue() : 1L);
                         stgRouting.setAlternate((String) queryResult[13]);
-                        stgRouting.setSupersedePrev("F");
-                        stgRouting.setLaunchExternalType("N");
-                        stgRouting.setAltOperation("N");
-                        stgRouting.setRouteReleased("F");
-                        stgRouting.setRouteType("S");
-                        stgRouting.setStepOrderSub(1L);
+
                         response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;

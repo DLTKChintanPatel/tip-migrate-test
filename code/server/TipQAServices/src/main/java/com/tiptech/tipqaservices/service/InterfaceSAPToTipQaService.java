@@ -1583,6 +1583,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgRouting.setStepOrder(0L);
         stgRouting.setOpControlManufacturing("T");
         stgRouting.setOpControlInspection("T");
+        stgRouting.setOpControlOsp("F");
     }
 
     private boolean validateRoutingRecord(String operationCode, long stepOrder, String operationType, InterfaceAgentLogDTO logDTO) throws Exception{
