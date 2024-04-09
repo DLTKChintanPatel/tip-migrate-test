@@ -51,6 +51,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
 
     standardTextFindForm = new LazyLoadedChildHelper<StandardTextFindFormComponent>();
+    dmWhereUsedValueChanged: boolean;
     @ViewChild(StandardTextFindFormComponent) set standardTextFindFormInit(element: StandardTextFindFormComponent) {
         this.standardTextFindForm.componentSetter(element);
     }
@@ -259,7 +260,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                 "dataSource":        this.domain.currentRecord,
                 "bindValue":         "partNumber",
                 "ngClickEvent":      this.openPartFind.bind(this),
-                "ngChangeEvent":     this.valChanged.bind(this),
+                "ngChangeEvent":     this.partNumberChanged.bind(this),
                 "ngBlurEvent":       this.partBlurred.bind(this),
                 "helpdoc_key":       "PART_NUMBER"
             },
@@ -808,6 +809,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         this.getFaiScope();
         this.domain.currentModified = false;
         this.domain.isNewRecord = false;
+        this.dmWhereUsedValueChanged = false;
         this.faiScopeAttachSettings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
         this.loadUiLayout();
     }
@@ -857,7 +859,12 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
                     } else {
-                        this.updateDmWhereUsedList();
+                        if(this.dmWhereUsedValueChanged) {
+                            this.applyDmWhereUsedChanges(this.userData.businessUnit, "IP", this.domain.currentRecord.ipsn, this.domain.currentRecord.ipsn, data.partNumber);
+                            this.dmWhereUsedValueChanged = false;
+                        } else {
+                            this.updateDmWhereUsedList();
+                        }
                         this.domain.faiListData.push( data );
                         this.domain.faiListIdx = -1;
                         this.domain.selectedRow = data;
@@ -885,7 +892,12 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
                     } else {
-                        this.updateDmWhereUsedList();
+                        if(this.dmWhereUsedValueChanged) {
+                            this.applyDmWhereUsedChanges(this.userData.businessUnit, "IP", this.domain.currentRecord.ipsn, this.domain.currentRecord.ipsn, data.partNumber);
+                            this.dmWhereUsedValueChanged = false;
+                        } else {
+                            this.updateDmWhereUsedList();
+                        }
                         // copy to selectedRow
                         this.domain.selectedRow = lodash.cloneDeep(data);
                         this.domain.currentRecord = data;
@@ -1149,7 +1161,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
     partNumberFindFormGridClickOK (selectedRows: PartNumberFindFormEvent) {
         if ( this.domain.currentRecord.partNumber != selectedRows[0].partNumber ) {
-            this.valChanged();
+            this.partNumberChanged();
         }
         this.domain.currentRecord.partNumber = selectedRows[0].partNumber;
         if (!this.userViewOnly && !this.turnOffPartRev && !this.domain.userViewOnly) {
@@ -1253,5 +1265,10 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         faiScopeAttachmentBarComponent.settings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
         faiScopeAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentRecord.partNumber, null, "Scope of First Article Inspection", this.domain.currentRecord.ipsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([faiScopeAttachmentBarComponent]);
+    }
+
+    partNumberChanged(): void {
+        this.dmWhereUsedValueChanged = true;
+        this.valChanged();
     }
 }
