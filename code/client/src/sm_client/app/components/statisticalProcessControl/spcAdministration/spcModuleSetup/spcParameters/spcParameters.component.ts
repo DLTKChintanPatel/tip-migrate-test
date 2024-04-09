@@ -183,8 +183,8 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
             att.settings.dmWhereUsedDTOList.push({
                 attachmentGrp:    att.settings.attachmentGrp ?? 0,
                 prevAttachGrp:    att.settings.prevAttachGrp ?? 0,
-                attachmentModule: att.settings.moduleType,
-                moduleType:       "SPC(CA)",
+                whereUsedModule:  "SPC(CA)",
+                moduleType:       att.settings.moduleType,
                 businessUnit:     att.settings.businessUnit,
                 paramTypeCode:    "SPC",
                 attachBarName:    "SPC Parameter Comments",

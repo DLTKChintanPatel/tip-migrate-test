@@ -36,6 +36,7 @@ import { CaApprovalsListRequestDTO } from "src/sm_client/app/common/dataservice/
 import { stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
 	selector: 'ca-approvals',
@@ -1221,6 +1222,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
     updateDmWhereUsedList(): void {
         this.updateCommentsAttachment.settings.prevAttachGrp = this.previousMemoAttachement;
         this.updateCommentsAttachment.settings.attachmentGrp = this.caRecord.attachGrpAppr;
+		this.updateCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
+		null, "Approval Comments", this.domain.getCaRecord().casn);	
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
 
