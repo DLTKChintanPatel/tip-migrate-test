@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 04/05/2024
+       date: 04/09/2024
    versions: 10.18.1
       issue: 2109673
        desc: Setting MODULE_CODE size to 10 characters for DM_WHERE_USED table
@@ -12,7 +12,7 @@ DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
 DECLARE @dupKey int
-SELECT @filename = 'm240405a'
+SELECT @filename = 'm240409a'
 
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18.1';
 IF @res = 1

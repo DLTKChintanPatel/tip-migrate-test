@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 04/05/2024
+   date: 04/09/2024
    versions: 10.18.1
    issue: 2102314
    desc:  Add following columns  in DM_WHERE_USED table
@@ -16,7 +16,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm240405b'
+select @filename = 'm240409b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18.1';
 if @res = 1
