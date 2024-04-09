@@ -58,6 +58,7 @@ import { FindingCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { ActionCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/actionCodeListRequestDTO.model';
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 import { DomSanitizer } from '@angular/platform-browser';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 let inputElem = null;
 
 @Component({
@@ -3204,18 +3205,25 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     updateDmWhereUsedList(): void {
         this.instructionEditAttachment.settings.prevAttachGrp = this.instructionEditAttachment.settings.attachmentGrp;
         this.instructionEditAttachment.settings.attachmentGrp = this.insertCriteriaObj.attachmentGrp;
+        this.instructionEditAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRI.partNumber,
+            null, "Inserted Criteria Instructions", this.domain.currentSelectedRI.risn);
         this.resultsCommentsAttachment.settings.prevAttachGrp = this.resultsCommentsAttachment.settings.attachmentGrp;
         this.resultsCommentsAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.domain.RICriteriaListData) {
             let prevRow = this.domain.originalCriteriaGridData?.find(row => row.riResultPk == savedRow.riResultPk);
             if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
                 this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
-                    attachmentGrp: savedRow.resultAttachmentGrp,
-                    moduleType:    this.resultsCommentsAttachment.settings.moduleType,
-                    businessUnit:  this.resultsCommentsAttachment.settings.businessUnit,
+                    prevAttachGrp:  prevRow ? prevRow.resultAttachmentGrp : 0,
+                    attachmentGrp:  savedRow.resultAttachmentGrp,
+                    moduleType:     this.resultsCommentsAttachment.settings.moduleType,
+                    businessUnit:   this.resultsCommentsAttachment.settings.businessUnit,
+                    partAssetNum:   this.domain.currentSelectedRI.partNumber,
+                    critTaskSerial: savedRow.critCode,
+                    seqSuppNum:     this.domain.currentSelectedRI.risn?.toString(),
+                    attachBarName:  "Result",
                 });
             }
+            // Add dto for Skill Override attchments
             if (!prevRow || savedRow.overrideAttachmentGrp != prevRow.overrideAttachmentGrp) {
                 this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: 0,

@@ -341,8 +341,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
 
     cancelChanges(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            this.domain.setIsRskCreating(false);
-            this.domain.setIsRskUpdating(false);
+            this.resetEditFlags();
             if (!objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {

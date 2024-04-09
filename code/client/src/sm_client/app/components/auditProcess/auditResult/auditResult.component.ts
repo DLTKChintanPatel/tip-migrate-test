@@ -61,6 +61,7 @@ import { SupplierDefaultContactRequestDTO } from 'src/sm_client/app/common/datas
 import { FindFormCommonCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormCommonCriteriaRequestDTO.model';
 import { UpdateBlankResultRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateBlankResultRequestDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 interface AmCommCritModified extends AmCommCrit {
     critGroupOrder?: number
@@ -360,7 +361,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "additionalDmWhereUsedData": {},
         };
         this.instructionAttachSettings = {
             "isViewOnly":          true,
@@ -382,7 +384,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "additionalDmWhereUsedData": {},
         };
     }
 
@@ -3133,6 +3136,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         if (dmAttachmentBarComponent) {
             this.auditorsRemarksAttachSettings.prevAttachGrp = this.domain.amRecord.attachmentGrp;
             this.domain.amRecord.attachmentGrp = this.auditorsRemarksAttachSettings.attachmentGrp;
+            dmAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
+            null, "Auditor's Remarks", this.domain.amRecord.amsn);
             TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
         }
     }
@@ -3141,6 +3146,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         let dmAttachmentBarComponent = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "resultText");
         if (dmAttachmentBarComponent) {
             this.resultAttachSettings.prevAttachGrp = prevResultAttachmentGrp;
+            dmAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
+            this.selRowData.amResult.critCode, "Results", this.domain.amRecord.amsn);
             TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
         }
     }
