@@ -2003,6 +2003,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             null, "Inspector Remarks", this.domain.currentSelectedRI.risn);
         this.faiScopeAttachment.settings.prevAttachGrp = this.faiScopeAttachment.settings.attachmentGrp;
         this.faiScopeAttachment.settings.attachmentGrp = this.riFirstArticle?.faiScopeAttachGrp;
+        this.faiScopeAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRI.partNumber,
+            null, "Scope of First Article Inspection", this.domain.currentSelectedRI.risn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorsRemarksAttachment, this.faiScopeAttachment]);
     }
 }
