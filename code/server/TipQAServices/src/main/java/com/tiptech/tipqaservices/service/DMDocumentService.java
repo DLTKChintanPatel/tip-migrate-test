@@ -4019,7 +4019,7 @@ public class DMDocumentService {
             String moduleType = isNullorEmpty(dto.getWhereUsedModule()) ? dto.getModuleType() : dto.getWhereUsedModule();
             List<AttachmentResponseDTO> currentDmAttachList;
             if (dto.getAttachmentGrp() > 0) {
-                AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO(dto.getAttachmentModule(), "A",
+                AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO(dto.getModuleType(), "A",
                         dto.getBusinessUnit(), dto.getAttachmentGrp(), true);
                 currentDmAttachList = attachmentsDAO.getAttachmentList(attachmentRequestDTO);
             } else {
