@@ -58,6 +58,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     cmsn: number;
+    dmWhereUsedDataChanged: boolean;
 
     constructor(public name: string, public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService) {
@@ -732,6 +733,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     resetEditFlags(): void {
         this.domain.setIsCmCreating(false);
         this.domain.setIsCmUpdating(false);
+        this.dmWhereUsedDataChanged = false;
     }
 
     getCurrentGridRecords(): CmListResultDTO[] {

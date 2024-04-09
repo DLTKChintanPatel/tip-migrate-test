@@ -52,6 +52,7 @@ import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-
 import { LinkedNcDTO } from 'src/sm_client/app/common/dataservice/dto/linkedNcDTO.model';
 import { TipUidFormComponent } from '../../common/uidForm/tipUidForm.component';
 import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 
 export interface ExtendedInspectionCriteriaDTO extends InspectionCriteriaDTO {
@@ -4202,6 +4203,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let dmAttachmentBarComponent = this.traceableRecord ? this.inspectorRemarksAttach : this.inspectorRemarks;
         dmAttachmentBarComponent.settings.prevAttachGrp = dmAttachmentBarComponent.settings.attachmentGrp;
         dmAttachmentBarComponent.settings.attachmentGrp = this.inspectionData.ipRec.attachmentGrp;
+        dmAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow.partNumber, null, "Inspector Remarks", this.domain.ipSelectRow.ipsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
     }
 }

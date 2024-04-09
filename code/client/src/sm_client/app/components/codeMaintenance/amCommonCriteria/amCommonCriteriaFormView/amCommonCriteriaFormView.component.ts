@@ -24,6 +24,7 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { AmCommonCriteriaHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amCommonCriteriaHistRequestDTO.model';
 import { AuditCommonCriteriaUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditCommonCriteriaUpdateRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 
 
@@ -587,7 +588,12 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
         })
     }
 
+    
     updateDmWhereUsedList(): void {
+        this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
+            this.record.critCode, "Criteria Instructions", null);
+        this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
+            this.record.critCode, "Criteria DM Template", null);
         let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
         dmAttachmentBarComponents.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;

@@ -44,6 +44,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     adminDrawerView: any[];
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
+    dmWhereUsedDataChanged: boolean;
     customElementData: any;
     goingToStateWithoutSaving: string;
     zoomMemoForm: TipZoomMemoFormComponent;
@@ -1000,6 +1001,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     resetEditFlags() {
         this.domain.setIsApqCreating(false);
         this.domain.setIsApqUpdating(false);
+        this.dmWhereUsedDataChanged = false;
     }
 
     isEditingRecord() {

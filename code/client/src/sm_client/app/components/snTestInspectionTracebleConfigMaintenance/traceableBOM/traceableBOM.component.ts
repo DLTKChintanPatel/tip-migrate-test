@@ -25,6 +25,7 @@ import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMa
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import { ItemMasterDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterDTO.model";
 import { TraceableBOMCommonController } from "./traceableBOM.controller";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'traceableBOM',
@@ -742,6 +743,8 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         let dmAttachmentBarComponents = [this.ulAttachmentBar];
         this.ulAttachmentBar.settings.prevAttachGrp = this.ulAttachmentBar.settings.attachmentGrp;
         this.ulAttachmentBar.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        this.ulAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRecord.ulPartNumber,
+            null, "BOM Upper Level Comments", null);
         if (this.domain.lowerRelAttachmentBarComponent) {
             dmAttachmentBarComponents.push(this.domain.lowerRelAttachmentBarComponent);
             this.domain.lowerRelAttachmentBarComponent.settings.prevAttachGrp = this.domain.lowerRelAttachmentBarComponent.settings.attachmentGrp;
@@ -754,6 +757,8 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                         attachmentGrp: savedBOMLower.attachmentGrp,
                         moduleType:    this.domain.lowerRelAttachmentBarComponent.settings.moduleType,
                         businessUnit:  this.domain.lowerRelAttachmentBarComponent.settings.businessUnit,
+                        partAssetNum:  savedBOMLower.llPartNumber,
+                        attachBarName: "BOM Lower Level Comments",
                     });
                 }
             }

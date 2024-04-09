@@ -1355,6 +1355,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         attachmentGrp: savedLine.attachmentGrp ?? 0,
                         moduleType:    commentAttachment.settings.moduleType,
                         businessUnit:  commentAttachment.settings.businessUnit,
+                        seqSuppNum:    savedLine.chsn?.toString(),
+                        attachBarName: "Closure Comments"
                     });
                 }
             };

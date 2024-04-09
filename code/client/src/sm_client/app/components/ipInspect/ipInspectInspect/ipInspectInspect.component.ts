@@ -47,6 +47,7 @@ import { TipCritRecMeasurementPopUpComponent } from '../../common/critRecMeasure
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 import { FocusedCellChangingEvent } from 'devextreme/ui/data_grid';
 import { SaveInspectionRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveInspectionRowRequestDTO.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 var inputElem = null;
 
 @Component({
@@ -3578,18 +3579,32 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     updateDmWhereUsedList(): void {
         this.instructionEditAttachment.settings.prevAttachGrp = this.instructionEditAttachment.settings.attachmentGrp;
         this.instructionEditAttachment.settings.attachmentGrp = this.insertCriteriaObj.attachmentGrp;
+        this.instructionEditAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow.partNumber,
+            this.domain.selectedCriteria.critCode, "Inserted Criteria Instructions", this.domain.ipSelectRow.ipsn);
         this.resultsCommentsAttachment.settings.prevAttachGrp = this.resultsCommentsAttachment.settings.attachmentGrp;
         this.resultsCommentsAttachment.settings.dmWhereUsedDTOList = [];
+        this.resultsCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow.partNumber,
+            this.domain.selectedCriteria.critCode, "DM Template Toolbar", this.domain.ipSelectRow.ipsn);
         for (let savedRow of this.domain.ipInspectInspectionGridData) {
             let prevRow = this.ipInspectInspectionGridDataCopy?.find(row => row.ipNumResultPk == savedRow.ipNumResultPk);
+            let tmpDmWhereUsedDTO = {
+                moduleType:     this.resultsCommentsAttachment.settings.moduleType,
+                businessUnit:   this.resultsCommentsAttachment.settings.businessUnit,
+                partAssetNum:   this.domain.ipSelectRow.partNumber,
+                critTaskSerial: savedRow.critCode,
+                seqSuppNum:     this.domain.ipSelectRow.ipsn.toString(), 
+                attachBarName:  "Result Remarks",
+            }
             if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
                 this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
                     attachmentGrp: savedRow.resultAttachmentGrp,
                     moduleType:    this.resultsCommentsAttachment.settings.moduleType,
                     businessUnit:  this.resultsCommentsAttachment.settings.businessUnit,
+                    ...tmpDmWhereUsedDTO
                 });
             }
+            // Add dto for Skill Override attchments
             if (!prevRow || savedRow.overrideAttachmentGrp != prevRow.overrideAttachmentGrp) {
                 this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: 0,

@@ -37,6 +37,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { GtCustomData } from 'src/sm_client/app/common/dataservice/domain/gtCustomData.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export class GtMasterCommonController extends BaseComponentController  {
     gtType: GtType;
@@ -1269,11 +1270,15 @@ export class GtMasterCommonController extends BaseComponentController  {
         if (this.domain.commentAttachment) {
             this.domain.commentAttachment.settings.prevAttachGrp = this.domain.commentAttachment.settings.attachmentGrp;
             this.domain.commentAttachment.settings.attachmentGrp = this.domain.gtMaster.attachmentGrp;
+            this.domain.commentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtMaster.toolNum,
+                null, "Identification Comments", null);
             dmAttachmentBarComponents.push(this.domain.commentAttachment);
         }
         if (this.domain.toolLimitationAttachment) {
             this.domain.toolLimitationAttachment.settings.prevAttachGrp = this.domain.toolLimitationAttachment.settings.attachmentGrp;
             this.domain.toolLimitationAttachment.settings.attachmentGrp = this.domain.gtMaster.toolLimitationAttachGrp;
+            this.domain.toolLimitationAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtMaster.toolNum,
+                null, "Asset Limitation Comments", null);
             dmAttachmentBarComponents.push(this.domain.toolLimitationAttachment);
         }
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);

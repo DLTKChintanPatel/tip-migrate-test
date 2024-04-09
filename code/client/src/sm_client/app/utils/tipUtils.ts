@@ -1,6 +1,7 @@
 import dxDataGrid from "devextreme/ui/data_grid";
 import { BasicDropdownElement, TipTriStateCheckbox } from "../types/tipBasicTypes";
 import {isNullOrEmpty} from "./objectUtils";
+import { AdditionalDmWhereUsedData } from "../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 export function getVariMessage(vari, keyFori18nTranslation) {
     /** Trim the key first and then
@@ -174,4 +175,16 @@ export function storeState(dataGrid: dxDataGrid, setter: (state: any) => void) {
     const state = dataGrid.state();
     delete state.selectedRowKeys;
     setter(dataGrid.state());
+}
+
+export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum: string, critTaskSerial: string, 
+    attachBarName: string, seqSuppNum: string | number) : AdditionalDmWhereUsedData {
+    let additionalDmWhereUsedData : AdditionalDmWhereUsedData = {
+        paramTypeCode: paramTypeCode,
+        partAssetNum: partAssetNum,
+        critTaskSerial: critTaskSerial,
+        attachBarName: attachBarName,
+        seqSuppNum: seqSuppNum ? seqSuppNum.toString() : null
+    };
+    return additionalDmWhereUsedData;
 }

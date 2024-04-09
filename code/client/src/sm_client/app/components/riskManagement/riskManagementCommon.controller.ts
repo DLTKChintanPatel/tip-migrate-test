@@ -48,6 +48,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     requireGroupForProcess: boolean;
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
+    dmWhereUsedDataChanged: boolean;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     adminDrawerView: TipQaUiElement[];
     zoomElement: TipQaUiElement;
@@ -413,6 +414,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     resetEditFlags(): void {
         this.domain.setIsRskCreating(false);
         this.domain.setIsRskUpdating(false);
+        this.dmWhereUsedDataChanged = false;
     }
 
     /**Called when user click on Add Data segment from RSK Type setup*/
