@@ -1204,6 +1204,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					coRecordParams.modLinkNum = this.caRecord.modLinkNum;
 					coRecordParams.initialLinkedDocuments = this.caLinkedDocumentGridData.concat(this.caLinkedDocumentGridDataDeleteData);
 					coRecordParams.caLinkedDocumentModified = this.caLinkedDocToBeSaved;
+
+					let prevPn = coRecordParams.isCaUpdating ? this.caRecordOrig.caPn : null;
+					
 					if (cleanup) {
 						if (!coRecordParams.isCaCreating) {
 							super.saveAndCleanup(coRecordParams, cleanup);
@@ -1297,6 +1300,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 											// this.caLinkedDocumentGridData = data.caLinkedDocuments;
 										});
 										this.saveCustomDataFromOtherModule = false;
+									}
+
+									if(prevPn != this.caRecord.caPn) {
+										this.applyDmWhereUsedChanges(this.userData.businessUnit, "CA", this.caRecord.casn, 
+                                        this.caRecord.casn, this.caRecord.caPn);
 									}
 									if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
 										this.unlockCa(this.domain.getCaRecord().casn);
@@ -5119,6 +5127,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				prevAttachGrp:  0,
 				moduleType:     "CA",
 				businessUnit:   this.userData.businessUnit,
+				partAssetNum:   this.domain.getCaRecord().caPn,
+				critTaskSerial: null,
+				paramTypeCode:  null,
+				attachBarName: "Discrepancy Description",
+				seqSuppNum :    this.domain.getCaRecord().casn.toString(),
 			  }
 		}).filter(att => att.attachmentGrp);
 		if (lodash.size(dmWhereUsedDTOList)) {

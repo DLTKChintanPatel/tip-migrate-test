@@ -35,6 +35,7 @@ import { firstValueFrom } from "../../../utils/observableUtils";
 import { CaTaskPlanTemplateDTO } from "../../../common/dataservice/dto/CaTaskPlanTemplateDTO.model";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { CAToAMRelationRequestDTO } from "src/sm_client/app/common/dataservice/dto/cAToAMRelationRequestDTO.model";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
 	selector: 'ca-task-plan',
@@ -1243,8 +1244,13 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	updateDmWhereUsedList(): void {
+		let selectedTaskCode = this.getSelectedRow();
         this.taskInsAttachment.settings.prevAttachGrp = this.taskInsAttachment.settings.attachmentGrp;
+		this.taskInsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, selectedTaskCode.correctCode,
+		 "Corrective Action/Preventive Action", this.domain.getCaRecord().casn);
         this.followUpAttachment.settings.prevAttachGrp = this.followUpAttachment.settings.attachmentGrp;
+		this.followUpAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, selectedTaskCode.correctCode,
+		"Follow Up Comments", this.domain.getCaRecord().casn);
         this.taskInsAttachment.settings.dmWhereUsedDTOList = [];
         this.followUpAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.caTaskPlanGridData) {
@@ -1255,6 +1261,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
 					moduleType:    this.taskInsAttachment.settings.moduleType,
 					businessUnit:  this.taskInsAttachment.settings.businessUnit,
+					...this.taskInsAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (!prevRow || savedRow.attachGrpFollowup != prevRow.attachGrpFollowup) {
@@ -1263,6 +1270,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					attachmentGrp: savedRow.attachGrpFollowup ?? 0,
 					moduleType:    this.followUpAttachment.settings.moduleType,
 					businessUnit:  this.followUpAttachment.settings.businessUnit,
+					...this.followUpAttachment.settings.additionalDmWhereUsedData
                 });
             }
         };
