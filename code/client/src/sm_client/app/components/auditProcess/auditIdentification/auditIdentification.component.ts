@@ -66,6 +66,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { map } from 'rxjs/operators';
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
 import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 type SetParamsType = {
     supplier?: string,
@@ -3149,8 +3150,13 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
-        this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        let objCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "objCommentText");
+        if (objCommentAttach) {
+            objCommentAttach.settings.prevAttachGrp = objCommentAttach.settings.attachmentGrp;
+            objCommentAttach.settings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;
+            objCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+                null, "Audit Objective", this.auditIdentificationData.amRecord.amsn);
+            TipAttachmentBarComponent.updateDmWhereUsedList([objCommentAttach]);
+        }
     }
 }
