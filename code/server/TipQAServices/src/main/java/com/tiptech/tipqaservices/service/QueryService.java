@@ -258,7 +258,6 @@ public class QueryService {
                 Date currentDate = dateUtils.getCurrentUTCDate();
 
                 needUpdate.forEach(item -> {
-                    item.setrStatus("I");
                     item.setDateModified(currentDate);
                     item.setWhoModified(userInfo.getLoginId());
                 });
@@ -274,16 +273,15 @@ public class QueryService {
                     if (!found) {
                         QSavedQuerySecGrpRel newSecGrpRel = new QSavedQuerySecGrpRel();
                         newSecGrpRel.setqSavedQueryId(sq.getId());
-                        newSecGrpRel.setrStatus("A");
                         newSecGrpRel.setAcSecurityGroupPk(updatedSecGroups.get(i));
                         newSecGrpRel.setWhoModified(userInfo.getLoginId());
                         newSecGrpRel.setDateModified(currentDate);
-                        needUpdate.add(newSecGrpRel);
+                        queryDAO.saveOrUpdate(newSecGrpRel);
                     }
                 }
 
                 if (needUpdate.size() > 0) {
-                    queryDAO.saveOrUpdateObjects(needUpdate);
+                    queryDAO.deleteObjects(needUpdate);
                 }
 
             } else if (req.getId() != 0) {

@@ -1058,7 +1058,6 @@ public class QueryDAO extends BaseDAO {
     public List<QSavedQuerySecGrpRel> getActiveQSavedQuerySecGrpRelList(long id) throws Exception {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "qSavedQueryId", id));
-        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         return queryList(QSavedQuerySecGrpRel.class, conditions);
     }
 
@@ -1095,9 +1094,9 @@ public class QueryDAO extends BaseDAO {
         }
         sb.append(" WHERE a.Q_TYPE = :qType \n");
         sb.append(" AND ((a.BUSINESS_UNIT = :businessUnit) OR (a.BUSINESS_UNIT IS NULL)) \n");
-        sb.append(" AND ((a.SAVE_PUBLIC = 'T' AND b.R_STATUS = 'A' AND b.AC_SECURITY_GROUP_PK IN :secGroupIdList )\n OR");
+        sb.append(" AND ((a.SAVE_PUBLIC = 'T'  AND b.AC_SECURITY_GROUP_PK IN :secGroupIdList )\n OR");
         if (qType.startsWith("SFE_")) {
-            sb.append(" (c.R_STATUS = 'A' AND c.LOGINID = :login) \n OR");
+            sb.append(" (c.LOGINID = :login) \n OR");
         }
         sb.append(" a.OWNER_ID = :login)");
 
@@ -1451,7 +1450,6 @@ public class QueryDAO extends BaseDAO {
         sb.append(" LEFT JOIN AC_IDS AC_IDS ON \n");
         sb.append("     AC_IDS.LOGINID = AC_ID_REL.LOGINID AND AC_IDS.DFLT_BUSINESS_UNIT = AC_ID_REL.BUSINESS_UNIT \n");
         sb.append(" WHERE AC_ID_REL.Q_SAVED_QUERY_ID = :id \n");
-        sb.append(" AND AC_ID_REL.R_STATUS = 'A' \n");
 
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("id", id);
@@ -1476,7 +1474,7 @@ public class QueryDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("id", id);
         int deleteCount = query.executeUpdate();
-        logger.info("Deleted Query to Account Id Relation for query ID: " + id);
+        logger.info("Deleted Query to Ac Id Relation for query ID: " + id);
         return deleteCount;
     }
 
