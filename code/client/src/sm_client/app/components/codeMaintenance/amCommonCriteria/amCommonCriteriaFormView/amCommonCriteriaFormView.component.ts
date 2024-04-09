@@ -592,6 +592,8 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
     updateDmWhereUsedList(): void {
         this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
             this.record.critCode, "Criteria Instructions", null);
+        this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
+            this.record.critCode, "Criteria DM Template", null);
         let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
         dmAttachmentBarComponents.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
