@@ -20,6 +20,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 interface CmClosureApqRecord extends ExtendedCmRecord {
     closureComment?: string,
@@ -231,7 +232,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
             "allowProprietary":    false,
             "canShowProprietary":  false,
             "businessUnit":        "",
-            "attachmentGrp":       0,
+            "attachmentGrp":       lodash.get(this, "cmRecord.closureAttachmentGrp", 0),
             "viewingDoc":          false
         };
 
@@ -525,8 +526,13 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
-        this.getAllAttachments();
+        let closureCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "closureComment");
+        if (closureCommentAttach) {
+            closureCommentAttach.settings.prevAttachGrp = closureCommentAttach.settings.attachmentGrp;
+            closureCommentAttach.settings.attachmentGrp = this.cmRecord.closureAttachmentGrp;
+            closureCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.cmRecord.cmPn,
+                null, "Closure Comments", this.cmRecord.cmsn);
+        }
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

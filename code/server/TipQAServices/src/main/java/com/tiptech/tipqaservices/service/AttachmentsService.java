@@ -268,6 +268,13 @@ public class AttachmentsService {
         }
 
     }
+    public long copyAttachments(String srcModule, String srcBusinessUnit, long srcAttachmentGroup,
+                                String destModule, String destBusinessUnit) throws SQLException {
+        AttachmentRequestDTO copyFromAttachmentDTO = new AttachmentRequestDTO(srcModule, "A", srcAttachmentGroup, srcBusinessUnit);
+        AttachmentRequestDTO copyToAttachmentDTO = new AttachmentRequestDTO(destModule, "A", 0, destBusinessUnit);
+        AttachmentCopyRequestDTO copyAttachmentsDTO = new AttachmentCopyRequestDTO(copyFromAttachmentDTO, copyToAttachmentDTO);
+        return copyAttachments(copyAttachmentsDTO);
+    }
 	
     public long copyAttachments(AttachmentCopyRequestDTO request) throws SQLException {
         long attachGrp;

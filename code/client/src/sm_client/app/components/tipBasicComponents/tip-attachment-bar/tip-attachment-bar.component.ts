@@ -230,19 +230,19 @@ export class TipAttachmentBarComponent implements OnChanges {
           dmWhereUsedDTOList = dmWhereUsedDTOList.concat(att.settings.dmWhereUsedDTOList);
         } else {
           dmWhereUsedDTOList.push({
-            attachmentGrp:    att.settings.attachmentGrp ?? 0,
-            prevAttachGrp:    att.settings.prevAttachGrp ?? 0,
-            whereUsedModule:  att.settings.whereUsedModule ?? att.settings.moduleType,
-            moduleType:       att.settings.moduleType,
-            businessUnit:     att.settings.businessUnit,
-            planNumber:       att.settings.planNumber,
-            planRevision:     att.settings.planRevision,
-            operationCode:    att.settings.operationCode,
-            partAssetNum:     att.settings.additionalDmWhereUsedData?.partAssetNum,
-            critTaskSerial:   att.settings.additionalDmWhereUsedData?.critTaskSerial,
-            paramTypeCode:    att.settings.additionalDmWhereUsedData?.paramTypeCode,
-            attachBarName:    att.settings.additionalDmWhereUsedData?.attachBarName,
-            seqSuppNum:       att.settings.additionalDmWhereUsedData?.seqSuppNum,
+            attachmentGrp:   att.settings.attachmentGrp ?? 0,
+            prevAttachGrp:   att.settings.prevAttachGrp ?? 0,
+            whereUsedModule: att.settings.whereUsedModule ?? att.settings.moduleType,
+            moduleType:      att.settings.moduleType,
+            businessUnit:    att.settings.businessUnit,
+            planNumber:      att.settings.planNumber,
+            planRevision:    att.settings.planRevision,
+            operationCode:   att.settings.operationCode,
+            partAssetNum:    att.settings.additionalDmWhereUsedData?.partAssetNum,
+            critTaskSerial:  att.settings.additionalDmWhereUsedData?.critTaskSerial,
+            paramTypeCode:   att.settings.additionalDmWhereUsedData?.paramTypeCode,
+            attachBarName:   att.settings.additionalDmWhereUsedData?.attachBarName,
+            seqSuppNum:      att.settings.additionalDmWhereUsedData?.seqSuppNum,
           });
         }
       }
