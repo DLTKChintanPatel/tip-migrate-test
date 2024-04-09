@@ -463,6 +463,8 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
     updateDmWhereUsedList(): void {
         this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
             this.domain.record.critCode, "Criteria Instructions", null);
+        this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
+            this.domain.record.critCode, "Criteria DM Template", null);
         let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
         dmAttachmentBarComponents.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;

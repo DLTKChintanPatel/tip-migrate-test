@@ -1277,7 +1277,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     updateAttachmentAndMemoText(selectedRows: NcTaskPlanTemplateLower[], lastSequence: number): void {
-        var promiseList = [];
+        var promiseList: Promise<any>[] = [];
         selectedRows.forEach((rowData) => {
             if (rowData.attachGrpTaskPlan) {
                 var copyAttachmentsDTO: AttachmentCopyRequestDTO = {
@@ -1292,8 +1292,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
-                let promise = this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO)
-                    .subscribe(result => {
+                let promise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO))
+                    .then(result => {
                         rowData.attachGrpTaskPlan = result;
                     });
                 promiseList.push(promise);
@@ -1731,7 +1731,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     moduleType:     this.taskInsAttachment.settings.moduleType,
                     businessUnit:   this.taskInsAttachment.settings.businessUnit,
                     partAssetNum:   this.domain.ncData.ncPn,
-                    critTaskSerial: null,
+                    critTaskSerial: savedRow.taskCode,
                     seqSuppNum:     this.ncRecord.ncsn.toString(), 
                     attachBarName:  "Disposition Task Instructions",
                 };
@@ -1746,7 +1746,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     moduleType:     this.resultsAttachment.settings.moduleType,
                     businessUnit:   this.resultsAttachment.settings.businessUnit,
                     partAssetNum:   this.domain.ncData.ncPn,
-                    critTaskSerial: null,
+                    critTaskSerial: savedRow.taskCode,
                     seqSuppNum:     this.ncRecord.ncsn.toString(), 
                     attachBarName:  "Task Plan Results",
                 };
