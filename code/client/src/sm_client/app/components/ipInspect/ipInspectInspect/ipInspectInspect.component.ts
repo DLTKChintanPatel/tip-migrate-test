@@ -3604,13 +3604,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     ...tmpDmWhereUsedDTO
                 });
             }
+            // Add dto for Skill Override attchments
             if (!prevRow || savedRow.overrideAttachmentGrp != prevRow.overrideAttachmentGrp) {
                 this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: 0,
                     attachmentGrp: savedRow.overrideAttachmentGrp,
                     moduleType:    this.resultsCommentsAttachment.settings.moduleType,
                     businessUnit:  this.resultsCommentsAttachment.settings.businessUnit,
-                    ...tmpDmWhereUsedDTO
                 });
             }
         }
