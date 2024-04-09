@@ -777,18 +777,13 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
         for (let savedRow of savedData) {
             let prevRow = this.domain.ncTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
-                let tempObjForDmWhereDTO = {
-                    moduleType:     this.ncTaskCodeAttachment.settings.moduleType,
-                    businessUnit:   this.ncTaskCodeAttachment.settings.businessUnit,
-                    partAssetNum:   null,
-                    critTaskSerial: this.selectedRelation.taskCode,
-                    seqSuppNum:     null, 
-                    attachBarName:  "Corrective Action/Preventive Action Description",
-                };
                 this.ncTaskCodeAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                    ...tempObjForDmWhereDTO
+                    prevAttachGrp:  prevRow ? prevRow.attachGrpTaskPlan : 0,
+                    attachmentGrp:  savedRow.attachGrpTaskPlan ?? 0,
+                    moduleType:     this.ncTaskCodeAttachment.settings.moduleType,
+                    businessUnit:   savedRow.businessUnit,
+                    critTaskSerial: savedRow.taskCode,
+                    attachBarName:  "Corrective Action/Preventive Action Description",
                 });
             }
         };
