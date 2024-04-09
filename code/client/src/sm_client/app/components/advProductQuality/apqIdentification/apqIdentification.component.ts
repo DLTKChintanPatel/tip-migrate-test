@@ -563,6 +563,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                     this.showWarningMessage(message);
                 }
             } else {
+                if (this.dmWhereUsedDataChanged && data?.apqData?.apqRecord?.apqsn) {
+                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "APQ", data.apqData.apqRecord.apqsn, 
+                        data.apqData.apqRecord.apqsn, data.apqData.apqRecord.apqPn);
+                }
                 this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
                 this.subscribeForRecordLockNotification();
                 this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
@@ -679,7 +683,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             this.apqRecord.apqPn = selectedRow[0].partNumber;
             this.loadPartNumberDetails(this.apqRecord.apqPn);
             // this.updateSiteCode();
-            this.dataModified();
+            this.partNumberChanged();
             this.focusId = "apqPo";
             this.doFocus();
         }
@@ -728,7 +732,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
             this.partInfoFromItemMaster(selectedRow[0]);
         }
-        this.dataModified();
+        this.partNumberChanged();
         this.focusId = "apqPn";
         this.doFocus();
     }
@@ -949,7 +953,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     lookupPartNumber () {
         if (this.apqRecord && this.apqRecord.apqPn) {
             this.loadPartNumberDetails(this.apqRecord.apqPn)
-                .then(() => this.dataModified());
+                .then(() => this.partNumberChanged());
         } else {
             this.partInfoFromItemMaster({});
         }
@@ -1234,7 +1238,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "dataSource":          this.apqRecord,
                 "bindValue":               "apqPn",
                 "ngClickEvent":        this.openPartNumberFindForm.bind(this),
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
+                "ngChangeEvent":       this.partNumberChanged.bind(this),
                 "ngBlurEvent":         this.lookupPartNumber.bind(this),
                 "maxlength":               50,
                 "isLockIconVisible":       true,
@@ -1722,5 +1726,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 }
             });
         }
+    }
+
+    partNumberChanged(): void {
+        this.dmWhereUsedDataChanged = true;
+        this.dataModified();
     }
 }

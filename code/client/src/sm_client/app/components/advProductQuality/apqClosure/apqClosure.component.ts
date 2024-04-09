@@ -27,6 +27,7 @@ import { LoadLayoutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 
 interface ApqClosureApqRecord extends ExtendedApqRecord {
@@ -432,6 +433,19 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         });
     }
 
+    handleValidationErrors(message: string) {
+        let errorAndWarningMessageObj = super.handleValidationErrors(message);
+        let errorMessage = errorAndWarningMessageObj['errorMessage'];
+        let warningMessage = errorAndWarningMessageObj['warningMessage'];
+
+        this.isUserAcceptedWarning(errorMessage, warningMessage).then(accept => {
+            if (accept) {
+                this.saveData(accept);
+            }
+        });
+        return errorAndWarningMessageObj;
+    }
+
     isClosureViewOnly() {
         return this.isFromUIConfig || this.isScreenReadOnly() || !this.isApqStatusWCL() 
             || this.isClsAssignedToUser(this.domain.getApqRecord(), this.domain.getApqType());
@@ -534,8 +548,13 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
-        this.getAllAttachments();
+        let closureCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "closureComment");
+        if (closureCommentAttach) {
+            closureCommentAttach.settings.prevAttachGrp = closureCommentAttach.settings.attachmentGrp;
+            closureCommentAttach.settings.attachmentGrp = this.apqRecord.closureAttachmentGrp;
+            closureCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.apqRecord.apqPn,
+                null, "Closure Comments", this.apqRecord.apqsn);
+        }
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

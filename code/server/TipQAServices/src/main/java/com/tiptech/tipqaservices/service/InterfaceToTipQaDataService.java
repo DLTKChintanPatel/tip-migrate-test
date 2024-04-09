@@ -4760,7 +4760,7 @@ public class InterfaceToTipQaDataService {
             String workOrder = isNull(inventory) ? null : inventory.getWorkOrder();
             TcCreateRequestDTO traceableReqDto = getTraceableReqDtoFromStgSn(transTmp, partRev, lotQty, lotCode, inventoryItemNumber, workOrder);
             SnSetupDTO snSetup = snSetupDAO.getSnSetup(traceableReqDto.getBusinessUnit());
-            traceableConfigurationListDAO.createTraceableConfiguration(traceableReqDto, true, snSetup.getSubstWorkOrder(), agentInfo);
+            traceableConfigListService.createTraceableConfiguration(traceableReqDto, true, snSetup.getSubstWorkOrder(), agentInfo);
             hasCreatedTraceableConfig = true;
         } catch (Exception e) {
             agentLog.addNextAgentLog(agentInfo, logId,
