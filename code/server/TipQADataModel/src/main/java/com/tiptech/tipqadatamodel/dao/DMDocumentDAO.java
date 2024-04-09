@@ -3245,8 +3245,8 @@ public class DMDocumentDAO extends BaseDAO {
         return queryList(DmWhereUsed.class, conditions);
     }
 
-    public List<DmWhereUsed> getDmWhereUsedList(long atSn, long attachmentGrp, String moduleType, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
+    public List<DmWhereUsed> getDmWhereUsedList(long atSn, long attachmentGrp, String moduleType, String businessUnit,
+                                                Session session) {
         List<QueryCondition> conditions = new ArrayList<>();
         if (atSn > 0) {
             conditions.add(new QueryCondition(ConditionType.EQ, "atSn", atSn));

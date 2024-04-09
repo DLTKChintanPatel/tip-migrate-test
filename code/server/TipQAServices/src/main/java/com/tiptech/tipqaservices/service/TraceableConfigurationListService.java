@@ -130,6 +130,8 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedRequestDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetUpperLevelForUpdateFromNcRequestDTO;
@@ -445,6 +447,12 @@ public class TraceableConfigurationListService {
     
     @Autowired
     private InterfaceService interfaceService;
+
+    @Autowired
+    private AttachmentsService attachmentsService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
@@ -1065,6 +1073,11 @@ public class TraceableConfigurationListService {
                 if(bomUpperLevel != null) {
                     snUpperLevel.setUlBomRev(bomUpperLevel.getUlRev());
                     snUpperLevel.setUlPartRev(bomUpperLevel.getUlPartRev());
+                    snUpperLevel.setUlConfigMtsn(bomUpperLevel.getUlBomMtsn());
+                    if (bomUpperLevel.getAttachmentGrp() != 0) {
+                        snUpperLevel.setAttachmentGrp(attachmentsService.copyAttachments("SN", bomUpperLevel.getBusinessUnit(),
+                                bomUpperLevel.getAttachmentGrp(), "SN", snUpperLevel.getBusinessUnit()));
+                    }
                 } else {
                     snUpperLevel.setUlBomRev(BigDecimal.ZERO);
                     snUpperLevel.setUlPartRev(requestDTO.getPartRevision());
@@ -1106,6 +1119,11 @@ public class TraceableConfigurationListService {
             if (bomUpperLevel != null) {
                 snUpperLevel.setUlBomRev(bomUpperLevel.getUlRev());
                 snUpperLevel.setUlPartRev(bomUpperLevel.getUlPartRev());
+                snUpperLevel.setUlConfigMtsn(bomUpperLevel.getUlBomMtsn());
+                if (bomUpperLevel.getAttachmentGrp() != 0) {
+                    snUpperLevel.setAttachmentGrp(attachmentsService.copyAttachments("SN", bomUpperLevel.getBusinessUnit(),
+                            bomUpperLevel.getAttachmentGrp(), "SN", snUpperLevel.getBusinessUnit()));
+                }
             } else {
                 snUpperLevel.setUlBomRev(BigDecimal.ZERO);
                 snUpperLevel.setUlPartRev(requestDTO.getPartRevision());
@@ -1274,6 +1292,14 @@ public class TraceableConfigurationListService {
                     if (itemMaster != null && isFromInterface && agentInfo != null && EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())
                             && itemMaster.getShelfLife() > 0) {
                         snLowerLevel.setTraceByShelfLife("T");
+                    }
+
+                    if (bomLower.getAttachmentGrp() != 0) {
+                        snLowerLevel.setAttachmentGrp(attachmentsService.copyAttachments("SN", bomLower.getBusinessUnit(),
+                                bomLower.getAttachmentGrp(), "SN", snLowerLevel.getBusinessUnit(), session));
+                        dmWhereUsedDTO = new DmWhereUsedDTO(snLowerLevel.getAttachmentGrp(), "SN",
+                                snLowerLevel.getBusinessUnit(), snLowerLevel.getLlPartNumber(), "Lower Level Comments");
+                        dmDocumentService.updateDmWhereUsedList(new DmWhereUsedRequestDTO(List.of(dmWhereUsedDTO)), session);
                     }
 
                     SnLowerLevelExt snLowerLevelExt = new SnLowerLevelExt();
@@ -3736,6 +3762,14 @@ public class TraceableConfigurationListService {
             if(bomUpperLevel != null && bomUpperLevel.size() > 0) {
                 snUpperLevel.setUlBomRev(bomUpperLevel.get(0).getUlRev());
                 snUpperLevel.setUlPartRev(bomUpperLevel.get(0).getUlPartRev());
+                snUpperLevel.setUlConfigMtsn(bomUpperLevel.get(0).getUlBomMtsn());
+                if (bomUpperLevel.get(0).getAttachmentGrp() != 0) {
+                    snUpperLevel.setAttachmentGrp(attachmentsService.copyAttachments("SN", bomUpperLevel.get(0).getBusinessUnit(),
+                            bomUpperLevel.get(0).getAttachmentGrp(), "SN", snUpperLevel.getBusinessUnit()));
+                    DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(snUpperLevel.getAttachmentGrp(), "SN",
+                            snUpperLevel.getBusinessUnit(), snUpperLevel.getUlPartNumber(), "Upper Level Comments");
+                    dmDocumentService.updateDmWhereUsedList(new DmWhereUsedRequestDTO(List.of(dmWhereUsedDTO)));
+                }
             }
         }
         snUpperLevel.setDateModified(now);
@@ -3797,6 +3831,13 @@ public class TraceableConfigurationListService {
                             snLowerLevel.setReceiverNumber(pickList.get(0).getReceiverNumber());
                             snLowerLevel.setLlSerialNumber(pickList.get(0).getSerialNumber());
                         }
+                    }
+                    if (bomLower.getAttachmentGrp() != 0) {
+                        snLowerLevel.setAttachmentGrp(attachmentsService.copyAttachments("SN", bomLower.getBusinessUnit(),
+                                bomLower.getAttachmentGrp(), "SN", snLowerLevel.getBusinessUnit()));
+                        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(snLowerLevel.getAttachmentGrp(), "SN",
+                                snLowerLevel.getBusinessUnit(), snLowerLevel.getLlPartNumber(), "Lower Level Comments");
+                        dmDocumentService.updateDmWhereUsedList(new DmWhereUsedRequestDTO(List.of(dmWhereUsedDTO)));
                     }
                     snLowerLevelExt.setSnLowerLevelPk(snLowerLevel.getSnLowerLevelPk());
                     snLowerLevel.setSnLowerLevelExt(snLowerLevelExt);
