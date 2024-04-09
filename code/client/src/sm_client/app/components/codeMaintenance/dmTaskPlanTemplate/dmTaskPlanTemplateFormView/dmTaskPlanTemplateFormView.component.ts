@@ -787,10 +787,9 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             });
             return true;
         }
-        let numberOfCheckedModule = (this.record.appliesToAPQ == "T" ? 1 : 0) + 
-                                    (this.record.appliesToCM == "T" ? 1 : 0) + 
-                                    (this.record.appliesToDM == "T" ? 1 : 0);
-        if (numberOfCheckedModule < 1) {
+        if ((this.domain.fromModule === MODULE_NAME.APQ && this.record.appliesToAPQ !== "T") || 
+            (this.domain.fromModule === MODULE_NAME.CM && this.record.appliesToCM !== "T") ||
+            (this.domain.fromModule === MODULE_NAME.DM && this.record.appliesToDM !== "T")) {
             let message = this.getVariMessage("PLEASE_SELECT_APPLIES_TO_MODULE").replace("%1%", this.domain.fromModule);
             this.showMessageBox(message, MESSAGE_DIALOG_BOX.OK);
             return true;
