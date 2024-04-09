@@ -1258,11 +1258,8 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
 
     updateDmWhereUsedList(): void {
         this.faiScopeAttachSettings.prevAttachGrp = this.prevFaiScopeAttachGrp;
-        let faiScopeAttachmentBarComponent: TipAttachmentBarComponent = this.elementComponentList.find(component => component.getElement().id == "faiScope").getAttachmentBarComponent();
-        faiScopeAttachmentBarComponent.settings.prevAttachGrp = this.prevFaiScopeAttachGrp;
-        faiScopeAttachmentBarComponent.settings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
-        faiScopeAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentRecord.partNumber, null, "Scope of First Article Inspection", this.domain.currentRecord.ipsn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([faiScopeAttachmentBarComponent]);
+        this.faiScopeAttachSettings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentRecord.partNumber, null, "Scope of First Article Inspection", this.domain.currentRecord.ipsn);
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 
     partNumberChanged(): void {
