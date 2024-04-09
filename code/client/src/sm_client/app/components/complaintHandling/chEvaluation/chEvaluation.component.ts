@@ -2422,6 +2422,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                         attachmentGrp: savedLine.attachmentGrp ?? 0,
                         moduleType:    commentAttachment.settings.moduleType,
                         businessUnit:  commentAttachment.settings.businessUnit,
+                        seqSuppNum:    savedLine.chsn?.toString(),
+                        attachBarName: "Evaluation Comments"
                     });
                 }
             };
