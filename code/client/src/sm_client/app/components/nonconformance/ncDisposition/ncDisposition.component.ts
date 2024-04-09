@@ -338,6 +338,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     dispositionManagerIndex: number;
     splittedWarningMsgs: string[];
     prevClsAttachGrp: number;
+    ncLineItemCauseCodesList: GCauseCodesExtended[];
     
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -1352,6 +1353,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             if (selectedCauseCode && isNullOrUndefined(selectedCauseCode.causeLongDesc)) {
                 selectedCauseCode.causeLongDesc = this.ncData.allNcCauseCodes?.find(x => x.causeCode == this.ncLineItem.causeCode)?.causeLongDesc;
             }
+            this.ncLineItemCauseCodesList = this.ncLineItem.ncCauseCodes;
 
             this.ncLineItem.dispositions = [];
             if (this.ncData.ncPreDispCodes) {
@@ -1683,6 +1685,17 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.displayErrorMessage(this.warningMessage);
                 this.checkModifyNclineD();
                 return Promise.reject('nclines not valid');
+            }
+
+            if(!this.validateNCLineCauseCode(this.ncLineItem.causeCode, this.ncLineItemCauseCodesList)) {
+                let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_CAUSE_CODE_FOR_LINE + " " + this.ncLineItem.ncLetter;
+                this.focusId = "causeCode";
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.doFocus();
+                });
+                this.checkModifyNclineD();
+                this.checkViewUpdate();
+                return Promise.reject("nclines validation failed");
             }
 
             if ((this.ncType.allowZeroSplit == 'F' && isNullOrEmpty(this.ncData.nclinesD[index].lineQty))) {

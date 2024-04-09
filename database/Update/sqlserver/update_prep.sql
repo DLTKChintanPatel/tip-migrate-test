@@ -91,7 +91,7 @@ IF EXISTS (select * from sysobjects where name = 'tableExists')
   DROP FUNCTION tableExists;
 GO
 
-create function tableExists ( @tname nvarchar(30) )
+create function tableExists ( @tname nvarchar(128) )
 returns int
 as
 begin
@@ -113,7 +113,7 @@ IF EXISTS (select * from sysobjects where name = 'columnExists')
   DROP FUNCTION columnExists;
 GO
 
-create function columnExists ( @tname nvarchar(30), @cname nvarchar(30) )
+create function columnExists ( @tname nvarchar(128), @cname nvarchar(128) )
 returns int
 as
 begin
@@ -135,7 +135,7 @@ IF EXISTS (select * from sysobjects where name = 'indexExists')
   DROP FUNCTION indexExists;
 GO
 
-create function indexExists (  @tname nvarchar(30), @iname nvarchar(30) )
+create function indexExists (  @tname nvarchar(128), @iname nvarchar(128) )
 returns int
 as
 begin

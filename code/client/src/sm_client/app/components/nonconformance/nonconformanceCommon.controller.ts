@@ -2071,4 +2071,10 @@ export class NonconformanceCommonController extends BaseComponentController {
              });
         });
     }
+
+    validateNCLineCauseCode(causeCode: string, ncCauseCodes: GCauseCodesExtended[]): boolean {
+        let findIndex: number = ncCauseCodes.findIndex(data => data.causeCode == causeCode && data.isItemDeleted != true);
+
+        return findIndex != -1? true : false;
+    }
 }
