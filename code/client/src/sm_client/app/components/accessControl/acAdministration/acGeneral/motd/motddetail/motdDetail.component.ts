@@ -549,7 +549,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         this.motdDetailAttachments.settings.attachmentGrp = this.domain.selectedRow.attachmentGrp;
         this.motdDetailAttachments.settings.additionalDmWhereUsedData = lodash.cloneDeep(getAdditionalDmWhereUsedData(null,
             null, null, "Message of the Day", this.record.motdTitle));
-        this.motdDetailAttachments.settings.attachmentModule = "AC"
+        this.motdDetailAttachments.settings.whereUsedModule = "AC"
         TipAttachmentBarComponent.updateDmWhereUsedList([this.motdDetailAttachments]);
     }
 
