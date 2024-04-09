@@ -3267,11 +3267,12 @@ public class AuditService {
             amResultCriteriaList = removeDuplicatesCriterias(amResultCriteriaList);
             updateAmResultCriteria(amResultCriteriaList, amResultCriteria);  //Populate Process Code, Commodity Code, Part Group and Update Criteria Type
             if(!request.isIsPreview()){
+                AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
                 for(AmResult amResult: amResultCriteriaList){
                     this.processDMTemplatesAndUpdateAmResultDTO(amResult, userInfo.getMasterBusinessUnit());
                     auditDAO.updateAmResult(amResult, true);
+                    insertRecordOnDmWhere(amRecord, amResult.getCritCode(), amResult.getInstAttachmentGrp());
                 }
-                AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
                 AmRecord oldAmRecord = new AmRecord();
                 BeanUtils.copyProperties(amRecord, oldAmRecord);
                 Date now = dateUtils.getCurrentUTCDate();
