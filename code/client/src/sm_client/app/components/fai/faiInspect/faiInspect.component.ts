@@ -862,9 +862,8 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                         if(this.dmWhereUsedValueChanged) {
                             this.applyDmWhereUsedChanges(this.userData.businessUnit, "IP", this.domain.currentRecord.ipsn, this.domain.currentRecord.ipsn, data.partNumber);
                             this.dmWhereUsedValueChanged = false;
-                        } else {
-                            this.updateDmWhereUsedList();
                         }
+                        this.updateDmWhereUsedList();
                         this.domain.faiListData.push( data );
                         this.domain.faiListIdx = -1;
                         this.domain.selectedRow = data;
@@ -895,9 +894,8 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                         if(this.dmWhereUsedValueChanged) {
                             this.applyDmWhereUsedChanges(this.userData.businessUnit, "IP", this.domain.currentRecord.ipsn, this.domain.currentRecord.ipsn, data.partNumber);
                             this.dmWhereUsedValueChanged = false;
-                        } else {
-                            this.updateDmWhereUsedList();
                         }
+                        this.updateDmWhereUsedList();
                         // copy to selectedRow
                         this.domain.selectedRow = lodash.cloneDeep(data);
                         this.domain.currentRecord = data;
