@@ -58,6 +58,7 @@ import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import DxDataGrid, { CellPreparedEvent, Column } from 'devextreme/ui/data_grid';
 import { CmTypeHist } from "src/sm_client/app/common/dataservice/domain/cmTypeHist.model";
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 interface CmProcessingRecord extends ExtendedCmRecord {
     categoryList?: TipQaDropDownSelectOptions[],
@@ -1989,6 +1990,21 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        let processingCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "processingComment");
+        if (processingCommentAttach) {
+            processingCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.cmRecord.cmPn,
+                null, "Processing Comments", this.cmRecord.cmsn);
+        }
+        let changeDescCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "changeDescComment");
+        if (changeDescCommentAttach) {
+            changeDescCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.cmRecord.cmPn,
+                null, "Change Description", this.cmRecord.cmsn);
+        }
+        let reasonForChangeCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "reasonForChangeComment");
+        if (reasonForChangeCommentAttach) {
+            reasonForChangeCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.cmRecord.cmPn,
+                null, "Reason For Change", this.cmRecord.cmsn);
+        }
         this.getAllAttachments();
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }

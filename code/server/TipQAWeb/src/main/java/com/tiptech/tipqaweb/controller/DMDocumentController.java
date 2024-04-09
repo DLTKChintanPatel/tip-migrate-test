@@ -65,6 +65,7 @@ import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCategoryRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmUpdateSubscriptionRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmValidateFilesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmWhereUsedChangeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
@@ -1586,6 +1587,21 @@ public class DMDocumentController {
         try {
             if (req != null) {
                 response = dmDocumentService.updateDmWhereUsedList(req);
+            }
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new DmWhereUsedResponseDTO();
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/dm/applyDmWhereUsedChanges", method = RequestMethod.PUT)
+    public BaseDTO applyDmWhereUsedChanges(@RequestBody DmWhereUsedChangeRequestDTO req) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if (req != null) {
+                response = dmDocumentService.applyDmWhereUsedChanges(req);
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
