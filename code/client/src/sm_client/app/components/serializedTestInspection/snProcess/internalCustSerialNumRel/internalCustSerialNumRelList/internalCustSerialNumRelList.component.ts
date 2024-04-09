@@ -121,7 +121,8 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
     changeSelectedRow () {
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows( [this.domain.selectedListRow], false ).then(()=>{
-            GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.selectedListRow);
+            const index = this.domain.getCurrentSelectedIndex();
+            GridHelper.scrollToSelectedListRowAndPage(dataGrid, index, this.domain.selectedListRow);
         });
     }
 
