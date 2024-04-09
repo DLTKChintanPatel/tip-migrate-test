@@ -320,7 +320,7 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
         this.domain.dmTemplateAttachmentBar.settings.dmWhereUsedDTOList.push({
             attachmentGrp:    this.domain.dmTemplateAttachmentBar.settings.attachmentGrp ?? 0,
             prevAttachGrp:    this.domain.dmTemplateAttachmentBar.settings.prevAttachGrp ?? 0,
-            attachmentModule: this.domain.dmTemplateAttachmentBar.settings.moduleType,
+            whereUsedModule: this.domain.dmTemplateAttachmentBar.settings.moduleType,
             moduleType:       "GT",
             businessUnit:     this.domain.dmTemplateAttachmentBar.settings.businessUnit,
             critTaskSerial:   this.domain.modifiedCritRecord.critCode,
