@@ -4138,6 +4138,10 @@ public class AuditService {
 
     private void insertRecordOnDmWhere(AmRecord amRecord, String critCode, long currAttGrp) throws SQLException {
 
+        if(isNull(amRecord)) {
+            return;
+        }
+
         DmWhereUsedRequestDTO dmWhereUsedRequestDTO = new DmWhereUsedRequestDTO();
         List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
         DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO();
