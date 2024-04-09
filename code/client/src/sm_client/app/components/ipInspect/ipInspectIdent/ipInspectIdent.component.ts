@@ -74,6 +74,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     isFromAmUIConfig:boolean;
     hasCustomElement:boolean;
     tipUiSortableOptions: TipUiSortableOptions;
+    previousPartNumber: string;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
@@ -591,7 +592,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "partNumber",
                 "ngClickEvent":        this.openPartFind.bind(this),
-                "ngChangeEvent":       this.valChanged.bind(this),
+                "ngChangeEvent":       this.partNumberChanged.bind(this),
                 "ngBlurEvent":         this.loadPartNumberDetails.bind(this),
                 "isLockIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isRequiredIconVisible":   false,
@@ -1671,7 +1672,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         if (rowData && rowData.length > 0) {
             this.domain.inspectDetails.ipRec.partNumber = rowData[0].partNumber;
             this.loadPartNumberDetails(null);
-            this.valChanged();
+            this.partNumberChanged();
         }
     }
 
@@ -2009,6 +2010,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 this.handleValidationErrors( data.message );
             } else {
                 if ( data ) {
+                    if(this.previousPartNumber !== data.partNumber) {
+                        this.applyDmWhereUsedChanges(this.userData.businessUnit, "IP", this.domain.ipSelectRow.ipsn, this.domain.ipSelectRow.ipsn, data.partNumber);
+                        this.previousPartNumber = data.partNumber;
+                    }
                     this.domain.inspectDetails = data;
                     if(lodash.get("this.domain.inspectDetails.ipRec", "orderDate",null)) {
                         this.domain.inspectDetails.ipRec.orderDate = frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate).toString();
@@ -2366,6 +2371,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     ngAfterViewInit(): void {
         this.activate();
+    }
+
+    partNumberChanged(): void {
+        this.previousPartNumber = this.domain.ipSelectRow.partNumber;
+        this.valChanged();
     }
 }
 
