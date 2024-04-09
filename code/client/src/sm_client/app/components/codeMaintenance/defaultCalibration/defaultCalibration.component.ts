@@ -10,6 +10,7 @@ import { DefaultCalibrationCommonController } from './defaultCalibrationCommon.c
 import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
 import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCalCriteria.model';
 import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'default-calibration',
@@ -316,16 +317,9 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
     updateDmWhereUsedList(): void {
         this.domain.dmTemplateAttachmentBar.settings.prevAttachGrp = this.domain.dmTemplateAttachmentBar.settings.attachmentGrp;
         this.domain.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrpTemplate;
-        this.domain.dmTemplateAttachmentBar.settings.dmWhereUsedDTOList = [];
-        this.domain.dmTemplateAttachmentBar.settings.dmWhereUsedDTOList.push({
-            attachmentGrp:    this.domain.dmTemplateAttachmentBar.settings.attachmentGrp ?? 0,
-            prevAttachGrp:    this.domain.dmTemplateAttachmentBar.settings.prevAttachGrp ?? 0,
-            whereUsedModule: this.domain.dmTemplateAttachmentBar.settings.moduleType,
-            moduleType:       "GT",
-            businessUnit:     this.domain.dmTemplateAttachmentBar.settings.businessUnit,
-            critTaskSerial:   this.domain.modifiedCritRecord.critCode,
-            attachBarName:    "DM Template Toolbar",
-        });
+        this.domain.dmTemplateAttachmentBar.settings.whereUsedModule = "GT";
+        this.domain.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.modifiedCritRecord.critCode,
+            null, "DM Template Toolbar", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.dmTemplateAttachmentBar]);
     }
 }
