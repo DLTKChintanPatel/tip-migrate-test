@@ -56,7 +56,7 @@
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
                         <label class="wrap-lablel" style="width:80px;" [attr.title]="lang.OVERRIDE_COMMENTS">{{lang.OVERRIDE_COMMENTS}}</label><span class="required">*</span>
                         <textarea  class="form-control" rows="6" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess" [ngClass]="{'required-field': drawRedBorder}"></textarea>
-                        <tip-attachment-bar #skillvalidationAttachment
+                        <tip-attachment-bar #skillValidationAttachment
                         [(settings)]="skillvalidationAttachSettings"
                         [vari] = "vari"
                         (saveAttachmentGrp)="skillvalidationAttachmentSaveEvent($event)"
