@@ -904,6 +904,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
         this.instructionAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrp;
         this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.critRecord.critCode, "Criteria Instructions", null);
         this.dmTemplateAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
+        this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.critRecord.critCode, "DM Template Toolbar", null);
         this.visibleAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrpViewable;
         TipAttachmentBarComponent.updateDmWhereUsedList(this.ipDefaultCriteriaDomain.allAttachmentBarComponents);
     }
