@@ -269,11 +269,10 @@ export class PurchasingDetailService {
                 }
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {    
-                 await this.loadPoLineList(message, data);
-                 this.loadPoLineList(message, data).then(() => {
+                 let promise = await this.loadPoLineList(message, data);
+                 Promise.all(promise).then(() =>{
                     this.navigateToGridView();
-                })
-                
+                 })
             }
         });
     }
@@ -763,5 +762,23 @@ export class PurchasingDetailService {
             },
         ];
         return columns;
+    }
+
+    updateHeaderSection(rowData) {
+        if(rowData) {
+            this.opLineIndex = this.sortedFilteredGpoLineList.findIndex((row) => rowData && row.riPoLineItemPk == rowData.riPoLineItemPk);
+            this.purchaseData.poNumber = rowData.poNumber;
+            this.purchaseData.releaseNumber = rowData.releaseNumber;
+            this.purchaseData.poLine = rowData.poLine;
+            //this.gridViewService.purchaseData.shipmentNumber = rowData.shipmentNumber;
+            this.purchaseData.businessUnit = rowData.businessUnit;
+        }else {
+            this.opLineIndex = -1;
+           // this.purchaseData = {};
+            this.purchaseData.poNumber = "";
+            this.purchaseData.releaseNumer = null;
+            this.purchaseData.poLine = "";
+            this.purchaseData.businessUnit = "";
+        }
     }
 }
