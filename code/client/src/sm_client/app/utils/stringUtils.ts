@@ -41,17 +41,12 @@ export function isNumericString(str): boolean {
 
 // Will return JSON.stringify of object with circular reference.
 export function stringifyWithCircularReference(obj): string {
-    let cache = [];
-        let str = JSON.stringify(obj, function(key, value){
-            if(typeof value === "object" && value !== null) {
-                if(cache.indexOf(value) !== -1) {
-                    // Circular Reference Found
-                    return;
-                }
-                cache.push(value);
-            }
-            return value;
-        });
-        cache = null;
-        return str;
+    const cache = new WeakSet();
+    return JSON.stringify(obj, (k, v) => {
+        if(v !== null && typeof v === 'object') {
+            if(cache.has(v)) return;
+            cache.add(v);
+        }
+        return v;
+    });
 }
