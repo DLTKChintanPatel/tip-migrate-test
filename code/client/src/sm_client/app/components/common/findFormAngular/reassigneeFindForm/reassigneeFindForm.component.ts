@@ -64,7 +64,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     isNewAssigneeValid: boolean;
     errorShow: boolean;
     showReassignCommentRequired: boolean;
-    defaultContacts: any;
+    defaultContacts: any[];
     newWhoResp: string;
     appGroup: GApprGroups;
     assigneeRowData: {};
@@ -643,7 +643,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     }
 
     removeNewlyAddedContact(){
-        if (!isNullOrUndefined(this.defaultContacts) && this.defaultContacts.size() > 0) {
+        if (!isNullOrUndefined(this.defaultContacts) && this.defaultContacts.length > 0) {
             this.defaultContacts.pop();
         }
     }
