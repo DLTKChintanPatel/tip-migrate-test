@@ -550,10 +550,10 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     }
 
     saveDataToDb() {
+        let dataGrid = this.tmSkillRelationListGridComponent.getGridInstance();
+        dataGrid.saveEditData().then(data => {
         if (this.validateSavingData()) {
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                let dataGrid = this.tmSkillRelationListGridComponent.getGridInstance();
-                dataGrid.saveEditData().then(data => {
                     this.convertDate();
                     let params: PersonnelToSkillRelationSaveUpdateDelRequestDTO = {
                         "personnelToSkillRelList": this.tmSkillRelationListGridData,
@@ -580,8 +580,8 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                         }
                     });
                 });
-            });
-        }
+            }
+        });
     }
 
     cancelChange() {
