@@ -1421,7 +1421,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             if (data.message) {
                 this.showWarningMessages(data.message);
             } else {
-                this.domain.RICriteriaListData.splice(rowIndex + 1, 0, data.riCriteriaRecords[0]);
+                this.domain.RICriteriaListData.splice(rowIndex + 1, 0, lodash.cloneDeep(data.riCriteriaRecords[0]));
+                this.domain.originalCriteriaGridData.splice(rowIndex + 1, 0, lodash.cloneDeep(data.riCriteriaRecords[0]));
+                this.dataGrid.getGridInstance().refresh();
                 this.recalculateRowOrder();
             }
         });
@@ -1445,6 +1447,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 this.showWarningMessages(data.message);
             } else {
                 this.domain.RICriteriaListData.splice(rowIndex + 1, 0, ...data.riCriteriaRecords);
+                this.domain.originalCriteriaGridData.splice(rowIndex + 1, 0, ...data.riCriteriaRecords);
                 this.recalculateRowOrder();
             }
         });
@@ -1493,6 +1496,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     this.showWarningMessages(data.message);
                 } else {
                     this.domain.RICriteriaListData.splice(rowIndex, 1);
+                    this.domain.originalCriteriaGridData.splice(rowIndex, 1);
                     this.recalculateRowOrder();
                     if (this.domain.RICriteriaListData.length == 0) {
                         this.domain.selectedCriteria = {};
@@ -1549,6 +1553,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     recalculateRowOrder() {
         for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
             this.domain.RICriteriaListData[i].rowOrder = i + 1;
+            this.domain.originalCriteriaGridData[i].rowOrder = i + 1;
         }
     }
 
