@@ -15,6 +15,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { ExportLicenseGetResponseDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseGetResponseDTO.model';
 import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export class ExportLicenseCommonController extends BaseComponentController {
     exportLicenseService: any;
@@ -120,6 +121,9 @@ export class ExportLicenseCommonController extends BaseComponentController {
                     } else {
                         this.updateDmWhereUsedList();
                         this.convertDataForUI(data.exportLicenseRecord);
+                        if(!params.isNew) {
+                            this.updateDmWhereAfterLicenseUpdate(this.domain.currentSelectedRecord.exportLicense, data.exportLicenseRecord.exportLicense);
+                        }
                         this.domain.currentSelectedRecord = data.exportLicenseRecord;
                         this.domain.exportLicenseRelations = data.exportLicenseRelations;
                         this.domain.orignialExportLicenseRelations = lodash.cloneDeep(this.domain.exportLicenseRelations);
@@ -175,7 +179,15 @@ export class ExportLicenseCommonController extends BaseComponentController {
         if (this.domain.commentAttachment) {
             this.domain.commentAttachment.settings.prevAttachGrp = this.prevAttachGrp;
             this.domain.commentAttachment.settings.attachmentGrp = this.domain.record.attachmentGrp;
+            this.domain.commentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null, 
+                "Export License", this.domain.record.exportLicense);
             TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.commentAttachment]);
+        }
+    }
+
+    updateDmWhereAfterLicenseUpdate(prevLicense?:string, currLicense?: string): void {
+        if(this.domain.commentAttachment.settings.prevAttachGrp == this.domain.commentAttachment.settings.attachmentGrp && prevLicense != currLicense) {
+            this.applyDmWhereUsedChanges(this.userData.businessUnit, "AC", currLicense,prevLicense, null);
         }
     }
 

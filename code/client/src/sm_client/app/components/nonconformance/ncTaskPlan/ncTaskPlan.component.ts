@@ -559,11 +559,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         $log.info('taskComplete', e.data.taskComplete);
                     } else if (e.column.dataField === 'ncLetter') {
                         e.cancel = (this.ncType.consolidateTaskPlan != 'T') || !(this.ncRecord.ncStatus != 'WCL' || this.ncPwAdmin.allowEditKeyTaskData != 'T');
-                    } else if (e.column.dataField === 'dateActionDue' || e.column.dataField === 'dateExtended') {
-                       // e.cancel = !(this.ncRecord.ncStatus != 'WCL' || this.ncPwAdmin.allowEditKeyTaskData != 'T');
-                        e.cancel = (this.ncPwAdmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus != 'WCL');
-                    } else if (e.column.dataField === 'assignTo') {
-                        e.cancel = !(this.ncRecord.ncStatus != 'WCL' || this.ncPwAdmin.allowEditKeyTaskData != 'T');
                     } else if ((this.ncRecord.ncStatus != 'WCL' || (this.ncPwAdmin.allowEditDescTaskPlanTemp == 'T'))) {
                         e.cancel = false;
                     }
@@ -1004,8 +999,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         }
                         this.ncTaskPlanGridData = this.decideRowEditOrNot(data.ncTaskPlans);
                         this.resetRevisionFlag();
-                        this.taskPlanGridDataCopy = lodash.cloneDeep(this.ncTaskPlanGridData);
                         this.updateDmWhereUsedList();
+                        this.taskPlanGridDataCopy = lodash.cloneDeep(this.ncTaskPlanGridData);
                         this.updateViews();
                         this.fillMemoText();
                         this.isRowUpdated = false;
@@ -1282,7 +1277,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     updateAttachmentAndMemoText(selectedRows: NcTaskPlanTemplateLower[], lastSequence: number): void {
-        var promiseList = [];
+        var promiseList: Promise<any>[] = [];
         selectedRows.forEach((rowData) => {
             if (rowData.attachGrpTaskPlan) {
                 var copyAttachmentsDTO: AttachmentCopyRequestDTO = {
@@ -1297,8 +1292,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
-                let promise = this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO)
-                    .subscribe(result => {
+                let promise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO))
+                    .then(result => {
                         rowData.attachGrpTaskPlan = result;
                     });
                 promiseList.push(promise);
@@ -1645,15 +1640,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     openPersonApprovalGroupModal(rowIndex: number) {
-        if ((this.ncRecord.ncStatus == 'WCL' && this.ncPwAdmin.allowEditKeyTaskData == 'T') || this.ncPwAdmin.allowEditKeyTaskData != 'T') {
-            let datagrid = this.ncTaskPlanGrid.getGridInstance();
-            let key = datagrid.getKeyByRowIndex(rowIndex);
-            this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == key.tpsn));
-            this.reassignFindForm.loadComponent()
-            .then(element => {
-                element.showPersonApprovalFindForm(false);
-            })
-        }
+        let datagrid = this.ncTaskPlanGrid.getGridInstance();
+        let key = datagrid.getKeyByRowIndex(rowIndex);
+        this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == key.tpsn));
+        this.reassignFindForm.loadComponent().then(element => {
+            element.showPersonApprovalFindForm(false);
+        });
     }
 
     approvalGroupFindFormGridClickOK(selectedRow: AssigneeRecordDataDTO[]): void {
@@ -1694,7 +1686,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     canEditAssignTo(data: NcTaskPlanExtended) {
-        return data.isEditable == true && this.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit;
+        return data.isEditable == true && this.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit 
+            && !(this.ncRecord.ncStatus == 'WCL' && this.ncPwAdmin.allowEditKeyTaskData == 'T');
     }
 
     taskSequenceChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
@@ -1734,19 +1727,33 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         for (let savedRow of this.ncTaskPlanGridData) {
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.ncTaskPlanPk == savedRow.ncTaskPlanPk);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
+                let tempObjForDmWhereDTO = {
+                    moduleType:     this.taskInsAttachment.settings.moduleType,
+                    businessUnit:   this.taskInsAttachment.settings.businessUnit,
+                    partAssetNum:   this.domain.ncData.ncPn,
+                    critTaskSerial: savedRow.taskCode,
+                    seqSuppNum:     this.ncRecord.ncsn.toString(), 
+                    attachBarName:  "Disposition Task Instructions",
+                };
                 this.taskInsAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
                     attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType:    this.taskInsAttachment.settings.moduleType,
-                    businessUnit:  this.taskInsAttachment.settings.businessUnit,
+                    ...tempObjForDmWhereDTO              
                 });
             }
             if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
+                let tempObjForDmWhereDTO = {
+                    moduleType:     this.resultsAttachment.settings.moduleType,
+                    businessUnit:   this.resultsAttachment.settings.businessUnit,
+                    partAssetNum:   this.domain.ncData.ncPn,
+                    critTaskSerial: savedRow.taskCode,
+                    seqSuppNum:     this.ncRecord.ncsn.toString(), 
+                    attachBarName:  "Task Plan Results",
+                };
                 this.resultsAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0,
                     attachmentGrp: savedRow.attachGrpResult ?? 0,
-                    moduleType:    this.resultsAttachment.settings.moduleType,
-                    businessUnit:  this.resultsAttachment.settings.businessUnit,
+                    ...tempObjForDmWhereDTO
                 });
             }
         };

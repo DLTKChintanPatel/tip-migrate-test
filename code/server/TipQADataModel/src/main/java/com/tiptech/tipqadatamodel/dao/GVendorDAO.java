@@ -667,7 +667,6 @@ public class GVendorDAO extends BaseDAO{
                             }
                         }
 
-
                         if(!StringHelper.isNullorEmpty(req.getSiteCode())){
                             if(req.getSiteCode().contains("%")){
                                 query.append(" AND (G_VENDOR_SITES.SITE_CODE like :siteCode) \n");
@@ -772,9 +771,6 @@ public class GVendorDAO extends BaseDAO{
                 sql.setParameter("supplierName2", req.getSupplierName2());
             }
 
-            if(!StringHelper.isNullorEmpty(req.getSiteCode())){
-                sql.setParameter("siteCode", req.getSiteCode());
-            }
 
             if(!Objects.isNull(req.getDateLastSurvayedFrom())){
                 sql.setParameter("dateLastSurvayedFrom", req.getDateLastSurvayedFrom());
@@ -794,6 +790,10 @@ public class GVendorDAO extends BaseDAO{
 
             if(!StringHelper.isNullorEmpty(req.getParentSupplierId())){
                 sql.setParameter("parentSupplierId", req.getParentSupplierId());
+            }
+
+            if(!StringHelper.isNullorEmpty(req.getSiteCode())){
+                sql.setParameter("siteCode", req.getSiteCode());
             }
 
             List<Object[]> supplierList = sql.list();

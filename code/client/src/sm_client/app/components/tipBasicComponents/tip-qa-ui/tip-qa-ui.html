@@ -1610,7 +1610,7 @@
 			</button>
             <button id='tip-qa-uiButton25' style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || !element.isInPollingMode" 
 				(click)="element.acceptPolingValueEvent && element.acceptPolingValueEvent($event, element)"> {{ lang["ACCEPT"] }}</button>
-            <input id="{{element.id}}" [disabled]="element.isLocked" type="text" (click)="element.ngClickEvent(element)" maxlength="{{element.maxlength}}" 
+            <input id="{{element.id}}" [disabled]="element.isLocked" type="text" (click)="element.ngClickEvent && element.ngClickEvent(element)" maxlength="{{element.maxlength}}" 
 				[(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}" 
 				[ngClass]="{'required-field': element.drawRedBorder  || element.isRequired}" [capitalize]="element.isReadOnly"
 				(change)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" 

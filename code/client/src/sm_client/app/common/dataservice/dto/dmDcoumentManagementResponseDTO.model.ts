@@ -6,4 +6,5 @@ export interface DmDcoumentManagementResponseDTO extends BaseDTO {
     dmDocument?: DmDocument;
     dmDocumentToKeywordList?: DmDocumentToKeyword[];
     dmApprGroup?: DmAppr[];
+    validationFailed?: boolean;
 }

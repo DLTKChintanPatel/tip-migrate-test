@@ -86,6 +86,7 @@ import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
 import com.tiptech.tipqadatamodel.domain.ImCustomData;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
@@ -213,6 +214,8 @@ import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedRequestDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
@@ -606,6 +609,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private ToolUsageService toolUsageService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -1406,20 +1412,25 @@ public class ReceivingInspectionService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
         }
-        // clear dups
-        List<ReceivingInspectionRecordDTO> dedupList = new LinkedList<>();
-        Map<Long,Integer> pkSet = new HashMap<>();
+        // clear duplicates
+        List<ReceivingInspectionRecordDTO> deDupList = new LinkedList<>();
+        Map<Pair<Long, Long>, Integer> pkSnSet = new HashMap<>();
         int idx = 0;
         for(ReceivingInspectionRecordDTO item : tlist) {
-            if (!pkSet.containsKey(item.getRiRecordPk()) ) {
-                pkSet.put(item.getRiRecordPk(), idx++);
-                dedupList.add(item);
+            Long riTransactSn = 0L;
+            if (item.getAdditionalFields().size() >= 7 && "RI_TRANSACT_SN".equals(item.getAdditionalFields().get(6).getName()) && item.getAdditionalFields().get(6).getCustomValue() != null) {
+                riTransactSn = Long.parseLong(item.getAdditionalFields().get(6).getCustomValue().toString());
+            }
+            Pair<Long, Long> riTransactSnSet = new Pair<>(item.getRiRecordPk(), riTransactSn);
+            if (!pkSnSet.containsKey(riTransactSnSet) ) {
+                pkSnSet.put(riTransactSnSet, idx++);
+                deDupList.add(item);
             }
         }
 
         List<ExportItemDTO<ReceivingInspectionRecordDTO>> explist = new ArrayList<>();
 
-        for(ReceivingInspectionRecordDTO rec : dedupList) {
+        for(ReceivingInspectionRecordDTO rec : deDupList) {
             if(skippable != null && !skippable.equals(rec.getSkippable())) {
                 continue;
             }
@@ -2497,6 +2508,7 @@ public class ReceivingInspectionService {
                 logger.debug(" riResult before save: "+receiverResult.toString());
                 logger.debug(" saveRiResult if criteria is not hidden ---start");
                 riResultDAO.saveReceiverResult(session, receiverResult, riRecord.getInspOrigin(), riRecord.getRisn());
+                insertRecordOnDmWhere(riRecord, receiverResult.getCritCode(), receiverResult.getInstAttachmentGrp());
                 logger.debug(" saveRiResult if criteria is not hidden ---end");
                 logger.debug(" riResult after save: "+receiverResult.toString());
             }
@@ -3140,7 +3152,7 @@ public class ReceivingInspectionService {
                 return false;
             }
         }
-        if("V".equals(rec.getMeasurementReq())) {
+        if("T".equals(rec.getMeasurementReq())) {
             BigDecimal measure = rec.getMeasure();
             BigDecimal min = rec.getSpecMin();
             BigDecimal max = rec.getSpecMax();
@@ -3622,13 +3634,17 @@ public class ReceivingInspectionService {
                         copyProperties(receiverResult, riSrcResult);
                         riSrcResult.setSrcsn(req.getRisn());
                         riResultDAO.saveRiSrcResult(session, riSrcResult);
+                        insertRecordOnDmWhere(riRecord, riSrcResult.getCritCode(), riSrcResult.getInstAttachmentGrp() );
                         criteriaPk = riSrcResult.getRiSrcResultPk();
                     } else {
                         copyProperties(receiverResult, riResult);
                         riResult.setRisn(req.getRisn());
                         riResultDAO.saveRiResult(session, riResult);
+                        insertRecordOnDmWhere(riRecord, riResult.getCritCode(), riResult.getInstAttachmentGrp() );
                         criteriaPk = riResult.getRiResultPk();
                     }
+
+
 
                     if ("1916".equals(receiverResult.getPlanCode()) && "V".equals(first.getMeasurementType()) && !isNull(receiverResult.getPassQty())) {
                         BigDecimal passFailTotal = receiverResult.getPassQty().add(receiverResult.getFailQty());
@@ -11035,5 +11051,23 @@ public class ReceivingInspectionService {
             }
         }
         return response;
+    }
+
+    private void insertRecordOnDmWhere(RiRecord riRecord, String critCode, long currAttGrp) throws SQLException {
+
+        DmWhereUsedRequestDTO dmWhereUsedRequestDTO = new DmWhereUsedRequestDTO();
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO();
+        dmWhereUsedDTO.setModuleType("RI");
+        dmWhereUsedDTO.setBusinessUnit(riRecord.getBusinessUnit());
+        dmWhereUsedDTO.setAttachmentGrp(currAttGrp);
+        dmWhereUsedDTO.setPrevAttachGrp(0L);
+        dmWhereUsedDTO.setAttachBarName("Inserted Criteria Instructions");
+        dmWhereUsedDTO.setSeqSuppNum(String.valueOf(riRecord.getRisn()));
+        dmWhereUsedDTO.setPartAssetNum(riRecord.getPartNumber());
+        dmWhereUsedDTO.setCritTaskSerial(critCode);
+        dmWhereUsedDTOList.add(dmWhereUsedDTO);
+        dmWhereUsedRequestDTO.setDmWhereUsedDTOList(dmWhereUsedDTOList);
+        dmDocumentService.updateDmWhereUsedList(dmWhereUsedRequestDTO);
     }
 }

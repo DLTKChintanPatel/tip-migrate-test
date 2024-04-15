@@ -39,6 +39,7 @@ import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistor
 import { map } from 'rxjs/operators';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 // For handling the common functionality
 @Component({
@@ -1112,19 +1113,22 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 if (data.message) {
                     this.handleValidationErrors(data.message);
                 } else {
-                    this.updateDmWhereUsedList();
-                    this.resultAcceptedWarnings = [];
-                    // angular.element('#faiCompletionModal').modal('hide');
-                    hideModal(this.faiCompletionModal.nativeElement);
-                    this.domain.setFlagChange(false);
-                    if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
-                        this.unlockRecord(this.domain.currentSelectedRI.risn);
-                    }
-                    // this.scope.$broadcast('RELOAD_RI_RESULT');
-                    this.domain.dispatchEvent("RELOAD_RI_RESULT");
+					this.updateDmWhereUsedList();
+                    this.saveCustomElementsData().then(() => {
+                        this.resultAcceptedWarnings = [];
+                        // angular.element('#faiCompletionModal').modal('hide');
+                        hideModal(this.faiCompletionModal.nativeElement);
+                        this.domain.setFlagChange(false);
+                        if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                            this.unlockRecord(this.domain.currentSelectedRI.risn);
+                        }
+                        // this.scope.$broadcast('RELOAD_RI_RESULT');
+                        this.domain.dispatchEvent("RELOAD_RI_RESULT");
+                    });
                 }
             });
         }).catch(err => {
+            console.log("RIResultController.saveRiResult failure : " + err);
         });
     }
 
@@ -1998,8 +2002,12 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     updateDmWhereUsedList(): void {
         this.inspectorsRemarksAttachment.settings.prevAttachGrp = this.prevInspectorsAttachGrp;
+        this.inspectorsRemarksAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRI.partNumber,
+            null, "Inspector Remarks", this.domain.currentSelectedRI.risn);
         this.faiScopeAttachment.settings.prevAttachGrp = this.faiScopeAttachment.settings.attachmentGrp;
         this.faiScopeAttachment.settings.attachmentGrp = this.riFirstArticle?.faiScopeAttachGrp;
+        this.faiScopeAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRI.partNumber,
+            null, "Scope of First Article Inspection", this.domain.currentSelectedRI.risn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorsRemarksAttachment, this.faiScopeAttachment]);
     }
 }

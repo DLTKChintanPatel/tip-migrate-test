@@ -31,6 +31,7 @@ import { AdvProductQualityService } from "../advProductQuality.svc";
 import { AdvProductQualityCommonController } from "../advProductQualityCommon.controller";
 import { ApqTypeDomain } from "../apqAdministration/moduleSetup/apqType/apqType.domain";
 import { ApqProcessingService } from "./apqProcessing.svc";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 interface ApqProcessingRecord extends ExtendedApqRecord {
     riskAssessmentComment?: string;
@@ -507,11 +508,14 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 }
             } else {
                 this.updateDmWhereUsedList();
-                this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
-                this.subscribeForRecordLockNotification();
-                this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
-                this.saveCustomElementsData(this.domain.getApqRecord())
-                    .then(() => this.initializeApqProcessingFields());
+				let apqData = data?.apqData?.apqRecord ? lodash.cloneDeep(data.apqData.apqRecord) : this.domain.getApqRecord();
+                this.saveCustomElementsData(apqData)
+                    .then(() => {
+                    this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
+                    this.subscribeForRecordLockNotification();
+                    this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
+                    this.initializeApqProcessingFields()
+                });
             }
         });
     }
@@ -993,6 +997,16 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        let processingCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "processingComment");
+        if (processingCommentAttach) {
+            processingCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.apqRecord.apqPn,
+                null, "Comments", this.apqRecord.apqsn);
+        }
+        let riskAssessmentCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "riskAssessmentComment");
+        if (riskAssessmentCommentAttach) {
+            riskAssessmentCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.apqRecord.apqPn,
+                null, "Risk Assessment Comments", this.apqRecord.apqsn);
+        }
         this.getAllAttachments();
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
