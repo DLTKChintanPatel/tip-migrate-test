@@ -148,6 +148,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 this.domain.initiationRecordsSavedLocally = false;
                 this.okOrCancelClickedInInitiationModal = true;
                 this.domain.modifiedRiIdentRec.riRecord.inspRequired = this.domain.requireRiInspection === "T" ? "T" : "F";
+                this.updateRiRecordLocally(res.transactList, hasSerialNumber);
                 this.saveRiRecord().then(() => {
                     this.okfunction.emit();
                 });

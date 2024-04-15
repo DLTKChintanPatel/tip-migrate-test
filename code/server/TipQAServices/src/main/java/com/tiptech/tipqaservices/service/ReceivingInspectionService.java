@@ -3727,6 +3727,14 @@ public class ReceivingInspectionService {
                             riNumResult.setFindingCode(rec.getFindingCode());
                             numResChanged = true;
                         }
+                        if (StringUtils.isEmpty(riNumResult.getPiece())) {
+                            riNumResult.setPiece(rec.getPiece());
+                            numResChanged = true;
+                        } else if (!StringUtils.equals(riNumResult.getPiece(), rec.getPiece())) {
+                            riNumResult.setPiece(rec.getPiece());
+                            numResChanged = true;
+                        }
+
                         if (numResChanged) {
                             riNumResult.setWhoModified(who);
                             riNumResult.setDateModified(now);
