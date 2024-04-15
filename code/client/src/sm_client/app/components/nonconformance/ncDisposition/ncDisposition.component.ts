@@ -1460,7 +1460,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
             validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
             this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnDispTab);
-            this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.investigationAttachSettings.isViewOnly;
+            this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.ncData?.nclinesD?.length == 0;
             for (let i = 0; i < this.NCDrawerView.length; i++) {
                 //this flag is needed to skip the validation of those which are moved to drawer
                 this.lookUpUIElementById.get(this.NCDrawerView[i].id).isHidden = true;

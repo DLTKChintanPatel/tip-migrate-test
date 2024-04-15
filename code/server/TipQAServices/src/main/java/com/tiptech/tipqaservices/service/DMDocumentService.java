@@ -4062,6 +4062,9 @@ public class DMDocumentService {
                 dmWhereUsed.setCritTaskSerial(dto.getCritTaskSerial());
                 dmWhereUsed.setPartAssetNum(dto.getPartAssetNum());
                 dmWhereUsed.setSeqSuppNum(dto.getSeqSuppNum());
+                if(dmWhereUsed.getBusinessUnit().equals("???")) {
+                    dmWhereUsed.setBusinessUnit(userInfo.getBusinessUnit());
+                }
                 attachmentsDAO.saveOrUpdate(session, dmWhereUsed);
             }
         }
