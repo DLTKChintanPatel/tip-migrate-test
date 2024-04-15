@@ -19,7 +19,7 @@ import lodash from "lodash";
 import { NcSQMListDTO } from "src/sm_client/app/common/dataservice/dto/ncSQMListDTO.model";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { sortByLetter } from "src/sm_client/app/utils/tipUtils";
+import { getAdditionalDmWhereUsedData, sortByLetter } from "src/sm_client/app/utils/tipUtils";
 import $log from 'hlog';
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -289,6 +289,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     splittedWarningMsgs: string[];
     prevCauseAttachGrp: number;
     prevCaAttachGrp: number;
+    ncLineItemCauseCodesList: GCauseCodesExtended[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -1272,6 +1273,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             if (selectedCauseCode && isNullOrUndefined(selectedCauseCode.causeLongDesc)) {
                 selectedCauseCode.causeLongDesc = this.ncData.allNcCauseCodes?.find(x => x.causeCode == this.ncLineItem.causeCode)?.causeLongDesc;
             }
+            this.ncLineItemCauseCodesList = this.ncLineItem.ncCauseCodes;
 
             this.ncLineItem.ncPreDispCodes = [];
             if (this.ncData.ncPreDispCodes) {
@@ -1763,6 +1765,17 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             }
             if (this.isRequiredQty("defectQty", this.ncLineItem.defectQty, this.vari[0].DEFECT_QTY_REQUIRED)) {
                 this.checkModifyNcline();
+                return Promise.reject("nclines validation failed");
+            }
+
+            if(!this.validateNCLineCauseCode(this.ncLineItem.causeCode, this.ncLineItemCauseCodesList)) {
+                let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_CAUSE_CODE_FOR_LINE + " " + this.ncLineItem.ncLetter;
+                this.focusId = "causeCode";
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.doFocus();
+                });
+                this.checkModifyNcline();
+                this.checkViewUpdate();
                 return Promise.reject("nclines validation failed");
             }
 
@@ -5694,6 +5707,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             dmAttachmentBarComponents = [this.causeAttachment, this.caAttachment];
             this.causeAttachment.settings.prevAttachGrp = this.prevCauseAttachGrp;
             this.caAttachment.settings.prevAttachGrp = this.prevCaAttachGrp;
+            this.causeAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Cause Description", this.ncRecord.ncsn);
+            this.caAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Corrective Action Description", this.ncRecord.ncsn);
         }
         let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncDesc");
         if (discrepancyAttachment) {
@@ -5710,19 +5725,33 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         for (let savedLine of this.ncData.nclines) {
             let prevLine = this.ncDataCopy.nclines?.find(row => row.nclinePk == savedLine.nclinePk);
             if (discrepancyAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
+                let tempObjForDmWhereDTO = {
+                    moduleType:     discrepancyAttachment.settings.moduleType,
+                    businessUnit:   discrepancyAttachment.settings.businessUnit,
+                    partAssetNum:   this.domain.ncData.ncPn,
+                    critTaskSerial: null,
+                    seqSuppNum:     this.ncRecord.ncsn.toString(), 
+                    attachBarName:  "Nonconformance Description",
+                };
                 discrepancyAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
                     attachmentGrp: savedLine.attachmentGrp ?? 0,
-                    moduleType:    discrepancyAttachment.settings.moduleType,
-                    businessUnit:  discrepancyAttachment.settings.businessUnit,
+                    ...tempObjForDmWhereDTO,
                 });
             }
             if (investigationAttachment && (!prevLine || savedLine.attachmentGrpInvestigation != prevLine.attachmentGrpInvestigation)) {
+                let tempObjForDmWhereDTO = {
+                    moduleType:     investigationAttachment.settings.moduleType,
+                    businessUnit:   investigationAttachment.settings.businessUnit,
+                    partAssetNum:   this.domain.ncData.ncPn,
+                    critTaskSerial: null,
+                    seqSuppNum:     this.ncRecord.ncsn.toString(), 
+                    attachBarName:  "Discrepancy Investigation",
+                };
                 investigationAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0,
                     attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0,
-                    moduleType:    investigationAttachment.settings.moduleType,
-                    businessUnit:  investigationAttachment.settings.businessUnit,
+                    ...tempObjForDmWhereDTO,
                 });
             }
         };

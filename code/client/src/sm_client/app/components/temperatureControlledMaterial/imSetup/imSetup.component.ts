@@ -8,6 +8,7 @@ import lodash from "lodash";
 import {SaveImSetupRequestDTO} from "../../../common/dataservice/dto/saveImSetupRequestDTO.model";
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DownloadModuleTypeSettingsComponent } from '../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'imsetup',
@@ -116,6 +117,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
             "allowShelfLifeExpirationEntry": "F",
             "autoGenLabel": 'F',
             "matlAllocProjectValidate": "T",
+            "defaultTotalQtyToAllocate": "L"
         };
     }
 
@@ -245,6 +247,8 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
         this.domain.allAttachmentBarComponents.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.commentsAttachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+                null, "Parameters Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }

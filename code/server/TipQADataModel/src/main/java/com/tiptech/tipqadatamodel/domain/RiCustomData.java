@@ -38,8 +38,8 @@ public class RiCustomData {
     private long risn;
     private long GUiElementsFk;
     private long elementId;
-    private String businessUnit; 
-
+    private String businessUnit;
+    private String screenName;
     public long getRiCustomDataPk() {
         return RiCustomDataPk;
     }
@@ -167,6 +167,10 @@ public class RiCustomData {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    public String getScreenName() { return screenName;}
+
+    public void setScreenName(String screenName) { this.screenName = screenName; }
     
     
 }

@@ -163,6 +163,27 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
                 e.cancel = true;
             }
         };
+        gridConfig.onEditorPreparing = (e) => {
+            if(e.parentType == 'dataRow') {
+                if(e.dataField == "sampleCode") {
+                    e.editorOptions.onValueChanged = function (args) {
+                        e.row.data.sampleCode = args.value;
+                        this.domain.recordEdited = true;
+                    };
+                    e.editorOptions.maxLength = 1;
+                }
+                if(e.dataField == "aql") {
+                    e.editorOptions.onValueChanged = function (args) {
+                        if(args.value > 99999999) {
+                            return;
+                        }
+                        e.row.data.aql = args.value;
+                        this.domain.recordEdited = true;
+                    };
+                    e.editorOptions.maxLength = 8;
+                }
+            }
+        }
         gridConfig.onRowUpdating = (e) => {
             if (e.newData.sampleCode) {
                 e.newData.sampleCode = e.newData.sampleCode.toUpperCase().substring(0, 1);

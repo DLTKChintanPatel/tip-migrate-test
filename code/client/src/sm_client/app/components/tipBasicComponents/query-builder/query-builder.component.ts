@@ -8,7 +8,7 @@ import { ColumnSrcType, QueryBuilderConfig, QueryBuilderQueryType, QueryBuilderR
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import $log from 'hlog';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
-import lodash, { forEach } from 'lodash';
+import lodash from 'lodash';
 import { showModal, showTab, hideTab} from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
@@ -44,7 +44,7 @@ import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../common/fin
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { DmCategoryFindFormComponent, DmCategoryFindFormEvent } from "../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component";
 import { KeywordFindFormComponent, KeywordFindFormEvent } from "../../common/findFormAngular/keywordFindForm/keywordFindForm.component";
 import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
@@ -173,6 +173,13 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     findElementMulti: boolean;
     findFormModuleType: string;
     scope: QueryBuilderComponent;
+
+    // Constants
+    readonly RI_CUSTOM_FIELD_IDS: Map<string, number> = new Map([
+        ["CUSTOM1", 1430],
+        ["CUSTOM2", 1431],
+        ["CUSTOM3", 1432]
+    ]);
 	
     constructor(uiRouter : UIRouter, tipSharedService: TipSharedService, 
             messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
@@ -522,7 +529,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         return list.map(item => {
             let newCriteria: QueryFieldType = {
                 "id":           item.id,
-                "name":         this.getVariMessage(item.displayKey),
+                "name":         this.isRiCustomField(item.id) ? item.displayKey : this.getVariMessage(item.displayKey),
                 "group":        this.getVariMessage(item.groupingKey),
                 "qOpGroupName": item.qOpGroupName,
                 "modalName":    item.modalName,
@@ -2257,5 +2264,10 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     changeGTAssetType() {
         this.assetTypeChanged.emit({"gtype": this.queryBuilderConfig.addCol.gtTypeStockroom.gtType, "stockroom": this.queryBuilderConfig.addCol.gtTypeStockroom.stockroom});
+    }
+
+    isRiCustomField(fieldId: number): boolean {
+        return this.queryBuilderConfig.queryType === "RI" && (fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM1") || fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM2") 
+            || fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM3"));
     }
 }
