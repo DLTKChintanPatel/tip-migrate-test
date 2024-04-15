@@ -4,7 +4,7 @@ export function isNullOrEmpty(field: any) {
     return (field == null || field == '' || (field == 0 && typeof field !== "string"));
 }
 
-export function isNullOrEmptyString(field: string) {
+export function isNullOrEmptyString(field: any) {
     return field == null || field == "";
 }
 
