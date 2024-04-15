@@ -1434,6 +1434,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 this.showWarningMessages(data.message);
             } else {
                 this.domain.RICriteriaListData.splice(rowIndex + 1, 0, data.riCriteriaRecords[0]);
+                this.dataGrid.getGridInstance().refresh();
                 this.recalculateRowOrder();
             }
         });
