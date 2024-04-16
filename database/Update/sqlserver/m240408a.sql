@@ -27,15 +27,15 @@ Begin
   set @ex = dbo.columnExists('Q_SAVED_QUERY_SEC_GRP_REL', 'R_STATUS');
   if @ex > 0
 	  begin
-            DELETE FROM Q_SAVED_QUERY_SEC_GRP_REL WHERE R_STATUS = 'I';
-            ALTER TABLE Q_SAVED_QUERY_SEC_GRP_REL DROP COLUMN R_STATUS;
+      DELETE FROM Q_SAVED_QUERY_SEC_GRP_REL WHERE R_STATUS = 'I';
+      ALTER TABLE Q_SAVED_QUERY_SEC_GRP_REL DROP COLUMN R_STATUS;
 	  end;
 
   set @ex = dbo.columnExists('Q_SAVED_QUERY_AC_ID_REL', 'R_STATUS');
   if @ex > 0
 	  begin
-            DELETE FROM Q_SAVED_QUERY_AC_ID_REL WHERE R_STATUS = 'I';
-            ALTER TABLE Q_SAVED_QUERY_AC_ID_REL DROP COLUMN R_STATUS;
+      DELETE FROM Q_SAVED_QUERY_AC_ID_REL WHERE R_STATUS = 'I';
+      ALTER TABLE Q_SAVED_QUERY_AC_ID_REL DROP COLUMN R_STATUS;
 	  end;
 
 	-- ----------------------------------------------------------------------
