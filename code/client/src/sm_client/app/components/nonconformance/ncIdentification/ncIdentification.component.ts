@@ -2774,7 +2774,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.setElementState("ncRecNum", "F", this.ncType.rNmbrValidate, "F");
         this.setElementState("ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc);
         this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary, this.checkEditableAccess("T", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
-        this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.checkEditableAccess(this.ncType.editSupplierWoReverse, statusList));
+        this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.checkEditableAccess(this.ncType.editSupplierWoReverse, allStatusList));
         this.setElementState("ncSupPn", "F", this.ncType.supplierPartValidate, "F");
         this.setElementState("operationCode", this.ncType.lockOperFld, this.ncType.operValidate, "F");
         this.setElementState("partFamily", this.ncType.lockPartFam, this.ncType.partFamilyValidate, "F");
