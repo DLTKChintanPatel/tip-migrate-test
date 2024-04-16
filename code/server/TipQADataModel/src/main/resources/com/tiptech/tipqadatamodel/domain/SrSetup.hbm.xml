@@ -729,6 +729,11 @@
           <comment>To validate Parent Supplier ID with values.</comment>
       </column>
     </property>
+    <property name="integrateSmPartStatusDm" type="string">
+      <column length="1" name="INTEGRATE_SM_PART_STATUS_DM" default="'F'">
+          <comment>A new checkbox parameter with a default of not checked on the Supplier Management>Supplier Category>General Tab</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

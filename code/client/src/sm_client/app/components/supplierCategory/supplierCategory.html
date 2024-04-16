@@ -292,6 +292,10 @@
                                 <input id='supplierCategory20' type="checkbox" [(ngModel)]="lowRatingResetQualLots" tipTrueFalseValue trueValue ="T" falseValue ="F" class="sqm-checkbox" style="float:right" [disabled]="domain.isSrSetupReadOnly || useInSkipLot == 'F'" (ngModelChange)="updateField()"
                                 (focus)="helpModalListener(vari[0].RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS, 'RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:32')"/>
                             </div>
+                            <div class="equal-margin">
+                                <label attr.title="{{vari[0].INTEGRATE_SUPPLIER_MASTER_PART_STATUS_WITH_DOCUMENT_MANAGEMENT_RECORDS}}" >{{vari[0].INTEGRATE_SUPPLIER_MASTER_PART_STATUS_WITH_DOCUMENT_MANAGEMENT_RECORDS}}</label>
+                                <input id='integrateSmPartStatusDm' type="checkbox" [(ngModel)]="integrateSmPartStatusDm" tipTrueFalseValue trueValue ="T" falseValue ="F" class="sqm-checkbox" style="float:right" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()"/>
+                            </div>
                         </div>
                     </div>
                 </div>
