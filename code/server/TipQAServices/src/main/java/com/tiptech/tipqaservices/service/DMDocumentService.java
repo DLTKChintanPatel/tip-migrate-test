@@ -4023,6 +4023,7 @@ public class DMDocumentService {
         for (DmWhereUsedDTO dto: req.getDmWhereUsedDTOList()) {
 
             String moduleType = isNullorEmpty(dto.getWhereUsedModule()) ? dto.getModuleType() : dto.getWhereUsedModule();
+            String businessUnit = dto.getBusinessUnit().equals("???") ? userInfo.getBusinessUnit() : dto.getBusinessUnit();
             List<AttachmentResponseDTO> currentDmAttachList;
             if (dto.getAttachmentGrp() > 0) {
                 AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO(dto.getModuleType(), "A",
@@ -4036,7 +4037,7 @@ public class DMDocumentService {
 //            To identify all removed attachments, we need to use the previous attachmentGrp.
             if (dto.getPrevAttachGrp() > 0) {
                 List<DmWhereUsed> prevDmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(0, dto.getPrevAttachGrp(),
-                        moduleType, dto.getBusinessUnit(), session);
+                        moduleType, businessUnit, session);
                 List<DmWhereUsed> removedDmAttachList = prevDmWhereUsedList.stream().filter(prevDmWhereUsed ->
                                 currentDmAttachList.stream().noneMatch(att -> att.getAtSn() == prevDmWhereUsed.getAtSn())).toList();
                 for (DmWhereUsed dmWhereUsed: removedDmAttachList) {
@@ -4046,7 +4047,7 @@ public class DMDocumentService {
 
             for (AttachmentResponseDTO att: currentDmAttachList) {
                 List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(att.getAtSn(), 0,
-                        moduleType, att.getBusinessUnit(), session);
+                        moduleType, businessUnit, session);
                 DmWhereUsed dmWhereUsed = new DmWhereUsed();
                 if (!isNull(dmWhereUsedList) && !dmWhereUsedList.isEmpty()) {
                     dmWhereUsed = dmWhereUsedList.get(0);
@@ -4063,7 +4064,7 @@ public class DMDocumentService {
                 dmWhereUsed.setPartAssetNum(dto.getPartAssetNum());
                 dmWhereUsed.setSeqSuppNum(dto.getSeqSuppNum());
                 if(dmWhereUsed.getBusinessUnit().equals("???")) {
-                    dmWhereUsed.setBusinessUnit(userInfo.getBusinessUnit());
+                    dmWhereUsed.setBusinessUnit(businessUnit);
                 }
                 attachmentsDAO.saveOrUpdate(session, dmWhereUsed);
             }
