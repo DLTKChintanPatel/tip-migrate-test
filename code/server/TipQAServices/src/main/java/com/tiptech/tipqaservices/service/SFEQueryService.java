@@ -195,9 +195,12 @@ public class SFEQueryService {
                 newSecGrpRel.setAcSecurityGroupPk(secGrp);
                 newSecGrpRel.setDateModified(currentDate);
                 newSecGrpRel.setWhoModified(userInfo.getLoginId());
-                queryDAO.saveOrUpdate(newSecGrpRel);
+                relToSave.add(newSecGrpRel);
             }
         });
+        if(relToSave.size() > 0){
+            queryDAO.saveOrUpdateObjects(relToSave);
+        }
     }
 
     private void updateAcIdRel(Session session, long id, List<String> acIdList, Date currentDate, String businessUnit) {
@@ -227,8 +230,11 @@ public class SFEQueryService {
                 newAcIdRel.setDateModified(currentDate);
                 newAcIdRel.setWhoModified(userInfo.getLoginId());
                 newAcIdRel.setBusinessUnit(businessUnit);
-                queryDAO.saveOrUpdate(newAcIdRel);
+                relToSave.add(newAcIdRel);
             }
         });
+        if(relToSave.size() > 0){
+            queryDAO.saveOrUpdateObjects(relToSave);
+        }
     }
 }

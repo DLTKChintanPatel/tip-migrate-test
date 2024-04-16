@@ -250,14 +250,14 @@ public class QueryService {
             List<Long> updatedSecGroups = req.getSecurityGroups();
             if ("T".equals(req.getSavePublic())) {
                 // Deactivate secGroups
-
-                List<QSavedQuerySecGrpRel> needUpdate = existingSecGroups.stream()
+                List<QSavedQuerySecGrpRel> relToSave = new ArrayList<>();
+                List<QSavedQuerySecGrpRel> relToDelete = existingSecGroups.stream()
                         .filter(item -> updatedSecGroups.stream().filter(item2 -> item2 == item.getAcSecurityGroupPk()).collect(Collectors.toList()).size() < 1)
                         .collect(Collectors.toList());
 
                 Date currentDate = dateUtils.getCurrentUTCDate();
 
-                needUpdate.forEach(item -> {
+                relToDelete.forEach(item -> {
                     item.setDateModified(currentDate);
                     item.setWhoModified(userInfo.getLoginId());
                 });
@@ -276,12 +276,15 @@ public class QueryService {
                         newSecGrpRel.setAcSecurityGroupPk(updatedSecGroups.get(i));
                         newSecGrpRel.setWhoModified(userInfo.getLoginId());
                         newSecGrpRel.setDateModified(currentDate);
-                        queryDAO.saveOrUpdate(newSecGrpRel);
+                        relToSave.add(newSecGrpRel);
                     }
                 }
 
-                if (needUpdate.size() > 0) {
-                    queryDAO.deleteObjects(needUpdate);
+                if (relToDelete.size() > 0) {
+                    queryDAO.deleteObjects(relToDelete);
+                }
+                if (relToSave.size() > 0) {
+                    queryDAO.saveOrUpdateObjects(relToSave);
                 }
 
             } else if (req.getId() != 0) {
