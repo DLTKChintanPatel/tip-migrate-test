@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 04/05/2024
+       date: 04/09/2024
    versions: 10.18.1
       issue: 2109673
        desc: Setting MODULE_CODE size to 10 characters for DM_WHERE_USED table
@@ -25,7 +25,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(duplicate_keys_found, -1452);
 
 BEGIN
-	filename := 'o240405a';
+	filename := 'o240409a';
 	res := update_begin_step(filename, '10.18.1');
 	IF res = 1 THEN
 		BEGIN

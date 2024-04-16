@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 04/05/2024
+   date: 04/09/2024
    versions: 10.18.1
    issue: 2102314
    desc:  Add following columns  in DM_WHERE_USED table
@@ -19,7 +19,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o240405b';
+  filename := 'o240409b';
   res := update_begin_step(filename, '10.18.1');
   if res = 1 then
     Begin

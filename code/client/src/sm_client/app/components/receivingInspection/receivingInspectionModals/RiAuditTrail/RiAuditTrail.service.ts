@@ -6,6 +6,7 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { ExtendedRiSetup } from "../../../riAdministration/riParameters/riParameters.domain";
+import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
 @Injectable({
     providedIn: 'root',
 })
@@ -571,19 +572,19 @@ export class RiAuditTrailService {
               "id": "custom1",
               "alignment":    "center",
               "dataField":    "custom1",
-              "caption":      riSetup.custom1Label || 'Custom 1'
+              "caption":      riSetup.custom1Label || lang['CUSTOM1_LABEL']
             },
             {
               "id": "custom2",
               "alignment":    "center",
               "dataField":    "custom2",
-              "caption":      riSetup.custom2Label || 'Custom 2'
+              "caption":      riSetup.custom2Label || lang['CUSTOM2_LABEL']
             },
             {
               "id": "custom3",
               "alignment":    "center",
               "dataField":    "custom3",
-              "caption":      riSetup.custom3Label || 'Custom 3'
+              "caption":      riSetup.custom3Label || lang['CUSTOM3_LABEL']
             } 
           ]);
         }

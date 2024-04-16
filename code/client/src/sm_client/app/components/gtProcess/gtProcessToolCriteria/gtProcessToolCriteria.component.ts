@@ -1257,7 +1257,9 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             if(data && data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.updateDmWhereUsedListForSkillOverride(attachmentGrp);
+                this.skillLevelValidation.loadComponent().then((element) => {
+                    element.updateDmWhereUsedList(attachmentGrp);
+                });
             }
         })
        
@@ -1795,13 +1797,5 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             }
         }
         TipAttachmentBarComponent.updateDmWhereUsedList([this.resultRemarksAttachmentBar, this.instructionEditAttachmentBar]);
-    }
-
-    updateDmWhereUsedListForSkillOverride(attachmentGrp: number): void {
-        this.instructionEditAttachmentBar.settings.prevAttachGrp = 0;
-        this.instructionEditAttachmentBar.settings.attachmentGrp = attachmentGrp;
-        this.instructionEditAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow.toolNum,
-            null, "Inserted Criteria Instructions", this.domain.gtSelectRow.gtsn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.instructionEditAttachmentBar]);
     }
 }

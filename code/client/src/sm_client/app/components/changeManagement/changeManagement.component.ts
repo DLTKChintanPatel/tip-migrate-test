@@ -548,12 +548,10 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     cancelChanges(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            this.domain.setIsCmCreating(false);
-            this.domain.setIsCmUpdating(false);
+            this.resetEditFlags();
             if (!objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
-                this.domain.setIsCmCreating(false);
-                this.domain.setIsCmUpdating(false);
+                this.resetEditFlags();
             } else {
                 this.setCmDataInScreen(this.getEmptyCmData());
                 this.uiRouter.stateService.go('app.changemanagement.cmlist');

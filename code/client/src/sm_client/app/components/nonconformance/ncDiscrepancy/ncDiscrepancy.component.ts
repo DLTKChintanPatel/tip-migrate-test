@@ -289,6 +289,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     splittedWarningMsgs: string[];
     prevCauseAttachGrp: number;
     prevCaAttachGrp: number;
+    ncLineItemCauseCodesList: GCauseCodesExtended[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -1272,6 +1273,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             if (selectedCauseCode && isNullOrUndefined(selectedCauseCode.causeLongDesc)) {
                 selectedCauseCode.causeLongDesc = this.ncData.allNcCauseCodes?.find(x => x.causeCode == this.ncLineItem.causeCode)?.causeLongDesc;
             }
+            this.ncLineItemCauseCodesList = this.ncLineItem.ncCauseCodes;
 
             this.ncLineItem.ncPreDispCodes = [];
             if (this.ncData.ncPreDispCodes) {
@@ -1766,6 +1768,17 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 return Promise.reject("nclines validation failed");
             }
 
+            if(!this.validateNCLineCauseCode(this.ncLineItem.causeCode, this.ncLineItemCauseCodesList)) {
+                let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_CAUSE_CODE_FOR_LINE + " " + this.ncLineItem.ncLetter;
+                this.focusId = "causeCode";
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.doFocus();
+                });
+                this.checkModifyNcline();
+                this.checkViewUpdate();
+                return Promise.reject("nclines validation failed");
+            }
+
             if (this.lookUpUIElementById.get("defectQty").isRequired && this.ncLineItem.defectQty < this.ncLineItem.lineQty) {
                 this.lookUpUIElementById.get("defectQty").drawRedBorder = true;
                 let warningMessage = this.vari[0].DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE + ": " + this.ncLineItem.ncLetter;
@@ -1783,7 +1796,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             } else if (this.ncType.mustEnterNonconformDesc == "M" && isNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.ncLineItem.ncDesc))) {
                 if (!this.userClickedOkayForNcDescWarning.includes(index)) {
                     this.lookUpUIElementById.get("ncDesc").drawRedBorder = true;
-                    this.warningMessage = this.vari[0].NC_DESC_NOT_ENTERED + ": " + this.ncLineItem.ncLetter + '\n' + this.getVariMessage("DO_YOU_WISH_TO_CONTINUE");
+                    this.warningMessage = this.getVariMessage("NC_DESC_NOT_ENTERED").replace("%1%", this.ncLineItem.ncLetter);
                     this.currentLineIndex = index;
                     this.focusId = "ncDesc";
                     this.onProcess = onProcess;
@@ -1800,7 +1813,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 } else if (this.ncType.mustEnterInvestigation == "M" && isNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.ncLineItem.ncInvestigation))) {
                     if (!this.userClickedOkayForNcInvestWarning.includes(index)) {
                         this.lookUpUIElementById.get("ncInvestigation").drawRedBorder = true;
-                        this.warningMessage = this.vari[0].NC_INVEST_NOT_ENTERED + ": " + this.ncLineItem.ncLetter + '\n' + this.getVariMessage("DO_YOU_WISH_TO_CONTINUE");
+                        this.warningMessage = this.getVariMessage("NC_INVEST_NOT_ENTERED ").replace("%1%", this.ncLineItem.ncLetter);
                         this.currentLineIndex = index;
                         this.focusId = "ncInvestigation";
                         this.onProcess = onProcess;
@@ -3257,8 +3270,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 e.component.cancelEditData();
                 this.qtyError = true;
                 return;
-            } else if (e.newData.quantity > this.ncRecord.ncQtyNc) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].QUANTITY_NC_FOR_DEFECT_LINE_CANNOT_EXCEED_THE_TOTAL_NONCONFORMING_FOR_THE_DOCUMENT, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (this.isQuantityGreaterThanActualTraceableQty(e.key, e.newData.quantity)) {
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0].QTY_OF_TRACEABLE_IS_GREATER_THAN_ORIGINALLY_ALLOCATED, this.enums.MESSAGE_DIALOG_BOX.OK);
                 e.component.cancelEditData();
                 this.qtyError = true;
                 return;
@@ -4292,7 +4305,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.saveCancelQtyDisable = true;
                 return false;
             } else if (this.qtyError) {
-                this.saveCancelQtyDisable = true;
+                this.cancelQtyEditChanges();
                 return false;
             }
         }
@@ -5770,5 +5783,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             desc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
         }
         return desc;
+    }
+
+    isQuantityGreaterThanActualTraceableQty(editingRow: NcSerialDiscrepancy, newQuantity: number) {
+        let traceableRow = this.ncData.serialMaster.find(item => item.transactSn == editingRow.ncTransactSn);
+        return newQuantity > traceableRow.quantity;
     }
 }

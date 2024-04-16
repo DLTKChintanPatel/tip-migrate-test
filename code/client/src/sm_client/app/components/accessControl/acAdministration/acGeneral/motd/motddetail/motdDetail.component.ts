@@ -13,6 +13,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/
 import { MotdPopUp } from '../motdPopUp/motdPopUp.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'motd-detail',
@@ -332,6 +333,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
+        let prevTitle = this.domain.selectedRow ? this.domain.selectedRow.motdTitle : null;
         let params = {
             "motd": {
                 ...this.record,
@@ -402,6 +404,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
 
                 this.domain.selectedRow = motd;
                 this.updateDmWhereUsedList();
+                this.updateDmWhereAfterTitleUpdate(prevTitle, motd.motdTitle)
                 this.changeRecordTo(this.domain.selectedRow);
                 this.clearDomainFlags();
             }
@@ -544,7 +547,17 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
     updateDmWhereUsedList(): void {
         this.motdDetailAttachments.settings.prevAttachGrp = this.motdDetailAttachments.settings.attachmentGrp;
         this.motdDetailAttachments.settings.attachmentGrp = this.domain.selectedRow.attachmentGrp;
+        this.motdDetailAttachments.settings.additionalDmWhereUsedData = lodash.cloneDeep(getAdditionalDmWhereUsedData(null,
+            null, null, "Message of the Day", this.record.motdTitle));
+        this.motdDetailAttachments.settings.whereUsedModule = "AC"
         TipAttachmentBarComponent.updateDmWhereUsedList([this.motdDetailAttachments]);
+    }
+
+    updateDmWhereAfterTitleUpdate(prevTitle?: string, currTitle?: string): void {
+        if(this.record.motdSn > 0 && this.motdDetailAttachments.settings.prevAttachGrp ==
+            this.motdDetailAttachments.settings.attachmentGrp && prevTitle != currTitle) {
+               this.applyDmWhereUsedChanges(this.userData.businessUnit, "AC", currTitle, prevTitle, null);
+        }
     }
 }
 

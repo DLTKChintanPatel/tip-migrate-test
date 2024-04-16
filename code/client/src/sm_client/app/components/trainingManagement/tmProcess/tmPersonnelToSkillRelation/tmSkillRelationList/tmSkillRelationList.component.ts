@@ -32,6 +32,7 @@ import { GSkillsToEmpHist } from 'src/sm_client/app/common/dataservice/domain/gS
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { isNullOrUndefined } from '../../../../../utils/objectUtils';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'tm-skill-relation-list',
@@ -549,10 +550,10 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     }
 
     saveDataToDb() {
+        let dataGrid = this.tmSkillRelationListGridComponent.getGridInstance();
+        dataGrid.saveEditData().then(data => {
         if (this.validateSavingData()) {
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                let dataGrid = this.tmSkillRelationListGridComponent.getGridInstance();
-                dataGrid.saveEditData().then(data => {
                     this.convertDate();
                     let params: PersonnelToSkillRelationSaveUpdateDelRequestDTO = {
                         "personnelToSkillRelList": this.tmSkillRelationListGridData,
@@ -579,8 +580,8 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                         }
                     });
                 });
-            });
-        }
+            }
+        });
     }
 
     cancelChange() {
@@ -1004,6 +1005,8 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     updateDmWhereUsedList(): void {
         this.commentsAttachmentmentComponent.settings.prevAttachGrp = this.commentsAttachmentmentComponent.settings.attachmentGrp;
         this.commentsAttachmentmentComponent.settings.attachmentGrp = this.selectedSkillRowData?.attachmentGrp;
+        this.commentsAttachmentmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null,
+          this.selectedSkillRowData?.skillLevel, null, "Personnel to Skill Comments", this.domain.selectedListRow.loginId);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentmentComponent]);
     }
 }

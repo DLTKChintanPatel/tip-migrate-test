@@ -26,6 +26,7 @@ import { FaiDTO } from './../../../common/dataservice/dto/faiDTO.model';
 import { TipAttachmentBarSaveAttachmentGrpEvent } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CleanUpEvents, StateTransitionInfo } from './../../baseComponent.controller';
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'fai-inspect',
@@ -50,6 +51,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
 
     standardTextFindForm = new LazyLoadedChildHelper<StandardTextFindFormComponent>();
+    dmWhereUsedValueChanged: boolean;
     @ViewChild(StandardTextFindFormComponent) set standardTextFindFormInit(element: StandardTextFindFormComponent) {
         this.standardTextFindForm.componentSetter(element);
     }
@@ -258,7 +260,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                 "dataSource":        this.domain.currentRecord,
                 "bindValue":         "partNumber",
                 "ngClickEvent":      this.openPartFind.bind(this),
-                "ngChangeEvent":     this.valChanged.bind(this),
+                "ngChangeEvent":     this.partNumberChanged.bind(this),
                 "ngBlurEvent":       this.partBlurred.bind(this),
                 "helpdoc_key":       "PART_NUMBER"
             },
@@ -807,6 +809,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         this.getFaiScope();
         this.domain.currentModified = false;
         this.domain.isNewRecord = false;
+        this.dmWhereUsedValueChanged = false;
         this.faiScopeAttachSettings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
         this.loadUiLayout();
     }
@@ -856,6 +859,10 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
                     } else {
+                        if(this.dmWhereUsedValueChanged) {
+                            this.applyDmWhereUsedChanges(this.userData.businessUnit, "IP", this.domain.currentRecord.ipsn, this.domain.currentRecord.ipsn, data.partNumber);
+                            this.dmWhereUsedValueChanged = false;
+                        }
                         this.updateDmWhereUsedList();
                         this.domain.faiListData.push( data );
                         this.domain.faiListIdx = -1;
@@ -884,6 +891,10 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
                     } else {
+                        if(this.dmWhereUsedValueChanged) {
+                            this.applyDmWhereUsedChanges(this.userData.businessUnit, "IP", this.domain.currentRecord.ipsn, this.domain.currentRecord.ipsn, data.partNumber);
+                            this.dmWhereUsedValueChanged = false;
+                        }
                         this.updateDmWhereUsedList();
                         // copy to selectedRow
                         this.domain.selectedRow = lodash.cloneDeep(data);
@@ -1148,7 +1159,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
     partNumberFindFormGridClickOK (selectedRows: PartNumberFindFormEvent) {
         if ( this.domain.currentRecord.partNumber != selectedRows[0].partNumber ) {
-            this.valChanged();
+            this.partNumberChanged();
         }
         this.domain.currentRecord.partNumber = selectedRows[0].partNumber;
         if (!this.userViewOnly && !this.turnOffPartRev && !this.domain.userViewOnly) {
@@ -1247,6 +1258,12 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
 
     updateDmWhereUsedList(): void {
         this.faiScopeAttachSettings.prevAttachGrp = this.prevFaiScopeAttachGrp;
+        this.faiScopeAttachSettings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentRecord.partNumber, null, "Scope of First Article Inspection", this.domain.currentRecord.ipsn);
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+    }
+
+    partNumberChanged(): void {
+        this.dmWhereUsedValueChanged = true;
+        this.valChanged();
     }
 }

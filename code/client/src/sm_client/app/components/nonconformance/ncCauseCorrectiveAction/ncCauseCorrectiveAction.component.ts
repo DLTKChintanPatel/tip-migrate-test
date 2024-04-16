@@ -87,6 +87,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     zoomElement: TipQaUiElement;
     splittedWarningMsgs: string[];
     stateParams: StateParams;
+    ncLineItemCauseCodesList: GCauseCodesExtended[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -496,6 +497,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             if (selectedCauseCode && isNullOrUndefined(selectedCauseCode.causeLongDesc)) {
                 selectedCauseCode.causeLongDesc = this.ncDomainData.allNcCauseCodes?.find(x => x.causeCode == this.ncLineItem.caCode)?.causeLongDesc;
             }
+
+           this.ncLineItemCauseCodesList = this.ncLineItem.causeCodeList
         }
 
         this.ncLineItem.correctCodeList = [];
@@ -898,6 +901,16 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             }
             if (this.isRequired("subtierSupplier", this.ncLineItem.subtierSupplier, this.vari[0].ENTER_SUBTIER_SUPPLIER_REQUIRED)) {
                 this.checkModifyNclineC();
+                return false;
+            }
+            if(!this.validateNCLineCauseCode(this.ncLineItem.caCode, this.ncLineItemCauseCodesList)) {
+                let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_CAUSE_CODE_FOR_LINE + " " + this.ncLineItem.ncLetter;
+                this.focusId = "caCode";
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.doFocus();
+                });
+                this.checkModifyNclineC();
+                this.checkViewUpdate();
                 return false;
             }
             /* Custom Element validation starts */
