@@ -1266,7 +1266,11 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                     whereUsedModule: "IP" 
                 }]
             }
-            this.faiInspectService.updateDmWhereUsedList(req).subscribe();
+            this.faiInspectService.updateDmWhereUsedList(req).subscribe(data => {
+                if(data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
             this.dmWhereUsedValueChanged = false;
         }
 
