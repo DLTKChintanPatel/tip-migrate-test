@@ -793,7 +793,11 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                             whereUsedModule: "CA" 
                         }]
                     }
-                    this.caTaskPlanTemplateFormViewService.updateDmWhereUsedList(req).subscribe();  
+                    this.caTaskPlanTemplateFormViewService.updateDmWhereUsedList(req).subscribe(data => {
+                        if(data.message) {
+                            this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+                        }
+                    });  
                 }  
         };
         TipAttachmentBarComponent.updateDmWhereUsedList([this.caCodeAttachment]);
