@@ -150,6 +150,7 @@ public class SrSetupHist  extends DomainBase {
      private String includeDpmoCalc;
      private String lockParentVNumberFld;
      private String parentVNumberValidate;
+     private String integrateSmPartStatusDm;
 
     public String getIncludeDpmoCalc() {
         return includeDpmoCalc;
@@ -1237,6 +1238,14 @@ public class SrSetupHist  extends DomainBase {
 
     public void setParentVNumberValidate(String parentVNumberValidate) {
         this.parentVNumberValidate = parentVNumberValidate;
+    }
+
+    public String getIntegrateSmPartStatusDm() {
+        return integrateSmPartStatusDm;
+    }
+
+    public void setIntegrateSmPartStatusDm(String integrateSmPartStatusDm) {
+        this.integrateSmPartStatusDm = integrateSmPartStatusDm;
     }
 }
 
