@@ -1475,7 +1475,8 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             "useWorkDays":                      this.useWorkDays,
             "alwNcpcsGtNcqty":                  this.alwNcpcsGtNcqty,
             "lockParentVNumberFld":             this.lockParentVNumberFld,
-            "parentVNumberValidate":            this.parentVNumberValidate
+            "parentVNumberValidate":            this.parentVNumberValidate,
+            "ncAllowNegative":                  this.ncAllowNegative
         };
 
         let isValidSrCategory: boolean = this.validateSrcategorySetup();
