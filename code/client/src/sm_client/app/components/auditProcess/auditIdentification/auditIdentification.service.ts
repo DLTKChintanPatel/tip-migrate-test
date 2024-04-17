@@ -28,7 +28,7 @@ import { SupplierNameResponseDTO } from "src/sm_client/app/common/dataservice/dt
 export class AuditIdentificationService {
     constructor(private angularDataService: AngularDataService) {}
     
-    createOrUpdateAudit(params: CreateOrUpdateAuditRequestDTO) {
+    createOrUpdateAudit(params: CreateOrUpdateAuditRequestDTO): Observable<CreateOrUpdateAuditRequestDTO> {
         return this.angularDataService.createOrUpdateAudit(params).pipe(
             map(res => res.body)
         );
