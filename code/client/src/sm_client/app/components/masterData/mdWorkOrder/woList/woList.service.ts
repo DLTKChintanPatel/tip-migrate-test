@@ -295,7 +295,8 @@ export class WOListService {
             {
                 "alignment": 'center',
                 "dataField": 'dateModifiedRouting',
-                "caption":   lang.DATE_REVISED
+                "caption":   lang.DATE_REVISED,
+                "dataType": 'datetime'
             }
         ];
         if (!isBUOracleERPIntegrated) {
