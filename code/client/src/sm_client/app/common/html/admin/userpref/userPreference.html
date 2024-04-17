@@ -10,11 +10,14 @@
             </div>
             <div class="modal-body">
                 <div class="row">
-                    <div class="col-sm-6">
+                    <div class="col-sm-4">
                         <button id='userPreferenceButton1' type="button" class="btn" data-dismiss="modal" (click)="scope.enableLanguage()">{{scope?.vari?.[0]?.ENABLE_LANGUAGE}}</button>
                     </div>
-                    <div class="col-sm-6">
+                    <div class="col-sm-4">
                         <button id='userPreferenceButton2' type="button" class="btn" data-dismiss="modal" (click)="scope.changeLANG()">{{scope?.vari?.[0]?.CHANGE_LANGUAGE}}</button>
+                    </div>
+                    <div class="col-sm-4">
+                        <button id='enabledModulesButton' type="button" class="btn" data-dismiss="modal" (click)="scope.showEnabledModulesModal()">{{scope?.vari?.[0]?.ENABLED_MODULES}}</button>
                     </div>
                 </div>
                 <div class="row">

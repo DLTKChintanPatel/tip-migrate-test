@@ -32,6 +32,7 @@ import { TipSfeMultiOpClockComponent } from './components/common/tipSfeMultiOpCl
 import { DomSanitizer } from "@angular/platform-browser";
 import { MasterBUDTO } from './common/dataservice/dto/masterBUDTO.model';
 import { BusinessUnitComponent } from './common/html/admin/businessUnit.component';
+import { GSetupDTO } from './common/dataservice/dto/gSetupDTO.model';
 
  let context1: AppComponent;
 @Component({
@@ -143,6 +144,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     dropdownSettings: IDropdownSettings;
     context: AppComponent = this;
     selectBuGridData: MasterBUDTO[];
+    gSetupData?: GSetupDTO;
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
@@ -458,6 +460,37 @@ export default class AppComponent extends BaseComponentController implements OnI
                 super.updateLanguageListener();
             });
         }
+    }
+
+    showEnabledModulesModal() {
+        this.angularDataService.getGSetup({}).pipe(map(response => response.body)).subscribe(result => {
+            if (result.message) {
+                this.warningMessage = result.message;
+                showModal("#warningMess");
+            } else {
+                if (result.gsetupSn) {
+                    this.gSetupData = result;
+                    showModal("#enabledModulesModal");
+                }
+            }
+        });
+    }
+
+    saveEnabledModulesModalData() {
+        let params : GSetupDTO = {
+            ...this.gSetupData,
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.angularDataService.updateGSetup(params).pipe(map(response => response.body)).subscribe( result => {
+            if ( result.message ) {
+                this.warningMessage = result.message;
+                showModal("#warningMess");
+            } else {
+                hideModal("#enabledModulesModal");
+            }
+        });
     }
 
     userPreference() {

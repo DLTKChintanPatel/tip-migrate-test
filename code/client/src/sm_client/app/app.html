@@ -774,6 +774,8 @@
 <license-verification *ngIf="userData && vari && vari[0]" [scope]="context"></license-verification>
 <!-- Clock warning modal -->
 <clock-on-off-handler *ngIf="userData && vari && vari[0]" [scope]="context"></clock-on-off-handler>
+<!-- Enabled Modules modal -->
+<enabled-modules *ngIf="userData && vari && vari[0]" [scope]="context"></enabled-modules>
 
 <!--commenting it out because popTheMotdPopUp is now migrated to angular.
 uncomment it when can use migrated popTheMotdPopUp. -->
