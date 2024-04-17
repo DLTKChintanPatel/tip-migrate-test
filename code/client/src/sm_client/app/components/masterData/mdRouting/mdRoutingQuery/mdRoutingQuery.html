@@ -61,6 +61,11 @@
                             <input id='mdRoutingQuery8' type="text" class="form-control uppercase" [(ngModel)]="queryData.orgRouteCode" name="none" autocomplete="off"
                             maxlength="50" (focus)="helpModalListener(vari[0].ORIGINAL_ROUTE_CODE, 'Original_Route_Code', '2e3ba44404873c3e34d38854b45575f2526209126ed6248c02918b21356a0ff6:8')" >
                         </div>
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                            <input id='mdRoutingQuery12' type="text" class="form-control" [(ngModel)]="queryData.revisedBy" name="none" autocomplete="off"
+                            maxlength="8" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '2e3ba44404873c3e34d38854b45575f2526209126ed6248c02918b21356a0ff6:12')" >
+                        </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12 col-md-6 col-lg-6">
@@ -79,11 +84,6 @@
                                     </div>
                                 </div>
                             </fieldset>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
-                            <input id='mdRoutingQuery12' type="text" class="form-control" [(ngModel)]="queryData.revisedBy" name="none" autocomplete="off"
-                            maxlength="8" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '2e3ba44404873c3e34d38854b45575f2526209126ed6248c02918b21356a0ff6:12')" >
                         </div>
                     </div>
                     
