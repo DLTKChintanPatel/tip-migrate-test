@@ -120,6 +120,8 @@ public class InspectionUtilService {
                     }
                     gWorkOrders.setRouteRev(gWorkOrders.getRouteRev() + 1);
                     gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision()+1L);
+                    gWorkOrders.setWhoModifiedRouting(whoModified);
+                    gWorkOrders.setDateModifiedRouting(modifiedDate);
                     workOrderDAO.saveGWorkOrders(gWorkOrders);
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
@@ -264,6 +266,8 @@ public class InspectionUtilService {
                     }
                     gWorkOrders.setRouteRev(gWorkOrders.getRouteRev() + 1);
                     gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision()+1L);
+                    gWorkOrders.setWhoModifiedRouting(whoModified);
+                    gWorkOrders.setDateModifiedRouting(modifiedDate);
                     workOrderDAO.saveGWorkOrders(gWorkOrders);
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
