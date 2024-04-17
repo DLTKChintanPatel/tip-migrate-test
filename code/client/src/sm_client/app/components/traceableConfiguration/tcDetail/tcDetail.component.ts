@@ -55,6 +55,7 @@ import { WorkOrderQueryResult } from 'src/sm_client/app/common/dataservice/dto/w
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
 import { isValueInList } from 'src/sm_client/app/utils/listUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'tc-detail',
@@ -6605,6 +6606,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if (upperLevelAttachment) {
             upperLevelAttachment.settings.prevAttachGrp = upperLevelAttachment.settings.attachmentGrp;
             upperLevelAttachment.settings.attachmentGrp = this.snUpperLevel.attachmentGrp;
+            upperLevelAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.snUpperLevel.ulPartNumber,
+                null, "Upper Level Comments", null);
             TipAttachmentBarComponent.updateDmWhereUsedList([upperLevelAttachment]);
         }
     }
@@ -6622,6 +6625,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         attachmentGrp: savedLowerLevel.attachmentGrp,
                         moduleType:    lowerLevelAttachment.settings.moduleType,
                         businessUnit:  lowerLevelAttachment.settings.businessUnit,
+                        partAssetNum:  savedLowerLevel.llPartNumber,
+                        attachBarName: "Lower Level Comments",
                     });
                 }
             }

@@ -37,6 +37,7 @@ import { CaStdLines } from "src/sm_client/app/common/dataservice/domain/caStdLin
 import { CaStdLinesRequestDTO } from "src/sm_client/app/common/dataservice/dto/caStdLinesRequestDTO.model";
 import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
 import { isNullOrUndefined } from '../../../utils/objectUtils';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'ca-follow-up',
@@ -1843,6 +1844,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         let followupAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "followupText");
         if (followupAttachment) {
             followupAttachment.settings.prevAttachGrp = this.prevFollowUpAttachGrp;
+            followupAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
+            null, "Follow Up Comments", this.domain.getCaRecord().casn);   
             TipAttachmentBarComponent.updateDmWhereUsedList([followupAttachment]);
         }
     }

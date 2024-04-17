@@ -40,6 +40,7 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from '../../../common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { isNullOrEmpty, isNullOrUndefined } from '../../../../utils/objectUtils';
+import { MODULE_NAME } from '../../../common/enums-angular';
 
 @Component({
     selector: 'dm-task-plan',
@@ -578,6 +579,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 					this.dmTaskPlanGridData = data.gtaskPlans;
                     this.isRowUpdated = false;
 					this.resetRevisionFlag();
+                    this.updateDmWhereUsedList();
+                    this.taskPlanGridDataCopy = lodash.cloneDeep(this.dmTaskPlanGridData);
 					this.updateViews();
 					this.fillMemoText();
 				}
@@ -743,7 +746,6 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                             this.dmTaskPlanGridData = data.gtaskPlans;
                             this.resetRevisionFlag();
                             this.taskPlanGridDataCopy = lodash.cloneDeep(this.dmTaskPlanGridData);
-                            this.updateDmWhereUsedList();
                             this.updateViews();
                             this.fillMemoText();
                         }
@@ -1183,18 +1185,26 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.tpsn == savedRow.tpsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.taskInsAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType:    this.taskInsAttachment.settings.moduleType,
-                    businessUnit:  this.taskInsAttachment.settings.businessUnit,
+                    prevAttachGrp:   prevRow ? prevRow.attachGrpTaskPlan : 0,
+                    attachmentGrp:   savedRow.attachGrpTaskPlan ?? 0,
+                    moduleType:      this.resultsAttachment.settings.moduleType,
+                    whereUsedModule: MODULE_NAME.DM,
+                    businessUnit:    this.resultsAttachment.settings.businessUnit,
+                    critTaskSerial:  savedRow.taskCode,
+                    attachBarName:   "Disposition Task Instructions",
+                    seqSuppNum:      this.domain.dmData.dmRecord.dmsn?.toString()
                 });
             }
             if (!prevRow || savedRow.attachGrpTaskResult != prevRow.attachGrpTaskResult) {
                 this.resultsAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskResult : 0,
-                    attachmentGrp: savedRow.attachGrpTaskResult ?? 0,
-                    moduleType:    this.resultsAttachment.settings.moduleType,
-                    businessUnit:  this.resultsAttachment.settings.businessUnit,
+                    prevAttachGrp:   prevRow ? prevRow.attachGrpTaskResult : 0,
+                    attachmentGrp:   savedRow.attachGrpTaskResult ?? 0,
+                    moduleType:      this.resultsAttachment.settings.moduleType,
+                    whereUsedModule: MODULE_NAME.DM,
+                    businessUnit:    this.resultsAttachment.settings.businessUnit,
+                    critTaskSerial:  savedRow.taskCode,
+                    attachBarName:   "Task Plan Results",
+                    seqSuppNum:      this.domain.dmData.dmRecord.dmsn?.toString()
                 });
             }
         };
