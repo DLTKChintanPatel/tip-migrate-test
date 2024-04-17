@@ -2289,8 +2289,10 @@ public class TCMInventoryMasterService {
 
         if(!isNull(req.getManufactureDate())) {
             inventory.setManufactureDate(req.getManufactureDate());
-            TCMInventoryPartResponseDTO partData = tcmInventoryDAO.getAdditionalPartData(new TCMInventoryPartDataDTO(inventory.getPartNumber(), inventory.getSupplier()), buList);
-            calculateExpirationDates(inventory, partData);
+            if (!isNull(inventory.getPartNumber())) {
+                TCMInventoryPartResponseDTO partData = tcmInventoryDAO.getAdditionalPartData(new TCMInventoryPartDataDTO(inventory.getPartNumber(), inventory.getSupplier()), buList);
+                calculateExpirationDates(inventory, partData);
+            }
         }
 
         if(!isNull(req.getShelfLifeCalcDateType())) {
