@@ -27,7 +27,7 @@
             </column>
         </property>
         <property name="moduleType" type="string">
-            <column length="4" name="MODULE_CODE" not-null="true"/>
+            <column length="10" name="MODULE_CODE" not-null="true"/>
         </property>
         <property name="dateRevised" type="timestamp">
             <column length="7" name="DATE_REVISED" not-null="true"/>
@@ -51,6 +51,32 @@
         </property>
         <property name="businessUnit" type="string">
             <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+        </property>
+        <property name="partAssetNum" type="string">
+            <column length="50" name="PART_ASSET_NUM">
+                <comment>It represents either part number or asset number.</comment>
+            </column>
+        </property>
+        <property name="critTaskSerial" type="string">
+            <column length="40" name="CRIT_TASK_SERIAL">
+                <comment>It represents either Criteria code or Serial number or task code.</comment>
+            </column>
+        </property>
+        <property name="paramTypeCode" type="string">
+            <column length="30" name="PARAM_TYPE_CODE">
+                <comment>Type code of modules.</comment>
+            </column>
+        </property>
+        <property name="attachBarName" type="string">
+            <column length="60" name="ATTACH_BAR_NAME">
+                <comment>Name of the attachment bar on which attachment is added.</comment>
+            </column>
+        </property>
+
+        <property name="seqSuppNum" type="string">
+            <column length="30" name="SEQ_SUPP_NUM">
+                <comment>Module Sn or Supplier Number.</comment>
+            </column>
         </property>
     </class>
 
