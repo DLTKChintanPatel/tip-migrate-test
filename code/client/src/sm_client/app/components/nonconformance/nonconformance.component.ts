@@ -991,6 +991,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 this.domain.isNcUpdating = false;
                 this.domain.isNcCreating = false;
                 this.domain.isNcCreateInit = false;
+                this.dmWhereUsedDataChanged = false;
                 this.domain.dispositionManagerDispositionChanged = false;
                 this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex]);
                 if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {

@@ -16,6 +16,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import lodash from 'lodash';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStandardDisp.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'standard-disposition-form-view',
@@ -276,6 +277,10 @@ export class StandardDispositionFormView extends BaseComponentController impleme
         this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
         this.toolbarAttachmentBar.settings.prevAttachGrp = this.toolbarAttachmentBar.settings.attachmentGrp;
         this.toolbarAttachmentBar.settings.attachmentGrp = this.record.attachmentGrpTemplate;
+        this.commentsAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.record.shortDesc, null, 
+            null, "Standard Disposition Comment", null);
+        this.toolbarAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.record.shortDesc, null, 
+            null, "DM Template Toolbar", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar, this.toolbarAttachmentBar]);
     }
 }

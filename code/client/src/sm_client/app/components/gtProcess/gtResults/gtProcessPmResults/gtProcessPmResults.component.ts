@@ -46,6 +46,7 @@ import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { GtPreventMaintenance } from 'src/sm_client/app/common/dataservice/domain/gtPreventMaintenance.model';
 import { StandardToolUsedHistoryObj } from 'src/sm_client/app/common/dataservice/dto/standardToolUsedHistoryObj.model';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'gt-process-pm-results',
@@ -1354,6 +1355,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     updateDmWhereUsedList(): void {
         this.inspectorsRemarksAttachmentBarComponent.settings.prevAttachGrp = this.prevAttachGrp;
+        this.inspectorsRemarksAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow.toolNum,
+            null, "Inspector's Remarks", this.domain.gtSelectRow.gtsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorsRemarksAttachmentBarComponent]);
     }
 }

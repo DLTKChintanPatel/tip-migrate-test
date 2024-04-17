@@ -86,6 +86,7 @@ import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
 import com.tiptech.tipqadatamodel.domain.ImCustomData;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
@@ -213,6 +214,8 @@ import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedRequestDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
@@ -606,6 +609,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private ToolUsageService toolUsageService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -2502,6 +2508,7 @@ public class ReceivingInspectionService {
                 logger.debug(" riResult before save: "+receiverResult.toString());
                 logger.debug(" saveRiResult if criteria is not hidden ---start");
                 riResultDAO.saveReceiverResult(session, receiverResult, riRecord.getInspOrigin(), riRecord.getRisn());
+                insertRecordOnDmWhere(riRecord, receiverResult.getCritCode(), receiverResult.getInstAttachmentGrp());
                 logger.debug(" saveRiResult if criteria is not hidden ---end");
                 logger.debug(" riResult after save: "+receiverResult.toString());
             }
@@ -3627,13 +3634,17 @@ public class ReceivingInspectionService {
                         copyProperties(receiverResult, riSrcResult);
                         riSrcResult.setSrcsn(req.getRisn());
                         riResultDAO.saveRiSrcResult(session, riSrcResult);
+                        insertRecordOnDmWhere(riRecord, riSrcResult.getCritCode(), riSrcResult.getInstAttachmentGrp() );
                         criteriaPk = riSrcResult.getRiSrcResultPk();
                     } else {
                         copyProperties(receiverResult, riResult);
                         riResult.setRisn(req.getRisn());
                         riResultDAO.saveRiResult(session, riResult);
+                        insertRecordOnDmWhere(riRecord, riResult.getCritCode(), riResult.getInstAttachmentGrp() );
                         criteriaPk = riResult.getRiResultPk();
                     }
+
+
 
                     if ("1916".equals(receiverResult.getPlanCode()) && "V".equals(first.getMeasurementType()) && !isNull(receiverResult.getPassQty())) {
                         BigDecimal passFailTotal = receiverResult.getPassQty().add(receiverResult.getFailQty());
@@ -3716,6 +3727,14 @@ public class ReceivingInspectionService {
                             riNumResult.setFindingCode(rec.getFindingCode());
                             numResChanged = true;
                         }
+                        if (StringUtils.isEmpty(riNumResult.getPiece())) {
+                            riNumResult.setPiece(rec.getPiece());
+                            numResChanged = true;
+                        } else if (!StringUtils.equals(riNumResult.getPiece(), rec.getPiece())) {
+                            riNumResult.setPiece(rec.getPiece());
+                            numResChanged = true;
+                        }
+
                         if (numResChanged) {
                             riNumResult.setWhoModified(who);
                             riNumResult.setDateModified(now);
@@ -11040,5 +11059,23 @@ public class ReceivingInspectionService {
             }
         }
         return response;
+    }
+
+    private void insertRecordOnDmWhere(RiRecord riRecord, String critCode, long currAttGrp) throws SQLException {
+
+        DmWhereUsedRequestDTO dmWhereUsedRequestDTO = new DmWhereUsedRequestDTO();
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO();
+        dmWhereUsedDTO.setModuleType("RI");
+        dmWhereUsedDTO.setBusinessUnit(riRecord.getBusinessUnit());
+        dmWhereUsedDTO.setAttachmentGrp(currAttGrp);
+        dmWhereUsedDTO.setPrevAttachGrp(0L);
+        dmWhereUsedDTO.setAttachBarName("Inserted Criteria Instructions");
+        dmWhereUsedDTO.setSeqSuppNum(String.valueOf(riRecord.getRisn()));
+        dmWhereUsedDTO.setPartAssetNum(riRecord.getPartNumber());
+        dmWhereUsedDTO.setCritTaskSerial(critCode);
+        dmWhereUsedDTOList.add(dmWhereUsedDTO);
+        dmWhereUsedRequestDTO.setDmWhereUsedDTOList(dmWhereUsedDTOList);
+        dmDocumentService.updateDmWhereUsedList(dmWhereUsedRequestDTO);
     }
 }

@@ -18,6 +18,7 @@ import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/s
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 import { Observable } from "rxjs";
 import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
+import { CmCreateOrUpdateResponseDTO } from "../../common/dataservice/dto/cmCreateOrUpdateResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -97,7 +98,7 @@ export class ChangeManagementService {
         return this.angularDataService.deleteCm(params).pipe(map(result => result.body));
     }
 
-    saveOrUpdateCmRecord(params: CmCreateOrUpdateRequestDTO) {
+    saveOrUpdateCmRecord(params: CmCreateOrUpdateRequestDTO): Observable<CmCreateOrUpdateResponseDTO> {
         return this.angularDataService.saveOrUpdateCmRecord(params).pipe(map(result => result.body));
     }
 

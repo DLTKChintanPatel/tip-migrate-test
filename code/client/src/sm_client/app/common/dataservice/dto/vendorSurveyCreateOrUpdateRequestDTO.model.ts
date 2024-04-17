@@ -24,4 +24,6 @@ export interface VendorSurveyCreateOrUpdateRequestDTO {
     attachmentGrp?: number;
     skipLotUseSupplier?: string;
     comments?: string;
+    manageSupplierBySiteCode?: boolean;
+    defaultBusinessUnitSiteCode?: string;
 }

@@ -232,6 +232,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     fiveWhyPopUpTitle: string;
     moduleName: string;
+    dmWhereUsedDataChanged: boolean;
     
    
 
@@ -253,6 +254,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
         this.domain.isCustomDataLoading = false;
+        this.dmWhereUsedDataChanged = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess();
         this.domain.userHasViewAccessNcType = this.getUserHasViewAccess();
         this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit();
@@ -591,6 +593,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
         this.domain.isNcCreateInit = false;
+        this.dmWhereUsedDataChanged = false;
     }
 
     ncDataWasSaved() {
@@ -600,7 +603,12 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.ncTypeModified = false;
         if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
             this.unlockNc(this.domain.ncData.ncRecord.ncsn);
+            if (this.dmWhereUsedDataChanged) {
+                this.applyDmWhereUsedChanges(this.userData.businessUnit, "NC", this.domain.ncData.ncRecord.ncsn, 
+                this.domain.ncData.ncRecord.ncsn, this.domain.ncData.ncRecord.ncPn);
+            }
         }
+        this.dmWhereUsedDataChanged = false;
         if ( this.siState != 'app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate' ) { //Do not refresh data if coming from T/I
             if (this.domain.externalDomain) {
                 this.domain.externalDomain.refreshData = true;
@@ -1021,10 +1029,15 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldsReadOnly);
-            elementToView.attachmentSaveEvent = this.dataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
 
 		return elementToView;
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataModified();
     }
 
     zoomMemoEvent(e: Event, element: TipQaUiElement) {
@@ -2062,5 +2075,11 @@ export class NonconformanceCommonController extends BaseComponentController {
                 resolve('');
              });
         });
+    }
+
+    validateNCLineCauseCode(causeCode: string, ncCauseCodes: GCauseCodesExtended[]): boolean {
+        let findIndex: number = ncCauseCodes.findIndex(data => data.causeCode == causeCode && data.isItemDeleted != true);
+
+        return findIndex != -1? true : false;
     }
 }

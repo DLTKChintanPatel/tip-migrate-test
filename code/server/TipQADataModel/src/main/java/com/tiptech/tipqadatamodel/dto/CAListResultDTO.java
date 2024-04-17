@@ -99,7 +99,6 @@ public class CAListResultDTO extends Correct{
     private Date dateEffectivenessDue;
 
     private String caProjectDesc;
-
     public String getWorkCenterDesc() {
         return workCenterDesc;
     }

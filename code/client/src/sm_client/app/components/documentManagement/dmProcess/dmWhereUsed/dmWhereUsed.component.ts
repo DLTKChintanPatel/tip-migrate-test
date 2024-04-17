@@ -75,4 +75,12 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
         gridConfig.toolbar = this.dmWhereUsedGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
+
+    drilldownRevisedBy(value): void {
+        this.showInfoDrillDown(this.vari[0].REVISED_BY, {
+            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+            drilldownValue: value,
+            businessUnit: this.userData.businessUnit
+        });
+    }
 }
