@@ -283,15 +283,14 @@ public class QueryService {
             List<Long> updatedSecGroups = req.getSecurityGroups();
             if ("T".equals(req.getSavePublic())) {
                 // Deactivate secGroups
-
-                List<QSavedQuerySecGrpRel> needUpdate = existingSecGroups.stream()
+                List<QSavedQuerySecGrpRel> relToSave = new ArrayList<>();
+                List<QSavedQuerySecGrpRel> relToDelete = existingSecGroups.stream()
                         .filter(item -> updatedSecGroups.stream().filter(item2 -> item2 == item.getAcSecurityGroupPk()).collect(Collectors.toList()).size() < 1)
                         .collect(Collectors.toList());
 
                 Date currentDate = dateUtils.getCurrentUTCDate();
 
-                needUpdate.forEach(item -> {
-                    item.setrStatus("I");
+                relToDelete.forEach(item -> {
                     item.setDateModified(currentDate);
                     item.setWhoModified(userInfo.getLoginId());
                 });
@@ -307,16 +306,18 @@ public class QueryService {
                     if (!found) {
                         QSavedQuerySecGrpRel newSecGrpRel = new QSavedQuerySecGrpRel();
                         newSecGrpRel.setqSavedQueryId(sq.getId());
-                        newSecGrpRel.setrStatus("A");
                         newSecGrpRel.setAcSecurityGroupPk(updatedSecGroups.get(i));
                         newSecGrpRel.setWhoModified(userInfo.getLoginId());
                         newSecGrpRel.setDateModified(currentDate);
-                        needUpdate.add(newSecGrpRel);
+                        relToSave.add(newSecGrpRel);
                     }
                 }
 
-                if (needUpdate.size() > 0) {
-                    queryDAO.saveOrUpdateObjects(needUpdate);
+                if (relToDelete.size() > 0) {
+                    queryDAO.deleteObjects(relToDelete);
+                }
+                if (relToSave.size() > 0) {
+                    queryDAO.saveOrUpdateObjects(relToSave);
                 }
 
             } else if (req.getId() != 0) {
@@ -339,8 +340,8 @@ public class QueryService {
         boolean result = false;
         if(userQuery.getOwnerId().equals(userInfo.getLoginId()) && userQuery.getqType().equals(req.getQueryType())) {
             result = queryDAO.deleteUserQuery(userQuery);
-            queryDAO.deavtivateAllSecGrp(req.getId());
-            queryDAO.deactivateAllAcIdRel(req.getId());
+            queryDAO.deleteAllSecGrp(req.getId());
+            queryDAO.deleteAllAcIdRel(req.getId());
         }
         response.setSuccess(result);
         return response;
