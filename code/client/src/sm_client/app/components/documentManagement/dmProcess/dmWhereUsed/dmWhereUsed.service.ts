@@ -22,8 +22,8 @@ export class DmWhereUsedService {
             {
 				"id":	     'dmWhereUsedGrid1',
                 "alignment": 'center',
-                "dataField": 'atSn',
-                "caption":   lang['SEQUENCE_NUMBER']
+                "dataField": 'seqSuppNum',
+                "caption":   lang['SEQ_SUPP_NUM']
             },
             {
 				"id":	     'dmWhereUsedGrid2',
