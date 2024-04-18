@@ -1,10 +1,10 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GSetupModule } from '../../../dataservice/dto/gSetupModule.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import AppComponent from 'src/sm_client/app/app.component';
+import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'enabled-modules',
@@ -16,7 +16,6 @@ export class EnabledModulesComponent implements OnInit {
     gridContainer: string;
 	gridGenericName: string;
 	gridConfig: TipGridConfig<GSetupModule>;
-	gridHelper: GridHelper;
 	@ViewChild('enabledModulesGrid') dataGrid: GridComponent;
 
     constructor() {}
@@ -29,45 +28,35 @@ export class EnabledModulesComponent implements OnInit {
 
     prepareGridConfig(): TipGridConfig<GSetupModule> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
+
         gridConfig.columns = this.getListGridColumns(this.scope.vari[0]);
-        gridConfig.scrolling.mode = "standard";
-        gridConfig.columnAutoWidth = true;
-		gridConfig.wordWrapEnabled = true;
-		gridConfig.paging = {
-			"enabled": false
-		};
-		gridConfig.scrolling = {
-			"mode": "virtual"
-		};
 		gridConfig.editing = {
-			"mode": 'cell'
-		};
+            "mode": 'cell',
+            "allowUpdating": true
+        };
+        gridConfig.export.enabled = false;
 		gridConfig.height = 600;
-		let superOnContentReady = gridConfig.onContentReady;
-		gridConfig.onContentReady = (e) => {
-			superOnContentReady(e);
-		};
-		gridConfig.onCellClick = (e) =>{
-			e.component.selectRows(e.key, false);
-		};
-		gridConfig.onRowUpdated = (e) => {
-			// this.domain.recordIsEdited();
-		};
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
+        gridConfig.onEditorPreparing = (e: EditorPreparingEvent) => {
+            if (e.dataField == "enabled" && e.row && !e.row.data.keepCheckboxEnabled){
+                e.editorOptions.disabled = true;
+            }
+        }
 
         return gridConfig;
     }
 
-    getListGridColumns (lang: Map<string, string>) : Array<TipGridColumn>{
+    getListGridColumns (lang: Map<string, string>): Array<TipGridColumn>{
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'globalProductParametersCompanySetupGrid1',
                 "alignment":    'center',
                 "dataField":    'name',
                 "caption":      lang['MODULE'],
                 "allowEditing": false
             },
             {
-				"id":	'globalProductParametersCompanySetupGrid2',
                 "alignment":          'center',
                 "dataField":          'displayKey',
                 "caption":            lang['DESCRIPTION'],
