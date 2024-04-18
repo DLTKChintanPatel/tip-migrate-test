@@ -389,6 +389,13 @@ export class WOOpStepRelService {
                 "allowEditing": false,
                 "dataType":     'number'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'routeRev',
+                "caption":      lang.ROUTE_REVISION,
+                "allowEditing": false,
+                "dataType":     'number'
+            },
         ];
         return columns;
     }
