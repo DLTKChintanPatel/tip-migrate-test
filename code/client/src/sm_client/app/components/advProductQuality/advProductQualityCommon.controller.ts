@@ -44,6 +44,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     adminDrawerView: any[];
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
+    dmWhereUsedDataChanged: boolean;
     customElementData: any;
     goingToStateWithoutSaving: string;
     zoomMemoForm: TipZoomMemoFormComponent;
@@ -313,8 +314,13 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
-            elementToView.attachmentSaveEvent = this.tipUiDataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.tipUiDataModified();
     }
 
     getAttachmentSettings(isReadOnly: boolean) {
@@ -394,6 +400,8 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             }
         }
 
+        this.clearCustomDataElementValues(elementIdList);
+
         if (apqRecord && apqRecord.apqsn && elementIdList.length > 0) {
             let params: ApqCustomDataGetRequestDTO = {
                 "elementIdList": elementIdList,
@@ -411,6 +419,46 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                     }
                 }
             });
+        }
+    }
+
+    /** Clears the values for custom data elements */
+    clearCustomDataElementValues(elementIdList) {
+        for (let i = 0; i < elementIdList.length; i++) {
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (elementIdList[i] == this.lookUpUIElementById.get(key).elementId) {
+                    switch (this.lookUpUIElementById.get(key).elementType) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            this.customElementData[elementIdList[i]] = '';
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+
+                            this.customElementData[elementIdList[i]] = "";
+                            if (this.lookUpUIElementById.get(key).attachmentSettings) {
+                                this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = null;
+                            }
+                            break;
+                        case 'number':
+                            this.customElementData[elementIdList[i]] = "";
+                            break;
+                        case 'date':
+                        case 'datetime':
+                            this.customElementData[elementIdList[i]] = "";
+                            break;
+                        case 'timeControlled':
+                            this.customElementData[elementIdList[i]] = "";
+                            this.customElementData[elementIdList[i].elementId + 'ev2'] = "";
+                            this.customElementData[elementIdList[i].elementId + 'ev3'] = "";
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
         }
     }
 
@@ -658,7 +706,9 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             for (let key in this.customElementData) {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data: any = {};
-                    const element = this.lookUpUIElementById.get(key)
+                    // Some elements are being stored as String representation of Numbers for custom elements. Unary check placed to cast to Number when encountered
+                    // so save can be performed
+                    const element = isNaN(+key) ? this.lookUpUIElementById.get(key) : this.lookUpUIElementById.get(Number(key))
                     data.elementId = key;
                     data.guiElementsFk = element.guiElementsPk;
                     switch (element.elementType) {
@@ -951,6 +1001,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     resetEditFlags() {
         this.domain.setIsApqCreating(false);
         this.domain.setIsApqUpdating(false);
+        this.dmWhereUsedDataChanged = false;
     }
 
     isEditingRecord() {

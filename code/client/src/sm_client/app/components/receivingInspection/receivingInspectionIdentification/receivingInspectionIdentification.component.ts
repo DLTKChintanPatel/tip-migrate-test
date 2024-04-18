@@ -188,6 +188,10 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_INITIALIZE_LAYOUT', () => {
             this.initializeUILayout();
         });
+
+        this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_IDENTIFICATION_SAVE_CUSTOM_ELEMENTS', () => {
+            this.saveCustomElementsData();
+        });
         
         this.subscribeToEventQueueService(this.domain, 'CANCEL_RECEIVING_INSPECTION_CHANGES', () => {
             this.initializeUILayout();
@@ -247,14 +251,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.initializeUILayout();
-        this.zoomMemoForm = this.zoomMemoFormIdent
-        if (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
-            this.initializeRiIdentificationFields();
-        }
-
-        this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(this);
-        
         if (this.stateInfoService.getCurrentState().includes('uiconfiguration')) {
             this.isFromRiUIConfig = true;
             this.domain.clear();
@@ -265,6 +261,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(this);        
         
         this.initializeUILayout();
+        this.zoomMemoForm = this.zoomMemoFormIdent;
         if (!objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
             this.initializeRiIdentificationFields();
         }

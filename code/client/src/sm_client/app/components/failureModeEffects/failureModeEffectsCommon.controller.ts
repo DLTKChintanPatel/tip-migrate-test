@@ -47,6 +47,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     goingToStateWithoutSaving: string;
     zoomElement: TipQaUiElement;
     requireGroupForProcess: boolean;
+    dmWhereUsedDataChanged: boolean;
     nextTaskAfterApprovalGroupFindFormClickOk: string;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
@@ -857,8 +858,13 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
-            elementToView.attachmentSaveEvent = this.dataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataModified();
     }
 
     getAttachmentSettings(isReadOnly: boolean) {

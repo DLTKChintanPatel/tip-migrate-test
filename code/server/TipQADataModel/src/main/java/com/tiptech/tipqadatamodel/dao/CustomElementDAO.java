@@ -310,7 +310,7 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
 
-    public RiCustomData getAlreadyRiSavedDataForElement(long elementId, long risn, String businessUnit) {
+    public RiCustomData getAlreadyRiSavedDataForElement(long elementId, long risn, String businessUnit, String screenName) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiCustomData> criteria = builder.createQuery(RiCustomData.class);
@@ -320,6 +320,7 @@ public class CustomElementDAO extends BaseDAO {
         List<Predicate> subPredicates = new ArrayList<>();
         subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
         subPredicates.add(builder.equal(subRoot.get("risn"), risn));
+        subPredicates.add(builder.equal(subRoot.get("screenName"), screenName));
         subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
 
         Root<RiCustomData> root = criteria.from(RiCustomData.class);
@@ -328,6 +329,7 @@ public class CustomElementDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("risn"), risn));
         predicates.add(builder.equal(root.get("revision"), subquery));
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("screenName"), screenName));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         RiCustomData result = session.createQuery(criteria).uniqueResult();
         return result;
@@ -718,19 +720,21 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
 
-    public List<RiCustomData> getRiCustomElementsData(long risn, List<Long> elementIdList, String businessUnit) {
+    public List<RiCustomData> getRiCustomElementsData(long risn, List<Long> elementIdList, String businessUnit, String screenName) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                         "FROM RI_CUSTOM_DATA A\n" +
                         "LEFT JOIN RI_CUSTOM_DATA B\n" +
                         "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
-                        "AND A.RISN        = B.RISN\n" );
+                        "AND A.RISN        = B.RISN\n " +
+                        "AND A.SCREEN_NAME = B.SCREEN_NAME\n " );
         sql.append("AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
                         "AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
                         "AND A.RISN = :risn \n" +
-                        "AND A.BUSINESS_UNIT = :businessUnit \n");
+                        "AND A.BUSINESS_UNIT = :businessUnit \n " +
+                        "AND (A.SCREEN_NAME = :screenName)\n ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -738,6 +742,7 @@ public class CustomElementDAO extends BaseDAO {
         query.setParameter("risn", risn);
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("elementIdList", elementIdList);
+        query.setParameter("screenName", screenName);
         List<RiCustomData> result = query.list();
         return result;
     }

@@ -106,3 +106,21 @@ export function getNewDate(dateObj) {
     }
     return new Date(dateObj);
 }
+
+export function compareDateWithoutTime(dateObj1, dateObj2) {
+    let dateWithoutTime1 = frmtDateToDateWithoutTime(dateObj1);
+    let dateWithoutTime2 = frmtDateToDateWithoutTime(dateObj2);
+
+    if ( dateWithoutTime1 > dateWithoutTime2 ) {
+        return 1;
+    } else if ( dateWithoutTime1 < dateWithoutTime2 ) {
+        return -1;
+    } else {
+        return 0;
+    }
+}
+
+export function calculateTimeDifferenceInSeconds(startTime: Date, endTime: Date): number{
+    return (endTime.getTime()-startTime.getTime())/1000;
+}
+

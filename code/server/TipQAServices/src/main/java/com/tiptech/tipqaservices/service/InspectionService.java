@@ -141,6 +141,7 @@ import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeIPCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.SerialDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.as9102DTO;
 import com.tiptech.tipqadatamodel.dto.as9102form1DTO;
@@ -164,6 +165,8 @@ import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeSubsetDTO;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedRequestDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
 import com.tiptech.tipqaservices.dto.GProcessCodeByOperationRequestDTO;
@@ -507,6 +510,9 @@ public class InspectionService {
 
     @Autowired
     private WorkOrderService workOrderService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -1731,6 +1737,8 @@ public class InspectionService {
             if ( !"H".equals( ipResult.getCritType() ) ) {
                 //TIPQA doesn't save hidden criteria in IP_RESULT
                 inspectionDAO.saveIpResult( ipResult );
+                insertRecordOnDmWhere(ipRecord, ipResult.getCritCode(), ipResult.getInstAttachmentGrp());
+
             }
             if ( ( "S".equals( ipResult.getCritType() ) || "H".equals( ipResult.getCritType() ) ) && ( !"N".equals( dto.getPeriodType() ) ) ) {
                 Map criteriaMap = getInitialCriteria( ipResult.getCritSn(), ipResult.getBusinessUnit(), ipResult.getCritRev(), ipSetup.getReqCritApproval() );
@@ -1967,6 +1975,7 @@ public class InspectionService {
                 if ( !"H".equals( ipResult.getCritType() ) ) {
                     //TIPQA doesn't save hidden criteria in IP_RESULT
                     inspectionDAO.saveIpResult( ipResult );
+                    insertRecordOnDmWhere(ipRecord, dto.getCritCode(), dto.getAttachmentGrp());
                 }
                 if ( ( "S".equals( ipResult.getCritType() ) || "H".equals( ipResult.getCritType() ) ) && ( !"N".equals( dto.getPeriodType() ) ) ) {
                     Map criteriaMap = getInitialCriteria( ipResult.getCritSn(), ipResult.getBusinessUnit(), ipResult.getCritRev(), inspectionResponseDTO.getIpSetup().getReqCritApproval() );
@@ -2596,6 +2605,24 @@ public class InspectionService {
 //                    inspectionCriteriaWithMeasurementDTO.setRowOrder(ipNumResult.getDisplayNumber() == null ? rowOrder :ipNumResult.getDisplayNumber());
                     inspectionCriteriaWithMeasurementDTO.setRowOrder( rowOrder++ );
                     inspectionCriteriaWithMeasurementDTO.setIpNumResultPk(ipNumResult.getIpNumResultPk());
+
+                    // Find serialDTO by serialNum (Serialized IP)
+                    SerialDTO serialDTO = serialList.stream()
+                            .filter(dto -> dto.getSerialNum() != null && dto.getSerialNum().equals(ipNumResult.getSerialNum()))
+                            .findAny()
+                            .orElseGet(() ->
+                                    // If not found by serialNum, find by childNcsn (Non-serialized IP)
+                                    serialList.stream()
+                                            .filter(dto -> dto.getChildNcsn() != null && dto.getChildNcsn().equals(inspectionCriteriaDTO.getChildNcsn()))
+                                            .findAny()
+                                            .orElse(null)
+                            );
+
+                    if (serialDTO != null) {
+                        inspectionCriteriaWithMeasurementDTO.setNcStatus(serialDTO.getChildNcsnStatus());
+                        inspectionCriteriaWithMeasurementDTO.setNcNumber(serialDTO.getChildNcNumber());
+                    }
+
                     criteriaAndMeasurementCombinedList.add( inspectionCriteriaWithMeasurementDTO );
                 }
             }
@@ -3776,6 +3803,7 @@ public class InspectionService {
                     }
                 }
                 inspectionDAO.saveIpResult( ipResult );
+                insertRecordOnDmWhere(ipRecord, ipResult.getCritCode(), ipResult.getInstAttachmentGrp());
                 copyProperties(ipResult, inspectionSaveCritDTO);
                 inspectionSaveCritDTO.setPk(ipResult.getIpResultPk());
 
@@ -4085,6 +4113,7 @@ public class InspectionService {
         InspectionSaveCritDTO inspectionSaveCritDTO = req.getInspectionSaveCritDTO();
         Session session = sessionFactory.getCurrentSession();
         IpResult ipResult = inspectionDAO.getIpResultByPk(session, inspectionSaveCritDTO.getPk());
+        IpRecord ipRecord = inspectionDAO.getIpRecord(ipResult.getBusinessUnit(), ipResult.getIpsn());
         if(ipResult == null || !"X".equals(ipResult.getCritType())) {
             response.setMessage("NOT_BLANK_CRITERIA");
             return response;
@@ -4102,6 +4131,7 @@ public class InspectionService {
             ipResult.setBlankInstMtsn(mtsn);
             update = true;
         }
+
         if(req.getInstAttachmentGrp() != ipResult.getInstAttachmentGrp()) {
             ipResult.setInstAttachmentGrp(req.getInstAttachmentGrp());
             update = true;
@@ -4371,6 +4401,8 @@ public class InspectionService {
 
         inspectionDAO.saveIpResult( session, ipResult );
 
+        insertRecordOnDmWhere(ipRec, ipResult.getCritCode(), ipResult.getInstAttachmentGrp());
+
         List<String> serials = new ArrayList();
         if ( "T".equalsIgnoreCase( ipType.getRequireSerialMeasurements() ) && ( req.getSerialNumbers().size() == 1
                 || ( ( req.getSerialNumbers().size() > 1 ) && ( ipRec.getLotQty().compareTo( sampleSize ) == 0 ) ))) {
@@ -4404,6 +4436,7 @@ public class InspectionService {
         }
 
         InspectionSaveCritDTO inspectionSaveCritDTO = insertCommonCriteriaRequestDTO.getIpCrit();
+        IpRecord ipRecord = inspectionDAO.getIpRecord(inspectionSaveCritDTO.getBusinessUnit(), insertCommonCriteriaRequestDTO.getIpsn());
         Date currentDBDate = dateUtils.getCurrentUTCDate();
 
         IpResult ipResult = new IpResult();
@@ -4421,6 +4454,7 @@ public class InspectionService {
         inspectionSaveCritDTO.setInternalCritType( ipResult.getIntCritType() );
 
         inspectionDAO.saveIpResult( ipResult );
+
 
         //Loop based on number of samples.
         /*  “Piece” will start out a 001 and increment, 002, 003, 004, etc. as needed. If the inspection only has
@@ -6036,6 +6070,15 @@ public class InspectionService {
             ipRecord.setDateInsp(dateUtils.getCurrentUTCDate());
             ipRecord.setDateCompleted(null);
             inspectionDAO.saveIpRecord(ipRecord);
+            if ( ipRecord.getStepOrder() != null && ipRecord.getStepOrderSub() != null ) {
+                GWorkOrderOperationSteps gWorkOrderOperationStep = workOrderDAO.getGWorkOrderOperationStep(ipRecord.getWorkOrder(),
+                        ipRecord.getOperationCode(), ipRecord.getStepOrder().toString(), ipRecord.getStepOrderSub().toString(), ipRecord.getBusinessUnit(), null);
+                if ( !isNull(gWorkOrderOperationStep) && !isNullorEmpty(gWorkOrderOperationStep.getOperationStatus()) && "C".equals(gWorkOrderOperationStep.getOperationStatus()) ) {
+                    UpdateWorkOrderOperationStepsRequestDTO gWorkOrderStep = new UpdateWorkOrderOperationStepsRequestDTO();
+                    copyProperties(gWorkOrderOperationStep, gWorkOrderStep);
+                    shopFloorService.reverseWorkOrderOperation(gWorkOrderStep);
+                }
+            }
         }
         else if(request.getIpRecordNewStatus().equals("W")){
             ipRecord.setInspStatus(request.getIpRecordNewStatus());
@@ -8540,5 +8583,24 @@ public class InspectionService {
     private boolean ipHasStepInfo(IPInspectRecord ipRecord) {
         return !isNull(ipRecord.getWorkOrder()) && !isNull(ipRecord.getOperationCode()) && !isNull(ipRecord.getStepOrder())
                 && !isNull(ipRecord.getStepOrderSub());
+    }
+
+
+    private void insertRecordOnDmWhere(IpRecord ipRecord, String critCode, long currAttGrp) throws SQLException {
+
+        DmWhereUsedRequestDTO dmWhereUsedRequestDTO = new DmWhereUsedRequestDTO();
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO();
+        dmWhereUsedDTO.setModuleType("IP");
+        dmWhereUsedDTO.setBusinessUnit(ipRecord.getBusinessUnit());
+        dmWhereUsedDTO.setAttachmentGrp(currAttGrp);
+        dmWhereUsedDTO.setPrevAttachGrp(0L);
+        dmWhereUsedDTO.setAttachBarName("Inserted Criteria Instructions");
+        dmWhereUsedDTO.setSeqSuppNum(String.valueOf(ipRecord.getIpsn()));
+        dmWhereUsedDTO.setPartAssetNum(ipRecord.getPartNumber());
+        dmWhereUsedDTO.setCritTaskSerial(critCode);
+        dmWhereUsedDTOList.add(dmWhereUsedDTO);
+        dmWhereUsedRequestDTO.setDmWhereUsedDTOList(dmWhereUsedDTOList);
+        dmDocumentService.updateDmWhereUsedList(dmWhereUsedRequestDTO);
     }
 }

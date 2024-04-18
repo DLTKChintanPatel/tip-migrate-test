@@ -92,7 +92,7 @@ set serverHash=%~1
 set clientHash=%~2
 set teamcityBuildNum=%~3
 set CostpointViewCompatibleVersion=1.6
-set OracleViewCompatibleVersion=1.2
+set OracleViewCompatibleVersion=1.3
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DteamcityBuildNum=%teamcityBuildNum% -DCostpointViewCompatibleVersion=%CostpointViewCompatibleVersion% -DOracleViewCompatibleVersion=%OracleViewCompatibleVersion% -DexcludedFolders="asset/**, handheldasset/**"
 
 cd TipQAWeb
@@ -161,7 +161,7 @@ del .\tipqa-help.zip
 xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Operations\thirdparty\tomcat\apache-tomcat.zip build_root\apache-tomcat.zip* /Y
 
 
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=product/ project.version="10.18.0"
+call builder-cli build TIPQA.xml --setvars project.outputDirectory=product/ project.version="10.18.1"
 
 del .\build_root\apache-tomcat.zip
 

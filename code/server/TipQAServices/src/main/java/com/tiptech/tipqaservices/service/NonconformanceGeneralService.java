@@ -202,6 +202,9 @@ public class NonconformanceGeneralService extends BaseDAO {
     @Autowired
     private WorkCenterDAO workCenterDAO;
 
+    @Autowired
+    private AttachmentsService attachmentsService;
+
     public ContractListResponseDTO getContractList(ContractListRequestDTO request) {
         ContractListResponseDTO response = new ContractListResponseDTO();
         List<String> businessUnits;
@@ -559,7 +562,10 @@ public class NonconformanceGeneralService extends BaseDAO {
 //                if(memo Text updateRelation){
                 ncTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("NC", request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit(), request.getTaskPlanTemplateLowerData().get(i).getMemoText(), 0L));
 //                }
-
+                if (ncTaskCodeData.getAttachGrpTaskPlan() != 0) {
+                    ncTaskPlanTemplateLower.setAttachGrpTaskPlan(attachmentsService.copyAttachments("NC", ncTaskCodeData.getBusinessUnit(),
+                            ncTaskCodeData.getAttachGrpTaskPlan(), "NC", ncTaskPlanTemplateLower.getBusinessUnit()));
+                }
                 nonconformanceGeneralDAO.saveUpdateDefectLocationDefectData(ncTaskPlanTemplateLower);
                 NcTaskPlanTemplateNameRequestDTO ncTaskPlanTemplateNameRequestDTO = new NcTaskPlanTemplateNameRequestDTO();
                 ncTaskPlanTemplateNameRequestDTO.setTemplateUlsn(request.getTemplateUlsn());

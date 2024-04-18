@@ -2,14 +2,18 @@ import { HiddenEvent, ShownEvent } from "devextreme/ui/popup";
 import { GridComponent, gridDoubleClick } from "../../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn } from "../../../../tipBasicComponents/grid/grid.types";
 import { removeNegativeTabIndexFromExistingModals } from "src/sm_client/app/utils/htmlComponentUtils";
+import { calculateTimeDifferenceInSeconds } from "src/sm_client/app/utils/dateUtils";
 
 export class FindFormGridUtils {
+    clickTimer: Date = null;
+    currentTimer: Date = null;
+    lastRowCLickedId: number = null;
     constructor() {
 
     }
 
     getDefaultFindFormGridConfig(gridContainer: string, columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function, onRowSelected?: Function) {
-        let gridConfig = GridComponent.getGridDefaultConfig(gridContainer);   
+        let gridConfig = GridComponent.getGridDefaultConfig(gridContainer);
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -23,8 +27,8 @@ export class FindFormGridUtils {
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && !multiSelect) {
-                 e.component.selectRowsByIndexes([0]);
+            if (keys.length == 0 && gridConfig.selection.mode !== 'multiple') {
+                e.component.selectRowsByIndexes([0]);
                 if (onRowSelected) {
                     let rowdata = e.component.getSelectedRowsData()[0];
                     if (rowdata) {
@@ -53,14 +57,28 @@ export class FindFormGridUtils {
         };
         if (gridDoubleClickAction || onRowSelected) {
             gridConfig.onRowClick = (e) => {
-                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                    if (onRowSelected) {
-                        onRowSelected(e.data);
-                    }
-                    if (gridDoubleClick(e) && gridDoubleClickAction) {
+                // standard gridDoubleClick doesn't work, as we need both single & double click.
+                // the only difference is whether or not we navigate to the new page
+                this.currentTimer = new Date();
+                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex && calculateTimeDifferenceInSeconds(this.clickTimer,this.currentTimer) < 2 ) {
+                    this.clickTimer = null;
+                    this.lastRowCLickedId = e.rowIndex;
+                    // console.log('double');
+                    if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                         gridDoubleClickAction(e.component.getSelectedRowsData());
                     }
+                } else {
+                    this.lastRowCLickedId = e.rowIndex;
+                    this.clickTimer = new Date();
+                    setTimeout(() => {
+                        if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                            if(onRowSelected) {
+                                onRowSelected(e.data);
+                            }
+                        }
+                    }, 350);
                 }
+                this.lastRowCLickedId = e.rowIndex;
             };
         }
         return gridConfig;

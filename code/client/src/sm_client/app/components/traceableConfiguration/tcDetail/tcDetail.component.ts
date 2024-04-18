@@ -53,8 +53,10 @@ import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
 import { WorkOrderQueryResult } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model';
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
+import { stringifyWithCircularReference } from 'src/sm_client/app/utils/stringUtils';
 import { isValueInList } from 'src/sm_client/app/utils/listUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'tc-detail',
@@ -1089,6 +1091,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
 
         if ( opFilter || tiOnlyFilter || tiMissingFilter || partFilter || lotCodeFilter || serialNumberFilter || heatCodeFilter || dateCodeFilter || receiverFilter || traceCodeFilter || workOrderFilter ) {
+            self.domain.prevComboFilterAppliedOnLowerLevelGrid = true;
             comboFilter = [];
             if ( opFilter ) {
                 comboFilter.push( opFilter );
@@ -1124,11 +1127,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 comboFilter.push( workOrderFilter );
             }
         }
+        
         if ( !self.massDataEntry ) {
             let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
             if ( dataGrid && comboFilter ) {
                 dataGrid.filter( comboFilter );
-            } else if ( dataGrid && dataGrid.getDataSource() && !comboFilter ) {
+            } else if ( dataGrid && dataGrid.getDataSource() && !comboFilter && self.domain.prevComboFilterAppliedOnLowerLevelGrid ) {
+                self.domain.prevComboFilterAppliedOnLowerLevelGrid = false;
                 dataGrid.clearFilter();
             }
         } else {
@@ -1151,7 +1156,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.upperLevelTextArea = {
             "id":            "upperLevelTextArea",
             "isReadOnly":    this.isUpperCommentReadOnly(),
-            "dataSource":    this,
+            "dataSource":    this.domain,
             "bindValue":     "upperLevelComments",
             "ngChangeEvent": "updateUpperLevelCommentsText"
         };
@@ -1256,6 +1261,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
              
              e.component.endUpdate();
+             this.domain.tcLowerLevelListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
        
@@ -1298,7 +1304,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             });
             // }
 
-            let element = this.lookUpUIElementById.get('lowerLevelComments');
+            let element = this.lookUpUIElementById?.get('lowerLevelComments');
             element.isReadOnly = this.isLowerCommentReadOnly();
         };
 
@@ -1586,7 +1592,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        };
 
 
-        gridConfig.stateStoring = this.tcLowerLevelListGridHelper?.initGridStateStoring();
+        gridConfig.stateStoring = this.tcLowerLevelListGridHelper?.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.tcLowerLevelListGridHelper?.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
@@ -2199,6 +2205,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                              
                                 snUpperLevel.isUpperLevelCommentsChange = this.isUpperLevelCommentsChange;
                                 snUpperLevel.businessUnit = this.userData.businessUnit;
+                                if (this.domain.upperLevelComments) {
+                                    snUpperLevel.upperLevelComments = this.domain.upperLevelComments;
+                                }
                             
                                 return new Promise((resolve, reject) => {
                                     this.tcDetailService.updateSnUpperLevel( snUpperLevel ).subscribe( data =>{
@@ -2907,7 +2916,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         } else {
                             selectedRow = this.domain.tcLowerLevelList[this.currentRecordIndex - 1];
                         }
-                        dataGrid.selectRows( [ selectedRow.id ], false );
+                        if (!isNullOrUndefined(selectedRow)) {
+                            dataGrid.selectRows( [ selectedRow.id ], false );
+                        }
                     }
                 } else {
                     this.domain.currentLowerRecord = lodash.cloneDeep(this.currentLowerRecordOrig);
@@ -5643,8 +5654,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
-            elementToView.attachmentSaveEvent = this.dataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataModified();
     }
 
     processUILayoutString(uiLayoutObj) {
@@ -5685,7 +5701,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         let upperLevelElementIdList = [];
         let lowerLevelElementIdList = [];
         if (this.lookUpUIElementById) {
-            for (let key of this.lookUpUIElementById.keys()) {
+            this.lookUpUIElementById.forEach((value, key) => {
                 if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
                     let upperLevelElement = this.upperLevelView.find(item => item.elementId && item.elementId == key);
                     let lowerLevelElement = this.lowerLevelView.find(item => item.elementId && item.elementId == key);
@@ -5696,7 +5712,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         lowerLevelElementIdList.push(this.lookUpUIElementById.get(key).elementId);
                     }
                 }
-            }
+            })
         }
         if (this.snUpperLevel && this.snUpperLevel.ulsn) {
             let params = {
@@ -5737,7 +5753,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     assignCustomDataToElement(dataFromDb) {
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
-                for (let key of this.lookUpUIElementById.keys()) {
+                this.lookUpUIElementById.forEach((value, key) => {
                     if (dataFromDb[i].elementId == this.lookUpUIElementById.get(key).elementId) {
                         switch (this.lookUpUIElementById.get(key).elementType) {
                             case 'input':
@@ -5777,7 +5793,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                                 break;
                         }
                     }
-                }
+                });
             }
         }
     }
@@ -6020,7 +6036,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         let upperLevelView = uiLayoutUtils.getViewWithoutDataSources(this.upperLevelView,true);
         let lowerLevelView = uiLayoutUtils.getViewWithoutDataSources(this.lowerLevelView,true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "upperLevelView": upperLevelView, "lowerLevelView": lowerLevelView };
-        let uiLayoutString = JSON.stringify(uiLayout);
+        let uiLayoutString = stringifyWithCircularReference(uiLayout);
         let params = {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
@@ -6186,6 +6202,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     addCustomElementColumnsToLowerLevelGrid() {
         let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
         let columns: any = this.tcDetailService.getLowerLevelGridColumns(this.vari[0], true, this.domain);
+        dataGrid.beginUpdate();
+        let state = dataGrid.state();
 
         if (this.lowerLevelView) {
             let customElementIds = this.domain.lowerLevelCustomElementIds;
@@ -6270,9 +6288,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             });
         }
 
-        let state = dataGrid.state();
         dataGrid.option("columns", columns);
         dataGrid.state(state);
+        dataGrid.endUpdate();
         dataGrid.refresh();
     }
 
@@ -6605,6 +6623,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if (upperLevelAttachment) {
             upperLevelAttachment.settings.prevAttachGrp = upperLevelAttachment.settings.attachmentGrp;
             upperLevelAttachment.settings.attachmentGrp = this.snUpperLevel.attachmentGrp;
+            upperLevelAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.snUpperLevel.ulPartNumber,
+                null, "Upper Level Comments", null);
             TipAttachmentBarComponent.updateDmWhereUsedList([upperLevelAttachment]);
         }
     }
@@ -6622,6 +6642,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         attachmentGrp: savedLowerLevel.attachmentGrp,
                         moduleType:    lowerLevelAttachment.settings.moduleType,
                         businessUnit:  lowerLevelAttachment.settings.businessUnit,
+                        partAssetNum:  savedLowerLevel.llPartNumber,
+                        attachBarName: "Lower Level Comments",
                     });
                 }
             }

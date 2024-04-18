@@ -633,7 +633,8 @@ export  class IpInspectInspectService {
                 },
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement);
-                    if (options.data) {
+                    if (options.data && ((options.data.sampleSize > 1 && options.data.measurementType == 'A' && self.countResultRows(options.data.pk) == 1 && options.data.failQty > 0) 
+                        || options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
                         container[0].innerText = options.data.defectCode ? self.calculateCellValueForDefectCode(options.data.defectCode, options.data.businessUnit) : "";
                     } else {
                         container[0].innerText = '';
@@ -841,6 +842,62 @@ export  class IpInspectInspectService {
                     "valueExpr": 'findingCode',
                     "displayExpr": 'findingCode'
                 }
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'ncNumber',
+                "caption":      lang["NC_NUMBER"],
+                "allowEditing": false,
+                "cellTemplate": (cellElement, options) => {
+                    const container = $(cellElement);
+                    if (options.data && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
+                        container[0].innerText = options.data.ncNumber;
+                    } else {
+                        container[0].innerText = '';
+                    }
+                }
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'ncStatus',
+                "caption":      lang["NC_STATUS"],
+                "allowEditing": false,
+                "cellTemplate": (cellElement, options) => {
+                    const container = $(cellElement);
+                    if (options.data && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
+                        container[0].innerText = options.data.ncStatus;
+                    } else {
+                        container[0].innerText = '';
+                    }
+                }
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'planCode',
+                "caption":      lang["DELTEK_METHOD"],
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'stddev',
+                "caption":      lang["STANDARD_DEVIATION"],
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'aql',
+                "caption":      lang["AQL"],
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'inspectionLevel',
+                "caption":      lang["INSPECTION_LEVEL"],
+                "allowEditing": false,
+                "cssClass":     'readonly',
             }
         ];
 

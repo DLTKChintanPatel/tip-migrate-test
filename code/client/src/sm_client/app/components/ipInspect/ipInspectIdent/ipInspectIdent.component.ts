@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
+import clone from 'clone';
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
@@ -1399,7 +1400,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             }
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
-                let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
+                let elmentToMove = clone.clonePrototype(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
                 this.criticalView = this.criticalView.filter(function (el) {
@@ -2008,6 +2009,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 this.handleValidationErrors( data.message );
             } else {
                 if ( data ) {
+                    if(this.domain.origDetails.ipRec.partNumber !== data.ipRec.partNumber) {
+                        this.applyDmWhereUsedChanges(this.userData.businessUnit, "IP", this.domain.ipSelectRow.ipsn, this.domain.ipSelectRow.ipsn, data.ipRec.partNumber);
+                    }
                     this.domain.inspectDetails = data;
                     if(lodash.get("this.domain.inspectDetails.ipRec", "orderDate",null)) {
                         this.domain.inspectDetails.ipRec.orderDate = frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate).toString();

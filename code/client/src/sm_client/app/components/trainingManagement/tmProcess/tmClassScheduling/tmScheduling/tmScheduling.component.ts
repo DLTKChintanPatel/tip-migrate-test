@@ -11,7 +11,7 @@ import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX }
 import { TmSchedulingDTO } from 'src/sm_client/app/common/dataservice/dto/tmSchedulingDTO.model';
 import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { ExpiredSkillSearchFormComponent } from 'src/sm_client/app/components/common/findFormAngular/expiredSkillSearchForm/expiredSkillSearchForm.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -28,6 +28,7 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 
 @Component({
@@ -581,7 +582,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
 
     setMemoAndAttachment() : void {
         // this.getMemo();
-        this.tmSchedulingAttachmentSettings.isViewOnly = this.isScreenReadOnly() || ( this.domain.isRecordEdited() && !this.newRelation );
+        this.tmSchedulingAttachmentSettings.isViewOnly = this.isScreenReadOnly() || ( this.domain.isRecordEdited() && !this.newRelation ) || isObjectNullOrEmpty(this.selectedRelationKey);
         this.tmSchedulingAttachmentSettings.businessUnit = lodash.get(this.selectedRelationKey, 'businessUnit', this.userData.businessUnit);
         this.tmSchedulingAttachmentSettings.attachmentGrp = lodash.get(this.selectedRelationKey, 'attachmentGrp', 0);
         this.memoText = lodash.get(this.selectedRelationKey, 'memoText', '');
@@ -589,7 +590,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
 
     getAttachmentSettings() {
         this.tmSchedulingAttachmentSettings = {
-            isViewOnly:          this.isScreenReadOnly() || ( this.domain.isRecordEdited() && !this.newRelation ),
+            isViewOnly:          this.isScreenReadOnly() || ( this.domain.isRecordEdited() && !this.newRelation ) || isObjectNullOrEmpty(this.selectedRelationKey),
             moduleType:          "TM",
             canInsertAttachment: true,
             maxAttachmentSize:   0,
@@ -621,6 +622,12 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     updateDmWhereUsedList(): void {
         this.tmSchedulingAttachment.settings.prevAttachGrp = this.tmSchedulingAttachment.settings.attachmentGrp;
         this.tmSchedulingAttachment.settings.attachmentGrp = this.selectedRelationKey?.attachmentGrp;
+        this.tmSchedulingAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+            null, "Class Schedule Comments", this.domain.currentSelectedRecord.trainingClassSn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.tmSchedulingAttachment]);
+    }
+
+    isObjectNullOrEmpty(obj: any): boolean {
+        return isObjectNullOrEmpty(obj);
     }
 }

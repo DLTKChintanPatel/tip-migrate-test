@@ -46,6 +46,8 @@ public class VendorSurveyCreateOrUpdateRequestDTO {
     private long attachmentGrp;
     private String skipLotUseSupplier;
     private String comments;
+    private boolean manageSupplierBySiteCode;
+    private String defaultBusinessUnitSiteCode;
 
     public VendorSurveyCreateOrUpdateRequestDTO() {
     }
@@ -232,6 +234,22 @@ public class VendorSurveyCreateOrUpdateRequestDTO {
 
     public void setComments(String comments) {
         this.comments = comments;
+    }
+
+    public boolean isManageSupplierBySiteCode() {
+        return manageSupplierBySiteCode;
+    }
+
+    public void setManageSupplierBySiteCode(boolean manageSupplierBySiteCode) {
+        this.manageSupplierBySiteCode = manageSupplierBySiteCode;
+    }
+
+    public String getDefaultBusinessUnitSiteCode() {
+        return defaultBusinessUnitSiteCode;
+    }
+
+    public void setDefaultBusinessUnitSiteCode(String defaultBusinessUnitSiteCode) {
+        this.defaultBusinessUnitSiteCode = defaultBusinessUnitSiteCode;
     }
 
     public boolean validate() throws Exception {

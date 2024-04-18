@@ -19,6 +19,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../ti
 import { ManufacturerFindFormComponent } from '../../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
 import { GtConsumablesSaveUpdateRequestDTO } from '../../../../../common/dataservice/dto/gtConsumablesSaveUpdateRequestDTO.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'consumable-item-form-view',
@@ -296,6 +297,8 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     updateDmWhereUsedList(): void {
         this.consumableAttachmentsComponent.settings.prevAttachGrp = this.consumableAttachmentsComponent.settings.attachmentGrp;
         this.consumableAttachmentsComponent.settings.attachmentGrp = this.record.attachmentGrp;
+        this.consumableAttachmentsComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.record.itemNumber,
+            null, "Consumable Item Comments", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.consumableAttachmentsComponent]);
     }
 }

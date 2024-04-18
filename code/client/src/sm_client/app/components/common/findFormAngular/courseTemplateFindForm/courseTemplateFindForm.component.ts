@@ -53,7 +53,7 @@ export class CourseTemplateFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'courseId',
-                "caption":    this.lang.SKILL_LEVEL,
+                "caption":    this.lang.COURSE_ID,
             },
             {
                 "alignment": 'center',
