@@ -11881,4 +11881,5 @@ PARAMETER_TYPE_CODE = Parameter / Type Code
 ATTACH_BAR_NAME = Attach Bar Name
 PLEASE_SELECT_ONE_AND_ONLY_ONE_MODULE = Please select one and only one checkbox from "Applies To APQ", "Applies To CM", and "Applies To DM".
 PLEASE_SELECT_APPLIES_TO_MODULE = Please select the "Applies To %1%" Checkbox.
+SEQ_SUPP_NUM = Sequence / Supplier Number
 ENABLED_MODULES=Enabled Modules

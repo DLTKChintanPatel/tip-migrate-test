@@ -76,17 +76,11 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
         return gridConfig;
     }
 
-    drilldownRevisedBy(index: number): void {
-        let datagrid = this.dmWhereUsedGrid.getGridInstance();
-        let key = datagrid.getKeyByRowIndex(index);
-		if (key) {
-			datagrid.byKey(key).then(data => {
-                this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-					drilldownValue: data.revisedBy,
-					businessUnit: data.businessUnit
-				});
-            });
-		}
+    drilldownRevisedBy(value): void {
+        this.showInfoDrillDown(this.vari[0].REVISED_BY, {
+            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+            drilldownValue: value,
+            businessUnit: this.userData.businessUnit
+        });
     }
 }

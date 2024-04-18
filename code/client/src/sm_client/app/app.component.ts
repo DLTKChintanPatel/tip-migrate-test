@@ -6379,13 +6379,13 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.userData.gtData.stockRoomDesc = this.selectedStockRoom.stockRoomDesc;
             // this.userData.gtData.gtPwadmin = null;
             this.updateMenuAccessMapForGt(this.selectedStockRoom, this.updateGtFlag);
-            this.updatePwAdminForGt();
+            this.updatePwAdminForGt(gtStockRoom?.noSelect);
             this.angularDataService.getUser().setUserData(this.userData);
             this.getUserFavorites();
         }
     }
 
-    updatePwAdminForGt() {
+    updatePwAdminForGt(noSelect: boolean) {
         let params: any = {};
         params.businessUnit = this.userData.businessUnit;
         params.gtype = this.userData.gtData.gtype;
@@ -6397,7 +6397,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             } else {
                 this.userData.gtData.gtPwadmin = data.gtPwadmin;
                 this.angularDataService.getUser().setUserData(this.userData);
-                if(this.firstUpdatePwAdminForGt) {
+                if(this.firstUpdatePwAdminForGt && !noSelect) {
                     this.uiRouter.stateService.go('app.dashboard');
                 }
                 this.firstUpdatePwAdminForGt = true;

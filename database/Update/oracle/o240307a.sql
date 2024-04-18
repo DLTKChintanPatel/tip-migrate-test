@@ -4,17 +4,17 @@
     mods by: Enosis
        date: 03/07/2024
    versions: 10.18
-      issue: BUG 2072749
+      issue: 2072749
        desc: Make COURSE_ID column of G_SKILLS_TO_EMP_TEST table Nullable
 */
-
-set serveroutput on;
 
 DECLARE 
   filename varchar(10);
   res NUMBER;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  already_null EXCEPTION;
+  PRAGMA EXCEPTION_INIT(already_null, -1451);
 BEGIN
   filename := 'o240307a';
   res := update_begin_step(filename, '10.18');
@@ -34,7 +34,9 @@ BEGIN
 		Execute Immediate 'ALTER TABLE G_SKILLS_TO_EMP_TEST MODIFY COURSE_ID VARCHAR2(20) NULL';
 	  EXCEPTION
 	    WHEN column_not_exists THEN
-		  NULL;
+		    NULL;
+		  WHEN already_null THEN
+        NULL;
 	  END;
 	
 	  -- ----------------------------------------------------------------------
