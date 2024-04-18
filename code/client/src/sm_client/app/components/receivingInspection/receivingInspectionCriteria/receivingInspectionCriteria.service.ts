@@ -414,8 +414,8 @@ export  class ReceivingInspectionCriteriaService {
             "cssClass":     'readonly',
             "cellTemplate": (cellElement, options) => {
                 const container = $(cellElement);
-                if (options?.data?.ncNumber && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
-                    container[0].innerText = options.data.ncNumber;
+                if (options?.data?.childNcsn && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
+                    container[0].innerText = options.data.childNcsn;
                 } else {
                     container[0].innerText = '';
                 }
@@ -428,6 +428,14 @@ export  class ReceivingInspectionCriteriaService {
             "caption":      lang['NC_STATUS'],
             "allowEditing": false,
             "cssClass":     'readonly',
+            "cellTemplate": (cellElement, options) => {
+                const container = $(cellElement);
+                if (options?.data?.ncStatus && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
+                    container[0].innerText = options.data.ncStatus;
+                } else {
+                    container[0].innerText = '';
+                }
+            }
         },
         {
             "alignment":    'center',
