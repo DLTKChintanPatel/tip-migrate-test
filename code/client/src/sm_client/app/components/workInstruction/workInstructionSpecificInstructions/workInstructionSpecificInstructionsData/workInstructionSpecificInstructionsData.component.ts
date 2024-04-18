@@ -26,6 +26,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { map } from "rxjs/operators";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 
 @Component({
@@ -2208,6 +2209,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         });
         this.visibleAttachmentBar.settings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader?.attachmentGrpViewable;
         this.specificAttachmentBar.settings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader?.attachmentGrp;
+        this.specificAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.workInstructions.specificInstructionsHeader?.partNumber,
+            null, "Instruction", this.domain.workInstructions.specificInstructions.specInstSn);
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }
