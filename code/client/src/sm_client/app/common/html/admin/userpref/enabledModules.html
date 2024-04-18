@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<!--User Preference Modal-->
+<!--Enabled Modules Modal-->
 <div class="modal" id="enabledModulesModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top:165px;">
         <div class="modal-content" style="width:500px;">
@@ -12,10 +12,9 @@
                 <tip-grid #enabledModulesGrid
                     [gridContainer]="gridContainer"
                     [gridConfig]="gridConfig"
-                    [results]="scope.gSetupData.clientModuleList"
+                    [results]="scope.userEnabledModulesCopy"
                     [lang]="scope.vari[0]"
                     [stateGenericName]="gridGenericName"
-                    [gridHelper]="gridHelper"
                 ></tip-grid>
             </div>
             <div class="modal-footer">
