@@ -42,6 +42,7 @@ export class EnabledModulesComponent implements OnInit {
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent) => {
             if (e.dataField == "enabled" && e.row && !e.row.data.keepCheckboxEnabled){
                 e.editorOptions.disabled = true;
+                e.row.data.enabled = false;
             }
         }
 
