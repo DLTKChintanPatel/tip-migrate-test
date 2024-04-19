@@ -2752,7 +2752,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             return false;
         }
         let supplierFieldId = [ "ncSupplier" ];
-        let disableWhenSupRestricted = [ "siteCode", "ncContract", "ncProject", "customerNumber" ];
+        let disableWhenSupRestricted = [ "siteCode", "ncContract", "customerNumber" ];
         if ((supplierFieldId.includes(element as string) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
             || disableWhenSupRestricted.includes(element as string) ) {
             return true;
