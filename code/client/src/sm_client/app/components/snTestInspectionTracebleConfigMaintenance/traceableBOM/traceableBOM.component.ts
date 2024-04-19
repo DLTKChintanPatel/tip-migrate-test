@@ -566,6 +566,12 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                 if (this.domain.currentSelectedRecord.ulPartNumber && updateMRU) {
                     this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.ulPartNumber);
                 }
+                
+                this.domain.traceableBOMLowerRelGridData.forEach(item => {
+                    if(item.snBomLowerPk < 0) {
+                        item.snBomLowerPk = 0;
+                    }
+                });
     
                 let params: TcBOMUpdateRequestDTO = {
                     "upper":            this.domain.currentSelectedRecord,
@@ -632,7 +638,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                         
                         this.domain.traceableBOMLowerRelGridData = data.lowerLevels? data.lowerLevels: [];
                         this.domain.traceableBOMLowerRelOriginalGridData = data.lowerLevels? lodash.cloneDeep(this.domain.traceableBOMLowerRelGridData): [];
-                        
+                        this.placeholderLowerPk = -1;
                         this.domain.currentSelectedLowerRecord = {};
                         this.domain.clearFlags();
                         this.domain.lowerRelDataEdited = false;
