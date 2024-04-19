@@ -189,7 +189,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
                 }
                 this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.findIndex(data => data.snBomLowerPk === this.domain.currentSelectedLowerRecord.snBomLowerPk);
                 if (this.domain.currentRecordLowerIndex >= 0) {
-                    e.component.selectRowsByIndexes([this.domain.currentRecordLowerIndex]);
+                    this.changeSelectedRow();
                 }
             } else if (lodash.size(this.domain.traceableBOMLowerGridResults) > 0) {
                 let index = this.domain.traceableBOMLowerGridResults.findIndex((data) => data.snBomLowerPk === this.domain.currentSelectedLowerRecord.snBomLowerPk);
