@@ -145,7 +145,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     dropdownSettings: IDropdownSettings;
     context: AppComponent = this;
     selectBuGridData: MasterBUDTO[];
-    userEnabledModules: GSetupModuleExt[];
+    userEnabledModulesOrig: GSetupModuleExt[];
     userEnabledModulesCopy: GSetupModuleExt[];
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
@@ -465,7 +465,23 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
     }
 
+    changesBeforeSavingEnabledModulesModalData() {
+        /**
+         ** this method will preserve user's preference for a module in DB,
+         ** if admin disables user access to that module.
+         ** if admin enables access again, user can have previously saved preference.
+         */
+        this.userEnabledModulesCopy.forEach(moduleCopy => {
+            if(!moduleCopy.keepCheckboxEnabled) {
+                const originalRecord = this.userEnabledModulesOrig.find(moduleOrig => moduleOrig.name === moduleCopy.name);
+                moduleCopy.enabled = originalRecord.enabled;
+            }
+        });
+    }
+
     saveEnabledModulesModalData() {
+        this.changesBeforeSavingEnabledModulesModalData();
+
         let params: UserSettingsGenericRequestDTO = {
             "loginId": this.userData.loginId,
             "lData": JSON.stringify(this.userEnabledModulesCopy),
@@ -477,8 +493,6 @@ export default class AppComponent extends BaseComponentController implements OnI
             if (data?.message) {
                 this.warningMessage = data.message;
                 showModal("#warningMess");
-            } else {
-                this.userEnabledModules = lodash.cloneDeep(this.userEnabledModulesCopy);
             }
         });
     }
@@ -497,16 +511,16 @@ export default class AppComponent extends BaseComponentController implements OnI
             } else {
                 this.prepareUserEnabledModulesData(data.ldata);
                 // send copy of userEnabledModules to the modal, so if user cancels changes, we do not have to do anything to revert those changes.
-                this.userEnabledModulesCopy = lodash.cloneDeep(this.userEnabledModules);
+                this.userEnabledModulesCopy = lodash.cloneDeep(this.userEnabledModulesOrig);
             }
         });
     }
 
     prepareUserEnabledModulesData(ldata?: string) {
         if(ldata){
-            this.userEnabledModules = JSON.parse(ldata);
+            this.userEnabledModulesOrig = JSON.parse(ldata);
         } else {
-            this.userEnabledModules = this.userData.clientModuleList as GSetupModule[];
+            this.userEnabledModulesOrig = this.userData.clientModuleList as GSetupModule[];
         }
         this.checkAndUpdateEnabledModulesData();
     }
@@ -514,27 +528,23 @@ export default class AppComponent extends BaseComponentController implements OnI
     checkAndUpdateEnabledModulesData() {
         const adminEnabledModules = this.userData.clientModuleList as GSetupModule[];
         adminEnabledModules.forEach(adminEnabled => {
-            let matchingObj = this.userEnabledModules.find(userEnabled => userEnabled.name === adminEnabled.name);
+            let matchingObj = this.userEnabledModulesOrig.find(userEnabled => userEnabled.name === adminEnabled.name);
             if (matchingObj) {
                 matchingObj.keepCheckboxEnabled = adminEnabled.enabled;
-                if(!adminEnabled.enabled){
-                    // if admin has disabled a module, then override user preference
-                    matchingObj.enabled = adminEnabled.enabled;
-                }
             }
         });
     }
 
     showEnabledModulesModal() {
-        this.userEnabledModulesCopy = lodash.cloneDeep(this.userEnabledModules);
+        this.userEnabledModulesCopy = lodash.cloneDeep(this.userEnabledModulesOrig);
         showModal("#enabledModulesModal");
     }
 
     showModuleToUser(moduleName: string): boolean {
-        if(isNullOrUndefined(this.userEnabledModules)){
+        if(isNullOrUndefined(this.userEnabledModulesOrig)){
             return true;
         } else {
-            const foundModule = this.userEnabledModules.find(module => module.name === moduleName);
+            const foundModule = this.userEnabledModulesOrig.find(module => module.name === moduleName);
             return foundModule?.enabled ?? false;
         }
     }
