@@ -92,7 +92,17 @@ public class StgItemMasterDAO extends BaseDAO{
                         "Saved itemMaster: " + itemMaster.getPartNumber() + "; Warehouse: " + itemMaster.getWarehouse() , logs);
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Record Detail: " + itemMaster , logs);
+            } else if (!isNewRecord) {
+                itemMaster.setrStatus("E");
+
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
+
+                session.update(itemMaster);
+
+                tx.commit();
             }
+
             response = true;
         }
         catch (Exception e) {
