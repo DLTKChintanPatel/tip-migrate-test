@@ -2632,6 +2632,16 @@ public class InterfaceToTipQaDataService {
                 Boolean saveResult = true;
                 Boolean newRecord = null;
                 boolean updateItemMaster = true;
+
+                stgItemMasterDAO.validateItemMaster(stgItemMaster, logId, agentInfo, logs);
+                saveResult = (stgItemMaster.getAgentStat().getValue() != EnumTypes.AGENT_STAT.FAILURE.getValue());
+
+                if(!saveResult) {
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIndentifier, logs);
+                    updateStgItemMaster(stgItemMaster, !saveResult, errorMessage, interfaceAgentLogDTO, uniqueIndentifier, logId, agentInfo, logs);
+                    continue;
+                }
+
                 if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
                     updateItemMaster = false;
                     OracleToQAOptions oracleAgentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
@@ -2774,10 +2784,8 @@ public class InterfaceToTipQaDataService {
                         logger.error(ex);
                     }
                 }
-                stgItemMaster.setrStatus(saveResult ? "C" : "E");
-                ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgItemMaster);
-                interfaceAgentNotificationService.handleAgentNotifications(stgItemMaster, uniqueIndentifier, interfaceAgentLogDTO.getAgentNotifications());
-                stgItemMasterDAO.saveItemMaster(stgItemMaster, false, logId, agentInfo, logs);
+                
+                updateStgItemMaster(stgItemMaster, !saveResult, errorMessage, interfaceAgentLogDTO, uniqueIndentifier, logId, agentInfo, logs);
             }
             response = true;
         } catch (Exception e) {
@@ -2786,6 +2794,14 @@ public class InterfaceToTipQaDataService {
             completeAgentLogForAgent("Item Master", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
+    }
+
+    private void updateStgItemMaster(StgItemMaster stgItemMaster, boolean hasError, String errorMessage, InterfaceAgentLogDTO interfaceAgentLogDTO, String uniqueIndentifier,
+                            long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
+        stgItemMaster.setrStatus(hasError ? "E" : "C");
+        ErrorHandler.handleError(ErrorHandler.getStat(!hasError), errorMessage, stgItemMaster);
+        interfaceAgentNotificationService.handleAgentNotifications(stgItemMaster, uniqueIndentifier, interfaceAgentLogDTO.getAgentNotifications());
+        stgItemMasterDAO.saveItemMaster(stgItemMaster, false, logId, agentInfo, logs, true);
     }
 
     private boolean shouldRunPickList(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
