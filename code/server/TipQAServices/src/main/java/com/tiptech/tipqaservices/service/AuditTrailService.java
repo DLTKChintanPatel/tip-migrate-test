@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.FmeAppr;
 import com.tiptech.tipqadatamodel.domain.FmeRecordHist;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlanHist;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtStdUsedHist;
@@ -255,6 +256,11 @@ public class AuditTrailService {
         tcmInventoryHistTables.put(TcmInventoryRequalification.class, "tcmInventoryPk");
         addMemoAttach(TcmInventoryRequalification.class.getSimpleName(), "REQUALIFICATION_COMMENTS", "commentMtsn", "attachmentGrp");
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.TCM.toString(), tcmInventoryHistTables);
+
+        Map workOrderHistTables = new LinkedHashMap();
+        workOrderHistTables.put(GWorkOrdersAudit.class, "workOrder");
+        addMemoAttach(GWorkOrdersAudit.class.getSimpleName(), "WORK_ORDER_NOTES", "workOrderNoteMtsn", "attachmentGrp");
+        auditTrailTableByModule.put("WO", workOrderHistTables);
     }
     
     private Map<String, List<String>> buildCompositeKeyMap(String compositeKeyFieldName, List<String> compositKeyFieldList) {
@@ -328,6 +334,8 @@ public class AuditTrailService {
                 //Other way of doing the same is to do join with main table of the module
                 long moduleSn = Long.parseLong(moduleParam);
                 criteria.put(auditTrailTables.get(classType), "SRC"+String.valueOf(moduleSn));
+            }else if(auditTrailTables.get(classType).equals("workOrder")){
+                criteria.put(auditTrailTables.get(classType), moduleParam);
             }else{
                 //For rest cases
                 long moduleSn = Long.parseLong(moduleParam);
