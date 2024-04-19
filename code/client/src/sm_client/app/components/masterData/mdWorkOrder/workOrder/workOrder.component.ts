@@ -379,6 +379,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                             }
                             this.domain.selectedListRow.priority = params.priority;
                             this.workOrderData = lodash.cloneDeep(this.domain.selectedListRow);
+                            this.convertDate();
                             this.convertDates(this.workOrderData);
                             this.opStepListGridData = data.woOperationStepsList;
                             this.domain.newRecord = false;
