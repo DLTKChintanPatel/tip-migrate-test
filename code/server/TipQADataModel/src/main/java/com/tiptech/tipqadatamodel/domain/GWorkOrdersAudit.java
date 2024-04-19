@@ -95,7 +95,13 @@ public class GWorkOrdersAudit extends DomainBase{
     private Long approvalMtsn;
     private Long attachGrpAppr;
     private long routeNumber;
-    
+    private String changeEventParentWorkOrder;
+    private String bldInvtAbbrv;
+    private String bldProjAbbvr;
+    private String sasyInvtAbbrv;
+    private String rmInvtAbbrv;
+    private String csInvtAbbrv;
+
     public GWorkOrdersAudit() {
         super();
         setDefaultValues();
@@ -664,6 +670,54 @@ public class GWorkOrdersAudit extends DomainBase{
 
     public void setRouteNumber(long routeNumber) {
         this.routeNumber = routeNumber;
+    }
+
+    public String getChangeEventParentWorkOrder() {
+        return changeEventParentWorkOrder;
+    }
+
+    public void setChangeEventParentWorkOrder(String changeEventParentWorkOrder) {
+        this.changeEventParentWorkOrder = changeEventParentWorkOrder;
+    }
+
+    public String getBldInvtAbbrv() {
+        return bldInvtAbbrv;
+    }
+
+    public void setBldInvtAbbrv(String bldInvtAbbrv) {
+        this.bldInvtAbbrv = bldInvtAbbrv;
+    }
+
+    public String getBldProjAbbvr() {
+        return bldProjAbbvr;
+    }
+
+    public void setBldProjAbbvr(String bldProjAbbvr) {
+        this.bldProjAbbvr = bldProjAbbvr;
+    }
+
+    public String getSasyInvtAbbrv() {
+        return sasyInvtAbbrv;
+    }
+
+    public void setSasyInvtAbbrv(String sasyInvtAbbrv) {
+        this.sasyInvtAbbrv = sasyInvtAbbrv;
+    }
+
+    public String getRmInvtAbbrv() {
+        return rmInvtAbbrv;
+    }
+
+    public void setRmInvtAbbrv(String rmInvtAbbrv) {
+        this.rmInvtAbbrv = rmInvtAbbrv;
+    }
+
+    public String getCsInvtAbbrv() {
+        return csInvtAbbrv;
+    }
+
+    public void setCsInvtAbbrv(String csInvtAbbrv) {
+        this.csInvtAbbrv = csInvtAbbrv;
     }
 
     @Override
