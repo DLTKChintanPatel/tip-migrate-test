@@ -2629,7 +2629,6 @@ public class InterfaceToTipQaDataService {
                 uniqueIndentifier = "Item Master record - Part Number: " + stgItemMaster.getPartNumber() + "; Warehouse: " + stgItemMaster.getWarehouse();
                 String errorMessage = null;
 
-
                 Boolean saveResult = true;
                 Boolean newRecord = null;
                 boolean updateItemMaster = true;
