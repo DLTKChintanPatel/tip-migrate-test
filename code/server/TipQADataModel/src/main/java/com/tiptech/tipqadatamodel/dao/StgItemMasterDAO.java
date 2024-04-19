@@ -61,14 +61,21 @@ public class StgItemMasterDAO extends BaseDAO{
         return queryList(StgItemMaster.class, conditions);
     }
 
-    public Boolean saveItemMaster(StgItemMaster itemMaster, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
+    public Boolean saveItemMaster(StgItemMaster itemMaster, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
+        return saveItemMaster(itemMaster, isNewRecord, logId, agentInfo, logs, false);
+    }
+
+    public Boolean saveItemMaster(StgItemMaster itemMaster, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs, boolean isValidated) throws Exception {
         Boolean response = false;
         Transaction tx = null;
 
 
         Session session = sessionFactory.openSession();
         try {
-            validateItemMaster(itemMaster, logId, agentInfo, logs);
+            if(!isValidated) {
+                validateItemMaster(itemMaster, logId, agentInfo, logs);
+            }
+
             if (itemMaster.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
