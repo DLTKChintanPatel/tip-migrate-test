@@ -41,14 +41,14 @@ export class WOOpStepRelService {
         )
     }
 
-    getListGridColumns(lang: any, planNumber: number) {
+    getListGridColumns(lang: any, planNumber: number, auditTrailRouteRev: number, currentRouteRev: number) {
         let columns: TipGridColumn[] = [
             {
                 "alignment":     'center', //can edit
                 "dataField":     'stepOrder',
                 "dataType":      'number',
                 "caption":       lang.STEP_ORDER,
-                "allowEditing":  planNumber == 0,
+                "allowEditing":  (planNumber == 0 && auditTrailRouteRev == currentRouteRev),
                 "cssClass":      planNumber != 0 ? 'readonly' : null,
                 "editorOptions": {
                     "max": 9999999999,
@@ -59,7 +59,7 @@ export class WOOpStepRelService {
                 "alignment":    'center', //can edit
                 "dataField":    'stepOrderDesc',
                 "caption":      lang.STEP_ORDER_DESCRIPTION,
-                "allowEditing": planNumber == 0,
+                "allowEditing": (planNumber == 0 && auditTrailRouteRev == currentRouteRev),
                 "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
@@ -67,7 +67,7 @@ export class WOOpStepRelService {
                 "dataField":     'stepOrderSub',
                 "dataType":      'number',
                 "caption":       lang.SUB_STEP_ORDER,
-                "allowEditing":  planNumber == 0,
+                "allowEditing":  (planNumber == 0 && auditTrailRouteRev == currentRouteRev),
                 "cssClass":      planNumber != 0 ? 'readonly' : null,
                 "editorOptions": {
                     "max": 9999999999,
@@ -172,7 +172,7 @@ export class WOOpStepRelService {
                 "alignment":    'center', //can edit
                 "dataField":    'deptCode',
                 "caption":      lang.DEPARTMENT_CODE,
-                "allowEditing": planNumber == 0,
+                "allowEditing": (planNumber == 0 && auditTrailRouteRev == currentRouteRev),
                 "cssClass":     planNumber != 0 ? 'readonly' : null,
                 "editCellTemplate": 'findFormDataEditTemplate',
                 "cellTemplate": "findFormDataViewTemplate",
@@ -181,7 +181,7 @@ export class WOOpStepRelService {
                 "alignment":    'center', //can edit
                 "dataField":    'workCenter',
                 "caption":      lang.WORK_CENTER,
-                "allowEditing": planNumber == 0,
+                "allowEditing": (planNumber == 0 && auditTrailRouteRev == currentRouteRev),
                 "cssClass":     planNumber != 0 ? 'readonly' : null,
                 "editCellTemplate": 'findFormDataEditTemplate',
                 "cellTemplate": "findFormDataViewTemplate",
@@ -191,28 +191,28 @@ export class WOOpStepRelService {
                 "dataField":    'reworkStep', //can edit
                 "caption":      lang.REWORK_STEP,
                 //dataType: 'boolean',
-                "allowEditing": planNumber == 0,
+                "allowEditing": (planNumber == 0 && auditTrailRouteRev == currentRouteRev),
                 "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
                 "alignment":    'center', //can edit
                 "dataField":    'reworkType',
                 "caption":      lang.REWORK_TYPE,
-                "allowEditing": planNumber == 0,
+                "allowEditing": (planNumber == 0 && auditTrailRouteRev == currentRouteRev),
                 "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
                 "alignment":    'center', //can edit
                 "dataField":    'operationHours',
                 "caption":      lang.OPERATION_HOURS,
-                "allowEditing": planNumber == 0,
+                "allowEditing": (planNumber == 0 && auditTrailRouteRev == currentRouteRev),
                 "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
                 "alignment":    'center', //can edit
                 "dataField":    'altOperation',
                 "caption":      lang.ALTERNATE_OPERATION,
-                "allowEditing": planNumber == 0,
+                "allowEditing": (planNumber == 0 && auditTrailRouteRev == currentRouteRev),
                 "cssClass":     planNumber != 0 ? 'readonly' : null,
                 "lookup":    {
                     "dataSource": [
@@ -227,14 +227,14 @@ export class WOOpStepRelService {
                 "alignment":    'center', //can edit
                 "dataField":    'priorityOverrideType',
                 "caption":      lang.PRIORITY_OVERRIDE_TYPE,
-                "allowEditing": planNumber == 0,
+                "allowEditing": (planNumber == 0 && auditTrailRouteRev == currentRouteRev),
                 "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
                 "alignment":    'center', //can edit
                 "dataField":    'processCode',
                 "caption":      lang.PROCESS_CODE,
-                "allowEditing": planNumber == 0,
+                "allowEditing": (planNumber == 0 && auditTrailRouteRev == currentRouteRev),
                 "cssClass":     planNumber != 0 ? 'readonly' : null,
                 "editCellTemplate": 'findFormDataEditTemplate',
                 "cellTemplate": "findFormDataViewTemplate",
@@ -243,7 +243,7 @@ export class WOOpStepRelService {
                 "alignment":    'center', //can edit
                 "dataField":    'toolNum',
                 "caption":      lang.TOOL_NUMBER,
-                "allowEditing": planNumber == 0,
+                "allowEditing": (planNumber == 0 && auditTrailRouteRev == currentRouteRev),
                 "cssClass":     planNumber != 0 ? 'readonly' : null,
                 "editCellTemplate": 'findFormDataEditTemplate',
                 "cellTemplate": "findFormDataViewTemplate",
@@ -252,7 +252,7 @@ export class WOOpStepRelService {
                 "alignment":    'center', //can edit
                 "dataField":    'skillLevel',
                 "caption":      lang.SKILL_LEVEL,
-                "allowEditing": planNumber == 0,
+                "allowEditing": (planNumber == 0 && auditTrailRouteRev == currentRouteRev),
                 "cssClass":     planNumber != 0 ? 'readonly' : null,
                 "editCellTemplate": 'findFormDataEditTemplate',
                 "cellTemplate": "findFormDataViewTemplate",
@@ -374,7 +374,7 @@ export class WOOpStepRelService {
                 "alignment":     'center',
                 "dataField":     'mfgPercentageCmplt',
                 "caption":       lang.MFG_PERCENTAGE_COMPLETE,
-                "allowEditing":  planNumber == 0,
+                "allowEditing":  (planNumber == 0 && auditTrailRouteRev == currentRouteRev),
                 "cssClass":      planNumber != 0 ? 'readonly' : null,
                 "editorOptions": {
                     "max": 100,
