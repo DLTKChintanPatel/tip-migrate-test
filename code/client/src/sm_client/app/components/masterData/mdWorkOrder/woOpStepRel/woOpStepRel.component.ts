@@ -1035,5 +1035,49 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         return true;
     }
 
+    allowFirst(): boolean {
+        return this.auditTrailRouteRev > 1;
+    }
+
+    allowPrev(): boolean {
+        return this.auditTrailRouteRev > 1;
+    }
+
+    allowNext(): boolean {
+        return this.auditTrailRouteRev < this.domain.selectedListRow.routeRev;
+    }
+
+    allowLast(): boolean {
+        return this.auditTrailRouteRev < this.domain.selectedListRow.routeRev;
+    }
+
+    firstRouteRevision(): void {
+        this.auditTrailRouteRev = 1;
+        this.getRouteCodeData(true);
+        this.isAttachmentBarViewOnly();
+    }
+
+    prevRouteRevision(): void {
+        this.auditTrailRouteRev = this.auditTrailRouteRev - 1;
+        this.getRouteCodeData(true);
+        this.isAttachmentBarViewOnly();
+    }
+
+    nextRouteRevision(): void {
+        this.auditTrailRouteRev = this.auditTrailRouteRev + 1;
+        this.getRouteCodeData(true);
+        this.isAttachmentBarViewOnly();
+    }
+
+    lastRouteRevision(): void {
+        this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
+        this.getRouteCodeData(true);
+        this.isAttachmentBarViewOnly();
+    }
+
+    isAttachmentBarViewOnly(): void {
+        this.stepOrderAttachSettings.isViewOnly = this.domain.screenIsViewOnly || this.viewOnly || (this.auditTrailRouteRev != this.domain.selectedListRow.routeRev);
+        this.setupAttachBars(this.stepOrderAttachSettings);
+    }
     
 }
