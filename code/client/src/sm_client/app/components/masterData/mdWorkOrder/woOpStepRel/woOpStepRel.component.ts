@@ -507,7 +507,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
     getListGridConfigs(): TipGridConfig<WoOpStepResultTextDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.workOrderStepGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.woOpStepRelService.getListGridColumns(this.vari[0], this.domain.selectedListRow.planNumber);
+        gridConfig.columns = this.woOpStepRelService.getListGridColumns(this.vari[0], this.domain.selectedListRow.planNumber, this.auditTrailRouteRev, this.domain.selectedListRow.routeRev);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling.mode = "standard";
@@ -865,7 +865,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
 
     showFindFormEllipses(options: any): boolean {
-        return options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly
+        return options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly && this.auditTrailRouteRev == this.domain.selectedListRow.routeRev;
     }
 
     getOperationCodes(): Promise<void> {
@@ -994,7 +994,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
     isStepOrderNotesDisable(): boolean {
-        return  this.viewOnly || this.domain.active == false || this.domain.screenIsViewOnly == true || (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus == 'C' )) || !this.canEditSteps() || (this.selectedStep && this.selectedStep.fromHost == 'T' && !this.allowEditRouteFromHost)
+        return  this.viewOnly || this.domain.active == false || this.domain.screenIsViewOnly == true || (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus == 'C' )) || !this.canEditSteps() || (this.selectedStep && this.selectedStep.fromHost == 'T' && !this.allowEditRouteFromHost) || (this.auditTrailRouteRev != this.domain.selectedListRow.routeRev);
      }
 
     updateDmWhereUsedList(): void {
