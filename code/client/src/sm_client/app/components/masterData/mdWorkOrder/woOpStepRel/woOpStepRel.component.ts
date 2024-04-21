@@ -26,6 +26,7 @@ import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import NonconformanceService from "../../../nonconformance/nonconformance.service";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
+import dxDataGrid from "devextreme/ui/data_grid";
 
 
 @Component({
@@ -205,7 +206,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             this.allowEditRouteFromHost = true;
         }
         this.opStepListGridData = [];
-        this.getRouteCodeData();
+        this.getRouteCodeData(false);
         this.opRecordedEdited = false;
         this.opNewRecord = false;
         this.newRec = 0;
@@ -830,7 +831,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
 
-    getRouteCodeData(): void {
+    getRouteCodeData(isFromNavigation: boolean): void {
         if (this.domain.selectedListRow && this.auditTrailRouteRev <= this.domain.selectedListRow.routeRev && this.auditTrailRouteRev != null) {
             let params: WoOpStepRelRequestDTO = {
                 "workOrder":    this.domain.selectedListRow.workOrder,
@@ -847,6 +848,10 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                     } else {
                         this.opStepListGridData = data.woOpStepList;
                         this.opStepListGridDataCopy = lodash.cloneDeep(this.opStepListGridData);
+                        if(isFromNavigation) {
+                            let dataGrid: dxDataGrid = this.woOpStepGridComponent.getGridInstance();
+                            dataGrid.refresh();
+                        }
                     }
                 });
         }
