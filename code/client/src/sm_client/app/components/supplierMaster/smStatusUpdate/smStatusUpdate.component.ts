@@ -197,7 +197,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             $log.info('onInitNewRow', e);
             e.data.loginid = this.userData.loginId;
             e.data.businessUnit = this.userData.businessUnit;
-            if(isNullOrEmpty(this.suppliermasterSelectedRow.siteCode)) {
+            if(this.userData.businessUnitObj.activateSupplierBySiteCode === 'F') {
                 e.data.siteCode = this.userData.businessUnitObj.defaultSiteCode;
             } else {
                 e.data.siteCode = this.suppliermasterSelectedRow.siteCode;
@@ -255,7 +255,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
         $log.info("rowData: " + rowData);
         this.smSupStatusGrid.getGridInstance().saveEditData().then(() => {
             if (rowData) {
-                if(isNullOrEmpty(this.suppliermasterSelectedRow.siteCode)) {
+                if(this.userData.businessUnitObj.activateSupplierBySiteCode === 'F') {
                     rowData.siteCode = this.userData.businessUnitObj.defaultSiteCode;
                 } else {
                     rowData.siteCode = this.suppliermasterSelectedRow.siteCode;
