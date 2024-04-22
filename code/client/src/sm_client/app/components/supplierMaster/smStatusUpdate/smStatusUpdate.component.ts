@@ -20,6 +20,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import dxDataGrid, { EditorPreparingEvent, InitNewRowEvent, RowInsertedEvent, RowInsertingEvent, RowRemovedEvent } from 'devextreme/ui/data_grid';
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 
 @Component({
@@ -196,7 +197,11 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             $log.info('onInitNewRow', e);
             e.data.loginid = this.userData.loginId;
             e.data.businessUnit = this.userData.businessUnit;
-            e.data.siteCode = this.suppliermasterSelectedRow.siteCode;
+            if(isNullOrEmpty(this.suppliermasterSelectedRow.siteCode)) {
+                e.data.siteCode = this.userData.businessUnitObj.defaultSiteCode;
+            } else {
+                e.data.siteCode = this.suppliermasterSelectedRow.siteCode;
+            }
         };
         gridConfig.onRowInserting = (e: RowInsertingEvent<SupplierStatusDTO, SupplierStatusDTO>) => {
             $log.info('onRowInserting', e);
@@ -250,7 +255,11 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
         $log.info("rowData: " + rowData);
         this.smSupStatusGrid.getGridInstance().saveEditData().then(() => {
             if (rowData) {
-                rowData.siteCode = this.suppliermasterSelectedRow.siteCode;
+                if(isNullOrEmpty(this.suppliermasterSelectedRow.siteCode)) {
+                    rowData.siteCode = this.userData.businessUnitObj.defaultSiteCode;
+                } else {
+                    rowData.siteCode = this.suppliermasterSelectedRow.siteCode;
+                }
                 let request: SupplierStatusUpdateRequestDTO = {
                     "loginId":                     this.userData.loginId,
                     "businessUnit":                this.userData.businessUnit,
