@@ -22,7 +22,7 @@
 
 <ng-template #revisedByViewTemplate let-options="options">
     <div class="cell-findform-editbox">
-        {{options.data.revisedBy}}
-        <i *ngIf="options.data.revisedBy" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownRevisedBy(options.rowIndex)"></i>
+        {{options?.value}}
+        <i *ngIf="options.data.revisedBy" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownRevisedBy(options?.value)"></i>
     </div>
 </ng-template>
