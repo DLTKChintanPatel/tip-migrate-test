@@ -260,7 +260,7 @@ public class AuditTrailService {
         Map workOrderHistTables = new LinkedHashMap();
         workOrderHistTables.put(GWorkOrdersAudit.class, "workOrder");
         addMemoAttach(GWorkOrdersAudit.class.getSimpleName(), "WORK_ORDER_NOTES", "workOrderNoteMtsn", "attachmentGrp");
-        auditTrailTableByModule.put("WO", workOrderHistTables);
+        auditTrailTableByModule.put("G", workOrderHistTables);
     }
     
     private Map<String, List<String>> buildCompositeKeyMap(String compositeKeyFieldName, List<String> compositKeyFieldList) {
