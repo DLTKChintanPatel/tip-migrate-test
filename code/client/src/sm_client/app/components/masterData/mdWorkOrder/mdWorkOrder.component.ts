@@ -442,7 +442,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
     showWoAuditTrails(): void {
         this.auditTrailComponent.loadComponent()
             .then(element => {
-                element.showAuditTrail("WO", this.domain.selectedListRow.workOrder, this.domain.selectedListRow.businessUnit);
+                element.showAuditTrail("G", this.domain.selectedListRow.workOrder, this.domain.selectedListRow.businessUnit);
             })
     }
     
