@@ -1753,14 +1753,14 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         }
         this.onFlag = true;
         this.externalApiEnabled = lodash.get(this, "userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt", "F") == "T";
-        this.$deferredObservable = new Subject<DeferredReturnVal>();
+        
         if (this.userData.businessUnitObj?.activateTimeCharging != "T") {
             let val = {
                 "userId":    this.userId,
                 "message":   null,
                 "clockedOn": false
             };
-            this.resolveDeferredObservable(val);
+            return Promise.resolve(val);
         } else if (!this.sfeDomain) {
             let t = this.lang[0].PROGRAM_ERROR;
             this.warningMessage = t.replace('%1%', 'Domain not provided for clock operation');
@@ -1770,23 +1770,22 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             this.doExtendChecks = this.doExtendChecks;
             this.getState(multiFlag);
         }
-        return this.$deferredObservable;
+        return Promise.resolve({});
     }
 
     clockOff(groupManagementInfo) {
         this.onFlag = false;
-        this.$deferredObservable = new Subject<DeferredReturnVal>();
         if (this.userData.businessUnitObj?.activateTimeCharging != "T") {
             let val = {
                 "userId":     this.userId,
                 "message":    null,
                 "clockedOff": false
             };
-            this.resolveDeferredObservable(val);
+            return Promise.resolve(val);
         } else {
             this.getState(false, false, groupManagementInfo);
         }
-        return this.$deferredObservable;
+        return Promise.resolve({});
     }
 
     listGetGridConfig() {
@@ -2193,9 +2192,9 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         this.userData = userData ? userData : this.userData;
         if (this.userData.businessUnitObj?.allowClockMultipleOp == 'T') {
             //Run multi
-            return firstValueFrom(this.clockOn(true));
+            return this.clockOn(true);
         } else {
-            return firstValueFrom(this.clockOn());
+            return this.clockOn();
         }
     }
     
@@ -2212,7 +2211,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         this.setSfeDomain(domain);
         this.setUserId(userId);
         this.userData = userData;
-        return firstValueFrom(this.clockOff(groupManagementInfo));
+        return this.clockOff(groupManagementInfo);
     }
     
     runMultiClock(userData, domain, isForExternalDataSend: boolean = false, fromAppHeader: boolean = false, clockOnFromGroupManagement: boolean = false) {
