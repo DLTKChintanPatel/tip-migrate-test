@@ -323,6 +323,7 @@ public class AgentLog {
 
         try {
             List<String> logTraceList = StringHelper.splitEquallyWithRegex(logTrace, "\n", LOG_TRACE_SIZE_LIMIT);
+            Collections.reverse(logTraceList);// as we are showing logs in reverse order
 
             if (logOption != null && (logOption.getIntValue() > logLevel.getValue()) ) {
                 Date currentDBDate =  dateUtils.getCurrentUTCDate();
