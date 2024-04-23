@@ -64,14 +64,14 @@ export class NcTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'taskDesc',
                 "caption":      lang["TASK_CODE_DESC"],
-                "allowEditing": (ncPwAdmin.allowEditDescTaskPlanTemp == 'T') ? true : false,
+                "allowEditing": (ncPwAdmin.allowEditDescTaskPlanTemp == 'T') && !(ncRecord.ncStatus == 'WCL' && ncPwAdmin.allowEditKeyTaskData == 'T'),
                 "cssClass":     (ncPwAdmin.allowEditDescTaskPlanTemp == 'F') ? 'readonly' : ''
             },
             {
                 "alignment":        'center',
                 "dataField":        'taskSequence',
                 "caption":          lang["TASK_SEQUENCE"],
-                "allowEditing":     ncPwAdmin?.allowTaskPlanSequence == "T" ? true : false,
+                "allowEditing":     ncPwAdmin?.allowTaskPlanSequence == "T" && !(ncRecord.ncStatus == 'WCL' && ncPwAdmin.allowEditKeyTaskData == 'T'),
                 "editCellTemplate": "taskSequenceEditTemplate"
             },
             {
@@ -127,7 +127,7 @@ export class NcTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'assignTo',
                 "caption":      lang["ASSIGNED_TO"],
-                "allowEditing": ncPwAdmin.allowEditAssignedTo == "T" && (ncRecord.ncStatus == 'WCL' && ncPwAdmin.allowEditKeyTaskData == 'T') || ncPwAdmin.allowEditKeyTaskData != 'T',
+                "allowEditing": ncPwAdmin.allowEditAssignedTo == "T" && !(ncRecord.ncStatus == 'WCL' && ncPwAdmin.allowEditKeyTaskData == 'T'),
                 "cellTemplate": "assignToViewTemplate",
                 "editCellTemplate": "assignToEditTemplate"
             },
@@ -152,14 +152,14 @@ export class NcTaskPlanService {
                 "dataField":    'dateActionDue',
                 "caption":      lang["DATE_ACTION_DUE"],
                 "dataType":     "date",
-                "allowEditing": true
+                "allowEditing": !(ncRecord.ncStatus == 'WCL' && ncPwAdmin.allowEditKeyTaskData == 'T')
             },
             {
                 "alignment":    'center',
                 "dataField":    'dateExtended',
                 "caption":      lang["DATE_EXTENDED"],
                 "dataType":     "date",
-                "allowEditing": true
+                "allowEditing": !(ncRecord.ncStatus == 'WCL' && ncPwAdmin.allowEditKeyTaskData == 'T')
             },
             {
                 "alignment":    'center',

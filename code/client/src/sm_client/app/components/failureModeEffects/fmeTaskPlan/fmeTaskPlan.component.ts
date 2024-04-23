@@ -253,6 +253,13 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     };
                 }
             }
+
+            e.editorOptions.onFocusIn = () => {
+                if (e.editorName === 'dxTextBox' && this.isModified) {
+                    this.saveButtonClick();
+                }
+                
+            };
         };
         gridConfig.onEditingStart = ( e ) => {
             if ( e.data ) {
@@ -336,6 +343,21 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         };
         gridConfig.customizeColumns = (columns) => {
             // Do nothing on purpose; this is to override the default grid behavior which breaks bands.
+        };
+
+        gridConfig.onFocusedCellChanged = (e) => {
+            if ( this.isModified && (e.column.dataField === 'assignTo' || e.column.dataField === 'preventionControl' 
+                || e.column.dataField === 'failureMode' || e.column.dataField === 'detectionControl') ) {
+                 this.saveButtonClick();
+            }
+        };
+
+        gridConfig.onKeyDown = (e) => {
+            $log.info('onKeyDown', e.event.key);
+            if (e.event.key == 'Enter' || e.event.key == 'Tab') {
+                e.handled = true;
+                this.saveButtonClick();
+            }
         };
 
         gridConfig.stateStoring = this.fmeTaskPlanGridHelper.initGridStateStoring();

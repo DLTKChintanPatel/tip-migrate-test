@@ -925,15 +925,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 hostRoutingList.put(routeId, new HashMap<>());
             }
             if(!hostRoutingList.get(routeId).containsKey(operationId)){
-                StgRouting stgRouting = new StgRouting();
-                stgRouting.generateDefaultValues(agentInfo);
-                stgRouting.setRoutingSequenceId(1L);
-                stgRouting.setSupersedePrev("F");
-                stgRouting.setLaunchExternalType("N");
-                stgRouting.setAltOperation("N");
-                stgRouting.setRouteType("S");
-                stgRouting.setRouteReleased("F");
-                stgRouting.setRouteNumber(1L);
+                StgRouting stgRouting = interfaceD365ViewsToTipQaDAO.populateDefaultValuesForStgRouting(agentInfo);
                 hostRoutingList.get(routeId).put(operationId, stgRouting);
             }
             StgRouting stgRouting = interfaceD365ViewsToTipQaDAO.populateRoutingFromJSON(EnumTypes.D365_AGENT_TABLE.ROUTE_OPERATION, hostRoutingList.get(routeId).get(operationId), routeOperation);

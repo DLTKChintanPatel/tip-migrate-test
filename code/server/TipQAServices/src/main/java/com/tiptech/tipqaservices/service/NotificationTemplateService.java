@@ -1976,8 +1976,10 @@ public class NotificationTemplateService {
                     getDateString(caRecord.getDateModified()));
             text = text.replace(generateKeyForFields("CORRECT.BUSINESS_UNIT"), caRecord.getBusinessUnit());
             text = text.replace(generateKeyForFields("CORRECT.CA_SUMMARY"), sanitizeString(caRecord.getCaSummary()));
-            text = text.replace(generateKeyForFields("CORRECT.DATE_RESPONSE_DUE"),
+            text = text.replace(generateKeyForFields("CORRECT.CA_DATE_REQ"),
                     getDateString(caRecord.getCaDateReq()));
+            text = text.replace(generateKeyForFields("CORRECT.CA_EXTENSION"),
+                    getDateString(caRecord.getCaExtension()));
             if (!isNull(caTaskPlan)) {
                 text = text.replace(generateKeyForFields("CA_TASK_PLAN.DATE_EXTENDED"),
                         getDateString(caTaskPlan.getDateExtended()));

@@ -30,6 +30,7 @@ import { ExtendedRskRecord, RiskManagementDomain, RskData } from '../riskManagem
 import { RiskManagementService } from '../riskManagement.svc';
 import { RiskManagementCommonController } from '../riskManagementCommon.controller';
 import { RskApprovalsService } from './rskApprovals.svc';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 interface RskApprovalsData extends RskData {
     descriptionText?: string;
@@ -591,6 +592,8 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
     updateDmWhereUsedList(): void {
         this.updateCommentsAttachment.settings.prevAttachGrp = this.previousAttachmentGrp;
         this.updateCommentsAttachment.settings.attachmentGrp = this.rskRecord.attachGrpAppr;
+        this.updateCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.rskRecord.rskPn,
+            null, "Approval Comments", this.rskRecord.rsksn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
 }

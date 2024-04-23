@@ -101,7 +101,7 @@
                     *ngIf="domain.isFromChUIConfig || (commentView && commentView.length > 0)">
                     <div *ngFor="let element of commentView"
                         class="tip-ui-sortable-item {{element.width}}"
-                        [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
+                        [ngClass]="{'col-xs-12 col-sm-6 col-md-4  col-lg-3': element.width == null && element.isVisible,'form-group':element.isVisible}" >
                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
@@ -319,7 +319,7 @@
     </div>
 </ng-template>
 
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-zoom-memo-form [lang]="vari[0]" *ngIf="zoomMemoFormComponent.componentLoaded"></tip-zoom-memo-form>
 
 <!-- <tipreassigneefindform lang='vari[0]' pagescope='vm' *ngIf='domain.findFormLoaded.tipreassigneefindform'></tipreassigneefindform>
 <tipinfodrilldownform lang='vari[0]' pagescope='vm' *ngIf='domain.findFormLoaded.tipinfodrilldownform'></tipinfodrilldownform> -->

@@ -55,6 +55,7 @@ import { WorkOrderQueryResult } from 'src/sm_client/app/common/dataservice/dto/w
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
 import { isValueInList } from 'src/sm_client/app/utils/listUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'tc-detail',
@@ -1089,6 +1090,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
 
         if ( opFilter || tiOnlyFilter || tiMissingFilter || partFilter || lotCodeFilter || serialNumberFilter || heatCodeFilter || dateCodeFilter || receiverFilter || traceCodeFilter || workOrderFilter ) {
+            self.domain.prevComboFilterAppliedOnLowerLevelGrid = true;
             comboFilter = [];
             if ( opFilter ) {
                 comboFilter.push( opFilter );
@@ -1124,11 +1126,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 comboFilter.push( workOrderFilter );
             }
         }
+        
         if ( !self.massDataEntry ) {
             let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
             if ( dataGrid && comboFilter ) {
                 dataGrid.filter( comboFilter );
-            } else if ( dataGrid && dataGrid.getDataSource() && !comboFilter ) {
+            } else if ( dataGrid && dataGrid.getDataSource() && !comboFilter && self.domain.prevComboFilterAppliedOnLowerLevelGrid ) {
+                self.domain.prevComboFilterAppliedOnLowerLevelGrid = false;
                 dataGrid.clearFilter();
             }
         } else {
@@ -1256,6 +1260,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
              
              e.component.endUpdate();
+             this.domain.tcLowerLevelListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
        
@@ -1586,7 +1591,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        };
 
 
-        gridConfig.stateStoring = this.tcLowerLevelListGridHelper?.initGridStateStoring();
+        gridConfig.stateStoring = this.tcLowerLevelListGridHelper?.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.tcLowerLevelListGridHelper?.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
@@ -2907,7 +2912,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         } else {
                             selectedRow = this.domain.tcLowerLevelList[this.currentRecordIndex - 1];
                         }
-                        dataGrid.selectRows( [ selectedRow.id ], false );
+                        if (!isNullOrUndefined(selectedRow)) {
+                            dataGrid.selectRows( [ selectedRow.id ], false );
+                        }
                     }
                 } else {
                     this.domain.currentLowerRecord = lodash.cloneDeep(this.currentLowerRecordOrig);
@@ -6186,6 +6193,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     addCustomElementColumnsToLowerLevelGrid() {
         let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
         let columns: any = this.tcDetailService.getLowerLevelGridColumns(this.vari[0], true, this.domain);
+        dataGrid.beginUpdate();
+        let state = dataGrid.state();
 
         if (this.lowerLevelView) {
             let customElementIds = this.domain.lowerLevelCustomElementIds;
@@ -6270,9 +6279,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             });
         }
 
-        let state = dataGrid.state();
         dataGrid.option("columns", columns);
         dataGrid.state(state);
+        dataGrid.endUpdate();
         dataGrid.refresh();
     }
 
@@ -6605,6 +6614,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if (upperLevelAttachment) {
             upperLevelAttachment.settings.prevAttachGrp = upperLevelAttachment.settings.attachmentGrp;
             upperLevelAttachment.settings.attachmentGrp = this.snUpperLevel.attachmentGrp;
+            upperLevelAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.snUpperLevel.ulPartNumber,
+                null, "Upper Level Comments", null);
             TipAttachmentBarComponent.updateDmWhereUsedList([upperLevelAttachment]);
         }
     }
@@ -6622,6 +6633,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         attachmentGrp: savedLowerLevel.attachmentGrp,
                         moduleType:    lowerLevelAttachment.settings.moduleType,
                         businessUnit:  lowerLevelAttachment.settings.businessUnit,
+                        partAssetNum:  savedLowerLevel.llPartNumber,
+                        attachBarName: "Lower Level Comments",
                     });
                 }
             }

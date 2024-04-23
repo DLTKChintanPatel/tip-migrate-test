@@ -224,8 +224,10 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
         item.usingNcTraceValue = item.usingNcTrace == 'T' ? true : false;
         item.pventClsWOpnNcValue = item.pventClsWOpnNc == 'T' ? true : false;
         item.reqNcIfValidValue = item.reqNcIfValid == 'T' ? true : false;
-        item.chTypeExt.allowAssociationExistingCaValue = item.chTypeExt.allowAssociationExistingCa == 'T' ? true : false;
 
+        if(item.chTypeExt) {
+            item.chTypeExt.allowAssociationExistingCaValue = item.chTypeExt.allowAssociationExistingCa == 'T' ? true : false;
+        }
         //General Code Usage tab
         item.useCustomerToPartRelValue = item.useCustomerToPartRel == 'T' ? true : false;
         item.chShowCcDescValue = item.chShowCcDesc == 'T' ? true : false;
@@ -257,7 +259,9 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
         item.forceReassignCommentValue = item.forceReassignComment == 'T' ? true : false;
         item.resetEscIfReassignValue = item.resetEscIfReassign == 'T' ? true : false;
         item.alwEditWoRevPopupValue = item.alwEditWoRevPopup == 'T' ? true : false;
-        item.chTypeExt.allowAssociationExistingCa = item.chTypeExt.allowAssociationExistingCa/*  == 'T' ? 'T' : 'F' */;
+        if(item.chTypeExt) {
+            item.chTypeExt.allowAssociationExistingCa = item.chTypeExt.allowAssociationExistingCa/*  == 'T' ? 'T' : 'F' */;
+        }
     }
 
     convertDataForServer(item: ChType): void {

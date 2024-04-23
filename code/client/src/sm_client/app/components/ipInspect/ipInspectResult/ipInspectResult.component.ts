@@ -52,6 +52,7 @@ import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-
 import { LinkedNcDTO } from 'src/sm_client/app/common/dataservice/dto/linkedNcDTO.model';
 import { TipUidFormComponent } from '../../common/uidForm/tipUidForm.component';
 import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 
 export interface ExtendedInspectionCriteriaDTO extends InspectionCriteriaDTO {
@@ -455,6 +456,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.ipInspectResultgridCanEdit = (this.canEditIP() && this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T');
                 this.checkNcWorkFlowValidation();
                 this.checkToDisableIpCompletionButtons();
+                this.setMeasurementFailed(this.specificCriteriaDTOList);
             } );
         } else {
             return Promise.resolve();
@@ -2491,7 +2493,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
             let criteriaHasNoChildNcsn = lodash.isUndefined( c.childNcsn ) || c.childNcsn == null || c.childNcsn <= 0;
             //return c.defectCode && c.failQty > 0 && ( criteriaHasNoChildNcsn || serialAvailable ) && !c.failed; //JPC 4/6/16 ID#31949
-            if (c.failQty > 0 && ( criteriaHasNoChildNcsn || serialAvailable )) {
+            if (c.failQty > 0 && (criteriaHasNoChildNcsn || serialAvailable) 
+                && (c.isMeasurementFailed || (c.measurementType == 'A' && c.attribute == 'FAIL'))) {
                 failedCriteriaTemp.push(c);
             }
         } );
@@ -4200,6 +4203,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let dmAttachmentBarComponent = this.traceableRecord ? this.inspectorRemarksAttach : this.inspectorRemarks;
         dmAttachmentBarComponent.settings.prevAttachGrp = dmAttachmentBarComponent.settings.attachmentGrp;
         dmAttachmentBarComponent.settings.attachmentGrp = this.inspectionData.ipRec.attachmentGrp;
+        dmAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow.partNumber, null, "Inspector Remarks", this.domain.ipSelectRow.ipsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
     }
 }

@@ -93,7 +93,7 @@ import com.tiptech.tipqaservices.dto.GtInventoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.GtInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtInventoryTransListRequestDTO;
 import com.tiptech.tipqaservices.dto.GtInventoryTransListResponseDTO;
-import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
@@ -156,7 +156,6 @@ import javax.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 

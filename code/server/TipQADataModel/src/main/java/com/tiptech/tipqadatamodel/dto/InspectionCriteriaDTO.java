@@ -111,13 +111,15 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private String critIs100PctRequired;
     private String actionCode;
     private String findingCode;
-
     private String accountability;
+    private String ncStatus;
+    private String ncNumber;
     
     //field for Lot Certification Letters Report
     private BigDecimal minMeasure;
     private BigDecimal maxMeasure;
     private BigDecimal avgMeasure;
+    private BigDecimal stddev;
 
     public long getIpNumResultPk() {
         return ipNumResultPk;
@@ -866,6 +868,22 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
         this.accountability = accountability;
     }
 
+    public String getNcStatus() {
+        return ncStatus;
+    }
+
+    public void setNcStatus(String ncStatus) {
+        this.ncStatus = ncStatus;
+    }
+
+    public String getNcNumber() {
+        return ncNumber;
+    }
+
+    public void setNcNumber(String ncNumber) {
+        this.ncNumber = ncNumber;
+    }
+
     public BigDecimal getMinMeasure() {
         return minMeasure;
     }
@@ -888,6 +906,14 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     public void setAvgMeasure(BigDecimal avgMeasure) {
         this.avgMeasure = avgMeasure;
+    }
+
+    public BigDecimal getStddev() {
+        return stddev;
+    }
+
+    public void setStddev(BigDecimal stddev) {
+        this.stddev = stddev;
     }
 
     @Override

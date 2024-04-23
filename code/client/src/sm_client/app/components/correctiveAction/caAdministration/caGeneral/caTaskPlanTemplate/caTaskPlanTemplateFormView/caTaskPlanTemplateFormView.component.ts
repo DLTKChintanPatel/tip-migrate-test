@@ -31,6 +31,8 @@ import { CaTaskPlanTemplateNameRequestDTO } from 'src/sm_client/app/common/datas
 import { CaTaskPlanCaCodeTemplateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanCaCodeTemplateDeleteRequestDTO.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { DmWhereUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model';
 
 @Component({
     selector: 'ca-task-plan-template-form-view',
@@ -187,7 +189,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             canShowProprietary:  true,
             businessUnit:        lodash.get(this.selectedRelation, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.selectedRelation, 'attachGrpTaskPlan', 0),
-            viewingDoc:          false
+            viewingDoc:          false,
+            whereUsedModule:     "CA"
         };
         this.setupAttachBars(this.caCodeAttachmentSettings);
     }
@@ -767,8 +770,35 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                     attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
                     moduleType:    this.caCodeAttachment.settings.moduleType,
                     businessUnit:  this.caCodeAttachment.settings.businessUnit,
+                    paramTypeCode: null,
+                    partAssetNum: null,
+                    critTaskSerial: savedRow.correctCode,
+                    attachBarName: "Corrective Action/Preventive Action",
+                    seqSuppNum: null,
+                    whereUsedModule: "CA"
                 });
-            }
+            } else if(prevRow && prevRow.attachGrpTaskPlan > 0 && prevRow.attachGrpTaskPlan == savedRow.attachGrpTaskPlan
+                && prevRow.correctCode != savedRow.correctCode) {
+                    let req: DmWhereUsedRequestDTO = {
+                        dmWhereUsedDTOList: [{
+                            prevAttachGrp: prevRow.attachGrpTaskPlan,
+                            attachmentGrp: savedRow.attachGrpTaskPlan,
+                            moduleType:    this.caCodeAttachment.settings.moduleType,
+                            businessUnit:  this.caCodeAttachment.settings.businessUnit,
+                            paramTypeCode: null,
+                            partAssetNum: null,
+                            critTaskSerial: savedRow.correctCode,
+                            attachBarName: "Corrective Action/Preventive Action",
+                            seqSuppNum: null   ,
+                            whereUsedModule: "CA" 
+                        }]
+                    }
+                    this.caTaskPlanTemplateFormViewService.updateDmWhereUsedList(req).subscribe(data => {
+                        if(data.message) {
+                            this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+                        }
+                    });  
+                }  
         };
         TipAttachmentBarComponent.updateDmWhereUsedList([this.caCodeAttachment]);
     }

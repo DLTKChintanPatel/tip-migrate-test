@@ -16,6 +16,7 @@ import { copyProperties, isNullOrEmpty, isObjectNullOrEmpty } from "src/sm_clien
 import { CmTypeDomain } from "./cmType.domain";
 import { CmTypeService } from "./cmType.svc";
 import { CmTypeCommonController } from "./cmTypeCommon.controller";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'cm-type',
@@ -283,6 +284,16 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
             this.useHistory = null;
             this.domain.clearFlags();
             this.domain.localizationService?.cancelChanges();
+            if(this.domain.currentSelectedRecordOriginalData) {
+                let rowIndex = this.domain.cmTypeGridData.findIndex(cmType => cmType.cmTypePk == this.domain.currentSelectedRecordOriginalData.cmTypePk);
+                if(rowIndex > -1) {
+                    this.domain.cmTypeGridData[rowIndex] = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                }
+                rowIndex = this.domain.cmTypeGridResults.findIndex(cmType => cmType.cmTypePk == this.domain.currentSelectedRecordOriginalData.cmTypePk);
+                if(rowIndex > -1) {
+                    this.domain.cmTypeGridResults[rowIndex] = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                }
+            }
             this.setRecord(this.domain.currentSelectedRecordOriginalData);
         });
     }
@@ -300,10 +311,10 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
                     } else {
                         this.domain.showHistory = true;
 
-                        this.domain.savedCurrentRecordIndex = this.domain.currentRecordIndex;
+                        this.domain.savedCurrentRecordIndex = this.domain.cmTypeGridData.findIndex(cmType => cmType.cmTypePk == this.domain.currentSelectedRecord.cmTypePk);
                         this.domain.savedCurrentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                         this.domain.savedCmTypeGridData = lodash.cloneDeep(this.domain.cmTypeGridData);
-                        this.domain.savedCmTypeGridResults = lodash.cloneDeep(this.domain.cmTypeGridResults);
+                        this.domain.savedCmTypeGridResults = lodash.cloneDeep(this.domain.cmTypeGridData);
                         this.domain.savedIsScreenReadOnly = lodash.cloneDeep(this.domain.isScreenReadOnly);
                         this.domain.savedGridSettings = lodash.cloneDeep(this.domain.gridSettings);
 
@@ -343,6 +354,8 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         this.domain.allAttachmentBars.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.type, null,
+                null, "Type Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBars);
     }
