@@ -38,6 +38,7 @@ import { NcProcessToNextStatusResponseDTO } from "src/sm_client/app/common/datas
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { StateParams } from "@uirouter/core";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'nc-cause-corrective-action',
@@ -86,6 +87,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     zoomElement: TipQaUiElement;
     splittedWarningMsgs: string[];
     stateParams: StateParams;
+    ncLineItemCauseCodesList: GCauseCodesExtended[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -285,10 +287,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     dataModified(): void {
         if (this.ncRecord.ncsn && !this.dataLoading) {
             this.domain.isNcUpdating = true;
-            //Lock the record
-            if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
-                super.lockNc(this.ncRecord.ncsn);
-            }
+            this.lockNcRecord(this.ncRecord.ncsn);
         }
     }
 
@@ -530,6 +529,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             if (selectedCauseCode && isNullOrUndefined(selectedCauseCode.causeLongDesc)) {
                 selectedCauseCode.causeLongDesc = this.ncDomainData.allNcCauseCodes?.find(x => x.causeCode == this.ncLineItem.caCode)?.causeLongDesc;
             }
+
+           this.ncLineItemCauseCodesList = this.ncLineItem.causeCodeList
         }
 
         this.ncLineItem.correctCodeList = [];
@@ -938,6 +939,16 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 this.checkModifyNclineC();
                 return false;
             }
+            if(!this.validateNCLineCauseCode(this.ncLineItem.caCode, this.ncLineItemCauseCodesList)) {
+                let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_CAUSE_CODE_FOR_LINE + " " + this.ncLineItem.ncLetter;
+                this.focusId = "caCode";
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.doFocus();
+                });
+                this.checkModifyNclineC();
+                this.checkViewUpdate();
+                return false;
+            }
             /* Custom Element validation starts */
             //Include all view except adminDrawerView
             this.validData = true;
@@ -1255,9 +1266,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
-                                if (this.notificationService) {
-                                    this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
-                                }
+                                this.manageSubscriptionForNC("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                             }
                         }
                     });
@@ -1628,13 +1637,24 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         }
     }
 	getAllAttachments() {
+        this.domain.allAttachmentBarComponents = [];
+        this.elementComponentList.forEach(component => {
+            if (component.getElement().elementType.startsWith("attachmentbar")) {
+                if (component.getElement().id == "causeDescription") {
+                    component.getAttachmentBarComponent().settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Cause Description", this.ncRecord.ncsn);
+                } else if (component.getElement().id == "correctiveActionDescription") {
+                    component.getAttachmentBarComponent().settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Corrective Action Description", this.ncRecord.ncsn);
+                }
+                this.domain.allAttachmentBarComponents.push(component.getAttachmentBarComponent());
+            }
+        });
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
         this.causeAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCause;
         this.correctiveActionAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCa;
         this.ncDescAttachmentSettings.attachmentGrp = this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter);
 	}
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
         this.getAllAttachments();
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }

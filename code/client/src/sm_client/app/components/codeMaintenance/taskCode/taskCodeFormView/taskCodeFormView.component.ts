@@ -16,6 +16,7 @@ import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/ski
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'task-code-form-view',
@@ -342,6 +343,8 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
     updateDmWhereUsedList(): void {
         this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
         this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachGrpTaskPlan;
+        this.commentsAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
+            this.record.taskCode, "Task Code Comments", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
     }
 }

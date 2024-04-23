@@ -17,7 +17,7 @@ import { DefectCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { DispositionCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/dispositionCodeResponseDTO.model";
 import lodash from "lodash";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { sortByLetter } from "src/sm_client/app/utils/tipUtils";
+import {getAdditionalDmWhereUsedData, getVariMessage, sortByLetter} from "src/sm_client/app/utils/tipUtils";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { NcTypeTaskPlanTemplate } from "src/sm_client/app/common/dataservice/domain/ncTypeTaskPlanTemplate.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -337,6 +337,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     dispositionManagerIndex: number;
     splittedWarningMsgs: string[];
     prevClsAttachGrp: number;
+    ncLineItemCauseCodesList: GCauseCodesExtended[];
     
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -920,10 +921,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     dataModified(): void {
         if (this.ncRecord.ncsn && !this.dataLoading && !this.navigateBtnClick) {
             this.domain.isNcUpdating = true;
-            //Lock the record
-            if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
-                super.lockNc(this.ncRecord.ncsn);
-            }
+            this.lockNcRecord(this.ncRecord.ncsn);
         }
         setTimeout(() => {
             this.navigateBtnClick = false;
@@ -1386,6 +1384,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             if (selectedCauseCode && isNullOrUndefined(selectedCauseCode.causeLongDesc)) {
                 selectedCauseCode.causeLongDesc = this.ncData.allNcCauseCodes?.find(x => x.causeCode == this.ncLineItem.causeCode)?.causeLongDesc;
             }
+            this.ncLineItemCauseCodesList = this.ncLineItem.ncCauseCodes;
 
             this.ncLineItem.dispositions = [];
             if (this.ncData.ncPreDispCodes) {
@@ -1492,7 +1491,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
             validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
             this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnDispTab);
-            this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.investigationAttachSettings.isViewOnly;
+            this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.ncData?.nclinesD?.length == 0;
             for (let i = 0; i < this.NCDrawerView.length; i++) {
                 //this flag is needed to skip the validation of those which are moved to drawer
                 this.lookUpUIElementById.get(this.NCDrawerView[i].id).isHidden = true;
@@ -1720,6 +1719,17 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 return Promise.reject('nclines not valid');
             }
 
+            if(!this.validateNCLineCauseCode(this.ncLineItem.causeCode, this.ncLineItemCauseCodesList)) {
+                let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_CAUSE_CODE_FOR_LINE + " " + this.ncLineItem.ncLetter;
+                this.focusId = "causeCode";
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.doFocus();
+                });
+                this.checkModifyNclineD();
+                this.checkViewUpdate();
+                return Promise.reject("nclines validation failed");
+            }
+
             if ((this.ncType.allowZeroSplit == 'F' && isNullOrEmpty(this.ncData.nclinesD[index].lineQty))) {
                 this.lookUpUIElementById.get("lineQty").drawRedBorder = true;
                 this.warningMessage = this.vari[0].LINE_QTY_MUSTBE_GREATER_THAN_ZERO + ": " + this.ncData.nclinesD[index].letterAndLine;
@@ -1736,7 +1746,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 } else if (this.ncType.mustEnterInvestigation == "M" && isNullOrEmpty(this.ncLineItem.ncInvestigation)) {
                     if (!this.userClickedOkayForNcInvestWarning.includes(index)) {
                         this.lookUpUIElementById.get("ncInvestigation").drawRedBorder = true;
-                        this.warningMessage = this.vari[0].NC_INVEST_NOT_ENTERED + ": " + this.ncLineItem.letterAndLine;
+                        this.warningMessage = this.getVariMessage("NC_INVEST_NOT_ENTERED").replace("%1%", this.ncLineItem.letterAndLine);
                         this.currentLineIndex = index;
                         this.focusId = "ncInvestigation";
                         this.onProcess = onProcess;
@@ -1910,7 +1920,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 }
             } else {
                 this.updateDmWhereUsedListForNonDispositionManager();
-                
                 if (data.ncLineCls) {
                     this.ncData.nclinesCls = data.ncLineCls;
                     this.domain.lineItemUpdated = true;
@@ -3286,7 +3295,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "letterAndLine":              this.selectedLetter + lineNum.toString(),
                 "dispDescription":            '',
                 "ncInvestigation":            '',
-                "customerReportable":         'T'
+                "customerReportable":         this.domain.ncType.dfltCustomerReportableVal
             };
         this.addedNewLine = true;
         this.getAllocatedBasedOnLetter().then(() => {
@@ -3763,12 +3772,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                                 if (data.lockedBy != this.userData.loginId) {
                                     this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
                                     this.displayErrorMessage();
-                                    this.displayErrorMessage();
                                 }
                             } else {
-                                if (this.notificationService) {
-                                    this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
-                                }
+                                this.manageSubscriptionForNC("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                             }
                         }
                     });
@@ -6432,6 +6438,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	
 	updateDmWhereUsedListForNcDescAttach(): void {
 		this.ncDescriptionAttachment.settings.prevAttachGrp = this.previousNcDescriptionAttachmentGrp;
+        this.ncDescriptionAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Nonconformance Description", this.ncRecord.ncsn);
         this.addLetterNcDescriptionAttachSettings.prevAttachGrp = 0;
         TipAttachmentBarComponent.updateDmWhereUsedList([this.ncDescriptionAttachment, this.addLetterNcDescriptionAttachment]);
     }
@@ -6439,6 +6446,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	updateDmWhereUsedListForDispositionManager(): void {
 		this.actionNeededAttachment.settings.prevAttachGrp = this.previousActionNeededAttachmentGrp;
 		this.actionTakenAttachment.settings.prevAttachGrp = this.previousActionTakenAttachmentGrp;
+        this.actionNeededAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Action Needed", this.ncRecord.ncsn);
+		this.actionTakenAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Action Taken", this.ncRecord.ncsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.actionNeededAttachment, this.actionTakenAttachment]);
     }
 
@@ -6447,6 +6456,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (this.ncLineItem.closureCommentsEdited) {
             dmAttachmentBarComponents = [this.closureAttachment];
             this.closureAttachment.settings.prevAttachGrp = this.prevClsAttachGrp;
+            this.closureAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Closure Comments", this.ncRecord.ncsn);
         }
         let dispositionAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "dispDescription");
         if (dispositionAttachment) {
@@ -6463,19 +6473,33 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         for (let savedLine of this.ncData.nclinesD) {
             let prevLine = this.ncDataCopy.nclinesD?.find(row => row.nclineDPk == savedLine.nclineDPk);
             if (dispositionAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
+                let tempObjForDmWhereDTO = {
+                    moduleType:     dispositionAttachment.settings.moduleType,
+                    businessUnit:   dispositionAttachment.settings.businessUnit,
+                    partAssetNum:   this.domain.ncData.ncPn,
+                    critTaskSerial: null,
+                    seqSuppNum:     this.ncRecord.ncsn.toString(), 
+                    attachBarName:  "Instruction",
+                };
                 dispositionAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
                     attachmentGrp: savedLine.attachmentGrp ?? 0,
-                    moduleType:    dispositionAttachment.settings.moduleType,
-                    businessUnit:  dispositionAttachment.settings.businessUnit,
+                    ...tempObjForDmWhereDTO
                 });
             }
             if (investigationAttachment && (!prevLine || savedLine.attachmentGrpInvestigation != prevLine.attachmentGrpInvestigation)) {
+                let tempObjForDmWhereDTO = {
+                    moduleType:     investigationAttachment.settings.moduleType,
+                    businessUnit:   investigationAttachment.settings.businessUnit,
+                    partAssetNum:   this.domain.ncData.ncPn,
+                    critTaskSerial: null,
+                    seqSuppNum:     this.ncRecord.ncsn.toString(), 
+                    attachBarName:  "Disposition Investigation",
+                };
                 investigationAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0,
                     attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0,
-                    moduleType:    investigationAttachment.settings.moduleType,
-                    businessUnit:  investigationAttachment.settings.businessUnit,
+                    ...tempObjForDmWhereDTO
                 });
             }
         };

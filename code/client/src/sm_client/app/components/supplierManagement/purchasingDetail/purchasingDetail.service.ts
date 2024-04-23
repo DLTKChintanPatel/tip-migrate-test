@@ -1,7 +1,7 @@
 import { map } from 'rxjs/operators';
 import $log from 'hlog';
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { UIRouter } from '@uirouter/core';
@@ -27,6 +27,7 @@ import { GRouteCodeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { PurchasingDetailUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailUpdateResponseDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { showModal } from '../../../utils/htmlComponentUtils';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 @Injectable({
     providedIn: 'root',
@@ -83,7 +84,7 @@ export class PurchasingDetailService {
   
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter) {
            this.angularDataService = angularDataService;
-        this.vari = this.angularDataService.languageObject;
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.purchaseData = {};
@@ -356,21 +357,6 @@ export class PurchasingDetailService {
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.currentPOLine = lodash.extend(rowData, data);
-
-                if (this.currentPOLine.shipments) {
-                    this.shipLastIdx = this.currentPOLine.shipments.length - 1;
-                    $log.info("shipLastIdx: " + this.shipLastIdx);
-                    this.shipIndex = 0;
-                    this.shipFirst = false;
-                    if (this.shipLastIdx > 0) {
-                        this.shipNext = true;
-                        this.shipLast = true;
-                    } else {
-                        this.shipNext = false;
-                        this.shipLast = false;
-                    }
-                }
-
                 let promises = [];
 
                 if (this.currentPOLine.purchaseNotesMtsn && this.currentPOLine.purchaseNotesMtsn != 0) {
@@ -392,6 +378,37 @@ export class PurchasingDetailService {
                 return promises;
             }
         }));
+    }
+
+    getPurchasingDetailShipment(rowData){
+        let params: any = this.getParamBase();
+        params.poNumber = rowData.poNumber;
+        params.poLine = rowData.poLine;
+        params.releaseNumber = rowData.releaseNumber;
+        //params.shipmentNumber = rowData.shipmentNumber
+        this.currentPOLine = rowData;
+        this.newRouteCode = rowData.routeCode;
+        this.newPlanningStatus = rowData.planningStatus;
+        this.newInspRequired = this.TFtoBoolean(rowData.inspRequired);
+        this.currentPoActiveStatus = this.AStatusToBoolean(rowData.rStatus);
+        this.activeStatusToggle = (this.currentPoActiveStatus);
+        this.canEditAndIsActivePO = this.userCanEdit && this.activeStatusToggle;
+        return this.angularDataService.getPurchasingDetailShipment(params).pipe(map(response => response.body));
+    }
+
+    getPurchasingDetailReceipts(rowData){
+        let params: any = this.getParamBase();
+        params.poNumber =  rowData.poNumber;
+        params.poLine = rowData.poLine;
+        params.releaseNumber = rowData.releaseNumber;
+        this.currentPOLine = rowData;
+        this.newRouteCode = rowData.routeCode;
+        this.newPlanningStatus = rowData.planningStatus;
+        this.newInspRequired = this.TFtoBoolean(rowData.inspRequired);
+        this.currentPoActiveStatus = this.AStatusToBoolean(rowData.rStatus);
+        this.activeStatusToggle = (this.currentPoActiveStatus);
+        this.canEditAndIsActivePO = this.userCanEdit && this.activeStatusToggle;
+        return this.angularDataService.getPurchasingDetailReceipts(params).pipe(map(response => response.body));
     }
 
     resetPurchaseDataFilters() {

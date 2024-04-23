@@ -248,4 +248,18 @@ export class GridHelper extends TipDxListHelper{
         );
         e.cancel = true;
     }
+
+    clearSortAndFilter(gridComponent: GridComponent, gridHelper: GridHelper): void {
+        let dataGrid: dxDataGrid;
+        if(gridComponent) {
+            dataGrid = gridComponent.getGridInstance();
+        }
+        if (dataGrid) {
+            dataGrid.clearSorting();
+            dataGrid.clearFilter();
+            if(gridHelper) {
+                gridHelper.flashSelectedGridConfig();
+            }
+        }
+    }
 }

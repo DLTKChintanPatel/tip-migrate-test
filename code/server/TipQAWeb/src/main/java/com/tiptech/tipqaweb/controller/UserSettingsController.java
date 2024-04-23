@@ -219,7 +219,6 @@ public class UserSettingsController {
     @RequestMapping(value = "/web/getGUserSettings", method = RequestMethod.PUT)
     public @ResponseBody UserSettingsResponseDTO getGUserSettings(@RequestBody UserSettingsGenericRequestDTO req) {
         UserSettingsResponseDTO response = null;
-        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 return userSettingsService.getGUserSettings(req);
@@ -242,7 +241,6 @@ public class UserSettingsController {
     @RequestMapping(value = "/web/setGUserSettings", method = RequestMethod.PUT)
     public @ResponseBody UserSettingsResponseDTO setGUserSettings(@RequestBody UserSettingsGenericRequestDTO req) {
         UserSettingsResponseDTO response = null;
-        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 boolean result = userSettingsService.setGUserSettings(req);

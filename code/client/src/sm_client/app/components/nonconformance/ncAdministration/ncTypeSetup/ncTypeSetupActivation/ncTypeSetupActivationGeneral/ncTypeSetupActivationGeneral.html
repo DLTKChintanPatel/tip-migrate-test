@@ -169,6 +169,13 @@
                 (focus)="helpModalListener(vari[0].NCTYPE_ACTIVATE_DISPOSITION_MANAGER, 'Activate_Disposition_Manager', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:25')" />
                 <label>{{vari[0].NCTYPE_ACTIVATE_DISPOSITION_MANAGER}}</label>
             </div>
+            <div>
+                <input type="checkbox" id="dfltCustomerReportableVal" class="ng-pristine ng-untouched ng-valid ng-empty"
+                tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                [(ngModel)]="domain.ncType.dfltCustomerReportableVal"
+                (ngModelChange)="domain.setEditedNcType('dfltCustomerReportableVal', domain.ncType.dfltCustomerReportableVal)" />
+                <label>{{vari[0].DFLT_CUSTOMER_REPORTABLE_VAL}}</label>
+            </div>
             <!-- <div> new checkbox that needs to be set
                 <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                 [(ngModel)]="domain.ncType.zxcv" (ngModelChange)="domain.setEditedNcType('zxcv', domain.ncType.zxcv);"/>

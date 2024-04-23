@@ -28,6 +28,7 @@ import { objectIsEmpty } from '../../utils/objectUtils';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LocationCodeListRequestDTO } from '../../common/dataservice/dto/locationCodeListRequestDTO.model';
 import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFactoryRelDTO.model';
+import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
@@ -305,7 +306,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         } else if (elementToView.elementType == 'datetime') {
             elementToView.elementType = 'datetimewithstamp';
-            elementToView.startStampClickEventName = 'startStampClickEvent';
+            elementToView.startStampClickEvent = this.startStampClickEvent.bind(this);
         }
 
         if (this.name == "receivingInspectionIdentification") {
@@ -478,6 +479,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
                                         let previousMemoText = this.domain.customElementData[ dataFromDb[i].elementId ];
                                         this.domain.customElementData[ dataFromDb[i].elementId ] = data.text;
                                         this.domain.lookUpUIElementById.get(key).memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.domain.customElementData[ dataFromDb[i].elementId ]);
+                                        this.domain.lookUpUIElementById.get(key).textMtsn = dataFromDb[i].textMtsn;
                                     });
                                 } else {
                                     this.domain.customElementData[ dataFromDb[i].elementId ] = "";
@@ -556,7 +558,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
         });
     }
 
-    /**Creat custom element data dto for save request*/
+    /**Create custom element data dto for save request*/
     createCustomElemenetDataDto () {
         let customElementDataDTO = [];
         if ( this.domain.customElementData ) {
@@ -571,11 +573,12 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
                 }
             }
             for ( let key in this.domain.customElementData ) {
-                if (!key.includes('ev2') && !key.includes('ev3') && this.domain.lookUpUIElementById.get(key)) {
+                const parsedKey = parseInt(key);
+                if (!key.includes('ev2') && !key.includes('ev3') && this.domain.lookUpUIElementById.get(parsedKey)) {
                     let data: any = {};
-                    data.elementId = key;
-                    data.guiElementsFk = this.domain.lookUpUIElementById.get(key).guiElementsPk;
-                    switch ( this.domain.lookUpUIElementById.get(key).elementType ) {
+                    data.elementId = parsedKey;
+                    data.guiElementsFk = this.domain.lookUpUIElementById.get(parsedKey).guiElementsPk;
+                    switch ( this.domain.lookUpUIElementById.get(parsedKey).elementType ) {
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
@@ -588,11 +591,13 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.domain.customElementData[key];
-                            if (data.memoText != this.domain.lookUpUIElementById.get(key).memoTextOriginal) {
+                            if (data.memoText != this.domain.lookUpUIElementById.get(parsedKey).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
+                            } else {
+                                data.textMtsn = this.domain.lookUpUIElementById.get(parsedKey).textMtsn;
                             }
-                            if ( this.domain.lookUpUIElementById.get(key).attachmentSettings && this.domain.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp ) {
-                                data.attachmentGrp = this.domain.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
+                            if ( this.domain.lookUpUIElementById.get(parsedKey).attachmentSettings && this.domain.lookUpUIElementById.get(parsedKey).attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = this.domain.lookUpUIElementById.get(parsedKey).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
@@ -1437,7 +1442,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
         this.assignCustomDataToElement(flowableCustomElementsData, "G", true);
     }
 
-    startStampClickEvent(element) {
+    startStampClickEvent(e: Event, element: TipQaUiElement): void {
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp

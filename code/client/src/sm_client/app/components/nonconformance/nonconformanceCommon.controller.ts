@@ -232,6 +232,8 @@ export class NonconformanceCommonController extends BaseComponentController {
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     fiveWhyPopUpTitle: string;
     moduleName: string;
+    recordLockIsProcessing: boolean = false;
+    dmWhereUsedDataChanged: boolean;
     
    
 
@@ -253,6 +255,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
         this.domain.isCustomDataLoading = false;
+        this.dmWhereUsedDataChanged = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess();
         this.domain.userHasViewAccessNcType = this.getUserHasViewAccess();
         this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit();
@@ -319,10 +322,16 @@ export class NonconformanceCommonController extends BaseComponentController {
     dataModified(): void {
         if ( this.domain.ncRecord.ncsn) {
             this.domain.isNcUpdating = true;
-            //Lock the record
-            if (this.domain.lockedNcsn != this.domain.ncRecord.ncsn) {
-                this.lockNc(this.domain.ncRecord.ncsn);
-            }
+            this.lockNcRecord(this.domain.ncRecord.ncsn);
+        }
+    }
+
+    lockNcRecord(ncsn) {
+        if (this.domain.lockedNcsn != this.ncRecord.ncsn && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            this.lockNc(ncsn).then(()=>{
+                this.recordLockIsProcessing = false;
+            });
         }
     }
 
@@ -615,6 +624,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
         this.domain.isNcCreateInit = false;
+        this.dmWhereUsedDataChanged = false;
     }
 
     ncDataWasSaved() {
@@ -624,7 +634,12 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.ncTypeModified = false;
         if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
             this.unlockNc(this.domain.ncData.ncRecord.ncsn);
+            if (this.dmWhereUsedDataChanged) {
+                this.applyDmWhereUsedChanges(this.userData.businessUnit, "NC", this.domain.ncData.ncRecord.ncsn, 
+                this.domain.ncData.ncRecord.ncsn, this.domain.ncData.ncRecord.ncPn);
+            }
         }
+        this.dmWhereUsedDataChanged = false;
         if ( this.siState != 'app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate' ) { //Do not refresh data if coming from T/I
             if (this.domain.externalDomain) {
                 this.domain.externalDomain.refreshData = true;
@@ -650,6 +665,10 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.domain.headerInfo.ncsn = rowData.ncsn;
             this.domain.headerInfo.ncSubscriptionNcsn = rowData.ncsn;
             this.domain.headerInfo.keyDataNcsn = rowData.ncsn;
+            this.domain.headerInfo.ncQtyNc = rowData.ncQtyNc;
+            this.domain.headerInfo.ncRecNum = rowData.ncRecNum;
+            this.domain.headerInfo.ncPn = rowData.ncPn;
+            this.domain.headerInfo.workOrder = rowData.workOrder;
         }
     }
 
@@ -2086,5 +2105,23 @@ export class NonconformanceCommonController extends BaseComponentController {
                 resolve('');
              });
         });
+    }
+
+    manageSubscriptionForNC(topic , scope) {
+        if (this.notificationService) {
+            let index = this.domain.topicSubscribersForNC.findIndex(item => item.topic === topic);
+            if (index != -1) {
+                this.notificationService.unsubscribe(this.domain.topicSubscribersForNC[index].topic, this.domain.topicSubscribersForNC[index].scope);
+                this.domain.topicSubscribersForNC.splice(index,1);
+            }
+            this.domain.topicSubscribersForNC.push({topic, scope});
+            this.notificationService.subscribe(topic, scope);
+        }
+    }
+
+    validateNCLineCauseCode(causeCode: string, ncCauseCodes: GCauseCodesExtended[]): boolean {
+        let findIndex: number = ncCauseCodes.findIndex(data => data.causeCode == causeCode && data.isItemDeleted != true);
+
+        return findIndex != -1? true : false;
     }
 }
