@@ -7,11 +7,11 @@ import { GridHelper } from './gridHelper.util';
 
 export class TaskplanGridUtil {
     constructor() {
-
     }
-    static getTaskPlanGridConfig<ConfigType, GridDataType extends TaskPlanGridDataType, ComponentType>
-    (container: string, gridCanEdit: boolean, taskPlanGridData: GridDataType[], gridHelper: GridHelper, 
-        taskPlanGrid: GridComponent, componentType: ComponentType): TipGridConfig<ConfigType> {
+
+    static getTaskPlanGridConfig<ComponentType, GridConfigType>
+    (parentComponent: ComponentType, container: string, gridCanEdit: boolean, taskPlanGridDataName: string, 
+        taskPlanGridName: string, gridHelper: GridHelper): TipGridConfig<GridConfigType> {
         
         let gridConfig = GridComponent.getGridDefaultConfig(container); //Load default config from Grid Component
         gridConfig.editing = {
@@ -37,7 +37,7 @@ export class TaskplanGridUtil {
         };
         gridConfig.rowDragging = {
             allowReordering: gridCanEdit,
-            onReorder: this.onReorderTask.bind(componentType, taskPlanGridData, taskPlanGrid),
+            onReorder: this.onReorderTask.bind(parentComponent, taskPlanGridDataName, taskPlanGridName),
             showDragIcons: false
         };
         
@@ -53,30 +53,26 @@ export class TaskplanGridUtil {
         return gridConfig;
     }
 
-    static onReorderTask<GridDataType extends TaskPlanGridDataType>(taskPlanGridData: GridDataType[], taskPlanGrid: GridComponent, e: RowDraggingReorderEvent) {
+    static onReorderTask(taskPlanGridDataName: string, taskPlanGridName: string, e: RowDraggingReorderEvent): void {
         const visibleRows = e.component.getVisibleRows();
-        const targetIndex = taskPlanGridData.indexOf(visibleRows[e.toIndex].data);
-        const draggingIndex = taskPlanGridData.indexOf(e.itemData);
-        const draggingRowKey = taskPlanGridData[draggingIndex];
-        const targetRowKey = taskPlanGridData[targetIndex];
+        const targetIndex = this[taskPlanGridDataName].indexOf(visibleRows[e.toIndex].data);
+        const draggingIndex = this[taskPlanGridDataName].indexOf(e.itemData);
+        const draggingRowKey = this[taskPlanGridDataName][draggingIndex];
+        const targetRowKey = this[taskPlanGridDataName][targetIndex];
         let draggingSequence = draggingRowKey.taskSequence;
         let targetSequence = targetRowKey.taskSequence;
         let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
         let moveTo = lodash.cloneDeep( targetRowKey );
-        taskPlanGridData.forEach(row => {
+        this[taskPlanGridDataName].forEach(row => {
             if (row.taskSequence > Math.min(targetSequence, draggingSequence) && row.taskSequence < Math.max(targetSequence, draggingSequence)) {
                 row.taskSequence += draggingDirection;
             }
         });
-        taskPlanGridData[targetIndex].taskSequence += draggingDirection;
-        taskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
-        taskPlanGridData.splice(draggingIndex, 1);
-        taskPlanGridData.splice(targetIndex, 0, draggingRowKey);
-        taskPlanGrid.getGridInstance().refresh();
-        taskPlanGrid.getGridInstance().repaint();
+        this[taskPlanGridDataName][targetIndex].taskSequence += draggingDirection;
+        this[taskPlanGridDataName][draggingIndex].taskSequence = moveTo.taskSequence;
+        this[taskPlanGridDataName].splice(draggingIndex, 1);
+        this[taskPlanGridDataName].splice(targetIndex, 0, draggingRowKey);
+        this[taskPlanGridName].getGridInstance().refresh();
+        this[taskPlanGridName].getGridInstance().repaint();
     }
-}
-
-export type TaskPlanGridDataType = {
-    taskSequence?: number;
 }

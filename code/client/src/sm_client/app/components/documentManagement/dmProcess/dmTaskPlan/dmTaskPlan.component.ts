@@ -194,7 +194,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             if (!this.gridCanEdit || this.domain.dmData.dmRecord.dmStatus == 'REL' || this.domain.dmData.dmRecord.dmStatus == 'WA' || this.domain.screenViewOnly) {
                 this.addDeleteDisable = true;
             }
-            this.dmTaskPlanGridConfig = this.getTaskPlanGridConfig();
+            this.dmTaskPlanGridConfig = this.tempTaskPlanGridConfig();
             this.loadTaskPlanGrid();
             if (this.domain.dmData.dmRecord.dmsn && this.gridCanEdit) {
                 if (this.gridCanEdit) {
@@ -276,8 +276,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     }
 
     tempTaskPlanGridConfig() {
-        let gridConfig = TaskplanGridUtil.getTaskPlanGridConfig<GTaskCode, GTaskPlanDTO, DmTaskPlanComponent>(this.dmTaskPlanGridContainer, 
-            this.gridCanEdit, this.dmTaskPlanGridData, this.dmTaskPlanGridHelper, this.dmTaskPlanGrid, this); //Load default config from Grid Component
+        let gridConfig = TaskplanGridUtil.getTaskPlanGridConfig<DmTaskPlanComponent, GTaskCode>(this, this.dmTaskPlanGridContainer, 
+            this.gridCanEdit, "dmTaskPlanGridData", "dmTaskPlanGrid", this.dmTaskPlanGridHelper); //Load default config from Grid Component
         gridConfig.columns = this.dmTaskPlanService.getTaskPlanGridColumns(this.vari[0]);
         gridConfig.onCellClick = (clickedCell) =>{
             $log.info('onCellClick ', clickedCell);
