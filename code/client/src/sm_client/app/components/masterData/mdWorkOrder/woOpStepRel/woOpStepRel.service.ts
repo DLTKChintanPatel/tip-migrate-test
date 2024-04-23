@@ -182,7 +182,7 @@ export class WOOpStepRelService {
                 "alignment":    'center', //can edit
                 "dataField":    'workCenter',
                 "caption":      lang.WORK_CENTER,
-                "allowEditing": planNumber == 0,
+                "allowEditing": (planNumber == 0 && isCurrentRouteRevision),
                 "cssClass":     (planNumber != 0 || !isCurrentRouteRevision) ? 'readonly' : null,
                 "editCellTemplate": 'findFormDataEditTemplate',
                 "cellTemplate": "findFormDataViewTemplate",
