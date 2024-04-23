@@ -233,6 +233,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     fiveWhyPopUpTitle: string;
     moduleName: string;
     recordLockIsProcessing: boolean = false;
+    dmWhereUsedDataChanged: boolean;
     
    
 
@@ -254,6 +255,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
         this.domain.isCustomDataLoading = false;
+        this.dmWhereUsedDataChanged = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess();
         this.domain.userHasViewAccessNcType = this.getUserHasViewAccess();
         this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit();
@@ -622,6 +624,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
         this.domain.isNcCreateInit = false;
+        this.dmWhereUsedDataChanged = false;
     }
 
     ncDataWasSaved() {
@@ -631,7 +634,12 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.ncTypeModified = false;
         if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
             this.unlockNc(this.domain.ncData.ncRecord.ncsn);
+            if (this.dmWhereUsedDataChanged) {
+                this.applyDmWhereUsedChanges(this.userData.businessUnit, "NC", this.domain.ncData.ncRecord.ncsn, 
+                this.domain.ncData.ncRecord.ncsn, this.domain.ncData.ncRecord.ncPn);
+            }
         }
+        this.dmWhereUsedDataChanged = false;
         if ( this.siState != 'app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate' ) { //Do not refresh data if coming from T/I
             if (this.domain.externalDomain) {
                 this.domain.externalDomain.refreshData = true;

@@ -34,6 +34,7 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'nc-approvals',
@@ -1359,8 +1360,9 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 
     updateDmWhereUsedList(): void {
-        this.updateCommentsAttachment.settings.prevAttachGrp = this.previousMemoAttachement;
+        this.updateCommentsAttachment.settings.prevAttachGrp = this.updateCommentsAttachment.settings.attachmentGrp;
         this.updateCommentsAttachment.settings.attachmentGrp = this.ncRecord.attachGrpAppr;
+        this.updateCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Approval Comments", this.ncRecord.ncsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
 }

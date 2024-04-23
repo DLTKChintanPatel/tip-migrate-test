@@ -383,8 +383,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     cancelChanges() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            this.domain.setIsApqCreating(false);
-            this.domain.setIsApqUpdating(false);
+            this.resetEditFlags();
             if (!objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {

@@ -2912,6 +2912,8 @@ import { Get5WhyPopupRequestDTO } from './dto/get5WhyPopupRequestDTO.model';
 import { Common5WhyPopupResponseListDTO } from './dto/common5WhyPopupResponseListDTO.model';
 import { DmWhereUsedResponseDTO } from './dto/dmWhereUsedResponseDTO.model';
 import { DmWhereUsedRequestDTO } from './dto/dmWhereUsedRequestDTO.model';
+import { DmWhereUsedChangeRequestDTO } from './dto/dmWhereUsedChangeRequestDTO.model';
+import { UserSettingsGenericRequestDTO } from './dto/userSettingsGenericRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13451,5 +13453,17 @@ saveOrUpdateAccessControlModule(params) {
 
     updateDmWhereUsedList(params: DmWhereUsedRequestDTO) {
         return this.doPut<BaseDTO>('dm/updateDmWhereUsedList', params);
+    }
+
+    applyDmWhereUsedChanges(params: DmWhereUsedChangeRequestDTO) {
+        return this.doPut<BaseDTO>('dm/applyDmWhereUsedChanges', params).pipe(map(response => response.body));
+    }
+
+    saveGenericUserSettings(params: UserSettingsGenericRequestDTO): Observable<UserSettingsResponseDTO> {
+        return this.doPut<UserSettingsResponseDTO>('web/setGUserSettings', params).pipe(map(response => response.body));
+    }
+
+    getGenericUserSettings(params: UserSettingsGenericRequestDTO): Observable<UserSettingsResponseDTO> {
+        return this.doPut<UserSettingsResponseDTO>('web/getGUserSettings', params).pipe(map(response => response.body));
     }
 }

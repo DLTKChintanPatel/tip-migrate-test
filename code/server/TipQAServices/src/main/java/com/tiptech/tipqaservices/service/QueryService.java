@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
+import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
@@ -25,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
 import com.tiptech.tipqadatamodel.domain.QSavedQuerySecGrpRel;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
+import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChoicePairDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSecurityGroupDTO;
@@ -36,7 +38,9 @@ import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.QueryDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.QuerySaveRequestDTO;
@@ -73,6 +77,7 @@ import java.util.Stack;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
+import static java.util.Map.entry;
 import static java.util.Objects.isNull;
 
 /**
@@ -115,6 +120,15 @@ public class QueryService {
     @Autowired
     private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
 
+    @Autowired
+    private RiSetupDAO riSetupDAO;
+
+    private final Map<String, Long> RI_CUSTOM_FIELD_IDS = Map.ofEntries(
+            entry("CUSTOM1", 1430L),
+            entry("CUSTOM2", 1431L),
+            entry("CUSTOM3", 1432L)
+    );
+
     public QuerySetupDTO getQuerySetup(String qType) throws Exception {
         if ("RI_M".equals(qType)) {
             qType = "RI";
@@ -148,6 +162,25 @@ public class QueryService {
                 temp = temp2;
             }
         }
+        if("RI".equalsIgnoreCase(qType)) {
+            RiSetup riSetup = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());
+            List<QFieldDTO> updateRIFields = temp.stream().map(item -> {
+                if (item.getId() == RI_CUSTOM_FIELD_IDS.get("CUSTOM1")) {
+                    item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom1Label()) ? PropertyUtil.getString("CUSTOM1_LABEL") : riSetup.getCustom1Label());
+                }
+                if (item.getId() == RI_CUSTOM_FIELD_IDS.get("CUSTOM2")) {
+                    item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom2Label()) ? PropertyUtil.getString("CUSTOM2_LABEL") : riSetup.getCustom2Label());
+                }
+                if (item.getId() == RI_CUSTOM_FIELD_IDS.get("CUSTOM3")) {
+                    item.setDisplayKey(StringHelper.isNullorEmpty(riSetup.getCustom3Label()) ? PropertyUtil.getString("CUSTOM3_LABEL") : riSetup.getCustom3Label());
+                }
+
+                return item;
+            }).collect(Collectors.toList());
+
+            temp = updateRIFields;
+        }
+
         response.setFields(temp);
         for(QFieldDTO qf : temp) {
             opNeeded.add(qf.getqOpGroupName());
