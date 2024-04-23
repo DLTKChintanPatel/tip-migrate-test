@@ -1747,7 +1747,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         this.$deferredObservable.complete();
     }
 
-    clockOn(multiFlag?: any) {
+    clockOn(multiFlag?: any) : Promise<any> {
         if (multiFlag) {
             this.multiFlag = true;
         }
@@ -1773,7 +1773,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         return Promise.resolve({});
     }
 
-    clockOff(groupManagementInfo) {
+    clockOff(groupManagementInfo) : Promise<any> {
         this.onFlag = false;
         if (this.userData.businessUnitObj?.activateTimeCharging != "T") {
             let val = {
