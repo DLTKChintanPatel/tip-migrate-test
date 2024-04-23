@@ -1737,6 +1737,9 @@ public class SupplierMasterService {
         partStatus.setDateModified( now );
         long supplierRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplierNumber(), req.getBusinessUnit());
         boolean success = srPartNumberStatusDAO.updateSmRecord( partStatus, supplierRevision);
+        if (success) {
+            this.removeSupplierSiteCodeAssociationFromDocument(partStatus);
+        }
         response.setIsSuccess( success );
         response.setSmRecord( partStatus );
         return response;
@@ -2941,5 +2944,13 @@ public class SupplierMasterService {
 
     private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
         return !resultPair.isSuccessful && (validation != ValidationType.Lookup || !userAcceptedWarnings);
+    }
+
+    private void removeSupplierSiteCodeAssociationFromDocument(SrPartNumberStatus partStatus) {
+        GVendor gVendor = gVendorDAO.getGVendor( partStatus.getSupplierNumber(), partStatus.getBusinessUnit() );
+        SrSetup srSetup = srSetupDAO.getActiveCategory( gVendor.getSrCategory(), gVendor.getBusinessUnit() );
+        if(srSetup.getIntegrateSmPartStatusDm().equals("T")) {
+            dmDocumentDAO.removeSupplierSiteCodeAssociationFromDocument(partStatus.getSupplierNumber(), partStatus.getSiteCode(), partStatus.getPartNumber(), partStatus.getBusinessUnit());
+        }
     }
 }

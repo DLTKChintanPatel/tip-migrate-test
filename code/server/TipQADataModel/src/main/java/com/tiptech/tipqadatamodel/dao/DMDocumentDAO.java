@@ -3257,4 +3257,48 @@ public class DMDocumentDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return queryList(DmWhereUsed.class, conditions, session);
     }
+
+    public void removeSupplierSiteCodeAssociationFromDocument(String supplier, String siteCode, String partNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder();
+
+        sql.append("WITH FilteredParts AS (\n");
+        sql.append("    SELECT DISTINCT PART_NUMBER \n");
+        sql.append("    FROM SR_PART_NUMBER_STATUS\n");
+        sql.append("    WHERE SUPPLIER_NUMBER = :supplier\n");
+        sql.append("    AND SITE_CODE = :siteCode\n");
+        sql.append("    AND BUSINESS_UNIT = :businessUnit\n");
+        sql.append("    AND SUPPLIER_STATUS <> 'D'\n");
+        sql.append("),\n");
+        sql.append("FilteredDMSN AS (\n");
+        sql.append("    SELECT DISTINCT vr.DMSN\n");
+        sql.append("    FROM G_Dm_Vendor_Rel vr\n");
+        sql.append("    INNER JOIN G_DM_ITEM_MASTER_REL mr ON vr.DMSN = mr.DMSN AND vr.BUSINESS_UNIT = mr.BUSINESS_UNIT\n");
+        sql.append("    WHERE mr.PART_NUMBER IN (SELECT PART_NUMBER FROM FilteredParts)\n");
+        sql.append("    AND vr.SUPPLIER = :supplier\n");
+        sql.append("    AND vr.SITE_CODE = :siteCode\n");
+        sql.append("    AND vr.BUSINESS_UNIT = :businessUnit\n");
+        sql.append(")\n");
+        sql.append("DELETE FROM G_Dm_Vendor_Rel\n");
+        sql.append("WHERE DMSN IN (\n");
+        sql.append("    SELECT DISTINCT vr.DMSN\n");
+        sql.append("    FROM G_Dm_Vendor_Rel vr\n");
+        sql.append("    INNER JOIN G_DM_ITEM_MASTER_REL mr on vr.DMSN = mr.DMSN and vr.BUSINESS_UNIT = mr.BUSINESS_UNIT\n");
+        sql.append("    INNER JOIN DM_DOCUMENT dd ON vr.DMSN = dd.DMSN AND vr.DMSN_BUSINESS_UNIT = dd.BUSINESS_UNIT\n");
+        sql.append("    WHERE vr.DMSN NOT IN (SELECT DMSN FROM FilteredDMSN)\n");
+        sql.append("    AND mr.PART_NUMBER = :partNumber\n");
+        sql.append("    AND vr.SUPPLIER = :supplier\n");
+        sql.append("    AND vr.SITE_CODE = :siteCode\n");
+        sql.append("    AND vr.BUSINESS_UNIT = :businessUnit\n");
+        sql.append("    AND (dd.DM_STATUS <> 'VD' AND dd.DM_STATUS <> 'OBS')\n");
+        sql.append(")\n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("supplier", supplier);
+        query.setParameter("siteCode", siteCode);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("businessUnit", businessUnit);
+
+        query.executeUpdate();
+    }
 }
