@@ -1078,11 +1078,11 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 break;
         }
         this.getRouteCodeData(true);
+        this.gridListConfig.columns = this.woOpStepRelService.getListGridColumns(this.vari[0], this.domain.selectedListRow.planNumber, (this.auditTrailRouteRev == this.domain.selectedListRow.routeRev));
         this.isAttachmentBarViewOnly();
     }
 
     isAttachmentBarViewOnly(): void {
-        this.gridListConfig.columns = this.woOpStepRelService.getListGridColumns(this.vari[0], this.domain.selectedListRow.planNumber, (this.auditTrailRouteRev == this.domain.selectedListRow.routeRev));
         this.stepOrderAttachSettings.isViewOnly = this.domain.screenIsViewOnly || this.viewOnly || (this.auditTrailRouteRev != this.domain.selectedListRow.routeRev);
         this.setupAttachBars(this.stepOrderAttachSettings);
     }
