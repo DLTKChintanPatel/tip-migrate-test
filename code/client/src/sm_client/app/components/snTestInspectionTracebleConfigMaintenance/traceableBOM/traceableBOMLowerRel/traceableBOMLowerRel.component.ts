@@ -511,7 +511,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
     cancelCurrentChange() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.lowerAttachmentBarComponents).then(() => {
             if (this.domain.currentSelectedLowerRecord && this.domain.currentSelectedLowerRecord.snBomLowerPk < 0) {
-                this.domain.traceableBOMLowerRelGridData.splice(this.domain.traceableBOMLowerRelGridData.findIndex(data => data.snBomLowerPk < this.domain.currentSelectedLowerRecord.snBomLowerPk),
+                this.domain.traceableBOMLowerRelGridData.splice(this.domain.traceableBOMLowerRelGridData.findIndex(data => data.snBomLowerPk === this.domain.currentSelectedLowerRecord.snBomLowerPk),
                     1);
                 this.domain.traceableBOMLowerGridResults.splice( this.domain.currentRecordLowerIndex, 1 );
             } else {
