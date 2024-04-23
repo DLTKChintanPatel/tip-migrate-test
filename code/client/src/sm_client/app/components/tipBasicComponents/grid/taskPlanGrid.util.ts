@@ -5,7 +5,7 @@ import { TipGridConfig } from "./grid.types";
 import { GridComponent } from "./grid.component";
 import { GridHelper } from './gridHelper.util';
 
-export class TaskplanGridUtil {
+export class TaskPlanGridUtil {
     constructor() {
     }
 

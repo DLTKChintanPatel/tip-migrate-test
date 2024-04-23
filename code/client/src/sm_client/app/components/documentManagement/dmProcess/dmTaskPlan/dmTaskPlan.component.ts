@@ -39,9 +39,8 @@ import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoo
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from '../../../common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { isNullOrEmpty, isNullOrUndefined } from '../../../../utils/objectUtils';
 import { MODULE_NAME } from '../../../common/enums-angular';
-import { TaskplanGridUtil } from '../../../tipBasicComponents/grid/taskPlanGrid.util';
+import { TaskPlanGridUtil } from '../../../tipBasicComponents/grid/taskPlanGrid.util';
 
 @Component({
     selector: 'dm-task-plan',
@@ -194,7 +193,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             if (!this.gridCanEdit || this.domain.dmData.dmRecord.dmStatus == 'REL' || this.domain.dmData.dmRecord.dmStatus == 'WA' || this.domain.screenViewOnly) {
                 this.addDeleteDisable = true;
             }
-            this.dmTaskPlanGridConfig = this.tempTaskPlanGridConfig();
+            this.dmTaskPlanGridConfig = this.getTaskPlanGridConfig();
             this.loadTaskPlanGrid();
             if (this.domain.dmData.dmRecord.dmsn && this.gridCanEdit) {
                 if (this.gridCanEdit) {
@@ -275,10 +274,11 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         this.setupAttachBars(this.dmTaskTemplateCodeAttachSettings);
     }
 
-    tempTaskPlanGridConfig() {
-        let gridConfig = TaskplanGridUtil.getTaskPlanGridConfig<DmTaskPlanComponent, GTaskCode>(this, this.dmTaskPlanGridContainer, 
+    getTaskPlanGridConfig() {
+        let gridConfig = TaskPlanGridUtil.getTaskPlanGridConfig<DmTaskPlanComponent, GTaskCode>(this, this.dmTaskPlanGridContainer, 
             this.gridCanEdit, "dmTaskPlanGridData", "dmTaskPlanGrid", this.dmTaskPlanGridHelper); //Load default config from Grid Component
         gridConfig.columns = this.dmTaskPlanService.getTaskPlanGridColumns(this.vari[0]);
+        
         gridConfig.onCellClick = (clickedCell) =>{
             $log.info('onCellClick ', clickedCell);
             if (clickedCell.columnIndex != 0) { //Exclude multi select checkbox
@@ -319,6 +319,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             e.component.saveEditData();
             this.saveTaskPlans(true);
         };
+
         gridConfig.onRowUpdated = (e) =>{
             $log.info('onRowUpdated', e);
             e.component.saveEditData().then(() => {
@@ -326,6 +327,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             });
             super.lockDm(this.domain.dmData.dmRecord.dmsn);
         };
+
         gridConfig.onRowUpdating = (e) =>{
             $log.info('onRowUpdating', e);
             if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
@@ -352,114 +354,6 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 			}
         };
         
-        return gridConfig;
-    }
-
-    getTaskPlanGridConfig(): TipGridConfig<GTaskCode> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.dmTaskPlanGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.dmTaskPlanService.getTaskPlanGridColumns(this.vari[0]);
-        gridConfig.editing = {
-            "mode": 'cell',
-            "allowUpdating": this.gridCanEdit
-        };
-        gridConfig.selection = {
-            "mode": "multiple"
-        };
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.height = 400;
-        gridConfig.scrolling = {
-            "mode": 'infinite'
-        };
-        gridConfig.onCellClick = (clickedCell) =>{
-            $log.info('onCellClick ', clickedCell);
-            if (clickedCell.columnIndex != 0) { //Exclude multi select checkbox
-                clickedCell.component.selectRows(clickedCell.key, false);
-                this.selectTask = true;
-            }
-
-            if (clickedCell.rowType == 'data' && clickedCell.column.dataField == 'assignTo') {
-                clickedCell.component.columnOption("assignTo", "allowEditing", clickedCell.data.header == 'F');
-            }
-        };
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
-            superOnContentReady(e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes([0]);
-            }
-            this.updateViews();
-        };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                e.component.selectRows(e.key, true);
-            }
-        };
-		gridConfig.rowDragging = {
-            allowReordering: this.gridCanEdit,
-            onReorder: this.onReorderTask.bind(this),
-            showDragIcons: false
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-
-            if (e.currentDeselectedRowKeys[0]) {
-                if (e.currentDeselectedRowKeys[0].isTaskResultTextRevised == "T" || e.currentDeselectedRowKeys[0].isTaskPlanTextRevised == "T") {
-                    this.saveTaskPlans(true);
-                }
-            }
-
-            this.updateViews();
-        };
-        gridConfig.onRowRemoved = (e) => {
-            $log.info('onRowRemoved', e);
-            e.component.saveEditData();
-            this.saveTaskPlans(true);
-        };
-        gridConfig.onRowUpdated = (e) =>{
-            $log.info('onRowUpdated', e);
-            e.component.saveEditData().then(() => {
-                this.saveTaskPlans(true);
-            });
-            super.lockDm(this.domain.dmData.dmRecord.dmsn);
-        };
-        gridConfig.onRowUpdating = (e) =>{
-            $log.info('onRowUpdating', e);
-            if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
-                let params = {
-                    "loginId":      e.newData.assignTo,
-                    "businessUnit": this.userData.businessUnit
-                };
-
-                e.cancel = firstValueFrom(this.dmTaskPlanService.validateAssignToDataForDm(params)).then(data =>{
-                    if (data.message) {
-                        if (data.message.includes("INVALID")) {
-                            e.component.cancelEditData();
-                            let warningMessage = this.vari[0][data.message] || this.vari[0].ENTER_VALID_LOGINID;
-							this.showWarningMessage(warningMessage);
-							return Promise.reject();
-                        }
-                    } else {
-                        e.key.assignTo = e.newData.assignTo;
-						return Promise.resolve();
-                    }
-                });
-            } else {
-				e.cancel = Promise.resolve();
-			}
-        };
-        gridConfig.onRowPrepared = (e) => {
-            $log.info('rowPrepared', e);
-            if (e.rowType != 'data') {
-                return;
-            }
-        };
-        gridConfig.stateStoring = this.dmTaskPlanGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.dmTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.hoverStateEnabled = true;
         return gridConfig;
     }
 
