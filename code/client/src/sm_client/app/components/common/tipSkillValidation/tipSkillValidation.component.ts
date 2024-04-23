@@ -414,6 +414,11 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
         this.initialize();
     }
 
+    updateDmWhereUsedList(attachmentGrp: number): void {
+        this.skillValidationAttachmentBar.settings.prevAttachGrp = 0;
+        this.skillValidationAttachmentBar.settings.attachmentGrp = attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.skillValidationAttachmentBar]);
+    }
 }
 
 type LookupParamsType = {

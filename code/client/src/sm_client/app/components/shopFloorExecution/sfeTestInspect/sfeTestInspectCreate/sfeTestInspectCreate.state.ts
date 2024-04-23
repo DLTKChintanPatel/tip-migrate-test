@@ -4,5 +4,10 @@ import { SfeTestInspectCreateComponent } from "./sfeTestInspectCreate.component"
 export const sfeTestInspectCreateState: Ng2StateDeclaration = {
   name: "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate",
   url: "/sfetestinspectcreate",
-  component: SfeTestInspectCreateComponent
+  component: SfeTestInspectCreateComponent, 
+  params: {
+      'ncsn':     null,
+      'ncNumber': null,
+      'ncStatus': null
+  }
 };

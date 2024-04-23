@@ -8,6 +8,7 @@ import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import $log from 'hlog';
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'tm-setup',
@@ -265,6 +266,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
         this.domain.allAttachmentBarComponent.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null ,null, "Parameters Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponent);
     }

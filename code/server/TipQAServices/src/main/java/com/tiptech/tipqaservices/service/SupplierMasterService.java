@@ -1172,7 +1172,8 @@ public class SupplierMasterService {
             return vendorSurveyDTO;
         }
 
-        vendorSurvey = gVendorSurveyDAO.getSurveyRecord( req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode() );
+        vendorSurvey = gVendorSurveyDAO.getSurveyRecord( req.getBusinessUnit(), req.getSupplierNumber(),
+                                                         req.isManageSupplierBySiteCode() ? req.getSiteCode() : req.getDefaultBusinessUnitSiteCode() );
         vendorSurveyDTO = new VendorSurveyResponseDTO( vendorSurvey );
 
         return vendorSurveyDTO;
@@ -1191,7 +1192,8 @@ public class SupplierMasterService {
         GVendorSurvey originalSmRecord = new GVendorSurvey();
 
         if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
-            smRecord = gVendorSurveyDAO.getSurveyRecord( request.getBusinessUnit(), request.getSupplier(), request.getSiteCode() );
+            smRecord = gVendorSurveyDAO.getSurveyRecord( request.getBusinessUnit(), request.getSupplier(),
+                                                         request.isManageSupplierBySiteCode() ? request.getSiteCode() : request.getDefaultBusinessUnitSiteCode() );
             if ( smRecord == null ) {
                 response.setMessage( "VENDOR_NOT_FOUND" );
                 response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
@@ -1207,6 +1209,8 @@ public class SupplierMasterService {
         this.updateVendorSurveyMemoText( request );
         String[] excludedProperties = { "GVendorSurveyPk" };
         BeanUtils.copyProperties( request, smRecord, excludedProperties );
+
+        smRecord.setSiteCode( request.isManageSupplierBySiteCode() ? request.getSiteCode() : request.getDefaultBusinessUnitSiteCode() );
 
         if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
             canSave = ( PropertyHelper.isModified( originalSmRecord, smRecord, false ) );
@@ -1566,7 +1570,9 @@ public class SupplierMasterService {
         businessUnits.add( req.getBusinessUnit() );
         businessUnits.add( req.getMasterBusinessUnit() );
 
-        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier( req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnits );
+        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier( req.getSupplierNumber(),
+                                                                                     req.isManageSupplierBySiteCode() ? req.getSiteCode() : req.getDefaultBusinessUnitSiteCode(),
+                                                                                     req.getBusinessUnit(), businessUnits );
         response.setSupplierStatusList( status );
         return response;
     }

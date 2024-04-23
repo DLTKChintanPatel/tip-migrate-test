@@ -68,7 +68,7 @@ export class TipDxListHelper {
     initGridStateStoring(predefinedState?, setSelectedRowKeysEmpty?: boolean) {
         let config: CommonStateStoringConfig = {
             "enabled": true,
-            "savingTimeout": 5000,
+            "savingTimeout": 0,
             "type": 'custom',
             "customLoad": () => {
                 if (!setSelectedRowKeysEmpty) {
