@@ -11,16 +11,16 @@
         </div>  
         <div class="col-sm-12 col-md-6 col-lg-6">
             <div style="padding-bottom: 10px" class="pull-right">
-                <button id='woOpStepRelButton8' class="btn" title="{{vari[0].FIRST_REVISION}}" [disabled]="!allowFirst()" (click)="firstRouteRevision()">
+                <button id='woOpStepRelButton8' class="btn" title="{{vari[0].FIRST_REVISION}}" [disabled]="!allowFirstAndPrev()" (click)="getWoOpRelDataForSpecificRouteRevision('first')">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button id='woOpStepRelButton9' class="btn" title="{{vari[0].PREV_REVISION}}" [disabled]="!allowPrev()" (click)="prevRouteRevision()">
+                <button id='woOpStepRelButton9' class="btn" title="{{vari[0].PREV_REVISION}}" [disabled]="!allowFirstAndPrev()" (click)="getWoOpRelDataForSpecificRouteRevision('prev')">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button id='woOpStepRelButton10' class="btn" title="{{vari[0].NEXT_REVISION}}" [disabled]="!allowNext()" (click)="nextRouteRevision()">
+                <button id='woOpStepRelButton10' class="btn" title="{{vari[0].NEXT_REVISION}}" [disabled]="!allowNextAndLast()" (click)="getWoOpRelDataForSpecificRouteRevision('next')">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button id='woOpStepRelButton11' class="btn" title="{{vari[0].CURRENT_REVISION}}" [disabled]="!allowLast()" (click)="lastRouteRevision()">
+                <button id='woOpStepRelButton11' class="btn" title="{{vari[0].CURRENT_REVISION}}" [disabled]="!allowNextAndLast()" (click)="getWoOpRelDataForSpecificRouteRevision('last')">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
                 <button id='woOpStepRelButton1' class="btn btn-md btn-primary" [disabled]="opRecordedEdited == true || isApplied == true || domain.active == false || domain.screenIsViewOnly == true || viewOnly" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
