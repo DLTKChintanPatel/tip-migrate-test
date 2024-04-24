@@ -75,6 +75,8 @@ import com.tiptech.tipqadatamodel.domain.SrQicRanksAudit;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
+import com.tiptech.tipqadatamodel.domain.GDmItemMasterRel;
+import com.tiptech.tipqadatamodel.dto.DmVendorRelValidationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMRepositoryRequestDTO;
@@ -2941,5 +2943,37 @@ public class SupplierMasterService {
 
     private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
         return !resultPair.isSuccessful && (validation != ValidationType.Lookup || !userAcceptedWarnings);
+    }
+
+    public List<DmDocumentResultDTO> validateRelationWithDmAndSmUsingPn(DmVendorRelValidationRequestDTO request) {
+        List<DmDocumentResultDTO> resultDTOS = new ArrayList<>();
+        List<GDmItemMasterRel> dmItemMasterRelByPnList;
+        List<GDmVendorRel> dmVendorRelations;
+        DmDocumentResultDTO dmDocument;
+        boolean shouldAddThisDmDocument;
+
+        for(PartStatusSaveRequestDTO partStatusRecord: request.getPartStatusRecords()){
+            dmItemMasterRelByPnList = dmDocumentDAO.getDmItemMasterRelByPn(partStatusRecord.getPartNumber(), partStatusRecord.getBusinessUnit());
+            for(GDmItemMasterRel dmItemMasterRel: dmItemMasterRelByPnList) {
+                dmVendorRelations = dmDocumentDAO.getDmVendorRelByPn(dmItemMasterRel.getDmsn(), dmItemMasterRel.getBusinessUnit());
+                shouldAddThisDmDocument = true;
+                for(GDmVendorRel dmVendorRel: dmVendorRelations) {
+                    if(dmVendorRel.getSupplier().equals(partStatusRecord.getSupplierNumber())
+                            && dmVendorRel.getSiteCode().equals(partStatusRecord.getSiteCode())){
+                        shouldAddThisDmDocument = false;
+                        break;
+                    }
+                }
+                if(!shouldAddThisDmDocument) {
+                    continue;
+                }
+                dmDocument = dmDocumentDAO.getDmDocument(dmItemMasterRel.getDmsn(), dmItemMasterRel.getBusinessUnit());
+                if(!resultDTOS.contains(dmDocument)) {
+                    resultDTOS.add(dmDocument);
+                }
+            }
+        }
+
+        return resultDTOS;
     }
 }
