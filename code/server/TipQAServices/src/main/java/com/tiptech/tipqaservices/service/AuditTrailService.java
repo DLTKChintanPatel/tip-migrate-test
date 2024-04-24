@@ -362,7 +362,7 @@ public class AuditTrailService {
 //                rowData.sort(Comparator.comparing(GWorkOrdersAudit::getDateModifiedRouting).reversed());
                 Collections.sort(rowData, new Comparator<Object>() {
                     public int compare(final Object object1, final Object object2) {
-                        return ((GWorkOrdersAudit)object1).getDateModifiedRouting().after(((GWorkOrdersAudit)object2).getDateModifiedRouting()) ? 1 : -1;
+                        return ((GWorkOrdersAudit)object1).getDateModifiedRouting().after(((GWorkOrdersAudit)object2).getDateModifiedRouting()) ? -1 : 1;
                     }}
                 );
             }
