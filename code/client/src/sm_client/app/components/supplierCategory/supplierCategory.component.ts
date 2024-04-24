@@ -43,6 +43,7 @@ import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDri
 import { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { EventInfo } from 'devextreme/events';
 import { DownloadModuleTypeSettingsComponent } from '../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { getAdditionalDmWhereUsedData } from '../../utils/tipUtils';
 
 @Component({
     selector: 'supplier-category',
@@ -1474,7 +1475,8 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             "useWorkDays":                      this.useWorkDays,
             "alwNcpcsGtNcqty":                  this.alwNcpcsGtNcqty,
             "lockParentVNumberFld":             this.lockParentVNumberFld,
-            "parentVNumberValidate":            this.parentVNumberValidate
+            "parentVNumberValidate":            this.parentVNumberValidate,
+            "ncAllowNegative":                  this.ncAllowNegative
         };
 
         let isValidSrCategory: boolean = this.validateSrcategorySetup();
@@ -1993,6 +1995,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     updateDmWhereUsedList(): void {
         this.commentAttachment.settings.prevAttachGrp = this.prevAttachmentGrp;
         this.commentAttachment.settings.attachmentGrp = this.commentAttachSettings.attachmentGrp;
+        this.commentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.srCategorySpecificData.supplierCategory.srCategory, null, null, "Supplier Category Comments", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.commentAttachment]);
     }
 }

@@ -497,7 +497,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.updateDmWhereUsedList();
+                    this.updateDmWhereUsedList(data.viewAllocationList);
                     this.updateGridData(data.viewAllocationList);
                     hideModal("#viewAllocationsMassUpdateModal");
                     this.clearSelectionForViewAllocationGrid();
@@ -575,9 +575,25 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         }
     }
 
-    updateDmWhereUsedList(): void {
-        this.viewAllocMassUpdateAttachementComponent.settings.prevAttachGrp = this.viewAllocMassUpdateAttachementComponent.settings.attachmentGrp;
-        this.viewAllocMassUpdateAttachementComponent.settings.attachmentGrp = this.massAttachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.viewAllocMassUpdateAttachementComponent]);
+    updateDmWhereUsedList(updatedInfo: ViewAllocationDTO[]): void {
+        if (lodash.size(updatedInfo) && lodash.size(this.domain.currentGridResults)) {
+            this.viewAllocMassUpdateAttachementComponent.settings.prevAttachGrp = this.viewAllocMassUpdateAttachementComponent.settings.attachmentGrp;
+            this.viewAllocMassUpdateAttachementComponent.settings.dmWhereUsedDTOList = [];
+            for (let savedRow of updatedInfo) {
+                let prevRow = this.domain.currentGridResults.find(row => row.imMaterialAllocationPk == savedRow.imMaterialAllocationPk);
+                if (prevRow && savedRow.attachmentGrp != prevRow.attachmentGrp) {
+                    this.viewAllocMassUpdateAttachementComponent.settings.dmWhereUsedDTOList.push({
+                        attachmentGrp: savedRow.attachmentGrp ?? 0,
+                        prevAttachGrp: prevRow.attachmentGrp ?? 0,
+                        moduleType:    this.viewAllocMassUpdateAttachementComponent.settings.moduleType,
+                        businessUnit:  this.viewAllocMassUpdateAttachementComponent.settings.businessUnit,
+                        seqSuppNum:    prevRow.inventoryItemNumber,
+                        partAssetNum:  prevRow.partNumber,
+                        attachBarName: "Change Comments"
+                    });
+                }
+            }
+            TipAttachmentBarComponent.updateDmWhereUsedList([this.viewAllocMassUpdateAttachementComponent]);
+        }
     }
 }

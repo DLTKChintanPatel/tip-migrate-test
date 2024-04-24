@@ -1589,18 +1589,26 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.apqTaskPlanPk == savedRow.apqTaskPlanPk);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.taskDescriptionAttachmentComponent.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType:    this.taskDescriptionAttachmentComponent.settings.moduleType,
-                    businessUnit:  this.taskDescriptionAttachmentComponent.settings.businessUnit,
+                    prevAttachGrp:  prevRow ? prevRow.attachGrpTaskPlan : 0,
+                    attachmentGrp:  savedRow.attachGrpTaskPlan ?? 0,
+                    moduleType:     this.taskDescriptionAttachmentComponent.settings.moduleType,
+                    businessUnit:   this.taskDescriptionAttachmentComponent.settings.businessUnit,
+                    partAssetNum:   this.apqRecord.apqPn,
+                    critTaskSerial: savedRow.taskCode,
+                    attachBarName:  "Task Description",
+                    seqSuppNum:     this.apqRecord.apqsn?.toString()
                 });
             }
             if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
                 this.taskResultAttachmentComponent.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0,
-                    attachmentGrp: savedRow.attachGrpResult ?? 0,
-                    moduleType:    this.taskResultAttachmentComponent.settings.moduleType,
-                    businessUnit:  this.taskResultAttachmentComponent.settings.businessUnit,
+                    prevAttachGrp:  prevRow ? prevRow.attachGrpResult : 0,
+                    attachmentGrp:  savedRow.attachGrpResult ?? 0,
+                    moduleType:     this.taskResultAttachmentComponent.settings.moduleType,
+                    businessUnit:   this.taskResultAttachmentComponent.settings.businessUnit,
+                    partAssetNum:   this.apqRecord.apqPn,
+                    critTaskSerial: savedRow.taskCode,
+                    attachBarName:  "Results/Action Taken",
+                    seqSuppNum:     this.apqRecord.apqsn?.toString()
                 });
             }
         };
