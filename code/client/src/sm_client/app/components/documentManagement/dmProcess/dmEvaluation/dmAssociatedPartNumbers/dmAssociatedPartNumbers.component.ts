@@ -26,6 +26,7 @@ import { SupplierPartNumberRelDTO } from 'src/sm_client/app/common/dataservice/d
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GDmVendorRel } from 'src/sm_client/app/common/dataservice/domain/gDmVendorRel.model';
 import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'dm-associated-part-numbers',
@@ -51,7 +52,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     selectedRelationOriginalData: DmItemDTO;
     todayDate: Date;
     stateName: string;
-    supplierPartNumberGridContainer: string = "supplierPartNumberGridContainer";
+    supplierPartNumberGridContainer: string ;
     supplierPartNumberGridData: SupplierPartNumberRelDTO[];
     supplierPartNumberGridConfig: TipGridConfig<SupplierPartNumberRelDTO>;
     @ViewChild('supplierPartNumberGrid') supplierPartNumberGrid: GridComponent;
@@ -78,6 +79,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         this.domain.relationDataEdited = false;
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.setEditingAccess();
+        this.supplierPartNumberGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_EVALUATION_SUPPLIER_PART_NUMBER_GRID_CONTAINER
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.angularDataService.returnLanguage();
