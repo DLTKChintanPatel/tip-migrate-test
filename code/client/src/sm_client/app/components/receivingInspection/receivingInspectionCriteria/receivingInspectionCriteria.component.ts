@@ -1214,8 +1214,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
                 }
-                if (this.domain.selectedCriteriaIndex != i && !isNullOrEmptyString(this.domain.RICriteriaListData[i].serialNum) && !isNullOrEmptyString(serialNumber)
-                    && this.domain.RICriteriaListData[i].serialNum != serialNumber && areNonEmptyEqualStrings(this.domain.RICriteriaListData[i].piece, piece)) {
+                if (this.domain.selectedCriteriaIndex != i && this.domain.RICriteriaListData[i].critCode == critCode
+                    && (areNonEmptyEqualStrings(this.domain.RICriteriaListData[i].serialNum, serialNumber) || areNonEmptyEqualStrings(this.domain.RICriteriaListData[i].piece, piece))) {
                     result = false;
                     let message = this.vari[0].INVALID_SN_PIECE_COMBO;
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
