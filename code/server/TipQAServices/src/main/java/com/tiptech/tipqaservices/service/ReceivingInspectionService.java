@@ -613,6 +613,9 @@ public class ReceivingInspectionService {
     @Autowired
     private DMDocumentService dmDocumentService;
 
+    @Autowired
+    private ReceivingInspectionService receivingInspectionService;
+
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
             rt.setReceiverNum(riRecord.getReceiverNum());
@@ -3373,8 +3376,7 @@ public class ReceivingInspectionService {
         return count;
     }
 
-    @Transactional
-    public RICriteriaListResponseDTO saveRiCriteriaList(RIInspectSaveRequestDTO req) throws Throwable {
+    public RICriteriaListResponseDTO saveRiCriteriaList(RIInspectSaveRequestDTO req) throws Exception {
         RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
 
         RiSetup riSetup = riSetupDAO.getSiConfig(req.getBusinessUnit());
@@ -3906,7 +3908,12 @@ public class ReceivingInspectionService {
         RICriteriaRequestDTO riCriteriaRequestDTO = new RICriteriaRequestDTO();
         riCriteriaRequestDTO.setBusinessUnit(riRecord.getBusinessUnit());
         riCriteriaRequestDTO.setRisn(riRecord.getRisn());
-        RICriteriaListResponseDTO riCriteriaListResponseDTO = getRiCriteriaList(riCriteriaRequestDTO, true);
+        RICriteriaListResponseDTO riCriteriaListResponseDTO = null;
+        try {
+            riCriteriaListResponseDTO = receivingInspectionService.getRiCriteriaList(riCriteriaRequestDTO, false);
+        } catch (Throwable e) {
+            throw new RuntimeException(e);
+        }
         if(!isNull(riCriteriaListResponseDTO)){
             response.setRiCriteriaRecords(riCriteriaListResponseDTO.getRiCriteriaRecords());
         }
