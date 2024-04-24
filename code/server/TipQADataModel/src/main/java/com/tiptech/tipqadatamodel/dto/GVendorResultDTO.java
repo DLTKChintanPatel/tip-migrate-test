@@ -78,6 +78,8 @@ public class GVendorResultDTO extends BaseDTO{
      //Non DB field
      private boolean isVendorSubtier;
      private SrSetup srSetup;
+     private String calibrationSupplier;
+     private String suppressEscalationEmail;
      
 
     public GVendorResultDTO() {
@@ -474,6 +476,20 @@ public class GVendorResultDTO extends BaseDTO{
     public void setSrSetup(SrSetup srSetup) {
         this.srSetup = srSetup;
     }
-    
-    
+
+    public String getCalibrationSupplier() {
+        return calibrationSupplier;
+    }
+
+    public void setCalibrationSupplier(String calibrationSupplier) {
+        this.calibrationSupplier = calibrationSupplier;
+    }
+
+    public String getSuppressEscalationEmail() {
+        return suppressEscalationEmail;
+    }
+
+    public void setSuppressEscalationEmail(String suppressEscalationEmail) {
+        this.suppressEscalationEmail = suppressEscalationEmail;
+    }
 }

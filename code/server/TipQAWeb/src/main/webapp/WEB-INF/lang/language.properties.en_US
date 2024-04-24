@@ -11886,3 +11886,4 @@ ENABLED_MODULES=Enabled Modules
 SUPPRESS_ESCALATION_EMAIL=Suppress Escalation Email
 ASSET_MANAGEMENT=Asset Management
 ASSET_MANUFACTURER=Asset Manufacturer
+CALIBRATION_SUPPLIER=Calibration Supplier
