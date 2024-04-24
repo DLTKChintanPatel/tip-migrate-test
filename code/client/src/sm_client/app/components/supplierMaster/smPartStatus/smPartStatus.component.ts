@@ -439,9 +439,10 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             }
             this.loadSMPartStatusGrid();
             this.validateRelationWithDmAndSmUsingPn().then(() => {
-                //* no problems found. continue.
-            }).catch(() => {
+                //* problems found. show modal.
                 showModal('#dmDocumentModal');
+            }).catch(()=>{
+                //* no problems found. continue.
             });
         });
     }
@@ -644,13 +645,15 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                     "partStatusRecords": this.massUpdateRecords
                 }
                 this.smPartStatusService.validateRelationWithDmAndSmUsingPn(params).subscribe(data => {
-                    if(!isNullOrUndefined(data.resultList) && data.resultList.length >0){
+                    if(!isNullOrUndefined(data.message)){
+                        this.showMessageBox(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    } else if(!isNullOrUndefined(data.resultList) && data.resultList.length > 0){
                         this.dmDocumentGridData = data.resultList;
-                        reject();
-                    } else {
-                        resolve();
                     }
+                    resolve();
                 });
+            } else {
+                reject();
             }
         });
     }
