@@ -78,6 +78,7 @@ import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
 import com.tiptech.tipqaservices.service.utils.AgentInfoException;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.collections.map.HashedMap;
 import org.apache.commons.lang.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -2629,10 +2630,19 @@ public class InterfaceToTipQaDataService {
                 uniqueIndentifier = "Item Master record - Part Number: " + stgItemMaster.getPartNumber() + "; Warehouse: " + stgItemMaster.getWarehouse();
                 String errorMessage = null;
 
-
                 Boolean saveResult = true;
                 Boolean newRecord = null;
                 boolean updateItemMaster = true;
+
+                stgItemMasterDAO.validateItemMaster(stgItemMaster, logId, agentInfo, logs);
+                saveResult = (stgItemMaster.getAgentStat().getValue() != EnumTypes.AGENT_STAT.FAILURE.getValue());
+
+                if(!saveResult) {
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIndentifier, logs);
+                    updateStgItemMaster(stgItemMaster, !saveResult, errorMessage, interfaceAgentLogDTO, uniqueIndentifier, logId, agentInfo, logs);
+                    continue;
+                }
+
                 if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
                     updateItemMaster = false;
                     OracleToQAOptions oracleAgentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
@@ -2775,10 +2785,8 @@ public class InterfaceToTipQaDataService {
                         logger.error(ex);
                     }
                 }
-                stgItemMaster.setrStatus(saveResult ? "C" : "E");
-                ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgItemMaster);
-                interfaceAgentNotificationService.handleAgentNotifications(stgItemMaster, uniqueIndentifier, interfaceAgentLogDTO.getAgentNotifications());
-                stgItemMasterDAO.saveItemMaster(stgItemMaster, false, logId, agentInfo, logs);
+                
+                updateStgItemMaster(stgItemMaster, !saveResult, errorMessage, interfaceAgentLogDTO, uniqueIndentifier, logId, agentInfo, logs);
             }
             response = true;
         } catch (Exception e) {
@@ -2787,6 +2795,14 @@ public class InterfaceToTipQaDataService {
             completeAgentLogForAgent("Item Master", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
+    }
+
+    private void updateStgItemMaster(StgItemMaster stgItemMaster, boolean hasError, String errorMessage, InterfaceAgentLogDTO interfaceAgentLogDTO, String uniqueIndentifier,
+                            long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
+        stgItemMaster.setrStatus(hasError ? "E" : "C");
+        ErrorHandler.handleError(ErrorHandler.getStat(!hasError), errorMessage, stgItemMaster);
+        interfaceAgentNotificationService.handleAgentNotifications(stgItemMaster, uniqueIndentifier, interfaceAgentLogDTO.getAgentNotifications());
+        stgItemMasterDAO.saveItemMaster(stgItemMaster, false, logId, agentInfo, logs, true);
     }
 
     private boolean shouldRunPickList(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
@@ -4511,10 +4527,12 @@ public class InterfaceToTipQaDataService {
                     isOutbound = true;
                 }
                 try {
-                    String message = snProcDAO.executeSnProc(snReqDto, isOutbound, true, stgWorkOrder).getMessage();
-                    if (message != null && !message.isEmpty()) {
-                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                                "Error executing snProc: " + message, logs);
+                    if(!StringHelper.isNullorEmpty(stgSn.getSerialnum())) {
+                        String message = snProcDAO.executeSnProc(snReqDto, isOutbound, true, stgWorkOrder).getMessage();
+                        if (message != null && !message.isEmpty()) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                    "Error executing snProc: " + message, logs);
+                        }
                     }
                 } catch (Exception e) {
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -4760,7 +4778,7 @@ public class InterfaceToTipQaDataService {
             String workOrder = isNull(inventory) ? null : inventory.getWorkOrder();
             TcCreateRequestDTO traceableReqDto = getTraceableReqDtoFromStgSn(transTmp, partRev, lotQty, lotCode, inventoryItemNumber, workOrder);
             SnSetupDTO snSetup = snSetupDAO.getSnSetup(traceableReqDto.getBusinessUnit());
-            traceableConfigurationListDAO.createTraceableConfiguration(traceableReqDto, true, snSetup.getSubstWorkOrder(), agentInfo);
+            traceableConfigListService.createTraceableConfiguration(traceableReqDto, true, snSetup.getSubstWorkOrder(), agentInfo);
             hasCreatedTraceableConfig = true;
         } catch (Exception e) {
             agentLog.addNextAgentLog(agentInfo, logId,

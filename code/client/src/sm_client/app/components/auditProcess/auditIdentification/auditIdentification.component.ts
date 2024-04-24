@@ -66,6 +66,8 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { map } from 'rxjs/operators';
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
 import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { AmRecordAndDescriptionDTO } from 'src/sm_client/app/common/dataservice/dto/amRecordAndDescriptionDTO.model';
 
 type SetParamsType = {
     supplier?: string,
@@ -1881,7 +1883,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 if (data.message) {
                     this.handleValidationErrors(data.message);
                 } else {
-                    this.updateDmWhereUsedList();
+                    this.updateDmWhereUsedList(data.auditIdentificationData.amRecord);
                     if (this.auditIdentificationData.amRecord.amsn) {
                         this.auditIdentificationData = data.auditIdentificationData;
                         this.domain.amRecord = this.auditIdentificationData.amRecord;
@@ -3148,9 +3150,14 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.viewInfoDrilldown(value, caption, type);
     }
 
-    updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
-        this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+    updateDmWhereUsedList(amRecord: AmRecordAndDescriptionDTO): void {
+        let objCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "objCommentText");
+        if (objCommentAttach) {
+            objCommentAttach.settings.prevAttachGrp = objCommentAttach.settings.attachmentGrp;
+            objCommentAttach.settings.attachmentGrp = amRecord.attachmentGrp2;
+            objCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+                null, "Audit Objective", amRecord.amsn);
+            TipAttachmentBarComponent.updateDmWhereUsedList([objCommentAttach]);
+        }
     }
 }
