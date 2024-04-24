@@ -1406,14 +1406,15 @@ public class SupplierMasterDAO extends BaseDAO{
             SupplierPartNumberRelDTO supplierPartNumberRelDTO = new SupplierPartNumberRelDTO();
 
             supplierPartNumberRelDTO.setSupplierNumber((String)item[0]);
-            supplierPartNumberRelDTO.setSiteCode((String)item[3]);
             supplierPartNumberRelDTO.setPartNumber((String)item[1]);
-            supplierPartNumberRelDTO.setPartDesc((String)item[7]);
             supplierPartNumberRelDTO.setSupplierStatus((String)item[2]);
+            supplierPartNumberRelDTO.setSiteCode((String)item[3]);
             supplierPartNumberRelDTO.setHostOrganization((String)item[4]);
             supplierPartNumberRelDTO.setBusinessUnit((String)item[5]);
             supplierPartNumberRelDTO.setSrPartNumberStatusPk(((BigDecimal)item[6]).longValueExact());
+            supplierPartNumberRelDTO.setPartDesc((String)item[7]);
             supplierPartNumberRelDTO.setSupplierName((String)item[8]);
+            
             response.add(supplierPartNumberRelDTO);
         }
 
