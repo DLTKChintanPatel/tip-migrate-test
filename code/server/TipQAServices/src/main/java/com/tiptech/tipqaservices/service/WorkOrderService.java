@@ -1396,6 +1396,7 @@ public class WorkOrderService {
         memoReq.setBusinessUnit(userInfo.getBusinessUnit());
         response.setText(memoService.getMemoText(memoReq, req.getBusinessUnit()).getText());
         response.setAttachmentGrp(workOrder.getAttachmentGrp());
+        response.setNotesMtsn(workOrder.getWorkOrderNoteMtsn());
 
         return response;
     }
