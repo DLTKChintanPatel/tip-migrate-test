@@ -2639,7 +2639,7 @@ public class InterfaceToTipQaDataService {
 
                 if(!saveResult) {
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIndentifier, logs);
-                    updateStgItemMaster(stgItemMaster, !saveResult, errorMessage, interfaceAgentLogDTO, uniqueIndentifier, logId, agentInfo, logs);
+                    updateStgItemMaster(stgItemMaster, !saveResult, logs.get(0).getLogTrace(), interfaceAgentLogDTO, uniqueIndentifier, logId, agentInfo, logs);
                     continue;
                 }
 
