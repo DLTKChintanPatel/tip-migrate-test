@@ -343,7 +343,8 @@ public class AuditTrailService {
                         "RStatus",
                         "attachmentGrp",
                         "approvalMtsn",
-                        "attachGrpAppr"
+                        "attachGrpAppr",
+                        "adddate"
                 );
                 columnNames = columnNames.stream().
                         filter(columnName -> ((!removedColumns.contains(columnName.getDataField())))).
