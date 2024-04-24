@@ -2967,8 +2967,15 @@ public class SupplierMasterService {
                 if(!shouldAddThisDmDocument) {
                     continue;
                 }
+
                 dmDocument = dmDocumentDAO.getDmDocument(dmItemMasterRel.getDmsn(), dmItemMasterRel.getBusinessUnit());
-                if(!resultDTOS.contains(dmDocument)) {
+                for(DmDocumentResultDTO dto: resultDTOS){
+                    if(dto.getDmsn() == dmDocument.getDmsn()){
+                        shouldAddThisDmDocument = false;
+                        break;
+                    }
+                }
+                if(shouldAddThisDmDocument) {
                     resultDTOS.add(dmDocument);
                 }
             }

@@ -65,9 +65,17 @@
 
 <!-- DM Document modal -->
 <div class="modal" id="dmDocumentModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="dmDocumentModal">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;width: 1150px;">
         <div class="modal-content">
+            <div class="modal-header text-center">
+                <h5 class="modal-title" attr.title="{{vari[0].FIND_DM_RECORDS_TO_ASSOCIATE_TO_THE_SUPPLIER}}">
+                    <div class="fixed-length">{{vari[0].FIND_DM_RECORDS_TO_ASSOCIATE_TO_THE_SUPPLIER}}</div>
+                </h5>
+            </div>
             <div class="modal-body">
+                <div class="text-center">
+                    {{vari[0].DOCUMENT_LIST}}
+                </div>
                 <tip-grid #dmDocumentGrid
                     [gridContainer]="dmDocumentGridContainer"
                     [gridConfig]="dmDocumentGridConfig"
