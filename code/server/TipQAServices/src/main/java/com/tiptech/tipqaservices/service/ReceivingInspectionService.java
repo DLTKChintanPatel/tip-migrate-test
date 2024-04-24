@@ -3041,7 +3041,7 @@ public class ReceivingInspectionService {
             // Pull from RI_RESULT
             recList = receivingDAO.getRiCriteriaRecords(session, buList, req.getRisn(), "T".equals(riSetup.getReqCritApproval()), riRecord.getInspOrigin());
         }
-
+        calculateStandardDeviationForRI(recList);
         response.setRiCriteriaRecords(recList);
 
         return response;
@@ -3373,7 +3373,8 @@ public class ReceivingInspectionService {
         return count;
     }
 
-    public RICriteriaListResponseDTO saveRiCriteriaList(RIInspectSaveRequestDTO req) throws Exception {
+    @Transactional
+    public RICriteriaListResponseDTO saveRiCriteriaList(RIInspectSaveRequestDTO req) throws Throwable {
         RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
 
         RiSetup riSetup = riSetupDAO.getSiConfig(req.getBusinessUnit());
@@ -3901,8 +3902,60 @@ public class ReceivingInspectionService {
         if (failedCritList.size() > 0) {
             response.setFailedCritList(failedCritList);
         }
-        response.setRiCriteriaRecords(result);
+        session.close();
+        RICriteriaRequestDTO riCriteriaRequestDTO = new RICriteriaRequestDTO();
+        riCriteriaRequestDTO.setBusinessUnit(riRecord.getBusinessUnit());
+        riCriteriaRequestDTO.setRisn(riRecord.getRisn());
+        RICriteriaListResponseDTO riCriteriaListResponseDTO = getRiCriteriaList(riCriteriaRequestDTO, true);
+        if(!isNull(riCriteriaListResponseDTO)){
+            response.setRiCriteriaRecords(riCriteriaListResponseDTO.getRiCriteriaRecords());
+        }
         return response;
+    }
+
+    public void calculateStandardDeviationForRI(List<RICriteriaRecordDTO> criteriaRecords){
+        Map<String , List<RICriteriaRecordDTO>> criteriaRecordMap = new HashMap<>();
+        for(RICriteriaRecordDTO record : criteriaRecords){
+            if( !isNullorEmpty(record.getMeasurementType()) && record.getMeasurementType().equals("V")){
+               String criteriaCode = record.getCritCode();
+               if(!criteriaRecordMap.containsKey(criteriaCode)){
+                   criteriaRecordMap.put(criteriaCode, new ArrayList<>());
+               }
+               criteriaRecordMap.get(criteriaCode).add(record);
+            }
+        }
+
+        for(Map.Entry<String, List<RICriteriaRecordDTO>> entry : criteriaRecordMap.entrySet()){
+            List<RICriteriaRecordDTO> separateList = entry.getValue();
+            long countValidRecords = separateList.stream().filter( record -> record.getMeasure() != null).count();
+            if(countValidRecords == (long)separateList.size()){
+                List<BigDecimal> measureValues  = new ArrayList<>();
+                for(RICriteriaRecordDTO record: separateList){
+                    measureValues.add(new BigDecimal(record.getMeasure().toString()));
+                }
+                BigDecimal standardDeviation = calculateStdDeviation(measureValues);
+                for(RICriteriaRecordDTO record: separateList){
+                    record.setStandardDeviation(standardDeviation);
+                }
+            }
+        }
+    }
+
+    private BigDecimal calculateStdDeviation(List<BigDecimal> values) {
+        BigDecimal average = calculateAverage(values);
+        BigDecimal acc = BigDecimal.ZERO;
+        for (BigDecimal value : values) {
+            acc = acc.add(value.subtract(average).pow(2));
+        }
+        return SpcService.bigSqrt(acc.divide(new BigDecimal(values.size()), 6,  RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);
+    }
+
+    private BigDecimal calculateAverage(List<BigDecimal> values) {
+        BigDecimal sum = BigDecimal.ZERO;
+        for (BigDecimal value : values) {
+            sum = sum.add(value);
+        }
+        return sum.divide(new BigDecimal(values.size()), 6, RoundingMode.HALF_UP);
     }
 
     public ValidateRiSpecCritRequestDTO validateRiSpecCritList(ValidateRiSpecCritRequestDTO request){

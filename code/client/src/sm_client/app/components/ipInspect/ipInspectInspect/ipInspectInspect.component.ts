@@ -272,6 +272,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 }
             }).finally(()=>{
                 this.changeSelectedRow();
+                this.getData();
             });
 
         });

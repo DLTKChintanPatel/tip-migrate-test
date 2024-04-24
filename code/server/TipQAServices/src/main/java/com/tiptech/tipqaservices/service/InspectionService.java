@@ -87,67 +87,7 @@ import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
-import com.tiptech.tipqadatamodel.dto.AcceptedMrbAndWriteWoDTO;
-import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
-import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.CriteriaUsageListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CriteriaUsageListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
-import com.tiptech.tipqadatamodel.dto.FaiDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GetIpCommonCriteriaHistAuditTrailResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
-import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
-import com.tiptech.tipqadatamodel.dto.IPLotResultSubReportDTO;
-import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
-import com.tiptech.tipqadatamodel.dto.IpCommodityCodeToCommonCriteriaResponseListDTO;
-import com.tiptech.tipqadatamodel.dto.IpCriteriaSubReportDTO;
-import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
-import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.IpFirstPassYieldReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
-import com.tiptech.tipqadatamodel.dto.IpLotCertificationLetterReportDTO;
-import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
-import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryResultDTO;
-import com.tiptech.tipqadatamodel.dto.IpMasterRelationValidationDTO;
-import com.tiptech.tipqadatamodel.dto.IpMeasurementDetailSubReportDTO;
-import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.IpRecordDeleteRequestDTO;
-import com.tiptech.tipqadatamodel.dto.IpRecordRequestDTO;
-import com.tiptech.tipqadatamodel.dto.IpRecordResponseDTO;
-import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
-import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
-import com.tiptech.tipqadatamodel.dto.IpSampLevelQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.IpSampLevelQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.IpSkipLotAuditTrailRequestDTO;
-import com.tiptech.tipqadatamodel.dto.IpSkipLotListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
-import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
-import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
-import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
-import com.tiptech.tipqadatamodel.dto.LinkedNcForLotCertLetterReportDTO;
-import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
-import com.tiptech.tipqadatamodel.dto.NcKeyDataUpdateDTO;
-import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseListDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ProcessCodeIPCriteriaDTO;
-import com.tiptech.tipqadatamodel.dto.SerialDTO;
-import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
-import com.tiptech.tipqadatamodel.dto.as9102DTO;
-import com.tiptech.tipqadatamodel.dto.as9102form1DTO;
-import com.tiptech.tipqadatamodel.dto.as9102form2DTO;
-import com.tiptech.tipqadatamodel.dto.as9102form3DTO;
-import com.tiptech.tipqadatamodel.dto.ipDuplicateDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.enums.CriteriaType;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -708,7 +648,54 @@ public class InspectionService {
         }
         response.setStepQty(stepQty);
 
+        calculateStandardDeviationForIP(response.getSpecificCriteriaDTOList());
+
         return response;
+    }
+
+    public void calculateStandardDeviationForIP(List<InspectionCriteriaDTO> criteriaRecords) {
+        Map<String , List<InspectionCriteriaDTO>> criteriaRecordMap = new HashMap<>();
+        for(InspectionCriteriaDTO record : criteriaRecords){
+            if( !isNullorEmpty(record.getMeasurementType()) && record.getMeasurementType().equals("V")){
+                String criteriaCode = record.getCritCode();
+                if(!criteriaRecordMap.containsKey(criteriaCode)){
+                    criteriaRecordMap.put(criteriaCode, new ArrayList<>());
+                }
+                criteriaRecordMap.get(criteriaCode).add(record);
+            }
+        }
+
+        for(Map.Entry<String, List<InspectionCriteriaDTO>> entry : criteriaRecordMap.entrySet()){
+            List<InspectionCriteriaDTO> separateList = entry.getValue();
+            long countValidRecords = separateList.stream().filter( record -> record.getMeasure() != null).count();
+            if(countValidRecords == (long)separateList.size()){
+                List<BigDecimal> measureValues  = new ArrayList<>();
+                for(InspectionCriteriaDTO record: separateList){
+                    measureValues.add(new BigDecimal(record.getMeasure().toString()));
+                }
+                BigDecimal standardDeviation = calculateStdDeviation(measureValues);
+                for(InspectionCriteriaDTO record: separateList){
+                    record.setStddev(standardDeviation);
+                }
+            }
+        }
+    }
+
+    private BigDecimal calculateStdDeviation(List<BigDecimal> values) {
+        BigDecimal average = calculateAverage(values);
+        BigDecimal acc = BigDecimal.ZERO;
+        for (BigDecimal value : values) {
+            acc = acc.add(value.subtract(average).pow(2));
+        }
+        return SpcService.bigSqrt(acc.divide(new BigDecimal(values.size()), 6,  RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);
+    }
+
+    private BigDecimal calculateAverage(List<BigDecimal> values) {
+        BigDecimal sum = BigDecimal.ZERO;
+        for (BigDecimal value : values) {
+            sum = sum.add(value);
+        }
+        return sum.divide(new BigDecimal(values.size()), 6, RoundingMode.HALF_UP);
     }
 
     public List<SerialDTO> getIpTransectList(String bu, Long ipsn, String workOrder) {
