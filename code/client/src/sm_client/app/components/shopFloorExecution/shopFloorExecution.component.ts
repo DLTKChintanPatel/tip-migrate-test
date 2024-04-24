@@ -2231,6 +2231,28 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         });
     }
 
+    isValidDesignRevision(): boolean {
+        if ( this.snSetup.activateRevDiffCheck == "T" ) {
+            let listOfFailedPartNumber: string[] = [];
+            this.domain.tcLowerLevelList.forEach( ( element ) => {
+                if ( element.allowRevDifference == "F" ) {
+                    let llDesignRevision = isNullOrEmptyString(element.llDesignRevision) ? null : element.llDesignRevision;
+                    let llPartRevision = isNullOrEmptyString(element.llPartRevision) ? null : element.llPartRevision;
+                    if (llDesignRevision != llPartRevision) {
+                        listOfFailedPartNumber.push( element.llPartNumber );
+                    }
+                }
+            } );
+            if ( listOfFailedPartNumber.length > 0 ) {
+                let warningMessage: string = this.vari[0].DESIGN_AND_BUILD_REV_MISMATCH;
+                warningMessage = warningMessage.replace( "%1%", listOfFailedPartNumber.toString() );
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
+        }
+        return true;
+    }
+
     applyInventoryItemNumber(inventoryItem: TCMInventoryListFindFormRecordDTO, fromTransact?: boolean): void {
         for (let row of this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData()) {
             this.handleLotCodeChange(row, fromTransact ? row.lotCode : inventoryItem.lotCode);
@@ -5050,6 +5072,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (e.data.softwareVersion) {
                 e.data.softwareVersion = e.data.softwareVersion ? e.data.softwareVersion.toUpperCase() : null;
             }
+            //e.data.allowEditRevDiffInConfig TODO: set Default Value
         };
         gridConfig.onEditorPrepared = (e) => {
             this.tcDetailService.onEditorPrepared(e);
@@ -5261,6 +5284,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     clickApplyChanges(fromTransactMaterial: boolean = false): void {
+        if(!this.isValidDesignRevision()) {
+            return;
+        }
         this.prepareIssuedQuantityChanges().then(success => {
             if (!success) {
                 return;
