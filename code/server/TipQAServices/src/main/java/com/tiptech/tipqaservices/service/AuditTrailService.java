@@ -74,6 +74,8 @@ import org.springframework.stereotype.Service;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -355,6 +357,14 @@ public class AuditTrailService {
 
             List<Object> rowData = auditTrailDao.getAuditTrail(classType, criteria, businessUnit,
                     auditTrailTableCompositeKey.get(classType.getSimpleName()));
+            if(auditTrailTables.get(classType).equals("workOrder")){
+//                rowData.sort(Comparator.comparing(GWorkOrdersAudit::getDateModifiedRouting).reversed());
+                Collections.sort(rowData, new Comparator<Object>() {
+                    public int compare(final Object object1, final Object object2) {
+                        return ((GWorkOrdersAudit)object1).getDateModifiedRouting().after(((GWorkOrdersAudit)object2).getDateModifiedRouting()) ? 1 : -1;
+                    }}
+                );
+            }
             auditTrailRecord.setRowData(rowData);
             //5
             auditTrailRecord.setMemoAttachments(getAllMemoAttach(classType.getSimpleName()));
