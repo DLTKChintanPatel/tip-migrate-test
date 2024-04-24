@@ -336,6 +336,17 @@ public class AuditTrailService {
                 criteria.put(auditTrailTables.get(classType), "SRC"+String.valueOf(moduleSn));
             }else if(auditTrailTables.get(classType).equals("workOrder")){
                 criteria.put(auditTrailTables.get(classType), moduleParam);
+                List<String> removedColumns = Arrays.asList(
+                        "workOrderNoteMtsn",
+                        "RStatus",
+                        "attachmentGrp",
+                        "approvalMtsn",
+                        "attachGrpAppr"
+                );
+                columnNames = columnNames.stream().
+                        filter(columnName -> ((!removedColumns.contains(columnName.getDataField())))).
+                        collect(Collectors.toList());
+                auditTrailRecord.setColumnNames(columnNames);
             }else{
                 //For rest cases
                 long moduleSn = Long.parseLong(moduleParam);
