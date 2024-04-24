@@ -173,6 +173,8 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                         this.prevAttachmentGrp = data.attachmentGrp;
                         this.domain.setWorkOrderNotesData(data);
                         this.domain.recordEdited = false;
+                        this.domain.selectedListRow.attachmentGrp = data.attachmentGrp;
+                        this.domain.selectedListRow.workOrderNoteMtsn = data.notesMtsn;
                         setTimeout(() => {
                             this.isDataLoading = false;
                         }, 600);

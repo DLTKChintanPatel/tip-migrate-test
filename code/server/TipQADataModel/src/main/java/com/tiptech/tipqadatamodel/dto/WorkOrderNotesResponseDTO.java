@@ -12,6 +12,7 @@ package com.tiptech.tipqadatamodel.dto;
 public class WorkOrderNotesResponseDTO extends BaseDTO{
     private String text;
     private Long attachmentGrp;
+    private Long notesMtsn;
     
     public String getText() {
         return text;
@@ -28,5 +29,12 @@ public class WorkOrderNotesResponseDTO extends BaseDTO{
     public void setAttachmentGrp(Long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
     }
-    
+
+    public Long getNotesMtsn() {
+        return notesMtsn;
+    }
+
+    public void setNotesMtsn(Long notesMtsn) {
+        this.notesMtsn = notesMtsn;
+    }
 }
