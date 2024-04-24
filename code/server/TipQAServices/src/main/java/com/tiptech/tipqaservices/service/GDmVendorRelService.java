@@ -9,9 +9,11 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GDmVendorRelDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -52,16 +54,24 @@ public class GDmVendorRelService {
     @Autowired
     private UtilService utilService;
 
+    @Autowired
+    private SrSetupDAO srSetupDAO;
+
     public GDmVendorRelResponseDTO saveOrUpdateGDmVendorRel(GDmVendorRelRequestDTO req) throws Exception, Throwable {
         GDmVendorRelResponseDTO response = new GDmVendorRelResponseDTO();
         String success = "";
         GDmVendorRel gDmVendorRel = null;
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+        response.setMessage("DEFAULT_MESSAGE");
         for (GDmVendorRel gDmVendorRelObj : req.getDmVendorRelList()) {
             GVendor vednor = StringHelper.isNullorEmpty(gDmVendorRelObj.getSupplier()) ? null : gVendorDAO.getGVendor(gDmVendorRelObj.getSupplier(), gDmVendorRelObj.getBusinessUnit());
             if(vednor == null){
                 response.setMessage("SUPPLIER_IS_NOT_VALID");
                 return response;
+            }
+            SrSetup srSetup = srSetupDAO.getActiveCategory( vednor.getSrCategory(), vednor.getBusinessUnit() );
+            if(req.getAutoAssociateSuppliers() && !srSetup.getIntegrateSmPartStatusDm().equals("T")) {
+                continue;
             }
             if (StringHelper.isNullorEmpty(gDmVendorRelObj.getSiteCode())) {
                 if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
@@ -73,6 +83,9 @@ public class GDmVendorRelService {
             }
             gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel(req.getDmsn(), gDmVendorRelObj.getSupplier(), gDmVendorRelObj.getSiteCode(), gDmVendorRelObj.getBusinessUnit());
             if (gDmVendorRel != null && gDmVendorRelObj.getGDmVendorRelPk() == 0) {
+                if (req.getIgnoreDuplicate()) {
+                    continue;
+                }
                 response.setMessage("DUPLICATE_SUPPLIER");
                 return response;
             } else {
