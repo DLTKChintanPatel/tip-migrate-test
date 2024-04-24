@@ -343,8 +343,7 @@ public class AuditTrailService {
                         "RStatus",
                         "attachmentGrp",
                         "approvalMtsn",
-                        "attachGrpAppr",
-                        "adddate"
+                        "attachGrpAppr"
                 );
                 columnNames = columnNames.stream().
                         filter(columnName -> ((!removedColumns.contains(columnName.getDataField())))).
@@ -359,7 +358,6 @@ public class AuditTrailService {
             List<Object> rowData = auditTrailDao.getAuditTrail(classType, criteria, businessUnit,
                     auditTrailTableCompositeKey.get(classType.getSimpleName()));
             if(auditTrailTables.get(classType).equals("workOrder")){
-//                rowData.sort(Comparator.comparing(GWorkOrdersAudit::getDateModifiedRouting).reversed());
                 Collections.sort(rowData, new Comparator<Object>() {
                     public int compare(final Object object1, final Object object2) {
                         return ((GWorkOrdersAudit)object1).getDateModifiedRouting().after(((GWorkOrdersAudit)object2).getDateModifiedRouting()) ? -1 : 1;
