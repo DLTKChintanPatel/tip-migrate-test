@@ -1973,7 +1973,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         } );
     }
 
-    saveMultiRow ( rowData, gridAdd ) {
+     saveMultiRow ( rowData, gridAdd ) : Promise<void> {
         return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             $log.info( 'saveMultiRow' );
 
@@ -2118,6 +2118,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     }
                 });
             }
+            Promise.resolve();
         });
     }
 
