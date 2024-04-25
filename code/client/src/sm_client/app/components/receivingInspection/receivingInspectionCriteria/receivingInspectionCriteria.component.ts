@@ -1201,13 +1201,13 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     checkPieceSerialCombo(serialNumber, piece, critCode, critType) {
         let result = true;
-        let notAllowedCritType: string[] = ['X', 'I'];
+        let critTypeToSkipValidation: string[] = ['X', 'I'];
         
         if (this.inspectionData.riRecord.isSerialized === "T") {
             for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
                 if (this.domain.selectedCriteriaIndex != i && this.domain.RICriteriaListData[i].critCode == critCode
                     && areNonEmptyEqualStrings(this.domain.RICriteriaListData[i].piece, piece) && areNonEmptyEqualStrings(this.domain.RICriteriaListData[i].serialNum, serialNumber)
-                    && !isValueInList(critType, notAllowedCritType) && !isValueInList(this.domain.RICriteriaListData[i].critType, notAllowedCritType)) {
+                    && !isValueInList(critType, critTypeToSkipValidation) && !isValueInList(this.domain.RICriteriaListData[i].critType, critTypeToSkipValidation)) {
                     result = false;
                     this.domain.RICriteriaListData[i].serialNum = "";
                     let message = this.vari[0].DUPLICATE_SN_PIECE_COMBO;
