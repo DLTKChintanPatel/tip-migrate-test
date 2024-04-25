@@ -2873,7 +2873,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
         }
         
-        if (this.canEditThisStatus && this.ncRecord.ncStatus == 'NEW'){
+        if (this.canEditThisStatus){
             this.lookUpUIElementById.get('ncLotQty').isReadOnly = false;
             this.doLockedLotQty();
         }
