@@ -10,8 +10,10 @@ import com.tiptech.tipqadatamodel.dao.GDmItemMasterDAO;
 import com.tiptech.tipqadatamodel.domain.GDmItemMasterRel;
 import com.tiptech.tipqadatamodel.dto.GDmItemMasterRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GDmItemMasterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierPartNumberRelDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.dto.SupplierPartNumberRelResponseDTO;
 import com.tiptech.tipqaservices.service.GDmItemMasterService;
 import java.util.ArrayList;
 import java.util.List;
@@ -104,6 +106,28 @@ public class GDmItemMasterController {
             response.setMessage(e.getMessage());
         }
         return gDmItemMasterRelList;
+    }
+
+    @RequestMapping(value = "/dm/getSupplierPartNumberRelList", method = RequestMethod.PUT)
+    public SupplierPartNumberRelResponseDTO getSupplierPartNumberRelList(@RequestBody GDmItemMasterRequestDTO request) throws Throwable {
+        SupplierPartNumberRelResponseDTO response = new SupplierPartNumberRelResponseDTO();
+        List<SupplierPartNumberRelDTO> supplierPartNumberRelList = new ArrayList<>();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMtsEvaluation659"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                supplierPartNumberRelList = gDmItemMasterService.getGDmItemMasterRelList(request);
+                response.setSupplierPartNumberRelList(supplierPartNumberRelList);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SupplierPartNumberRelResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
     }
 
 }
