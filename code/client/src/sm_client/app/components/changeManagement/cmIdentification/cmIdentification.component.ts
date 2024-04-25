@@ -557,6 +557,10 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                     this.showWarningMessage(message);
                 }
             } else {
+                if (this.dmWhereUsedDataChanged && data?.cmData?.cmRecord?.cmsn) {
+                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "CM", data.cmData.cmRecord.cmsn, 
+                        data.cmData.cmRecord.cmsn, data.cmData.cmRecord.cmPn);
+                }
                 this.saveDataCompleted(data.cmData, data.cmListRow, cmRecordParams.isCreating);
                 this.domain.doNotCheckRecordLockStatus = true;
                 this.subscribeForRecordLockNotification();
@@ -677,7 +681,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             this.cmRecord.siteCode = selectedRow[0].siteCode;
             this.updateSiteCode(false);
             this.loadPartNumberDetails(this.cmRecord.cmPn);
-            this.dataModified();
+            this.partNumberChanged();
             this.focusId = "cmPo";
             this.doFocus();
         }
@@ -727,7 +731,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
             this.partInfoFromItemMaster(selectedRow[0]);
         }
-        this.dataModified();
+        this.partNumberChanged();
         this.focusId = "cmPn";
         this.doFocus();
     }
@@ -936,7 +940,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     lookupPartNumber (): void {
         if (this.cmRecord && this.cmRecord.cmPn) {
             this.loadPartNumberDetails(this.cmRecord.cmPn)
-                .then(() => this.dataModified());
+                .then(() => this.partNumberChanged());
         } else {
             this.partInfoFromItemMaster({});
         }
@@ -1246,7 +1250,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "dataSource":              this.cmRecord,
                 "bindValue":               "cmPn",
                 "ngClickEvent":            this.openPartNumberFindForm.bind(this),
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
+                "ngChangeEvent":           this.partNumberChanged.bind(this),
                 "ngBlurEvent":             this.lookupPartNumber.bind(this),
                 "maxlength":               50,
                 "isLockIconVisible":       true,
@@ -1837,5 +1841,10 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     defaultReadOnlyField(element: TipQaUiElementId): boolean {
         return element == "cmCommodity" || element == "cmModelNumber";
+    }
+
+    partNumberChanged(): void {
+        this.dmWhereUsedDataChanged = true;
+        this.dataModified();
     }
 }
