@@ -3050,12 +3050,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if((!isNullOrEmpty(this.ncRecord.ncRecNum)  || !isNullOrEmpty(this.ncRecord.workOrder)) && this.ncType.lockNcLotQty == 'T'){
             this.lookUpUIElementById.get('ncLotQty').isReadOnly = true;
 
-        } else if(isNullOrEmpty(this.ncRecord.ncRecNum)  && isNullOrEmpty(this.ncRecord.workOrder) &&  isNullOrEmpty(this.ncRecord.modLinkFrom)){
+        } else if (isNullOrEmpty(this.ncRecord.ncRecNum) && isNullOrEmpty(this.ncRecord.workOrder)) {
             this.lookUpUIElementById.get('ncLotQty').isReadOnly = false;
         }
     }
 
     workOrderModified(): void {
+        this.doLockedLotQty();
         if(this.oldWorkOrder && this.oldWorkOrder === this.ncRecord.workOrder){
             return ;
         }
@@ -3102,7 +3103,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 });
             }
         }
-        this.doLockedLotQty();
     }
 
     populateWorkOrderFields(woData: GWorkOrders): void {
