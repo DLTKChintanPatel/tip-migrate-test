@@ -2912,6 +2912,7 @@ import { Get5WhyPopupRequestDTO } from './dto/get5WhyPopupRequestDTO.model';
 import { Common5WhyPopupResponseListDTO } from './dto/common5WhyPopupResponseListDTO.model';
 import { DmWhereUsedResponseDTO } from './dto/dmWhereUsedResponseDTO.model';
 import { DmWhereUsedRequestDTO } from './dto/dmWhereUsedRequestDTO.model';
+import { DmVendorRelValidationRequestDTO } from './dto/dmVendorRelValidationRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13455,5 +13456,9 @@ saveOrUpdateAccessControlModule(params) {
 
     updateDmWhereUsedList(params: DmWhereUsedRequestDTO) {
         return this.doPut<BaseDTO>('dm/updateDmWhereUsedList', params);
+    }
+
+    validateRelationWithDmAndSmUsingPn(params: DmVendorRelValidationRequestDTO) {
+        return this.doPut<DmDocumentListResultDTO>('sm/validateRelationWithDmAndSmUsingPn', params);
     }
 }
