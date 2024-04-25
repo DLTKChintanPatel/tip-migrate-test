@@ -2046,11 +2046,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             if (findingPopulatedWithoutAction) {
                 let message = this.vari[0].PLEASE_ENTER_ACTION;
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return Promise.reject();
             } else {
                 return firstValueFrom( this.ipInspectInspectService.ipInspectionSave( saveInspectionRowRequestDTO )).then( result =>{
                     if (result.message) {
                         let warningMessage = this.getVariMessage(result.message);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return Promise.reject();
                     } else {
                         this.updateDmWhereUsedList();
                         saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
@@ -2115,10 +2117,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             this.resetSaveChecks();
                             this.isInAutoAcceptMode = false;
                         }
+                        return Promise.resolve();
                     }
                 });
             }
-            Promise.resolve();
         });
     }
 
