@@ -264,6 +264,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 let  saveDefer = this.saveMultiRow( rows ,null);
                 saveDefer.then( () => {
                     this.loadInspectionData();
+                    this.changeSelectedRow();
+                    setTimeout(() => {
+                        this.getData();
+                    }, 300);                  
                 });
             }, reason => {
                 $log.info("validateCriteria reason: ", reason);
@@ -272,7 +276,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 }
             }).finally(()=>{
                 this.changeSelectedRow();
-                this.getData();
             });
 
         });

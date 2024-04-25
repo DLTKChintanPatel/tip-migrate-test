@@ -616,6 +616,9 @@ public class ReceivingInspectionService {
     @Autowired
     private ReceivingInspectionService receivingInspectionService;
 
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
+
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
             rt.setReceiverNum(riRecord.getReceiverNum());
@@ -3940,7 +3943,7 @@ public class ReceivingInspectionService {
                 for(RICriteriaRecordDTO record: separateList){
                     measureValues.add(new BigDecimal(record.getMeasure().toString()));
                 }
-                BigDecimal standardDeviation = calculateStdDeviation(measureValues);
+                BigDecimal standardDeviation = commonCodeMaintService.calculateStdDeviation(measureValues);
                 for(RICriteriaRecordDTO record: separateList){
                     record.setStandardDeviation(standardDeviation);
                 }
@@ -3948,22 +3951,7 @@ public class ReceivingInspectionService {
         }
     }
 
-    private BigDecimal calculateStdDeviation(List<BigDecimal> values) {
-        BigDecimal average = calculateAverage(values);
-        BigDecimal acc = BigDecimal.ZERO;
-        for (BigDecimal value : values) {
-            acc = acc.add(value.subtract(average).pow(2));
-        }
-        return SpcService.bigSqrt(acc.divide(new BigDecimal(values.size()), 6,  RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);
-    }
 
-    private BigDecimal calculateAverage(List<BigDecimal> values) {
-        BigDecimal sum = BigDecimal.ZERO;
-        for (BigDecimal value : values) {
-            sum = sum.add(value);
-        }
-        return sum.divide(new BigDecimal(values.size()), 6, RoundingMode.HALF_UP);
-    }
 
     public ValidateRiSpecCritRequestDTO validateRiSpecCritList(ValidateRiSpecCritRequestDTO request){
         ValidateRiSpecCritRequestDTO response = new ValidateRiSpecCritRequestDTO();
