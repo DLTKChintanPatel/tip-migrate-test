@@ -10,6 +10,8 @@ import { CaTaskPlanCaCodeTemplateSaveRequestDTO } from 'src/sm_client/app/common
 import { SaveCaTaskPlanTemplateUpperDTO } from 'src/sm_client/app/common/dataservice/dto/saveCaTaskPlanTemplateUpperDTO.model';
 import { Observable } from 'rxjs';
 import { CaTaskPlanTemplateNameResponseDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanTemplateNameResponseDTO.model';
+import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
+import { DmWhereUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -50,7 +52,10 @@ export class CaTaskPlanTemplateFormViewService {
             map(response => response.body)
         );
     }
-
+    
+  updateDmWhereUsedList(params: DmWhereUsedRequestDTO): Observable<BaseDTO> {
+    return this.angularDataService.updateDmWhereUsedList(params).pipe(map(response => response.body));
+   }
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {

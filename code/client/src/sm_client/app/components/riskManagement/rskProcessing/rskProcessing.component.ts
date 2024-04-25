@@ -29,6 +29,7 @@ import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
 import { RskTypeDomain } from '../rskAdministration/rskModuleSetup/rskType/rskType.domain';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 interface RskProcessingRecord extends ExtendedRskRecord {
     categoryList?: TipQaDropDownSelectOptions[],
@@ -687,7 +688,11 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.domain.allAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.rskRecord.rskPn,
+                null, "Processing Comments", this.rskRecord.rsksn);
+        });
         this.getAllAttachments();
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }

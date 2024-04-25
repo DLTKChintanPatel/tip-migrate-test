@@ -4244,6 +4244,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     attachmentGrp: savedLine.product.attachmentGrp ?? 0,
                     moduleType:    commentAttachment.settings.moduleType,
                     businessUnit:  commentAttachment.settings.businessUnit,
+                    seqSuppNum:    this.chRecord.chsn?.toString(),
+                    attachBarName: "Product/Complaint Comments"
                 });
             }
             if (problemAttachment && (!prevLine || savedLine.complaint.attachmentGrp != prevLine.complaint.attachmentGrp)) {
@@ -4252,6 +4254,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     attachmentGrp: savedLine.complaint.attachmentGrp ?? 0,
                     moduleType:    problemAttachment.settings.moduleType,
                     businessUnit:  problemAttachment.settings.businessUnit,
+                    seqSuppNum:    this.chRecord.chsn?.toString(),
+                    attachBarName: "Event / Problem Description"
                 });
             }
         };

@@ -948,6 +948,9 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                     this.handleValidationErrors(data.message);
                 }
             } else {
+                if(this.domain.origDetails.ipRec.partNumber !== data.ipRec.partNumber) {
+                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "IP", this.domain.ipSelectRow.ipsn, this.domain.ipSelectRow.ipsn, data.ipRec.partNumber);
+                }
                 this.domain.inspectDetails = data;
                 this.domain.inspectDetails.ipRec.orderDate = frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate);
                 this.domain.inspectDetails.ipRec.dueDate = frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate);
