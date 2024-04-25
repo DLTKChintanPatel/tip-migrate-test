@@ -6021,7 +6021,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     private void logExceptionForAgent(Exception ex, String functionName, InterfaceAgentLogDTO logDTO) throws Exception {
         String stackTrace =  AgentUtil.getStackTraceMessage(ex);
         String errorMessage = functionName + " Exception: " + ex.getMessage();
-        agentLog.addNextAgentLog(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logDTO.getLogs(), stackTrace);
+        if (stackTrace != null && stackTrace.contains("ORA-01652")) {
+            errorMessage = functionName + " Error: " +
+                    "The operation cannot be completed due to insufficient space in the TEMP tablespace. " +
+                    "This may happen when the system performs large data processing or sorting operations.                            " +
+                    "Please contact the database administrator (DBA) for assistance.";
+            agentLog.addNextAgentLogSplittingLogTrace(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logDTO.getLogs());
+        } else {
+            agentLog.addNextAgentLog(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logDTO.getLogs(), stackTrace);
+        }
         handleAgentNotifications(errorMessage, null, logDTO.getAgentNotifications(), false);
         logger.error(errorMessage, ex);
     }

@@ -13,8 +13,6 @@ public class QSavedQuerySecGrpRel extends DomainBase {
     private long qSavedQuerySecGrpRelPk;
     private long qSavedQueryId;
     private long acSecurityGroupPk;
-    @JsonProperty("rStatus")
-    private String rStatus;
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
@@ -44,13 +42,6 @@ public class QSavedQuerySecGrpRel extends DomainBase {
         this.acSecurityGroupPk = acSecurityGroupPk;
     }
 
-    public String getrStatus() {
-        return rStatus;
-    }
-
-    public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
-    }
 
     public String getWhoModified() {
         return whoModified;

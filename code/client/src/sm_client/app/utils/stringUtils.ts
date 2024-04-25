@@ -1,3 +1,4 @@
+import { isNullOrEmptyString } from "./objectUtils";
 
 export function stripTagsAndWhitespaceFromHTML(memoText: string): string {
     if (memoText) {
@@ -39,19 +40,18 @@ export function isNumericString(str): boolean {
            !isNaN(parseFloat(str)) // ...and ensure strings of whitespace fail
 }
 
+export function areNonEmptyEqualStrings(a: string, b:string): boolean {
+    return !isNullOrEmptyString(a) && !isNullOrEmptyString(b) && a === b;
+}
+
 // Will return JSON.stringify of object with circular reference.
 export function stringifyWithCircularReference(obj): string {
-    let cache = [];
-        let str = JSON.stringify(obj, function(key, value){
-            if(typeof value === "object" && value !== null) {
-                if(cache.indexOf(value) !== -1) {
-                    // Circular Reference Found
-                    return;
-                }
-                cache.push(value);
-            }
-            return value;
-        });
-        cache = null;
-        return str;
+    const cache = new WeakSet();
+    return JSON.stringify(obj, (k, v) => {
+        if(v !== null && typeof v === 'object') {
+            if(cache.has(v)) return;
+            cache.add(v);
+        }
+        return v;
+    });
 }

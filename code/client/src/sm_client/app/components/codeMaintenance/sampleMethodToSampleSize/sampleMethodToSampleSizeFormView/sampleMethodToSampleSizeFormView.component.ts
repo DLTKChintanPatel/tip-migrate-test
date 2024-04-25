@@ -116,6 +116,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
     }
 
     getListGridConfig(): TipGridConfig<GAqlSampleDTO> {
+        var self = this;
         let gridConfig: TipGridConfig<GAqlSampleDTO> = GridComponent.getGridDefaultConfig<GAqlSampleDTO>(this.sampleSizeGridContainer);
         gridConfig.columns = this.sampleMethodToSampleSizeFormViewService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -168,17 +169,19 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
                 if(e.dataField == "sampleCode") {
                     e.editorOptions.onValueChanged = function (args) {
                         e.row.data.sampleCode = args.value;
-                        this.domain.recordEdited = true;
+                        self.valueChanged();
                     };
                     e.editorOptions.maxLength = 1;
                 }
                 if(e.dataField == "aql") {
                     e.editorOptions.onValueChanged = function (args) {
-                        if(args.value > 99999999) {
+                        if(args.value < -9999.9999 || args.value > 9999.9999 
+                            || args.value.toString().length > 10 || args.value.toString().length > 9 && args.value > 0
+                            || args.value.toString().split(".").length > 1 && args.value.toString().split(".")[1].length > 4) {
                             return;
                         }
                         e.row.data.aql = args.value;
-                        this.domain.recordEdited = true;
+                        self.valueChanged();
                     };
                     e.editorOptions.maxLength = 8;
                 }
