@@ -780,6 +780,7 @@ import java.io.File;
 import java.io.FileFilter;
 import java.lang.reflect.Method;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.security.InvalidParameterException;
@@ -9454,5 +9455,22 @@ public class CommonCodeMaintService {
         cnt +=  !isNullorEmpty(documentType) ? 1 : 0;
         cnt +=  !isNullorEmpty(itemCode) ? 1 : 0;
         return (cnt >= 3) ? "T" : "F";
+    }
+
+    public BigDecimal calculateStdDeviation(List<BigDecimal> values) {
+        BigDecimal average = calculateAverage(values);
+        BigDecimal acc = BigDecimal.ZERO;
+        for (BigDecimal value : values) {
+            acc = acc.add(value.subtract(average).pow(2));
+        }
+        return SpcService.bigSqrt(acc.divide(new BigDecimal(values.size()), 6,  RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);
+    }
+
+    public BigDecimal calculateAverage(List<BigDecimal> values) {
+        BigDecimal sum = BigDecimal.ZERO;
+        for (BigDecimal value : values) {
+            sum = sum.add(value);
+        }
+        return sum.divide(new BigDecimal(values.size()), 6, RoundingMode.HALF_UP);
     }
 }
