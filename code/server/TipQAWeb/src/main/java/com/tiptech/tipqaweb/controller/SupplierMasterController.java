@@ -73,6 +73,7 @@ import com.tiptech.tipqadatamodel.dto.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmVendorRelValidationRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.BaseSupplierChildHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierHistoryListResponseDTO;
@@ -1849,6 +1850,26 @@ public class SupplierMasterController {
             }
         } catch (Exception e) {
             response = new VendorContactDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sm/validateRelationWithDmAndSmUsingPn", method = RequestMethod.PUT)
+    public DmDocumentListResultDTO validateRelationWithDmAndSmUsingPn(@RequestBody DmVendorRelValidationRequestDTO req) {
+        DmDocumentListResultDTO response = new DmDocumentListResultDTO();
+        List<DmDocumentResultDTO> resultList;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSupplier3"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                resultList = supplierMasterService.validateRelationWithDmAndSmUsingPn(req);
+                response.setResultList(resultList);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
