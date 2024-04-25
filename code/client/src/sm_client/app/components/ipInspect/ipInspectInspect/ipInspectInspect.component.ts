@@ -265,9 +265,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 saveDefer.then( () => {
                     this.loadInspectionData();
                     this.changeSelectedRow();
-                    setTimeout(() => {
-                        this.getData();
-                    }, 300);                  
+                    this.getData();               
                 });
             }, reason => {
                 $log.info("validateCriteria reason: ", reason);
@@ -2049,7 +2047,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 let message = this.vari[0].PLEASE_ENTER_ACTION;
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                return this.ipInspectInspectService.ipInspectionSave( saveInspectionRowRequestDTO ).subscribe( result =>{
+                return firstValueFrom( this.ipInspectInspectService.ipInspectionSave( saveInspectionRowRequestDTO )).then( result =>{
                     if (result.message) {
                         let warningMessage = this.getVariMessage(result.message);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2118,7 +2116,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             this.isInAutoAcceptMode = false;
                         }
                     }
-                } );
+                });
             }
         });
     }
