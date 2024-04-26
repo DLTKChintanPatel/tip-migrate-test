@@ -86,6 +86,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
                                 let dataGrid = this.domain.operationStepsGridComponent.getGridInstance();
                                 if (dataGrid) {
                                     dataGrid.refresh();
+                                    dataGrid.repaint();
                                 }
                             }
                         }
