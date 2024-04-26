@@ -239,7 +239,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         });
 
         this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
-            self.domain.reloadOpSteps = true;
             this.performPostNavigationOperationOnMfgPlan(self);
             this.initAttachmentBars();
             this.getSpecificInstructionForPlan("Details",this);
@@ -301,6 +300,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     performPostNavigationOperationOnMfgPlan(self: any) {
+        self.domain.reloadOpSteps = true;
         self.getOperationStepsOfRoutingUnderMFGPlan();
     }
 
