@@ -110,7 +110,6 @@ export class MdManufacturingPlanListComponent extends BaseComponentController im
         this.mfgPlanGridListHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName , this.mfgPlanListGrid.getGridInstance());
         this.gridListConfig = this.getListGridConfigs(this);
         this.updateMapsource();
-        this.updateGridRow();
     }
 
     barCodeHandleMethod() {
@@ -215,7 +214,9 @@ export class MdManufacturingPlanListComponent extends BaseComponentController im
                     self.domain.isScreenReadOnly = self.domain.isScreenReadOnly
                     || self.domain.currentSelectedRecord.rStatus == 'I' || self.planAccessType != 'E';
                     this.mdManufacturingPlanComponent.getManufacturingPlanRouteCodeData();
-                } 
+                } else {
+                    dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+                }
 
                 this.mapSource.filter(newFilter ? newFilter : null);
                 this.mapSource.sort(newSortOptions ? newSortOptions : null);
