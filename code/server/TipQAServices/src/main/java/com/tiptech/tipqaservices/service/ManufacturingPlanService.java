@@ -2093,7 +2093,7 @@ public class ManufacturingPlanService {
         return response;
     }
     
-    public GetSpecificInstructiosForPlanResponseDTO getSpecificInstructiosForPlan(GetSpecificInstructiosForPlanRequestDTO request) {
+    public GetSpecificInstructiosForPlanResponseDTO getSpecificInstructiosForPlan(GetSpecificInstructiosForPlanRequestDTO request) throws Exception {
         GetSpecificInstructiosForPlanResponseDTO response = new GetSpecificInstructiosForPlanResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
@@ -5187,7 +5187,7 @@ public class ManufacturingPlanService {
         }
     }
 
-    private List<SnSpecInstructions> getSnSpecificInstrunctionsForPlanReport (long planNumber, long planRevision, String substWorkOrder, List<String> businessUnitList) {
+    private List<SnSpecInstructions> getSnSpecificInstrunctionsForPlanReport (long planNumber, long planRevision, String substWorkOrder, List<String> businessUnitList) throws Exception {
         List<SnSpecInstructions> specificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(planNumber, planRevision, businessUnitList, true, substWorkOrder);
         List<SnSpecInstructions> copiedList = new ArrayList<>(specificInstructionList);
         List<SnSpecInstructions> snSpecInstructionsListOfNonPlan = getSnSpecificInstrunctionsOfNonPlan(copiedList, planNumber, planRevision, substWorkOrder, businessUnitList, true);
@@ -5197,10 +5197,11 @@ public class ManufacturingPlanService {
     }
 
     private List<SnSpecInstructions> getSnSpecificInstrunctionsOfNonPlan (List<SnSpecInstructions> takenSnSpecInstructionsList,
-                                                      long planNumber, long planRevision, String substWorkOrder, List<String> businessUnitList, boolean isForReport) {
+                                                      long planNumber, long planRevision, String substWorkOrder, List<String> businessUnitList, boolean isForReport) throws Exception {
         Set<String> opCodeSet = new HashSet<>();
         List<SnSpecInstructions> snSpecInstructionsListOfNonPlan = new ArrayList<>();
         RoutingStepRelationResponseDTO resp = getRouteCodeByManufacturingPlan(planNumber, planRevision, userInfo.getBusinessUnit());
+        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
         if (resp != null && resp.getOperationSteps() != null) {
             for (GRouteOperationSteps step : resp.getOperationSteps()) {
                 SnSpecInstructions inst = takenSnSpecInstructionsList.stream().filter(x ->
@@ -5224,20 +5225,40 @@ public class ManufacturingPlanService {
                             substWorkOrder);
 
                     if (snSpecList != null) {
-                        for(SnSpecInstructions ins : snSpecList) {
-                            if(isForReport && isNull(ins.getStepOrder())) {
-                                ins.setStepOrder(step.getStepOrder());
-                            }
-                            if(isForReport && isNull(ins.getStepOrderSub())) {
-                                ins.setStepOrderSub(step.getStepOrderSub());
-                            }
+                        if (isForReport) {
+                            Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts = new HashMap<>();
+                            Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn = new HashMap<>();
+                            List<SnSpecInstructions> instructionList = new ArrayList<>();
+                            specInstructionService.cloneSpecicInstForOpStepWithPlanZero(
+                                    step.getOperationCode(),
+                                    step.getStepOrder(),
+                                    step.getStepOrderSub(),
+                                    plan.getPartNumber(),
+                                    plan.getPartRevision(),
+                                    step.getPlanNumber(),
+                                    step.getPlanRevision(),
+                                    step.getMrpRouteRev(),
+                                    step.getAlternate(),
+                                    step.getBusinessUnit(),
+                                    instructionList,
+                                    dataSegmentsOfPlanZeroInsts,
+                                    businessUnitList,
+                                    step.getRouteCode(),
+                                    step.getRouteNumber(),
+                                    prevSpecInstPkToUpdatedSpecInstSn,
+                                    snSpecList,
+                                    true
+                            );
+                            snSpecInstructionsListOfNonPlan.addAll(instructionList);
+                        } else {
+                            for(SnSpecInstructions ins : snSpecList) {
+                                SnSpecInstructions dupIns = takenSnSpecInstructionsList.stream().filter(x -> Objects.equals(x.getStepOrder(), ins.getStepOrder())
+                                        && Objects.equals(x.getStepOrderSub(), ins.getStepOrderSub()) && x.getOperationCode().equals(ins.getOperationCode())).findFirst().orElse(null);
 
-                            SnSpecInstructions dupIns = takenSnSpecInstructionsList.stream().filter(x -> Objects.equals(x.getStepOrder(), ins.getStepOrder())
-                                    && Objects.equals(x.getStepOrderSub(), ins.getStepOrderSub()) && x.getOperationCode().equals(ins.getOperationCode())).findFirst().orElse(null);
-
-                            if(isNull(dupIns)) {
-                                snSpecInstructionsListOfNonPlan.add(ins);
-                                takenSnSpecInstructionsList.add(ins);
+                                if(isNull(dupIns)) {
+                                    snSpecInstructionsListOfNonPlan.add(ins);
+                                    takenSnSpecInstructionsList.add(ins);
+                                }
                             }
                         }
 
