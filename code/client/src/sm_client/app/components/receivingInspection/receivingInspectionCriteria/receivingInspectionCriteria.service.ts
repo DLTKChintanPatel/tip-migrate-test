@@ -185,7 +185,26 @@ export  class ReceivingInspectionCriteriaService {
             "dataType":     'string',
             "caption":      lang['VARIABLE_ACTUAL'],
             "allowEditing": allowEdit,
-            "cellTemplate": "variableActualViewTemplate",
+            "cellTemplate": ( ( container, options ) => {
+                container = $(container);
+                if(options.data.measure != null && options.data.minDecimalPrecision != null) {
+                    container[0].innerText = Number(options.data.measure).toFixed(options.data.minDecimalPrecision);
+                } else {
+                    container[0].innerText = options.data.measure;
+                }
+                if(options.data.measurementType == 'A') {
+                    container.prop('readonly', true);
+                }
+                if(options.data.measure !== null && options.data.measure !== undefined && !options.data.isMeasurementFailed) {
+                    container.addClass('tip-green-background')
+                } else if (options.data.measure !== null && options.data.measure !== undefined  && options.data.isMeasurementFailed) {
+                    container.addClass('tip-red-background');
+                }
+                if(options.data.measurementType == "V" && options.data.toleranceType == "P" && (options.data.charDimProperties != null && options.data.charDimProperties != '')) {
+                var inspect = $('<i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openRecordMeasurementPopUp(options.rowIndex)"></i>');
+                container.append(inspect);
+                }
+            }), 
         },
         {
             "alignment":    'center',
