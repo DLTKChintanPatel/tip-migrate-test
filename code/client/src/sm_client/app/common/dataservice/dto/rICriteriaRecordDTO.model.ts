@@ -93,4 +93,5 @@ export interface RICriteriaRecordDTO {
     inspectionImage?: any;
     instructionsText?: string;
     rowOrder?: number;
+    standardDeviation?: number;
 }

@@ -1201,21 +1201,21 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     checkPieceSerialCombo(serialNumber, piece, critCode, critType) {
         let result = true;
-        let notAllowedCritType: string[] = ['X', 'I'];
+        let skipValidationForCritType: string[] = ['X', 'I'];
         
         if (this.inspectionData.riRecord.isSerialized === "T") {
             for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
                 if (this.domain.selectedCriteriaIndex != i && this.domain.RICriteriaListData[i].critCode == critCode
                     && areNonEmptyEqualStrings(this.domain.RICriteriaListData[i].piece, piece) && areNonEmptyEqualStrings(this.domain.RICriteriaListData[i].serialNum, serialNumber)
-                    && !isValueInList(critType, notAllowedCritType) && !isValueInList(this.domain.RICriteriaListData[i].critType, notAllowedCritType)) {
+                    && !isValueInList(critType, skipValidationForCritType) && !isValueInList(this.domain.RICriteriaListData[i].critType, skipValidationForCritType)) {
                     result = false;
                     this.domain.RICriteriaListData[i].serialNum = "";
                     let message = this.vari[0].DUPLICATE_SN_PIECE_COMBO;
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
                 }
-                if (this.domain.selectedCriteriaIndex != i && !isNullOrEmptyString(this.domain.RICriteriaListData[i].serialNum) && !isNullOrEmptyString(serialNumber)
-                    && this.domain.RICriteriaListData[i].serialNum != serialNumber && areNonEmptyEqualStrings(this.domain.RICriteriaListData[i].piece, piece)) {
+                if (this.domain.selectedCriteriaIndex != i && this.domain.RICriteriaListData[i].critCode == critCode
+                    && (areNonEmptyEqualStrings(this.domain.RICriteriaListData[i].serialNum, serialNumber) || areNonEmptyEqualStrings(this.domain.RICriteriaListData[i].piece, piece))) {
                     result = false;
                     let message = this.vari[0].INVALID_SN_PIECE_COMBO;
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2723,6 +2723,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                                                 this.domain.RICriteriaListData[j].kQualityIndex = result.riCriteriaRecords[i].kQualityIndex;
                                                 this.domain.RICriteriaListData[j].fValue = result.riCriteriaRecords[i].fValue;
                                                 this.domain.RICriteriaListData[j].critIs100PctRequired = result.riCriteriaRecords[i].critIs100PctRequired;
+                                                this.domain.RICriteriaListData[j].standardDeviation = result.riCriteriaRecords[i].standardDeviation;
                                             }
                                         } else {
                                             if (this.domain.RICriteriaListData[j].riResultPk == result.riCriteriaRecords[i].riResultPk) {
@@ -2731,8 +2732,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                                                 this.domain.RICriteriaListData[j].kQualityIndex = result.riCriteriaRecords[i].kQualityIndex;
                                                 this.domain.RICriteriaListData[j].fValue = result.riCriteriaRecords[i].fValue;
                                                 this.domain.RICriteriaListData[j].critIs100PctRequired = result.riCriteriaRecords[i].critIs100PctRequired;
+                                                this.domain.RICriteriaListData[j].standardDeviation = result.riCriteriaRecords[i].standardDeviation;
                                             }
-                                        }
+                                        }  
                                     }
                                 }
                                 this.domain.originalCriteriaGridData = lodash.cloneDeep(this.domain.RICriteriaListData) ?? [];
