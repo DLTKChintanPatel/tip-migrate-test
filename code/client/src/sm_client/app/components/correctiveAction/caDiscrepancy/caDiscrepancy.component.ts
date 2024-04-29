@@ -1653,10 +1653,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	dataModified(): void {
 		this.domain.setIsCaUpdating(true);
-		//Lock the record
-		if (this.domain.lockedSn != this.caRecord.casn) {
-			super.lockCa(this.caRecord.casn);
-		}
+		this.lockCaRecord(this.caRecord.casn);
 	}
 
 	/** Save UI layout configuration into the database */

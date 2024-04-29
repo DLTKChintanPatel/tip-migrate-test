@@ -1888,10 +1888,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	dataModified (): void {
         this.userAcceptedAllWarnings = false;
         this.domain.setIsCaUpdating( true );
-        //Lock the record
-        if (this.domain.lockedSn != this.caRecord.casn) {
-            super.lockCa(this.caRecord.casn);
-        }
+        this.lockCaRecord(this.caRecord.casn);
     }
 
 	causeCodeModified(): void {

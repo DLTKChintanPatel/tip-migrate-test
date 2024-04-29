@@ -1311,10 +1311,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	dataModified () {
         this.userAcceptedClientWarnings = false;
         this.domain.setIsCaUpdating( true );
-        //Lock the record
-        if (this.domain.lockedSn != this.caRecord.casn) {
-            super.lockCa(this.caRecord.casn);
-        }
+        this.lockCaRecord(this.caRecord.casn);
     }
 
 	setLanguageFromUiConfiguration() {
