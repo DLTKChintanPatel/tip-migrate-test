@@ -1083,13 +1083,16 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         }
     }
 
-    lockCaRecord(casn) {
+    lockCaRecord(casn): Promise<RecordLockStatusDTO> {
         if (this.domain.lockedSn != this.caRecord.casn && !this.recordLockIsProcessing) {
             this.recordLockIsProcessing = true;
-            this.lockCa(casn).then(()=>{
+            return this.lockCa(casn).then((result)=>{
                 this.recordLockIsProcessing = false;
+                return result;
             });
         }
+
+        return Promise.resolve(null);
     }
 
     lockCa(casn: number): Promise<RecordLockStatusDTO> {

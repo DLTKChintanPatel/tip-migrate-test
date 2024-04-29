@@ -449,9 +449,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		};
 		gridConfig.onRowUpdated = (e) => {
 			$log.info('onRowUpdated', e);
-			if (this.domain.lockedSn != this.caRecord.casn) {
-				super.lockCa(this.caRecord.casn);
-			}
+			this.lockCaRecord(this.caRecord.casn);
 		};
 		gridConfig.onRowUpdating = (e) => {
 			$log.info('onRowUpdating', e);
@@ -784,9 +782,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	insertTaskByCaCodes () {
         $log.info( 'insertTask' );
-        if (this.domain.lockedSn != this.caRecord.casn) {
-            super.lockCa(this.caRecord.casn);
-        }
+        this.lockCaRecord(this.caRecord.casn);
 		let dataGrid = this.caCodesGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
 		hideModal('#CategoryCodeSelect');
@@ -855,9 +851,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
     insertTasksUsingTemplate(): void {
         $log.info( 'insertTask' );
-        if (this.domain.lockedSn != this.caRecord.casn) {
-            super.lockCa(this.caRecord.casn);
-        }
+        this.lockCaRecord(this.caRecord.casn);
 		hideModal('#TaskPlanTemplateSelect');
         let lastSequence = this.findLastSequenceNumber();
         let selectedRowsCopy = lodash.cloneDeep(this.taskPlanTemplateLower);
@@ -1009,9 +1003,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     }
 
 	updateTaskPlanText(): void {
-		if (this.domain.lockedSn != this.caRecord.casn) {
-			this.lockCa(this.caRecord.casn);
-		}
+		this.lockCaRecord(this.caRecord.casn);
 		$log.info('updateTaskPlanText ');
 		let row = this.getSelectedRow();
 		if (row != null) {
@@ -1023,9 +1015,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	updateFollowupText(): void {
-		if (this.domain.lockedSn != this.caRecord.casn) {
-			this.lockCa(this.caRecord.casn);
-		}
+		this.lockCaRecord(this.caRecord.casn);
 		$log.info('updateFollowupText ');
 		let row = this.getSelectedRow();
 		if (row != null) {
@@ -1100,9 +1090,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                 } else if (selectedRow[0].loginId) {
                     data.assignTo = selectedRow[0].loginId;
                 }
-                if (this.domain.lockedSn != this.caRecord.casn) {
-                    super.lockCa(this.caRecord.casn);
-                }
+                this.lockCaRecord(this.caRecord.casn);
             });
         }
     
@@ -1156,9 +1144,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             this.isModified = true;
             datagrid.byKey(key).then(data => {
                 data.verifiedBy = selectedRow[0].loginId;
-                if (this.domain.lockedSn != this.caRecord.casn) {
-                    super.lockCa(this.caRecord.casn);
-                }
+                this.lockCaRecord(this.caRecord.casn);
             });
         }
     }
