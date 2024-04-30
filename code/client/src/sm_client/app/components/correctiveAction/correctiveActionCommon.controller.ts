@@ -1090,9 +1090,9 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 this.recordLockIsProcessing = false;
                 return result;
             });
+        } else {
+            return Promise.resolve(null);
         }
-
-        return Promise.resolve(null);
     }
 
     lockCa(casn: number): Promise<RecordLockStatusDTO> {
