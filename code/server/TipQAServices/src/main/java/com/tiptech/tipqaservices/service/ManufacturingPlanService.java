@@ -5233,11 +5233,10 @@ public class ManufacturingPlanService {
 
                             List<SnSpecInstructions> filterInsList = new ArrayList<>();
                             for(SnSpecInstructions ins : snSpecList) {
-                                SnSpecInstructions dupIns = takenSnSpecInstructionsList.stream().filter(x -> Objects.equals(x.getStepOrder(), ins.getStepOrder())
+                                SnSpecInstructions dupIns = filterInsList.stream().filter(x -> Objects.equals(x.getStepOrder(), ins.getStepOrder())
                                         && Objects.equals(x.getStepOrderSub(), ins.getStepOrderSub()) && x.getOperationCode().equals(ins.getOperationCode())).findFirst().orElse(null);
                                 if (isNull(dupIns)) {
                                     filterInsList.add(ins);
-                                    takenSnSpecInstructionsList.add(ins);
                                 }
                             }
                             specInstructionService.cloneSpecicInstForOpStepWithPlanZero(
