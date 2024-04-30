@@ -66,6 +66,7 @@ export class GtProcessCommonController extends BaseComponentController {
     ynSelect: string;
     detailedMeasurementDisable: boolean;
     stateParams: StateParams;
+    recordLockIsProcessing: boolean = false;
     
     self: GtProcessCommonController;
     downloadParams: DownloadAttachmentHttpParams;
@@ -649,7 +650,16 @@ export class GtProcessCommonController extends BaseComponentController {
         }
     }
 
-    lockRecord ( lockSn ) {
+    lockRecord( lockSn ): void {
+        if(this.domain.lockedSn != lockSn && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            this.lockGtRecord(lockSn).then(() => {
+                this.recordLockIsProcessing = false;
+            })
+        }
+    }
+
+    lockGtRecord ( lockSn ): Promise<void> {
         if (lockSn) {
             let params : RecordLockingRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
@@ -657,9 +667,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 "lockSN":       lockSn,
                 "moduleCode":   "GT"
             };
-            this.tipSharedService.angularDataService.lockRecord(params).pipe(
-                map(response => response.body)
-                ).subscribe( result => {
+            return firstValueFrom(this.gtProcessService.lockGtRecord(params)).then( result => {
                 if (result && result && result.lockStatus) {
                     if (result.lockStatus.lockedBy == this.userData.loginId) {
                         this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.lockStatus);
@@ -678,8 +686,6 @@ export class GtProcessCommonController extends BaseComponentController {
                         this.updateLockStatus(0, true);
                     }
                 }
-                // this.domain.setSelectedViewOnlyStatus( false );
-                // this.setReassignButton();
             });
         }
     }
