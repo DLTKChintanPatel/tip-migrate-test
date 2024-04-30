@@ -239,7 +239,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                 this.loadCommentMemoText();
             }
             if (!this.getIsStatusViewOnly()) {
-                super.lockCh( this.chRecord.chsn );
+                super.lockChRecord( this.chRecord.chsn );
             }
         }
     }
