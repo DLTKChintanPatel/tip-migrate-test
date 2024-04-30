@@ -505,9 +505,9 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 this.recordLockIsProcessing = false;
                 return result;
             });
+        } else {
+            return Promise.resolve(null);
         }
-
-        return Promise.resolve(null);
     }
 
     lockCh(chsn: number): Promise<RecordLockStatusDTO> {
