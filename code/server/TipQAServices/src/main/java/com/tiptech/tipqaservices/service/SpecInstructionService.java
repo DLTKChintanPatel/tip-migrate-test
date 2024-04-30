@@ -150,6 +150,46 @@ public class SpecInstructionService {
     }
 
     public void cloneSpecicInstForOpStepWithPlanZero(
+            //GRouteOperationSteps step,
+            String operationCode,
+            Long stepOrder,
+            Long subStepOrder,
+            //GManufacturingPlan toPlan,
+            String partNumber,
+            String partRevision,
+            Long planNumber,
+            Long planRevision,
+            String mrpRouteRev,
+            String alternate,
+            String currentBU,
+            List<SnSpecInstructions> instructionsList,
+            Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts,
+            List<String> businessUnitList,
+            String routeCode,
+            Long routeNumber,
+            Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn) throws Exception {
+        cloneSpecicInstForOpStepWithPlanZero(
+                operationCode,
+                stepOrder,
+                subStepOrder,
+                //GManufacturingPlan toPlan,
+                partNumber,
+                partRevision,
+                planNumber,
+                planRevision,
+                mrpRouteRev,
+                alternate,
+                currentBU,
+                instructionsList,
+                dataSegmentsOfPlanZeroInsts,
+                businessUnitList,
+                routeCode,
+                routeNumber,
+                prevSpecInstPkToUpdatedSpecInstSn,
+                null, false);
+    }
+
+    public void cloneSpecicInstForOpStepWithPlanZero(
                                                     //GRouteOperationSteps step,
                                                     String operationCode,
                                                     Long stepOrder,
@@ -167,7 +207,9 @@ public class SpecInstructionService {
                                                      List<String> businessUnitList,
                                                      String routeCode,
                                                      Long routeNumber,
-                                                     Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn) throws Exception {
+                                                     Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn,
+                                                    List<SnSpecInstructions> instructionsToBeCopied,
+                                                    boolean fromReportPrinting) throws Exception {
 
 
         String memoTextConcatenated = "";
@@ -179,23 +221,25 @@ public class SpecInstructionService {
         long concatenatedAttachmentGrp = 0;
         long concatenatedAttachmentGrpViewable = 0;
 
-        List<SnSpecInstructions> instructionsToBeCopied = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
-                operationCode,
-                null,
-                null,
-                0,
-                0,
-                null,
-                null,
-                null,
-                null,
-                businessUnitList,
-                snSetup.getSubstWorkOrder()); // to make thing consistent, though not needed as the filtering is happening below
+        if (isNull(instructionsToBeCopied)) {
+            instructionsToBeCopied = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
+                    operationCode,
+                    null,
+                    null,
+                    0,
+                    0,
+                    null,
+                    null,
+                    null,
+                    null,
+                    businessUnitList,
+                    snSetup.getSubstWorkOrder()); // to make thing consistent, though not needed as the filtering is happening below
+        }
 
         List<Long> instructionPkListThatHasTimeLapseSegment = new ArrayList<>();
 
         for (SnSpecInstructions instruction : instructionsToBeCopied) {
-            if (ignoreInstructionWithPlanZeroForCopy(instruction, snSetup) || !allowInstructionWithPlanZeroForCopy(instruction, partNumber, stepOrder, subStepOrder, snSetup)) {
+            if (ignoreInstructionWithPlanZeroForCopy(instruction, snSetup) || (!fromReportPrinting && !allowInstructionWithPlanZeroForCopy(instruction, partNumber, stepOrder, subStepOrder, snSetup))) {
                 continue;
             }
 
@@ -244,6 +288,7 @@ public class SpecInstructionService {
             if (!isNullorEmpty(currentInstMemoText)) {
                 if (memoTextConcatenated.length() > 0) {
                     memoTextConcatenated += "<p style=\"margin-bottom:11px;\"><span style=\"font-family:Calibri,sans-serif;color:#000000;font-size:11pt;\">*************************************************</span></p>";
+                    memoTextConcatenated += "<br>";
                 }
                 memoTextConcatenated += currentInstMemoText;
             }
