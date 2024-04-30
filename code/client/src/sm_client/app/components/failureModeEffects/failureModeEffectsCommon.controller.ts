@@ -50,6 +50,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     dmWhereUsedDataChanged: boolean;
     nextTaskAfterApprovalGroupFindFormClickOk: string;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    recordLockIsProcessing: boolean = false;
 
     constructor(public name: string, 
         public failureModeEffectsService: FailureModeEffectsService,
@@ -254,7 +255,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     subscribeFmeRecord() {
         if (this.notificationService) {
             this.unsubscribeFmeRecord(); // to make sure only one subscription at a time
-            this.notificationService.subscribe(this.getSubscriptionTokenForCurrentFmeRecord(), this);
+            this.manageSubscription(this.getSubscriptionTokenForCurrentFmeRecord(), this, this.domain.topicSubscribers, this.notificationService);
             this.domain.subscribedRecords.push(this.getCurrentRecordSn());
         }
     }
@@ -544,8 +545,18 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     dataModified(lockRecord: boolean = true) {
         this.domain.setIsFmeUpdating(true);
-        if (lockRecord && !this.domain.isFmeCreating) {
-            this.lockFme(this.domain.getFmeRecord().fmesn);
+        this.lockFmeRecord(lockRecord);
+    }
+
+    lockFmeRecord(lockRecord: boolean): Promise<RecordLockStatusDTO> {
+        if (lockRecord && !this.domain.isFmeCreating && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            return this.lockFme(this.domain.getFmeRecord().fmesn).then (result=> {
+                this.recordLockIsProcessing = false;
+                return result;
+            });
+        } else  {
+            return Promise.resolve(null);
         }
     }
 
