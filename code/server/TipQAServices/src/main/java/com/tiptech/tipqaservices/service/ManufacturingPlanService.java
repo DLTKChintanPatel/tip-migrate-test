@@ -5211,10 +5211,10 @@ public class ManufacturingPlanService {
                         findFirst().orElse(null);
 
                 // Getting planNumber = 0 instructions for common operations whose cloning is disabled if no plan specific instruction exists
-                if (isNull(inst) && "T".equals(step.getCommonOperation()) && "F".equals(step.getCloneAssociatedSpecInst()) && (isForReport || !opCodeSet.contains(step.getOperationCode()))) {
+                if (isNull(inst) && "T".equals(step.getCommonOperation()) && "F".equals(step.getCloneAssociatedSpecInst())) {
                     List<SnSpecInstructions> snSpecList = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(step.getOperationCode(),
-                            null,
-                            null,
+                            step.getStepOrder(),
+                            step.getStepOrderSub(),
                             0,
                             0,
                             null,
@@ -5222,13 +5222,24 @@ public class ManufacturingPlanService {
                             null,
                             null,
                             businessUnitList,
-                            substWorkOrder);
+                            substWorkOrder,
+                            true);
 
                     if (snSpecList != null) {
                         if (isForReport) {
                             Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts = new HashMap<>();
                             Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn = new HashMap<>();
                             List<SnSpecInstructions> instructionList = new ArrayList<>();
+
+                            List<SnSpecInstructions> filterInsList = new ArrayList<>();
+                            for(SnSpecInstructions ins : snSpecList) {
+                                SnSpecInstructions dupIns = takenSnSpecInstructionsList.stream().filter(x -> Objects.equals(x.getStepOrder(), ins.getStepOrder())
+                                        && Objects.equals(x.getStepOrderSub(), ins.getStepOrderSub()) && x.getOperationCode().equals(ins.getOperationCode())).findFirst().orElse(null);
+                                if (isNull(dupIns)) {
+                                    filterInsList.add(ins);
+                                    takenSnSpecInstructionsList.add(ins);
+                                }
+                            }
                             specInstructionService.cloneSpecicInstForOpStepWithPlanZero(
                                     step.getOperationCode(),
                                     step.getStepOrder(),
@@ -5246,7 +5257,7 @@ public class ManufacturingPlanService {
                                     step.getRouteCode(),
                                     step.getRouteNumber(),
                                     prevSpecInstPkToUpdatedSpecInstSn,
-                                    snSpecList,
+                                    filterInsList,
                                     true
                             );
                             snSpecInstructionsListOfNonPlan.addAll(instructionList);
