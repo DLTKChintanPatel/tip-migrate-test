@@ -1867,7 +1867,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     valueChanged() {
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.domain.lockedSn != this.domain.currentSelectedRI.risn) {
-            super.lockRecord(this.domain.currentSelectedRI.risn);
+            this.lockRiRecord(this.domain.currentSelectedRI.risn);
         }
         this.domain.isResultsTabEdited = true;
         super.valueChanged();
