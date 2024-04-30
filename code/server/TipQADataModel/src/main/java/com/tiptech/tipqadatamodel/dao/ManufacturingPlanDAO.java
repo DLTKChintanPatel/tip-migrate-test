@@ -2024,6 +2024,33 @@ public class ManufacturingPlanDAO extends BaseDAO{
                                                                       String alternate,
                                                                       List<String> businessUnitList,
                                                                       String substituteWorkOrder) {
+        return getSpecificInstructionsForMfgPlan(
+                operationCode,
+                stepOrder,
+                stepOrderSub,
+                planNumber,
+                planRevision,
+                partNumber,
+                partRevision,
+                mrpRouteRev,
+                alternate,
+                businessUnitList,
+                substituteWorkOrder,
+                        false);
+    }
+
+    public List<SnSpecInstructions> getSpecificInstructionsForMfgPlan(String operationCode,
+                                                                      Long stepOrder,
+                                                                      Long stepOrderSub,
+                                                                      long planNumber,
+                                                                      long planRevision,
+                                                                      String partNumber,
+                                                                      String partRevision,
+                                                                      String mrpRouteRev,
+                                                                      String alternate,
+                                                                      List<String> businessUnitList,
+                                                                      String substituteWorkOrder,
+                                                                      boolean shouldIncludeNullStep) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
         sql.append("        INNER JOIN ( SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) AS SPEC_INST_REV");
@@ -2060,11 +2087,19 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
 
         if (stepOrder != null) {
-            sql.append("        AND A.STEP_ORDER = :stepOrder");
+            if (shouldIncludeNullStep) {
+                sql.append("        AND (A.STEP_ORDER = :stepOrder OR A.STEP_ORDER is NULL)");
+            } else {
+                sql.append("        AND A.STEP_ORDER = :stepOrder");
+            }
         }
 
         if (stepOrderSub != null) {
-            sql.append("        AND A.STEP_ORDER_SUB = :stepOrderSub");
+            if (shouldIncludeNullStep) {
+                sql.append("        AND (A.STEP_ORDER_SUB = :stepOrderSub OR A.STEP_ORDER_SUB is NULL)");
+            } else {
+                sql.append("        AND A.STEP_ORDER_SUB = :stepOrderSub");
+            }
         }
 
         sql.append("        AND A.R_STATUS = 'A'");

@@ -170,6 +170,7 @@ export class MdManufacturingPlanListComponent extends BaseComponentController im
                 this.updateMapsource();
                 if (tempData.length > 0) {
                     this.domain.currentSelectedRecord = lodash.cloneDeep(tempData[0]);
+                    this.mdManufacturingPlanComponent.getManufacturingPlanRouteCodeData();
                     this.updateGridRow();
                     this.domain.hideReactiveBtn = tempData[0].rStatus && tempData[0].rStatus == 'A';
                 } else {
