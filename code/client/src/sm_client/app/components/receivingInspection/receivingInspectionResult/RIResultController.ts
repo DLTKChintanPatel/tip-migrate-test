@@ -1403,7 +1403,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             let promiseList = [];
             this.failedCriteriaListGridData = [];
             for (let row of this.domain.actualCriteriaGridData) {
-                if (row.failQty > 0 && !row.childNcsn) {
+                if (row.failQty > 0 && !row.childNcsn && ( row.measurementType != "V" || (row.measurementType == "V" && row.measure!==null && !this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.target, row.toleranceType )))) {
                     this.failedCriteriaListGridData.push(row);
                 }
             }
