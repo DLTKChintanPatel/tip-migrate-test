@@ -3180,6 +3180,9 @@ export class IpInspectCommonController extends BaseComponentController {
     async setWorkOrderRelatedData(woRec) {
         this.newRec.partNumber = woRec.partNumber;
         this.newRec.partRevision = woRec.partRevision;
+        if ( this.newRec && (this.newRec.lotQty == 0 || this.newRec.lotQty == null) ) {
+            this.newRec.lotQty = woRec.orderQty;
+        }
         this.newRec.project = woRec.project;
         this.newRec.lotCode = woRec.lotCode;
         this.newRec.warehouse = woRec.warehouse;
@@ -3890,6 +3893,10 @@ export class IpInspectCommonController extends BaseComponentController {
                 this.newRec.operationCode = data.operationCode;
                 this.newRec.stepOrder = data.stepOrder;
                 this.newRec.stepOrderSub = data.stepOrderSub;
+                if ( this.newRec && (this.newRec.lotQty == 0 || this.newRec.lotQty == null) ) {
+                    this.newRec.lotQty = data.stepQty ? data.stepQty : this.newRec.lotQty;
+                    this.setStepQty(data.stepQty);  
+                }
                 this.operationStepChanged();
                 this.stepChanged = false;
             }
