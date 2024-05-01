@@ -3220,6 +3220,7 @@ public class NonconformanceService {
         String newNcRev = StringHelper.IncRevLetter(fetched.getNcRev());
         fetched.setNcStatus(newNcStatus);
         fetched.setNcRev(newNcRev);
+        fetched.setPartExtendedCost(fetched.getNcQtyNc().multiply(fetched.getNcPnCost()));
         String whoResp = null;
 
 
@@ -3745,6 +3746,7 @@ public class NonconformanceService {
         ncResponse.setAllNcDispCodes(ncPreDispoCodes);
         ncResponse.setAllNcProcessCodes(ncProcessCodes);
         ncResponse.setAllPartCriticalities(partCriticalityList);
+       // ncResponse.setPartExtendedCost();
 
         if ( nonconformance != null ) {
             GItemMaster part = getItemMaster(ncResponse.getNcPn(), ncResponse.getBusinessUnit());

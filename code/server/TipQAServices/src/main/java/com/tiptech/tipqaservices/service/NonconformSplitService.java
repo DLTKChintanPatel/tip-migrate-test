@@ -1146,6 +1146,7 @@ public class NonconformSplitService {
         }
 
         nc.setNcQtyNc(newQty);
+        nc.setPartExtendedCost(nc.getNcQtyNc().multiply(nc.getNcPnCost()));
 
         // all done.
 
@@ -1206,7 +1207,9 @@ public class NonconformSplitService {
         ncReq.setSiteCode(userInfo.getRestrictSupplierSite());
         ncReq.setSupplierNumber(userInfo.getRestrictSupplier());
 
-        response.setNonconformanceDTO(nonconformanceService.getNcRecord(ncReq));
+        com.tiptech.tipqaservices.dto.NonconformanceDTO nonconformanceDTO = nonconformanceService.getNcRecord(ncReq);
+        nonconformanceDTO.setPartExtendedCost(nonconformanceDTO.getNcQtyNc().multiply(nonconformanceDTO.getNcPnCost()));
+        response.setNonconformanceDTO(nonconformanceDTO);
         response.setCreatedNC(nc);
         return response;
     }
