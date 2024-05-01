@@ -540,6 +540,20 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         if (!this.performMilStd1916Validation()) {
             return;
         }
+        if(this.domain.riSetup.preventCompleteWoNc == 'T'){
+            this.loadCriteriaData().then(()=>{
+                let hasFailedCriteriaWithOutNc = false;
+                for (let row of this.domain.actualCriteriaGridData) {
+                    if (row.failQty > 0 && (!row.childNcsn || row.childNcsn == 0) && ( row.measurementType != "V" || (row.measurementType == "V" && row.measure!==null && !this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.target, row.toleranceType )))) {
+                        hasFailedCriteriaWithOutNc = true;
+                    }
+                }
+                if(hasFailedCriteriaWithOutNc){
+                    this.messageDialogBoxService.show(this.getVariMessage("A_LINKED_NC_IS_REQUIRED_FOR_THIS_INSPECTION_AS_ONE_OR_MORE_CRITERIA_HAVE_A_FAIL_QTY"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return ;
+                }
+            }).catch(err => { });
+        }
         let params = {
             "businessUnit": this.userData.businessUnit,
             "partNumber":   this.domain.modifiedRiIdentRec.riRecord.partNumber,
