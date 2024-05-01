@@ -2188,7 +2188,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               2,
+                "maxlength":               60,
                 "helpdoc_key":             "STATE"
             },
             {
