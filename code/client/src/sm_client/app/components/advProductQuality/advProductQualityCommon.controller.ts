@@ -5,7 +5,7 @@ import { AngularDataService } from "../../common/dataservice/angularDataService.
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
-import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from "../../utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
