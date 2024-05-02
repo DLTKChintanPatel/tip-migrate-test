@@ -38,8 +38,9 @@ import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetail
 import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { map } from 'rxjs/operators';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { RICriteriaRecordDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRecordDTO.model';
 
 // For handling the common functionality
 @Component({
@@ -531,6 +532,14 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         return firstValueFrom(this.angularDataService.getTcmInventoryListForRiTransacts(params)).then( result => result);
     }
 
+    isFailCriteria(criteria: RICriteriaRecordDTO): boolean {
+        if (criteria.failQty > 0 && !isNullOrEmpty(criteria.childNcsn)  && (criteria.measurementType != "V" || (criteria.measurementType == "V" && criteria.measure!==null && !this.isMeasurementPass(criteria.measure, criteria.specMin, criteria.specMax, criteria.target, criteria.toleranceType )))) {
+            return true;
+        }else{
+            return false;
+        }
+    }
+
     inspectionComplete(ignoreRequiredToolValidation?: boolean) {
         if (this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0) {
             let message = this.getVariMessage('INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME').replace('%1%', this.getVariMessage('INSPECTION_OPEN_QTY_GREATER_THEN_ZERO'));
@@ -544,7 +553,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             this.loadCriteriaData().then(()=>{
                 let hasFailedCriteriaWithOutNc = false;
                 for (let row of this.domain.actualCriteriaGridData) {
-                    if (row.failQty > 0 && (!row.childNcsn || row.childNcsn == 0) && ( row.measurementType != "V" || (row.measurementType == "V" && row.measure!==null && !this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.target, row.toleranceType )))) {
+                    if (this.isFailCriteria(row)) {
                         hasFailedCriteriaWithOutNc = true;
                     }
                 }
@@ -1417,7 +1426,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             let promiseList = [];
             this.failedCriteriaListGridData = [];
             for (let row of this.domain.actualCriteriaGridData) {
-                if (row.failQty > 0 && !row.childNcsn && ( row.measurementType != "V" || (row.measurementType == "V" && row.measure!==null && !this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.target, row.toleranceType )))) {
+                if (this.isFailCriteria(row)) {
                     this.failedCriteriaListGridData.push(row);
                 }
             }
