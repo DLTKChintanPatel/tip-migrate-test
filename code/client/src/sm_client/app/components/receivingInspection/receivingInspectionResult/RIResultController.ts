@@ -532,9 +532,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         return firstValueFrom(this.angularDataService.getTcmInventoryListForRiTransacts(params)).then( result => result);
     }
 
-    isFailCriteria(criteria: RICriteriaRecordDTO): boolean {
-        if (criteria.failQty > 0 && isNullOrEmpty(criteria.childNcsn) &&
-            (criteria.measurementType != "V" || (criteria.measurementType == "V" && criteria.measure !== null && !this.isMeasurementPass(criteria.measure, criteria.specMin, criteria.specMax, criteria.target, criteria.toleranceType)))) {
+    isFailingCriteriaNullOrEmptyChildNcsn(criteria: RICriteriaRecordDTO): boolean {
+        if (criteria.failQty > 0 && isNullOrEmpty(criteria.childNcsn) && criteria.serialNum &&
+            ((criteria.measurementType == 'A' && criteria.attribute == 'FAIL')
+                || (criteria.measurementType == "V" && criteria.measure !== null && !this.isMeasurementPass(criteria.measure, criteria.specMin, criteria.specMax, criteria.target, criteria.toleranceType)))) {
             return true;
         } else {
             return false;
@@ -554,16 +555,21 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             this.loadCriteriaData().then(()=>{
                 let hasFailedCriteriaWithOutNc = false;
                 for (let row of this.domain.actualCriteriaGridData) {
-                    if (this.isFailCriteria(row)) {
+                    if (this.isFailingCriteriaNullOrEmptyChildNcsn(row)) {
                         hasFailedCriteriaWithOutNc = true;
                     }
                 }
                 if(hasFailedCriteriaWithOutNc){
                     this.messageDialogBoxService.show(this.getVariMessage("A_LINKED_NC_IS_REQUIRED_FOR_THIS_INSPECTION_AS_ONE_OR_MORE_CRITERIA_HAVE_A_FAIL_QTY"), this.enums.MESSAGE_DIALOG_BOX.OK);
                     return ;
+                }else{
+                    this.performInspectionComplete(ignoreRequiredToolValidation);
                 }
             }).catch(err => { });
-        }
+        }   
+    }
+
+    performInspectionComplete(ignoreRequiredToolValidation?: boolean){
         let params = {
             "businessUnit": this.userData.businessUnit,
             "partNumber":   this.domain.modifiedRiIdentRec.riRecord.partNumber,
@@ -1427,7 +1433,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             let promiseList = [];
             this.failedCriteriaListGridData = [];
             for (let row of this.domain.actualCriteriaGridData) {
-                if (this.isFailCriteria(row)) {
+                if (this.isFailingCriteriaNullOrEmptyChildNcsn(row)) {
                     this.failedCriteriaListGridData.push(row);
                 }
             }
