@@ -672,8 +672,10 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
         this.domain.mfgPlanReportOpStepGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MFG_PLAN_REPORT_OP_STEP_GRID_GENERIC_NAME;
         this.resetReportPrintFlags();
         this.domain.mfgPlanReportGridConfig = this.getMfgPlanReportGridConfig(this);
-        this.refreshDataGridAndSelectAll();
         showModal("#mfgPlanReportModal");
+        setTimeout(() => {
+            this.refreshDataGridAndSelectAll();
+        }, 100);
     }
 
     getMfgPlanReportGridConfig(self) {
