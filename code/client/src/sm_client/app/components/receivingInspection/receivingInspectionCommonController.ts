@@ -819,7 +819,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
                 this.notificationService.unsubscribe("RI" + record.risn + this.userData.businessUnit, this);
             }
-            this.notificationService.subscribe("RI" + record.risn + this.userData.businessUnit, this);
+            this.manageSubscription("RI" + record.risn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
         }
     }
 
