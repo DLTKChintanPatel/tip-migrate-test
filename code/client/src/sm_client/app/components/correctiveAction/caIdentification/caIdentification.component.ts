@@ -3025,7 +3025,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			// this.caRecord.partFamily = rec.partFamily;
 			this.caRecord.mslLevel = rec.mslLevel;
 			// this.caRecord.unitOfMeasure = rec.unitOfMeasure;
-			this.caRecord.productGroup = rec.partGroup;
+			this.caRecord.productGroup = rec.prodGroup;
 			this.caRecord.productSubgroup = rec.productSubgroup;
 			this.caRecord.caEndItemSn = rec.endingSerialNumber;
 			this.caRecord.caDrawNum = rec.drawingNumber;
