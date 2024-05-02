@@ -38,8 +38,9 @@ import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetail
 import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { map } from 'rxjs/operators';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { RICriteriaRecordDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRecordDTO.model';
 
 // For handling the common functionality
 @Component({
@@ -531,6 +532,16 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         return firstValueFrom(this.angularDataService.getTcmInventoryListForRiTransacts(params)).then( result => result);
     }
 
+    isFailingCriteriaNullOrEmptyChildNcsn(criteria: RICriteriaRecordDTO): boolean {
+        if (criteria.failQty > 0 && isNullOrEmpty(criteria.childNcsn) && criteria.serialNum &&
+            ((criteria.measurementType == 'A' && criteria.attribute == 'FAIL')
+                || (criteria.measurementType == "V" && criteria.measure !== null && !this.isMeasurementPass(criteria.measure, criteria.specMin, criteria.specMax, criteria.target, criteria.toleranceType)))) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     inspectionComplete(ignoreRequiredToolValidation?: boolean) {
         if (this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0) {
             let message = this.getVariMessage('INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME').replace('%1%', this.getVariMessage('INSPECTION_OPEN_QTY_GREATER_THEN_ZERO'));
@@ -540,6 +551,25 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         if (!this.performMilStd1916Validation()) {
             return;
         }
+        if(this.domain.riSetup.preventCompleteWoNc == 'T'){
+            this.loadCriteriaData().then(()=>{
+                let hasFailedCriteriaWithOutNc = false;
+                for (let row of this.domain.actualCriteriaGridData) {
+                    if (this.isFailingCriteriaNullOrEmptyChildNcsn(row)) {
+                        hasFailedCriteriaWithOutNc = true;
+                    }
+                }
+                if(hasFailedCriteriaWithOutNc){
+                    this.messageDialogBoxService.show(this.getVariMessage("A_LINKED_NC_IS_REQUIRED_FOR_THIS_INSPECTION_AS_ONE_OR_MORE_CRITERIA_HAVE_A_FAIL_QTY"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return ;
+                }else{
+                    this.performInspectionComplete(ignoreRequiredToolValidation);
+                }
+            }).catch(err => { });
+        }   
+    }
+
+    performInspectionComplete(ignoreRequiredToolValidation?: boolean){
         let params = {
             "businessUnit": this.userData.businessUnit,
             "partNumber":   this.domain.modifiedRiIdentRec.riRecord.partNumber,
@@ -1400,7 +1430,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             let promiseList = [];
             this.failedCriteriaListGridData = [];
             for (let row of this.domain.actualCriteriaGridData) {
-                if (row.failQty > 0 && !row.childNcsn) {
+                if (this.isFailingCriteriaNullOrEmptyChildNcsn(row)) {
                     this.failedCriteriaListGridData.push(row);
                 }
             }
@@ -1497,6 +1527,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 "alignment": 'center',
                 "dataField": 'critDesc',
                 "caption":   lang["DESCRIPTION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'serialNum',
+                "caption":   lang["SERIAL_NUMBER"]
             },
             {
                 "alignment": 'center',
