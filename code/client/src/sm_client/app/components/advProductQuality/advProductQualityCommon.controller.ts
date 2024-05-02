@@ -5,7 +5,7 @@ import { AngularDataService } from "../../common/dataservice/angularDataService.
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
-import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from "../../utils/objectUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
@@ -49,6 +49,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     goingToStateWithoutSaving: string;
     zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
+    recordLockIsProcessing: boolean;
     constructor(public name: string, public angularDataService: AngularDataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService) {
@@ -59,6 +60,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
 
     onInit(): void {
         super.onInit();
+        this.recordLockIsProcessing = false;
         this.subscribeForRecordLockNotification();
     }
 
@@ -220,7 +222,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     dataModified(lockRecord = true) {
         this.domain.setIsApqUpdating(true);
         if (lockRecord && !this.domain.isApqCreating) {
-            this.lockApq(this.domain.getApqRecord().apqsn);
+            this.lockApqRecord(this.domain.getApqRecord().apqsn);
         }
     }
 
@@ -781,6 +783,18 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         }
     }
 
+    lockApqRecord(apqsn): Promise<RecordLockStatusDTO> {
+        if (this.domain.lockedSnInCurrentSession != this.domain.getApqRecord().apqsn && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            return this.lockApq(apqsn).then((result)=>{
+                this.recordLockIsProcessing = false;
+                return result;
+            });
+        } else {
+            return Promise.resolve(null);
+        }
+    }
+
     lockApq(lockSn: number) {
         if (lockSn && this.getRecordLockedInCurrentSession() != lockSn) { // not need to lock record which is already locked in current session
             if (this.getRecordLockedInCurrentSession() > 0) { // if current session already locked some record and tries to lock anther one then will unlock the previous one
@@ -817,7 +831,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     shouldCheckRecordLockInThisScreen() {
-        return this.name != 'advproductquality' && this.getCurrentRecordSn() > 0 && !this.domain.subscribedRecords.includes(this.getCurrentRecordSn());
+        return this.name != 'advproductquality' && this.getCurrentRecordSn() > 0;
     }
 
     shouldSubscribeToRecordLockForCurrentRecord() {
@@ -966,8 +980,8 @@ export class AdvProductQualityCommonController extends BaseComponentController {
 
     unsubscribeApqRecord() {
         if (this.notificationService) {
-            this.domain.subscribedRecords.forEach(apqsn => {
-                this.notificationService.unsubscribe(this.getSubscriptionTokenForCurrentApqRecord(apqsn), this);
+            this.domain.subscribedRecords.forEach(record => {
+                this.notificationService.unsubscribe(this.getSubscriptionTokenForCurrentApqRecord(record.topicSn), record.scope);
             });
             this.domain.subscribedRecords = [];
         }
@@ -977,7 +991,10 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         if (this.notificationService) {
             this.unsubscribeApqRecord(); // to make sure only one subscription at a time
             this.notificationService.subscribe(this.getSubscriptionTokenForCurrentApqRecord(), this);
-            this.domain.subscribedRecords.push(this.getCurrentRecordSn());
+            this.domain.subscribedRecords.push({
+                topicSn: this.getCurrentRecordSn(), 
+                scope: this
+            });
         }
     }
 
