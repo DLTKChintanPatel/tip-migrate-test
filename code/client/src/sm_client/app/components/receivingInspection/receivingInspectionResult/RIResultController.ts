@@ -533,9 +533,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     isFailCriteria(criteria: RICriteriaRecordDTO): boolean {
-        if (criteria.failQty > 0 && !isNullOrEmpty(criteria.childNcsn)  && (criteria.measurementType != "V" || (criteria.measurementType == "V" && criteria.measure!==null && !this.isMeasurementPass(criteria.measure, criteria.specMin, criteria.specMax, criteria.target, criteria.toleranceType )))) {
+        if (criteria.failQty > 0 && isNullOrEmpty(criteria.childNcsn) &&
+            (criteria.measurementType != "V" || (criteria.measurementType == "V" && criteria.measure !== null && !this.isMeasurementPass(criteria.measure, criteria.specMin, criteria.specMax, criteria.target, criteria.toleranceType)))) {
             return true;
-        }else{
+        } else {
             return false;
         }
     }
