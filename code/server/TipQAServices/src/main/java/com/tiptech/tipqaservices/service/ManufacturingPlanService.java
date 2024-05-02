@@ -3802,6 +3802,7 @@ public class ManufacturingPlanService {
     public ReportResponseDTO fillManufacturingPlanReport(String compiledReportFilePath, GetManufacturingPlanReportRequestDTO request, List <AttachmentRequestDTO> attachmentList, AttachmentManager attachMgr) throws JRException, Throwable {
         List<String> businessUnits = new ArrayList<>(1);
         businessUnits.add(request.getBusinessUnit());
+        List<String> businessUnitListForReport = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ReportResponseDTO response = new ReportResponseDTO();
         Map parameters = new HashMap();
         
@@ -3822,7 +3823,7 @@ public class ManufacturingPlanService {
         parameters.put("routingData", fillManufacturingPlanRouteData(request, attachmentList, false));
         parameters.put("routingListData", fillManufacturingPlanRouteData(request, attachmentList, true));
         parameters.put("operationCodeData", fillManufacturingPlanOperationData(request, businessUnits));
-        parameters.put("specificInstructionData", fillManufacturingPlanSpecificInstructionData(request, businessUnits, attachMgr));
+        parameters.put("specificInstructionData", fillManufacturingPlanSpecificInstructionData(request, businessUnitListForReport, attachMgr));
         parameters.put("planComments", planComments.toString());
         parameters.put("changeComments", changeComments.toString());
 
