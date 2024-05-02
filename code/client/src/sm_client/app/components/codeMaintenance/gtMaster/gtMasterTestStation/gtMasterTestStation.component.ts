@@ -142,7 +142,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     dataModified() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             this.relationDataEdited = true;
-            super.lockGtMaster(this.domain.currentSelectedRecord.toolNum);
+            this.lockGtMasterRecord(this.domain.currentSelectedRecord.toolNum);
         }
     }
 
@@ -669,7 +669,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     testStationToggled() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             this.domain.recordIsEdited();
-            super.lockGtMaster(this.domain.currentSelectedRecord.toolNum);
+            this.lockGtMasterRecord(this.domain.currentSelectedRecord.toolNum);
         }
     }
 

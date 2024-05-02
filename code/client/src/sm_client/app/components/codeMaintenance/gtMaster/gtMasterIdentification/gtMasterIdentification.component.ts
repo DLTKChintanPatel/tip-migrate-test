@@ -868,7 +868,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     dataModified() {
         if (this.domain.gtMaster && this.domain.gtMaster.toolNum && !this.dataLoading && !this.getIsStatusViewOnly()) {
             this.domain.recordIsEdited();
-            this.lockGtMaster(this.domain.gtMaster.toolNum);
+            this.lockGtMasterRecord(this.domain.gtMaster.toolNum);
         }
     }
 
