@@ -643,7 +643,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
     dataModified () {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             this.preventiveMaintenanceDataEdited = true;
-            super.lockGtMaster(this.domain.currentSelectedRecord.toolNum);
+            this.lockGtMasterRecord(this.domain.currentSelectedRecord.toolNum);
         }
     }
 
