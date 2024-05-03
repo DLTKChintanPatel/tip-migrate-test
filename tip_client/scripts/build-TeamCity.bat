@@ -1,7 +1,7 @@
 REM build iframe app.js file and copy to source views folder for packaging in the WAR file.  Last updated 2/16/17 by jpc.  
 echo on
 Echo "TeamCity GE iFrame Build version 2/16/17."
-cd iframe
+cd tip_client
 call npm install
 copy /Y .\src\client\app\app.js .\src\client\app\app.bak.js
 powershell -command "& {(Get-Content .\src\client\app\app.js) | ForEach-Object { $_ -replace 'restServiceProvider.setBaseUrl\(''http://localhost:8080''\)', 'restServiceProvider.setBaseUrl('''')'} | Set-Content .\src\client\app\app.js}"
@@ -20,7 +20,7 @@ copy /Y .\src\client\app\app.bak.js .\src\client\app\app.js
 del .\src\client\app\app.bak.js
 
 copy .\product\app.js .\product\temp.js
-echo /* Build Date: %date% %time% 10.0.0-iFrame.22.R */ > .\product\app.js
+echo /* Build Date: %date% %time% 10.0.0-iFrame.22.X */ > .\product\app.js
 type .\product\temp.js >> .\product\app.js
 del .\product\temp.js
 
