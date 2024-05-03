@@ -2175,30 +2175,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
     }
 
-    isMeasurementPass(measure: number, specMin: number, specMax: number, target: number, toleranceType: string) {
-        let measurementPass = true;
-        if (toleranceType == null) toleranceType = "T"; //JPC - Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
-        switch (toleranceType.toUpperCase()) {
-            case "B":
-            case "U":
-            case "M": // Strict
-                measurementPass = ((specMin <= measure) && (measure <= specMax)); // || (measure == target);
-                break;
-            case "N": //Min only
-                measurementPass = (measure >= specMin); // || (measure == target);
-                break;
-            case "X": //Max only
-                measurementPass = (measure <= specMax); // || (measure == target);
-                break;
-            case "T":
-            case "D":
-                measurementPass = true;
-                break;
-            default:
-                $log.warn("Unknown Tolernace type when evaluating new measurement.");
-        }
-        return measurementPass;
-    }
+    
 
     getCustomDataCalcGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig<any>(this.customDataCalcGridContainer);
