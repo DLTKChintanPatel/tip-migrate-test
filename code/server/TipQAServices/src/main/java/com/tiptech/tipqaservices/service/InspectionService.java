@@ -514,6 +514,9 @@ public class InspectionService {
     @Autowired
     private DMDocumentService dmDocumentService;
 
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
+
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
 
@@ -708,7 +711,37 @@ public class InspectionService {
         }
         response.setStepQty(stepQty);
 
+        calculateStandardDeviationForIP(response.getSpecificCriteriaDTOList());
+
         return response;
+    }
+
+    public void calculateStandardDeviationForIP(List<InspectionCriteriaDTO> criteriaRecords) {
+        Map<String , List<InspectionCriteriaDTO>> criteriaRecordMap = new HashMap<>();
+        for(InspectionCriteriaDTO record : criteriaRecords){
+            if( !isNullorEmpty(record.getMeasurementType()) && record.getMeasurementType().equals("V")){
+                String criteriaCode = record.getCritCode();
+                if(!criteriaRecordMap.containsKey(criteriaCode)){
+                    criteriaRecordMap.put(criteriaCode, new ArrayList<>());
+                }
+                criteriaRecordMap.get(criteriaCode).add(record);
+            }
+        }
+
+        for(Map.Entry<String, List<InspectionCriteriaDTO>> entry : criteriaRecordMap.entrySet()){
+            List<InspectionCriteriaDTO> separateList = entry.getValue();
+            long countValidRecords = separateList.stream().filter( record -> record.getMeasure() != null).count();
+            if(countValidRecords == (long)separateList.size()){
+                List<BigDecimal> measureValues  = new ArrayList<>();
+                for(InspectionCriteriaDTO record: separateList){
+                    measureValues.add(new BigDecimal(record.getMeasure().toString()));
+                }
+                BigDecimal standardDeviation = commonCodeMaintService.calculateStdDeviation(measureValues);
+                for(InspectionCriteriaDTO record: separateList){
+                    record.setStddev(standardDeviation);
+                }
+            }
+        }
     }
 
     public List<SerialDTO> getIpTransectList(String bu, Long ipsn, String workOrder) {
