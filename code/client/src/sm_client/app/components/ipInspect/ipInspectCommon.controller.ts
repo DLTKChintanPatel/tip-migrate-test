@@ -518,7 +518,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
                 this.notificationService.unsubscribe("IP" + record.ipsn + this.userData.businessUnit, this);
             }
-            this.notificationService.subscribe("IP" + record.ipsn + this.userData.businessUnit, this);
+            this.manageSubscription("IP" + record.ipsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
         }
     }
 

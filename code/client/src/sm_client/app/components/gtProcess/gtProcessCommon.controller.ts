@@ -738,7 +738,7 @@ export class GtProcessCommonController extends BaseComponentController {
             let message = this.generateRecordLockInfoMessage(data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
-            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
             this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
             this.handleRecordLockForSameUserOnNotificationArrived(data, "GT", {
