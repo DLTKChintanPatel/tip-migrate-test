@@ -1986,10 +1986,8 @@ public class NotificationTemplateService {
                 text = text.replace(generateKeyForFields("CA_TASK_PLAN.DATE_ACTION_DUE"),
                         getDateString(caTaskPlan.getDateActionDue()));
             } else {
-                text = text.replace(generateKeyForFields("CA_TASK_PLAN.DATE_EXTENDED"),
-                        getDateString(caRecord.getCaExtension()));
-                text = text.replace(generateKeyForFields("CA_TASK_PLAN.DATE_ACTION_DUE"),
-                        getDateString(caRecord.getCaFlwActionDue()));
+                text = text.replace(generateKeyForFields("CA_TASK_PLAN.DATE_EXTENDED"), "");
+                text = text.replace(generateKeyForFields("CA_TASK_PLAN.DATE_ACTION_DUE"), "");
             }
 
             text = text.replace(generateKeyForFields("CORRECT.WHO_MODIFIED"),

@@ -566,7 +566,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
     dataModified() {
         if (this.domain.gtMaster && this.domain.gtMaster.toolNum && !this.dataLoading && !this.getIsStatusViewOnly()) {
             this.domain.recordIsEdited();
-            super.lockGtMaster(this.domain.gtMaster.toolNum);
+            this.lockGtMasterRecord(this.domain.gtMaster.toolNum);
         }
     }
 

@@ -112,7 +112,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     useAssetToStockLocRelCheckBoxClick() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             this.domain.recordIsEdited();
-            super.lockGtMaster(this.domain.currentSelectedRecord.toolNum);
+            this.lockGtMasterRecord(this.domain.currentSelectedRecord.toolNum);
         }
     }
 
@@ -351,7 +351,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     dataModified() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             this.relationDataEdited = true;
-            super.lockGtMaster(this.domain.currentSelectedRecord.toolNum);
+            this.lockGtMasterRecord(this.domain.currentSelectedRecord.toolNum);
         }
     }
 

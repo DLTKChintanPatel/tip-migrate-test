@@ -699,7 +699,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     dataModified() {
         if (this.domain.gtMaster && this.domain.gtMaster.toolNum && !this.getIsStatusViewOnly()) {
             this.domain.recordIsEdited();
-            super.lockGtMaster(this.domain.gtMaster.toolNum);
+            this.lockGtMasterRecord(this.domain.gtMaster.toolNum);
         }
     }
 
