@@ -264,6 +264,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 let  saveDefer = this.saveMultiRow( rows ,null);
                 saveDefer.then( () => {
                     this.loadInspectionData();
+                    this.changeSelectedRow();
+                    this.getData();               
                 });
             }, reason => {
                 $log.info("validateCriteria reason: ", reason);
@@ -1966,7 +1968,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         } );
     }
 
-    saveMultiRow ( rowData, gridAdd ) {
+     saveMultiRow ( rowData, gridAdd ) : Promise<void> {
         return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             $log.info( 'saveMultiRow' );
 
@@ -2039,11 +2041,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             if (findingPopulatedWithoutAction) {
                 let message = this.vari[0].PLEASE_ENTER_ACTION;
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return Promise.reject();
             } else {
-                return this.ipInspectInspectService.ipInspectionSave( saveInspectionRowRequestDTO ).subscribe( result =>{
+                return firstValueFrom( this.ipInspectInspectService.ipInspectionSave( saveInspectionRowRequestDTO )).then( result =>{
                     if (result.message) {
                         let warningMessage = this.getVariMessage(result.message);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return Promise.reject();
                     } else {
                         this.updateDmWhereUsedList();
                         saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
@@ -2108,8 +2112,9 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             this.resetSaveChecks();
                             this.isInAutoAcceptMode = false;
                         }
+                        return Promise.resolve();
                     }
-                } );
+                });
             }
         });
     }

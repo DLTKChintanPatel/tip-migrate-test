@@ -855,6 +855,14 @@ export  class IpInspectInspectService {
                 "dataField":    'stddev',
                 "caption":      lang["STANDARD_DEVIATION"],
                 "allowEditing": false,
+                "cellTemplate": (cellElement, options) => {
+                    const container = $(cellElement);
+                    if (options.data && options.data.measurementType == 'V' ) {
+                        container[0].innerText = options.data.stddev;
+                    } else {
+                        container[0].innerText = '';
+                    }
+                },
                 "cssClass":     'readonly',
             },
             {
