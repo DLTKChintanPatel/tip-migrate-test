@@ -830,7 +830,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
                 this.notificationService.unsubscribe("DM" + record.dmsn + this.userData.businessUnit, this);
             }
-            this.notificationService.subscribe("DM" + record.dmsn + this.userData.businessUnit, this);
+            this.manageSubscription("DM" + record.dmsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
         }
     }
 
@@ -1136,7 +1136,7 @@ export class DmProcessCommonController extends BaseComponentController {
                     }
                 } else {
                     if (this.notificationService) {
-                        this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                        this.manageSubscription("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                     }
                 }
             }
