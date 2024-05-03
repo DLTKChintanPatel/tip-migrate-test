@@ -837,7 +837,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
     }
 
     lockRiRecord( risn: number ) {
-        if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.domain.lockedSn != this.domain.currentSelectedRI.risn && !this.recordLockIsProcessing) {
+        if (this.domain.lockedSn != risn && !this.recordLockIsProcessing) {
             this.recordLockIsProcessing = true;
             return this.lockRecord(risn).then(result => {
                 this.recordLockIsProcessing = false;

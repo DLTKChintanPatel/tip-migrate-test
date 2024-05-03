@@ -147,7 +147,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
     stateParams: StateParams;
-    checkedRecordLockStatus: boolean = false;
 
     constructor(public domain: ReceivingInspectionDomain, public receivingInspectionIdentificationService: ReceivingInspectionIdentificationService, 
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService,
@@ -260,13 +259,13 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         }
 
         this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(this);        
-        this.checkedRecordLockStatus = false;
-        this.initializeUILayout();
         this.zoomMemoForm = this.zoomMemoFormIdent;
         if (!objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
             this.initializeRiIdentificationFields();
+        } else {
+            this.initializeUILayout();
         }
-        this.checkedRecordLockStatus = false;
+
     }
 
     setLanguageFromUiConfiguration() {
@@ -340,7 +339,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 this.savedManufacturer = null;
             }
             this.loadCustomElementsData();
-            if (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn > 0 && !this.checkedRecordLockStatus) {
+            if (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn > 0) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                 this.checkRecordLockStatus(this.domain.modifiedRiIdentRec.riRecord.risn).then( data => {
                     if (!objectIsEmpty(data)) {
@@ -358,7 +357,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                             this.subscribeRecordLockUpdate(this.domain.modifiedRiIdentRec.riRecord);
                         }
                     }
-                    this.checkedRecordLockStatus = true;
                 });
             }
             if (this.isFromRiUIConfig) {
