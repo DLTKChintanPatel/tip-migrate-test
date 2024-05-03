@@ -53,6 +53,7 @@ import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -351,6 +352,8 @@ public class IpInspectionReportService {
                     measurementDetail.setMin(ipCriteria.getSpecMin());
                     measurementDetail.setMax(ipCriteria.getSpecMax());
                     measurementDetail.setTarget(ipCriteria.getTarget());
+                    measurementDetail.setDateCapture(ipCriteria.getDateCapture());
+                    measurementDetail.setDataCollection(ipCriteria.getDataCollection());
                     measurementDetailDataSource.add(measurementDetail);
                 }
                 ipCriteriaRecord.setIpMeasurementDetailRecords(measurementDetailDataSource);
