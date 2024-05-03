@@ -848,7 +848,6 @@ export class RiskManagementCommonController extends BaseComponentController {
         if (this.notificationService) {
             this.domain.subscribedRecords.forEach(rsksn => {
                 this.notificationService.unsubscribe(this.getSubscriptionTokenForCurrentRskRecord(rsksn), this);
-                this.domain.subscribedRecords = [];
             });
         }
     }
