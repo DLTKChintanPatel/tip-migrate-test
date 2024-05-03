@@ -3837,19 +3837,19 @@ public class ReceivingInspectionService {
                         switch ( toleranceType ) {
                             case "N":
                                 kQualityIndex = minQualityIndex;
-                                kQualityFailed = receiverResult.getkCriterion().compareTo(kQualityIndex) > 0;
+                                kQualityFailed = (!isNull(receiverResult.getkCriterion()) && receiverResult.getkCriterion().compareTo(kQualityIndex) > 0);
                                 break;
                             case "X":
                                 kQualityIndex = maxQualityIndex;
-                                kQualityFailed = receiverResult.getkCriterion().compareTo(kQualityIndex) > 0;
+                                kQualityFailed = (!isNull(receiverResult.getkCriterion()) && receiverResult.getkCriterion().compareTo(kQualityIndex) > 0);
                                 break;
                             case "M":
                             case "B":
                             case "U":
                                 kQualityIndex = minQualityIndex.min(maxQualityIndex);
                                 fValue = stdDev.divide(specMax.subtract(specMin),6, RoundingMode.HALF_UP);
-                                fValueFailed = receiverResult.getfCriterion().compareTo(fValue) < 0;
-                                kQualityFailed = receiverResult.getkCriterion().compareTo(kQualityIndex) > 0;
+                                fValueFailed = (!isNull(receiverResult.getfCriterion()) && receiverResult.getfCriterion().compareTo(fValue) < 0);
+                                kQualityFailed = (!isNull(receiverResult.getkCriterion()) && receiverResult.getkCriterion().compareTo(kQualityIndex) > 0);
                                 break;
                             default:
                                 break;
