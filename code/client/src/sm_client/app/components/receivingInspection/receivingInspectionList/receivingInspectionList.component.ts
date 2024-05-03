@@ -437,7 +437,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
                 if (!objectIsEmpty(data)) {
                     if (data.message) {
-                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if ( data.isLocked && this.domain.lockedByOther) {
                         if (data.lockedBy != this.userData.loginId) {
                             this.warningMessage = this.generateRecordLockInfoMessage(data);
