@@ -80,7 +80,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 						this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 					} else {
 						if (this.notificationService) {
-							this.notificationService.subscribe("CA" + this.caRecordRec.casn + this.userData.businessUnit, this);
+							this.manageSubscription("CA" + this.caRecordRec.casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 						}
 					}
 				}

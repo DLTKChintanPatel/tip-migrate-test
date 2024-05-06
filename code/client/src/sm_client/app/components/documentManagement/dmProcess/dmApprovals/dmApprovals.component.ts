@@ -125,7 +125,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                     }
                 } else {
                     if (this.notificationService) {
-                        this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                        this.manageSubscription("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                     }
                 }
             }

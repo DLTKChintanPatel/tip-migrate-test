@@ -555,7 +555,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.caRecord = this.domain.getCaRecord();
         this.caType = this.domain.getCaType();
         if (!isNullOrEmpty(this.domain.selectedListRow.casn)) {
-            this.lockCa(this.domain.selectedListRow.casn).then(data => {
+            this.lockCaRecord(this.domain.selectedListRow.casn).then(data => {
                 if (this.domain.lockedSn == this.domain.selectedListRow.casn) {
                     this.reassignmentSupplier = this.caRecord.caSupplier;
                     this.reassignmentSiteCode = this.caRecord.siteCode; 
