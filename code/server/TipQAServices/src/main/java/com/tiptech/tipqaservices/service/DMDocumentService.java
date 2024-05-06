@@ -587,12 +587,13 @@ public class DMDocumentService {
         List<DocumentFamilyTreeView> responseTree = new ArrayList<>();
 
         //Get ChildUseGroup number 
-        DmChildDocs dMChildDocs = dmDocumentDAO.getDMChildUseGroup(req.getBusinessUnit(), req.getDmsn(),
+        DmChildDocs dmChildDocs = dmDocumentDAO.getDMChildUseGroup(req.getBusinessUnit(), req.getDmsn(),
                 req.getDocRev());
-        if ( dMChildDocs != null ) {
+
+        if ( dmChildDocs != null) {
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             List<DMLowerLevelDocumentResponseDTO> lowerList = dmDocumentDAO.getDMLowerLevelDocuments(
-                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), showAllDocs, businessUnitList);
+                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), dmChildDocs.getChildUseGroup(), showAllDocs, businessUnitList);
             for ( DMLowerLevelDocumentResponseDTO lowerList1 : lowerList ) {
                 DmDocument upperLevel = dmDocumentDAO.getupperLevelDocument(lowerList1.getBusinessUnit(),
                         lowerList1.getChildDmsn(), true);
@@ -710,12 +711,13 @@ public class DMDocumentService {
         List<DocumentFamilyTreeView> responseTree = new ArrayList<>();
 
         //Get ChildUseGroup number 
-        DmChildDocs dMChildDocs = dmDocumentDAO.getDMChildUseGroup(req.getBusinessUnit(), req.getDmsn(),
+        DmChildDocs dmChildDocs = dmDocumentDAO.getDMChildUseGroup(req.getBusinessUnit(), req.getDmsn(),
                 req.getDocRev());
-        if ( dMChildDocs != null ) {
+
+        if ( dmChildDocs != null ) {
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             List<DMLowerLevelDocumentResponseDTO> lowerList = dmDocumentDAO.getDMLowerLevelDocuments(
-                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), showAllDocs, businessUnitList);
+                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), dmChildDocs.getChildUseGroup(), showAllDocs, businessUnitList);
             for ( DMLowerLevelDocumentResponseDTO lowerList1 : lowerList ) {
                 DmDocument upperLevelDm = dmDocumentDAO.getupperLevelDocument(lowerList1.getBusinessUnit(),
                         lowerList1.getChildDmsn(), true);
