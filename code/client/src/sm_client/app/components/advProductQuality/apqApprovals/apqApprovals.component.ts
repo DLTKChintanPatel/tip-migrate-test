@@ -620,7 +620,15 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentAttachment]);
     }
 
-    isApprovalButtonsDisabled(): boolean {
+    canAddApprovalGroup(): boolean {
         return this.isStatusViewOnly || this.domain.currentRecordLockedByOther;
+    }
+
+    canAddNewRequirements(): boolean {
+        return this.canAddApprovalGroup() || this.apqPwadmin.alwApprGroupAdd =='F';
+    }
+
+    canMarkRequirementAsNotApplicable(): boolean {
+        return this.canAddApprovalGroup() || this.apqPwadmin.apprOverride == 'F';
     }
 }
