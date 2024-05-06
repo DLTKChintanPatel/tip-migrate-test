@@ -774,11 +774,12 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 }
             }
         };
+        
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e);
             e.component.beginUpdate();
+            superOnContentReady(e);
 
             this.riCriteriaGridDataSource.initializeSelectionOnContentReady(e.component, {
                 changeRecordSelection: this.changeSelectedRow.bind(this),
