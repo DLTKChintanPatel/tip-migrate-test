@@ -681,9 +681,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     let warningMessage = generateRecordLockInfoMessage(this.vari, data);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (this.notificationService) {
-                        this.notificationService.subscribe("NC" + ncsn + this.userData.businessUnit, this);
-                    }
+                    this.manageSubscription("NC" + ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                 }
             }
         });
