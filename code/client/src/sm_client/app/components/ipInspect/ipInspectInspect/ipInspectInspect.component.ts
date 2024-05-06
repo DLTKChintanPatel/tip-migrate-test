@@ -272,7 +272,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 if (reason) {
                     this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
+            }).finally(()=>{
+                this.changeSelectedRow();
             });
+
         });
 
 
@@ -778,6 +781,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             this.checkSkillValidation(params);
                         }
                     }
+                    e.component.selectRows([ e.row.data ], false);
                 };
             }
         };
@@ -1488,6 +1492,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.image = this.sanitizer.bypassSecurityTrustUrl(objectURL);
         }
         this.tryAutoExpandInstructions();
+        this.changeSelectedRow();
     }
 
     openInsertCriteria () {
