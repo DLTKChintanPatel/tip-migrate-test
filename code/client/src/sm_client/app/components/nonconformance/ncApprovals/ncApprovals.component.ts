@@ -178,7 +178,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 						}
 					} else {
 						if (this.notificationService) {
-							this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+							this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 						}
 					}
 				}
