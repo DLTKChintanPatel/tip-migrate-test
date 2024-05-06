@@ -29,6 +29,7 @@ import { EnableCustomDataCaptureRequestDTO } from '../../common/dataservice/dto/
 import { AmCustomDataSaveRequestDTO } from '../../common/dataservice/dto/amCustomDataSaveRequestDTO.model';
 import { viewAllocationsState } from '../temperatureControlledMaterial/viewAllocations/viewAllocations.state';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
+import { RecordLockStatusDTO } from '../../common/dataservice/dto/recordLockStatusDTO.model';
 
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
@@ -42,6 +43,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     amTypeDomain: AmTypeDomain;
     zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
+    recordLockIsProcessing: boolean;
 
     constructor(public name: string, 
         public auditProcessService: AuditProcessService,
@@ -54,6 +56,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         } else {
             this.domain.userHasViewAccessAmType = true;
         }
+        this.recordLockIsProcessing = false;
     }
 
     setPwadmin() {
@@ -106,6 +109,18 @@ export class AuditProcessCommonController extends BaseComponentController {
         this.domain.setSelectedListRow(record);
         this.domain.setAuditIdentificationParams(record);
         this.domain.setAuditResultsParams("");
+    }
+
+    lockAuditRecord(amsn: number): Promise<RecordLockStatusDTO> {
+        if (this.domain.lockedSn != this.domain.amRecord.amsn && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            return this.lockAudit(amsn).then((result)=>{
+                this.recordLockIsProcessing = false;
+                return result;
+            });
+        } else {
+            return Promise.resolve(null);
+        }
     }
 
     lockAudit(lockSn: number) {

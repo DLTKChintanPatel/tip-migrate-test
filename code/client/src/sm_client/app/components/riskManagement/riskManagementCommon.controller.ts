@@ -61,6 +61,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     };
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    isRecordLockProcessing: boolean = false;
     
     constructor(public name: string, public domain: RiskManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
@@ -135,7 +136,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     dataModified(lockRecord = true): void {
         this.domain.setIsRskUpdating(true);
         if (lockRecord && !this.domain.isRskCreating) {
-            this.lockRsk(this.domain.getRskRecord().rsksn);
+            this.lockRskRecord(this.domain.getRskRecord().rsksn);
         }
     }
 
@@ -143,6 +144,17 @@ export class RiskManagementCommonController extends BaseComponentController {
         return (this.userData.isWebAdmin && this.isFromUIConfig);
     }
 
+    lockRskRecord(rsksn: number): Promise<RecordLockStatusDTO> {
+        if(this.domain.lockedSnInCurrentSession!= rsksn && !this.isRecordLockProcessing) {
+            this.isRecordLockProcessing = true;
+            return this.lockRsk(rsksn).then((result)=>{
+                this.isRecordLockProcessing = false;
+                return result;
+            })
+        } else {
+            return Promise.resolve(null);
+        }
+    }
     
     lockRsk ( lockSn: number ): Promise<any> {
         if (lockSn && this.getRecordLockedInCurrentSession() != lockSn) { // not need to lock record which is already locked in current session
@@ -838,7 +850,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     subscribeRskRecord(): void {
         if (this.notificationService) {
             this.unsubscribeRskRecord();
-            this.notificationService.subscribe(this.getSubscriptionTokenForCurrentRskRecord(), this);
+            this.manageSubscription(this.getSubscriptionTokenForCurrentRskRecord(), this, this.domain.topicSubscribers, this.notificationService);
             this.domain.subscribedRecords.push(this.getCurrentRecordSn());
         }
     }
