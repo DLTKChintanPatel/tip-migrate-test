@@ -150,7 +150,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         });
 
         this.domain.firstRILoad = true;
-
+        this.checkRiRecordLockStatus();
         
     }
 
@@ -461,7 +461,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 dataGrid.selectRows([ this.domain.currentSelectedRI ], false);
             }
             GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRIIndex, this.domain.currentSelectedRI);
-            this.checkRiRecordLockStatus();
         }
     }
 
