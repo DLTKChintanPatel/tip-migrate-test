@@ -369,7 +369,9 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 this.specificInstructionGridData = this.domain.specificInstructionGridData.filter(record => (
                     record.operationCode == this.domain.selectedStep.operationCode &&
                     record.partNumber == this.domain.snSetupObj.substPartNumber &&
-                    record.workOrder == this.domain.snSetupObj.substWorkOrder
+                    record.workOrder == this.domain.snSetupObj.substWorkOrder &&
+                    (record.stepOrder ==  this.domain.selectedStep.stepOrder || isNullOrEmpty(record.stepOrder)) && 
+                    (record.stepOrderSub ==  this.domain.selectedStep.stepOrderSub || isNullOrEmpty(record.stepOrderSub))
                 ));
             }
 

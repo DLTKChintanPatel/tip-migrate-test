@@ -42,6 +42,7 @@ import { IPInspectDetailRequestDTO } from "../../common/dataservice/dto/iPInspec
 import { LocationFactoryRelDTO } from "../../common/dataservice/dto/locationFactoryRelDTO.model";
 import { LocationCodeListRequestDTO } from "../../common/dataservice/dto/locationCodeListRequestDTO.model";
 import { InspectionSaveCritDTO } from "../../common/dataservice/dto/inspectionSaveCritDTO.model";
+import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -115,6 +116,7 @@ export class IpInspectCommonController extends BaseComponentController {
     previousOpCode: string;
     previousPartNumber: string;
     showLimitedRecord: boolean;
+    recordLockIsProcessing: boolean = false;
 
     constructor(public name: string, public domain: IpInspectDomain, public ipInspectService: IpInspectService,
         public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
@@ -516,7 +518,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
                 this.notificationService.unsubscribe("IP" + record.ipsn + this.userData.businessUnit, this);
             }
-            this.notificationService.subscribe("IP" + record.ipsn + this.userData.businessUnit, this);
+            this.manageSubscription("IP" + record.ipsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
         }
     }
 
@@ -818,7 +820,19 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
 
-    lockRecord ( lockSn? ) {
+    lockRecord(lockedSn?): Promise<RecordLockStatusDTO> {
+        if (lockedSn && this.domain.lockedSn != lockedSn && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;            
+            return this.lockIpRecord(lockedSn).then((result) => {
+                this.recordLockIsProcessing = false;
+                return result;
+            });
+        } else {
+            return Promise.resolve(null);
+        }
+    }
+
+    lockIpRecord ( lockSn? ): Promise<RecordLockStatusDTO> {
         if (lockSn) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
@@ -848,8 +862,9 @@ export class IpInspectCommonController extends BaseComponentController {
                         this.updateLockStatus(0, true);
                     }
                     return result.lockStatus;
+                } else {
+                    return null;
                 }
-                return null;
             });
         }
     }
@@ -3180,7 +3195,9 @@ export class IpInspectCommonController extends BaseComponentController {
     async setWorkOrderRelatedData(woRec) {
         this.newRec.partNumber = woRec.partNumber;
         this.newRec.partRevision = woRec.partRevision;
-        this.newRec.lotQty = woRec.orderQty;
+        if ( this.newRec && (this.newRec.lotQty == 0 || this.newRec.lotQty == null) ) {
+            this.newRec.lotQty = woRec.orderQty;
+        }
         this.newRec.project = woRec.project;
         this.newRec.lotCode = woRec.lotCode;
         this.newRec.warehouse = woRec.warehouse;
@@ -3891,8 +3908,10 @@ export class IpInspectCommonController extends BaseComponentController {
                 this.newRec.operationCode = data.operationCode;
                 this.newRec.stepOrder = data.stepOrder;
                 this.newRec.stepOrderSub = data.stepOrderSub;
-                this.newRec.lotQty = data.stepQty ? data.stepQty : this.newRec.lotQty;
-                this.setStepQty(data.stepQty);
+                if ( this.newRec && (this.newRec.lotQty == 0 || this.newRec.lotQty == null) ) {
+                    this.newRec.lotQty = data.stepQty ? data.stepQty : this.newRec.lotQty;
+                    this.setStepQty(data.stepQty);  
+                }
                 this.operationStepChanged();
                 this.stepChanged = false;
             }
