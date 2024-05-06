@@ -430,7 +430,7 @@
                         <label style="float:right" attr.title="{{usernameLabel}}">{{usernameLabel}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input id='businessUnitGeneralInterface8' type="text" class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.schemaName" name="none" autocomplete="off"
+                        <input id='businessUnitGeneralInterface8' type="text" maxlength="128"  class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.schemaName" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].SCHEMA_NAME, 'SCHEMA_NAME', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:20')">
                     </div>
                 </div>
