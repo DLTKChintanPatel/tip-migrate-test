@@ -2,13 +2,10 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
-import BaseComponentController from '../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
-import { SpecificInstructionComponent } from '../specificInstruction.component';
 import { SpecificInstructionDomain } from '../specificInstruction.domain';
 import { SpecificInstructionApprovalsService } from './specificInstructionApprovals.service';
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
@@ -36,7 +33,9 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
         let self = this;
 
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_RECORD_CHANGED', () => {
-            this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
+            setTimeout(() => {
+                this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
+            }, 0);
             self.viewOnlyCheck();
         });
         
@@ -102,7 +101,9 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
                 }
             });
         }
-        this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
+        setTimeout(() => {
+            this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
+        }, 0);
     }
 }
 
