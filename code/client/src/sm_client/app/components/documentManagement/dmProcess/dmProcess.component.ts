@@ -262,7 +262,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.isObsoleteFlag = true;
         this.messageDialogBoxService.show("MARK_DOC_OBSOLETE_YES_NO", MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
-                this.lockDm(this.domain.dmData.dmRecord.dmsn).then(data => {
+                this.lockDmRecord(this.domain.dmData.dmRecord.dmsn).then(data => {
                     if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn && !this.domain.lockedByOther) {
                         if (this.domain.dmData.dmType.promptForCommentsStatus === "T") {
                             showModal('#obsoleteCommentsModal');
@@ -1405,7 +1405,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     toggleReverseDm(): void {
-        this.lockDm(this.domain.dmData.dmRecord.dmsn).then(data => {
+        this.lockDmRecord(this.domain.dmData.dmRecord.dmsn).then(data => {
             if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn) {
                 this.warningMessage = "";
                 if (this.domain.dmData.dmType.promptForCommentsReverse === "T") {
@@ -1559,7 +1559,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     toggleReassign(): void {
-        this.lockDm(this.domain.dmData.dmRecord.dmsn).then(data => {
+        this.lockDmRecord(this.domain.dmData.dmRecord.dmsn).then(data => {
             if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn) {
                 this.documentReassignCommentModel = "";
                 this.errorMessageShow = false;

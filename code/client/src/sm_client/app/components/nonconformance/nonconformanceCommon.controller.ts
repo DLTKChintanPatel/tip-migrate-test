@@ -234,6 +234,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     moduleName: string;
     recordLockIsProcessing: boolean = false;
     dmWhereUsedDataChanged: boolean;
+    recordLockIsProcessing: boolean = false;
     
    
 
@@ -2124,4 +2125,5 @@ export class NonconformanceCommonController extends BaseComponentController {
 
         return findIndex != -1? true : false;
     }
+
 }

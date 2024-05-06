@@ -2671,7 +2671,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             showModal('#warningMessAm');
             return;
         }
-        this.lockAudit(this.uiDataSource.amsn).then(data => {
+        this.lockAuditRecord(this.uiDataSource.amsn).then(data => {
             if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
                 this.reassignmentSupplier = this.uiDataSource.supplier;
                 this.reassignmentSiteCode = this.uiDataSource.siteCode;
@@ -2834,7 +2834,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.markRecordChanged();
         //Lock the record
         if (this.uiDataSource.amsn && this.domain.lockedSn != this.uiDataSource.amsn) {
-            super.lockAudit(this.uiDataSource.amsn);
+            super.lockAuditRecord(this.uiDataSource.amsn);
         }
     }
 

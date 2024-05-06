@@ -706,6 +706,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                         })
                 }
             });
+            this.subscribeCmRecord();
         }
     }
 
