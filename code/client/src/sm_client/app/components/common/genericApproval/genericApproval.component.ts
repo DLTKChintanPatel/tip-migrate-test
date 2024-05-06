@@ -31,7 +31,6 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../enums-angular";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
-import { SpecificInstructionDomain } from "../../codeMaintenance/specificInstruction/specificInstruction.domain";
 
 
 @Component({
@@ -82,7 +81,6 @@ export class GenericApprovalComponent extends BaseComponentController implements
     gaApprovalsGridHelper: GridHelper;
     attachGrp: number;
     previousMemoAttachement: number;
-    specificInstructionDomain: SpecificInstructionDomain;
 
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
@@ -98,23 +96,17 @@ export class GenericApprovalComponent extends BaseComponentController implements
 
 
 
-    constructor(private gaApprovalsService: GenericApprovalService, tipSharedService: TipSharedService, specificInstructionDomain: SpecificInstructionDomain) {
+    constructor(private gaApprovalsService: GenericApprovalService, tipSharedService: TipSharedService) {
         super("gaApprovals", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
-        this.specificInstructionDomain = specificInstructionDomain;
     }
+
     ngOnInit(): void {
         super.onInit();
-
-        this.subscribeToEventQueueService(this.specificInstructionDomain, 'APPROVAL_PARENT_RECORD_CHANGED', () => {
-            this.activate();
-        });
-
         this.onConstructor();        
 
         this.subscribeToEventQueueService(this.parentVm.domain, 'APPROVAL_PARENT_RECORD_CHANGED', () => {
             this.activate();
         });
-
         this.subscribeToEventQueueService(this.parentVm.domain, 'LANGUAGE_READY',  () => {
             this.vari = this.angularDataService.returnLanguage();
         });
@@ -129,6 +121,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
        this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
        this.getEditorConfigForIns();
        this.getEditorConfigForComments();
+       this.activate();
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -140,14 +133,10 @@ export class GenericApprovalComponent extends BaseComponentController implements
         this.gaApprovalsGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.GENERIC_APPROVALS_GRID_GENERIC_NAME;
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.gaApprovalsgridCanEdit = false;
-    
-
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.screenName = this.stateName?.includes("workinstruction") ? "workInstruction" : null;
  
         this.getSfeSetup();
-        this.activate();
-       
     }
 
 
@@ -173,7 +162,10 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 $(document).off('focusin.modal');
             });
         }
+
         super.activate();
+        this.setAttachmentBars();
+
         if (this.businessUnit != null && this.planNumber != null && this.planRevision != null) {
             if (!this.planApprovalType && (this.planItem == 'OPERATION CODE' || this.planItem == "INSTRUCTIONS" || this.planItem == "WORK ORDER") ) {
                 let params: MfgPlanApplyRoutingStepsRequestDTO = {
@@ -194,17 +186,15 @@ export class GenericApprovalComponent extends BaseComponentController implements
             this.loadGAApprovalsGrid();
             this.loadCommentMemoText();
         } else {
-          
             this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
             this.gaApprovalsGridData = [];
             this.memoText = null;
             this.commentsAttachSettings.attachmentGrp = 0;
         }
 
-        this.setAttachmentBars();
-
         this.dateCompleted = null;
         this.whoCompleted = null;
+
         if (this.parentObject && this.parentObject.planApprovalStatus && this.parentObject.planApprovalStatus != "NEW") {
             if (this.planItem == 'ROUTING' || this.planItem == 'OPERATION CODE' || this.planItem == 'INSTRUCTIONS') {
                 this.setDateCompletedAndCompletedBy(this.parentObject);
