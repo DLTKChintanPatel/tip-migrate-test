@@ -3922,7 +3922,7 @@ public class DMDocumentService {
         dmTypeDAO.deleteDmTypeRelations(businessUnitList, dmTypeCode, "dmTypeCode", GSecToDmType.class);
     }
 
-    private List<DmNotifications> getDmRelNotificationList(List<DmNotifications> dmnotifications) {
+    public List<DmNotifications> getDmRelNotificationList(List<DmNotifications> dmnotifications) {
 
         Set<DmNotifications> dmNotificationList = new LinkedHashSet<>();
 

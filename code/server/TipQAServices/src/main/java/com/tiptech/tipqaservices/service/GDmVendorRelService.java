@@ -23,6 +23,13 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+
+import static java.util.Objects.isNull;
+import com.tiptech.tipqaservices.service.DMDocumentService;
+import com.tiptech.tipqadatamodel.dao.DmNotificationDAO;
+
 
 /**
  *
@@ -52,11 +59,27 @@ public class GDmVendorRelService {
     @Autowired
     private UtilService utilService;
 
+    @Autowired
+    private DMDocumentDAO dmDocumentDAO;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
+
+    @Autowired
+    private DmNotificationDAO dmNotificationsDAO;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
+
+    @Autowired
+    private NotificationTemplateService notificationTemplateService;
+
     public GDmVendorRelResponseDTO saveOrUpdateGDmVendorRel(GDmVendorRelRequestDTO req) throws Exception, Throwable {
         GDmVendorRelResponseDTO response = new GDmVendorRelResponseDTO();
         String success = "";
         GDmVendorRel gDmVendorRel = null;
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+
         for (GDmVendorRel gDmVendorRelObj : req.getDmVendorRelList()) {
             GVendor vednor = StringHelper.isNullorEmpty(gDmVendorRelObj.getSupplier()) ? null : gVendorDAO.getGVendor(gDmVendorRelObj.getSupplier(), gDmVendorRelObj.getBusinessUnit());
             if(vednor == null){
@@ -79,7 +102,7 @@ public class GDmVendorRelService {
                 gDmVendorRelObj.setDmsn(req.getDmsn());
                 gDmVendorRelObj.setWhoModified(userInfo.getLoginId());
                 gDmVendorRelObj.setDateModified(dateUtils.getCurrentUTCDate());
-                if(StringHelper.isNullorEmpty(gDmVendorRelObj.getNotification())){
+                if (StringHelper.isNullorEmpty(gDmVendorRelObj.getNotification())) {
                     gDmVendorRelObj.setNotification("T");
                 }
                 long latestRevision = gVendorDAO.getMaxSupplierRevision(vednor.getVNumber(), vednor.getBusinessUnit());
@@ -89,8 +112,12 @@ public class GDmVendorRelService {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel(req.getDmsn(), gDmVendorRelObj.getSupplier(), gDmVendorRelObj.getSiteCode(), gDmVendorRelObj.getBusinessUnit());
                 response.setDmVendorRel(gDmVendorRel);
+
+                java.util.List<com.tiptech.tipqadatamodel.domain.DmNotifications> dmNotifications =  updateNotificationGridForGDmVendorRel(req, gDmVendorRel);
+                response.setDmNotifications(dmNotifications);
             }
         }
+
         return response;
     }
 
@@ -108,6 +135,49 @@ public class GDmVendorRelService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
         return response;
+    }
+
+    public java.util.List<com.tiptech.tipqadatamodel.domain.DmNotifications> updateNotificationGridForGDmVendorRel(GDmVendorRelRequestDTO req, GDmVendorRel gDmVendorRel) throws Exception, Throwable {
+        DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
+        java.util.List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        com.tiptech.tipqadatamodel.domain.DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
+        if (dmDocument != null && !dmDocument.getDmStatus().equals("OBS") && !dmDocument.getDmStatus().equals("VD")) {
+
+            com.tiptech.tipqadatamodel.dto.DmSupplierDTO dmSupplierDTO = new com.tiptech.tipqadatamodel.dto.DmSupplierDTO(gDmVendorRel);
+
+            com.tiptech.tipqadatamodel.dto.DmSupplierDTO[] suppliers = {dmSupplierDTO};
+            java.util.List<com.tiptech.tipqadatamodel.domain.DmNotifications> notificationList = dmDocumentService.getDmWrNotificationList(dmDocument.getDmTypeCode(),
+                    dmDocument.getDmsn(), dmDocument.getDocRev(), req.getBusinessUnit(),
+                    dmDocument.getDeptNumber(), suppliers, null);
+            for (com.tiptech.tipqadatamodel.domain.DmNotifications note : notificationList) {
+                com.tiptech.tipqadatamodel.domain.DmNotifications exst = dmNotificationsDAO.getExistingDmNotifications(note.getDmsn(),
+                        note.getApprovalGroup(), businessUnits, note.getSupplier(), note.getSiteCode(), note.getCustomer(), note.getDocRev());
+                if (isNull(exst)) {
+                    dmNotificationsDAO.saveOrUpdateDmNotifications(note);
+                }
+            }
+
+            java.util.List<com.tiptech.tipqadatamodel.domain.DmNotifications> dmNotificationsList = dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(),
+                    dmDocument.getBusinessUnit(), dmDocument.getDmsn());
+            java.util.List<com.tiptech.tipqadatamodel.domain.DmNotifications> updatedDmNotificationList = dmDocumentService.getDmRelNotificationList(dmNotificationsList);
+            for(com.tiptech.tipqadatamodel.domain.DmNotifications note : updatedDmNotificationList) {
+                com.tiptech.tipqadatamodel.domain.DmNotifications exst = dmNotificationsDAO.getExistingDmNotifications(note.getDmsn(),
+                        note.getApprovalGroup(), businessUnits, note.getSupplier(), note.getSiteCode(), note.getCustomer(), note.getDocRev());
+                if(isNull(exst)) {
+                    dmNotificationsDAO.saveOrUpdateDmNotifications(note);
+                }
+            }
+            dmNotificationsList = dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(),
+                    dmDocument.getBusinessUnit(), dmDocument.getDmsn());
+            java.util.Set<String> notifiedLogins = new java.util.HashSet<>();
+            for(com.tiptech.tipqadatamodel.domain.DmNotifications dmNotification: dmNotificationsList){
+                notificationTemplateService.writeEmailRecordForDm(dmDocument,
+                        dmType.getDmTypeExt().getNotiTempltReassigned(), "", false,
+                        dmNotification.getApprovalGroup(), "", false);
+                notifiedLogins.add(dmNotification.getApprovalGroup());
+            }
+        }
+        return dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(), req.getBusinessUnit(), req.getDmsn());
     }
 
 }

@@ -254,6 +254,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
                         this.selectedRelation.siteCode = data.dmVendorRel.siteCode;
                         this.selectedRelation.notification = data.dmVendorRel.notification;
                         this.domain.dmData.suppliers = lodash.cloneDeep(this.gridData);
+                        this.domain.dmData.dmNotoficationsList = data.dmNotifications;
                         this.domain.makeDmCopy();
                     }
                 });
