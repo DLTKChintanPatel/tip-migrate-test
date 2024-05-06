@@ -53,6 +53,10 @@ goto :EOF
 set clientHash=%~1
 echo "Build Date: $date $time scm hash: $clientHash"
 
+IF EXIST ..\server\TipQAWeb\src\main\webapp\views\main.* (
+    del ..\server\TipQAWeb\src\main\webapp\views\main.* 
+)
+
 
 REM Copy artifacts to java project and build. 
 xcopy /Y/S dist\tipiframe "..\server\TipQAWeb\src\main\webapp\views\"
@@ -156,7 +160,7 @@ del .\tipqa-help.zip
 xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Operations\thirdparty\tomcat\apache-tomcat.zip build_root\apache-tomcat.zip* /Y
 
 
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=product/ project.version="10.17.7"
+call builder-cli build TIPQA.xml --setvars project.outputDirectory=product/ project.version="10.17.8"
 
 del .\build_root\apache-tomcat.zip
 
