@@ -185,7 +185,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                                         }
                                     } else {
                                         if (this.notificationService) {
-                                            this.notificationService.subscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
+                                            this.manageSubscription("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                                         }
                                     }
                                 }
@@ -193,7 +193,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                         }
                         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
                             if (this.notificationService) {
-                                this.notificationService.subscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
+                                this.manageSubscription("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                             }
                         }
                     }

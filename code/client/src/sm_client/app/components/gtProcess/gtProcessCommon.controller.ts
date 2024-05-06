@@ -434,7 +434,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
                 this.notificationService.unsubscribe("GT" + gtRecord.gtsn + this.userData.businessUnit, this);
             }
-            this.notificationService.subscribe("GT" + gtRecord.gtsn + this.userData.businessUnit, this);
+            this.manageSubscription("GT" + gtRecord.gtsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
         }
     }
 

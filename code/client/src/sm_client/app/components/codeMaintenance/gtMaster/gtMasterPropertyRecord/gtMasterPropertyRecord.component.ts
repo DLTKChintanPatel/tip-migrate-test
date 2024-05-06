@@ -418,7 +418,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
                                     }
                                 } else {
                                     if (this.notificationService) {
-                                        this.notificationService.subscribe("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this);
+                                        this.manageSubscription("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                                     }
                                 }
                             }
