@@ -138,9 +138,7 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
                             });
                         }
                     } else {
-                        if (this.notificationService) {
-                            this.notificationService.subscribe("CM" + this.cmRecord.cmsn + this.userData.businessUnit, this);
-                        }
+                        this.subscribeCmRecord();
                     }
                 }
             });

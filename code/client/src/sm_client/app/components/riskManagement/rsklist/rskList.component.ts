@@ -88,7 +88,6 @@ export class RskListComponent extends RiskManagementCommonController implements 
         }
         this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
             this.changeSelectedRow(false);
-            this.subscribeForRecordLockNotification();
         });
     }
 
