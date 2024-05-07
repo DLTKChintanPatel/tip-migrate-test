@@ -28,6 +28,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     templateUrl: './receivingInspectionList.html',
@@ -149,7 +150,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         });
 
         this.domain.firstRILoad = true;
-
+        this.checkRiRecordLockStatus();
         
     }
 
@@ -426,6 +427,27 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             this.assignee = row.loginid;
         } else {
             this.assignee = row.loginId;
+        }
+    }
+
+    
+    checkRiRecordLockStatus() {
+        if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+            //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+            this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
+                if (!objectIsEmpty(data)) {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if ( data.isLocked && this.domain.lockedByOther) {
+                        if (data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                    } else {
+                        this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
+                    }
+                }
+            });
         }
     }
 
