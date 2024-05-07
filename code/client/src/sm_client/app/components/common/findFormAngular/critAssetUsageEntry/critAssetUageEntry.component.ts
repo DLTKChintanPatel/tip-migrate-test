@@ -506,8 +506,10 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         "allowUpdating": false
         };
         gridConfig.height = 300;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             if (e.component.getSelectedRowKeys().length == 0) {
                 e.component.selectRowsByIndexes([0]);
                 this.selectedAssetRecordedIndex = 0;

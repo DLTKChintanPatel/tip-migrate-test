@@ -728,7 +728,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 								}
 							} else {
 								if (this.notificationService) {
-									this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+									this.manageSubscription("CA" + this.caRecord.casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 								}
 							}
 						}
@@ -2974,10 +2974,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.userAcceptedAllWarnings = false;
 		this.userAcceptedClientWarnings = false;
 		this.domain.setIsCaUpdating(true);
-		//Lock the record
-		if (this.domain.lockedSn != this.caRecord.casn) {
-			super.lockCa(this.caRecord.casn);
-		}
+		this.lockCaRecord(this.caRecord.casn);
 	}
 
 	poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent): void {
@@ -3025,7 +3022,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			// this.caRecord.partFamily = rec.partFamily;
 			this.caRecord.mslLevel = rec.mslLevel;
 			// this.caRecord.unitOfMeasure = rec.unitOfMeasure;
-			this.caRecord.productGroup = rec.partGroup;
+			this.caRecord.productGroup = rec.prodGroup;
 			this.caRecord.productSubgroup = rec.productSubgroup;
 			this.caRecord.caEndItemSn = rec.endingSerialNumber;
 			this.caRecord.caDrawNum = rec.drawingNumber;
