@@ -233,6 +233,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     fiveWhyPopUpTitle: string;
     moduleName: string;
     dmWhereUsedDataChanged: boolean;
+    recordLockIsProcessing: boolean = false;
     
    
 
@@ -321,10 +322,16 @@ export class NonconformanceCommonController extends BaseComponentController {
     dataModified(): void {
         if ( this.domain.ncRecord.ncsn) {
             this.domain.isNcUpdating = true;
-            //Lock the record
-            if (this.domain.lockedNcsn != this.domain.ncRecord.ncsn) {
-                this.lockNc(this.domain.ncRecord.ncsn);
-            }
+            this.lockNcRecord(this.domain.ncRecord.ncsn);
+        }
+    }
+
+    lockNcRecord(ncsn) {
+        if (this.domain.lockedNcsn != this.ncRecord.ncsn && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            this.lockNc(ncsn).then(()=>{
+                this.recordLockIsProcessing = false;
+            });
         }
     }
 
@@ -2082,4 +2089,5 @@ export class NonconformanceCommonController extends BaseComponentController {
 
         return findIndex != -1? true : false;
     }
+
 }
