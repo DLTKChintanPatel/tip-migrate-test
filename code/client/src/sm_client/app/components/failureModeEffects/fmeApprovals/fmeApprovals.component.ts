@@ -158,6 +158,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
                         }
                     } else {
                         if (this.notificationService) {
+                            this.unsubscribeFmeRecord();
                             this.notificationService.subscribe("FME" + this.fmeRecord.fmesn + this.userData.businessUnit, this);
                         }
                     }

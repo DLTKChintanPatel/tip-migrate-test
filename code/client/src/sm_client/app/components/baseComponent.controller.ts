@@ -32,6 +32,7 @@ import { AppDomain } from '../app.domain';
 import { AngularDataService } from '../common/dataservice/angularDataService.service';
 import { isValueInList } from '../utils/listUtils';
 import { DmWhereUsedChangeRequestDTO } from '../common/dataservice/dto/dmWhereUsedChangeRequestDTO.model';
+import { NotificationService } from '../common/notification/notification.service';
 
 
 export type StateTransitionInfo = {
@@ -1971,6 +1972,18 @@ class BaseComponentController {
    showMessageBox(message: string, option: string): Promise<string> {
        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), option);
    }
+
+   manageSubscription(topic: string , scope: any, topicSubscribers: any[], notificationService: NotificationService) {
+        if (notificationService) {
+            let index = topicSubscribers.findIndex(item => item.topic === topic);
+            if (index != -1) {
+                notificationService.unsubscribe(topicSubscribers[index].topic, topicSubscribers[index].scope);
+                topicSubscribers.splice(index,1);
+            }
+            topicSubscribers.push({topic, scope});
+            notificationService.subscribe(topic, scope);
+        }
+    }
 }
 
 export default BaseComponentController;

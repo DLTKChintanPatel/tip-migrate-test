@@ -3774,7 +3774,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                                     this.displayErrorMessage();
                                 }
                             } else {
-                                this.manageSubscriptionForNC("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                             }
                         }
                     });

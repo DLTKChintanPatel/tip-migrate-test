@@ -38,6 +38,7 @@ import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../../co
 import { GtCustomData } from 'src/sm_client/app/common/dataservice/domain/gtCustomData.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { RecordLockStatusDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model';
 
 export class GtMasterCommonController extends BaseComponentController  {
     gtType: GtType;
@@ -59,6 +60,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     GTDrawerView: TipQaUiElement[] = [];
     creationDisabled: boolean;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    recordLockIsProcessing: boolean = false;
 
     constructor(public name: string, 
         public gtMasterService: GtMasterService,
@@ -382,7 +384,19 @@ export class GtMasterCommonController extends BaseComponentController  {
         }
     }
 
-    lockGtMaster(toolNum: string) {
+    lockGtMasterRecord(toolNum: string): Promise<RecordLockStatusDTO> {
+        if (!this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            return this.lockGtMaster(toolNum).then((result)=>{
+                this.recordLockIsProcessing = false;
+                return result;
+            });
+        } else {
+            return Promise.resolve(null);
+        }
+    }
+
+    lockGtMaster(toolNum: string): Promise<RecordLockStatusDTO> {
         if (toolNum) {
             if (this.domain.lockedToolNum != toolNum || this.domain.lockedByOther) {
                 let params: RecordLockingRequestDTO = {
@@ -390,7 +404,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                     "lockValue":    toolNum,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.gtMasterService.lockGtMaster(params).subscribe( result => {
+                return firstValueFrom(this.gtMasterService.lockGtMaster(params)).then( result => {
                     if ( result && result.lockStatus && result.lockStatus.lockedBy == this.userData.loginId) {
                         this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.lockStatus);
                         if (result.lockStatus.lockedInOtherSession === 'T') {
@@ -400,6 +414,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                                 } else {
                                     this.updateLockStatus(0, true);
                                 }
+                                return result.lockStatus;
                             });
                         } else {
                             this.updateLockStatus(toolNum, false);
@@ -407,6 +422,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                     } else {
                         this.updateLockStatus(0, true);
                     }
+                    return result.lockStatus;
                 });
             }
         }

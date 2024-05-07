@@ -232,8 +232,8 @@ export class NonconformanceCommonController extends BaseComponentController {
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     fiveWhyPopUpTitle: string;
     moduleName: string;
-    recordLockIsProcessing: boolean = false;
     dmWhereUsedDataChanged: boolean;
+    recordLockIsProcessing: boolean = false;
     
    
 
@@ -2107,21 +2107,10 @@ export class NonconformanceCommonController extends BaseComponentController {
         });
     }
 
-    manageSubscriptionForNC(topic , scope) {
-        if (this.notificationService) {
-            let index = this.domain.topicSubscribersForNC.findIndex(item => item.topic === topic);
-            if (index != -1) {
-                this.notificationService.unsubscribe(this.domain.topicSubscribersForNC[index].topic, this.domain.topicSubscribersForNC[index].scope);
-                this.domain.topicSubscribersForNC.splice(index,1);
-            }
-            this.domain.topicSubscribersForNC.push({topic, scope});
-            this.notificationService.subscribe(topic, scope);
-        }
-    }
-
     validateNCLineCauseCode(causeCode: string, ncCauseCodes: GCauseCodesExtended[]): boolean {
         let findIndex: number = ncCauseCodes.findIndex(data => data.causeCode == causeCode && data.isItemDeleted != true);
 
         return findIndex != -1? true : false;
     }
+
 }
