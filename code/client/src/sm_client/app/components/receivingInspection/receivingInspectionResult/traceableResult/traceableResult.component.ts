@@ -415,8 +415,10 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         gridConfig.selection = {
             "mode": 'multiple'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            superOnContentReady(e);
             e.component.beginUpdate();
 
             this.riTraceableResultGridDataSource.initializeSelectionOnContentReady(e.component, {
