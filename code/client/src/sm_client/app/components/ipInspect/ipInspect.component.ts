@@ -57,6 +57,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { getSnFromNumber } from '../../utils/stringUtils';
 import { NonconformanceListDTO } from '../../common/dataservice/dto/nonconformanceListDTO.model';
+import { IpTypeFindFormComponent } from '../common/findFormAngular/ipTypeFindForm/ipTypeFindForm.component';
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html'
@@ -218,6 +219,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
         this.domain.tipSfeClockComponent.componentSetter(element);
+    }
+    @ViewChild(IpTypeFindFormComponent) set ipTypeFindFormInit(element: IpTypeFindFormComponent) {
+        this.domain.ipTypeFindForm.componentSetter(element);
     }
     @ViewChildren(TipQaUiComponent) localCreateElementComponentList!: QueryList<TipQaUiComponent>;
     assigned: string[];

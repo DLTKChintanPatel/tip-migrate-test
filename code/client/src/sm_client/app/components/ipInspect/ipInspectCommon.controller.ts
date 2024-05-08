@@ -42,6 +42,7 @@ import { IPInspectDetailRequestDTO } from "../../common/dataservice/dto/iPInspec
 import { LocationFactoryRelDTO } from "../../common/dataservice/dto/locationFactoryRelDTO.model";
 import { LocationCodeListRequestDTO } from "../../common/dataservice/dto/locationCodeListRequestDTO.model";
 import { InspectionSaveCritDTO } from "../../common/dataservice/dto/inspectionSaveCritDTO.model";
+import { ipTypeFindFormEvent } from "../common/findFormAngular/ipTypeFindForm/ipTypeFindForm.component";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -1969,17 +1970,17 @@ export class IpInspectCommonController extends BaseComponentController {
     createUiFields () {
         this.createView = [
             {
-                "id":                "typeCode",
-                "elementType":       this.isInitiating ? "input" : "dropdownOper",
-                "displayLabelID":    "IP_TYPE",
-                "isVisible":         true,
-                "isReadOnly":        this.isInitiating ? true : false,
-                "isRequired":        true,
-                "drawRedBorder":     false,
-                "dataSource":    this.newRec,
-                "bindValue":         "typeCode",
-                "dropdownselection": "ipTypes",
-                "ngChangeEvent":  this.typeCodeShift.bind(this)
+                "id":             "typeCode",
+                "elementType":    this.isInitiating ? "input" : "searchableinput",
+                "displayLabelID": "IP_TYPE",
+                "isVisible":      true,
+                "isReadOnly":     this.isInitiating ? true : false,
+                "isRequired":     true,
+                "drawRedBorder":  false,
+                "dataSource":     this.newRec,
+                "bindValue":      "typeCode",
+                "ngChangeEvent":  this.typeCodeShift.bind(this),
+                "ngClickEvent":   this.openIpTypeFind.bind(this),
             },
             {
                 "id":             "lotQty",
@@ -3996,5 +3997,18 @@ export class IpInspectCommonController extends BaseComponentController {
                 $log.warn("Unknown Tolernace type when evaluating new measurement.");
         }
         return measurementPass;
+    }
+
+    openIpTypeFind() {
+        this.domain.ipTypeFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
+    }
+
+    ipTypeFindFormGridClickOK(rowData: ipTypeFindFormEvent) {
+        if (rowData && rowData.length > 0) {
+            this.newRec.typeCode = rowData[0].typeCode;
+            this.typeCodeShift();
+        }
     }
 }

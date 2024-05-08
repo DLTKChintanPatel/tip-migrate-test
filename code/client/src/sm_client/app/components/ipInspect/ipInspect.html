@@ -360,6 +360,8 @@
 
 <tip-zoom-memo-form [lang]='vari[0]'></tip-zoom-memo-form>
 
+<tip-ip-type-find-form [lang]="vari[0]" *ngIf="domain.ipTypeFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="ipTypeFindFormGridClickOK($event)"></tip-ip-type-find-form>
+
 <div class="modal2" #ipInspectWarnWithGrid id="ipInspectWarnWithGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
