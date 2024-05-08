@@ -1,0 +1,302 @@
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
+import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpPwadmin;
+import com.tiptech.tipqadatamodel.domain.SnPwadmin;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+@Repository(value = "SecurityDAO")
+@Transactional
+public class SecurityDAO extends BaseDAO {
+
+    public List<SnPwadmin> getSnPwadminList(List securityGroupList, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnPwadmin.class);
+        cr.add(Restrictions.in("securityGroup", securityGroupList));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<SnPwadmin>  snPwadminList =  cr.list();
+        return snPwadminList;
+    }
+    
+    public List<IpPwadmin> getIpPwadminList(List securityGroupList, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpPwadmin.class);
+        cr.add(Restrictions.in("securityGroup", securityGroupList));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<IpPwadmin>  IpPwadminList = cr.list();
+        return IpPwadminList;
+    }
+    
+    public IpPwadmin getIpPwadmin(List securityGroupList, String businessUnit) throws Exception {
+        List<IpPwadmin> IpPwadminList = getIpPwadminList(securityGroupList, businessUnit);
+        IpPwadmin consolidatedAdmin = PropertyHelper.consolidateSecurityProperties(IpPwadminList, IpPwadmin.class);
+        return consolidatedAdmin;        
+    }
+    
+    public List<AcSecurityGroup> getSecurityGroups(String loginId, String businessUnit) {
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append(" select asg.AC_SECURITY_GROUP_PK,asg.SECURITY_GROUP,asg.BUSINESS_UNIT,asg.SECURITY_DESC,asg.ITAR_ALLOW_FIND_PART_FORM,");
+        sb.append("asg.ITAR_ALLOW_FIND_PROCESS_FORM,asg.ALLOW_DASHBOARD_CONFIG,asg.ALLOW_PROPRIETARY_ATTACHMENTS,asg.ALLOW_DENY_CA_TYPE,");
+        sb.append("asg.ALLOW_DENY_CH_TYPE,asg.ALLOW_DENY_DM_TYPE,asg.ALLOW_DENY_NC_TYPE,asg.ALLOW_DENY_AM_TYPE,");
+        sb.append("asg.ALLOW_DENY_SPR_TYPE,asg.ALLOW_ENTERPRISE_ID_CHANGE,asg.ALLOW_TO_REPRINT_SERIALNUM,asg.ENABLE_PART_CONTROL,");
+        sb.append("asg.ALLOW_PART_HOLD_RELEASE,asg.ALLOW_COMB_ACCESS_TO_TOOLTYPES,asg.R_STATUS,asg.ALLOW_WO_CLOSE_VERIFICATION,");
+        sb.append("asg.ALLOW_AM_USE_CRITERIA_STATUS,asg.ALLOW_GT_USE_CRITERIA_STATUS,asg.ALLOW_IP_USE_CRITERIA_STATUS,asg.ALLOW_RI_USE_CRITERIA_STATUS,");
+        sb.append("asg.ALLOW_VIEW_ARCHIVE,asg.ALLOW_QUERY_LBU_CODE_MAINT,asg.ALLOW_MODIFY_ALT_OPERATION,asg.LIMIT_USER_TO_CURR_OP ");
+        sb.append(" from AC_ID_SECGRP_REL aisr ");
+        sb.append(" join AC_SECURITY_GROUP asg on aisr.BUSINESS_UNIT = asg.BUSINESS_UNIT");
+        sb.append("   and (aisr.SECURITY_GROUP = asg.SECURITY_GROUP) ");
+        sb.append(" where (aisr.loginid = :LOGINID) ");
+        sb.append("   and (aisr.business_unit = :BUSINESS_UNIT) ");
+        sb.append("   and (asg.R_STATUS = 'A')");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.addEntity(AcSecurityGroup.class);
+        query.setParameter("LOGINID", loginId);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        List securityGroups = query.list();
+        return securityGroups;
+    }
+
+    public Map getMenuAccess(List securityGroupList, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MNU.MODULE_TYPE, MNU.PARENT_MENU_ID ");
+        sb.append("FROM AC_MODULE_ACCESS MA, AC_MENU MNU ");
+        sb.append("WHERE MA.MENU_ID = MNU.MENU_ID ");
+        sb.append("AND MA.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sb.append("AND MA.SECURITY_GROUP IN ( :SECURITYGROUP ) ");
+        sb.append("AND BUSINESS_UNIT = MA.BUSINESS_UNIT ");
+        sb.append("AND MA.MODULE_TYPE = 'PS' ");
+        sb.append("AND (MA.ACCESS_TYPE in ('E', 'V')) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameterList("SECURITYGROUP", securityGroupList);
+        List menuAccessList = query.list();
+
+        Map menuAccessMap = new HashMap(40);
+        for (Object o : menuAccessList) {
+            MenuItemDTO menuItemDTO = new MenuItemDTO();
+            Object j[] = (Object[]) o;
+            menuItemDTO.setAccessType((String) j[0]);
+            menuItemDTO.setMenuItem((String) j[1]);
+            menuItemDTO.setModuleType((String) j[2]);
+            BigDecimal bd = ((BigDecimal) j[3]);
+            menuItemDTO.setParentMenuId(bd.longValue());
+            menuAccessMap.put(menuItemDTO.getMenuItem(), menuItemDTO);
+        }
+        return menuAccessMap;
+    }
+
+    public AcIdSupplierRel getAcidSupplierRel(String loginId, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdSupplierRel.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.eq("isDefault", "T"));
+        AcIdSupplierRel acIdSupplierRel = (AcIdSupplierRel) cr.uniqueResult();
+        return acIdSupplierRel;
+    }
+
+    public List getAllowTypes(String businessUnit, List<String> businessUnitList, List<String> securityGroupList, String typeField, String typeSecurityTable, String allowDenyField, String allowTypeField){
+        StringBuilder businessUnitListStr = new StringBuilder();
+        for (int i=0; i<businessUnitList.size(); i++){
+            businessUnitListStr.append(" '").append(businessUnitList.get(i)).append("'");
+            if (i<businessUnitList.size()-1){
+                businessUnitListStr.append(",");
+            }
+        }
+        StringBuilder sqlStr = new StringBuilder();
+        sqlStr.append(" select distinct ").append(typeField).append(" \n");
+        sqlStr.append(" from ").append(typeSecurityTable).append(" \n");
+        sqlStr.append(" where BUSINESS_UNIT in (").append(businessUnitListStr).append(") \n");
+        sqlStr.append(" and SECURITY_GROUP in ( \n");
+        sqlStr.append("     select SECURITY_GROUP \n");
+        sqlStr.append("     from AC_SECURITY_GROUP \n");
+        sqlStr.append("     where (").append(allowDenyField).append(" = 'A') \n");
+        sqlStr.append("     and ( \n");
+        sqlStr.append("         (R_STATUS = 'A') \n");
+        sqlStr.append("         and (BUSINESS_UNIT = :BUSINESS_UNIT) \n");      
+        //Build up block of SQL based on securityGroupList:
+        StringBuilder securityBlock = new StringBuilder();
+        securityBlock.append("         and (");
+        for (int i=0; i<securityGroupList.size(); i++){
+            String securityGroup = securityGroupList.get(i);
+            securityBlock.append(typeField).append(" in ( \n");
+            securityBlock.append("          select ").append(typeField).append(" \n");
+            securityBlock.append("          from ").append(typeSecurityTable).append(" \n");
+            securityBlock.append("          where SECURITY_GROUP = '").append(securityGroup).append("' \n");
+            securityBlock.append("          and (").append(allowTypeField).append("='T') \n");
+            securityBlock.append("          and (BUSINESS_UNIT=:BUSINESS_UNIT))");
+            if (i<(securityGroupList.size()-1)) {
+                securityBlock.append("      or ");
+            }
+        }
+        securityBlock.append("))) \n");//Close block with ).
+        //Add the block to end of sqlString.
+        sqlStr.append(securityBlock);
+        String test = sqlStr.toString();
+        //Now we build the query from the query string.
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sqlStr.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        List allowTypes = query.list();
+        return allowTypes;
+    }
+    
+    public List getDenyTypes(String businessUnit, List<String> businessUnitList, List<String> securityGroupList, String typeField, String typeTable, String securityField, String securityTable, String allowField, String allowDenyField){
+        StringBuilder businessUnitListStr = new StringBuilder();
+        for (int i=0; i<businessUnitList.size(); i++){
+            businessUnitListStr.append(" '").append(businessUnitList.get(i)).append("'");
+            if (i < (businessUnitList.size()-1)){
+                businessUnitListStr.append(",");
+            }
+        }
+        StringBuilder sqlStr = new StringBuilder();
+        sqlStr.append("select distinct ").append(typeField).append("\n");
+        sqlStr.append("from ").append(typeTable).append("\n");
+        sqlStr.append("where BUSINESS_UNIT in (").append(businessUnitListStr).append(")\n");
+        //Now build up block of SQL related to each security group:
+        StringBuilder securityBlock = new StringBuilder();
+        securityBlock.append("and (\n");
+        for (int i=0; i<securityGroupList.size(); i++){
+            String securityGroup = securityGroupList.get(i);
+            securityBlock.append(typeField).append(" not in (\n");
+            securityBlock.append(" select ").append(securityField).append("\n");
+            securityBlock.append(" from ").append(securityTable).append("\n");
+            securityBlock.append(" where SECURITY_GROUP = '").append(securityGroup).append("'\n");
+            securityBlock.append(" and (").append(allowField).append("= 'F')\n");
+            securityBlock.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)\n");
+            securityBlock.append(" and SECURITY_GROUP in (\n");
+            securityBlock.append("     select SECURITY_GROUP\n");
+            securityBlock.append("     from AC_SECURITY_GROUP\n");
+            securityBlock.append("     where (").append(allowDenyField).append("='D')\n");
+            securityBlock.append("     and (BUSINESS_UNIT = :BUSINESS_UNIT)))\n");
+            securityBlock.append("     and 'D' in (\n");
+            securityBlock.append("         select ").append(allowDenyField).append("\n");
+            securityBlock.append("         from AC_SECURITY_GROUP\n");
+            securityBlock.append("         where (SECURITY_GROUP = '").append(securityGroup).append("')\n");
+            securityBlock.append("         and BUSINESS_UNIT = :BUSINESS_UNIT)");
+            if (i<securityGroupList.size()-1){
+                securityBlock.append("      or ");
+            }
+        }
+        securityBlock.append(") \n");//Close block with ).
+        sqlStr.append(securityBlock);
+        String test = sqlStr.toString();
+        //Now we build the query from the query string.
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sqlStr.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        List denyTypes = query.list();
+        return denyTypes;
+    }
+    
+    public List<String> getUserNCTypesView (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userNCTypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_DENY_NC_TYPE", "ALLOW_VIEW");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE_CODE", "NC_TYPE_HIST", "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_VIEW", "ALLOW_DENY_NC_TYPE");
+        temp.removeAll(userNCTypesViewList);//Remove duplicate entries.
+        userNCTypesViewList.addAll(temp);//Join lists together.
+        return userNCTypesViewList;
+    }
+    
+    public List<String> getUserNCTypesCreate (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userNCTypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_DENY_NC_TYPE", "ALLOW_CREATE");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE_CODE", "NC_TYPE_HIST", "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_CREATE", "ALLOW_DENY_NC_TYPE");
+        temp.removeAll(userNCTypesCreateList);//Remove duplicate entries.
+        userNCTypesCreateList.addAll(temp);//Join lists together.
+        return userNCTypesCreateList;
+    }
+    
+    public List getUserNCTypesEdit (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userNCTypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_DENY_NC_TYPE", "ALLOW_EDIT");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE_CODE", "NC_TYPE_HIST", "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_EDIT", "ALLOW_DENY_NC_TYPE");
+        temp.removeAll(userNCTypesEditList);//Remove duplicate entries.
+        userNCTypesEditList.addAll(temp);//Join lists together.
+        return userNCTypesEditList;
+    }
+    
+    public List getUserNCTypesClose (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userNCTypesCloseList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_DENY_NC_TYPE", "ALLOW_CLOSE");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE_CODE", "NC_TYPE_HIST", "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_CLOSE", "ALLOW_DENY_NC_TYPE");
+        temp.removeAll(userNCTypesCloseList);//Remove duplicate entries.
+        userNCTypesCloseList.addAll(temp);//Join lists together.
+        return userNCTypesCloseList;
+    }
+    
+    public List getUserCATypesView (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userCATypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_DENY_CA_TYPE", "ALLOW_VIEW");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CA_TYPE_HIST", "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_VIEW", "ALLOW_DENY_CA_TYPE");
+        temp.removeAll(userCATypesViewList);//Remove duplicate entries.
+        userCATypesViewList.addAll(temp);//Join lists together.
+        return userCATypesViewList;
+    }
+    
+    public List getUserCATypesCreate (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userCATypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_DENY_CA_TYPE", "ALLOW_CREATE");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CA_TYPE_HIST", "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_CREATE", "ALLOW_DENY_CA_TYPE");
+        temp.removeAll(userCATypesCreateList);//Remove duplicate entries.
+        userCATypesCreateList.addAll(temp);//Join lists together.
+        return userCATypesCreateList;
+    }
+    
+    public List getUserCATypesEdit (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userCATypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_DENY_CA_TYPE", "ALLOW_EDIT");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CA_TYPE_HIST", "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_EDIT", "ALLOW_DENY_CA_TYPE");
+        temp.removeAll(userCATypesEditList);//Remove duplicate entries.
+        userCATypesEditList.addAll(temp);//Join lists together.
+        return userCATypesEditList;
+    }
+    
+    public List getUserCATypesClose (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userCATypesCloseList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_DENY_CA_TYPE", "ALLOW_CLOSE");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CA_TYPE_HIST", "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_CLOSE", "ALLOW_DENY_CA_TYPE");
+        temp.removeAll(userCATypesCloseList);//Remove duplicate entries.
+        userCATypesCloseList.addAll(temp);//Join lists together.
+        return userCATypesCloseList;
+    }
+    
+    public List getUserDMTypesView (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userDMTypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "DM_TYPE_CODE", "G_SEC_TO_DM_TYPE", "ALLOW_DENY_DM_TYPE", "ALLOW_VIEW");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "DM_TYPE_CODE", "DM_TYPE_HIST", "DM_TYPE_CODE", "G_SEC_TO_DM_TYPE", "ALLOW_VIEW", "ALLOW_DENY_DM_TYPE");
+        temp.removeAll(userDMTypesViewList);//Remove duplicate entries.
+        userDMTypesViewList.addAll(temp);//Join lists together.
+        return userDMTypesViewList;
+    }
+    
+    public List getUserDMTypesCreate (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userDMTypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "DM_TYPE_CODE", "G_SEC_TO_DM_TYPE", "ALLOW_DENY_DM_TYPE", "ALLOW_CREATE");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "DM_TYPE_CODE", "DM_TYPE_HIST", "DM_TYPE_CODE", "G_SEC_TO_DM_TYPE", "ALLOW_CREATE", "ALLOW_DENY_DM_TYPE");
+        temp.removeAll(userDMTypesCreateList);//Remove duplicate entries.
+        userDMTypesCreateList.addAll(temp);//Join lists together.
+        return userDMTypesCreateList;
+    }
+    
+    public List getUserDMTypesEdit (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userDMTypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "DM_TYPE_CODE", "G_SEC_TO_DM_TYPE", "ALLOW_DENY_DM_TYPE", "ALLOW_EDIT");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "DM_TYPE_CODE", "DM_TYPE_HIST", "DM_TYPE_CODE", "G_SEC_TO_DM_TYPE", "ALLOW_EDIT", "ALLOW_DENY_DM_TYPE");
+        temp.removeAll(userDMTypesEditList);//Remove duplicate entries.
+        userDMTypesEditList.addAll(temp);//Join lists together.
+        return userDMTypesEditList;
+    }
+
+}

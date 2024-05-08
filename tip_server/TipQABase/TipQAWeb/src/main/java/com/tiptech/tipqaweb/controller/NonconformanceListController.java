@@ -1,0 +1,53 @@
+//Matthew P Menze - Saturn Systems - 2015
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
+import com.tiptech.tipqaservices.service.NonconformanceListService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController(value = "NonconformanceListController")
+public class NonconformanceListController {
+    
+    final static Logger logger = LogManager.getLogger(NonconformanceListController.class);
+    
+    @Autowired
+    private NonconformanceListService nonconformanceListService;
+    
+    @RequestMapping(value = "/getNonconformanceList", method = RequestMethod.PUT)
+    public NonconformanceListResponseDTO getNonconformanceList(@RequestBody NonconformanceListRequestDTO request) {
+        NonconformanceListResponseDTO response = null;
+        try {
+            if (request.validate()) {
+                response = nonconformanceListService.getNonconformanceList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NonconformanceListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    //mwi 6/6/2016 #31965
+    @RequestMapping(value = "/getOpenNcData", method = RequestMethod.PUT)
+    public NonconformanceListResponseDTO getOpenNcData(@RequestBody NonconformanceListRequestDTO request) {
+        NonconformanceListResponseDTO response = null;
+        try {
+            response = nonconformanceListService.getOpenNcData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NonconformanceListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+}

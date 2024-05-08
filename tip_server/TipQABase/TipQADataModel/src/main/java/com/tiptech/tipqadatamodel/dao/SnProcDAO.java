@@ -1,0 +1,443 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
+import com.tiptech.tipqadatamodel.domain.SnTransHist;
+import com.tiptech.tipqadatamodel.domain.SnTransHistAudit;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.OperationStepDTO;
+import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.Random;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author rjw
+ */
+@Repository(value = "SnProcDAO")
+@Transactional
+public class SnProcDAO extends BaseDAO {    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+    
+    final static Logger logger = LogManager.getLogger(SnProcDAO.class);    
+
+    public SnSetup getSnSetup(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder(200);
+        sb.append("SELECT * ");
+        sb.append("from SN_SETUP  ");
+        sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
+        sb.append("and SNSETUP_SN = (select Max(SNSETUP_SN)  ");
+        sb.append("        	      from SN_SETUP  ");
+        sb.append("		     where BUSINESS_UNIT = :BUSINESS_UNIT) ");
+
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.addEntity(SnSetup.class);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        SnSetup snSetup = (SnSetup) query.uniqueResult();
+        return snSetup;
+    }
+    
+    public GOperation getOperationCode(String operationCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GOperation.class);
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GOperation gOperation = (GOperation) cr.uniqueResult();
+        return gOperation;
+    }
+    
+    public SnTransCurr getSnTransCurr(SnProcRequestDTO aRequest, String dfltReAsgnOpcde) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnTransCurr.class);
+
+        if (!StringHelper.isNullorEmpty(aRequest.getSerialnum())) {
+            cr.add(Restrictions.eq("serialnum", aRequest.getSerialnum()));
+            if (Objects.equals(dfltReAsgnOpcde, aRequest.getOperationCode())) {
+                cr.add(Restrictions.eq("partNumber", aRequest.getComponentPart()));            
+            } else {
+                cr.add(Restrictions.eq("partNumber", aRequest.getPartNumber()));
+            }
+        } else {
+            if (!StringHelper.isNullorEmpty(aRequest.getWorkOrder())) {
+                cr.add(Restrictions.eq("workOrder", aRequest.getWorkOrder()));
+            } else {
+                cr.add(Restrictions.or(Restrictions.isNull("workOrder"), Restrictions.eq("workOrder", "")));
+                if (!StringHelper.isNullorEmpty(aRequest.getHeatCode())) {
+                    cr.add(Restrictions.eq("heatCode", aRequest.getHeatCode()));                
+                } else {
+                    cr.add(Restrictions.or(Restrictions.isNull("heatCode"), Restrictions.eq("heatCode", "")));                    
+                }
+                if (!StringHelper.isNullorEmpty(aRequest.getDateCode())) {
+                    cr.add(Restrictions.eq("dateCode", aRequest.getHeatCode()));                
+                } else {
+                    cr.add(Restrictions.or(Restrictions.isNull("dateCode"), Restrictions.eq("dateCode", "")));                    
+                }
+                if (!StringHelper.isNullorEmpty(aRequest.getLotCode())) {
+                    cr.add(Restrictions.eq("lotCode", aRequest.getLotCode()));                
+                } else {
+                    cr.add(Restrictions.or(Restrictions.isNull("lotCode"), Restrictions.eq("lotCode", "")));                    
+                }
+                if (!StringHelper.isNullorEmpty(aRequest.getTraceCode())) {
+                    cr.add(Restrictions.eq("traceCode", aRequest.getTraceCode()));                
+                } else {
+                    cr.add(Restrictions.or(Restrictions.isNull("traceCode"), Restrictions.eq("traceCode", "")));                    
+                }
+            }
+            cr.add(Restrictions.or(Restrictions.isNull("serialnum"), Restrictions.eq("serialnum", "")));
+            cr.add(Restrictions.eq("partNumber", aRequest.getPartNumber()));            
+        }        
+        cr.add(Restrictions.eq("businessUnit", aRequest.getBusinessUnit()));
+        return (SnTransCurr) cr.uniqueResult();        
+    }
+
+    public void saveSnTransCurr(SnTransCurr snTransCurr, SnProcRequestDTO aRequest) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        ZNextId zNextId = null;
+        snTransCurr.setRevision(snTransCurr.getRevision() + 1L);
+        snTransCurr.setWhoModified("system");
+        snTransCurr.setDateModified(dateUtils.getCurrentDBDate());
+        snTransCurr.setOpdatetime(snTransCurr.getDateModified());
+        
+        if (snTransCurr.getRStatus() == null) {snTransCurr.setRStatus("A");}
+        if (snTransCurr.getFromHost() == null) {snTransCurr.setFromHost("F");}
+        if (snTransCurr.getReworkStep() == null) {snTransCurr.setReworkStep("F");}
+        if (snTransCurr.getUidConfirmed() == null) {snTransCurr.setUidConfirmed("F");}
+        if (snTransCurr.getOpControlInspection() == null) {snTransCurr.setOpControlInspection("F");}
+        if (snTransCurr.getOpControlManufacturing() == null) {snTransCurr.setOpControlManufacturing("F");}
+        if (snTransCurr.getOpControlOsp() == null) {snTransCurr.setOpControlOsp("F");}
+
+        if (snTransCurr.getSnsn()== 0) {
+            zNextId = getNext("SN_TRANS_CURR", snTransCurr.getBusinessUnit(), "SNSN");
+            snTransCurr.setSnsn(zNextId.getNextId());
+            snTransCurr.setRevision(1);
+        } else {
+            snTransCurr.setRevision(snTransCurr.getRevision() + 1);
+        }
+
+        try {
+            session.saveOrUpdate(snTransCurr);         
+        } catch (Throwable e) {            
+            throw e;
+        }
+        try {
+            SnTransCurrAudit snTransCurrAudit = new SnTransCurrAudit();
+            PropertyHelper.copyProperties(snTransCurr, snTransCurrAudit);
+            snTransCurrAudit.setSnTransCurrPk(snTransCurr.getSnTransCurrPk());
+            session.save(snTransCurrAudit);   
+        } catch (Throwable e) {
+            logger.error("Error saving Sn Trans Curr audit trail", e);
+        }
+        try {    
+            SnTransHist snTransHist = new SnTransHist();
+            PropertyHelper.copyProperties(snTransCurr, snTransHist);
+            snTransHist.setOperation(snTransCurr.getLastOperation());
+            snTransHist.setDefectnum(aRequest.getDefectCode());
+            snTransHist.setDefectQty(aRequest.getDefectQty());
+            snTransHist.setRetestInsp(aRequest.getReinspect() ? "T" : "F");
+            
+            saveSnTransHist(snTransHist);
+            
+        } catch (Throwable e) {
+            throw e;
+        }
+    }
+
+    public void saveSnTransHist(SnTransHist snTransHist) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+
+        if (snTransHist.getIsTextRevised() == null) {snTransHist.setIsTextRevised("F");}
+        if (snTransHist.getIsAttachmentRevised() == null) {snTransHist.setIsAttachmentRevised("F");}
+        if (snTransHist.getTransHistMtsn()== null) {snTransHist.setTransHistMtsn(0L);}
+        if (snTransHist.getQueTimeHrs()== null) {snTransHist.setQueTimeHrs(0L);}
+        if (snTransHist.getDefectQty()== null) {snTransHist.setDefectQty(0L);}
+        if (snTransHist.getFailureSn()== null) {snTransHist.setFailureSn(0L);}
+        if (snTransHist.getFailureGrouping()== null) {snTransHist.setFailureGrouping(0L);}
+        if (snTransHist.getFailureParent()== null) {snTransHist.setFailureParent(0L);}
+        if (snTransHist.getEssSetNumber()== null) {snTransHist.setEssSetNumber(0L);}
+        if (snTransHist.getEssSetPosition()== null) {snTransHist.setEssSetPosition(0L);}
+        if (snTransHist.getEssSessionSn()== null) {snTransHist.setEssSessionSn(0L);}
+        if (snTransHist.getCustomPopRevision()== null) {snTransHist.setCustomPopRevision(0L);}
+        
+        ZNextId zNextId = getNext("SN_TRANS_HIST", snTransHist.getBusinessUnit(), "SNSN");
+        snTransHist.setSnsn(zNextId.getNextId());
+
+        
+        SnTransHistAudit snTransHistAudit = new SnTransHistAudit();
+        PropertyHelper.copyProperties(snTransHist, snTransHistAudit);
+
+        try {
+            session.save(snTransHist);            
+        } catch (Throwable e) {
+            throw e;
+        }        
+        try {
+            session.save(snTransHistAudit);
+        } catch (Throwable e) {
+            logger.error("Error saving Sn Trans Hist audit trail", e);
+        }        
+    }
+    
+    public List<OperationStepDTO> getNextOperations(SnProcRequestDTO aRequest, String overrideWorkOrder) {
+        Session session = sessionFactory.getCurrentSession();
+        String workOrder;
+        long revision = 0;
+        
+        if (StringHelper.isNullorEmpty(overrideWorkOrder)) {
+            workOrder = aRequest.getWorkOrder();
+        } else {
+            workOrder = overrideWorkOrder;
+        }
+
+        StringBuilder sb = new StringBuilder(300);
+        sb.append("select ROUTE_REV from G_WORK_ORDERS "); 
+        sb.append(" where (WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("WORK_ORDER", workOrder);
+        query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
+//        BigDecimal rev  = (BigDecimal) query.uniqueResult();
+        Object result = (Number)query.uniqueResult();
+        BigDecimal rev = new BigDecimal(result.toString());
+        if (rev != null) {            
+            revision = rev.longValue();
+        }
+        
+        sb.setLength(0);
+        sb.append("select op.STEP_SN, op.OPERATION_CODE, op.STEP_ORDER, op.STEP_ORDER_SUB ");
+        sb.append("from G_WORK_ORDER_OPERATION_STEPS op ");
+        sb.append("where STEP_SN in ( ");
+        sb.append("  select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos ");
+        sb.append("    where (WORK_ORDER = :WORK_ORDER) ");
+        sb.append("    and ((ALT_OPERATION IS NULL) or (ALT_OPERATION in ('N', ''))) ");
+        sb.append("    and (BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        sb.append("    and (ROUTE_REV <= ").append(revision).append(") ");  // couldn't get this to bind as a param... why?
+        sb.append("    group by GROUP_ID) ");
+        sb.append("and (BUSINESS_UNIT = :BUSINESS_UNIT) and (R_STATUS = 'A') ");
+        sb.append("order by STEP_ORDER, STEP_ORDER_SUB ");
+
+        SQLQuery opQuery = session.createSQLQuery(sb.toString());
+        opQuery.setParameter("WORK_ORDER", workOrder);
+        opQuery.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
+        //Execute query and get response:
+        List<Object[]> queryResponseList = opQuery.list();
+        //Convert query response to return type:
+        List<OperationStepDTO> response = new ArrayList();
+        for (Object[] queryResponse : queryResponseList) {
+            response.add(new OperationStepDTO(queryResponse));
+        }
+        
+//        query.addEntity(GWorkOrderOperationSteps.class);
+//        query.setParameter("WORK_ORDER", workOrder);
+//        query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
+//        query.setParameter("ROUTE_REV", revision);
+//        List<GWorkOrderOperationSteps> operationSteps = query.list();
+        
+        return response;        
+    }
+    
+    public Boolean gSerialAssignExists(String serialNum, String partNumber, 
+                String businessUnit, String snUniqueOrSnPn) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(200);
+        sql.append("SELECT g_serial_assign_pk FROM G_SERIAL_ASSIGN ");
+        sql.append("WHERE (SERIALNUM = :SERIALNUM) and BUSINESS_UNIT = :BUSINESS_UNIT ");
+        if (!Objects.equals("S", snUniqueOrSnPn)) {
+            sql.append("AND PART_NUMBER = :PART_NUMBER");
+        }
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("SERIALNUM", serialNum);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        if (!Objects.equals("S", snUniqueOrSnPn)) {
+            query.setParameter("PART_NUMBER", partNumber);
+        }
+        BigDecimal pk  = (BigDecimal) query.uniqueResult();
+        return (pk != null);
+    }
+    
+    public Boolean assignQtyExceedOrderQty(SnProcRequestDTO aRequest, String dfltUnAsgnOpCde) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(200);
+        sql.append("SELECT Count(*) as TotalCount FROM G_SERIAL_ASSIGN ");
+        sql.append("where (WORK_ORDER = :WORK_ORDER) and (PART_NUMBER = :PART_NUMBER) ");
+        if (!StringHelper.isNullorEmpty(dfltUnAsgnOpCde)) {
+            sql.append("AND LAST_OPERATION = :LAST_OPERATION ");
+        }
+        sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT) ");
+ 
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("WORK_ORDER", aRequest.getWorkOrder());
+        query.setParameter("PART_NUMBER", aRequest.getPartNumber());
+        if (!StringHelper.isNullorEmpty(dfltUnAsgnOpCde)) {
+            query.setParameter("LAST_OPERATION", dfltUnAsgnOpCde);
+        }
+        query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
+        BigDecimal totalCount = BigDecimal.ZERO;
+        Object[] o  = (Object[])query.uniqueResult();
+        if (o != null) {
+            totalCount = (BigDecimal) o[0];
+        }
+        
+        sql.setLength(0);
+        sql.append("select order_qty from g_work_orders ");
+        sql.append("where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT ");
+        query = session.createSQLQuery(sql.toString());
+        query.setParameter("WORK_ORDER", aRequest.getWorkOrder());
+        query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());        
+        BigDecimal orderQty = BigDecimal.ZERO;
+        if (o != null) {
+            orderQty = (BigDecimal) o[0];
+        }
+        
+        return (totalCount.compareTo(orderQty) <= 0);
+    }
+    
+    public boolean isAssetManaged(SnProcRequestDTO aRequest) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(200);
+        sql.append("Select MANAGE_BY_ASSET_NUMBER from G_ITEM_MASTER ");
+        sql.append("where (PART_NUMBER = :PART_NUMBER) and (BUSINESS_UNIT = :BUSINESS_UNIT) ");
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("PART_NUMBER", aRequest.getPartNumber());
+        query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
+        String manageByAsset  = (String) query.uniqueResult();
+        return "T".equals(manageByAsset);
+    }
+    
+    public long getAssetId(SnProcRequestDTO aRequest) {
+        Session session = sessionFactory.getCurrentSession();
+        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(aRequest.getBusinessUnit());
+        int lowerLimit = businessUnit.getStartingAssetNumber().intValue();
+        int upperLimit = businessUnit.getEndingAssetNumber().intValue();
+        Object[] o;
+        long result = 0;
+        Random random = new Random();
+        boolean found = false;
+        
+        StringBuilder sql = new StringBuilder(200);
+        sql.append("Select ASSET_NUMBER from G_SERIAL_ASSIGN_AUDIT ");
+        sql.append("where (ASSET_NUMBER = :ASSET_NUMBER) ");
+        sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+       
+        for (int i = 0; i < 20; i++) {
+            result = random.nextInt(upperLimit) + lowerLimit;
+            query.setParameter("ASSET_NUMBER", i);
+            query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
+            o  = (Object[])query.uniqueResult();
+            if (o == null) {
+                found = true;
+                break;
+            }
+        };
+        
+        if (!found) {
+            aRequest.setMessage(" Current Lower Limit: " + lowerLimit
+                            + " Current Upper Limit: " + upperLimit);
+            result = 0L;
+        }
+        return result;
+    }
+    
+    public long getMaxRev(SnProcRequestDTO aRequest) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(200);
+        sql.append("Select max(REVISION) as MaxRev from G_SERIAL_ASSIGN_AUDIT ");
+        sql.append("where (SERIALNUM = :SERIALNUM) ");
+        sql.append("and (PART_NUMBER = :PART_NUMBER) ");
+        sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("SERIALNUM", aRequest.getSerialnum());
+        query.setParameter("PART_NUMBER", aRequest.getPartNumber());
+        query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
+//        BigDecimal rev  = (BigDecimal) query.uniqueResult();
+//        long response = 1L;
+//        if (rev != null) {
+//            response = rev.longValue() + 1;
+//        }
+        long rev = ((Number)query.uniqueResult()).longValue();
+        long response = rev + 1;
+        
+        return response;
+    }
+       
+    public GSerialAssign getGSerialAssign(SnProcRequestDTO aRequest) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSerialAssign.class);
+        cr.add(Restrictions.eq("serialnum", aRequest.getSerialnum()));
+        cr.add(Restrictions.eq("partNumber", aRequest.getPartNumber()));
+        cr.add(Restrictions.eq("businessUnit", aRequest.getBusinessUnit()));
+        GSerialAssign result = (GSerialAssign) cr.uniqueResult();
+        return result;
+    }
+    
+    public void saveGSerialAssign(GSerialAssign gSerialAssign) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        gSerialAssign.setWhoModified("system");
+        gSerialAssign.setDateModified(dateUtils.getCurrentDBDate());
+        gSerialAssign.setOpdatetime(gSerialAssign.getDateModified());
+        if (gSerialAssign.getAssignRevision() == null) {gSerialAssign.setAssignRevision("A");}
+        if (gSerialAssign.getIsCustSnAttachmentRevised()== null) {gSerialAssign.setIsCustSnAttachmentRevised("F");}
+        if (gSerialAssign.getIsCustSnTextRevised()== null) {gSerialAssign.setIsCustSnTextRevised("F");}
+        
+        try {
+            session.saveOrUpdate(gSerialAssign);
+        } catch (Throwable e) {
+            e.printStackTrace();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        }
+    }
+    
+    public List<String> getSnTransCurr(String workOrder, String businessUnit){
+        logger.info("workOrder :"+ workOrder);
+        logger.info("businessUnit :"+ businessUnit);
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sq1 = new StringBuilder(2048);
+        sq1.append("SELECT SERIALNUM FROM SN_TRANS_CURR ");
+        sq1.append("WHERE WORK_ORDER = :WO ");
+        sq1.append("AND BUSINESS_UNIT = :BU ");
+        sq1.append("AND EXISTS (SELECT SERIALNUM FROM G_SERIAL_ASSIGN WHERE WORK_ORDER = :WO ");
+        sq1.append("AND BUSINESS_UNIT = :BU AND SERIALNUM = SN_TRANS_CURR.SERIALNUM)");
+        logger.info("Serialnum query: "+ sq1);
+        SQLQuery query = session.createSQLQuery(sq1.toString());
+        query.setParameter("WO", workOrder);
+        query.setParameter("BU", businessUnit);
+        List<Object> queryResponseList = query.list();
+        List<String> response = new ArrayList();
+        for (Object queryResponse : queryResponseList) {
+            response.add((String)queryResponse); 
+        }
+        return response;
+    }
+}

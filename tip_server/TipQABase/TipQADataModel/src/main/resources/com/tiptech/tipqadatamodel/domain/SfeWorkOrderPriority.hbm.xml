@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority" optimistic-lock="version" table="SFE_WORK_ORDER_PRIORITY">
+    <id name="sfeWorkOrderPriorityPk" type="long">
+      <column name="SFE_WORK_ORDER_PRIORITY_PK" precision="10" scale="0"/>
+      <generator class="assigned"/>
+    </id>
+    <property name="priority" type="string">
+      <column length="20" name="PRIORITY" not-null="true"/>
+    </property>
+    <property name="prioritySequence" type="long">
+      <column name="PRIORITY_SEQUENCE" not-null="true" precision="10" scale="0"/>
+    </property>
+    <property name="RStatus" type="string">
+      <column length="1" name="R_STATUS" not-null="true"/>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+    </property>
+  </class>
+</hibernate-mapping>

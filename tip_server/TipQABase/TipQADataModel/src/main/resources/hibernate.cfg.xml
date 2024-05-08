@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC "-//Hibernate/Hibernate Configuration DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+  <session-factory>
+    <property name="hibernate.show_sql">false</property>
+    <property name="hibernate.dialect_resolvers">com.tiptech.tipqadatamodel.util.TipCustomDialectResolver</property>
+    <!--<property name="hibernate.default_schema"></property> -->
+    <!-- enable second level cache and query cache -->
+    <!--
+        <property name="hibernate.cache.use_second_level_cache">true</property>
+        <property name="hibernate.cache.use_query_cache">true</property>
+        <property name="hibernate.cache.region.factory_class">org.hibernate.cache.ehcache.EhCacheRegionFactory</property>
+        -->
+    <!-- Table mappings -->
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiRecord.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/Correct.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/Nonconform.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SrCommodityStatus.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdsBum.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AcIds.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdsAudit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GBusinessUnit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdSecgrpRel.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AcSecurityGroup.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdSupplierRel.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SnUpperLevel.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SnLowerLevel.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SnSetup.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GItemMaster.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpRecord.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpRecordAudit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkOrders.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkOrderOperationSteps.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/ZNextId.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpTransact.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpSetup.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GOperationStatus.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GSkillsToEmp.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SrPnCert.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpCommCrit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpCommCritHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpType.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpCriteria.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpCriteriaHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpMemoHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpMemoText.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpNumResult.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpResult.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpRecordToProc.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GHostTrans.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GHostTransDisp.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpResultAudit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GDefectCodes.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcSerialMaster.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/Ncline.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcSerialCreate.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcType.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcTypeHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NonconformHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NclineHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcMemoHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcMemoText.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GFactoryCode.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcPwadmin.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SnPwadmin.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkOrdersPickList.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GMemoText.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SnTransCurr.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SnTransCurrAudit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SnTransHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SnTransHistAudit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GSerialAssign.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GSetup.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorRate.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorLetter.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SnMemoText.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SnMemoHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GDefectLocation.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GAudit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GEmailMsg.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcAging.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GLocationCodes.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GProgramCode.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GPartCriticality.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkCenter.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NclineCls.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NclineClsHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GOperation.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpPwadmin.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpResultToolUsage.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/IpResultToolUsageHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GItemMasterHold.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GUserSettings.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AcExportLicenseDetail.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/DmRepository.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtMaster.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtMasterUsage.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtType.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtStatus.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtPreventMaintenance.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtMasterHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GContract.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcDispManager.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcDispManagerHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GDispCodes.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtToolUse.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtToolCriticality.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtLocation.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GTransactionAudit.hbm.xml"/>
+  </session-factory>
+</hibernate-configuration>

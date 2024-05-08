@@ -1,0 +1,64 @@
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.service.MemoService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController(value = "MemoController")
+public class MemoController {
+
+    final static Logger logger = LogManager.getLogger(MemoController.class);
+    
+    @Autowired
+    private MemoService memoService;
+
+    public MemoController() {
+    }
+
+    @RequestMapping(value = "/memo", method = RequestMethod.PUT)
+    public @ResponseBody MemoResponseDTO receivingCorrectiveAction(@RequestBody MemoRequestDTO req) {
+        MemoResponseDTO resp = new MemoResponseDTO();
+        try {
+            resp = memoService.getMemoText(req, req.getBusinessUnit());
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            resp.setMessage("Service failed due to unexpected exception.");
+        }
+        return resp;
+    }
+    
+    @RequestMapping(value = "/memoAudit", method = RequestMethod.PUT)
+    public @ResponseBody MemoResponseDTO getMemoAudit(@RequestBody MemoRequestDTO req) {
+        MemoResponseDTO resp = new MemoResponseDTO();
+        try {
+            resp = memoService.getMemoTextAudit(req, req.getBusinessUnit());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            resp.setMessage("Service failed due to unexpected exception.");
+        }
+        return resp;
+    }
+    
+    @RequestMapping(value = "/getMemoHistText", method = RequestMethod.PUT)
+    public @ResponseBody MemoResponseDTO getMemoHistText(@RequestBody MemoRequestDTO request){
+        try {
+            MemoResponseDTO response = memoService.getMemoHistText(request);
+            return response;
+        } catch (Exception e) {
+            System.out.println(request.toString());
+            logger.error(e.getMessage(), e);
+            MemoResponseDTO response = new MemoResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+}

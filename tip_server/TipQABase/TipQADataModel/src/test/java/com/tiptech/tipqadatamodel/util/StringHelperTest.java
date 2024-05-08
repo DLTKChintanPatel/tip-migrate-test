@@ -1,0 +1,77 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.util;
+
+import org.junit.After;
+import org.junit.AfterClass;
+import org.junit.Before;
+import org.junit.BeforeClass;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+/**
+ *
+ * @author lgh
+ */
+public class StringHelperTest {
+    
+    public StringHelperTest() {
+    }
+    
+    @BeforeClass
+    public static void setUpClass() {
+    }
+    
+    @AfterClass
+    public static void tearDownClass() {
+    }
+    
+    @Before
+    public void setUp() {
+    }
+    
+    @After
+    public void tearDown() {
+    }
+
+    /**
+     * Test of IncRevLetter method, of class StringHelper.
+     */
+    @Test
+    public void testIncRevLetter() {
+        System.out.println("IncRevLetter");
+        assertEquals("A", StringHelper.IncRevLetter(""));
+        assertEquals("B", StringHelper.IncRevLetter("A"));
+        assertEquals("AA", StringHelper.IncRevLetter("Z"));
+        assertEquals("DF", StringHelper.IncRevLetter("DE"));
+        assertEquals("BA", StringHelper.IncRevLetter("AZ"));
+        assertEquals("  ", StringHelper.IncRevLetter("ZZ"));  
+    }
+
+    /**
+     * Test of booleanToSimpleString method, of class StringHelper.
+     */
+    @Test
+    public void testBooleanToSimpleString() {
+        System.out.println("booleanToSimpleString");
+        assertEquals("T", StringHelper.booleanToSimpleString(true));
+        assertEquals("F", StringHelper.booleanToSimpleString(false));
+    }
+
+    /**
+     * Test of isNullorEmpty method, of class StringHelper.
+     */
+    @Test
+    public void testIsNullorEmpty() {
+        System.out.println("isNullorEmpty");
+        String test = new String();
+        assertEquals(true, StringHelper.isNullorEmpty(null));
+        assertEquals(true, StringHelper.isNullorEmpty(""));
+        assertEquals(true, StringHelper.isNullorEmpty(test));
+        assertEquals(false, StringHelper.isNullorEmpty("A String"));
+    }
+    
+}

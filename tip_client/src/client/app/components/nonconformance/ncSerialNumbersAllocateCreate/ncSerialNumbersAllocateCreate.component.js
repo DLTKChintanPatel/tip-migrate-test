@@ -1,0 +1,17 @@
+'use strict';
+
+import template from './ncSerialNumbersAllocateCreate.html!text';
+import controller from './ncSerialNumbersAllocateCreate.controller';
+
+let ncSerialNumbersAllocateCreateComponent = function(){
+	return {
+		template,
+		controller,
+		restrict: 'E',
+		controllerAs: 'vm',
+		scope: {},
+		bindToController: true
+	};
+};
+
+export default ncSerialNumbersAllocateCreateComponent;
