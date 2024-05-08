@@ -1567,6 +1567,9 @@ export class IpInspectCommonController extends BaseComponentController {
             if ( this.localCreateValidate() ) {
                 this.domain.isSkipDone = this.domain.ipSetup.skipactive == 'F' ? true : this.domain.isSkipDone;
                 if (this.domain.isSkipDone) {
+                    if (this.domain.ipDto.ipRec.typeCode) {
+                        this.angularDataService.addMRUEntry('ipTypeMRU', this.domain.ipDto.ipRec.typeCode);
+                    }
                     this.createIpRecord( this.domain.ipDto ).then( data =>{
                         $log.info( "saveNewIpRecord: ", data );
                         if ( data.message ) {
@@ -1979,7 +1982,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 "drawRedBorder":  false,
                 "dataSource":     this.newRec,
                 "bindValue":      "typeCode",
-                "ngChangeEvent":  this.typeCodeShift.bind(this),
+                "optionValues":   "ipTypeMRUValues",
+                "ngBlurEvent":    this.typeCodeShift.bind(this),
                 "ngClickEvent":   this.openIpTypeFind.bind(this),
             },
             {
