@@ -25,10 +25,16 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
-
+import java.util.List;
+import com.tiptech.tipqadatamodel.domain.DmNotifications;
+import com.tiptech.tipqadatamodel.domain.DmType;
+import com.tiptech.tipqadatamodel.dto.DmSupplierDTO;
+import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import static java.util.Objects.isNull;
 import com.tiptech.tipqaservices.service.DMDocumentService;
 import com.tiptech.tipqadatamodel.dao.DmNotificationDAO;
+import java.util.Set;
+import java.util.HashSet;
 
 
 /**
@@ -113,7 +119,7 @@ public class GDmVendorRelService {
                 gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel(req.getDmsn(), gDmVendorRelObj.getSupplier(), gDmVendorRelObj.getSiteCode(), gDmVendorRelObj.getBusinessUnit());
                 response.setDmVendorRel(gDmVendorRel);
 
-                java.util.List<com.tiptech.tipqadatamodel.domain.DmNotifications> dmNotifications =  updateNotificationGridForGDmVendorRel(req, gDmVendorRel);
+                List<DmNotifications> dmNotifications =  updateNotificationGridForGDmVendorRel(req, gDmVendorRel);
                 response.setDmNotifications(dmNotifications);
             }
         }
@@ -130,6 +136,11 @@ public class GDmVendorRelService {
         long latestRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplier(), req.getBusinessUnit());
         boolean isDeleted = gDmVendorRelDAO.deleteGDmVendorRel(gDmVendorRel, latestRevision, utilService.getCurrentLoginId(), dateUtils.getCurrentUTCDate());
         if (isDeleted) {
+            DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
+            if(dmDocument != null && dmDocument.getDmStatus().equals("WR")) {
+                dmNotificationsDAO.deleteDmNotificationsWithSupplierCustomer(req.getDmsn(), "", req.getBusinessUnit(), req.getSupplier(),  "");
+                response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(), req.getBusinessUnit(), req.getDmsn()));
+            }
             response.setSuccess(isDeleted);
             response.setMessage("RECORD_DELETED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -137,44 +148,55 @@ public class GDmVendorRelService {
         return response;
     }
 
-    public java.util.List<com.tiptech.tipqadatamodel.domain.DmNotifications> updateNotificationGridForGDmVendorRel(GDmVendorRelRequestDTO req, GDmVendorRel gDmVendorRel) throws Exception, Throwable {
+    public List<DmNotifications> updateNotificationGridForGDmVendorRel(GDmVendorRelRequestDTO req, GDmVendorRel gDmVendorRel) throws Exception, Throwable {
         DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
-        java.util.List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        com.tiptech.tipqadatamodel.domain.DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
-        if (dmDocument != null && !dmDocument.getDmStatus().equals("OBS") && !dmDocument.getDmStatus().equals("VD")) {
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
 
-            com.tiptech.tipqadatamodel.dto.DmSupplierDTO dmSupplierDTO = new com.tiptech.tipqadatamodel.dto.DmSupplierDTO(gDmVendorRel);
+        //From the process flow, we are adding records for associated supplier when document is processed from WA to WR status
+        //Here we are addressing a scenario  when user associates a new supplier when document status is already WR or REL
+        //for WR and REL we need to update notification grid but only send out emails when document status is REL
+        if (dmDocument.getDmStatus().equals("REL") || dmDocument.getDmStatus().equals("WR")){
 
-            com.tiptech.tipqadatamodel.dto.DmSupplierDTO[] suppliers = {dmSupplierDTO};
-            java.util.List<com.tiptech.tipqadatamodel.domain.DmNotifications> notificationList = dmDocumentService.getDmWrNotificationList(dmDocument.getDmTypeCode(),
+            DmSupplierDTO dmSupplierDTO = new DmSupplierDTO(gDmVendorRel);
+
+            DmSupplierDTO[] suppliers = {dmSupplierDTO};
+            List<DmNotifications> notificationList = dmDocumentService.getDmWrNotificationList(dmDocument.getDmTypeCode(),
                     dmDocument.getDmsn(), dmDocument.getDocRev(), req.getBusinessUnit(),
                     dmDocument.getDeptNumber(), suppliers, null);
-            for (com.tiptech.tipqadatamodel.domain.DmNotifications note : notificationList) {
-                com.tiptech.tipqadatamodel.domain.DmNotifications exst = dmNotificationsDAO.getExistingDmNotifications(note.getDmsn(),
+            for (DmNotifications note : notificationList) {
+                DmNotifications exst = dmNotificationsDAO.getExistingDmNotifications(note.getDmsn(),
                         note.getApprovalGroup(), businessUnits, note.getSupplier(), note.getSiteCode(), note.getCustomer(), note.getDocRev());
                 if (isNull(exst)) {
                     dmNotificationsDAO.saveOrUpdateDmNotifications(note);
                 }
             }
 
-            java.util.List<com.tiptech.tipqadatamodel.domain.DmNotifications> dmNotificationsList = dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(),
+            //Add corresponding loginId/approval group record only when user have added supplier after document is released
+            // Only send email if the document is released
+            if(dmDocument.getDmStatus().equals("REL")) {
+
+            List<DmNotifications> dmNotificationsList = dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(),
                     dmDocument.getBusinessUnit(), dmDocument.getDmsn());
-            java.util.List<com.tiptech.tipqadatamodel.domain.DmNotifications> updatedDmNotificationList = dmDocumentService.getDmRelNotificationList(dmNotificationsList);
-            for(com.tiptech.tipqadatamodel.domain.DmNotifications note : updatedDmNotificationList) {
-                com.tiptech.tipqadatamodel.domain.DmNotifications exst = dmNotificationsDAO.getExistingDmNotifications(note.getDmsn(),
+            List<DmNotifications> updatedDmNotificationList = dmDocumentService.getDmRelNotificationList(dmNotificationsList);
+            for(DmNotifications note : updatedDmNotificationList) {
+                DmNotifications exst = dmNotificationsDAO.getExistingDmNotifications(note.getDmsn(),
                         note.getApprovalGroup(), businessUnits, note.getSupplier(), note.getSiteCode(), note.getCustomer(), note.getDocRev());
                 if(isNull(exst)) {
                     dmNotificationsDAO.saveOrUpdateDmNotifications(note);
                 }
             }
-            dmNotificationsList = dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(),
-                    dmDocument.getBusinessUnit(), dmDocument.getDmsn());
-            java.util.Set<String> notifiedLogins = new java.util.HashSet<>();
-            for(com.tiptech.tipqadatamodel.domain.DmNotifications dmNotification: dmNotificationsList){
-                notificationTemplateService.writeEmailRecordForDm(dmDocument,
-                        dmType.getDmTypeExt().getNotiTempltReassigned(), "", false,
-                        dmNotification.getApprovalGroup(), "", false);
-                notifiedLogins.add(dmNotification.getApprovalGroup());
+
+
+                dmNotificationsList = dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(),
+                        dmDocument.getBusinessUnit(), dmDocument.getDmsn());
+                Set<String> notifiedLogins = new HashSet<>();
+                for (DmNotifications dmNotification : dmNotificationsList) {
+                    notificationTemplateService.writeEmailRecordForDm(dmDocument,
+                            dmType.getDmTypeExt().getNotiTempltReassigned(), "", false,
+                            dmNotification.getApprovalGroup(), "", false);
+                    notifiedLogins.add(dmNotification.getApprovalGroup());
+                }
             }
         }
         return dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(), req.getBusinessUnit(), req.getDmsn());

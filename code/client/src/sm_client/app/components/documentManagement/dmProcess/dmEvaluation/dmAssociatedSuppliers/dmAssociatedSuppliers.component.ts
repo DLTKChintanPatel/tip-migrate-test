@@ -285,6 +285,9 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
             if (!data.success) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                if(data.dmNotifications){
+                    this.domain.dmData.dmNotoficationsList = data.dmNotifications;
+                }
                 this.removeFromRelationGrid();
             }
         });
