@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+import $log from '../../../../hiram-logger.js';
 import lodash from 'lodash';
 import moment from 'moment';
 import TestInspectController from '../testinspect.controller';

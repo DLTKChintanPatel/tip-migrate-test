@@ -1,6 +1,6 @@
 'use strict';
 
-import $log from 'hlog';
+import $log from '../../../../hiram-logger.js';
 import TestInspectController from '../testinspect.controller';
 
 class TestInspectListController extends TestInspectController {

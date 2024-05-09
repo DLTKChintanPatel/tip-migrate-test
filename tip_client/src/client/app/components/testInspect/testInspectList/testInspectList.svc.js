@@ -1,6 +1,6 @@
 'use strict';
 
-import $log from 'hlog';
+import $log from '../../../../hiram-logger.js';
 
 class testInspectListService {
     constructor(dataService) {

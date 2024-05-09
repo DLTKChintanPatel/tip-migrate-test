@@ -2,7 +2,7 @@
  * Created by cmorton on 12/10/15.
  */
 'use strict';
-import $log from 'hlog';
+import $log from '../../../../hiram-logger.js';
 
 class NcReassignService {
 

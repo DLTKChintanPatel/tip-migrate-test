@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+import $log from '../../../../hiram-logger.js';
 import NonConformanceController from '../nonconformance.controller';
 import lodash from 'lodash';
 

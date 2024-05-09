@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+import $log from 'src/client/hiram-logger.js';
 
 //we may still need this stuff in order to handle the close message/etc.
 

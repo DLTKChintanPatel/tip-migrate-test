@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+import $log from '../../../../hiram-logger.js';
 import IpInspectionController from '../ipinspection.controller';
 
 class IpshowheaderController extends IpInspectionController {

@@ -1,4 +1,4 @@
-import $log from 'hlog';
+import $log from '../../../hiram-logger.js';
 
 export default angular.module("ConsoleLogger", [])
     .factory("PrintToConsole", ["$rootScope", function ($rootScope) {

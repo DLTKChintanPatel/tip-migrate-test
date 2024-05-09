@@ -12,7 +12,7 @@
 //In this in case the host system is closing the iframe suddenly for some reason.
 
 'use strict';
-import $log from 'hlog';
+import $log from '../../../../hiram-logger.js';
 import lodash from 'lodash';
 import NonConformanceController from '../nonconformance.controller';
 import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto'

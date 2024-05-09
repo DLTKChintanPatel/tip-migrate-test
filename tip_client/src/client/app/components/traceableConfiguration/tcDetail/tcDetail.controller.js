@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+import $log from '../../../../hiram-logger.js';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 
 class TcDetailController extends TraceableConfigurationController {

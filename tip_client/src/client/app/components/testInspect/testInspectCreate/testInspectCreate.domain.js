@@ -1,5 +1,5 @@
 
-import $log from 'hlog';
+import $log from '../../../../hiram-logger.js';
 
 const TIC = new WeakMap();
 

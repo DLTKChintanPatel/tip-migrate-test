@@ -2,7 +2,7 @@
  * Created by cmorton on 12/14/15.
  */
 'use strict';
-import $log from 'hlog';
+import $log from '../../../hiram-logger.js';
 
 const TC = new WeakMap();
 class TraceableConfigurationDomain {

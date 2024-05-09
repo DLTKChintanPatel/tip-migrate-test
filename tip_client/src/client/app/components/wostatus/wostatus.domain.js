@@ -1,4 +1,4 @@
-import $log from 'hlog';
+import $log from '../../../hiram-logger.js';
 
 const WOS = new WeakMap();
 

@@ -2,7 +2,7 @@
  * Base controller class
  */
 'use strict';
-import $log from 'hlog';
+import $log from '../../hiram-logger.js';
 
 /** Contains the USER information */
 const USER = new WeakMap();
