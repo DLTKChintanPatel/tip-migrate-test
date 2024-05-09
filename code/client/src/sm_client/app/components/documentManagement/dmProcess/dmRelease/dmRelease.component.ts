@@ -414,9 +414,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     dataUpdated(): void {
         this.domain.saveDataDisable = false;
         //Lock the record
-        if (this.domain.lockedDmsn != this.domain.dmData.dmRecord.dmsn) {
-            super.lockDm(this.domain.dmData.dmRecord.dmsn);
-        }
+        super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
     }
 
     saveData(): void {

@@ -305,7 +305,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 if (reason) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(reason), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
+            }).finally(()=>{
+                this.changeSelectedRow();
             });
+
         });
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_RECEIVING_INSPECTION_CHANGES", (event) => {
@@ -549,8 +552,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                                         //Only two fields are editable in screen
                                         this.setScreenViewOnly();
                                         if (data.lockedBy != this.userData.loginId) {
-                                            this.riInspectInspectWarningData = this.generateRecordLockInfoMessage(data);
-                                            this.showWarningMessages(data.message);
+                                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                            this.showWarningMessages(this.warningMessage);
                                         }
                                     } else {
                                         this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
@@ -786,6 +789,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.riCriteriaGridDataSource.applyFilterAndSortingChanges(e.component,{
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             });
+            e.component.selectRowsByIndexes([this.domain.selectedCriteriaIndex]);
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -1185,7 +1189,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             this.domain.selectedCriteria = this.domain.RICriteriaListData[currentRow] ?? {};
                             if (currentRow != this.domain.selectedCriteriaIndex && currentRow != -1) {
                                 this.domain.selectedCriteriaIndex = currentRow;
-                                this.validatedCriteria = false;
                                 this.loadInspectionData();
                             }
                         }
@@ -1626,7 +1629,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     dataModified() {
         this.domain.setFlagChange(true);
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.domain.lockedSn != this.domain.currentSelectedRI.risn) {
-            super.lockRecord(this.domain.currentSelectedRI.risn);
+            this.lockRiRecord(this.domain.currentSelectedRI.risn);
         }
     }
 
@@ -2724,6 +2727,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                                                 this.domain.RICriteriaListData[j].kQualityIndex = result.riCriteriaRecords[i].kQualityIndex;
                                                 this.domain.RICriteriaListData[j].fValue = result.riCriteriaRecords[i].fValue;
                                                 this.domain.RICriteriaListData[j].critIs100PctRequired = result.riCriteriaRecords[i].critIs100PctRequired;
+                                                this.domain.RICriteriaListData[j].standardDeviation = result.riCriteriaRecords[i].standardDeviation;
                                             }
                                         } else {
                                             if (this.domain.RICriteriaListData[j].riResultPk == result.riCriteriaRecords[i].riResultPk) {
@@ -2732,8 +2736,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                                                 this.domain.RICriteriaListData[j].kQualityIndex = result.riCriteriaRecords[i].kQualityIndex;
                                                 this.domain.RICriteriaListData[j].fValue = result.riCriteriaRecords[i].fValue;
                                                 this.domain.RICriteriaListData[j].critIs100PctRequired = result.riCriteriaRecords[i].critIs100PctRequired;
+                                                this.domain.RICriteriaListData[j].standardDeviation = result.riCriteriaRecords[i].standardDeviation;
                                             }
-                                        }
+                                        }  
                                     }
                                 }
                                 this.domain.originalCriteriaGridData = lodash.cloneDeep(this.domain.RICriteriaListData) ?? [];

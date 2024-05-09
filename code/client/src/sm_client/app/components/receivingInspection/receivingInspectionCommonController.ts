@@ -79,6 +79,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     zoomElement: TipQaUiElement;
     zoomMemoForm: TipZoomMemoFormComponent;
+    recordLockIsProcessing: boolean = false;
     
     constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain, 
         public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
@@ -771,7 +772,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
                 this.notificationService.unsubscribe("RI" + record.risn + this.userData.businessUnit, this);
             }
-            this.notificationService.subscribe("RI" + record.risn + this.userData.businessUnit, this);
+            this.manageSubscription("RI" + record.risn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
         }
     }
 
@@ -785,6 +786,18 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
             };
            this.receivingInspectionService.unLockRecord( params, cleanup ).subscribe();
             this.updateLockStatus(0, false);
+        }
+    }
+
+    lockRiRecord( risn: number ) {
+        if (this.domain.lockedSn != risn && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            return this.lockRecord(risn).then(result => {
+                this.recordLockIsProcessing = false;
+                return result;
+            });
+        } else {
+            return Promise.resolve(null);
         }
     }
 
@@ -1773,6 +1786,16 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
             }
             
         });
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        if (this.domain.modifiedRiIdentRec.riRecord 
+            && this.domain.modifiedRiIdentRec.riRecord.risn 
+            && this.domain.lockedSn != this.domain.modifiedRiIdentRec.riRecord.risn) {
+            this.lockRiRecord(this.domain.modifiedRiIdentRec.riRecord.risn);
+        }
+        this.valueChanged();
     }
 
     isEditAllowedBasedOnInspectionOrigin(): boolean {
