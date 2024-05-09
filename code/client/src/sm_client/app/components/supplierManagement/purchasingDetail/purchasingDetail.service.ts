@@ -316,12 +316,12 @@ export class PurchasingDetailService {
     getPurchaseLineClauseList() {
         let params: PurchasingDetailClauseListRequestDTO = this.getParamBase();
         this.getPurchasingDetailClauseList(params).subscribe(data => {
-            let message = data[0].message;
-            if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
+            //let message = data[0].message;
+            if (data[0] && data[0].message) {
+                if (data[0].message.indexOf("exception") >= 0) {
+                    this.warningMessage = data[0].message;
                 } else {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.vari[0][data[0].message] ? this.vari[0][data[0].message] : data[0].message;
                 }
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
