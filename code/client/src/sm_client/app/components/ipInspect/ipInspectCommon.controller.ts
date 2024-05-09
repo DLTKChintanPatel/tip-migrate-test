@@ -3999,13 +3999,13 @@ export class IpInspectCommonController extends BaseComponentController {
         return measurementPass;
     }
 
-    openIpTypeFind() {
+    openIpTypeFind(): void {
         this.domain.ipTypeFindForm.loadComponent().then(element => {
             element.showFindForm();
         });
     }
 
-    ipTypeFindFormGridClickOK(rowData: ipTypeFindFormEvent) {
+    ipTypeFindFormGridClickOK(rowData: ipTypeFindFormEvent): void {
         if (rowData && rowData.length > 0) {
             this.newRec.typeCode = rowData[0].typeCode;
             this.typeCodeShift();
