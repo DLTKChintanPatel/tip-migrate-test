@@ -17,7 +17,8 @@ import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model
 
 export class IpTypeFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<ipTypeFindFormEvent[]>();
+    @Output() onCancelClicked= new EventEmitter<void>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     userData: any;
@@ -50,7 +51,7 @@ export class IpTypeFindFormComponent implements OnInit {
             {            
                 alignment: 'center',
                 dataField: 'typeCode',
-                caption:    this.lang.INSPECTION_TYPE
+                caption:    this.lang.IP_TYPE
             },
             {
                 alignment: 'center',
@@ -79,7 +80,6 @@ export class IpTypeFindFormComponent implements OnInit {
                 caption:    this.lang.ADMINISTRATOR
             },
         ];
-
         return columns;
     }
 
@@ -105,11 +105,12 @@ export class IpTypeFindFormComponent implements OnInit {
     }
 
     clickOK(): void {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 
     clickCancel(): void {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
     }
 
