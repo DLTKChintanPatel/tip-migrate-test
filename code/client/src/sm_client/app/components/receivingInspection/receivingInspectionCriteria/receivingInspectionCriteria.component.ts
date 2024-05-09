@@ -864,11 +864,16 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     } else if (e.dataField == "measure") {
                         e.editorOptions.onKeyDown = (args) => {
                             if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
-                                e.row.data.measure = parseFloat(args.event.target.value);
+                                const parsedVal = parseFloat(args.event.target.value);
+                                const isValueChanged = (e.row.data.measure != parsedVal);                                
+                                e.row.data.measure = parsedVal;
                                 if (isNaN(e.row.data.measure)) {
                                     e.row.data.measure = null;
                                 }
-                                this.dataModified();
+                                if (isValueChanged) {
+                                    this.dataModified();
+                                    e.editorOptions.onValueChanged({ value: args.event.target.value });
+                                }
                                 this.calculatePassFailQty(e.row.data);
                                 this.handleKeys(e, args);
                             }
