@@ -738,11 +738,11 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     }
 
     filterCriteriaList(criteriaListData: any, inspectionPkKey: string) {
-        const criteriaMap = {};
+        const criteriaMap: Map<number, boolean> = new Map();
         const uniqueCriteriaList = [];
         criteriaListData.forEach((criteria) => {
-            if (!criteriaMap[criteria[inspectionPkKey]]) {
-                criteriaMap[criteria[inspectionPkKey]] = true;
+            if (!criteriaMap.has(criteria[inspectionPkKey])) {
+                criteriaMap.set(criteria[inspectionPkKey], true);
                 uniqueCriteriaList.push(criteria);
             }
         });
