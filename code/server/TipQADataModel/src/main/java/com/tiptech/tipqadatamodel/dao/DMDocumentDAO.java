@@ -1591,7 +1591,13 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "AND x.BUSINESS_UNIT = R.BUSINESS_UNIT \n" );
         sb.append( "AND x.DOC_REV = R.DOC_REV) \n" );
         sb.append( "LEFT JOIN DM_DOCUMENT_HIST D \n");
-        sb.append( "ON (C.BUSINESS_UNIT = D.BUSINESS_UNIT AND C.CHILD_DMSN = D.DMSN AND C.CHILD_DOC_REV = D.DOC_REV ),\n");
+        sb.append( "ON (C.BUSINESS_UNIT = D.BUSINESS_UNIT AND C.CHILD_DMSN = D.DMSN AND C.CHILD_DOC_REV = D.DOC_REV ) \n");
+        sb.append( "AND D.DM_DOCUMENT_HIST_PK = \n");
+        sb.append( "(SELECT MAX (DM_DOCUMENT_HIST_PK) \n");
+        sb.append( "FROM DM_DOCUMENT_HIST x \n");
+        sb.append( "WHERE     x.DMSN = D.DMSN \n");
+        sb.append( "AND x.BUSINESS_UNIT = D.BUSINESS_UNIT \n");
+        sb.append( "AND x.DOC_REV = D.DOC_REV), \n");
         sb.append( "DM_TYPE  T \n" );
         sb.append( "WHERE  T.DM_TYPE_CODE = D.DM_TYPE_CODE \n" );
         sb.append( "AND T.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) \n" );
