@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+import $log from 'src/client/hiram-logger.js';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 import GridController from '../../grid/grid.controller';
 const REST = new WeakMap();

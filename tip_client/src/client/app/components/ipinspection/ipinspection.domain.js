@@ -2,7 +2,7 @@
  * Created by cmorton on 12/14/15.
  */
 'use strict';
-import $log from 'hlog';
+import $log from 'src/client/hiram-logger.js';
 
 const IP = new WeakMap();
 class IpInspectionDomain {

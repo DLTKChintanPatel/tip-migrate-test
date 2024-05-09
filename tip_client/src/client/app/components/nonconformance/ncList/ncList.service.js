@@ -1,5 +1,5 @@
 ﻿'use strict';
-import $log from 'hlog';
+import $log from 'src/client/hiram-logger.js';
 import lodash from 'lodash';
 
 

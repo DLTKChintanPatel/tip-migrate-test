@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+import $log from 'src/client/hiram-logger.js';
 import NonConformanceController from '../nonconformance.controller';
 import lodash from 'lodash';
 const REST = new WeakMap();

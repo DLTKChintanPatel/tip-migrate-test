@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+import $log from 'src/client/hiram-logger.js';
 import ComponentController from './components/components.controller';
 import GridController from './components/grid/grid.controller';
 import { gridOption } from './components/grid/grid.controller';

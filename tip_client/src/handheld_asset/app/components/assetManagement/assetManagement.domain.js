@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+import $log from 'src/client/hiram-logger.js';
 
 const ASSETS = new WeakMap();
 class AssetManagementDomain {

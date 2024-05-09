@@ -1,6 +1,6 @@
 /* global critCode */
 'use strict';
-import $log from 'hlog';
+import $log from 'src/client/hiram-logger.js';
 import NonConformanceController from '../../nonconformance/nonconformance.controller';
 import lodash from 'lodash';
 import GridController from '../../grid/grid.controller';

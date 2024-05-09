@@ -6,7 +6,7 @@ import Common from './common/common';
 import Components from './components/components';
 import AppComponent from './app.component';
 import lodash from 'lodash';
-import $log from 'hlog';
+import $log from 'src/client/hiram-logger.js';
 import Grid from './components/grid/grid';
 
 let appModule = angular.module('app', [
