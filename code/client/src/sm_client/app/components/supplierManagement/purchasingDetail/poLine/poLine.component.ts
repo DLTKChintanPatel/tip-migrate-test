@@ -148,17 +148,16 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.purchasePOLineGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.listGridConfig();
         this.subscribeToEventQueueService(this.domain, 'PO_RECORD_CHANGED', () => {
-            setTimeout(() => {
-                this.purchasingDetailService.activeNew = this.purchasingDetailService.userCanEdit;
-                this.canEditAndIsActivePO = this.purchasingDetailService.userCanEdit && this.purchasingDetailService.activeStatusToggle;
-                this.purchaseOrderLineNotes[0].isReadOnly = !this.canEditAndIsActivePO;
-                this.purchasingDetailService.canDelete = this.purchasingDetailService.userCanEdit;
-                this.initAttachmentBars();
-                this.selectedClauseNote.descriptionText = "";
-                uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( this.purchaseOrderLineNotes );
-                uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( this.clauseNotes );
-                this.getCurrentPoLineRelatedNotes(this.purchasingDetailService.currentPOLine);
-            }, 0);
+            this.purchasingDetailService.activeNew = this.purchasingDetailService.userCanEdit;
+            this.canEditAndIsActivePO = this.purchasingDetailService.userCanEdit && this.purchasingDetailService.activeStatusToggle;
+            this.purchaseOrderLineNotes[0].isReadOnly = !this.canEditAndIsActivePO;
+            this.purchasingDetailService.canDelete = this.purchasingDetailService.userCanEdit;
+            this.initAttachmentBars();
+            this.selectedClauseNote.descriptionText = "";
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( this.purchaseOrderLineNotes );
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( this.clauseNotes );
+            this.getCurrentPoLineRelatedNotes(this.purchasingDetailService.currentPOLine);
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
         });
         if ( !this.purchasingDetailService.routeCodeList || this.purchasingDetailService.routeCodeList.length == 0 ) {
             var params =
