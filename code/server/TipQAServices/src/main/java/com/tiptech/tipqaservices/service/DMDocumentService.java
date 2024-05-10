@@ -3338,7 +3338,7 @@ public class DMDocumentService {
                 dmDocument.getWhoResp(), dmDocument.getDeptNumber(), dmDocument.getDocRev(), req.getComments(), userInfo.getLoginId(),
                 dmDocument.getBusinessUnit());
 
-        //updateRelation children
+        // Update Children Dm records
         if (req.isUpdateChildren()) {
             List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(),
                     dmDocument.getBusinessUnit());
@@ -3351,12 +3351,11 @@ public class DMDocumentService {
                     childRequest.setParentVal(false);
                     childRequest.setReqLevel(req.getReqLevel() + 1);
                     documentReverse(childRequest);
-
                 }
             }
         }
 
-        // Update child dm record
+        // Update child Dm Relation table
         List<DmChildDocs> dmChildDocsList = dmDocumentDAO.getDmChildDocumentList(dmDocument.getDmsn(), businessUnits);
         for(DmChildDocs childDocs : dmChildDocsList) {
             childDocs.setDocRev(dmDocument.getDocRev());
@@ -3367,10 +3366,8 @@ public class DMDocumentService {
         }
 
         dmDocumentDAO.saveOrUpdateDmChildDMList(dmChildDocsList);
-
-
         
-        // Update Parent
+        // Update Parent Dm records
         DmChildDocs parentDoc = dmDocumentDAO.getDmOwningParentDocument(dmDocument.getDmsn(), businessUnits);
         if (parentDoc != null) {
             DmDocument doc = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), parentDoc.getDmsn());
