@@ -326,11 +326,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             let recordAdded = false;
             for (let i = 0; i < this.updatedOpSteps.length; i++) {
                 if (this.updatedOpSteps[i].groupId == selectedStep.groupId) {
-                    if(selectedStep.groupId < 0 ) {
-                        this.updatedOpSteps.splice(i, 1);
-                    } else {
-                        this.updatedOpSteps[i] = lodash.cloneDeep(selectedStep);
-                    }
+                    this.updatedOpSteps[i] = lodash.cloneDeep(selectedStep);
                     recordAdded = true;
                     break;
                 }
