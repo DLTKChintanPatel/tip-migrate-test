@@ -62,6 +62,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     index: number;
     lookUpParams: any = {};
     isApplied: boolean;
+    placeholderGroupId: number = -1;
 
     @ViewChild(GridComponent) woOpStepGridComponent: GridComponent;
 
@@ -236,7 +237,8 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             "textEdited":             false,
             "planApprovalStatus":     "APPROVED",
             "mfgPercentageCmplt":     0,
-            "stepQty":                this.domain.selectedListRow.orderQty
+            "stepQty":                this.domain.selectedListRow.orderQty,
+            "groupId":                this.placeholderGroupId--,
         };
         this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
         if (this.selectedStepIndex > this.opStepListGridData.length) {
@@ -310,18 +312,25 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
     updateSaveStepsList(selectedStep: WoOpStepResultTextDTO): void {
         if(selectedStep.RStatus == "A"){
-            this.updatedOpSteps =  this.updatedOpSteps.filter((opStep) => {
-                opStep.RStatus != "I" && opStep.stepOrder != selectedStep.stepOrder && opStep.operationCode != selectedStep.operationCode
-            });
+            for( let i = 0; i < this.updatedOpSteps.length; i++) { 
+                if (this.updatedOpSteps[i].stepOrder == selectedStep.stepOrder && this.updatedOpSteps[i].operationCode == selectedStep.operationCode
+                     && this.updatedOpSteps[i].RStatus == "I") { 
+                    this.updatedOpSteps.splice(i, 1);
+                }
+            }
         }
         
         if (this.opNewRecord) {
             this.updatedOpSteps.push(lodash.cloneDeep(selectedStep));
         } else {
             let recordAdded = false;
-            for (var i = 0; i < this.updatedOpSteps.length; i++) {
+            for (let i = 0; i < this.updatedOpSteps.length; i++) {
                 if (this.updatedOpSteps[i].groupId == selectedStep.groupId) {
-                    this.updatedOpSteps[i] = lodash.cloneDeep(selectedStep);
+                    if(selectedStep.groupId < 0 ) {
+                        this.updatedOpSteps.splice(i, 1);
+                    } else {
+                        this.updatedOpSteps[i] = lodash.cloneDeep(selectedStep);
+                    }
                     recordAdded = true;
                     break;
                 }
@@ -419,14 +428,21 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
     applyStepRelation(): void {
-        var allowSave = true;
-        for (var i = 0; i < this.opStepListGridData.length; i++) {
+        let allowSave = true;
+        for (let i = 0; i < this.opStepListGridData.length; i++) {
             if (this.RowValidation(this.opStepListGridData[i]) == false) {
                 allowSave = false;
             }
         }
 
+        
         if (allowSave == true) {
+            this.updatedOpSteps.forEach(opStep => {
+                if (opStep.groupId < 0) {
+                    opStep.groupId = 0;
+                }
+            })
+
             let params: SaveWorkOrderDataRequestDTO = {
                 "businessUnit":         this.userData.businessUnit,
                 "isNew":                false,
@@ -478,6 +494,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                         this.updatedOpSteps = [];
                         this.opRecordedEdited = false;
                         this.isApplied = true;
+                        this.placeholderGroupId = -1;
                     }
                 });
         }
@@ -502,6 +519,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.opNewRecord = false;
         this.opRecordedEdited = false;
         this.opStepListGridData = [];
+        this.placeholderGroupId = -1;
         this.loadData();
     }
 
