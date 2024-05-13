@@ -41,6 +41,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     selectedCriteriaList: any[];
     selectedAssetRecordedIndex: number;
     allAssetsRecordedData: any[];
+    origInspectionCriteriaListData: any[];
     origAllAssetsRecordedData: any[];
     assetRecordedGridData: any[];
     newAssetRecordedData: any[];
@@ -352,7 +353,6 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                 "businessUnit":   this.inspectionBusinessUnit,
                 "reasonModified": 'I',
                 "revision":       1,
-                "numResultSn":    crit.numResultSn,
                 "dateUsed": dateToFrmtDateDetailed(new Date())
             };
             resultToolUsageDTO[this.inspectionSnKey] = this.inspectionSnValue;
@@ -376,18 +376,23 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.newAssetRecordedData = [];
-                    let ipToolUsageList = data.ipToolUsageDTOList;
-                    for (let i = 0; i < ipToolUsageList.length; i++) {
-                        for(let j = 0; j < this.assetRecordedGridData.length; j++) {
-                            if(ipToolUsageList[i].critCode === this.assetRecordedGridData[j].critCode
-                               && ipToolUsageList[i].toolNum === this.assetRecordedGridData[j].toolNum
-                               &&  this.assetRecordedGridData[j].usageSn === 0
-                               && ipToolUsageList[i].critSn === this.assetRecordedGridData[j].critSn) {
-                                    this.assetRecordedGridData[j].dateUsed = ipToolUsageList[i].dateUsed;
-                                }
-                        }
-                       
+                    let toolUsageList = [];
+                    if (this.module == "RI") {
+                        toolUsageList = data.riToolUsageDTOList;
+                    } else if (this.module == "IP") {
+                        toolUsageList = data.ipToolUsageDTOList;
+                    } else if (this.module == "GT") {
+                        toolUsageList = data.gtToolUsageDTOList;
                     }
+                    toolUsageList.forEach((toolUsageItem) => {
+                        let assetIndex = this.allAssetsRecordedData.findIndex(
+                            (recordedAsset) => toolUsageItem.toolNum === recordedAsset.toolNum && this.compareCriteria(toolUsageItem, recordedAsset)
+                        );
+                        if (assetIndex !== -1) {
+                            this.allAssetsRecordedData.splice(assetIndex, 1, toolUsageItem);
+                        }
+                    });
+                    this.origInspectionCriteriaListData = lodash.cloneDeep(this.inspectionCriteriaListData);
                     this.origAllAssetsRecordedData = lodash.cloneDeep(this.allAssetsRecordedData);
                 }
             });
@@ -430,26 +435,10 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     }
 
     deleteToolUsage(assetRow) {
-        let index = -1;
-        for (let i = 0;
-            (i < this.assetRecordedGridData.length) && (index == -1); i++) {
-            if (this.assetRecordedGridData[i].toolNum === assetRow.toolNum) {
-                index = i;
-            }
-        }
-        if (index > -1) {
-            this.assetRecordedGridData.splice(index, 1); //Delete tool from local array.
-        }
-        index = -1;
-        for (let i = 0;
-            (i < this.allAssetsRecordedData.length) && (index == -1); i++) {
-            if (this.allAssetsRecordedData[i].toolNum === assetRow.toolNum) {
-                index = i;
-            }
-        }
-        if (index > -1) {
+        this.pruneAssetList(this.assetRecordedGridData, assetRow);          // Delete tool from local array
+        this.pruneAssetList(this.newAssetRecordedData, assetRow);           // Delete tool from newly added tools' array
+        if (this.pruneAssetList(this.allAssetsRecordedData, assetRow)) {    // Delete tool from tool storage array.
             this.deletedAssetRecordedData.push(assetRow);
-            this.allAssetsRecordedData.splice(index, 1); //Delete tool from tool storage array.
         }
     }
 
@@ -697,6 +686,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.inspectionSnKey = inspectionSnKey;
         this.inspectionBusinessUnit = inspectionBusinessUnit;
         this.inspectionCriteriaListData = this.filterCriteriaList(inspectionCriteriaListData, inspectionPkKey);
+        this.origInspectionCriteriaListData = lodash.cloneDeep(this.inspectionCriteriaListData);
         this.allAssetsRecordedData = allAssetsRecordedData;
         this.origAllAssetsRecordedData = lodash.cloneDeep(allAssetsRecordedData);
         this.requiredAssetListingAllData = requiredAssetListingAllData;
@@ -734,7 +724,19 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     }
 
     cancelClicked() {
-        this.domain.inspectDetails.ipToolUsageData = lodash.cloneDeep(this.origAllAssetsRecordedData);
+        if (this.module == "RI") {
+            this.domain.RICriteriaListData = lodash.cloneDeep(this.origInspectionCriteriaListData);
+            this.riToolUsageData = lodash.cloneDeep(this.origAllAssetsRecordedData);
+        } else if (this.module == "IP") {
+            this.domain.inspectDetails.specificCriteriaDTOList = lodash.cloneDeep(this.origInspectionCriteriaListData);
+            this.domain.inspectDetails.ipToolUsageData = lodash.cloneDeep(this.origAllAssetsRecordedData);
+        } else if (this.module == "GT") {
+            this.domain.toolCriteria = lodash.cloneDeep(this.origInspectionCriteriaListData);
+            this.domain.gtToolUsageData = lodash.cloneDeep(this.origAllAssetsRecordedData);
+        }
+        this.newAssetRecordedData = [];
+        this.assetRecordedGridData = [];
+        this.deletedAssetRecordedData = [];
     }
 
     filterCriteriaList(criteriaListData: any, inspectionPkKey: string) {
@@ -747,5 +749,17 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             }
         });
         return uniqueCriteriaList;
+    }
+
+    pruneAssetList(assetList, assetRow) {
+        const assetIndex = assetList.findIndex(
+            (assetItem) => assetItem.toolNum === assetRow.toolNum && this.compareCriteria(assetItem, assetRow)
+        );
+        if (assetIndex !== -1) {
+            assetList.splice(assetIndex, 1);
+            return true;
+        } else {
+            return false;
+        }
     }
 }
