@@ -76,6 +76,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     assetsRecordedGridConfiguration: TipGridConfig<any>;
     assetsRecordedAuditTrailListGridConfig: TipGridConfig<any>;
     assetsRecordedHistoryGridHelper: GridHelper;
+    inspectionCriteriaGridFirstLaod: boolean;
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
@@ -484,10 +485,13 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         gridConfig.editing = {
         "allowUpdating": false
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            if (e.component.getSelectedRowKeys().length == 0) {
-                e.component.selectRows([this.selectedCriteriaList], false);
+            superOnContentReady(e);
+            if (e.component.getSelectedRowKeys().length == 0 || this.inspectionCriteriaGridFirstLaod) {
+                e.component.selectRows(this.selectedCriteriaList, false);
+                this.inspectionCriteriaGridFirstLaod = false;
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -508,8 +512,10 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         "allowUpdating": false
         };
         gridConfig.height = 300;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             if (e.component.getSelectedRowKeys().length == 0) {
                 e.component.selectRowsByIndexes([0]);
                 this.selectedAssetRecordedIndex = 0;
@@ -694,12 +700,27 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.allAssetsRecordedData = allAssetsRecordedData;
         this.origAllAssetsRecordedData = lodash.cloneDeep(allAssetsRecordedData);
         this.requiredAssetListingAllData = requiredAssetListingAllData;
-        this.currentSelectedInspectionCriteria = currentSelectedInspectionCriteria;
+        this.setCurrentSelectedInspectionCriteria(currentSelectedInspectionCriteria);
         this.gageValidate = gageValidate;
     }
 
+    setCurrentSelectedInspectionCriteria(currentSelectedInspectionCriteria) {
+        let selectedCriteriaIndex = this.inspectionCriteriaListData.findIndex(item => item == currentSelectedInspectionCriteria);
+        if (this.inspectionCriteriaListData.length > 0) {
+            if (selectedCriteriaIndex < 1) {
+                this.currentSelectedInspectionCriteria = this.inspectionCriteriaListData[0]
+            } else {
+                this.currentSelectedInspectionCriteria = currentSelectedInspectionCriteria;
+            }
+        } else {
+            this.currentSelectedInspectionCriteria = {};
+        }
+    }
+
     openAssetUsageEntry(module: string) {
+        this.cancelClicked();
         this.module = module;
+        this.inspectionCriteriaGridFirstLaod = true;
         if (this.module == "RI") {
             this.setAllDataFromParent(this.inspectionData.riRecord.risn, 'risn', this.inspectionData.riRecord.businessUnit,
                 this.domain.RICriteriaListData, this.riToolUsageData, [],
