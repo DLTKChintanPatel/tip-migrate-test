@@ -236,7 +236,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             "textEdited":             false,
             "planApprovalStatus":     "APPROVED",
             "mfgPercentageCmplt":     0,
-            "stepQty":                this.domain.selectedListRow.orderQty,
+            "stepQty":                this.domain.selectedListRow.orderQty
         };
         this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
         if (this.selectedStepIndex > this.opStepListGridData.length) {
@@ -429,7 +429,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 allowSave = false;
             }
         }
-
         
         if (allowSave == true) {
             let params: SaveWorkOrderDataRequestDTO = {
