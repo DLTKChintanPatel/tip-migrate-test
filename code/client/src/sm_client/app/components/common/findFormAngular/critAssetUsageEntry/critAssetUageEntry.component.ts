@@ -397,8 +397,6 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                             this.allAssetsRecordedData.splice(assetIndex, 1, toolUsageItem);
                         }
                     });
-                    this.origInspectionCriteriaListData = lodash.cloneDeep(this.inspectionCriteriaListData);
-                    this.origAllAssetsRecordedData = lodash.cloneDeep(this.allAssetsRecordedData);
                 }
             });
         }
@@ -552,6 +550,8 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     okClicked() {
         this.saveToolNumUsageToDB();
         this.deleteRecordFromDB();
+        this.origInspectionCriteriaListData = lodash.cloneDeep(this.inspectionCriteriaListData);
+        this.origAllAssetsRecordedData = lodash.cloneDeep(this.allAssetsRecordedData);
     }
 
     openAuditTrailModal () {
@@ -762,6 +762,9 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.newAssetRecordedData = [];
         this.assetRecordedGridData = [];
         this.deletedAssetRecordedData = [];
+        this.selectedCriteriaList = [];
+        this.selectedAssetRecordedIndex = -1;
+        this.toolNumEntry = {};
     }
 
     filterCriteriaList(criteriaListData: any, inspectionPkKey: string) {
