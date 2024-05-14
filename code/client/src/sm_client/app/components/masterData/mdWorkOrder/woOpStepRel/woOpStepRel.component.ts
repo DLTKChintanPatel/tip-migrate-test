@@ -62,7 +62,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     index: number;
     lookUpParams: any = {};
     isApplied: boolean;
-    placeholderGroupId: number = -1;
 
     @ViewChild(GridComponent) woOpStepGridComponent: GridComponent;
 
@@ -238,7 +237,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             "planApprovalStatus":     "APPROVED",
             "mfgPercentageCmplt":     0,
             "stepQty":                this.domain.selectedListRow.orderQty,
-            "groupId":                this.placeholderGroupId--,
         };
         this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
         if (this.selectedStepIndex > this.opStepListGridData.length) {
@@ -313,8 +311,8 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     updateSaveStepsList(selectedStep: WoOpStepResultTextDTO): void {
         if(selectedStep.RStatus == "A"){
             for( let i = 0; i < this.updatedOpSteps.length; i++) { 
-                if (this.updatedOpSteps[i].stepOrder == selectedStep.stepOrder && this.updatedOpSteps[i].operationCode == selectedStep.operationCode
-                     && this.updatedOpSteps[i].RStatus == "I") { 
+                if (this.updatedOpSteps[i].stepOrder == selectedStep.stepOrder && this.updatedOpSteps[i].stepOrderSub == selectedStep.stepOrderSub
+                    && this.updatedOpSteps[i].operationCode == selectedStep.operationCode && this.updatedOpSteps[i].RStatus == "I") { 
                     this.updatedOpSteps.splice(i, 1);
                 }
             }
@@ -325,7 +323,8 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         } else {
             let recordAdded = false;
             for (let i = 0; i < this.updatedOpSteps.length; i++) {
-                if (this.updatedOpSteps[i].groupId == selectedStep.groupId) {
+                if (this.updatedOpSteps[i].stepOrder == selectedStep.stepOrder && this.updatedOpSteps[i].stepOrderSub == selectedStep.stepOrderSub
+                    && this.updatedOpSteps[i].operationCode == selectedStep.operationCode) {
                     this.updatedOpSteps[i] = lodash.cloneDeep(selectedStep);
                     recordAdded = true;
                     break;
@@ -433,12 +432,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
         
         if (allowSave == true) {
-            this.updatedOpSteps.forEach(opStep => {
-                if (opStep.groupId < 0) {
-                    opStep.groupId = 0;
-                }
-            })
-
             let params: SaveWorkOrderDataRequestDTO = {
                 "businessUnit":         this.userData.businessUnit,
                 "isNew":                false,
@@ -490,7 +483,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                         this.updatedOpSteps = [];
                         this.opRecordedEdited = false;
                         this.isApplied = true;
-                        this.placeholderGroupId = -1;
                     }
                 });
         }
@@ -515,7 +507,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.opNewRecord = false;
         this.opRecordedEdited = false;
         this.opStepListGridData = [];
-        this.placeholderGroupId = -1;
         this.loadData();
     }
 
