@@ -705,17 +705,17 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.allAssetsRecordedData = allAssetsRecordedData;
         this.origAllAssetsRecordedData = lodash.cloneDeep(allAssetsRecordedData);
         this.requiredAssetListingAllData = requiredAssetListingAllData;
-        this.setCurrentSelectedInspectionCriteria(currentSelectedInspectionCriteria);
+        this.setCurrentSelectedInspectionCriteria(currentSelectedInspectionCriteria, inspectionPkKey);
         this.gageValidate = gageValidate;
     }
 
-    setCurrentSelectedInspectionCriteria(currentSelectedInspectionCriteria) {
-        let selectedCriteriaIndex = this.inspectionCriteriaListData.findIndex(item => item == currentSelectedInspectionCriteria);
+    setCurrentSelectedInspectionCriteria(currentSelectedInspectionCriteria, inspectionPkKey) {
+        let selectedCriteriaIndex = this.inspectionCriteriaListData.findIndex(item => item[inspectionPkKey] == currentSelectedInspectionCriteria[inspectionPkKey]);
         if (this.inspectionCriteriaListData.length > 0) {
-            if (selectedCriteriaIndex < 1) {
+            if (selectedCriteriaIndex < 0) {
                 this.currentSelectedInspectionCriteria = this.inspectionCriteriaListData[0]
             } else {
-                this.currentSelectedInspectionCriteria = currentSelectedInspectionCriteria;
+                this.currentSelectedInspectionCriteria = this.inspectionCriteriaListData[selectedCriteriaIndex];
             }
         } else {
             this.currentSelectedInspectionCriteria = {};
