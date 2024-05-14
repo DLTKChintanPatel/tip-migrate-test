@@ -77,7 +77,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     assetsRecordedGridConfiguration: TipGridConfig<any>;
     assetsRecordedAuditTrailListGridConfig: TipGridConfig<any>;
     assetsRecordedHistoryGridHelper: GridHelper;
-    inspectionCriteriaGridFirstLaod: boolean;
+    inspectionCriteriaGridFirstLoad: boolean;
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
@@ -492,9 +492,9 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
-            if (e.component.getSelectedRowKeys().length == 0 || this.inspectionCriteriaGridFirstLaod) {
+            if (e.component.getSelectedRowKeys().length == 0 || this.inspectionCriteriaGridFirstLoad) {
                 e.component.selectRows(this.selectedCriteriaList, false);
-                this.inspectionCriteriaGridFirstLaod = false;
+                this.inspectionCriteriaGridFirstLoad = false;
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -725,7 +725,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     openAssetUsageEntry(module: string) {
         this.cancelClicked();
         this.module = module;
-        this.inspectionCriteriaGridFirstLaod = true;
+        this.inspectionCriteriaGridFirstLoad = true;
         if (this.module == "RI") {
             this.setAllDataFromParent(this.inspectionData.riRecord.risn, 'risn', this.inspectionData.riRecord.businessUnit,
                 this.domain.RICriteriaListData, this.riToolUsageData, [],
