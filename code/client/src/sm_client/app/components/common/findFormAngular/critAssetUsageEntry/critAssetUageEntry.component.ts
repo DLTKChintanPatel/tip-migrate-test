@@ -19,6 +19,7 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '.
 import { CritAssetUsageEntryService } from './critAssetUsageEntry.service';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import lodash from 'lodash';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
   selector: 'crit-asset-usage-entry',
@@ -239,8 +240,9 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     }
 
     clickDefaultAll() {
-        this.validateAndSaveToolNumberEntry(true);
-        this.reqToolSatisfied();
+        this.validateAndSaveToolNumberEntry(true).then(() => {
+            this.reqToolSatisfied();
+        });
     }
 
     triggerClickApply(event) {
@@ -252,15 +254,17 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         if (this.isNullOrEmpty(this.toolNumEntry.toolNum) || this.selectedCriteriaList.length == 0) {
             this.messageDialogBoxService.show(this.vari[0].VALID_ASSET_NUMBER_AND_SELECTED_INSPECTION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.validateAndSaveToolNumberEntry();
-            this.reqToolSatisfied();
+            this.validateAndSaveToolNumberEntry().then(() => {
+                this.reqToolSatisfied();
+            });
+            
         }
     }
 
     validateAndSaveToolNumberEntry(defaultAll?) {
         //Check for duplicate entry for this criteria.
         this.toolNumEntry.toolBeingValidated = true;
-        this.validateToolNumber(this.toolNumEntry.toolNum, defaultAll).subscribe(validation => {
+        return firstValueFrom(this.validateToolNumber(this.toolNumEntry.toolNum, defaultAll)).then(validation => {
             this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
             $('#txtToolNumber').focus();
             this.focusId = "txtToolNumber";
@@ -270,7 +274,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                 if (validation.askToContinue) {
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
                         if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.saveToolNumEntered(defaultAll);
+                            return this.saveToolNumEntered(defaultAll);
                         }
                     });
                 } else {
@@ -279,7 +283,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                     this.toolNumEntry.toolNumDesc = "";
                 }
             } else {
-                this.saveToolNumEntered(defaultAll);
+                return this.saveToolNumEntered(defaultAll);
             }
         });
     }
@@ -330,20 +334,21 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
 
 
     saveToolNumEntered(defaultAll) {
-        this.saveToolNumUsage(defaultAll);
-        this.assetsRecordedDataGrid.getGridInstance().refresh();
-        this.inspectionCriteriaDataGrid.getGridInstance().refresh();
-        this.toolNumEntry.toolBeingValidated = false;
-        $('#txtToolNumber').focus();
-        this.toolNumEntry.toolNum = ""; //clear tool entered so the user can scan another tool.
-        this.toolNumEntry.toolNumDesc = "";
+       return this.saveToolNumUsage(defaultAll).then(() => {
+                this.assetsRecordedDataGrid.getGridInstance().refresh();
+                this.inspectionCriteriaDataGrid.getGridInstance().refresh();
+                this.toolNumEntry.toolBeingValidated = false;
+                $('#txtToolNumber').focus();
+                this.toolNumEntry.toolNum = ""; //clear tool entered so the user can scan another tool.
+                this.toolNumEntry.toolNumDesc = "";
+             });
     }
 
     saveToolNumUsage(defaultAll) {
         //add tool to grid.
         let criteriaRecords = defaultAll ? this.inspectionCriteriaListData : this.selectedCriteriaList;
         let currentDbTime: string;
-        this.critAssetUsageEntryService.getCurrentDBTime().subscribe(dbTime => {
+       return  firstValueFrom(this.critAssetUsageEntryService.getCurrentDBTime()).then(dbTime => {
             currentDbTime = dateToFrmtDateDetailed(dbTime.currentDate);
             criteriaRecords.forEach(crit => {
                 let resultToolUsageDTO = {
