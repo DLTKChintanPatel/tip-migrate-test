@@ -268,9 +268,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             "viewingDoc":          false
         };
 
-        this.setupAttachBars(this.causeAttachSettings);
-        this.setupAttachBars(this.correctiveActionAttachSettings);
-        this.setupAttachBars(this.ncDescAttachmentSettings);
+         this.setupAttachBars(this.causeAttachSettings);
+         this.setupAttachBars(this.correctiveActionAttachSettings);
+         this.setupAttachBars(this.ncDescAttachmentSettings);
     }
 
     setEmptyDataSourceIfNullAndDefaultValues(generalView: TipQaUiElement[], NCDrawerView: TipQaUiElement[], popupView: TipQaUiElement[]): void {
@@ -1297,6 +1297,15 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.lookUpUIElementById.get(element).isLocked = readOnlyValue == 'T' ? true : false;
         this.lookUpUIElementById.get(element).forceRequired = forceRequired == 'T' ? true : false;
         this.lookUpUIElementById.get(element).isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
+        if(element.valueOf() == "correctiveActionDescription" || element.valueOf() == "causeDescription") {
+            if(readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
+               this.correctiveActionAttachSettings.isViewOnly = true;
+               this.causeAttachSettings.isViewOnly = true;
+            } else{
+                this.correctiveActionAttachSettings.isViewOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
+                this.causeAttachSettings.isViewOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
+            } 
+        }
     }
 
     enableDisableFields(): void {
@@ -1306,6 +1315,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.setElementState("causeDescription", "F", "O", "F", this.ncType.editCauseDescOnCauseTab);
             this.setElementState("corrCode", "F", "O", this.ncType.fillCaWca, this.ncType.editCaOnCauseTab);
             this.setElementState("correctiveActionDescription", "F", "O", "F", this.ncType.editCaDescOnCauseTab);
+            
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
         }
