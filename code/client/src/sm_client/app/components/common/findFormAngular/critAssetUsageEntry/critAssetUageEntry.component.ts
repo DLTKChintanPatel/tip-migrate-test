@@ -341,28 +341,32 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     saveToolNumUsage(defaultAll) {
         //add tool to grid.
         let criteriaRecords = defaultAll ? this.inspectionCriteriaListData : this.selectedCriteriaList;
-        criteriaRecords.forEach(crit => {
-            let resultToolUsageDTO = {
-                "usageSn":        0,
-                "toolNum":        this.toolNumEntry.toolNum,
-                "toolNumDesc":    this.toolNumEntry.toolNumDesc,
-                "critCode":       crit.critCode,
-                "critType":       crit.critType,
-                "critSn":         crit.critSn,
-                "loginid":        this.userData.loginId,
-                "businessUnit":   this.inspectionBusinessUnit,
-                "reasonModified": 'I',
-                "revision":       1,
-                "dateUsed": dateToFrmtDateDetailed(new Date())
-            };
-            resultToolUsageDTO[this.inspectionSnKey] = this.inspectionSnValue;
-            this.newAssetRecordedData.push(resultToolUsageDTO);
-            this.assetRecordedGridData.push(resultToolUsageDTO);
-            this.allAssetsRecordedData.push(resultToolUsageDTO);
-            this.inspectionCriteriaListData.forEach(critRecord => {
-                if (this.compareCriteria(critRecord, crit) && crit.critRev === critRecord.critRev) {
-                    critRecord.assetsRecorded++;
-                }
+        let currentDbTime: string;
+        this.critAssetUsageEntryService.getCurrentDBTime().subscribe(dbTime => {
+            currentDbTime = dateToFrmtDateDetailed(dbTime.currentDate);
+            criteriaRecords.forEach(crit => {
+                let resultToolUsageDTO = {
+                    "usageSn":        0,
+                    "toolNum":        this.toolNumEntry.toolNum,
+                    "toolNumDesc":    this.toolNumEntry.toolNumDesc,
+                    "critCode":       crit.critCode,
+                    "critType":       crit.critType,
+                    "critSn":         crit.critSn,
+                    "loginid":        this.userData.loginId,
+                    "businessUnit":   this.inspectionBusinessUnit,
+                    "reasonModified": 'I',
+                    "revision":       1,
+                    "dateUsed":       currentDbTime
+                };
+                resultToolUsageDTO[this.inspectionSnKey] = this.inspectionSnValue;
+                this.newAssetRecordedData.push(resultToolUsageDTO);
+                this.assetRecordedGridData.push(resultToolUsageDTO);
+                this.allAssetsRecordedData.push(resultToolUsageDTO);
+                this.inspectionCriteriaListData.forEach(critRecord => {
+                    if (this.compareCriteria(critRecord, crit) && crit.critRev === critRecord.critRev) {
+                        critRecord.assetsRecorded++;
+                    }
+                });
             });
         });
     }
