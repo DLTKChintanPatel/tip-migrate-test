@@ -64,7 +64,7 @@ export class PurchasingDetailCommonController extends BaseComponentController {
     }
 
     setUserCanEditWithCBUMenuAccess(rowData) {
-        let menuAccessMap = this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit];
+        let menuAccessMap = this.domain.businessUnitToMenuItemAcessMap[rowData?.businessUnit];
         this.purchasingDetailService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E" && lodash.get(menuAccessMap, "RIfrmRiPoLineItem2.accessType", "N") == "E";
     }
 

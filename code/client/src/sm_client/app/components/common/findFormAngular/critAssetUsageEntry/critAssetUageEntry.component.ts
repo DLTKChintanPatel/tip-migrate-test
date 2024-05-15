@@ -258,7 +258,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     validateAndSaveToolNumberEntry(defaultAll?) {
         //Check for duplicate entry for this criteria.
         this.toolNumEntry.toolBeingValidated = true;
-        this.validateToolNumber(this.toolNumEntry.toolNum).subscribe(validation => {
+        this.validateToolNumber(this.toolNumEntry.toolNum, defaultAll).subscribe(validation => {
             this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
             $('#txtToolNumber').focus();
             this.focusId = "txtToolNumber";
@@ -282,11 +282,20 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         });
     }
 
-    validateToolNumber(toolNum) {
+    validateToolNumber(toolNum: string, defaultAll: boolean) {
+        let criteriaRecords = [];
+        let assetsRecordedData = [];
+        if (defaultAll) {
+            criteriaRecords = this.inspectionCriteriaListData;
+            assetsRecordedData = this.allAssetsRecordedData;
+        } else {
+            criteriaRecords = this.selectedCriteriaList;
+            assetsRecordedData = this.assetRecordedGridData;
+        }
         let validation: any = {};
         let duplicateFound = false;
-        this.selectedCriteriaList.forEach(criteriaRow => {
-            let dupExits = this.assetRecordedGridData.some(row => {
+        criteriaRecords.forEach(criteriaRow => {
+            let dupExits = assetsRecordedData.some(row => {
                 return (row.toolNum === toolNum) && this.compareCriteria(row, criteriaRow);
             });
             if (dupExits) {
@@ -685,11 +694,11 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     }
 
     setAllDataFromParent(inspectionSnValue, inspectionSnKey, inspectionBusinessUnit, inspectionCriteriaListData,
-        allAssetsRecordedData, requiredAssetListingAllData, currentSelectedInspectionCriteria, gageValidate) {
+        allAssetsRecordedData, requiredAssetListingAllData, currentSelectedInspectionCriteria, gageValidate, inspectionPkKey) {
         this.inspectionSnValue = inspectionSnValue;
         this.inspectionSnKey = inspectionSnKey;
         this.inspectionBusinessUnit = inspectionBusinessUnit;
-        this.inspectionCriteriaListData = inspectionCriteriaListData;
+        this.inspectionCriteriaListData = this.filterCriteriaList(inspectionCriteriaListData, inspectionPkKey);
         this.allAssetsRecordedData = allAssetsRecordedData;
         this.origAllAssetsRecordedData = lodash.cloneDeep(allAssetsRecordedData);
         this.requiredAssetListingAllData = requiredAssetListingAllData;
@@ -702,19 +711,19 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         if (this.module == "RI") {
             this.setAllDataFromParent(this.inspectionData.riRecord.risn, 'risn', this.inspectionData.riRecord.businessUnit,
                 this.domain.RICriteriaListData, this.riToolUsageData, [],
-                this.domain.selectedCriteria, this.domain.riSetup.gageValidate);
+                this.domain.selectedCriteria, this.domain.riSetup.gageValidate, 'riResultPk');
             this.getAllRequiredAssets().subscribe(() => {
                 this.getRequiredToolsGridList();
             });
         } else if (this.module == "IP") {
             this.setAllDataFromParent(this.domain.inspectDetails.ipRec.ipsn, 'ipsn', this.domain.inspectDetails.ipRec.businessUnit,
                 this.domain.inspectDetails.specificCriteriaDTOList, this.domain.inspectDetails.ipToolUsageData, this.domain.inspectDetails.critRequiredTools,
-                this.selectedCriteria, this.domain.inspectDetails.ipTypeObj.gageValidate);
+                this.selectedCriteria, this.domain.inspectDetails.ipTypeObj.gageValidate, 'pk');
             this.inspectionCriteriaListData.forEach(insp => insp.critSn = insp.critSN);
         } else if (this.module == "GT") {
             this.setAllDataFromParent(this.domain.gtCalRecord.gtsn, 'gtsn', this.domain.gtCalRecord.businessUnit,
                 this.domain.toolCriteria, this.domain.gtToolUsageData, this.domain.gtCritRequiredTools,
-                this.selectedCriteria, this.domain.gtType.gageValidate);
+                this.selectedCriteria, this.domain.gtType.gageValidate, 'gtCalResultPk');
         } else {
             return;
         }
@@ -723,11 +732,22 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     }
 
     compareCriteria(crit, row) : boolean {
-        return crit.critCode == row.critCode && crit.critSn == row.critSn && crit.critType == row.critType
-        &&   row.numResultSn === crit.numResultSn;
+        return crit.critCode == row.critCode && crit.critSn == row.critSn && crit.critType == row.critType;
     }
 
     cancelClicked() {
         this.domain.inspectDetails.ipToolUsageData = lodash.cloneDeep(this.origAllAssetsRecordedData);
+    }
+
+    filterCriteriaList(criteriaListData: any, inspectionPkKey: string) {
+        const criteriaMap: Map<number, boolean> = new Map();
+        const uniqueCriteriaList = [];
+        criteriaListData.forEach((criteria) => {
+            if (!criteriaMap.has(criteria[inspectionPkKey])) {
+                criteriaMap.set(criteria[inspectionPkKey], true);
+                uniqueCriteriaList.push(criteria);
+            }
+        });
+        return uniqueCriteriaList;
     }
 }
