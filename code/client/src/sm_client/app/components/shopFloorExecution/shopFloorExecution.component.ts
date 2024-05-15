@@ -12266,7 +12266,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     canCreateActionItem(): boolean {
-        let isRecordViewOnly = this.domain.currentOperationInfo?.isOperationReadOnly ||  
+        let isRecordViewOnly = this.domain.currentOperationInfo?.isActionItemsReadOnly || 
+        this.domain.currentOperationInfo?.woOperationStepRecord?.operationStatus === "C" 
         this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || this.ncWorkFlowFlag;
         return !isNullOrUndefined(this.domain.selectedWorkOrderData) && !this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData)
             && !this.domain.sfeViewOnly && !this.recordEditedActionItem && !isRecordViewOnly;
