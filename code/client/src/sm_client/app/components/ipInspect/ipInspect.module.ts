@@ -38,6 +38,7 @@ import { IpInspectResultModule } from "./ipInspectResult/ipInspectResult.module"
 import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.module";
 import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
+import { IpTypeFindFormModule } from "../common/findFormAngular/ipTypeFindForm/ipTypeFindForm.module";
 
 @NgModule({
     imports: [
@@ -80,7 +81,8 @@ import { DxHtmlEditorModule } from "devextreme-angular";
         IpInspectResultModule,
         TipSfeClockModule,
         TipAttributeDirectivesModule,
-        DxHtmlEditorModule
+        DxHtmlEditorModule,
+        IpTypeFindFormModule,
     ],
     declarations: [IpInspectComponent],
 })

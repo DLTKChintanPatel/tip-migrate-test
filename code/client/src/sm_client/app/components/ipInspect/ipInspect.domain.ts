@@ -37,6 +37,7 @@ import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.comp
 import { SfePwadmin } from '../../common/dataservice/domain/sfePwadmin.model';
 import { ShopFloorOperationInfo } from '../shopFloorExecution/shopFloorExecution.types';
 import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecution.domain';
+import { IpTypeFindFormComponent } from '../common/findFormAngular/ipTypeFindForm/ipTypeFindForm.component';
 
 export type IpDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED"
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "RECORD_CHANGED_CHILD" | "RECORD_CHANGED" | "IP_RECORD_CHANGED" | "IP_RECORD_SAVE"
@@ -176,6 +177,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
     itemMasterControlForm = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
     stepOrderFindForm = new LazyLoadedChildHelper<StepOrderFindFormComponent>();
+    ipTypeFindForm = new LazyLoadedChildHelper<IpTypeFindFormComponent>();
     preventIPInspectionCreation: boolean;
     preventIPInspectionCompletion: boolean;
     clockState: any;
