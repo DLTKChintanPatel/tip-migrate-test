@@ -799,6 +799,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 if (result.message) {
                     hideModal("#selectBU");
                     hideModal("#buChangeFailed");
+                    this.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.angularDataService.getUser().setUserData(result);
                     console.log("NEW Dataservice user Data", this.angularDataService.getUser().getUserData());
