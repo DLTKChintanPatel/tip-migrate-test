@@ -708,6 +708,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.domain.unassigned = [];
         this.previousOpCode = null;
         this.previousPartNumber = null;
+        this.preventIpTypeValiadtion = false;
         if ( this.domain.locus == 'SFE' ) {
             woInfo = this.domain.woInfo;
             step = this.domain.step;
