@@ -40,6 +40,7 @@ import { IPInspectDetailRequestDTO } from "../../common/dataservice/dto/iPInspec
 import { LocationFactoryRelDTO } from "../../common/dataservice/dto/locationFactoryRelDTO.model";
 import { LocationCodeListRequestDTO } from "../../common/dataservice/dto/locationCodeListRequestDTO.model";
 import { InspectionSaveCritDTO } from "../../common/dataservice/dto/inspectionSaveCritDTO.model";
+import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
 import { ipTypeFindFormEvent } from "../common/findFormAngular/ipTypeFindForm/ipTypeFindForm.component";
 import { IpType } from "../../common/dataservice/domain/ipType.model";
 import { LoadLayoutRequestDTO } from "../../common/dataservice/dto/loadLayoutRequestDTO.model";
@@ -126,6 +127,7 @@ export class IpInspectCommonController extends BaseComponentController {
     previousTypeCode: string;
     preventIpTypeValiadtion: boolean;
     showLimitedRecord: boolean;
+    recordLockIsProcessing: boolean = false;
 
     constructor(public name: string, public domain: IpInspectDomain, public ipInspectService: IpInspectService,
         public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
@@ -527,7 +529,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
                 this.notificationService.unsubscribe("IP" + record.ipsn + this.userData.businessUnit, this);
             }
-            this.notificationService.subscribe("IP" + record.ipsn + this.userData.businessUnit, this);
+            this.manageSubscription("IP" + record.ipsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
         }
     }
 
@@ -829,7 +831,19 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
 
-    lockRecord ( lockSn? ) {
+    lockRecord(lockedSn?): Promise<RecordLockStatusDTO> {
+        if (lockedSn && this.domain.lockedSn != lockedSn && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;            
+            return this.lockIpRecord(lockedSn).then((result) => {
+                this.recordLockIsProcessing = false;
+                return result;
+            });
+        } else {
+            return Promise.resolve(null);
+        }
+    }
+
+    lockIpRecord ( lockSn? ): Promise<RecordLockStatusDTO> {
         if (lockSn) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
@@ -859,8 +873,9 @@ export class IpInspectCommonController extends BaseComponentController {
                         this.updateLockStatus(0, true);
                     }
                     return result.lockStatus;
+                } else {
+                    return null;
                 }
-                return null;
             });
         }
     }

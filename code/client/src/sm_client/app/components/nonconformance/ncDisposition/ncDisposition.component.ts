@@ -907,10 +907,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     dataModified(): void {
         if (this.ncRecord.ncsn && !this.dataLoading && !this.navigateBtnClick) {
             this.domain.isNcUpdating = true;
-            //Lock the record
-            if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
-                super.lockNc(this.ncRecord.ncsn);
-            }
+            this.lockNcRecord(this.ncRecord.ncsn);
         }
         setTimeout(() => {
             this.navigateBtnClick = false;
@@ -3732,12 +3729,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                                 if (data.lockedBy != this.userData.loginId) {
                                     this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
                                     this.displayErrorMessage();
-                                    this.displayErrorMessage();
                                 }
                             } else {
-                                if (this.notificationService) {
-                                    this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
-                                }
+                                this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                             }
                         }
                     });
@@ -5035,7 +5029,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let standardDispoMemoReqDto: MemoRequestDTO = {
             "moduleType":   "NC",
             "rStatus":      "A",
-            "mtsn":         selectedRowData.standardDispMtsn || selectedRowData.standardDispMtsn,
+            "mtsn":         selectedRowData.standDispMtsn || selectedRowData.standardDispMtsn,
             "businessUnit": selectedRowData.businessUnit
         };
 

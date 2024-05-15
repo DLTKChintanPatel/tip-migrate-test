@@ -458,7 +458,7 @@ public class WorkOrderService {
         specificInstruction.setOperationCode(operation);
         specificInstruction.setrStatus("A");
         specificInstruction.setWorkOrder(workOrder);
-        SpecificInstructionQueryResponseDTO specificInstructions = shopFloorDAO.getSpecificInstructionQueryResult(specificInstruction, businessUnitList);
+        SpecificInstructionQueryResponseDTO specificInstructions = shopFloorDAO.getSpecificInstructionList(specificInstruction, businessUnitList);
         boolean specInstHasDataSegment = false;
         if(specificInstructions != null) {
             for (SnSpecInstructions snSpecInstruction : specificInstructions.getSpecificInstructionList()) {

@@ -1491,20 +1491,57 @@ public class DMDocumentDAO extends BaseDAO {
     public DmChildDocs getDMChildUseGroup ( String businessUnit, Long dmsn, String docRev ) {
         Session session = sessionFactory.getCurrentSession();
 
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
-        conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
+        DmChildDocs response = null;
 
-        List<DmChildDocs> dmChildDocs = queryList(DmChildDocs.class, conditions, session);
+        //List<QueryCondition> conditions = new ArrayList<>();
+        //conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        //conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        //conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
+        //List<DmChildDocs> dmChildDocs = queryList(DmChildDocs.class, conditions, session);
+
+        //TODO: 2098048: Web is not setting child document docRev value correctly, so we cannot use it
+        //Web is also not setting the child document CHILD_USE_GROUP value correctly.  The query below will
+        //get the DM_CHILD_DOCS table records with the highest non-web default (23) value for the CHILD_USE_GROUP
+        //as well as the records with the web default value of 23. We need to do this to support our legacy customers
+        //until we are able to correct the way web handles child documents so we can revert back to using the docRev
+        //to get the desired CHILD_USE_GROUP value.
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append("Select * \n");
+        sb.append("From DM_CHILD_DOCS \n");
+        sb.append("Where DMSN = :dmsn \n");
+        sb.append("And BUSINESS_UNIT = :businessUnit \n");
+        sb.append("And CHILD_USE_GROUP In \n");
+        sb.append("((Select MAX(CHILD_USE_GROUP) \n");
+        sb.append("From DM_CHILD_DOCS \n");
+        sb.append("Where DMSN = :dmsn \n");
+        sb.append("And BUSINESS_UNIT = :businessUnit \n ");
+        sb.append("And CHILD_USE_GROUP <> 23), 23) \n");
+        sb.append("Order By CHILD_USE_GROUP DESC ");
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( DmChildDocs.class );
+
+        query.setParameter( "businessUnit", businessUnit );
+        query.setParameter( "dmsn", dmsn );
+
+        List<DmChildDocs> dmChildDocs = query.list();
         if(!dmChildDocs.isEmpty()) {
-            return dmChildDocs.get(0);
+            response = dmChildDocs.get(0);
+            DmChildDocs nonWebDefaultValue = null;
+            if (response.getChildUseGroup() == 23) {
+                nonWebDefaultValue = dmChildDocs.stream().filter(record -> record.getChildUseGroup() != 23).findFirst().orElse(null);
+            }
+            if (nonWebDefaultValue != null) {
+                return nonWebDefaultValue;
+            } else {
+                return response;
+            }
         } else {
-            return null;
+            return response;
         }
     }
 
-    public List<DMLowerLevelDocumentResponseDTO> getDMLowerLevelDocuments ( String businessUnit, Long dmsn, String loginId, boolean showAllDocs, List<String> businessUnitList ) {
+    public List<DMLowerLevelDocumentResponseDTO> getDMLowerLevelDocuments ( String businessUnit, Long dmsn, String loginId, Long dmChildUseGroup, boolean showAllDocs, List<String> businessUnitList ) {
 
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( "SELECT C.DMSN, \n" );
@@ -1554,7 +1591,13 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "AND x.BUSINESS_UNIT = R.BUSINESS_UNIT \n" );
         sb.append( "AND x.DOC_REV = R.DOC_REV) \n" );
         sb.append( "LEFT JOIN DM_DOCUMENT_HIST D \n");
-        sb.append( "ON (C.BUSINESS_UNIT = D.BUSINESS_UNIT AND C.CHILD_DMSN = D.DMSN AND C.CHILD_DOC_REV = D.DOC_REV ),\n");
+        sb.append( "ON (C.BUSINESS_UNIT = D.BUSINESS_UNIT AND C.CHILD_DMSN = D.DMSN AND C.CHILD_DOC_REV = D.DOC_REV ) \n");
+        sb.append( "AND D.DM_DOCUMENT_HIST_PK = \n");
+        sb.append( "(SELECT MAX (DM_DOCUMENT_HIST_PK) \n");
+        sb.append( "FROM DM_DOCUMENT_HIST x \n");
+        sb.append( "WHERE     x.DMSN = D.DMSN \n");
+        sb.append( "AND x.BUSINESS_UNIT = D.BUSINESS_UNIT \n");
+        sb.append( "AND x.DOC_REV = D.DOC_REV), \n");
         sb.append( "DM_TYPE  T \n" );
         sb.append( "WHERE  T.DM_TYPE_CODE = D.DM_TYPE_CODE \n" );
         sb.append( "AND T.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) \n" );
@@ -1586,6 +1629,9 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "AND ( (D.DM_STATUS <> 'VD')) \n" );
         sb.append( "AND (C.DMSN = :DMSN) \n" );
         sb.append( "AND (C.BUSINESS_UNIT = :BUSINESS_UNIT) \n" );
+        //TODO 2098048: Web is not populating the CHILD_USE_GROUP correctly, so we need to get data for the passed in
+        //value as well as the web default value of 23 until the data is corrected.
+        sb.append( "AND (C.CHILD_USE_GROUP IN(:DM_CHILD_USE_GROUP, 23)) \n" );
         sb.append(" ORDER BY R.DATE_RELEASED DESC \n");
 
         Session session = sessionFactory.getCurrentSession();
@@ -1594,6 +1640,7 @@ public class DMDocumentDAO extends BaseDAO {
         query.setParameter( "LOGIN_ID", loginId );
         query.setParameter( "DMSN", dmsn );
         query.setParameter( "BUSINESS_UNIT_LIST", businessUnitList );
+        query.setParameter( "DM_CHILD_USE_GROUP", dmChildUseGroup );
 
         //Execute query and get lowerLevelResponseDTO:
         List<Object[]> queryResponseList = query.list();
@@ -1930,6 +1977,13 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("inner join dm_document d2 on d2.dmsn = chd.child_dmsn and d2.business_unit = chd.business_unit \n");
         sql.append("WHERE chd.DMSN = :dmsn \n");
         sql.append("and chd.BUSINESS_UNIT= :bu \n");
+        //TODO 2098048: Web is not populating the CHILD_USE_GROUP correctly, so we need to get the max value that is not
+        // using the web default of 23 and any records with the web default of 23 until the data is corrected.
+        sql.append("and chd.child_use_group in \n");
+        sql.append("  ((select max(child_use_group) \n");
+        sql.append("  from DM_CHILD_DOCS x \n");
+        sql.append("  where x.dmsn = doc.dmsn \n");
+        sql.append("  and x.business_unit = doc.business_unit and CHILD_USE_GROUP <> 23), 23) \n");
         sql.append("ORDER BY chd.DMSN \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -2975,8 +3029,15 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(" and doc.dm_status = 'WR' \n");
         }
         sql.append("and d2.dm_status not in ('WR', 'REL') \n");
+        //TODO 2098048: Web is not populating the CHILD_USE_GROUP correctly, so we need to get the max value that is not
+        // using the web default of 23 and any records with the web default of 23 until the data is corrected.
         sql.append("and (chd.BUSINESS_UNIT=:BU)\n"
                 + "and CHD.OWNED_BY_PARENT = 'T'"
+                + "and chd.child_use_group In \n"
+                + "  ((select max(child_use_group) \n"
+                + "  from DM_CHILD_DOCS x \n"
+                + "  where x.dmsn = doc.dmsn\n"
+                + "  and x.business_unit = doc.business_unit and CHILD_USE_GROUP <> 23), 23)\n"
                 + "ORDER BY chd.DMSN");
 
         Session session = sessionFactory.getCurrentSession();

@@ -552,8 +552,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                                         //Only two fields are editable in screen
                                         this.setScreenViewOnly();
                                         if (data.lockedBy != this.userData.loginId) {
-                                            this.riInspectInspectWarningData = this.generateRecordLockInfoMessage(data);
-                                            this.showWarningMessages(data.message);
+                                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                            this.showWarningMessages(this.warningMessage);
                                         }
                                     } else {
                                         this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
@@ -867,11 +867,16 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     } else if (e.dataField == "measure") {
                         e.editorOptions.onKeyDown = (args) => {
                             if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
-                                e.row.data.measure = parseFloat(args.event.target.value);
+                                const parsedVal = parseFloat(args.event.target.value);
+                                const isValueChanged = (e.row.data.measure != parsedVal);                                
+                                e.row.data.measure = parsedVal;
                                 if (isNaN(e.row.data.measure)) {
                                     e.row.data.measure = null;
                                 }
-                                this.dataModified();
+                                if (isValueChanged) {
+                                    this.dataModified();
+                                    e.editorOptions.onValueChanged({ value: args.event.target.value });
+                                }
                                 this.calculatePassFailQty(e.row.data);
                                 this.handleKeys(e, args);
                             }
@@ -1628,7 +1633,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     dataModified() {
         this.domain.setFlagChange(true);
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.domain.lockedSn != this.domain.currentSelectedRI.risn) {
-            super.lockRecord(this.domain.currentSelectedRI.risn);
+            this.lockRiRecord(this.domain.currentSelectedRI.risn);
         }
     }
 

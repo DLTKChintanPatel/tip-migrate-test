@@ -637,7 +637,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         let rskRecord: ExtendedRskRecord = this.domain.getRskRecord();
         let rskType: RskTypeHist = lodash.cloneDeep(this.domain.rskData.rskType);
         if (!isNullOrEmpty(rskRecord.rsksn)) {
-            this.lockRsk(rskRecord.rsksn).then(() => {
+            this.lockRskRecord(rskRecord.rsksn).then(() => {
                 if (this.getRecordLockedInCurrentSession() == rskRecord.rsksn) {
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(rskRecord.rskSupplier, rskRecord.siteCode, true, true, true);
                     this.reassignFindFormSettings = {
@@ -739,7 +739,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.requireGroupForProcess = false;
             let rsksn: number = this.domain.getRskRecord().rsksn;
-            this.lockRsk(rsksn);
+            this.lockRskRecord(rsksn);
             let params: RskProcessStatusRequestDTO = {
                 "rsksn":             rsksn,
                 "businessUnit":      this.userData.businessUnit,
