@@ -24,7 +24,6 @@ import { GItemMaster } from '../../common/dataservice/domain/gItemMaster.model';
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import angular from 'angular';
 import { firstValueFrom } from '../../utils/observableUtils';
 
 
@@ -587,7 +586,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         this.domain.screenIsViewOnly = false;
                         if(this.domain.workInstructions.specificInstructionsIndex !== null){
                             this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex];
-                            this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
+                            this.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(this.domain.workInstructions.specificInstructions);
                         }
                         this.getInstructionText().then(()=>{
                             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.uiRouter.globals.current.name, {}, { "reload": this.tipSharedService.uiRouter.globals.current.name });
@@ -613,7 +612,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                             this.domain.workInstructions.recordEdited = false;
                             data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
                             this.domain.workInstructions.specificInstructionsText = data.memoHtml;
-                            this.domain.workInstructions.specificInstructionsHeaderText = angular.copy(this.domain.workInstructions.specificInstructionsText);
+                            this.domain.workInstructions.specificInstructionsHeaderText = lodash.cloneDeep(this.domain.workInstructions.specificInstructionsText);
                         }
                     });
             } else {
