@@ -9,8 +9,7 @@ import {TipQaUiElement} from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {
     dateToFrmtDateDetailed,
     dateToFrmtDateDetailedWithoutAmPm,
-    frmtDateToDate,
-    frmtDateToDateWithoutTime
+    frmtDateToDate
 } from "../../utils/dateUtils";
 import {TipAttachmentBarComponent, TipAttachmentSettings} from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {IpTypeParamsDomain} from "../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
@@ -34,7 +33,6 @@ import { IpCustomData } from "../../common/dataservice/domain/ipCustomData.model
 import { AttachmentCopyRequestDTO } from "../../common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { NcWorkflowHoldStatusRequestDTO } from "../../common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
 import { SaveInspectionRowRequestDTO } from "../../common/dataservice/dto/saveInspectionRowRequestDTO.model";
-import { map } from "rxjs/operators";
 import { GetGWorkOrderOperationStepsListRequestDTO } from "../../common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 import { WorkCenterFindFormEvent } from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
@@ -46,6 +44,13 @@ import { ipTypeFindFormEvent } from "../common/findFormAngular/ipTypeFindForm/ip
 import { IpType } from "../../common/dataservice/domain/ipType.model";
 import { LoadLayoutRequestDTO } from "../../common/dataservice/dto/loadLayoutRequestDTO.model";
 import { LoadLayoutResponseDTO } from "../../common/dataservice/dto/loadLayoutResponseDTO.model";
+import { AlternatePartFindFormEvent } from "../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
+import { CustomerFindFormEvent } from "../common/findFormAngular/customerFindForm/customerFindForm.component";
+import { fracasIdentifierFindFormEvent } from "../common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.component";
+import { LoginIdFindFormEvent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { PartCriticalityFindFormEvent } from "../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
+import { ProductGroupFindFormEvent } from "../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import { ProductSubGroupFindFormEvent } from "../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -85,7 +90,7 @@ export class IpInspectCommonController extends BaseComponentController {
     unassigned: string[];
     lotCode: string;
     heatCode: string;
-    createView: any;
+    createView: TipQaUiElement[];
     resP: any;
     traceBySerialGridData: any[];
     customElementData: any;
@@ -911,6 +916,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     }
                     this.domain.inspectDetails.ipRec.orderDate = lodash.get( this.domain.inspectDetails.ipRec,"orderDate",null) != null ? frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate).toString(): null;
                     this.domain.inspectDetails.ipRec.dueDate = lodash.get( this.domain.inspectDetails.ipRec,"dueDate",null) != null ? frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate).toString(): null;
+                    this.domain.inspectDetails.ipRec.scope = "ipInspectIdent";
                     this.domain.origDetails  = lodash.cloneDeep( this.domain.inspectDetails);
                     this.domain.ipDto = this.domain.inspectDetails;
                     this.domain.ipDtoOrig = this.domain.origDetails;
@@ -1954,7 +1960,7 @@ export class IpInspectCommonController extends BaseComponentController {
                         let uiLayoutObj = JSON.parse( result.layoutObject );
                         if ( uiLayoutObj ) {
                             $log.info( "Loading custom layout from server" );
-                            let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView ]);
+                            let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
                             let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.createView, this.adminDrawerView ]);
                             if (uiLayoutObj.criticalView) {
                                 this.createView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.createView, allSavedElements, allDefaultElements);
@@ -2016,8 +2022,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 "drawRedBorder":  false,
                 "dataSource": this.newRec,
                 "bindValue":      "lotQty",
-                "min":            1,
-                "max":            9999999999
+                "numMinValue":    1,
+                "numMaxValue":    9999999999
             },
             {
                 "id":                "iptype",
@@ -2042,7 +2048,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "drawRedBorder":  false,
                 "dataSource": this.newRec,
                 "bindValue":      "hostOrderNumber",
-                "maxlength":      "130"
+                "maxlength":      130
             },
             {
                 "id":                "workOrder",
@@ -2055,7 +2061,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "dataSource":    this.newRec,
                 "bindValue":         "workOrder",
                 "ngClickEvent":  this.openWorkOrderFind.bind(this),
-                "maxlength":         "50",
+                "maxlength":     50,
                 "ngChangeEvent": this.workOrderChanged.bind(this),
                 "ngBlurEvent":   this.getWorkOrderData.bind(this)
             },
@@ -2071,7 +2077,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":        "partNumber",
                 "ngClickEvent": this.openPartFind.bind(this),
                 "ngBlurEvent":  this.partSubLoad.bind(this),
-                "maxlength":        "50"
+                "maxlength":        50
             },
             {
                 "id":             "partDesc",
@@ -2094,7 +2100,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "drawRedBorder":  false,
                 "dataSource": this.newRec,
                 "bindValue":      "partRevision",
-                "maxlength":      "20"
+                "maxlength":      20
             },
             {
                 "id":                "operationCode",
@@ -2109,7 +2115,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "ngBlurEvent":   this.getOperationCodeData.bind(this),
                 "ngClickEvent":  this.openOperationCodeFindForm.bind(this),
                 "ngChangeEvent": this.operationCodeChanged.bind(this),
-                "maxlength":         "15"
+                "maxlength":     15
             },
             {
                 "id":                "stepOrder",
@@ -2124,7 +2130,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "ngClickEvent":  this.openStepSubStepFindForm.bind(this),
                 "ngChangeEvent": this.operationStepChanged.bind(this),
                 "ngBlurEvent":   this.opStepBlurred.bind(this),
-                "maxlength":         "10"
+                "maxlength":     10
             },
             {
                 "id":                "stepOrderSub",
@@ -2139,7 +2145,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "ngClickEvent":  this.openStepSubStepFindForm.bind(this),
                 "ngChangeEvent": this.operationStepChanged.bind(this),
                 "ngBlurEvent":   this.opStepBlurred.bind(this),
-                "maxlength":         "10"
+                "maxlength":     10
             },
             {
                 "id":               "project",
@@ -2153,7 +2159,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":        "project",
                 "ngClickEvent": this.openProjectFind.bind(this),
                 "ngBlurEvent":  this.getProjectData.bind(this),
-                "maxlength":        "50"
+                "maxlength":        50
             },
             {
                 "id":               "contract",
@@ -2166,7 +2172,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "dataSource":   this.newRec,
                 "bindValue":        "contract",
                 "ngClickEvent": this.openContractFind.bind(this),
-                "maxlength":        "130"
+                "maxlength":        130
             },
             {
                 "id":               "workCenter",
@@ -2179,7 +2185,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "dataSource":   this.newRec,
                 "bindValue":        "workCenter",
                 "ngClickEvent": this.openWorkCenterFind.bind(this),
-                "maxlength":        "30"
+                "maxlength":        30
             },
             {
                 "id":               "location",
@@ -2193,7 +2199,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":        "location",
                 "ngClickEvent": this.openLocationFind.bind(this),
                 "ngBlurEvent":  this.locationCodeOrFactoryCodeChanged.bind(this),
-                "maxlength":        "60"
+                "maxlength":        60
             },
             {
                 "id":             "drawingRev",
@@ -2205,7 +2211,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "drawRedBorder":  false,
                 "dataSource": this.newRec,
                 "bindValue":      "drawingRev",
-                "maxlength":      "10"
+                "maxlength":      10
             },
             {
                 "id":               "factoryCode",
@@ -2219,7 +2225,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":        "factoryCode",
                 "ngClickEvent": this.openFactoryFind.bind(this),
                 "ngBlurEvent":  this.locationCodeOrFactoryCodeChanged.bind(this),
-                "maxlength":        "10"
+                "maxlength":        10
             },
             {
                 "id":               "programCode",
@@ -2232,7 +2238,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "dataSource":   this.newRec,
                 "bindValue":        "programCode",
                 "ngClickEvent": this.openProgramFind.bind(this),
-                "maxlength":        "20"
+                "maxlength":        20
             },
             {
                 "id":               "warehouse",
@@ -2245,7 +2251,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "dataSource":   this.newRec,
                 "bindValue":        "warehouse",
                 "ngClickEvent": this.openWarehouseFind.bind(this),
-                "maxlength":        "8"
+                "maxlength":        8
             },
             {
                 "id":                "reinspect",
@@ -2269,7 +2275,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "drawRedBorder":  false,
                 "dataSource": this.newRec,
                 "bindValue":      "salesOrderNumber",
-                "maxlength":      "20"
+                "maxlength":      20
             },
             {
                 "id":             "salesOrderLineNumber",
@@ -2281,7 +2287,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "drawRedBorder":  false,
                 "dataSource": this.newRec,
                 "bindValue":      "salesOrderLineNumber",
-                "maxlength":      "10"
+                "maxlength":      10
             },
         ];
         this.adminDrawerView = [
@@ -2308,20 +2314,19 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":         "inspStatus",
 
             },
-            // {
-            //     "id":                "partCriticalityCode",
-            //     "maxlength":         15,
-            //     "elementType":       "searchableinput",
-            //     "displayLabelID":    "PART_CRITICALITY",
-            //     "isVisible":         true,
-            //     "isReadOnly":        false,
-            //     "isRequired":        false,
-            //     "drawRedBorder":     false,
-            //     "dataSource":    this.newRec,
-            //     "bindValue":         "partCriticalityCode",
-            //
-            //     "ngClickEvent":  this.openPartCriticalityFindForm.bind(this)
-            // },
+            {
+                "id":             "partCriticalityCode",
+                "maxlength":      15,
+                "elementType":    "searchableinput",
+                "displayLabelID": "PART_CRITICALITY",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     this.newRec,
+                "bindValue":      "partCriticalityCode",
+                "ngClickEvent":   this.openPartCriticalityFindForm.bind(this)
+            },
             {
                 "id":                "commRefNum",
                 "maxlength":         81,
@@ -2349,34 +2354,33 @@ export class IpInspectCommonController extends BaseComponentController {
                 "ngClickEvent":  this.openPartGroupFind.bind(this),
 
             },
-            // {
-            //     "id":                "productGroup",
-            //     "elementType":       "searchableinput",
-            //     "displayLabelID":    "PRODUCT_GROUP",
-            //     "isVisible":         true,
-            //     "isReadOnly":        false,
-            //     "isRequired":        false,
-            //     "drawRedBorder":     false,
-            //     "dataSource":    this.newRec,
-            //     "bindValue":         "productGroup",
-            //     "ngClickEvent":  this.openProdGroupFind.bind(this),
-            //
-            //     "maxlength":         16
-            // },
-            // {
-            //     "id":                "productSubgroup",
-            //     "maxlength":         10,
-            //     "elementType":       "searchableinput",
-            //     "displayLabelID":    "PRODUCT_SUB_GROUP",
-            //     "isVisible":         true,
-            //     "isReadOnly":        false,
-            //     "isRequired":        false,
-            //     "drawRedBorder":     false,
-            //     "dataSource":    this.newRec,
-            //     "bindValue":         "productSubgroup",
-            //     "ngClickEvent":  this.openProdSubGroupFind.bind(this),
-            //
-            // },
+            {
+                "id":             "productGroup",
+                "elementType":    "searchableinput",
+                "displayLabelID": "PRODUCT_GROUP",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     this.newRec,
+                "bindValue":      "productGroup",
+                "ngClickEvent":   this.openProdGroupFind.bind(this),
+                "maxlength":         16
+            },
+            {
+                "id":             "productSubgroup",
+                "maxlength":      10,
+                "elementType":    "searchableinput",
+                "displayLabelID": "PRODUCT_SUB_GROUP",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     this.newRec,
+                "bindValue":      "productSubgroup",
+                "ngClickEvent":   this.openProdSubGroupFind.bind(this),
+            
+            },
             {
                 "id":                "currentOperation",
                 "elementType":       "input",
@@ -2413,49 +2417,46 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":         "drawingNumber",
 
             },
-            // {
-            //     "id":                "customerNumber",
-            //     "maxlength":         30,
-            //     "elementType":       "searchableinput",
-            //     "displayLabelID":    "CUSTOMER_NUM",
-            //     "isVisible":         true,
-            //     "isReadOnly":        false,
-            //     "isRequired":        false,
-            //     "drawRedBorder":     false,
-            //     "dataSource":    this.newRec,
-            //     "bindValue":         "customerNumber",
-            //     "ngClickEvent":  this.openCustomerFind.bind(this),
-            //
-            // },
-            // {
-            //     "id":                "fracasIdentifier",
-            //     "maxlength":         15,
-            //     "elementType":       "searchableinput",
-            //     "displayLabelID":    "FRACAS_IDENTIFIER",
-            //     "isVisible":         true,
-            //     "isReadOnly":        false,
-            //     "isRequired":        false,
-            //     "drawRedBorder":     false,
-            //     "dataSource":    this.newRec,
-            //     "bindValue":         "fracasIdentifier",
-            //
-            //     "ngClickEvent":  this.openFracasIdentifierFindForm.bind(this)
-            // },
-            // {
-            //     "id":                "partPlanner",
-            //     "maxlength":         12,
-            //     "elementType":       "searchableinput",
-            //     "displayLabelID":    "PLANNER",
-            //     "isVisible":         true,
-            //     "isReadOnly":        false,
-            //     "isRequired":        false,
-            //     "drawRedBorder":     false,
-            //     "dataSource":    this.newRec,
-            //     "bindValue":         "partPlanner",
-            //     "ngClickEvent":  this.findPlanner.bind(this),
-            //
-            //
-            // },
+            {
+                "id":             "customerNumber",
+                "maxlength":      30,
+                "elementType":    "searchableinput",
+                "displayLabelID": "CUSTOMER_NUM",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     this.newRec,
+                "bindValue":      "customerNumber",
+                "ngClickEvent":   this.openCustomerFind.bind(this),
+            
+            },
+            {
+                "id":             "fracasIdentifier",
+                "maxlength":      15,
+                "elementType":    "searchableinput",
+                "displayLabelID": "FRACAS_IDENTIFIER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     this.newRec,
+                "bindValue":      "fracasIdentifier",
+                "ngClickEvent":  this.openFracasIdentifierFindForm.bind(this)
+            },
+            {
+                "id":             "partPlanner",
+                "maxlength":      12,
+                "elementType":    "searchableinput",
+                "displayLabelID": "PLANNER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":   false,
+                "dataSource":     this.newRec,
+                "bindValue":      "partPlanner",
+                "ngClickEvent":   this.findPlanner.bind(this),
+            },
             {
                 "id":                "orderDate",
                 "elementType":       "date",
@@ -2498,35 +2499,33 @@ export class IpInspectCommonController extends BaseComponentController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "startedBy",
-                "elementType":             "input",
-                "displayLabelID":          "STARTED_BY",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
+                "id":                  "startedBy",
+                "elementType":         "input",
+                "displayLabelID":      "STARTED_BY",
+                "isVisible":           true,
+                "isReadOnly":          false,
+                "isRequired":          false,
+                "drawRedBorder":       false,
                 "dataSource":          this.newRec,
-                "bindValue":               "startedBy",
-
-                "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownStartedBy"
+                "bindValue":           "startedBy",
+                "isDrilldown":         true,
+                "drilldownClickEvent": this.drilldownStartedBy.bind(this)
             },
-            // {
-            //     "id":                      "workSupervisor",
-            //     "maxlength":               8,
-            //     "elementType":             "searchableinput",
-            //     "displayLabelID":          "WORK_SUPERVISOR",
-            //     "isVisible":               true,
-            //     "isReadOnly":              false,
-            //     "isRequired":              false,
-            //     "drawRedBorder":           false,
-            //     "dataSource":          this.newRec,
-            //     "bindValue":               "workSupervisor",
-            //     "ngClickEvent":        this.findSuper.bind(this),
-            //
-            //     "isDrilldown":             true,
-            //     "drilldownClickEventName": "drilldownWorkSupervisor",
-            // },
+            {
+                "id":                  "workSupervisor",
+                "maxlength":           8,
+                "elementType":         "searchableinput",
+                "displayLabelID":      "WORK_SUPERVISOR",
+                "isVisible":           true,
+                "isReadOnly":          false,
+                "isRequired":          false,
+                "drawRedBorder":       false,
+                "dataSource":          this.newRec,
+                "bindValue":           "workSupervisor",
+                "ngClickEvent":        this.findSuper.bind(this),
+                "isDrilldown":         true,
+                "drilldownClickEvent": this.drilldownWorkSupervisor.bind(this),
+            },
             {
                 "id":                "mfgProcessRef",
                 "elementType":       "input",
@@ -2539,32 +2538,32 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":         "mfgProcessRef",
 
             },
-            // {
-            //     "id":                "mfgPartNumber",
-            //     "maxlength":         50,
-            //     "elementType":       "searchableinput",
-            //     "displayLabelID":    "MFG_PART_NUMBER",
-            //     "isVisible":         true,
-            //     "isReadOnly":        false,
-            //     "isRequired":        false,
-            //     "drawRedBorder":     false,
-            //     "dataSource":    this.newRec,
-            //     "bindValue":         "mfgPartNumber",
-            //     "ngClickEvent":  this.openMfgPartFindForm.bind(this)
-            // },
-            // {
-            //     "id":                "supplierPartNumber",
-            //     "maxlength":         50,
-            //     "elementType":       "searchableinput",
-            //     "displayLabelID":    "SUPPLIER_PART_NUMBER",
-            //     "isVisible":         true,
-            //     "isReadOnly":        false,
-            //     "isRequired":        false,
-            //     "drawRedBorder":     false,
-            //     "dataSource":    this.newRec,
-            //     "bindValue":         "supplierPartNumber",
-            //     "ngClickEvent":  this.openSupPartFindForm.bind(this)
-            // },
+            {
+                "id":             "mfgPartNumber",
+                "maxlength":      50,
+                "elementType":    "searchableinput",
+                "displayLabelID": "MFG_PART_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     this.newRec,
+                "bindValue":      "mfgPartNumber",
+                "ngClickEvent":   this.openMfgPartFindForm.bind(this)
+            },
+            {
+                "id":             "supplierPartNumber",
+                "maxlength":      50,
+                "elementType":    "searchableinput",
+                "displayLabelID": "SUPPLIER_PART_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     this.newRec,
+                "bindValue":      "supplierPartNumber",
+                "ngClickEvent":   this.openSupPartFindForm.bind(this)
+            },
             {
                 "id":             "projectDesc",
                 "elementType":    "input",
@@ -4025,6 +4024,189 @@ export class IpInspectCommonController extends BaseComponentController {
                 $log.warn("Unknown Tolernace type when evaluating new measurement.");
         }
         return measurementPass;
+    }
+
+    valChanged(): void {
+        this.domain.setFlagChange( true );
+        if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.lockedSn != this.domain.inspectDetails.ipRec.ipsn) {
+            this.lockRecord(this.domain.inspectDetails.ipRec.ipsn);
+        }
+    }
+
+    openPartCriticalityFindForm(event?: Event, element?: TipQaUiElement): void {
+        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.partCriticalityCodeFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        });
+    }
+
+    partCriticalityFindFormGridClickOK(selectedRows: PartCriticalityFindFormEvent): void {
+        if (selectedRows && selectedRows[0].partCriticalityCode) {
+            if (this.domain.eventScope == "ipCreateModal") {
+                this.newRec.partCriticalityCode = selectedRows[0].partCriticalityCode;;
+            } else {
+                this.domain.inspectDetails.ipRec.partCriticalityCode = selectedRows[0].partCriticalityCode;;
+                this.valChanged();
+            }
+        }
+    }
+
+    openProdGroupFind(event?: Event, element?: TipQaUiElement): void {
+        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.productGroupFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        });
+    }
+
+    productGroupFindFormGridClickOK(selectedRows: ProductGroupFindFormEvent): void {
+        if (selectedRows && selectedRows.length > 0) {
+            if (this.domain.eventScope == "ipCreateModal") {
+                this.newRec.productGroup = selectedRows[0].productGroup;;
+            } else {
+                this.domain.inspectDetails.ipRec.productGroup = selectedRows[0].productGroup;;
+                this.valChanged();
+            }
+        }
+    }
+
+    openProdSubGroupFind(event?: Event, element?: TipQaUiElement): void {
+        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.productSubGroupFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        });
+    }
+
+    productSubGroupFindFormGridClickOK(selectedRows: ProductSubGroupFindFormEvent): void {
+        if (selectedRows && selectedRows.length > 0) {
+            if (this.domain.eventScope == "ipCreateModal") {
+                this.newRec.productSubgroup = selectedRows[0].productSubgroup;;
+            } else {
+                this.domain.inspectDetails.ipRec.productSubgroup = selectedRows[0].productSubgroup;;
+                this.valChanged();
+            }
+        }
+    }
+
+    openCustomerFind(event?: Event, element?: TipQaUiElement): void {
+        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.customerFindForm.loadComponent().then(element => {
+            element.showFindForm("IP", false);
+        });
+    }
+
+    customerFindFormGridClickOK(selectedRows: CustomerFindFormEvent): void {
+        if (selectedRows && selectedRows.length > 0) {
+            if (this.domain.eventScope == "ipCreateModal") {
+                this.newRec.customerNumber = selectedRows[0].customer;;
+            } else {
+                this.domain.inspectDetails.ipRec.customerNumber = selectedRows[0].customer;;
+                this.valChanged();
+            }
+        }
+    }
+
+    openFracasIdentifierFindForm(event?: Event, element?: TipQaUiElement): void {
+        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.fracasIndentifierFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        });
+    }
+
+    fracasIdentifierFindFormGridClickOK(selectedRows: fracasIdentifierFindFormEvent): void {
+        if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].fracasIdentifier) {
+            if (this.domain.eventScope == "ipCreateModal") {
+                this.newRec.fracasIdentifier = selectedRows[0].fracasIdentifier;;
+            } else {
+                this.domain.inspectDetails.ipRec.fracasIdentifier = selectedRows[0].fracasIdentifier;;
+                this.valChanged();
+            }
+        }
+    }
+
+    findPlanner(event?: Event, element?: TipQaUiElement): void {
+        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.focusId = 'partPlanner';
+        this.domain.loginIdFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        });
+    }
+
+    findSuper(event?: Event, element?: TipQaUiElement): void {
+        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.focusId = 'workSupervisor';
+        this.domain.loginIdFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        });
+    }
+
+    loginIdFindFormGridClickOK(selectedRows: LoginIdFindFormEvent): void {
+        if (selectedRows && selectedRows.length > 0) {
+            if (this.domain.eventScope == "ipCreateModal") {
+                this.newRec[this.domain.focusId] = selectedRows[0].loginId;;
+            } else {
+                this.domain.inspectDetails.ipRec[this.domain.focusId] = selectedRows[0].loginId;;
+                this.valChanged();
+            }
+        }
+    }
+
+    openSupPartFindForm(event?: Event, element?: TipQaUiElement): void {
+        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.focusId = 'supplierPartNumber';
+        this.domain.alternatePartFindForm.loadComponent().then(element => {
+            element.showFindForm(false, this.domain.eventScope == "ipCreateModal" ? 
+                                        this.newRec.partNumber : 
+                                        this.domain.inspectDetails.ipRec.partNumber);
+        });
+    }
+
+    openMfgPartFindForm(event?: Event, element?: TipQaUiElement): void {
+        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.focusId = 'mfgPartNumber';
+        this.domain.alternatePartFindForm.loadComponent().then(element => {
+            element.showFindForm(false, this.domain.eventScope == "ipCreateModal" ? 
+                                        this.newRec.partNumber : 
+                                        this.domain.inspectDetails.ipRec.partNumber);
+        });
+    }
+
+    alternatePartGridClickOK(selectedRows: AlternatePartFindFormEvent): void {
+        if (selectedRows && selectedRows.length > 0) {
+            if (selectedRows[0][this.domain.focusId]) {
+                if (this.domain.eventScope == "ipCreateModal") {
+                    this.newRec[this.domain.focusId] = selectedRows[0][this.domain.focusId];
+                } else {
+                    this.domain.inspectDetails.ipRec[this.domain.focusId] = selectedRows[0][this.domain.focusId];
+                    this.valChanged();
+                }
+            }
+        }
+    }
+
+    drilldownStartedBy(event?: Event, element?: TipQaUiElement): void {
+        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.infoDrillDown.loadComponent().then(element => {
+            element.showInfoDrilldown(this.vari[0].STARTED_BY, {
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                drilldownValue: this.domain.eventScope == "ipCreateModal" ? 
+                                this.newRec.startedBy : 
+                                this.domain.inspectDetails.ipRec.startedBy,
+                businessUnit: this.userData.businessUnit
+            });
+        });
+    }
+
+    drilldownWorkSupervisor(event?: Event, element?: TipQaUiElement): void {
+        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.infoDrillDown.loadComponent().then(element => {
+            element.showInfoDrilldown(this.vari[0].WORK_SUPERVISOR, {
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                drilldownValue: this.domain.eventScope == "ipCreateModal" ? 
+                                this.newRec.workSupervisor : 
+                                this.domain.inspectDetails.ipRec.workSupervisor,
+                businessUnit: this.userData.businessUnit
+            });
+        });
     }
 
     ipTypeEllipsisClicked(event: MouseEvent): void {

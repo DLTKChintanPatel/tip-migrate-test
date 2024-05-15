@@ -58,6 +58,14 @@ import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { getSnFromNumber } from '../../utils/stringUtils';
 import { NonconformanceListDTO } from '../../common/dataservice/dto/nonconformanceListDTO.model';
 import { IpTypeFindFormComponent } from '../common/findFormAngular/ipTypeFindForm/ipTypeFindForm.component';
+import { AlternatePartFindFormComponent } from '../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component';
+import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { FracasIdentifierFindFormComponent } from '../common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.component';
+import { LoginIdFindFormComponent } from '../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { PartCriticalityFindFormComponent } from '../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
+import { ProductGroupFindFormComponent } from '../common/findFormAngular/productGroupFindForm/productGroupFindForm.component';
+import { ProductSubGroupFindFormComponent } from '../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component';
+import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html'
@@ -216,6 +224,30 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
     @ViewChild(ItemMasterControlFindFormComponent) set itemMasterControlFormInit(element: ItemMasterControlFindFormComponent) {
         this.domain.itemMasterControlForm.componentSetter(element);
+    }
+    @ViewChild(PartCriticalityFindFormComponent) set PartCriticalityFindFormInit(e:PartCriticalityFindFormComponent) {
+        this.domain.partCriticalityCodeFindForm.componentSetter(e);
+    }
+    @ViewChild(ProductGroupFindFormComponent) set ProductGroupFindFormInit(e:ProductGroupFindFormComponent) {
+        this.domain.productGroupFindForm.componentSetter(e);
+    }
+    @ViewChild(ProductSubGroupFindFormComponent) set ProductSubGroupFindFormInit(e:ProductSubGroupFindFormComponent) {
+        this.domain.productSubGroupFindForm.componentSetter(e);
+    }
+    @ViewChild(CustomerFindFormComponent) set CustomerFindFormInit(e:CustomerFindFormComponent) {
+        this.domain.customerFindForm.componentSetter(e);
+    }
+    @ViewChild(FracasIdentifierFindFormComponent) set FracasIndentifierFindFormInit(e:FracasIdentifierFindFormComponent) {
+        this.domain.fracasIndentifierFindForm.componentSetter(e);
+    }
+    @ViewChild(LoginIdFindFormComponent) set LoginIdFindFormInit(e: LoginIdFindFormComponent) {
+        this.domain.loginIdFindForm.componentSetter(e);
+    }
+    @ViewChild(AlternatePartFindFormComponent) set AlternatePartFindFormInit(e:AlternatePartFindFormComponent) {
+        this.domain.alternatePartFindForm.componentSetter(e);
+    }
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.domain.infoDrillDown.componentSetter(element);
     }
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
         this.domain.tipSfeClockComponent.componentSetter(element);
@@ -757,6 +789,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.domain.ipDto.serialList = [];
             this.newRec = {};
             this.newRec.ipTypeMRUValues = this.angularDataService.getMRUList("ipTypeMRU");
+            this.newRec.scope = "ipCreateModal";
             this.domain.ipDto.ipRec = this.newRec;
             this.domain.ipDto.userAcceptedWarnings = [];
 
@@ -934,7 +967,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.traceBySerialGridData = [];
         this.workOrderModified = false;
         this.iptypeChange();
-
+        this.newRec.scope = "ipCreateModal";
         return pnProm;
     }
 

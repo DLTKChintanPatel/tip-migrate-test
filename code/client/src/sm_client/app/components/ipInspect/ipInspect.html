@@ -360,6 +360,43 @@
 
 <tip-zoom-memo-form [lang]='vari[0]'></tip-zoom-memo-form>
 
+<tip-part-criticality-find-form *ngIf="domain.partCriticalityCodeFindForm.componentLoaded" style="z-index: 1090;" 
+    [lang]="vari[0]" 
+    (onOkClicked)="partCriticalityFindFormGridClickOK($event)">
+</tip-part-criticality-find-form>
+
+<tip-product-group-find-form *ngIf="domain.productGroupFindForm.componentLoaded" style="z-index: 1090;" 
+    [lang]="vari[0]" 
+    (onOkClicked)="productGroupFindFormGridClickOK($event)">
+</tip-product-group-find-form>
+
+<tip-product-sub-group-find-form *ngIf="domain.productSubGroupFindForm.componentLoaded" style="z-index: 1090;" 
+    [lang]="vari[0]" 
+    (onOkClicked)="productSubGroupFindFormGridClickOK($event)">
+</tip-product-sub-group-find-form>
+
+<tip-customer-find-form *ngIf="domain.customerFindForm.componentLoaded" style="z-index: 1090;" 
+    [lang]="vari[0]" 
+    (onOkClicked)="customerFindFormGridClickOK($event)">
+</tip-customer-find-form>
+
+<tip-fracas-identifier-find-form *ngIf="domain.fracasIndentifierFindForm.componentLoaded" style="z-index: 1090;" 
+    [lang]="vari[0]" 
+    (onOkClicked)="fracasIdentifierFindFormGridClickOK($event)">
+</tip-fracas-identifier-find-form>
+
+<tip-login-id-find-form *ngIf="domain.loginIdFindForm.componentLoaded" style="z-index: 1090;" 
+    [lang]="vari[0]" 
+    (onOkClicked)="loginIdFindFormGridClickOK($event)" >
+</tip-login-id-find-form>
+
+<tip-alternate-part-find-form *ngIf="domain.alternatePartFindForm.componentLoaded" style="z-index: 1090;" 
+    [lang]="vari[0]" 
+    (onOkClicked)="alternatePartGridClickOK($event)">
+</tip-alternate-part-find-form>
+
+<tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" style="z-index: 1090;" [lang]="vari[0]"></tip-info-drill-down>
+
 <tip-ip-type-find-form *ngIf="domain.ipTypeFindForm.componentLoaded" style="z-index: 1090;" 
     [lang]="vari[0]" 
     (onOkClicked)="ipTypeFindFormGridClickOK($event)"
