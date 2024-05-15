@@ -1801,7 +1801,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                         this.domain.inspectDetails.ipRec.dueDate = frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate).toString();
                     }
                     this.domain.inspectDetails.ipRec.enumTypes =  this.domain.defaultIptype;
-                    this.domain.inspectDetails.ipRec.scope = "ipInspectIdent";
+                    this.domain.inspectDetails.ipRec.eventScope = "ipInspectIdent";
                     this.domain.origDetails =lodash.cloneDeep( this.domain.inspectDetails );
                     this.assignViewDataSources( this.criticalView, this.adminDrawerView );
                     this.saveCustomElementsData(null).then(() => {

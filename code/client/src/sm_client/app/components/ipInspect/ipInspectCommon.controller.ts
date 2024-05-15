@@ -931,7 +931,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     }
                     this.domain.inspectDetails.ipRec.orderDate = lodash.get( this.domain.inspectDetails.ipRec,"orderDate",null) != null ? frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate).toString(): null;
                     this.domain.inspectDetails.ipRec.dueDate = lodash.get( this.domain.inspectDetails.ipRec,"dueDate",null) != null ? frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate).toString(): null;
-                    this.domain.inspectDetails.ipRec.scope = "ipInspectIdent";
+                    this.domain.inspectDetails.ipRec.eventScope = "ipInspectIdent";
                     this.domain.origDetails  = lodash.cloneDeep( this.domain.inspectDetails);
                     this.domain.ipDto = this.domain.inspectDetails;
                     this.domain.ipDtoOrig = this.domain.origDetails;
@@ -4049,7 +4049,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     openPartCriticalityFindForm(event?: Event, element?: TipQaUiElement): void {
-        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.eventScope = lodash.get(element, "dataSource.eventScope", null);
         this.domain.partCriticalityCodeFindForm.loadComponent().then(element => {
             element.showFindForm(false);
         });
@@ -4067,7 +4067,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     openProdGroupFind(event?: Event, element?: TipQaUiElement): void {
-        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.eventScope = lodash.get(element, "dataSource.eventScope", null);
         this.domain.productGroupFindForm.loadComponent().then(element => {
             element.showFindForm(false);
         });
@@ -4085,7 +4085,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     openProdSubGroupFind(event?: Event, element?: TipQaUiElement): void {
-        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.eventScope = lodash.get(element, "dataSource.eventScope", null);
         this.domain.productSubGroupFindForm.loadComponent().then(element => {
             element.showFindForm(false);
         });
@@ -4103,7 +4103,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     openCustomerFind(event?: Event, element?: TipQaUiElement): void {
-        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.eventScope = lodash.get(element, "dataSource.eventScope", null);
         this.domain.customerFindForm.loadComponent().then(element => {
             element.showFindForm("IP", false);
         });
@@ -4121,7 +4121,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     openFracasIdentifierFindForm(event?: Event, element?: TipQaUiElement): void {
-        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.eventScope = lodash.get(element, "dataSource.eventScope", null);
         this.domain.fracasIndentifierFindForm.loadComponent().then(element => {
             element.showFindForm(false);
         });
@@ -4139,7 +4139,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     findPlanner(event?: Event, element?: TipQaUiElement): void {
-        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.eventScope = lodash.get(element, "dataSource.eventScope", null);
         this.domain.focusId = 'partPlanner';
         this.domain.loginIdFindForm.loadComponent().then(element => {
             element.showFindForm(false);
@@ -4147,7 +4147,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     findSuper(event?: Event, element?: TipQaUiElement): void {
-        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.eventScope = lodash.get(element, "dataSource.eventScope", null);
         this.domain.focusId = 'workSupervisor';
         this.domain.loginIdFindForm.loadComponent().then(element => {
             element.showFindForm(false);
@@ -4166,7 +4166,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     openSupPartFindForm(event?: Event, element?: TipQaUiElement): void {
-        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.eventScope = lodash.get(element, "dataSource.eventScope", null);
         this.domain.focusId = 'supplierPartNumber';
         this.domain.alternatePartFindForm.loadComponent().then(element => {
             element.showFindForm(false, this.domain.eventScope == "ipCreateModal" ? 
@@ -4176,7 +4176,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     openMfgPartFindForm(event?: Event, element?: TipQaUiElement): void {
-        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.eventScope = lodash.get(element, "dataSource.eventScope", null);
         this.domain.focusId = 'mfgPartNumber';
         this.domain.alternatePartFindForm.loadComponent().then(element => {
             element.showFindForm(false, this.domain.eventScope == "ipCreateModal" ? 
@@ -4199,7 +4199,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     drilldownStartedBy(event?: Event, element?: TipQaUiElement): void {
-        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.eventScope = lodash.get(element, "dataSource.eventScope", null);
         this.domain.infoDrillDown.loadComponent().then(element => {
             element.showInfoDrilldown(this.vari[0].STARTED_BY, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
@@ -4212,7 +4212,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     drilldownWorkSupervisor(event?: Event, element?: TipQaUiElement): void {
-        this.domain.eventScope = lodash.get(element, "dataSource.scope", null);
+        this.domain.eventScope = lodash.get(element, "dataSource.eventScope", null);
         this.domain.infoDrillDown.loadComponent().then(element => {
             element.showInfoDrilldown(this.vari[0].WORK_SUPERVISOR, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,

@@ -65,7 +65,7 @@ export interface IPInspectRecordExtended extends IPInspectRecord {
     enumTypes?: BasicDropdownElement[],
     remarksUpdated?: boolean,
     loginId?: string,
-    scope?: string,
+    eventScope?: string,
 }
 
 export interface IpCritRequiredToolsExtended extends IpCritRequiredTools {

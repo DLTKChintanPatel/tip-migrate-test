@@ -789,7 +789,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.domain.ipDto.serialList = [];
             this.newRec = {};
             this.newRec.ipTypeMRUValues = this.angularDataService.getMRUList("ipTypeMRU");
-            this.newRec.scope = "ipCreateModal";
+            this.newRec.eventScope = "ipCreateModal";
             this.domain.ipDto.ipRec = this.newRec;
             this.domain.ipDto.userAcceptedWarnings = [];
 
@@ -967,7 +967,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.traceBySerialGridData = [];
         this.workOrderModified = false;
         this.iptypeChange();
-        this.newRec.scope = "ipCreateModal";
+        this.newRec.eventScope = "ipCreateModal";
         return pnProm;
     }
 
