@@ -38,6 +38,14 @@ import { SfePwadmin } from '../../common/dataservice/domain/sfePwadmin.model';
 import { ShopFloorOperationInfo } from '../shopFloorExecution/shopFloorExecution.types';
 import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecution.domain';
 import { IpTypeFindFormComponent } from '../common/findFormAngular/ipTypeFindForm/ipTypeFindForm.component';
+import { AlternatePartFindFormComponent } from '../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component';
+import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { FracasIdentifierFindFormComponent } from '../common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.component';
+import { LoginIdFindFormComponent } from '../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { PartCriticalityFindFormComponent } from '../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
+import { ProductGroupFindFormComponent } from '../common/findFormAngular/productGroupFindForm/productGroupFindForm.component';
+import { ProductSubGroupFindFormComponent } from '../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component';
+import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 
 export type IpDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED"
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "RECORD_CHANGED_CHILD" | "RECORD_CHANGED" | "IP_RECORD_CHANGED" | "IP_RECORD_SAVE"
@@ -57,6 +65,7 @@ export interface IPInspectRecordExtended extends IPInspectRecord {
     enumTypes?: BasicDropdownElement[],
     remarksUpdated?: boolean,
     loginId?: string,
+    scope?: string,
 }
 
 export interface IpCritRequiredToolsExtended extends IpCritRequiredTools {
@@ -161,6 +170,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     assigned: string[];
     unassigned: string[];
     focusId: string;
+    eventScope: string;
     ipDtoOrig: any;
     processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -177,6 +187,14 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
     itemMasterControlForm = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
     stepOrderFindForm = new LazyLoadedChildHelper<StepOrderFindFormComponent>();
+    partCriticalityCodeFindForm = new LazyLoadedChildHelper<PartCriticalityFindFormComponent>();
+    productGroupFindForm = new LazyLoadedChildHelper<ProductGroupFindFormComponent>();
+    productSubGroupFindForm = new LazyLoadedChildHelper<ProductSubGroupFindFormComponent>();
+    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
+    fracasIndentifierFindForm = new LazyLoadedChildHelper<FracasIdentifierFindFormComponent>();
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    alternatePartFindForm = new LazyLoadedChildHelper<AlternatePartFindFormComponent>();
     ipTypeFindForm = new LazyLoadedChildHelper<IpTypeFindFormComponent>();
     preventIPInspectionCreation: boolean;
     preventIPInspectionCompletion: boolean;
