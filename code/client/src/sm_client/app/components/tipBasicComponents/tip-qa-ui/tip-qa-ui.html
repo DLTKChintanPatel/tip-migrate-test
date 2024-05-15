@@ -206,6 +206,7 @@
 				<i class="fa fa-external-link"></i>
 			</span>
 			<span (click)="!element.isReadOnly && element.ngClickEvent && element.ngClickEvent && element.ngClickEvent && element.ngClickEvent($event, element)" 
+				(mousedown)="!element.isReadOnly && element.ngMouseDownEvent && element.ngMouseDownEvent($event, element)"
 				*ngIf="element.showSearch === undefined || element.showSearch === null || element.showSearch" 
 				style="pointer-events: auto;cursor:pointer;" class="form-control-feedback icon-position-1">
 				<i class="fa fa-ellipsis-v"></i></span>

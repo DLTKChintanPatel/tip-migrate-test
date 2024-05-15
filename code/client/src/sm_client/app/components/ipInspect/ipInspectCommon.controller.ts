@@ -43,6 +43,9 @@ import { LocationFactoryRelDTO } from "../../common/dataservice/dto/locationFact
 import { LocationCodeListRequestDTO } from "../../common/dataservice/dto/locationCodeListRequestDTO.model";
 import { InspectionSaveCritDTO } from "../../common/dataservice/dto/inspectionSaveCritDTO.model";
 import { ipTypeFindFormEvent } from "../common/findFormAngular/ipTypeFindForm/ipTypeFindForm.component";
+import { IpType } from "../../common/dataservice/domain/ipType.model";
+import { LoadLayoutRequestDTO } from "../../common/dataservice/dto/loadLayoutRequestDTO.model";
+import { LoadLayoutResponseDTO } from "../../common/dataservice/dto/loadLayoutResponseDTO.model";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -115,6 +118,8 @@ export class IpInspectCommonController extends BaseComponentController {
     stepChanged: boolean;
     previousOpCode: string;
     previousPartNumber: string;
+    previousTypeCode: string;
+    preventIpTypeValiadtion: boolean;
     showLimitedRecord: boolean;
 
     constructor(public name: string, public domain: IpInspectDomain, public ipInspectService: IpInspectService,
@@ -1824,13 +1829,14 @@ export class IpInspectCommonController extends BaseComponentController {
             }
         }
     }
-    getIPType ( findType ) {
+    getIPType(findType: string): IpType {
         for ( let i = 0; i < this.domain.ipTypes.length; i++ ) {
             let ipType = this.domain.ipTypes[i];
             if ( ipType.typeCode === findType ) {
                 return ipType;
             }
         }
+        return null;
     }
 
     doSkipLot() {
@@ -1910,10 +1916,22 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
 
-    typeCodeShift () {
-        this.loadCreateUILayout();
+    typeCodeShift(): void {
+        if (this.preventIpTypeValiadtion || this.newRec.typeCode == this.previousTypeCode) {
+            return;
+        }
+        this.myType = this.getIPType(this.newRec.typeCode);
+        if (!this.myType) {
+            this.showMessageBox("ENTER_VALID_IP_TYPE", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $('#typeCode').trigger('focus');
+            });
+        } else {
+            this.previousTypeCode = this.newRec.typeCode;
+            this.loadCreateUILayout();
+        }
     }
-    loadCreateUILayout (from?) {
+
+    loadCreateUILayout(from?: string): Promise<LoadLayoutResponseDTO> {
         this.myType = this.getIPType( this.newRec.typeCode );
         let self = this;
         this.createUiFields();
@@ -1922,8 +1940,8 @@ export class IpInspectCommonController extends BaseComponentController {
             let typeRev = this.myType.typeRev;
 
             let loadCustomElementPromise = this.loadCustomElementsCreate();
-            Promise.all([ loadCustomElementPromise ]).then(() => {
-                let params = {
+            return Promise.all([ loadCustomElementPromise ]).then(() => {
+                let params: LoadLayoutRequestDTO = {
                     "loginId":      this.userData.loginId,
                     "screenName":   'ipInspectCreateUi',
                     "typeCode":     tcode,
@@ -1931,7 +1949,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     "businessUnit": this.userData.businessUnit
                 };
 
-                super.loadUILayout( params ).then( result =>{
+                return super.loadUILayout( params ).then( result => {
                     if ( result && lodash.isString( result.layoutObject ) ) {
                         let uiLayoutObj = JSON.parse( result.layoutObject );
                         if ( uiLayoutObj ) {
@@ -1961,6 +1979,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     if (from != "faiCheckAdjust") {
                         this.faiCheckAdjust();
                     }
+                    return result;
                     // setTimeout(() => {
                     //     if (!this.scope.$$phase) {
                     //         this.scope.$apply();
@@ -1973,18 +1992,19 @@ export class IpInspectCommonController extends BaseComponentController {
     createUiFields () {
         this.createView = [
             {
-                "id":             "typeCode",
-                "elementType":    this.isInitiating ? "input" : "searchableinput",
-                "displayLabelID": "IP_TYPE",
-                "isVisible":      true,
-                "isReadOnly":     this.isInitiating ? true : false,
-                "isRequired":     true,
-                "drawRedBorder":  false,
-                "dataSource":     this.newRec,
-                "bindValue":      "typeCode",
-                "optionValues":   "ipTypeMRUValues",
-                "ngBlurEvent":    this.typeCodeShift.bind(this),
-                "ngClickEvent":   this.openIpTypeFind.bind(this),
+                "id":               "typeCode",
+                "elementType":      this.isInitiating ? "input" : "searchableinput",
+                "displayLabelID":   "IP_TYPE",
+                "isVisible":        true,
+                "isReadOnly":       this.isInitiating ? true : false,
+                "isRequired":       true,
+                "drawRedBorder":    false,
+                "dataSource":       this.newRec,
+                "bindValue":        "typeCode",
+                "optionValues":     "ipTypeMRUValues",
+                "ngBlurEvent":      this.typeCodeShift.bind(this),
+                "ngEnterEvent":     this.typeCodeShift.bind(this),
+                "ngMouseDownEvent": this.ipTypeEllipsisClicked.bind(this),
             },
             {
                 "id":             "lotQty",
@@ -2644,9 +2664,11 @@ export class IpInspectCommonController extends BaseComponentController {
                     }
                     this.newRec.enumTypes.sort();
                     if (this.domain.locus == "SFE") {
-                        this.loadCreateUILayout ("faiCheckAdjust");
-                        this.headerText();
-                        showModal(this.domain.ipCreateModal.nativeElement);
+                        this.loadCreateUILayout ("faiCheckAdjust").then(() => {
+                            this.headerText();
+                            showModal(this.domain.ipCreateModal.nativeElement);
+                            $('#typeCode').trigger('focus');
+                        });
                     }
 
                     if ( this.faiRecs.length > 0 && !fai_complete && !fai_reinspect ) {
@@ -2673,9 +2695,11 @@ export class IpInspectCommonController extends BaseComponentController {
             this.iptypeSetFlag = false;
             this.domain.ipDto.faiIpsn = null;
             if (this.domain.locus == "SFE") {
-                this.loadCreateUILayout ("faiCheckAdjust");
-                this.headerText();
-                showModal(this.domain.ipCreateModal.nativeElement);
+                this.loadCreateUILayout ("faiCheckAdjust").then(() => {
+                    this.headerText();
+                    showModal(this.domain.ipCreateModal.nativeElement);
+                    $('#typeCode').trigger('focus');
+                });
             }
         }
     }
@@ -4003,16 +4027,29 @@ export class IpInspectCommonController extends BaseComponentController {
         return measurementPass;
     }
 
+    ipTypeEllipsisClicked(event: MouseEvent): void {
+        if (event.button === 0) {
+            this.openIpTypeFind();
+        }
+    }
+
     openIpTypeFind(): void {
+        this.preventIpTypeValiadtion = true;
         this.domain.ipTypeFindForm.loadComponent().then(element => {
             element.showFindForm();
         });
     }
 
     ipTypeFindFormGridClickOK(rowData: ipTypeFindFormEvent): void {
+        this.preventIpTypeValiadtion = false;
         if (rowData && rowData.length > 0) {
             this.newRec.typeCode = rowData[0].typeCode;
             this.typeCodeShift();
         }
+    }
+
+    ipTypeFindFormGridClickCancel(): void {
+        this.preventIpTypeValiadtion = false;
+        $('#typeCode').trigger('focus');
     }
 }

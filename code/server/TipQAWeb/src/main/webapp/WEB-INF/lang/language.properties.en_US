@@ -11877,3 +11877,4 @@ PLEASE_SELECT_ONE_AND_ONLY_ONE_MODULE = Please select one and only one checkbox 
 PLEASE_SELECT_APPLIES_TO_MODULE = Please select the "Applies To %1%" Checkbox.
 SEQ_SUPP_NUM = Sequence / Supplier Number
 FIND_IP_TYPE = Find Ip Type
+ENTER_VALID_IP_TYPE = Please enter a valid IP Type before continuing

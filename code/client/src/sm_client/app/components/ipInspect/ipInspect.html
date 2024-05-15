@@ -171,7 +171,7 @@
                     </div>
                     <div class="col-sm-2"></div>
                     <div class="col-sm-2">
-                        <button id='ipInspectButton18' class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="createIpCancel()">{{vari[0].CANCEL}}</button>
+                        <button id='ipInspectButton18' class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (mousedown)="createIpCancel()">{{vari[0].CANCEL}}</button>
                     </div>
                     <div class="col-sm-2">
                         <button id='ipInspectButton19' class="btn btn-md btn-sm btn-primary" (click)="checkSaveRecord()" [disabled]="!newRec.lotQty || preventIpCreationForHoldItemMaster">{{vari[0].OK}}</button>
@@ -362,7 +362,8 @@
 
 <tip-ip-type-find-form *ngIf="domain.ipTypeFindForm.componentLoaded" style="z-index: 1090;" 
     [lang]="vari[0]" 
-    (onOkClicked)="ipTypeFindFormGridClickOK($event)">
+    (onOkClicked)="ipTypeFindFormGridClickOK($event)"
+    (onCancelClicked)="ipTypeFindFormGridClickCancel($event)">
 </tip-ip-type-find-form>
 
 <div class="modal2" #ipInspectWarnWithGrid id="ipInspectWarnWithGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
