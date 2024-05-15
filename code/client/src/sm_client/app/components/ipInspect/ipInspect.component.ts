@@ -755,6 +755,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.domain.ipDto = {};
             this.domain.ipDto.serialList = [];
             this.newRec = {};
+            this.newRec.ipTypeMRUValues = this.angularDataService.getMRUList("ipTypeMRU");
             this.domain.ipDto.ipRec = this.newRec;
             this.domain.ipDto.userAcceptedWarnings = [];
 
@@ -856,6 +857,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.domain.ipDto.serialList = [];
 
         this.newRec = {};
+        this.newRec.ipTypeMRUValues = this.angularDataService.getMRUList("ipTypeMRU");
         this.newRec.ipTypes = [];
         this.newRec.enumTypes = this.domain.defaultIptype;
         if (isInitiating) {

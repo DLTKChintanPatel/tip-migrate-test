@@ -197,7 +197,7 @@
 				class="form-control {{element.cssClass}}" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired, 'tip-red-background': element.isImportant}"
 				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" capitalize="{{element.isReadOnly}}" 
 				[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" 
-				name="{{element.id}}" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
+				name="{{element.id}}" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" [attr.list]="element.id+'MRUList'"/>
 			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent($event, element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" 
 				class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
 			<span [hidden]="!element.externalLinkEvent || !element.dataSource[element.bindValue]" (click)="element.externalLinkEvent && element.externalLinkEvent($event, element)"
@@ -209,6 +209,9 @@
 				*ngIf="element.showSearch === undefined || element.showSearch === null || element.showSearch" 
 				style="pointer-events: auto;cursor:pointer;" class="form-control-feedback icon-position-1">
 				<i class="fa fa-ellipsis-v"></i></span>
+			<datalist id="{{element.id}}MRUList">
+				<option *ngFor="let option of element.dataSource[element.optionValues]" [value]="option"></option>
+			</datalist>
 		</div>
 	</div>
 </div>
