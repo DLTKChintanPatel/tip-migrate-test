@@ -39,6 +39,7 @@
     </div>
 </ng-template>
 
+<!-- Mass Update modal -->
 <div class="modal" id="massUpdate" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
@@ -57,6 +58,39 @@
             <div class="modal-footer">
                 <button id='smPartStatusButton4' type="button" class="btn btn-primary" data-dismiss="modal" (click)="massUpdate()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
                 <button id='smPartStatusButton5' class="btn btn-default" type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL }} </div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DM Document modal -->
+<div class="modal" id="dmDocumentModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="dmDocumentModal">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;width: 1150px;">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <h5 class="modal-title" attr.title="{{vari[0].FIND_DM_RECORDS_TO_ASSOCIATE_TO_THE_SUPPLIER}}">
+                    <div class="fixed-length">{{vari[0].FIND_DM_RECORDS_TO_ASSOCIATE_TO_THE_SUPPLIER}}</div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="text-center">
+                    {{vari[0].DOCUMENT_LIST}}
+                </div>
+                <tip-grid #dmDocumentGrid
+                    [gridContainer]="dmDocumentGridContainer"
+                    [gridConfig]="dmDocumentGridConfig"
+                    [stateGenericName]="dmDocumentGridGenericName"
+                    [results]="dmDocumentGridData"
+                    [lang]="vari[0]"
+                ></tip-grid>
+            </div>
+            <div class="modal-footer">
+                <button id='smPartStatusButton4' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="dmDocumentModalOkClicked()">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
+                </button>
+                <button id='smPartStatusButton5' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                    <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div>
+                </button>
             </div>
         </div>
     </div>

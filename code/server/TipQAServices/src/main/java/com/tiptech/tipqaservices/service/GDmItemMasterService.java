@@ -8,11 +8,14 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.GDmItemMasterDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
+import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.GDmItemMasterRel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.GDmItemMasterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierPartNumberRelDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -23,6 +26,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -49,6 +53,9 @@ public class GDmItemMasterService {
 
     @Autowired
     private DMDocumentDAO dmDocumentDAO;
+
+    @Autowired
+    private SupplierMasterDAO supplierMasterDAO;
 
     public ResultDTO saveOrUpdateGDmItemMasterRel(GDmItemMasterRequestDTO req) throws Exception, Throwable {
         ResultDTO response = new ResultDTO();
@@ -91,6 +98,16 @@ public class GDmItemMasterService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
         return response;
+    }
+
+    public List<SupplierPartNumberRelDTO> getGDmItemMasterRelList(GDmItemMasterRequestDTO req) throws Exception {
+        List<String> partNumberList = new ArrayList<>();
+        for (GDmItemMasterRel gDmItemMasterRel : req.getDmItemMasterRelList()) {
+            if (gDmItemMasterRel.getPartNumber() != null && !gDmItemMasterRel.getPartNumber().isEmpty()) {
+                partNumberList.add(gDmItemMasterRel.getPartNumber());
+            }
+        }
+        return supplierMasterDAO.getSupplierPartNumberRelList(req.getBusinessUnit(), partNumberList, req.getDmsn());
     }
     
 }
