@@ -159,7 +159,7 @@
 		</band>
 	</detail>
 	<summary>
-		<band height="54">
+		<band height="68">
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="026612a4-2e48-4fbc-af99-c18900b11291">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -176,13 +176,11 @@
 				<textFieldExpression><![CDATA[$P{caApprovalText}]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="30" width="554" height="20" uuid="25a344df-761f-4756-bce7-818d55b38ed1">
+				<reportElement positionType="Float" x="0" y="40" width="554" height="20" uuid="25a344df-761f-4756-bce7-818d55b38ed1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[$P{caApprovalAttachments} != null]]></printWhenExpression>
 				</reportElement>
-				<subreportParameter name="caApprovalAttachments">
-					<subreportParameterExpression><![CDATA[$P{caApprovalAttachments}]]></subreportParameterExpression>
-				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{caApprovalAttachments})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["attachmentSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
