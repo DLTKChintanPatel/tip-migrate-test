@@ -2986,12 +2986,16 @@ public class SupplierMasterService {
     }
 
     private void removeSupplierSiteCodeAssociationFromDocument(List<PartStatusSaveRequestDTO> partStatusRecords) {
-        if(partStatusRecords != null && partStatusRecords.size() > 0 && checkIntegrateSmPartStatusDm(partStatusRecords.get(0).getSupplierNumber(), partStatusRecords.get(0).getBusinessUnit()) ) {
-            List<Long> dmListToSkip = dmDocumentDAO.getDmToSkipRemovingSupplierSiteCodeAssociation(partStatusRecords.get(0).getSupplierNumber(), partStatusRecords.get(0).getSiteCode(), partStatusRecords.get(0).getBusinessUnit());
-            dmListToSkip.add(-1L);
-            for ( PartStatusSaveRequestDTO record : partStatusRecords ) {
-                if ( record.getSrPartNumberStatusPk() != 0 ) {
-                    dmDocumentDAO.removeSupplierSiteCodeAssociationFromDocument(dmListToSkip, record.getSupplierNumber(), record.getSiteCode(), record.getPartNumber(), record.getBusinessUnit());
+        if( partStatusRecords != null && partStatusRecords.size() > 0 ) {
+            String supplierNumber = partStatusRecords.get(0).getSupplierNumber();
+            String businessUnit = partStatusRecords.get(0).getBusinessUnit();
+            String siteCode = partStatusRecords.get(0).getSiteCode();
+            if( checkIntegrateSmPartStatusDm(supplierNumber, businessUnit) ) {
+                List<Long> dmListToSkip = dmDocumentDAO.getDmToSkipRemovingSupplierSiteCodeAssociation(supplierNumber, siteCode, businessUnit);
+                for (PartStatusSaveRequestDTO record : partStatusRecords) {
+                    if (record.getSrPartNumberStatusPk() != 0) {
+                        dmDocumentDAO.removeSupplierSiteCodeAssociationFromDocument(dmListToSkip, record.getSupplierNumber(), record.getSiteCode(), record.getPartNumber(), record.getBusinessUnit());
+                    }
                 }
             }
         }
@@ -3000,6 +3004,6 @@ public class SupplierMasterService {
     private boolean checkIntegrateSmPartStatusDm(String supplierNumber, String businessUnit) {
         GVendor gVendor = gVendorDAO.getGVendor(supplierNumber, businessUnit);
         SrSetup srSetup = srSetupDAO.getActiveCategory(gVendor.getSrCategory(), gVendor.getBusinessUnit());
-        return srSetup.getIntegrateSmPartStatusDm().equals("T");
+        return ("T").equals(srSetup.getIntegrateSmPartStatusDm());
     }
 }

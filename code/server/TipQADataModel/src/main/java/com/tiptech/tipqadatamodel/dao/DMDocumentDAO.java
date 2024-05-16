@@ -3305,9 +3305,13 @@ public class DMDocumentDAO extends BaseDAO {
         return result;
     }
 
-    public void removeSupplierSiteCodeAssociationFromDocument(List<Long> dmList, String supplier, String siteCode, String partNumber, String businessUnit) {
+    public void removeSupplierSiteCodeAssociationFromDocument(List<Long> dmListToSkip, String supplier, String siteCode, String partNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder();
+
+        if(dmListToSkip.size() < 1) {
+            dmListToSkip.add(-1L);
+        }
 
         sql.append("DELETE FROM G_Dm_Vendor_Rel\n");
         sql.append("WHERE DMSN IN (\n");
@@ -3315,7 +3319,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("    FROM G_Dm_Vendor_Rel vr\n");
         sql.append("    INNER JOIN G_DM_ITEM_MASTER_REL mr on vr.DMSN = mr.DMSN and vr.BUSINESS_UNIT = mr.BUSINESS_UNIT\n");
         sql.append("    INNER JOIN DM_DOCUMENT dd ON vr.DMSN = dd.DMSN AND vr.DMSN_BUSINESS_UNIT = dd.BUSINESS_UNIT\n");
-        sql.append("    WHERE vr.DMSN NOT IN (:dmList)\n");
+        sql.append("    WHERE vr.DMSN NOT IN (:dmListToSkip)\n");
         sql.append("    AND mr.PART_NUMBER = :partNumber\n");
         sql.append("    AND vr.SUPPLIER = :supplier\n");
         sql.append("    AND vr.SITE_CODE = :siteCode\n");
@@ -3324,7 +3328,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append(")\n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("dmList", dmList);
+        query.setParameter("dmListToSkip", dmListToSkip);
         query.setParameter("supplier", supplier);
         query.setParameter("siteCode", siteCode);
         query.setParameter("partNumber", partNumber);
