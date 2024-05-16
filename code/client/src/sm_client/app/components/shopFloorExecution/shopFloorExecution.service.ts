@@ -934,7 +934,7 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "calculateDisplayValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
+                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
             },
             {
                 "alignment": 'center',
@@ -2481,7 +2481,7 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang['OPERATION_STATUS'],
-                "calculateDisplayValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
+                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
             },
             {
                 "alignment": 'center',
@@ -2748,7 +2748,7 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "calculateDisplayValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
+                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
             },
             {
                 "alignment": 'center',
@@ -2780,7 +2780,7 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "calculateDisplayValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
+                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
             },
             {
                 "alignment": 'center',
