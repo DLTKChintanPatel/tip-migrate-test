@@ -11876,3 +11876,7 @@ ATTACH_BAR_NAME = Attach Bar Name
 PLEASE_SELECT_ONE_AND_ONLY_ONE_MODULE = Please select one and only one checkbox from "Applies To APQ", "Applies To CM", and "Applies To DM".
 PLEASE_SELECT_APPLIES_TO_MODULE = Please select the "Applies To %1%" Checkbox.
 SEQ_SUPP_NUM = Sequence / Supplier Number
+ALL_FORCE_OPERATION_CODES_MUST_BE_UNIQUE = All Force Operation codes must be unique.
+ENTER_OPERATION_CODE_FOR_ASSIGNMENT = Please Enter an Operation Code to Denote Assignment before continuing
+ENTER_OPERATION_CODE_FOR_REASSIGNMENT = Please Enter an Operation Code to Denote Reassignment before continuing
+ENTER_OPERATION_CODE_FOR_UNASSIGNMENT = Please Enter an Operation Code to Denote Unassignment before continuing
