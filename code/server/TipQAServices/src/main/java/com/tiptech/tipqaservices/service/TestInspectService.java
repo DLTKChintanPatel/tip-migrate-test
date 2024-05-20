@@ -741,12 +741,7 @@ public class TestInspectService {
                 }
                 errors = errors.concat("ENTER_VALID_OPERATION_CODE_FOR_REASSIGNMENT");
             }
-            if (duplicateExistsMap.containsKey(request.getSnSetupRecord().getDfltReAsgnOpcde())) {
-                if(errors.length() > 0) {
-                    errors = errors.concat(",");
-                }
-                errors = errors.concat("ALL_FORCE_OPERATION_CODES_MUST_BE_UNIQUE");
-            }
+            errors = checkDuplicateOpCodeExists(errors, duplicateExistsMap, request.getSnSetupRecord().getDfltReAsgnOpcde());
             duplicateExistsMap.put(request.getSnSetupRecord().getDfltReAsgnOpcde(), true);
         } else {
             if(errors.length() > 0) {
@@ -763,12 +758,7 @@ public class TestInspectService {
                 }
                 errors = errors.concat("ENTER_VALID_OPERATION_CODE_FOR_UNASSIGNMENT");
             }
-            if (duplicateExistsMap.containsKey(request.getSnSetupRecord().getDfltUnAsgnOpcde())) {
-                if(errors.length() > 0) {
-                    errors = errors.concat(",");
-                }
-                errors = errors.concat("ALL_FORCE_OPERATION_CODES_MUST_BE_UNIQUE");
-            }
+            errors = checkDuplicateOpCodeExists(errors, duplicateExistsMap, request.getSnSetupRecord().getDfltUnAsgnOpcde());
             duplicateExistsMap.put(request.getSnSetupRecord().getDfltUnAsgnOpcde(), true);
         } else {
             if(errors.length() > 0) {
@@ -785,12 +775,7 @@ public class TestInspectService {
                 }
                 errors = errors.concat("ENTER_VALID_OPERATION_CODE_FOR_SCRAP");
             }
-            if (duplicateExistsMap.containsKey(request.getSnSetupRecord().getDfltScrapOpCode())) {
-                if(errors.length() > 0) {
-                    errors = errors.concat(",");
-                }
-                errors = errors.concat("ALL_FORCE_OPERATION_CODES_MUST_BE_UNIQUE");
-            }
+            errors = checkDuplicateOpCodeExists(errors, duplicateExistsMap, request.getSnSetupRecord().getDfltScrapOpCode());
             duplicateExistsMap.put(request.getSnSetupRecord().getDfltScrapOpCode(), true);
         } else {
             if(errors.length() > 0) {
@@ -1360,5 +1345,15 @@ public class TestInspectService {
         List<SnTransHist> snTransHistList = snProcDAO.getSnTransHistList(request.getSerialNumber(), request.getPartNumber(), request.getBusinessUnit());
         response.setSnTransHistList(snTransHistList);
         return response;
+    }
+
+    private String checkDuplicateOpCodeExists(String errors, Map<String,Boolean> duplicateExistsMap, String opCode) {
+        if (duplicateExistsMap.containsKey(opCode)) {
+            if(errors.length() > 0) {
+                errors = errors.concat(",");
+            }
+            errors = errors.concat("ALL_FORCE_OPERATION_CODES_MUST_BE_UNIQUE");
+        }
+        return errors;
     }
 }
