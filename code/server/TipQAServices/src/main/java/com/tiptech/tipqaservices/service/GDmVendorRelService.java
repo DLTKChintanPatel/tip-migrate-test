@@ -109,7 +109,7 @@ public class GDmVendorRelService {
         return response;
     }
 
-    public BaseDTO saveOrUpdateGDmVendorRelFromSm(GDmVendorRelRequestFromSmDTO req) throws Exception, Throwable {
+    public BaseDTO saveGDmVendorRelFromSm(GDmVendorRelRequestFromSmDTO req) throws Exception, Throwable {
         BaseDTO response = new BaseDTO();
         GVendor vendor = gVendorDAO.getGVendor(req.getSupplier(), req.getBusinessUnit());
         for (GDmVendorRel gDmVendorRelObj : req.getDmVendorRelList()) {
