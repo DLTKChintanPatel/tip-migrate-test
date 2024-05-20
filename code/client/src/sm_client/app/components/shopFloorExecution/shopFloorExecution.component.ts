@@ -7278,7 +7278,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         });
     }
 
-    selectInventoryItemNumber(bypassTransOut?: boolean): void {
+    selectInventoryItemNumber(): void {
         if (isNullOrEmpty(this.selectedInventoryItemNumber) && this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P') {
             this.messageDialogBoxService.show(this.vari[0].AN_INVENTORY_NUMBER_IS_REQUIRED_TO_BE_ENTERED, MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.openInventoryItemNumberPrompt();
@@ -7328,26 +7328,20 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                     transOut = true;
                                 }
                             }
-                            if (!transOut && !bypassTransOut) {
-                                this.messageDialogBoxService.show(this.getVariMessage('INVENTORY_ITEM_NUMBER_IS_NOT_IN_OUT_STATE'), MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                                    if (choice == MESSAGE_DIALOG_BOX.YES) {
-                                        this.selectInventoryItemNumber(true);
-                                    }
-                                });
-                                return;
-                            }
+                            this.isInventoryStatusValidForTransact(transOut).then(() => {
+                                if (this.selectedInventoryItemNumber != this.originalLowerTcInventoryItemNumber) {
+                                    this.duplicateInventoryValidated = true;
+                                    this.validateDuplicateInventoryItemNumber().then(validInventory => {
+                                        if (validInventory) {
+                                            this.continueSelectInventoryItemNumber(inventoryList);
+                                        }
+                                    });
+                                } else {
+                                    this.duplicateInventoryValidated = false;
+                                    this.continueSelectInventoryItemNumber(inventoryList);
+                                }
+                            });
 
-                            if (this.selectedInventoryItemNumber != this.originalLowerTcInventoryItemNumber) {
-                                this.duplicateInventoryValidated = true;
-                                this.validateDuplicateInventoryItemNumber().then(validInventory => {
-                                    if (validInventory) {
-                                        this.continueSelectInventoryItemNumber(inventoryList);
-                                    }
-                                });
-                            } else {
-                                this.duplicateInventoryValidated = false;
-                                this.continueSelectInventoryItemNumber(inventoryList);
-                            }
                         } else {
                             this.messageDialogBoxService.show(this.getVariMessage('CANNOT_FIND_IIN'), MESSAGE_DIALOG_BOX.OK);
                         }
@@ -7355,6 +7349,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 });
             }
         });
+    }
+
+    isInventoryStatusValidForTransact(transOut: boolean) {
+        if (!transOut) {
+            return this.messageDialogBoxService.show(this.getVariMessage('INVENTORY_NOT_OUT_STATUS_ONLY_NEGATIVE_ALLOCATIONS_ALLOWED'), MESSAGE_DIALOG_BOX.OK);
+        } else {
+            return Promise.resolve();
+        }
     }
 
     validateDuplicateInventoryItemNumber(): Promise<boolean> {
