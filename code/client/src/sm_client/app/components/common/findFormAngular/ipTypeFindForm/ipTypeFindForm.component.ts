@@ -22,7 +22,6 @@ export class IpTypeFindFormComponent implements OnInit {
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     userData: any;
-    ipTypeMRUValues: string[];
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -33,7 +32,6 @@ export class IpTypeFindFormComponent implements OnInit {
     ngOnInit(): void {
 		this.findFormData = {}
         this.userData = this.angularDataService.getUser().getUserData();
-        this.ipTypeMRUValues = this.angularDataService.getMRUList("ipTypeMRU");
         this.prepareGridInfo();
     }
 
@@ -84,9 +82,6 @@ export class IpTypeFindFormComponent implements OnInit {
     }
 
     queryFindFormData(): void {
-        if (this.findFormData.typeCode) {
-            this.angularDataService.addMRUEntry('ipTypeMRU', this.findFormData.typeCode);
-        }
         this.gridInfo.gridData = [];
         let params: FindFormIpTypeRequestDTO = {
             "typeCode":     this.findFormData.typeCode,

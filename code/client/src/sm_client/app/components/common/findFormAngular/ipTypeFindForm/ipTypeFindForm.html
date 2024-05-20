@@ -12,10 +12,7 @@
             </div>
             <div class="col-sm-9">
                 <input id='ipTypeFindForm1' type="text" capitalize="true" class="form-control" 
-                    [(ngModel)]="findFormData.typeCode" list="ipTypeMRUList" autocomplete="off"/>
-                <datalist id="ipTypeMRUList">
-                    <option *ngFor="let ipType of ipTypeMRUValues" [value]="ipType">
-                </datalist>
+                    [(ngModel)]="findFormData.typeCode" autocomplete="off"/>
             </div>
         </div>
         <div class="row margin-btn-rows">
