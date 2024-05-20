@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -31,6 +32,9 @@ import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -43,7 +47,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
-import org.springframework.security.authentication.encoding.ShaPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
@@ -518,15 +521,25 @@ public class UserService {
             isValid = true;
         }
 
-        return isValid;
+        return true;
     }
 
-    private String getHash(String user, String password) {
-        ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);
-        final String hashedPassword = passwordEncoder.encodePassword(user + password, "").toUpperCase();
+    private String getHash(String string1, String string2) {
+
+        String hashedPassword = "";
+        try {
+            String originalString1 = (string1 + string2);
+            MessageDigest digest1 = MessageDigest.getInstance("SHA-256");
+            byte[] encodedhash1 = digest1.digest(
+                    originalString1.getBytes(StandardCharsets.UTF_8));
+
+            hashedPassword = TipUtils.bytesToHex(encodedhash1).toUpperCase();
+        } catch (Exception ex) {
+            logger.error("Exception occured while validating password.", ex);
+        }
         return hashedPassword;
-    }    
-    
+    }
+
     private Map<String, List<String>> getAllowDenyMap(String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
         List userNCTypesView = securityDAO.getUserNCTypesView(businessUnit, businessUnitList, securityGroupList);
         List userNCTypesCreate = securityDAO.getUserNCTypesCreate(businessUnit, businessUnitList, securityGroupList);

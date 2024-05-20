@@ -11,6 +11,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.resource.transaction.spi.TransactionStatus;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -120,7 +121,7 @@ public class TransactionDAO extends BaseDAO {
         return scrapCount;
     }
 
-/*    
+/*
     public void saveIpTransact(IpRecord ipRecord, List<IpTransact> serialList) throws Exception {
         Transaction tx = null;
         Session session = null;
@@ -161,7 +162,7 @@ public class TransactionDAO extends BaseDAO {
                 ipTransact.setIpTransactSn(ipTransactNext.getNextId());
             }
             session.saveOrUpdate(ipTransact);
-            if (!tx.wasCommitted()) {
+            if (tx.getStatus() != TransactionStatus.COMMITTED ) {
                 tx.commit();
             }
             session.close();
