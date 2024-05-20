@@ -440,12 +440,14 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                 this.domain.dataEdited = false;
             }
             this.loadSMPartStatusGrid();
-            this.validateRelationWithDmAndSmUsingPn().then(() => {
-                //* problems found. show modal.
-                showModal('#dmDocumentModal');
-            }).catch(()=>{
-                //* no problems found. continue.
-            });
+            if(this.domain.srSetup.integrateSmPartStatusDm == 'T') {
+                this.validateRelationWithDmAndSmUsingPn().then(() => {
+                    //* problems found. show modal.
+                    showModal('#dmDocumentModal');
+                }).catch(()=>{
+                    //* no problems found. continue.
+                });
+            }
         });
     }
 
