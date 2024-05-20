@@ -7123,6 +7123,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.currentLowerLevelTransactionType = this.lowerLevelTransactionTypeList.find(row => {
                     return row.allocStatus === this.lowerLevelTransactionType;
                 });
+                if (!this.isValidInventoryStatusForPositiveTransactionType()) {
+                    return;
+                }
                 let remainingContainerQty = (this.tempInventoryGridData as TCMInventoryListFindFormRecordDTO).remainingContainerQty;
                 if (!isNullOrEmptyZeroAsNotNull(remainingContainerQty)
                     && this.currentLowerLevelTransactionType.transactionType === "P" 
@@ -7418,12 +7421,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     if(data.handlingLifeExpirationDate){
                         this.tempInventoryItemData.handlingLifeExpirationDate = data.handlingLifeExpirationDate;
                     }
-                    if (this.tempInventoryItemData.inventoryStatusInactive == "T") {
-                        let warnMessage = this.getVariMessage("INVENTORY_ITEM_STATUS_IS_SET_TO_INACTIVE");
-                        this.messageDialogBoxService.show(warnMessage, MESSAGE_DIALOG_BOX.OK);
-                        this.selectedInventoryItemNumber = null;
-                        this.clearInventoryItemNumberdata();
-                    } else if (this.tempInventoryItemData.rStatus == "I") {
+                    if (this.tempInventoryItemData.rStatus == "I") {
                         let warnMessage = this.getVariMessage("INVENTORY_ITEM_NUMBER_INACTIVE_ONLY_NEGATIVE_TRANSACTIONS_ALLOWED");
                         this.messageDialogBoxService.show(warnMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -12949,5 +12947,19 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     removeTrailingZeros(number: number) {
         return removeTrailingZeros(number, this.fractionDigits);
+    }
+
+    isValidInventoryStatusForPositiveTransactionType() {
+        let isValid = true;
+        if (this.currentLowerLevelTransactionType.transactionType === 'P') {
+            if (this.tempInventoryItemData.inventoryStatusInactive == 'T') {
+                this.messageDialogBoxService.show(this.getVariMessage("INVENTORY_ITEM_STATUS_IS_SET_TO_INACTIVE"), MESSAGE_DIALOG_BOX.OK);
+                isValid = false;
+            } else if ((this.tempInventoryGridData as TCMInventoryListFindFormRecordDTO).status != 'OUT') {
+                this.messageDialogBoxService.show(this.getVariMessage("INVENTORY_NOT_OUT_STATUS_CANNOT_ALLOCATE_TO_WORK_ORDER"), MESSAGE_DIALOG_BOX.OK);
+                isValid = false;
+            }
+        }
+        return isValid;
     }
 }
