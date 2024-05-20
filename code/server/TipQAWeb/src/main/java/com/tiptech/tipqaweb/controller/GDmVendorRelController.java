@@ -77,14 +77,14 @@ public class GDmVendorRelController {
         String[] menuAccessMapValues = {"DMtsEvaluation659"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                response = gDmVendorRelService.saveOrUpdateGDmVendorRelFromSm(request);
+                response = gDmVendorRelService.saveGDmVendorRelFromSm(request);
             } else{
                 throw new IllegalStateException("Unauthorized Access");
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
             response = new BaseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage(ex.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
