@@ -5341,13 +5341,12 @@ public class InterfaceToTipQaDataService {
                             srPartNumberStatus = new SrPartNumberStatus();
                             isNewSrPartNumber = true;
                         }
-
+                        asl.setSupplierStatus(asl.getStatus());
                         applyOverwriteSettings(logId, agentInfo, asl, srPartNumberStatus, isNewSrPartNumber,
                                 new HashMap<>(), null);
 
 
                         srPartNumberStatus.setHostLastImportDate(asl.getHostImportedAt());
-                        srPartNumberStatus.setSupplierStatus(asl.getStatus());
                         srPartNumberStatus.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         srPartNumberStatus.setDateModified(dateUtils.getDateTime());
 
