@@ -286,7 +286,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     selectedReasonCode: string;
     printLabelFlag: string;
     labelHeader: string;
-    ncWorkFlowFlag: boolean;
+    isNcWorkFlowResolved: boolean;
 
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 

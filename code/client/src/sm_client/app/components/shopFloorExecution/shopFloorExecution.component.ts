@@ -2156,7 +2156,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     updateShopDataViewOnlyFlag(viewOnly: boolean = false): void {
-        this.ncWorkFlowFlag = viewOnly;
+        this.isNcWorkFlowResolved = !viewOnly;
         this.recordIsViewOnly = viewOnly || this.domain.currentOperationInfo.isOperationReadOnly || this.domain.sfeViewOnly || this.domain.readonlyOpSteps
             || this.domain.readonlyGroupOpStep || !this.doesUserHaveSkill();
         this.domain.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
@@ -12268,14 +12268,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     canCreateActionItem(): boolean {
         let isRecordViewOnly = this.domain.currentOperationInfo?.isActionItemsReadOnly || 
         this.domain.currentOperationInfo?.woOperationStepRecord?.operationStatus === "C" 
-        this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || this.ncWorkFlowFlag;
+        this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || !this.isNcWorkFlowResolved;
         return !isNullOrUndefined(this.domain.selectedWorkOrderData) && !this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData)
             && !this.domain.sfeViewOnly && !this.recordEditedActionItem && !isRecordViewOnly;
     }
 
     canEditActionItem(): boolean {
         let isRecordViewOnly =  this.domain.currentOperationInfo?.isActionItemsReadOnly ||this.domain.readonlyOpSteps || 
-        this.domain.readonlyGroupOpStep || this.ncWorkFlowFlag;
+        this.domain.readonlyGroupOpStep || !this.isNcWorkFlowResolved;
         return !isNullOrUndefined(this.selectedActionItem) && !this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData) && !this.domain.sfeViewOnly &&
                 (this.selectedActionItem.actionItemNumber !== this.actionItemLockedNum || !this.actionItemlockedByOther) && !isRecordViewOnly;
     }
