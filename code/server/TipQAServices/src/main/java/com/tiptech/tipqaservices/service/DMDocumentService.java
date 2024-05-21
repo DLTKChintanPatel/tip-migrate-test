@@ -3356,13 +3356,11 @@ public class DMDocumentService {
         }
 
         // Update child Dm Relation table
-        List<DmChildDocs> dmChildDocsList = dmDocumentDAO.getDmChildDocumentList(dmDocument.getDmsn(), businessUnits);
+        List<DmChildDocs> dmChildDocsList = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(), businessUnits);
         for(DmChildDocs childDocs : dmChildDocsList) {
             childDocs.setDocRev(dmDocument.getDocRev());
             childDocs.setWhoModified(userInfo.getLoginId());
             childDocs.setDateModified(dateUtils.getCurrentUTCDate());
-            DmDocument dmDocumentChild = dmDocumentDAO.getDmDocument(childDocs.getBusinessUnit(), childDocs.getChildDmsn());
-            childDocs.setChildDocRev(dmDocumentChild.getDocRev());
         }
 
         dmDocumentDAO.saveOrUpdateDmChildDMList(dmChildDocsList);
