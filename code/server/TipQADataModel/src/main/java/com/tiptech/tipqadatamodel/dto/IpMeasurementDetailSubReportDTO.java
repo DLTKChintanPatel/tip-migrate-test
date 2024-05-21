@@ -16,7 +16,7 @@ public class IpMeasurementDetailSubReportDTO {
     private BigDecimal target;
 
     private String dataCollection;
-    private Date dateCapture;
+    private String dateCapture;
 
     public String getCritCode() {
         return critCode;
@@ -82,11 +82,11 @@ public class IpMeasurementDetailSubReportDTO {
         this.dataCollection = dataCollection;
     }
 
-    public Date getDateCapture() {
+    public String getDateCapture() {
         return dateCapture;
     }
 
-    public void setDateCapture(Date dateCapture) {
+    public void setDateCapture(String dateCapture) {
         this.dateCapture = dateCapture;
     }
 }
