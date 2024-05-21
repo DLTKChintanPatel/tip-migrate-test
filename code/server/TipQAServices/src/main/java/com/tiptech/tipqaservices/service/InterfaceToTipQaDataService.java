@@ -5786,6 +5786,7 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = agentRecordProcessCount + stgPoLineItemClauses.size();
             }
             try {
+                List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
                 for (StgPoLineItemClause stgPoLineItemClause : stgPoLineItemClauses) {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
@@ -5808,13 +5809,21 @@ public class InterfaceToTipQaDataService {
                         }
                     } else {
 
+                        String clauseCodeBU = riPoLineItemClause != null ? riPoLineItemClause.getOrigBusinessUnit() : null;
+                        GClauseCode gClauseCode = null;
+                        String gClauseCodeBU = businessUnit;
+                        if (newRecord) {
+                            gClauseCode = stgPoLineDAO.getClauseCode(businessUnit, stgPoLineItemClause.getClauseCode(), businessUnits);
+                            gClauseCodeBU = gClauseCode.getBusinessUnit();
+                        }
+
                         riPoLineItemClause.setPoLine(stgPoLineItemClause.getPoLine());
                         riPoLineItemClause.setPoNumber(stgPoLineItemClause.getPoNumber());
                         riPoLineItemClause.setBusinessUnit(stgPoLineItemClause.getBusinessUnit());
                         riPoLineItemClause.setClauseCode(stgPoLineItemClause.getClauseCode());
                         riPoLineItemClause.setReleaseNum(stgPoLineItemClause.getReleaseNum());
                         riPoLineItemClause.setShipmentNum(stgPoLineItemClause.getShipmentNum());
-                        riPoLineItemClause.setOrigBusinessUnit(businessUnit);
+                        riPoLineItemClause.setOrigBusinessUnit(newRecord ? gClauseCodeBU : clauseCodeBU);
 
                         try {
                             riPoLineItemClauseDAO.updateSavePoLineItemClause(riPoLineItemClause, newRecord);
