@@ -114,7 +114,7 @@ public class TmPersonnelMasterUtil {
         return "The script " + fileName + " cannot update records, TM_PERSONNEL table has multiple records with same personnel_id. The system does not support duplicate Personnel IDs. \n" +
                 "Note that Oracle Servers treat Upper and Lower case records separately but should be treated as a duplicate. \n" +
                 "Please run the following script on the database to find the duplicate records and take action to correct the data:  \n" +
-                "SELECT PERSONNEL_ID \n" +
+                "SELECT UPPER(PERSONNEL_ID) AS PERSONNEL_ID \n" +
                 "FROM TM_PERSONNEL \n" +
                 "GROUP BY UPPER(PERSONNEL_ID) \n" +
                 "HAVING COUNT(PERSONNEL_ID) > 1 \n";
