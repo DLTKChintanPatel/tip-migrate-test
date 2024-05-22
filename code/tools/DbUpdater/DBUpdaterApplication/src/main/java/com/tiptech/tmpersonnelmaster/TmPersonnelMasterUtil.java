@@ -120,12 +120,32 @@ public class TmPersonnelMasterUtil {
                 "HAVING COUNT(PERSONNEL_ID) > 1 \n";
     }
 
+    public String getCaseSensitiveDuplicatePersonnelIdWarningMessageAcIds(String fileName) {
+        return "The script " + fileName + " cannot update records, TM_PERSONNEL table has multiple records with same personnel_id. The system does not support duplicate Personnel IDs. \n" +
+                "Note that Oracle Servers treat Upper and Lower case records separately but should be treated as a duplicate. \n" +
+                "Please run the following script on the database to find the duplicate records and take action to correct the data:  \n" +
+                "SELECT UPPER(PERSONNEL_ID) AS PERSONNEL_ID \n" +
+                "FROM AC_IDS \n" +
+                "GROUP BY UPPER(PERSONNEL_ID) \n" +
+                "HAVING COUNT(PERSONNEL_ID) > 1 \n";
+    }
+
+    public String getCaseSensitiveDuplicatePersonnelIdWarningMessageAcIdsAudit(String fileName) {
+        return "The script " + fileName + " cannot update records, TM_PERSONNEL table has multiple records with same personnel_id. The system does not support duplicate Personnel IDs. \n" +
+                "Note that Oracle Servers treat Upper and Lower case records separately but should be treated as a duplicate. \n" +
+                "Please run the following script on the database to find the duplicate records and take action to correct the data:  \n" +
+                "SELECT UPPER(PERSONNEL_ID) AS PERSONNEL_ID \n" +
+                "FROM AC_IDS_AUDIT \n" +
+                "GROUP BY UPPER(PERSONNEL_ID) \n" +
+                "HAVING COUNT(PERSONNEL_ID) > 1 \n";
+    }
+
     public boolean duplicatePersonnelIdExistsInTmPersonnel (ConnectionSettings connectionSettings) throws Exception{
         try {
             sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
             session = sessionFactory.openSession();
             session.beginTransaction();
-            StringBuilder sql = getDuplicatePersonnelIdExistSql();
+            StringBuilder sql = getDuplicatePersonnelIdExistSqlTmPersonnel();
             NativeQuery query = session.createNativeQuery(sql.toString());
             BigDecimal duplicateCount= (BigDecimal)(query.getSingleResult());
             return duplicateCount == null ? false : duplicateCount.compareTo(BigDecimal.ZERO) > 0;
@@ -139,13 +159,79 @@ public class TmPersonnelMasterUtil {
         }
     }
 
-    private StringBuilder getDuplicatePersonnelIdExistSql() {
+    public boolean duplicatePersonnelIdExistsInAcIds (ConnectionSettings connectionSettings) throws Exception{
+        try {
+            sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
+            session = sessionFactory.openSession();
+            session.beginTransaction();
+            StringBuilder sql = getDuplicatePersonnelIdExistSqlAcIds();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            BigDecimal duplicateCount= (BigDecimal)(query.getSingleResult());
+            return duplicateCount == null ? false : duplicateCount.compareTo(BigDecimal.ZERO) > 0;
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while getting session factory", e);
+            e.printStackTrace();
+            return false;
+        } finally {
+            session.close();
+            sessionFactory.close();
+        }
+    }
+
+    public boolean duplicatePersonnelIdExistsInAcIdsAudit (ConnectionSettings connectionSettings) throws Exception{
+        try {
+            sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
+            session = sessionFactory.openSession();
+            session.beginTransaction();
+            StringBuilder sql = getDuplicatePersonnelIdExistSqlAcIdsAudit();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            BigDecimal duplicateCount= (BigDecimal)(query.getSingleResult());
+            return duplicateCount == null ? false : duplicateCount.compareTo(BigDecimal.ZERO) > 0;
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while getting session factory", e);
+            e.printStackTrace();
+            return false;
+        } finally {
+            session.close();
+            sessionFactory.close();
+        }
+    }
+
+    private StringBuilder getDuplicatePersonnelIdExistSqlTmPersonnel() {
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append(" SELECT COUNT(UPPER(PERSONNEL_ID)) ");
         sql.append("     FROM ( ");
         sql.append("         SELECT UPPER(PERSONNEL_ID) AS PERSONNEL_ID ");
         sql.append("         FROM TM_PERSONNEL  ");
+        sql.append("         GROUP BY UPPER(PERSONNEL_ID) ");
+        sql.append("         HAVING COUNT(PERSONNEL_ID) > 1 )");
+
+
+        return sql;
+    }
+
+    private StringBuilder getDuplicatePersonnelIdExistSqlAcIds() {
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append(" SELECT COUNT(UPPER(PERSONNEL_ID)) ");
+        sql.append("     FROM ( ");
+        sql.append("         SELECT UPPER(PERSONNEL_ID) AS PERSONNEL_ID ");
+        sql.append("         FROM AC_IDS  ");
+        sql.append("         GROUP BY UPPER(PERSONNEL_ID) ");
+        sql.append("         HAVING COUNT(PERSONNEL_ID) > 1 )");
+
+
+        return sql;
+    }
+
+    private StringBuilder getDuplicatePersonnelIdExistSqlAcIdsAudit() {
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append(" SELECT COUNT(UPPER(PERSONNEL_ID)) ");
+        sql.append("     FROM ( ");
+        sql.append("         SELECT UPPER(PERSONNEL_ID) AS PERSONNEL_ID ");
+        sql.append("         FROM AC_IDS_AUDIT  ");
         sql.append("         GROUP BY UPPER(PERSONNEL_ID) ");
         sql.append("         HAVING COUNT(PERSONNEL_ID) > 1 )");
 
