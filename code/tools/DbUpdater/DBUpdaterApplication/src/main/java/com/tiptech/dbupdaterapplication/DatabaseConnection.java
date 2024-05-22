@@ -191,11 +191,22 @@ public class DatabaseConnection {
                     continue;
                 }
 
-                if (file.getName().contains("o240328b") && "Update".equals(directoryName)
-                        && duplicatePersonnelIdExistsInTMPersonnel(connectionSettings,tmPersonnelMasterUtil)) {
-                    Log.appendLog(tmPersonnelMasterUtil.getCaseSensitiveDuplicatePersonnelIdWarningMessage(file.getName()));
-                    isProcessCompletedWithError = true;
-                    continue;
+                if (file.getName().contains("o240328b") && "Update".equals(directoryName)) {
+                    if(duplicatePersonnelIdExistsInTMPersonnel(connectionSettings,tmPersonnelMasterUtil)) {
+                        Log.appendLog(tmPersonnelMasterUtil.getCaseSensitiveDuplicatePersonnelIdWarningMessage(file.getName()));
+                        isProcessCompletedWithError = true;
+                        continue;
+                    }
+                    if(duplicatePersonnelIdExistsInAcIds(connectionSettings,tmPersonnelMasterUtil)) {
+                        Log.appendLog(tmPersonnelMasterUtil.getCaseSensitiveDuplicatePersonnelIdWarningMessageAcIds(file.getName()));
+                        isProcessCompletedWithError = true;
+                        continue;
+                    }
+                    if(duplicatePersonnelIdExistsInAcIdsAudit(connectionSettings,tmPersonnelMasterUtil)) {
+                        Log.appendLog(tmPersonnelMasterUtil.getCaseSensitiveDuplicatePersonnelIdWarningMessageAcIdsAudit(file.getName()));
+                        isProcessCompletedWithError = true;
+                        continue;
+                    }
                 }
 
                 runSQLFile(connectionSettings, serverName, file);
@@ -644,6 +655,28 @@ public class DatabaseConnection {
     public static boolean duplicatePersonnelIdExistsInTMPersonnel(ConnectionSettings connectionSettings, TmPersonnelMasterUtil tmPersonnelMasterUtil) throws Exception {
         try {
             boolean duplicateExists = tmPersonnelMasterUtil.duplicatePersonnelIdExistsInTmPersonnel(connectionSettings);
+            return duplicateExists;
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
+            e.printStackTrace();
+            throw e;
+        }
+    }
+
+    public static boolean duplicatePersonnelIdExistsInAcIds(ConnectionSettings connectionSettings, TmPersonnelMasterUtil tmPersonnelMasterUtil) throws Exception {
+        try {
+            boolean duplicateExists = tmPersonnelMasterUtil.duplicatePersonnelIdExistsInAcIds(connectionSettings);
+            return duplicateExists;
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
+            e.printStackTrace();
+            throw e;
+        }
+    }
+
+    public static boolean duplicatePersonnelIdExistsInAcIdsAudit(ConnectionSettings connectionSettings, TmPersonnelMasterUtil tmPersonnelMasterUtil) throws Exception {
+        try {
+            boolean duplicateExists = tmPersonnelMasterUtil.duplicatePersonnelIdExistsInAcIdsAudit(connectionSettings);
             return duplicateExists;
         } catch (Exception e) {
             Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
