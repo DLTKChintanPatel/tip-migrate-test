@@ -7,17 +7,16 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
 public class CmProcessToNextStatusResponseDTO extends BaseDTO {
-    private CmRecord chRecord;
+    private CmRecord cmRecord;
     private Boolean isCreateApprovalGroup;
     private List<CmApprovals> approvalGroups;
-    private List<Long> openLinkedItems;
 
-    public CmRecord getChRecord() {
-        return chRecord;
+    public CmRecord getCmRecord() {
+        return cmRecord;
     }
 
-    public void setChRecord(CmRecord chRecord) {
-        this.chRecord = chRecord;
+    public void setCmRecord(CmRecord cmRecord) {
+        this.cmRecord = cmRecord;
     }
 
     public Boolean getCreateApprovalGroup() {
@@ -34,13 +33,5 @@ public class CmProcessToNextStatusResponseDTO extends BaseDTO {
 
     public void setApprovalGroups(List<CmApprovals> approvalGroups) {
         this.approvalGroups = approvalGroups;
-    }
-
-    public List<Long> getOpenLinkedItems() {
-        return openLinkedItems;
-    }
-
-    public void setOpenLinkedItems(List<Long> openLinkedItems) {
-        this.openLinkedItems = openLinkedItems;
     }
 }
