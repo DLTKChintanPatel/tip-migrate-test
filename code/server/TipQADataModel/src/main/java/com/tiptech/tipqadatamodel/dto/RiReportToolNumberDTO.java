@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 public class RiReportToolNumberDTO {
 
@@ -132,13 +133,13 @@ public class RiReportToolNumberDTO {
     }
 
     private String getUsedBy(String firstName, String lastName) {
-        if(firstName == null && lastName == null) {
+        if(isNullorEmpty(firstName) && isNullorEmpty(lastName)) {
             return "";
         }
-        if(firstName == null) {
+        if(isNullorEmpty(firstName)) {
             return lastName;
         }
-        if (lastName == null) {
+        if (isNullorEmpty(lastName)) {
             return firstName;
         }
         return firstName + " " + lastName;
