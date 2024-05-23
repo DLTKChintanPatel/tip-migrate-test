@@ -1289,7 +1289,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
         } else {
-            this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
+            this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse)); 
+        }
+        if(this.lookUpUIElementById.get(element).attachmentSettings){
+            this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly =  this.lookUpUIElementById.get(element).isReadOnly;
         }
         this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessNcType;
         this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
@@ -1297,15 +1300,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.lookUpUIElementById.get(element).isLocked = readOnlyValue == 'T' ? true : false;
         this.lookUpUIElementById.get(element).forceRequired = forceRequired == 'T' ? true : false;
         this.lookUpUIElementById.get(element).isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
-        if(element.valueOf() == "correctiveActionDescription" || element.valueOf() == "causeDescription") {
-            if(readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
-               this.correctiveActionAttachSettings.isViewOnly = true;
-               this.causeAttachSettings.isViewOnly = true;
-            } else{
-                this.correctiveActionAttachSettings.isViewOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
-                this.causeAttachSettings.isViewOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
-            } 
-        }
     }
 
     enableDisableFields(): void {
