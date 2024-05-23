@@ -136,7 +136,7 @@
         <comment>Supplier Master address line 6.</comment>
       </column>
     </property>
-    <property name="VName2" type="string">
+    <property name="vname2" type="string">
       <column length="80" name="V_NAME_2">
         <comment>V Name 2: The name of the Supplier associated with a material receipt second row.</comment>
       </column>

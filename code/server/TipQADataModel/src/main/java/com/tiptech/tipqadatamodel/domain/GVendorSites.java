@@ -37,7 +37,7 @@ public class GVendorSites  extends DomainBase {
      private String add4;
      private String add5;
      private String add6;
-     private String VName2;
+     private String vname2;
      private String hostSiteId;
      private String iacDCageCode;
      private String iacLbAnsiTi220;
@@ -107,7 +107,7 @@ public class GVendorSites  extends DomainBase {
 
         
     }
-    public GVendorSites(long GVendorSitesPk, String VNumber, String siteCode, String businessUnit, String add1, String add2, String add3, String city, String state, String zip, String province, String county, String country, String phone, String fax, String www, String contact1, String contact1Phone, String contact1Email, String contact2, String contact2Phone, String contact2Email, String useForReports, String RStatus, String add4, String add5, String add6, String VName2, String hostSiteId, String iacDCageCode, String iacLbAnsiTi220, String iacLdDoDaac, String iacLhEhibcc, String iacUnDuns, String iacEanUcc0, String iacEanUcc1, String iacEanUcc2, String iacEanUcc3, String iacEanUcc4, String iacEanUcc5, String iacEanUcc6, String iacEanUcc7, String iacEanUcc8, String iacEanUcc9, String entidDCageCode, String entidLbAnsiTi220, String entidLdDoDaac, String entidLhEhibcc, String entidUnDuns, String entidEanUcc0, String entidEanUcc1, String entidEanUcc2, String entidEanUcc3, String entidEanUcc4, String entidEanUcc5, String entidEanUcc6, String entidEanUcc7, String entidEanUcc8, String entidEanUcc9, String codeUsedForUid) {
+    public GVendorSites(long GVendorSitesPk, String VNumber, String siteCode, String businessUnit, String add1, String add2, String add3, String city, String state, String zip, String province, String county, String country, String phone, String fax, String www, String contact1, String contact1Phone, String contact1Email, String contact2, String contact2Phone, String contact2Email, String useForReports, String RStatus, String add4, String add5, String add6, String vname2, String hostSiteId, String iacDCageCode, String iacLbAnsiTi220, String iacLdDoDaac, String iacLhEhibcc, String iacUnDuns, String iacEanUcc0, String iacEanUcc1, String iacEanUcc2, String iacEanUcc3, String iacEanUcc4, String iacEanUcc5, String iacEanUcc6, String iacEanUcc7, String iacEanUcc8, String iacEanUcc9, String entidDCageCode, String entidLbAnsiTi220, String entidLdDoDaac, String entidLhEhibcc, String entidUnDuns, String entidEanUcc0, String entidEanUcc1, String entidEanUcc2, String entidEanUcc3, String entidEanUcc4, String entidEanUcc5, String entidEanUcc6, String entidEanUcc7, String entidEanUcc8, String entidEanUcc9, String codeUsedForUid) {
        this.GVendorSitesPk = GVendorSitesPk;
        this.VNumber = VNumber;
        this.siteCode = siteCode;
@@ -135,7 +135,7 @@ public class GVendorSites  extends DomainBase {
        this.add4 = add4;
        this.add5 = add5;
        this.add6 = add6;
-       this.VName2 = VName2;
+       this.vname2 = vname2;
        this.hostSiteId = hostSiteId;
        this.iacDCageCode = iacDCageCode;
        this.iacLbAnsiTi220 = iacLbAnsiTi220;
@@ -359,12 +359,12 @@ public class GVendorSites  extends DomainBase {
     public void setAdd6(String add6) {
         this.add6 = add6;
     }
-    public String getVName2() {
-        return this.VName2;
+    public String getVname2() {
+        return this.vname2;
     }
     
-    public void setVName2(String VName2) {
-        this.VName2 = VName2;
+    public void setVname2(String vname2) {
+        this.vname2 = vname2;
     }
     public String getHostSiteId() {
         return this.hostSiteId;
@@ -633,7 +633,7 @@ public class GVendorSites  extends DomainBase {
 
     @Override
     public String toString() {
-        return "GVendorSites{" + "GVendorSitesPk=" + GVendorSitesPk + ", VNumber=" + VNumber + ", siteCode=" + siteCode + ", businessUnit=" + businessUnit + ", add1=" + add1 + ", add2=" + add2 + ", add3=" + add3 + ", city=" + city + ", state=" + state + ", zip=" + zip + ", province=" + province + ", county=" + county + ", country=" + country + ", phone=" + phone + ", fax=" + fax + ", www=" + www + ", contact1=" + contact1 + ", contact1Phone=" + contact1Phone + ", contact1Email=" + contact1Email + ", contact2=" + contact2 + ", contact2Phone=" + contact2Phone + ", contact2Email=" + contact2Email + ", useForReports=" + useForReports + ", RStatus=" + RStatus + ", add4=" + add4 + ", add5=" + add5 + ", add6=" + add6 + ", VName2=" + VName2 + ", hostSiteId=" + hostSiteId + ", iacDCageCode=" + iacDCageCode + ", iacLbAnsiTi220=" + iacLbAnsiTi220 + ", iacLdDoDaac=" + iacLdDoDaac + ", iacLhEhibcc=" + iacLhEhibcc + ", iacUnDuns=" + iacUnDuns + ", iacEanUcc0=" + iacEanUcc0 + ", iacEanUcc1=" + iacEanUcc1 + ", iacEanUcc2=" + iacEanUcc2 + ", iacEanUcc3=" + iacEanUcc3 + ", iacEanUcc4=" + iacEanUcc4 + ", iacEanUcc5=" + iacEanUcc5 + ", iacEanUcc6=" + iacEanUcc6 + ", iacEanUcc7=" + iacEanUcc7 + ", iacEanUcc8=" + iacEanUcc8 + ", iacEanUcc9=" + iacEanUcc9 + ", entidDCageCode=" + entidDCageCode + ", entidLbAnsiTi220=" + entidLbAnsiTi220 + ", entidLdDoDaac=" + entidLdDoDaac + ", entidLhEhibcc=" + entidLhEhibcc + ", entidUnDuns=" + entidUnDuns + ", entidEanUcc0=" + entidEanUcc0 + ", entidEanUcc1=" + entidEanUcc1 + ", entidEanUcc2=" + entidEanUcc2 + ", entidEanUcc3=" + entidEanUcc3 + ", entidEanUcc4=" + entidEanUcc4 + ", entidEanUcc5=" + entidEanUcc5 + ", entidEanUcc6=" + entidEanUcc6 + ", entidEanUcc7=" + entidEanUcc7 + ", entidEanUcc8=" + entidEanUcc8 + ", entidEanUcc9=" + entidEanUcc9 + ", codeUsedForUid=" + codeUsedForUid + ", defaultInternalContact1=" + defaultInternalContact1 + ", defaultInternalContact2=" + defaultInternalContact2 + ", bypassFaiEngineering=" + bypassFaiEngineering + ", bypassFaiManufacturing=" + bypassFaiManufacturing + ", bypassFaiRepair=" + bypassFaiRepair + '}';
+        return "GVendorSites{" + "GVendorSitesPk=" + GVendorSitesPk + ", VNumber=" + VNumber + ", siteCode=" + siteCode + ", businessUnit=" + businessUnit + ", add1=" + add1 + ", add2=" + add2 + ", add3=" + add3 + ", city=" + city + ", state=" + state + ", zip=" + zip + ", province=" + province + ", county=" + county + ", country=" + country + ", phone=" + phone + ", fax=" + fax + ", www=" + www + ", contact1=" + contact1 + ", contact1Phone=" + contact1Phone + ", contact1Email=" + contact1Email + ", contact2=" + contact2 + ", contact2Phone=" + contact2Phone + ", contact2Email=" + contact2Email + ", useForReports=" + useForReports + ", RStatus=" + RStatus + ", add4=" + add4 + ", add5=" + add5 + ", add6=" + add6 + ", vname2=" + vname2 + ", hostSiteId=" + hostSiteId + ", iacDCageCode=" + iacDCageCode + ", iacLbAnsiTi220=" + iacLbAnsiTi220 + ", iacLdDoDaac=" + iacLdDoDaac + ", iacLhEhibcc=" + iacLhEhibcc + ", iacUnDuns=" + iacUnDuns + ", iacEanUcc0=" + iacEanUcc0 + ", iacEanUcc1=" + iacEanUcc1 + ", iacEanUcc2=" + iacEanUcc2 + ", iacEanUcc3=" + iacEanUcc3 + ", iacEanUcc4=" + iacEanUcc4 + ", iacEanUcc5=" + iacEanUcc5 + ", iacEanUcc6=" + iacEanUcc6 + ", iacEanUcc7=" + iacEanUcc7 + ", iacEanUcc8=" + iacEanUcc8 + ", iacEanUcc9=" + iacEanUcc9 + ", entidDCageCode=" + entidDCageCode + ", entidLbAnsiTi220=" + entidLbAnsiTi220 + ", entidLdDoDaac=" + entidLdDoDaac + ", entidLhEhibcc=" + entidLhEhibcc + ", entidUnDuns=" + entidUnDuns + ", entidEanUcc0=" + entidEanUcc0 + ", entidEanUcc1=" + entidEanUcc1 + ", entidEanUcc2=" + entidEanUcc2 + ", entidEanUcc3=" + entidEanUcc3 + ", entidEanUcc4=" + entidEanUcc4 + ", entidEanUcc5=" + entidEanUcc5 + ", entidEanUcc6=" + entidEanUcc6 + ", entidEanUcc7=" + entidEanUcc7 + ", entidEanUcc8=" + entidEanUcc8 + ", entidEanUcc9=" + entidEanUcc9 + ", codeUsedForUid=" + codeUsedForUid + ", defaultInternalContact1=" + defaultInternalContact1 + ", defaultInternalContact2=" + defaultInternalContact2 + ", bypassFaiEngineering=" + bypassFaiEngineering + ", bypassFaiManufacturing=" + bypassFaiManufacturing + ", bypassFaiRepair=" + bypassFaiRepair + '}';
     }
 
 }

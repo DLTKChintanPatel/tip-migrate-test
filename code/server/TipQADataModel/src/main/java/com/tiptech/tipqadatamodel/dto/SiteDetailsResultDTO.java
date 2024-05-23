@@ -70,6 +70,8 @@ public class SiteDetailsResultDTO extends BaseDTO {
 
      private boolean isOnlySiteCode;
      private boolean listHasAddress;
+
+     private String vname2;
      
      
     public SiteDetailsResultDTO() {
@@ -560,5 +562,12 @@ public class SiteDetailsResultDTO extends BaseDTO {
     public void setListHasAddress(boolean listHasAddress) {
         this.listHasAddress = listHasAddress;
     }
-    
+
+    public String getVname2() {
+        return vname2;
+    }
+
+    public void setVname2(String vname2) {
+        this.vname2 = vname2;
+    }
 }

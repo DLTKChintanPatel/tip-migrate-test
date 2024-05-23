@@ -78,6 +78,7 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
      private String isReportsUpdating;
      private String isOnlySite;
      private String srCategory;
+     private String vname2;
      
     public SiteDetailsCreateOrUpdateRequestDTO() {
     }
@@ -590,7 +591,15 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
     public void setSrCategory(String srCategory) {
         this.srCategory = srCategory;
     }
-    
+
+    public String getVname2() {
+        return vname2;
+    }
+
+    public void setVname2(String vname2) {
+        this.vname2 = vname2;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if ("T".equalsIgnoreCase(this.getIsSmUpdating()) && this.getBusinessUnit() == null || this.getVNumber() == null || this.getSiteCode() == null) {
