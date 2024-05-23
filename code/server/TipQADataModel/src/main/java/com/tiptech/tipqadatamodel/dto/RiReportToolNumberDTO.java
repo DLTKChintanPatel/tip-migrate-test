@@ -34,7 +34,7 @@ public class RiReportToolNumberDTO {
         ++i;
         this.firstName = (String) item[i++];
         this.lastName = (String) item[i++];
-        this.usedBy = firstName + " " + lastName;
+        this.usedBy = this.getUsedBy(this.firstName, this.lastName);
         this.lastCalibrationDate = item[i] == null ? null : (Date) item[i];
         ++i;
         this.nextCalibrationDate = item[i] == null ? null : (Date) item[i];
@@ -129,5 +129,18 @@ public class RiReportToolNumberDTO {
 
     public void setCalibrationSeqNum(Long calibrationSeqNum) {
         this.calibrationSeqNum = calibrationSeqNum;
+    }
+
+    private String getUsedBy(String firstName, String lastName) {
+        if(firstName == null && lastName == null) {
+            return "";
+        }
+        if(firstName == null) {
+            return lastName;
+        }
+        if (lastName == null) {
+            return firstName;
+        }
+        return firstName + " " + lastName;
     }
 }
