@@ -133,10 +133,10 @@ public class RiReportToolNumberDTO {
     }
 
     private String getUsedBy(String firstName, String lastName) {
-        if(isNullorEmpty(firstName) && isNullorEmpty(lastName)) {
+        if (isNullorEmpty(firstName) && isNullorEmpty(lastName)) {
             return "";
         }
-        if(isNullorEmpty(firstName)) {
+        if (isNullorEmpty(firstName)) {
             return lastName;
         }
         if (isNullorEmpty(lastName)) {
