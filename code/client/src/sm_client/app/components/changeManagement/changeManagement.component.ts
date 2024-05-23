@@ -442,7 +442,11 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         if(this.domain.cmData.cmRecord && this.domain.cmData.cmRecord.cmsn){
             this.getCmTaskPlanGridAndValidate(approvalOrLoginId);
         }else{
-            this.processToNextCmStatus(approvalOrLoginId);
+            if(this.domain.getCmRecord() && this.domain.getCmRecord().cmStatus == 'WP') {
+                this.processToNextCmStatus(approvalOrLoginId);
+            } else {
+                this.processToNextStatus(approvalOrLoginId);
+            }
         }
     }
 
@@ -504,7 +508,11 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         {
             this.tipSharedService.messageDialogBoxService.show(validationMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }else if(isNullOrEmpty(validationMessage)){
-            this.processToNextCmStatus(approvalOrLoginId);
+            if(this.domain.getCmRecord().cmStatus == 'WP') {
+                this.processToNextCmStatus(approvalOrLoginId);
+            } else {
+                this.processToNextStatus(approvalOrLoginId);
+            }
         }
 
     }

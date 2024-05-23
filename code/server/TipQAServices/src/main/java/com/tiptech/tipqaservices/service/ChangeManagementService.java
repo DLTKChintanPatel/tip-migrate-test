@@ -2115,9 +2115,8 @@ public class ChangeManagementService {
             response.setApprovalGroup(approvalGroup);
             return response;
         }
-        CmPwadmin cmPwadmin = securityDAO.getPwadmin(session, userInfo.getSecurityGroups(), req.getBusinessUnit(), CmPwadmin.class);
         EnumTypes.CM_RECORD_STATUS originalStatus = EnumTypes.CM_RECORD_STATUS.valueOf(cmRecordObj.getCmStatus().toUpperCase());
-        EnumTypes.CM_RECORD_STATUS finalStatus = getNextConfiguredStatus(originalStatus, cmPwadmin);
+        EnumTypes.CM_RECORD_STATUS finalStatus = originalStatus.getNext();
         CmProcessToNextStatusResponseDTO approvalGroupCheck = new CmProcessToNextStatusResponseDTO();
         if(finalStatus == EnumTypes.CM_RECORD_STATUS.WA) {
             approvalGroupCheck = checkForApprovalGrp(cmRecordObj, req);
@@ -2138,18 +2137,6 @@ public class ChangeManagementService {
         response.setApprovalGroup(approvalGroup);
 
         return response;
-    }
-
-    private EnumTypes.CM_RECORD_STATUS getNextConfiguredStatus(EnumTypes.CM_RECORD_STATUS currentStatus, CmPwadmin cmPwadmin) {
-        //TODO get status order from NC_STATUS table. Using standard order for now. Also hard coded, have to check NC_TYPE for allowed next status.
-        EnumTypes.CM_RECORD_STATUS result = currentStatus;
-        boolean isStatusFound = false;
-        while (!isStatusFound) {
-            result = result.getNext();
-            isStatusFound = isAllowedToProcessCmRecord(result.getValue(), cmPwadmin);
-        }
-
-        return result;
     }
 
     private CmProcessToNextStatusResponseDTO checkForApprovalGrp(CmRecord cmRecord, CmProcessToNextStatusRequestDTO req) throws Exception {
