@@ -3746,7 +3746,6 @@ public class NonconformanceService {
         ncResponse.setAllNcDispCodes(ncPreDispoCodes);
         ncResponse.setAllNcProcessCodes(ncProcessCodes);
         ncResponse.setAllPartCriticalities(partCriticalityList);
-       // ncResponse.setPartExtendedCost();
 
         if ( nonconformance != null ) {
             GItemMaster part = getItemMaster(ncResponse.getNcPn(), ncResponse.getBusinessUnit());
