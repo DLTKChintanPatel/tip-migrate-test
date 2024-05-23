@@ -2723,7 +2723,7 @@ public class DMDocumentDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         List<DmChildDocs> dmChildDocsList = new ArrayList<>();
         query.setParameter("parentDmsn", parentDmsn);
-        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameterList("businessUnitList", businessUnitList);
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
             DmChildDocs record = new DmChildDocs(element);
