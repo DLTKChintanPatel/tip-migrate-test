@@ -128,7 +128,7 @@
                                     </div>
                                     <div>
                                         <select id='operationCodeDetailsDropdown3' class="form-control" [(ngModel)]="operationRecord.alwProcOpenActionItem" [disabled]="disableInspectAssignmentGrpBox() || isFieldReadOnlyOnViewOnlyScreen()" (ngModelChange)="dataModified()">
-                                            <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.id}}</option>
+                                            <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
                                         </select>
                                     </div>
                                 </div>
