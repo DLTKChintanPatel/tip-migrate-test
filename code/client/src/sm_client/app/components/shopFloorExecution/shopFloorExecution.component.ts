@@ -1824,6 +1824,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             this.domain.currentOperationInfo.isOperationEditable = true;
                             this.domain.currentOperationInfo.isOperationReadOnly = false;
                             this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
+                            this.domain.currentOperationInfo.isActionItemsReadOnly = false;
                             this.domain.currentOperationInfo.hasBeenOverridden = true;
                             this.domain.currentOperationInfo.overrideComments = self.overrideComments;
                             this.domain.currentOperationInfo.overrideAttachmentGrp = self.skillLevelResultsAttachSettings.attachmentGrp;
@@ -2156,6 +2157,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     updateShopDataViewOnlyFlag(viewOnly: boolean = false): void {
+        this.isNcWorkFlowResolved = !viewOnly;
         this.recordIsViewOnly = viewOnly || this.domain.currentOperationInfo.isOperationReadOnly || this.domain.sfeViewOnly || this.domain.readonlyOpSteps
             || this.domain.readonlyGroupOpStep || !this.doesUserHaveSkill();
         this.domain.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
@@ -5424,10 +5426,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     filterChange(): void {
-        window.localStorage.setItem('tiOnly', this.tiOnly.toString());
-        window.localStorage.setItem('showTcmItemsOnly', this.showTcmItemsOnly.toString());
-        window.localStorage.setItem('showOpenQuantityOnly', this.showOpenQuantityOnly.toString());
-        window.localStorage.setItem('showCurrentOperationSelected', this.showCurrentOperationSelected.toString());
+        window.localStorage.setItem('tiOnly', this.tiOnly?.toString());
+        window.localStorage.setItem('showTcmItemsOnly', this.showTcmItemsOnly?.toString());
+        window.localStorage.setItem('showOpenQuantityOnly', this.showOpenQuantityOnly?.toString());
+        window.localStorage.setItem('showCurrentOperationSelected', this.showCurrentOperationSelected?.toString());
         let opFilter = null;
         let tiOnlyFilter = null;
         let comboFilter = [];
@@ -12253,13 +12255,18 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     canCreateActionItem(): boolean {
+        let isRecordViewOnly = this.domain.currentOperationInfo?.isActionItemsReadOnly || 
+        this.domain.currentOperationInfo?.woOperationStepRecord?.operationStatus === "C" 
+        this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || !this.isNcWorkFlowResolved;
         return !isNullOrUndefined(this.domain.selectedWorkOrderData) && !this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData)
-            && !this.domain.sfeViewOnly && !this.recordEditedActionItem && !this.recordIsViewOnly && this.doesUserHaveSkill();
+            && !this.domain.sfeViewOnly && !this.recordEditedActionItem && !isRecordViewOnly;
     }
 
     canEditActionItem(): boolean {
+        let isRecordViewOnly =  this.domain.currentOperationInfo?.isActionItemsReadOnly ||this.domain.readonlyOpSteps || 
+        this.domain.readonlyGroupOpStep || !this.isNcWorkFlowResolved;
         return !isNullOrUndefined(this.selectedActionItem) && !this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData) && !this.domain.sfeViewOnly &&
-                (this.selectedActionItem.actionItemNumber !== this.actionItemLockedNum || !this.actionItemlockedByOther) && !this.recordIsViewOnly && this.doesUserHaveSkill();
+                (this.selectedActionItem.actionItemNumber !== this.actionItemLockedNum || !this.actionItemlockedByOther) && !isRecordViewOnly;
     }
 
     actionItemEdited(textUpdated?: string): void {
