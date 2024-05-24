@@ -1,13 +1,12 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { FindFormIpTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormIpTypeRequestDTO.model';
-import { MESSAGE_DIALOG_BOX } from '../../enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../enums-angular';
 import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model';
 
 @Component({
@@ -26,18 +25,18 @@ export class IpTypeFindFormComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
-	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
+	constructor(private tipSharedService: TipSharedService) {
     }
 
     ngOnInit(): void {
-		this.findFormData = {}
-        this.userData = this.angularDataService.getUser().getUserData();
+		this.findFormData = {};
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.prepareGridInfo();
     }
 
     prepareGridInfo(): void {
         this.gridInfo = {
-            "gridContainer": 'ipTypeFindFormGridContainer',
+            "gridContainer": GRID_CONTAINERS_GENERIC_NAMES.IP_TYPE_FIND_FORM_GRID_CONTAINER,
             "gridConfig":    new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
                                 this.multiSelect, this.clickOK.bind(this)),
             "gridData":      []
@@ -88,10 +87,10 @@ export class IpTypeFindFormComponent implements OnInit {
             "typeDesc":     this.findFormData.typeDesc,
             "businessUnit": this.userData.businessUnit,
         };
-        this.angularDataService.findIpTypeList(params).subscribe(data => {
+        this.tipSharedService.angularDataService.findIpTypeList(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.types;
                 this.findFormComponent.navigateToListTab();
