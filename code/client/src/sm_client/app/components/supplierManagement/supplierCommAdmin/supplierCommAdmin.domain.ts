@@ -287,6 +287,7 @@ export class SupplierCommAdminDomain implements DomainInterface {
         this.currentSelectedRecord.showCloseMtsn = "F";
         this.currentSelectedRecord.closeMtsn = 0;
         this.currentSelectedRecord.dfltLinesFooter = null;
+        this.currentSelectedRecord.showPrimaryInternalContract = "F";
 
         //General varaibles
         this.currentSelectedRecord.srVendorLetterPk = null;
