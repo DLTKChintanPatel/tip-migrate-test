@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
@@ -220,7 +221,6 @@ import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
-import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 
 //import com.tiptech.tipqadatamodel.dao.GDepartmentToAprovalsDAO;
 //import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -1618,6 +1618,7 @@ public class DMDocumentService {
                     if(parentDmType.getEnableLinkedPc().equals("T")) {
                         DmDocument childDmDocument = dmDocumentDAO.getDmDocument(dmChildDoc.getBusinessUnit(), dmChildDoc.getChildDmsn());
                         childDmDocument.setWhoResp(parentDmDocument.getWhoResp());
+                        childDmDocument.setRevision(childDmDocument.getRevision() + 1);
                         dmDocumentDAO.saveDmDocument(childDmDocument);
                     }
 
@@ -3338,8 +3339,8 @@ public class DMDocumentService {
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
                 dmDocument.getWhoResp(), dmDocument.getDeptNumber(), dmDocument.getDocRev(), req.getComments(), userInfo.getLoginId(),
                 dmDocument.getBusinessUnit());
-        
-        //updateRelation children
+
+        // Update Children Dm records
         if (req.isUpdateChildren()) {
             List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(),
                     dmDocument.getBusinessUnit());
@@ -3355,8 +3356,18 @@ public class DMDocumentService {
                 }
             }
         }
+
+        // Update child Dm Relation table
+        List<DmChildDocs> dmChildDocsList = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(), businessUnits);
+        for(DmChildDocs childDocs : dmChildDocsList) {
+            childDocs.setDocRev(dmDocument.getDocRev());
+            childDocs.setWhoModified(userInfo.getLoginId());
+            childDocs.setDateModified(dateUtils.getCurrentUTCDate());
+        }
+
+        dmDocumentDAO.saveOrUpdateDmChildDMList(dmChildDocsList);
         
-        // Update Parent
+        // Update Parent Dm records
         DmChildDocs parentDoc = dmDocumentDAO.getDmOwningParentDocument(dmDocument.getDmsn(), businessUnits);
         if (parentDoc != null) {
             DmDocument doc = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), parentDoc.getDmsn());

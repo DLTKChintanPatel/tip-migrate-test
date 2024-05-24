@@ -310,17 +310,21 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
     updateSaveStepsList(selectedStep: WoOpStepResultTextDTO): void {
         if(selectedStep.RStatus == "A"){
-            this.updatedOpSteps =  this.updatedOpSteps.filter((opStep) => {
-                opStep.RStatus != "I" && opStep.stepOrder != selectedStep.stepOrder && opStep.operationCode != selectedStep.operationCode
-            });
+            for( let i = 0; i < this.updatedOpSteps.length; i++) { 
+                if (this.updatedOpSteps[i].stepOrder == selectedStep.stepOrder && this.updatedOpSteps[i].stepOrderSub == selectedStep.stepOrderSub
+                    && this.updatedOpSteps[i].operationCode == selectedStep.operationCode && this.updatedOpSteps[i].RStatus == "I") { 
+                    this.updatedOpSteps.splice(i, 1);
+                }
+            }
         }
         
         if (this.opNewRecord) {
             this.updatedOpSteps.push(lodash.cloneDeep(selectedStep));
         } else {
             let recordAdded = false;
-            for (var i = 0; i < this.updatedOpSteps.length; i++) {
-                if (this.updatedOpSteps[i].groupId == selectedStep.groupId) {
+            for (let i = 0; i < this.updatedOpSteps.length; i++) {
+                if (this.updatedOpSteps[i].stepOrder == selectedStep.stepOrder && this.updatedOpSteps[i].stepOrderSub == selectedStep.stepOrderSub
+                    && this.updatedOpSteps[i].operationCode == selectedStep.operationCode) {
                     this.updatedOpSteps[i] = lodash.cloneDeep(selectedStep);
                     recordAdded = true;
                     break;
@@ -419,13 +423,13 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
     applyStepRelation(): void {
-        var allowSave = true;
-        for (var i = 0; i < this.opStepListGridData.length; i++) {
+        let allowSave = true;
+        for (let i = 0; i < this.opStepListGridData.length; i++) {
             if (this.RowValidation(this.opStepListGridData[i]) == false) {
                 allowSave = false;
             }
         }
-
+        
         if (allowSave == true) {
             let params: SaveWorkOrderDataRequestDTO = {
                 "businessUnit":         this.userData.businessUnit,
