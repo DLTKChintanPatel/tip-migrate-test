@@ -3,6 +3,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
+import java.util.Date;
 
 
 public class IpMeasurementDetailSubReportDTO {
@@ -13,6 +14,9 @@ public class IpMeasurementDetailSubReportDTO {
     private BigDecimal min;
     private BigDecimal max;
     private BigDecimal target;
+
+    private String dataCollection;
+    private String dateCapture;
 
     public String getCritCode() {
         return critCode;
@@ -69,5 +73,20 @@ public class IpMeasurementDetailSubReportDTO {
     public void setTarget(BigDecimal target) {
         this.target = target;
     }
-    
+
+    public String getDataCollection() {
+        return dataCollection;
+    }
+
+    public void setDataCollection(String dataCollection) {
+        this.dataCollection = dataCollection;
+    }
+
+    public String getDateCapture() {
+        return dateCapture;
+    }
+
+    public void setDateCapture(String dateCapture) {
+        this.dateCapture = dateCapture;
+    }
 }
