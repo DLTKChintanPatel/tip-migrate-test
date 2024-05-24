@@ -43,6 +43,9 @@ import { CmTaskPlan } from "../../common/dataservice/domain/cmTaskPlan.model";
 import { FlowOverParams, FlowOverService } from "../../sharedTools/flowOverService";
 import { ExtendedCaRecord } from "../correctiveAction/correctiveAction.domain";
 import { ModelTypes } from "../../types/tipBasicTypes";
+import { CmProcessToNextStatusRequestDTO } from "../../common/dataservice/dto/CmProcessToNextStatusRequestDTO.model";
+import { ApprovalGroupRequestDTO } from "../../common/dataservice/dto/approvalGroupRequestDTO.model";
+import { GApprGroupsToLoginRel } from "../../common/dataservice/domain/gApprGroupsToLoginRel.model";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -110,6 +113,14 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     thisContext: any;
     reassignmentSiteCode: string;
     reassignmentSupplier: string;
+    nextStatusAssignee: string;
+    loginIdGridData: GApprGroupsToLoginRel[];
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    loginIdGridHelper: GridHelper;
+    assignToTemp: string;
+    forceLoginidUse: boolean;
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
     @ViewChild(TipLinkedCaCreationPromptComponent) set linkedCaCreationPromptInit(element: TipLinkedCaCreationPromptComponent) {
         this.linkedCaCreationPrompt.componentSetter(element);
@@ -118,6 +129,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     @ViewChild(CmSubscriptionComponent) set cmSubscriptionComponentInit(element: CmSubscriptionComponent) {
         this.cmSubscriptionComponent.componentSetter(element);
     }
+    @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
 
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public flowOverService: FlowOverService) {
@@ -134,7 +146,9 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         }
         this.cmTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CHANGE_MANAGEMENT_TYPE_LIST_GRID_CONTAINER;
         this.cmTypeListConfigGenericName = GRID_CONTAINERS_GENERIC_NAMES.CHANGE_MANAGEMENT_TYPE_LIST_GRID_GENERIC_NAME;
-
+        this.loginIdContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_APPROVAL_GRID_CONTAINER;
+        this.loginIdGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_APPROVAL_GENERIC_NAME;
+        this.forceLoginidUse = false;
         
         this.subscribeToEventQueueService(this.domain, "PROCESS_TO_NEXT_STATUS", () => {
             this.process();
@@ -146,7 +160,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     ngAfterViewInit(): void {
-        this.cmTypeListGridHelper = new GridHelper(this.angularDataService, this.cmTypeListGridContainer, this.cmTypeListConfigGenericName, this.cmTypeGrid.getGridInstance())
+        this.cmTypeListGridHelper = new GridHelper(this.angularDataService, this.cmTypeListGridContainer, this.cmTypeListConfigGenericName, this.cmTypeGrid.getGridInstance());
+        this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
         this.cmTypeListGridConfig = this.getCmTypeListGridConfig();
         this.setEditorConfigDocRev()
     }
@@ -427,7 +442,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         if(this.domain.cmData.cmRecord && this.domain.cmData.cmRecord.cmsn){
             this.getCmTaskPlanGridAndValidate(approvalOrLoginId);
         }else{
-            this.processToNextStatus(approvalOrLoginId);
+            this.processToNextCmStatus(approvalOrLoginId);
         }
     }
 
@@ -489,9 +504,105 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         {
             this.tipSharedService.messageDialogBoxService.show(validationMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }else if(isNullOrEmpty(validationMessage)){
-            this.processToNextStatus(approvalOrLoginId);
+            this.processToNextCmStatus(approvalOrLoginId);
         }
 
+    }
+
+    processToNextCmStatus (approvalOrLoginId? : string): void {
+        let self = this;
+        this.forceLoginidUse = false;
+        let params: CmProcessToNextStatusRequestDTO = {
+            "cmsn":                       this.domain.getCmRecord().cmsn,
+            "businessUnit":               this.userData.businessUnit,
+            "isCreateApprovalGroup":      false,
+            "loginId":                    this.userData.loginId
+        };
+        this.changeManagementService.getNextStatusAssignTo( params ).subscribe( data => {
+            if ( data.message ) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if ( data.approvalGroup && data.approvalGroup.length > 0 ) {
+                    self.nextStatusAssignee = data.approvalGroup;
+                    let approvalDataParams: ApprovalGroupRequestDTO = {
+                        "businessUnit":  self.userData.businessUnit,
+                        "approvalGroup": self.nextStatusAssignee
+                    };
+                    self.changeManagementService.getApprovalData( approvalDataParams )
+                        .subscribe( result => {
+                            if ( result.message ) {
+                                this.messageDialogBoxService.show(this.getVariMessage(result.message), MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                self.loginIdGridData = result.loginIdList;
+                                if ( self.loginIdGridData && self.loginIdGridData.length > 0 ) {
+                                    self.loginIdGridConfig = self.getLoginIdGridConfig();
+                                    showModal("#loginIdModal");
+                                } else {
+                                    self.domain.getCmRecord().cmWhoResp = result.approvalGroup;
+                                    self.processToNextStatus(approvalOrLoginId);
+                                }
+                            }
+                        } );
+                    
+                } else {
+                    self.processToNextStatus(approvalOrLoginId);
+                }
+            }
+        } );
+    }
+
+    loginIdModalClickOk (): void {
+        this.domain.getCmRecord().cmWhoResp = this.assignToTemp;
+        this.forceLoginidUse = true;
+        hideModal("#loginIdModal");
+        this.processToNextStatus();
+    }
+
+    loginIdModalClickCancel (): void {
+        this.assignToTemp = null;
+        hideModal("#loginIdModal");
+    }
+
+    getLoginIdGridConfig (): TipGridConfig<GApprGroupsToLoginRel> {
+        let gridConfig: TipGridConfig<GApprGroupsToLoginRel> = GridComponent.getGridDefaultConfig(this.loginIdContainer); //Load default config from Grid Component
+        gridConfig.columns = this.changeManagementService.getLoginIdGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            let dataGrid = this.loginIdDataGrid.getGridInstance();
+            let keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( [0] );
+                this.setData( e.component.getSelectedRowsData(  )[0] );
+            } else {
+                this.setData( e.component.getSelectedRowsData(  )[0] );
+            }
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick getLoginIdGridConfig', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    setData ( data: GApprGroupsToLoginRel ) {
+        if ( !lodash.isEmpty(data) ) {
+            this.assignToTemp = data.loginid;
+        }
     }
 
     processToNextStatus(approvalOrLoginId?: string): void {
@@ -505,6 +616,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 "businessUnit":      this.userData.businessUnit,
                 "conditions":        this.getListQueryConditions(),
                 "approvalOrLoginId": approvalOrLoginId,
+                "cmWhoResp": this.domain.getCmRecord().cmWhoResp,
+                "forceLoginidUse": this.forceLoginidUse,
                 ...reassignInfoForProcess
             };
             this.changeManagementService.processToNextStatus(params).subscribe(data => {
