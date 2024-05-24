@@ -976,6 +976,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.headerText();
             showModal(this.domain.ipCreateModal.nativeElement);
             $('#typeCode').trigger('focus');
+            $('#typeCode').trigger('select');
         });
     }
 

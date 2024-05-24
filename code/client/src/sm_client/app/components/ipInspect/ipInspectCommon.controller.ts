@@ -2682,6 +2682,7 @@ export class IpInspectCommonController extends BaseComponentController {
                             this.headerText();
                             showModal(this.domain.ipCreateModal.nativeElement);
                             $('#typeCode').trigger('focus');
+                            $('#typeCode').trigger('select');
                         });
                     }
 
@@ -2713,6 +2714,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     this.headerText();
                     showModal(this.domain.ipCreateModal.nativeElement);
                     $('#typeCode').trigger('focus');
+                    $('#typeCode').trigger('select');
                 });
             }
         }
