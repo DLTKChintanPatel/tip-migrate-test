@@ -11882,3 +11882,5 @@ ALL_FORCE_OPERATION_CODES_MUST_BE_UNIQUE = All Force Operation codes must be uni
 ENTER_OPERATION_CODE_FOR_ASSIGNMENT = Please Enter an Operation Code to Denote Assignment before continuing
 ENTER_OPERATION_CODE_FOR_REASSIGNMENT = Please Enter an Operation Code to Denote Reassignment before continuing
 ENTER_OPERATION_CODE_FOR_UNASSIGNMENT = Please Enter an Operation Code to Denote Unassignment before continuing
+FIND_IP_TYPE = Find Ip Type
+ENTER_VALID_IP_TYPE = Please enter a valid IP Type before continuing
