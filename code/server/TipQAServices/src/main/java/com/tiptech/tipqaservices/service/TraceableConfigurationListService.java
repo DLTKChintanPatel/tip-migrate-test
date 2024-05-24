@@ -2204,6 +2204,7 @@ public class TraceableConfigurationListService {
                 parentTree.setTraceByDateCode(ulItemMaster.getTraceByDateCode());
                 parentTree.setTraceByHeatCode(ulItemMaster.getTraceByHeatCode());
                 parentTree.setTraceByReceiverNumber(ulItemMaster.getTraceByReceiverNumber());
+                parentTree.setPartDesc(ulItemMaster.getPartDesc());
                 if(ext != null) {
                     parentTree.setTraceByInventoryItemNumber(ext.getTraceByInventoryItemNumber());
                     traceableIndenturedTreeViewIntervalControlledItem = ext.getIntervalControlledItem();
