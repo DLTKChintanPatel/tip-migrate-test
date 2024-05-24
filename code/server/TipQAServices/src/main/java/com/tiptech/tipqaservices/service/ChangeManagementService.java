@@ -2103,13 +2103,12 @@ public class ChangeManagementService {
             dmDocumentDAO.saveDmDocument(dmDocument, session);
         }
     }
-    @Transactional
+
     public ApprovalGroupResponseDTO getNextStatusAssignTo(CmProcessToNextStatusRequestDTO req) throws Exception{
         ApprovalGroupResponseDTO response = new ApprovalGroupResponseDTO();
         String approvalGroup = "";
-        Session session = sessionFactory.getCurrentSession();
         CmRecord cmRecordObj = changeManagementDAO.getCmRecordByCmsn(req.getCmsn(), req.getBusinessUnit());
-        List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(cmRecordObj.getCmType(), cmRecordObj.getTypeRev(), buList);
         if("T".equals(typeHist.getAutoAssignAuthorWa())) {
             response.setApprovalGroup(approvalGroup);
