@@ -11876,3 +11876,5 @@ ATTACH_BAR_NAME = Attach Bar Name
 PLEASE_SELECT_ONE_AND_ONLY_ONE_MODULE = Please select one and only one checkbox from "Applies To APQ", "Applies To CM", and "Applies To DM".
 PLEASE_SELECT_APPLIES_TO_MODULE = Please select the "Applies To %1%" Checkbox.
 SEQ_SUPP_NUM = Sequence / Supplier Number
+INVENTORY_NOT_OUT_STATUS_ONLY_NEGATIVE_ALLOCATIONS_ALLOWED = Warning: The Inventory is not in an 'OUT' status, so only Negative Allocations are allowed.
+INVENTORY_NOT_OUT_STATUS_CANNOT_ALLOCATE_TO_WORK_ORDER = The Inventory is not in an 'OUT' status and cannot be allocated to a Work Order.
