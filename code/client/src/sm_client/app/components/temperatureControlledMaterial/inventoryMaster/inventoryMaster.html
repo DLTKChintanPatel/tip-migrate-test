@@ -170,7 +170,7 @@
                         </div>
                         <div class="col-md-3">
                             <label class="formText">{{vari[0].CURRENT_REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
-                            <input id='inventoryMaster6' type="text" validate-number [(ngModel)]="domain.currentSelectedIM.remainingRoomMinutes"
+                            <input id='inventoryMaster6' type="text" validate-number [value]="domain.currentSelectedIM.remainingRoomMinutes"
                                     [disabled]="true" class="form-control" style="width:80%">
                         </div>
                         <div class="col-md-3">
