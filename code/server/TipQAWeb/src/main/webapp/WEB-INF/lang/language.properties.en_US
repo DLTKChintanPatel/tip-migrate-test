@@ -11890,3 +11890,5 @@ ENTER_OPERATION_CODE_FOR_UNASSIGNMENT = Please Enter an Operation Code to Denote
 ENABLED_MODULES=Enabled Modules
 INVENTORY_NOT_OUT_STATUS_ONLY_NEGATIVE_ALLOCATIONS_ALLOWED = Warning: The Inventory is not in an 'OUT' status, so only Negative Allocations are allowed.
 INVENTORY_NOT_OUT_STATUS_CANNOT_ALLOCATE_TO_WORK_ORDER = The Inventory is not in an 'OUT' status and cannot be allocated to a Work Order.
+FIND_IP_TYPE = Find Ip Type
+ENTER_VALID_IP_TYPE = Please enter a valid IP Type before continuing
