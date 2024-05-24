@@ -1082,6 +1082,12 @@ public final class EnumTypes {
                     .findFirst()
                     .orElse(null);
         }
+
+        public CM_RECORD_STATUS getNext() {
+            return this.ordinal() < CM_RECORD_STATUS.values().length - 1
+                    ? CM_RECORD_STATUS.values()[this.ordinal() + 1]
+                    : null;
+        }
     }
 
     public static enum CM_SCREEN_NAME {
