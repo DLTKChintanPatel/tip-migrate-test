@@ -431,6 +431,13 @@ export class TipDxListHelper {
     }
 
     static initDragging ( gridInstance, popupContent ) {
+        let firstChild = $(popupContent).children().first();
+        if(firstChild.length > 0) {
+            firstChild.addClass('dx-scrollable-native dx-scrollable-native-generic');
+        }
+
+        $(popupContent).find(".dx-scrollable-scrollbar").remove();
+        
         ($(popupContent).find( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ) as any).draggable( {
             "cursor": "move",
             "helper": 'clone',
