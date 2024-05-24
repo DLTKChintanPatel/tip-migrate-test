@@ -2915,6 +2915,7 @@ import { DmWhereUsedRequestDTO } from './dto/dmWhereUsedRequestDTO.model';
 import { DmWhereUsedChangeRequestDTO } from './dto/dmWhereUsedChangeRequestDTO.model';
 import { UserSettingsGenericRequestDTO } from './dto/userSettingsGenericRequestDTO.model';
 import { CmProcessToNextStatusRequestDTO } from './dto/CmProcessToNextStatusRequestDTO.model';
+import { FindFormIpTypeRequestDTO } from './dto/findFormIpTypeRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13470,5 +13471,9 @@ saveOrUpdateAccessControlModule(params) {
 
     getNextStatusAssignToCm(params: CmProcessToNextStatusRequestDTO) {
         return this.doPut<ApprovalGroupResponseDTO>('cm/getNextStatusAssignTo', params);
+    }
+
+    findIpTypeList(params: FindFormIpTypeRequestDTO): Observable<InspectTypeListResponseDTO> {
+        return this.doPut<InspectTypeListResponseDTO>('find/getIpTypeList', params).pipe(map(response => response.body));
     }
 }
