@@ -129,7 +129,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	casn: number;ExtendedCaLinkedDocuments
 	stateParams: StateParams;
 	goToApprovals: boolean;
-	supportedModules: any;
+	supportedModules: { modLinkFrom: string; }[];
 	caData: CaData;
 	caRecord: ExtendedCaRecord;
 	conditionalModules: string[];
@@ -1649,6 +1649,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
+				if (e.dataField == 'modLinkFrom' && !['FME', 'RSK'].includes(e.row.data.modLinkFrom)) {
+					e.editorOptions.dataSource = this.supportedModules.filter(
+						item => item.modLinkFrom != 'FME' && item.modLinkFrom != 'RSK'
+					);
+				}
                 if (this.conditionalModules.includes(e.row.data.modLinkFrom) && e.row.data.ismaster == 'T') {
                     e.editorOptions.disabled = true;
                 } else if ((this.caLinkedDocumentModified &&
