@@ -2706,6 +2706,33 @@ public class DMDocumentDAO extends BaseDAO {
         return dmChildDocumentList;
     }
 
+    public List<DmChildDocs> getDmChildDocsList(long parentDmsn, List<String> businessUnitList) {
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT DM_CHILD_DOCS.DM_CHILD_DOCS_PK, DM_CHILD_DOCS.DMSN, \n"
+                    + " DM_CHILD_DOCS.CHILD_DMSN, DM_CHILD_DOCS.DOC_REV, \n"
+                    + " DM_DOCUMENT.DOC_REV AS CHILD_DOC_REV, \n" // DM_DOCUMENT.DOC_REV is child docs's revision. Using DM_DOCUMENT.DOC_REV for up-to-date revisions instead of DM_CHILD_DOCS.
+                    + " DM_CHILD_DOCS.BUSINESS_UNIT, DM_CHILD_DOCS.DATE_MODIFIED, DM_CHILD_DOCS.WHO_MODIFIED, \n"
+                    + " DM_CHILD_DOCS.REASON_MODIFIED, DM_CHILD_DOCS.CHILD_USE_GROUP, DM_CHILD_DOCS.OWNED_BY_PARENT \n"
+                    + " FROM DM_CHILD_DOCS LEFT JOIN DM_DOCUMENT \n"
+                    + " ON DM_CHILD_DOCS.CHILD_DMSN = DM_DOCUMENT.DMSN \n"
+                    + " WHERE DM_CHILD_DOCS.DMSN = :parentDmsn \n"
+                    + " AND DM_CHILD_DOCS.BUSINESS_UNIT IN (:businessUnitList)");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        List<DmChildDocs> dmChildDocsList = new ArrayList<>();
+        query.setParameter("parentDmsn", parentDmsn);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> resultList = query.list();
+        for (Object[] element : resultList) {
+            DmChildDocs record = new DmChildDocs(element);
+            dmChildDocsList.add(record);
+        }
+
+        return dmChildDocsList;
+    }
+
     public List<DmAppr> getDmApprovalsList ( String businessUnit, long dmsn) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
@@ -3262,6 +3289,28 @@ public class DMDocumentDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "childDmsn", childDmsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "ownedByParent", "T"));
         return queryList(DmChildDocs.class, conditions, session);
+    }
+
+    public boolean saveOrUpdateDmChildDMList( List <DmChildDocs> childDocsList ) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        boolean isSucess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            saveOrUpdateDmChildDocumentList(session, childDocsList);
+            tx.commit();
+            isSucess = true;
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+
+        return isSucess;
     }
 
     public boolean saveOrUpdateDmChildDocumentList(Session session, List <DmChildDocs> childDocs) throws Exception {
