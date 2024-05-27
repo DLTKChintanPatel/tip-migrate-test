@@ -51,9 +51,9 @@ public class WarehouseDAO extends  BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(!StringHelper.isNullorEmpty(warehouse)){
            if(warehouse.contains("%") || warehouse.contains("_")){
-               conditions.add(new QueryCondition(ConditionType.ILIKE, "warehouse", warehouse));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "warehouse", warehouse));
            }else{
-               conditions.add(new QueryCondition(ConditionType.IEQ, "warehouse", warehouse));
+               conditions.add(new QueryCondition(ConditionType.EQ, "warehouse", warehouse));
            }
         }
         if(!StringHelper.isNullorEmpty(location)){
