@@ -406,9 +406,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             this.ncApprovalsService.getMemoText(descriptionMemoReqDto)
                 .subscribe(data => {
                     this.ncData.descriptionText = data.text;
+                    this.previousComments = this.ncData.descriptionText;
                 });
         } else {
             this.ncData.descriptionText = '';
+            this.previousComments =  '';
         }
     }
 
