@@ -438,7 +438,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                                 }
                             } else {
                                 if (this.notificationService) {
-                                    this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                                    this.manageSubscription("CA" + this.caRecord.casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                                 }
                             }
                         }
@@ -1400,10 +1400,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	dataModified (): void {
         this.userAcceptedClientWarnings = false;
         this.domain.setIsCaUpdating( true );
-        //Lock the record
-        if (this.domain.lockedSn != this.caRecord.casn) {
-            super.lockCa(this.caRecord.casn);
-        }
+        this.lockCaRecord(this.caRecord.casn);
     }
 
 	getMessagenumFromCaStdLines (followUpDesc :string): Promise<CaStdLines> {

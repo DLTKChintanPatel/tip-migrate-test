@@ -3135,7 +3135,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
-                                this.manageSubscriptionForNC("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                             }
                         }
                     });
@@ -3611,7 +3611,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let standardDispoMemoReqDto: MemoRequestDTO = {
             "moduleType":   "NC",
             "rStatus":      "A",
-            "mtsn":         selectedRowData.standardDispMtsn || selectedRowData.standardDispMtsn,
+            "mtsn":         selectedRowData.standDispMtsn || selectedRowData.standardDispMtsn,
             "businessUnit": selectedRowData.businessUnit
         };
 

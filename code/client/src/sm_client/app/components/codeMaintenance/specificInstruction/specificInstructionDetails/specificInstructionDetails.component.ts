@@ -300,6 +300,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     performPostNavigationOperationOnMfgPlan(self: any) {
+        self.domain.reloadOpSteps = true;
         self.getOperationStepsOfRoutingUnderMFGPlan();
     }
 
@@ -1018,6 +1019,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.saveUpdateElementsRelation(elementSpecs);
                         this.updateSpecificInstructionGridData ();
                         this.domain.currentSelectedSpecificInstructionRecord = this.specificInstructionRecord;
+                        this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.findIndex(item => item.snSpecInstructionsPk === this.specificInstructionRecord.snSpecInstructionsPk);
                         this.originalSpecificInstruction = lodash.cloneDeep( this.specificInstructionRecord );
                         //this.loadSpecificInstrucion();
                         this.checkForEditable();

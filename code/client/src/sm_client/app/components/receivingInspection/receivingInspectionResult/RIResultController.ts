@@ -305,26 +305,26 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             this.loadCustomElementsData();
             uiView.forEach(view => {
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view);
-                if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
-                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                    this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
-                        if (!objectIsEmpty(data)) {
-                            if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else if ( data.isLocked && this.domain.lockedByOther) {
-                                this.setRIResultScreenViewOnly();
-                                if (data.lockedBy != this.userData.loginId) {
-                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                }
-                            } else {
-                                this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
-                            }
-                        }
-                    });
-                }
             });
+            if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
+                    if (!objectIsEmpty(data)) {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if ( data.isLocked && this.domain.lockedByOther) {
+                            this.setRIResultScreenViewOnly();
+                            if (data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            }
+                        } else {
+                            this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
+                        }
+                    }
+                });
+            }
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
     }
@@ -1864,7 +1864,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     valueChanged() {
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.domain.lockedSn != this.domain.currentSelectedRI.risn) {
-            super.lockRecord(this.domain.currentSelectedRI.risn);
+            this.lockRiRecord(this.domain.currentSelectedRI.risn);
         }
         this.domain.isResultsTabEdited = true;
         super.valueChanged();

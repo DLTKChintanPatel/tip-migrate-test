@@ -56,7 +56,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     mdManufacturingPlanDomain: MdManufacturingPlanDomain;
     isDataModified: boolean;
     operationMethodList: { I: any; S: any; };
-    reqSfeWitnessList: string[];
+    reqSfeWitnessList: {id: string, name: string}[];
     clonedRequiredToolList: OpCritRequiredTools[];
     operationRecord: GOperation;
     dateModified: any;
@@ -237,7 +237,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.domain.saveDataDisable = true;
         this.warningMessage = "";
         this.operationMethodList = this.getOperationMethodForCurrentRecord();
-        this.reqSfeWitnessList = [ 'N', 'M', 'P' ];
+        this.reqSfeWitnessList = this.getSfeWitnessDropdown();
         this.requiredToolsList = [];
         this.clonedRequiredToolList = [];
         this.operationRecord = this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord : {};
@@ -1068,6 +1068,28 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.dmTemplateAttachments.settings.operationCode = this.operationRecord.operationCode;
         TipAttachmentBarComponent.updateDmWhereUsedList([this.dmTemplateAttachments]);
     }
+
+    getSfeWitnessDropdown() {
+        return  [ 
+            {
+                "id":   'N',
+                "name": this.vari[0].NMP_NO_MESSAGE
+            }, {
+                "id":   'M',
+                "name": this.vari[0].NMP_MESSAGE
+            }, {
+                "id":   'P',
+                "name": this.vari[0].NMP_PREVENT
+            }
+        ]
+    }
+
+    
+    disableAllowProcessActionItemField() {
+        return ![ 'I', 'S', 'N' ].includes(this.operationRecord.launchExternalType);
+    }
+
+    
 }
 
 

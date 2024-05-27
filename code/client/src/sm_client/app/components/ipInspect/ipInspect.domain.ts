@@ -194,6 +194,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     editClosedComment: string;
     stepQty: number;
     ipStatus: Map<string, string> = new Map();
+    topicSubscribers: any[] = [];
 
     constructor () {
         super();

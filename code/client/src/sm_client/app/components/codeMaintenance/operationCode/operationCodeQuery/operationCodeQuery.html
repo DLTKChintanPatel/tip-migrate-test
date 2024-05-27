@@ -29,7 +29,7 @@
                 <label>{{vari[0].OPERATION_METHOD }}</label>
                 <select id='operationCodeQueryDropdown1' [(ngModel)]="launchExternalType" class="form-control" [disabled]="isReadOnly" name="launchExternalType"
                 (change)="operationMethodSet()" (focus)="helpModalListener(vari[0].OPERATION_METHOD, 'Operation_Method', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:3')" >
-                <option *ngFor="let item of operationMethodList | keyvalue" [value]="item.key">{{item.key}}</option>
+                <option *ngFor="let item of operationMethodList" [value]="item.value">{{item.name}}</option>
                 </select>
             </div>
             <div >

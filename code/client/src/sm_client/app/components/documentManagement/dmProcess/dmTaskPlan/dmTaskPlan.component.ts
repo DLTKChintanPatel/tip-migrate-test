@@ -212,7 +212,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                             } else {
                                 // super.lockDm(this.domain.dmData.dmRecord.dmsn);
                                 if (this.notificationService) {
-                                    this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                                    this.manageSubscription("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                                 }
                             }
                         }
@@ -325,7 +325,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             e.component.saveEditData().then(() => {
                 this.saveTaskPlans(true);
             });
-            super.lockDm(this.domain.dmData.dmRecord.dmsn);
+            super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
         };
 
         gridConfig.onRowUpdating = (e) =>{
@@ -590,7 +590,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     updateTaskPlanText(): void {
         if (!this.dmRecordLocked) {
-            super.lockDm(this.domain.dmData.dmRecord.dmsn);
+            super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
             this.dmRecordLocked = true;
         }
         $log.info('updateTaskPlanText ');
@@ -604,7 +604,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     updateResultText(): void {
         if (!this.dmRecordLocked) {
-            super.lockDm(this.domain.dmData.dmRecord.dmsn);
+            super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
             this.dmRecordLocked = true;
         }
         $log.info('updateResultText ');
@@ -731,7 +731,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     insertTaskByDmTaskCodes(): void {
         $log.info('insertTask');
-        super.lockDm(this.domain.dmData.dmRecord.dmsn);
+        super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
         let dataGrid = this.dmTaskCodesGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         let lastSequence = this.findLastSequenceNumber();
@@ -751,7 +751,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     insertTasksUsingTemplate(): void {
         $log.info('insertTask Template');
-        super.lockDm(this.domain.dmData.dmRecord.dmsn);
+        super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
         hideModal('#taskPlanTemplateSelect');
         let lastSequence = this.findLastSequenceNumber();
         let selectedRowsCopy = lodash.cloneDeep(this.taskPlanTemplateLower);
@@ -1095,7 +1095,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             } else if (selectedRow[0].loginId) {
                 this.gridKey.assignTo = selectedRow[0].loginId;
             }
-            super.lockDm(this.domain.dmData.dmRecord.dmsn);
+            super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
         }
     }
 

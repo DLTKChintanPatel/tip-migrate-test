@@ -242,11 +242,8 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
             }
         };
         gridConfig.onCellClick = (e) => {
-            if (this.domain.lowerRelSaveDeleteEnabled) {
-                e.component.selectRowsByIndexes([this.domain.currentRecordLowerIndex]);
-            } else {
-                e.component.selectRowsByIndexes([this.domain.currentRecordLowerIndex]);
-            }
+            this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.findIndex(data =>   data.snBomLowerPk === e.data.snBomLowerPk );
+            e.component.selectRowsByIndexes([this.domain.currentRecordLowerIndex]);
         };
         gridConfig.onRowUpdating = (e) => {
             this.domain.lowerRelSaveDeleteEnabled = false;
@@ -513,7 +510,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
 
     cancelCurrentChange() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.lowerAttachmentBarComponents).then(() => {
-            if (this.domain.currentSelectedLowerRecord && this.domain.currentSelectedLowerRecord.snBomLowerPk === 0) {
+            if (this.domain.currentSelectedLowerRecord && this.domain.currentSelectedLowerRecord.snBomLowerPk < 0) {
                 this.domain.traceableBOMLowerRelGridData.splice(this.domain.traceableBOMLowerRelGridData.findIndex(data => data.snBomLowerPk === this.domain.currentSelectedLowerRecord.snBomLowerPk),
                     1);
                 this.domain.traceableBOMLowerGridResults.splice( this.domain.currentRecordLowerIndex, 1 );
