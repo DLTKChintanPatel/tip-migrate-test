@@ -59,6 +59,8 @@ export class ReceivingInspectionListService {
     }
 
     getListGridColumns(lang: Map<string, string>) {
+        // allowSorting flag is turning off inexplicably after grid config update
+        // or additional column re-building without being explicitly set to true
         let columns: TipGridColumn[] = [ {
             "alignment": 'center',
             "dataField": 'receiverNum',
