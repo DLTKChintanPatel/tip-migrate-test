@@ -444,22 +444,23 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         };
         gridConfig.onRowUpdating = (e) =>{
             $log.info('onRowUpdating', e);
+            let oldAssignTo = e.oldData.assignTo;
             if ((e.oldData.assignTo != e.newData.assignTo) && e.newData.assignTo) {
                 let params: NcBaseDTO = {
                     "loginId":      e.newData.assignTo,
                     "businessUnit": this.userData.businessUnit
                 };
 
-                e.cancel = firstValueFrom(this.ncTaskPlanService.validateAssignToDataForNc(params)).then(data =>{
+                firstValueFrom(this.ncTaskPlanService.validateAssignToDataForNc(params)).then(data =>{
                     if (data.message) {
                         if (data.message.includes("INVALID")) {
-                            e.component.cancelEditData();
+                            e.key.assignTo = oldAssignTo;
                             this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            return Promise.reject();
+                            e.cancel = Promise.reject();
                         }
                     } else {
                         this.skipDateActionDueValidation = true;
-                        return Promise.resolve();
+                        e.cancel = Promise.resolve();
                     }
                 });
             } else {
