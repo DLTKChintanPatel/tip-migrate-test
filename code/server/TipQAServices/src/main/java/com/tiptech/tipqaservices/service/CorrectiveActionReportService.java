@@ -596,13 +596,14 @@ public class CorrectiveActionReportService {
         JRBeanCollectionDataSource caFollowupDataSource = new JRBeanCollectionDataSource(caFollowData);
 
         //CA Approval Data        
-        List<CaApprReportDTO> approvalRows = new ArrayList<>();
-        fillApprovalData(session, approvalRows, caRecord, attachMgr, request);
-        if ("T".equals(reportType.getShowBlankWa()) && (isNull(approvalRows) || approvalRows.size() == 0)) {
-            CaApprReportDTO showBlankAppr = new CaApprReportDTO();
-            approvalRows.add(showBlankAppr);
+        CaApprReportDTO approvalData = new CaApprReportDTO();
+        fillApprovalData(session, approvalData, caRecord, attachMgr, request);
+        if ("T".equals(reportType.getShowBlankWa()) && (isNull(approvalData.getApprovalRows()) || approvalData.getApprovalRows().isEmpty())) {
+            List<CaAppr> apprList = new ArrayList<>();
+            apprList.add(new CaAppr());
+            approvalData.setApprovalRows(apprList);
         }
-        for( CaAppr appr: approvalRows) {
+        for(CaAppr appr: approvalData.getApprovalRows()) {
             if(appr.getApprRejectReason() == null) {
                 appr.setApprRejectReason("");
             }
@@ -614,7 +615,7 @@ public class CorrectiveActionReportService {
             }
             appr.setDatetimeAppr(dateUtils.convertToBuTimeZone(appr.getDatetimeAppr(), buTimeZoneId));
         }
-        JRBeanCollectionDataSource caApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
+        JRBeanCollectionDataSource caApprovalRows = new JRBeanCollectionDataSource(approvalData.getApprovalRows());
 
 
         //CA Closure Data        
@@ -729,7 +730,9 @@ public class CorrectiveActionReportService {
         parameters.put("ca5WhyPopUpDataSource", ca5WhyPopUpDataSource);
         //Multiple ncApprovalData
         if ("T".equals(reportType.getShowApprovals())) {
-            parameters.put("caApprovalsDataSource", caApprovalDataSource);
+            parameters.put("caApprovalsDataSource", caApprovalRows);
+            parameters.put("caApprovalText", approvalData.getCaApprovalText());
+            parameters.put("caApprovalAttachments", approvalData.getCaApprovalAttachments());
         }
         //
         if ("T".equals(reportType.getShowFollowup())) {
@@ -1329,35 +1332,18 @@ public class CorrectiveActionReportService {
     }
 
 
-    private void fillApprovalData(Session session, List<CaApprReportDTO> response, Correct caRecord,
-                                              AttachmentManager attachMgr, CaReportRequestDTO request) throws SQLException {
-
+    private void fillApprovalData(Session session, CaApprReportDTO response, Correct caRecord, AttachmentManager attachMgr, CaReportRequestDTO request) throws SQLException {
         List<CaAppr> caApprovals = correctiveActionDAO.getCaApprovals(session, caRecord.getCasn(), caRecord.getBusinessUnit());
-        List<CorrectHist> correctHists = correctiveActionDAO.getCorrectHistList(caRecord.getCasn(), caRecord.getBusinessUnit());
-        Map<String, Long> correctHistAttachGrpApprMap = new HashMap<>();
-        Map<String, Long> correctHistApprovalMtsnMap = new HashMap<>();
-        for(CorrectHist correctHist: correctHists) {
-            if(!correctHistAttachGrpApprMap.containsKey(correctHist.getCaRev())) {
-                correctHistAttachGrpApprMap.put(correctHist.getCaRev(), correctHist.getAttachGrpAppr());
-            }
-            if(!correctHistApprovalMtsnMap.containsKey(correctHist.getCaRev())) {
-                correctHistApprovalMtsnMap.put(correctHist.getCaRev(), correctHist.getApprovalMtsn());
-            }
-        }
-        for(CaAppr caApproval: caApprovals) {
-            CaApprReportDTO approvalReport = new CaApprReportDTO();
-            BeanUtils.copyProperties(caApproval, approvalReport);
-            Long approvalMtsn = correctHistApprovalMtsnMap.get(approvalReport.getRevision());
-            Long attachGrpAppr = correctHistAttachGrpApprMap.get(approvalReport.getRevision());
-            approvalReport.setCaApprovalText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
-                    new MemoRequestDTO("CA", "A", isNull(approvalMtsn ) ? 0 : approvalMtsn),
-                    caRecord.getBusinessUnit(), false).getText()));
-            List<String> list = reportService.getAttachmentList(session, attachMgr,
-                    new AttachmentRequestDTO("CA", "A", attachGrpAppr , caRecord.getBusinessUnit()),
-                    request.isPrintRelatedAttachments());
-            approvalReport.setCaApprovalAttachments(list);
-            response.add(approvalReport);
-        }
+        String approvalComment = StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
+                new MemoRequestDTO("CA", "A", isNull(caRecord.getApprovalMtsn()) ? 0 : caRecord.getApprovalMtsn()),
+                caRecord.getBusinessUnit(), false).getText());
+        List<String> attachmentNameList = reportService.getAttachmentList(session, attachMgr,
+                new AttachmentRequestDTO("CA", "A", caRecord.getAttachGrpAppr(), caRecord.getBusinessUnit()),
+                request.isPrintRelatedAttachments());
+
+        response.setApprovalRows(caApprovals);
+        response.setCaApprovalText(approvalComment);
+        response.setCaApprovalAttachments(attachmentNameList);
     }
 
     private List<CaAging> fillActionHistory(Session session, Correct caRecord) {
