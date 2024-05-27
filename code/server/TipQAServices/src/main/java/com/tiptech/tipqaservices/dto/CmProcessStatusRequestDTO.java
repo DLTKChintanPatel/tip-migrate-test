@@ -15,6 +15,8 @@ public class CmProcessStatusRequestDTO extends BaseRequestDTO {
     private String reassignCommentText;
     private long reassignCommentAttachmentGrp;
     private String approvalOrLoginId;
+    private String cmWhoResp;
+    private Boolean forceLoginidUse;
 
     public long getCmsn() {
         return cmsn;
@@ -86,6 +88,22 @@ public class CmProcessStatusRequestDTO extends BaseRequestDTO {
 
     public void setCmApprList(List<CmAppr> cmApprList) {
         this.cmApprList = cmApprList;
+    }
+
+    public String getCmWhoResp() {
+        return cmWhoResp;
+    }
+
+    public void setCmWhoResp(String cmWhoResp) {
+        this.cmWhoResp = cmWhoResp;
+    }
+
+    public Boolean getForceLoginidUse() {
+        return forceLoginidUse;
+    }
+
+    public void setForceLoginidUse(Boolean forceLoginidUse) {
+        this.forceLoginidUse = forceLoginidUse;
     }
 
     private List<CmAppr> cmApprList;

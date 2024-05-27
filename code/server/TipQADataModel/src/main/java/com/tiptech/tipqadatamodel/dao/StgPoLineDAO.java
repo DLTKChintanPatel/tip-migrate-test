@@ -258,6 +258,27 @@ public class StgPoLineDAO extends BaseDAO{
         return gClauseCode;
     }
 
+    public GClauseCode getClauseCode(String businessUnit, String clauseCode, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit",businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "clauseCode",clauseCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        List<GClauseCode> gClauseCodeList = queryList(GClauseCode.class, conditions, session);
+        GClauseCode gClauseCode = null;
+        if (gClauseCodeList.size() > 0) {
+            gClauseCode = gClauseCodeList.get(0);
+        }
+        if(Objects.isNull(gClauseCode)) {
+            gClauseCode = new GClauseCode();
+            gClauseCode.setRStatus("A");
+            gClauseCode.setClauseCode(clauseCode);
+            gClauseCode.setBusinessUnit(businessUnit);
+        }
+        return gClauseCode;
+    }
+
 
     public List<StgPoLineItemClause> getPolineItemClauses(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();

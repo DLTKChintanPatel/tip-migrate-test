@@ -11,20 +11,12 @@ import {IpInspectDomain} from "../ipInspect.domain";
 import {NotificationService} from "../../../common/notification/notification.service";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
 import {ProgramFindFormComponent} from "../../common/findFormAngular/programFindForm/programFindForm.component";
-import {LoginIdFindFormComponent} from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import {PartNumberFindFormComponent} from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import {CommodityFindFormComponent} from "../../common/findFormAngular/commodityFindForm/commodityFindForm.component";
 import {PartGroupFindFormComponent} from "../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
-import {ProductGroupFindFormComponent} from "../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import {ProductSubGroupFindFormComponent} from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
 import {ProjectFindFormComponent} from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
 import {ContractFindFormComponent} from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
 import {WorkCenterFindFormComponent} from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
-import {CustomerFindFormComponent} from "../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import {AlternatePartFindFormComponent} from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
-import {PartCriticalityFindFormComponent} from "../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
-import {FracasIdentifierFindFormComponent} from "../../common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.component";
-import {TipInfoDrilldownComponent} from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {dateToFrmtDate, frmtDateToDate} from "../../../utils/dateUtils";
 import {DataSegmentFindFormComponent} from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
@@ -67,8 +59,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     sortableOptionsStandardView: TipUiSortableOptions;
     findFormLoaded:any;
     isFromIpUiConfig: boolean;
-    idSwitch:string;
-    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     customElementData:any;
     customDataDivArray: any;
     isFromAmUIConfig:boolean;
@@ -79,10 +69,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.auditTrailComponent.componentSetter(element);
     }
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
-
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set WorkOrderFindFormInit(e: WorkOrderFindFormComponent) {
         this.workOrderFindForm.componentSetter(e);
@@ -99,10 +85,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     @ViewChild(ProgramFindFormComponent) set ProgramCodeFindFormInit(e: ProgramFindFormComponent) {
         this.programCodeFindForm.componentSetter(e);
     }
-    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    @ViewChild(LoginIdFindFormComponent) set LoginIdFindFormInit(e: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(e);
-    }
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set PartNumberFindFormInit(e: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(e);
@@ -117,15 +99,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     @ViewChild(PartGroupFindFormComponent) set PartGroupFindFormInit(e:PartGroupFindFormComponent) {
         this.partGroupFindForm.componentSetter(e);
     }
-    productGroupFindForm = new LazyLoadedChildHelper<ProductGroupFindFormComponent>();
-    @ViewChild(ProductGroupFindFormComponent) set ProductGroupFindFormInit(e:ProductGroupFindFormComponent) {
-        this.productGroupFindForm.componentSetter(e);
-    }
-
-    productSubGroupFindForm = new LazyLoadedChildHelper<ProductSubGroupFindFormComponent>();
-    @ViewChild(ProductSubGroupFindFormComponent) set ProductSubGroupFindFormInit(e:ProductSubGroupFindFormComponent) {
-        this.productSubGroupFindForm.componentSetter(e);
-    }
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
     @ViewChild(ProjectFindFormComponent) set ProjectFindFormInit(e:ProjectFindFormComponent) {
         this.projectFindForm.componentSetter(e);
@@ -138,28 +111,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     @ViewChild(WorkCenterFindFormComponent) set WorkCenterFindFormInit(e:WorkCenterFindFormComponent) {
         this.workCenterFindForm.componentSetter(e);
     }
-    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
-    @ViewChild(CustomerFindFormComponent) set CustomerFindFormInit(e:CustomerFindFormComponent) {
-        this.customerFindForm.componentSetter(e);
-    }
-
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     @ViewChild(LocationFindFormComponent) set LocationFindFormInit(e:LocationFindFormComponent) {
         this.locationFindForm.componentSetter(e);
-    }
-
-    alternatePartFindForm = new LazyLoadedChildHelper<AlternatePartFindFormComponent>();
-    @ViewChild(AlternatePartFindFormComponent) set AlternatePartFindFormInit(e:AlternatePartFindFormComponent) {
-        this.alternatePartFindForm.componentSetter(e);
-    }
-    partCriticalityCodeFindForm = new LazyLoadedChildHelper<PartCriticalityFindFormComponent>();
-    @ViewChild(PartCriticalityFindFormComponent) set PartCriticalityFindFormInit(e:PartCriticalityFindFormComponent) {
-        this.partCriticalityCodeFindForm.componentSetter(e);
-    }
-
-    fracasIndentifierFindForm = new LazyLoadedChildHelper<FracasIdentifierFindFormComponent>();
-    @ViewChild(FracasIdentifierFindFormComponent) set FracasIndentifierFindFormInit(e:FracasIdentifierFindFormComponent) {
-        this.fracasIndentifierFindForm.componentSetter(e);
     }
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
@@ -1252,29 +1206,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         return element;
     }
 
-    drilldownStartedBy(){
-        this.infoDrillDown.loadComponent()
-            .then(element => {
-                element.showInfoDrilldown(this.vari[0].STARTED_BY, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: this.domain.inspectDetails.ipRec.startedBy,
-                    businessUnit: this.userData.businessUnit
-                });
-            })
-    }
-
-    drilldownWorkSupervisor () {
-        this.infoDrillDown.loadComponent()
-            .then(element => {
-                element.showInfoDrilldown(this.vari[0].WORK_SUPERVISOR, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: this.domain.inspectDetails.ipRec.workSupervisor,
-                    businessUnit: this.userData.businessUnit
-                });
-            })
-    }
     viewInfoDrilldown() {
-        this.infoDrillDown.loadComponent()
+        this.domain.infoDrillDown.loadComponent()
             .then(element => {
                 element.showInfoDrilldown(this.vari[0].REVISED_BY, {
                     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
@@ -1613,52 +1546,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             });
     }
 
-    findPlanner () {
-        this.findFormLoaded.loginIdFindForm = true;
-             this.idSwitch = 'planner';
-        this.loginIdFindForm.loadComponent()
-            .then(element => {
-                element.showFindForm(false);
-            });
-    }
-
-    findStartBy () {
-        this.findFormLoaded.loginIdFindForm = true;
-             this.idSwitch = 'started';
-        this.loginIdFindForm.loadComponent()
-            .then(element => {
-                element.showFindForm(false);
-            });
-    }
-
-    findSuper () {
-        this.findFormLoaded.loginIdFindForm = true;
-
-             this.idSwitch = 'super';
-        this.loginIdFindForm.loadComponent()
-            .then(element => {
-                element.showFindForm(false);
-            });
-    }
-
-    loginIdFindFormGridClickOK ( rowData ) {
-        if (rowData && rowData.length > 0) {
-            switch (this.idSwitch) {
-                case 'planner':
-                    this.domain.inspectDetails.ipRec.partPlanner = rowData[0].loginId;
-                    break;
-                case 'super':
-                    this.domain.inspectDetails.ipRec.workSupervisor = rowData[0].loginId;
-                    break;
-                case 'started':
-                    this.domain.inspectDetails.ipRec.startedBy = rowData[0].loginId;
-                    break;
-                default:
-            }
-            this.valChanged();
-        }
-    }
-
     openPartFind () {
         this.findFormLoaded.partNumberFindForm = true;
         this.partNumberFindForm.loadComponent()
@@ -1671,22 +1558,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         if (rowData && rowData.length > 0) {
             this.domain.inspectDetails.ipRec.partNumber = rowData[0].partNumber;
             this.loadPartNumberDetails(null);
-            this.valChanged();
-        }
-    }
-
-    openPartCriticalityFindForm() {
-        this.findFormLoaded.partCriticalityFindForm = true;
-        this.partCriticalityCodeFindForm.loadComponent()
-            .then(element => {
-                element.showFindForm(false);
-            });
-    }
-
-    partCriticalityFindFormGridClickOK(rowData) {
-        if (rowData && rowData[0].partCriticalityCode) {
-            this.domain.inspectDetails.ipRec.partCriticalityCode = rowData[0].partCriticalityCode;
-            // this.domain.inspectDetails.ipRec.partCriticalityDesc = rowData.description;
             this.valChanged();
         }
     }
@@ -1743,36 +1614,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     partGroupFindFormGridClickOK ( rowData ) {
         if (rowData && rowData.length > 0) {
             this.domain.inspectDetails.ipRec.partGroup = rowData[0].partGroup;
-            this.valChanged();
-        }
-    }
-
-    openProdGroupFind () {
-        this.findFormLoaded.productGroupFindForm = true;
-        this.productGroupFindForm.loadComponent()
-            .then(element => {
-                element.showFindForm(false);
-            });
-    }
-
-    productGroupFindFormGridClickOK ( rowData ) {
-        if (rowData && rowData.length > 0) {
-            this.domain.inspectDetails.ipRec.productGroup = rowData[0].productGroup;
-            this.valChanged();
-        }
-    }
-
-    openProdSubGroupFind () {
-        this.findFormLoaded.productSubGroupFindForm = true;
-        this.productSubGroupFindForm.loadComponent()
-            .then(element => {
-                element.showFindForm(false);
-            });
-    }
-
-    productSubGroupFindFormGridClickOK ( rowData ) {
-        if (rowData && rowData.length > 0) {
-            this.domain.inspectDetails.ipRec.productSubgroup = rowData[0].productSubgroup;
             this.valChanged();
         }
     }
@@ -1871,66 +1712,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         }
     }
 
-    openCustomerFind () {
-        this.findFormLoaded.customerFindForm = true;
-        this.customerFindForm.loadComponent()
-            .then(element => {
-                element.showFindForm("IP", false);
-            });
-    }
-
-    customerFindFormGridClickOK ( rowData ) {
-        if (rowData && rowData.length > 0) {
-            this.domain.inspectDetails.ipRec.customerNumber = rowData[0].customer;
-            this.valChanged();
-        }
-    }
-
-    openSupPartFindForm() {
-        this.findFormLoaded.alternatePartFindForm = true;
-        this.focusId = 'supplierPartNumber';
-        this.alternatePartFindForm.loadComponent()
-            .then(element => {
-                element.showFindForm(false, this.domain.inspectDetails.ipRec.partNumber);
-            });
-    }
-
-    openMfgPartFindForm() {
-        this.findFormLoaded.alternatePartFindForm = true;
-        this.focusId = 'mfgPartNumber';
-        this.alternatePartFindForm.loadComponent()
-            .then(element => {
-                element.showFindForm(false, this.domain.inspectDetails.ipRec.partNumber);
-            });
-    }
-
-    alternatePartGridClickOK(selectedRow) {
-        if (selectedRow) {
-            if (this.focusId == 'supplierPartNumber' && selectedRow.supplierPartNumber) {
-                this.domain.inspectDetails.ipRec.supplierPartNumber = selectedRow.supplierPartNumber;
-                this.valChanged();
-            } else if (this.focusId == 'mfgPartNumber' && selectedRow.mfgPartNumber) {
-                this.domain.inspectDetails.ipRec.mfgPartNumber = selectedRow.mfgPartNumber;
-                this.valChanged();
-            }
-        }
-    }
-
-    openFracasIdentifierFindForm() {
-        this.findFormLoaded.fracasIdentifierFindForm = true;
-        this.fracasIndentifierFindForm.loadComponent()
-            .then(element => {
-                element.showFindForm(false);
-            });
-    }
-
-    fracasIdentifierFindFormGridClickOK(selectedRows) {
-        if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].fracasIdentifier) {
-            this.domain.inspectDetails.ipRec.fracasIdentifier = selectedRows[0].fracasIdentifier;
-            this.valChanged();
-        }
-    }
-
     openLocationCodeFindForm() {
         this.locationFindForm.loadComponent().then(element => {
                 let findFormParams = {
@@ -2020,6 +1801,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                         this.domain.inspectDetails.ipRec.dueDate = frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate).toString();
                     }
                     this.domain.inspectDetails.ipRec.enumTypes =  this.domain.defaultIptype;
+                    this.domain.inspectDetails.ipRec.eventScope = "ipInspectIdent";
                     this.domain.origDetails =lodash.cloneDeep( this.domain.inspectDetails );
                     this.assignViewDataSources( this.criticalView, this.adminDrawerView );
                     this.saveCustomElementsData(null).then(() => {
@@ -2038,13 +1820,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.domain.inspectDetails = lodash.cloneDeep( this.domain.origDetails );
         this.domain.setFlagChange( false );
         this.loadUiLayout();
-    }
-
-    valChanged () {
-        this.domain.setFlagChange( true );
-        if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.lockedSn != this.domain.inspectDetails.ipRec.ipsn) {
-            super.lockRecord(this.domain.inspectDetails.ipRec.ipsn);
-        }
     }
 
     inpspectionIdentProcessCodeModal () {

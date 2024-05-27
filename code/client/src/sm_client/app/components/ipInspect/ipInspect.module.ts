@@ -38,6 +38,15 @@ import { IpInspectResultModule } from "./ipInspectResult/ipInspectResult.module"
 import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.module";
 import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
+import { IpTypeFindFormModule } from "../common/findFormAngular/ipTypeFindForm/ipTypeFindForm.module";
+import { AlternatePartFindFormModule } from "../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.module";
+import { CustomerFindFormModule } from "../common/findFormAngular/customerFindForm/customerFindForm.module";
+import { FracasIdentifierFindFormModule } from "../common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.module";
+import { LoginIdFindFormModule } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { PartCriticalityFindFormModule } from "../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.module";
+import { ProductGroupFindFormModule } from "../common/findFormAngular/productGroupFindForm/productGroupFindForm.module";
+import { ProductSubGroupFindFormModule } from "../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.module";
+import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
 
 @NgModule({
     imports: [
@@ -80,7 +89,16 @@ import { DxHtmlEditorModule } from "devextreme-angular";
         IpInspectResultModule,
         TipSfeClockModule,
         TipAttributeDirectivesModule,
-        DxHtmlEditorModule
+        DxHtmlEditorModule,
+        PartCriticalityFindFormModule,
+        ProductGroupFindFormModule,
+        ProductSubGroupFindFormModule,
+        CustomerFindFormModule,
+        FracasIdentifierFindFormModule,
+        LoginIdFindFormModule,
+        AlternatePartFindFormModule,
+        TipInfoDrilldownModule,
+        IpTypeFindFormModule,
     ],
     declarations: [IpInspectComponent],
 })
