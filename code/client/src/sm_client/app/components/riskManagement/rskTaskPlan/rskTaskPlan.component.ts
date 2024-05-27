@@ -139,7 +139,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         this.assignToField = "assignTo";
 
         if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.rskRecord.rsksn) {
-            this.lockRsk(this.rskRecord.rsksn);
+            this.lockRskRecord(this.rskRecord.rsksn);
             this.subscribeRskRecord();
         }
 
@@ -565,7 +565,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 params.allowLetterSelect = false;
                 params.defaultLine = lines[0];
             }
-            this.lockRsk(this.rskRecord.rsksn).then(data => {
+            this.lockRskRecord(this.rskRecord.rsksn).then(data => {
                 setTimeout(() => {
                     if (this.domain.lockedSnInCurrentSession == this.rskRecord.rsksn && !this.domain.currentRecordLockedByOther) {
                         this.linkedCaCreationPrompt.loadComponent().then(element => {
@@ -1130,7 +1130,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             row.isTaskPlanTextRevised = 'T';
             row.taskPlanText = this.taskDescText;
             if (this.domain.lockedSnInCurrentSession != this.rskRecord.rsksn) {
-                this.lockRsk(this.rskRecord.rsksn);
+                this.lockRskRecord(this.rskRecord.rsksn);
             }
         }
     }

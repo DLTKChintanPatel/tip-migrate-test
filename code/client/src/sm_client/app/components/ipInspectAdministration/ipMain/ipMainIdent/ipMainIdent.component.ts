@@ -722,6 +722,10 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
    
     cancelIpIdent(): void {
         this.domain.inspectDetails = lodash.cloneDeep(this.domain.origDetails);
+        if(this.isNullOrUndefined(this.domain.inspectDetails.ipRec)){
+            this.domain.inspectDetails.ipRec = {};
+            this.domain.inspectDetails.ipRec.dateModified = "";
+        }
         this.domain.recordEdited = false;
         this.domain.createIP = false;
         this.loadIPUILayout();
@@ -948,7 +952,8 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                     this.handleValidationErrors(data.message);
                 }
             } else {
-                if(this.domain.origDetails.ipRec.partNumber !== data.ipRec.partNumber) {
+               
+                if(!this.isNullOrUndefined(this.domain.origDetails.ipRec) && this.domain.origDetails.ipRec.partNumber !== data.ipRec.partNumber) {
                     this.applyDmWhereUsedChanges(this.userData.businessUnit, "IP", this.domain.ipSelectRow.ipsn, this.domain.ipSelectRow.ipsn, data.ipRec.partNumber);
                 }
                 this.domain.inspectDetails = data;

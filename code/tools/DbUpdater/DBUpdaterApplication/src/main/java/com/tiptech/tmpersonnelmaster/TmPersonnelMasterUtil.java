@@ -8,6 +8,8 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
 
+import java.math.BigDecimal;
+
 
 public class TmPersonnelMasterUtil {
     private SessionFactory sessionFactory;
@@ -106,5 +108,48 @@ public class TmPersonnelMasterUtil {
                 "\n" +
                 " Once you have corrected the duplicate personnel IDs, Please navigate to the \"Personnel to Skill Relations\" and the \"Class Scheduling\" menu items within the application and add/update the records for the corrected personnel IDs\" \n" +
                 "Once completed, re-run the DBUpdater to allow this script to execute.\n";
+    }
+
+    public String getCaseSensitiveDuplicatePersonnelIdWarningMessage(String fileName) {
+        return "The script " + fileName + " cannot update records, TM_PERSONNEL table has multiple records with same personnel_id. The system does not support duplicate Personnel IDs. \n" +
+                "Note that Oracle Servers treat Upper and Lower case records separately but should be treated as a duplicate. \n" +
+                "Please run the following script on the database to find the duplicate records and take action to correct the data:  \n" +
+                "SELECT UPPER(PERSONNEL_ID) AS PERSONNEL_ID \n" +
+                "FROM TM_PERSONNEL \n" +
+                "GROUP BY UPPER(PERSONNEL_ID) \n" +
+                "HAVING COUNT(PERSONNEL_ID) > 1 \n";
+    }
+
+    public boolean duplicatePersonnelIdExistsInTmPersonnel (ConnectionSettings connectionSettings) throws Exception{
+        try {
+            sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
+            session = sessionFactory.openSession();
+            session.beginTransaction();
+            StringBuilder sql = getDuplicatePersonnelIdExistSql();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            BigDecimal duplicateCount= (BigDecimal)(query.getSingleResult());
+            return duplicateCount == null ? false : duplicateCount.compareTo(BigDecimal.ZERO) > 0;
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while getting session factory", e);
+            e.printStackTrace();
+            return false;
+        } finally {
+            session.close();
+            sessionFactory.close();
+        }
+    }
+
+    private StringBuilder getDuplicatePersonnelIdExistSql() {
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append(" SELECT COUNT(UPPER(PERSONNEL_ID)) ");
+        sql.append("     FROM ( ");
+        sql.append("         SELECT UPPER(PERSONNEL_ID) AS PERSONNEL_ID ");
+        sql.append("         FROM TM_PERSONNEL  ");
+        sql.append("         GROUP BY UPPER(PERSONNEL_ID) ");
+        sql.append("         HAVING COUNT(PERSONNEL_ID) > 1 )");
+
+
+        return sql;
     }
 }

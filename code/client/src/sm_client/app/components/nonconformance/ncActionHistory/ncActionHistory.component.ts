@@ -61,7 +61,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (this.notificationService) {
-                            this.notificationService.subscribe("NC" + this.ncRec.ncsn + this.userData.businessUnit, this);
+                            this.manageSubscription("NC" + this.ncRec.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                         }
                     }
                 }
