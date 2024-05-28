@@ -652,16 +652,16 @@ public class DatabaseConnection {
         }
     }
 
-    public static boolean duplicatePersonnelIdExistsInAcIds(ConnectionSettings connectionSettings, TmPersonnelMasterUtil tmPersonnelMasterUtil) throws Exception {
-        try {
-            boolean duplicateExists = tmPersonnelMasterUtil.duplicatePersonnelIdExistsInAcIds(connectionSettings);
-            return duplicateExists;
-        } catch (Exception e) {
-            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
-            e.printStackTrace();
-            throw e;
-        }
-    }
+//    public static boolean duplicatePersonnelIdExistsInAcIds(ConnectionSettings connectionSettings, TmPersonnelMasterUtil tmPersonnelMasterUtil) throws Exception {
+//        try {
+//            boolean duplicateExists = tmPersonnelMasterUtil.duplicatePersonnelIdExistsInAcIds(connectionSettings);
+//            return duplicateExists;
+//        } catch (Exception e) {
+//            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
+//            e.printStackTrace();
+//            throw e;
+//        }
+//    }
 
 //    public static boolean duplicatePersonnelIdExistsInAcIdsAudit(ConnectionSettings connectionSettings, TmPersonnelMasterUtil tmPersonnelMasterUtil) throws Exception {
 //        try {
