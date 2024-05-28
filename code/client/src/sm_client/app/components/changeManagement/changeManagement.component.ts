@@ -442,6 +442,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         if(this.domain.cmData.cmRecord && this.domain.cmData.cmRecord.cmsn){
             this.getCmTaskPlanGridAndValidate(approvalOrLoginId);
         }else{
+            this.forceLoginidUse = false;
             if(this.domain.getCmRecord() && this.domain.getCmRecord().cmStatus == 'WP') {
                 this.processToNextCmStatus(approvalOrLoginId);
             } else {
@@ -508,6 +509,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         {
             this.tipSharedService.messageDialogBoxService.show(validationMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }else if(isNullOrEmpty(validationMessage)){
+            this.forceLoginidUse = false;
             if(this.domain.getCmRecord().cmStatus == 'WP') {
                 this.processToNextCmStatus(approvalOrLoginId);
             } else {
@@ -519,7 +521,6 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     processToNextCmStatus (approvalOrLoginId? : string): void {
         let self = this;
-        this.forceLoginidUse = false;
         let params: CmProcessToNextStatusRequestDTO = {
             "cmsn":                       this.domain.getCmRecord().cmsn,
             "businessUnit":               this.userData.businessUnit,
