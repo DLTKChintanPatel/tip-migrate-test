@@ -289,7 +289,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     }
 
     loadSupplierList(query, qsource?: QuerySourceType) {
-        $log.info("loadSupplierList: " + query);
+        console.log("loadSupplierList: " + query);
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(query);
         }
