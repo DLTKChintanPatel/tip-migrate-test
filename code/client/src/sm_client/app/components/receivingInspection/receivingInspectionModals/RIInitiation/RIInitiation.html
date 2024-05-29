@@ -54,7 +54,7 @@
                             (click)="openRITraceabilityModal()">{{vari[0].TRACEABILITY}}</button>
                     </div>
                     <div class="col-sm-12 col-md-3">
-                        <button id='RIInitiationButton3' type = "button" class ="btn btn-md btn-sm btn-primary" [hidden] = "disableAddSubTier()" (click) = "openRIAssociatedSubTierModal()">{{vari[0].ADD_SUB_TIER_SUPPORT}}</button>
+                        <button id='RIInitiationButton3' type = "button" class ="btn btn-md btn-sm btn-primary" [hidden] = "disableAddSubTier()" (click)="openRIAssociatedSubTierModal()">{{vari[0].ADD_SUB_TIER_SUPPORT}}</button>
                     </div>
                     <div class="col-sm-12 col-md-3">
                         <button id='RIInitiationButton4' type="button" class="btn btn-md btn-sm btn-primary" (mousedown)="cancelChanges()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
@@ -96,3 +96,5 @@
 ></ri-associated-subtier-suppliers-listing-modal>
 
 <ri-serial-number-modal *ngIf="riSerialNumberModal.componentLoaded" [parentScope]="parentScope" (saveEvent)="updateSerialList($event)" (confirmModalYesEvent)="reinspectRecord()" (warningModalOkEvent)="reinspectRecord()"></ri-serial-number-modal>
+<tip-program-find-form [lang]="vari[0]" (onOkClicked)="programFindFormGridClickOK($event)"
+ *ngIf="programCodeFindForm.componentLoaded"></tip-program-find-form>

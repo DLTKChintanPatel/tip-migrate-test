@@ -47,6 +47,8 @@ public class RICriteriaRequestDTO extends RequestDTO {
     private boolean checkForAutomation;
     private Long selectedSourceInspection;
 
+    private String programCode;
+
     public RICriteriaRequestDTO() {
     }
 
@@ -280,6 +282,14 @@ public class RICriteriaRequestDTO extends RequestDTO {
 
     public void setSelectedSourceInspection(Long selectedSourceInspection) {
         this.selectedSourceInspection = selectedSourceInspection;
+    }
+
+    public String getProgramCode() {
+        return programCode;
+    }
+
+    public void setProgramCode(String programCode) {
+        this.programCode = programCode;
     }
 
     @Override
