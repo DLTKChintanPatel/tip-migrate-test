@@ -35,7 +35,7 @@ import { BusinessUnitComponent } from './common/html/admin/businessUnit.componen
 import { UserSettingsGenericRequestDTO } from './common/dataservice/dto/userSettingsGenericRequestDTO.model';
 import { GSetupModule } from './common/dataservice/dto/gSetupModule.model';
 import  CheckBox  from "devextreme/ui/check_box";
-import * as events from 'devextreme/events';
+import { off } from 'devextreme/events';
 
  let context1: AppComponent;
 @Component({
@@ -1338,9 +1338,9 @@ export default class AppComponent extends BaseComponentController implements OnI
             if (e.data && e.column.dataField == 'markedFavorite' && e.data.checkBoxVisible == false) {
                 let instance = CheckBox.getInstance(e.cellElement.querySelector('.dx-checkbox'));
                 instance.option("visible", false);
-                events.off(e.cellElement);    
+                off(e.cellElement);    
             }
-            
+
         };
 
         gridConfig.onSelectionChanged = (e) => {
