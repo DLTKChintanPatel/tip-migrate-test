@@ -168,7 +168,7 @@
     </div>
 </div>
 
-<div #sfeClockWarning class="modal3" id="sfeClockWarningWithGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div #sfeClockWarningWithGrid class="modal3" id="sfeClockWarningWithGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
@@ -176,9 +176,6 @@
                     <label><u>{{lang[0].INCOMPLETE_OPERATIONS}}</u></label>
                     <div class="row">
                         <div class="col-sm-12">
-                            <!-- <tipgrid id="incompOpGridContainerSfeClock"></tipgrid> -->
-                            <tip-grid id="incompOpGridContainerSfeClock">
-                            </tip-grid> 
                             <tip-sfe-incomplete-operation
                                 [lang]="lang"
                                 [gridId]="incompleteOpCodeGridId"
