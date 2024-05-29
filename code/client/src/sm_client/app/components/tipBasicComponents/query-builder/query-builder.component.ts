@@ -183,6 +183,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         ["CUSTOM3", 1432]
     ]);
     
+    
 	
     constructor(uiRouter : UIRouter, tipSharedService: TipSharedService, 
             messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
@@ -331,7 +332,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
         element = this.lookUpUIElementById.get(-2);
         condition.operationValue = element.dataSource[element.bindValue];
-
         let op: QueryOperationType = this.getOpById(condition.operationValue as string);
         if (op && op.valueAllowed == "T") {
             element = this.lookUpUIElementById.get(-1);
@@ -1392,6 +1392,13 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             case "listtextfindmru": {
                 let str = element.dataSource[element.bindValue];
                 $log.info("str: " + str);
+                if(this.appDomain.currentScreenName == "Supplier Master" && this.findFormLoad["supplierName"]){
+                    this.delimiters = "[" + ";" + "]";
+                    this.splitRegEx = new RegExp(this.delimiters);
+                }else{
+                    this.delimiters = "[" + this.angularDataService.getListDelimiters() + "]";
+                    this.splitRegEx = new RegExp(this.delimiters);
+                }
                 let temp = str.split(this.splitRegEx);
                 temp.forEach((s: string) => {
                     if (s.trim()) {
@@ -2125,7 +2132,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             fieldToRead = "supplierNumber";
         } 
         // let fieldToRead = this.findFormLoad["siteCode"] ? "siteCode" : "supplierNumber";
-        let res = rows.map(item => item[fieldToRead]).join();
+        let res = "";
+        if(this.findFormLoad["supplierName"]){
+            res = rows.map(item => item[fieldToRead]).join(";");
+        }else{
+            res = rows.map(item => item[fieldToRead]).join();
+        }
         this.setFindValue(res);
     }
 
