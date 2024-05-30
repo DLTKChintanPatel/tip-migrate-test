@@ -2612,7 +2612,7 @@ public class TraceableConfigurationListService {
                 List<Long> ipList = itemDAO.getIp(req.getLlPartNumber(), req.getLlSerialNumber(), req.getLotCode(), req.getHeatCode(), req.getDateCode(), req.getBusinessUnit(), req.getWorkOrder());
                 List<Long> tiList = itemDAO.getTiAllowingOpCodeMethodSOnly(req.getLlPartNumber(), req.getLlSerialNumber(), req.getLotCode(), req.getHeatCode(), req.getDateCode(), req.getBusinessUnit(), req.getWorkOrder());
                 if(ncList.size() > 0) {
-                    response.setNcList(nonconformanceDAO.getNonconformList(ncList, req.getBusinessUnit()));
+                    response.setNcList(nonconformanceDAO.getNcInspectList(ncList, req.getBusinessUnit()));
                 }
                 if(ipList.size() > 0) {
                     response.setIpList(inspectionDAO.getIPInspectList(businessUnits, ipList));
@@ -2634,7 +2634,7 @@ public class TraceableConfigurationListService {
             SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getUlsn());
             TraceableIndenturedListRec indentRecList = getTraceableIndenturedRec(upperLevel);
             if(!isNull(indentRecList.getNcList()) && indentRecList.getNcList().size() > 0) {
-                response.setNcList(nonconformanceDAO.getNonconformList(indentRecList.getNcList(), req.getBusinessUnit()));
+                response.setNcList(nonconformanceDAO.getNcInspectList(indentRecList.getNcList(), req.getBusinessUnit()));
             }
             if(!isNull(indentRecList.getIpList()) && indentRecList.getIpList().size() > 0) {
                 response.setIpList(inspectionDAO.getIPInspectList(businessUnits, indentRecList.getIpList()));
