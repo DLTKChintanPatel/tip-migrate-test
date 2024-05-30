@@ -1669,6 +1669,7 @@ public class SupplierMasterService {
             }
             responseRecords.add( partStatusResponse );
         }
+        removeSupplierSiteCodeAssociationFromDocument(partStatusRecords);
         response.setPartStatusSaveResponseDTOList( responseRecords );
         if ( haveFailure ) {
             response.setMessage( "Something Failed" );
@@ -2982,5 +2983,27 @@ public class SupplierMasterService {
         }
 
         return resultDTOS;
+    }
+
+    private void removeSupplierSiteCodeAssociationFromDocument(List<PartStatusSaveRequestDTO> partStatusRecords) {
+        if( partStatusRecords != null && partStatusRecords.size() > 0 ) {
+            String supplierNumber = partStatusRecords.get(0).getSupplierNumber();
+            String businessUnit = partStatusRecords.get(0).getBusinessUnit();
+            String siteCode = partStatusRecords.get(0).getSiteCode();
+            if( checkIntegrateSmPartStatusDm(supplierNumber, businessUnit) ) {
+                List<Long> dmListToSkip = dmDocumentDAO.getDmToSkipRemovingSupplierSiteCodeAssociation(supplierNumber, siteCode, businessUnit);
+                for (PartStatusSaveRequestDTO record : partStatusRecords) {
+                    if (record.getSrPartNumberStatusPk() != 0) {
+                        dmDocumentDAO.removeSupplierSiteCodeAssociationFromDocument(dmListToSkip, record.getSupplierNumber(), record.getSiteCode(), record.getPartNumber(), record.getBusinessUnit());
+                    }
+                }
+            }
+        }
+    }
+
+    private boolean checkIntegrateSmPartStatusDm(String supplierNumber, String businessUnit) {
+        GVendor gVendor = gVendorDAO.getGVendor(supplierNumber, businessUnit);
+        SrSetup srSetup = srSetupDAO.getActiveCategory(gVendor.getSrCategory(), gVendor.getBusinessUnit());
+        return srSetup != null && ("T").equals(srSetup.getIntegrateSmPartStatusDm());
     }
 }
