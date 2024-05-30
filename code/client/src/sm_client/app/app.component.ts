@@ -523,6 +523,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.userEnabledModulesOrig = this.userData.clientModuleList as GSetupModule[];
         }
         this.checkAndUpdateEnabledModulesData();
+        this.userEnabledModulesOrig.sort((a, b) => a.name.localeCompare(b.name));
     }
 
     checkAndUpdateEnabledModulesData() {
