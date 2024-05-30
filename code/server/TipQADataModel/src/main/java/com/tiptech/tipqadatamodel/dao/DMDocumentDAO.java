@@ -3288,7 +3288,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("    AND SUPPLIER_STATUS <> 'D'\n");
         sql.append(")\n");
         sql.append("SELECT DISTINCT vr.DMSN\n");
-        sql.append("FROM G_Dm_Vendor_Rel vr\n");
+        sql.append("FROM G_DM_VENDOR_REL vr\n");
         sql.append("INNER JOIN G_DM_ITEM_MASTER_REL mr ON vr.DMSN = mr.DMSN AND vr.BUSINESS_UNIT = mr.BUSINESS_UNIT\n");
         sql.append("WHERE mr.PART_NUMBER IN (SELECT PART_NUMBER FROM FilteredParts)\n");
         sql.append("AND vr.SUPPLIER = :supplier\n");
@@ -3328,7 +3328,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append(")\n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("dmListToSkip", dmListToSkip);
+        query.setParameterList("dmListToSkip", dmListToSkip);
         query.setParameter("supplier", supplier);
         query.setParameter("siteCode", siteCode);
         query.setParameter("partNumber", partNumber);

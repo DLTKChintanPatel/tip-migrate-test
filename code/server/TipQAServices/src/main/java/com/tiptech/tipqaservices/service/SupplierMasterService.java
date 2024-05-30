@@ -3004,6 +3004,6 @@ public class SupplierMasterService {
     private boolean checkIntegrateSmPartStatusDm(String supplierNumber, String businessUnit) {
         GVendor gVendor = gVendorDAO.getGVendor(supplierNumber, businessUnit);
         SrSetup srSetup = srSetupDAO.getActiveCategory(gVendor.getSrCategory(), gVendor.getBusinessUnit());
-        return ("T").equals(srSetup.getIntegrateSmPartStatusDm());
+        return srSetup != null && ("T").equals(srSetup.getIntegrateSmPartStatusDm());
     }
 }
