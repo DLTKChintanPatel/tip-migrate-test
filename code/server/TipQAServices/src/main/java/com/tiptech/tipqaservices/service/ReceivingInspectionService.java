@@ -6268,22 +6268,8 @@ public class ReceivingInspectionService {
                             addThisFailure(fails, resultPair, ValidationType.Validation, riSrcResult.getCritCode(), acceptedWarnings);
                             continue;
                         }
-                        GOperationStatus gOpStat = opStatMap.get(riSrcResult.getOperationStatus());
-                        if(!isNull(gOpStat)) {
+                        checkValidityofOpStatus(riSrcResult.getOperationStatus(),riSrcResult.getCritCode(),opStatMap,fails,acceptedWarnings);
 
-
-                            if(!"T".equals(gOpStat.getRiComplete())) {
-                                resultPair = new ResultAndMessage();
-                                resultPair.setIsSuccessful(false);
-                                resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_INVALID_CRIT_STATUS");
-                                addThisFailure(fails, resultPair, ValidationType.Validation, riSrcResult.getCritCode(), acceptedWarnings);
-                            }
-                        } else {
-                            resultPair = new ResultAndMessage();
-                            resultPair.setIsSuccessful(false);
-                            resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_INVALID_CRIT_STATUS");
-                            addThisFailure(fails, resultPair, ValidationType.Validation, riSrcResult.getCritCode(), acceptedWarnings);
-                        }
                     }
                 }
             } else {
@@ -6300,22 +6286,8 @@ public class ReceivingInspectionService {
                             addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
                             continue;
                         }
-                        GOperationStatus gOpStat = opStatMap.get(riResult.getOperationStatus());
-                        if(!isNull(gOpStat)) {
+                        checkValidityofOpStatus(riResult.getOperationStatus(),riResult.getCritCode(),opStatMap,fails,acceptedWarnings);
 
-
-                            if(!"T".equals(gOpStat.getRiComplete())) {
-                                resultPair = new ResultAndMessage();
-                                resultPair.setIsSuccessful(false);
-                                resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_INVALID_CRIT_STATUS");
-                                addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
-                            }
-                        } else {
-                            resultPair = new ResultAndMessage();
-                            resultPair.setIsSuccessful(false);
-                            resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_INVALID_CRIT_STATUS");
-                            addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
-                        }
                     }
                 }
             }
@@ -6350,6 +6322,28 @@ public class ReceivingInspectionService {
         }
 
         return fails;
+    }
+
+    private void checkValidityofOpStatus(String operationStatus, String critCode, Map<String, GOperationStatus> opStatMap, Map<String, String[]> fails,
+                                         List<String> acceptedWarnings) {
+
+        ResultAndMessage resultPair;
+        GOperationStatus gOpStat = opStatMap.get(operationStatus);
+        if(!isNull(gOpStat)) {
+
+
+            if(!"T".equals(gOpStat.getRiComplete())) {
+                resultPair = new ResultAndMessage();
+                resultPair.setIsSuccessful(false);
+                resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_INVALID_CRIT_STATUS");
+                addThisFailure(fails, resultPair, ValidationType.Validation, critCode, acceptedWarnings);
+            }
+        } else {
+            resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful(false);
+            resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_INVALID_CRIT_STATUS");
+            addThisFailure(fails, resultPair, ValidationType.Validation, critCode, acceptedWarnings);
+        }
     }
 
     private void saveRiTransactList(Session session, RiRecord riRecord, List<RiTransact> tlist) {
