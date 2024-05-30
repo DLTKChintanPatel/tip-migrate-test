@@ -150,6 +150,17 @@ public class RiResultDAO extends BaseDAO {
         return response;
     }
 
+    public List<RiSrcResult> getRiSrcResultList(Session session, String businessUnit, Long risn) {
+        List<RiSrcResult> response = new ArrayList<>();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiSrcResult> criteria = builder.createQuery(RiSrcResult.class);
+        Root<RiSrcResult> root = criteria.from(RiSrcResult.class);
+        criteria.select(root).where(builder.equal(root.get("businessUnit"), businessUnit), builder.equal(root.get("srcsn"), risn));
+        criteria.select(root).orderBy(builder.asc(root.get("critGroupOrder")), builder.asc(root.get("critCodeOrder")));
+        response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+
     @Transactional
     public RiNumResult getRiNumResult(String businessUnit, long numResultSn) {
         List<RiNumResult> inter = new ArrayList<>();
