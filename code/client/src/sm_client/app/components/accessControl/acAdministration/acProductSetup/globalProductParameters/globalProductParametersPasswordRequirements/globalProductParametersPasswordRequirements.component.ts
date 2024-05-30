@@ -26,4 +26,8 @@ export class GlobalProductParametersPasswordRequirementsComponent extends Global
 	ngOnDestroy(): void {
 		super.onDestroy();
 	}
+
+	isEditable(): boolean {
+		return this.domain.viewOnly || this.userData.systemAdministrator == 'F';
+	}
 }

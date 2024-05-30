@@ -170,6 +170,7 @@ export interface AcIdsDTOMod extends AcIdsDTO {
         lastLoggedInDateText?: string;
         dateModifiedText?: string;
         rStatus?: string;
+        systemAdministratorValue?: boolean;
 }
 
 

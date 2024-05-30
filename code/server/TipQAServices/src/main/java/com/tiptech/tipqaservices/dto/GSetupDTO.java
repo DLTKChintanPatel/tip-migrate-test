@@ -78,6 +78,8 @@ public class GSetupDTO extends BaseDTO {
     private boolean isCommentsUpdating;
     private String dbVersionInfo;
 
+    private String authentificationMethod;
+
     public long getGsetupSn() {
         return gsetupSn;
     }
@@ -532,5 +534,13 @@ public class GSetupDTO extends BaseDTO {
 
     public void setSuppressSsoApproval(String suppressSsoApproval) {
         this.suppressSsoApproval = suppressSsoApproval;
+    }
+
+    public String getAuthentificationMethod() {
+        return authentificationMethod;
+    }
+
+    public void setAuthentificationMethod(String authentificationMethod) {
+        this.authentificationMethod = authentificationMethod;
     }
 }

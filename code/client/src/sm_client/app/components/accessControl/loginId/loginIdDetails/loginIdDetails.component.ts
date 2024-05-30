@@ -23,6 +23,10 @@ import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attac
 import { DomSanitizer } from "@angular/platform-browser";
 import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdRequestDTO.model";
 
+export type AuthMethodType = {
+    "label": string,
+    "value": string
+}
 
 @Component({
     selector: 'login-id-details',
@@ -83,6 +87,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     loginIdAssociationAuditTrailGridCanEdit: boolean;
     loginIdAssociationAuditTrailGridData: AcIdAssociationAudit[];
     selectedAssociation: AcIdAssociation;
+    authMethodList: AuthMethodType[] = [{ "label": "Database","value": "D"}, { "label": "Externally Controlled","value": "E"}];
 
 
     

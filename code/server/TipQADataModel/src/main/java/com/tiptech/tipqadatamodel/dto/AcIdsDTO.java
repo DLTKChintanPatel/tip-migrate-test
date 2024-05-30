@@ -56,6 +56,8 @@ public class AcIdsDTO {
     private String receiveCmEmail;
     private String receiveApqEmail;
     private String receiveSfeEmail;
+    private String systemAdministrator;
+    private String authentificationMethod;
     
     //Properties not in AcIds domain
     private String acIdsCommentText;
@@ -420,5 +422,21 @@ public class AcIdsDTO {
 
     public void setReceiveSfeEmail(String receiveSfeEmail) {
         this.receiveSfeEmail = receiveSfeEmail;
+    }
+
+    public String getSystemAdministrator() {
+        return systemAdministrator;
+    }
+
+    public void setSystemAdministrator(String systemAdministrator) {
+        this.systemAdministrator = systemAdministrator;
+    }
+
+    public String getAuthentificationMethod() {
+        return authentificationMethod;
+    }
+
+    public void setAuthentificationMethod(String authentificationMethod) {
+        this.authentificationMethod = authentificationMethod;
     }
 }

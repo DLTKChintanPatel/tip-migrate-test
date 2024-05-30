@@ -298,7 +298,8 @@ public class GlobalProductSetupService {
                 }
             }
         }
-        boolean shouldForceAllUsersChangePwdAtNextLogin = isForceAllUsersChangePwdAtNextLogin(gSetup, newSetup);
+        String authMethod = request.getAuthentificationMethod();
+        boolean shouldForceAllUsersChangePwdAtNextLogin = authMethod == "E" ? false : isForceAllUsersChangePwdAtNextLogin(gSetup, newSetup);
         if(shouldForceAllUsersChangePwdAtNextLogin) {
             userDAO.forceChangePasswdAllLogins(session);
         }

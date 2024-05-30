@@ -69,6 +69,8 @@ public class UserLoginResponseDTO extends BaseDTO {
     private Map<String, String> userParameters;
 
     private String passPhrase;
+    private String systemAdministrator;
+    private String authentificationMethod;
     
     public UserLoginResponseDTO() {
         isAuthenticated = false;
@@ -487,5 +489,21 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setPassPhrase(String passPhrase) {
         this.passPhrase = passPhrase;
+    }
+
+    public String getSystemAdministrator() {
+        return systemAdministrator;
+    }
+
+    public void setSystemAdministrator(String systemAdministrator) {
+        this.systemAdministrator = systemAdministrator;
+    }
+
+    public String getAuthentificationMethod() {
+        return authentificationMethod;
+    }
+
+    public void setAuthentificationMethod(String authentificationMethod) {
+        this.authentificationMethod = authentificationMethod;
     }
 }

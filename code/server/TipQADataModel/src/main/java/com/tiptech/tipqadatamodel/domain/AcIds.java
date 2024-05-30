@@ -67,6 +67,8 @@ public class AcIds  extends DomainBase {
     private String receiveCmEmail;
     private String receiveApqEmail;
     private String receiveSfeEmail;
+    private String systemAdministrator;
+    private String authentificationMethod;
 
     public String getReceiveFmeEmail() {
         return receiveFmeEmail;
@@ -417,5 +419,21 @@ public class AcIds  extends DomainBase {
 
     public void setReceiveSfeEmail(String receiveSfeEmail) {
         this.receiveSfeEmail = receiveSfeEmail;
+    }
+
+    public String getSystemAdministrator() {
+        return systemAdministrator;
+    }
+
+    public void setSystemAdministrator(String systemAdministrator) {
+        this.systemAdministrator = systemAdministrator;
+    }
+
+    public String getAuthentificationMethod() {
+        return authentificationMethod;
+    }
+
+    public void setAuthentificationMethod(String authentificationMethod) {
+        this.authentificationMethod = authentificationMethod;
     }
 }

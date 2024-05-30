@@ -55,7 +55,8 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
             let params : GSetupDTO = {
                 ...this.domain.currentSelectedRecord,
                 "loginId":      this.userData.loginId,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "authentificationMethod": this.userData.authentificationMethod
             };
 
             this.globalProductParametersService.updateGSetup( params )

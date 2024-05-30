@@ -383,6 +383,7 @@ public class UserService {
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
         userLoginResponseDTO.setPersonnelId(acIds.getPersonnelId());
         userLoginResponseDTO.setForcePasswordChange(acIds.getChgPwNextLogin());
+        userLoginResponseDTO.setSystemAdministrator(acIds.getSystemAdministrator());
         // only check if we don't already have to change pw
         if(!"T".equals(userLoginResponseDTO.getForcePasswordChange())
                 && gSetup.getFrcPasswordChg() != null

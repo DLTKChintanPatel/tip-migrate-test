@@ -112,6 +112,21 @@
                         (focus)="helpModalListener(vari[0].DATE_LAST_LOGGED_IN, 'Date_Last_Logged_In', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:11')" >
                     </div>
                 </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SYSTEM_ADMINISTRATOR}}">{{vari[0].SYSTEM_ADMINISTRATOR}}</label>
+                    </div>
+                    <div class="col-sm-4 col-md-4" style="padding-left: 0;">
+                        <dx-check-box
+                            (onOptionChanged)="textBoxValueChange($event)"
+                            id="systemAdministrator" 
+                            name="systemAdministrator"
+                            [disabled]="userData.login != 'admin'"
+                            [(value)]="domain.currentSelectedLoginIdDetail.systemAdministratorValue" 
+                            class="dx-check-box-font-fix">
+                        </dx-check-box>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="col-sm-12 col-md-12 col-lg-5">
@@ -404,14 +419,25 @@
                                 (onOptionChanged)="textBoxValueChange($event)"
                                 id="chgPwNextLoginValue" 
                                 name="chgPwNextLoginValue"
-                                [disabled]="isScreenReadOnly || domain.isScreenReadOnly"
+                                [disabled]="isScreenReadOnly || domain.isScreenReadOnly || domain.currentSelectedLoginIdDetail.authentificationMethod == 'E'"
                                 [(value)]="domain.currentSelectedLoginIdDetail.chgPwNextLoginValue" 
                                 class="dx-check-box-font-fix"
                                 (focus)="helpModalListener(vari[0].FORCE_CHANGE_NEXT_LOGIN, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:28')"></dx-check-box>
                                 <label class="wrap-lablel equal-margin" attr.title="{{vari[0].FORCE_CHANGE_NEXT_LOGIN}}">{{vari[0].FORCE_CHANGE_NEXT_LOGIN}}</label>
                             </div>
                             <div class="col-sm-4 col-md-4">
-                                <button id='loginIdDetailsButton9' class="btn" [disabled]="isScreenReadOnly || domain.isScreenReadOnly || domain.isEditMode" attr.title="{{vari[0].MODIFY_PASSWORD}}" (click)="openModifyPassword()">{{vari[0].MODIFY_PASSWORD}}</button>
+                                <button id='loginIdDetailsButton9' class="btn" [disabled]="isScreenReadOnly || domain.isScreenReadOnly || domain.isEditMode || domain.currentSelectedLoginIdDetail.authentificationMethod == 'E'" attr.title="{{vari[0].MODIFY_PASSWORD}}" (click)="openModifyPassword()">{{vari[0].MODIFY_PASSWORD}}</button>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-3 col-md-3">
+                                <label class="wrap-lablel equal-margin" attr.title="{{vari[0].AUTHENTIFICATION_METHOD}}">{{vari[0].AUTHENTIFICATION_METHOD}}</label>
+                            </div>
+                            <div>
+                                <select id='authMethodDropdown' class="form-control input-sm" [(ngModel)]="domain.currentSelectedLoginIdDetail.authentificationMethod" (ngModelChange)="loginIdDataChenged()"
+                                    style="width: 100px">
+                                    <option *ngFor="let option of authMethodList" [value]="option.value"> {{option.label}} </option>
+                                </select>
                             </div>
                         </div>
                     </div>

@@ -38,16 +38,18 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
     saveDataDisable: boolean;
     historyVisible: boolean;
     latestGsetupSn?: number;
+    userData: any;
 
     constructor() {
         super();
         this.menuAccessKey = 'ACfrmGSetup332';
-        this.tabInfoList = this.getCustomTabInfoList();
         this.clear();
     }
-
+    
     onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
+        this.userData = userData;
+        this.tabInfoList = this.getCustomTabInfoList();
     }
 
     shouldClear(userData: any): boolean {
@@ -91,7 +93,8 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
             {
                 "name": "passwordRequirements",
                 "url": "app.accesscontrol.globalproductparameters.globalproductparameterspasswordrequirements",
-                "title": "PASSWORD_REQUIREMENTS"
+                "title": "PASSWORD_REQUIREMENTS",
+                "isVisible" : this.showPasswordRequirementsTab.bind(this)
             },
             {
                 "name": "comments",
@@ -109,6 +112,10 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
 
     showHistory() : boolean {
         return this.historyVisible;
+    }
+
+    showPasswordRequirementsTab(): boolean {
+        return this.userData.systemAdministrator == 'T';
     }
 
     clear() : void {

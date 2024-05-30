@@ -236,7 +236,9 @@ export class LoginIdCommonController extends BaseComponentController {
             "receiveApqEmailValue": false,
             "receiveSfeEmailValue": false,
             "primarySecGroup":      null,
-            "rStatus":              "A"
+            "rStatus":              "A",
+            "authentificationMethod": this.userData.samlUser ? "E" : "D",
+            "systemAdministratorValue": false
         };
 
         this.domain.currentBusinessUnitDetail = this.createNewBusinessUnit();
@@ -354,6 +356,7 @@ export class LoginIdCommonController extends BaseComponentController {
             this.domain.currentSelectedLoginIdDetail.receiveCmEmail = this.domain.currentSelectedLoginIdDetail.receiveCmEmailValue == true ? 'T' : 'F';
             this.domain.currentSelectedLoginIdDetail.receiveApqEmail = this.domain.currentSelectedLoginIdDetail.receiveApqEmailValue == true ? 'T' : 'F';
             this.domain.currentSelectedLoginIdDetail.receiveSfeEmail = this.domain.currentSelectedLoginIdDetail.receiveSfeEmailValue == true ? 'T' : 'F';
+            this.domain.currentSelectedLoginIdDetail.systemAdministrator = this.domain.currentSelectedLoginIdDetail.systemAdministratorValue == true ? 'T' : 'F';
 
             acIdsToSave = this.domain.currentSelectedLoginIdDetail;
         }
@@ -801,6 +804,7 @@ export class LoginIdCommonController extends BaseComponentController {
         this.domain.currentSelectedLoginIdDetail.receiveCmEmailValue = this.domain.currentSelectedLoginIdDetail.receiveCmEmail == 'T' ? true : false;
         this.domain.currentSelectedLoginIdDetail.receiveApqEmailValue = this.domain.currentSelectedLoginIdDetail.receiveApqEmail == 'T' ? true : false;
         this.domain.currentSelectedLoginIdDetail.receiveSfeEmailValue = this.domain.currentSelectedLoginIdDetail.receiveSfeEmail == 'T' ? true : false;
+        this.domain.currentSelectedLoginIdDetail.systemAdministratorValue = this.domain.currentSelectedLoginIdDetail.systemAdministrator == 'T' ? true : false;
     }
 
     convertCurrentBusinessUnitDetailData() {

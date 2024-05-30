@@ -230,6 +230,16 @@
         <comment>Receive SFE Email: In order to allow user receive message from SFE module</comment>
       </column>
     </property>
+    <property name="systemAdministrator" type="string">
+      <column length="1" name="SYSTEM_ADMINISTRATOR" default="'F'">
+        <comment>Indicates if an account is an administrator</comment>
+      </column>
+    </property>
+    <property name="authentificationMethod" type="string">
+      <column length="1" name="AUTHENTIFICATION_METHOD">
+        <comment>Indicates what type  of authentification method current user is using. Like TIPQA Authentification or  TIPQA SMAL/SSO or 3rd Party Authetification</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
