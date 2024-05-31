@@ -190,6 +190,7 @@ export class MdRoutingListComponent extends BaseComponentController implements O
     clearGridSelection() {
         this.domain.selectedRoutingIndex = -1;
         this.domain.selectedRouting = null;
+        this.domain.emptyHeader();
         let dataGrid = this.gridListComponent.getGridInstance();
         if (dataGrid) {
             let selectedKeys = dataGrid.getSelectedRowKeys();
