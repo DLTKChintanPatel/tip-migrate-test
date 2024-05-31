@@ -7632,7 +7632,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "riCriteriaRecords":    [],
             "userAcceptedWarnings": [],
             "disableValidation":    true,
-            "inspOrigin":           this.stateParams.ncDataInfo.inspOrigin
+            "inspOrigin":           this.stateParams.ncDataInfo.inspOrigin ? this.stateParams.ncDataInfo.inspOrigin : null
         };
         let saveChecks = {
             "isNewCriteriaRow":             false,
