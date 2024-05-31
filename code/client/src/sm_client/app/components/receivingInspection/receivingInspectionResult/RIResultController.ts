@@ -1746,7 +1746,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             "moduleRev":                   this.domain.riSetup.risetupSn,
             "moduleName":                  "RI",
             "moduleSn":                    this.domain.riSetup.risetupSn,
-            "screenNameforCustomData":     "receivingInspectionIdentification"
+            "screenNameforCustomData":     "receivingInspectionIdentification",
+            "inspOrigin":                   riRecord.inspOrigin
         };
 
         this.linkedNcCreationPrompt.loadComponent().then(element => {
