@@ -124,23 +124,23 @@ public class ApqBackgroundTaskExecutor implements Runnable {
                 if ("T".equals(apqTaskPlan.getIsHeader())) {
                     if (!isNull(headerPlan) && !headerPlanStatus.toString().equals(headerPlan.getScheduleStatus())) {
                         headerPlan.setScheduleStatus(headerPlanStatus.toString());
-                        apqTaskPlanDAO.saveOrUpdateApqTaskPlan(session, advProductQualityService.prepareTaskPlanBeforeSaving(session, headerPlan,
-                                EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), currentDate, null, null));
+                        apqTaskPlanDAO.saveOrUpdateApqTaskPlan(session, advProductQualityService.updateTaskPlanFields(headerPlan,
+                                EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), currentDate));
                     }
                     headerPlan = apqTaskPlan;
                     headerPlanStatus.setLength(0);
                 } else if (!isNull(apqTaskPlan.getScheduleStatus())
                         && !apqTaskPlan.getScheduleStatus().equals(apqTaskPlanDTO.getScheduleStatus())) {
                     BeanUtils.copyProperties(apqTaskPlanDTO, apqTaskPlan);
-                    apqTaskPlanDAO.saveOrUpdateApqTaskPlan(session, advProductQualityService.prepareTaskPlanBeforeSaving(session, apqTaskPlan,
-                            EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), currentDate, null, null));
+                    apqTaskPlanDAO.saveOrUpdateApqTaskPlan(session, advProductQualityService.updateTaskPlanFields(apqTaskPlan,
+                            EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), currentDate));
                 }
             }
 
             if (!isNull(headerPlan) && !headerPlanStatus.toString().equals(headerPlan.getScheduleStatus())) {
                 headerPlan.setScheduleStatus(headerPlanStatus.toString());
-                apqTaskPlanDAO.saveOrUpdateApqTaskPlan(session, advProductQualityService.prepareTaskPlanBeforeSaving(session, headerPlan,
-                        EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), currentDate, null, null));
+                apqTaskPlanDAO.saveOrUpdateApqTaskPlan(session, advProductQualityService.updateTaskPlanFields(headerPlan,
+                        EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), currentDate));
             }
 
             String processingStatus = advProductQualityService.getApqProcessingScheduleStatusFromTaskPlans(listToGetProcessingStatus);
