@@ -1342,7 +1342,7 @@ public class AdvProductQualityService extends BaseDAO {
         }
 
         List<ApqTaskPlan> responseTaskPlanList = new ArrayList<>();
-        boolean priorTaskCompleted = true;  // for 1st row all prior task are completed
+        boolean priorTaskCompleted = false;  // for 1st row all prior task are completed
         ApqTaskPlan priorTaskPlan = new ApqTaskPlan();
         ApqTaskPlan headerTaskPlan = null;
         ApqTaskPlanDTO headerTaskPlanDTO = null;
@@ -1361,15 +1361,21 @@ public class AdvProductQualityService extends BaseDAO {
             ApqTaskPlan taskPlanToSave = new ApqTaskPlan();
             previousHeaderTaskPlanStatus = headerTaskPlanStatus.toString();
 
+            boolean isAssignToChanged = false;
+
             if (isNew) {
                 canSave = true;
                 updateTaskPlan(taskPlanFromReq, taskPlanToSave, apqType, req.getLoginId(), priorTaskPlan, headerTaskPlanStatus);
                 updateTaskPlanMemoText(taskPlanFromReq, isNew);
+                isAssignToChanged = !isNullorEmpty(taskPlanFromReq.getAssignTo());
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
             } else {
                 ApqTaskPlan taskPlanOrig = apqTaskPlansFromDB.get(taskPlanFromReq.getIndex());
                 BeanUtils.copyProperties(taskPlanOrig, taskPlanToSave);
+
+                isAssignToChanged = (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && !isNullorEmpty(taskPlanToSave.getAssignTo()) &&
+                        !taskPlanFromReq.getAssignTo().equals(taskPlanToSave.getAssignTo())) || (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && isNullorEmpty(taskPlanToSave.getAssignTo()));
 
                 updateTaskPlan(taskPlanFromReq, taskPlanOrig, apqType, req.getLoginId(), priorTaskPlan, headerTaskPlanStatus);
                 updateTaskPlanMemoText(taskPlanFromReq, isNew);
@@ -1382,6 +1388,7 @@ public class AdvProductQualityService extends BaseDAO {
                 canSave = recordModified || ("T".equalsIgnoreCase(taskPlanFromReq.getIsResultTextRevised())) || ("T".equalsIgnoreCase(taskPlanFromReq.getIsTaskPlanTextRevised()));
 
             }
+
             // For a Header Task (e.g. H1), headerTaskPlanStatus is populating based on all the H1's child task and the next Header task (e.g. H2).
             // But H1's schedule status shouldn't be populated based on Header task H2. So, here exculding the H2's schedule status from headerTaskPlanStatus.
             if ("T".equals(taskPlanFromReq.getIsHeader())) {
@@ -1410,7 +1417,7 @@ public class AdvProductQualityService extends BaseDAO {
                         headerTaskPlan.setScheduleStatus(headerTaskPlanStatus.toString());
                     }
                     planListToSave.add(prepareTaskPlanBeforeSaving(headerTaskPlan, req.getLoginId(), currentDate,
-                            apqRecord, apqType));
+                            apqRecord, apqType, false));
                 }
                 headerTaskPlan = taskPlanToSave;
                 headerSave = canSave;
@@ -1423,7 +1430,7 @@ public class AdvProductQualityService extends BaseDAO {
                 childTaskPlanDateNotCompleted |= isNull(taskPlanToSave.getDateCompleted());
                 if (canSave) {
                     planListToSave.add(prepareTaskPlanBeforeSaving(taskPlanToSave, req.getLoginId(), currentDate,
-                            apqRecord, apqType));
+                            apqRecord, apqType, isAssignToChanged));
                 }
             }
 
@@ -1444,7 +1451,7 @@ public class AdvProductQualityService extends BaseDAO {
                 headerTaskPlan.setScheduleStatus(headerTaskPlanStatus.toString());
             }
             planListToSave.add(prepareTaskPlanBeforeSaving(headerTaskPlan, req.getLoginId(), currentDate,
-                    apqRecord, apqType));
+                    apqRecord, apqType, false));
         }
 
         apqTaskPlanDAO.saveOrUpdateApqTaskPlanList(planListToSave);
@@ -1622,30 +1629,26 @@ public class AdvProductQualityService extends BaseDAO {
     }
 
     public ApqTaskPlan prepareTaskPlanBeforeSaving(ApqTaskPlan taskPlan, String loginId, Date currentDate,
-                                                   ApqRecord apqRecord, ApqTypeHist apqType) throws Exception {
-        return prepareTaskPlanBeforeSaving(null, taskPlan, loginId, currentDate, apqRecord, apqType);
+                                                   ApqRecord apqRecord, ApqTypeHist apqType, boolean isAssignToChanged) throws Exception {
+
+        updateTaskPlanFields(taskPlan, loginId, currentDate);
+        // Send email on assignedTo
+        if (!isNull(apqRecord) && "T".equals(apqType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlan.getAssignTo()) && isAssignToChanged) {
+            notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(),
+                    "", taskPlan.getAssignTo(), "",  false, true, taskPlan, false);
+        }
+        return taskPlan;
     }
 
-    public ApqTaskPlan prepareTaskPlanBeforeSaving(Session session, ApqTaskPlan taskPlan, String loginId, Date currentDate,
-                                                    ApqRecord apqRecord, ApqTypeHist apqType) throws Exception {
+    public ApqTaskPlan updateTaskPlanFields(ApqTaskPlan taskPlan, String loginId, Date currentDate)  {
 
         taskPlan.setRevision(taskPlan.getRevision() + 1);
         taskPlan.setWhoModified(loginId);
         taskPlan.setDateModified(currentDate);
 
-        // Send email on assignedTo
-        if (!isNull(apqRecord) && "T".equals(apqType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlan.getAssignTo())) {
-            if (isNull(session)) {
-                notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(),
-                        "", taskPlan.getAssignTo(), "",  false, true, taskPlan, false);
-            } else {
-                notificationTemplateService.writeEmailRecordForApq(session, apqRecord, apqType.getNotifiTempltTaskCompleted(),
-                        "", taskPlan.getAssignTo(), "",  false, true, taskPlan, false);
-            }
-        }
         return taskPlan;
     }
-
+    
     public ApqRecord prepareApqRecordForSaving(ApqRecord apqRecord, String loginId, Date currentDate) {
         apqRecord.setWhoModified(loginId);
         apqRecord.setDateModified(currentDate);
