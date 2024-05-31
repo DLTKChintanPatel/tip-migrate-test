@@ -181,6 +181,17 @@ public class RiResultDAO extends BaseDAO {
         return response;
     }
 
+    public List<RiSrcResult> getRiSrcResultList(Session session, String businessUnit, Long risn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "srcsn", risn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"critGroupOrder"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"critCodeOrder"));
+        List<RiSrcResult> response = queryList(RiSrcResult.class, conditions, orders, session);
+        return response;
+    }
+
     @Transactional
     public RiNumResult getRiNumResult(String businessUnit, long numResultSn) {
         List<RiNumResult> inter = new ArrayList<>();
