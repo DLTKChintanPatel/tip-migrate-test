@@ -21,7 +21,7 @@ jobs:
           enableProxy: false
           enableSastScan: true
           CheckmarxService: 'Checkmarx'
-          fullTeamName: 'CxServer\Costpoint'
+          fullTeamName: 'CxServer\Security\Deltek'
           incScan: false
           enableDependencyScan: false
 
