@@ -29,5 +29,6 @@ jobs:
         displayName: 'Blackduck Scan'
         inputs:
           BlackDuckService: 'Blackduck'
-          DetectArguments: '--blackduck.trust.cert=TRUE --detect.source.path=$(BUILD.SOURCESDIRECTORY) --detect.project.name="TIP" --detect.project.version.name=1.0'
+          DetectArguments: '--blackduck.trust.cert=TRUE --detect.source.path=$(BUILD.SOURCESDIRECTORY) --detect.project.name="TIP" --detect.project.version.name=1.0 --detect.blackduck.signature.scanner.individual.file.matching=ALL'
+'
           DetectVersion: 'latest'
