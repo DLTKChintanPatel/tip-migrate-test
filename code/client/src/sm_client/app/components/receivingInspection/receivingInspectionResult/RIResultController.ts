@@ -553,50 +553,22 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         }
         if(this.domain.riSetup.preventCompleteWoNc == 'T'){
             this.loadCriteriaData().then(()=>{
-                if(this.performPassFailValidation()) {
-                    let hasFailedCriteriaWithOutNc = false;
-                    for (let row of this.domain.actualCriteriaGridData) {
-                        if (this.isFailingCriteriaNullOrEmptyChildNcsn(row)) {
-                            hasFailedCriteriaWithOutNc = true;
-                        }
+                let hasFailedCriteriaWithOutNc = false;
+                for (let row of this.domain.actualCriteriaGridData) {
+                    if (this.isFailingCriteriaNullOrEmptyChildNcsn(row)) {
+                        hasFailedCriteriaWithOutNc = true;
                     }
-                    if(hasFailedCriteriaWithOutNc){
-                        this.messageDialogBoxService.show(this.getVariMessage("A_LINKED_NC_IS_REQUIRED_FOR_THIS_INSPECTION_AS_ONE_OR_MORE_CRITERIA_HAVE_A_FAIL_QTY"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                        return ;
-                    }else{
-                        this.performInspectionComplete(ignoreRequiredToolValidation);
-                    }
+                }
+                if(hasFailedCriteriaWithOutNc){
+                    this.messageDialogBoxService.show(this.getVariMessage("A_LINKED_NC_IS_REQUIRED_FOR_THIS_INSPECTION_AS_ONE_OR_MORE_CRITERIA_HAVE_A_FAIL_QTY"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return ;
+                }else{
+                    this.performInspectionComplete(ignoreRequiredToolValidation);
                 }
             }).catch(err => { });
         }   
     }
 
-    performPassFailValidation() {
-        if (this.domain.riSetup.reqPassFail == "M" || this.domain.riSetup.reqPassFail == "P") {
-            let riInspectInspectWarningData = [];
-            let rows = this.domain.actualCriteriaGridData;
-            for (var i = 0; i < rows.length; i++) {
-                if ((rows[i].passQty + rows[i].failQty) < rows[i].sampleSize) {
-                    riInspectInspectWarningData.push(rows[i].critCode);
-                }
-            }
-
-            if (riInspectInspectWarningData.length > 0 && this.domain.riSetup.reqPassFail == "M") {
-                let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", riInspectInspectWarningData);
-                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                    return res == this.enums.MESSAGE_DIALOG_BOX.YES ? true : false;
-                });
-            } else if (riInspectInspectWarningData.length > 0 && this.domain.riSetup.reqPassFail == "P") {
-                let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", riInspectInspectWarningData);
-                this.showWarningMessages(message);
-                return false;
-            } else {
-                return true;
-            }
-        } else {
-            return true;
-        }
-    }
 
     performInspectionComplete(ignoreRequiredToolValidation?: boolean){
         let params = {
@@ -1310,7 +1282,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
             this.domain.focusId = key;
             let createWarningMessage = this.vari[0][ekey];
-            createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+            if (dkey == undefined) {
+                createWarningMessage = createWarningMessage.replace("%1%", key);
+            } else {
+                createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+            }
 
             this.messageDialogBoxService.show(createWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
