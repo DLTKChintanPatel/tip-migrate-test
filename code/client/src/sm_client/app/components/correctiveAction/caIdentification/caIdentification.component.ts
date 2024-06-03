@@ -2101,7 +2101,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "bindValue":               "caPn",
             "ngClickEvent":            this.openPartNumberFindForm.bind(this),
             "ngChangeEvent":      	   this.dataModified.bind(this),
-            "ngBlurEvent":         	   this.lookupPartNumber.bind(this),
+            "ngBlurEvent":         	   this.partNumberEdited.bind(this),
             "maxlength":               50,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
@@ -5210,4 +5210,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
 		}, 500);
     }
+
+	partNumberEdited(): void {
+		this.lookupPartNumber(false);
+	}
 }

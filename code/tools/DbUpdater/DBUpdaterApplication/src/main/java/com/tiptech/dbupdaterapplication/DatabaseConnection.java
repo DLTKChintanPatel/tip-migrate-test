@@ -190,6 +190,14 @@ public class DatabaseConnection {
                     isProcessCompletedWithError = true;
                     continue;
                 }
+
+                if (file.getName().contains("o240328b") && "Update".equals(directoryName)
+                      && duplicatePersonnelIdExistsInTMPersonnel(connectionSettings,tmPersonnelMasterUtil)) {
+                    Log.appendLog(tmPersonnelMasterUtil.getCaseSensitiveDuplicatePersonnelIdWarningMessage(file.getName()));
+                    isProcessCompletedWithError = true;
+                    continue;
+                }
+
                 runSQLFile(connectionSettings, serverName, file);
                 counter ++;
                 swingWorker.publish(counter);
@@ -633,6 +641,16 @@ public class DatabaseConnection {
         }
     }
 
+    public static boolean duplicatePersonnelIdExistsInTMPersonnel(ConnectionSettings connectionSettings, TmPersonnelMasterUtil tmPersonnelMasterUtil) throws Exception {
+        try {
+            boolean duplicateExists = tmPersonnelMasterUtil.duplicatePersonnelIdExistsInTmPersonnel(connectionSettings);
+            return duplicateExists;
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
+            e.printStackTrace();
+            throw e;
+        }
+    }
     public static ConnectionSettings getConnectionSettingsFromConnectionFile() throws IOException, ClassNotFoundException {
         String appDataFolder = Utils.getAppdataDirectory();
         String fileName ;
