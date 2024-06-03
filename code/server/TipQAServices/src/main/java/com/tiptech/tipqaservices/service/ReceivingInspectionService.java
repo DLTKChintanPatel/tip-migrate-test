@@ -3421,6 +3421,194 @@ public class ReceivingInspectionService {
         return tempMessage.trim();
     }
 
+    private void validateResultCriteriaList(List<RICriteriaRecordDTO> critList, List<String> buList, RiSetup riSetup, RiRecord riRecord, List<String> warningsAccepted, Map<String, String[]> fails) throws Exception {
+        ResultAndMessage resultPair;
+
+        BigDecimal max = null;
+        BigDecimal min = null;
+        ValidationType validationType;
+        long passCnt = 0;
+        long failCnt = 0;
+        long sampleSize = 0;
+        String critCode = null;
+        Map<String, String> serialPieceMap = new HashMap<>();
+
+        for(RICriteriaRecordDTO rec : critList) {
+            if(critCode == null) {
+                critCode = rec.getCritCode();
+            }
+            if(sampleSize == 0 && rec.getSampleSize() != null) {
+                sampleSize = rec.getSampleSize().longValue();
+            }
+            if(max == null) {
+                max = rec.getSpecMax();
+            }
+            if(min == null) {
+                min = rec.getSpecMin();
+            }
+            if("V".equals(rec.getMeasurementType()) && (rec.getSpecMax() == null || rec.getSpecMin() == null)) {
+                // pull min/max from criteria
+                RiCommCrit commCrit = riCommCritDAO.getRiCommonCriteria(critCode, buList);
+                if(commCrit != null) {
+                    max = (max == null ? commCrit.getSpecMax() : max);
+                    min = (min == null ? commCrit.getSpecMin() : min);
+                }
+                RiCriteria crit = riCriteriaDAO.getRiCriteria(rec.getCritSn(), rec.getCritRev(), buList);
+                if(crit != null) {
+                    max = (max == null ? crit.getSpecMax() : max);
+                    min = (min == null ? crit.getSpecMin() : min);
+                }
+                rec.setSpecMax(max);
+                rec.setSpecMin(min);
+            }
+
+            boolean isFail = false;
+
+            if(countRiResultRows(rec.getRiResultPk(), critList) != 1 || rec.getSampleSize() == BigDecimal.ONE) {
+                isFail = criteriaIsFail(rec);
+                if(isFail) {
+                    failCnt++;
+                } else {
+                    passCnt++;
+                }
+            } else {
+                failCnt += !isNull(rec.getFailQty()) ? rec.getFailQty().longValue() : 0;
+                passCnt += !isNull(rec.getPassQty()) ? rec.getPassQty().longValue() : 0;
+                isFail = failCnt > 0;
+            }
+            // defect code
+            if(StringUtils.isEmpty(rec.getDefectCode()) && isFail) {
+                resultPair = new ResultAndMessage();
+                resultPair.setIsSuccessful(true);
+                String temp = riSetup.getFrcDefectCodeFailCrit();
+                switch(temp) {
+                    case "N":
+                        validationType = ValidationType.Off;
+                        break;
+                    case "M":
+                        validationType = ValidationType.Lookup;
+                        resultPair.setIsSuccessful(false);
+                        resultPair.setMessage("ENTER_DEFECT_ON_FAILED_CRITERIA");
+                        break;
+                    case "P":
+                        validationType = ValidationType.Validation;
+                        resultPair.setIsSuccessful(false);
+                        resultPair.setMessage("DEFECT_CODE_HAS_NOT_BEEN_ENTERED_ON_THE_FAILED_CRITERIA");
+                        break;
+                    default:
+                        validationType = ValidationType.Off;
+                        break;
+                }
+                addThisFailure(fails, resultPair, validationType, critCode, warningsAccepted);
+            }
+
+            // result text
+            if(StringUtils.isEmpty(rec.getResultText())) {
+                resultPair = new ResultAndMessage();
+                resultPair.setIsSuccessful(true);
+                String temp = riSetup.getReqResultText();
+                switch(temp) {
+                    case "N":
+                        validationType = ValidationType.Off;
+                        break;
+                    case "M":
+                        validationType = ValidationType.Lookup;
+                        resultPair.setIsSuccessful(false);
+                        resultPair.setMessage("RESULT_TEXT_NOT_ENTERED_ON_CRITERIA");
+                        break;
+                    case "P":
+                        validationType = ValidationType.Validation;
+                        resultPair.setIsSuccessful(false);
+                        resultPair.setMessage("ENTER_RESULT_TEXT_FOR_CRITERIA");
+                        break;
+                    default:
+                        validationType = ValidationType.Off;
+                        break;
+                }
+                addThisFailure(fails, resultPair, validationType, critCode, warningsAccepted);
+            }
+
+            // serial number check
+//            if(StringUtils.isEmpty(rec.getSerialNum()) && ("T".equals(riRecord.getIsSerialized()) || "T".equals(riRecord.getIsLotSerial()))) {
+            if(StringUtils.isEmpty(rec.getSerialNum()) && "T".equals(riRecord.getIsSerialized())) {  //Check only if serialized receipt
+                resultPair = new ResultAndMessage();
+                resultPair.setIsSuccessful(true);
+                String temp = riSetup.getRequireSerialMeasurements();
+                if("T".equals(temp) && "V".equals(rec.getMeasurementType())) {
+                    validationType = ValidationType.Validation;
+                    resultPair.setIsSuccessful(false);
+                    resultPair.setMessage("ENTER_SERIAL_FOR_VARIABLE_CRITERIA");
+                } else {
+                    validationType = ValidationType.Off;
+                }
+
+                addThisFailure(fails, resultPair, validationType, "serialNum", warningsAccepted);
+            }
+
+            // serial dup Check
+            String serialNum = rec.getSerialNum();
+            if(StringUtils.isNotEmpty(serialNum)) {
+                String piece = rec.getPiece();
+                String mapPiece = serialPieceMap.get(serialNum);
+                if(mapPiece == null) {
+                    serialPieceMap.put(serialNum, piece);
+                } else if(!mapPiece.equals(piece)) {
+                    resultPair = new ResultAndMessage();
+                    resultPair.setIsSuccessful(false);
+                    resultPair.setMessage("SERIAL_NUMBER_RECORDED_ON_CRITERIA_WITH_DIFFERENT_PIECE_NUMBER");
+                    validationType = ValidationType.Validation;
+                    addThisFailure(fails, resultPair, validationType, serialNum, warningsAccepted);
+                }
+            }
+        }
+        // pass/fail count
+        if((passCnt + failCnt) < sampleSize) {
+            resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful(true);
+            String temp = riSetup.getReqPassFail();
+            switch(temp) {
+                case "N":
+                    validationType = ValidationType.Off;
+                    break;
+                case "M":
+                    validationType = ValidationType.Lookup;
+                    resultPair.setIsSuccessful(false);
+                    resultPair.setMessage("PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE");
+                    break;
+                case "P":
+                    validationType = ValidationType.Validation;
+                    resultPair.setIsSuccessful(false);
+                    resultPair.setMessage("PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE");
+                    break;
+                default:
+                    validationType = ValidationType.Off;
+                    break;
+            }
+            addThisFailure(fails, resultPair, validationType, critCode, warningsAccepted);
+        }
+
+        BigDecimal lotQty = !isNull(riRecord.getLotQty()) ? riRecord.getLotQty() : BigDecimal.ZERO;
+        Long numberRowsPerPiece = !isNull(critList.get(0).getNumberRowsPerPiece()) ? critList.get(0).getNumberRowsPerPiece() : 1;
+
+        if(!isNull(riRecord.getLotQty()) && new BigDecimal(passCnt + failCnt).compareTo(lotQty.multiply(new BigDecimal(numberRowsPerPiece))) > 0) {
+            validationType = ValidationType.Validation;
+            resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful(false);
+            resultPair.setMessage("PASS_FAIL_QTY_GREATER_THAN_LOT_QTY");
+            addThisFailure(fails, resultPair, validationType, critCode, warningsAccepted);
+        }
+
+        if(passCnt < 0 || failCnt < 0) {
+            validationType = ValidationType.Validation;
+            resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful(false);
+            resultPair.setMessage("PASS_FAIL_QTY_CANNOT_BE_NEGATIVE");
+            addThisFailure(fails, resultPair, validationType, critCode, warningsAccepted);
+        }
+
+    }
+
+
     private long countRiResultRows(long riResultPk, List<RICriteriaRecordDTO> critList) {
         long count = 0;
         for(RICriteriaRecordDTO rec : critList) {
@@ -6373,6 +6561,40 @@ public class ReceivingInspectionService {
             addThisFailure(fails, resultPair, ValidationType.Validation, "reqApprPriorComplete", acceptedWarnings);
         }
 
+        //RI criteria validation
+        List<RICriteriaRecordDTO> riCriteriaRecordList = receivingDAO.getRiCriteriaRecords(buList, riRecord.getRisn(), "T".equals(riSetup.getReqCritApproval()), riRecord.getInspOrigin());
+        Set<String> processed = new HashSet<>();
+        RICriteriaRecordDTO first = ((riCriteriaRecordList == null || riCriteriaRecordList.isEmpty()) ? null : riCriteriaRecordList.get(0));
+        while(first != null) {
+            first = null;
+            List<RICriteriaRecordDTO> critData = new ArrayList<>();
+            List<RICriteriaRecordDTO> validationData = new ArrayList<>();
+            // find unprocessed and pull the set for the next unprocessed
+            for(RICriteriaRecordDTO item : riCriteriaRecordList) {
+                if (processed.contains(item.getCritCode() + ":" + item.getCritSn())) {
+                    continue;
+                }
+
+                first = (first == null ? item : first);
+
+                if (StringUtils.equals(first.getCritCode(), item.getCritCode()) && StringUtils.equals(first.getOriginatingBusinessUnit(), item.getOriginatingBusinessUnit()) && TipUtils.longEqual(first.getCritSn(), item.getCritSn())) {
+                    critData.add(item);
+                    if (!"X".equals(item.getCritType())) {
+                        validationData.add(item);
+                    }
+                }
+            }
+            if(first == null) {
+                break;
+            }
+
+            processed.add(first.getCritCode() + ":" + first.getCritSn());
+
+            if(!"X".equals(first.getCritType())) {
+                validateResultCriteriaList(validationData, buList, riSetup, riRecord, req.getUserAcceptedWarnings(), fails);
+            }
+
+        }
         return fails;
     }
 
