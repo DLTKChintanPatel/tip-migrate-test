@@ -111,7 +111,7 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
             "mfgOnly": (this.domain.gtSetup && this.domain.gtSetup.toolMfgOnly == 'T') ? true : false
         };
         this.supplierFindFormComponent.loadComponent().then(component => {
-            component.showFindForm(this, params);
+            component.showFindForm(this, null);
         })
     }
 
