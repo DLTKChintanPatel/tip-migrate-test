@@ -19,8 +19,8 @@
                 <legend class="scheduler-border" attr.title="vari[0].STANDARD_TOOL_NUMBERS">{{vari[0].STANDARD_TOOL_NUMBERS}}</legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <button id='gtProcessCaliResultsButton1' class="btn btn-md btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openStdToolNumAuditTrail(parentScope)" [disabled] = "!domain.gtSelectRow || !domain.gtSelectRow.businessUnit">{{vari[0].AUDIT_TRAIL}}</button>
-                        <button id='gtProcessCaliResultsButton2' class="btn btn-md btn-default" (click)="openAssetNumberFindFormModalMutiple()" [disabled]="isReadOnlyOrNoEditClsAccess()">{{vari[0].INSERT_MULTIPLE}}</button>
+                        <button id='gtProcessCaliResultsButton1' class="btn btn-md btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openStdToolNumAuditTrail(parentScope)" [disabled] = "!domain.gtSelectRow || !domain.gtSelectRow.businessUnit">{{vari[0].AUDIT_TRAIL}}</button>
+                        <button id='gtProcessCaliResultsButton2' class="btn btn-md btn-primary" (click)="openAssetNumberFindFormModalMutiple()" [disabled]="isReadOnlyOrNoEditClsAccess()">{{vari[0].INSERT_MULTIPLE}}</button>
                         <div class="pull-right">
                             <button id='gtProcessCaliResultsButton3' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="addSingleToolRecord()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
