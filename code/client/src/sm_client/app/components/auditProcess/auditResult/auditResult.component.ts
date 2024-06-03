@@ -2793,6 +2793,13 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 this.params.dateApproved = data.dateApproved;
                 this.params.whoModified = data.whoModified;
                 this.params.dateModified = data.dateModified;
+
+                //Update Am Record as well
+                this.domain.amRecord.auditApproved = data.auditApproved;
+                this.domain.amRecord.whoApproved = data.whoApproved;
+                this.domain.amRecord.dateApproved = data.dateApproved;
+                this.domain.amRecord.whoModified = data.whoModified;
+                this.domain.amRecord.dateModified = data.dateModified;
             }
         });
     }
