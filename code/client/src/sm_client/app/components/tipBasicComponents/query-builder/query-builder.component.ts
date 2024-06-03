@@ -2095,8 +2095,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.findFormLoad["supplier"] = true;
         this.findFormLoad["siteCode"] = false;
         this.findFormLoad["supplierName"] = false;
+        let params: any = {
+            'mfgOnly':          true,
+            'isMfgReadOnly':    false
+        }
         setTimeout( () => {
-            this.supplierFindFormComponent.showFindForm(this, null, false, this.findElementMulti);
+            this.supplierFindFormComponent.showFindForm(this, this.queryBuilderConfig.queryType == 'GT_PR' ? params : null, false, this.findElementMulti);
         });
     }
 
