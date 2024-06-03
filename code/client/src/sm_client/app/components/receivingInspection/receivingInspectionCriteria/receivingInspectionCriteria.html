@@ -560,7 +560,7 @@
          'readonly': options.data.measurementType == 'A',
          'tip-green-background': options.data.measure !== null && options.data.measure !== undefined && !options.data.isMeasurementFailed,
          'tip-red-background': options.data.measure !== null && options.data.measure !== undefined  && options.data.isMeasurementFailed}">
-        {{options.value}}
+        {{ options.value }}
         <i
             *ngIf="options.data.measurementType == 'V'
             && options.data.toleranceType == 'P'
@@ -570,7 +570,6 @@
         </i>
     </div>
 </ng-template>
-
 
 <ng-template #revisedByViewTemplate let-options="options">
     <div class="cell-findform-editbox">
