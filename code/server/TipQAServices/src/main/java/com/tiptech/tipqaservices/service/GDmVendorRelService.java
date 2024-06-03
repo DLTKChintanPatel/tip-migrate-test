@@ -14,7 +14,9 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GDmVendorRelRequestFromSmDTO;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -70,7 +72,7 @@ public class GDmVendorRelService {
                 return response;
             }
             SrSetup srSetup = srSetupDAO.getActiveCategory( vednor.getSrCategory(), vednor.getBusinessUnit() );
-            if(req.getAutoAssociateSuppliers() && !srSetup.getIntegrateSmPartStatusDm().equals("T")) {
+            if( req.getAutoAssociateSuppliers() != null && req.getAutoAssociateSuppliers() && !srSetup.getIntegrateSmPartStatusDm().equals("T")) {
                 continue;
             }
             if (StringHelper.isNullorEmpty(gDmVendorRelObj.getSiteCode())) {
@@ -104,6 +106,20 @@ public class GDmVendorRelService {
                 response.setDmVendorRel(gDmVendorRel);
             }
         }
+        return response;
+    }
+
+    public BaseDTO saveGDmVendorRelFromSm(GDmVendorRelRequestFromSmDTO req) throws Exception, Throwable {
+        BaseDTO response = new BaseDTO();
+        GVendor vendor = gVendorDAO.getGVendor(req.getSupplier(), req.getBusinessUnit());
+        for (GDmVendorRel gDmVendorRelObj : req.getDmVendorRelList()) {
+            gDmVendorRelObj.setWhoModified(userInfo.getLoginId());
+            gDmVendorRelObj.setDateModified(dateUtils.getCurrentUTCDate());
+            long latestRevision = gVendorDAO.getMaxSupplierRevision(vendor.getVNumber(), vendor.getBusinessUnit());
+            gDmVendorRelDAO.saveGDmVendorRel(gDmVendorRelObj, latestRevision);
+        }
+        response.setMessage("RECORD_SAVE");
+        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         return response;
     }
 

@@ -2913,6 +2913,7 @@ import { Common5WhyPopupResponseListDTO } from './dto/common5WhyPopupResponseLis
 import { DmWhereUsedResponseDTO } from './dto/dmWhereUsedResponseDTO.model';
 import { DmWhereUsedRequestDTO } from './dto/dmWhereUsedRequestDTO.model';
 import { DmVendorRelValidationRequestDTO } from './dto/dmVendorRelValidationRequestDTO.model';
+import { GDmVendorRelRequestFromSmDTO } from './dto/GDmVendorRelRequestFromSmDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -8751,6 +8752,10 @@ export class AngularDataService {
 
     updateSavedmAssociateRecord(params: GDmVendorRelRequestDTO) {
         return this.doPut<GDmVendorRelResponseDTO>("dm/saveOrUpdateGDmVendorRel", params);
+    }
+
+    saveDmAssociateRecordFromSm(params: GDmVendorRelRequestFromSmDTO) {
+        return this.doPut<GDmVendorRelResponseDTO>("dm/saveGDmVendorRelFromSm", params);
     }
 
     deleteAssociateSuplRecord(params: GDmVendorRel) {
