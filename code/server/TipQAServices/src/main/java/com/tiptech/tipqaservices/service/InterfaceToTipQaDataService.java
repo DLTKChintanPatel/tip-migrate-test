@@ -4942,7 +4942,7 @@ public class InterfaceToTipQaDataService {
                         if ("D".equals(stgVendor.getTransType())) {
                             gVendor.setRStatus("I");
                         }
-                        if (newRecord || "T".equals(gBusinessUnit.getModSupStatChng())) {
+                        if (newRecord) {
                             gVendor.setVStatus("U");
                         }
 

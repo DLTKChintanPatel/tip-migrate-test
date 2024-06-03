@@ -1145,6 +1145,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.smRecord.entidDCageCode = '';
         this.smRecord.entidLdDoDaac = '';
         this.smRecord.entidUnDuns = '';
+        this.smRecord.vname2 = '';
     }
 
     setDefaultValues(): void {
