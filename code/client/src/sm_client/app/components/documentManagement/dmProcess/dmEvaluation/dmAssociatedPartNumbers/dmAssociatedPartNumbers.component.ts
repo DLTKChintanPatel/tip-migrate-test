@@ -176,7 +176,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                 "supplier":         selectedRows[i].supplierNumber,
                 "siteCode":         selectedRows[i].siteCode,
                 "businessUnit":     this.userData.businessUnit,
-                "dmsnBusinessUnit": this.userData.businessUnit,
+                "dmsnBusinessUnit": this.domain.dmData.dmRecord.businessUnit,
                 "notification":     'T'
             };
             dataToSave.push(gDmVendorRel);

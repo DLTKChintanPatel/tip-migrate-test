@@ -8,7 +8,9 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dao.GDmVendorRelDAO;
 import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GDmVendorRelRequestFromSmDTO;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelationRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -63,6 +65,26 @@ public class GDmVendorRelController {
             logger.error(e.getMessage(), e);
             response = new GDmVendorRelResponseDTO();
             response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/dm/saveGDmVendorRelFromSm", method = RequestMethod.PUT)
+    public BaseDTO saveGDmVendorRelFromSm(@RequestBody GDmVendorRelRequestFromSmDTO request) throws Throwable {
+        BaseDTO response;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMtsEvaluation659"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = gDmVendorRelService.saveGDmVendorRelFromSm(request);
+            } else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new BaseDTO();
+            response.setMessage(ex.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

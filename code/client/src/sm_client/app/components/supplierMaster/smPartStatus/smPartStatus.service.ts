@@ -18,6 +18,7 @@ import { SupplierStatusCodesListResponseDTO } from 'src/sm_client/app/common/dat
 import { SmPartStatusComponent } from './smPartStatus.component';
 import { DmDocumentListResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentListResultDTO.model';
 import { DmVendorRelValidationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmVendorRelValidationRequestDTO.model';
+import { GDmVendorRelRequestFromSmDTO } from 'src/sm_client/app/common/dataservice/dto/GDmVendorRelRequestFromSmDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -245,5 +246,10 @@ export class SmPartStatusService {
 
     validateRelationWithDmAndSmUsingPn(params: DmVendorRelValidationRequestDTO): Observable<DmDocumentListResultDTO> {
         return this.angularDataService.validateRelationWithDmAndSmUsingPn(params).pipe(map(response => response.body));
+    }
+
+    saveSupplierDMRelRecord(params: GDmVendorRelRequestFromSmDTO) {
+        return this.angularDataService.saveDmAssociateRecordFromSm(params)
+            .pipe(map(response => response.body));
     }
 }

@@ -31,6 +31,8 @@ import { PartStatusSaveResponseDTO } from 'src/sm_client/app/common/dataservice/
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { DmVendorRelValidationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmVendorRelValidationRequestDTO.model';
 import { DmDocumentResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentResultDTO.model';
+import { GDmVendorRel } from 'src/sm_client/app/common/dataservice/domain/gDmVendorRel.model';
+import { GDmVendorRelRequestFromSmDTO } from 'src/sm_client/app/common/dataservice/dto/GDmVendorRelRequestFromSmDTO.model';
 
 @Component({
     selector: 'sm-part-status',
@@ -438,12 +440,14 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                 this.domain.dataEdited = false;
             }
             this.loadSMPartStatusGrid();
-            this.validateRelationWithDmAndSmUsingPn().then(() => {
-                //* problems found. show modal.
-                showModal('#dmDocumentModal');
-            }).catch(()=>{
-                //* no problems found. continue.
-            });
+            if(this.domain.srSetup.integrateSmPartStatusDm == 'T') {
+                this.validateRelationWithDmAndSmUsingPn().then(() => {
+                    //* problems found. show modal.
+                    showModal('#dmDocumentModal');
+                }).catch(()=>{
+                    //* no problems found. continue.
+                });
+            }
         });
     }
 
@@ -659,12 +663,32 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     dmDocumentModalOkClicked() {
-        let keys: DmDocumentResultDTO[] = this.dmDocumentGrid.getGridInstance().getSelectedRowKeys();
-
-        if (keys.length > 0) {
-            // TODO: update DM-SM relation
-        } else {
-            // TODO: should we do anything?
+        let dmDocuments: DmDocumentResultDTO[] = this.dmDocumentGrid.getGridInstance().getSelectedRowsData();
+        if (dmDocuments.length > 0) {
+            let dataToSave: GDmVendorRel[] = [];
+            dmDocuments.forEach((dmDocument) => { 
+                let gDmVendorRel: GDmVendorRel = {
+                    "GDmVendorRelPk":   0,
+                    "dmsn":             dmDocument.dmsn,
+                    "supplier":         this.domain.currentSupplier.supplier,
+                    "siteCode":         this.domain.currentSupplier.siteCode,
+                    "businessUnit":     this.userData.businessUnit,
+                    "dmsnBusinessUnit": dmDocument.businessUnit,
+                    "notification":     'T'
+                };
+                dataToSave.push(gDmVendorRel);
+            });
+            let params: GDmVendorRelRequestFromSmDTO = {
+                "supplier": this.domain.currentSupplier.supplier,
+                "siteCode": this.domain.currentSupplier.siteCode,
+                "dmVendorRelList": dataToSave,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.smPartStatusService.saveSupplierDMRelRecord(params).subscribe(data => {
+                if (data.message != "RECORD_SAVE") {
+                    this.showWarningMessage(data.message);
+                }
+            });
         }
     }
 }
