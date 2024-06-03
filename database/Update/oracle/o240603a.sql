@@ -32,24 +32,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	 BEGIN
+      BEGIN
         EXECUTE IMMEDIATE
         'UPDATE AM_RECORD SET AUDIT_APPROVED = ''T'' WHERE WHO_APPROVED IS NOT NULL AND DATE_APPROVED IS NOT NULL AND AUDIT_APPROVED = ''F''';
-		EXCEPTION
-			WHEN table_not_exists THEN
-				NULL;
-			WHEN column_not_exists THEN
-				NULL;
       END;
       
       BEGIN
         EXECUTE IMMEDIATE
         'UPDATE AM_RECORD_HIST SET AUDIT_APPROVED = ''T'' WHERE WHO_APPROVED IS NOT NULL AND DATE_APPROVED IS NOT NULL AND AUDIT_APPROVED = ''F''';
-		EXCEPTION
-			WHEN table_not_exists THEN
-				NULL;
-			WHEN column_not_exists THEN
-				NULL;
       END;
 	  
 	  
