@@ -97,6 +97,7 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     lastQuery: QueryBuilderQueryType;
     allAttachmentBar: TipAttachmentBarComponent[];
     gtData: any;
+    accessType: string;
 
 
     constructor () {
@@ -127,6 +128,7 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
         this.currentGtGridResults = [];
         this.allAttachmentBarSettings = [];
         this.validationMap = new Map();
+        this.accessType = null;
     }
 
     createRecord() {
