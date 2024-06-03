@@ -590,8 +590,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					let dateExtended = frmtDateToDate(lodash.clone(this.caTaskPlanGridData[i].dateExtended));
 					let dateActionDue = frmtDateToDate(lodash.clone(this.caTaskPlanGridData[i].dateActionDue));
 					if (dateExtended < dateActionDue) {
-						this.warningMessage = this.vari[0].DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE + " " + this.caTaskPlanGridData[i].correctCode + " " + this.vari[0].W_TASKSEQ + " " + this.caTaskPlanGridData[i].taskSequence;
-						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+						let message = this.getVariMessage("DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE") + " " + this.caTaskPlanGridData[i].correctCode + " " + this.getVariMessage("W_TASKSEQ") + " " + this.caTaskPlanGridData[i].taskSequence;
+						this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
 						this.validFail = true;
 						return Promise.resolve();
 					}
