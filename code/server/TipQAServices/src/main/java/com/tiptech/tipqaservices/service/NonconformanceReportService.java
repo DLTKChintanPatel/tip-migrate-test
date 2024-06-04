@@ -419,7 +419,7 @@ public class NonconformanceReportService {
         Nonconform ncRecordFromDb = nonconformanceDAO.getNonconformance(session, request.getNcsn(), request.getBusinessUnit());
         // fetch supplier name since NONCONFORM table does not store it.
         if(!isNullorEmpty(ncRecordFromDb.getNcSupplier())){
-            GVendor supplier = gVendorDAO.getGVendor(ncRecordFromDb.getNcSupplier(), request.getBusinessUnit());
+            GVendor supplier = getGVendor(ncRecordFromDb.getNcSupplier(), request.getBusinessUnit());
             if(!isNull(supplier) && !isNullorEmpty(supplier.getVName())) {
                 ncRecordFromDb.setSupplierName(supplier.getVName());
             }
