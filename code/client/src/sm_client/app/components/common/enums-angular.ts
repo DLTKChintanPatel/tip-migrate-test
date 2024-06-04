@@ -2951,6 +2951,7 @@ export enum MODULE_NAME {
   FME = 'FME',
   RSK = 'RSK',
   CM = 'CM',
+  SN = 'SN',
 }
 
 export enum LOCAL_STORAGE_KEYS {

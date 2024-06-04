@@ -30,6 +30,7 @@ import { ExtendedRskRecord, RiskManagementDomain, RskData } from '../riskManagem
 import { RiskManagementService } from '../riskManagement.svc';
 import { RiskManagementCommonController } from '../riskManagementCommon.controller';
 import { RskApprovalsService } from './rskApprovals.svc';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 interface RskApprovalsData extends RskData {
     descriptionText?: string;
@@ -135,7 +136,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
                         }
                     } else {
                         if (this.notificationService) {
-                            this.notificationService.subscribe("RSK" + this.rskRecord.rsksn + this.userData.businessUnit, this);
+                            this.manageSubscription("RSK" + this.rskRecord.rsksn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                         }
                     }
                 }
@@ -233,7 +234,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
     }
 
     addRequirement(): void {
-        this.lockRsk(this.rskRecord.rsksn);
+        this.lockRskRecord(this.rskRecord.rsksn);
         this.reassignFindForm.loadComponent().then(element => {
             this.addApprovalGrp = true;
             element.showPersonApprovalFindForm();
@@ -267,7 +268,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
     }
 
     addCommentsAndAttach(): void {
-        this.lockRsk(this.rskRecord.rsksn);
+        this.lockRskRecord(this.rskRecord.rsksn);
         this.previousDescriptionText = this.rskData.descriptionText;
         this.previousAttachmentGrp = this.rskRecord.attachGrpAppr;
         this.updateCommentsAttachSettings.attachmentGrp = this.rskRecord.attachGrpAppr;
@@ -376,7 +377,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
                 }
             });
         } else {
-            this.lockRsk(this.rskRecord.rsksn);
+            this.lockRskRecord(this.rskRecord.rsksn);
             let reassignTo: string = this.getReassignTo();
             let params: RskApprovalsCreateOrUpdateRequestDTO = {
                 "rskAppr":      this.selectedRowData,
@@ -436,7 +437,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
                 }
             });
         } else {
-            this.lockRsk(this.rskRecord.rsksn);
+            this.lockRskRecord(this.rskRecord.rsksn);
             let reassignTo: string = this.getReassignTo();
             let params: RskApprovalsCreateOrUpdateRequestDTO = {
                 "rskAppr":      this.selectedRowData,
@@ -476,7 +477,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
                 }
             });
         } else {
-            this.lockRsk(this.rskRecord.rsksn);
+            this.lockRskRecord(this.rskRecord.rsksn);
             let params: RskApprovalsCreateOrUpdateRequestDTO = {
                 "rskAppr":      this.selectedRowData,
                 "businessUnit": this.userData.businessUnit
@@ -591,6 +592,8 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
     updateDmWhereUsedList(): void {
         this.updateCommentsAttachment.settings.prevAttachGrp = this.previousAttachmentGrp;
         this.updateCommentsAttachment.settings.attachmentGrp = this.rskRecord.attachGrpAppr;
+        this.updateCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.rskRecord.rskPn,
+            null, "Approval Comments", this.rskRecord.rsksn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
 }

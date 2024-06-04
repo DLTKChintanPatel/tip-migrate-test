@@ -29,6 +29,7 @@ import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataS
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     templateUrl: './smSurveyResults.html',
@@ -914,6 +915,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
         this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
+        this.commentsAttachSettings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null, "Survey Results Comments", this.domain.currentSupplier.supplier);
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 

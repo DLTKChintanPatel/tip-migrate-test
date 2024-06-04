@@ -39,6 +39,7 @@ import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistor
 import { map } from 'rxjs/operators';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 // For handling the common functionality
 @Component({
@@ -304,26 +305,26 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             this.loadCustomElementsData();
             uiView.forEach(view => {
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view);
-                if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
-                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                    this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
-                        if (!objectIsEmpty(data)) {
-                            if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else if ( data.isLocked && this.domain.lockedByOther) {
-                                this.setRIResultScreenViewOnly();
-                                if (data.lockedBy != this.userData.loginId) {
-                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                }
-                            } else {
-                                this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
-                            }
-                        }
-                    });
-                }
             });
+            if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
+                    if (!objectIsEmpty(data)) {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if ( data.isLocked && this.domain.lockedByOther) {
+                            this.setRIResultScreenViewOnly();
+                            if (data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            }
+                        } else {
+                            this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
+                        }
+                    }
+                });
+            }
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
     }
@@ -1707,7 +1708,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             "moduleRev":                   this.domain.riSetup.risetupSn,
             "moduleName":                  "RI",
             "moduleSn":                    this.domain.riSetup.risetupSn,
-            "screenNameforCustomData":     "receivingInspectionIdentification"
+            "screenNameforCustomData":     "receivingInspectionIdentification",
+            "inspOrigin":                   riRecord.inspOrigin
         };
 
         this.linkedNcCreationPrompt.loadComponent().then(element => {
@@ -1863,7 +1865,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     valueChanged() {
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.domain.lockedSn != this.domain.currentSelectedRI.risn) {
-            super.lockRecord(this.domain.currentSelectedRI.risn);
+            this.lockRiRecord(this.domain.currentSelectedRI.risn);
         }
         this.domain.isResultsTabEdited = true;
         super.valueChanged();
@@ -1998,8 +2000,12 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     updateDmWhereUsedList(): void {
         this.inspectorsRemarksAttachment.settings.prevAttachGrp = this.prevInspectorsAttachGrp;
+        this.inspectorsRemarksAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRI.partNumber,
+            null, "Inspector Remarks", this.domain.currentSelectedRI.risn);
         this.faiScopeAttachment.settings.prevAttachGrp = this.faiScopeAttachment.settings.attachmentGrp;
         this.faiScopeAttachment.settings.attachmentGrp = this.riFirstArticle?.faiScopeAttachGrp;
+        this.faiScopeAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRI.partNumber,
+            null, "Scope of First Article Inspection", this.domain.currentSelectedRI.risn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorsRemarksAttachment, this.faiScopeAttachment]);
     }
 }

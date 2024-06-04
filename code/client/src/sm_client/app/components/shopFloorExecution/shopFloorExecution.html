@@ -187,6 +187,7 @@
                     </a>
             </li> -->
             <li id="sfeTestInspect" role="presentation" uiSrefActive="active" style="max-width:19em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord?.launchExternalType === 'S' && sfeTestAccess">
+                <span uiSref="app.shopfloorexecution.sfetestinspect" style="display: none"></span>
                 <a id="testInspect" attr.title="{{vari[0].SFE_TEST_INSPECTION}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfetestinspect.sfetestinspectlist"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].SFE_TEST_INSPECTION}}
@@ -1169,8 +1170,7 @@
                                             <dx-html-editor id='shopFloorExecutionHTMLEditor2' #actionItemHtmlEditor
                                                 class="form-control"
                                                 [(value)]="actionItemText"
-                                                [readOnly]="false"
-                                                [disabled]="!canEditActionItem()"
+                                                [readOnly]="!canEditActionItem()"
                                             ></dx-html-editor>
                                         </div>
                                     </div>
@@ -1191,8 +1191,7 @@
                                             <dx-html-editor id='shopFloorExecutionHTMLEditor3' #resolutionTextHtmlEditor
                                                 class="form-control"
                                                 [(value)]="resolutionText"
-                                                [readOnly]="false"
-                                                [disabled]="!canEditActionItem()"
+                                                [readOnly]="!canEditActionItem()"
                                             ></dx-html-editor>
                                         </div>
                                     </div>
@@ -2946,7 +2945,7 @@
                     </div>
                     <div class="modal-footer">
                         <button id='shopFloorExecutionButton172' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="completePartialModalClickCancel()" >{{vari[0].CANCEL}}</button>
-                        <button id='shopFloorExecutionButton173' type="button" class="btn btn-primary" [disabled]="isNullOrEmpty(domain.currentSelectedBatch.batchNumber)" (click)="completePartialModalClickOK(false)" >{{vari[0].OK}}</button>
+                        <button id='shopFloorExecutionButton173' type="button" class="btn btn-primary" [disabled]="isNullOrEmpty(domain.currentSelectedBatch.batchNumber) && !updatePctCmplt" (click)="completePartialModalClickOK(false)" >{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>

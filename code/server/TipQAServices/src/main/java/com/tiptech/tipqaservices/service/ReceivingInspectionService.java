@@ -86,6 +86,7 @@ import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
 import com.tiptech.tipqadatamodel.domain.ImCustomData;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
@@ -213,6 +214,8 @@ import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedRequestDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
@@ -606,6 +609,15 @@ public class ReceivingInspectionService {
 
     @Autowired
     private ToolUsageService toolUsageService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
+
+    @Autowired
+    private ReceivingInspectionService receivingInspectionService;
+
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -2502,6 +2514,7 @@ public class ReceivingInspectionService {
                 logger.debug(" riResult before save: "+receiverResult.toString());
                 logger.debug(" saveRiResult if criteria is not hidden ---start");
                 riResultDAO.saveReceiverResult(session, receiverResult, riRecord.getInspOrigin(), riRecord.getRisn());
+                insertRecordOnDmWhere(riRecord, receiverResult.getCritCode(), receiverResult.getInstAttachmentGrp());
                 logger.debug(" saveRiResult if criteria is not hidden ---end");
                 logger.debug(" riResult after save: "+receiverResult.toString());
             }
@@ -3012,7 +3025,7 @@ public class ReceivingInspectionService {
             // Pull from RI_RESULT
             recList = receivingDAO.getRiCriteriaRecords(session, buList, req.getRisn(), "T".equals(riSetup.getReqCritApproval()), riRecord.getInspOrigin());
         }
-
+        calculateStandardDeviationForRI(recList);
         response.setRiCriteriaRecords(recList);
 
         return response;
@@ -3679,13 +3692,17 @@ public class ReceivingInspectionService {
                         copyProperties(receiverResult, riSrcResult);
                         riSrcResult.setSrcsn(req.getRisn());
                         riResultDAO.saveRiSrcResult(session, riSrcResult);
+                        insertRecordOnDmWhere(riRecord, riSrcResult.getCritCode(), riSrcResult.getInstAttachmentGrp() );
                         criteriaPk = riSrcResult.getRiSrcResultPk();
                     } else {
                         copyProperties(receiverResult, riResult);
                         riResult.setRisn(req.getRisn());
                         riResultDAO.saveRiResult(session, riResult);
+                        insertRecordOnDmWhere(riRecord, riResult.getCritCode(), riResult.getInstAttachmentGrp() );
                         criteriaPk = riResult.getRiResultPk();
                     }
+
+
 
                     if ("1916".equals(receiverResult.getPlanCode()) && "V".equals(first.getMeasurementType()) && !isNull(receiverResult.getPassQty())) {
                         BigDecimal passFailTotal = receiverResult.getPassQty().add(receiverResult.getFailQty());
@@ -3872,19 +3889,19 @@ public class ReceivingInspectionService {
                         switch ( toleranceType ) {
                             case "N":
                                 kQualityIndex = minQualityIndex;
-                                kQualityFailed = receiverResult.getkCriterion().compareTo(kQualityIndex) > 0;
+                                kQualityFailed = (!isNull(receiverResult.getkCriterion()) && receiverResult.getkCriterion().compareTo(kQualityIndex) > 0);
                                 break;
                             case "X":
                                 kQualityIndex = maxQualityIndex;
-                                kQualityFailed = receiverResult.getkCriterion().compareTo(kQualityIndex) > 0;
+                                kQualityFailed = (!isNull(receiverResult.getkCriterion()) && receiverResult.getkCriterion().compareTo(kQualityIndex) > 0);
                                 break;
                             case "M":
                             case "B":
                             case "U":
                                 kQualityIndex = minQualityIndex.min(maxQualityIndex);
                                 fValue = stdDev.divide(specMax.subtract(specMin),6, RoundingMode.HALF_UP);
-                                fValueFailed = receiverResult.getfCriterion().compareTo(fValue) < 0;
-                                kQualityFailed = receiverResult.getkCriterion().compareTo(kQualityIndex) > 0;
+                                fValueFailed = (!isNull(receiverResult.getfCriterion()) && receiverResult.getfCriterion().compareTo(fValue) < 0);
+                                kQualityFailed = (!isNull(receiverResult.getkCriterion()) && receiverResult.getkCriterion().compareTo(kQualityIndex) > 0);
                                 break;
                             default:
                                 break;
@@ -3942,9 +3959,51 @@ public class ReceivingInspectionService {
         if (failedCritList.size() > 0) {
             response.setFailedCritList(failedCritList);
         }
-        response.setRiCriteriaRecords(result);
+        session.close();
+        RICriteriaRequestDTO riCriteriaRequestDTO = new RICriteriaRequestDTO();
+        riCriteriaRequestDTO.setBusinessUnit(riRecord.getBusinessUnit());
+        riCriteriaRequestDTO.setRisn(riRecord.getRisn());
+        RICriteriaListResponseDTO riCriteriaListResponseDTO = null;
+        try {
+            riCriteriaListResponseDTO = receivingInspectionService.getRiCriteriaList(riCriteriaRequestDTO, false);
+        } catch (Throwable e) {
+            throw new RuntimeException(e);
+        }
+        if(!isNull(riCriteriaListResponseDTO)){
+            response.setRiCriteriaRecords(riCriteriaListResponseDTO.getRiCriteriaRecords());
+        }
         return response;
     }
+
+    public void calculateStandardDeviationForRI(List<RICriteriaRecordDTO> criteriaRecords){
+        Map<String , List<RICriteriaRecordDTO>> criteriaRecordMap = new HashMap<>();
+        for(RICriteriaRecordDTO record : criteriaRecords){
+            if( !isNullorEmpty(record.getMeasurementType()) && record.getMeasurementType().equals("V")){
+               String criteriaCode = record.getCritCode();
+               if(!criteriaRecordMap.containsKey(criteriaCode)){
+                   criteriaRecordMap.put(criteriaCode, new ArrayList<>());
+               }
+               criteriaRecordMap.get(criteriaCode).add(record);
+            }
+        }
+
+        for(Map.Entry<String, List<RICriteriaRecordDTO>> entry : criteriaRecordMap.entrySet()){
+            List<RICriteriaRecordDTO> separateList = entry.getValue();
+            long countValidRecords = separateList.stream().filter( record -> record.getMeasure() != null).count();
+            if(countValidRecords == (long)separateList.size()){
+                List<BigDecimal> measureValues  = new ArrayList<>();
+                for(RICriteriaRecordDTO record: separateList){
+                    measureValues.add(new BigDecimal(record.getMeasure().toString()));
+                }
+                BigDecimal standardDeviation = commonCodeMaintService.calculateStdDeviation(measureValues);
+                for(RICriteriaRecordDTO record: separateList){
+                    record.setStandardDeviation(standardDeviation);
+                }
+            }
+        }
+    }
+
+
 
     public ValidateRiSpecCritRequestDTO validateRiSpecCritList(ValidateRiSpecCritRequestDTO request){
         ValidateRiSpecCritRequestDTO response = new ValidateRiSpecCritRequestDTO();
@@ -6146,6 +6205,7 @@ public class ReceivingInspectionService {
         List<GOperationStatus> opStatList = null;
         Map<String, GOperationStatus> opStatMap = null;
         List<RiResult> resList = null;
+        List<RiSrcResult> resSrcList = null;
         // inspect attachment?
         if("T".equals(riSetup.getReqInspectorAttach()) && !userAcceptedAllWarning && !isFromInterface && !isFromSkipRiInspect) {
             resultPair = new ResultAndMessage();
@@ -6204,21 +6264,41 @@ public class ReceivingInspectionService {
         }
         // complete without NC
         if("T".equals(riSetup.getPreventCompleteWoNc()) && !userAcceptedAllWarning) {
-            if(resList == null) {
-                resList = riResultDAO.getRiResultList(session, req.getBusinessUnit(), req.getRisn());
-            }
 
-            if (resList != null) {
-                for (RiResult riResult : resList) {
-                    if (!isNull(riResult.getFailQty()) && BigDecimal.ZERO.compareTo(riResult.getFailQty()) < 0
-                            && (riResult.getChildNcsn() == null || riResult.getChildNcsn() == 0)) {
-                        resultPair = new ResultAndMessage();
-                        resultPair.setIsSuccessful(false);
-                        resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT");
-                        addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
+            if("S".equals(riRecord.getInspOrigin())) {
+                if(resSrcList == null) {
+                    resSrcList = riResultDAO.getRiSrcResultList(session, req.getBusinessUnit(), req.getRisn());
+                }
+
+                if (resSrcList != null) {
+                    for (RiSrcResult riSrcResult : resSrcList) {
+                        if (!isNull(riSrcResult.getFailQty()) && BigDecimal.ZERO.compareTo(riSrcResult.getFailQty()) < 0
+                                && (riSrcResult.getChildNcsn() == null || riSrcResult.getChildNcsn() == 0)) {
+                            resultPair = new ResultAndMessage();
+                            resultPair.setIsSuccessful(false);
+                            resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT");
+                            addThisFailure(fails, resultPair, ValidationType.Validation, riSrcResult.getCritCode(), acceptedWarnings);
+                        }
+                    }
+                }
+            } else {
+                if(resList == null) {
+                    resList = riResultDAO.getRiResultList(session, req.getBusinessUnit(), req.getRisn());
+                }
+
+                if (resList != null) {
+                    for (RiResult riResult : resList) {
+                        if (!isNull(riResult.getFailQty()) && BigDecimal.ZERO.compareTo(riResult.getFailQty()) < 0
+                                && (riResult.getChildNcsn() == null || riResult.getChildNcsn() == 0)) {
+                            resultPair = new ResultAndMessage();
+                            resultPair.setIsSuccessful(false);
+                            resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT");
+                            addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
+                        }
                     }
                 }
             }
+
         }
         // results complete?
         if("T".equals(riSetup.getStatusRequired()) && !userAcceptedAllWarning) {
@@ -6226,37 +6306,44 @@ public class ReceivingInspectionService {
                 opStatList = gOperationStatusDAO.getOperationStatusList(session, buList, "RI");
                 opStatMap = getOpStatusMap(opStatList);
             }
-            if(resList == null) {
-                resList = riResultDAO.getRiResultList(session, req.getBusinessUnit(), req.getRisn());
+            if("S".equals(riRecord.getInspOrigin())) {
+                if(resSrcList == null) {
+                    resSrcList = riResultDAO.getRiSrcResultList(session, req.getBusinessUnit(), req.getRisn());
+                }
+                if (resSrcList != null) {
+                    for(RiSrcResult riSrcResult : resSrcList) {
+                        String opStat = riSrcResult.getOperationStatus();
+                        if(StringUtils.isEmpty(opStat)) {
+                            resultPair = new ResultAndMessage();
+                            resultPair.setIsSuccessful(false);
+                            resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
+                            addThisFailure(fails, resultPair, ValidationType.Validation, riSrcResult.getCritCode(), acceptedWarnings);
+                            continue;
+                        }
+                        checkValidityofOpStatus(riSrcResult.getOperationStatus(),riSrcResult.getCritCode(),opStatMap,fails,acceptedWarnings);
+
+                    }
+                }
+            } else {
+                if(resList == null) {
+                    resList = riResultDAO.getRiResultList(session, req.getBusinessUnit(), req.getRisn());
+                }
+                if (resList != null) {
+                    for(RiResult riResult : resList) {
+                        String opStat = riResult.getOperationStatus();
+                        if(StringUtils.isEmpty(opStat)) {
+                            resultPair = new ResultAndMessage();
+                            resultPair.setIsSuccessful(false);
+                            resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
+                            addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
+                            continue;
+                        }
+                        checkValidityofOpStatus(riResult.getOperationStatus(),riResult.getCritCode(),opStatMap,fails,acceptedWarnings);
+
+                    }
+                }
             }
-			if (resList != null) {
-				for(RiResult riResult : resList) {
-					String opStat = riResult.getOperationStatus();
-					if(StringUtils.isEmpty(opStat)) {
-						resultPair = new ResultAndMessage();
-						resultPair.setIsSuccessful(false);
-						resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
-						addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
-						continue;
-					}
-					GOperationStatus gOpStat = opStatMap.get(riResult.getOperationStatus());
-					if(!isNull(gOpStat)) {
 
-
-						if(!"T".equals(gOpStat.getRiComplete())) {
-							resultPair = new ResultAndMessage();
-							resultPair.setIsSuccessful(false);
-							resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_INVALID_CRIT_STATUS");
-							addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
-						}
-					} else {
-						resultPair = new ResultAndMessage();
-						resultPair.setIsSuccessful(false);
-						resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_INVALID_CRIT_STATUS");
-						addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
-					}
-				}
-			}
         }
 
         // viewed purchasing details?
@@ -6287,6 +6374,28 @@ public class ReceivingInspectionService {
         }
 
         return fails;
+    }
+
+    private void checkValidityofOpStatus(String operationStatus, String critCode, Map<String, GOperationStatus> opStatMap, Map<String, String[]> fails,
+                                         List<String> acceptedWarnings) {
+
+        ResultAndMessage resultPair;
+        GOperationStatus gOpStat = opStatMap.get(operationStatus);
+        if(!isNull(gOpStat)) {
+
+
+            if(!"T".equals(gOpStat.getRiComplete())) {
+                resultPair = new ResultAndMessage();
+                resultPair.setIsSuccessful(false);
+                resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_INVALID_CRIT_STATUS");
+                addThisFailure(fails, resultPair, ValidationType.Validation, critCode, acceptedWarnings);
+            }
+        } else {
+            resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful(false);
+            resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_INVALID_CRIT_STATUS");
+            addThisFailure(fails, resultPair, ValidationType.Validation, critCode, acceptedWarnings);
+        }
     }
 
     private void saveRiTransactList(Session session, RiRecord riRecord, List<RiTransact> tlist) {
@@ -11100,5 +11209,23 @@ public class ReceivingInspectionService {
             }
         }
         return response;
+    }
+
+    private void insertRecordOnDmWhere(RiRecord riRecord, String critCode, long currAttGrp) throws SQLException {
+
+        DmWhereUsedRequestDTO dmWhereUsedRequestDTO = new DmWhereUsedRequestDTO();
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO();
+        dmWhereUsedDTO.setModuleType("RI");
+        dmWhereUsedDTO.setBusinessUnit(riRecord.getBusinessUnit());
+        dmWhereUsedDTO.setAttachmentGrp(currAttGrp);
+        dmWhereUsedDTO.setPrevAttachGrp(0L);
+        dmWhereUsedDTO.setAttachBarName("Inserted Criteria Instructions");
+        dmWhereUsedDTO.setSeqSuppNum(String.valueOf(riRecord.getRisn()));
+        dmWhereUsedDTO.setPartAssetNum(riRecord.getPartNumber());
+        dmWhereUsedDTO.setCritTaskSerial(critCode);
+        dmWhereUsedDTOList.add(dmWhereUsedDTO);
+        dmWhereUsedRequestDTO.setDmWhereUsedDTOList(dmWhereUsedDTOList);
+        dmDocumentService.updateDmWhereUsedList(dmWhereUsedRequestDTO);
     }
 }

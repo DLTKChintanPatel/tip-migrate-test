@@ -92,6 +92,7 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     relationDataEdited: boolean;
     loginIdResolveFunc: Function;
     viewOnlyMethod: Function;
+    topicSubscribers: any[] = [];
     constructor() {
         super();
         this.clear();

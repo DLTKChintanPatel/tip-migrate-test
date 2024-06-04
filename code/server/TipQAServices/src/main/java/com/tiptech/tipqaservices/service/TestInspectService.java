@@ -122,7 +122,9 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -720,11 +722,15 @@ public class TestInspectService {
 
     private String validateOperationCodes(UpdateSnSetupRequestDTO request) throws Exception {
         String errors = "";
+        Map<String,Boolean> duplicateExistsMap = new HashMap<>();
         if(!isNullorEmpty(request.getSnSetupRecord().getDfltLabelOpCode())) {
             OperationCodeResponseDTO assignmentCode = operationCodeService.getOperationCode(request.getSnSetupRecord().getDfltLabelOpCode(), request.getBusinessUnit());
             if(!isNullorEmpty(assignmentCode.getMessage())) {
                 errors = errors.concat("ENTER_VALID_OPERATION_CODE_FOR_ASSIGNMENT");
             }
+            duplicateExistsMap.put(request.getSnSetupRecord().getDfltLabelOpCode(), true);
+        } else {
+            errors = errors.concat("ENTER_OPERATION_CODE_FOR_ASSIGNMENT");
         }
 
         if(!isNullorEmpty(request.getSnSetupRecord().getDfltReAsgnOpcde())) {
@@ -735,6 +741,13 @@ public class TestInspectService {
                 }
                 errors = errors.concat("ENTER_VALID_OPERATION_CODE_FOR_REASSIGNMENT");
             }
+            errors = checkDuplicateOpCodeExists(errors, duplicateExistsMap, request.getSnSetupRecord().getDfltReAsgnOpcde());
+            duplicateExistsMap.put(request.getSnSetupRecord().getDfltReAsgnOpcde(), true);
+        } else {
+            if(errors.length() > 0) {
+                errors = errors.concat(",");
+            }
+            errors = errors.concat("ENTER_OPERATION_CODE_FOR_REASSIGNMENT");
         }
 
         if(!isNullorEmpty(request.getSnSetupRecord().getDfltUnAsgnOpcde())) {
@@ -745,6 +758,13 @@ public class TestInspectService {
                 }
                 errors = errors.concat("ENTER_VALID_OPERATION_CODE_FOR_UNASSIGNMENT");
             }
+            errors = checkDuplicateOpCodeExists(errors, duplicateExistsMap, request.getSnSetupRecord().getDfltUnAsgnOpcde());
+            duplicateExistsMap.put(request.getSnSetupRecord().getDfltUnAsgnOpcde(), true);
+        } else {
+            if(errors.length() > 0) {
+                errors = errors.concat(",");
+            }
+            errors = errors.concat("ENTER_OPERATION_CODE_FOR_UNASSIGNMENT");
         }
 
         if(!isNullorEmpty(request.getSnSetupRecord().getDfltScrapOpCode())) {
@@ -755,17 +775,19 @@ public class TestInspectService {
                 }
                 errors = errors.concat("ENTER_VALID_OPERATION_CODE_FOR_SCRAP");
             }
+            errors = checkDuplicateOpCodeExists(errors, duplicateExistsMap, request.getSnSetupRecord().getDfltScrapOpCode());
+            duplicateExistsMap.put(request.getSnSetupRecord().getDfltScrapOpCode(), true);
+        } else {
+            if(errors.length() > 0) {
+                errors = errors.concat(",");
+            }
+            errors = errors.concat("ENTER_OP_CODE_FOR_SCRAP");
         }
 
         return errors;
     }
 
     private void processScrapData(String dfltScrapOpCode, String businessUnit, UpdateSnSetupRequestDTO response) {
-
-        if(isNullorEmpty(dfltScrapOpCode)) {
-            response.setMessage(("ENTER_OP_CODE_FOR_SCRAP"));
-            return;
-        }
         List<String> buList = new ArrayList<>();
         buList = businessUnitService.getBusinessUnitList(businessUnit);
         GOperation operationCodeWithExtension = operationDAO.getOperation(dfltScrapOpCode, buList);
@@ -1323,5 +1345,15 @@ public class TestInspectService {
         List<SnTransHist> snTransHistList = snProcDAO.getSnTransHistList(request.getSerialNumber(), request.getPartNumber(), request.getBusinessUnit());
         response.setSnTransHistList(snTransHistList);
         return response;
+    }
+
+    private String checkDuplicateOpCodeExists(String errors, Map<String,Boolean> duplicateExistsMap, String opCode) {
+        if (duplicateExistsMap.containsKey(opCode)) {
+            if(errors.length() > 0) {
+                errors = errors.concat(",");
+            }
+            errors = errors.concat("ALL_FORCE_OPERATION_CODES_MUST_BE_UNIQUE");
+        }
+        return errors;
     }
 }

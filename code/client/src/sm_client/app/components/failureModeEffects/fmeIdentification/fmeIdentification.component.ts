@@ -545,6 +545,10 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 this.saveDataCompleted(data.fmeData, data.fmeListRow, fmeRecordParams.isCreating);
                 this.subscribeForRecordLockNotification();
                 this.fmeRecord = lodash.cloneDeep(this.domain.getFmeRecord());
+                if (this.dmWhereUsedDataChanged) {
+                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "FME", this.fmeRecord.fmesn, 
+                    this.fmeRecord.fmesn, this.fmeRecord.fmePn);
+                }
                 this.saveCustomElementsData(this.domain.getFmeRecord())
                     .then(() => {
                         if (fmeRecordParams.isCreating) {
@@ -655,7 +659,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             this.fmeRecord.releaseNum = selectedRows[0].releaseNum;
             this.fmeRecord.fmePn = selectedRows[0].partNumber;
             this.loadPartNumberDetails(this.fmeRecord.fmePn);
-            this.dataModified();
+            this.partNumberChanged();
             this.focusId = "fmePo";
             this.doFocus();
         }
@@ -700,7 +704,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         if (selectedRows && selectedRows.length > 0 && selectedRows[0]) {
             this.partInfoFromItemMaster(selectedRows[0]);
         }
-        this.dataModified();
+        this.partNumberChanged();
         this.focusId = "fmePn";
         this.doFocus();
     }
@@ -1196,7 +1200,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 "dataSource":              this.fmeRecord,
                 "bindValue":               "fmePn",
                 "ngClickEvent":            this.openPartNumberFindForm.bind(this),
-                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngChangeEvent":           this.partNumberChanged.bind(this),
                 "ngBlurEvent":             this.lookupPartNumber.bind(this),
                 "maxlength":               50,
                 "isLockIconVisible":       true,
@@ -1730,5 +1734,10 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             uiLayoutUtils.disableValidationIcons(this.partView);
             uiLayoutUtils.disableValidationIcons(this.standardView);
         }
+    }
+
+    partNumberChanged(): void {
+        this.dmWhereUsedDataChanged = true;
+        this.dataModified();
     }
 }

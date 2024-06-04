@@ -334,9 +334,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         if ( this.chRecord.chsn  ) {
             this.domain.isChUpdating = true;
             //Lock the record
-            if (this.domain.lockedChsn != this.chRecord.chsn) {
-                super.lockCh(this.chRecord.chsn);
-            }
+            super.lockChRecord(this.chRecord.chsn);
         }
     }
 
@@ -1355,6 +1353,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         attachmentGrp: savedLine.attachmentGrp ?? 0,
                         moduleType:    commentAttachment.settings.moduleType,
                         businessUnit:  commentAttachment.settings.businessUnit,
+                        seqSuppNum:    savedLine.chsn?.toString(),
+                        attachBarName: "Closure Comments"
                     });
                 }
             };

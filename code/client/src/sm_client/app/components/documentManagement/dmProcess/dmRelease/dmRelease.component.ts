@@ -25,6 +25,7 @@ import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../commo
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { DmCustomersDTO } from '../../../../common/dataservice/dto/dmCustomersDTO.model';
 import { DmSupplierDTO } from '../../../../common/dataservice/dto/dmSupplierDTO.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     templateUrl: './dmRelease.html',
@@ -413,9 +414,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     dataUpdated(): void {
         this.domain.saveDataDisable = false;
         //Lock the record
-        if (this.domain.lockedDmsn != this.domain.dmData.dmRecord.dmsn) {
-            super.lockDm(this.domain.dmData.dmRecord.dmsn);
-        }
+        super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
     }
 
     saveData(): void {
@@ -659,6 +658,8 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     updateDmWhereUsedList(): void {
         this.dmReleaseAttachmentComponent.settings.prevAttachGrp = this.dmReleaseAttachmentComponent.settings.attachmentGrp;
         this.dmReleaseAttachmentComponent.settings.attachmentGrp = this.domain.dmData.dmRecord.attachGrpRel;
+        this.dmReleaseAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+            null, "Release Comments", this.domain.dmData.dmRecord.dmsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.dmReleaseAttachmentComponent]);
     }
 

@@ -8,6 +8,8 @@ import { map } from "rxjs/operators";
 import { MaterialExpirSupOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
 import { TCMViewAllocationMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMViewAllocationMassUpdateRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { Observable } from 'rxjs';
+import { ViewAllocationQueryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/viewAllocationQueryResponseDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -528,7 +530,7 @@ getViewAllocationsrMassUpdateListColumns(lang: Map<string, string>) : Array<TipG
     );
   }
 
-  massUpdateViewAllocationList(params: TCMViewAllocationMassUpdateRequestDTO) {
+  massUpdateViewAllocationList(params: TCMViewAllocationMassUpdateRequestDTO): Observable<ViewAllocationQueryResponseDTO> {
     return this.angularDataService.massUpdateViewAllocationList(params).pipe(
       map(response => response.body)
     );

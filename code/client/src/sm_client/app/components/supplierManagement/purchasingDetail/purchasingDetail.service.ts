@@ -269,11 +269,10 @@ export class PurchasingDetailService {
                 }
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {    
-                 await this.loadPoLineList(message, data);
-                 this.loadPoLineList(message, data).then(() => {
+                 let promise = await this.loadPoLineList(message, data);
+                 Promise.all(promise).then(() =>{
                     this.navigateToGridView();
-                })
-                
+                 })
             }
         });
     }
@@ -317,12 +316,12 @@ export class PurchasingDetailService {
     getPurchaseLineClauseList() {
         let params: PurchasingDetailClauseListRequestDTO = this.getParamBase();
         this.getPurchasingDetailClauseList(params).subscribe(data => {
-            let message = data[0].message;
-            if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
+            //let message = data[0].message;
+            if (data[0] && data[0].message) {
+                if (data[0].message.indexOf("exception") >= 0) {
+                    this.warningMessage = data[0].message;
                 } else {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.vari[0][data[0].message] ? this.vari[0][data[0].message] : data[0].message;
                 }
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -763,5 +762,23 @@ export class PurchasingDetailService {
             },
         ];
         return columns;
+    }
+
+    updateHeaderSection(rowData) {
+        if(rowData) {
+            this.opLineIndex = this.sortedFilteredGpoLineList.findIndex((row) => rowData && row.riPoLineItemPk == rowData.riPoLineItemPk);
+            this.purchaseData.poNumber = rowData.poNumber;
+            this.purchaseData.releaseNumber = rowData.releaseNumber;
+            this.purchaseData.poLine = rowData.poLine;
+            //this.gridViewService.purchaseData.shipmentNumber = rowData.shipmentNumber;
+            this.purchaseData.businessUnit = rowData.businessUnit;
+        }else {
+            this.opLineIndex = -1;
+           // this.purchaseData = {};
+            this.purchaseData.poNumber = "";
+            this.purchaseData.releaseNumer = null;
+            this.purchaseData.poLine = "";
+            this.purchaseData.businessUnit = "";
+        }
     }
 }

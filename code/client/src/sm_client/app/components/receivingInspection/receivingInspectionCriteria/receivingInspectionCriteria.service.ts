@@ -523,6 +523,21 @@ export  class ReceivingInspectionCriteriaService {
             "cssClass": 'readonly',
         },
         {
+            "alignment":    "center",
+            "dataField":    'standardDeviation',
+            "caption":      lang["STANDARD_DEVIATION"],
+            "allowEditing": false,
+            "cellTemplate": (cellElement, options) => {
+                const container = $(cellElement);
+                if (options.data && options.data.measurementType == 'V' ) {
+                    container[0].innerText = options.data.standardDeviation;
+                } else {
+                    container[0].innerText = '';
+                }
+            },
+            "cssClass":     'readonly',
+        },
+        {
             "alignment":    'center',
             "minWidth":     100,
             "dataField":    'units2',

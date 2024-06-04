@@ -36,6 +36,7 @@ import { NgxSummernoteDirective } from 'ngx-summernote';
 import { SfeTipQaUiElement } from '../../../shopFloorExecution/shopFloorExecution.types';
 import { ncTypeSetupDefectCodeRelationState } from '../../../nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.state';
 import { SpecificInstructionListService } from '../specificInstructionList/specificInstructionList.service';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'specific-instruction-details',
@@ -299,6 +300,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     performPostNavigationOperationOnMfgPlan(self: any) {
+        self.domain.reloadOpSteps = true;
         self.getOperationStepsOfRoutingUnderMFGPlan();
     }
 
@@ -857,7 +859,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             "attachmentGrp":           0,
             "viewingDoc":              false,
             "excludeDocRev":           true,
-            "requirePagesForPdfFiles": true
+            "requirePagesForPdfFiles": true,
+            "additionalDmWhereUsedData": {},
         };
         this.auditTrailVisibleAttachmentSettings = {
             "isViewOnly":          true,
@@ -1016,6 +1019,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.saveUpdateElementsRelation(elementSpecs);
                         this.updateSpecificInstructionGridData ();
                         this.domain.currentSelectedSpecificInstructionRecord = this.specificInstructionRecord;
+                        this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.findIndex(item => item.snSpecInstructionsPk === this.specificInstructionRecord.snSpecInstructionsPk);
                         this.originalSpecificInstruction = lodash.cloneDeep( this.specificInstructionRecord );
                         //this.loadSpecificInstrucion();
                         this.checkForEditable();
@@ -2461,6 +2465,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.specificInstructionAttachment.settings.planNumber = this.specificInstructionRecord.planNumber;
         this.specificInstructionAttachment.settings.planRevision = this.specificInstructionRecord.planRevision;
         this.specificInstructionAttachment.settings.operationCode = this.specificInstructionRecord.operationCode;
+        this.specificInstructionAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.specificInstructionRecord.partNumber,
+            null, "Instruction", this.specificInstructionRecord.specInstSn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.specificInstructionAttachment]);
     }
 

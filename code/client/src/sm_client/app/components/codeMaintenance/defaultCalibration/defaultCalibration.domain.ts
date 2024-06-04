@@ -40,6 +40,7 @@ export class DefaultCalibrationDomain extends EventQueueService<DefaultCalibrati
     focusId: string;
     savedDataWarningMsgs: string[][];
     accessType: string;
+    dmTemplateAttachmentBar: TipAttachmentBarComponent;
 
     constructor() {
         super();
