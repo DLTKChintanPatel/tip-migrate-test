@@ -38,6 +38,7 @@ import { ContractFindFormModule } from "../../common/findFormAngular/contractFin
 import { AssetFamilyFindFormModule } from "../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { ProcessFindFormModule } from "../../common/findFormAngular/processFindForm/processFindForm.module";
+import { CommodityFindFormModule } from "../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
 
 @NgModule({
     imports: [
@@ -80,6 +81,7 @@ import { ProcessFindFormModule } from "../../common/findFormAngular/processFindF
         WorkShiftFindFormModule,
         ReassigneeFindFormModule,
         ProcessFindFormModule,
+        CommodityFindFormModule,
         //Find form module imports - end
     ],
     declarations: [QueryBuilderComponent],

@@ -33,6 +33,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -74,6 +75,9 @@ public class GTaskPlanTemplateService {
     @Autowired
     private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
+    @Autowired
+    private AttachmentsService attachmentsService;
+
     public GTaskPlanTemplatesResponseDTO getTaskPlanTemplate(GTaskPLanTemplateListRequestDTO request) {
         GTaskPlanTemplatesResponseDTO response = new GTaskPlanTemplatesResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -84,7 +88,10 @@ public class GTaskPlanTemplateService {
         if (!gTaskPlanTemplateUpperList.isEmpty()) {
             for (GTaskPlanTemplateUpper gTaskPlanTemplateUpper : gTaskPlanTemplateUpperList) {
                 GTaskPlanTemplateDTO temp = new GTaskPlanTemplateDTO();
-                List<GTaskPlanTemplateLowerDetailsDTO> taskPlanLowerList = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerList(gTaskPlanTemplateUpper.getTemplateULSN(), businessUnitList);
+                List<GTaskPlanTemplateLowerDetailsDTO> taskPlanLowerList = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerList(
+                        gTaskPlanTemplateUpper.getTemplateULSN(),
+                        Collections.singletonList(gTaskPlanTemplateUpper.getBusinessUnit())
+                );
                 temp.setGTaskPlanTemplateUpper(gTaskPlanTemplateUpper);
                 temp.setGTaskPlanTemplateLower(taskPlanLowerList);
                 taskPlanTemplateDtoList.add(temp);
@@ -263,6 +270,10 @@ public class GTaskPlanTemplateService {
                 lowerRecord.setTaskDesc(currentTaskCode.getTaskDesc());
                 lowerRecord.setTaskPlanMtsn(handleMemoTextForSaveOrUpdateTaskPlanLower(lowerRecord, currentTaskCode, req));
                 lowerRecord.setOrigBusinessUnit(currentTaskCode.getBusinessUnit());
+                if (currentTaskCode.getAttachGrpTaskPlan() != 0) {
+                    lowerRecord.setAttachGrpTaskPlan(attachmentsService.copyAttachments("G", currentTaskCode.getBusinessUnit(),
+                            currentTaskCode.getAttachGrpTaskPlan(), "G", lowerRecord.getBusinessUnit()));
+                }
                 if (!"T".equals(relation.getIsUpdating()) && (req.isIsNew() || req.isMultipleInsert())) {
                     ZNextId gTaskPlanTemplateLowerNext = null;
                     gTaskPlanTemplateLowerNext = gTaskPlanTemplateDAO.getNext("G_TASK_PLAN_TEMPLATE_LOWER", lowerRecord.getBusinessUnit(), "TEMPLATE_LLSN");

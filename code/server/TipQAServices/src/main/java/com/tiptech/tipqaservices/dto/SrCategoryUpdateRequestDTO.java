@@ -59,6 +59,7 @@ public class SrCategoryUpdateRequestDTO {
     private BigDecimal caLateFlwPnts;   //late action point
     private String includeLateTasks;
      private String caStatusRate;
+     private String ncAllowNegative;
 
     //Receiving
     private String winOrScaleDel;
@@ -959,6 +960,14 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setLockParentVNumberFld(String lockParentVNumberFld) {
         this.lockParentVNumberFld = lockParentVNumberFld;
+    }
+
+    public String getNcAllowNegative() {
+        return ncAllowNegative;
+    }
+
+    public void setNcAllowNegative(String ncAllowNegative) {
+        this.ncAllowNegative = ncAllowNegative;
     }
 
     public String getIntegrateSmPartStatusDm() {

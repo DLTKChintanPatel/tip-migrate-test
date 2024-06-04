@@ -385,14 +385,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         // }
     }
 
-    getIpStatus(){
-        let inspStatus = this.domain.inspectDetails?.ipRec?.inspStatus;
-        if(isNullOrUndefined(inspStatus)){
-            inspStatus = this.domain.ipSelectRow?.inspStatus;
-        }
-        return this.domain.ipStatus.get(inspStatus) ?? "";
-    }
-
     getIpPwAdmin () {
         if (lodash.isEqual(this.domain.ipPwadmin, {}) || !this.domain.ipPwadmin) {
             this.ipInspectService.getIPPwAdmin().subscribe( data => {

@@ -42,6 +42,7 @@ import { Ca6mPopUpComponent } from "../ca6mPopUp/ca6mPopUp.component";
 import { SupplierRecoveryDocTypeResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model";
 import { CaSupplierRecoveryPopUpComponent, CaSupRecPopUpInitParamType } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.component";
 import { CaTypeHist } from "src/sm_client/app/common/dataservice/domain/caTypeHist.model";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 
 @Component({
@@ -534,7 +535,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 								}
 							} else {
 								if (this.notificationService) {
-									this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+									this.manageSubscription("CA" + this.caRecord.casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 								}
 							}
 						}
@@ -1652,10 +1653,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	dataModified(): void {
 		this.domain.setIsCaUpdating(true);
-		//Lock the record
-		if (this.domain.lockedSn != this.caRecord.casn) {
-			super.lockCa(this.caRecord.casn);
-		}
+		this.lockCaRecord(this.caRecord.casn);
 	}
 
 	/** Save UI layout configuration into the database */
@@ -2758,26 +2756,36 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         if (this.caLineItem.closureCommentsEdited) {
             dmAttachmentBarComponents = [this.closureAttachment];
             this.closureAttachment.settings.prevAttachGrp = this.prevClsAttachGrp;
+			this.closureAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null,
+			 this.domain.getCaRecord().caPn, null, "Closure Comments", this.domain.getCaRecord().casn);
         }
         let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "descriptionText");
         if (discrepancyAttachment) {
             dmAttachmentBarComponents.push(discrepancyAttachment);
 			discrepancyAttachment.settings.prevAttachGrp = discrepancyAttachment.settings.attachmentGrp;
+			discrepancyAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
+			 null, "Discrepancy Description", this.domain.getCaRecord().casn);
         }
         let eraAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "eraText");
         if (eraAttachment) {
             dmAttachmentBarComponents.push(eraAttachment);
 			eraAttachment.settings.prevAttachGrp = eraAttachment.settings.attachmentGrp;
+			eraAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
+			 null, "ERA Comments", this.domain.getCaRecord().casn);
         }
         let containmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "containmentText");
         if (containmentAttachment) {
             dmAttachmentBarComponents.push(containmentAttachment);
 			containmentAttachment.settings.prevAttachGrp = containmentAttachment.settings.attachmentGrp;
+			containmentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
+			 null, "Containment Comments", this.domain.getCaRecord().casn);
         }
         let riskAssessmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "riskAssessmentText");
         if (riskAssessmentAttachment) {
             dmAttachmentBarComponents.push(riskAssessmentAttachment);
 			riskAssessmentAttachment.settings.prevAttachGrp = riskAssessmentAttachment.settings.attachmentGrp;
+			riskAssessmentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
+			 null, "Risk Assessment Comments", this.domain.getCaRecord().casn);
         }
         dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);
         for (let savedLine of this.caData.calineD) {
@@ -2788,6 +2796,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					attachmentGrp: savedLine.attachmentGrp ?? 0,
 					moduleType:    discrepancyAttachment.settings.moduleType,
 					businessUnit:  discrepancyAttachment.settings.businessUnit,
+					...discrepancyAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (eraAttachment && (!prevLine || savedLine.eraAttachmentGrp != prevLine.eraAttachmentGrp)) {
@@ -2796,6 +2805,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					attachmentGrp: savedLine.eraAttachmentGrp ?? 0,
 					moduleType:    eraAttachment.settings.moduleType,
 					businessUnit:  eraAttachment.settings.businessUnit,
+					...eraAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (containmentAttachment && (!prevLine || savedLine.containAttachmentGrp != prevLine.containAttachmentGrp)) {
@@ -2804,6 +2814,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					attachmentGrp: savedLine.containAttachmentGrp ?? 0,
 					moduleType:    containmentAttachment.settings.moduleType,
 					businessUnit:  containmentAttachment.settings.businessUnit,
+					...containmentAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (riskAssessmentAttachment && (!prevLine || savedLine.riskAttachmentGrp != prevLine.riskAttachmentGrp)) {
@@ -2812,6 +2823,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					attachmentGrp: savedLine.riskAttachmentGrp ?? 0,
 					moduleType:    riskAssessmentAttachment.settings.moduleType,
 					businessUnit:  riskAssessmentAttachment.settings.businessUnit,
+					...riskAssessmentAttachment.settings.additionalDmWhereUsedData
                 });
             }
         };

@@ -1884,7 +1884,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgBomUpper.generateDefaultValues(agentInfo);
         stgBomUpper.setHostLastImportDate(hostLastImportDate);
         stgBomUpper.setUlPartNumber(lowerBomObject.get("Matnr").asText());
-        stgBomUpper.setUlPartRev(lowerBomObject.get("Revlv").asText());
+        String substPartRev = snSetup.getSubstPartRev() != null ? snSetup.getSubstPartRev() : "N/A";
+        stgBomUpper.setUlPartRev(isNullorEmpty(lowerBomObject.get("Revlv").asText()) ? substPartRev : lowerBomObject.get("Revlv").asText());
         stgBomUpper.setTransType(getTransType(lowerBomObject.get("Loekz").asText()));
         stgBomUpper.setWorkOrder(snSetup.getSubstWorkOrder());
         stgBomUpper.setUlBomMtsn(0L);

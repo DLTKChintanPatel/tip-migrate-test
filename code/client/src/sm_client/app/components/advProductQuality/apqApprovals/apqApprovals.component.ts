@@ -31,6 +31,7 @@ import { AdvProductQualityDomain, ApqData, ExtendedApqRecord } from "../advProdu
 import { AdvProductQualityService } from "../advProductQuality.svc";
 import { AdvProductQualityCommonController } from "../advProductQualityCommon.controller";
 import { ApqApprovalsService } from "./apqApprovals.svc";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 interface ApqApprovalData extends ApqData{
     recordAlreadyLocked?: boolean;
@@ -614,6 +615,20 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     updateDmWhereUsedList(): void {
         this.updateCommentAttachment.settings.prevAttachGrp = this.previousAttachmentGrp;
         this.updateCommentAttachment.settings.attachmentGrp = this.apqRecord.attachGrpAppr;
+        this.updateCommentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.apqRecord.apqPn,
+            null, "Approval Comments", this.apqRecord.apqsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentAttachment]);
+    }
+
+    canAddApprovalGroup(): boolean {
+        return this.isStatusViewOnly || this.domain.currentRecordLockedByOther;
+    }
+
+    canAddNewRequirements(): boolean {
+        return this.canAddApprovalGroup() || this.apqPwadmin.alwApprGroupAdd =='F';
+    }
+
+    canMarkRequirementAsNotApplicable(): boolean {
+        return this.canAddApprovalGroup() || this.apqPwadmin.apprOverride == 'F';
     }
 }

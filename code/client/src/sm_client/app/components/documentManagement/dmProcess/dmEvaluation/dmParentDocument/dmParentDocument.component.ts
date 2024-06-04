@@ -80,6 +80,7 @@ import { DmNotificationListRequestDTO } from "../../../../../common/dataservice/
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'dmParentDocument',
@@ -805,7 +806,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                             if (data.message && data.message != "AUTO_PROCESS") {
                                 this.handleValidationErrors(data.message);
                             } else if (data.dmDocument) {
-                                this.updateDmWhereUsedList();
+                                this.updateDmWhereUsedList(data.dmDocument);
                                 if (!this.domain.dmData.dmRecord.dmsn) {
                                     this.domain.dmResults.push(data.dmDocument);
                                     this.domain.getCurrentGridResults().push(data.dmDocument);
@@ -908,9 +909,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     recordEdited(): void {
         this.domain.saveDataDisable = false;
         //Lock the record
-        if (this.domain.lockedDmsn != this.domain.dmData.dmRecord.dmsn) {
-            super.lockDm(this.domain.dmData.dmRecord.dmsn);
-        }
+        super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
     }
 
     cancelChanges(): void {
@@ -3287,9 +3286,14 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             || this.domain.getPwadmin().alwObsoleteDocPrint == "T";
     }
 
-    updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
-        this.commentAttachmentSetting.attachmentGrp = this.domain.dmData.dmRecord.attachGrpEval;
+    updateDmWhereUsedList(dmDocument: DmDocument): void {
+        let evaluationCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "evalStringMtsn");
+        if (evaluationCommentAttach) {
+            evaluationCommentAttach.settings.prevAttachGrp = evaluationCommentAttach.settings.attachmentGrp;
+            evaluationCommentAttach.settings.attachmentGrp = dmDocument.attachGrpEval;
+            evaluationCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+                null, "Evaluation Comments", dmDocument.dmsn);
+        }
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

@@ -38,6 +38,7 @@ import { NcProcessToNextStatusResponseDTO } from "src/sm_client/app/common/datas
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { StateParams } from "@uirouter/core";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'nc-cause-corrective-action',
@@ -267,9 +268,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             "viewingDoc":          false
         };
 
-        this.setupAttachBars(this.causeAttachSettings);
-        this.setupAttachBars(this.correctiveActionAttachSettings);
-        this.setupAttachBars(this.ncDescAttachmentSettings);
+         this.setupAttachBars(this.causeAttachSettings);
+         this.setupAttachBars(this.correctiveActionAttachSettings);
+         this.setupAttachBars(this.ncDescAttachmentSettings);
     }
 
     setEmptyDataSourceIfNullAndDefaultValues(generalView: TipQaUiElement[], NCDrawerView: TipQaUiElement[], popupView: TipQaUiElement[]): void {
@@ -1265,7 +1266,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
-                                this.manageSubscriptionForNC("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                             }
                         }
                     });
@@ -1288,7 +1289,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
         } else {
-            this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
+            this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse)); 
+        }
+        if(this.lookUpUIElementById.get(element).attachmentSettings){
+            this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly =  this.lookUpUIElementById.get(element).isReadOnly;
         }
         this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessNcType;
         this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
@@ -1305,6 +1309,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.setElementState("causeDescription", "F", "O", "F", this.ncType.editCauseDescOnCauseTab);
             this.setElementState("corrCode", "F", "O", this.ncType.fillCaWca, this.ncType.editCaOnCauseTab);
             this.setElementState("correctiveActionDescription", "F", "O", "F", this.ncType.editCaDescOnCauseTab);
+            
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
         }
@@ -1636,13 +1641,24 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         }
     }
 	getAllAttachments() {
+        this.domain.allAttachmentBarComponents = [];
+        this.elementComponentList.forEach(component => {
+            if (component.getElement().elementType.startsWith("attachmentbar")) {
+                if (component.getElement().id == "causeDescription") {
+                    component.getAttachmentBarComponent().settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Cause Description", this.ncRecord.ncsn);
+                } else if (component.getElement().id == "correctiveActionDescription") {
+                    component.getAttachmentBarComponent().settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Corrective Action Description", this.ncRecord.ncsn);
+                }
+                this.domain.allAttachmentBarComponents.push(component.getAttachmentBarComponent());
+            }
+        });
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
         this.causeAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCause;
         this.correctiveActionAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCa;
         this.ncDescAttachmentSettings.attachmentGrp = this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter);
 	}
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
         this.getAllAttachments();
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }

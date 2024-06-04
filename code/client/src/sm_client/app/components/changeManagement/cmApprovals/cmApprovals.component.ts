@@ -32,6 +32,7 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { CmRecord } from 'src/sm_client/app/common/dataservice/domain/cmRecord.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 interface CmApprovalsData extends CmData {
     descriptionText?: string;
@@ -137,9 +138,7 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
                             });
                         }
                     } else {
-                        if (this.notificationService) {
-                            this.notificationService.subscribe("CM" + this.cmRecord.cmsn + this.userData.businessUnit, this);
-                        }
+                        this.subscribeCmRecord();
                     }
                 }
             });
@@ -576,6 +575,8 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
     updateDmWhereUsedList(): void {
         this.updateCommentsAttachment.settings.prevAttachGrp = this.previousAttachmentGrp;
         this.updateCommentsAttachment.settings.attachmentGrp = this.cmRecord.attachGrpAppr;
+        this.updateCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.cmRecord.cmPn,
+            null, "Approval Comments", this.cmRecord.cmsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
 }
