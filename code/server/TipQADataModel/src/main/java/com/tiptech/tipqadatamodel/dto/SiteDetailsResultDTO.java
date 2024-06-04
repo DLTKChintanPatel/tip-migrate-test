@@ -1,7 +1,6 @@
 // LINT_TAG 3F42C83845E1FCBD522ABC2078BF8A974787CFFAB207B5ABE8F10FBE9D28FEC1
 package com.tiptech.tipqadatamodel.dto;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class SiteDetailsResultDTO extends BaseDTO {
 
