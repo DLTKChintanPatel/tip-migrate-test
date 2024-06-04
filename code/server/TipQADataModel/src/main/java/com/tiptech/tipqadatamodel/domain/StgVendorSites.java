@@ -35,7 +35,7 @@ public class StgVendorSites extends StgBase {
     private String add4;
     private String add5;
     private String add6;
-    private String vname2;
+    private String VName2;
     private String hostSiteId;
     private String entidLdDoDaac;
     private String entidUnDuns;
@@ -252,12 +252,12 @@ public class StgVendorSites extends StgBase {
         this.add6 = add6;
     }
 
-    public String getVname2() {
-        return vname2;
+    public String getVName2() {
+        return VName2;
     }
 
-    public void setVname2(String vname2) {
-        this.vname2 = vname2;
+    public void setVName2(String VName2) {
+        this.VName2 = VName2;
     }
 
     public String getEntidLdDoDaac() {
@@ -320,7 +320,7 @@ public class StgVendorSites extends StgBase {
                 ", add4='" + add4 + '\'' +
                 ", add5='" + add5 + '\'' +
                 ", add6='" + add6 + '\'' +
-                ", vname2='" + vname2 + '\'' +
+                ", VName2='" + VName2 + '\'' +
                 ", hostSiteId='" + hostSiteId + '\'' +
                 ", entidLdDoDaac='" + entidLdDoDaac + '\'' +
                 ", entidUnDuns='" + entidUnDuns + '\'' +

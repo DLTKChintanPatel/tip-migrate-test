@@ -78,7 +78,7 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
      private String isReportsUpdating;
      private String isOnlySite;
      private String srCategory;
-     private String vname2;
+     private String VName2;
      
     public SiteDetailsCreateOrUpdateRequestDTO() {
     }
@@ -592,12 +592,12 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
         this.srCategory = srCategory;
     }
 
-    public String getVname2() {
-        return vname2;
+    public String getVName2() {
+        return VName2;
     }
 
-    public void setVname2(String vname2) {
-        this.vname2 = vname2;
+    public void setVName2(String VName2) {
+        this.VName2 = VName2;
     }
 
     public boolean validate() throws Exception {

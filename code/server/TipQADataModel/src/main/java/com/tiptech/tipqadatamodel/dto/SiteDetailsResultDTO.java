@@ -1,6 +1,8 @@
 // LINT_TAG 3F42C83845E1FCBD522ABC2078BF8A974787CFFAB207B5ABE8F10FBE9D28FEC1
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class SiteDetailsResultDTO extends BaseDTO {
 
      private long GVendorSitesPk;
@@ -71,7 +73,7 @@ public class SiteDetailsResultDTO extends BaseDTO {
      private boolean isOnlySiteCode;
      private boolean listHasAddress;
 
-     private String vname2;
+     private String VName2;
      
      
     public SiteDetailsResultDTO() {
@@ -563,11 +565,11 @@ public class SiteDetailsResultDTO extends BaseDTO {
         this.listHasAddress = listHasAddress;
     }
 
-    public String getVname2() {
-        return vname2;
+    public String getVName2() {
+        return VName2;
     }
 
-    public void setVname2(String vname2) {
-        this.vname2 = vname2;
+    public void setVName2(String VName2) {
+        this.VName2 = VName2;
     }
 }

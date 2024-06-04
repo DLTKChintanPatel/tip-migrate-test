@@ -662,7 +662,7 @@ public class InterfaceToTipQaDataService {
         if (!Objects.equals(gVendorSites.getProvince(), stgVendorSites.getProvince())) {
             return true;
         }
-        if (!Objects.equals(gVendorSites.getVname2(), stgVendorSites.getVname2())) {
+        if (!Objects.equals(gVendorSites.getVName2(), stgVendorSites.getVName2())) {
             return true;
         }
         return false;

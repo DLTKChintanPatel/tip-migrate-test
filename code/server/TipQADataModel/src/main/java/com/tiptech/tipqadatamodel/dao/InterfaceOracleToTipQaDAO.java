@@ -2715,7 +2715,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     vendorSites.setPhone((String) queryResult[16]);
                     vendorSites.setFax((String) queryResult[17]);
                     vendorSites.setWww((String) queryResult[18]);
-                    vendorSites.setVname2((String) queryResult[21]);
+                    vendorSites.setVName2((String) queryResult[21]);
                     vendorSites.setUseForReports("F");
                     vendorSites.setHostSiteId(vendorSiteId.toString());
 
