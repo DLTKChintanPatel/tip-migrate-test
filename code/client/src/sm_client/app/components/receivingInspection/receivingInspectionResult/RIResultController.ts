@@ -569,6 +569,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         }   
     }
 
+
     performInspectionComplete(ignoreRequiredToolValidation?: boolean){
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -1281,7 +1282,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
             this.domain.focusId = key;
             let createWarningMessage = this.vari[0][ekey];
-            createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+            if (dkey == undefined) {
+                createWarningMessage = createWarningMessage.replace("%1%", key);
+            } else {
+                createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+            }
 
             this.messageDialogBoxService.show(createWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
