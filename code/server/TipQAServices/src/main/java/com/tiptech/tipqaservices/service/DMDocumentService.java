@@ -1371,9 +1371,11 @@ public class DMDocumentService {
             getProjectDescForDm(saveDocument);
             
             response.setDmDocument(saveDocument);
-//            agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
-//                                saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
-//                                req.getComments(), userInfo.getLoginId(), saveDocument.getBusinessUnit());
+            if("OBS".equals(req.getDmStatus()) && !dmDocument.equals(req.getDmStatus())) {
+                agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), req.getDmStatus(),
+                        dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
+                        req.getComments(), userInfo.getLoginId(), dmDocument.getBusinessUnit());
+            }
             
             //drop autolink
             if(req.isDropAutoLink()){
