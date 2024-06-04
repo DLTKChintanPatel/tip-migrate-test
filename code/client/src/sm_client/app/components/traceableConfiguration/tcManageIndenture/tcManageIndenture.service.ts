@@ -71,6 +71,11 @@ export class TcManageIndentureService {
                 "caption":   lang['PART_DESCRIPTION'],
                 "alignment": "center",
             },
+            {
+                "dataField":    "buildComment",
+                "caption":      lang['BUILD_COMMENT'],
+                "alignment":    "center",
+            },
         ];
 
         let lastColumns : Array<TipTreeListColumn>= [
