@@ -190,17 +190,10 @@ public class NcTypeController {
     @RequestMapping(value = "nc/getNcTypeCaRelation", method = RequestMethod.PUT)
     public @ResponseBody NcTypeCaRelationResponseDTO getNcTypeCaRelation(@RequestBody NcTypeCaRelationRequestDTO aRequest) {
         NcTypeCaRelationResponseDTO response = null;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"NCfrmNcType372", "NCfrmNcProcess65"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                if (aRequest != null && aRequest.validate()) {
-                    response = ncTypeService.getNcTypeCaRelation(aRequest);
-                }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
+            if (aRequest != null && aRequest.validate()) {
+                response = ncTypeService.getNcTypeCaRelation(aRequest);
             }
-
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new NcTypeCaRelationResponseDTO();
