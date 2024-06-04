@@ -323,7 +323,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
                 e.cancel = true;
             }
             this.oldRecord.gfctryDfctRelPk = e.data.gfctryDfctRelPk;
-            this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.defectToFactoryRelationGridData);
+            // this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.defectToFactoryRelationGridData);
             this.selectedRelationCopy = lodash.cloneDeep(this.selectedRelation);
         };
 
@@ -331,10 +331,13 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
     }
 
     //Find Form Start
-    openGridFactoryFindForm(index) {
+    openGridFactoryFindForm(index?: number) {
+        if(this.domain.recordEdited == true && index != this.selectedRelationIndex){
+            return;
+        }
         let datagrid = this.dataGrid.getGridInstance();
         this.LocationGridkey = datagrid.getKeyByRowIndex(index);
-        this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.defectToFactoryRelationGridData);
+        // this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.defectToFactoryRelationGridData);
         this.oldRecord = this.LocationGridkey;
 
         let moduleType = "NC";
@@ -403,17 +406,17 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
         for (var i = 0; i < data.length; i++) {
             if (data[i].factoryCode) {
                 exists = false;
-                for (var j = 0; j < this.defectToFactoryRelationGridData.length; j++) {
-                    exists = false;
+                // for (var j = 0; j < this.defectToFactoryRelationGridData.length; j++) {
+                //     exists = false;
 
-                    if (!this.multiSelectFactoryFindForm && this.gridDataCopyBeforeInserting[j].factoryCode && (this.gridDataCopyBeforeInserting[j].factoryCode == data[i].factoryCode)) {
-                        exists = true;
-                        break;
-                    } else if (this.multiSelectFactoryFindForm && this.defectToFactoryRelationGridData[j].factoryCode == data[i].factoryCode) {
-                        exists = true;
-                        break;
-                    }
-                }
+                //     if (!this.multiSelectFactoryFindForm && this.gridDataCopyBeforeInserting[j].factoryCode && (this.gridDataCopyBeforeInserting[j].factoryCode == data[i].factoryCode)) {
+                //         exists = true;
+                //         break;
+                //     } else if (this.multiSelectFactoryFindForm && this.defectToFactoryRelationGridData[j].factoryCode == data[i].factoryCode) {
+                //         exists = true;
+                //         break;
+                //     }
+                // }
                 if (!exists) {
                     var DefectFactoryRel = {
                         "gfctryDfctRelPk":  data[i].gfctryDfctRelPk ? data[i].gfctryDfctRelPk : 0,
