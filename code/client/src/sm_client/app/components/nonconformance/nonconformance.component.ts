@@ -65,8 +65,9 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
 import { NonconformanceTaskLoadRequestDTO } from '../../common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model';
 import { map } from 'rxjs/operators';
 import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
-import { ClipboardLinkParams, copyLinkToClipboard } from '../../utils/clipboardUtils';
+import { copyLinkToClipboard } from '../../utils/clipboardUtils';
 import { ncIdentificationState } from './ncIdentification/ncIdentification.state';
+import { ClipboardLinkParamsType } from '../../utils/utilTypes';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -2502,7 +2503,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     copyToClipboard(): void {
         const ncRecord: ExtendedNonconformanceDTO = this.domain.ncData;
-        const params: ClipboardLinkParams = {
+        const params: ClipboardLinkParamsType = {
             "state"        : ncIdentificationState.name,
             "snKey"        : "ncsn",
             "snValue"      : ncRecord.ncsn.toString(),

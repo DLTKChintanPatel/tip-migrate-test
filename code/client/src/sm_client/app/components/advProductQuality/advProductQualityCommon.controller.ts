@@ -22,7 +22,7 @@ import { TipQaUiElement, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/ti
 import { TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import dxDataGrid from "devextreme/ui/data_grid";
 import { ApqListResultDTO } from "../../common/dataservice/dto/apqListResultDTO.model";
-import { PickKeysByType } from "../../types/utils";
+import { PickKeysByType } from "../../utils/utilTypes";
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";

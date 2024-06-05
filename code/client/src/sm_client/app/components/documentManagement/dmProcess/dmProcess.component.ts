@@ -46,8 +46,9 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { DmSubscriptionComponent } from "./dm-subscription/dm-subscription.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
-import { ClipboardLinkParams, copyLinkToClipboard } from "src/sm_client/app/utils/clipboardUtils";
+import { copyLinkToClipboard } from "src/sm_client/app/utils/clipboardUtils";
 import { dmParentDocumentState } from "./dmEvaluation/dmParentDocument/dmParentDocument.state";
+import { ClipboardLinkParamsType } from "src/sm_client/app/utils/utilTypes";
 @Component({
     selector: 'dmProcess',
     templateUrl: './dmProcess.html'
@@ -2070,7 +2071,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     copyToClipboard(): void {
         const dmRecord: ExtendedDmData = this.domain.dmData;
-        const params: ClipboardLinkParams = {
+        const params: ClipboardLinkParamsType = {
             "state"        : dmParentDocumentState.name,
             "snKey"        : "dmsn",
             "snValue"      : Number(dmRecord.dmRecord.dmsn).toString(),

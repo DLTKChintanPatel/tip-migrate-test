@@ -43,8 +43,9 @@ import { CaTaskPlanService } from "./caTaskPlan/caTaskPlan.service";
 import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model";
 import { map } from "rxjs/operators";
 import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
-import { ClipboardLinkParams, copyLinkToClipboard } from "../../utils/clipboardUtils";
+import { copyLinkToClipboard } from "../../utils/clipboardUtils";
 import { caIdentificationState } from "./caIdentification/caIdentification.state";
+import { ClipboardLinkParamsType } from "../../utils/utilTypes";
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -627,7 +628,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
     copyToClipboard(): void {
         const caRecord: ExtendedCaRecord = this.domain.getCaRecord();
-        const params: ClipboardLinkParams = {
+        const params: ClipboardLinkParamsType = {
             "state"        : caIdentificationState.name,
             "snKey"        : "casn",
             "snValue"      : caRecord.casn.toString(),
