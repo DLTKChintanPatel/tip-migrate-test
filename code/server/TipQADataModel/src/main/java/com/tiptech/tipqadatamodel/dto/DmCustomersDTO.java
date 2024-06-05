@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
+import com.tiptech.tipqadatamodel.domain.GDmCustomerRel;
 
 
 /**
@@ -39,6 +40,17 @@ public class DmCustomersDTO extends GCustomer{
     private String notification;
 
     public DmCustomersDTO() {
+    }
+
+    public DmCustomersDTO(GDmCustomerRel temp){
+        this.dmDocumentPk = temp.getDmDocumentPk();
+        this.siteId = temp.getSiteId();
+        this.whoModified = temp.getWhoModified();
+        this.dateModified = temp.getDateModified();
+        this.businessUnit = temp.getBusinessUnit();
+        this.setGCustomerPk(temp.getgCustomerPk());
+        this.setNotification(temp.getNotification());
+        this.setCustomerNumber(temp.getCustomer());
     }
 
     public DmCustomersDTO(Object[] temp) { 
