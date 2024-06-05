@@ -1527,7 +1527,7 @@
         </div>
     </div>
 
-    <div class="modal" id="partialCompletionModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal" id="partialCompletionModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 1048;">
         <div class="modal-dialog" role="document" style="width: 80em">
             <div class="modal-content" *ngIf="domain.currentOperationInfo && domain.currentOperationInfo.woOperationStepRecord">
                 <div class="modal-header">
@@ -2900,7 +2900,7 @@
     </div>
 
     <!-- Complete Partial Batch Selection Prompt -->
-    <div class="modal3" id="sfeCompletePartialBatchSelctionPrompt" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal3" id="sfeCompletePartialBatchSelctionPrompt" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 1048;">
             <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:60%;">
                 <div class="modal-content" *ngIf="domain.currentOperationInfo && domain.currentOperationInfo.woOperationStepRecord && domain.currentSelectedBatch">
                     <div class = "modal-header">
