@@ -334,6 +334,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.purchasingDetailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.purchasingDetailGridContainer, this.purchasingDetailGenericName, this.purchasingDetailGrid.getGridInstance());
         this.ncLetterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncLetterListGridContainer, this.ncLetterListGenericName, this.ncLetterListGrid.getGridInstance());
         this.setEditorConfigDocRev();
+        this.auditTrailComponent.loadComponent();
     }
 
     ngOnDestroy(): void {
