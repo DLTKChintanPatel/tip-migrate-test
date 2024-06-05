@@ -63,7 +63,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     classificationCodeDesc: string;
     skillLevelDesc: string;
     inspectionLevelDesc: string;
-    // okExecute: string;
+    classCodeOrMethodToggling: boolean;
 	@ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
         this.assetNumberFindForm.componentSetter(e);
     }
@@ -430,14 +430,13 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             this.domain.record.bilateralTolerance = this.convertToDecimalPlaces(this.domain.record.bilateralTolerance);
             this.domain.record.bilateralTolerance = this.convertToDecimalPlaces(this.domain.record.bilateralTolerance);
             this.domain.record.target = this.convertToDecimalPlaces(this.domain.record.target);
-            this.classCodeChanged();
             this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.changeMeasurementReq();
             this.handleTolearenceTypeSelection(true);
             this.pepareCharDimProperties();
             this.isToleranceControlCustom = this.domain.record.toleranceType == "C";
-            this.methodChanged();
+            this.classCodeOrMethodChanged();
             if (!this.domain.isRecordEdited()) {
                 if (!this.domain.record.isInstTextRevised || this.domain.record.isInstTextRevised == "F") {
                     this.loadInstructionMemoText();
@@ -456,6 +455,14 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 this.calculateToleranceFieldValues(true);
             }, 300);
         }
+    }
+
+    classCodeOrMethodChanged(field = 'planCode'): void {
+        if (field == 'planCode') {
+            this.getAqlSampleListByPlanCode();
+            this.enableDisableBasedOnPlanCode();
+        }
+        this.dependentListPopulateDefault();
     }
 
     scheduleTypeToggle() {
@@ -589,82 +596,66 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel", "skillDesc" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc" );
                 this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName", false );
-                if (this.domain.record && this.domain.record.planCode) {
-                    this.dependentListPopulateDefault();
-                }
                 return true;
             }
         } );
     }
 
-    classificationCodeToggle() {
+    classCodeOrMethodToggle(field: string): void {
+        this.classCodeOrMethodToggling = true;
+        if (field == "planCode") {
+            this.domain.record.inspectionLevel = null;
+        }
+        this.validateClassCode();
+        this.classCodeOrMethodChanged(field);
         this.dataChanged();
-        this.classCodeChanged();
+        this.classCodeOrMethodToggling = false;
     }
 
-    classCodeChanged () {
-        if ( this.domain.record.planCode == "1916" ) {
-            if (this.domain.record.classification && this.getFieldValue( "classCriticalityCode", this.domain.record.classification, "classification", this.classCodeList )) {
-                this.getAqlSampleListByPlanCode();
-                this.enableDisableBasedOnPlanCode();
-                this.dependentListPopulateDefault();
-                // this.oldClassification = this.domain.record.classification
-            } else {
-                // this.okExecute = "classCodeReset";
-                let warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
+    validateClassCode(): boolean {
+        if (this.domain.record.planCode != "1916") {
+            return true;
         }
-    }
-
-    methodToggle() {
-        this.dataChanged();
-        this.methodChanged();
-    }
-
-    methodChanged () {
-        if ( this.domain.record.planCode == "1916" ) {
-            if ( !this.domain.record.classification || !this.getFieldValue( "classification", this.domain.record.classification, "classification", this.classCodeList ) ) {
-                let warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
-            }
+        if (!lodash.size(this.domain.record.classification)) {
+            this.domain.record.inspectionLevel = null;
+            this.showMessageBox("CLASSCODE_REQUIRED_1916", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus("classification");
+            });
+            return false;
         }
-        this.getAqlSampleListByPlanCode();
-        this.enableDisableBasedOnPlanCode();
-        this.dependentListPopulateDefault();
-    }
-
-    resetMethod () {
-        let sampMethod = this.domain.riSetup.sampMthdDflt ? this.domain.riSetup.sampMthdDflt : "";
-        $log.info( "resetMethod: ", sampMethod );
-        this.domain.record.planCode = sampMethod;
-        this.getAqlSampleListByPlanCode();
-        if (this.domain.record.planCode != '1916') {
-            this.enableDisableBasedOnPlanCode();
+        let criticalityCode = this.getFieldValue("classCriticalityCode", this.domain.record.classification, "classification", this.classCodeList)
+        if (!lodash.size(criticalityCode)) {
+            this.domain.record.classification = null;
+            this.showMessageBox("CRIT_CODE_BLANK_IN_CLASSIFICATION", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus("classification");
+            });
+            return false;
         }
-        this.dependentListPopulateDefault();
+        return true
     }
 
-    dependentListPopulateDefault () {
+    dependentListPopulateDefault(): void {
         let cls = this.domain.record.classification;
-        let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
+        let criticalityCode = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
         let pcode = this.domain.record.planCode;
         let tarr;
         switch ( pcode ) {
             case "1916": {
-                let tempArray = this.classCodeList.filter( item => item.classification );
+                let tempArray = this.classCodeList.filter(item => item.classCriticalityCode);
                 this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification", "description" );
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
                 this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
 
-                // if (!tarr.map(item => item.inspectionLevel).includes(this.domain.record.inspectionLevel)) {
-                switch (level) {
+                switch (criticalityCode) {
                     case 'Minor':
-                        this.domain.record.inspectionLevel = this.domain.riSetup.initMinorSampLvl1916;
+                        if (this.classCodeOrMethodToggling) {
+                            this.domain.record.inspectionLevel = this.domain.riSetup.initMinorSampLvl1916;
+                        }
                         break;
                     case 'Major':
-                        this.domain.record.inspectionLevel = this.domain.riSetup.initMajorSampLvl1916;
+                        if (this.classCodeOrMethodToggling) {
+                            this.domain.record.inspectionLevel = this.domain.riSetup.initMajorSampLvl1916;
+                        }
                         break;
                     case 'Critical':
                         tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
@@ -704,23 +695,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 this.inspectionLevelDisable = false;
             }
         } else if ( this.domain.record.planCode == "1916" ) {
-            if ( !this.domain.record.classification || !this.getFieldValue( "classCriticalityCode", this.domain.record.classification, "classification", this.classCodeList ) ) {
-                this.aqlDisable = true;
-                this.inspectionLevelDisable = true;
-            } else {
-                let cls = this.domain.record.classification;
-                let level = this.getFieldValue("classCriticalityCode", cls, "classification", this.classCodeList);
-                switch (level) {
-                    case 'Minor':
-                    case 'Major':
-                    case 'Critical':
-                        this.aqlDisable = true;
-                        break;
-                    default:
-                        this.aqlDisable = false
-                        break;
-                }
-            }
+            this.aqlDisable = true;
         }
 
         if ( this.domain.record.planCode == "%" || this.domain.record.planCode == "F" ) {
@@ -1624,6 +1599,12 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             if (this.externalScope) {
                 this.externalScope.critRecordEdited = true;
             }
+        }
+    }
+
+    saveRecord(): void {
+        if (this.validateClassCode()) {
+            super.saveRecord();
         }
     }
 }
