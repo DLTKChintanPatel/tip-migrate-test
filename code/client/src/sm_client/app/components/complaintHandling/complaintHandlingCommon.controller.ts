@@ -501,7 +501,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     lockChRecord(casn: number): Promise<RecordLockStatusDTO> {
         if (this.domain.lockedChsn != casn && !this.recordLockIsProcessing) {
             this.recordLockIsProcessing = true;
-            this.lockCh(casn).then((result)=>{
+            return this.lockCh(casn).then((result)=>{
                 this.recordLockIsProcessing = false;
                 return result;
             });
