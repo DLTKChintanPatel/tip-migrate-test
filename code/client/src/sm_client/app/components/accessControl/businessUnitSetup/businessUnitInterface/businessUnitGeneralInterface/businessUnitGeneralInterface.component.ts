@@ -580,14 +580,12 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     getIpTypeCodeList() {
         this.businessUnitGeneralInterfaceService.getIPTypeList().subscribe(data => {
+            this.ipTypeCodeList = [''];
             if (data.types) {
-                this.ipTypeCodeList = [];
                 this.ipTypeCodeResults = data.types;
                 for (var i = 0; i < this.ipTypeCodeResults.length; i++) {
                     this.ipTypeCodeList.push(this.ipTypeCodeResults[i].typeCode);
                 }
-            } else {
-                this.ipTypeCodeList = [];
             }
         });
     }
