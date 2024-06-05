@@ -1938,7 +1938,8 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     typeCodeShift(): void {
-        if (this.preventIpTypeValiadtion || this.newRec.typeCode == this.previousTypeCode) {
+        if (this.preventIpTypeValiadtion || 
+            (lodash.size(this.newRec.typeCode) && this.newRec.typeCode == this.previousTypeCode)) {
             return;
         }
         this.myType = this.getIPType(this.newRec.typeCode);
@@ -1954,60 +1955,59 @@ export class IpInspectCommonController extends BaseComponentController {
 
     loadCreateUILayout(from?: string): Promise<LoadLayoutResponseDTO> {
         this.myType = this.getIPType( this.newRec.typeCode );
-        let self = this;
         this.createUiFields();
-        if (this.myType ) {
-            let tcode = this.myType.typeCode;
-            let typeRev = this.myType.typeRev;
+        if (!lodash.size(this.myType)) {
+            this.finalizeCreateUILayout(from);
+            return Promise.resolve({} as LoadLayoutResponseDTO);
+        }
+        let tcode = this.myType.typeCode;
+        let typeRev = this.myType.typeRev;
 
             let loadCustomElementPromise = this.loadCustomElementsCreate();
             return Promise.all([ loadCustomElementPromise ]).then(() => {
-                let params: LoadLayoutRequestDTO = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   'ipInspectCreateUi',
-                    "typeCode":     tcode,
-                    "typeRev": 		   typeRev,
-                    "businessUnit": this.userData.businessUnit
-                };
+            let params: LoadLayoutRequestDTO = {
+                "loginId":      this.userData.loginId,
+                "screenName":   'ipInspectCreateUi',
+                "typeCode":     tcode,
+                "typeRev": 		   typeRev,
+                "businessUnit": this.userData.businessUnit
+            };
 
-                return super.loadUILayout( params ).then( result => {
-                    if ( result && lodash.isString( result.layoutObject ) ) {
-                        let uiLayoutObj = JSON.parse( result.layoutObject );
-                        if ( uiLayoutObj ) {
-                            $log.info( "Loading custom layout from server" );
-                            let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
-                            let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.createView, this.adminDrawerView ]);
-                            if (uiLayoutObj.criticalView) {
-                                this.createView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.createView, allSavedElements, allDefaultElements);
-                            }
-                        }
-                    } else {
-                        // this.defaultUiFields();
-                        $log.info( "using default UI Layout for screen:" + params.screenName );
-                        if ( result && result.message ) {
-                            $log.warn( "Error from server on uiLoad: ", result.message );
+            return super.loadUILayout( params ).then( result => {
+                if ( result && lodash.isString( result.layoutObject ) ) {
+                    let uiLayoutObj = JSON.parse( result.layoutObject );
+                    if ( uiLayoutObj ) {
+                        $log.info( "Loading custom layout from server" );
+                        let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.createView, this.adminDrawerView ]);
+                        if (uiLayoutObj.criticalView) {
+                            this.createView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.createView, allSavedElements, allDefaultElements);
                         }
                     }
-
-                    let combinedArrayOfAllSection = [ this.createView ];
-                    this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
-                    this.lookUpCreateElementById = this.lookUpUIElementById;
-                    this.assignCreateDataSources( this.createView );
-                    this.setConditionalAttributes( this.newRec, this.lookUpUIElementById );
-                    this.setConditionalValues();
-                    this.allCreateAttachmentBarSettings = this.getAllCreateAttachmentBarSettings();
-                    this.allCreateAttachmentBars = this.getAllCreateAttachmentBarComponents();
-                    if (from != "faiCheckAdjust") {
-                        this.faiCheckAdjust();
+                } else {
+                    // this.defaultUiFields();
+                    $log.info( "using default UI Layout for screen:" + params.screenName );
+                    if ( result && result.message ) {
+                        $log.warn( "Error from server on uiLoad: ", result.message );
                     }
-                    return result;
-                    // setTimeout(() => {
-                    //     if (!this.scope.$$phase) {
-                    //         this.scope.$apply();
-                    //     }
-                    // });
-                } );
-            });
+                }
+                this.finalizeCreateUILayout(from);
+                return result;
+            } );
+        });
+    }
+
+    finalizeCreateUILayout(from: string): void {
+        let combinedArrayOfAllSection = [ this.createView ];
+        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
+        this.lookUpCreateElementById = this.lookUpUIElementById;
+        this.assignCreateDataSources(this.createView);
+        this.setConditionalAttributes(this.newRec, this.lookUpUIElementById);
+        this.setConditionalValues();
+        this.allCreateAttachmentBarSettings = this.getAllCreateAttachmentBarSettings();
+        this.allCreateAttachmentBars = this.getAllCreateAttachmentBarComponents();
+        if (from != "faiCheckAdjust") {
+            this.faiCheckAdjust();
         }
     }
     createUiFields () {
@@ -2681,8 +2681,7 @@ export class IpInspectCommonController extends BaseComponentController {
                         this.loadCreateUILayout ("faiCheckAdjust").then(() => {
                             this.headerText();
                             showModal(this.domain.ipCreateModal.nativeElement);
-                            $('#typeCode').trigger('focus');
-                            $('#typeCode').trigger('select');
+                            this.doFocusAndHighlight('typeCode');
                         });
                     }
 
@@ -2713,8 +2712,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 this.loadCreateUILayout ("faiCheckAdjust").then(() => {
                     this.headerText();
                     showModal(this.domain.ipCreateModal.nativeElement);
-                    $('#typeCode').trigger('focus');
-                    $('#typeCode').trigger('select');
+                    this.doFocusAndHighlight('typeCode');
                 });
             }
         }
@@ -3038,8 +3036,8 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
 
-    getSerialNumbersData() {
-        this.getSerialNums().then( () => {
+    getSerialNumbersData(): Promise<void> {
+        return this.getSerialNums().then( () => {
             if ( !this.newRec.autoCreateIp ) {
                 if ( this.domain.unassigned.length == 1 ) {
                     this.domain.assigned.push( this.domain.unassigned.pop() );
