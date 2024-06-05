@@ -285,13 +285,17 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 this.initNC();
             } else {
                 this.warningMessage = this.lang.LINKED_NC_ALREADY_EXIST;
-                this.showWarningMessage(this.warningMessage);
+                this.showWarningMessage(this.warningMessage).then(() => {
+                    this.cancelBeforeCreate();
+                });
             }
         } else if (this.serialList && this.serialList.length > 0) {
             for (let serial of this.serialList) {
                 if (serial[this.ncDataField]) {
                     this.warningMessage = this.lang.LINKED_NC_ALREADY_EXIST;
-                    this.showWarningMessage(this.warningMessage);
+                    this.showWarningMessage(this.warningMessage).then(() => {
+                        this.cancelBeforeCreate();
+                    });
                     return;
                 }
             }
@@ -300,7 +304,9 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         } else {
             if (this.defaultLine[this.ncDataField]) {
                 this.warningMessage = this.lang.LINKED_NC_ALREADY_EXIST;
-                this.showWarningMessage(this.warningMessage);
+                this.showWarningMessage(this.warningMessage).then(() => {
+                    this.cancelBeforeCreate();
+                });
             } else {
                 let selectedLetter = [];
                 selectedLetter.push(this.defaultLine);
