@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { AttachmentUploadDTO, DmProcessCommonController} from "./dmProcessCommon.controller";
+import { AttachmentUploadDTO, DmProcessCommonController, ExtendedDmData} from "./dmProcessCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "./dmProcess.domain";
 import { DmProcessService } from "./dmProcess.service";
@@ -46,6 +46,8 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { DmSubscriptionComponent } from "./dm-subscription/dm-subscription.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
+import { clipboardLinkParams, copyLinkToClipboard } from "src/sm_client/app/utils/clipboardUtils";
+import { dmParentDocumentState } from "./dmEvaluation/dmParentDocument/dmParentDocument.state";
 @Component({
     selector: 'dmProcess',
     templateUrl: './dmProcess.html'
@@ -2067,20 +2069,14 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     copyToClipboard(): void {
-        let link = window.location.href;
-        let split = link.split("/", 3);
-        let clipboardLink = "%http%//%url%/TipQAWeb/views/home.html?state=app.documentmanagement.dmprocess.dmevaluation.dmparentdocument&dmsn=%dmsn%&businessUnit=%bu%";
-        clipboardLink = clipboardLink.replace("%http%", split[0]);
-        clipboardLink = clipboardLink.replace("%url%", split[2]);
-        clipboardLink = clipboardLink.replace("%dmsn%",  Number(this.domain.dmData.dmRecord.dmsn).toString());
-        clipboardLink = clipboardLink.replace("%bu%", this.domain.dmData.dmRecord.businessUnit);
-        var textArea = document.createElement("textarea");
-        document.body.appendChild(textArea);
-        textArea.value = clipboardLink;
-        textArea.focus();
-        textArea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textArea);
+        const dmRecord: ExtendedDmData = this.domain.dmData;
+        const params: clipboardLinkParams = {
+            "state"        : dmParentDocumentState.name,
+            "snKey"        : "dmsn",
+            "snValue"      : Number(dmRecord.dmRecord.dmsn).toString(),
+            "businessUnit" : dmRecord.dmRecord.businessUnit
+        };
+        copyLinkToClipboard(params);
     }
 
     isRecordObsolete(): boolean {
