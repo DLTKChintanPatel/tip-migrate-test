@@ -11892,3 +11892,4 @@ INVENTORY_NOT_OUT_STATUS_ONLY_NEGATIVE_ALLOCATIONS_ALLOWED = Warning: The Invent
 INVENTORY_NOT_OUT_STATUS_CANNOT_ALLOCATE_TO_WORK_ORDER = The Inventory is not in an 'OUT' status and cannot be allocated to a Work Order.
 FIND_IP_TYPE = Find Ip Type
 ENTER_VALID_IP_TYPE = Please enter a valid IP Type before continuing
+CRIT_CODE_BLANK_IN_CLASSIFICATION = Please enter a Classification Code that contains a Criticality Code, as required for Sample method 1916
