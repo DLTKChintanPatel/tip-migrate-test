@@ -57,6 +57,15 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { getSnFromNumber } from '../../utils/stringUtils';
 import { NonconformanceListDTO } from '../../common/dataservice/dto/nonconformanceListDTO.model';
+import { IpTypeFindFormComponent } from '../common/findFormAngular/ipTypeFindForm/ipTypeFindForm.component';
+import { AlternatePartFindFormComponent } from '../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component';
+import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { FracasIdentifierFindFormComponent } from '../common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.component';
+import { LoginIdFindFormComponent } from '../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { PartCriticalityFindFormComponent } from '../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
+import { ProductGroupFindFormComponent } from '../common/findFormAngular/productGroupFindForm/productGroupFindForm.component';
+import { ProductSubGroupFindFormComponent } from '../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component';
+import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html'
@@ -216,8 +225,35 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     @ViewChild(ItemMasterControlFindFormComponent) set itemMasterControlFormInit(element: ItemMasterControlFindFormComponent) {
         this.domain.itemMasterControlForm.componentSetter(element);
     }
+    @ViewChild(PartCriticalityFindFormComponent) set PartCriticalityFindFormInit(e:PartCriticalityFindFormComponent) {
+        this.domain.partCriticalityCodeFindForm.componentSetter(e);
+    }
+    @ViewChild(ProductGroupFindFormComponent) set ProductGroupFindFormInit(e:ProductGroupFindFormComponent) {
+        this.domain.productGroupFindForm.componentSetter(e);
+    }
+    @ViewChild(ProductSubGroupFindFormComponent) set ProductSubGroupFindFormInit(e:ProductSubGroupFindFormComponent) {
+        this.domain.productSubGroupFindForm.componentSetter(e);
+    }
+    @ViewChild(CustomerFindFormComponent) set CustomerFindFormInit(e:CustomerFindFormComponent) {
+        this.domain.customerFindForm.componentSetter(e);
+    }
+    @ViewChild(FracasIdentifierFindFormComponent) set FracasIndentifierFindFormInit(e:FracasIdentifierFindFormComponent) {
+        this.domain.fracasIndentifierFindForm.componentSetter(e);
+    }
+    @ViewChild(LoginIdFindFormComponent) set LoginIdFindFormInit(e: LoginIdFindFormComponent) {
+        this.domain.loginIdFindForm.componentSetter(e);
+    }
+    @ViewChild(AlternatePartFindFormComponent) set AlternatePartFindFormInit(e:AlternatePartFindFormComponent) {
+        this.domain.alternatePartFindForm.componentSetter(e);
+    }
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.domain.infoDrillDown.componentSetter(element);
+    }
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
         this.domain.tipSfeClockComponent.componentSetter(element);
+    }
+    @ViewChild(IpTypeFindFormComponent) set ipTypeFindFormInit(element: IpTypeFindFormComponent) {
+        this.domain.ipTypeFindForm.componentSetter(element);
     }
     @ViewChildren(TipQaUiComponent) localCreateElementComponentList!: QueryList<TipQaUiComponent>;
     assigned: string[];
@@ -468,78 +504,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         });
     }
 
-
-    loadCreateUILayout1 () {
-        this.createUiFields();
-
-        this.assignCreateDataSources( this.createView );
-        let combinedArrayOfAllSection = [ this.createView ];
-        this.lookUpCreateElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
-
-        this.lookUpCreateElementById = this.getIPType( this.newRec.typeCode );
-        this.setConditionalAttributes( this.newRec, this.lookUpCreateElementById );
-        this.setConditionalValues();
-    }
-
-    loadCreateUILayout (from?) {
-        this.myType = this.getIPType( this.newRec.typeCode );
-        let self = this;
-        this.createUiFields();
-        if (this.myType ) {
-            let tcode = this.myType.typeCode;
-            let typeRev = this.myType.typeRev;
-
-            let loadCustomElementPromise = this.loadCustomElementsCreate();
-            Promise.all([ loadCustomElementPromise ]).then(() => {
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   'ipInspectCreateUi',
-                    "typeCode":     tcode,
-                    "typeRev": 		   typeRev,
-                    "businessUnit": this.userData.businessUnit
-                };
-
-                super.loadUILayout( params ).then( result =>{
-                    if ( result && lodash.isString( result.layoutObject ) ) {
-                        let uiLayoutObj = JSON.parse( result.layoutObject );
-                        if ( uiLayoutObj ) {
-                            $log.info( "Loading custom layout from server" );
-                            let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView ]);
-                            let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.createView, this.adminDrawerView ]);
-                            if (uiLayoutObj.criticalView) {
-                                this.createView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.createView, allSavedElements, allDefaultElements);
-                            }
-                        }
-                    } else {
-                        // this.defaultUiFields();
-                        $log.info( "using default UI Layout for screen:" + params.screenName );
-                        if ( result && result.message ) {
-                            $log.warn( "Error from server on uiLoad: ", result.message );
-                        }
-                    }
-
-                    let combinedArrayOfAllSection = [ this.createView ];
-                    this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
-                    this.lookUpCreateElementById = this.lookUpUIElementById;
-                    this.assignCreateDataSources( this.createView );
-                    this.setConditionalAttributes( this.newRec, this.lookUpUIElementById );
-                    this.setConditionalValues();
-                    this.allCreateAttachmentBarSettings = this.getAllCreateAttachmentBarSettings();
-                    this.allCreateAttachmentBars = this.getAllCreateAttachmentBarComponents();
-                    if (from != "faiCheckAdjust") {
-                        this.faiCheckAdjust();
-                    }
-                    // setTimeout(() => {
-                    //     if (!this.scope.$$phase) {
-                    //         this.scope.$apply();
-                    //     }
-                    // });
-                } );
-            });
-        }
-    }
-
-
     openZoomMemoForm(element) {
         this.zoomElement = element;
         this.zoomMemoForm.openZoomMemoForm(element);
@@ -744,6 +708,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.domain.unassigned = [];
         this.previousOpCode = null;
         this.previousPartNumber = null;
+        this.preventIpTypeValiadtion = false;
         if ( this.domain.locus == 'SFE' ) {
             woInfo = this.domain.woInfo;
             step = this.domain.step;
@@ -823,6 +788,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.domain.ipDto = {};
             this.domain.ipDto.serialList = [];
             this.newRec = {};
+            this.newRec.ipTypeMRUValues = this.angularDataService.getMRUList("ipTypeMRU");
+            this.newRec.eventScope = "ipCreateModal";
             this.domain.ipDto.ipRec = this.newRec;
             this.domain.ipDto.userAcceptedWarnings = [];
 
@@ -924,6 +891,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.domain.ipDto.serialList = [];
 
         this.newRec = {};
+        this.newRec.ipTypeMRUValues = this.angularDataService.getMRUList("ipTypeMRU");
         this.newRec.ipTypes = [];
         this.newRec.enumTypes = this.domain.defaultIptype;
         if (isInitiating) {
@@ -999,27 +967,30 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.traceBySerialGridData = [];
         this.workOrderModified = false;
         this.iptypeChange();
-
+        this.newRec.eventScope = "ipCreateModal";
         return pnProm;
     }
 
-    loadHeaderAndLayout() {
-        this.loadCreateUILayout ();
+    async loadHeaderAndLayout() {
+        await this.loadCreateUILayout();
         this.headerText();
-        showModal(this.ipCreateModal.nativeElement);
+        showModal(this.domain.ipCreateModal.nativeElement);
     }
 
     openCreateIpModalForStandaloneIP() {
         this.isInitiating = false;
         this.setDataForNewRecord();
+        let uiLoadPromise = Promise.resolve();
         if (!this.newRec.autoCreateIp) {
-            this.loadHeaderAndLayout();
+            uiLoadPromise = this.loadHeaderAndLayout();
         } else {
             this.createUiFields();
             let combinedArrayOfAllSection = [ this.createView ];
             this.lookUpCreateElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
         }
-        this.getSerialNumbersData();
+        Promise.all([uiLoadPromise, this.getSerialNumbersData()]).then(() => {
+            this.doFocusAndHighlight('typeCode');
+        });
     }
 
 
@@ -1824,10 +1795,13 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-    createIpCancel() {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.allCreateAttachmentBars).then(() => {
-            this.isInitiating = false;
-        });
+    createIpCancel(event: MouseEvent): void {
+        if (event.button === 0) {
+            this.preventIpTypeValiadtion = true;
+            TipAttachmentBarComponent.cancelAttachmentBars(this.allCreateAttachmentBars).then(() => {
+                this.isInitiating = false;
+            });
+        }
     }
 
     updateRecordsToElementsRelation() {

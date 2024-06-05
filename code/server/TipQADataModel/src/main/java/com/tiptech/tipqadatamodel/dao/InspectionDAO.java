@@ -4326,4 +4326,27 @@ public class InspectionDAO extends BaseDAO {
         }
 
     }
+
+    public List<IpType> getIpTypeList(String typeCode, String typeDesc, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        if (StringUtils.isNotEmpty(typeCode)) {
+            if (typeCode.contains("%") || typeCode.contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "typeCode", typeCode));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "typeCode", typeCode));
+            }
+        }
+        if (StringUtils.isNotEmpty(typeDesc)) {
+            if (typeDesc.contains("%") || typeDesc.contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "typeCode", typeDesc));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "typeCode", typeDesc));
+            }
+        }
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "typeOrder"));
+        return queryList(IpType.class, conditions, orders);
+    }
 }
