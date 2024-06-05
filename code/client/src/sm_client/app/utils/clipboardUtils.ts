@@ -1,11 +1,11 @@
-export interface clipboardLinkParams {
+export interface ClipboardLinkParams {
     state        : string;
     snKey        : string;
     snValue      : string;
     businessUnit : string;
 }
 
-export function copyLinkToClipboard(urlParams: clipboardLinkParams) {
+export function copyLinkToClipboard(urlParams: ClipboardLinkParams) {
     const link = window.location.href;
     const split = link.split("/", 3);
     let clipboardLink = "%http%//%url%/TipQAWeb/views/home.html?state=%state%&%snKey%=%snValue%&businessUnit=%bu%";

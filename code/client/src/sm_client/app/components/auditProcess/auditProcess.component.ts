@@ -24,7 +24,7 @@ import { AuditSchedulingTypeRequestDTO } from '../../common/dataservice/dto/audi
 import { AmReverseAuditRequestDTO } from '../../common/dataservice/dto/amReverseAuditRequestDTO.model';
 import { AmTypeUpdateSaveRequestDTO } from '../../common/dataservice/dto/amTypeUpdateSaveRequestDTO.model';
 import { AmReportRequestDTO } from '../../common/dataservice/dto/amReportRequestDTO.model';
-import { clipboardLinkParams, copyLinkToClipboard } from '../../utils/clipboardUtils';
+import { ClipboardLinkParams, copyLinkToClipboard } from '../../utils/clipboardUtils';
 import { auditIdentificationState } from './auditIdentification/auditIdentification.state';
 import { AuditListResultDTO } from '../../common/dataservice/dto/auditListResultDTO.model';
 
@@ -771,7 +771,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     copyToClipboard(): void {
         const amRecord: AuditListResultDTO = this.domain.getSelectedListRow();
-        const params: clipboardLinkParams = {
+        const params: ClipboardLinkParams = {
             "state"        : auditIdentificationState.name,
             "snKey"        : "amsn",
             "snValue"      : amRecord.amsn.toString(),
