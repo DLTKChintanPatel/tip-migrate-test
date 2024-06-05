@@ -6,7 +6,7 @@ import { NotificationService } from '../../common/notification/notification.serv
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from './nonconformance.domain';
 import NonconformanceService from './nonconformance.service';
-import { NcTaskPlanExtended, NonconformanceCommonController } from './nonconformanceCommon.controller';
+import { ExtendedNonconformanceDTO, NcTaskPlanExtended, NonconformanceCommonController } from './nonconformanceCommon.controller';
 import $log from 'hlog';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import lodash from 'lodash';
@@ -65,6 +65,9 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
 import { NonconformanceTaskLoadRequestDTO } from '../../common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model';
 import { map } from 'rxjs/operators';
 import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
+import { copyLinkToClipboard } from '../../utils/clipboardUtils';
+import { ncIdentificationState } from './ncIdentification/ncIdentification.state';
+import { ClipboardLinkParamsType } from '../../utils/utilTypes';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -2499,20 +2502,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     copyToClipboard(): void {
-        let link = window.location.href;
-        let split = link.split("/", 3);
-        let clipboardLink = "%http%//%url%/TipQAWeb/views/home.html?state=app.nonconformance.ncidentification&ncsn=%ncsn%&businessUnit=%bu%";
-        clipboardLink = clipboardLink.replace("%http%", split[0]);
-        clipboardLink = clipboardLink.replace("%url%", split[2]);
-        clipboardLink = clipboardLink.replace("%ncsn%", this.domain.ncData.ncsn.toString());
-        clipboardLink = clipboardLink.replace("%bu%", this.domain.ncData.businessUnit);
-        var textArea = document.createElement("textarea");
-        document.body.appendChild(textArea);
-        textArea.value = clipboardLink;
-        textArea.focus();
-        textArea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textArea);
+        const ncRecord: ExtendedNonconformanceDTO = this.domain.ncData;
+        const params: ClipboardLinkParamsType = {
+            "state"        : ncIdentificationState.name,
+            "snKey"        : "ncsn",
+            "snValue"      : ncRecord.ncsn.toString(),
+            "businessUnit" : ncRecord.businessUnit
+        };
+        copyLinkToClipboard(params);
     }
 
     showNcAuditTrails(): void {
