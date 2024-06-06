@@ -440,15 +440,7 @@ public class ValidationService {
         }
         return (aValidationType.equals(ValidationType.Off)) || (aValidationType.equals(ValidationType.Disabled)) || (aValidationType.equals(ValidationType.NullAllow) && (isNull(value) || value.isEmpty()));
     }
-
-    private boolean commonValidateWithLookupFieldBlankAllowed(String value, ValidationType aValidationType) {
-        if(isNull(aValidationType)) {
-            throw new IllegalArgumentException(objToString(aValidationType, ValidationType.class));
-        }
-        boolean validationTypeAllowsNullorEmpty = aValidationType.equals(ValidationType.NullAllow) || aValidationType.equals(ValidationType.Lookup);
-        return (aValidationType.equals(ValidationType.Off)) || (aValidationType.equals(ValidationType.Disabled))
-                || (validationTypeAllowsNullorEmpty && (isNull(value) || value.isEmpty()));
-    }
+    
 
     private ResultAndMessage validateLLPartNumber(String aPartNumber, String businessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
@@ -492,7 +484,7 @@ public class ValidationService {
                 ? businessUnitService.getBusinessUnitList(aBusinessUnit)
                 : businessUnitService.getBusinessUnitListWithSession(session, aBusinessUnit);
 
-        if(commonValidateWithLookupFieldBlankAllowed(aPartNumber, aValidationType)) {
+        if(commonValidate(aPartNumber, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
 
@@ -615,7 +607,7 @@ public class ValidationService {
     public ResultAndMessage validateFactory(Session session, String aFactory, String aBusinessUnit, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aFactory, aValidationType)) {
+        if(commonValidate(aFactory, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(session, aBusinessUnit);
@@ -660,7 +652,7 @@ public class ValidationService {
     public ResultAndMessage validateLocation(Session session, String aLocation, String aBusinessUnit, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName, String useContractToLocation, String contract) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aLocation, aValidationType)) {
+        if(commonValidate(aLocation, aValidationType)) {
             resultPair.isSuccessful = true;
         } else if(StringUtils.isEmpty(aLocation)) {
             resultPair.isSuccessful = false;
@@ -697,7 +689,7 @@ public class ValidationService {
     public ResultAndMessage validateProgram(Session session, String aProgram, String aBusinessUnit, ValidationType aValidationType, String useContractToProgram, String contract, String useProjectToProgram, String project) throws SQLException {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aProgram, aValidationType)) {
+        if(commonValidate(aProgram, aValidationType)) {
             resultPair.isSuccessful = true;
         } else if(StringUtils.isEmpty(aProgram)) {
             resultPair.isSuccessful = false;
@@ -747,7 +739,7 @@ public class ValidationService {
     public ResultAndMessage validateProject(Session session, String aProject, String aBusinessUnit, ValidationType aValidationType, String useProgramToProject, String programCode) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aProject, aValidationType)) {
+        if(commonValidate(aProject, aValidationType)) {
             resultPair.isSuccessful = true;
         } else if(StringUtils.isEmpty(aProject)) {
             resultPair.isSuccessful = false;
@@ -785,7 +777,7 @@ public class ValidationService {
     public ResultAndMessage validatePartCriticality(String aPartCriticality, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aPartCriticality, aValidationType)) {
+        if(commonValidate(aPartCriticality, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
@@ -802,7 +794,7 @@ public class ValidationService {
     public ResultAndMessage validateWorkCenter(String aWorkCenter, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aWorkCenter, aValidationType)) {
+        if(commonValidate(aWorkCenter, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
@@ -839,7 +831,7 @@ public class ValidationService {
     public ResultAndMessage validateWorkOrder(String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GWorkOrders aRecord = workOrderDAO.getGWorkOrder(value, aBusinessUnit);
@@ -856,7 +848,7 @@ public class ValidationService {
     public ResultAndMessage validateOperation(String value, String aBusinessUnit, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName, String useFactoryToOperation, String factory) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else if(StringUtils.isEmpty(value)) {
             resultPair.isSuccessful = false;
@@ -914,7 +906,7 @@ public class ValidationService {
     public ResultAndMessage validateToolNumber(String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GtMaster toolRecord = toolDAO.getToolNumber(value, aBusinessUnit);
@@ -1103,7 +1095,7 @@ public class ValidationService {
     public ResultAndMessage validateSupplier(Session session, String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GVendor aRecord;
@@ -1127,7 +1119,7 @@ public class ValidationService {
 
     public ResultAndMessage validateSupplierSite(Session session, String value, String aBusinessUnit, ValidationType aValidationType, String supplierNumber) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(aBusinessUnit);
@@ -1150,7 +1142,7 @@ public class ValidationService {
     public ResultAndMessage validateReceiver(String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             RiRecord aRecord = receivingDAO.getRiRecord(aBusinessUnit, 0L, value);
@@ -1187,7 +1179,7 @@ public class ValidationService {
     public ResultAndMessage validateContract(Session session, String value, String businessUnit, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GProject aRecord;
@@ -1361,7 +1353,7 @@ public class ValidationService {
     public ResultAndMessage validateManufacturer(Session session, String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GManufacturer aRecord;
@@ -1385,7 +1377,7 @@ public class ValidationService {
     public ResultAndMessage validateCustomer(Session session, String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GCustomer aRecord = session == null
@@ -1439,7 +1431,7 @@ public class ValidationService {
     public ResultAndMessage validateFracasIdentifier(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GFracasIdentifier aRecord = fracasIdentifierDAO.getFracasIdentifier(value, aBusinessUnits);
@@ -1475,7 +1467,7 @@ public class ValidationService {
     public ResultAndMessage validateLoginidBum(Session session, String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             AcIdsBum aRecord = session == null
@@ -1517,7 +1509,7 @@ public class ValidationService {
 
     public ResultAndMessage validateProcessCode(String value, List<String> businessUnitList, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName, boolean isNcIdent) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GProcessCodes aRecord = gProcessCodesDAO.getProcessCode(value, businessUnitList, moduleName, isNcIdent);
@@ -1531,7 +1523,7 @@ public class ValidationService {
 
     public ResultAndMessage validateBinLocationCode(String value, List<String> businessUnitList, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GBinLocationCodes aRecord = gBinLocationCodesDAO.getBinLocationCode(value, businessUnitList);
@@ -1583,7 +1575,7 @@ public class ValidationService {
     }
     public ResultAndMessage validatePOWithoutPOLineAndReleaseNum(String poNumber, String businessUnit,  ValidationType aValidationType, boolean isFromInterface) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        if(commonValidateWithLookupFieldBlankAllowed(poNumber, aValidationType)) {
+        if(commonValidate(poNumber, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             RiPoLineItem aRecord;
@@ -1621,7 +1613,7 @@ public class ValidationService {
 
     public ResultAndMessage validatePO(Session session, String poNumber, Long poLine, Long releaseNum, String businessUnit, String usePOLineForSI, ValidationType aValidationType, boolean isFromInterface) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        if(commonValidateWithLookupFieldBlankAllowed(poNumber, aValidationType)) {
+        if(commonValidate(poNumber, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             if(isNullorEmpty(poNumber) || ("T".equals(usePOLineForSI) && poLine == null) || releaseNum == null) {
@@ -3054,7 +3046,7 @@ public class ValidationService {
 
     public ResultAndMessage validateLocationCode(String locateCode, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        if(commonValidateWithLookupFieldBlankAllowed(locateCode, aValidationType)) {
+        if(commonValidate(locateCode, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GLocationCodes aRecord = gLocationCodeDAO.getLocationCode(locateCode, aBusinessUnits);
@@ -3572,7 +3564,7 @@ public class ValidationService {
     public ResultAndMessage validateDeptNumber(String aDeptNumber, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aDeptNumber, aValidationType)) {
+        if(commonValidate(aDeptNumber, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
            // List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
@@ -3588,7 +3580,7 @@ public class ValidationService {
     public ResultAndMessage validateJobCode(String aJobCode, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aJobCode, aValidationType)) {
+        if(commonValidate(aJobCode, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
@@ -3604,7 +3596,7 @@ public class ValidationService {
     public ResultAndMessage validatePersonnelType(String aPersonnelType, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aPersonnelType, aValidationType)) {
+        if(commonValidate(aPersonnelType, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
@@ -3620,7 +3612,7 @@ public class ValidationService {
     public ResultAndMessage validatePersonnelId(String aPersonnelId, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aPersonnelId, aValidationType)) {
+        if(commonValidate(aPersonnelId, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             resultPair.isSuccessful = tmPersonnelDAO.validPersonnelID(aPersonnelId);
@@ -3636,7 +3628,7 @@ public class ValidationService {
     public ResultAndMessage validatePersonnelClass(String aPersonnelClass, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aPersonnelClass, aValidationType)) {
+        if(commonValidate(aPersonnelClass, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
@@ -3652,7 +3644,7 @@ public class ValidationService {
     public ResultAndMessage validateTrainingType(String aTrainingType, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aTrainingType, aValidationType)) {
+        if(commonValidate(aTrainingType, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
@@ -3668,7 +3660,7 @@ public class ValidationService {
     public ResultAndMessage validateWorkShift(String aWorkShift, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aWorkShift, aValidationType)) {
+        if(commonValidate(aWorkShift, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
@@ -3684,7 +3676,7 @@ public class ValidationService {
     public ResultAndMessage validateTrainingMethod(String aTrainingMethod, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aTrainingMethod, aValidationType)) {
+        if(commonValidate(aTrainingMethod, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
@@ -3700,7 +3692,7 @@ public class ValidationService {
     public ResultAndMessage validateRoomSetup(String aRoomSetup, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aRoomSetup, aValidationType)) {
+        if(commonValidate(aRoomSetup, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
@@ -3716,7 +3708,7 @@ public class ValidationService {
     public ResultAndMessage validateSurveyFreq(String aSurveyFollowUp, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aSurveyFollowUp, aValidationType)) {
+        if(commonValidate(aSurveyFollowUp, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
@@ -3732,7 +3724,7 @@ public class ValidationService {
     public ResultAndMessage validateSkillClassification(String aSkillClassification, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aSkillClassification, aValidationType)) {
+        if(commonValidate(aSkillClassification, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
