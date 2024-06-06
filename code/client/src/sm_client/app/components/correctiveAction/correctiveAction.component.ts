@@ -176,6 +176,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.caTypeListGridHelper = new GridHelper(this.angularDataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeGrid.getGridInstance())
         this.caSubscriptionListGridConfig = this.getCaSubscriptionGridConfig();
         this.setEditorConfigDocRev();
+        this.auditTrailComponent.loadComponent();
     }
 
 	getPwadmin (): Promise<any> {
