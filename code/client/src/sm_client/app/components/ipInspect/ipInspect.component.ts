@@ -407,18 +407,17 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         super.onDestroy();
     }
 
-    // TODO: Need Check back before migration delivery
     checkAndInitiateCreation() {
-        // let url = new URL(window.location.href);
-        // if (url && url.searchParams && url.searchParams.get("state"))  {
-        //     let stateName = url.searchParams.get("state");
-        //     if (stateName.includes("app.ipinspect.ipinspectlist") && this.parentScope && this.name == 'ipInspectList' && !this.domain.ignoreUrl) {
-        //         this.parentScope.createIPInspect();
-        //         this.domain.ignoreUrl = true;
-        //     }
-        // } else if (this.parentScope && !objectIsEmpty(this.userData.userParameters)) {
-        //     this.parentScope.createIPInspect();
-        // }
+        let url = new URL(window.location.href);
+        if (url && url.searchParams && url.searchParams.get("state"))  {
+            let stateName = url.searchParams.get("state");
+            if (stateName.includes("app.ipinspect.ipinspectlist") && this.name == 'ipInspectList' && !this.domain.ignoreUrl) {
+                this.createIPInspect();
+                this.domain.ignoreUrl = true;
+            }
+        } else if (!objectIsEmpty(this.userData.userParameters)) {
+            this.createIPInspect();
+        }
     }
 
     getIpPwAdmin () {
@@ -971,26 +970,26 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         return pnProm;
     }
 
-    loadHeaderAndLayout() {
-        this.loadCreateUILayout ().then(() => {
-            this.headerText();
-            showModal(this.domain.ipCreateModal.nativeElement);
-            $('#typeCode').trigger('focus');
-            $('#typeCode').trigger('select');
-        });
+    async loadHeaderAndLayout() {
+        await this.loadCreateUILayout();
+        this.headerText();
+        showModal(this.domain.ipCreateModal.nativeElement);
     }
 
     openCreateIpModalForStandaloneIP() {
         this.isInitiating = false;
         this.setDataForNewRecord();
+        let uiLoadPromise = Promise.resolve();
         if (!this.newRec.autoCreateIp) {
-            this.loadHeaderAndLayout();
+            uiLoadPromise = this.loadHeaderAndLayout();
         } else {
             this.createUiFields();
             let combinedArrayOfAllSection = [ this.createView ];
             this.lookUpCreateElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
         }
-        this.getSerialNumbersData();
+        Promise.all([uiLoadPromise, this.getSerialNumbersData()]).then(() => {
+            this.doFocusAndHighlight('typeCode');
+        });
     }
 
 
@@ -1795,11 +1794,13 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-    createIpCancel() {
-        this.preventIpTypeValiadtion = true;
-        TipAttachmentBarComponent.cancelAttachmentBars(this.allCreateAttachmentBars).then(() => {
-            this.isInitiating = false;
-        });
+    createIpCancel(event: MouseEvent): void {
+        if (event.button === 0) {
+            this.preventIpTypeValiadtion = true;
+            TipAttachmentBarComponent.cancelAttachmentBars(this.allCreateAttachmentBars).then(() => {
+                this.isInitiating = false;
+            });
+        }
     }
 
     updateRecordsToElementsRelation() {
