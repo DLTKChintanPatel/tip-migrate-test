@@ -4327,10 +4327,10 @@ public class InspectionDAO extends BaseDAO {
 
     }
 
-    public List<IpType> getIpTypeList(String typeCode, String typeDesc, List<String> businessUnitList) {
+    public List<IpType> getIpTypeList(String typeCode, String typeDesc, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orders = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if (StringUtils.isNotEmpty(typeCode)) {
             if (typeCode.contains("%") || typeCode.contains("_")) {

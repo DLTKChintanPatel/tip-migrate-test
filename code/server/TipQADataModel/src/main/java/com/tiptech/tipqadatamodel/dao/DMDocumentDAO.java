@@ -2716,6 +2716,7 @@ public class DMDocumentDAO extends BaseDAO {
                     + " DM_CHILD_DOCS.REASON_MODIFIED, DM_CHILD_DOCS.CHILD_USE_GROUP, DM_CHILD_DOCS.OWNED_BY_PARENT \n"
                     + " FROM DM_CHILD_DOCS LEFT JOIN DM_DOCUMENT \n"
                     + " ON DM_CHILD_DOCS.CHILD_DMSN = DM_DOCUMENT.DMSN \n"
+                    + " AND DM_CHILD_DOCS.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n"
                     + " WHERE DM_CHILD_DOCS.DMSN = :parentDmsn \n"
                     + " AND DM_CHILD_DOCS.BUSINESS_UNIT IN (:businessUnitList)");
 

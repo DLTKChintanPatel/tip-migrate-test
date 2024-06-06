@@ -2118,6 +2118,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.loadPartNumberRecord(groupManagementInfo);
         this.customCalcNeedToBeSaved = false;
         this.domain.currentSelectedBatchIndex = 0;
+        this.isNcWorkFlowResolved = false;
         //Load custom data capture elements
         let promise1: Promise<void> = this.loadCustomElementsAndUiLayout(groupManagementInfo, true);
         let promise2: Promise<number|void> = this.loadSnTransHist(groupManagementInfo);
@@ -12321,7 +12322,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "workOrder":        this.domain.selectedWorkOrderData.workOrder,
             "stepOrder":        this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
             "stepOrderSub":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-            "operationCode":    this.domain.currentOperationInfo.woOperationStepRecord.operationCode
+            "operationCode":    this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+            "resolvedBy":       "",
+            "dateResolved":     "",
+            "dateCreated":      "",
+            "revisedBy":        "",
+            "dateRevised":      ""
         };
         this.actionItemText = null;
         this.resolutionText = null;

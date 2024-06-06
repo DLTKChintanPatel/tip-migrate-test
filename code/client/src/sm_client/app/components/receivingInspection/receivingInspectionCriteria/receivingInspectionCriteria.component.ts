@@ -224,6 +224,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.inspectionImage = this.transparentImage;
         this.toolNumEntry = { "toolNum": "", "toolNumDesc": "", "toolBeingValidated": false }; //Tool entered on record tools dialog
         this.currentModifiedRICriteriaPKList = [];
+        this.userAcceptedWarnings = [];
 
         this.firstLoad = true;
         this.setEditingStatus()
@@ -2752,6 +2753,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             this.unlockRecord(this.domain.currentSelectedRI.risn);
                         }
                         this.isInAutoAcceptMode = false;
+                        this.userAcceptedWarnings = [];
                         this.loadInspectionData();
                     }
                 });
@@ -2773,7 +2775,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         } else {
             this.validData = true;
             this.domain.savedDataConfirmMsgs = [];
-            this.userAcceptedWarnings = [];
 
             let str = "";
             let errorMsg = "";
@@ -2822,6 +2823,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     this.userAcceptedWarnings.push(this.domain.focusId);
                     this.domain.savedDataConfirmMsgs.splice(0, 1); //Delete first record
                     this.showNextCriteriaWarningMessage(rowData);
+                } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                    this.userAcceptedWarnings = [];
                 }
             });
         } else {

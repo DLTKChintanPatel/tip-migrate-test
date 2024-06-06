@@ -62,6 +62,8 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     index: number;
     lookUpParams: any = {};
     isApplied: boolean;
+    // We use a negative placeholderGroupId to uniquely track the order of newly added steps, ensuring they don't conflict with the group ids of already saved steps.
+    placeholderGroupId: number = -1;
 
     @ViewChild(GridComponent) woOpStepGridComponent: GridComponent;
 
@@ -236,7 +238,8 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             "textEdited":             false,
             "planApprovalStatus":     "APPROVED",
             "mfgPercentageCmplt":     0,
-            "stepQty":                this.domain.selectedListRow.orderQty
+            "stepQty":                this.domain.selectedListRow.orderQty,
+            "groupId":                this.placeholderGroupId--
         };
         this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
         if (this.selectedStepIndex > this.opStepListGridData.length) {
@@ -308,24 +311,37 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         }
     }
 
-    updateSaveStepsList(selectedStep: WoOpStepResultTextDTO): void {
-        if(selectedStep.RStatus == "A"){
-            for( let i = 0; i < this.updatedOpSteps.length; i++) { 
-                if (this.updatedOpSteps[i].stepOrder == selectedStep.stepOrder && this.updatedOpSteps[i].stepOrderSub == selectedStep.stepOrderSub
-                    && this.updatedOpSteps[i].operationCode == selectedStep.operationCode && this.updatedOpSteps[i].RStatus == "I") { 
-                    this.updatedOpSteps.splice(i, 1);
-                }
-            }
-        }
-        
+    updateSaveStepsList(selectedStep: WoOpStepResultTextDTO): void {      
         if (this.opNewRecord) {
-            this.updatedOpSteps.push(lodash.cloneDeep(selectedStep));
+            let isAlreadyInStashes: boolean = false;
+            for (let i = 0; i < this.updatedOpSteps.length; i++) {
+                if (this.updatedOpSteps[i].stepOrder == selectedStep.stepOrder && this.updatedOpSteps[i].stepOrderSub == selectedStep.stepOrderSub) { 
+                        // If an user deletes an existing step order relation and before hitting Apply adds another row with same unique combination (same step order and step order sub)
+                        // then we can just merge these two operations to a single row like an update works. - ticket-2135279
+                        let mergedStep: WoOpStepResultTextDTO = {
+                            ...selectedStep,
+                            gworkOrderOperStepsPk:  this.updatedOpSteps[i].gworkOrderOperStepsPk,
+                            stepSn:                 this.updatedOpSteps[i].stepSn,
+                            groupId:                this.updatedOpSteps[i].groupId,
+                        }
+
+                        this.updatedOpSteps[i] = mergedStep;
+                        isAlreadyInStashes = true;
+                        break;
+                    }
+            }
+            if (isAlreadyInStashes == false) {
+                this.updatedOpSteps.push(lodash.cloneDeep(selectedStep));
+            }            
         } else {
             let recordAdded = false;
             for (let i = 0; i < this.updatedOpSteps.length; i++) {
-                if (this.updatedOpSteps[i].stepOrder == selectedStep.stepOrder && this.updatedOpSteps[i].stepOrderSub == selectedStep.stepOrderSub
-                    && this.updatedOpSteps[i].operationCode == selectedStep.operationCode) {
-                    this.updatedOpSteps[i] = lodash.cloneDeep(selectedStep);
+                if (this.updatedOpSteps[i].groupId == selectedStep.groupId) {
+                    if (selectedStep.groupId < 0 && selectedStep.RStatus == "I") {
+                        this.updatedOpSteps.splice(i, 1);
+                    } else {
+                        this.updatedOpSteps[i] = lodash.cloneDeep(selectedStep);
+                    }
                     recordAdded = true;
                     break;
                 }
@@ -431,6 +447,11 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         }
         
         if (allowSave == true) {
+            this.updatedOpSteps.forEach(step => {
+                if (step.groupId < 0) {
+                    step.groupId = 0;
+                }
+            });
             let params: SaveWorkOrderDataRequestDTO = {
                 "businessUnit":         this.userData.businessUnit,
                 "isNew":                false,
@@ -482,6 +503,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                         this.updatedOpSteps = [];
                         this.opRecordedEdited = false;
                         this.isApplied = true;
+                        this.placeholderGroupId = -1;
                     }
                 });
         }
@@ -506,6 +528,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.opNewRecord = false;
         this.opRecordedEdited = false;
         this.opStepListGridData = [];
+        this.placeholderGroupId = -1;
         this.loadData();
     }
 

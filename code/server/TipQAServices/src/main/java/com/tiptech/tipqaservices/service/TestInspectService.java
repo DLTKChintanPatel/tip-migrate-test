@@ -715,8 +715,8 @@ public class TestInspectService {
             reqSnSetup.setRevisedBy(userInfo.getLoginId());
             reqSnSetup.setSnsetupSn(snsetupSn + 1);
             snSetupDAO.saveSnSetup(session, reqSnSetup);
-            response.setSnSetupRecord(reqSnSetup);
         }
+        response.setSnSetupRecord(reqSnSetup);
         return response;
     }
 
