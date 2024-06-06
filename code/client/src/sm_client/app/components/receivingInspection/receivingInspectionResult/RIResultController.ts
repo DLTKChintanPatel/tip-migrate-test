@@ -74,7 +74,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     setRIResultScreenViewOnly: Function; //setScreenViewOnly
     getAllAttachmentBarSettings: Function;
     initializeFaiCompleteGrid: Function;
-    failedInventory: ElementRef;
+    @ViewChild("failedInventory") failedInventory: ElementRef;
     @ViewChild("faiCompletionModal") faiCompletionModal: ElementRef;
     scopeMemoTextEditor: DxHtmlEditorComponent;
     inventoryGridConfig: TipGridConfig<AssociatedInventoryRecordDTO>;
@@ -970,7 +970,9 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
         this.updateSiteCode();
         showModal(this.faiCompletionModal.nativeElement);
-        this.scopeMemoTextEditor.instance.repaint();
+        if (lodash.get(this, 'scopeMemoTextEditor.instance', null)) {
+            this.scopeMemoTextEditor.instance.repaint();
+        }
     }
 
     updateSiteCode () {
@@ -1170,7 +1172,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     this.warningMessage = this.getVariMessage(data.message);
                     this.inventoryGridConfig = this.getInventoryGridConfig();
                     this.inventoryGridData = data.inventoryList;
-                    // angular.element('#failedInventory').modal('show');
                     showModal(this.failedInventory.nativeElement);
                     params.riRecord.dateInsp = moment(params.riRecord.dateInsp, "MM/DD/YYYY HH:mm:ss").toDate();
                     params.riRecord.dateCreated = moment(params.riRecord.dateCreated, "MM/DD/YYYY HH:mm:ss").toDate();
