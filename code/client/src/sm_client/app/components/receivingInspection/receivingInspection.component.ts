@@ -440,7 +440,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     integrateInventory() {
         return new Promise((resolve, reject) => {
-            if (this.domain.riSetup.promptToAssociateInventory == 'F' || this.domain.integrationPromptShown) {
+            if (this.domain.riSetup.promptToAssociateInventory != 'T' || this.domain.integrationPromptShown) {
                 resolve("");
             } else {
                 //Some reason riinventorymaster constructor is not getting call before calling openRIInventoryMasterModal
