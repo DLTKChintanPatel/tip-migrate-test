@@ -934,23 +934,7 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "setCellValue": function ( rowData, value, currentRowData ) {
-                    let newValue;
-                    if (rowData.operationStatus  && rowData.operationStatus == "W") {
-                        if (rowData.launchExternalType == "P") {
-                            newValue = lang["PARENT_OPERATION"];
-                        } else {
-                            newValue = lang["WAITING"];
-                        }
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "S") {
-                        newValue = lang["STARTED"];
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "C") {
-                        newValue = lang["COMPLETED"];
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
-                        newValue = lang["ALTERNATE"];
-                    }
-                    this.defaultSetCellValue( rowData, newValue, currentRowData );
-                }
+                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
             },
             {
                 "alignment": 'center',
@@ -2497,23 +2481,7 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang['OPERATION_STATUS'],
-                "setCellValue": function ( rowData, value, currentRowData ) {
-                    let newValue;
-                    if (rowData.operationStatus  && rowData.operationStatus == "W") {
-                        if (rowData.launchExternalType == "P") {
-                            newValue = lang["PARENT_OPERATION"];
-                        } else {
-                            newValue = lang["WAITING"];
-                        }
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "S") {
-                        newValue = lang["STARTED"];
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "C") {
-                        newValue = lang["COMPLETED"];
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
-                        newValue = lang["ALTERNATE"];
-                    }
-                    this.defaultSetCellValue( rowData, newValue, currentRowData );
-                }
+                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
             },
             {
                 "alignment": 'center',
@@ -2780,23 +2748,7 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "setCellValue": function ( rowData, value, currentRowData ) {
-                    let newValue;
-                    if (rowData.operationStatus  && rowData.operationStatus == "W") {
-                        if (rowData.launchExternalType == "P") {
-                            newValue = lang["PARENT_OPERATION"];
-                        } else {
-                            newValue = lang["WAITING"];
-                        }
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "S") {
-                        newValue = lang["STARTED"];
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "C") {
-                        newValue = lang["COMPLETED"];
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
-                        newValue = lang["ALTERNATE"];
-                    }
-                    this.defaultSetCellValue( rowData, newValue, currentRowData );
-                }
+                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
             },
             {
                 "alignment": 'center',
@@ -2828,23 +2780,7 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "setCellValue": function ( rowData, value, currentRowData ) {
-                    let newValue;
-                    if (rowData.operationStatus  && rowData.operationStatus == "W") {
-                        if (rowData.launchExternalType == "P") {
-                            newValue = lang["PARENT_OPERATION"];
-                        } else {
-                            newValue = lang["WAITING"];
-                        }
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "S") {
-                        newValue = lang["STARTED"];
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "C") {
-                        newValue = lang["COMPLETED"];
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
-                        newValue = lang["ALTERNATE"];
-                    }
-                    this.defaultSetCellValue( rowData, newValue, currentRowData );
-                }
+                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
             },
             {
                 "alignment": 'center',
@@ -2911,5 +2847,24 @@ export class ShopFloorExecutionService {
             },
         ];
         return columns;
+    }
+
+    calculateOperationStatusCellDislayValue(rowData: any, lang: Map<string, string>) {
+        let newValue;
+        if (rowData.operationStatus  && rowData.operationStatus == "W") {
+            if (rowData.launchExternalType == "P") {
+                newValue = lang["PARENT_OPERATION"];
+            } else {
+                newValue = lang["WAITING"];
+            }
+        } else if (rowData.operationStatus  && rowData.operationStatus == "S") {
+            newValue = lang["STARTED"];
+        } else if (rowData.operationStatus  && rowData.operationStatus == "C") {
+            newValue = lang["COMPLETED"];
+        } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
+            newValue = lang["ALTERNATE"];
+        }
+        
+        return newValue;
     }
 }

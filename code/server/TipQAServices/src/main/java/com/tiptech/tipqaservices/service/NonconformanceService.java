@@ -3220,6 +3220,7 @@ public class NonconformanceService {
         String newNcRev = StringHelper.IncRevLetter(fetched.getNcRev());
         fetched.setNcStatus(newNcStatus);
         fetched.setNcRev(newNcRev);
+        fetched.setPartExtendedCost(fetched.getNcQtyNc().multiply(fetched.getNcPnCost()));
         String whoResp = null;
 
 
