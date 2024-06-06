@@ -50,7 +50,7 @@
                 <!-- <button id='nonconformanceButton9' class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button> -->
                 <button id='nonconformanceButton10' class="btn" title="Save" [disabled]="!saveOrCancelData()" (click)="saveData()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='nonconformanceButton11' class="btn" title="Cancel" [disabled]="!saveOrCancelData()" (mousedown)="cancelChanges()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button id='nonconformanceButton12' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showNcAuditTrails()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
+                <button id='nonconformanceButton12' class="btn" title="{{vari[0].AUDIT_TRAIL}}" (click)="showNcAuditTrails()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
                 <button id='nonconformanceButton13' class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
             <br><br>

@@ -163,7 +163,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         this.cmTypeListGridHelper = new GridHelper(this.angularDataService, this.cmTypeListGridContainer, this.cmTypeListConfigGenericName, this.cmTypeGrid.getGridInstance());
         this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
         this.cmTypeListGridConfig = this.getCmTypeListGridConfig();
-        this.setEditorConfigDocRev()
+        this.setEditorConfigDocRev();
+        this.auditTrailComponent.loadComponent();
     }
 
     showAuditTrail(): void {
