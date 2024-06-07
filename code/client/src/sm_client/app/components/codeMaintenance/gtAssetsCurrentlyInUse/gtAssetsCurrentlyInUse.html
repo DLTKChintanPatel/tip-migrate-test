@@ -18,6 +18,7 @@
                     <div class="col-md-6">
                         <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
                         <tip-date-field
+                            [elementId]="'dateTakenFromId'"
                             className="form-control" 
                             min="1900-01-01"
                             max="9999-12-31"
@@ -29,6 +30,7 @@
                     <div class="col-md-6">
                         <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
                         <tip-date-field
+                            [elementId]="'dateTakenToId'"
                             className="form-control" 
                             min="1900-01-01"
                             max="9999-12-31"
@@ -76,6 +78,7 @@
                     <div class="col-md-6">
                         <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
                         <tip-date-field
+                            [elementId]="'dateOfShipperDocFromId'"
                             className="form-control" 
                             min="1900-01-01"
                             max="9999-12-31"
@@ -88,6 +91,7 @@
                     <div class="col-md-6">
                         <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
                         <tip-date-field
+                            [elementId]="'dateOfShipperDocToId'"
                             className="form-control" 
                             min="1900-01-01"
                             max="9999-12-31"
@@ -105,6 +109,7 @@
                     <div class="col-md-6">
                         <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
                         <tip-date-field
+                            [elementId]="'dateOfShipperDocDueFromId'"
                             className="form-control" 
                             min="1900-01-01"
                             max="9999-12-31"
@@ -117,6 +122,7 @@
                     <div class="col-md-6">
                         <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
                         <tip-date-field
+                            [elementId]="'dateOfShipperDocDueToId'"
                             className="form-control" 
                             min="1900-01-01"
                             max="9999-12-31"

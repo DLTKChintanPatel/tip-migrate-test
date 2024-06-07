@@ -20,6 +20,7 @@
                     <div class="col-md-6">
                         <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
                         <tip-date-field 
+                            [elementId]="'maintenanceDateFromId'"
                             type="date"
                             className="form-control" 
                             max='9999-12-31'
@@ -31,6 +32,7 @@
                     <div class="col-md-6">
                         <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
                         <tip-date-field 
+                            [elementId]="'maintenanceDateToId'"
                             type="date"
                             className="form-control" 
                             max='9999-12-31'
