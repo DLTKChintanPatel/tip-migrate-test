@@ -1,7 +1,7 @@
 // LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { NotificationService } from '../../common/notification/notification.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from './nonconformance.domain';
@@ -65,6 +65,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
 import { NonconformanceTaskLoadRequestDTO } from '../../common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model';
 import { map } from 'rxjs/operators';
 import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
+import { buildfailedOpCode } from '../../utils/tipUtils';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -193,6 +194,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     purchasingDetailsData: PurchasingDetailReceipt[];
     ncData: NonconformanceDTO;
     ncTaskPlanGridData: any;
+    priorOpNotCompletedMsg: string;
+    failedOpCodeList: any[];
+    @ViewChild('incompleteOpModal') incompleteOpModal: ElementRef;
+    incompleteOpCodeGridId: string;
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
@@ -324,6 +329,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.dataModified();
         });
         this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.NC_5_WHY_POPUP_TITLE;
+        this.incompleteOpCodeGridId = "incompleteOpModal";
     }
     
     ngAfterViewInit() {
@@ -1099,7 +1105,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     createNc(): void {
         if (this.domain.isShopFloorNc) {
-            this.checkClockOn();
+            this.checkClockOnAndPriorOperations();
         } else {
             this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainer, this.ncTypeGrid, this.ncTypeListGridHelper);
             let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
@@ -3358,5 +3364,45 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 this.domain.dispatchEvent("NC_RECORD_PROCESS");
             });
         }
+    }
+
+    checkClockOnAndPriorOperations() {
+        let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
+        if ( priorOpCompleted ) {
+            this.priorOpNotCompletedMsg = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
+            showModal(this.incompleteOpModal.nativeElement);
+            return;
+        }
+        this.checkClockOn();
+    }
+
+    priorStepOrdersIncomplete ( row, gridData ) {
+        let response = null;
+        this.failedOpCodeList = [];
+        if ( row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" ) {
+            let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
+            for ( let i = 0;i < selectedRowIndex;i++ ) {
+                if (this.isIncompletePriorStepOrder(gridData[i], gridData)
+                && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp && row.stepOrder != gridData[i].stepOrder)) {
+                    response = gridData[i].operationCode;
+                    this.failedOpCodeList.push(buildfailedOpCode(gridData[i]));
+                }
+            }
+        }
+        return response;
+    }
+
+    isIncompletePriorStepOrder(operationStep, operationStepList) {
+        return (!this.isAlternateGroupComplete(operationStep, operationStepList) && (operationStep.operationStatus != "C"
+                && operationStep.launchExternalType != "P") && !(operationStep.altOperation == 'Y' && isNullOrEmpty(operationStep.alternateGrp)));
+    }
+
+    isAlternateGroupComplete(operationStep, operationStepList) {
+        let alternateGrp = operationStep.alternateGrp;
+        if (alternateGrp === null || alternateGrp === undefined) {
+            return false;
+        }
+        let completedAlternateOperation = operationStepList.find(operation => operation.alternateGrp === alternateGrp && operation.stepOrder != operationStep.stepOrder  && operation.operationStatus === "C");
+        return !!completedAlternateOperation;
     }
 }
