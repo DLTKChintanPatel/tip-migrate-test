@@ -24,7 +24,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { isNullOrEmptyString, objectIsEmpty } from "../../../utils/objectUtils";
+import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from "../../../utils/objectUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -526,7 +526,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     isValidOperationStepIndex(selectedOperationStepIndex, gridDataLengh): boolean {
-        return selectedOperationStepIndex != null && selectedOperationStepIndex != undefined && selectedOperationStepIndex >= 0 && selectedOperationStepIndex < gridDataLengh;
+        return !isNullOrUndefined(selectedOperationStepIndex) && selectedOperationStepIndex >= 0 && selectedOperationStepIndex < gridDataLengh;
     }
 
     activate() {
