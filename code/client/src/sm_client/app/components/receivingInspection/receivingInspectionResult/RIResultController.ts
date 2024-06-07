@@ -1415,7 +1415,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         return deferred.promise;
     }
 
-    loadCriteriaData() {
+     loadCriteriaData() {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "risn":         this.domain.currentSelectedRI.risn
@@ -1433,9 +1433,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         });
     }
 
-    generateNc() {
+    async generateNc() {
         let self = this;
-        this.loadCriteriaData().then(() => {
+        let promise = await this.loadCriteriaData();
+        Promise.all(promise).then(() => {
             let promiseList = [];
             this.failedCriteriaListGridData = [];
             for (let row of this.domain.actualCriteriaGridData) {
@@ -1443,7 +1444,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     this.failedCriteriaListGridData.push(row);
                 }
             }
-
+          
             if (this.failedCriteriaListGridData.length === 0) {
                 this.messageDialogBoxService.show(this.vari[0].UNABLE_TO_GENERATE_A_NONCONFORMANCE_WITHOUT_A_FAILED_CRITERIA, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
