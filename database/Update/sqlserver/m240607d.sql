@@ -3,9 +3,9 @@
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
     date: 06/07/2024
-    versions: 10.18
+    versions: 10.18.2
     issue: 2159155
-    desc: Add index
+    desc: Add unique index CA_6M_POPUP_CODES_REL_PK ON CA_6M_POPUP_CODES_REL table
 */
 
 DECLARE @filename varchar(10)
@@ -15,7 +15,7 @@ DECLARE @cname  NVARCHAR(128)
 select @filename = 'm240607d'
 DECLARE @dupKey int
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18.2';
 if @res = 1
 	Begin
 	  PRINT 'skipped ' + @filename 
