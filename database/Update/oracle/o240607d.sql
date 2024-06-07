@@ -2,9 +2,9 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 02/20/2024
+       date: 06/07/2024
     versions: 10.18
-      issue: 2020073
+      issue: 2159155
        desc: Add index and update a column
 */
 
@@ -21,6 +21,7 @@ DECLARE
   table_not_exists EXCEPTION;
   already_not_null EXCEPTION;
   no_data_found EXCEPTION;
+  duplicate_keys_found EXCEPTION;
   PRAGMA EXCEPTION_INIT(no_data_found, 100);
   PRAGMA EXCEPTION_INIT(already_not_null, -1442);
   PRAGMA EXCEPTION_INIT(table_not_exists, -942);
@@ -28,8 +29,9 @@ DECLARE
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
   PRAGMA EXCEPTION_INIT(column_list_indexed, -1408);
+  PRAGMA EXCEPTION_INIT(duplicate_keys_found, -1452);
 BEGIN
-  filename := 'o240220a';
+  filename := 'o240607d';
   res := update_begin_step(filename, '10.18');
   if res = 1 then
     Begin
@@ -67,6 +69,8 @@ BEGIN
 		NULL;
 	WHEN column_list_indexed THEN
 		NULL;
+	WHEN duplicate_keys_found THEN
+		RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. CA_6M_POPUP_CODES_REL table has multiple records for CA_6M_POPUP_PK, G_DLL_CODES_PK combination. This cannot be corrected by the script and need user intervention to manually correct.');
 	END;
 
 	  

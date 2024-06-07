@@ -2,9 +2,9 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-    date: 02/20/2024
+    date: 06/07/2024
     versions: 10.18
-    issue: 2020073
+    issue: 2159155
     desc: Add index
 */
 
@@ -12,7 +12,8 @@ DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
 DECLARE @cname  NVARCHAR(128)
-select @filename = 'm240220a'
+select @filename = 'm240607d'
+DECLARE @dupKey int
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1
@@ -62,9 +63,18 @@ Begin
     set @ex = dbo.indexExists('CA_6M_POPUP_CODES_REL', 'CA_6M_POPUP_CODES_REL_PK');
     if @ex < 1
     begin
-		CREATE UNIQUE INDEX CA_6M_POPUP_CODES_REL_PK ON CA_6M_POPUP_CODES_REL ( CA_6M_POPUP_PK, G_DLL_CODES_PK );
+		SELECT @dupKey = COUNT(*)
+		FROM (
+		SELECT COUNT(*) as counts FROM CA_6M_POPUP_CODES_REL  GROUP BY CA_6M_POPUP_PK, G_DLL_CODES_PK
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+		IF @dupKey > 0
+			begin
+				THROW 50001, 'Cannot CREATE UNIQUE INDEX. CA_6M_POPUP_CODES_REL table has multiple records for CA_6M_POPUP_PK, G_DLL_CODES_PK combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+			end;
+        CREATE UNIQUE INDEX CA_6M_POPUP_CODES_REL_PK ON CA_6M_POPUP_CODES_REL ( CA_6M_POPUP_PK, G_DLL_CODES_PK );
     end;
-
+   
 
 	------------------------------ END
 	
