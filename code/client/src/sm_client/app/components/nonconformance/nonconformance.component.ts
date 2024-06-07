@@ -3367,8 +3367,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     checkClockOnAndPriorOperations() {
-        let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
-        if ( priorOpCompleted ) {
+        let priorOpNotCompleted = this.priorStepOrdersIncomplete(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData);
+        if (priorOpNotCompleted) {
             this.priorOpNotCompletedMsg = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
             showModal(this.incompleteOpModal.nativeElement);
             return;
@@ -3376,14 +3376,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.checkClockOn();
     }
 
-    priorStepOrdersIncomplete ( row, gridData ) {
+    priorStepOrdersIncomplete (row, gridData) {
         let response = null;
         this.failedOpCodeList = [];
-        if ( row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" ) {
+        if (row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T") {
             let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
-            for ( let i = 0;i < selectedRowIndex;i++ ) {
+            for (let i = 0;i < selectedRowIndex;i++) {
                 if (this.isIncompletePriorStepOrder(gridData[i], gridData)
-                && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp && row.stepOrder != gridData[i].stepOrder)) {
+                && !(row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp && row.stepOrder != gridData[i].stepOrder)) {
                     response = gridData[i].operationCode;
                     this.failedOpCodeList.push(buildfailedOpCode(gridData[i]));
                 }
@@ -3399,7 +3399,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     isAlternateGroupComplete(operationStep, operationStepList) {
         let alternateGrp = operationStep.alternateGrp;
-        if (alternateGrp === null || alternateGrp === undefined) {
+        if (isNullOrUndefined(alternateGrp)) {
             return false;
         }
         let completedAlternateOperation = operationStepList.find(operation => operation.alternateGrp === alternateGrp && operation.stepOrder != operationStep.stepOrder  && operation.operationStatus === "C");
