@@ -17,6 +17,7 @@ public class CmProcessStatusRequestDTO extends BaseRequestDTO {
     private String approvalOrLoginId;
     private String cmWhoResp;
     private Boolean forceLoginidUse;
+    private Boolean isCreateApprovalGroup;
 
     public long getCmsn() {
         return cmsn;
@@ -104,6 +105,14 @@ public class CmProcessStatusRequestDTO extends BaseRequestDTO {
 
     public void setForceLoginidUse(Boolean forceLoginidUse) {
         this.forceLoginidUse = forceLoginidUse;
+    }
+
+    public Boolean getIsCreateApprovalGroup() {
+        return isCreateApprovalGroup;
+    }
+
+    public void setIsCreateApprovalGroup(Boolean isCreateApprovalGroup) {
+        this.isCreateApprovalGroup = isCreateApprovalGroup;
     }
 
     private List<CmAppr> cmApprList;

@@ -442,6 +442,9 @@ export class ReassigneeFindFormComponent implements OnInit {
             case "CA_APPROVALS_NO_DEFAULT":
                 this.funcModule = "CA";
                 break;
+            case "CM_APPROVAL":
+                this.funcModule = "CM";
+                break;
             default:
                 this.funcModule = this.fromModuleScreen;
                 break;
@@ -817,6 +820,12 @@ export class ReassigneeFindFormComponent implements OnInit {
                         } else {
                             this.parentScope.createCHApprovalGroup(this.newWhoResp, this.newWhoResp);
                         }
+                    } else if (this.fromModuleScreen == "CM_APPROVAL") {
+                        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                            this.getAppIds();
+                        } else {
+                            this.parentScope.createCMApprovalGroup(this.newWhoResp, this.newWhoResp);
+                        }
                     }
                 } else if (this.parentScope.addApprovalGrp) {
                     if (this.fromModuleScreen == "CA_APPROVALS" || this.fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") {
@@ -840,7 +849,11 @@ export class ReassigneeFindFormComponent implements OnInit {
                     } else if (this.fromModuleScreen == "FME_APPROVAL") {
                         this.parentScope.createFmeApprovalGroup(this.newWhoResp);
                     } else if (this.fromModuleScreen == "CM_APPROVAL") {
-                        this.parentScope.createCmApprovalGroup(this.newWhoResp);
+                        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                            this.getAppIds();
+                        } else {
+                            this.parentScope.createCMApprovalGroup(this.newWhoResp, this.newWhoResp);
+                        }
                     } else if (this.fromModuleScreen == "RSK_APPROVAL") {
                         this.parentScope.createRskApprovalGroup(this.newWhoResp);
                     }
@@ -1162,6 +1175,11 @@ export class ReassigneeFindFormComponent implements OnInit {
                     break;
                 case "RI_ASSIGN":
                     this.parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
+                    break;
+                case "CM_APPROVAL":
+                    if (this.parentScope.addApprovalGrp || this.parentScope.isCreateApprovalGroup) {
+                        this.parentScope.createCMApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
+                    }
                     break;
                 default:
                     this.reassign();
