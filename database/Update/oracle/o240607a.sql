@@ -14,7 +14,7 @@ DECLARE
   column_not_exists EXCEPTION;  
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
   table_not_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_not_exists, -00942);
+  PRAGMA EXCEPTION_INIT(column_not_exists, -942);
 	
 BEGIN
   filename := 'o240607a';
