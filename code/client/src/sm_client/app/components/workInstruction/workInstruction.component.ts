@@ -512,11 +512,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.angularDataService.getWorkinstructionListForWorkOrder( params ).pipe(map(res => res.body))
             .subscribe( data => {
                 $log.info( 'workInstruction: ', data );
-                if ( data.data.message ) {
+                if ( data.message ) {
                     this.warningMessage = data.data.message;
                     showModal( '#generalWorkInstructionWarningModal' );
                 } else {
-                    this.domain.workInstructions.specificInstructionList = data.data.specInstructionList;
+                    this.domain.workInstructions.specificInstructionList = data.specInstructionList;
                 }
             } );
     }
@@ -580,7 +580,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         this.handleUpdatedWorkOrders(data.approvedWorkOrders);
                         lodash.merge(this.domain.workInstructions.selectedWo, data.workOrder);
                         this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
-                        this.getWoStepRelation(this.domain.workInstructions.selectedWo);
+                        this.getWoStepRelation(this.domain.workInstructions.selectedWo, true);
                         this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
                         this.setHeader();
                         this.domain.screenIsViewOnly = false;
@@ -638,7 +638,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 } else {
                     this.domain.workInstructions.selectedWo = data.workOrder;
                     this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
-                    this.getWoStepRelation(this.domain.workInstructions.selectedWo);
+                    this.getWoStepRelation(this.domain.workInstructions.selectedWo, true);
                     this.setHeader();
                     this.domain.screenIsViewOnly = false;
                     if (this.tipSharedService.uiRouter.globals.current.name.includes("workorderstepspecificinstructionsdata")) {
