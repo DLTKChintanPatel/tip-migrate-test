@@ -9241,6 +9241,10 @@ export class AngularDataService {
         return this.doPut<ApprGroupsOverviewResponseDTO>("ac/getApprGrpRelationOverview", params);
     }
 
+    checkApprForceLoginId(params: ApprovalGroupRequestDTO) {
+        return this.doPut<ApprovalGroupResponseDTO>("ac/checkApprForceLoginId", params);
+    }
+
     inactivateOrActiveCustomer(params: CustomerMasterInactivateCustomerRequestDTO) {
         return this.doPut<BaseDTO>('cm/inactivateOrActiveCustomer', params);
     }
