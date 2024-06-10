@@ -6783,28 +6783,27 @@ public class NonconformanceDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.PART_DESC \n" );
     }
 
-    public List<Nonconform> getNcListForTraceableConfiguration(List<Long> ncsnList, String businessUnits) {
+    public List<Nonconform> getNcListForTraceableConfiguration(List<Long> ncsnList, String businessUnit) {
         List<Nonconform> ncList = new ArrayList<>();
-        if(ncsnList != null && !ncsnList.isEmpty() && businessUnits != null) {
+        if(ncsnList != null && !ncsnList.isEmpty() && businessUnit != null) {
             Session session = sessionFactory.getCurrentSession();
             List<String> excludedStatusList = new ArrayList<>();
             excludedStatusList.add("VD");
             StringBuilder sql = new StringBuilder(2024);
             ncSelectForTraceableConfiguration(sql);
-            sql.append(" \n");
             sql.append("FROM NONCONFORM \n");
             sql.append( " LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = NONCONFORM.NC_PN \n" );
-            sql.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnit ) \n" );
+            sql.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT = :businessUnit  \n" );
             sql.append( "LEFT JOIN G_VENDOR ON NONCONFORM.NC_SUPPLIER=G_VENDOR.V_NUMBER \n" );
-            sql.append( "                        AND G_VENDOR.BUSINESS_UNIT IN (:businessUnit) \n" );
-            sql.append("WHERE NONCONFORM.NC_STATUS not in (:excludedStatusList) \n");
+            sql.append( "                        AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n" );
+            sql.append("WHERE NONCONFORM.NC_STATUS NOT IN (:excludedStatusList) \n");
             sql.append(" AND " + getInClause("ncsn", ncsnList));
             sql.append(" AND NONCONFORM.BUSINESS_UNIT = :businessUnit \n");
 
             NativeQuery query = session.createNativeQuery(sql.toString());
 
             query.setParameterList("excludedStatusList", excludedStatusList);
-            query.setParameter("businessUnit", businessUnits);
+            query.setParameter("businessUnit", businessUnit);
             List<Object[]> qList = query.list();
 
             for ( Object item[] : qList ) {
@@ -6826,7 +6825,7 @@ public class NonconformanceDAO extends BaseDAO {
         nonconform.setNcSummary( (String)item[6] );
         nonconform.setNcPo( (String)item[7] );
         nonconform.setNcLn( (Long)item[8] );
-        nonconform.setReleaseNum( ((BigDecimal)item[9]).longValue() );
+        nonconform.setReleaseNum( isNull(item[9]) ? null :  ((BigDecimal)item[9]).longValue() );
         nonconform.setDateCheckedOut( (Date)item[10] );
         nonconform.setCheckedOutBy( (String)item[11] );
         nonconform.setDateCheckedIn( (Date)item[12] );
