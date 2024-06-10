@@ -529,9 +529,10 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     self.nextStatusAssignee = data.approvalGroup;
                     let approvalDataParams: ApprovalGroupRequestDTO = {
                         "businessUnit":  self.userData.businessUnit,
-                        "approvalGroup": self.nextStatusAssignee
+                        "approvalGroup": self.nextStatusAssignee,
+                        "appliesToApprovalOnly": true
                     };
-                    self.changeManagementService.getApprovalData( approvalDataParams )
+                    self.changeManagementService.checkApprForceLoginId( approvalDataParams )
                         .subscribe( result => {
                             if ( result.message ) {
                                 this.messageDialogBoxService.show(this.getVariMessage(result.message), MESSAGE_DIALOG_BOX.OK);
@@ -628,6 +629,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 } else if (data.approvalOrLoginIdRequired) {
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getCmRecord().cmSupplier, this.domain.getCmRecord().siteCode, true, true, true);
                     this.thisContext = this;
+                    let cmStatus = this.domain.getCmRecord().cmStatus;
+                    let isApproval = cmStatus == "WP";
                     this.reassignFindFormSettings = {
                         fromModule: "CM_APPROVAL",
                         approvalOnly: false,
@@ -637,7 +640,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                         .loadComponent()
                         .then(element => {
                             this.isCreateApprovalGroup = data.approvalOrLoginIdRequired;
-                            element.showPersonApprovalFindForm(false);
+                            element.showPersonApprovalFindForm(false, null, isApproval);
                         })
                 } else if (data.message) {
                     let message = data.message;
@@ -836,6 +839,9 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.reassignmentSupplier = cmRecord.cmSupplier;
                     this.reassignmentSiteCode = cmRecord.siteCode;  
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(cmRecord.cmSupplier, cmRecord.siteCode, true, true, true);
+                    let cmStatus = this.domain.getCmRecord().cmStatus;
+                    let isApproval = cmStatus == "WA";
+                    this.isCreateApprovalGroup = false;
                     this.reassignFindFormSettings = {
                         fromModule: "CM",
                         parentType: cmType,
@@ -844,7 +850,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
                     this.reassignFindForm.loadComponent()
                         .then(element => {
-                            element.openReassignModal(false, supplierRestObj);
+                            element.openReassignModal(false, supplierRestObj, isApproval);
                         })
                 }
             });
