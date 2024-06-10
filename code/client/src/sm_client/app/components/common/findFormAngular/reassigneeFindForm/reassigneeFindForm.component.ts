@@ -425,11 +425,11 @@ export class ReassigneeFindFormComponent implements OnInit {
     }
 
 
-    showPersonApprovalFindForm(multiSelect?: boolean, supplierRestObj?: any) {
+    showPersonApprovalFindForm(multiSelect?: boolean, supplierRestObj?: any, isApproval?: boolean) {
         this.PersonApprovalFindFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.includeInternalContact = false;
-        this.isApproval = true;
+        this.isApproval = isApproval ? isApproval : false;
         switch (this.fromModuleScreen) {
             case "NC_APPROVALS":
             case "NC_APPROVALS_NO_DEFAULT":
@@ -1027,11 +1027,12 @@ export class ReassigneeFindFormComponent implements OnInit {
      * 
      * @param multiSelect 
      */
-    openReassignModal(multiSelect?: boolean, supplierRestObj?: any) {
+    openReassignModal(multiSelect?: boolean, supplierRestObj?: any, isApproval?: boolean) {
         this.openedReassignModal = true;
         ($(this.reassignModel.nativeElement) as any).modal('show');
         this.multiSelect = multiSelect ? multiSelect : false;
         this.includeInternalContact = false;
+        this.isApproval = isApproval ? isApproval : false;
         this.clearFields();
         this.findAssignee(false);
         this.searchBy = "person";
