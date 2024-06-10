@@ -74,7 +74,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     setRIResultScreenViewOnly: Function; //setScreenViewOnly
     getAllAttachmentBarSettings: Function;
     initializeFaiCompleteGrid: Function;
-    failedInventory: ElementRef;
+    @ViewChild("failedInventory") failedInventory: ElementRef;
     @ViewChild("faiCompletionModal") faiCompletionModal: ElementRef;
     scopeMemoTextEditor: DxHtmlEditorComponent;
     inventoryGridConfig: TipGridConfig<AssociatedInventoryRecordDTO>;
@@ -970,7 +970,9 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
         this.updateSiteCode();
         showModal(this.faiCompletionModal.nativeElement);
-        this.scopeMemoTextEditor.instance.repaint();
+        if (lodash.get(this, 'scopeMemoTextEditor.instance', null)) {
+            this.scopeMemoTextEditor.instance.repaint();
+        }
     }
 
     updateSiteCode () {
@@ -1170,7 +1172,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     this.warningMessage = this.getVariMessage(data.message);
                     this.inventoryGridConfig = this.getInventoryGridConfig();
                     this.inventoryGridData = data.inventoryList;
-                    // angular.element('#failedInventory').modal('show');
                     showModal(this.failedInventory.nativeElement);
                     params.riRecord.dateInsp = moment(params.riRecord.dateInsp, "MM/DD/YYYY HH:mm:ss").toDate();
                     params.riRecord.dateCreated = moment(params.riRecord.dateCreated, "MM/DD/YYYY HH:mm:ss").toDate();
@@ -1414,7 +1415,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         return deferred.promise;
     }
 
-    loadCriteriaData() {
+     loadCriteriaData() {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "risn":         this.domain.currentSelectedRI.risn
@@ -1432,9 +1433,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         });
     }
 
-    generateNc() {
+    async generateNc() {
         let self = this;
-        this.loadCriteriaData().then(() => {
+        let promise = await this.loadCriteriaData();
+        Promise.all(promise).then(() => {
             let promiseList = [];
             this.failedCriteriaListGridData = [];
             for (let row of this.domain.actualCriteriaGridData) {
@@ -1442,7 +1444,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     this.failedCriteriaListGridData.push(row);
                 }
             }
-
+          
             if (this.failedCriteriaListGridData.length === 0) {
                 this.messageDialogBoxService.show(this.vari[0].UNABLE_TO_GENERATE_A_NONCONFORMANCE_WITHOUT_A_FAILED_CRITERIA, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
