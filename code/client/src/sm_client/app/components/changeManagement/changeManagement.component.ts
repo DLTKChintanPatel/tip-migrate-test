@@ -530,6 +530,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     let approvalDataParams: ApprovalGroupRequestDTO = {
                         "businessUnit":  self.userData.businessUnit,
                         "approvalGroup": self.nextStatusAssignee,
+                        "module": "CM",
                         "appliesToApprovalOnly": true
                     };
                     self.changeManagementService.checkApprForceLoginId( approvalDataParams )
