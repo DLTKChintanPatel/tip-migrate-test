@@ -859,7 +859,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         let supplierNameColumnValues: number[] = [1400, 1401, 1402, 1403, 1405, 1406, 1407, 1409, 1410, 1412];
         for(let conditionIndex = 0; conditionIndex< conditions.length ; conditionIndex = conditionIndex+1) {
             if(conditions[conditionIndex]["conditions"]){
-                return this.checkForSupplierNameColumnIds(conditions[conditionIndex]["conditions"]);
+                conditions[conditionIndex]["conditions"] = this.checkForSupplierNameColumnIds(conditions[conditionIndex]["conditions"]);
             }
             else if(conditions[conditionIndex]["columnValue"] && supplierNameColumnValues.includes(parseInt(conditions[conditionIndex]["columnValue"].toString())) && conditions[conditionIndex]["criteriaValue"]) {
                 for(let valueIndex = 0; valueIndex< conditions[conditionIndex]["criteriaValue"].length ; valueIndex = valueIndex+1) {
