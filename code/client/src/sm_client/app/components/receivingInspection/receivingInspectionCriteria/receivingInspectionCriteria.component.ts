@@ -1093,10 +1093,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.dataGrid?.getGridInstance().selectRows([this.domain.selectedCriteria], false );
     }
 
-    countResultRows(pk: number) {
+    countResultRows(riResultPk: number) {
         let count = 0;
         for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
-            if (this.domain.RICriteriaListData[i].riNumResultPk == pk) {
+            if (this.domain.RICriteriaListData[i].riResultPk == riResultPk) {
                 count++;
             }
         }
@@ -1988,7 +1988,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                                     overrideNoEdit = true;
                                 }
                             }
-                            if (!((e.row.data.measurementType === 'V' || (e.row.data.measurementType === 'A' && (this.countResultRows(e.row.data.pk) != 1 || e.row.data.sampleSize <= 1)))
+                            if (!((e.row.data.measurementType === 'V' || (e.row.data.measurementType === 'A' && (this.countResultRows(e.row.data.riResultPk) != 1 || e.row.data.sampleSize <= 1)))
                                 && !overrideNoEdit)) {
                                 e.component.editCell(index, e.dataField);
                             }
@@ -2484,7 +2484,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     attributeUpdate (row: RICriteriaRecordDTO) {
-        if ( row.sampleSize > 1 && this.countResultRows(row.riNumResultPk) == 1 ) {
+        if ( row.sampleSize > 1 && this.countResultRows(row.riResultPk) == 1 ) {
             if (row.failQty && row.failQty > 0) {
                 row.attribute = 'FAIL';
             } else if (row.passQty && row.passQty > 0) {
