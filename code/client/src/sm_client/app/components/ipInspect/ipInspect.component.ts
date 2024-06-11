@@ -957,6 +957,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 this.newRec.iptype = ipType.dfltNewInspType;
             }
         }
+        this.myType = this.getIPType(this.newRec.typeCode);
         let pnProm = null;
         if (this.newRec.partNumber) {
             pnProm = this.getPartNumberData();
@@ -986,6 +987,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.createUiFields();
             let combinedArrayOfAllSection = [ this.createView ];
             this.lookUpCreateElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
+            this.allCreateAttachmentBars = [];
         }
         Promise.all([uiLoadPromise, this.getSerialNumbersData()]).then(() => {
             this.doFocusAndHighlight('typeCode');
