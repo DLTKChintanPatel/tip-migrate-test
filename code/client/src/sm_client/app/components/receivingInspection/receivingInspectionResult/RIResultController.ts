@@ -1235,7 +1235,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     ekey = errors[key][1];
                     str = self.vari[0][ekey];
                     dkey = self.domain.displayLabelID[key];
-                    if (ekey == "CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS" || ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT") {
+                    if (ekey == "CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS" || ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT" || dkey == undefined) {
                         errorMsg += (str.replace("%1%", key) + '\n');
                     } else {
                         errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
