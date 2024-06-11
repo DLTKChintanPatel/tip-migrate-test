@@ -2874,16 +2874,16 @@ export class ShopFloorExecutionService {
         let newValue;
         switch(rowData.launchExternalType) {
             case "I": 
-                    newValue = lang["IN_PROCESS_INSPECTION"]
+                    newValue = lang["OPERATION_METHOD_IN_PROCESS_INSPECTION"];
                     break;
             case "S": 
-                    newValue = lang["SIMPLE_TEST_INSPECTION"]
+                    newValue = lang["OPERATION_METHOD_SIMPLE_TEST_INSPECTION"];
                     break;
             case "N": 
-                    newValue = lang["NORMAL_MANUFACTURING"]
+                    newValue = lang["OPERATION_METHOD_NORMAL_MANUFACTURING"];
                     break;
             case "P": 
-                    newValue = lang["PARENT_OPERATION"]
+                    newValue = lang["OPERATION_METHOD_PARENT_OPERATION"];
                     break;
             default:
                 newValue = rowData.operationMethod;
