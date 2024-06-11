@@ -67,7 +67,8 @@
                         <label for="docReviewDate">{{vari[0].DATE_PERIODIC_REVIEW_DUE}}</label>
                         <tip-date-field type="date" 
                             class-name="form-control input-sm"
-                            [elementId]="'docReviewDate'"
+                            [elementId]="'docReviewDateElementId'"
+                            [inputId]="'docReviewDateInputId'"
                             [readOnly]="readOnlyDmDocument() || domain.dmType?.alwEditPeriodicReview === 'P' || domain.selectedListRow?.dmStatus === 'VD'"
                             [(value)]="domain.dmData.dmRecord.docReviewDate" (onValueChanged)="dataUpdated()" 
                             [min]="currentDate"
