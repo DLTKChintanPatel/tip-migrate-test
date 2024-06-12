@@ -210,16 +210,16 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     getCommonOperationMethods() {
         return {
-            "I": this.vari[0].IN_PROCESS_INSPECTION,
-            "S": this.vari[0].SIMPLE_TEST_INSPECTION
+            "I": this.vari[0].OPERATION_METHOD_IN_PROCESS_INSPECTION,
+            "S": this.vari[0].OPERATION_METHOD_SIMPLE_TEST_INSPECTION
         };
     }
 
     getAllOperationMethods() {
         return  {
             ...this.getCommonOperationMethods(),
-            "N": this.vari[0].NORMAL_MANUFACTURING,
-            "P": this.vari[0].PARENT_OPERATION
+            "N": this.vari[0].OPERATION_METHOD_NORMAL_MANUFACTURING,
+            "P": this.vari[0].OPERATION_METHOD_PARENT_OPERATION
         };
     }
 
