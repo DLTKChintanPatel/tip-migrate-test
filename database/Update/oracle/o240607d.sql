@@ -22,6 +22,7 @@ DECLARE
   already_not_null EXCEPTION;
   no_data_found EXCEPTION;
   duplicate_keys_found EXCEPTION;
+  constraint_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(no_data_found, 100);
   PRAGMA EXCEPTION_INIT(already_not_null, -1442);
   PRAGMA EXCEPTION_INIT(table_not_exists, -942);
@@ -30,6 +31,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
   PRAGMA EXCEPTION_INIT(column_list_indexed, -1408);
   PRAGMA EXCEPTION_INIT(duplicate_keys_found, -1452);
+  PRAGMA EXCEPTION_INIT(constraint_not_exists, -2443);
 BEGIN
   filename := 'o240607d';
   res := update_begin_step(filename, '10.18.2');
@@ -50,8 +52,8 @@ BEGIN
       WHERE x.TABLE_NAME = 'CA_6M_POPUP_CODES_REL' AND x.CONSTRAINT_TYPE = 'P';
         EXECUTE IMMEDIATE 'alter table CA_6M_POPUP_CODES_REL drop constraint "' || cName || '"';
       EXCEPTION
-      WHEN no_data_found THEN
-        NULL;
+      WHEN no_data_found THEN NULL;
+      WHEN constraint_not_exists THEN NULL;
     END;
 
 
@@ -61,6 +63,14 @@ BEGIN
     WHEN object_not_exists THEN
         NULL;
     END;
+   
+    -- delete duplicate rows before creating index
+    BEGIN
+	   EXECUTE IMMEDIATE 'DELETE FROM CA_6M_POPUP_CODES_REL WHERE ROWID NOT IN (SELECT MIN(ROWID) FROM CA_6M_POPUP_CODES_REL GROUP BY G_DLL_CODES_PK, CA_6M_POPUP_PK)';
+	   EXCEPTION
+	   WHEN table_not_exists THEN NULL;
+	   WHEN column_not_exists THEN NULL;
+	END;
 
 	BEGIN
 		Execute IMMEDIATE 'CREATE UNIQUE INDEX CA_6M_POPUP_CODES_REL_PK ON CA_6M_POPUP_CODES_REL (CA_6M_POPUP_PK, G_DLL_CODES_PK)';

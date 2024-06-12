@@ -69,9 +69,13 @@ Begin
 		) AS record_counts
 		WHERE record_counts.counts > 1;
 		IF @dupKey > 0
-			begin
-				THROW 50001, 'Cannot CREATE UNIQUE INDEX. CA_6M_POPUP_CODES_REL table has multiple records for CA_6M_POPUP_PK, G_DLL_CODES_PK combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
-			end;
+			BEGIN
+				DELETE T
+				FROM (SELECT *, DupRank = ROW_NUMBER() OVER (
+					PARTITION BY G_DLL_CODES_PK, CA_6M_POPUP_PK ORDER BY (SELECT NULL)
+				) FROM CA_6M_POPUP_CODES_REL) AS T
+				WHERE DupRank > 1;
+			END;
         CREATE UNIQUE INDEX CA_6M_POPUP_CODES_REL_PK ON CA_6M_POPUP_CODES_REL ( CA_6M_POPUP_PK, G_DLL_CODES_PK );
     end;
    
