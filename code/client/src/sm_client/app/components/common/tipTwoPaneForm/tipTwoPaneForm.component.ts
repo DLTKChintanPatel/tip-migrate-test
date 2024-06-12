@@ -15,6 +15,7 @@ import { showModal, hideModal } from '../../../utils/htmlComponentUtils';
 export class TipTwoPaneFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter();
+    @Output() onCancelClicked = new EventEmitter();
 	@ViewChild('twoPaneForm', { static: false }) twoPaneForm: ElementRef;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -140,6 +141,9 @@ export class TipTwoPaneFormComponent implements OnInit {
     }
 
     cancelTwoPane() {
+        if (this.onCancelClicked) {
+            this.onCancelClicked.emit();
+        }
         hideModal(this.twoPaneForm.nativeElement);
     }
 
