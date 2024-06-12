@@ -314,13 +314,15 @@
                     </div>
                     <div class="col-md-5 col-sm-6">
                         <tip-date-field  
-                            className="form-control" 
+                            className="form-control"
+                            [elementId]="'traceableElementTransactionsQueryDateOfOperationFromElementId'"
+                            [inputId]="'traceableElementTransactionsQueryDateOfOperationFromInputId'"
                             type="date" 
                             min="1900-01-01"
                             max="9999-12-31"
                             [(value)]="domain.queryData.dateOfOperationFrom"
-                            (onFocusIn)="helpModalListener(vari[0].DATE_OF_OPERATION_FROM, 'Date_of_Operation', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:32')">
-                        </tip-date-field>
+                            (onFocusIn)="helpModalListener(vari[0].DATE_OF_OPERATION_FROM, 'Date_of_Operation', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:32')"
+                        ></tip-date-field>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -329,7 +331,9 @@
                     </div>
                     <div class="col-md-5 col-sm-6">
                         <tip-date-field  
-                            className="form-control" 
+                            className="form-control"
+                            [elementId]="'traceableElementTransactionsQueryDateOfOperationToElementId'"
+                            [inputId]="'traceableElementTransactionsQueryDateOfOperationToInputId'"
                             type="date" 
                             min="1900-01-01"
                             max="9999-12-31"
@@ -477,8 +481,10 @@
                                 min="1900-01-01"
                                 max="9999-12-31"
                                 [(value)]="domain.queryData.dateReleasedFrom"
-                                (onFocusIn)="helpModalListener(vari[0].DATE_RELEASED_FROM, 'Date_Released', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:46')">
-                            </tip-date-field>
+                                (onFocusIn)="helpModalListener(vari[0].DATE_RELEASED_FROM, 'Date_Released', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:46')"
+                                [elementId]="'traceableElementTransactionsQueryDateReleasedFromElementId'"
+                                [inputId]="'traceableElementTransactionsQueryDateReleasedFromInputId'"
+                            ></tip-date-field>
                         </div>
                     </div>
                     <div class="row margin-btn-rows"> 
@@ -492,8 +498,10 @@
                                 min="1900-01-01"
                                 max="9999-12-31"
                                 [(value)]="domain.queryData.dateReleasedTo"
-                                (onFocusIn)="helpModalListener(vari[0].DATE_RELEASED_TO, 'Date_Released', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:47')">
-                            </tip-date-field>
+                                (onFocusIn)="helpModalListener(vari[0].DATE_RELEASED_TO, 'Date_Released', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:47')"
+                                [elementId]="'traceableElementTransactionsQueryDateReleasedToElementId'"
+                                [inputId]="'traceableElementTransactionsQueryDateReleasedToInputId'"
+                            ></tip-date-field>
                         </div>
                     </div>
                     <div class="row margin-btn-rows"> 
@@ -507,8 +515,10 @@
                                 min="1900-01-01"
                                 max="9999-12-31"
                                 [(value)]="domain.queryData.dateCompletionScheduledFrom"
-                                (onFocusIn)="helpModalListener(vari[0].DATE_COMP_SCHED_FROM, 'Date_Completed', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:48')">
-                            </tip-date-field>
+                                (onFocusIn)="helpModalListener(vari[0].DATE_COMP_SCHED_FROM, 'Date_Completed', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:48')"
+                                [elementId]="'traceableElementTransactionsQueryDateCompSchedFromElementId'"
+                                [inputId]="'traceableElementTransactionsQueryDateCompSchedFromInputId'"
+                            ></tip-date-field>
                         </div>
                     </div>
                     <div class="row margin-btn-rows"> 
@@ -522,8 +532,10 @@
                                 min="1900-01-01"
                                 max="9999-12-31"
                                 [(value)]="domain.queryData.dateCompletionScheduledTo"
-                                (onFocusIn)="helpModalListener(vari[0].DATE_COMP_SCHED_TO, 'Date_Completed', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:49')">
-                            </tip-date-field>
+                                (onFocusIn)="helpModalListener(vari[0].DATE_COMP_SCHED_TO, 'Date_Completed', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:49')"
+                                [elementId]="'traceableElementTransactionsQueryDateCompSchedToElementId'"
+                                [inputId]="'traceableElementTransactionsQueryDateCompSchedToInputId'"
+                            ></tip-date-field>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
