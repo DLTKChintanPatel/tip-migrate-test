@@ -40,6 +40,7 @@ import { IPInspectionResponseDTO } from '../../common/dataservice/dto/iPInspecti
 import { LocationCodeListRequestDTO } from '../../common/dataservice/dto/locationCodeListRequestDTO.model';
 import { LocationFactoryRelListResponseDTO } from '../../common/dataservice/dto/locationFactoryRelListResponseDTO.model';
 import { Observable } from 'rxjs';
+import { GProcessCodeResponseDTO } from '../../common/dataservice/dto/gProcessCodeResponseDTO.model';
 
 
 @Injectable({
@@ -61,7 +62,7 @@ export class IpInspectService {
         return this.angularDataService.ipCheckSkipLotRecord(params).pipe(map(result => result.body));
     }
 
-    getProcessCodeByOperationStep(params: GProcessCodeByOperationRequestDTO) {
+    getProcessCodeByOperationStep(params: GProcessCodeByOperationRequestDTO): Observable<GProcessCodeResponseDTO> {
         return this.angularDataService.getProcessCodeByOperationStep(params).pipe(
             map(result => result.body));
     }
