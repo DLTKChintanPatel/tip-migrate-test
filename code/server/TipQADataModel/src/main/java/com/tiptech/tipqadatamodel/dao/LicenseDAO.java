@@ -72,6 +72,9 @@ public class LicenseDAO extends BaseDAO {
     @Autowired
     private DateUtils dateUtils;
 
+    @Autowired
+    private SecurityDAO securityDAO;
+
     public TipQALicenseInfo getLicense() throws Exception {
         String licenseInString = "";
         TipQALicenseInfo licenseInfo = null;
@@ -137,18 +140,22 @@ public class LicenseDAO extends BaseDAO {
         List<GAudit> gAudits = queryList(GAudit.class, conditions, session);
 
         if ("R".equals(workflow)) {
-            gAuditsBasedOnWorkflow = gAudits.stream().filter(item -> "T".equals(item.getReadOnly())).toList();
+            gAuditsBasedOnWorkflow = gAudits.stream().filter(item -> {
+                boolean isAccessUser = securityDAO.getSecurityGroups(item.getLoginid(), item.getBusinessUnit()).stream().
+                        anyMatch(securityGroup -> securityGroup.getViewOnlySecurityGroup().equals("F"));
+                return "T".equals(item.getReadOnly()) && !isAccessUser;
+            }).toList();
         } else if ("S".equals(workflow)) {
-            gAuditsBasedOnWorkflow = gAudits.stream().filter(item -> "SFE".equals(item.getModuleid())).toList();
+            gAuditsBasedOnWorkflow = gAudits.stream().filter(item -> "SFE".equals(item.getModuleid()) && "F".equals(item.getReadOnly())).toList();
         } else {
-            gAuditsBasedOnWorkflow = gAudits.stream().filter(item -> !"SFE".equals(item.getModuleid())).toList();
+            gAuditsBasedOnWorkflow = gAudits.stream().filter(item -> !"SFE".equals(item.getModuleid()) && "F".equals(item.getReadOnly())).toList();
         }
 
         if (gAuditsBasedOnWorkflow.size() > 0) {
             try {
                 GAuditHourlyCnt hourlyCount = new GAuditHourlyCnt();
                 hourlyCount.setDateHour(timeNow);
-                hourlyCount.setUserCount(Long.valueOf(gAudits.size()));
+                hourlyCount.setUserCount(Long.valueOf(gAuditsBasedOnWorkflow.size()));
                 hourlyCount.setBusinessUnit("!!!");
                 hourlyCount.setWorkflow(workflow);
                 session.save(hourlyCount);
