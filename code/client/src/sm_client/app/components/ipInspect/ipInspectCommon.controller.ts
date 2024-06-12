@@ -1287,7 +1287,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     saveNewIpRecord () {
-        if ( this.localCreateValidate() ) {
+        if (this.newRec.autoCreateIp || this.localCreateValidate()) {
             this.checkHistoryModal(this.newRec);
             if ( (this.displayIPInspectList || this.displayNCList) && !this.newRec.autoCreateIp) {
                 this.savingNewIpRecord = true;
@@ -1573,6 +1573,10 @@ export class IpInspectCommonController extends BaseComponentController {
     }
     continueSaveNewIpRecord () {
         TipAttachmentBarComponent.saveAttachmentBars(this.allCreateAttachmentBars).then(() => {
+            if (!this.myType) { // for auto creation
+                this.showMessageBox("ENTER_VALID_IP_TYPE", this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
             var self = this;
             let processCodeList = [];
             for ( let i = 0;i < this.inspectionProcessCodeGridData.length; i++ ) {
@@ -1591,7 +1595,7 @@ export class IpInspectCommonController extends BaseComponentController {
             this.domain.ipDto.ipRec.typeRev = this.domain.ipDto.ipRec.typeRev ? this.domain.ipDto.ipRec.typeRev : this.myType.typeRev;//for auto creation
             this.domain.ipDto.autoCreateIp = this.domain.ipDto.ipRec.autoCreateIp;//for auto creation
             this.saveFunc = this.continueSaveNewIpRecord;
-            if ( this.localCreateValidate() ) {
+            if (this.newRec.autoCreateIp || this.localCreateValidate()) {
                 this.domain.isSkipDone = this.domain.ipSetup.skipactive == 'F' ? true : this.domain.isSkipDone;
                 if (this.domain.isSkipDone) {
                     if (this.domain.ipDto.ipRec.typeCode) {
