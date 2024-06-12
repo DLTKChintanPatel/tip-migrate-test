@@ -11886,3 +11886,7 @@ ENTER_VALID_IP_TYPE = Please enter a valid IP Type before continuing
 CRIT_CODE_BLANK_IN_CLASSIFICATION = Please enter a Classification Code that contains a Criticality Code, as required for Sample method 1916
 SELECTED_INVENTORIES_LESS_THAN_RECEIVER_QUANTITY=The number of selected Inventory Items is less than the Receiver Quantity with no Inventory Item Associations. Do you wish to continue?
 V_NAME_2 = Supplier Name2
+OPERATION_METHOD_IN_PROCESS_INSPECTION = I - In-Process Inspection
+OPERATION_METHOD_SIMPLE_TEST_INSPECTION = S - Simple Test/Inspection
+OPERATION_METHOD_NORMAL_MANUFACTURING = N - Normal Manufacturing
+OPERATION_METHOD_PARENT_OPERATION = P - Parent Operation
