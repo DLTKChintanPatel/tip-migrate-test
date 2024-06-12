@@ -106,6 +106,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     prevInspectorsAttachGrp: number;
     inspectorRemarkElement: ZoomElementDataType;
     zoomElement: ZoomElementDataType;
+    acceptingRiTransactPkList: number[];
+    changedNonTraceableOpenQuantity: number;
     
     zoomMemo = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
     riNcHistory = new LazyLoadedChildHelper<RiNcHistory>();
@@ -157,6 +159,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             "id":   'F',
             "name": this.vari[0].FULL
         } ];
+        this.acceptingRiTransactPkList = [];
+        this.changedNonTraceableOpenQuantity = 0;
 
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_RECORD_CHANGED', () => {
             this.loadData();
@@ -578,6 +582,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.getTcmInventoryListForRiTransacts(params).then( data => {
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.name == "traceableResultRI" ? this.resetUpdatedTransactionList() : this.resetUpdatedQuantities();
             } else {
                 let tcmInvList: any = data.inventoryList;
                 if ( tcmInvList && tcmInvList.length > 0) {
@@ -597,8 +602,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                                     this.saveRiResult();
                                 }).catch((err) => {
                                     this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                    this.name == "traceableResultRI" ? this.resetUpdatedTransactionList() : this.resetUpdatedQuantities();
                                 });
                             }
+                        } else {
+                            this.name == "traceableResultRI" ? this.resetUpdatedTransactionList() : this.resetUpdatedQuantities();
                         }
                     });
                 } else {
@@ -613,6 +621,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                             }).catch((err) => {
                                 let warningMessage = this.vari[0][err] ? this.vari[0][err] : err;
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.name == "traceableResultRI" ? this.resetUpdatedTransactionList() : this.resetUpdatedQuantities();
                             });
                         }
                     }
@@ -1171,6 +1180,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     showModal(this.failedInventory.nativeElement);
                     params.riRecord.dateInsp = moment(params.riRecord.dateInsp, "MM/DD/YYYY HH:mm:ss").toDate();
                     params.riRecord.dateCreated = moment(params.riRecord.dateCreated, "MM/DD/YYYY HH:mm:ss").toDate();
+                    this.name == "traceableResultRI" ? this.resetUpdatedTransactionList() : this.resetUpdatedQuantities();
+                    hideModal(this.faiCompletionModal.nativeElement);
                     reject();
                 } else {
                     resolve([
@@ -1300,6 +1311,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 } else {
                     this.resultAcceptedWarnings = [];
                     this.doFocus();
+                    this.name == "traceableResultRI" ? this.resetUpdatedTransactionList() : this.resetUpdatedQuantities();
+                    hideModal(this.faiCompletionModal.nativeElement);
                 }
             });
             return false;
@@ -2036,6 +2049,27 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         }
 
         return isValid;
+    }
+
+    resetUpdatedTransactionList(): void {
+        let currentTotalOpenQuantity: number = 0;
+        this.domain.currentRITraceableResultList.forEach(item => {
+            if(this.acceptingRiTransactPkList.includes(item.riTransactPk)) {
+                currentTotalOpenQuantity = currentTotalOpenQuantity + item.qtySn;
+                item.action = 'O';
+            }
+        });
+        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyAccepted - currentTotalOpenQuantity);
+        this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyOpen + currentTotalOpenQuantity);
+    }
+
+    resetUpdatedQuantities(): void {
+        this.domain.modifiedRiIdentRec.riRecord.qtyOpen += this.changedNonTraceableOpenQuantity;
+        this.quantities.qtyOpenNew = this.changedNonTraceableOpenQuantity;
+        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted -= this.changedNonTraceableOpenQuantity;
+        this.quantities.qtyAcceptedNew -= this.changedNonTraceableOpenQuantity;
+        this.quantities.qtyAcceptedChanged -= this.changedNonTraceableOpenQuantity;
+        this.changedNonTraceableOpenQuantity = 0;
     }
 
     updateDmWhereUsedList(): void {
