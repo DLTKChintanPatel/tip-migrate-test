@@ -1572,6 +1572,10 @@ export class IpInspectCommonController extends BaseComponentController {
     }
     continueSaveNewIpRecord () {
         TipAttachmentBarComponent.saveAttachmentBars(this.allCreateAttachmentBars).then(() => {
+            if (!this.myType) {
+                this.showMessageBox("ENTER_VALID_IP_TYPE", this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
             var self = this;
             let processCodeList = [];
             for ( let i = 0;i < this.inspectionProcessCodeGridData.length; i++ ) {
@@ -1587,7 +1591,7 @@ export class IpInspectCommonController extends BaseComponentController {
             }
             this.domain.ipDto.isFromSfe = this.domain.locus == 'SFE' ? true : false;
             this.domain.ipDto.isInitiating = this.isInitiating;
-            this.domain.ipDto.ipRec.typeRev = this.domain.ipDto.ipRec.typeRev ? this.domain.ipDto.ipRec.typeRev : this.myType?.typeRev;//for auto creation
+            this.domain.ipDto.ipRec.typeRev = this.domain.ipDto.ipRec.typeRev ? this.domain.ipDto.ipRec.typeRev : this.myType.typeRev;//for auto creation
             this.domain.ipDto.autoCreateIp = this.domain.ipDto.ipRec.autoCreateIp;//for auto creation
             this.saveFunc = this.continueSaveNewIpRecord;
             if (this.newRec.autoCreateIp || this.localCreateValidate()) {
