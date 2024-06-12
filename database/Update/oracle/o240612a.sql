@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 06/06/2024
+   date: 06/12/2024
    versions: 10.18.2
    issue: 2108536
    desc: Update Q_OP_GROUP table's data as per default script Q_OP_GROUP.sql.
@@ -13,7 +13,7 @@ DECLARE
 	res NUMBER;
 	
 BEGIN
-	filename := 'o240606a';
+	filename := 'o240612a';
 	res := update_begin_step(filename, '10.18.2');
 	
 	IF res = 1 THEN
