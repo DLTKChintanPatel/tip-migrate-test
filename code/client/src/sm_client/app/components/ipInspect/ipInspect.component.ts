@@ -822,9 +822,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.newRec.ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
             if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
                 this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
-                let ipType = this.getIPType( this.newRec.typeCode );
-                if ( ipType ) {
-                    this.newRec.iptype = ipType.dfltNewInspType;
+                this.myType = this.getIPType( this.newRec.typeCode );
+                if (this.myType) {
+                    this.newRec.iptype = this.myType.dfltNewInspType;
                 }
             }
             //only check on init create when from sfe otherwise user could get fai popup on create when no data is filled out

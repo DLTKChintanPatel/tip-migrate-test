@@ -3960,7 +3960,7 @@ export class IpInspectCommonController extends BaseComponentController {
 
     isValidFactoryAgainstLocation(factoryCode: string, locateCode: string): Promise<boolean> {
         return new Promise((resolve, reject) => {
-            if (this.myType.useLocationFactoryRel == "T" && lodash.size(factoryCode) && lodash.size(locateCode)) {
+            if (this.myType?.useLocationFactoryRel == "T" && lodash.size(factoryCode) && lodash.size(locateCode)) {
                 let params: LocationCodeListRequestDTO = {
                     locateCode:     locateCode,
                     businessUnit:   this.userData.businessUnit
