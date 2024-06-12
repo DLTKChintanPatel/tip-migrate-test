@@ -425,11 +425,11 @@ export class ReassigneeFindFormComponent implements OnInit {
     }
 
 
-    showPersonApprovalFindForm(multiSelect?: boolean, supplierRestObj?: any) {
+    showPersonApprovalFindForm(multiSelect?: boolean, supplierRestObj?: any, isApproval?: boolean) {
         this.PersonApprovalFindFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.includeInternalContact = false;
-        this.isApproval = true;
+        this.isApproval = isApproval ? isApproval : false;
         switch (this.fromModuleScreen) {
             case "NC_APPROVALS":
             case "NC_APPROVALS_NO_DEFAULT":
@@ -441,6 +441,9 @@ export class ReassigneeFindFormComponent implements OnInit {
             case "CA_APPROVALS":
             case "CA_APPROVALS_NO_DEFAULT":
                 this.funcModule = "CA";
+                break;
+            case "CM_APPROVAL":
+                this.funcModule = "CM";
                 break;
             default:
                 this.funcModule = this.fromModuleScreen;
@@ -817,6 +820,12 @@ export class ReassigneeFindFormComponent implements OnInit {
                         } else {
                             this.parentScope.createCHApprovalGroup(this.newWhoResp, this.newWhoResp);
                         }
+                    } else if (this.fromModuleScreen == "CM_APPROVAL") {
+                        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                            this.getAppIds();
+                        } else {
+                            this.parentScope.createCMApprovalGroup(this.newWhoResp, this.newWhoResp);
+                        }
                     }
                 } else if (this.parentScope.addApprovalGrp) {
                     if (this.fromModuleScreen == "CA_APPROVALS" || this.fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") {
@@ -840,7 +849,11 @@ export class ReassigneeFindFormComponent implements OnInit {
                     } else if (this.fromModuleScreen == "FME_APPROVAL") {
                         this.parentScope.createFmeApprovalGroup(this.newWhoResp);
                     } else if (this.fromModuleScreen == "CM_APPROVAL") {
-                        this.parentScope.createCmApprovalGroup(this.newWhoResp);
+                        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                            this.getAppIds();
+                        } else {
+                            this.parentScope.createCMApprovalGroup(this.newWhoResp, this.newWhoResp);
+                        }
                     } else if (this.fromModuleScreen == "RSK_APPROVAL") {
                         this.parentScope.createRskApprovalGroup(this.newWhoResp);
                     }
@@ -1014,11 +1027,12 @@ export class ReassigneeFindFormComponent implements OnInit {
      * 
      * @param multiSelect 
      */
-    openReassignModal(multiSelect?: boolean, supplierRestObj?: any) {
+    openReassignModal(multiSelect?: boolean, supplierRestObj?: any, isApproval?: boolean) {
         this.openedReassignModal = true;
         ($(this.reassignModel.nativeElement) as any).modal('show');
         this.multiSelect = multiSelect ? multiSelect : false;
         this.includeInternalContact = false;
+        this.isApproval = isApproval ? isApproval : false;
         this.clearFields();
         this.findAssignee(false);
         this.searchBy = "person";
@@ -1162,6 +1176,11 @@ export class ReassigneeFindFormComponent implements OnInit {
                     break;
                 case "RI_ASSIGN":
                     this.parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
+                    break;
+                case "CM_APPROVAL":
+                    if (this.parentScope.addApprovalGrp || this.parentScope.isCreateApprovalGroup) {
+                        this.parentScope.createCMApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
+                    }
                     break;
                 default:
                     this.reassign();
