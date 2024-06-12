@@ -1572,7 +1572,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
     continueSaveNewIpRecord () {
         TipAttachmentBarComponent.saveAttachmentBars(this.allCreateAttachmentBars).then(() => {
-            if (!this.myType) {
+            if (!this.myType) { // for auto creation
                 this.showMessageBox("ENTER_VALID_IP_TYPE", this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
