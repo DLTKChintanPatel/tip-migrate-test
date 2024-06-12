@@ -77,14 +77,17 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
     populateUserLicenseUsageCountObject() {
         this.userCountObjects = [
             {
+                id: 1,
                 fieldSetName: this.vari[0].TIPQA_LICENSE_USAGE,
                 userCntObj: {}
             },
             {
+                id: 2,
                 fieldSetName: this.vari[0].TIPSFE_LICENSE_USAGE,
                 userCntObj: {}
             },
             {
+                id: 3,
                 fieldSetName: this.vari[0].READONLY_LICENSE_USAGE,
                 userCntObj: {}
             },
@@ -136,6 +139,7 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
 }
 
 export type UserCountType = {
+    id?: number;
     fieldSetName?: string;
     userCntObj?: LoggedInUsersCountDTO;
 }
