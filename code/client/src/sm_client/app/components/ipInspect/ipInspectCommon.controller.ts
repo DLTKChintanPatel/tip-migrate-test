@@ -1948,12 +1948,12 @@ export class IpInspectCommonController extends BaseComponentController {
                 $('#typeCode').trigger('focus');
             });
         } else {
-            this.previousTypeCode = this.newRec.typeCode;
             this.loadCreateUILayout();
         }
     }
 
     loadCreateUILayout(from?: string): Promise<LoadLayoutResponseDTO> {
+        this.previousTypeCode = this.newRec.typeCode;
         this.myType = this.getIPType( this.newRec.typeCode );
         this.createUiFields();
         if (!lodash.size(this.myType)) {
