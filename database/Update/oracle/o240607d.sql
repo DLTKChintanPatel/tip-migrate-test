@@ -79,8 +79,6 @@ BEGIN
 		NULL;
 	WHEN column_list_indexed THEN
 		NULL;
-	WHEN duplicate_keys_found THEN
-		RAISE_APPLICATION_ERROR(-20001, 'Cannot CREATE UNIQUE INDEX. CA_6M_POPUP_CODES_REL table has multiple records for CA_6M_POPUP_PK, G_DLL_CODES_PK combination. This cannot be corrected by the script and need user intervention to manually correct.');
 	END;
 
 	  
