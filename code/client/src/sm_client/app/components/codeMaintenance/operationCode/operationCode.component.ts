@@ -20,7 +20,7 @@ import { GOperationStatus } from '../../../common/dataservice/domain/gOperationS
 import { sfePwAdminResponseDTO } from '../../../common/dataservice/dto/sfePwAdminResponseDTO.model';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { map } from 'rxjs/operators';
-import { isNullOrEmpty } from '../../../utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from '../../../utils/objectUtils';
 @Component({
 	selector: 'operation-code',
     templateUrl: './operationCode.html'
@@ -281,8 +281,8 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode) {
             this.newOperationCode = "";
             this.newOperationCodeDesc = "";
-            if (!this.objectIsEmpty(this.mdManufacturingPlanDomain)
-            && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+            if (!objectIsEmpty(this.mdManufacturingPlanDomain)
+            && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
                 this.newPlanNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
                 this.newPlanRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
                 this.newPlanApprovalStatus = "NEW";
@@ -414,8 +414,8 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     disableAddToPlan() {
         return lodash.isEqual(this.domain.currentSelectedOperationRecord, {})
         || this.domain.currentSelectedOperationRecord == null
-        || this.objectIsEmpty(this.mdManufacturingPlanDomain)
-        || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
+        || objectIsEmpty(this.mdManufacturingPlanDomain)
+        || objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         ||  this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
         || this.domain.currentSelectedOperationRecord.planNumber != 0
         || this.domain.currentSelectedOperationRecord.commonOperation == "T"
@@ -431,7 +431,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         || this.domain.currentSelectedOperationRecord == null
         || !this.domain.currentSelectedOperationRecord.operationCode
         || this.domain.currentSelectedOperationRecord.rstatus == 'I'
-        || (this.objectIsEmpty(this.mdManufacturingPlanDomain) ? false : this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW")
+        || (objectIsEmpty(this.mdManufacturingPlanDomain) ? false : objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord) ? false : this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW")
         || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
         || (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'))
         ;
@@ -454,8 +454,8 @@ export class OperationCodeComponent extends  BaseComponentController implements 
 
     viewOnlyCheckForMfgPlan() {
         return this.isFromMfgPlan
-        && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
-        && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
+        && !objectIsEmpty(this.mdManufacturingPlanDomain)
+        && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
         || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I');
     }
