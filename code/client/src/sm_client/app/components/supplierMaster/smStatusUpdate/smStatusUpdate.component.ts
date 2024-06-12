@@ -23,6 +23,7 @@ import dxDataGrid, { EditorPreparingEvent, InitNewRowEvent, RowInsertedEvent, Ro
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import lodash from "lodash";
 
 @Component({
     templateUrl: './smStatusUpdate.html',
@@ -40,6 +41,8 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     isSmStatusUpdateViewOnly: boolean;
     gridCanEdit: boolean;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    statusToBeSaved: SupplierStatusDTO;
+    originalGridData: SupplierStatusDTO[];
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
@@ -94,12 +97,14 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
         });
 
         this.subscribeToEventQueueService(this.domain, "SR_RECORD_SAVE", () => {
-            this.saveSupplierStatus();
+            if(this.statusToBeSaved){
+                this.saveSupplierStatus(this.statusToBeSaved); 
+            } 
         });
 
         this.subscribeToEventQueueService(this.domain, "SR_RECORD_CANCEL", () => {
             $log.info("cancel");
-            this.smSupStatusGrid.getGridInstance().cancelEditData();
+            this.clickCancel(); 
         });
     }
 
@@ -153,6 +158,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                 });
             } else {
                 this.smSupplierStatusGridData = data.supplierStatusList;
+                this.originalGridData = lodash.cloneDeep(this.smSupplierStatusGridData);
             }
         });
     }
@@ -212,7 +218,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
         };
         gridConfig.onRowInserted = (e: RowInsertedEvent<SupplierStatusDTO, SupplierStatusDTO>) => {
             $log.info('onRowInserted', e);
-            this.saveSupplierStatus(e.data);
+            this.statusToBeSaved = e.data;
         };
         gridConfig.stateStoring = this.smSupStatusGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.smSupStatusGridHelper.getToolBarConfig(gridConfig.columns);
@@ -283,6 +289,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                         let index: number = this.smSupplierStatusGridData.indexOf(rowData);
                         this.smSupplierStatusGridData[index] = rowData;
                         this.domain.dataEdited = false;
+                        this.originalGridData = lodash.cloneDeep(this.smSupplierStatusGridData);
                     }
                 });
             }
@@ -347,6 +354,12 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             }
             this.applyMenuItemAccess();
         });
+    }
+
+    clickCancel(): void {
+        this.smSupStatusGrid.getGridInstance().cancelEditData();
+        this.smSupplierStatusGridData = lodash.cloneDeep(this.originalGridData);
+        this.smSupStatusGrid.getGridInstance().repaint();
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

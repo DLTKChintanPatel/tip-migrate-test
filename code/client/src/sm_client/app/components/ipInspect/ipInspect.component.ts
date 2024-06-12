@@ -407,18 +407,17 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         super.onDestroy();
     }
 
-    // TODO: Need Check back before migration delivery
     checkAndInitiateCreation() {
-        // let url = new URL(window.location.href);
-        // if (url && url.searchParams && url.searchParams.get("state"))  {
-        //     let stateName = url.searchParams.get("state");
-        //     if (stateName.includes("app.ipinspect.ipinspectlist") && this.parentScope && this.name == 'ipInspectList' && !this.domain.ignoreUrl) {
-        //         this.parentScope.createIPInspect();
-        //         this.domain.ignoreUrl = true;
-        //     }
-        // } else if (this.parentScope && !objectIsEmpty(this.userData.userParameters)) {
-        //     this.parentScope.createIPInspect();
-        // }
+        let url = new URL(window.location.href);
+        if (url && url.searchParams && url.searchParams.get("state"))  {
+            let stateName = url.searchParams.get("state");
+            if (stateName.includes("app.ipinspect.ipinspectlist") && this.name == 'ipInspectList' && !this.domain.ignoreUrl) {
+                this.createIPInspect();
+                this.domain.ignoreUrl = true;
+            }
+        } else if (!objectIsEmpty(this.userData.userParameters)) {
+            this.createIPInspect();
+        }
     }
 
     getIpPwAdmin () {
@@ -958,6 +957,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 this.newRec.iptype = ipType.dfltNewInspType;
             }
         }
+        this.myType = this.getIPType(this.newRec.typeCode);
         let pnProm = null;
         if (this.newRec.partNumber) {
             pnProm = this.getPartNumberData();
@@ -987,6 +987,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.createUiFields();
             let combinedArrayOfAllSection = [ this.createView ];
             this.lookUpCreateElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
+            this.allCreateAttachmentBars = [];
         }
         Promise.all([uiLoadPromise, this.getSerialNumbersData()]).then(() => {
             this.doFocusAndHighlight('typeCode');
