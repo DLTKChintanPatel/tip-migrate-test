@@ -582,7 +582,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.getTcmInventoryListForRiTransacts(params).then( data => {
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                this.name == "traceableResultRI" ? this.resetUpdatedTransactionList() : this.resetUpdatedQuantities();
             } else {
                 let tcmInvList: any = data.inventoryList;
                 if ( tcmInvList && tcmInvList.length > 0) {
@@ -602,11 +601,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                                     this.saveRiResult();
                                 }).catch((err) => {
                                     this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
-                                    this.name == "traceableResultRI" ? this.resetUpdatedTransactionList() : this.resetUpdatedQuantities();
                                 });
                             }
                         } else {
-                            this.name == "traceableResultRI" ? this.resetUpdatedTransactionList() : this.resetUpdatedQuantities();
+                            this.resetQuantitiesAndActionCode();
                         }
                     });
                 } else {
@@ -621,7 +619,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                             }).catch((err) => {
                                 let warningMessage = this.vari[0][err] ? this.vari[0][err] : err;
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                this.name == "traceableResultRI" ? this.resetUpdatedTransactionList() : this.resetUpdatedQuantities();
                             });
                         }
                     }
@@ -1180,7 +1177,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     showModal(this.failedInventory.nativeElement);
                     params.riRecord.dateInsp = moment(params.riRecord.dateInsp, "MM/DD/YYYY HH:mm:ss").toDate();
                     params.riRecord.dateCreated = moment(params.riRecord.dateCreated, "MM/DD/YYYY HH:mm:ss").toDate();
-                    this.name == "traceableResultRI" ? this.resetUpdatedTransactionList() : this.resetUpdatedQuantities();
+                    this.resetQuantitiesAndActionCode();
                     hideModal(this.faiCompletionModal.nativeElement);
                     reject();
                 } else {
@@ -1311,7 +1308,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 } else {
                     this.resultAcceptedWarnings = [];
                     this.doFocus();
-                    this.name == "traceableResultRI" ? this.resetUpdatedTransactionList() : this.resetUpdatedQuantities();
+                    this.resetQuantitiesAndActionCode();
                     hideModal(this.faiCompletionModal.nativeElement);
                 }
             });
@@ -2051,7 +2048,15 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         return isValid;
     }
 
-    resetUpdatedTransactionList(): void {
+    resetQuantitiesAndActionCode(): void {
+        if(this.name == 'traceableResultRI') {
+            this.resetTraceableRiQuantitiesAndActionCode();
+        } else {
+            this.resetNonTraceableQuantities();
+        }
+    }
+
+    resetTraceableRiQuantitiesAndActionCode(): void {
         let currentTotalOpenQuantity: number = 0;
         this.domain.currentRITraceableResultList.forEach(item => {
             if(this.acceptingRiTransactPkList.includes(item.riTransactPk)) {
@@ -2063,7 +2068,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyOpen + currentTotalOpenQuantity);
     }
 
-    resetUpdatedQuantities(): void {
+    resetNonTraceableQuantities(): void {
         this.domain.modifiedRiIdentRec.riRecord.qtyOpen += this.changedNonTraceableOpenQuantity;
         this.quantities.qtyOpenNew = this.changedNonTraceableOpenQuantity;
         this.domain.modifiedRiIdentRec.riRecord.qtyAccepted -= this.changedNonTraceableOpenQuantity;
