@@ -334,8 +334,11 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             } else {
                 centerMin = runMin;
             }
-            this.runGraphMax = ((centerMax - middle) * 1.2) + middle;
-            this.runGraphMin = ((centerMin - middle) * 1.2) + middle;
+            let centerMaxRun = runMax;
+            let centerMinRun = runMin;
+            let middleRun = (centerMaxRun + centerMinRun) / 2;
+            this.runGraphMax = ((centerMaxRun - middleRun) * 1.2) + middleRun;
+            this.runGraphMin = ((centerMinRun - middleRun) * 1.2) + middleRun;
             let centerCount = 0;
             for (let i = 0; i < this.pointData.length; i++) {
                 let y = this.pointData[i].measure;
@@ -385,11 +388,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             for (let i = 0; i < centerBinCount + 2; i++) {
                 this.histogramBins[i].normalY = Math.pow(Math.E, -1 * (Math.pow((this.histogramBins[i].x - center) / ((centerMax - centerMin) / 2), 2) / (2 * sigma2))) / Math.sqrt(2 * Math.PI * sigma2) * (this.histogramYMax / maxNormal);
             }
-            if (this.pointData.length > subgroupCount) {
-                this.runRange = [ this.pointData.length - subgroupCount, this.pointData.length - 1 ];
-            } else {
-                this.runRange = [ 0, this.pointData.length - 1 ];
-            }
+            this.runRange = [ 0, this.pointData.length - 1 ];
         }
         this.configCharts();
     }
