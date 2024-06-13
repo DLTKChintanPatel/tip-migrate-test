@@ -60,8 +60,15 @@
                     </div>
                 </div>
                 <div class="equal-margin">
-                    <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.ncType.filterOpcodeFindForm" (ngModelChange)="domain.setEditedNcType('filterOpcodeFindForm', domain.ncType.filterOpcodeFindForm);"
-                    (focus)="helpModalListener(vari[0].FILTER_OPERATION_BASED_ON_ROUTING, 'Filter_The_Operation_Code_Find_Form_Based_On_Routing_When_Creating_An_Inspection', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:4')" />
+                    <input 
+                        type="checkbox" 
+                        id="filterOpId" 
+                        class="ng-pristine ng-untouched ng-valid ng-empty" 
+                        [disabled]="screenIsViewOnly" 
+                        tipTrueFalseValue trueValue="T" falseValue="F" 
+                        [(ngModel)]="domain.ncType.filterOpcodeFindForm" 
+                        (ngModelChange)="domain.setEditedNcType('filterOpcodeFindForm', domain.ncType.filterOpcodeFindForm);"
+                        (focus)="helpModalListener(vari[0].FILTER_OPERATION_BASED_ON_ROUTING, 'Filter_The_Operation_Code_Find_Form_Based_On_Routing_When_Creating_An_Inspection', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:4')" />
                     <label class="ng-binding">{{vari[0].FILTER_OPERATION_BASED_ON_ROUTING}}</label>
                 </div>
             </fieldset>
@@ -85,9 +92,15 @@
                     </div>
                 </div>
                 <div class="equal-margin">
-                    <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
-                    [(ngModel)]="domain.ncType.applyWclComntToEntireNc" (ngModelChange)="domain.setEditedNcType('applyWclComntToEntireNc', domain.ncType.applyWclComntToEntireNc);"
-                    (focus)="helpModalListener(vari[0].APPLY_CLOSURE_COMMENTS_TO_ALL, 'Required_Fields_GB', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:6')" />
+                    <input 
+                        type="checkbox" 
+                        id="applyClosureCmntId" 
+                        class="ng-pristine ng-untouched ng-valid ng-empty" 
+                        [disabled]="screenIsViewOnly" 
+                        tipTrueFalseValue trueValue="T" falseValue="F"
+                        [(ngModel)]="domain.ncType.applyWclComntToEntireNc" 
+                        (ngModelChange)="domain.setEditedNcType('applyWclComntToEntireNc', domain.ncType.applyWclComntToEntireNc);"
+                        (focus)="helpModalListener(vari[0].APPLY_CLOSURE_COMMENTS_TO_ALL, 'Required_Fields_GB', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:6')" />
                     <label class="ng-binding">{{vari[0].APPLY_CLOSURE_COMMENTS_TO_ALL}}</label>
                 </div>
             </fieldset>
