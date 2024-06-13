@@ -147,7 +147,7 @@ public class LicenseDAO extends BaseDAO {
             // Users with mixed security groups will have two records. So, we filter the list to find out the number of users who have a non-read-only
             // security group and multiply the count  of the filtered list by 2 because that user must have a read-only security group.
             // Then we subtract the result from the total list size so that we can find only read-only users.
-            totalUser = list.size() - 2 *  list.stream().filter(item ->  "F".equals(item[2])).count();
+            totalUser = list.size() - (2 *  list.stream().filter(item ->  "F".equals(item[2])).count());
         } else {
             totalUser =  list.stream().filter(item ->  !"SFE".equals(item[3]) && "F".equals(item[2])).count();
         }
