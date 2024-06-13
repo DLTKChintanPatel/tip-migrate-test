@@ -136,13 +136,18 @@ public class LicenseDAO extends BaseDAO {
     
     private void insertGAuditHourlyCntForSpecificWorkFlow(Session session, Date timeNow, String workflow) {
 
-        List<Object[]> list = getTotalLoggedInUserForCounting(session, workflow);
+        List<Object[]> list = getTotalLoggedInUserListForCounting(session, workflow);
 
         long totalUser = 0;
 
+//        item[0] -> OSUSER
+//        item[1] -> MACHINE
+//        item[2] -> VIEW ONLY SECURITY GROUP
+//        item[3] -> MODULE ID
+
         if("S".equals(workflow)) {
             totalUser = list.stream().filter(item ->  "SFE".equals(item[3]) && "F".equals(item[2])).count();
-        } else if("R".equals(workflow)) {
+         } else if("R".equals(workflow)) {
             // If a user has both read-only and non-read-only security groups, then we are removing those records from the list.
             // Users with mixed security groups will have two records. So, we filter the list to find out the number of users who have a non-read-only
             // security group and multiply the count  of the filtered list by 2 because that user must have a read-only security group.
@@ -166,7 +171,7 @@ public class LicenseDAO extends BaseDAO {
         }
     }
 
-    public List<Object[]> getTotalLoggedInUserForCounting(Session session, String workflow) {
+    public List<Object[]> getTotalLoggedInUserListForCounting(Session session, String workflow) {
 
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT DISTINCT ga.OSUSER, ga.MACHINE, asge.VIEW_ONLY_SECURITY_GROUP, ga.MODULEID FROM  G_AUDIT ga \n");
