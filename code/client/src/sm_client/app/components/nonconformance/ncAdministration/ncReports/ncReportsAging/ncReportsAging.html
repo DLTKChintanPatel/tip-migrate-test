@@ -27,6 +27,8 @@
                             <div class="col-md-6">
                                 <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
                                 <tip-date-field
+                                    [elementId]="'dateCreatedFromId'"
+                                    [inputId]="'dateCreatedFromInputId'"
                                     class-name="form-control"
                                     class="margin-btn-rows"
                                     min="1900-01-01"
@@ -40,6 +42,8 @@
                             <div class="col-md-6">
                                 <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
                                 <tip-date-field
+                                    [elementId]="'dateCreatedToId'"
+                                    [inputId]="'dateCreatedToInputId'"
                                     class-name="form-control"
                                     class="margin-btn-rows"
                                     min="1900-01-01"

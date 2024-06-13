@@ -53,18 +53,18 @@ export class TcManageIndentureNcService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'partDescription',
+                "dataField": 'ncPnDesc',
                 "caption":   lang['PART_DESCRIPTION']
             },
             {
                 "alignment": 'center',
-                "dataField": 'ncDateCreated',
+                "dataField": 'ncDateCreat',
                 "dataType":  "date",
                 "caption":   lang['DATE_CREATED']
             },
             {
                 "alignment": 'center',
-                "dataField": 'ncDateClosed',
+                "dataField": 'ncDateCls',
                 "dataType":  "date",
                 "caption":   lang['NC_DATE_CLOSED']
             },
