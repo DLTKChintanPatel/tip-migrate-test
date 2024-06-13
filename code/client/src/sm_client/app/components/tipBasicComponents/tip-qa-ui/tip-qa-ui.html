@@ -1187,7 +1187,7 @@
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/> -->
 			<tip-date-field 
-				[inputId]="{{element.id}}-from"
+				inputId="{{element.id}}-from"
 				type="date"
 				max="2999-12-31"
 				min="1753-01-01"
