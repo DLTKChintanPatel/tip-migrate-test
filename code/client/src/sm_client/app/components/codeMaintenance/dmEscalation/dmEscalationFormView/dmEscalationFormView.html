@@ -26,8 +26,10 @@
                             (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
                             showMessageInModal="true"
                             (onFocusIn)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', 'f2bbf9c464c4830bc71cae33e06b7574114492fffbdc88cbd8ef615dbabadb10:2')"
-                            [(value)]="record.nextEscDate">
-                        </tip-date-field>
+                            [(value)]="record.nextEscDate"
+                            [elementId]="'dmEscalationFormViewDateNextEscDueElementId'"
+                            [inputId]="'dmEscalationFormViewDateNextEscDueInputId'"
+                        ></tip-date-field>
                     </div>
                 </div>
                 <div class="row">
