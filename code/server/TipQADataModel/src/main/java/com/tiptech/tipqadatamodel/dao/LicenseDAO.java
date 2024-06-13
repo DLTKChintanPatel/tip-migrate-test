@@ -133,29 +133,37 @@ public class LicenseDAO extends BaseDAO {
 
         return true;
     }
-
+    
     private void insertGAuditHourlyCntForSpecificWorkFlow(Session session, Date timeNow, String workflow) {
-        List<GAudit> gAuditsBasedOnWorkflow;
-        List<QueryCondition> conditions = new ArrayList<>();
-        List<GAudit> gAudits = queryList(GAudit.class, conditions, session);
 
-        if ("R".equals(workflow)) {
-            gAuditsBasedOnWorkflow = gAudits.stream().filter(item -> {
-                boolean isAccessUser = securityDAO.getSecurityGroups(item.getLoginid(), item.getBusinessUnit()).stream().
-                        anyMatch(securityGroup -> securityGroup.getViewOnlySecurityGroup().equals("F"));
-                return "T".equals(item.getReadOnly()) && !isAccessUser;
-            }).toList();
-        } else if ("S".equals(workflow)) {
-            gAuditsBasedOnWorkflow = gAudits.stream().filter(item -> "SFE".equals(item.getModuleid()) && "F".equals(item.getReadOnly())).toList();
-        } else {
-            gAuditsBasedOnWorkflow = gAudits.stream().filter(item -> !"SFE".equals(item.getModuleid()) && "F".equals(item.getReadOnly())).toList();
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT DISTINCT ga.OSUSER, ga.MACHINE, asge.VIEW_ONLY_SECURITY_GROUP, ga.MODULEID FROM  G_AUDIT ga \n");
+        sql.append("INNER JOIN   AC_ID_SECGRP_REL aisr on aisr.LOGINID  = ga.LOGINID and aisr.BUSINESS_UNIT = ga.BUSINESS_UNIT \n");
+        sql.append("INNER JOIN AC_SECURITY_GROUP asg on asg.SECURITY_GROUP = aisr.SECURITY_GROUP  and asg.BUSINESS_UNIT = aisr.BUSINESS_UNIT \n");
+        sql.append("INNER JOIN AC_SECURITY_GROUP_EXT asge on asge.AC_SECURITY_GROUP_PK = asg.AC_SECURITY_GROUP_PK \n");
+        if(workflow.equals("R")) {
+            sql.append("where ga.READ_ONLY = 'T'");
         }
 
-        if (gAuditsBasedOnWorkflow.size() > 0) {
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        List<Object[]> list = query.getResultList();
+
+        long totalUser = 0;
+
+        if("S".equals(workflow)) {
+            totalUser = list.stream().filter(item ->  "SFE".equals(item[3]) && "F".equals(item[2])).count();
+        } else if("R".equals(workflow)) {
+            totalUser = list.size() - 2 *  list.stream().filter(item ->  "F".equals(item[2])).count();
+        } else {
+            totalUser =  list.stream().filter(item ->  !"SFE".equals(item[3]) && "F".equals(item[2])).count();
+        }
+
+        if (totalUser > 0) {
             try {
                 GAuditHourlyCnt hourlyCount = new GAuditHourlyCnt();
                 hourlyCount.setDateHour(timeNow);
-                hourlyCount.setUserCount(Long.valueOf(gAuditsBasedOnWorkflow.size()));
+                hourlyCount.setUserCount(Long.valueOf(totalUser));
                 hourlyCount.setBusinessUnit("!!!");
                 hourlyCount.setWorkflow(workflow);
                 session.save(hourlyCount);
