@@ -1204,7 +1204,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             }
         }
         if (selectedRowsData && selectedRowsData.length > 0 && selectedRowsData[0]) {
-            // this.criteriaAccountabilityType = selectedRowsData[0].accountability;
+            this.criteriaAccountabilityType = selectedRowsData[0].accountability;
         }
     }
 
