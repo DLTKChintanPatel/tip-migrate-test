@@ -136,24 +136,17 @@ public class LicenseDAO extends BaseDAO {
     
     private void insertGAuditHourlyCntForSpecificWorkFlow(Session session, Date timeNow, String workflow) {
 
-        StringBuilder sql = new StringBuilder();
-        sql.append("SELECT DISTINCT ga.OSUSER, ga.MACHINE, asge.VIEW_ONLY_SECURITY_GROUP, ga.MODULEID FROM  G_AUDIT ga \n");
-        sql.append("INNER JOIN   AC_ID_SECGRP_REL aisr on aisr.LOGINID  = ga.LOGINID and aisr.BUSINESS_UNIT = ga.BUSINESS_UNIT \n");
-        sql.append("INNER JOIN AC_SECURITY_GROUP asg on asg.SECURITY_GROUP = aisr.SECURITY_GROUP  and asg.BUSINESS_UNIT = aisr.BUSINESS_UNIT \n");
-        sql.append("INNER JOIN AC_SECURITY_GROUP_EXT asge on asge.AC_SECURITY_GROUP_PK = asg.AC_SECURITY_GROUP_PK \n");
-        if(workflow.equals("R")) {
-            sql.append("where ga.READ_ONLY = 'T'");
-        }
-
-
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        List<Object[]> list = query.getResultList();
+        List<Object[]> list = getTotalLoggedInUserForCounting(session, workflow);
 
         long totalUser = 0;
 
         if("S".equals(workflow)) {
             totalUser = list.stream().filter(item ->  "SFE".equals(item[3]) && "F".equals(item[2])).count();
         } else if("R".equals(workflow)) {
+            // If a user has both read-only and non-read-only security groups, then we are removing those records from the list.
+            // Users with mixed security groups will have two records. So, we filter the list to find out the number of users who have a non-read-only
+            // security group and multiply the count  of the filtered list by 2 because that user must have a read-only security group.
+            // Then we subtract the result from the total list size so that we can find only read-only users.
             totalUser = list.size() - 2 *  list.stream().filter(item ->  "F".equals(item[2])).count();
         } else {
             totalUser =  list.stream().filter(item ->  !"SFE".equals(item[3]) && "F".equals(item[2])).count();
@@ -171,6 +164,21 @@ public class LicenseDAO extends BaseDAO {
                 logger.error(ex.getMessage());
             }
         }
+    }
+
+    public List<Object[]> getTotalLoggedInUserForCounting(Session session, String workflow) {
+
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT DISTINCT ga.OSUSER, ga.MACHINE, asge.VIEW_ONLY_SECURITY_GROUP, ga.MODULEID FROM  G_AUDIT ga \n");
+        sql.append("INNER JOIN   AC_ID_SECGRP_REL aisr on aisr.LOGINID  = ga.LOGINID and aisr.BUSINESS_UNIT = ga.BUSINESS_UNIT \n");
+        sql.append("INNER JOIN AC_SECURITY_GROUP asg on asg.SECURITY_GROUP = aisr.SECURITY_GROUP  and asg.BUSINESS_UNIT = aisr.BUSINESS_UNIT \n");
+        sql.append("INNER JOIN AC_SECURITY_GROUP_EXT asge on asge.AC_SECURITY_GROUP_PK = asg.AC_SECURITY_GROUP_PK \n");
+        if(workflow.equals("R")) {
+            sql.append("where ga.READ_ONLY = 'T'");
+        }
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        return query.getResultList();
     }
 
     public int getUserCount(String moduleId) {
