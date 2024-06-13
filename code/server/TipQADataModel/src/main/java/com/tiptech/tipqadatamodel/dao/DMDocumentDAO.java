@@ -167,11 +167,12 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "  AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
         sql.append( "WHERE DM_DOCUMENT.BUSINESS_UNIT = :").append(businessUnitParam).append(" \n" );
         sql.append( "  AND DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL = 'T' \n" );
+        sql.append( "AND DM_DOCUMENT.DM_TYPE_CODE IN (:allowedDmTypes) \n" );
         return sql.toString();
     }
     
     public List<DmDocumentResultDTO> getDmDocumentList (String businessUnit, String supplier, String siteCode,
-                                                         String loginId) throws SQLException {
+                                                         String loginId, List<String> allowedDmTypes) throws SQLException {
         StringBuilder sql = new StringBuilder( 1024 );
         sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
         sql.append( "       DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n" );
@@ -197,6 +198,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
         sql.append( "WHERE G_DM_VENDOR_REL.BUSINESS_UNIT = :businessUnit \n" );
         sql.append( "AND G_DM_VENDOR_REL.SUPPLIER = :supplier \n" );
+        sql.append( "AND DM_DOCUMENT.DM_TYPE_CODE IN (:allowedDmTypes) \n" );
         if(siteCode != null && !siteCode.isEmpty()) {
             sql.append( "AND G_DM_VENDOR_REL.SITE_CODE = :siteCode\n" );
         }
@@ -210,6 +212,7 @@ public class DMDocumentDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "supplier", supplier );
+        query.setParameterList("allowedDmTypes", allowedDmTypes);
 
         logger.debug(String.format("%d - LINE:", new Throwable().getStackTrace()[0].getLineNumber()));
         if(siteCode != null && !siteCode.isEmpty()) {
@@ -384,6 +387,30 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append(StringHelper.stringToSQLString(val));
         sb.append(")");
         return sb.toString();
+    }
+
+    public String getSupplierRestrictSQLForDM(Map<String, Set<String>> supplierSiteCodeMap, String tableName, String supplierColName, String siteCodeColName, boolean activeBySiteCode) {
+        if(supplierSiteCodeMap == null || supplierSiteCodeMap.keySet().size() == 0) {
+            return "";
+        }
+        StringBuilder sql = new StringBuilder();
+        Set<String> suppliers = supplierSiteCodeMap.keySet();
+
+        if(suppliers.size() > 0){
+            sql.append(" AND( ");
+            sql.append(" (dd.DMSN in ( SELECT dm.DMSN FROM DM_DOCUMENT dm \n");
+            sql.append("INNER JOIN DM_RELEASED dmr ON dmr.DMSN = dm.DMSN \n");
+            sql.append("AND dmr.BUSINESS_UNIT = dm.BUSINESS_UNIT \n");
+            sql.append("WHERE dm.BUSINESS_UNIT IN (:businessUnitList) \n");
+            sql.append("AND dm.DM_TYPE_CODE IN (:DM_TYPE_CODES) \n");
+            sql.append("AND dm.ALLOW_VIEW_FROM_PORTAL = 'T' \n");
+            sql.append("AND dm.DM_STATUS = 'REL' )) OR (\n");
+        }
+        sql.append( utilDAO.actuallyGetSupplierRestrictSQL(supplierSiteCodeMap, tableName, supplierColName, siteCodeColName, activeBySiteCode) );
+        if(suppliers.size() > 0){
+            sql.append(")) ");
+        }
+        return sql.toString();
     }
 
     public List<DmDocumentResultDTO> getDmDocumentQueryList ( DMDocumentQueryRequestDTO req, List<String> businessUnits,
@@ -754,13 +781,23 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( " AND (d.DM_TYPE_CODE = '999') \n" );
         }
         if ( StringUtils.isNotEmpty( req.getSupplier() ) ) {
-            sql.append( " AND d.dmsn IN \n" );
+            sql.append( " AND d.dmsn IN (\n" );
             sql.append( " (SELECT dmsn \n" );
             sql.append( " FROM G_DM_VENDOR_REL \n" );
             sql.append(" WHERE ");
             sql.append(equalOrLike("SUPPLIER", req.getSupplier()));
             sql.append(" \n" );
             sql.append( " AND business_unit = d.business_unit) \n" );
+            if(req.isAuthenticated()) {
+                sql.append(" UNION ( SELECT dm.DMSN FROM DM_DOCUMENT dm \n");
+                sql.append("INNER JOIN DM_RELEASED dmr ON dmr.DMSN = dm.DMSN \n");
+                sql.append("AND dmr.BUSINESS_UNIT = dm.BUSINESS_UNIT \n");
+                sql.append("WHERE dm.BUSINESS_UNIT IN (:businessUnitList) \n");
+                sql.append("AND dm.DM_TYPE_CODE IN (:DM_TYPE_CODES) \n");
+                sql.append("AND dm.ALLOW_VIEW_FROM_PORTAL = 'T' \n");
+                sql.append("AND dm.DM_STATUS = 'REL' ) \n");
+            }
+            sql.append(" ) \n");
         }
         if ( StringUtils.isNotEmpty( req.getSiteCode() ) ) {
             sql.append( " AND d.dmsn IN \n" );
@@ -771,7 +808,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(" \n" );
             sql.append( " AND business_unit = d.business_unit) \n" );
         }
-	sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE", activeBySiteCode));
+	sql.append(this.getSupplierRestrictSQLForDM(req.getSupplierSiteCodeMap(), "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE", activeBySiteCode));
         if (!StringHelper.isNullorEmpty(programCodeAllowDenySql)) {
             sql.append(programCodeAllowDenySql);
         }
