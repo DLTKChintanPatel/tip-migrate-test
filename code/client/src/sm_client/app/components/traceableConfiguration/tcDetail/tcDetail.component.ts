@@ -57,6 +57,7 @@ import { stringifyWithCircularReference } from 'src/sm_client/app/utils/stringUt
 import { isValueInList } from 'src/sm_client/app/utils/listUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { priorStepOrdersIncomplete } from 'src/sm_client/app/utils/priorStepOrdersIncompleteUtils';
 
 @Component({
 	selector: 'tc-detail',
@@ -3151,7 +3152,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     completeTc () {
         if ( this.domain.isShopFloorTc  ) {
-            let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
+            let priorOpCompleted = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData, this.failedOpCodeList );
             if ( priorOpCompleted ) {
                 this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE ;
                 this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
@@ -3708,21 +3709,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         });
     }
 
-    priorStepOrdersIncomplete(row, gridData) {
-        let response = null;
-        this.failedOpCodeList = [];
-        if (row && gridData && gridData.length > 1) {
-            let selectedRowIndex = gridData.indexOf(row);
-            for (let i = 0; i < selectedRowIndex; i++) {
-                if (gridData[i].operationStatus != "C") {
-                    response = gridData[i].operationCode;
-                    this.failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
-                }
-            }
-        }
-        return response;
-    }
-
     getOpCodeFailiedDataGridConfig(gridId) {
         
         let gridContainer = "sfeClockFailedDataGridContainer";
@@ -3817,7 +3803,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     openModifyKeyDataModal () {
         if ( this.domain.isShopFloorTc  ) {
-            let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
+            let priorOpCompleted = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData, this.failedOpCodeList);
             if ( this.domain.externalDomain.currentOperationInfo.operation && this.domain.externalDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null ) {
                 this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
                 this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");

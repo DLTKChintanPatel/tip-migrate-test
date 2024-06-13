@@ -66,6 +66,7 @@ import { PartCriticalityFindFormComponent } from '../common/findFormAngular/part
 import { ProductGroupFindFormComponent } from '../common/findFormAngular/productGroupFindForm/productGroupFindForm.component';
 import { ProductSubGroupFindFormComponent } from '../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component';
 import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html'
@@ -663,38 +664,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         return etype;
     }
 
-
-
-    priorStepOrdersIncomplete ( row, gridData ) {
-        let response = null;
-        this.failedOpCodeList = [];
-        if ( row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" ) {
-            let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
-            for ( let i = 0;i < selectedRowIndex;i++ ) {
-                if (this.isIncompletePriorStepOrder(gridData[i], gridData)
-                && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp && row.stepOrder != gridData[i].stepOrder)) {
-                    response = gridData[i].operationCode;
-                    this.failedOpCodeList.push(buildfailedOpCode(gridData[i]));
-                }
-            }
-        }
-        return response;
-    }
-
-    isIncompletePriorStepOrder(operationStep, operationStepList) {
-        return (!this.isAlternateGroupComplete(operationStep, operationStepList) && (operationStep.operationStatus != "C"
-                && operationStep.launchExternalType != "P") && !(operationStep.altOperation == 'Y' && isNullOrEmpty(operationStep.alternateGrp)));
-    }
-
-    isAlternateGroupComplete(operationStep, operationStepList) {
-        let alternateGrp = operationStep.alternateGrp;
-        if (alternateGrp === null || alternateGrp === undefined) {
-            return false;
-        }
-        let completedAlternateOperation = operationStepList.find(operation => operation.alternateGrp === alternateGrp && operation.stepOrder != operationStep.stepOrder  && operation.operationStatus === "C");
-        return !!completedAlternateOperation;
-    }
-
     // User pushed the + button on the IP Inspect nav bar
     async createIPInspect (isPriorStepOrdersIncompleteChecked?) {
         $log.info( "createIPInspect" );
@@ -712,7 +681,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             woInfo = this.domain.woInfo;
             step = this.domain.step;
             if (!isPriorStepOrdersIncompleteChecked) {
-                let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
+                let priorOpCompleted = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData, this.failedOpCodeList );
                 if ( priorOpCompleted ) {
                     this.setIpInspectMessage( this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
                     showModal(this.ipInspectWarnWithGrid.nativeElement);
@@ -1394,7 +1363,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     ipCreateSfeClockOnCheck () {
         if ( this.domain.locus == 'SFE' ) {
-            let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
+            let priorOpCompleted = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData, this.failedOpCodeList );
             if ( priorOpCompleted ) {
                 this.setIpInspectMessage( this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
                 // this.getOpCodeFailiedDataGridConfig("incompOpGridContainerIpInspect");

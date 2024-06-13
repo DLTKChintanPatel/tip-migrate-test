@@ -21,6 +21,7 @@ import { UIRouter } from '@uirouter/angular';
 import { Column } from 'devextreme/ui/data_grid';
 import CheckBox from 'devextreme/ui/check_box';  
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { priorStepOrdersIncomplete } from 'src/sm_client/app/utils/priorStepOrdersIncompleteUtils';
 
 
 @Component({
@@ -155,7 +156,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         } else {
             hideModal(this.sfeClockOnModal.nativeElement);
             
-            let priorOpCompleted = this.priorStepOrdersIncomplete(this.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData);
+            let priorOpCompleted = priorStepOrdersIncomplete(this.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData, this.failedOpCodeList);
             if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null) {
                 this.warningMessage = this.lang[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
                 this.failedOpCodeGridData = this.failedOpCodeList;
@@ -230,7 +231,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                         this.clockOnValidateSerialNumbers();
                     }
                 } else {
-                    let priorOpCompleted = this.priorStepOrdersIncomplete(this.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData);
+                    let priorOpCompleted = priorStepOrdersIncomplete(this.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData, this.failedOpCodeList);
                     if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null) {
                         this.warningMessage = this.lang[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
                         this.failOnWarn = true;
@@ -317,22 +318,6 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 }
             }
         });
-    }
-
-    priorStepOrdersIncomplete(row, gridData) {
-        let response = null;
-        this.failedOpCodeList = [];
-        if (row && gridData && gridData.length > 1) {
-            let selectedRowIndex = gridData.indexOf(row);
-            for (let i = 0; i < selectedRowIndex; i++) {
-                if (gridData[i].operationStatus != "C") {
-                    response = gridData[i].operationCode;
-                    this.failedOpCodeList.push(buildfailedOpCode(gridData[i]));
-                    // break;
-                }
-            }
-        }
-        return response;
     }
 
     openMultiClockModal() {
@@ -880,7 +865,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     sfeClockMultiOK() {
         $log.info("sfeClockMultiOK");
         hideModal(this.sfeClockOnModal.nativeElement);
-        let priorOpCompleted = this.priorStepOrdersIncomplete(lodash.get(this, "sfeDomain.currentOperationInfo.woOperationStepRecord", null), lodash.get(this, "sfeDomain.originalOperationGridData", []));
+        let priorOpCompleted = priorStepOrdersIncomplete(lodash.get(this, "sfeDomain.currentOperationInfo.woOperationStepRecord", null), lodash.get(this, "sfeDomain.originalOperationGridData", []), this.failedOpCodeList);
         if (!this.fromGroupManagement && this.sfeDomain.currentOperationInfo &&
             this.sfeDomain.currentOperationInfo.operation &&
             this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null) {

@@ -66,6 +66,7 @@ import { NonconformanceTaskLoadRequestDTO } from '../../common/dataservice/dto/n
 import { map } from 'rxjs/operators';
 import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
 import { buildfailedOpCode } from '../../utils/tipUtils';
+import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -3367,42 +3368,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     checkClockOnAndPriorOperations() {
-        let priorOpNotCompleted = this.priorStepOrdersIncomplete(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData);
+        let priorOpNotCompleted = priorStepOrdersIncomplete(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData, this.failedOpCodeList);
         if (priorOpNotCompleted) {
             this.priorOpNotCompletedMsg = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
             showModal(this.incompleteOpModal.nativeElement);
             return;
         }
         this.checkClockOn();
-    }
-
-    priorStepOrdersIncomplete (row, gridData) {
-        let response = null;
-        this.failedOpCodeList = [];
-        if (row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T") {
-            let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
-            for (let i = 0;i < selectedRowIndex;i++) {
-                if (this.isIncompletePriorStepOrder(gridData[i], gridData)
-                && !(row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp && row.stepOrder != gridData[i].stepOrder)) {
-                    response = gridData[i].operationCode;
-                    this.failedOpCodeList.push(buildfailedOpCode(gridData[i]));
-                }
-            }
-        }
-        return response;
-    }
-
-    isIncompletePriorStepOrder(operationStep, operationStepList) {
-        return (!this.isAlternateGroupComplete(operationStep, operationStepList) && (operationStep.operationStatus != "C"
-                && operationStep.launchExternalType != "P") && !(operationStep.altOperation == 'Y' && isNullOrEmpty(operationStep.alternateGrp)));
-    }
-
-    isAlternateGroupComplete(operationStep, operationStepList) {
-        let alternateGrp = operationStep.alternateGrp;
-        if (isNullOrUndefined(alternateGrp)) {
-            return false;
-        }
-        let completedAlternateOperation = operationStepList.find(operation => operation.alternateGrp === alternateGrp && operation.stepOrder != operationStep.stepOrder  && operation.operationStatus === "C");
-        return !!completedAlternateOperation;
     }
 }
