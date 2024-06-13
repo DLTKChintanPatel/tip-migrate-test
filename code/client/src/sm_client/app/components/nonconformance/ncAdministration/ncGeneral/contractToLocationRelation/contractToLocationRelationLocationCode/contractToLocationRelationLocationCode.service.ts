@@ -31,14 +31,12 @@ export class ContractToLocationRelationLocationCodeService {
           );
     }
 
-    getListGridColumns(lang) {
+    getListGridColumns(lang): TipGridColumn[] {
         let columns:TipGridColumn[] = [
-
             {
                 "alignment":    'center',
                 "dataField":    'locateCode',
                 "caption":      lang.LOCATION_CODE,
-                "allowEditing": true,
                 "cellTemplate": "locationCodeViewTemplate",
                 "editCellTemplate": "locationCodeEditTemplate"
             },
