@@ -1,8 +1,8 @@
 <!-- --ignore-html-conversion -->
 <div class="{{className}}">
     <label>{{lang.LANGUAGE}}</label>
-    <select id='languageOptionsDropdown1'
-        id="{{elementId ? elementId: ''}}"
+    <select
+        id="{{elementId ? elementId: 'languageOptionsDropdown1'}}"
         *ngIf="localizationService && isVisible"
         [(ngModel)]="localizationService.selectedLanguage"
         (ngModelChange)="localizationService.selectingNewLanguage()"
