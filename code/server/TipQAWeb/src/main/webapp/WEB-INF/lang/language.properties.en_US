@@ -8647,7 +8647,6 @@ REQUIRE_NONCONFORMANCE_IF_VALID_COMPLAINT=Require Nonconformance if Valid Compla
 REQUIRE_NONCONFORMING_QUANTITY=Require Nonconforming Quantity
 REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED=Require Pass / Fail Field to be Filled
 REQUIRE_PASS_OR_FAIL_TOTAL_TO_BE_GREATER_THAN_OR_EQUAL_TO_THE_RECOMMENDED_SAMPLE_SIZE=Require Pass or Fail Total to be Greater Than or Equal to the Recommended Sample Size
-REQUIRE_PASS_OR_FAIL_TOTAL_TO_BE_GREATER_THEN_OR_EQUAL_TO_THE_RECOMMENDED_SAMPLE_SIZE=Require Pass or Fail Total to be Greater Than or Equal to the Recommended Sample Size
 REQUIRE_PERIODIC_DOCUMENT_REVIEW=Require Periodic Document Review
 REQUIRE_PREVENTATIVE_ACTION_DESCRIPTION=Require Preventative Action Description
 REQUIRE_PRIORITY_RATING=Require Priority Rating
