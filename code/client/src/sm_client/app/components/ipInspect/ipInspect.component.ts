@@ -759,12 +759,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 this.ncGridData = [];
             }
 
-            let heldPartPromise = this.isPreventCreatingIpForHeldPart().then(preventCreatingIP => {
-                this.setFlagOfIpCreationValidation(!preventCreatingIP);
-            });
-
-            await Promise.all([opStepPromise, pnPromise, opCodePromise, ipHistPromise, ncHistPromise, heldPartPromise]);
+            await Promise.all([opStepPromise, pnPromise, opCodePromise, ipHistPromise, ncHistPromise]);
             await this.faiCheckAdjust();
+            let preventCreatingIP = await this.isPreventCreatingIpForHeldPart();
+            this.setFlagOfIpCreationValidation(!preventCreatingIP);
 
             if ( this.isSerialized() ) {
                 this.getSerialNums().then( () => {
@@ -1379,7 +1377,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 return;
             }
         }
-        let ipCreationPromise = new Promise<void>(resolve => this.ipCreationResolveFunc = resolve);
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
             this.domain.tipSfeClockComponent.loadComponent().then(element => {
                 element.runClockOn(this.userData.loginId, this.domain.externalDomain, this.userData, false).then(result => {
@@ -1390,13 +1387,17 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                     if ( result.clockedOn ) {
                         this.getClockState();
                     }
-                    this.createIPInspect(true);
+                    this.openCreateIPModalAndFocusOnIPType();
                 });
             });
         } else {
-            this.createIPInspect(true);
+            this.openCreateIPModalAndFocusOnIPType();
         }
-        ipCreationPromise.then(() => {
+    }
+
+    openCreateIPModalAndFocusOnIPType(): void {
+        let ipCreationPromise = new Promise<void>(resolve => this.ipCreationResolveFunc = resolve);
+        Promise.all([this.createIPInspect(true), ipCreationPromise]).then(() => {
             this.doFocusAndHighlight('typeCode');
             this.ipCreationResolveFunc = null;
         });
