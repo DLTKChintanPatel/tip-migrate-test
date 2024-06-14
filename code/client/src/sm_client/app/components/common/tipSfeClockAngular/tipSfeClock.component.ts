@@ -21,6 +21,7 @@ import { UIRouter } from '@uirouter/angular';
 import { Column } from 'devextreme/ui/data_grid';
 import CheckBox from 'devextreme/ui/check_box';  
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { priorStepOrdersIncomplete } from 'src/sm_client/app/utils/priorStepOrdersIncompleteUtils';
 
 
 @Component({
@@ -115,7 +116,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         this.multiClockedInPendingData = [];
         this.fromAppHeader = false;
         this.sfeClockGridContainer = "sfeClockGridContainer";
-        this.incompleteOpCodeGridId = "incompOpGridContainerSfeClock";
+        this.incompleteOpCodeGridId = "sfeClockWarningWithGrid";
         this.hasSelectedWorkOrder = (this.sfeDomain?.selectedWorkOrderData?.workOrder ? true : false);
         this.sfeMultiClockScreenViewOnly = (this.sfeDomain?.selectedWorkOrderData?.workOrder ? false : true);
     }
@@ -155,17 +156,10 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         } else {
             hideModal(this.sfeClockOnModal.nativeElement);
             
-            let priorOpCompleted = this.priorStepOrdersIncomplete(this.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData);
-            if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null) {
+            let failedOpCodeList = priorStepOrdersIncomplete(this.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData);
+            if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
                 this.warningMessage = this.lang[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
-                this.getOpCodeFailiedDataGridConfig("incompOpGridContainerSfeClock");
-                ($("#incompOpGridContainerSfeClock") as any ).dxDataGrid({
-                    "dataSource": {
-                        "store": {
-                            "data": this.failedOpCodeList
-                        }
-                    }
-                });
+                this.failedOpCodeGridData = failedOpCodeList;
                 showModal(this.sfeClockWarningWithGrid.nativeElement);
             } else {
                 this.serverClockOn().subscribe(data => {
@@ -237,8 +231,8 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                         this.clockOnValidateSerialNumbers();
                     }
                 } else {
-                    let priorOpCompleted = this.priorStepOrdersIncomplete(this.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData);
-                    if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null) {
+                    let failedOpCodeList = priorStepOrdersIncomplete(this.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData);
+                    if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
                         this.warningMessage = this.lang[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
                         this.failOnWarn = true;
                         if (this.multiFlag) {
@@ -246,7 +240,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                         } else {
                             hideModal(this.sfeClockOnModal.nativeElement);
                         }
-                        this.failedOpCodeGridData = this.failedOpCodeList;
+                        this.failedOpCodeGridData = failedOpCodeList;
                         showModal(this.sfeClockWarningWithGrid.nativeElement);
                     } else {
                         this.doExtendChecks = false;
@@ -259,98 +253,6 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 }
             }
         });
-    }
-
-    getOpCodeFailiedDataGridConfig(gridId) {
-        
-        let gridContainer = "sfeClockFailedDataGridContainer";
-        var gridConfig = GridComponent.getGridDefaultConfig(gridContainer);
-        var customGridConfig = {
-            "dataSource": {
-                "store": {
-                    "type": "array",
-                    "key":  "operationCode",
-                    "data": []
-                }
-            },
-            "columnAutoWidth": false,
-            "height":          250,
-            "headerFilter":    { "visible": false },
-            "wordWrapEnabled": false,
-            "columns":         [ {
-                "alignment": 'center',
-                "dataField": "stepOrder",
-                "caption":   this.lang[0].STEP_ORDER
-            },
-            {
-                "alignment": 'center',
-                "dataField": "stepOrderSub",
-                "caption":   this.lang[0].SUB_STEP_ORDER
-            },
-            {
-                "alignment": 'center',
-                "dataField": "stepOrderDesc",
-                "caption":   this.lang[0].STEP_ORDER_DESC
-            },
-            {
-                "alignment": 'center',
-                "dataField": "operationCode",
-                "caption":   this.lang[0].OPERATION_CODE
-            },
-            {
-                "alignment": 'center',
-                "dataField": "operationCodeDesc",
-                "caption":   this.lang[0].OPERATION_CODE_DESC
-            }
-            ],
-            "onContentReady": (e) => {
-                $log.info("onContentReady up: ", e);
-            },
-            "masterDetail": {
-                "enabled":  true,
-                "template": function (container, options) {
-                    var ChildData = options.data;
-
-                    container.addClass("internal-grid-container");
-
-                    ($("<div>") as any)
-                        .addClass("internal-grid")
-                        .dxDataGrid({
-                            "allowColumnReordering": true,
-                            "headerFilter":          {
-                                "visible": false
-                            },
-                            "rowAlternationEnabled": true,
-                            "selection":             {
-                                "mode": 'single'
-                            },
-                            "wordWrapEnabled": false,
-                            "columnAutoWidth": true,
-                            "onRowClick":      (info) => {
-                                info.jQueryEvent.stopPropagation();
-                            },
-                            "onInitialized": (e) => {
-                                $log.info("onInitialized in: ", e);
-                            },
-                            "columns": [ {
-                                "alignment": 'center',
-                                "dataField": "serialNumber",
-                                "caption":   this.lang[0].SERIAL_NUMBER
-                            }
-                            ],
-                            "dataSource": {
-                                "store": {
-                                    "type": "array",
-                                    "key":  "serialNumber",
-                                    "data": ChildData.serialList
-                                }
-                            }
-                        }).appendTo(container);
-                }
-            }
-        };
-        let myConfig = lodash.merge({}, gridConfig, customGridConfig);
-        ($("#" + gridId) as any).dxDataGrid(myConfig);
     }
 
     twoPaneDone() {
@@ -416,25 +318,6 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 }
             }
         });
-    }
-
-    priorStepOrdersIncomplete(row, gridData) {
-        let response = null;
-        if (this.sfeDomain.currentOperationInfo || this.sfeDomain.originalOperationGridData) {
-            return response;
-        }
-        this.failedOpCodeList = [];
-        if (row && gridData && gridData.length > 1) {
-            let selectedRowIndex = gridData.indexOf(row);
-            for (let i = 0; i < selectedRowIndex; i++) {
-                if (gridData[i].operationStatus != "C") {
-                    response = gridData[i].operationCode;
-                    this.failedOpCodeList.push(buildfailedOpCode(gridData[i]));
-                    // break;
-                }
-            }
-        }
-        return response;
     }
 
     openMultiClockModal() {
@@ -982,19 +865,12 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     sfeClockMultiOK() {
         $log.info("sfeClockMultiOK");
         hideModal(this.sfeClockOnModal.nativeElement);
-        let priorOpCompleted = this.priorStepOrdersIncomplete(lodash.get(this, "sfeDomain.currentOperationInfo.woOperationStepRecord", null), lodash.get(this, "sfeDomain.originalOperationGridData", []));
+        let failedOpCodeList = priorStepOrdersIncomplete(lodash.get(this, "sfeDomain.currentOperationInfo.woOperationStepRecord", null), lodash.get(this, "sfeDomain.originalOperationGridData", []));
         if (!this.fromGroupManagement && this.sfeDomain.currentOperationInfo &&
             this.sfeDomain.currentOperationInfo.operation &&
-            this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null) {
+            this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
             this.warningMessage = this.lang[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
-            this.getOpCodeFailiedDataGridConfig("incompOpGridContainerSfeClock");
-            ($("#incompOpGridContainerSfeClock") as any ).dxDataGrid({
-                "dataSource": {
-                    "store": {
-                        "data": this.failedOpCodeList
-                    }
-                }
-            });
+            this.failedOpCodeGridData = failedOpCodeList;
             showModal(this.sfeClockWarningWithGrid.nativeElement);
         } else {
             const clockedInRecords = this.getModifiedClockOnDataList().length;
