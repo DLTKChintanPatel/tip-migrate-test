@@ -293,7 +293,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
      @ViewChild('processReport', { static: false }) processReportModal: ElementRef;
      @ViewChild('shelfLifeUpdateModal', { static: false }) shelfLifeUpdateModal: ElementRef;
      @ViewChild('stockRoomLocation', { static: false }) stockRoomLocationField: ElementRef;
-     @ViewChild('incompleteOpModal') incompleteOpModal: ElementRef;
+     @ViewChild('incompleteOpModalTcDetail') incompleteOpModalTcDetail: ElementRef;
      incompleteOpCodeGridId: string;
      priorOpNotCompletedMsg: string;
 
@@ -574,7 +574,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        });
 
        this.confirmRowButtonClicked = false;
-       this.incompleteOpCodeGridId = "incompleteOpModal";
+       this.incompleteOpCodeGridId = "incompleteOpModalTcDetail";
     }
     ngOnDestroy(): void {
        super.onDestroy();
@@ -3156,10 +3156,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     completeTc () {
         if ( this.domain.isShopFloorTc  ) {
-            let priorOpNotCompleted = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData, this.failedOpCodeList );
-            if ( priorOpNotCompleted ) {
+            let failedOpCodeList = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData);
+            if ( failedOpCodeList ) {
+                this.failedOpCodeList =  failedOpCodeList;
                 this.priorOpNotCompletedMsg = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
-                showModal(this.incompleteOpModal.nativeElement);
+                showModal(this.incompleteOpModalTcDetail.nativeElement);
                 return;
             }
         }
@@ -3798,10 +3799,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     openModifyKeyDataModal () {
         if ( this.domain.isShopFloorTc  ) {
-            let priorOpNotCompleted = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData, this.failedOpCodeList );
-            if ( priorOpNotCompleted ) {
+            let failedOpCodeList = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData);
+            if ( failedOpCodeList ) {
+                this.failedOpCodeList =  failedOpCodeList;
                 this.priorOpNotCompletedMsg = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
-                showModal(this.incompleteOpModal.nativeElement);
+                showModal(this.incompleteOpModalTcDetail.nativeElement);
                 return;
             }
         }

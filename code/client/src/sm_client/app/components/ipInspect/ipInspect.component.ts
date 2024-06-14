@@ -277,7 +277,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     ngOnInit(): void {
         super.onInit();
         this.ipSkipLotRecord = {};
-        this.incompleteOpCodeGridId = "incompOpGridContainerIpInspect";
+        this.incompleteOpCodeGridId = "ipInspectWarnWithGrid";
         this.performNextOperation = null;
         this.inspectionProcessCodeGridContainer = "inspectionProcessCodeGridContainer";
         this.keyDataGridContainer = "IpModifyKeyDataListGridContainer";
@@ -682,9 +682,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             woInfo = this.domain.woInfo;
             step = this.domain.step;
             if (!isPriorStepOrdersIncompleteChecked) {
-                let priorOpCompleted = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData, this.failedOpCodeList );
-                if ( priorOpCompleted ) {
+                let failedOpCodeList = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData);
+                if ( failedOpCodeList ) {
                     this.setIpInspectMessage( this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
+                    this.failedOpCodeList =  failedOpCodeList;
                     showModal(this.ipInspectWarnWithGrid.nativeElement);
                     return;
                 }
@@ -1361,18 +1362,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     ipCreateSfeClockOnCheck () {
         if ( this.domain.locus == 'SFE' ) {
-            let priorOpCompleted = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData, this.failedOpCodeList );
-            if ( priorOpCompleted ) {
+            let failedOpCodeList = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData);
+            if ( failedOpCodeList ) {
                 this.setIpInspectMessage( this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
-                // this.getOpCodeFailiedDataGridConfig("incompOpGridContainerIpInspect");
-                // $("#incompOpGridContainerIpInspect").dxDataGrid({
-                //     "dataSource": {
-                //         "store": {
-                //             "data": this.failedOpCodeList
-                //         }
-                //     }
-                // });
-                // angular.element( '#ipInspectWarnWithGrid' ).modal( 'show' );
+                this.failedOpCodeList =  failedOpCodeList;
                 showModal(this.ipInspectWarnWithGrid.nativeElement);
                 return;
             }

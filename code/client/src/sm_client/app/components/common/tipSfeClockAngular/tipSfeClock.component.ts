@@ -116,7 +116,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         this.multiClockedInPendingData = [];
         this.fromAppHeader = false;
         this.sfeClockGridContainer = "sfeClockGridContainer";
-        this.incompleteOpCodeGridId = "incompOpGridContainerSfeClock";
+        this.incompleteOpCodeGridId = "sfeClockWarningWithGrid";
         this.hasSelectedWorkOrder = (this.sfeDomain?.selectedWorkOrderData?.workOrder ? true : false);
         this.sfeMultiClockScreenViewOnly = (this.sfeDomain?.selectedWorkOrderData?.workOrder ? false : true);
     }
@@ -156,10 +156,10 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         } else {
             hideModal(this.sfeClockOnModal.nativeElement);
             
-            let priorOpCompleted = priorStepOrdersIncomplete(this.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData, this.failedOpCodeList);
-            if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null) {
+            let failedOpCodeList = priorStepOrdersIncomplete(this.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData);
+            if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
                 this.warningMessage = this.lang[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
-                this.failedOpCodeGridData = this.failedOpCodeList;
+                this.failedOpCodeGridData = failedOpCodeList;
                 showModal(this.sfeClockWarningWithGrid.nativeElement);
             } else {
                 this.serverClockOn().subscribe(data => {
@@ -231,8 +231,8 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                         this.clockOnValidateSerialNumbers();
                     }
                 } else {
-                    let priorOpCompleted = priorStepOrdersIncomplete(this.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData, this.failedOpCodeList);
-                    if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null) {
+                    let failedOpCodeList = priorStepOrdersIncomplete(this.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData);
+                    if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
                         this.warningMessage = this.lang[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
                         this.failOnWarn = true;
                         if (this.multiFlag) {
@@ -240,7 +240,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                         } else {
                             hideModal(this.sfeClockOnModal.nativeElement);
                         }
-                        this.failedOpCodeGridData = this.failedOpCodeList;
+                        this.failedOpCodeGridData = failedOpCodeList;
                         showModal(this.sfeClockWarningWithGrid.nativeElement);
                     } else {
                         this.doExtendChecks = false;
@@ -865,12 +865,12 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     sfeClockMultiOK() {
         $log.info("sfeClockMultiOK");
         hideModal(this.sfeClockOnModal.nativeElement);
-        let priorOpCompleted = priorStepOrdersIncomplete(lodash.get(this, "sfeDomain.currentOperationInfo.woOperationStepRecord", null), lodash.get(this, "sfeDomain.originalOperationGridData", []), this.failedOpCodeList);
+        let failedOpCodeList = priorStepOrdersIncomplete(lodash.get(this, "sfeDomain.currentOperationInfo.woOperationStepRecord", null), lodash.get(this, "sfeDomain.originalOperationGridData", []));
         if (!this.fromGroupManagement && this.sfeDomain.currentOperationInfo &&
             this.sfeDomain.currentOperationInfo.operation &&
-            this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null) {
+            this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
             this.warningMessage = this.lang[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
-            this.failedOpCodeGridData = this.failedOpCodeList;
+            this.failedOpCodeGridData = failedOpCodeList;
             showModal(this.sfeClockWarningWithGrid.nativeElement);
         } else {
             const clockedInRecords = this.getModifiedClockOnDataList().length;

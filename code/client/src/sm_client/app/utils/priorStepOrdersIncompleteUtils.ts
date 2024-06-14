@@ -2,20 +2,18 @@ import { ShopFloorWorkOrderStep } from "../components/shopFloorExecution/shopFlo
 import { isNullOrEmpty, isNullOrUndefined } from "./objectUtils";
 import { buildfailedOpCode } from "./tipUtils";
 
-export function priorStepOrdersIncomplete (row: ShopFloorWorkOrderStep, gridData: ShopFloorWorkOrderStep[], failedOpCodeList: any[]) {
-    let response = null;
-    failedOpCodeList = [];
+export function priorStepOrdersIncomplete (row: ShopFloorWorkOrderStep, gridData: ShopFloorWorkOrderStep[]) {
+    let failedOpCodeList = [];
     if (row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T") {
         let selectedRowIndex: number = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
         for (let i = 0;i < selectedRowIndex;i++) {
             if (isIncompletePriorStepOrder(gridData[i], gridData)
             && !(row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp && row.stepOrder != gridData[i].stepOrder)) {
-                response = gridData[i].operationCode;
                 failedOpCodeList.push(buildfailedOpCode(gridData[i]));
             }
         }
     }
-    return response;
+    return failedOpCodeList.length == 0 ? null : failedOpCodeList;
 }
 
 export function isIncompletePriorStepOrder(operationStep: ShopFloorWorkOrderStep, operationStepList: ShopFloorWorkOrderStep[]): boolean {
