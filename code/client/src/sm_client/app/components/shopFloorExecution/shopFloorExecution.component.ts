@@ -159,6 +159,7 @@ import { TcmInventoryWorkOrderDataDTO } from '../../common/dataservice/dto/TcmIn
 import { isValueInList } from '../../utils/listUtils';
 import { removeTrailingZeros } from '../../utils/numberUtils';
 import { TcFilterRequestDTO } from '../../common/dataservice/dto/tcFilterRequestDTO.model';
+import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
 
 
 @Component({
@@ -8138,7 +8139,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     checkTraceability(): void {
-        if (this.priorStepOrdersIncomplete(null, false)) {
+        let failedOpCodeList = priorStepOrdersIncomplete(this.domain.currentOperationInfo.woOperationStepRecord, this.domain.originalOperationGridData);
+        if (this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
+            this.domain.warningMessage = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
+            this.domain.sfeIncompleteOpGridData = failedOpCodeList;
+            showModal("#sfeWarningMessWithGrid");
             return;
         }
         if (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.gBusinessUnitExt &&
