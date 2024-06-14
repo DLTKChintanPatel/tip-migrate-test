@@ -298,7 +298,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     rows.push(this.domain.RICriteriaListData[i]);
                 }
             }
-            this.saveMultiRow( rows )
+            this.saveMultiRow( rows, true )
             .then(() => {
                 this.loadInspectionData();
             }, reason => {
@@ -1152,8 +1152,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 this.loadInspectionData();
             }
         } else if (selectedRowsData.length > 0) {
-            // dxdatagrid.selectRowsByIndexes(this.domain.selectedCriteriaIndex);
-            this.domain.selectedCriteria = selectedRowsData[0];
             let futureRowIndex = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
             if (futureRowIndex != this.domain.selectedCriteriaIndex) {
                 if (this.domain.selectedCriteria.riNumResultPk != this.domain.RICriteriaListData[futureRowIndex].riNumResultPk) {
@@ -1163,7 +1161,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             rows.push(this.domain.RICriteriaListData[i]);
                         }
                     }
-                    this.saveMultiRow(rows).then(() => {
+                    this.saveMultiRow(rows, true).then(() => {
                         let currentRow = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
                         this.domain.selectedCriteria = this.domain.RICriteriaListData[currentRow] ?? {};
                         this.domain.selectedCriteriaIndex = currentRow;
@@ -1187,6 +1185,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         this.loadInspectionData();
                     });
                 } else {
+                    this.domain.selectedCriteria = selectedRowsData[0];
                     this.validateSingleRow(this.domain.selectedCriteria).then(data => {
                         $log.info("data: ", data);
                         if (data == true) {
@@ -1200,11 +1199,12 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     });
                 }
             } else {
+                this.domain.selectedCriteria = selectedRowsData[0];
                 this.loadInspectionData();
             }
         }
         if (selectedRowsData && selectedRowsData.length > 0 && selectedRowsData[0]) {
-            // this.criteriaAccountabilityType = selectedRowsData[0].accountability;
+            this.criteriaAccountabilityType = selectedRowsData[0].accountability;
         }
     }
 
@@ -2626,7 +2626,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.saveMultiRow([rowData]);
     }
 
-    saveMultiRow ( rowData: RICriteriaRecordDTO[] ): Promise<void> {
+    saveMultiRow ( rowData: RICriteriaRecordDTO[], skipLoadInspection?: boolean ): Promise<void> {
         let findPopulatedWithoutAction = false;
         for (let i = 0; i < rowData.length; i++) {
             if (rowData[i]) {
@@ -2754,7 +2754,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         }
                         this.isInAutoAcceptMode = false;
                         this.userAcceptedWarnings = [];
-                        this.loadInspectionData();
+                        if (!skipLoadInspection) {
+                            this.loadInspectionData();
+                        }
                     }
                 });
             });
