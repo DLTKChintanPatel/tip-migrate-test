@@ -203,17 +203,21 @@ public class SupplierMasterHistDAO extends BaseDAO {
                         "G_DM_VENDOR_REL_PK",
                         "G_DM_VENDOR_REL_HIST_PK"
                 ));
-        sql.append("AND DM_DOCUMENT.DM_TYPE_CODE IN :allowedDmTypes \n");
+        if(allowedDmTypes != null) {
+            sql.append( "AND DM_DOCUMENT.DM_TYPE_CODE IN (:allowedDmTypes) \n" );
+        }
         String extraSelects = " 0 as G_DM_VENDOR_REL_HIST_PK, 'A' as R_STATUS, 0 as SUPPLIER_REVISION";
         sql.append(" UNION ")
-                .append(DMDocumentDAO.getSQLForReleasesDocumentForPortal("BUSINESS_UNIT", extraSelects,false));
+                .append(DMDocumentDAO.getSQLForReleasesDocumentForPortal("BUSINESS_UNIT", extraSelects,false, allowedDmTypes));
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("SUPPLIER", supplierNumber);
         query.setParameter("SUPPLIER_SITE", siteCode);
         query.setParameter("SUPPLIER_REVISION", supplierRevision);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameterList("allowedDmTypes", allowedDmTypes);
+        if(allowedDmTypes != null) {
+            query.setParameterList("allowedDmTypes", allowedDmTypes);
+        }
         List<Object[]> resultList = query.list();
 
         List<SmDocumentHistory> documentHistoryList = new ArrayList<>();
