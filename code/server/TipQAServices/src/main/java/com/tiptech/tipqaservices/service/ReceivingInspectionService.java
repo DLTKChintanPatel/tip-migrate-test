@@ -4060,13 +4060,7 @@ public class ReceivingInspectionService {
     }
 
     private String getLocalMemoText(String businessUnit, Long notesMtsn) {
-        MemoRequestDTO memoReq = new MemoRequestDTO();
-        memoReq.setBusinessUnit(businessUnit);
-        memoReq.setModuleType("RI");
-        memoReq.setrStatus("A");
-        memoReq.setMtsn(notesMtsn);
-        MemoResponseDTO memoText = memoService.getMemoText(memoReq, businessUnit);
-        return memoText.getText();
+        return getLocalMemoText(businessUnit, notesMtsn, null);
     }
 
     public PoClauseDetailResponseDTO getPoClauseDetailList(PoClauseDetailRequestDTO req) {
@@ -6333,6 +6327,7 @@ public class ReceivingInspectionService {
                 if (processed.contains(item.getCritCode() + ":" + item.getCritSn())) {
                     continue;
                 }
+                getMemoTextOfCriteria(item, session);
 
                 first = (first == null ? item : first);
 
@@ -11208,5 +11203,21 @@ public class ReceivingInspectionService {
         dmWhereUsedDTOList.add(dmWhereUsedDTO);
         dmWhereUsedRequestDTO.setDmWhereUsedDTOList(dmWhereUsedDTOList);
         dmDocumentService.updateDmWhereUsedList(dmWhereUsedRequestDTO);
+    }
+
+    private void getMemoTextOfCriteria(RICriteriaRecordDTO criteriaRecord, Session session) {
+        if (criteriaRecord.getResultMtsn() != null && criteriaRecord.getResultMtsn() > 0L) {
+            criteriaRecord.setResultText(getLocalMemoText(criteriaRecord.getBusinessUnit(), criteriaRecord.getResultMtsn(), session));
+        }
+    }
+
+    private String getLocalMemoText(String businessUnit, Long notesMtsn, Session session) {
+        MemoRequestDTO memoReq = new MemoRequestDTO();
+        memoReq.setBusinessUnit(businessUnit);
+        memoReq.setModuleType("RI");
+        memoReq.setrStatus("A");
+        memoReq.setMtsn(notesMtsn);
+        MemoResponseDTO memoText = memoService.getMemoText(memoReq, businessUnit, false, session);
+        return memoText.getText();
     }
 }

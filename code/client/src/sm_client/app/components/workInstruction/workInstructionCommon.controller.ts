@@ -271,7 +271,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         }
     }
 
-    getWoStepRelation ( req ) {
+    getWoStepRelation ( req, fromChangeEvent?: boolean ) {
         return new Promise<boolean>((resolve, reject) => {
             let params = {
                 "workOrder":    req.workOrder,
@@ -288,7 +288,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                         reject(false);
                     } else {
                         this.domain.workInstructions.opListGridData = data.woOpStepList;
-                        this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
+                        this.domain.dispatchEvent("OP_STEP_LIST_CHANGED", fromChangeEvent ? fromChangeEvent : false);
                         resolve(true);
                     }
                 } );

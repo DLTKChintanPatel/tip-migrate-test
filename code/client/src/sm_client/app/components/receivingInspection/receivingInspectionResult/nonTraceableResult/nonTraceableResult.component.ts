@@ -924,6 +924,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     acceptAllOpenComplete() {
+        this.changedNonTraceableOpenQuantity = this.quantities.qtyOpenNew;
         this.quantities.qtyAcceptedNew += this.quantities.qtyOpenNew;
         this.quantities.qtyAcceptedChanged += this.quantities.qtyOpenNew;
         this.quantities.qtyOpenNew = 0;
