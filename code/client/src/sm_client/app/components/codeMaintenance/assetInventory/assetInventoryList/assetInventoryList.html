@@ -35,7 +35,11 @@
                     </div>
                     <div class="col-md-3">
                         <div class="equal-margin has-feedback">
-                            <tip-date-field class-name="form-control uppercase" [(value)]="dateOfInventory"
+                            <tip-date-field 
+				                [elementId]="'dateOfInventoryId'" 
+                                [inputId]="'dateOfInventoryInputId'"
+                                class-name="form-control uppercase" 
+                                [(value)]="dateOfInventory"
                                 [cssClassMap]="{'required-field': true}"
                                 [readOnly]="domain.viewOnly"
                                 [min]="'1900-01-01'"
