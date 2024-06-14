@@ -81,6 +81,8 @@ export interface RICriteriaRecordDTO {
     kQualityIndex?: number;
     fValue?: number;
     critIs100PctRequired?: string;
+    accountability?: string;
+    standardDeviation?: number;
 
     // UI related fields
     isNewCriteriaRow?: boolean;
@@ -93,5 +95,4 @@ export interface RICriteriaRecordDTO {
     inspectionImage?: any;
     instructionsText?: string;
     rowOrder?: number;
-    standardDeviation?: number;
 }
