@@ -55,7 +55,9 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     
     
     @ViewChild(LocationFindFormComponent) locationFindFormComponent : LocationFindFormComponent;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild("contractToLocCodeGrid") dataGrid: GridComponent;
+    selectedRelationOriginalData: ContractLocationRelDTO;
+
 
     constructor(contractToLocationRelationLocationCodeService: ContractToLocationRelationLocationCodeService, angularDataService: AngularDataService,
         contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -123,25 +125,44 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            e.component.beginUpdate();
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = e.component.getSelectedRowKeys();
             let lastSelectedRow = this.selectedRelation;
             if (!this.contractToLocationRelationGridData || this.contractToLocationRelationGridData.length == 0) {
                 this.selectedRelation = null;
+                this.disableDeleteButton = true;
             } else if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
                 e.component.selectRowsByIndexes([0]);
                 this.selectedRelation = dataGrid.getKeyByRowIndex(0);
             } else if (lastSelectedRow) {
                 dataGrid.selectRows([this.selectedRelation], false);
             }
-            if ((this.selectedRelation && this.selectedRelation.businessUnit != this.userData.businessUnit) 
-                || this.domain.isViewOnly() || !this.selectedRelation) {
+            e.component.endUpdate();
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (lodash.size(e.selectedRowsData)) {
+                if (!this.relationDataEdited) {
+                    this.selectedRelationIndex = this.contractToLocationRelationGridData.indexOf(e.selectedRowsData[0]);
+                    this.selectedRelation = this.contractToLocationRelationGridData[this.selectedRelationIndex];
+                    this.selectedRelationCopy = lodash.cloneDeep(this.selectedRelation);
+                } else {
+                    e.component.selectRowsByIndexes([this.selectedRelationIndex]);
+                }
+                if (this.domain.isViewOnly() || (e.selectedRowsData[0].businessUnit != this.userData.businessUnit)) {
+                    this.disableDeleteButton = true;
+                    e.component.columnOption("locateCode", "allowEditing", false);
+                } else {
+                    this.disableDeleteButton = false;
+                    e.component.columnOption("locateCode", "allowEditing", true);
+                    e.component.columnOption("locateCode", "cssClass", '');
+                }
+            } else {
                 this.disableDeleteButton = true;
                 e.component.columnOption("locateCode", "allowEditing", false);
-            } else {
-                this.disableDeleteButton = false;
-                e.component.columnOption("locateCode", "allowEditing", true);
             }
         };
 
@@ -165,6 +186,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         gridConfig.onCellClick = (e) => {
             if (this.relationDataEdited == false) {
                 this.selectedRelation = e.data;
+                this.selectedRelationCopy = lodash.cloneDeep(e.data);
             }
             if ((e.data && e.data.businessUnit != this.userData.businessUnit) || this.domain.isViewOnly()) {
                 this.disableDeleteButton = true;
@@ -172,10 +194,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
             } else {
                 this.disableDeleteButton = false;
                 e.component.columnOption("locateCode", "allowEditing", true);
-            }
-
-            if (this.relationDataEdited == false) {
-                this.selectedRelationCopy = lodash.cloneDeep(e.data);
             }
         };
 
@@ -185,12 +203,14 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
                 e.cancel = true;
             } else {
                 this.selectedRelation = e.data;
-                this.relationDataEdited = true;
                 this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
                 this.oldRecord.gcontractLocationRelPk = e.data.gcontractLocationRelPk;
                 this.originalContractToLocRelGridData = lodash.cloneDeep(this.contractToLocationRelationGridData);
             }
         };
+        
+        gridConfig.stateStoring = this.contractToLocCodeRelGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.contractToLocCodeRelGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -205,8 +225,8 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         };
         this.contractToLocationRelationGridData.push(params);
         this.selectedRelation = params;
-        this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
-        this.dataGrid.getGridInstance().refresh();
+        this.selectedRelationIndex = this.contractToLocationRelationGridData.length - 1;
+        this.dataGrid.getGridInstance().selectRowsByIndexes([this.selectedRelationIndex]);
     }
 
     deleteLocationCodeRelation() {
@@ -383,6 +403,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
 
     onLocationCodeValueChanged(e: ValueChangedEvent) {
 		this.selectedRelation.locateCode = lodash.toUpper(e.value);
+        this.relationDataEdited = true;
 	}
 
     disabledCreateRelation() {
