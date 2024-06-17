@@ -25,7 +25,6 @@ export class TipHelpModalService {
     modalRef: BsModalRef;
     hasVideo: boolean;
     restoreTabIndex: Function;
-    disableMoreInfoButton: boolean;
     modalVisible: boolean;
     helpEventListener: any;
     helpEventListenerKeyup: any;
@@ -42,7 +41,6 @@ export class TipHelpModalService {
         this.name = "";
         this.fileHelpPage = "";
         this.fileData = "";
-        this.disableMoreInfoButton = false;
         this.modalVisible = false;
         this.currentElement = "";
         if (!this.userData) {
@@ -126,8 +124,7 @@ export class TipHelpModalService {
             nameForFocus : this.id,
             userData: this.userData,
             vari: this.vari,
-            fileData: this.fileData,
-            disableMoreInfoButton: this.disableMoreInfoButton,
+            fileData: this.fileData
           };
 
           
@@ -231,8 +228,6 @@ export class TipHelpModalService {
                 counter += (dataOfFile.match(/<ol/g) || []).length;
                 counter += (dataOfFile.match(/<blockquote/g) || []).length;
 
-                this.disableMoreInfoButton = counter <= NUMBER_OF_LINES;   //If all the help info can be displayed in the modal, then disable the more info button.
-
                 for (let i = dataOfFile.length - 1; i > 0; --i) {   //This algorithm will take out all the extra "lines" from dataOfFile.
                     if (counter > NUMBER_OF_LINES) {                    //This, intern will make the modal content only print out the number of lines that is specified.
                         if (dataOfFile.length > 2) {    //The html tags that have one char (and '<').
@@ -284,14 +279,12 @@ export class TipHelpModalService {
                 }
             } else {
                 dataOfFile = this.vari[0].NO_INFO_IN_HELP;
-                this.disableMoreInfoButton = false;
             }
 
             let tempDataOfFile = dataOfFile.trim();     //Temp string to delete all the html tags. This will allow us to see what is left (if there are any text between the tags or not).
 
             if (tempDataOfFile == "") {       //If dataOfFile is empty.
                 dataOfFile = this.vari[0].NO_INFO_IN_HELP;
-                this.disableMoreInfoButton = false;
             } else {
                 let counter2 = (tempDataOfFile.match(/</g) || []).length;     //The number of '<' there are in the dataOfFile, so we cna check it nothing will be printed out by deleting all the html tags.
 
@@ -308,7 +301,6 @@ export class TipHelpModalService {
 
                 if (tempDataOfFile.trim() == "") {        //After the tag removal, is it empty?
                     dataOfFile = this.vari[0].NO_INFO_IN_HELP;
-                    this.disableMoreInfoButton = false;
                 }
             }
 
@@ -327,7 +319,6 @@ export class TipHelpModalService {
                             document.getElementById(this.id).focus(); //Get back focus to the element that the user used to oepen the modal, after it is closed.
                         }
                         window.removeEventListener("click", clickFun);
-                        this.disableMoreInfoButton = false;
                     }
                 };
 
