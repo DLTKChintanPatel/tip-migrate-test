@@ -635,13 +635,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
                         } else {
                             this.updateDmWhereUsedList();
                             if (data.transactionSnList && this.tcmSetup.autoGenLabel == 'T') {
-                                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REPRINT_OUT_TIME_MATERIAL_LABEL_WITH_THE_UPDATED_LOCATION_CODE'), MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                                    if(response == MESSAGE_DIALOG_BOX.YES) {
-                                        this.printSheetList(data.transactionSnList);
-                                    } else {
-                                        return;
-                                    }
-                                });
+                                this.printSheetList(data.transactionSnList);
                             }
                             this.resetScreen();
                             if (this.userData.samlUser === true) {
