@@ -653,7 +653,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                                         $('#containerInput').focus();
                                     } else if (data.inventory) {
                                         this.updateDmWhereUsedList([data.inventory]);
-                                        if (data.inventory.transactionSn) {
+                                        if (this.locationCodeEdited && data.inventory.transactionSn) {
                                             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REPRINT_OUT_TIME_MATERIAL_LABEL_WITH_THE_UPDATED_LOCATION_CODE'), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                                 if(response == MESSAGE_DIALOG_BOX.YES) {
                                                     this.printSheetList([data.inventory.transactionSn]);
@@ -667,7 +667,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                                     } else if (data.inventoryList && data.inventoryList.length > 1) {
                                         this.updateDmWhereUsedList(data.inventoryList);
                                         const transactionSnList:number[] = data.inventoryList.map(obj => obj.transactionSn);
-                                        if (transactionSnList) {
+                                        if (this.locationCodeEdited && transactionSnList) {
                                             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REPRINT_OUT_TIME_MATERIAL_LABEL_WITH_THE_UPDATED_LOCATION_CODE'), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                                 if(response == MESSAGE_DIALOG_BOX.YES) {
                                                     this.printSheetList(transactionSnList);
