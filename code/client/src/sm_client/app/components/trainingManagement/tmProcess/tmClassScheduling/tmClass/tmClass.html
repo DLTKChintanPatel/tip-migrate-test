@@ -125,6 +125,8 @@
                         <div class="col-md-5 col-sm-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].PLANNED_START_DATE}}" >{{vari[0].PLANNED_START_DATE}}</label>
                             <tip-date-field
+                                [elementId]="'plannedStartDateId'" 
+                                [inputId]="'plannedStartDateId'"
                                 [readOnly]="isTmClassReadOnly()"
                                 [(value)]="record.plannedStartDate"
                                 (onValueChanged)="valChanged()"
@@ -151,6 +153,8 @@
                         <div class="col-md-5 col-sm-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].PLANNED_END_DATE}}" >{{vari[0].PLANNED_END_DATE}}</label>
                             <tip-date-field
+                                [elementId]="'plannedEndDateId'" 
+                                [inputId]="'plannedEndDateId'"
                                 [readOnly]="isTmClassReadOnly()"
                                 [(value)]="record.plannedEndDate"
                                 (onValueChanged)="valChanged()"
