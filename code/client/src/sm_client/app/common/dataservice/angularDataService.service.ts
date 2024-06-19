@@ -2915,6 +2915,7 @@ import { DmWhereUsedRequestDTO } from './dto/dmWhereUsedRequestDTO.model';
 import { DmWhereUsedChangeRequestDTO } from './dto/dmWhereUsedChangeRequestDTO.model';
 import { UserSettingsGenericRequestDTO } from './dto/userSettingsGenericRequestDTO.model';
 import { CmProcessToNextStatusRequestDTO } from './dto/CmProcessToNextStatusRequestDTO.model';
+import { FindFormIpTypeRequestDTO } from './dto/findFormIpTypeRequestDTO.model';
 import { DmVendorRelValidationRequestDTO } from './dto/dmVendorRelValidationRequestDTO.model';
 import { GDmVendorRelRequestFromSmDTO } from './dto/GDmVendorRelRequestFromSmDTO.model';
 
@@ -9250,6 +9251,10 @@ export class AngularDataService {
         return this.doPut<ApprGroupsOverviewResponseDTO>("ac/getApprGrpRelationOverview", params);
     }
 
+    checkApprForceLoginId(params: ApprovalGroupRequestDTO) {
+        return this.doPut<ApprovalGroupResponseDTO>("ac/checkApprForceLoginId", params);
+    }
+
     inactivateOrActiveCustomer(params: CustomerMasterInactivateCustomerRequestDTO) {
         return this.doPut<BaseDTO>('cm/inactivateOrActiveCustomer', params);
     }
@@ -13480,6 +13485,10 @@ saveOrUpdateAccessControlModule(params) {
 
     getNextStatusAssignToCm(params: CmProcessToNextStatusRequestDTO) {
         return this.doPut<ApprovalGroupResponseDTO>('cm/getNextStatusAssignTo', params);
+    }
+
+    findIpTypeList(params: FindFormIpTypeRequestDTO): Observable<InspectTypeListResponseDTO> {
+        return this.doPut<InspectTypeListResponseDTO>('find/getIpTypeList', params).pipe(map(response => response.body));
     }
 
     validateRelationWithDmAndSmUsingPn(params: DmVendorRelValidationRequestDTO) {

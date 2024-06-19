@@ -740,7 +740,7 @@ public class ApprovalGroupService {
         Set<String> loginIdSet = new HashSet<>();
         if(!isNullorEmpty(req.getModule())) {
             List<GApprGroupsToLoginRel> gApprGroupsRelRecords = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(null,
-                    req.getApprovalGroup(), buList, req.getModule(), null);
+                    req.getApprovalGroup(), buList, req.getModule(), req.isApproval()? "T": null);
             if (gApprGroupsRelRecords != null) {
                 for (GApprGroupsToLoginRel relation : gApprGroupsRelRecords) {
                     if (!loginIdSet.contains(relation.getLoginid())) {

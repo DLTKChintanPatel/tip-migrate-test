@@ -224,6 +224,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.inspectionImage = this.transparentImage;
         this.toolNumEntry = { "toolNum": "", "toolNumDesc": "", "toolBeingValidated": false }; //Tool entered on record tools dialog
         this.currentModifiedRICriteriaPKList = [];
+        this.userAcceptedWarnings = [];
 
         this.firstLoad = true;
         this.setEditingStatus()
@@ -297,7 +298,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     rows.push(this.domain.RICriteriaListData[i]);
                 }
             }
-            this.saveMultiRow( rows )
+            this.saveMultiRow( rows, true )
             .then(() => {
                 this.loadInspectionData();
             }, reason => {
@@ -1093,10 +1094,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.dataGrid?.getGridInstance().selectRows([this.domain.selectedCriteria], false );
     }
 
-    countResultRows(pk: number) {
+    countResultRows(riResultPk: number) {
         let count = 0;
         for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
-            if (this.domain.RICriteriaListData[i].riNumResultPk == pk) {
+            if (this.domain.RICriteriaListData[i].riResultPk == riResultPk) {
                 count++;
             }
         }
@@ -1152,8 +1153,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 this.loadInspectionData();
             }
         } else if (selectedRowsData.length > 0) {
-            // dxdatagrid.selectRowsByIndexes(this.domain.selectedCriteriaIndex);
-            this.domain.selectedCriteria = selectedRowsData[0];
             let futureRowIndex = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
             if (futureRowIndex != this.domain.selectedCriteriaIndex) {
                 if (this.domain.selectedCriteria.riNumResultPk != this.domain.RICriteriaListData[futureRowIndex].riNumResultPk) {
@@ -1163,7 +1162,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             rows.push(this.domain.RICriteriaListData[i]);
                         }
                     }
-                    this.saveMultiRow(rows).then(() => {
+                    this.saveMultiRow(rows, true).then(() => {
                         let currentRow = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
                         this.domain.selectedCriteria = this.domain.RICriteriaListData[currentRow] ?? {};
                         this.domain.selectedCriteriaIndex = currentRow;
@@ -1187,6 +1186,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         this.loadInspectionData();
                     });
                 } else {
+                    this.domain.selectedCriteria = selectedRowsData[0];
                     this.validateSingleRow(this.domain.selectedCriteria).then(data => {
                         $log.info("data: ", data);
                         if (data == true) {
@@ -1200,11 +1200,12 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     });
                 }
             } else {
+                this.domain.selectedCriteria = selectedRowsData[0];
                 this.loadInspectionData();
             }
         }
         if (selectedRowsData && selectedRowsData.length > 0 && selectedRowsData[0]) {
-            // this.criteriaAccountabilityType = selectedRowsData[0].accountability;
+            this.criteriaAccountabilityType = selectedRowsData[0].accountability;
         }
     }
 
@@ -1988,7 +1989,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                                     overrideNoEdit = true;
                                 }
                             }
-                            if (!((e.row.data.measurementType === 'V' || (e.row.data.measurementType === 'A' && (this.countResultRows(e.row.data.pk) != 1 || e.row.data.sampleSize <= 1)))
+                            if (!((e.row.data.measurementType === 'V' || (e.row.data.measurementType === 'A' && (this.countResultRows(e.row.data.riResultPk) != 1 || e.row.data.sampleSize <= 1)))
                                 && !overrideNoEdit)) {
                                 e.component.editCell(index, e.dataField);
                             }
@@ -2184,30 +2185,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
     }
 
-    isMeasurementPass(measure: number, specMin: number, specMax: number, target: number, toleranceType: string) {
-        let measurementPass = true;
-        if (toleranceType == null) toleranceType = "T"; //JPC - Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
-        switch (toleranceType.toUpperCase()) {
-            case "B":
-            case "U":
-            case "M": // Strict
-                measurementPass = ((specMin <= measure) && (measure <= specMax)); // || (measure == target);
-                break;
-            case "N": //Min only
-                measurementPass = (measure >= specMin); // || (measure == target);
-                break;
-            case "X": //Max only
-                measurementPass = (measure <= specMax); // || (measure == target);
-                break;
-            case "T":
-            case "D":
-                measurementPass = true;
-                break;
-            default:
-                $log.warn("Unknown Tolernace type when evaluating new measurement.");
-        }
-        return measurementPass;
-    }
+    
 
     getCustomDataCalcGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig<any>(this.customDataCalcGridContainer);
@@ -2507,7 +2485,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     attributeUpdate (row: RICriteriaRecordDTO) {
-        if ( row.sampleSize > 1 && this.countResultRows(row.riNumResultPk) == 1 ) {
+        if ( row.sampleSize > 1 && this.countResultRows(row.riResultPk) == 1 ) {
             if (row.failQty && row.failQty > 0) {
                 row.attribute = 'FAIL';
             } else if (row.passQty && row.passQty > 0) {
@@ -2649,7 +2627,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.saveMultiRow([rowData]);
     }
 
-    saveMultiRow ( rowData: RICriteriaRecordDTO[] ): Promise<void> {
+    saveMultiRow ( rowData: RICriteriaRecordDTO[], skipLoadInspection?: boolean ): Promise<void> {
         let findPopulatedWithoutAction = false;
         for (let i = 0; i < rowData.length; i++) {
             if (rowData[i]) {
@@ -2776,7 +2754,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             this.unlockRecord(this.domain.currentSelectedRI.risn);
                         }
                         this.isInAutoAcceptMode = false;
-                        this.loadInspectionData();
+                        this.userAcceptedWarnings = [];
+                        if (!skipLoadInspection) {
+                            this.loadInspectionData();
+                        }
                     }
                 });
             });
@@ -2797,7 +2778,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         } else {
             this.validData = true;
             this.domain.savedDataConfirmMsgs = [];
-            this.userAcceptedWarnings = [];
 
             let str = "";
             let errorMsg = "";
@@ -2846,6 +2826,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     this.userAcceptedWarnings.push(this.domain.focusId);
                     this.domain.savedDataConfirmMsgs.splice(0, 1); //Delete first record
                     this.showNextCriteriaWarningMessage(rowData);
+                } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                    this.userAcceptedWarnings = [];
                 }
             });
         } else {

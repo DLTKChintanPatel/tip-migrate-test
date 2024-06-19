@@ -3227,9 +3227,8 @@ public class ReceivingInspectionService {
         return false;
     }
 
-    private String validateCriteriaList(List<RICriteriaRecordDTO> critList, List<String> buList, RiSetup riSetup, RiRecord riRecord, List<String> warningsAccepted) throws Exception {
+    private void validateCriteriaList(List<RICriteriaRecordDTO> critList, List<String> buList, RiSetup riSetup, RiRecord riRecord, List<String> warningsAccepted, Map<String, String[]> fails) throws Exception {
         ResultAndMessage resultPair;
-        Map<String, String[]> fails = new HashMap();
 
         BigDecimal max = null;
         BigDecimal min = null;
@@ -3413,13 +3412,8 @@ public class ReceivingInspectionService {
             addThisFailure(fails, resultPair, validationType, critCode, warningsAccepted);
         }
 
-        String tempMessage = "";
-        if(fails.size() > 0) {
-            tempMessage = new ObjectMapper().writeValueAsString(fails);
-        }
-
-        return tempMessage.trim();
     }
+
 
     private long countRiResultRows(long riResultPk, List<RICriteriaRecordDTO> critList) {
         long count = 0;
@@ -3452,6 +3446,7 @@ public class ReceivingInspectionService {
         List<Long> milStdSourceCriteriaPKList = new ArrayList();
         List<MilStdCriteriaDTO> milStdCriteriaList = new ArrayList();
         List<String> failedCritList = new ArrayList();
+        Map<String, String[]> fails = new HashMap();
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -3488,10 +3483,14 @@ public class ReceivingInspectionService {
                 processed.add(first.getCritCode() + ":" + first.getCritSn());
 
                 if(!"X".equals(first.getCritType()) && !req.isDisableValidation()) {
-                    message = validateCriteriaList(validationData, buList, riSetup, riRecord, req.getUserAcceptedWarnings());
+                    validateCriteriaList(validationData, buList, riSetup, riRecord, req.getUserAcceptedWarnings(), fails);
+                    String tempMessage = "";
+                    if(fails.size() > 0) {
+                        tempMessage = new ObjectMapper().writeValueAsString(fails);
+                    }
 
-                    if(StringUtils.isNotEmpty(message)) {
-                        response.setMessage(message);
+                    if(StringUtils.isNotEmpty(tempMessage.trim())) {
+                        response.setMessage(tempMessage);
                         return response;
                     }
                 }
@@ -4113,13 +4112,7 @@ public class ReceivingInspectionService {
     }
 
     private String getLocalMemoText(String businessUnit, Long notesMtsn) {
-        MemoRequestDTO memoReq = new MemoRequestDTO();
-        memoReq.setBusinessUnit(businessUnit);
-        memoReq.setModuleType("RI");
-        memoReq.setrStatus("A");
-        memoReq.setMtsn(notesMtsn);
-        MemoResponseDTO memoText = memoService.getMemoText(memoReq, businessUnit);
-        return memoText.getText();
+        return getLocalMemoText(businessUnit, notesMtsn, null);
     }
 
     public PoClauseDetailResponseDTO getPoClauseDetailList(PoClauseDetailRequestDTO req) {
@@ -6373,6 +6366,41 @@ public class ReceivingInspectionService {
             addThisFailure(fails, resultPair, ValidationType.Validation, "reqApprPriorComplete", acceptedWarnings);
         }
 
+        //RI criteria validation
+        List<RICriteriaRecordDTO> riCriteriaRecordList = receivingDAO.getRiCriteriaRecords(buList, riRecord.getRisn(), "T".equals(riSetup.getReqCritApproval()), riRecord.getInspOrigin());
+        Set<String> processed = new HashSet<>();
+        RICriteriaRecordDTO first = ((riCriteriaRecordList == null || riCriteriaRecordList.isEmpty()) ? null : riCriteriaRecordList.get(0));
+        while(first != null) {
+            first = null;
+            List<RICriteriaRecordDTO> critData = new ArrayList<>();
+            List<RICriteriaRecordDTO> validationData = new ArrayList<>();
+            // find unprocessed and pull the set for the next unprocessed
+            for(RICriteriaRecordDTO item : riCriteriaRecordList) {
+                if (processed.contains(item.getCritCode() + ":" + item.getCritSn())) {
+                    continue;
+                }
+                getMemoTextOfCriteria(item, session);
+
+                first = (first == null ? item : first);
+
+                if (StringUtils.equals(first.getCritCode(), item.getCritCode()) && StringUtils.equals(first.getOriginatingBusinessUnit(), item.getOriginatingBusinessUnit()) && TipUtils.longEqual(first.getCritSn(), item.getCritSn())) {
+                    critData.add(item);
+                    if (!"X".equals(item.getCritType())) {
+                        validationData.add(item);
+                    }
+                }
+            }
+            if(first == null) {
+                break;
+            }
+
+            processed.add(first.getCritCode() + ":" + first.getCritSn());
+
+            if(!"X".equals(first.getCritType())) {
+                validateCriteriaList(validationData, buList, riSetup, riRecord, req.getUserAcceptedWarnings(), fails);
+            }
+
+        }
         return fails;
     }
 
@@ -11227,5 +11255,21 @@ public class ReceivingInspectionService {
         dmWhereUsedDTOList.add(dmWhereUsedDTO);
         dmWhereUsedRequestDTO.setDmWhereUsedDTOList(dmWhereUsedDTOList);
         dmDocumentService.updateDmWhereUsedList(dmWhereUsedRequestDTO);
+    }
+
+    private void getMemoTextOfCriteria(RICriteriaRecordDTO criteriaRecord, Session session) {
+        if (criteriaRecord.getResultMtsn() != null && criteriaRecord.getResultMtsn() > 0L) {
+            criteriaRecord.setResultText(getLocalMemoText(criteriaRecord.getBusinessUnit(), criteriaRecord.getResultMtsn(), session));
+        }
+    }
+
+    private String getLocalMemoText(String businessUnit, Long notesMtsn, Session session) {
+        MemoRequestDTO memoReq = new MemoRequestDTO();
+        memoReq.setBusinessUnit(businessUnit);
+        memoReq.setModuleType("RI");
+        memoReq.setrStatus("A");
+        memoReq.setMtsn(notesMtsn);
+        MemoResponseDTO memoText = memoService.getMemoText(memoReq, businessUnit, false, session);
+        return memoText.getText();
     }
 }
