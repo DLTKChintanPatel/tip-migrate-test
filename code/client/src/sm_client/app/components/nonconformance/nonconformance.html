@@ -994,9 +994,11 @@
 <div class="modal2" #incompleteOpModal id="incompleteOpModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
+            <div class="modal-body">
                 {{priorOpNotCompletedMsg}}
+                <br><br>
                 <label ><u>{{vari[0].INCOMPLETE_OPERATIONS}}</u></label>
+                <br>
                 <div class="row">
                     <div class="col-sm-12">
                         <tip-sfe-incomplete-operation
