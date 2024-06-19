@@ -9824,7 +9824,7 @@ public class NonconformanceService {
         NcKeyTaskDataResponseDTO response = new NcKeyTaskDataResponseDTO();
         response.setNcKeyTask(nonconformanceDAO.getAllowEditKeyTaskData(userInfo.getLoginId(), req.getBusinessUnit())
                 .stream().filter(keyTaskEdit -> "T".equals(keyTaskEdit))
-                .findAny().orElse(null));
+                .findAny().orElse("F"));
         return response;
     }
 }
