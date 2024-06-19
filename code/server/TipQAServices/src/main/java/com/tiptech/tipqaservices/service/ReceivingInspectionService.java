@@ -3236,6 +3236,7 @@ public class ReceivingInspectionService {
         long passCnt = 0;
         long failCnt = 0;
         long sampleSize = 0;
+
         String critCode = null;
         Map<String, String> serialPieceMap = new HashMap<>();
 
@@ -3245,6 +3246,8 @@ public class ReceivingInspectionService {
             }
             if(sampleSize == 0 && rec.getSampleSize() != null) {
                 sampleSize = rec.getSampleSize().longValue();
+                failCnt = !isNull(rec.getFailQty()) ? rec.getFailQty().longValue() : 0;
+                passCnt = !isNull(rec.getPassQty()) ? rec.getPassQty().longValue() : 0;
             }
             if(max == null) {
                 max = rec.getSpecMax();
@@ -3268,20 +3271,8 @@ public class ReceivingInspectionService {
                 rec.setSpecMin(min);
             }
 
-            boolean isFail = false;
+            boolean isFail = failCnt > 0;
 
-            if(countRiResultRows(rec.getRiResultPk(), critList) != 1 || rec.getSampleSize() == BigDecimal.ONE) {
-                isFail = criteriaIsFail(rec);
-                if(isFail) {
-                    failCnt++;
-                } else {
-                    passCnt++;
-                }
-            } else {
-                failCnt += !isNull(rec.getFailQty()) ? rec.getFailQty().longValue() : 0;
-                passCnt += !isNull(rec.getPassQty()) ? rec.getPassQty().longValue() : 0;
-                isFail = failCnt > 0;
-            }
             // defect code
             if(StringUtils.isEmpty(rec.getDefectCode()) && isFail) {
                 resultPair = new ResultAndMessage();
