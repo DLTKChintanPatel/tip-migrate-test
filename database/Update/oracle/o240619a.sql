@@ -11,11 +11,7 @@
 
 DECLARE 
   filename varchar(10);
-  res NUMBER;
-  column_not_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
-  table_not_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(table_not_exists, -942);  
+  res NUMBER; 
 BEGIN
   filename := 'o240619a';
   res := update_begin_step(filename, '10.18.2');
