@@ -910,15 +910,17 @@
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
-                            <div class=" col-md-offset-3 col-sm-offset-6 col-md-5 col-sm-6 col-xs-6">    
+                            <div class="col-md-offset-3 col-sm-offset-6 col-md-9 col-sm-6 col-xs-6">
                                 <input id='tcDetail23' [(ngModel)]="specifyUseTraceBom" type="checkbox" (change)="specifyUseTraceBomChanged()"
-                                g-focus="helpModalListener(vari[0].USE_TRACE_BOM, 'USE_TRACE_BOM', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:46')" > <label>{{ vari[0].USE_TRACE_BOM}}</label>
+                                (focus)="helpModalListener(vari[0].USE_TRACE_BOM, 'USE_TRACE_BOM', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:46')" />
+                                <label>{{ vari[0].USE_TRACE_BOM}}</label>
                             </div>
                         </div> 
                         <div class="row margin-btn-rows">
-                            <div class=" col-md-offset-3 col-sm-offset-6 col-md-5 col-sm-6 col-xs-6">    
+                            <div class="col-md-offset-3 col-sm-offset-6 col-md-9 col-sm-6 col-xs-6">    
                                 <input id='tcDetail24' [(ngModel)]="newTcRecord.popLowerLvlUsingWoPickList" type="checkbox" [disabled]="!newTcRecord.workOrder"
-                                g-focus="helpModalListener(vari[0].USE_WO_PICK_LIST, 'USE_WO_PICK_LIST', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:47')" > <label>{{ vari[0].USE_WO_PICK_LIST}}</label>
+                                (focus)="helpModalListener(vari[0].USE_WO_PICK_LIST, 'USE_WO_PICK_LIST', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:47')" />
+                                <label>{{ vari[0].USE_WO_PICK_LIST}}</label>
                             </div>
                         </div> 
                         <hr style="margin-bottom: 2px">
