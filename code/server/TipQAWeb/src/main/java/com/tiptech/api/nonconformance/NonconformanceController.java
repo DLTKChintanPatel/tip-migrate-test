@@ -90,10 +90,10 @@ public class NonconformanceController {
             if (aRequest != null && aRequest.validate()) {
                 response = nonconformanceService.getNcKeyTaskEditValue(aRequest);
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
             response = new NcKeyTaskDataResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage(ex.getMessage());
         }
         return response;
     }

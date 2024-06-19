@@ -63,7 +63,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     @ViewChild("ncTaskTemplateComments") ncTaskTemplateComments: DxHtmlEditorComponent;
 
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    keyTaskDataEditVal: any;
+    keyTaskDataEditVal: string;
     
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
