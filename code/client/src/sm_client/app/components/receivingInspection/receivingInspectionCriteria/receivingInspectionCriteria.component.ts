@@ -233,6 +233,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.setEditingStatus()
         this.subscribeToEventQueueService(this.domain, "RECEIVING_INSPECTION_RECORD_CHANGED", (event) => {
             this.firstLoad = true;
+            this.lastEditedRow = null;
+            this.hasErrorFromLastSave = false;
             this.setEditingStatus();
             this.loadData();
         });
@@ -321,6 +323,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.domain.selectedCriteriaIndex = 0;
             this.currentModifiedRICriteriaPKList = [];
             this.hasErrorFromLastSave = false;
+            this.lastEditedRow = null;
             this.changeSelectedRow();
             this.loadInspectionData();
         });
@@ -827,8 +830,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         gridConfig.onEditorPreparing = ( e ) => {
             if (e.parentType == 'dataRow') {
                 $log.info('onEditorPreparing', e);
-                         
-                this.lastEditedRow = e.row.data;
+
                 if (e.dataField == 'defectCode' && e.parentType == 'dataRow' && !((e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && this.countRIResultRows(e.row.data.riResultPk) == 1 && e.row.data.failQty > 0) || e.row.data.isMeasurementFailed || (e.row.data.measurementType == 'A' && e.row.data.attribute == 'FAIL'))) {
                     e.cancel = true;
                     return;
@@ -848,9 +850,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 if (e.row && this.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
                     // e.editorOptions.disabled = true;
                     e.cancel = true;
-                } else {                               
-                    this.lastEditedRow = e.row.data;
-
+                } else {                            
                     if (e.dataField == "attribute" || e.dataField == "operationStatus" || e.dataField == "defectCode") {
                         e.editorOptions.onFocusIn =  (e1) => {
                             if (!(e1.component.option("opened")) && !this.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
@@ -929,6 +929,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         };
                     }
                     e.editorOptions.onValueChanged = (args) => {
+                        this.lastEditedRow = e.row.data; 
                         if (this.hasValidationPassed(e.row.data.critCode, e.row.data.riResultPk)) {
                             if (e.dataField == "serialNum") {
                                 $log.info('onValueChanged', args);
