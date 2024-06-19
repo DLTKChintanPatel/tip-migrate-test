@@ -12,7 +12,7 @@ DECLARE
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'o240619a';
+  filename := 'o240619b';
   res := update_beginzstep(filename, '10.18.2');
   if res = 1 then
     Begin
