@@ -202,6 +202,11 @@ public class DatabaseConnection {
 
                 if (file.getName().contains("240619b") && "Update".equals(directoryName)) {
                     String getOmittedFileName;
+                    getOmittedFileName = file.getName().substring(0, file.getName().length() - 4);
+                    if (isFileAlreadyExecuted(getOmittedFileName, connectionSettings)) {
+                        continue;
+                    }
+
                     if ("oracle".equalsIgnoreCase(databaseType)) {
                         getOmittedFileName = "o200327b";
                     } else {
@@ -215,7 +220,6 @@ public class DatabaseConnection {
                     } else {
                         executeSRAttachmentMigration(connectionSettings, migrateSrAttachmentUtil);
                     }
-                    continue;
                 }
 
                 runSQLFile(connectionSettings, serverName, file);
