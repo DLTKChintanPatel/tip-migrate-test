@@ -389,11 +389,6 @@ public class DMDocumentService {
         List<String> dmTypes = new ArrayList<>();
         List<DmDocumentResultDTO> responseList = new ArrayList<>();
         if(req.isAuthenticated()) {
-            allowDenyMap = userInfo.getAllowDenyMap();
-            if (isNull(allowDenyMap)) {
-                throw new IllegalArgumentException(DebugUtility.objToString(allowDenyMap, Map.class));
-            }
-            dmTypes = allowDenyMap.get("DMTypesView");
             dmPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(),
                     DmPwadmin.class);
             AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), req.getBusinessUnit());
@@ -402,6 +397,11 @@ public class DMDocumentService {
                 limitedTypes = true;
             }
             businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            allowDenyMap = userService.getAllowDenyMap(req.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+            if (isNull(allowDenyMap)) {
+                throw new IllegalArgumentException(DebugUtility.objToString(allowDenyMap, Map.class));
+            }
+            dmTypes = allowDenyMap.get("DMTypesView");
         } else {
             businessUnitList = req.getBusinessUnits();
             limitedTypes = true;
