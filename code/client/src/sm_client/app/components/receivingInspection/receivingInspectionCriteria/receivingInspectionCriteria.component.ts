@@ -17,7 +17,7 @@ import {MemoTextFindFormComponent, MemoTextFindFormResponse} from "../../common/
 import {IpFirstReceipt} from "../../../common/dataservice/domain/ipFirstReceipt.model";
 import {TipSkillValidationComponent} from "../../common/tipSkillValidation/tipSkillValidation.component";
 import {TipSkillLevelOverrideComponent} from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.component";
-import {isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty} from "../../../utils/objectUtils";
+import {isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty} from "../../../utils/objectUtils";
 import {CommonCriteriaFindFormComponent} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
 import {AssetNumberFindFormComponent} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../utils/dxUtils/dxHtmlUtils";
@@ -233,8 +233,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.setEditingStatus()
         this.subscribeToEventQueueService(this.domain, "RECEIVING_INSPECTION_RECORD_CHANGED", (event) => {
             this.firstLoad = true;
-            this.lastEditedRow = null;
-            this.hasErrorFromLastSave = false;
+            this.resetSaveFlags();
             this.setEditingStatus();
             this.loadData();
         });
@@ -322,8 +321,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.domain.selectedCriteria = this.domain.RICriteriaListData[0] ?? {};
             this.domain.selectedCriteriaIndex = 0;
             this.currentModifiedRICriteriaPKList = [];
-            this.hasErrorFromLastSave = false;
-            this.lastEditedRow = null;
+            this.resetSaveFlags();
             this.changeSelectedRow();
             this.loadInspectionData();
         });
@@ -2636,7 +2634,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     saveMultiRow ( rowData: RICriteriaRecordDTO[], skipLoadInspection?: boolean ): Promise<void> {
-        if(this.hasErrorFromLastSave && this.lastEditedRow && this.lastEditedRow.riResultPk != rowData[0].riResultPk) {
+        if(this.hasErrorFromLastSave && isObjectNullOrEmpty(this.lastEditedRow) && this.lastEditedRow.riResultPk != rowData[0].riResultPk) {
             return Promise.resolve();
         }
 
@@ -2709,8 +2707,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         this.saveFunction = this.saveMultiRow;
                         this.handleSaveCriteriaValidation(result.message, rowData);
                     } else {
-                        this.hasErrorFromLastSave = false;
-                        this.lastEditedRow = null;
+                        this.resetSaveFlags();
                         this.updateDmWhereUsedList();
                         if (rowData) {
                             if (lodash.isArray(result.riCriteriaRecords)) {
@@ -2828,6 +2825,11 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     selectLastEditedRow(): void {
         this.hasErrorFromLastSave = true;
         this.dataGrid.getGridInstance().selectRows([this.lastEditedRow], false);
+    }
+
+    resetSaveFlags(): void {
+        this.hasErrorFromLastSave = false;
+        this.lastEditedRow = null;
     }
 
     showNextCriteriaWarningMessage(rowData: RICriteriaRecordDTO[]) {
