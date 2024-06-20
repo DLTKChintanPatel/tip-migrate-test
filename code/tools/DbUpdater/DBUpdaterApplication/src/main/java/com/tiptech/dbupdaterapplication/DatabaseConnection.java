@@ -200,7 +200,7 @@ public class DatabaseConnection {
                     continue;
                 }
 
-                if (file.getName().contains("240619a") && "Update".equals(directoryName)) {
+                if (file.getName().contains("240619b") && "Update".equals(directoryName)) {
                     String getOmittedFileName;
                     if ("oracle".equalsIgnoreCase(databaseType)) {
                         getOmittedFileName = "o200327b";
