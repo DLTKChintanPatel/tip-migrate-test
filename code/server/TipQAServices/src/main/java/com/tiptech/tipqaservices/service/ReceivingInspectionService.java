@@ -3150,6 +3150,31 @@ public class ReceivingInspectionService {
         }
     }
 
+    private boolean criteriaIsFail(RICriteriaRecordDTO rec) {
+        if(rec.getAttribute() != null) {
+            if("FAIL".equals(rec.getAttribute())) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+        if("T".equals(rec.getMeasurementReq())) {
+            BigDecimal measure = rec.getMeasure();
+            BigDecimal min = rec.getSpecMin();
+            BigDecimal max = rec.getSpecMax();
+            if(measure == null) {
+                return true;
+            }
+            if(min != null && measure.compareTo(min) < 0) {
+                return true;
+            }
+            if(max != null && measure.compareTo(max) > 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private void validateCriteriaList(List<RICriteriaRecordDTO> critList, List<String> buList, RiSetup riSetup, RiRecord riRecord, List<String> warningsAccepted, Map<String, String[]> fails) throws Exception {
         ResultAndMessage resultPair;
 
@@ -3169,8 +3194,6 @@ public class ReceivingInspectionService {
             }
             if(sampleSize == 0 && rec.getSampleSize() != null) {
                 sampleSize = rec.getSampleSize().longValue();
-                failCnt = !isNull(rec.getFailQty()) ? rec.getFailQty().longValue() : 0;
-                passCnt = !isNull(rec.getPassQty()) ? rec.getPassQty().longValue() : 0;
             }
             if(max == null) {
                 max = rec.getSpecMax();
@@ -3194,8 +3217,20 @@ public class ReceivingInspectionService {
                 rec.setSpecMin(min);
             }
 
-            boolean isFail = failCnt > 0;
+            boolean isFail = false;
 
+            if(countRiResultRows(rec.getRiResultPk(), critList) != 1 || rec.getSampleSize() == BigDecimal.ONE) {
+                isFail = criteriaIsFail(rec);
+                if(isFail) {
+                    failCnt++;
+                } else {
+                    passCnt++;
+                }
+            } else {
+                failCnt += !isNull(rec.getFailQty()) ? rec.getFailQty().longValue() : 0;
+                passCnt += !isNull(rec.getPassQty()) ? rec.getPassQty().longValue() : 0;
+                isFail = failCnt > 0;
+            }
             // defect code
             if(StringUtils.isEmpty(rec.getDefectCode()) && isFail) {
                 resultPair = new ResultAndMessage();
