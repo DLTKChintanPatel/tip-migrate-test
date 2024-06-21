@@ -17,7 +17,7 @@ import {MemoTextFindFormComponent, MemoTextFindFormResponse} from "../../common/
 import {IpFirstReceipt} from "../../../common/dataservice/domain/ipFirstReceipt.model";
 import {TipSkillValidationComponent} from "../../common/tipSkillValidation/tipSkillValidation.component";
 import {TipSkillLevelOverrideComponent} from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.component";
-import {isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty} from "../../../utils/objectUtils";
+import {isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty} from "../../../utils/objectUtils";
 import {CommonCriteriaFindFormComponent} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
 import {AssetNumberFindFormComponent} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../utils/dxUtils/dxHtmlUtils";
@@ -233,7 +233,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.setEditingStatus()
         this.subscribeToEventQueueService(this.domain, "RECEIVING_INSPECTION_RECORD_CHANGED", (event) => {
             this.firstLoad = true;
-            this.resetSaveFlags();
             this.setEditingStatus();
             this.loadData();
         });
@@ -298,7 +297,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         }
                     }
                 }
-                else if(this.currentModifiedRICriteriaPKList.includes(this.domain.RICriteriaListData[i].riNumResultPk)) {
+                else if (this.domain.RICriteriaListData[i].riResultPk == this.domain.selectedCriteria.riResultPk) {
                     rows.push(this.domain.RICriteriaListData[i]);
                 }
             }
@@ -321,7 +320,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.domain.selectedCriteria = this.domain.RICriteriaListData[0] ?? {};
             this.domain.selectedCriteriaIndex = 0;
             this.currentModifiedRICriteriaPKList = [];
-            this.resetSaveFlags();
             this.changeSelectedRow();
             this.loadInspectionData();
         });
@@ -2707,7 +2705,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         this.saveFunction = this.saveMultiRow;
                         this.handleSaveCriteriaValidation(result.message, rowData);
                     } else {
-                        this.resetSaveFlags();
                         this.updateDmWhereUsedList();
                         if (rowData) {
                             if (lodash.isArray(result.riCriteriaRecords)) {
@@ -2785,7 +2782,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
         if (message.indexOf("exception") >= 0 || !isJson) {
             let msg = this.getVariMessage(message);
-            this.tipSharedService.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK).then(this.selectLastEditedRow.bind(this));
+            this.tipSharedService.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.validData = true;
             this.domain.savedDataConfirmMsgs = [];
@@ -2813,23 +2810,13 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             if (!this.validData) {
                 this.domain.savedDataConfirmMsgs = [];
                 this.warningMessage = errorMsg;
-                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(this.selectLastEditedRow.bind(this));
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (this.domain.savedDataConfirmMsgs.length > 0) {
                     this.showNextCriteriaWarningMessage(rowData);
                 }
             }
         }
-    }
-
-    selectLastEditedRow(): void {
-        this.hasErrorFromLastSave = true;
-        this.dataGrid.getGridInstance().selectRows([this.lastEditedRow], false);
-    }
-
-    resetSaveFlags(): void {
-        this.hasErrorFromLastSave = false;
-        this.lastEditedRow = null;
     }
 
     showNextCriteriaWarningMessage(rowData: RICriteriaRecordDTO[]) {
