@@ -13,6 +13,7 @@ import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/nc
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { ExtendedNonconform } from "../nonconformanceCommon.controller";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -51,7 +52,8 @@ export class NcTaskPlanService {
         return this.angularDataService.validateAssignToData(request);
     }
 
-    getTaskPlanGridColumns(lang: Map<string, string>, ncPwAdmin: NcPwadmin, userId: string, ncRecord: ExtendedNonconform): TipGridColumn[] {
+    getTaskPlanGridColumns(lang: Map<string, string>, ncPwAdmin: NcPwadmin, userId: string, ncRecord: ExtendedNonconform,
+        keyTaskDataEditVal: string): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment":    'center',
@@ -64,14 +66,14 @@ export class NcTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'taskDesc',
                 "caption":      lang["TASK_CODE_DESC"],
-                "allowEditing": (ncPwAdmin.allowEditDescTaskPlanTemp == 'T') && !(ncRecord.ncStatus == 'WCL' && ncPwAdmin.allowEditKeyTaskData == 'T'),
+                "allowEditing": (ncPwAdmin.allowEditDescTaskPlanTemp == 'T') && !(ncRecord.ncStatus == 'WCL' && keyTaskDataEditVal == 'T'),
                 "cssClass":     (ncPwAdmin.allowEditDescTaskPlanTemp == 'F') ? 'readonly' : ''
             },
             {
                 "alignment":        'center',
                 "dataField":        'taskSequence',
                 "caption":          lang["TASK_SEQUENCE"],
-                "allowEditing":     ncPwAdmin?.allowTaskPlanSequence == "T" && !(ncRecord.ncStatus == 'WCL' && ncPwAdmin.allowEditKeyTaskData == 'T'),
+                "allowEditing":     ncPwAdmin?.allowTaskPlanSequence == "T" && !(ncRecord.ncStatus == 'WCL' && keyTaskDataEditVal == 'T'),
                 "editCellTemplate": "taskSequenceEditTemplate"
             },
             {
@@ -127,7 +129,7 @@ export class NcTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'assignTo',
                 "caption":      lang["ASSIGNED_TO"],
-                "allowEditing": ncPwAdmin.allowEditAssignedTo == "T" && !(ncRecord.ncStatus == 'WCL' && ncPwAdmin.allowEditKeyTaskData == 'T'),
+                "allowEditing": ncPwAdmin.allowEditAssignedTo == "T" && !(ncRecord.ncStatus == 'WCL' && keyTaskDataEditVal == 'T'),
                 "cellTemplate": "assignToViewTemplate",
                 "editCellTemplate": "assignToEditTemplate"
             },
@@ -152,14 +154,14 @@ export class NcTaskPlanService {
                 "dataField":    'dateActionDue',
                 "caption":      lang["DATE_ACTION_DUE"],
                 "dataType":     "date",
-                "allowEditing": !(ncRecord.ncStatus == 'WCL' && ncPwAdmin.allowEditKeyTaskData == 'T')
+                "allowEditing": !(ncRecord.ncStatus == 'WCL' && keyTaskDataEditVal == 'T')
             },
             {
                 "alignment":    'center',
                 "dataField":    'dateExtended',
                 "caption":      lang["DATE_EXTENDED"],
                 "dataType":     "date",
-                "allowEditing": !(ncRecord.ncStatus == 'WCL' && ncPwAdmin.allowEditKeyTaskData == 'T')
+                "allowEditing": !(ncRecord.ncStatus == 'WCL' && keyTaskDataEditVal == 'T')
             },
             {
                 "alignment":    'center',
@@ -348,5 +350,13 @@ export class NcTaskPlanService {
             "securityGroups": userData.securityGroups,
         };
         return this.angularDataService.getNcRecord(request).pipe(map(result => result.body));
+    }
+
+    getNcKeyTaskEditValue() {
+        let userData = this.angularDataService.getUser().getUserData();
+        let request: BaseRequestDTO = {
+            "businessUnit":   userData.businessUnit,
+        };
+        return this.angularDataService.getNcKeyTaskEditValue(request).pipe(map(result => result.body));
     }
 }
