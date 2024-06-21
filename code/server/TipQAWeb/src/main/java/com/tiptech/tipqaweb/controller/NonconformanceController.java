@@ -2085,7 +2085,7 @@ public class NonconformanceController {
     ncPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
         ncPwAdminResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"SNfrmSnTransHist214", "NCfrmNcProcess65", "IPfrmIpInspect4", "GTfrmGTCalibration231", "DMtsEvaluation659", "CHfrmChProcess502", "ACfrmGMotd326"};
+        String[] menuAccessMapValues = {"SNfrmSnTransHist214", "NCfrmNcProcess65", "IPfrmIpInspect4", "GTfrmGTCalibration231", "DMtsEvaluation659", "CHfrmChProcess502", "ACfrmGMotd326", "SFEfrmSfeProcess822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
