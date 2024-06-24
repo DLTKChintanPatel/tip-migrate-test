@@ -10,6 +10,8 @@ import { PurchasingDetailService } from "../purchasingDetail.service";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import lodash from "lodash";
 
 @Component({
     selector: 'shipments',
@@ -30,6 +32,7 @@ export class Shipments extends PurchasingDetailCommonController implements OnIni
     gridConfig: TipGridConfig<any>;
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
+    warningMessage: any;
 
     constructor(shipmentsService: ShipmentsService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
@@ -41,7 +44,8 @@ export class Shipments extends PurchasingDetailCommonController implements OnIni
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.angularDataService.languageObject;
-        this.shipmentsList = this. purchasingDetailService.currentPOLine ? this. purchasingDetailService.currentPOLine.shipments : [];
+        
+        this.getShipmentData();
         this.gridContainer = 'gridContainer';
         this.shipmentsGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PURCHASE_SHIPMENTS_GENERIC_NAME;
         let self = this;
@@ -50,7 +54,7 @@ export class Shipments extends PurchasingDetailCommonController implements OnIni
         });
         this.subscribeToEventQueueService(this.domain, 'PO_RECORD_CHANGED', () => {
             setTimeout(() => {
-                this.shipmentsList = this. purchasingDetailService.currentPOLine.shipments;
+                this.getShipmentData();
             }, 0);
         });
     }
@@ -84,5 +88,36 @@ export class Shipments extends PurchasingDetailCommonController implements OnIni
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    getShipmentData(){
+        this.purchasingDetailService.getPurchasingDetailShipment(this.purchasingDetailService.origPoLine).subscribe((data) => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                }
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+               
+            }else{
+                this.purchasingDetailService.currentPOLine.shipments = data.shipments;
+                this.shipmentsList = data.shipments;
+                if (this.purchasingDetailService.currentPOLine.shipments) {
+                                this.purchasingDetailService.shipLastIdx = this.purchasingDetailService.currentPOLine.shipments.length - 1;
+                               
+                                this.purchasingDetailService.shipIndex = 0;
+                                this.purchasingDetailService.shipFirst = false;
+                                if (this.purchasingDetailService.shipLastIdx > 0) {
+                                    this.purchasingDetailService.shipNext = true;
+                                    this.purchasingDetailService.shipLast = true;
+                                } else {
+                                    this.purchasingDetailService.shipNext = false;
+                                    this.purchasingDetailService.shipLast = false;
+                                }
+                            }
+            }
+        });
     }
 }

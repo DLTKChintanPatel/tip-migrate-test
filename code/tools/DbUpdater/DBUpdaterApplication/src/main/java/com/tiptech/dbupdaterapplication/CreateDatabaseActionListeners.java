@@ -211,7 +211,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
         String password = String.valueOf(createNewDatabaseGUI.getPasswordField().getPassword());
         boolean saveConnection = createNewDatabaseGUI.getSaveConnectionCheckBox().isSelected();
         ConnectionSettings connectionSettings = new ConnectionSettings(hostName, dbaUsername, dbaPassword, null, databaseType);
-
+        DatabaseConnection.isProcessCompletedWithError = false;
 
         Log.appendLog("\n");
         Log.appendLog("Creating new Database "+ databaseName+".\n");
@@ -309,13 +309,18 @@ public class CreateDatabaseActionListeners implements ActionListener {
                     Log.appendLog("Error Saving Connection : "+ e.getMessage(), e);
                 }
             }
-            Log.appendLog("Database creation process has been completed.");
+            if (DatabaseConnection.isProcessCompletedWithError) {
+                Log.appendLog("Database creation process has been completed with error. Please review the log file for more details.");
+            } else {
+                Log.appendLog("Database creation process has been completed.");
+            }
             connection.close();
         } catch (SQLException e) {
             errorMsg = e.getMessage();
         } catch (Exception e) {
             errorMsg = e.getMessage();
         } finally {
+            DatabaseConnection.isProcessCompletedWithError = false;
             boolean isDatabaseAlreadyExist = false;
             if (errorMsg != null && (errorMsg.toLowerCase().contains("database '" + databaseName.toLowerCase() + "' already exists") ||
                     errorMsg.toLowerCase().contains("user name '" + username.toLowerCase() + "' conflicts with another user"))) {

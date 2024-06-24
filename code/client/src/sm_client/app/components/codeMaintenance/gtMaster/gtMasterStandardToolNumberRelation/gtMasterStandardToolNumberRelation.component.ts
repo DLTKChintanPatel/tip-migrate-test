@@ -131,7 +131,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     dataModified() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             this.relationDataEdited = true;
-            super.lockGtMaster(this.domain.currentSelectedRecord.toolNum);
+            this.lockGtMasterRecord(this.domain.currentSelectedRecord.toolNum);
         }
     }
 
@@ -169,7 +169,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                                     }
                                 } else {
                                     if (this.notificationService) {
-                                        this.notificationService.subscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
+                                        this.manageSubscription("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                                     }
                                 }
                             }
@@ -177,7 +177,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     }
                     if (this.domain.gtMaster && this.domain.currentSelectedRecord.toolNum) {
                         if (this.notificationService) {
-                            this.notificationService.subscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
+                            this.manageSubscription("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                         }
                     }
                 }
@@ -609,7 +609,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             this.domain.recordIsEdited();
             this.gridCanEdit = !this.tabViewOnly;
-            super.lockGtMaster(this.domain.currentSelectedRecord.toolNum);
+            this.lockGtMasterRecord(this.domain.currentSelectedRecord.toolNum);
         }
     }
 }

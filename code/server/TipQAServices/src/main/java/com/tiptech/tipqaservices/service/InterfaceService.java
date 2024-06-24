@@ -274,6 +274,7 @@ public class InterfaceService {
         List<InterfaceProfileToBuDTO> interfaceProfiles = session != null ?
                 interfaceDAO.getInterfaceProfiles(session, businessUnit)
                 : interfaceDAO.getInterfaceProfiles(businessUnit);
+
         response.setInterfaceProfileToBuDTO(interfaceProfiles);
         
         return response;
@@ -383,17 +384,24 @@ public class InterfaceService {
         restService.addBasicAuthentication(request.getUsername(), request.getPassword());
         restService.setHttpServer(request.getWebServiceUrl());
         HttpStatus statusCode = null;
+        String errorMesage = null;
         try {
             ResponseEntity<String> restResponse = restService.get(request.getTestUrl());
             statusCode = (HttpStatus) restResponse.getStatusCode();
         } catch (HttpStatusCodeException ex) {
-            statusCode = (HttpStatus) ex.getStatusCode();
+            statusCode = ex.getStatusCode();
+        } catch (Exception e) {
+            errorMesage = e.getMessage();
         }
         if(statusCode == HttpStatus.OK) {
             response.setMessage("Connection Success!");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         } else {
-            response.setMessage(statusCode.value()  +": " + statusCode.getReasonPhrase());
+            if (statusCode != null) {
+                response.setMessage(statusCode.value()  +": " + statusCode.getReasonPhrase());
+            } else if (errorMesage != null) {
+                response.setMessage("Connection Failed: " + errorMesage);
+            }
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

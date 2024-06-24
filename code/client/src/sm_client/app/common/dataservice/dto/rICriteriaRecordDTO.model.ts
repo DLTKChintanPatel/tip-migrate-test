@@ -81,6 +81,8 @@ export interface RICriteriaRecordDTO {
     kQualityIndex?: number;
     fValue?: number;
     critIs100PctRequired?: string;
+    accountability?: string;
+    standardDeviation?: number;
 
     // UI related fields
     isNewCriteriaRow?: boolean;

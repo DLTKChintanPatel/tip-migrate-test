@@ -60,6 +60,7 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
 
     @ViewChild("caLoginIdRelationGrid") dataGrid: GridComponent;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    screenViewOnly: boolean;
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
         this.loginIdFindForm.componentSetter(element);
     }
@@ -75,6 +76,12 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
         this.relationService = relationService;
         this.domain = approvalGroupDomain;
         this.appliesToModule = "CA";
+        this.screenViewOnly = true;
+        if (this.userData.menuAccessMap.ACfrmGApprGroups330) {
+            if (this.userData.menuAccessMap.ACfrmGApprGroups330.accessType == "E") {
+                this.screenViewOnly = false;
+            }
+        }
     }
 
     ngOnInit(): void {
@@ -92,6 +99,7 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
             }
             this.domain.relationDataEdited = false;
         });
+
     }
 
     ngAfterViewInit() {
@@ -117,11 +125,12 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
         this.selectedRelation = {};
         this.gridKey = {};
         this.setAccess();
+        
     }
 
 
     setAccess() {
-       this.relationIsScreenReadOnly = lodash.isEqual(this.domain.currentSelectedRecord, {}) || this.domain.screenIsViewOnly;
+       this.relationIsScreenReadOnly = lodash.isEqual(this.domain.currentSelectedRecord, {}) || this.screenViewOnly;
     }
 
 
@@ -134,7 +143,8 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
             let params: ApprGroupsRequestDTO = {
                 "businessUnit":  this.domain.currentSelectedRecord.businessUnit,
                 "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
-                "queryLbu":      this.domain.usingChildren
+                "queryLbu":      this.domain.usingChildren,
+                "module":        this.appliesToModule
             };
 
             this.relationService.getRelationRecordList(params)
@@ -171,12 +181,18 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
 
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != this.userData.businessUnit || this.domain.screenIsViewOnly) {
+            if (e.data && e.data.businessUnit != this.userData.businessUnit || this.screenViewOnly) {
                 this.disableDeleteButton = true;
                 e.component.columnOption("loginid", "allowEditing", false);
+                e.component.columnOption("useAsPrimary", "allowEditing", false);
+                e.component.columnOption("useAsEscalation", "allowEditing", false);
+                e.component.columnOption("appliesToApprovals", "allowEditing", false);
             } else {
                 this.disableDeleteButton = false;
                 e.component.columnOption("loginid", "allowEditing", true);
+                e.component.columnOption("useAsPrimary", "allowEditing", true);
+                e.component.columnOption("useAsEscalation", "allowEditing", true);
+                e.component.columnOption("appliesToApprovals", "allowEditing", true);
             }
            e.component.selectRowsByIndexes([e.rowIndex]);     
         };
@@ -184,7 +200,7 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             let index = this.gridData.indexOf(e.data);
-            if (this.domain.relationDataEdited == true && index != this.selectedRelationIndex) {
+            if (this.domain.relationDataEdited == true && index != this.selectedRelationIndex || ( e.data && e.data.businessUnit != this.userData.businessUnit) || this.screenViewOnly) {
                 e.cancel = true;
             } else {
                 if (index == this.selectedRelationIndex) {
@@ -272,7 +288,7 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
      }
 
         openLoginIdFindForm(index: number) {
-        if (this.domain.screenIsViewOnly || index != this.selectedRelationIndex) {
+        if (index != this.selectedRelationIndex) {
             return;
         }
         let datagrid = this.dataGrid.getGridInstance();
@@ -483,8 +499,7 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
                     }
                     this.domain.relationDataEdited = false;
                     this.isCreatingNewRelation = false;
-                    this.gridData = this.getLoginIdRelationByModule(data.relations, this.appliesToModule);
-                    this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.gridData);
+                    this.loadgridData();
                     this.dataGrid.getGridInstance().refresh();
                 }
             });

@@ -13,7 +13,7 @@ import { Marvin, MarvinImage } from "marvinj-angular/marvinj";
 import createPanZoom from "panzoom";
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import * as createjs from 'createjs-module';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GridComponent, gridGetSelectedRowsDataAll } from '../../tipBasicComponents/grid/grid.component';
@@ -23,7 +23,6 @@ import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { CharManagementService } from '../charManagement.service';
@@ -36,7 +35,6 @@ import { CharManagementDataRequestDTO } from 'src/sm_client/app/common/dataservi
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { GetAQLListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model';
 import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
-import { GCharMangMentQueryDTO } from 'src/sm_client/app/common/dataservice/dto/gCharMangMentQueryDTO.model';
 import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
@@ -280,7 +278,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                     this.partNumberHeaderInfo.savePartNumberRelList = false;
                     this.partNumberHeaderInfo.partNumberList = updatedPartNumbers;
                 }
-            });
+            }, this.compareDrawings);
         });
 
         this.subscribeToEventQueueService(this.domain,'RECORD_CHANGED', () => {
@@ -1103,6 +1101,14 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 self.getHighestSegments();
             }
         };
+
+        image.onerror = () => {
+            this.showWarningMessage("AN_ERROR_HAS_OCCURED_WHILE_LOADING_THE_IMAGE_PLEASE_TRY_AGAIN");
+            this.cancelChanges();
+            this.hideLoadPanel();
+            return;
+        };
+
         image.src = url;
     }
 
@@ -1724,8 +1730,8 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     supplierFindFormGridClickOK(supplierRowData) {
-        this.supplierUpdated();
         this.charManagementRecord.supplier = supplierRowData[0].supplierNumber;
+        this.supplierUpdated();
         if (supplierRowData[0] && supplierRowData[0].siteCode) {
             this.charManagementRecord.siteCode = supplierRowData[0].siteCode;
         }
@@ -1818,15 +1824,14 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     validateSupplierAndGetSiteCodes() {
-        let self = this;
         if (this.charManagementRecord && this.charManagementRecord.supplier) {
             let params : SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.charManagementRecord.supplier
             };
             this.charManagementFormViewService.validateSupplier(params).subscribe(data => {
-                self.charManagementRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-                self.charManagementRecord.siteCodeList.sort();
+                this.charManagementRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.charManagementRecord.siteCodeList.sort();
             });
         }
     }
@@ -2780,9 +2785,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.panZoomInstance.smoothMoveTo(0, 0);
     }
 
-    compareDrawings(existingBubbles) {
-        let self = this;
-        if (existingBubbles && existingBubbles.length > 0) {
+    compareDrawings(existingBubbles, scope) {
+        let self = scope;
+        if (scope && existingBubbles && existingBubbles.length > 0) {
             existingBubbles.forEach(b => {
                 let element = self.bubbleElements.find(elem => elem.value == b.bubbleText);
                 if (element) {

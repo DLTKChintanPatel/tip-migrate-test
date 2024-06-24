@@ -398,6 +398,9 @@ public class SupplierMasterService {
     @Autowired
     private NextDateInRange nextDateInRange;
 
+    @Autowired
+    UserService userService;
+
     private void enterpriseId(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables, int varArg) {
         List<String> columns = new ArrayList<>();
         columns.add("G_VENDOR_SITES.ENTID_D_CAGE_CODE");
@@ -1172,7 +1175,8 @@ public class SupplierMasterService {
             return vendorSurveyDTO;
         }
 
-        vendorSurvey = gVendorSurveyDAO.getSurveyRecord( req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode() );
+        vendorSurvey = gVendorSurveyDAO.getSurveyRecord( req.getBusinessUnit(), req.getSupplierNumber(),
+                                                         req.isManageSupplierBySiteCode() ? req.getSiteCode() : req.getDefaultBusinessUnitSiteCode() );
         vendorSurveyDTO = new VendorSurveyResponseDTO( vendorSurvey );
 
         return vendorSurveyDTO;
@@ -1191,7 +1195,8 @@ public class SupplierMasterService {
         GVendorSurvey originalSmRecord = new GVendorSurvey();
 
         if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
-            smRecord = gVendorSurveyDAO.getSurveyRecord( request.getBusinessUnit(), request.getSupplier(), request.getSiteCode() );
+            smRecord = gVendorSurveyDAO.getSurveyRecord( request.getBusinessUnit(), request.getSupplier(),
+                                                         request.isManageSupplierBySiteCode() ? request.getSiteCode() : request.getDefaultBusinessUnitSiteCode() );
             if ( smRecord == null ) {
                 response.setMessage( "VENDOR_NOT_FOUND" );
                 response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
@@ -1207,6 +1212,8 @@ public class SupplierMasterService {
         this.updateVendorSurveyMemoText( request );
         String[] excludedProperties = { "GVendorSurveyPk" };
         BeanUtils.copyProperties( request, smRecord, excludedProperties );
+
+        smRecord.setSiteCode( request.isManageSupplierBySiteCode() ? request.getSiteCode() : request.getDefaultBusinessUnitSiteCode() );
 
         if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
             canSave = ( PropertyHelper.isModified( originalSmRecord, smRecord, false ) );
@@ -1566,7 +1573,9 @@ public class SupplierMasterService {
         businessUnits.add( req.getBusinessUnit() );
         businessUnits.add( req.getMasterBusinessUnit() );
 
-        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier( req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnits );
+        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier( req.getSupplierNumber(),
+                                                                                     req.isManageSupplierBySiteCode() ? req.getSiteCode() : req.getDefaultBusinessUnitSiteCode(),
+                                                                                     req.getBusinessUnit(), businessUnits );
         response.setSupplierStatusList( status );
         return response;
     }
@@ -1589,6 +1598,9 @@ public class SupplierMasterService {
 
         //Update status in G_VENDOR
         GVendor vendor = gVendorDAO.getGVendor( req.getSupplierNumber(), req.getBusinessUnit() );
+        if (isNull(vendor)) {
+            vendor = gVendorDAO.getGVendor( req.getSupplierNumber(), req.getMasterBusinessUnit() );
+        }
         if( !req.isManageSupplierBySiteCode()) {
             vendor.setVStatus( supplierStatus.getNewStatus() );
             vendor.setSupplierStatus(supplierStatus.getSupplierStatus());
@@ -2039,9 +2051,12 @@ public class SupplierMasterService {
     public List<DmDocumentResultDTO> getDmDocumentList ( DmDocumentRequestDTO req ) throws SQLException {
         //DmDocumentListResponseDTO response = new DmDocumentListResponseDTO();
         List<DmDocumentResultDTO> responseList = null;
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        Map<String, List<String> > allowDenyMap = userService.getAllowDenyMap(req.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        List<String> allowedDmTypes = allowDenyMap.get("DMTypesView");
         responseList = dmDocumentDAO.getDmDocumentList(req.getBusinessUnit(),
                 req.getSupplierNumber(),
-                req.getSiteCode(), userInfo.getLoginId());
+                req.getSiteCode(), userInfo.getLoginId(), allowedDmTypes);
 
         //response.setPartStatusResponseDTO(responseList);
         //response.setBusinessUnit(req.getBusinessUnit());
@@ -2488,7 +2503,7 @@ public class SupplierMasterService {
                     req.getBusinessUnit() );
             String[] excludedProperties_ = {};
             BeanUtils.copyProperties( gVendor, response, excludedProperties_ );
-            response.setIsVendorSubtier( gVendorSubtiersDAO.checkIfVendorIsSubtier( gVendor.getGVendorPk() ) );
+            response.setIsVendorSubtier( gVendorSubtiersDAO.checkIfVendorIsSubtier( gVendor ) );
             if ( !isNullorEmpty( response.getSrCategory() ) ) {
                 SrSetup srSetup = srSetupDAO.getActiveCategory( response.getSrCategory(), response.getBusinessUnit() );
                 response.setSrSetup( srSetup );
@@ -2835,8 +2850,11 @@ public class SupplierMasterService {
 
     public BaseSupplierHistoryListResponseDTO getDocumentsForSupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
         BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(req.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        List<String> allowedDmTypes = allowDenyMap.get("DMTypesView");
         List<SmDocumentHistory> historyList = supplierMasterHistDAO.getDocumentsForSupplierRevision(req.getSupplierNumber(),
-                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit(), allowedDmTypes);
         for(SmDocumentHistory hist: historyList) {
             response.addHistoryRecord(hist);
         }

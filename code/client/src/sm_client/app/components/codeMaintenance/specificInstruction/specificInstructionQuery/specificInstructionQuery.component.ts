@@ -20,6 +20,7 @@ import { RouteCodeFindFormComponent } from '../../../common/findFormAngular/rout
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
+import { SpecificInstructionListService } from '../specificInstructionList/specificInstructionList.service';
 
 @Component({
 	selector: 'specific-instruction-query',
@@ -43,8 +44,8 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
     @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;
     findFormParams: any;
 
-    constructor(specificInstructionQueryService: SpecificInstructionQueryService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain){
-        super("specificinstructionquery", angularDataService, specificInstructionDomain,uiRouter, tipSharedService, mdManufactruingPlanDomain);
+    constructor(specificInstructionQueryService: SpecificInstructionQueryService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService){
+        super("specificinstructionquery", angularDataService, specificInstructionDomain,uiRouter, tipSharedService, mdManufactruingPlanDomain, specificInstructionListService);
             super.activate();
             this.specificInstructionQueryService = specificInstructionQueryService;
             this.angularDataService = angularDataService;
@@ -103,9 +104,14 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
         this.setCurrentOpFilter(false);
 
         this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
-            this.domain.clearDomain();
-            this.getOperationStepsOfRoutingUnderMFGPlan();
+            this.performPostNavigationOperationOnMfgPlan();
         });
+
+        this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
+            this.performPostNavigationOperationOnMfgPlan();
+            this.getSpecificInstructionForPlan("Query",this);
+        });
+
 
         this.subscribeToEventQueueService(this.domain, 'OPERATION_STEP_SELECTION_CHANGED', () => {
             this.broadCastToRefreshSpecList();
@@ -116,6 +122,11 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
             this.uiRouter.stateService.go(this.urlNavigateToDetails);
         });
     }  
+
+    performPostNavigationOperationOnMfgPlan() {
+        this.domain.clearDomain();
+        this.getOperationStepsOfRoutingUnderMFGPlan();
+    }
 
     initializeVariables() {
         this.domain.specificInstructionQuery = {
@@ -161,7 +172,8 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
             "rStatus":       this.domain.specificInstructionQuery.activeRecords == true ? "A" : (this.domain.specificInstructionQuery.activeRecords == false ? "I" : this.domain.specificInstructionQuery.activeRecords),
             "businessUnit":  this.userData.businessUnit,
             "planNumber":    this.domain.specificInstructionQuery.planNumber,
-            "queryLbu":      this.domain.usingChildren
+            "queryLbu":      this.domain.usingChildren,
+            "specInstSn":    this.domain.specificInstructionQuery.specInstSn
         };
 
         this.specificInstructionQueryService.getSpecificInstructionQueryResult(params).subscribe(data => {

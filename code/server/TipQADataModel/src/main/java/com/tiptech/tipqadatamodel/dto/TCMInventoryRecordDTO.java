@@ -109,6 +109,14 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private BigDecimal workOrderQty;
     private String parentInventoryItemNumber;
     private String shelfLifeCalcDateType;
+    private BigDecimal remainingContainerQty;
+    private Long storageLifeDays;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date storageLifeExpirationDate;
+    private Long handlingLifeMinutes;
+    private Long handlingLifeWarningMinutes;
+    private Long remainingHandlingLifeMinutes;
 
     public TCMInventoryRecordDTO() {
     }
@@ -717,5 +725,53 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
         this.shelfLifeCalcDateType = shelfLifeCalcDateType;
+    }
+
+    public BigDecimal getRemainingContainerQty() {
+        return remainingContainerQty;
+    }
+
+    public void setRemainingContainerQty(BigDecimal remainingContainerQty) {
+        this.remainingContainerQty = remainingContainerQty;
+    }
+
+    public Long getStorageLifeDays() {
+        return storageLifeDays;
+    }
+
+    public void setStorageLifeDays(Long storageLifeDays) {
+        this.storageLifeDays = storageLifeDays;
+    }
+
+    public Date getStorageLifeExpirationDate() {
+        return storageLifeExpirationDate;
+    }
+
+    public void setStorageLifeExpirationDate(Date storageLifeExpirationDate) {
+        this.storageLifeExpirationDate = storageLifeExpirationDate;
+    }
+
+    public Long getHandlingLifeMinutes() {
+        return handlingLifeMinutes;
+    }
+
+    public void setHandlingLifeMinutes(Long handlingLifeMinutes) {
+        this.handlingLifeMinutes = handlingLifeMinutes;
+    }
+
+    public Long getHandlingLifeWarningMinutes() {
+        return handlingLifeWarningMinutes;
+    }
+
+    public void setHandlingLifeWarningMinutes(Long handlingLifeWarningMinutes) {
+        this.handlingLifeWarningMinutes = handlingLifeWarningMinutes;
+    }
+
+    public Long getRemainingHandlingLifeMinutes() {
+        return remainingHandlingLifeMinutes;
+    }
+
+    public void setRemainingHandlingLifeMinutes(Long remainingHandlingLifeMinutes) {
+        this.remainingHandlingLifeMinutes = remainingHandlingLifeMinutes;
     }
 }

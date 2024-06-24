@@ -199,10 +199,15 @@ public class ApprovalGroupController {
     public ApprovalGroupResponseDTO checkApprForceLoginId(@RequestBody ApprovalGroupRequestDTO req) {
         ApprovalGroupResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
+
         try {
-            // this end-point is not being called from front-end
-            if(req != null) {
-                response = approvalGroupService.checkApprForceLoginId(req, false);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = approvalGroupService.checkApprForceLoginId(req, req.getAppliesToApprovalOnly());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);

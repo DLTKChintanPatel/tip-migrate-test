@@ -66,7 +66,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
         this.routingAccessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : "N";
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
         this.hideRoutingTab = this.routingAccessType == "N";
-        this.domain.allAttachmentBarSettings = [];
+        this.domain.allAttachmentBarComponents = [];
         this.tipSharedService = tipSharedService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
 
@@ -456,7 +456,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
     cancelPlanRevision() {
         this.showWarningMessage('CANCEL_PLAN_REVISION_WARNING_MESSAGE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                     this.domain.clearFlags();
                     this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
                     
@@ -672,8 +672,10 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
         this.domain.mfgPlanReportOpStepGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MFG_PLAN_REPORT_OP_STEP_GRID_GENERIC_NAME;
         this.resetReportPrintFlags();
         this.domain.mfgPlanReportGridConfig = this.getMfgPlanReportGridConfig(this);
-        this.refreshDataGridAndSelectAll();
         showModal("#mfgPlanReportModal");
+        setTimeout(() => {
+            this.refreshDataGridAndSelectAll();
+        }, 100);
     }
 
     getMfgPlanReportGridConfig(self) {

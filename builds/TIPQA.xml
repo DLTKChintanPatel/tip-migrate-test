@@ -2,7 +2,7 @@
     <shortName>TIP</shortName>
     <fullName>TIPWEB</fullName>
     <version>10.0.0-TIP.17</version>
-    <splashImage>sm_installation_root/tiplogomain.png</splashImage>
+    <splashImage>build_root/tiplogomain.png</splashImage>
     <componentList>
         <component>
             <name>TIPWEB</name>
@@ -411,43 +411,52 @@
                     </actionList>
                     <distributionFileList>
                         <distributionFile>
-                            <origin>sm_installation_root/apache-tomcat.zip</origin>
+                            <origin>build_root/apache-tomcat.zip</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/TipQAWeb.war</origin>
+                            <origin>build_root/TipQAWeb.war</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/system.properties.READ_ME.rtf</origin>
+                            <origin>build_root/system.properties.READ_ME.rtf</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/oracle_database_users_READ_ME.rtf</origin>
+                            <origin>build_root/oracle_database_users_READ_ME.rtf</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/TIPEncryptor.class</origin>
+                            <origin>build_root/TIPEncryptor.class</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/DB-Updater.jar</origin>
+                            <origin>build_root/DB-Updater.jar</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/DB-Updater.bat</origin>
+                            <origin>build_root/DB-Updater.bat</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/icon/TIPQA.ico</origin>
+                            <origin>build_root/icon/TIPQA.ico</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/SQLViewUtility.jar</origin>
+                            <origin>build_root/SQLViewUtility.jar</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/SQLViewUtility.bat</origin>
+                            <origin>build_root/SQLViewUtility.bat</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/CleanDB-Tool.jar</origin>
+                            <origin>build_root/CleanDB-Tool.jar</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/CleanDB-Tool.bat</origin>
+                            <origin>build_root/CleanDB-Tool.bat</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/tipqa-help.zip</origin>
+                            <origin>build_root/tipqa-help.zip</origin>
+                        </distributionFile>
+                        <distributionFile>
+                            <origin>build_root/CryptoUtility.jar</origin>
+                        </distributionFile>
+                        <distributionFile>
+                            <origin>build_root/StringTrimmingHelper.class</origin>
+                        </distributionFile>
+                        <distributionFile>
+                            <origin>build_root/KeyValueFileReader.class</origin>
                         </distributionFile>
                     </distributionFileList>
                 </folder>
@@ -565,6 +574,10 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         <setInstallerVariable>
             <name>domainName</name>
             <value>${env(USERDNSDOMAIN)}</value>
+        </setInstallerVariable>
+        <setInstallerVariable>
+            <name>computerName</name>
+            <value>${env(COMPUTERNAME)}</value>
         </setInstallerVariable>
         <propertiesFileGet>
             <file>${pre_installdir}\TipQAWebMisc\system.properties</file>
@@ -969,6 +982,28 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </isTrue>
             </ruleList>
         </unzip>
+        <copyFile>
+            <destination>${installdir}\apache-tomcat\lib\CryptoUtility.jar</destination>
+            <origin>${installdir}\CryptoUtility.jar</origin>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <fileExists>
+                    <path>${installdir}\CryptoUtility.jar</path>
+                </fileExists>
+            </ruleList>
+        </copyFile>
+        <deleteFile>
+            <path>${installdir}\CryptoUtility.jar</path>
+            <ruleList>
+                <fileExists>
+                    <path>${installdir}\CryptoUtility.jar</path>
+                </fileExists>
+            </ruleList>
+        </deleteFile>
         <createDirectory>
             <path>${securityConfigLocation}</path>
             <ruleList>
@@ -1979,6 +2014,25 @@ saml.keystore.alias.password = ${aliasPassword}
                 </compareValues>
             </ruleList>
         </setInstallerVariableFromRegEx>
+        <setInstallerVariableFromScriptOutput>
+            <exec>${java_executable}</exec>
+            <execArgs>-cp "${installdir}" TIPEncryptor "${keyStorePassword}" "${defaultSecretKey}"</execArgs>
+            <name>keyStorePassword</name>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+                <isFalse>
+                    <value>${preserveSettings}</value>
+                </isFalse>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+        </setInstallerVariableFromScriptOutput>
         <setInstallerVariableFromRegEx>
             <name>keyStorePassword</name>
             <pattern>&amp;</pattern>
@@ -2296,7 +2350,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             <substitutionList>
                 <substitution>
                     <pattern>port="8080" protocol="HTTP/1.1"</pattern>
-                    <value>port="${sslPort}" protocol="org.apache.coyote.http11.Http11NioProtocol" maxThreads="150" SSLEnabled="true" scheme="https" secure="true" clientAuth="false" sslProtocol="TLS" keystoreFile="${sslKeyStorePath}" keystoreType="${keystoreType}" keystorePass="${keyStorePassword}" 
+                    <value>port="${sslPort}" protocol="com.tiptech.cryptoutility.CustomHttp11NioProtocol" maxThreads="150" SSLEnabled="true" scheme="https" secure="true" clientAuth="false" sslProtocol="TLS" keystoreFile="${sslKeyStorePath}" keystoreType="${keystoreType}" keystorePass="${keyStorePassword}" 
 					sslEnabledProtocols="TLSv1.2" ciphers="TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_256_GCM_SHA384, TLS_AES_256_GCM_SHA384, TLS_AES_128_GCM_SHA256"</value>
                 </substitution>
                 <substitution>
@@ -2471,7 +2525,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </substitution>
                 <substitution>
                     <pattern>JvmMx=20480</pattern>
-                    <value>JvmMs=${jvmMx}</value>
+                    <value>JvmMx=${jvmMx}</value>
                 </substitution>
             </substitutionList>
         </substitute>
@@ -2624,6 +2678,57 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                         </substitution>
                     </substitutionList>
                 </substitute>
+                <actionGroup>
+                    <explanation>Encrypt keyStorePassword and set connector protocol for HTTPS/SSL</explanation>
+                    <actionList>
+                        <setInstallerVariableFromScriptOutput>
+                            <exec>${java_executable}</exec>
+                            <execArgs>-cp "${installDir}" StringTrimmingHelper "${defaultSecretKey}"</execArgs>
+                            <name>defaultSecretKey</name>
+                        </setInstallerVariableFromScriptOutput>
+                        <setInstallerVariableFromScriptOutput>
+                            <exec>${java_executable}</exec>
+                            <execArgs>-cp "${installDir}" KeyValueFileReader "${tomcatDir}\conf\server.xml" "protocol"</execArgs>
+                            <name>connectorProtocol</name>
+                        </setInstallerVariableFromScriptOutput>
+                        <setInstallerVariableFromScriptOutput>
+                            <exec>${java_executable}</exec>
+                            <execArgs>-cp "${installDir}" KeyValueFileReader "${tomcatDir}\conf\server.xml" "keystorePass"</execArgs>
+                            <name>keyStorePassword</name>
+                        </setInstallerVariableFromScriptOutput>
+                        <setInstallerVariableFromScriptOutput>
+                            <exec>${java_executable}</exec>
+                            <execArgs>-cp "${installDir}" TIPEncryptor "${keyStorePassword}" "${defaultSecretKey}"</execArgs>
+                            <name>keyStorePassword</name>
+                        </setInstallerVariableFromScriptOutput>
+                        <substitute>
+                            <files>${tomcatDir}\conf\server.xml</files>
+                            <type>regexp</type>
+                            <ruleList>
+                                <compareValues>
+                                    <logic>equals</logic>
+                                    <value1>org.apache.coyote.http11.Http11NioProtocol</value1>
+                                    <value2>${connectorProtocol}</value2>
+                                </compareValues>
+                            </ruleList>
+                            <substitutionList>
+                                <substitution>
+                                    <pattern>org.apache.coyote.http11.Http11NioProtocol</pattern>
+                                    <value>com.tiptech.cryptoutility.CustomHttp11NioProtocol</value>
+                                </substitution>
+                                <substitution>
+                                    <pattern>keystorePass="[^"]+"</pattern>
+                                    <value>keystorePass="${keyStorePassword}"</value>
+                                </substitution>
+                            </substitutionList>
+                        </substitute>
+                    </actionList>
+                    <onErrorActionList>
+                        <showInfo>
+                            <text>Error setting up HTTPS on Tomcat.</text>
+                        </showInfo>
+                    </onErrorActionList>
+                </actionGroup>
                 <renameFile>
                     <destination>${installDir}\apache-tomcat-9.0.44-obsolete\</destination>
                     <origin>${installDir}\apache-tomcat-9.0.44\</origin>
@@ -3146,13 +3251,15 @@ The installer found Java at = ${javaw_executable}</text>
     <enableDebugger>1</enableDebugger>
     <enableRollback>1</enableRollback>
     <enableTimestamp>1</enableTimestamp>
-    <productDisplayIcon>sm_installation_root/icon/TIPQA.ico</productDisplayIcon>
+    <height>450</height>
+    <productDisplayIcon>build_root/icon/TIPQA.ico</productDisplayIcon>
     <requireInstallationByRootUser>1</requireInstallationByRootUser>
     <saveRelativePaths>1</saveRelativePaths>
     <vendor>TIP Technologies, Inc.</vendor>
+    <width>550</width>
     <windows64bitMode>1</windows64bitMode>
-    <windowsExecutableIcon>sm_installation_root/icon/TIPQA.ico</windowsExecutableIcon>
-    <windowsUninstallerExecutableIcon>sm_installation_root/icon/TIPQA.ico</windowsUninstallerExecutableIcon>
+    <windowsExecutableIcon>build_root/icon/TIPQA.ico</windowsExecutableIcon>
+    <windowsUninstallerExecutableIcon>build_root/icon/TIPQA.ico</windowsUninstallerExecutableIcon>
     <finalPageActionList>
         <showText>
             <progressText>How to Launch TIP</progressText>
@@ -4342,6 +4449,32 @@ No will abort this installation process.</text>
             <value>1</value>
             <default></default>
             <parameterList>
+                <choiceParameter>
+                    <name>accountType</name>
+                    <title>Choose Account Type</title>
+                    <description></description>
+                    <explanation>Select your Service Account Type</explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>0</allowEmptyValue>
+                    <displayType>radiobuttons</displayType>
+                    <ordering>default</ordering>
+                    <width>20</width>
+                    <optionList>
+                        <option>
+                            <description></description>
+                            <image></image>
+                            <text>Domain Account</text>
+                            <value>domain</value>
+                        </option>
+                        <option>
+                            <description></description>
+                            <image></image>
+                            <text>Local Account</text>
+                            <value>local</value>
+                        </option>
+                    </optionList>
+                </choiceParameter>
                 <stringParameter>
                     <name>serviceUsername</name>
                     <description>Service Account Username</description>
@@ -4371,13 +4504,33 @@ No will abort this installation process.</text>
                 </compareValues>
             </ruleList>
             <validationActionList>
-                <runProgram>
-                    <customErrorMessage>The Service Username or Password was incorrect. Please enter again. </customErrorMessage>
-                    <program>net</program>
-                    <programArguments>use \\${domainName} /user:${serviceUsername} "${servicePassword.password}"</programArguments>
-                    <runAs>administrator</runAs>
-                    <wrapInScript>1</wrapInScript>
-                </runProgram>
+                <if>
+                    <actionList>
+                        <runProgram>
+                            <customErrorMessage>The Service Username or Password was incorrect. Please enter again. </customErrorMessage>
+                            <program>net</program>
+                            <programArguments>use \\${domainName} /user:${serviceUsername} "${servicePassword.password}"</programArguments>
+                            <runAs>administrator</runAs>
+                            <wrapInScript>1</wrapInScript>
+                        </runProgram>
+                    </actionList>
+                    <conditionRuleList>
+                        <compareText>
+                            <logic>equals</logic>
+                            <text>domain</text>
+                            <value>${accountType}</value>
+                        </compareText>
+                    </conditionRuleList>
+                    <elseActionList>
+                        <runProgram>
+                            <customErrorMessage>The Service Username or Password was incorrect. Please enter again. </customErrorMessage>
+                            <program>net</program>
+                            <programArguments>use \\${computerName} /user:${serviceUsername} "${servicePassword.password}"</programArguments>
+                            <runAs>administrator</runAs>
+                            <wrapInScript>1</wrapInScript>
+                        </runProgram>
+                    </elseActionList>
+                </if>
             </validationActionList>
         </parameterGroup>
         <booleanParameter>

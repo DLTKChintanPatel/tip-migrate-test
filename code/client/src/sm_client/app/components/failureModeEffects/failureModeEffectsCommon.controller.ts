@@ -47,9 +47,10 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     goingToStateWithoutSaving: string;
     zoomElement: TipQaUiElement;
     requireGroupForProcess: boolean;
+    dmWhereUsedDataChanged: boolean;
     nextTaskAfterApprovalGroupFindFormClickOk: string;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-
+    isRecordLockProcessing: boolean = false;
     constructor(public name: string, 
         public failureModeEffectsService: FailureModeEffectsService,
         public domain: FailureModeEffectsDomain,
@@ -128,6 +129,10 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     checkRecordLockStatus(lockSn: number, showInfoMessageIfLockedByOther: boolean) {
+        if (this.domain.doNotCheckRecordLockStatus) {
+            this.domain.doNotCheckRecordLockStatus = false;
+            return Promise.resolve(null);
+        }
         this.resetRecordLockInformation();
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -164,6 +169,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                         this.subscribeFmeRecord();
                     }
                 });
+        } else {
+            this.domain.doNotCheckRecordLockStatus = false;
         }
     }
 
@@ -238,8 +245,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     unsubscribeFmeRecord() {
         if (this.notificationService) {
-            this.domain.subscribedRecords.forEach(fmesn => {
-                this.notificationService.unsubscribe(this.getSubscriptionTokenForCurrentFmeRecord(fmesn), this);
+            this.domain.subscribedRecords.forEach(row => {
+                this.notificationService.unsubscribe(row.topic, row.scope);
             });
         }
     }
@@ -248,7 +255,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         if (this.notificationService) {
             this.unsubscribeFmeRecord(); // to make sure only one subscription at a time
             this.notificationService.subscribe(this.getSubscriptionTokenForCurrentFmeRecord(), this);
-            this.domain.subscribedRecords.push(this.getCurrentRecordSn());
+            this.domain.subscribedRecords.push({topic:  this.getSubscriptionTokenForCurrentFmeRecord(), scope: this });
         }
     }
 
@@ -377,7 +384,9 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 "lockSN":       lockSn,
                 "moduleCode":   "FME"
             };
-            this.tipSharedService.angularDataService.unLockRecord(params, cleanup).subscribe();
+            firstValueFrom(this.tipSharedService.angularDataService.unLockRecord(params, cleanup)).then(() => {
+                this.domain.doNotCheckRecordLockStatus = false;
+            });
             this.resetRecordLockInformation();
         }
     }
@@ -473,6 +482,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     saveDataCompleted(fmeData: FmeData, fmeListRow: FmeListResultDTO, insertNewRecord: boolean, unlock: boolean = true) {
+        this.domain.doNotCheckRecordLockStatus = true;
         this.resetEditFlags();
         if (!objectIsEmpty(fmeData)) {
             this.setFmeDataInScreen(fmeData);
@@ -535,7 +545,19 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     dataModified(lockRecord: boolean = true) {
         this.domain.setIsFmeUpdating(true);
         if (lockRecord && !this.domain.isFmeCreating) {
-            this.lockFme(this.domain.getFmeRecord().fmesn);
+           this.lockFmeRecord(this.domain.getFmeRecord().fmesn);
+        }
+    }
+
+    lockFmeRecord(fmesn: number): Promise<RecordLockStatusDTO> {
+        if(!this.isRecordLockProcessing) {
+            this.isRecordLockProcessing = true;
+            return this.lockFme(fmesn).then((result)=>{
+                this.isRecordLockProcessing = false;
+                return result;
+            })
+        } else {
+            return Promise.resolve(null);
         }
     }
 

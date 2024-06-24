@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.CaTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CalineCaCoDAO;
@@ -16,7 +17,6 @@ import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
-import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.CAtoNCRelationDTO;
 import com.tiptech.tipqadatamodel.domain.CaAging;
@@ -32,9 +32,9 @@ import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GVendor;
-import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.dto.CAToNCRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaActionPendingReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaApprReportDTO;
 import com.tiptech.tipqadatamodel.dto.CaHistoryReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.CaHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLateLetterRequestDTO;
@@ -63,8 +64,10 @@ import com.tiptech.tipqadatamodel.dto.CaReportsActionPendingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaResponsePendingResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaToAmRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CaToChRelationDTO;
+import com.tiptech.tipqadatamodel.dto.Common5WhyPopupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomReportFieldDTO;
 import com.tiptech.tipqadatamodel.dto.CustomResultsDTO;
+import com.tiptech.tipqadatamodel.dto.Get5WhyPopupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
@@ -73,7 +76,7 @@ import com.tiptech.tipqadatamodel.dto.ProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessReportExpandDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
-import com.tiptech.tipqadatamodel.dto.CaApprReportDTO;
+import com.tiptech.tipqadatamodel.dto.WhyPopUpDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -201,6 +204,9 @@ public class CorrectiveActionReportService {
 
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
+
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
 
     @Transactional
     public ReportResponseDTO generateCorrectiveActionReport(
@@ -530,6 +536,28 @@ public class CorrectiveActionReportService {
             caDiscrepancyDataSource = new JRBeanCollectionDataSource(caDiscData);
         }
 
+        JRBeanCollectionDataSource ca5WhyPopUpDataSource = null;
+        if (request.isIncludePopUpInformation()) {
+            List<WhyPopUpDTO> ca5WhyPopUpData = new ArrayList<>();
+            List<CalineD> calineList = calineDDAO.getCalineDForCa(session, caRecord.getBusinessUnit(), caRecord.getCasn());
+            calineList = timeZoneConvertService.convertTimeZoneForCaLine(calineList);
+
+            for (CalineD caLetter : calineList) {
+                    Get5WhyPopupRequestDTO params = new Get5WhyPopupRequestDTO(caLetter.getCaLetter(), caLetter.getCasn(), "CA", caLetter.getBusinessUnit(), false, "A");
+                    List<Common5WhyPopupResponseDTO> whyPopUPList = commonCodeMaintService.get5WhyPopupData(params).getWhyPopUPList();
+                if(whyPopUPList.size() > 0) {
+                    Common5WhyPopupResponseDTO common5WhyPopupResponseDTO = whyPopUPList.get(0);
+                    WhyPopUpDTO whyPopUpDTO = commonCodeMaintService.fill5WhyPopupData(common5WhyPopupResponseDTO);
+                    whyPopUpDTO.setLetter(caLetter.getCaLetter());
+                    ca5WhyPopUpData.add(whyPopUpDTO);
+                }
+            }
+            ca5WhyPopUpDataSource = new JRBeanCollectionDataSource(ca5WhyPopUpData);
+        }
+
+
+
+
         //CA cause/corrective action Data
         ArrayList<ProcessReportDTO> caCauseCorrectiveData = new ArrayList<>();
         List<UiElemRecDTO> causeTemp = reportService.getCustomElementsWithoutDrawerElements("caCauseCorrectiveAction","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),request.getCaBusinessUnit(),custRec);
@@ -568,13 +596,14 @@ public class CorrectiveActionReportService {
         JRBeanCollectionDataSource caFollowupDataSource = new JRBeanCollectionDataSource(caFollowData);
 
         //CA Approval Data        
-        List<CaApprReportDTO> approvalRows = new ArrayList<>();
-        fillApprovalData(session, approvalRows, caRecord, attachMgr, request);
-        if ("T".equals(reportType.getShowBlankWa()) && (isNull(approvalRows) || approvalRows.size() == 0)) {
-            CaApprReportDTO showBlankAppr = new CaApprReportDTO();
-            approvalRows.add(showBlankAppr);
+        CaApprReportDTO approvalData = new CaApprReportDTO();
+        fillApprovalData(session, approvalData, caRecord, attachMgr, request);
+        if ("T".equals(reportType.getShowBlankWa()) && (isNull(approvalData.getApprovalRows()) || approvalData.getApprovalRows().isEmpty())) {
+            List<CaAppr> apprList = new ArrayList<>();
+            apprList.add(new CaAppr());
+            approvalData.setApprovalRows(apprList);
         }
-        for( CaAppr appr: approvalRows) {
+        for(CaAppr appr: approvalData.getApprovalRows()) {
             if(appr.getApprRejectReason() == null) {
                 appr.setApprRejectReason("");
             }
@@ -586,7 +615,7 @@ public class CorrectiveActionReportService {
             }
             appr.setDatetimeAppr(dateUtils.convertToBuTimeZone(appr.getDatetimeAppr(), buTimeZoneId));
         }
-        JRBeanCollectionDataSource caApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
+        JRBeanCollectionDataSource caApprovalRows = new JRBeanCollectionDataSource(approvalData.getApprovalRows());
 
 
         //CA Closure Data        
@@ -698,9 +727,12 @@ public class CorrectiveActionReportService {
         if ("T".equals(reportType.getShowCauseCa())) {
             parameters.put("caCauseCorrectiveDataSource", caCauseCorrectiveDataSource);
         }
+        parameters.put("ca5WhyPopUpDataSource", ca5WhyPopUpDataSource);
         //Multiple ncApprovalData
         if ("T".equals(reportType.getShowApprovals())) {
-            parameters.put("caApprovalsDataSource", caApprovalDataSource);
+            parameters.put("caApprovalsDataSource", caApprovalRows);
+            parameters.put("caApprovalText", approvalData.getCaApprovalText());
+            parameters.put("caApprovalAttachments", approvalData.getCaApprovalAttachments());
         }
         //
         if ("T".equals(reportType.getShowFollowup())) {
@@ -951,7 +983,6 @@ public class CorrectiveActionReportService {
                         request.isPrintRelatedAttachments());
                 sect.setAttachmentNames(list);
             }
-
             response.add(letter);
         }
     }
@@ -1301,35 +1332,18 @@ public class CorrectiveActionReportService {
     }
 
 
-    private void fillApprovalData(Session session, List<CaApprReportDTO> response, Correct caRecord,
-                                              AttachmentManager attachMgr, CaReportRequestDTO request) throws SQLException {
-
+    private void fillApprovalData(Session session, CaApprReportDTO response, Correct caRecord, AttachmentManager attachMgr, CaReportRequestDTO request) throws SQLException {
         List<CaAppr> caApprovals = correctiveActionDAO.getCaApprovals(session, caRecord.getCasn(), caRecord.getBusinessUnit());
-        List<CorrectHist> correctHists = correctiveActionDAO.getCorrectHistList(caRecord.getCasn(), caRecord.getBusinessUnit());
-        Map<String, Long> correctHistAttachGrpApprMap = new HashMap<>();
-        Map<String, Long> correctHistApprovalMtsnMap = new HashMap<>();
-        for(CorrectHist correctHist: correctHists) {
-            if(!correctHistAttachGrpApprMap.containsKey(correctHist.getCaRev())) {
-                correctHistAttachGrpApprMap.put(correctHist.getCaRev(), correctHist.getAttachGrpAppr());
-            }
-            if(!correctHistApprovalMtsnMap.containsKey(correctHist.getCaRev())) {
-                correctHistApprovalMtsnMap.put(correctHist.getCaRev(), correctHist.getApprovalMtsn());
-            }
-        }
-        for(CaAppr caApproval: caApprovals) {
-            CaApprReportDTO approvalReport = new CaApprReportDTO();
-            BeanUtils.copyProperties(caApproval, approvalReport);
-            Long approvalMtsn = correctHistApprovalMtsnMap.get(approvalReport.getRevision());
-            Long attachGrpAppr = correctHistAttachGrpApprMap.get(approvalReport.getRevision());
-            approvalReport.setCaApprovalText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
-                    new MemoRequestDTO("CA", "A", isNull(approvalMtsn ) ? 0 : approvalMtsn),
-                    caRecord.getBusinessUnit(), false).getText()));
-            List<String> list = reportService.getAttachmentList(session, attachMgr,
-                    new AttachmentRequestDTO("CA", "A", attachGrpAppr , caRecord.getBusinessUnit()),
-                    request.isPrintRelatedAttachments());
-            approvalReport.setCaApprovalAttachments(list);
-            response.add(approvalReport);
-        }
+        String approvalComment = StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
+                new MemoRequestDTO("CA", "A", isNull(caRecord.getApprovalMtsn()) ? 0 : caRecord.getApprovalMtsn()),
+                caRecord.getBusinessUnit(), false).getText());
+        List<String> attachmentNameList = reportService.getAttachmentList(session, attachMgr,
+                new AttachmentRequestDTO("CA", "A", caRecord.getAttachGrpAppr(), caRecord.getBusinessUnit()),
+                request.isPrintRelatedAttachments());
+
+        response.setApprovalRows(caApprovals);
+        response.setCaApprovalText(approvalComment);
+        response.setCaApprovalAttachments(attachmentNameList);
     }
 
     private List<CaAging> fillActionHistory(Session session, Correct caRecord) {

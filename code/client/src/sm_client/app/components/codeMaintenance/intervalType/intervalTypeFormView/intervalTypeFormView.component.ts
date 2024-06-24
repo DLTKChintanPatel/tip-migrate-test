@@ -9,7 +9,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 @Component({
@@ -122,6 +122,6 @@ export class IntervalTypeFormView extends BaseComponentController implements OnI
     recordChanged(record: any) {
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord())|| 
-        record.status == 'I' || record.businessUnit != this.userData.businessUnit;
+        record.status == 'I' || (!isNullOrUndefined(record.businessUnit) && record.businessUnit != this.userData.businessUnit);
     }
 }

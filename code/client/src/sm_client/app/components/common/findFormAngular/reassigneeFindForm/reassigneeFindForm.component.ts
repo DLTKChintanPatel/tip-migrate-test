@@ -9,14 +9,15 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { ApprovalIdsComponent } from '../approvalIds/approvalIds.component';
 import lodash from 'lodash';
 import { CommodityFindFormComponent } from '../commodityFindForm/commodityFindForm.component';
 import { ModelNumberFindFormComponent } from '../modelNumberFindForm/modelNumberFindForm.component';
 import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroups.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import {  showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { LoginIdFindFormEvent } from '../loginIdFindForm/loginIdFindForm.component';
 
 @Component({
   selector: 'tip-reassignee-find-form',
@@ -63,7 +64,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     isNewAssigneeValid: boolean;
     errorShow: boolean;
     showReassignCommentRequired: boolean;
-    defaultContacts: any;
+    defaultContacts: any[];
     newWhoResp: string;
     appGroup: GApprGroups;
     assigneeRowData: {};
@@ -84,6 +85,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     disableSecondary: boolean;
     personAndApprovalOnlyFindForm: boolean;
     vari: any;
+    openedReassignModal: boolean = false;
     
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.assigneeFindForm = {}
@@ -329,7 +331,9 @@ export class ReassigneeFindFormComponent implements OnInit {
         "RSK_APPROVALS_NO_DEFAULT",
         "RSK_APPROVAL",
         "RSK_APPROVALS",
-        "CM_APPROVAL"];
+        "CM_APPROVAL",
+        "DM_DEPT_TO_APPROVAL",
+        "DM_ESC"];
         if (fromModuleScreens.includes(this.fromModuleScreen)) {
             this.PersonApprovalFindFormComponent.hideFindForm();
             if (this.fromModuleScreen == "CA_APPROVALS") {
@@ -356,7 +360,9 @@ export class ReassigneeFindFormComponent implements OnInit {
     }
     assigneeModelClickCancel() {
         this.PersonApprovalFindFormComponent.hideFindForm();
-        ($(this.reassignModel.nativeElement) as any).modal('show');
+        if(this.openedReassignModal) {
+            ($(this.reassignModel.nativeElement) as any).modal('show');
+        }
     }
 
     validateReassignmentUser() {
@@ -419,11 +425,11 @@ export class ReassigneeFindFormComponent implements OnInit {
     }
 
 
-    showPersonApprovalFindForm(multiSelect?: boolean, supplierRestObj?: any) {
+    showPersonApprovalFindForm(multiSelect?: boolean, supplierRestObj?: any, isApproval?: boolean) {
         this.PersonApprovalFindFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.includeInternalContact = false;
-        this.isApproval = true;
+        this.isApproval = isApproval ? isApproval : false;
         switch (this.fromModuleScreen) {
             case "NC_APPROVALS":
             case "NC_APPROVALS_NO_DEFAULT":
@@ -435,6 +441,9 @@ export class ReassigneeFindFormComponent implements OnInit {
             case "CA_APPROVALS":
             case "CA_APPROVALS_NO_DEFAULT":
                 this.funcModule = "CA";
+                break;
+            case "CM_APPROVAL":
+                this.funcModule = "CM";
                 break;
             default:
                 this.funcModule = this.fromModuleScreen;
@@ -637,7 +646,9 @@ export class ReassigneeFindFormComponent implements OnInit {
     }
 
     removeNewlyAddedContact(){
-        this.defaultContacts.pop();
+        if (!isNullOrUndefined(this.defaultContacts) && this.defaultContacts.length > 0) {
+            this.defaultContacts.pop();
+        }
     }
     reassignCmntCancelClick() {
         this.reassignComntText = "";
@@ -646,6 +657,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         this.errorShow = false;
         this.ccLoginId = "";
         this.isFromCC = false;
+        this.openedReassignModal = false;
         $("#newAssigneeId").css("border-color", "");
         ($(this.reassignModel.nativeElement) as any).modal('hide');
         if (this.fromModuleScreen == "MASS_CA_NC_COMM" || this.fromModuleScreen == "APQ" || this.fromModuleScreen == "FME" || this.fromModuleScreen == "CM") {
@@ -654,7 +666,9 @@ export class ReassigneeFindFormComponent implements OnInit {
             this.parentScope.cancelReassignModal();
         }
         ($(this.reassignModel.nativeElement) as any).modal('hide');
-        this.removeNewlyAddedContact();
+        if(!isNullOrEmpty(this.defaultContacts)) {
+            this.removeNewlyAddedContact();
+        }
     }
     reassignCmntOkClick() {
         let modules: string[] = [ 'NC', 'CA', 'APQ', 'RSK', 'FME', 'CH', 'CM' ];
@@ -673,6 +687,7 @@ export class ReassigneeFindFormComponent implements OnInit {
             return;
         }
 
+        this.openedReassignModal = false;
         ($(this.reassignModel.nativeElement) as any).modal('hide');
         if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
             this.getAppIds();
@@ -680,7 +695,9 @@ export class ReassigneeFindFormComponent implements OnInit {
             this.reassign();
         }
 
-        this.removeNewlyAddedContact();
+        if(!isNullOrEmpty(this.defaultContacts)) {
+            this.removeNewlyAddedContact();
+        }
     }
 
     reassign() {
@@ -803,6 +820,12 @@ export class ReassigneeFindFormComponent implements OnInit {
                         } else {
                             this.parentScope.createCHApprovalGroup(this.newWhoResp, this.newWhoResp);
                         }
+                    } else if (this.fromModuleScreen == "CM_APPROVAL") {
+                        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                            this.getAppIds();
+                        } else {
+                            this.parentScope.createCMApprovalGroup(this.newWhoResp, this.newWhoResp);
+                        }
                     }
                 } else if (this.parentScope.addApprovalGrp) {
                     if (this.fromModuleScreen == "CA_APPROVALS" || this.fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") {
@@ -826,7 +849,11 @@ export class ReassigneeFindFormComponent implements OnInit {
                     } else if (this.fromModuleScreen == "FME_APPROVAL") {
                         this.parentScope.createFmeApprovalGroup(this.newWhoResp);
                     } else if (this.fromModuleScreen == "CM_APPROVAL") {
-                        this.parentScope.createCmApprovalGroup(this.newWhoResp);
+                        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                            this.getAppIds();
+                        } else {
+                            this.parentScope.createCMApprovalGroup(this.newWhoResp, this.newWhoResp);
+                        }
                     } else if (this.fromModuleScreen == "RSK_APPROVAL") {
                         this.parentScope.createRskApprovalGroup(this.newWhoResp);
                     }
@@ -850,6 +877,8 @@ export class ReassigneeFindFormComponent implements OnInit {
                     this.parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else if (this.fromModuleScreen == 'DM') {
                     this.parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
+                } else if (this.fromModuleScreen == 'DM_REASSIGN_CC') {
+                    this.parentScope.loginIdFindFormGridClickOK([{loginId: this.ccLoginId}]);
                 } else if (this.fromModuleScreen == 'DM_OWNER') {
                     this.parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else if (this.fromModuleScreen == "MASS_DOC_REASSIGNMENT" || this.fromModuleScreen == "DM_ESC") {
@@ -881,7 +910,8 @@ export class ReassigneeFindFormComponent implements OnInit {
                     ($(this.reassignModel.nativeElement) as any).modal('show');
                     this.isFromCC = false;
                 }
-                this.clearFieldsForAssigneeFindForm();
+                this.clearFieldsForAssigneeFindForm();                
+                this.isFromCC = false;
             } );
         }
     }
@@ -902,7 +932,9 @@ export class ReassigneeFindFormComponent implements OnInit {
     }
 
     assigneeGridClickCancel() {
-        ($(this.reassignModel.nativeElement) as any).modal('show');
+        if(this.openedReassignModal) {
+            ($(this.reassignModel.nativeElement) as any).modal('show');
+        }
     }
     getAppIds() {
         this.approvalIdsComponent.getAppIds(this.appGroup).then(()=>{
@@ -995,10 +1027,12 @@ export class ReassigneeFindFormComponent implements OnInit {
      * 
      * @param multiSelect 
      */
-    openReassignModal(multiSelect?: boolean, supplierRestObj?: any) {
+    openReassignModal(multiSelect?: boolean, supplierRestObj?: any, isApproval?: boolean) {
+        this.openedReassignModal = true;
         ($(this.reassignModel.nativeElement) as any).modal('show');
         this.multiSelect = multiSelect ? multiSelect : false;
         this.includeInternalContact = false;
+        this.isApproval = isApproval ? isApproval : false;
         this.clearFields();
         this.findAssignee(false);
         this.searchBy = "person";
@@ -1142,6 +1176,11 @@ export class ReassigneeFindFormComponent implements OnInit {
                     break;
                 case "RI_ASSIGN":
                     this.parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
+                    break;
+                case "CM_APPROVAL":
+                    if (this.parentScope.addApprovalGrp || this.parentScope.isCreateApprovalGroup) {
+                        this.parentScope.createCMApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
+                    }
                     break;
                 default:
                     this.reassign();

@@ -455,7 +455,7 @@ public class StgBomDAO extends BaseDAO {
         } else {
             llPartNumber = snBomLower.getLlPartNumber();
             llOrder = snBomLower.getLlOrder() == null ? null: snBomLower.getLlOrder().toString();
-            llRefDesignator = snBomLower.getLlRefDesignator();
+            llRefDesignator = isNullorEmpty(snBomLower.getLlRefDesignator()) ? "N/A" : snBomLower.getLlRefDesignator();
             llPartRev = snBomLower.getLlPnRev();
             llComponentBomConfigId = snBomLower.getLlComponentBomConfigId();
         }

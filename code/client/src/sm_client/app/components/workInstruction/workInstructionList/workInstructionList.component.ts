@@ -16,7 +16,7 @@ import { WorkOrderQueryResult } from "../../../common/dataservice/dto/workOrderQ
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import angular from 'angular';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 
 @Component({
@@ -75,6 +75,10 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                  this.routeListGridConfig = this.getRouteListGridConfig(this);
              })
          }       
+
+        if(!this.woListGridData || (this.woListGridData && this.woListGridData.length == 0) || isObjectNullOrEmpty(this.domain.workInstructions.selectedWo)) {
+            this.domain.planningApprovalType = '';
+        }    
      }
 
     ngOnDestroy(): void {
@@ -139,7 +143,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
 
     clearGridSelection() {
         this.domain.workInstructions.selectedWoIndex = -1;
-        this.domain.workInstructions.selectedWo = null;
+        this.domain.workInstructions.selectedWo = {};
         let dataGrid = this.woListGridComponent.getGridInstance();
         if (dataGrid) {
             let selectedKeys = dataGrid.getSelectedRowKeys();
@@ -248,11 +252,11 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                 if (self.firstLoad) {
                     self.firstLoad = false;
                     if (!angular.equals(self.domain.gridSettings, {})) {
-                        //self.domain.gridSettings.selectedRowKeys = [];
+                        self.domain.gridSettings.selectedRowKeys = [];
                         e.component.state(self.domain.gridSettings);
                     }
                     let selectedKeys = e.component.getSelectedRowKeys();
-                    if (selectedKeys.length == 0 && self.domain.workInstructions.selectedWo == null) {
+                    if (selectedKeys.length == 0 && isObjectNullOrEmpty(self.domain.workInstructions.selectedWo)) {
                         self.domain.workInstructions.selectedWo = self.woListGridData[0];
                     }
                     self.domain.workInstructions.selectedWoIndex = self.woListGridData.indexOf(self.domain.workInstructions.selectedWo);
@@ -318,7 +322,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             }
         };
 
-        gridConfig.stateStoring = this.woListGridHelper.initGridStateStoring();
+        gridConfig.stateStoring = this.woListGridHelper.initGridStateStoring(undefined, true);
         gridConfig.toolbar = this.woListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }

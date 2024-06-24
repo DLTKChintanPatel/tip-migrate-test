@@ -5,4 +5,5 @@ export interface StandardDispDTO {
     standardDispMtsn?: number;
     attachmentGrp?: number;
     factoryCode?: string;
+    standDispMtsn?: number;
 }

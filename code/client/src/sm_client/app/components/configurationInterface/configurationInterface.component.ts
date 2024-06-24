@@ -11,7 +11,7 @@ import lodash from "lodash";
 
 @Component({
     selector: 'configuration-interface',
-    templateUrl: '/configurationInterface.html'
+    templateUrl: './configurationInterface.html'
 })
 export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 

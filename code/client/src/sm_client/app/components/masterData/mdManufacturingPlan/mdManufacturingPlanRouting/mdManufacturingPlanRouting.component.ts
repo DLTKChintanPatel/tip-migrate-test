@@ -88,10 +88,10 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
         this.historyOpStepsGridContainer = 'historyOpStepsGridContainer';
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
 
-        if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953 ||
+        if ( this.userData.menuAccessMap.MDfrmRouting953?.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953 ||
                 !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
             this.domain.routeScreenReadOnly = true;
-            if ( !this.userData.menuAccessMap.MDfrmRouting953 ) {
+            if ( !this.userData.menuAccessMap.MDfrmRouting953 && !this.planAccessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
                 this.uiRouter.stateService.go( 'error', { "data": this.warningMessage } );
             }

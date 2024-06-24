@@ -2,16 +2,14 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
-import BaseComponentController from '../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
-import { SpecificInstructionComponent } from '../specificInstruction.component';
 import { SpecificInstructionDomain } from '../specificInstruction.domain';
 import { SpecificInstructionApprovalsService } from './specificInstructionApprovals.service';
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
+import { SpecificInstructionListService } from '../specificInstructionList/specificInstructionList.service';
 @Component({
 	selector: 'specific-instruction-approvals',
     templateUrl: './specificInstructionApprovals.html'
@@ -24,8 +22,8 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
     screenIsViewOnly: boolean;
     isFromMfgPlan: any;
    
-    constructor(specificInstructionApprovalsService: SpecificInstructionApprovalsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter) {
-        super("specificInstructionApprovals", angularDataService,  specificInstructionDomain, uiRouter, tipSharedService, mdManufacturingPlanDomain);
+    constructor(specificInstructionApprovalsService: SpecificInstructionApprovalsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, specificInstrucionListService: SpecificInstructionListService) {
+        super("specificInstructionApprovals", angularDataService,  specificInstructionDomain, uiRouter, tipSharedService, mdManufacturingPlanDomain, specificInstrucionListService);
         super.activate();
         this.specificInstructionApprovalsService = specificInstructionApprovalsService;
         this.domain = specificInstructionDomain;
@@ -35,7 +33,9 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
         let self = this;
 
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_RECORD_CHANGED', () => {
-            this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
+            setTimeout(() => {
+                this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
+            }, 0);
             self.viewOnlyCheck();
         });
         
@@ -51,8 +51,12 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
         });
         
         this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
-            self.domain.clearDomain();
-            self.getOperationStepsOfRoutingUnderMFGPlan();
+            this.performPostNavigationOperationOnMfgPlan(self);
+        });
+
+        this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
+            this.performPostNavigationOperationOnMfgPlan(self);
+            this.getSpecificInstructionForPlan("Approvals");
         });
 
     }
@@ -63,6 +67,11 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    performPostNavigationOperationOnMfgPlan(self: any) {
+        self.domain.clearDomain();
+        self.getOperationStepsOfRoutingUnderMFGPlan();
     }
 
     viewOnlyCheck() {
@@ -92,7 +101,9 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
                 }
             });
         }
-        this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
+        setTimeout(() => {
+            this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
+        }, 0);
     }
 }
 

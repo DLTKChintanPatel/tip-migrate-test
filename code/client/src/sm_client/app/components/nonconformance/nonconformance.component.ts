@@ -1,17 +1,17 @@
 // LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { NotificationService } from '../../common/notification/notification.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from './nonconformance.domain';
 import NonconformanceService from './nonconformance.service';
-import { NcTaskPlanExtended, NonconformanceCommonController } from './nonconformanceCommon.controller';
+import { ExtendedNonconformanceDTO, NcTaskPlanExtended, NonconformanceCommonController } from './nonconformanceCommon.controller';
 import $log from 'hlog';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import lodash from 'lodash';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
-import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyString } from '../../utils/objectUtils';
+import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyZeroAsNotNull } from '../../utils/objectUtils';
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { frmtDateToDate } from '../../utils/dateUtils';
@@ -65,6 +65,10 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
 import { NonconformanceTaskLoadRequestDTO } from '../../common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model';
 import { map } from 'rxjs/operators';
 import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
+import { copyLinkToClipboard } from '../../utils/clipboardUtils';
+import { ncIdentificationState } from './ncIdentification/ncIdentification.state';
+import { ClipboardLinkParamsType } from '../../utils/utilTypes';
+import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -193,6 +197,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     purchasingDetailsData: PurchasingDetailReceipt[];
     ncData: NonconformanceDTO;
     ncTaskPlanGridData: any;
+    priorOpNotCompletedMsg: string;
+    failedOpCodeList: any[];
+    @ViewChild('incompleteOpModal') incompleteOpModal: ElementRef;
+    incompleteOpCodeGridId: string;
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
@@ -324,6 +332,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.dataModified();
         });
         this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.NC_5_WHY_POPUP_TITLE;
+        this.incompleteOpCodeGridId = "incompleteOpModal";
     }
     
     ngAfterViewInit() {
@@ -331,6 +340,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.purchasingDetailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.purchasingDetailGridContainer, this.purchasingDetailGenericName, this.purchasingDetailGrid.getGridInstance());
         this.ncLetterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncLetterListGridContainer, this.ncLetterListGenericName, this.ncLetterListGrid.getGridInstance());
         this.setEditorConfigDocRev();
+        this.auditTrailComponent.loadComponent();
     }
 
     ngOnDestroy(): void {
@@ -991,6 +1001,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 this.domain.isNcUpdating = false;
                 this.domain.isNcCreating = false;
                 this.domain.isNcCreateInit = false;
+                this.dmWhereUsedDataChanged = false;
                 this.domain.dispositionManagerDispositionChanged = false;
                 this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex]);
                 if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
@@ -1098,7 +1109,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     createNc(): void {
         if (this.domain.isShopFloorNc) {
-            this.checkClockOn();
+            this.checkClockOnAndPriorOperations();
         } else {
             this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainer, this.ncTypeGrid, this.ncTypeListGridHelper);
             let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
@@ -2212,7 +2223,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     modifyKeyDataClickOk(): void {
-        this.saveKeyData();
+        if(!this.saveKeyData()) {
+            return;
+        }
         for (let row of this.keyDataCurrentData) {
             if (row.fromHost) {
                 this.tipSharedService.messageDialogBoxService.show("FROM_HOST_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -2229,6 +2242,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.tipSharedService.messageDialogBoxService.show("PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
             this.saveKeyDataToDb();
         });
+    }
+
+    hasEmptySerials() : boolean {
+        if(this.keyDataModified && isNullOrEmptyZeroAsNotNull(this.keyDataModifiedRow.serialNum)) {
+            this.tipSharedService.messageDialogBoxService.show("ENTER_SN_NUMBER", this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        }
+        return false;
     }
 
     modifyKeyDataClickCancel(): void {
@@ -2392,7 +2413,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.getFilteredKeyDataGridData().length - 1), false);
     }
 
-    saveKeyData(): void {
+    saveKeyData(): boolean {
+        if(this.hasEmptySerials()) {
+            return false;
+        }
         if (this.canSaveKeyData()) {
             for (let i = 0; i < this.keyDataCurrentData.length; i++) {
                 if (this.keyDataCurrentData[i].index === this.keyDataModifiedRow.index) {
@@ -2403,6 +2427,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.keyDataModifiedRow = null;
             this.keyDataSavedRow = null;
         }
+        return true;
     }
 
     cancelKeyDataChanges(): void {
@@ -2484,20 +2509,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     copyToClipboard(): void {
-        let link = window.location.href;
-        let split = link.split("/", 3);
-        let clipboardLink = "%http%//%url%/TipQAWeb/views/home.html?state=app.nonconformance.ncidentification&ncsn=%ncsn%&businessUnit=%bu%";
-        clipboardLink = clipboardLink.replace("%http%", split[0]);
-        clipboardLink = clipboardLink.replace("%url%", split[2]);
-        clipboardLink = clipboardLink.replace("%ncsn%", this.domain.ncData.ncsn.toString());
-        clipboardLink = clipboardLink.replace("%bu%", this.domain.ncData.businessUnit);
-        var textArea = document.createElement("textarea");
-        document.body.appendChild(textArea);
-        textArea.value = clipboardLink;
-        textArea.focus();
-        textArea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textArea);
+        const ncRecord: ExtendedNonconformanceDTO = this.domain.ncData;
+        const params: ClipboardLinkParamsType = {
+            "state"        : ncIdentificationState.name,
+            "snKey"        : "ncsn",
+            "snValue"      : ncRecord.ncsn.toString(),
+            "businessUnit" : ncRecord.businessUnit
+        };
+        copyLinkToClipboard(params);
     }
 
     showNcAuditTrails(): void {
@@ -3357,5 +3376,16 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 this.domain.dispatchEvent("NC_RECORD_PROCESS");
             });
         }
+    }
+
+    checkClockOnAndPriorOperations() {
+        let failedOpCodeList = priorStepOrdersIncomplete(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData);
+        if (failedOpCodeList) {
+            this.priorOpNotCompletedMsg = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
+            this.failedOpCodeList =  failedOpCodeList;
+            showModal(this.incompleteOpModal.nativeElement);
+            return;
+        }
+        this.checkClockOn();
     }
 }

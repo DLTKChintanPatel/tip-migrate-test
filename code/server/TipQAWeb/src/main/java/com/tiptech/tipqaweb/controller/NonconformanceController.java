@@ -902,6 +902,30 @@ public class NonconformanceController {
         return response;
     }
 
+    @LoggableProcessScreen
+    @RequestMapping(value = "/nc/getList", method = RequestMethod.PUT)
+    public @ResponseBody
+    NonconformListResponseDTO getNcRecordList(@RequestBody NonconformanceGetRequestDTO aRequest) {
+        NonconformListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1", "IPfrmIpInspect4", "NCfrmNcProcess65", "NCtsCauseCorrect349", "NCtsClosure349", "NCtsApprovals349", "NCtsDisposition349"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = nonconformanceService.getNcRecordList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NonconformListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/nc/getNcTypes", method = RequestMethod.PUT)
     public @ResponseBody
     NcTypeListResponseDTO getNcsTypes(@RequestBody NcTypeRequestDTO req) {
@@ -1595,7 +1619,7 @@ public class NonconformanceController {
         ApprovalGroupResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"NCtsDisposition349", "NCfrmNcProcess65", "NCtsClosure349", "NCtsCreatePreNew349", "NCtsCreatePreSupRvw349", "NCtsCreatePrePredis349", "NCtsCauseCorrect349",
-                                        "NCtsApprovals349", "CHfrmChProcess502", "CHtsEvaluation503", "CHtsClosure503", "CHtsCause503", "CHtsApprovals503"};
+                                        "NCtsApprovals349", "CHfrmChProcess502", "CHtsEvaluation503", "CHtsClosure503", "CHtsCause503", "CHtsApprovals503", "CMfrmCmProcess1130"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -2061,7 +2085,7 @@ public class NonconformanceController {
     ncPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
         ncPwAdminResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"SNfrmSnTransHist214", "NCfrmNcProcess65", "IPfrmIpInspect4", "GTfrmGTCalibration231", "DMtsEvaluation659", "CHfrmChProcess502", "ACfrmGMotd326"};
+        String[] menuAccessMapValues = {"SNfrmSnTransHist214", "NCfrmNcProcess65", "IPfrmIpInspect4", "GTfrmGTCalibration231", "DMtsEvaluation659", "CHfrmChProcess502", "ACfrmGMotd326", "SFEfrmSfeProcess822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {

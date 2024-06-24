@@ -117,7 +117,7 @@ public class ConversionUtility {
 
             if (attach.getDmsn() != null && attach.getDmsn() > 0) {
                 // DM Document
-                List<DmRepository> resultList = attachmentsDAO.getDMRepositoryByRev(session, attach.getDmsn(), attach.getDocRev(), attach.getDmsnBusinessUnit());
+                List<DmRepository> resultList = attachmentsDAO.getDMRepositoryByRev(session, attach.getDmsn(), attach.getDocRev(), attach.getDmsnBusinessUnit(), "");
                 if (resultList != null && !resultList.isEmpty()) {
                     DmRepository repo = resultList.get(0);
                     fileName = repo.getFilename();

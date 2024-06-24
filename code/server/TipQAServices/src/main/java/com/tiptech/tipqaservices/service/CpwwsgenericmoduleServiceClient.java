@@ -10,6 +10,8 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.Cpwwsgenericexport;
+import com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.CpwwsgenericexportResponse;
 import com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.Cpwwsgenericimport;
 import com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.CpwwsgenericimportResponse;
 import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
@@ -106,14 +108,13 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
     public CpwwsgenericmoduleServiceClientBaseResponseDTO testSoapMethod(String companyId, String systemName, String wsTokenUserName,
                                                                          String wsTokenPassword, String wsTokenType, String vendorId, String soapMethodXml, AgentInfoDTO agentInfo) {
         CpwwsgenericmoduleServiceClientBaseResponseDTO response =  new CpwwsgenericmoduleServiceClientBaseResponseDTO();
-        Cpwwsgenericimport request = new Cpwwsgenericimport();
+        Cpwwsgenericexport request = new Cpwwsgenericexport();
         QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
         request.setCompanyId(companyId);
         request.setSystemName(systemName);
 
-        //request.setDocument(processXMLStringForDocumentOfTestSoapConnection(vendorId));
-        request.setDocument(soapMethodXml);
-        CpwwsgenericimportResponse soapResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
+        request.setQueryCondition(soapMethodXml);
+        CpwwsgenericexportResponse soapResponse = (CpwwsgenericexportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
                 request,
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(wsTokenUserName, systemName),
@@ -121,9 +122,10 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 wsTokenPassword,
                 wsTokenType);
         if(soapResponse != null) {
-            response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
+            response = new CpwwsgenericmoduleServiceClientBaseResponseDTO();
+            response.setMessage(soapResponse.getString());
         }
-        response.setSoapMethodRequest(request.getDocument());
+        response.setSoapMethodRequest(request.getQueryCondition());
         return response;
     }
 
@@ -231,12 +233,13 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
     }
 
     public static String processXMLStringForDocumentOfTestSoapConnection(String vendId) {
-        String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
-                + "   <vendapproval xmlns=\"http://www.deltek.com/enterprise/integration/vendapproval\">"
-                + "       <CPMVEND_VEND keys=\"VEND_ID\" tranType=\"SELECT\">"
-                + "           <VEND_ID>%VEND_ID_VALUE%</VEND_ID>"
-                + "       </CPMVEND_VEND>"
-                + "   </vendapproval>";
+        String xml = "<filter id='testconnection' xmlns='http://www.deltek.com/enterprise/integration/query/testconnection'>\n"
+                + "   <CPMVEND_VEND>\n"
+                + "       <CPMVEND_VEND_Condition>\n"
+                + "           <VEND_ID relation='=' value='%VEND_ID_VALUE%' />\n"
+                + "       </CPMVEND_VEND_Condition>\n"
+                + "   </CPMVEND_VEND>\n"
+                + "</filter>";
         xml = xml.replaceAll("%VEND_ID_VALUE%", vendId);
         return xml;
     }
@@ -464,7 +467,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 "                    <ITEM_ID>%partNumber%</ITEM_ID>" +
                 "                    <ITEM_RVSN_ID>%partRev%</ITEM_RVSN_ID>" +
                 "                    <TRN_QTY>%qty%</TRN_QTY>" +
-                "                    <COMP_LN_NO>%lineNumber%</COMP_LN_NO>";
+                "                    <RQMT_LN_KEY>%lineNumber%</RQMT_LN_KEY>";
                 if(gHostTransDisp != null &&
                         (!StringHelper.isNullorEmpty(gHostTransDisp.getLotCode()) ||
                         !StringHelper.isNullorEmpty(gHostTransDisp.getSerialNum()))) {
@@ -492,7 +495,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         xml = xml.replace("%partNumber%", materialTransactionRecord.getPartNumber());
         xml = xml.replace("%partRev%", materialTransactionRecord.getPartRevision() == null ? "" : materialTransactionRecord.getPartRevision());
         xml = xml.replace("%qty%", String.valueOf(materialTransactionRecord.getQtyAccepted().negate()));
-        xml = xml.replace("%lineNumber%", String.valueOf(materialTransactionRecord.getLineNumber()));
+        xml = xml.replace("%lineNumber%", materialTransactionRecord.getLineNumber() == null ? "0" : String.valueOf(materialTransactionRecord.getLineNumber()));
         if(gHostTransDisp != null) {
             xml = xml.replace("%lotID%", gHostTransDisp.getLotCode() == null ? "" : gHostTransDisp.getLotCode());
             xml = xml.replace("%toLotID%", gHostTransDisp.getLotCode() == null ? "" : gHostTransDisp.getLotCode());

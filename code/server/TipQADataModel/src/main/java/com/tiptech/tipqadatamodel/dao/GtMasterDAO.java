@@ -28,7 +28,6 @@ import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
 import com.tiptech.tipqadatamodel.interfaces.GtMasterIF;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1780,9 +1779,9 @@ public class GtMasterDAO extends BaseDAO {
             }
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        List<GtMaster> gtMaster = queryList(GtMaster.class, conditions, session);
-        return gtMaster;
+        return queryList(GtMaster.class, conditions, session);
     }
 
     public GtMaster getGtMaster(String toolNum, String businessUnit, String gtype, String stockRoom) {

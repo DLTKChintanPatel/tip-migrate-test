@@ -487,6 +487,7 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
                 this.domain.selectedRoutingIndex--;
             } else {
                 this.domain.routingData = {};
+                this.domain.routingData.routeCode = {};
             }
             this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
         }

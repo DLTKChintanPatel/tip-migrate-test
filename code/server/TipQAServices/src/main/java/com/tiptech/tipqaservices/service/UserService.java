@@ -98,6 +98,7 @@ import java.util.stream.Collectors;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
 import static java.util.Objects.isNull;
 import jakarta.servlet.http.HttpSession;
+import com.tiptech.tipqadatamodel.util.AESUtil;
 
 @Service(value = "UserService")
 @Scope("singleton")
@@ -625,7 +626,21 @@ public class UserService {
         userLoginResponseDTO.setMotdList(accessControlDAO.getMotdQueryResult(businessUnitName, dateUtils.getCurrentUTCDate()));
 
         //get Interface Profiles associated with the current BU
-        userLoginResponseDTO.setInterfaceProfileListForCurrentBU(interfaceService.getInterfaceProfiles(null, businessUnitName).getInterfaceProfileToBuDTO());
+        AESUtil aesUtil = new AESUtil();
+        List<com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO> interfaceProfilesForCurrentBU = interfaceService.getInterfaceProfiles(null, businessUnitName).getInterfaceProfileToBuDTO();
+        if(interfaceProfilesForCurrentBU!= null &&!interfaceProfilesForCurrentBU.isEmpty()) {
+            for(com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO interfaceProfile: interfaceProfilesForCurrentBU){
+                if(interfaceProfile.getSchemaPassword()!= null && !interfaceProfile.getSchemaPassword().isEmpty() && interfaceProfile.getSchemaName() != null && !interfaceProfile.getSchemaName().isEmpty()) {
+                   interfaceProfile.setSchemaName(aesUtil.encrypt("passphrase", interfaceProfile.getSchemaName()));
+                   interfaceProfile.setSchemaPassword(aesUtil.encrypt("passphrase",interfaceProfile.getSchemaPassword()));
+                }
+                if(interfaceProfile.getDbConnUrl() != null && !interfaceProfile.getDbConnUrl().isEmpty() && !interfaceProfile.getDbConnUrl().equalsIgnoreCase("N/A")) {
+                    interfaceProfile.setDbConnUrl(aesUtil.encrypt("passphrase", interfaceProfile.getDbConnUrl()));
+                }
+            }
+        }
+
+        userLoginResponseDTO.setInterfaceProfileListForCurrentBU(interfaceProfilesForCurrentBU);
 
 //        exportLicenseService.checkAllRestricted();
         return userLoginResponseDTO;

@@ -123,7 +123,7 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
         };
         this.gageRRQueryService.getGageRrQueryResult(params).subscribe(data =>{
             $log.info("getGageRrQueryResult: ", data);
-            if ( data.message ) {
+            if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -150,7 +150,6 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
     partNumberFindFormGridClickOK(selectedRows: PartNumberFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
             this.domain.queryData.partNumber = selectedRows[0].partNumber;
-            this.markChanged();
         }
     }
 
@@ -163,7 +162,6 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
     customerFindFormGridClickOK(selectedListRows: CustomerFindFormEvent) {
         if (selectedListRows && selectedListRows.length > 0) {
             this.domain.queryData.customer = selectedListRows[0].customer;
-            this.markChanged();
         }
     }
 
@@ -182,7 +180,6 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
     assetNumberFindFormGridClickOK(selectedRows: AssetNumberFindFormResponseType) {
         if (selectedRows && selectedRows.selectedRows.length > 0) {
             this.domain.queryData.gageNumber = selectedRows.selectedRows[0].toolNum;
-            this.markChanged();
         }
     }
 
@@ -195,7 +192,6 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
     assetFamilyFindFormGridClickOK(selectedRows: GtToolFamilyResponseDTO[]) {
         if (selectedRows && selectedRows.length > 0) {
             this.domain.queryData.toolFamily = selectedRows[0].toolFamily;
-            this.markChanged();
         }
     }
 }

@@ -8,6 +8,11 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 import java.util.Date;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import org.apache.commons.lang3.StringUtils;
 
 /**
@@ -24,6 +29,8 @@ public class RiToolUsageDTO extends RequestDTO {
     private String critType;
     private Long critSn;
     private String loginid;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateUsed;
     private String businessUnit;
     private long revision;

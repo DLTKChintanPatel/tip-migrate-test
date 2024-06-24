@@ -248,7 +248,7 @@ export class ConsumableTransactionCommonController extends BaseComponentControll
     }
 
     getEditAccess() {
-        return this.userData.menuAccessMap.GTfrmConsumableTransaction231.accessType === 'E' && this.userData.businessUnitObj.buIsMasterBu === 'F';
+        return this.userData.menuAccessMap.GTfrmConsumableTransaction1156.accessType === 'E' && this.userData.businessUnitObj.buIsMasterBu === 'F';
     }
 
     getIndexFromList(list, record) {

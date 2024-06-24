@@ -33,6 +33,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.exception.JDBCConnectionException;
 import org.hibernate.internal.SessionImpl;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
@@ -457,6 +458,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         } catch (Exception e) {
                             e.printStackTrace();
                             logger.error("InterfaceTipQaToOracleDAO.processAgentMaterialTransactions Exception[307] ", e);
+                            //Adding this before rollback because transaction can not roll back when host connection is failed.
+                            if (isHostConnectionFailed(e)) {
+                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(), logs);
+                                return false;
+                            }
                             if(tx != null) {
                                 tx.rollback();
                             }
@@ -464,10 +470,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             gHostTransDisp.setTranstat("E");
                             String stackTrace =  AgentUtil.getStackTraceMessage(e);
                             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                "TCM Material Allocation Record Failed: TCM Allocation Status used Transaction Type ID "+ gHostTrans.getHostOrderNumber() +" Interface Transaction ID "
-                                        + id +" for Work Order  " + gHostTrans.getQaOrderNumber()
-                                        + ",Component Part Number " + gHostTrans.getPartNumber() + " Quantity: " + gHostTrans.getQtyAccepted() +"Serial Number: "+ gHostTransDisp.getSerialNum() +" Lot Code: <LOT> Lot "
-                                        + "Expiration Date: " + gHostTransDisp.getShelfLifeExpire() + " " + e.getMessage() ,logs, stackTrace);
+                                    "TCM Material Allocation Record Failed: TCM Allocation Status used Transaction Type ID "+ gHostTrans.getHostOrderNumber() +" Interface Transaction ID "
+                                            + id +" for Work Order  " + gHostTrans.getQaOrderNumber()
+                                            + ",Component Part Number " + gHostTrans.getPartNumber() + " Quantity: " + gHostTrans.getQtyAccepted() +"Serial Number: "+ gHostTransDisp.getSerialNum() +" Lot Code: <LOT> Lot "
+                                            + "Expiration Date: " + gHostTransDisp.getShelfLifeExpire() + " " + e.getMessage() ,logs, stackTrace);
 
                             handleAgentNotifications(e.getMessage(), uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                         }
@@ -880,6 +886,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             status.setTranstat("C");
                             tx.commit();
                         } catch (Exception e) {
+                            //Adding this before rollback because transaction can not roll back when host connection is failed.
+                            if (isHostConnectionFailed(e)) {
+                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(), logs);
+                                return false;
+                            }
                             if(tx != null) {
                                 tx.rollback();
                             }
@@ -889,8 +900,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             status.setHostTransDate(dateUtils.getCurrentUTCDate());
                             status.setErrorCode(EnumTypes.AGENT_STAT.FAILURE.getValue());
                             status.setTranstat("E");
-                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                    "Error in ASL Out Agent: " + e.getMessage(), logs, stackTrace);
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Error in ASL Out Agent: " + e.getMessage(), logs, stackTrace);
 
                             StgBase stgBase = new StgBase();
                             copyProperties(status, stgBase);
@@ -1168,6 +1178,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             tx.commit();
 
                         } catch (Exception e) {
+                            //Adding this before rollback because transaction can not roll back when host connection is failed.
+                            if (isHostConnectionFailed(e)) {
+                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(), logs);
+                                return false;
+                            }
                             if(tx != null) {
                                 tx.rollback();
                             }
@@ -1345,6 +1360,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
+            if(isHostConnectionFailed(e)) {
+                throw e;
+            }
         } finally {
             if (session != null) {
                 session.close();
@@ -1885,14 +1903,18 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.insertIntoRcvTransInterfaceForDeliveryEnable Exception[1543] ", e);
+            //Adding this before rollback because transaction can not roll back when host connection is failed.
+            if (isHostConnectionFailed(e)) {
+                throw e;
+            }
             record.setTranstat("E");
             record.setDateModified(now);
             gHostTransDAO.saveOrUpdateGHostTrans(record, false);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                "Receiver Number: " + record.getQaOrderNumber()+ ", Transaction Type: DELIVER"
-                + ", Host Order Number: " + record.getHostOrderNumber()
-                + ", Error Message: " + e.getMessage(), logs, stackTrace);
+                    "Receiver Number: " + record.getQaOrderNumber()+ ", Transaction Type: DELIVER"
+                            + ", Host Order Number: " + record.getHostOrderNumber()
+                            + ", Error Message: " + e.getMessage(), logs, stackTrace);
             if (tx != null) {
                 tx.rollback();
             }
@@ -2873,6 +2895,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 tx.commit();
             } catch (Exception e) {
                 logger.error("InterfaceTipQaToOracleDAO.insertIntoRcvTransInterface Exception[1655] ", e);
+                //Adding this before rollback because transaction can not roll back when host connection is failed.
+                if(isHostConnectionFailed(e)) {
+                    throw e;
+                }
                 tx.rollback();
                 throw e;
             }
@@ -2904,14 +2930,18 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             response = true;
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.insertIntoRcvTransInterface Exception[1682] ", e);
+            if (isHostConnectionFailed(e)) {
+                throw e;
+            }
             record.setTranstat("E");
             record.setDateModified(now);
             gHostTransDAO.saveOrUpdateGHostTrans(record, false);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                "Exception : Receiver Number: " + record.getQaOrderNumber()+ ", Transaction Type: " + status
-                                        + ", Host Order Number: " + record.getHostOrderNumber()
-                                        + ", Error Message: " + e.getMessage(), logs, stackTrace);
+                    "Exception : Receiver Number: " + record.getQaOrderNumber()+ ", Transaction Type: " + status
+                            + ", Host Order Number: " + record.getHostOrderNumber()
+                            + ", Error Message: " + e.getMessage(), logs, stackTrace);
+
         } finally {
             if (session != null) {
                 session.close();
@@ -2956,6 +2986,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
+            if (isHostConnectionFailed(e)) {
+                throw e;
+            }
         } finally {
             if (session != null) {
                 session.close();
@@ -2978,6 +3011,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
+            if (isHostConnectionFailed(e)) {
+                throw e;
+            }
         }
 
         return response;
@@ -3350,6 +3386,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                 } catch (Exception e) {
                     logger.error("InterfaceTipQaToOracleDAO.processLotSnTraceableDeliveryEnabled Exception[2019] ", e);
+                    if (isHostConnectionFailed(e)) {
+                        throw e;
+                    }
                     gHostTransDisp.setTranstat("E");
                     gHostTransDisp.setDateModified(now);
                     gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
@@ -3358,6 +3397,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             "Receiver Number: " + gHostTrans.getQaOrderNumber() + ", Transaction Type: DELIVER"
                                     + ", Host Order Number: " + gHostTrans.getHostOrderNumber()
                                     + ", Error Message: " + e.getMessage(), logs, stackTrace);
+
                 }
                 gHostTransDisp.setTranstat(gHostTransDispSuccess ? "C" : "E");
                 gHostTransDisp.setDateModified(now);
@@ -4011,6 +4051,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             response = true;
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceTipQaToOracleDAO.processAgentReceiverOut", uniqueIdentifier, interfaceAgentLogDTO);
+            if (isHostConnectionFailed(e)) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(), logs);
+                return false;
+            }
         } finally {
             if (session != null) {
                 session.close();
@@ -4077,6 +4121,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     + " for Work Order " + record.getQaOrderNumber()+ " Step Order " + record.getStepOrder(), logs);
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.insertIntoWipMoveTransInterface Exception[2694] ", e);
+            //Adding this before rollback because transaction can not roll back when host connection is failed.
+            if (isHostConnectionFailed(e)) {
+                throw e;
+            }
             if(tx != null) {
                 tx.rollback();
             }
@@ -4174,6 +4222,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             response = true;
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceTipQaToOracleDAO.processAgentOperation", uniqueIdentifier, interfaceAgentLogDTO);
+            if (isHostConnectionFailed(e)) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(), logs);
+                return false;
+            }
         } finally {
             completeAgentLogForAgent(agentRecordProcessCount, interfaceAgentLogDTO);
 
@@ -4438,5 +4490,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             agentNotificationDTO.setRecordIdentifier(identifier);
             agentNotifications.add(agentNotificationDTO);
         }
+    }
+
+    private boolean isHostConnectionFailed(Exception e) {
+        return ( (e instanceof JDBCConnectionException) || e.getMessage().equals("Closed Statement") || e.getMessage().equals("Connection is closed")
+                 || e.getMessage().equals("Session/EntityManager is closed") );
     }
 }

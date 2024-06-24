@@ -286,6 +286,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     selectedReasonCode: string;
     printLabelFlag: string;
     labelHeader: string;
+    isNcWorkFlowResolved: boolean;
 
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
@@ -551,6 +552,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.domain.workOrderHasBatch.set(workOrderBatch.workOrder, showBatchPrompt); // use doesWorkOrderHaveBatch to check, do not use this map directly
         });
     }
+
+    
 
     //Set the header information
     setHeaderInfo(rowData: ShopFloorWorkOrderItem): void {
@@ -5491,7 +5494,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     openWarningModel() {
-        showModal("#warningModalParent");
+        this.showWarningMessageOk(this.warningMessage);
     }
 
     continueOperationCompletion(): void {
@@ -5597,8 +5600,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.clearTemporaryFlagsUsedForOpCompletion();
             console.log("qty completion response:", data);
             if (data.message == "NOT_SAVED") {
-                this.warningMessage = "NOT_SAVED";
-                showModal("#warningModalParent");
+                this.showWarningMessageOk(data.message);
                 //reload operation list if warning exists
                 this.resolveSingleStepCompletionPromise(false);
                 this.loadWoOperationsList(this.domain.selectedWorkOrderData, false, false, true);
@@ -6039,6 +6041,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.domain.currentOperationInfo.isOperationEditable = false;
         this.domain.currentOperationInfo.isOperationReadOnly = false;
         this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
+        this.domain.currentOperationInfo.isActionItemsReadOnly = false;
         this.domain.currentOperationInfo.hasBeenOverridden = false;
         this.domain.currentOperationInfo.operation = {};
         this.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
@@ -6142,6 +6145,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.enableShopData(false);
             this.domain.currentOperationInfo.isOperationReadOnly = true;
             this.domain.currentOperationInfo.isOperationNotesReadOnly = true;
+            this.domain.currentOperationInfo.isActionItemsReadOnly = true;
             this.domain.dispatchEvent('OPERATION_CHANGED');
         }
     }
@@ -6254,6 +6258,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         || selectedRow.isStepReversedFromComplete == "T");
                     this.domain.currentOperationInfo.isOperationNotesReadOnly = selectedRow.operationStatus == "C" || this.domain.selectedWorkOrderData.rstatus == "I"
                         || this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData);
+                    this.domain.currentOperationInfo.isActionItemsReadOnly = this.domain.selectedWorkOrderData.rstatus == "I" || this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData)
+                    || selectedRow.isStepReversedFromComplete == "T";
                     if (!this.domain.opChngEventBroadcastedFromOpSelChange) {
                         this.domain.dispatchEvent('OPERATION_CHANGED');
                         this.domain.opChngEventBroadcastedFromOpSelChange = true;
@@ -6266,6 +6272,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     this.domain.currentOperationInfo.isOperationEditable = false;
                     this.domain.currentOperationInfo.isOperationReadOnly = false;
                     this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
+                    this.domain.currentOperationInfo.isActionItemsReadOnly = false;
                     this.domain.userHasSkill = false;
                     this.disableSubMenu(true);
                     if (!this.tipSharedService.stateInfoService.getCurrentState().includes('sfelist')) {
@@ -6304,6 +6311,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                             this.domain.currentOperationInfo.isOperationEditable = true;
                                             this.domain.currentOperationInfo.isOperationReadOnly = false;
                                             this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
+                                            this.domain.currentOperationInfo.isActionItemsReadOnly = false;
                                             this.domain.currentOperationInfo.hasBeenOverridden = true;
                                             this.domain.currentOperationInfo.overrideComments = overrideComments;
                                             this.domain.currentOperationInfo.overrideAttachmentGrp = this.skillLevelOverrideListData[0].overrideAttachmentGrp;
@@ -7756,6 +7764,11 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.takeActionOnClockSelection();
     }
 
+    initiateClockOn(): Promise<void>  {
+        this.domain.clockMode = "on";
+        return this.takeActionOnClockSelection();
+    }
+
     takeActionOnClockSelection(fromStateChange: boolean = false): Promise<void> {
         this.domain.multipleOperationClockOnWarningGridData = [];
         return this.fetchMultipleOperationClockOnWarningData().then(() => {
@@ -7849,12 +7862,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         this.domain.currentOperationInfo.isOperationEditable = true;
                         this.domain.currentOperationInfo.isOperationReadOnly = false;
                         this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
+                        this.domain.currentOperationInfo.isActionItemsReadOnly = false;
                     }
                 } else {
                     if (hasOpenNcList) {
                         this.domain.currentOperationInfo.isOperationEditable = false;
                         this.domain.currentOperationInfo.isOperationReadOnly = false;
                         this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
+                        this.domain.currentOperationInfo.isActionItemsReadOnly = false;
                     }
                 }
             });
@@ -9250,5 +9265,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         } else {
             this.transactMaterialModalTransactionQuantity = getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
         }
+    }
+
+    isSfeViewOnlyInMenuItemAccess() {
+        return this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType != 'E';
     }
 }

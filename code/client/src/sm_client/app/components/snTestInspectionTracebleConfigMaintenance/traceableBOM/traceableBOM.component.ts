@@ -25,6 +25,7 @@ import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMa
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import { ItemMasterDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterDTO.model";
 import { TraceableBOMCommonController } from "./traceableBOM.controller";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'traceableBOM',
@@ -565,6 +566,12 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                 if (this.domain.currentSelectedRecord.ulPartNumber && updateMRU) {
                     this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.ulPartNumber);
                 }
+                
+                this.domain.traceableBOMLowerRelGridData.forEach(item => {
+                    if(item.snBomLowerPk < 0) {
+                        item.snBomLowerPk = 0;
+                    }
+                });
     
                 let params: TcBOMUpdateRequestDTO = {
                     "upper":            this.domain.currentSelectedRecord,
@@ -628,11 +635,11 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                         }
                         this.domain.traceableBOMUpperListOriginalGridData = this.domain.traceableBOMUpperListGridData.slice();
                         this.domain.traceableBOMUpperListGridData = this.domain.traceableBOMUpperListOriginalGridData.slice(); //this line add to select row after updating value through Modify key data.
-                        if (data.lowerLevels) {
-                            this.domain.traceableBOMLowerRelGridData = data.lowerLevels;
-                            this.domain.traceableBOMLowerRelOriginalGridData = lodash.cloneDeep(this.domain.traceableBOMLowerRelGridData);
-                            this.domain.currentSelectedLowerRecord = {};
-                        }
+                        
+                        this.domain.traceableBOMLowerRelGridData = data.lowerLevels? data.lowerLevels: [];
+                        this.domain.traceableBOMLowerRelOriginalGridData = data.lowerLevels? lodash.cloneDeep(this.domain.traceableBOMLowerRelGridData): [];
+                        this.placeholderLowerPk = -1;
+                        this.domain.currentSelectedLowerRecord = {};
                         this.domain.clearFlags();
                         this.domain.lowerRelDataEdited = false;
                         this.loadBomUpperMapSource();
@@ -711,6 +718,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
             this.domain.traceableBOMUpperListGridData = this.domain.traceableBOMUpperListOriginalGridData.slice();
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
             this.domain.currentRecordIndex = this.domain.currentSelectedRecord ? this.domain.traceableBOMUpperGridResults.findIndex(row => row.ulsn == this.domain.currentSelectedRecord.ulsn) : 0;
+            this.initAttachmentBars();
             this.loadTraceableConfiguration();
             this.domain.dispatchEvent('TRACEABLE_BOM_RECORD_CHANGED');
         });
@@ -741,6 +749,8 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         let dmAttachmentBarComponents = [this.ulAttachmentBar];
         this.ulAttachmentBar.settings.prevAttachGrp = this.ulAttachmentBar.settings.attachmentGrp;
         this.ulAttachmentBar.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        this.ulAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRecord.ulPartNumber,
+            null, "BOM Upper Level Comments", null);
         if (this.domain.lowerRelAttachmentBarComponent) {
             dmAttachmentBarComponents.push(this.domain.lowerRelAttachmentBarComponent);
             this.domain.lowerRelAttachmentBarComponent.settings.prevAttachGrp = this.domain.lowerRelAttachmentBarComponent.settings.attachmentGrp;
@@ -753,6 +763,8 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                         attachmentGrp: savedBOMLower.attachmentGrp,
                         moduleType:    this.domain.lowerRelAttachmentBarComponent.settings.moduleType,
                         businessUnit:  this.domain.lowerRelAttachmentBarComponent.settings.businessUnit,
+                        partAssetNum:  savedBOMLower.llPartNumber,
+                        attachBarName: "BOM Lower Level Comments",
                     });
                 }
             }

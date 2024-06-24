@@ -10,7 +10,7 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMainten
 import BaseComponentController from '../../../../baseComponent.controller';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
@@ -19,6 +19,9 @@ import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoReques
 import { GtInventorySaveUpdateRequestDTO } from '../../../../../common/dataservice/dto/gtInventorySaveUpdateRequestDTO.model';
 import { dateToFrmtDate } from '../../../../../utils/dateUtils'
 import { ConsumableItemFindFormComponent } from '../../../../common/findFormAngular/consumableItemFindForm/consumableItemFindForm.component';
+import { GtConsumables } from 'src/sm_client/app/common/dataservice/domain/gtConsumables.model';
+import { GtConsumablesListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtConsumablesListRequestDTO.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'consumable-inventory-form-view',
@@ -105,8 +108,10 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
         this.consumableFindFormComponent.showFindForm();
     }
 
-    consumableItemFindFormClickOK(data) {
+    consumableItemFindFormClickOK(data: GtConsumables[]) {
         this.record.itemNumber = data[0].itemNumber;
+        this.record.itemDesc = data[0].itemDesc;
+        this.record.cost = data[0].cost;
     }
 
     setEditorConfig() {
@@ -234,8 +239,10 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     }
 
     validationCheck() {
-        if (this.isNullOrEmpty(this.record.itemNumber)) {
-            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_CONSUMABLE_ITEM_NUM"), MESSAGE_DIALOG_BOX.OK);
+        if (isNullOrEmpty(this.record.itemNumber)) {
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_CONSUMABLE_ITEM_NUM"), MESSAGE_DIALOG_BOX.OK).then( ()=> {
+                this.doFocus("itemNumber");
+            });
             return false;
         }
         return true;
@@ -254,7 +261,11 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
             params.consumableInventory.lastActivity = dateToFrmtDate(this.record.lastActivity);
             this.consumableInventoryFormViewService.saveOrUpdateConsumableInventory(params).subscribe(data => {
                 if (data?.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK).then( ()=> {
+                        if (data.message == "PLEASE_ENTER_CONSUMABLE_ITEM_NUM" || data.message == "DUPLICATE_CONSUMABLE_INV_EXISTS") {
+                            this.doFocus("itemNumber");
+                        }
+                    });
                 } else {
                     this.updateDmWhereUsedList();
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(data?.consumableInventory, this.filterBy.bind(this));
@@ -274,6 +285,34 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     */
     filterBy(record, item) {
         return item.gtInventoryPk == record.gtInventoryPk;
+    }
+
+    consumableItemChange(): void {
+        if (!isNullOrEmpty(this.record.itemNumber)) {
+            let params : GtConsumablesListRequestDTO = {
+                "itemNumber":   this.record.itemNumber,
+                "rStatus":      "A",
+                "businessUnit": this.userData.businessUnit
+            };
+    
+            this.consumableInventoryFormViewService.getConsumableItemList(params).subscribe(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if(data?.consumableItemList?.length > 0) {
+                        this.record.itemNumber = data.consumableItemList[0].itemNumber;
+                        this.record.itemDesc = data.consumableItemList[0].itemDesc;
+                        this.record.cost = data.consumableItemList[0].cost;
+                    } else {
+                        this.record.itemDesc = "";
+                        this.record.cost = "";
+                    }
+                }
+            });
+        } else {
+            this.record.itemDesc = "";
+            this.record.cost = "";
+        }
     }
 
 
@@ -305,6 +344,8 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     updateDmWhereUsedList(): void {
         this.consumableAttachmentsComponent.settings.prevAttachGrp = this.consumableAttachmentsComponent.settings.attachmentGrp;
         this.consumableAttachmentsComponent.settings.attachmentGrp = this.record.attachmentGrp;
+        this.consumableAttachmentsComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.record.itemNumber,
+            null, "Consumable Inventory Comments", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.consumableAttachmentsComponent]);
     }
 }

@@ -12,7 +12,9 @@ import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonToken;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
@@ -29,10 +31,12 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -42,6 +46,7 @@ import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
+import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.NCLabel;
 import com.tiptech.tipqadatamodel.domain.NcActivityLog;
 import com.tiptech.tipqadatamodel.domain.NcAging;
@@ -59,13 +64,13 @@ import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.GWorkCenter;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.Common5WhyPopupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
+import com.tiptech.tipqadatamodel.dto.Get5WhyPopupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutViewDTO;
@@ -80,7 +85,6 @@ import com.tiptech.tipqadatamodel.dto.NcHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcListingReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcListingReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
@@ -95,6 +99,7 @@ import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.NcagingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.SubassyComponentPartInfoDTO;
+import com.tiptech.tipqadatamodel.dto.WhyPopUpDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -114,13 +119,15 @@ import com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.util.CSVField;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
-import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
-import com.tiptech.tipqadatamodel.domain.DmDocument;
-import com.tiptech.tipqadatamodel.domain.DmRepository;
+import net.sf.jasperreports.engine.DefaultJasperReportsContext;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRPropertiesUtil;
+import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.JasperReportsContext;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.tuple.Triple;
@@ -275,6 +282,9 @@ public class NonconformanceReportService {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
     
     @Transactional
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
@@ -399,7 +409,7 @@ public class NonconformanceReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
 
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "NC_Process_Report_For_All_NC.pdf");
+        reportService.exportToPdfCustomFont(jasperPrint, response, "NC_Process_Report_For_All_NC.pdf", "Source Han Sans");
 
         return response;
     }
@@ -407,6 +417,13 @@ public class NonconformanceReportService {
     private ReportResponseDTO fillJasperReportFromUI(Session session, String compiledReportFilePath, NcReportRequestDTO request, List<Long> attachmentList) throws Exception {
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
         Nonconform ncRecordFromDb = nonconformanceDAO.getNonconformance(session, request.getNcsn(), request.getBusinessUnit());
+        // fetch supplier name since NONCONFORM table does not store it.
+        if(!isNullorEmpty(ncRecordFromDb.getNcSupplier())){
+            GVendor supplier = getGVendor(ncRecordFromDb.getNcSupplier(), request.getBusinessUnit());
+            if(!isNull(supplier) && !isNullorEmpty(supplier.getVName())) {
+                ncRecordFromDb.setSupplierName(supplier.getVName());
+            }
+        }
         Nonconform ncRecord = new Nonconform();
         BeanUtils.copyProperties(ncRecordFromDb, ncRecord);
         GItemMaster itemMaster = itemDAO.getItemMaster(ncRecord.getNcPn(), buList, session);
@@ -538,6 +555,26 @@ public class NonconformanceReportService {
 //        if(ncPredispData.isEmpty()) {
 //            ncProcessReport.setShowCreatePre("F");
 //        }
+        JRBeanCollectionDataSource nc5WhyPopUpDataSource = null;
+        if(request.isIncludePopUpInformation()) {
+            List<WhyPopUpDTO> nc5WhyPopUpData = new ArrayList<>();
+            List<Ncline> nclines = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
+
+            for (Ncline ncLetter : nclines) {
+                if (request.isIncludePopUpInformation()) {
+                    Get5WhyPopupRequestDTO params = new Get5WhyPopupRequestDTO(ncLetter.getNcLetter(), ncLetter.getNcsn(), "NC", ncLetter.getBusinessUnit(), false, "A");
+                    List<Common5WhyPopupResponseDTO> whyPopUPList = commonCodeMaintService.get5WhyPopupData(params).getWhyPopUPList();
+                    if(whyPopUPList.size() > 0) {
+                        Common5WhyPopupResponseDTO common5WhyPopupResponseDTO = whyPopUPList.get(0);
+                        WhyPopUpDTO whyPopUpDTO = commonCodeMaintService.fill5WhyPopupData(common5WhyPopupResponseDTO);
+                        whyPopUpDTO.setLetter(ncLetter.getNcLetter());
+                        nc5WhyPopUpData.add(whyPopUpDTO);
+                    }
+                }
+            }
+            nc5WhyPopUpDataSource = new JRBeanCollectionDataSource(nc5WhyPopUpData);
+        }
+
         JRBeanCollectionDataSource ncCreatePredispDataSource = new JRBeanCollectionDataSource(ncPredispData);
 
         //NC Disposition data
@@ -655,6 +692,8 @@ public class NonconformanceReportService {
         parameters.put("ncActionHistoryDataSource", ncActionHistoryDataSource);
         parameters.put("ncTaskPlanDataSource", ncTaskPlanDataSource);
 
+        parameters.put("nc5WhyPopUpDataSource", nc5WhyPopUpDataSource);
+
         AcIdsBum acIdsBum = accessConterolDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), request.getBusinessUnit());
         String showPartCostAcIdsBum = acIdsBum != null ?  acIdsBum.getPrintPartCost() : "F";
         parameters.put("showPartStdCost", "T".equals(ncProcessReport.getShowPartCost()) && "T".equals(showPartCostAcIdsBum));
@@ -703,11 +742,11 @@ public class NonconformanceReportService {
         ncProcessReportTypeDataSource.add(ncProcessReport);
         JRBeanCollectionDataSource ncProcessReportTypeDataSourceForReport = new JRBeanCollectionDataSource(ncProcessReportTypeDataSource);
         long start = System.currentTimeMillis();
+
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncProcessReportTypeDataSourceForReport);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber()+"_"+"NC_Process_Report.pdf");
-        
+        reportService.exportToPdfCustomFont(jasperPrint, response, ncRecord.getNcnumber()+"_"+"NC_Process_Report.pdf", "Source Han Sans");
         return response;
     }
 
@@ -846,7 +885,7 @@ public class NonconformanceReportService {
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber()+"_"+"NC Process Report.pdf");
+        reportService.exportToPdfCustomFont(jasperPrint, response, ncRecord.getNcnumber()+"_"+"NC Process Report.pdf", "Source Han Sans");
         
         return response;
     }
@@ -1329,7 +1368,7 @@ public class NonconformanceReportService {
      private void fillApprovalData(List<String> attachments, Nonconform ncRecord) throws SQLException{ //NOPMD
          //attachments
         if(!isNull(ncRecord.getAttachGrpAppr())  && (ncRecord.getAttachGrpAppr() > 0)){
-            attachments = reportService.getAttachmentFileNameList(ncRecord.getAttachGrpAppr(), ncRecord.getBusinessUnit(), "A","NC");
+            attachments.addAll(reportService.getAttachmentFileNameList(ncRecord.getAttachGrpAppr(), ncRecord.getBusinessUnit(), "A","NC"));
        }
      }
      
@@ -1762,7 +1801,7 @@ public class NonconformanceReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         
         if(request.isIsReportTypePDF()){
-            reportService.exportToPdf(jasperPrint, response, "NC Aging.pdf");
+            reportService.exportToPdfCustomFont(jasperPrint, response, "NC Aging.pdf", "Source Han Sans");
         }else{
             reportService.exportToExcel(jasperPrint, response, "NC Aging.pdf");
         }
@@ -1841,7 +1880,7 @@ public class NonconformanceReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncDailyActivityDataSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "NC Daily Log.pdf");
+        reportService.exportToPdfCustomFont(jasperPrint, response, "NC Daily Log.pdf", "Source Han Sans");
         
         return response;
     }
@@ -1862,7 +1901,7 @@ public class NonconformanceReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         if(request.isIsReportTypePDF()){
-            reportService.exportToPdf(jasperPrint, response, "NC to CH Relation.pdf");
+            reportService.exportToPdfCustomFont(jasperPrint, response, "NC to CH Relation.pdf", "Source Han Sans");
         }else{
             reportService.exportToExcel(jasperPrint, response, "NC to CH Relation.pdf");
         }
@@ -1892,7 +1931,7 @@ public class NonconformanceReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         if(request.isIsReportTypePDF()){
-            reportService.exportToPdf(jasperPrint, response, "Work_Order_Specific_Router.pdf");
+            reportService.exportToPdfCustomFont(jasperPrint, response, "Work_Order_Specific_Router.pdf", "Source Han Sans");
         }else{
             reportService.exportToExcel(jasperPrint, response, "Work_Order_Specific_Router.pdf");
         }
@@ -2164,10 +2203,10 @@ public class NonconformanceReportService {
                 JasperPrint jasperPrint = createNcParetoCountJasperReport(compiledReportFilePath, shortNcParetoDTO, dateRange, groupMap, request, highestCount, countInterval);
                 printList.add(jasperPrint);
             }
-            reportService.exportToPdf(printList, response, "NC Pareto.pdf");
+            reportService.exportToPdfCustomFont(printList, response, "NC Pareto.pdf", "Source Han Sans");
         } else {
             JasperPrint jasperPrint = createNcParetoCountJasperReport(compiledReportFilePath, ncParetoData, dateRange, groupMap, request, 0L, 0L);
-            reportService.exportToPdf(jasperPrint, response, "NC Pareto.pdf");
+            reportService.exportToPdfCustomFont(jasperPrint, response, "NC Pareto.pdf", "Source Han Sans");
         }
 
         long start = System.currentTimeMillis();
@@ -2226,11 +2265,11 @@ public class NonconformanceReportService {
                 shortNcParetoDTO = new ArrayList<>(addSpacePaddingToPartNumber(shortNcParetoDTO));
                 JasperPrint jasperPrint = createNcParetoJasperReport(compiledReportFilePath, shortNcParetoDTO, dateRange, groupMap, request, highestCount, countInterval);
                 printList.add(jasperPrint);
-                reportService.exportToPdf(printList, response, "NC_Pareto.pdf");
+                reportService.exportToPdfCustomFont(printList, response, "NC_Pareto.pdf", "Source Han Sans");
             }
         } else {
             JasperPrint jasperPrint = createNcParetoJasperReport(compiledReportFilePath, ncParetoData, dateRange, groupMap, request, 0L, 0L);
-            reportService.exportToPdf(jasperPrint, response, "NC_Pareto.pdf");
+            reportService.exportToPdfCustomFont(jasperPrint, response, "NC_Pareto.pdf", "Source Han Sans");
         }
 
         long start = System.currentTimeMillis();
@@ -2428,7 +2467,7 @@ public class NonconformanceReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncLabelDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber() + "_" + "NC_Label.pdf");
+        reportService.exportToPdfCustomFont(jasperPrint, response, ncRecord.getNcnumber() + "_" + "NC_Label.pdf", "Source Han Sans");
 
         return response;
     }
@@ -2456,7 +2495,7 @@ public class NonconformanceReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         if(request.isIsReportTypePDF()){
-            reportService.exportToPdf(jasperPrint, response, reportName + ".pdf");
+            reportService.exportToPdfCustomFont(jasperPrint, response, reportName + ".pdf", "Source Han Sans");
         }else{
             reportService.exportToExcel(jasperPrint, response, reportName + ".xls");
         }
@@ -2543,7 +2582,7 @@ public class NonconformanceReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         if(request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "NC_Listing.pdf");
+            reportService.exportToPdfCustomFont(jasperPrint, response, "NC_Listing.pdf", "Source Han Sans");
         } else {
             reportService.exportToExcel(jasperPrint, response, "NC_Listing.xls");
         }
@@ -2658,7 +2697,7 @@ public class NonconformanceReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         if(request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "NC History.pdf");
+            reportService.exportToPdfCustomFont(jasperPrint, response, "NC History.pdf", "Source Han Sans");
         } else {
             reportService.exportToExcel(jasperPrint, response, "NC History.xls");
         }

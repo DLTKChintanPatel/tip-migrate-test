@@ -12,7 +12,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { AdditionalDmWhereUsedData, TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { BaseSupplierRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model';
 import { SrPCodeStatus } from 'src/sm_client/app/common/dataservice/domain/srPCodeStatus.model';
@@ -27,6 +27,7 @@ import { ProcessCapabilityDTO } from 'src/sm_client/app/common/dataservice/dto/p
 import { EventInfo } from 'devextreme/events';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
 import dxDataGrid, { ContentReadyEvent, EditingStartEvent, EditorPreparingEvent, RowClickEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'sm-process-capability',
@@ -586,12 +587,20 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         this.commentAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.smProcessCapabilityGridData ) {
             let prevRow = this.smProcessCapabilityGridDataCopy?.find(row => row.srPCodesPk == savedRow.srPCodesPk);
+            let additionalDmWhereUsedData: AdditionalDmWhereUsedData = {
+                paramTypeCode: null,
+                partAssetNum: savedRow.processCode,
+                critTaskSerial: null,
+                attachBarName: "Process Capability Comments",
+                seqSuppNum: this.domain.currentSupplier.supplier
+            }
             if (!prevRow || savedRow.attachmentGrp != prevRow.attachmentGrp) {
                 this.commentAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.attachmentGrp : 0,
                     attachmentGrp: savedRow.attachmentGrp,
                     moduleType:    this.commentAttachment.settings.moduleType,
                     businessUnit:  this.commentAttachment.settings.businessUnit,
+                    ...additionalDmWhereUsedData,
                 });
             }
         }

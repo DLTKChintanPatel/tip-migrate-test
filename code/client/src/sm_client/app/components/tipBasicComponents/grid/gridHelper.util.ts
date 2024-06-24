@@ -73,7 +73,7 @@ export class GridHelper extends TipDxListHelper{
             }
             let name = "AD-" + addon[i].displayName;
             let field = "additionalFields[" + i + "].customValue";
-            let display =  this && lang[addon[i].displayName] ? lang[addon[i].displayName] : lang[addon[i].displayName];
+            let display =  this && lang[addon[i].displayName] ? lang[addon[i].displayName] : addon[i].displayName.trim();
             let type: Column["dataType"] = "string";
             if (addon[i].name.includes("DATE") && addon[i].displayName !== "DATE_CODE") {
                 type = "datetime";
@@ -247,5 +247,19 @@ export class GridHelper extends TipDxListHelper{
             }
         );
         e.cancel = true;
+    }
+
+    clearSortAndFilter(gridComponent: GridComponent, gridHelper: GridHelper): void {
+        let dataGrid: dxDataGrid;
+        if(gridComponent) {
+            dataGrid = gridComponent.getGridInstance();
+        }
+        if (dataGrid) {
+            dataGrid.clearSorting();
+            dataGrid.clearFilter();
+            if(gridHelper) {
+                gridHelper.flashSelectedGridConfig();
+            }
+        }
     }
 }

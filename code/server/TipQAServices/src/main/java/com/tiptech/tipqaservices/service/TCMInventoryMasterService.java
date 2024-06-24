@@ -112,6 +112,7 @@ import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
@@ -190,6 +191,7 @@ import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.lang.Long.max;
+import static java.lang.Math.min;
 import static java.util.Objects.isNull;
 
 /**
@@ -408,6 +410,8 @@ public class TCMInventoryMasterService {
         inventory.setRevisedBy(loginId);
         inventory.setDateRevised(currentDate);
         inventory.setShelfLifeCalcDateType("I");
+        inventory.setInitialContainerQty(BigDecimal.ONE);
+        inventory.setRemainingContainerQty(BigDecimal.ONE);
 
         InvAndInStatusResponseDTO statusResponseDTO = temperatureControlledMaterialDAO.getInvAndInInventoryStatuses(businessUnitList);
         inventory.setInventoryStatus(statusResponseDTO.getDefaultStatus());
@@ -482,10 +486,12 @@ public class TCMInventoryMasterService {
 
         if(inventory != null && newLocationCode != null && !newLocationCode.equals(previousLocationCode)) {
             TcmTransaction latestTransaction = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventory.getTransactionSn(), buList);
-            latestTransaction.setLocationCode(newLocationCode);
-            List<Object> updatedObjects = new ArrayList<>();
-            updatedObjects.add(latestTransaction);
-            temperatureControlledMaterialDAO.saveOrUpdateObjects(updatedObjects);
+            if (!isNull(latestTransaction)) {
+                latestTransaction.setLocationCode(newLocationCode);
+                List<Object> updatedObjects = new ArrayList<>();
+                updatedObjects.add(latestTransaction);
+                temperatureControlledMaterialDAO.saveOrUpdateObjects(updatedObjects);
+            }
         }
 
         if(inventory != null && req.isIsNew()) {
@@ -496,7 +502,7 @@ public class TCMInventoryMasterService {
 
         req.setUpdateQtySn(true);
 
-        if(!req.isNew() && req.getInventory().getInitialContainerQty().equals(inventory.getInitialContainerQty())) {
+        if(!req.isNew() && inventory != null && req.getInventory().getInitialContainerQty().equals(inventory.getInitialContainerQty())) {
             req.setUpdateQtySn(false);
         }
 
@@ -517,6 +523,17 @@ public class TCMInventoryMasterService {
             response.setMessage("PLEASE_ENTER_MANUFACTURE_DATE");
         }
 
+        if (isNullorEmpty(response.getMessage())) {
+            boolean initContainerQtyBlank = isNull(reqInventory.getInitialContainerQty());
+            if (!initContainerQtyBlank && !isNull(req.getCopyInventoryRecordList())) {
+                initContainerQtyBlank = req.getCopyInventoryRecordList().stream()
+                        .anyMatch(inv -> isNull(inv.getInitialContainerQty()));
+            }
+            if (initContainerQtyBlank) {
+                response.setMessage(PropertyUtil.getString("INITIAL_CONTAINER_QTY_BLANK"));
+            }
+        }
+
         TCMInventorySaveOrUpdateResponseDTO processedResponse = response;
 
         if(StringUtils.isEmpty(response.getMessage())) {
@@ -528,7 +545,8 @@ public class TCMInventoryMasterService {
             }
         }
 
-        if((StringUtils.isEmpty(processedResponse.getMessage()) || processedResponse.getMessageType().equals(EnumTypes.MESSAGE_TYPE.INFO)) && !isNull(req.getNumberOfCopies()) && req.getNumberOfCopies() > 1) {
+        if((StringUtils.isEmpty(processedResponse.getMessage()) || processedResponse.getMessageType().equals(EnumTypes.MESSAGE_TYPE.INFO))
+                   && !isNull(req.getNumberOfCopies()) && req.getNumberOfCopies() > 1) {
             if(processedResponse.getMessageType().equals(EnumTypes.MESSAGE_TYPE.INFO)) {
                 response.setMessage(processedResponse.getMessage());
                 response.setMessageType(processedResponse.getMessageType());
@@ -585,10 +603,12 @@ public class TCMInventoryMasterService {
         String currentLoggedInUser = utilService.getCurrentLoginId();
         TcmInventory reqInventory = req.getInventory();
 
-        if(req.isFromAPI() && isNullorEmpty(reqInventory.getStockRoomLocation())) {
-            ImSetup imSetup = temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(
-                    req.getBusinessUnit()), req.getBusinessUnit());
-            reqInventory.setStockRoomLocation(imSetup.getStockRoomLocation());
+        if (req.isFromAPI()) {
+            if (isNullorEmpty(reqInventory.getStockRoomLocation())) {
+                ImSetup imSetup = temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(
+                        req.getBusinessUnit()), req.getBusinessUnit());
+                reqInventory.setStockRoomLocation(imSetup.getStockRoomLocation());
+            }
         }
 
         if (req.isIsNew()) {
@@ -597,9 +617,13 @@ public class TCMInventoryMasterService {
             inventory.setInventoryItemNumber(reqInventory.getInventoryItemNumber());
             inventory.setCommentMtsn(0);
             inventory.setRevision(0);
+            inventory.setRemainingContainerQty(reqInventory.getInitialContainerQty());
+        } else {
+            // Remaining Container Quantity update
+            calculateRemainingContainerQtyForExistingInventory(req, inventory);
         }
 
-        String[] exclude = { "tcmInventoryPk", "businessUnit", "inventoryItemNumber", "commentMtsn", "revision" };
+        String[] exclude = { "tcmInventoryPk", "businessUnit", "inventoryItemNumber", "commentMtsn", "revision", "remainingContainerQty" };
         PropertyHelper.copyProperties(reqInventory, inventory, exclude);
 
         if (isNullorEmpty(inventory.getContainerOpened())) {
@@ -647,6 +671,8 @@ public class TCMInventoryMasterService {
         if(req.isCommentUpdated()){
             inventory.setCommentMtsn(memosDAO.updateMemo(session, "TCM", req.getCommentText(), req.getBusinessUnit(), inventory.getCommentMtsn()));
         }
+        
+        inventory.setReasonForAdjustment(req.getReasonForAdjustmentText());
 
         TipUtils.dateEqual(now, now);
         Long days = partObj.getShelfLife();
@@ -693,6 +719,20 @@ public class TCMInventoryMasterService {
 
         return response;
     }
+    
+    private void calculateRemainingContainerQtyForExistingInventory(TCMInventorySaveOrUpdateRequestDTO req,
+                                                                    TcmInventory inventory) {
+        TcmInventory reqInventory = req.getInventory();
+        // Remaining Container Quantity update
+        List<TcmTransaction> tcmTransactionOutList =
+                temperatureControlledMaterialDAO.getTcmOutTransactionListByInventoryNumber(reqInventory.getInventoryItemNumber(),
+                        Arrays.asList(reqInventory.getBusinessUnit()));
+        if ((isNull(tcmTransactionOutList) || tcmTransactionOutList.size() == 0) && isNullorEmpty(req.getReasonForAdjustmentText())) {
+            inventory.setRemainingContainerQty(reqInventory.getInitialContainerQty());
+        } else {
+            inventory.setRemainingContainerQty(reqInventory.getRemainingContainerQty());
+        }
+    }
 
     private List<TcmInventory> processMultipleRecordCopy(Session session, TCMInventorySaveOrUpdateRequestDTO req,
                                                          TCMInventorySaveOrUpdateResponseDTO processedResponse,
@@ -711,6 +751,7 @@ public class TCMInventoryMasterService {
             container = copyInventoryRecord.getContainer();
             inventory.setContainer(container);
             inventory.setInitialContainerQty(copyInventoryRecord.getInitialContainerQty());
+            inventory.setRemainingContainerQty(copyInventoryRecord.getInitialContainerQty());
 
             lotCode = inventory.getLotCode();
             inventory.setInventoryItemNumber(lotCode + '/' + container);
@@ -1230,7 +1271,7 @@ public class TCMInventoryMasterService {
             TCMAllocationStatus allocationStatus = tCMAllocationStatusDAO.getAllocationStatus(materialAllocation.getAllocationStatus(), businessUnitList);
             TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, llPartNumber, materialAllocation.getInventoryItemNumber(), null);
             SnLowerLevel snLowerLevel = getSnLowerLevelForMatAlloc(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
-            if(allocationStatus.getTransactionType().equals("N") && transactionQuantity.compareTo(snLowerLevel.getIssuedQuantity()) > 0) {
+            if(allocationStatus.getTransactionType().equals("N") && (snLowerLevel.getIssuedQuantity() == null || transactionQuantity.compareTo(snLowerLevel.getIssuedQuantity()) > 0)) {
                 throw new TIPException("CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED");
             }
 
@@ -1325,6 +1366,8 @@ public class TCMInventoryMasterService {
                 TcmTransaction transactionRecord = processTransactionOutForMaterialAllocations(inventory,materialAllocation,curDate, false, null);
                 tcmInventoryDAO.saveOrUpdate(transactionRecord);
                 materialAllocation.setTransactionSn(transactionRecord.getTransactionSn());
+                materialAllocation.setRemainingHandlingLifeMinutes(transactionRecord.getRemainingHandlingLifeMinutes());
+                materialAllocation.setHandlingLifeExpirationDate(transactionRecord.getHandlingLifeExpirationDate());
 
                 if(!isNull(inventory.getShelfLifeExpirationDate())) {
                     materialAllocation.setShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
@@ -1337,6 +1380,9 @@ public class TCMInventoryMasterService {
                 }
                 if(!isNullorEmpty(request.getReasonCode())) {
                     materialAllocation.setReasonCode(request.getReasonCode());
+                }
+                if(!isNull(inventory.getHandlingLifeMinutes())) {
+                    materialAllocation.setHandlingLifeMinutes(inventory.getHandlingLifeMinutes());
                 }
                 logger.warn(userInfo.getLoginId() + " from business unit " + userInfo.getBusinessUnit()
                         + " is trying to allocate inventory " + inventory.getInventoryItemNumber()
@@ -1461,6 +1507,7 @@ public class TCMInventoryMasterService {
 
                     GHostTransDisp gHostTransDisp = new GHostTransDisp();
                     gHostTransDisp.setgHostTransPk(gHostTrans.getGHostTransPk());
+                    gHostTransDisp.setgHostTrans(gHostTrans);
                     gHostTransDisp.setTranstat("R");
                     gHostTransDisp.setModuleCode("TCM");
                     gHostTransDisp.setBusinessUnit(materialAllocation.getBusinessUnit());
@@ -1553,6 +1600,31 @@ public class TCMInventoryMasterService {
         if(isNull(req.getRequalificationRecord().getNewShelfLifeExpirationDate())) {
             req.getRequalificationRecord().setNewShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
         }
+
+        if (!isNull(req.getRemainingContainerQtyUpdate())) {
+            BigDecimal newRemainingContainerQty = req.getRemainingContainerQtyUpdate().add(
+                    isNull(inventory.getRemainingContainerQty()) ? BigDecimal.ZERO : inventory.getRemainingContainerQty());
+            newRemainingContainerQty = newRemainingContainerQty.max(BigDecimal.ZERO);
+            inventory.setRemainingContainerQty(newRemainingContainerQty);
+            inventory.setReasonForAdjustment(getHtmlRemovedReasonForAdjustment(req.getCommentText()));
+        } else if (!isNull(req.getNewRemainingContainerQty())) {
+            inventory.setRemainingContainerQty(req.getNewRemainingContainerQty());
+            inventory.setReasonForAdjustment(getHtmlRemovedReasonForAdjustment(req.getCommentText()));
+        }
+
+        if(!isNull(req.getNewStorageLifeExpirationDate())) {
+            inventory.setStorageLifeExpirationDate(req.getNewStorageLifeExpirationDate());
+        }
+
+        if(!isNull(req.getNewRemainingHandlingLifeMinutes())) {
+            inventory.setRemainingHandlingLifeMinutes(req.getNewRemainingHandlingLifeMinutes());
+        }
+
+        if(!isNull(req.getRemainingHandlingLifeMinutesUpdate())) {
+            long newRemainingHandlingLifeMinutes = req.getRemainingHandlingLifeMinutesUpdate() + (inventory.getRemainingHandlingLifeMinutes() == null ? 0L : inventory.getRemainingHandlingLifeMinutes());
+            newRemainingHandlingLifeMinutes = max(newRemainingHandlingLifeMinutes, 0L);
+            inventory.setRemainingHandlingLifeMinutes(newRemainingHandlingLifeMinutes);
+        }
     }
 
     public void  tcmUpdateTransactionRecordForOutStatus(TcmTransaction transactionOutRecord,  TcmInventory inventory){
@@ -1563,6 +1635,7 @@ public class TCMInventoryMasterService {
         transactionOutRecord.setRevisedBy(userInfo.getLoginId());
         transactionOutRecord.setDateRevised(dateUtils.getCurrentUTCDate());
         transactionOutRecord.setInventoryStatus(inventory.getInventoryStatus());
+        transactionOutRecord.setRemainingContainerQty(inventory.getRemainingContainerQty());
         List<Object> saveObjectList = new ArrayList<>();
         saveObjectList.add(transactionOutRecord);
         temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
@@ -1618,7 +1691,8 @@ public class TCMInventoryMasterService {
                     existingMemoText = existingMemoText.concat(" <br> <br>");
                 }
                 existingMemoText = existingMemoText.concat(request.getCommentText());
-                inventory.setCommentMtsn(memoService.saveMemo("TCM", request.getBusinessUnit(), existingMemoText, inventory.getCommentMtsn()));
+                long mtsn = memoService.saveMemo("TCM", request.getBusinessUnit(), existingMemoText, inventory.getCommentMtsn());
+                inventory.setCommentMtsn(mtsn);
             }
 
             if(!isNull(request.getAttachmentGroup()) && request.getAttachmentGroup() > 0 ){
@@ -1891,7 +1965,17 @@ public class TCMInventoryMasterService {
                 .add("TCM_INVENTORY.DATE_RECEIVER_COMPLETED, ")
                 .add("TCM_TRANSACTION.TOOL_NUM, ")
                 .add("TCM_INVENTORY.REQUALIFICATION_LIMIT, ")
-                .add("TCM_INVENTORY.REQUALIFICATION_PERFORMED ");
+                .add("TCM_INVENTORY.REQUALIFICATION_PERFORMED, ")
+                .add("TCM_INVENTORY.REMAINING_HANDLING_LIFE_MINUTES, ")
+                .add("TCM_INVENTORY.STORAGE_LIFE_EXPIRATION_DATE, ")
+                .add("TCM_TRANSACTION.REMAINING_CONTAINER_QTY, ")
+                .add("TCM_INVENTORY.HANDLING_LIFE_MINUTES, ")
+                .add("TCM_INVENTORY.INVENTORY_STATUS, ")
+                .add("TCM_TRANSACTION.ALLOCATION_STATUS, ")
+                .add("TCM_INV_STAT.DESCRIPTION as InvStatDesc, ")
+                .add("TCM_ALLOC_STAT.DESCRIPTION as AllocStatDesc, ")
+                .add("TCM_INVENTORY.SHELF_LIFE_CALC_DATE_TYPE ");
+
 
         sql.add("FROM TCM_TRANSACTION");
 
@@ -1928,6 +2012,16 @@ public class TCMInventoryMasterService {
         sql.add(" LEFT JOIN G_ITEM_MASTER ON ( ")
                 .add("TCM_INVENTORY.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ")
                 .add("AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ")
+                .add(" ) ");
+
+        sql.add(" LEFT JOIN TCM_INV_STAT ON ( ")
+                .add(" 	TCM_TRANSACTION.INVENTORY_STATUS = TCM_INV_STAT.INVENTORY_STATUS ")
+                .add(" 	AND TCM_INV_STAT.BUSINESS_UNIT IN ( :businessUnitList ) ")
+                .add(" ) ");
+
+        sql.add(" LEFT JOIN TCM_ALLOC_STAT ON ( ")
+                .add(" 	TCM_TRANSACTION.ALLOCATION_STATUS = TCM_ALLOC_STAT.ALLOCATION_STATUS ")
+                .add(" 	AND TCM_ALLOC_STAT.BUSINESS_UNIT IN ( :businessUnitList ) ")
                 .add(" ) ");
 
         sql.add("WHERE TCM_TRANSACTION.TCM_TRANSACTION_PK = :transactionId")
@@ -2088,9 +2182,9 @@ public class TCMInventoryMasterService {
         label.setDateReceiverCompleted(dateReceiverCompleted);
     }
 
-    public JasperPrint fillTcmLabel(String compiledReportFilePath, TcmLabelDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+    public JasperPrint fillTcmLabel(String compiledReportFilePath, TcmLabelDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, ParseException {
         List<MaterialLabel> labelContents = new ArrayList<>();
-
+        request.setShelfLifeCalcDateTypeDisplayValue(EnumTypes.SHELF_LIFE_CALC_DATE_TYPE.getDisplayValue(request.getShelfLifeCalcDateType()));
         MaterialLabel label = new MaterialLabel();
         InvStateAllocStatInfoDTO invStateAllocStatInfoDTO = temperatureControlledMaterialDAO.getStatusDescOfInvStatAndAllocStat(request.getInventoryItemNumber(),
                                                            request.getPartNumber(), request.getBusinessUnit());
@@ -2124,7 +2218,7 @@ public class TCMInventoryMasterService {
         String expirationDate = materialExpirationDate == null ? "-" : df.format(materialExpirationDate);
         label.setExpirationDate(expirationDate);
 
-        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        df = new SimpleDateFormat("MM/dd/yyyy hh:mm a");
         logger.debug("Inv Date: "+ request.getDateOfInventory());
         String dateOfInventory = ((inventoryDate == null) ? "-" : df.format(inventoryDate));
         label.setDateOfInventory(dateOfInventory);
@@ -2155,6 +2249,19 @@ public class TCMInventoryMasterService {
             label.setRequalificationPerformed("0");
         }
 
+        label.setShelfLifeCalcDateTypeDisplayValue(request.getShelfLifeCalcDateTypeDisplayValue());
+
+        Date storageLifeExpirationDate = null;
+        storageLifeExpirationDate = isNullorEmpty(request.getStorageLifeExpirationDate()) ? null : new SimpleDateFormat("MM/dd/yyyy").parse(request.getStorageLifeExpirationDate());
+        df = new SimpleDateFormat("MM/dd/yyyy");
+
+        label.setStorageLifeExpirationDate( storageLifeExpirationDate == null ? "-" : df.format(storageLifeExpirationDate));
+
+        label.setRemainingHandlingLifeMinutes(isNullorEmpty(request.getRemainingHandlingLifeMinutes())? "-" : request.getRemainingHandlingLifeMinutes());
+        label.setRemainingContainerQty(isNullorEmpty(request.getRemainingContainerQty())? "-" : request.getRemainingContainerQty());
+        label.setHandlingLifeMinutes(isNullorEmpty(request.getHandlingLifeMinutes())? "-" : request.getHandlingLifeMinutes());
+        label.setShelfLifeExpirationDate(label.getExpirationDate());
+
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         this.fillInventoryRelatedvalues(label, request, businessUnitList);
@@ -2179,10 +2286,16 @@ public class TCMInventoryMasterService {
             inventory.setShelfLifeExpirationDate(req.getNewShelfLifeExpirationDate());
         }
 
+        if(!isNull(req.getNewStorageLifeExpirationDate())) {
+            inventory.setStorageLifeExpirationDate(req.getNewStorageLifeExpirationDate());
+        }
+
         if(!isNull(req.getManufactureDate())) {
             inventory.setManufactureDate(req.getManufactureDate());
-            TCMInventoryPartResponseDTO partData = tcmInventoryDAO.getAdditionalPartData(new TCMInventoryPartDataDTO(inventory.getPartNumber(), inventory.getSupplier()), buList);
-            calculateExpirationDates(inventory, partData);
+            if (!isNull(inventory.getPartNumber())) {
+                TCMInventoryPartResponseDTO partData = tcmInventoryDAO.getAdditionalPartData(new TCMInventoryPartDataDTO(inventory.getPartNumber(), inventory.getSupplier()), buList);
+                calculateExpirationDates(inventory, partData);
+            }
         }
 
         if(!isNull(req.getShelfLifeCalcDateType())) {
@@ -2205,6 +2318,25 @@ public class TCMInventoryMasterService {
 
         if(!isNull(req.getNewRemainingRoomMinutes())) {
             inventory.setRemainingRoomMinutes(req.getNewRemainingRoomMinutes());
+        }
+
+        if (!isNull(req.getRemainingContainerQtyUpdate())) {
+            BigDecimal newRemainingContainerQty = req.getRemainingContainerQtyUpdate().add(
+                    inventory.getRemainingContainerQty() == null ? BigDecimal.ZERO : inventory.getRemainingContainerQty());
+            newRemainingContainerQty = newRemainingContainerQty.max(BigDecimal.ZERO);
+            inventory.setRemainingContainerQty(newRemainingContainerQty);
+        } else if (!isNull(req.getNewRemainingContainerQty())) {
+            inventory.setRemainingContainerQty(req.getNewRemainingContainerQty());
+        }
+
+ 	    if(!isNull(req.getNewRemainingHandlingLifeMinutes())) {
+            inventory.setRemainingHandlingLifeMinutes(req.getNewRemainingHandlingLifeMinutes());
+        }
+
+        if(!isNull(req.getRemainingHandlingLifeMinutesUpdate())) {
+            long newRemainingHandlingLifeMinutes = req.getRemainingHandlingLifeMinutesUpdate() + (inventory.getRemainingHandlingLifeMinutes() == null ? 0L : inventory.getRemainingHandlingLifeMinutes());
+            newRemainingHandlingLifeMinutes = max(newRemainingHandlingLifeMinutes, 0L);
+            inventory.setRemainingHandlingLifeMinutes(newRemainingHandlingLifeMinutes);
         }
     }
 
@@ -2257,6 +2389,11 @@ public class TCMInventoryMasterService {
         } else if (!isNullorEmpty(req.getPreReleaseNumber())) {
             requalificationRec.setPreReleaseNumber(req.getPreReleaseNumber());
         }
+        requestDTO.setNewRemainingContainerQty(req.getNewRemainingContainerQty());
+        requestDTO.setRemainingContainerQtyUpdate(req.getRemainingContainerQtyUpdate());
+        requestDTO.setNewStorageLifeExpirationDate(req.getNewStorageLifeExpirationDate());
+        requestDTO.setNewRemainingHandlingLifeMinutes(req.getNewRemainingHandlingLifeMinutes());
+        requestDTO.setRemainingHandlingLifeMinutesUpdate(req.getRemainingHandlingLifeMinutesUpdate());
         return  requestDTO;
     }
 
@@ -2270,10 +2407,13 @@ public class TCMInventoryMasterService {
         respObj.setRevision(inventory.getRevision());
         respObj.setTcmInventoryPk(inventory.getTcmInventoryPk());
         respObj.setShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
+        respObj.setStorageLifeExpirationDate(inventory.getStorageLifeExpirationDate());
         respObj.setShelfLifeWipExpirationDate(inventory.getShelfLifeWipExpirationDate());
         respObj.setRemainingRoomMinutes(inventory.getRemainingRoomMinutes());
+        respObj.setRemainingHandlingLifeMinutes(inventory.getRemainingHandlingLifeMinutes());
         respObj.setRequalificationPerformed(inventory.getRequalificationPerformed());
         respObj.setPreReleaseNumber(inventory.getPreReleaseNumber());
+        respObj.setRemainingContainerQty(inventory.getRemainingContainerQty());
     }
 
     public TCMInventoryMassUpdateResponseDTO massRequalificationInventory(TCMInventoryMassUpdateRequestDTO req) throws Throwable {
@@ -2324,7 +2464,12 @@ public class TCMInventoryMasterService {
                         existingMemoText = existingMemoText.concat(" <br> <br>");
                     }
                     existingMemoText = existingMemoText.concat(req.getMassComments());
-                    inventory.setCommentMtsn(memoService.saveMemo("TCM", req.getBusinessUnit(), existingMemoText, inventory.getCommentMtsn()));
+                    long mtsn = memoService.saveMemo("TCM", req.getBusinessUnit(), existingMemoText, inventory.getCommentMtsn());
+                    inventory.setCommentMtsn(mtsn);
+                    
+                    if (!isNull(req.getRemainingContainerQtyUpdate()) || !BigDecimal.ZERO.equals(req.getRemainingContainerQtyUpdate())) {
+                        inventory.setReasonForAdjustment(getHtmlRemovedReasonForAdjustment(req.getMassComments()));
+                    }
                 }
 
                 if(!isNull(req.getAttachmentGroup()) && req.getAttachmentGroup() > 0 ){
@@ -2376,6 +2521,12 @@ public class TCMInventoryMasterService {
         }
         response.setUpdatedInfo(updatedInfo);
         return response;
+    }
+    
+    private String getHtmlRemovedReasonForAdjustment(String comment) {
+        String htmlRemovedStringString = comment.replaceAll("<br>", " ").replaceAll("<[^>]+>", "");
+        String truncatedString = htmlRemovedStringString.substring(0, min(200, htmlRemovedStringString.length()));
+        return truncatedString;
     }
 
     public ViewAllocationQueryResponseDTO massUpdateViewAllocationList(TCMViewAllocationMassUpdateRequestDTO req) throws Throwable {
@@ -2511,6 +2662,8 @@ public class TCMInventoryMasterService {
         respObj.setShelfLifeWipExpirationDate(imMaterialAllocation.getShelfLifeWipExpirationDate());
         respObj.setAttachmentGrp(imMaterialAllocation.getAttachmentGrp());
         respObj.setCommentMtsn(imMaterialAllocation.getCommentMtsn());
+        respObj.setHandlingLifeExpirationDate(imMaterialAllocation.getHandlingLifeExpirationDate());
+        respObj.setRemainingHandlingLifeMinutes(imMaterialAllocation.getRemainingHandlingLifeMinutes());
     }
 
     public boolean populateImMateAllocOfMassUpdateByNewValue(ImMaterialAllocation imMaterialAllocation, TCMViewAllocationMassUpdateRequestDTO req){
@@ -2538,6 +2691,17 @@ public class TCMInventoryMasterService {
             imMaterialAllocation.setShelfLifeWipExpirationDate(req.getNewShelfLifeWipExpirationDate());
             isUpdated = true;
         }
+
+        if(!isNull(req.getNewRemainingHandlingLifeMinutes())) {
+            imMaterialAllocation.setRemainingHandlingLifeMinutes(req.getNewRemainingHandlingLifeMinutes());
+            isUpdated = true;
+        }
+
+        if(!isNull(req.getNewHandlingLifeExpirationDate())) {
+            imMaterialAllocation.setHandlingLifeExpirationDate(req.getNewHandlingLifeExpirationDate());
+            isUpdated = true;
+        }
+
         if(isUpdated) {
             imMaterialAllocation.setWhoModified(userInfo.getLoginId());
             imMaterialAllocation.setDateModified(dateUtils.getCurrentUTCDate());
@@ -2568,146 +2732,20 @@ public class TCMInventoryMasterService {
         }
 
         if(request.getTransactionId() != null){
-            response = this.fillMaterialLabel(compiledReportFilePath, request);
+            response = this.generateMaterialSingleLabel(compiledReportFilePath, request);
         }else {
-            response = this.fillMaterialMultipleLabel(compiledReportFilePath, compiledReportFilePathForOutTransaction, request);
+            response = this.generateMaterialMultipleLabel(compiledReportFilePath, compiledReportFilePathForOutTransaction, request);
         }
 
         return response;
     }
 
-    public ReportResponseDTO fillMaterialLabel(String compiledReportFilePath, MaterialInfoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
-        List<MaterialLabel> labelContents = new ArrayList<>();
-
-        MaterialLabel label = new MaterialLabel();
-        MaterialInfoResponseDTO  materialLabelInfo = this.getMaterialInfo(request.getTransactionId(), "A".equals(request.getrStatus()), request.getBusinessUnit());
-        label.setLotCode(isNullorEmpty(materialLabelInfo.getLotCode()) ? "-" : materialLabelInfo.getLotCode());
-
-        if(isNullorEmpty(materialLabelInfo.getSupplier())) {
-            label.setManufacturer(request.getBusinessUnit());
-        }
-        else {
-            if(isNullorEmpty(materialLabelInfo.getSiteCode()) || materialLabelInfo.getSiteCode().equals(userInfo.getDefaultSiteCode())){
-                label.setManufacturer(materialLabelInfo.getSupplier());
-            }
-            else {
-                label.setManufacturer(materialLabelInfo.getSupplier() + "-" + materialLabelInfo.getSiteCode());
-            }
-        }
-        label.setWorkOrder(isNullorEmpty(materialLabelInfo.getWorkOrder()) ? "-" : materialLabelInfo.getWorkOrder());
-        label.setPartNumber(isNullorEmpty(materialLabelInfo.getPartNumber()) ? "-" : materialLabelInfo.getPartNumber());
-        label.setInventoryItemNumber(materialLabelInfo.getLotCode() + "/" + materialLabelInfo.getContainerCode());
-        DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-        if (materialLabelInfo.getExpiresAt() != null){
-            Date date = new Date(materialLabelInfo.getExpiresAt().getTime()+ 86340000);
-            String expirationDate = df.format(getTimeZoneConvertedDate(date));
-            label.setExpirationDate(expirationDate);
-        }
-        else {
-            label.setExpirationDate("-");
-        }
-
-        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-        if (materialLabelInfo.getInAt() != null) {
-            String dateOfInventory = df.format(getTimeZoneConvertedDate(materialLabelInfo.getInAt()));
-            label.setDateOfInventory(dateOfInventory);
-        }
-        else {
-            label.setDateOfInventory("-");
-        }
-        label.setContainer(isNullorEmpty(materialLabelInfo.getContainerCode()) ? "-" : materialLabelInfo.getContainerCode());
-        label.setDescription(isNullorEmpty(materialLabelInfo.getDescription()) ? "-" : materialLabelInfo.getDescription());
-        Date printDate = dateUtils.getCurrentUTCDate();
-        label.setDate(df.format(getTimeZoneConvertedDate(printDate)));
-        String remainingRoomMinutes = "-";
-        if (materialLabelInfo.getRemainingRoomMinutes() != null){
-            remainingRoomMinutes = materialLabelInfo.getRemainingRoomMinutes().toString() + " minutes";
-        }
-        label.setRemainingRoomMinutes(remainingRoomMinutes);
-        String qrCodeString = "";
-        qrCodeString += "PN:" + label.getPartNumber() + "; ";
-        qrCodeString += "RR:" + label.getLotCode() + "; ";
-        qrCodeString += "SN:" + label.getContainer() + "; ";
-        qrCodeString += "INV:" + label.getInventoryItemNumber() + "; ";
-        qrCodeString += "EXPIR:" + label.getExpirationDate() + "; ";
-        qrCodeString += "R/T S/L:" + label.getRemainingRoomMinutes() + " Min";
-        //label.setQrCode(materialLabelInfo.etQrCode());
-        label.setQrCode(qrCodeString);
-
-        String poNumber = "-";
-        if (!isNullorEmpty(materialLabelInfo.getPoNumber())) {
-            poNumber = materialLabelInfo.getPoNumber() + "/" + materialLabelInfo.getPoLineNumber();
-        }
-        label.setPoNumber(poNumber);
-
-        label.setReceiverNumber(isNullorEmpty(materialLabelInfo.getReceiverNumber()) ? "-" : materialLabelInfo.getReceiverNumber());
-
-        df = new SimpleDateFormat("MM/dd/yyyy");
-        String dateOfManufacture = "-";
-        if(materialLabelInfo.getDateOfManufacture() != null) {
-            dateOfManufacture = df.format(materialLabelInfo.getDateOfManufacture());
-        }
-        label.setDateOfManufacture(dateOfManufacture);
-
-        String dateOfReceipt = "-";
-        if(materialLabelInfo.getDateOfReceipt() != null) {
-            dateOfReceipt = df.format(materialLabelInfo.getDateOfReceipt());
-        }
-        label.setDateOfReceipt(dateOfReceipt);
-
-        String accumulatedTime = "-";
-        if (!isNull(materialLabelInfo.getRoomLifeMinutes()) && !isNull(materialLabelInfo.getRemainingRoomMinutes())) {
-            BigDecimal accumulatedTimeInBigDecimal = (materialLabelInfo.getRoomLifeMinutes().subtract(materialLabelInfo.getRemainingRoomMinutes()));
-            accumulatedTime = accumulatedTimeInBigDecimal.toString() + " minutes(" +
-                    (accumulatedTimeInBigDecimal.divide(BigDecimal.valueOf(60),1, BigDecimal.ROUND_HALF_EVEN)) + " hours)";
-        }
-        label.setAccumulatedTime(accumulatedTime);
-
-        label.setRoomLifeMinutes(isNull(materialLabelInfo.getRoomLifeMinutes()) ? "-" : materialLabelInfo.getRoomLifeMinutes().toString());
-        label.setMaterialHandlingMinutes(isNull(materialLabelInfo.getMaterialHandlingMinutes()) ? "-" : materialLabelInfo.getMaterialHandlingMinutes().toString());
-
-        String stockRoomLocation = isNullorEmpty(materialLabelInfo.getToolNum()) ? "-" : materialLabelInfo.getToolNum();
-        stockRoomLocation = stockRoomLocation + "/";
-        if (isNullorEmpty(materialLabelInfo.getStockRoomLocation())) {
-            stockRoomLocation = stockRoomLocation + "-";
-        } else {
-            stockRoomLocation = stockRoomLocation + materialLabelInfo.getStockRoomLocation();
-        }
-        label.setStockRoomLocation(stockRoomLocation);
-
-        label.setTransactionSN(isNull(materialLabelInfo.getTransactionSN()) ? "-" : materialLabelInfo.getTransactionSN().toString());
-        String comment = getMemoHtmlForTCM(materialLabelInfo.getCommentMtsn(), request.getBusinessUnit());
-        label.setComments(isNullorEmpty(comment) ? "-" : comment);
-
-        String dateReceiverCompleted = "-";
-        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-        if(materialLabelInfo.getDateReceiverCompleted() != null){
-            dateReceiverCompleted = df.format(getTimeZoneConvertedDate(materialLabelInfo.getDateReceiverCompleted()));
-        }
-        label.setDateReceiverCompleted(dateReceiverCompleted);
-
-        if(!isNull(materialLabelInfo.getRequalificationLimit())){
-            label.setRequalificationLimit(String.valueOf(materialLabelInfo.getRequalificationLimit().longValue()));
-        }else{
-            label.setRequalificationLimit("");
-        }
-
-        if(!isNull(materialLabelInfo.getRequalificationPerformed())){
-            label.setRequalificationPerformed(String.valueOf(materialLabelInfo.getRequalificationPerformed().longValue()));
-        }else{
-            label.setRequalificationPerformed("0");
-        }
-        labelContents.add(label);
-        JRBeanCollectionDataSource materialLabelDataSource = new JRBeanCollectionDataSource(labelContents);
-        Map parameters = new HashMap();
-        parameters.put("labelData", materialLabelDataSource);
-        long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, materialLabelDataSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+    public ReportResponseDTO generateMaterialSingleLabel(String compiledReportFilePath, MaterialInfoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        Pair<String, JasperPrint> resultPair = fillMaterialLabel(compiledReportFilePath, request.getTransactionId(), request);
         ReportResponseDTO response = new ReportResponseDTO();
-        String split[] = label.getInventoryItemNumber().split("/");
+        String split[] = resultPair.getKey().split("/");
         String fileName = reportService.removeSpecialCharacters(split[0] + "_" + split[1]);
-        reportService.exportToPdf(jasperPrint, response,  fileName + ".pdf");
+        reportService.exportToPdf(resultPair.getValue(), response,  fileName + ".pdf");
         return response;
     }
 
@@ -2736,7 +2774,7 @@ public class TCMInventoryMasterService {
         return response;
     }
 
-    public Pair<String, JasperPrint> fillMaterialLabelForInTransactions(String compiledReportFilePath, String transactionId,
+    public Pair<String, JasperPrint> fillMaterialLabel(String compiledReportFilePath, String transactionId,
                                                    MaterialInfoRequestDTO request) throws JRException {
         List<MaterialLabel> labelContents = new ArrayList<>();
 
@@ -2763,17 +2801,25 @@ public class TCMInventoryMasterService {
         label.setPartNumber(isNullorEmpty(materialLabelInfo.getPartNumber()) ? "-" : materialLabelInfo.getPartNumber());
         label.setInventoryItemNumber(materialLabelInfo.getLotCode() + "/" + materialLabelInfo.getContainerCode());
 
-        DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-        if (materialLabelInfo.getExpiresAt() != null){
-            Date date = new Date(materialLabelInfo.getExpiresAt().getTime()+ 86340000);
-            String expirationDate = df.format(getTimeZoneConvertedDate(date));
-            label.setExpirationDate(expirationDate);
-        }
-        else {
-            label.setExpirationDate("-");
-        }
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        label.setExpirationDate(isNull((materialLabelInfo.getExpiresAt())) ? "-" : df.format(materialLabelInfo.getExpiresAt()));
+        label.setShelfLifeExpirationDate(label.getExpirationDate());
+        label.setStorageLifeExpirationDate(isNull((materialLabelInfo.getStorageLifeExpirationDate())) ? "-" :
+                df.format(materialLabelInfo.getStorageLifeExpirationDate()));
+        label.setRemainingHandlingLifeMinutes(isNull(materialLabelInfo.getRemainingHandlingLifeMinutes()) ? "-" :
+                materialLabelInfo.getRemainingHandlingLifeMinutes() + " minutes.");
+        label.setRemainingContainerQty(isNull(materialLabelInfo.getRemainingContainerQty()) ? "-" :
+                materialLabelInfo.getRemainingContainerQty().toString());
+        label.setHandlingLifeMinutes(isNull(materialLabelInfo.getHandlingLifeMinutes()) ? "-" :
+                materialLabelInfo.getHandlingLifeMinutes().toString());
+        label.setInventoryStatus((isNull(materialLabelInfo.getInventoryStatus()) ? "-" :
+                materialLabelInfo.getInventoryStatus()) + "/" +
+                (isNull(materialLabelInfo.getInvStatDesc()) ? "-" : materialLabelInfo.getInvStatDesc()));
+        label.setAllocationStatus((isNull(materialLabelInfo.getAllocationStatus()) ? "-" :
+                materialLabelInfo.getAllocationStatus()) + "/" +
+                (isNull(materialLabelInfo.getAllocStatDesc()) ? "-" : materialLabelInfo.getAllocStatDesc()));
 
-        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        df = new SimpleDateFormat("MM/dd/yyyy hh:mm a");
         if (materialLabelInfo.getInAt() != null) {
             String dateOfInventory = df.format(getTimeZoneConvertedDate(materialLabelInfo.getInAt()));
             label.setDateOfInventory(dateOfInventory);
@@ -2845,7 +2891,7 @@ public class TCMInventoryMasterService {
         label.setComments(isNullorEmpty(comment) ? "-" : comment);
 
         String dateReceiverCompleted = "-";
-        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        df = new SimpleDateFormat("MM/dd/yyyy hh:mm a");
         if(materialLabelInfo.getDateReceiverCompleted() != null){
             dateReceiverCompleted = df.format(getTimeZoneConvertedDate(materialLabelInfo.getDateReceiverCompleted()));
         }
@@ -2863,18 +2909,22 @@ public class TCMInventoryMasterService {
             label.setRequalificationPerformed("0");
         }
 
+        label.setShelfLifeCalcDateTypeDisplayValue(materialLabelInfo.getShelfLifeCalcDateTypeDisplayValue());
+
         labelContents.add(label);
         JRBeanCollectionDataSource materialLabelDataSource = new JRBeanCollectionDataSource(labelContents);
         Map parameters = new HashMap();
         parameters.put("labelData", materialLabelDataSource);
+        long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, materialLabelDataSource);
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
 
         return new Pair<>(label.getInventoryItemNumber(), jasperPrint);
     }
 
-    public ReportResponseDTO fillMaterialMultipleLabel(String compiledReportFilePath,
-                                                       String compiledReportFilePathForOutTransaction,
-                                                       MaterialInfoRequestDTO request)
+    public ReportResponseDTO generateMaterialMultipleLabel(String compiledReportFilePath,
+                                                           String compiledReportFilePathForOutTransaction,
+                                                           MaterialInfoRequestDTO request)
             throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         ReportResponseDTO response = new ReportResponseDTO();
         List<JasperPrint> reportList = new ArrayList();
@@ -2885,7 +2935,7 @@ public class TCMInventoryMasterService {
 
         if (request.getTransactionIdList() != null && !request.getTransactionIdList().isEmpty()) {
             for(String transactionId : transactionIdList) {
-                resultPair = fillMaterialLabelForInTransactions(compiledReportFilePath, transactionId, request);
+                resultPair = fillMaterialLabel(compiledReportFilePath, transactionId, request);
                 jasperList.add(resultPair);
             }
         }
@@ -2932,6 +2982,12 @@ public class TCMInventoryMasterService {
             }
             inventoryList.add(inventory);
             tcmInventoryListDTO.setInventoryList(inventoryList);
+
+            // get latest transaction for this inventory to get HandlingLifeExpirationDate
+            TcmTransaction latestTransaction = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventory.getTransactionSn(), buList);
+            if(!isNull(latestTransaction)){
+                tcmInventoryListDTO.setHandlingLifeExpirationDate(latestTransaction.getHandlingLifeExpirationDate());
+            }
         }
 
         return tcmInventoryListDTO;
@@ -2943,7 +2999,7 @@ public class TCMInventoryMasterService {
 
         GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(request.getPartNumber(), businessUnitList);
         List<DuplicateInventoryForSingleUseItemNumberResultDTO> duplicateInventoryForMatAllocList = new ArrayList<>();
-        if("T".equals(itemMasterExt.getTreatInventoryAsSingleItem())) {
+        if(!isNull(itemMasterExt) && "T".equals(itemMasterExt.getTreatInventoryAsSingleItem())) {
             duplicateInventoryForMatAllocList = tcmInventoryDAO.getDuplicateInventoryForMatAllocWarning(businessUnitList, request.getInventoryItemNumber(), request.getPartNumber());
         }
         response.setDuplicateInventoryForSingleUseItemNumberList(duplicateInventoryForMatAllocList);
@@ -3031,16 +3087,19 @@ public class TCMInventoryMasterService {
         transactionRecord = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList, null, oldSnTransactionSn);
         //return transaction record if no update is needed ie update is for another row and bom is updating
         if(!isNull(transactionRecord) && oldSnTransactionSn != null && oldSnTransactionSn != 0 && !insertedLower) {
+            // need make copy of old record with new allocation
+            ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", inventory.getBusinessUnit(), "TRANSACTION_SN");
+            transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
+            transactionRecord.setTcmTransactionPk(0);
             return transactionRecord;
         }
 
         //Finding original transaction out record to copy propertys to WO
         TcmTransaction transactionRecordInv = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), null, inventory.getPartNumber(), businessUnitList, null, null);
-        if(isNull(transactionRecord) || (!"OUT".equals(transactionRecord.getStatusType()) && (oldSnTransactionSn == null || oldSnTransactionSn == 0))|| insertedLower){
-            transactionRecord = new TcmTransaction();
-            ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", inventory.getBusinessUnit(), "TRANSACTION_SN");
-            transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
-        }
+
+        transactionRecord = new TcmTransaction();
+        ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", inventory.getBusinessUnit(), "TRANSACTION_SN");
+        transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
 
         if(oldSnTransactionSn == null || oldSnTransactionSn == 0) {
             BeanUtils.copyProperties(inventory, transactionRecord, "transactionSn");
@@ -3057,7 +3116,20 @@ public class TCMInventoryMasterService {
             } else {
                 transactionRecord.setRemainingRoomMinutes(0L);
             }
+
+            Calendar handlingLifeExpirationDate = Calendar.getInstance();
+            handlingLifeExpirationDate.setTime(curDate);
+
+            if(inventory.getRemainingHandlingLifeMinutes() != null) {
+                handlingLifeExpirationDate.add(Calendar.MINUTE, inventory.getRemainingHandlingLifeMinutes().intValue());
+                transactionRecord.setRemainingHandlingLifeMinutes(inventory.getRemainingHandlingLifeMinutes());
+            } else {
+                transactionRecord.setRemainingHandlingLifeMinutes((0L));
+            }
+
+            transactionRecord.setHandlingLifeMinutes(inventory.getHandlingLifeMinutes());
             transactionRecord.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate.getTime());
+            transactionRecord.setHandlingLifeExpirationDate(handlingLifeExpirationDate.getTime());
             transactionRecord.setStatusType("OUT");
             transactionRecord.setAllocationStatus(materialAllocation.getAllocationStatus());
             transactionRecord.setOutDate(curDate);

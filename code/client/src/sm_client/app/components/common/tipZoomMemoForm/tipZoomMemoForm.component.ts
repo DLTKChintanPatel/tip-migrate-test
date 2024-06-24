@@ -68,7 +68,7 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
             });
             removeFontOnPasteFromHtml(quillInstane);
         }
-        editorConfig.disabled = this.zoomElement?.isReadOnly;
+        editorConfig.readOnly = this.zoomElement?.isReadOnly;
         setHtmlConfigToComponent(this.zoomMemoHtmlEditorComponent, editorConfig);
     }
 

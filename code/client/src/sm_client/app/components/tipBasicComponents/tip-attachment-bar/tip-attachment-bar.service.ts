@@ -96,7 +96,7 @@ export class TipAttachmentBarService {
     )
   }
 
-  compareDocRevs(a, b) {
+  compareDocRevs = (a, b) =>  {
     let partsA = this.parseDocRev(a.docRev);
     let partsB = this.parseDocRev(b.docRev);
     if (partsA.major < partsB.major) {
@@ -156,7 +156,6 @@ export class TipAttachmentBarService {
       filename = `file:///${filename}`;
     }
     textArea.value = filename;
-    textArea.focus();
     textArea.select();
     document.execCommand("copy");
     document.body.removeChild(textArea);

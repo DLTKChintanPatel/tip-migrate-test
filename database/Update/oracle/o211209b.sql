@@ -12,7 +12,9 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0; 
+  v_column_exists number := 0;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o211209b';
   res := update_begin_step(filename, '10.0.0.16');
@@ -61,7 +63,12 @@ BEGIN
 		and upper(table_name) = 'G_HOST_TRANS';
       
     if (v_column_exists <> 0) then
-		execute immediate 'alter table G_HOST_TRANS ADD (LOCATOR_ID_NEW varchar2(15))';
+        BEGIN
+            execute immediate 'alter table G_HOST_TRANS ADD (LOCATOR_ID_NEW varchar2(15))';
+            EXCEPTION
+                WHEN column_exists THEN
+                  NULL;
+        END;
 		execute immediate 'UPDATE G_HOST_TRANS set LOCATOR_ID_NEW = TO_CHAR(LOCATOR_ID)';
 		execute immediate 'alter table G_HOST_TRANS drop column LOCATOR_ID';
 		execute immediate 'alter table G_HOST_TRANS rename column LOCATOR_ID_NEW to LOCATOR_ID';

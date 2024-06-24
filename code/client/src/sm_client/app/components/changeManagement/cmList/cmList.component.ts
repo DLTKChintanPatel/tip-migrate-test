@@ -89,7 +89,6 @@ export class CmListComponent extends ChangemanagementCommonController implements
         }
         this.subscribeToEventQueueService(this.domain, "CM_RECORD_CHANGED", () => {
             this.changeSelectedRow(false);
-            this.subscribeForRecordLockNotification();
         });
     }
 
@@ -329,7 +328,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         this.cmListService.queryCmList(params).subscribe(data => {
             $log.info('loadCmList Received: ', data);
-            if (data.message) {
+            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.showWarningMessage(data.message);
             } else {
                 this.pivotGridConfig = {};

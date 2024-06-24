@@ -5,7 +5,7 @@ import lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { UIRouter } from '@uirouter/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -173,7 +173,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     setMemoAndAttachment() : void {
         this.getMemo();
         this.instructionAttachmentSettings.isViewOnly = this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.isRecordEdited();
-        this.instructionAttachmentSettings.businessUnit = lodash.get(this.selectedRelation, 'businessUnit', '');
+        this.instructionAttachmentSettings.businessUnit = lodash.get(this.selectedRelation, 'businessUnit', this.userData.businessUnit);
         this.instructionAttachmentSettings.attachmentGrp = lodash.get(this.selectedRelation, 'attachGrpTaskPlan', 0);
     }
 
@@ -185,7 +185,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             maxAttachmentSize:   0,
             allowProprietary:    false,
             canShowProprietary:  true,
-            businessUnit:        lodash.get(this.selectedRelation, 'businessUnit', ''),
+            businessUnit:        lodash.get(this.selectedRelation, 'businessUnit', this.userData.businessUnit),
             attachmentGrp:       lodash.get(this.selectedRelation, 'attachGrpTaskPlan', 0),
             viewingDoc:          false
         };
@@ -714,6 +714,8 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         if (this.multiSelectFormViewFindForm && this.isValidForMultipleInsert(rows)) {
             rows.forEach(item => {
                 item.dateModified = dateToFrmtDateYyyyMmDd(frmtDateToDate(item.dateModified));
+                item.taskCompletion = item.taskPlanCompletion;
+                item.businessUnit =  this.userData.businessUnit;
             });
             let selectedRow = this.dataGrid.getGridInstance().getSelectedRowsData();
             let lastSequence = selectedRow && selectedRow.length > 0 ? selectedRow[0].taskSequence : this.currentDmTaskPlanTemplateRelationGridData.length;
@@ -729,10 +731,10 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             this.selectedRelation.taskCode = rows[0].taskCode;
             this.selectedRelation.taskDesc = rows[0].taskDesc;
             this.selectedRelation.header = rows[0].header;
-            this.selectedRelation.taskCompletion = rows[0].taskCompletion;
+            this.selectedRelation.taskCompletion = rows[0].taskPlanCompletion;
             this.selectedRelation.taskPlanMtsn = rows[0].taskPlanMtsn;
             this.selectedRelation.attachGrpTaskPlan = rows[0].attachGrpTaskPlan;
-            this.selectedRelation.businessUnit = rows[0].businessUnit;
+            this.selectedRelation.businessUnit = this.userData.businessUnit;
             this.relationDataEdited = true;
             if (this.memoText != undefined && !isNullOrEmpty(this.memoText)) {
                 showModal('#dmWarningMemo');
@@ -765,13 +767,6 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         }
     }
 
-    cancelReassignModal() {
-        this.reassigneeFindForm.loadComponent()
-            .then( component => {
-                component.assigneeModelClickCancel();
-            });
-    }
-
     approvalGroupFindFormGridClickOK(newWhoResp: string) {
         if(newWhoResp) {
             this.selectedRelation.assignTo = newWhoResp;
@@ -790,6 +785,13 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             this.messageDialogBoxService.show(this.vari[0].INVALID_TASK_PLAN_TEMPLATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus('templateName');
             });
+            return true;
+        }
+        if ((this.domain.fromModule === MODULE_NAME.APQ && this.record.appliesToAPQ !== "T") || 
+            (this.domain.fromModule === MODULE_NAME.CM && this.record.appliesToCM !== "T") ||
+            (this.domain.fromModule === MODULE_NAME.DM && this.record.appliesToDM !== "T")) {
+            let message = this.getVariMessage("PLEASE_SELECT_APPLIES_TO_MODULE").replace("%1%", this.domain.fromModule);
+            this.showMessageBox(message, MESSAGE_DIALOG_BOX.OK);
             return true;
         }
         return false;
@@ -882,19 +884,33 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     updateDmWhereUsedList(savedData: GTaskPlanTemplateLowerDetailsDTO[]): void {
-        this.instructionAttachment.settings.prevAttachGrp = this.instructionAttachment.settings.attachmentGrp;
         this.instructionAttachment.settings.dmWhereUsedDTOList = [];
+        if (this.record.appliesToAPQ === "T") {
+            this.addToDmWhereUsedDTOList(savedData, MODULE_NAME.APQ);
+        }
+        if (this.record.appliesToCM === "T") {
+            this.addToDmWhereUsedDTOList(savedData, MODULE_NAME.CM);
+        }
+        if (this.record.appliesToDM === "T") {
+            this.addToDmWhereUsedDTOList(savedData, MODULE_NAME.DM);
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.instructionAttachment]);
+    }
+
+    addToDmWhereUsedDTOList(savedData: GTaskPlanTemplateLowerDetailsDTO[], whereUsedModule: string): void {
         for (let savedRow of savedData) {
             let prevRow = this.domain.dmTaskPlanTemplateRelationList?.find(row => row.templateLLSN == savedRow.templateLLSN);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.instructionAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType:    this.instructionAttachment.settings.moduleType,
-                    businessUnit:  this.instructionAttachment.settings.businessUnit,
-                    });
+                    prevAttachGrp:   prevRow ? prevRow.attachGrpTaskPlan : 0,
+                    attachmentGrp:   savedRow.attachGrpTaskPlan ?? 0,
+                    moduleType:      this.instructionAttachment.settings.moduleType,
+                    whereUsedModule: whereUsedModule,
+                    businessUnit:    this.instructionAttachment.settings.businessUnit,
+                    critTaskSerial:  savedRow.taskCode,
+                    attachBarName:   "Task Instructions",
+                });
             }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.instructionAttachment]);
     }
 }

@@ -1036,7 +1036,7 @@ public class FailureModeEffectsService extends BaseDAO {
         List<FmeTypeApprGroupRelDTO> approvalsList = new ArrayList<>();
         List<FmeTaskPlan> fmeTaskPlanList = fmeTaskPlanDAO.getFmeTaskPlanListByFmesn(session, req.getBusinessUnit(), req.getFmesn());
         List<String> canumberList = getUnclosedCaList(session, fmeTaskPlanList, req.getBusinessUnit());
-        if(!isTaskPlansComplete(fmeTaskPlanList)) {
+        if("WP".equals(currentStatus) && "WA".equals(nextStatus) && !isTaskPlansComplete(fmeTaskPlanList)) {
             response.setMessage("RECORD_CANNOT_BE_PROCESSED_AS_ONE_OR_MORE_TASK_PLANNING_RECORDS_HAVE_NOT_BEEN_COMPLETED");
         } else if ("WCL".equals(currentStatus) && "T".equals(typeHist.getReqAllLinkedCaCls()) && !canumberList.isEmpty()) {
             response.setMessage(PropertyUtil.getString("THE_FME_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_THE_FME_RECORD").replace("%1%", String.join(", ", canumberList)));

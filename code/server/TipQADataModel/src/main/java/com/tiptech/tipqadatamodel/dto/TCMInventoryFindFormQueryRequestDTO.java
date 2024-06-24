@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Map;
 import java.util.Set;
@@ -25,6 +26,7 @@ public class TCMInventoryFindFormQueryRequestDTO extends RequestDTO {
     private Boolean disableRStatusFilter;
     private String rStatus;
     private String businessUnit;
+    private String statusType;
     
     public TCMInventoryFindFormQueryRequestDTO() {
     
@@ -140,6 +142,14 @@ public class TCMInventoryFindFormQueryRequestDTO extends RequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getStatusType() {
+        return statusType;
+    }
+
+    public void setStatusType(String statusType) {
+        this.statusType = statusType;
     }
 
     @Override

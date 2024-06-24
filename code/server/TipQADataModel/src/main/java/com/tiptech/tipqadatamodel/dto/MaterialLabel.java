@@ -32,6 +32,16 @@ public class MaterialLabel {
 
     private String inventoryStatus;
     private String allocationStatus;
+    private String storageLifeExpirationDate;
+    private String remainingHandlingLifeMinutes;
+    private String remainingContainerQty;
+    private String handlingLifeMinutes;
+
+    private String shelfLifeExpirationDate;
+    private String shelfLifeCalcDateTypeDisplayValue;
+
+
+
     public MaterialLabel() {
     }
 
@@ -48,6 +58,15 @@ public class MaterialLabel {
         this.qrCode = qrCode;
         this.remainingRoomMinutes = remainingRoomMinutes;
         this.workOrder = workOrder;
+    }
+
+
+    public String getShelfLifeExpirationDate() {
+        return shelfLifeExpirationDate;
+    }
+
+    public void setShelfLifeExpirationDate(String shelfLifeExpirationDate) {
+        this.shelfLifeExpirationDate = shelfLifeExpirationDate;
     }
 
     public String getInventoryItemNumber() {
@@ -266,4 +285,44 @@ public class MaterialLabel {
         this.allocationStatus = allocationStatus;
     }
 
+    public void setStorageLifeExpirationDate(String storageLifeExpirationDate) {
+        this.storageLifeExpirationDate = storageLifeExpirationDate;
+    }
+
+
+    public String getStorageLifeExpirationDate() {
+        return storageLifeExpirationDate;
+    }
+
+    public String getRemainingHandlingLifeMinutes() {
+        return remainingHandlingLifeMinutes;
+    }
+
+    public void setRemainingHandlingLifeMinutes(String remainingHandlingLifeMinutes) {
+        this.remainingHandlingLifeMinutes = remainingHandlingLifeMinutes;
+    }
+
+    public String getRemainingContainerQty() {
+        return remainingContainerQty;
+    }
+
+    public void setRemainingContainerQty(String remainingContainerQty) {
+        this.remainingContainerQty = remainingContainerQty;
+    }
+
+    public String getHandlingLifeMinutes() {
+        return handlingLifeMinutes;
+    }
+
+    public void setHandlingLifeMinutes(String handlingLifeMinutes) {
+        this.handlingLifeMinutes = handlingLifeMinutes;
+    }
+
+    public String getShelfLifeCalcDateTypeDisplayValue() {
+        return shelfLifeCalcDateTypeDisplayValue;
+    }
+
+    public void setShelfLifeCalcDateTypeDisplayValue(String shelfLifeCalcDateTypeDisplayValue) {
+        this.shelfLifeCalcDateTypeDisplayValue = shelfLifeCalcDateTypeDisplayValue;
+    }
 }

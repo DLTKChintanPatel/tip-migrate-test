@@ -46,6 +46,7 @@ import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { GtPreventMaintenance } from 'src/sm_client/app/common/dataservice/domain/gtPreventMaintenance.model';
 import { StandardToolUsedHistoryObj } from 'src/sm_client/app/common/dataservice/dto/standardToolUsedHistoryObj.model';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'gt-process-pm-results',
@@ -715,7 +716,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                 "isUpdating":     !isComplete,
                 "gtCalRecordDTO": this.covertDateFieldsForDB(currentPrevMaintRec),
                 "userAcceptedAllWarnings":   this.userAcceptedAllWarnings,
-                "gtType":                    this.userData.gtData.gtype,
+                "gtType":                    this.domain.gtData.gtype,
                 "businessUnit":              this.domain.gtSelectRow.businessUnit,
                 "gtsn":                      this.domain.gtSelectRow.gtsn,
                 "toolValidWarningAccepted":  this.toolValidWarningAccepted ? true : false,
@@ -1054,8 +1055,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         let datagrid: dxDataGrid = this.stdToolNumDataGrid.getGridInstance();
         this.gridKey = datagrid.getKeyByRowIndex(index);
         let gtData = {
-            "gtype":       this.userData.gtData.gtype,
-            "stockRoom":   this.userData.gtData.stockRoom,
+            "gtype":       this.domain.gtData.gtype,
+            "stockRoom":   this.domain.gtData.stockroom,
             "calStandard": true,
             "readOnly":    false
         };
@@ -1066,8 +1067,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     openAssetNumberFindFormModalMutiple(): void {
         let gtData = {
-            "gtype":       this.userData.gtData.gtype,
-            "stockRoom":   this.userData.gtData.stockRoom,
+            "gtype":       this.domain.gtData.gtype,
+            "stockRoom":   this.domain.gtData.stockroom,
             "calStandard": true,
             "readOnly":    false
         };
@@ -1345,7 +1346,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     hasEditClsAccess(): boolean {
-        return this.domain.gtSelectRow.inspStatus != 'C' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.allowEditClosedPm == 'T');
+        return this.domain.gtSelectRow.inspStatus != 'C' || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.allowEditClosedPm == 'T');
     }
 
     warningClickOk(): void {
@@ -1354,6 +1355,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     updateDmWhereUsedList(): void {
         this.inspectorsRemarksAttachmentBarComponent.settings.prevAttachGrp = this.prevAttachGrp;
+        this.inspectorsRemarksAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow.toolNum,
+            null, "Inspector's Remarks", this.domain.gtSelectRow.gtsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorsRemarksAttachmentBarComponent]);
     }
 }

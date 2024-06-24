@@ -21,6 +21,8 @@ import { FindSupplierRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
 
 @Component({
     selector: 'dm-associated-suppliers',
@@ -46,15 +48,20 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
     stateName: string;
     @ViewChild("dmAssociatedSuppliersGrid") dataGrid: GridComponent;
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
+    userData: any;
+    angularDataService: AngularDataService;
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
         this.supplierFindForm.componentSetter(element);
     }
 
-    constructor(relationService: DmAssociatedSuppliersService, DmProcessDomain: DmProcessDomain,
+    constructor(angularDataService: AngularDataService, relationService: DmAssociatedSuppliersService, DmProcessDomain: DmProcessDomain,
         dmProcessService: DmProcessService, tipSharedService: TipSharedService) {
         super("dmAssociatedSuppliers", DmProcessDomain, tipSharedService, dmProcessService);
         this.relationService = relationService;
         this.domain = DmProcessDomain;
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
+       
     }
 
     ngOnInit(): void {
@@ -108,7 +115,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
     }
 
     getGridConfig(): TipGridConfig<DmSupplierDTO> {
-        let gridColumns = this.relationService.getGridColumns(this.vari[0]);
+        let gridColumns = this.getGridColumns(this.vari[0]);
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmSupplierDTO,
             DmProcessDomain, DmAssociatedSuppliersService>(this, gridColumns, this.domain);
 
@@ -247,6 +254,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
                         this.selectedRelation.siteCode = data.dmVendorRel.siteCode;
                         this.selectedRelation.notification = data.dmVendorRel.notification;
                         this.domain.dmData.suppliers = lodash.cloneDeep(this.gridData);
+                        this.domain.dmData.dmNotoficationsList = data.dmNotifications;
                         this.domain.makeDmCopy();
                     }
                 });
@@ -277,6 +285,9 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
             if (!data.success) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                if(data.dmNotifications){
+                    this.domain.dmData.dmNotoficationsList = data.dmNotifications;
+                }
                 this.removeFromRelationGrid();
             }
         });
@@ -303,6 +314,95 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
         this.domain.dmData.suppliers = lodash.cloneDeep(this.gridData);
         this.domain.makeDmCopy();
     }
+
+    getGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
+        // Populate with appropriate column configurations
+        let columns: Array<TipGridColumn> = [
+            {
+				"id":	'dmAssociatedSuppliersGrid1',
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "dataType":  'string',
+                "caption":   lang["SUPPLIER"],
+                "cellTemplate": "supplierViewTemplate",
+                "editCellTemplate": "supplierEditTemplate",
+            },
+            {
+				"id":	'dmAssociatedSuppliersGrid2',
+                "alignment":    'center',
+                "dataField":    'vname',
+                "dataType":     'string',
+                "caption":      lang["SUPPLIER_NAME"],
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+				"id":	'dmAssociatedSuppliersGrid3',
+                "alignment":    'center',
+                "dataField":    'siteCode',
+                "dataType":     'string',
+                "caption":      lang["SITE_CODE"],
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "visible":      this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false,
+            },
+            {
+				"id":	'dmAssociatedSuppliersGrid4',
+                "alignment":    'center',
+                "dataField":    'srCategory',
+                "dataType":     'string',
+                "caption":      lang["SR_CATEGORY"],
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+				"id":	'dmAssociatedSuppliersGrid5',
+                "alignment":    'center',
+                "dataField":    'vtype',
+                "dataType":     'string',
+                "caption":      lang["SUPPLIER_TYPE"],
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+				"id":	'dmAssociatedSuppliersGrid6',
+                "alignment":    'center',
+                "dataField":    'dateModified',
+                "dataType":     'date',
+                "caption":      lang["DATE_REVISED"],
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+				"id":	'dmAssociatedSuppliersGrid7',
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "dataType":     'string',
+                "caption":      lang["REVISED_BY"],
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+				"id":	'dmAssociatedSuppliersGrid8',
+                "alignment":          'center',
+                "dataField":          'notification',
+                "caption":            lang["NOTIFICATION"],
+                "allowEditing":       true,
+                "dataType":           'boolean',
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.notification == 'T' || data.notification == true) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": (rowData, value) => {
+                    var newValue = (value == true ? 'T' : 'F');
+                    rowData.notification = newValue;
+                }
+            }
+            
+        ];
+        return columns;
+    }
+
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);

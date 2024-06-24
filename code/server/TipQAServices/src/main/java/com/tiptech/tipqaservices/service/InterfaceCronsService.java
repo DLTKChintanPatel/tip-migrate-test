@@ -700,10 +700,11 @@ public class InterfaceCronsService extends InterfaceERPService {
                 templateFieldsDTO.setBusinessUnit(record.getBusinessUnit());
                 templateFieldsDTO.setPersonnelId(record.getPersonnelId());
                 templateFieldsDTO.setPisn(record.getPisn());
+                templateFieldsDTO.setLastEscLoginId(record.getLastEscLoginId());
 
                 GSkillsToEmp skillsToEmp = trainingManagementDAO.getGSkillsToEmpByPk(record.getgSkillsToEmpPk());
 
-                if (record.getNextEscDate() != null && record.getNextEscDate().compareTo(currentDate) <= 0 && tmSetup.getEscNotify() != null) {
+                if (record.getNextEscDate() != null && record.getNextEscDate().compareTo(currentDate) <= 0 && tmSetup.getEscNotify() != null && StringHelper.isNullorEmpty(record.getLastEscLoginId())) {
                     //Tm Escalation Cron-Warn User
 
                     subject = "TIPQA Alert: Skill Level Expiration  - Warning";

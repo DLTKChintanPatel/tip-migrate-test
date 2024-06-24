@@ -48,8 +48,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
             this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         });
 
-        //super.recordLockCheck();
-		
+        super.recordLockCheck();
 	}
 
 	ngOnDestroy(): void {
@@ -177,6 +176,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
             "businessUnit":  data.businessUnit,
             "useDmDocument":  true,
             "checkForCustomerRelation": true,
+            "documentStoredAs": 'S'
         };
         let params: DmNotificationListRequestDTO = {
             "dmsn":  data.dmsn,

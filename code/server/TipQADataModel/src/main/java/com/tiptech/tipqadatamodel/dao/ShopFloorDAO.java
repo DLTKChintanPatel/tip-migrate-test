@@ -58,6 +58,7 @@ import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -1065,6 +1066,46 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
+    public SpecificInstructionQueryResponseDTO getSpecificInstructionList ( SFEInstructionDataRequestDTO request, List<String> businessUnits ) {
+        SpecificInstructionQueryResponseDTO response = new SpecificInstructionQueryResponseDTO();
+
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnSpecInstructions> criteria = builder.createQuery(SnSpecInstructions.class);
+        Root<SnSpecInstructions> root = criteria.from(SnSpecInstructions.class);
+
+        List<Predicate> predicates = buildPredicatesForSpecInstQuery(builder, root, request, businessUnits);
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<SnSpecInstructions> snSpecInstructionsList = session.createQuery(criteria).getResultList();
+
+        List<SnSpecInstructions> specificInstructions = new ArrayList<SnSpecInstructions>();
+        Map<String, List<SnSpecInstructions>> specInstsByBusinessUnit = snSpecInstructionsList.stream().collect( Collectors.groupingBy( SnSpecInstructions::getBusinessUnit ) );
+
+        for ( Map.Entry snSpec : specInstsByBusinessUnit.entrySet() ) {
+            List<SnSpecInstructions> snSpecList = (List<SnSpecInstructions>) snSpec.getValue();
+            Map<Long, List<SnSpecInstructions>> specInstsBySn = snSpecList.stream().collect( Collectors.groupingBy( SnSpecInstructions::getSpecInstSn ) );
+            for ( Map.Entry sn : specInstsBySn.entrySet() ) {
+                List<SnSpecInstructions> snSpecBySnList = (List<SnSpecInstructions>) sn.getValue();
+                Optional<SnSpecInstructions> snSpecInst = snSpecBySnList.stream().collect( Collectors.maxBy( Comparator.comparing( SnSpecInstructions::getSpecInstRev ) ) );
+
+                if ( snSpecInst.isPresent() ) {
+                    specificInstructions.add( snSpecInst.get() );
+                }
+            }
+        }
+
+        List<SnSpecInstructions> tempResponse = specificInstructions;
+        specificInstructions = new ArrayList<>();
+        for ( SnSpecInstructions item : tempResponse ) {
+            if ( item.getRStatus().equals( request.getrStatus() ) ) {
+                specificInstructions.add( item );
+            }
+        }
+
+        response.setSpecificInstructionList(specificInstructions);
+        return response;
+    }
+
     private void updateCriteriaForSpecificInstructions(List<QueryCondition> conditions,
                                                        List<GroupQueryCondition> groupQueryConditionList,
                                                        SFEInstructionDataRequestDTO req, List<String> businessUnits,
@@ -1736,7 +1777,12 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( " G_WORK_ORDERS.HOST_ORGANIZATION, \n");
         sb.append( " G_WORK_ORDERS.PLAN_NUMBER, \n");
         sb.append( " G_WORK_ORDERS.PLAN_REVISION, \n");
-        sb.append( " G_WORK_ORDERS.ROUTE_NUMBER \n");
+        sb.append( " G_WORK_ORDERS.ROUTE_NUMBER, \n");
+        sb.append( "(SELECT COUNT(DISTINCT SERIALNUM) \n" );
+        sb.append( " FROM G_SERIAL_ASSIGN \n" );
+        sb.append( " WHERE G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n" );
+        sb.append( " AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n" );
+        sb.append( ") WO_SERIAL_COUNT  \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
         for ( String join : joins ) {
             sb.append( join );
@@ -1847,6 +1893,11 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPlanNumber(item[44] == null ? 0L : ((BigDecimal) item[44]).longValue());
             dto.setPlanRevision(item[45] == null ? 0L : ((BigDecimal) item[45]).longValue());
             dto.setRouteNumber(item[46] == null ? 0L : ((BigDecimal) item[46]).longValue());
+            if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
+                dto.setWoSerialCount(item[47] == null ? 0L : ((BigDecimal) item[47]).longValue());
+            } else {
+                dto.setWoSerialCount(item[47] == null ? 0L : ((Integer) item[47]).longValue());
+            }
             response.add( dto );
         }
 
@@ -2797,6 +2848,7 @@ public class ShopFloorDAO extends BaseDAO {
                         gHostTransDisp.setSerialNum(serialDTO.getSerialnum());
                         gHostTransDisp.setdateModified(dateUtils.getCurrentUTCDate());
                         gHostTransDisp.setgHostTransPk(gHostTransPk);
+                        gHostTransDisp.setgHostTrans(gHostTrans);
                         if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpTypeForTimeZoneConversion)) {
                             interfaceDAO.convertTimeZoneForGHostTransDisp(session, gHostTransDisp);
                         }

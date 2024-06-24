@@ -116,7 +116,7 @@
                                 (ngModelChange)="valChanged()" capitalize="true" [disabled] ="isTmClassReadOnly() || !canEditInstructor()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].INSTRUCTOR_ID, 'Instructor', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:7')">
                                 <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" (click)="drilldownInstructorId()">
                                     <i class="glyphicon glyphicon-info-sign"></i></span>
-                            <span (click)="!isTmClassReadOnly() && openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                            <span (click)="!isTmClassReadOnly() && canEditInstructor() && openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
@@ -125,6 +125,8 @@
                         <div class="col-md-5 col-sm-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].PLANNED_START_DATE}}" >{{vari[0].PLANNED_START_DATE}}</label>
                             <tip-date-field
+                                [elementId]="'plannedStartDateId'" 
+                                [inputId]="'plannedStartDateId'"
                                 [readOnly]="isTmClassReadOnly()"
                                 [(value)]="record.plannedStartDate"
                                 (onValueChanged)="valChanged()"
@@ -143,7 +145,7 @@
                         </div>
                         <div class="col-md-2 col-sm-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].MIN_ATTENDEES}}" >{{vari[0].MIN_ATTENDEES}}</label>
-                            <input id='tmClass9' type="text" validate-number max="99999" min="0" onkeypress="if(this.value.length == 5) return false;" class="form-control" [(ngModel)]="record.minAttendees"
+                            <input id='tmClass9' type="number" validate-number max="99999" min="0" onkeypress="if(this.value.length == 5) return false;" class="form-control" [(ngModel)]="record.minAttendees"
                                 (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].MIN_ATTENDEES, 'Min_Attendees', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:10')"> 
                         </div>
                     </div>
@@ -151,6 +153,8 @@
                         <div class="col-md-5 col-sm-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].PLANNED_END_DATE}}" >{{vari[0].PLANNED_END_DATE}}</label>
                             <tip-date-field
+                                [elementId]="'plannedEndDateId'" 
+                                [inputId]="'plannedEndDateId'"
                                 [readOnly]="isTmClassReadOnly()"
                                 [(value)]="record.plannedEndDate"
                                 (onValueChanged)="valChanged()"
@@ -169,7 +173,7 @@
                         </div>
                         <div class="col-md-2 col-sm-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].MAX_ATTENDEES}}" >{{vari[0].MAX_ATTENDEES}}</label>
-                            <input id='tmClass11' type="text" validate-number max="99999" min="0" onkeypress="if(this.value.length == 5) return false;" class="form-control" [(ngModel)]="record.maxAttendees"
+                            <input id='tmClass11' type="number" validate-number max="99999" min="0" onkeypress="if(this.value.length == 5) return false;" class="form-control" [(ngModel)]="record.maxAttendees"
                                 (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].MAX_ATTENDEES, 'Max_Attendees', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:13')">
                         </div>
                     </div>
@@ -218,7 +222,7 @@
         </div>
     </div>
 
-    <div class="row" *ngIf="canViewInstructorDetails()">
+    <div class="row" *ngIf="canViewInstructorDetails(record)">
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].INSTRUCTOR_INFO}}">{{vari[0].INSTRUCTOR_INFO}}</legend>
@@ -333,7 +337,7 @@
             </fieldset>
         </div>
     </div>
-    <div class="row" *ngIf="canViewInstructorDetails()">
+    <div class="row" [hidden]="!canViewInstructorDetails(record)">
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].INSTRUCTOR_COMMENTS}}">{{vari[0].INSTRUCTOR_COMMENTS}}</legend>

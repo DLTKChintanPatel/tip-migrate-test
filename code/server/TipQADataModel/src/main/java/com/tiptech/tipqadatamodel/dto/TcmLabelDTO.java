@@ -22,6 +22,50 @@ public class TcmLabelDTO extends BaseRequestDTO {
     private String requalificationLimit;
 
     private String requalificationPerformed;
+    private String storageLifeExpirationDate;
+
+    private String remainingHandlingLifeMinutes;
+
+    private String remainingContainerQty;
+
+    private String handlingLifeMinutes;
+
+    private String shelfLifeCalcDateType;
+    private String shelfLifeCalcDateTypeDisplayValue;
+
+
+
+    public String getHandlingLifeMinutes() {
+        return handlingLifeMinutes;
+    }
+
+    public void setHandlingLifeMinutes(String handlingLifeMinutes) {
+        this.handlingLifeMinutes = handlingLifeMinutes;
+    }
+
+    public String getRemainingContainerQty() {
+        return remainingContainerQty;
+    }
+
+    public void setRemainingContainerQty(String remainingContainerQty) {
+        this.remainingContainerQty = remainingContainerQty;
+    }
+
+    public String getRemainingHandlingLifeMinutes() {
+        return remainingHandlingLifeMinutes;
+    }
+
+    public void setRemainingHandlingLifeMinutes(String remainingHandlingLifeMinutes) {
+        this.remainingHandlingLifeMinutes = remainingHandlingLifeMinutes;
+    }
+
+    public String getStorageLifeExpirationDate() {
+        return storageLifeExpirationDate;
+    }
+
+    public void setStorageLifeExpirationDate(String storageLifeExpirationDate) {
+        this.storageLifeExpirationDate = storageLifeExpirationDate;
+    }
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -165,5 +209,21 @@ public class TcmLabelDTO extends BaseRequestDTO {
 
     public void setRequalificationPerformed(String requalificationPerformed) {
         this.requalificationPerformed = requalificationPerformed;
+    }
+
+    public String getShelfLifeCalcDateTypeDisplayValue() {
+        return shelfLifeCalcDateTypeDisplayValue;
+    }
+
+    public void setShelfLifeCalcDateTypeDisplayValue(String shelfLifeCalcDateTypeDisplayValue) {
+        this.shelfLifeCalcDateTypeDisplayValue = shelfLifeCalcDateTypeDisplayValue;
+    }
+
+    public String getShelfLifeCalcDateType() {
+        return shelfLifeCalcDateType;
+    }
+
+    public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
+        this.shelfLifeCalcDateType = shelfLifeCalcDateType;
     }
 }

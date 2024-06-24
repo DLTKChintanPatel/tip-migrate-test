@@ -25,6 +25,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { AssetRepairRequestDTO } from '../../../../common/dataservice/dto/assetRepairRequestDTO.model';
 import { GtRepairCdRequestDTO } from '../../../../common/dataservice/dto/gtRepairCdRequestDTO.model';
 import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from "../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'asset-repair-form-view',
@@ -261,7 +262,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
 
     saveRecord () {
         let self = this;
-        if (self.record.ncRequired == 'T' && !self.record.ncsn && self.record.repairEndDate) {
+        if (self.record.ncRequired == 'T' && !self.record.ncsn && (self.record.repairEndDate || self.record.repairedBy)){
             let warningMessage = self.vari[0].NC_REQUIRED_FOR_ASSET_REPAIR;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (self.record.toolNum && self.record.toolNum != "" && self.record.repairStartDate) {
@@ -559,6 +560,8 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
     updateDmWhereUsedList(): void {
         this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
         this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
+        this.commentsAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.record.toolNum,
+            null, "Asset Repair Comments", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
     }
 }

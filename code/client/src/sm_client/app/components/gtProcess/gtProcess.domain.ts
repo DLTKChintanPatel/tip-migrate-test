@@ -96,6 +96,8 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     qfQuery: QueryBuilderQueryType;
     lastQuery: QueryBuilderQueryType;
     allAttachmentBar: TipAttachmentBarComponent[];
+    gtData: any;
+    topicSubscribers: any[] = [];
 
 
     constructor () {
@@ -105,6 +107,7 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
 
 
     clear () {
+        this.gtData = {};
         this.memoMap = new Map();
         this.isStateFromGtUIConfig = false;
         this.gtSelectRow = { };

@@ -39,6 +39,7 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
         this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
             this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         });
+        super.recordLockCheck();
     }
 
     ngOnDestroy(): void {
@@ -74,5 +75,13 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
         gridConfig.stateStoring = this.dmWhereUsedGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.dmWhereUsedGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    drilldownRevisedBy(value): void {
+        this.showInfoDrillDown(this.vari[0].REVISED_BY, {
+            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+            drilldownValue: value,
+            businessUnit: this.userData.businessUnit
+        });
     }
 }

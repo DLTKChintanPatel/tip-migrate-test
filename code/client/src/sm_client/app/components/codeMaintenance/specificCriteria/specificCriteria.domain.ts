@@ -13,7 +13,7 @@ import { IpCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain
 import { IpSetup } from 'src/sm_client/app/common/dataservice/domain/ipSetup.model';
 import { IpPwadmin } from 'src/sm_client/app/common/dataservice/domain/ipPwadmin.model';
 
-export type SpecificCriteriaDomainEventTypes = DomainEventTypes;
+export type SpecificCriteriaDomainEventTypes = DomainEventTypes ;
 
 @Injectable({
   providedIn: 'root',
@@ -63,9 +63,12 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     constructor () {
         super();
         this.buIndependent = false;
-        this.menuAccessKey = 'IPfrmIpCriteria121';
+        if(this.fromWorkInstruction){
+            this.menuAccessKey = 'SFEfrmSfeWorkInstructions822';
+        }else{
+            this.menuAccessKey = 'IPfrmIpCriteria121';
+        }
         this.customTabSettings = this.getTabSettings();
-        
         this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.specificcriteria", this.customTabSettings);
         this.clear();
     }

@@ -30,7 +30,16 @@ public class ViewAllocationDTO {
     private Date matHandlingExpLifeDate;
     private Long remHandlingLifeMinCure;
     private Long remRoomMinAtCure;
-    //TCM_INVENTORYTcm
+    private Long transactionSn;
+    private BigDecimal issuedQuantity;
+    private String location;
+    private String invAbbrev;
+    private String customerCode;
+    private String transactionType;
+    private String warehouse;
+    private String reasonCode;
+    
+    //TCM_INVENTORY
     private String lotCode;
     private String container;
     private String inventoryStatus;
@@ -67,6 +76,13 @@ public class ViewAllocationDTO {
     private String parentInventoryItemNumber;
     private Long commentMtsn;
     private Long attachmentGrp;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date handlingLifeExpirationDate;
+    private Long remainingHandlingLifeMinutes;
+    private Long handlingLifeMinutes;
+    private Long remStagingLifeMinCure;
+    private Long initialContainerQty;
 
     //RI_PO_LINE_ITEM
     private String supplier;
@@ -95,16 +111,18 @@ public class ViewAllocationDTO {
     private String cureType;
     private Long roomLifeMinutes;
     private Long requalificationLimit;
-
-    //Additional fields
-    private boolean requalificationsAllowed;
-    private Long transactionSn;
+    
+    // TCM_TRANSACTION
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
-    private BigDecimal issuedQuantity;
-    private String location;
-    private Long initialContainerQty;
+    private String locationCode;
+
+    //SN_LOWER_LEVEL
+    private BigDecimal snIssuedQuantity;
+
+    //Additional fields
+    private boolean requalificationsAllowed;
 
     public ViewAllocationDTO() {
 
@@ -190,6 +208,22 @@ public class ViewAllocationDTO {
         i++;
         this.location = (String)element[i++];
         this.initialContainerQty =  element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.invAbbrev = (String)element[i++];
+        this.warehouse = (String)element[i++];
+        this.customerCode = (String)element[i++];
+        this.transactionType = (String)element[i++];
+        this.reasonCode = (String)element[i++];
+        this.remainingHandlingLifeMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.handlingLifeExpirationDate = (Date)element[i];
+        i++;
+        this.handlingLifeMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.remStagingLifeMinCure = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.locationCode = (String)element[i++];
+        this.snIssuedQuantity =  element[i] != null ? ((BigDecimal)element[i]) : null;
         i++;
     }
 }

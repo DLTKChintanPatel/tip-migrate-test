@@ -91,6 +91,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     }
 
     ngOnInit(): void {
+        super.onInit();
         this.domain.preventIPInspectionCreation = false;
         this.domain.preventIPInspectionCompletion = false;
         this.partHoldChecks = [ this.enums.ITEM_MASTER_HOLD.BEGINIPINSPECTION, this.enums.ITEM_MASTER_HOLD.COMPLETEIPINSPECTION ];
@@ -245,7 +246,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                     !this.domain.alreadyWarnedForClockOn &&
                     (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfeipinspect")) &&
                     this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
-
+                    doLogout = false;
                     this.domain.tipSfeClockComponent.loadComponent().then(element => {
                         element.runClockOn(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
                             this.domain.alreadyWarnedForClockOn = true;
@@ -376,6 +377,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                         this.pivotGridConfig = {};
                         this.loadPivotGrid = false;
                         this.domain.ipInspectListGridData = data.records;
+                        this.domain.currentIpGridResults = lodash.cloneDeep(this.domain.ipInspectListGridData);
                         this.domain.ipInspectListGridDataSource.refreshMapSource();
                         this.domain.currentIpInspectInspectionGridData = lodash.cloneDeep(this.domain.ipInspectListGridData);
                         this.updatePivotDataSource();

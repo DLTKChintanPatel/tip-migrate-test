@@ -46,6 +46,8 @@ import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.stream.Collectors;
 
+import static java.util.Objects.isNull;
+
 @Service(value = "TCMWORelationsService")
 @Scope("singleton")
 public class TCMWORelationsService {
@@ -265,7 +267,8 @@ public class TCMWORelationsService {
                 .add("IM_MATERIAL_ALLOCATION.WHO_MODIFIED,")
                 .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE, ")
                 .add("IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE, ")
-                .add("TCM_TRANSACTION.REMAINING_ROOM_MINUTES");
+                .add("TCM_TRANSACTION.REMAINING_ROOM_MINUTES, ")
+                .add("TCM_TRANSACTION.HANDLING_LIFE_EXPIRATION_DATE");
 
         sql.add("FROM TCM_WO_RELATION");
 
@@ -304,62 +307,7 @@ public class TCMWORelationsService {
             query.setParameter("workOrder", parentWorkOrder);
             query.setParameter("rStatus", active ? "A" : "I");
             query.setParameterList("businessUnits", businessUnitList);
-
-            List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
-            for (Object item : query.getResultList()) {
-                Object[] raw = (Object[]) item;
-                MaterialInfoQueryResultDTO record = new MaterialInfoQueryResultDTO(raw);
-                if (!Objects.isNull(raw[13])) {
-                    BigDecimal remainingTime = (BigDecimal) raw[13];
-                    String remainingRoomMinutes = remainingTime.toString() + "Min. (" +
-                            (remainingTime.divide(BigDecimal.valueOf(60),1, BigDecimal.ROUND_HALF_EVEN)) + " HRS)";
-                    record.setRemainingRoomMinutes(remainingRoomMinutes);
-                }
-                
-                if (record.getMaterialHandlingExpirationDate() != null) {
-                    record.setMaterialHandlingExpirationDate(
-                            dateUtils.convertToBuTimeZone(record.getMaterialHandlingExpirationDate(), userInfo.getTimeZoneInfo().getTimeZone())
-                    );
-                }
-                results.add(record);
-            }
-
-            result = new ViewAllocationResponseDTO(parentWorkOrder, dateUtils.getCurrentUTCDate());
-
-            if ((long) results.size() < 1) {
-                GWorkOrders workOrderRecord = workOrderDAO.getGWorkOrder(session, parentWorkOrder, businessUnitList);
-                if (workOrderRecord != null) {
-                    result.setPartNumber(workOrderRecord.getPartNumber());
-                }
-                return result;
-            }
-
-            MaterialInfoQueryResultDTO first = results.get(0);
-            result.setPartNumber(first.getParentPartNumber());
-            for (MaterialInfoQueryResultDTO record : results) {
-                DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-                String shelfLifeExpirationDate = new String();
-                if(record.getShelfExpiresAt() != null){
-                    shelfLifeExpirationDate = df.format(record.getShelfExpiresAt());
-                }
-                result.getChildrenWO().add(new ViewAllocationsChildResponseDTO(record, shelfLifeExpirationDate));
-            }
-            
-            boolean isCured = true;
-            for(MaterialInfoQueryResultDTO record : results) {
-                if(StringHelper.isNullorEmpty(record.getAuthor())) {
-                    isCured = false;
-                }
-            }
-            result.setCured(isCured);
-            result.setEarliestNonCuredAt(results.stream()
-                    .filter(k -> !Objects.isNull(k.getAuthor()))
-                    .filter(k -> k.getAuthor().isEmpty())
-                    .filter(k -> !Objects.isNull(k.getRoomExpiresAt()))
-                    .min(Comparator.comparing(k -> k.getRoomExpiresAt().getTime()))
-                    .map(k -> k.getRoomExpiresAt().getTime())
-                    .orElse(0L)
-            );
+            result = prepareMaterialInfoResult(session, parentWorkOrder, query);
         } finally {
             if (session != null) {
                 session.close();
@@ -385,7 +333,9 @@ public class TCMWORelationsService {
                 .add("IM_MATERIAL_ALLOCATION.WHO_MODIFIED,")
                 .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE, ")
                 .add("IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE, ")
-                .add("TCM_TRANSACTION.REMAINING_ROOM_MINUTES");
+                .add("TCM_TRANSACTION.REMAINING_ROOM_MINUTES, ")
+                .add("TCM_TRANSACTION.HANDLING_LIFE_EXPIRATION_DATE, ")
+                .add("TCM_TRANSACTION.TRANSACTION_SN ");
         
 
         sql.add("FROM IM_MATERIAL_ALLOCATION");
@@ -427,7 +377,9 @@ public class TCMWORelationsService {
 
         sql.add("WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder")
                 .add("AND")
-                .add("IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN (:businessUnits)");
+                .add("IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN (:businessUnits)")
+                .add("AND")
+                .add("SN_LOWER_LEVEL.ISSUED_QUANTITY > 0 ");
 
         sql.add(" AND (SN_LOWER_LEVEL.LL_ULSN IS NULL OR SN_LOWER_LEVEL.UL_REV = (SELECT MAX(SN_UPPER_LEVEL.UL_REV) ")
                 .add("FROM SN_UPPER_LEVEL WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT)) ");
@@ -439,62 +391,86 @@ public class TCMWORelationsService {
             query.setParameter("workOrder", parentWorkOrder);
             query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
             query.setParameterList("businessUnitList", businessUnitList);
-
-            List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
-            for (Object item : query.getResultList()) {
-                Object[] raw = (Object[]) item;
-                MaterialInfoQueryResultDTO record = new MaterialInfoQueryResultDTO(raw);
-                if (!Objects.isNull(raw[13])) {
-                    BigDecimal remainingTime = (BigDecimal) raw[13]; 
-                    String remainingRoomMinutes = remainingTime.toString() + "Min. (" + 
-                            (remainingTime.divide(BigDecimal.valueOf(60),1, BigDecimal.ROUND_HALF_EVEN)) + " HRS)";
-                    record.setRemainingRoomMinutes(remainingRoomMinutes);
-                }
-
-                if (record.getMaterialHandlingExpirationDate() != null) {
-                    record.setMaterialHandlingExpirationDate(
-                            dateUtils.convertToBuTimeZone(record.getMaterialHandlingExpirationDate(), userInfo.getTimeZoneInfo().getTimeZone())
-                    );
-                }
-                results.add(record);
-            }
-
-            result = new ViewAllocationResponseDTO(parentWorkOrder, dateUtils.getCurrentUTCDate());
-
-            if ((long) results.size() < 1) {
-                return result;
-            }
-
-            MaterialInfoQueryResultDTO first = results.get(0);
-            result.setPartNumber(first.getParentPartNumber());
-            for (MaterialInfoQueryResultDTO record : results) {
-                DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-                String shelfLifeExpirationDate = new String();
-                if(record.getShelfExpiresAt() != null){
-                    shelfLifeExpirationDate = df.format(record.getShelfExpiresAt());
-                }
-                result.getChildrenWO().add(new ViewAllocationsChildResponseDTO(record, shelfLifeExpirationDate));
-            }
-            
-
-            boolean isCured = true;
-            for(MaterialInfoQueryResultDTO record : results) {
-                if(StringHelper.isNullorEmpty(record.getAuthor())) {
-                    isCured = false;
-                }
-            }
-            result.setCured(isCured);
-            result.setEarliestNonCuredAt(results.stream()
-                    .filter(k -> !Objects.isNull(k.getRoomExpiresAt()))
-                    .min(Comparator.comparing(k -> k.getRoomExpiresAt().getTime()))
-                    .map(k -> k.getRoomExpiresAt().getTime())
-                    .orElse(0L)
-            );
+            result = prepareMaterialInfoResult(session, parentWorkOrder, query);
         } finally {
             if (session != null) {
                 session.close();
             }
         }
+        return result;
+    }
+
+    private ViewAllocationResponseDTO prepareMaterialInfoResult(Session session, String parentWorkOrder, NativeQuery query) {
+        List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
+        for (Object item : query.getResultList()) {
+            Object[] raw = (Object[]) item;
+            MaterialInfoQueryResultDTO record = new MaterialInfoQueryResultDTO(raw);
+            if (!Objects.isNull(raw[13])) {
+                BigDecimal remainingTime = (BigDecimal) raw[13];
+                String remainingRoomMinutes = remainingTime.toString() + "Min. (" +
+                        (remainingTime.divide(BigDecimal.valueOf(60),1, BigDecimal.ROUND_HALF_EVEN)) + " HRS)";
+                record.setRemainingRoomMinutes(remainingRoomMinutes);
+            }
+
+            if (record.getMaterialHandlingExpirationDate() != null) {
+                record.setMaterialHandlingExpirationDate(
+                        dateUtils.convertToBuTimeZone(record.getMaterialHandlingExpirationDate(), userInfo.getTimeZoneInfo().getTimeZone())
+                );
+            }
+            if (!isNull(record.getHandlingLifeExpiresAt())) {
+                record.setHandlingLifeExpiresAt(dateUtils.convertToBuTimeZone(record.getHandlingLifeExpiresAt(),
+                        userInfo.getTimeZoneInfo().getTimeZone()));
+            }
+            results.add(record);
+        }
+
+        ViewAllocationResponseDTO result = new ViewAllocationResponseDTO(parentWorkOrder, dateUtils.getCurrentUTCDate());
+
+        if ((long) results.size() < 1) {
+            List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+            GWorkOrders workOrderRecord = workOrderDAO.getGWorkOrder(session, parentWorkOrder, businessUnitList);
+            if (workOrderRecord != null) {
+                result.setPartNumber(workOrderRecord.getPartNumber());
+            }
+            return result;
+        }
+
+        MaterialInfoQueryResultDTO first = results.get(0);
+        result.setPartNumber(first.getParentPartNumber());
+        for (MaterialInfoQueryResultDTO record : results) {
+            DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+            String shelfLifeExpirationDate = new String();
+            if(record.getShelfExpiresAt() != null){
+                shelfLifeExpirationDate = df.format(record.getShelfExpiresAt());
+            }
+            result.getChildrenWO().add(new ViewAllocationsChildResponseDTO(record, shelfLifeExpirationDate));
+        }
+
+        boolean isCured = true;
+        for(MaterialInfoQueryResultDTO record : results) {
+            if(StringHelper.isNullorEmpty(record.getAuthor())) {
+                isCured = false;
+            }
+        }
+        result.setCured(isCured);
+        result.setEarliestNonCuredAt(results.stream()
+                .filter(k -> !Objects.isNull(k.getRoomExpiresAt()))
+                .min(Comparator.comparing(k -> k.getRoomExpiresAt().getTime()))
+                .map(k -> k.getRoomExpiresAt().getTime())
+                .orElse(0L)
+        );
+        result.setEarliestHandlingExpireDate(results.stream()
+                .filter(k ->!Objects.isNull(k.getHandlingLifeExpiresAt()))
+                .min(Comparator.comparing(k -> k.getHandlingLifeExpiresAt().getTime()))
+                .map(k -> k.getHandlingLifeExpiresAt())
+                .orElse(null)
+        );
+        result.setEarliestShelfExpireDate(results.stream()
+                .filter(k -> !Objects.isNull(k.getShelfExpiresAt()))
+                .min(Comparator.comparing(k -> k.getShelfExpiresAt().getTime()))
+                .map(k -> new SimpleDateFormat("MM/dd/yyyy").format(k.getShelfExpiresAt()))
+                .orElse(null)
+        );
         return result;
     }
 }

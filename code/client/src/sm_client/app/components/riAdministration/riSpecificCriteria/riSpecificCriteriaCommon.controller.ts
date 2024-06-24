@@ -14,6 +14,7 @@ import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { SaveMultipleRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleRiSpecCritRequestDTO.model';
 import { SaveDeleteRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiSpecCritRequestDTO.model';
 import { frmtDateToDate } from '../../../utils/dateUtils';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
  
 export class RiSpecificCriteriaCommonController extends BaseComponentController {
     domain: RiSpecificCriteriaDomain;
@@ -87,26 +88,20 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     saveRecord () {
         if ( this.domain.record ) {
             this.domain.record.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.record.instText );
-            if ( this.domain.isNewRecord() ) {
-                this.mergeHeaderInfoToDataToBeSaved( this.domain.record, this.domain.record );
-                if ( !this.domain.record.critCode || this.domain.record.critCode.trim() == '' ) {
-                    let warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.handleFocus(warningMessage);
-                    });
-                    return;
-                } else if ( this.checkIfHeaderValuesEmpty() ) {
-                    let warningMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.saveDataToDb();
-                        } else {
-                            this.handleFocus(warningMessage);
-                        }
-                    });
-                    return;
-                }
+            if (this.domain.record.planCode == '1916' && !lodash.size(this.domain.record.inspectionLevel)) {
+                this.showMessageBox("ENTER_INSPECTION_LEVEL", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.doFocus('inspectionLevel');
+                });
+                return;
             }
+            if ( !this.domain.record.critCode || this.domain.record.critCode.trim() == '' ) {
+                let warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.handleFocus(warningMessage);
+                });
+                return;
+            }
+            
             if (this.checkIfInspectionTypesSelected()) {
                 let warningMessage = this.vari[0].NONE_OF_INSPECTION_TYPES_SELECTED;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
@@ -142,6 +137,21 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                 });
                 return;
             }
+
+            if ( this.domain.isNewRecord() ) {
+                this.mergeHeaderInfoToDataToBeSaved( this.domain.record, this.domain.record );
+                if ( this.checkIfHeaderValuesEmpty() ) {
+                    let warningMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.saveDataToDb();
+                        } else {
+                            this.handleFocus(warningMessage);
+                        }
+                    });
+                    return;
+                }
+            } 
             this.domain.userAcceptedWarnings = [];
             this.checkCustomTolerance(true);
         }
@@ -291,7 +301,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             isCreating:           this.domain.isNewRecord(),
             isUpdating:           recordCopy.riCriteriaPk > 0 ? true : false,
             userAcceptedWarnings: this.domain.userAcceptedWarnings,
-            customElement:        this.domain.customDataEdited ? this.domain.segmentRecord : null
+            customElement:        this.domain.customDataEdited && recordCopy.toleranceType == 'C' ? this.domain.segmentRecord : null
         };
         this.riSpecificCriteriaService.saveRiCriteriaRecord(params)
             .subscribe(data => {
@@ -314,6 +324,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                     this.updateRecordInGrid(data.critRecord, this.filterBy.bind(this));
                     this.changeRecordTo(data.critRecord);
                     this.domain.clearFlags();
+                    this.domain.customDataEdited = false;
                 }
             });
     }
@@ -466,6 +477,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                 });
             } else {
                 this.domain.isCritCreated = true;
+                hideModal('#copyWizardModal');
             }
         });
     }
@@ -510,6 +522,10 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         });
         this.instructionAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrp;
         this.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;
+        this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+            this.domain.record.critCode, "Criteria Instructions", null);
+        this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+                this.domain.record.critCode, "DM Template Toolbar", null);
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

@@ -344,6 +344,7 @@ public class MainMenuActionListeners implements ActionListener {
                 List<String> hbmIndexList = new ArrayList<>();
                 Map<String, Set<String> > hbmIndexInfo = new HashMap<>();
                 Map<String, Boolean> hbmIndexUnique = new HashMap<>();
+                Set<String> columnsInCompositeId = new HashSet<>();
                 int columnCount = 1;
                 if(idList.getLength() > 0) {
                     Element id = (Element) idList.item(0);
@@ -363,11 +364,13 @@ public class MainMenuActionListeners implements ActionListener {
                         if(keyProperty != null) {
                             keyProperty.setIdColumn(true);
                             columnsList.add(keyProperty);
+                            columnsInCompositeId.add(keyProperty.getColumnName());
                         } else {
                             keyProperty = getPropertiesFromElement(keyPropertyElement);
                             if(keyProperty != null) {
                                 keyProperty.setIdColumn(true);
                                 columnsList.add(keyProperty);
+                                columnsInCompositeId.add(keyProperty.getColumnName());
                             }
                         }
                     }
@@ -384,6 +387,7 @@ public class MainMenuActionListeners implements ActionListener {
                             keyProperty.setForeignKey(true);
                             keyProperty.setIdColumn(true);
                             columnsList.add(keyProperty);
+                            columnsInCompositeId.add(keyProperty.getColumnName());
                         }
                         else{
                             keyProperty = getPropertiesFromElement(element, true);
@@ -391,6 +395,7 @@ public class MainMenuActionListeners implements ActionListener {
                                 keyProperty.setForeignKey(true);
                                 keyProperty.setIdColumn(true);
                                 columnsList.add(keyProperty);
+                                columnsInCompositeId.add(keyProperty.getColumnName());
                             }
                         }
                     }
@@ -458,9 +463,9 @@ public class MainMenuActionListeners implements ActionListener {
                             columnCount++;
                         }
                         else {
-                            if(properties.isIdColumn() && !sourceProperty.isIdColumn()) {
+                            if (!columnsInCompositeId.contains(properties.getColumnName()) && properties.isIdColumn() && !sourceProperty.isIdColumn()) {
                                 primaryKeyOnlyInHbm.add(properties.getColumnName());
-                            } else if(sourceProperty.isIdColumn() && !properties.isIdColumn()) {
+                            } else if (!columnsInCompositeId.contains(properties.getColumnName()) && sourceProperty.isIdColumn() && !properties.isIdColumn()) {
                                 primaryKeyOnlyInDb.add(properties.getColumnName());
                             }
                             if(properties.isForeignKey()){
@@ -591,6 +596,7 @@ public class MainMenuActionListeners implements ActionListener {
                             misMatchList.add("\n\t" + foreignKey);
                         }
                     }
+
                     if(!foreignKeyOnlyInDb.isEmpty()) {
                         misMatchList.add("\n  Foreign Keys Found Only In the database, but not in the hibernates");
                         for (String foreignKey : foreignKeyOnlyInDb) {
@@ -866,6 +872,7 @@ public class MainMenuActionListeners implements ActionListener {
 
     private boolean update(DbUpdaterSwingWorker swingWorker)  throws Exception{
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
+        DatabaseConnection.isProcessCompletedWithError = false;
         try {
             String timeZoneScriptFileName = connectionSettings.getDatabaseType().equals(Enums.DATABASE_TYPE.ORACLE.getValue()) ?
                     "o210902b" : "m210902b";
@@ -876,7 +883,7 @@ public class MainMenuActionListeners implements ActionListener {
             MainMenu.initiateIndeterminateProgressBar("Disabling triggers");
             triggerService.disableTriggers();
             DatabaseConnection.runSQLScripts(connectionSettings,connectionSettings.getDatabaseType(),"Update", swingWorker);
-            Log.appendLog("Database update process has been completed.");
+            writeUpdateProcessCompletedLog(DatabaseConnection.isProcessCompletedWithError);
             return true;
         } catch (Exception ex) {
             if(ex.getMessage().contains("Directory Not Found")) {
@@ -893,6 +900,7 @@ public class MainMenuActionListeners implements ActionListener {
             MainMenu.initiateIndeterminateProgressBar("Re Enabling Triggers");
             triggerService.enableTriggers();
             Notifications.showNotification();
+            DatabaseConnection.isProcessCompletedWithError = false;
         }
     }
 
@@ -941,12 +949,20 @@ public class MainMenuActionListeners implements ActionListener {
     // The column type was updated to TIMESTAMP under TWJ-10064 to support millisecond.
     private boolean allowTimeStampForSpecialCases(String tableName, DatabaseColumnProperties columnProperties) {
         boolean allowForSpecialCases = false;
-        if(tableName.equalsIgnoreCase("G_HOST_TABLE_DATES")
+        if ((tableName.equalsIgnoreCase("G_HOST_TABLE_DATES") || tableName.equalsIgnoreCase("IM_MATERIAL_ALLOCATION"))
                 && columnProperties.getColumnName().equalsIgnoreCase("DATE_MODIFIED")
                 && columnProperties.getColmunType().equalsIgnoreCase("timestamp(6)")) {
             allowForSpecialCases = true;
         }
         return allowForSpecialCases;
+    }
+    
+    private void writeUpdateProcessCompletedLog(boolean gotException) {
+        if (!gotException) {
+            Log.appendLog("Database update process has been completed.");
+        } else {
+            Log.appendLog("Database update process has been completed with error. Please review the log file for more details.");
+        }
     }
 
 }

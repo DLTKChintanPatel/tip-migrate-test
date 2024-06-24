@@ -174,6 +174,16 @@ public class Nonconform  extends DomainBase {
     private String supplierName;
     private Boolean physicalAccountability;
     private String ncProjectDesc;
+
+    private String assignedToName;
+
+    public String getAssignedToName() {
+        return assignedToName;
+    }
+
+    public void setAssignedToName(String assignedToName) {
+        this.assignedToName = assignedToName;
+    }
      
     public Nonconform() {
         super();

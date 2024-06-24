@@ -8,6 +8,8 @@ import { map } from "rxjs/operators";
 import { MaterialExpirSupOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
 import { TCMViewAllocationMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMViewAllocationMassUpdateRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { Observable } from 'rxjs';
+import { ViewAllocationQueryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/viewAllocationQueryResponseDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -325,7 +327,7 @@ export class ViewAllocationsListService {
           },
           {
               "alignment": 'center',
-              "dataField": 'issuedQuantity',
+              "dataField": 'snIssuedQuantity',
               "dataType":  'number',
               "caption":   lang["ISSUED_QUANTITY"]
           },
@@ -375,7 +377,6 @@ export class ViewAllocationsListService {
             "alignment": 'center',
             "dataField": 'handlingLifeExpirationDate', 
             "dataType":  'datetime',
-            "format":    'MM/dd/yyyy HH:mm:ss',
             "caption":   lang["HANDLING_LIFE_EXPIRATION_DATE"]
           },
           {
@@ -416,9 +417,12 @@ export class ViewAllocationsListService {
         },
         {
 				"id":	'viewAllocationsListGrid43',
-            "alignment": 'center',
-            "dataField": 'comments',
-            "caption":   lang["COMMENTS"]
+            "alignment":    'center',
+            "dataField":    'comments',
+            "caption":      lang["COMMENTS"],
+            "cellTemplate": (container, options) => {
+                $('<div>').html(options.data.comments).appendTo(container);
+            }
         },
     ];
     return columns;
@@ -526,7 +530,7 @@ getViewAllocationsrMassUpdateListColumns(lang: Map<string, string>) : Array<TipG
     );
   }
 
-  massUpdateViewAllocationList(params: TCMViewAllocationMassUpdateRequestDTO) {
+  massUpdateViewAllocationList(params: TCMViewAllocationMassUpdateRequestDTO): Observable<ViewAllocationQueryResponseDTO> {
     return this.angularDataService.massUpdateViewAllocationList(params).pipe(
       map(response => response.body)
     );

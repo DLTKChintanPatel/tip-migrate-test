@@ -30,6 +30,7 @@ public class DefectCodeFindFormRequestDTO extends BaseRequestDTO{
     private String appliesToSpr;
     private String appliesToNc;
     private String appliesToMtbfReporting;
+    private boolean fromMDDefectCodeScreen;
 
     public String getDefectCode() {
         return defectCode;
@@ -181,5 +182,13 @@ public class DefectCodeFindFormRequestDTO extends BaseRequestDTO{
 
     public void setAppliesToMtbfReporting(String appliesToMtbfReporting) {
         this.appliesToMtbfReporting = appliesToMtbfReporting;
+    }
+
+    public boolean isFromMDDefectCodeScreen() {
+        return fromMDDefectCodeScreen;
+    }
+
+    public void setFromMDDefectCodeScreen(boolean fromMDDefectCodeScreen) {
+        this.fromMDDefectCodeScreen = fromMDDefectCodeScreen;
     }
 }

@@ -894,7 +894,7 @@ public class RiMasterDAO extends BaseDAO {
         CriteriaQuery<RiFirstRcptHist> criteriaQuery = builder.createQuery(RiFirstRcptHist.class);
         Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
         Root<RiFirstRcptHist> root = criteriaQuery.from(RiFirstRcptHist.class);
-        Root<RiFirstRcptHist> subRoot = criteriaQuery.from(RiFirstRcptHist.class);
+        Root<RiFirstRcptHist> subRoot = subquery.from(RiFirstRcptHist.class);
         List<Predicate> predicates = new ArrayList<>();
 
         predicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));

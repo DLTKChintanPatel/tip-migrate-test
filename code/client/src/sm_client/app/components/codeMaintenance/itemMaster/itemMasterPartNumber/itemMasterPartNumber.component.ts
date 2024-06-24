@@ -66,7 +66,7 @@ import {
     DataSegmentFindFormComponent
 } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import {TipInfoDrilldownComponent} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import {TipAttachmentSettings} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {TipAttachmentBarComponent, TipAttachmentSettings} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {CustomElementDTO} from "../../../../common/dataservice/dto/customElementDTO.model";
 import {GetCommodityCodesRequestDTO} from "../../../../common/dataservice/dto/getCommodityCodesRequestDTO.model";
 import {
@@ -314,7 +314,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     }
 
     setupGrid(): void {
-        this.domain.intervalControlDataGrid = this.fleetManagementView[0].dataGrid;
+        let intervalControlElement = this.lookUpUIElementById.get("intervalControl");
+        this.domain.intervalControlDataGrid = intervalControlElement.dataGrid;
         this.gridHelper = new GridHelper(this.angularDataService, this.domain.intervalControlListGridContainer, this.domain.intervalControlListGridGenericName, this.domain.intervalControlDataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getIntervalControlListGridData.bind(this.domain),
@@ -327,7 +328,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         );
         this.loadGridData();
        // this.fleetManagementView[0].dataGrid = this.intervalControlListGridConfig;
-       this.fleetManagementView[0].gridConfig = this.intervalControlListGridConfig
+       intervalControlElement.gridConfig = this.intervalControlListGridConfig
     }
 
     loadGridData() : void {
@@ -379,7 +380,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             if (e.column.dataField == 'controlType' && self.domain.intervalControlListGridData.length > 1) {
                 e.cancel = true;
             }
-            if (!e.data.lifeLimited && (e.column.dataField == 'lifeLimit' || e.column.dataField == 'lifeLimitWarnAt')) {
+            if ((!e.data.lifeLimited || e.data.lifeLimited == 'F') && (e.column.dataField == 'lifeLimit' || e.column.dataField == 'lifeLimitWarnAt')) {
                 e.cancel = true;
             }
         };
@@ -895,6 +896,13 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "typeRev": this.uiConfig ? this.uiConfig.uiConfigRev : 1,
                 "businessUnit": this.userData.businessUnit
             };
+
+            //* grid component is initialized at this point.
+            //* creating a clone of the grid component so that we do not lose it after merging the layouts below.
+            //! clonedeep causes the screen to become slow, and often results in call stack error.
+            //* since the actual grid component is not modified below, using clone is enough.
+            let intervalControlElementGrid = lodash.clone(this.fleetManagementView[0].dataGrid);
+
             super.loadUILayout(params).then(result => {
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
@@ -931,6 +939,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView];
                 combinedArrayOfAllSection.forEach(view => uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view));
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                //* assigning the previously cloned grid component back to the element
+                this.lookUpUIElementById.get("intervalControl").dataGrid = intervalControlElementGrid;
                 this.manageScreenAccess();
                 this.enableDisableFields();
                 if (this.isFromUIConfig) {
@@ -942,21 +952,21 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                     this.loadIntervalControl();
                 }
                 this.updateViews();
-                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                this.domain.allAttachmentBarComponents = this.getAllAttachmentBarComponents();
             });
         });
     }
 
-    getAllAttachmentBarSettings() {
-        let attachmentSettingsArray = [];
-        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.revisionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.durationView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.traceView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.extraView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.temperatureControlView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.fleetManagementView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        return attachmentSettingsArray.filter(settings => settings);
+    getAllAttachmentBarComponents(): TipAttachmentBarComponent[] {
+        let attachmentBarComponentArray: TipAttachmentBarComponent[] = [];
+        this.generalView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.revisionView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.durationView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.traceView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.extraView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.temperatureControlView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.fleetManagementView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        return attachmentBarComponentArray.filter(settings => settings);
     }
 
     // Look at code starting from here on Friday
@@ -2765,9 +2775,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "dataType": 'number',
                 "caption": lang['LIFE_LIMIT'],
                 "cellTemplate": (container, options) => {
-                    if (!options.data.lifeLimited) {
-                        $(container).css('readonly');
-                    }
                     container.append(`${options.data.lifeLimit || options.data.lifeLimit == 0 ? options.data.lifeLimit : ''}`);
                 }
             },
@@ -2778,9 +2785,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "dataType": 'number',
                 "caption": lang['LIFE_LIMIT_WARN_AT'],
                 "cellTemplate": (container, options) => {
-                    if (!options.data.lifeLimited) {
-                        $(container).css('readonly');
-                    }
                     container.append(`${options.data.lifeLimitWarnAt || options.data.lifeLimitWarnAt == 0 ? options.data.lifeLimitWarnAt : ''}`);
                 }
             },
@@ -3077,7 +3081,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings();
-            elementToView.attachmentSaveEvent = this.dataChanged.bind(this);
+            elementToView.attachmentSaveEvent = this.tipUiDataModifiedAttachment.bind(this);
         }
 
         if (elementToView.elementType == 'datetime') {
@@ -3101,6 +3105,11 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         };
         this.setupAttachBars(attachmentSetting);
         return attachmentSetting;
+    }
+
+    tipUiDataModifiedAttachment(attachmentGrp: number, element: TipQaUiElement) {
+        element.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataChanged();
     }
 
     loadCustomElementsData(): Promise<void> {

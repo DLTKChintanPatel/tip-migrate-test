@@ -537,6 +537,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 }
                 this.subscribeForRecordLockNotification();
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
+                if (this.dmWhereUsedDataChanged) {
+                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "RSK", this.rskRecord.rsksn, 
+                        this.rskRecord.rsksn, this.rskRecord.rskPn);
+                }
                 this.saveCustomElementsData(this.domain.getRskRecord())
                     .then(() => {
                         this.saveDataCompleted(data.rskData, data.rskListRow, rskRecordParams.isCreating);
@@ -655,7 +659,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.rskRecord.releaseNum = selectedRows[0].releaseNum;
             this.rskRecord.rskPn = selectedRows[0].partNumber;
             this.loadPartNumberDetails(this.rskRecord.rskPn);
-            this.dataModified();
+            this.partNumberChanged();
             this.focusId = "rskPo";
             this.doFocus();
         }
@@ -705,7 +709,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
             this.partInfoFromItemMaster(selectedRow[0]);
         }
-        this.dataModified();
+        this.partNumberChanged();
         this.focusId = "rskPn";
         this.doFocus();
     }
@@ -1207,7 +1211,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "dataSource":              this.rskRecord,
                 "bindValue":               "rskPn",
                 "ngClickEvent":            this.openPartNumberFindForm.bind(this),
-                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngChangeEvent":           this.partNumberChanged.bind(this),
                 "ngBlurEvent":              this.lookupPartNumber.bind(this),
                 "maxlength":               50,
                 "isLockIconVisible":       true,
@@ -1671,6 +1675,11 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     rskDrawNumModified(): void {
         this.rskRecord.rskDrawRev = "";
+        this.dataModified();
+    }
+
+    partNumberChanged(): void {
+        this.dmWhereUsedDataChanged = true;
         this.dataModified();
     }
 }

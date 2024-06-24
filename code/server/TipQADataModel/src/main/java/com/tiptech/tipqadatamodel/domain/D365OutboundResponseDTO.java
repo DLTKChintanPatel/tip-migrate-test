@@ -11,6 +11,8 @@ public class D365OutboundResponseDTO  extends DomainBase {
     String RejectedQualityOrder;
     String ScrappedQualityOrder;
     String mrbQualityOrder;
+    String hasConnectionError;
+    String qualityOrder;
     
     public String getResponseStatus() {
         return responseStatus;
@@ -58,5 +60,21 @@ public class D365OutboundResponseDTO  extends DomainBase {
     
     public void setMrbQualityOrder(String mrbQualityOrder) {
         this.mrbQualityOrder = mrbQualityOrder;
+    }
+
+    public String getHasConnectionError() {
+        return hasConnectionError;
+    }
+
+    public void setHasConnectionError(String hasConnectionError) {
+        this.hasConnectionError = hasConnectionError;
+    }
+
+    public String getQualityOrder() {
+        return qualityOrder;
+    }
+
+    public void setQualityOrder(String qualityOrder) {
+        this.qualityOrder = qualityOrder;
     }
 }

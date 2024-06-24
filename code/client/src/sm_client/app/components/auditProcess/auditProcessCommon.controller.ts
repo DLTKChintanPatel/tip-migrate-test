@@ -27,6 +27,9 @@ import { AmCustomData } from '../../common/dataservice/domain/amCustomData.model
 import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
 import { EnableCustomDataCaptureRequestDTO } from '../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
 import { AmCustomDataSaveRequestDTO } from '../../common/dataservice/dto/amCustomDataSaveRequestDTO.model';
+import { viewAllocationsState } from '../temperatureControlledMaterial/viewAllocations/viewAllocations.state';
+import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
+import { RecordLockStatusDTO } from '../../common/dataservice/dto/recordLockStatusDTO.model';
 
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
@@ -40,6 +43,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     amTypeDomain: AmTypeDomain;
     zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
+    recordLockIsProcessing: boolean;
 
     constructor(public name: string, 
         public auditProcessService: AuditProcessService,
@@ -52,6 +56,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         } else {
             this.domain.userHasViewAccessAmType = true;
         }
+        this.recordLockIsProcessing = false;
     }
 
     setPwadmin() {
@@ -104,6 +109,18 @@ export class AuditProcessCommonController extends BaseComponentController {
         this.domain.setSelectedListRow(record);
         this.domain.setAuditIdentificationParams(record);
         this.domain.setAuditResultsParams("");
+    }
+
+    lockAuditRecord(amsn: number): Promise<RecordLockStatusDTO> {
+        if (this.domain.lockedSn != this.domain.amRecord.amsn && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            return this.lockAudit(amsn).then((result)=>{
+                this.recordLockIsProcessing = false;
+                return result;
+            });
+        } else {
+            return Promise.resolve(null);
+        }
     }
 
     lockAudit(lockSn: number) {
@@ -260,7 +277,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
-                    let newElementToAdd = this.prepareElementToDisplay(newElement);
+                    let newElementToAdd = this.prepareElementToDisplay(newElement, true, true);
                     this.adminDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
@@ -294,11 +311,11 @@ export class AuditProcessCommonController extends BaseComponentController {
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i]);
                             let index = this.adminDrawerView.findIndex(element => element.id === data.elements[i].elementId);
                             if (index === -1) {
                                 this.adminDrawerView.push(data.elements[i]);
-                            }
+                            }                           
+                            this.prepareElementToDisplay(data.elements[i], this.tipSharedService.stateInfoService.getCurrentState().includes('amtypeuiconfig'), index === -1);
                         }
                     }
                 }
@@ -307,12 +324,12 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(element: CustomElementDTO) {
+    prepareElementToDisplay(element: CustomElementDTO, isFieldsReadOnly: boolean, isAdminDrawerElement: boolean) {
         const elementToView: TipQaUiElement = element as unknown as TipQaUiElement;
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        elementToView.isReadOnly = isFieldsReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
@@ -333,10 +350,11 @@ export class AuditProcessCommonController extends BaseComponentController {
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         }
-
+        
         if (this.name == "auditIdentification") {
             elementToView.isFlowOverIconVisible = true;
         }
+
 
         //Convert String to JSON object
         if (elementToView.attributes) {
@@ -366,18 +384,20 @@ export class AuditProcessCommonController extends BaseComponentController {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
-            elementToView.attachmentSettings = this.getAttachmentSettings();
+            elementToView.attachmentSettings = this.getAttachmentSettings(isFieldsReadOnly);
             elementToView.attachmentSaveEvent = this.dataModified.bind(this);
         }
-
+        if(isFieldsReadOnly){
+            uiLayoutUtils.updateVlidationIconAndFlowOverIconStatus(elementToView, isAdminDrawerElement);
+        }
         return elementToView;
     }
     
-    getAttachmentSettings() {
+    getAttachmentSettings(isFieldsReadOnly: boolean) {
         let attachmentSetting = {
-            "isViewOnly":          false,
+            "isViewOnly":          isFieldsReadOnly,
             "moduleType":          "AM",
-            "canInsertAttachment": true,
+            "canInsertAttachment": isFieldsReadOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,

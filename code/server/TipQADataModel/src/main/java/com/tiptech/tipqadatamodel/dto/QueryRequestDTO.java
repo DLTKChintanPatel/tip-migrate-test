@@ -56,6 +56,8 @@ public class QueryRequestDTO extends RequestDTO {
     private Boolean includeFailChain;
     private boolean isActionItemQueryForApprovalGroup;
     private Map<String, Set<String>> supplierSiteCodeMap;
+    private boolean allowViewRecordsInpectedByOthers;
+
     public QueryRequestDTO() {
         this.ignoreSupplierRestriction = false;
     }
@@ -367,6 +369,14 @@ public class QueryRequestDTO extends RequestDTO {
 
     public void setQueryLbu(Boolean queryLbu) {
         this.queryLbu = queryLbu;
+    }
+
+    public boolean isAllowViewRecordsInpectedByOthers() {
+        return allowViewRecordsInpectedByOthers;
+    }
+
+    public void setAllowViewRecordsInpectedByOthers(boolean allowViewRecordsInpectedByOthers) {
+        this.allowViewRecordsInpectedByOthers = allowViewRecordsInpectedByOthers;
     }
 
     @Override

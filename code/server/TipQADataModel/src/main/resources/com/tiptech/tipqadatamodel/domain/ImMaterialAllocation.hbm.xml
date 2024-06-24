@@ -107,12 +107,42 @@
         </property>
         <property name="location" type="string">
             <column name="LOCATION" length="15">
-                <comment>Transact Materials location code</comment>
+                <comment>Transact Materials location code (Corresponds to Locator ID).</comment>
             </column>
         </property>
         <property name="reasonCode" type="string">
             <column name="REASON_CODE" length="100">
                 <comment>Suppress Host De-Allocation Record Reason Code</comment>
+            </column>
+        </property>
+        <property name="invAbbr" type="string">
+            <column name="INV_ABBREV" length="20">
+                <comment>Default Build-To Inventory Abbreviations value.</comment>
+            </column>
+        </property>
+        <property name="warehouse" type="string">
+            <column length="8" name="WAREHOUSE"/>
+        </property>
+        <property name="customerCode" type="string">
+            <column length="20" name="CUSTOMER_CODE">
+                <comment>Customer Code: The identification of the customer for the parts being produced on the work order e.g. Upper Assembly, Allied Signal, etc.</comment>
+            </column>
+        </property>
+        <property name="transactionType" type="string">
+            <column name="TRANSACTION_TYPE" length="1"/>
+        </property>
+        <property name="remainingHandlingLifeMinutes" type="java.lang.Long">
+            <column name="REMAINING_HANDLING_LIFE_MINUTES" precision="10" scale="0" default='0'/>
+        </property>
+        <property name="handlingLifeMinutes" type="java.lang.Long">
+            <column name="HANDLING_LIFE_MINUTES" precision="10" scale="0"/>
+        </property>
+        <property name="handlingLifeExpirationDate" type="timestamp">
+            <column name="HANDLING_LIFE_EXPIRATION_DATE" length="8"/>
+        </property>
+        <property name="remStagingLifeMinCure" type="java.lang.Long">
+            <column name="REM_STAGING_LIFE_MIN_CURE" precision="10" scale="0">
+                <comment>Remaining Staging Life Minutes at Cure</comment>
             </column>
         </property>
     </class>

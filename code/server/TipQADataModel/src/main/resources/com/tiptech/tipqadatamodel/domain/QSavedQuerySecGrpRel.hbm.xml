@@ -15,9 +15,6 @@
         <property name="acSecurityGroupPk" type="long">
             <column name="AC_SECURITY_GROUP_PK" not-null="true" precision="10" scale="0"/>
         </property>
-        <property name="rStatus" type="string">
-            <column length="1" name="R_STATUS" not-null="true"/>
-        </property>
         <property name="whoModified" type="string">
             <column length="8" name="WHO_MODIFIED"/>
         </property>
@@ -29,6 +26,13 @@
     <database-object>
         <create>
             CREATE UNIQUE INDEX "Q_SAVED_QUERY_SEC_GRP_REL001" ON "Q_SAVED_QUERY_SEC_GRP_REL" ("Q_SAVED_QUERY_ID", "AC_SECURITY_GROUP_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "Q_SAVED_QUERY_SEC_GRP_REL_PK" ON "Q_SAVED_QUERY_SEC_GRP_REL" ("Q_SAVED_QUERY_SEC_GRP_REL_PK")
         </create>
         <drop></drop>
     </database-object>
