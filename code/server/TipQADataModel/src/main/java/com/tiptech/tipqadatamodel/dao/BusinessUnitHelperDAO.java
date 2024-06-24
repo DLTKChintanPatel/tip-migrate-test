@@ -944,9 +944,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
             {"MANUGISTICS", "CC V2.2"}, {"MANUGISTICS", "CC V5.0"}, 
             {"MANUGISTICS", "CC V5.X"}, {"MANUGISTICS", "CC V6.X"}, 
             {"MANUGISTICS", "CC V7.X"}, {"MANUGISTICS", "MTO V7.X"}, 
-            {"TIPQA", "N/A"},
-            {"ORACLE", "V11.0"}, {"ORACLE", "V11.5.2"}, 
-            {"ORACLE", "V11.5.9"}, {"ORACLE", "R12"}, {"ORACLE", "R12.2.5"}, 
+            {"TIPQA", "N/A"}, {"ORACLE", "R12"}, {"ORACLE", "R12.2.5"},
             {"DELTEK", "V7.0"}, {"DELTEK", "V7.1"}, 
             {"DELTEK", "V7.1.1.42"}, {"DELTEK", "V8.0"},
             {"SAP", "S/4 HANA - 1909 Cloud"}, {"SAP", "ECC6.0-EhP7"},
@@ -2575,6 +2573,46 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         query = session.createNativeQuery(sb.toString());
         query.setParameter("TO_BU", toBusinessUnit);
         query.setParameter("FROM_BU", fromBusinessUnit);
+        query.executeUpdate();
+    }
+
+    public void insertDefaultDefectCode(Session session, String businessUnit){
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append(" INSERT INTO G_DEFECT_CODES (DEFECT_CODE," +
+                "         DEF_LONG_DESC,R_STATUS,EXCLUDE_FROM_DPM,BUSINESS_UNIT,  \n" +
+                "         APPLIES_TO_FRACAS,APPLIES_TO_NC,APPLIES_TO_SN,FORCE_FAIL_CHAIN, \n" +
+                "         COMPONENT_DEFECT,ASSEMBLY,OPER_ERROR_DEFECT,FORCE_NC_CREATION,  \n" +
+                "         APPLIES_TO_SPR,USE_FOR_EXCESSIVE_REWORK,USE_FOR_EXCESSIVE_DELIDDING,    \n" +
+                "         APPLIES_TO_IP,FORCE_COMP_DETAILS,APPLIES_TO_CH, REVISED_BY, DATE_REVISED)  \n" +
+                "         values (:DEFECT_CODE,   \n" +
+                "        :DEF_LONG_DESC, :R_STATUS, :EXCLUDE_FROM_DPM, :BUSINESS_UNIT,   \n" +
+                "        :APPLIES_TO_FRACAS,:APPLIES_TO_NC,:APPLIES_TO_SN,:FORCE_FAIL_CHAIN,   \n" +
+                "        :COMPONENT_DEFECT,:ASSEMBLY,:OPER_ERROR_DEFECT,:FORCE_NC_CREATION,   \n" +
+                "        :APPLIES_TO_SPR,:USE_FOR_EXCESSIVE_REWORK,:USE_FOR_EXCESSIVE_DELIDDING,   \n" +
+                "        :APPLIES_TO_IP, :FORCE_COMP_DETAILS,:APPLIES_TO_CH, :REVISED_BY, :DATE_REVISED)  \n" );
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("DEFECT_CODE", "0");
+        query.setParameter("DEF_LONG_DESC", "NO DEFECT");
+        query.setParameter("R_STATUS", "A");
+        query.setParameter("EXCLUDE_FROM_DPM", "F");
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("APPLIES_TO_FRACAS", "F");
+        query.setParameter("APPLIES_TO_NC", "F");
+        query.setParameter("APPLIES_TO_SN", "T");
+        query.setParameter("FORCE_FAIL_CHAIN", "F");
+        query.setParameter("COMPONENT_DEFECT", "F");
+        query.setParameter("ASSEMBLY", "F");
+        query.setParameter("OPER_ERROR_DEFECT", "F");
+        query.setParameter("FORCE_NC_CREATION", "F");
+        query.setParameter("APPLIES_TO_SPR", "F");
+        query.setParameter("USE_FOR_EXCESSIVE_REWORK", "F");
+        query.setParameter("USE_FOR_EXCESSIVE_DELIDDING", "F");
+        query.setParameter("APPLIES_TO_IP", "F");
+        query.setParameter("FORCE_COMP_DETAILS", "F");
+        query.setParameter("APPLIES_TO_CH", "F");
+        query.setParameter("REVISED_BY", "system");
+        query.setParameter("DATE_REVISED", dateUtils.getCurrentUTCDate());
         query.executeUpdate();
     }
     

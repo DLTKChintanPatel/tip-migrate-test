@@ -43,13 +43,13 @@
         </plugins>
     </build>
     <properties>
-        <buildNumber>10.18.0</buildNumber>
+        <buildNumber>10.19.0</buildNumber>
         <TipqaDBCompatibleVersion>7.10.14</TipqaDBCompatibleVersion>
         <javaee-web-api-version>7.0</javaee-web-api-version>
         <hibernate-validator-version>8.0.1.Final</hibernate-validator-version>
         <jackson-version>2.15.2</jackson-version>
-        <costpointViewVersion>1.5</costpointViewVersion>
-        <oracleViewVersion>1.1</oracleViewVersion>
+        <costpointViewVersion>1.6</costpointViewVersion>
+        <oracleViewVersion>1.3</oracleViewVersion>
     </properties>
     <dependencyManagement>
         <dependencies>

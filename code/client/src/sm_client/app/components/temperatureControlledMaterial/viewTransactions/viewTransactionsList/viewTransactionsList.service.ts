@@ -303,6 +303,7 @@ export class ViewTransactionsListService {
 				"id":	'viewTransactionsListGrid43',
                 alignment: 'center',
                 dataField: 'dateRevised',
+                dataType:  'datetime',
                 caption:   lang["DATE_REVISED"]
             },
             {
@@ -327,8 +328,8 @@ export class ViewTransactionsListService {
 				"id":	'viewTransactionsListGrid47',
                 alignment: 'center',
                 dataField: 'handlingLifeExpirationDate',
-                dataType:  'date',
-                format:    'MM/dd/yyyy HH:mm:ss',
+                dataType:  'datetime',
+                // format:    'MM/dd/yyyy HH:mm:ss',
                 caption:   lang["HANDLING_LIFE_EXPIRATION_DATE"]
             },
             {

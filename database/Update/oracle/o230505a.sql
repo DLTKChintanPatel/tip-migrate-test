@@ -18,6 +18,9 @@ DECLARE
   res NUMBER;
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  no_data_found EXCEPTION;
+  PRAGMA EXCEPTION_INIT(no_data_found, 100);
+
 BEGIN
   filename := 'o230505a';
   res := update_begin_step(filename, '10.0.0.17');
@@ -34,14 +37,17 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 		
     BEGIN
-	SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
-	JOIN user_cons_columns c ON
-		c.table_name = x.table_name AND c.CONSTRAINT_NAME = x.CONSTRAINT_NAME 
-		WHERE x.TABLE_NAME = 'SR_VENDOR_RATE_QM' AND x.CONSTRAINT_TYPE = 'P' AND c.column_name NOT IN ('RATING_TYPE', 'V_NUMBER', 'SITE_CODE', 'PART_NUMBER', 'COMM_REF', 'R_YR', 'R_MNT', 'BUSINESS_UNIT', 'NC_OVERALL', 'PO_OVERALL', 'QMI_OVERALL', 'DELIVERY_1_MONTH', 'DELIVERY_3_MONTH', 'DELIVERY_6_MONTH', 'DELIVERY_12_MONTH', 'DPMO', 'YIELD_PERCENT', 'TOTAL_DEFECT_QTY', 'TOTAL_OPPORTUNITY_COUNT', 'TOTAL_RECEIVING_QTY', 'NC_OVERALL_LOTS', 'NC_OVERALL_PIECES', 'NC_OVERALL_FINAL', 'PO_QTY_RECEIVED', 'PO_QTY_ORDERED', 'PO_QTY_OUTSTANDING', 'PO_QTY_EARLY', 'PO_QTY_LATE', 'PO_PERCENT_OUTSTANDING', 'PO_PERCENT_EARLY', 'PO_PERCENT_LATE', 'PO_DELIVERY', 'CA_TASK_PLAN_LATE_ACTION');
-		IF cName IS NOT NULL THEN
-			EXECUTE IMMEDIATE 'alter table SR_VENDOR_RATE_QM drop constraint "' || cName || '"';
-		END IF;
-	END;
+      SELECT x.CONSTRAINT_NAME INTO cName FROM user_constraints x
+      JOIN user_cons_columns c ON
+        c.table_name = x.table_name AND c.CONSTRAINT_NAME = x.CONSTRAINT_NAME 
+        WHERE x.TABLE_NAME = 'SR_VENDOR_RATE_QM' AND x.CONSTRAINT_TYPE = 'P' AND c.column_name NOT IN ('RATING_TYPE', 'V_NUMBER', 'SITE_CODE', 'PART_NUMBER', 'COMM_REF', 'R_YR', 'R_MNT', 'BUSINESS_UNIT', 'NC_OVERALL', 'PO_OVERALL', 'QMI_OVERALL', 'DELIVERY_1_MONTH', 'DELIVERY_3_MONTH', 'DELIVERY_6_MONTH', 'DELIVERY_12_MONTH', 'DPMO', 'YIELD_PERCENT', 'TOTAL_DEFECT_QTY', 'TOTAL_OPPORTUNITY_COUNT', 'TOTAL_RECEIVING_QTY', 'NC_OVERALL_LOTS', 'NC_OVERALL_PIECES', 'NC_OVERALL_FINAL', 'PO_QTY_RECEIVED', 'PO_QTY_ORDERED', 'PO_QTY_OUTSTANDING', 'PO_QTY_EARLY', 'PO_QTY_LATE', 'PO_PERCENT_OUTSTANDING', 'PO_PERCENT_EARLY', 'PO_PERCENT_LATE', 'PO_DELIVERY', 'CA_TASK_PLAN_LATE_ACTION');
+          
+          EXECUTE IMMEDIATE 'alter table SR_VENDOR_RATE_QM drop constraint "' || cName || '"';
+      EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+          NULL;
+        
+	  END;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

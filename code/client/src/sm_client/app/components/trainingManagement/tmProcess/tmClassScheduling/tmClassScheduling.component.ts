@@ -21,6 +21,7 @@ import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataserv
 import { Properties } from 'devextreme/ui/html_editor';
 import { TmParametersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmParametersRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { TmPersonnelMasterQueryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterQueryListRequestDTO.model';
 
 @Component({
     selector: 'tm-class-scheduling',
@@ -55,6 +56,16 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         if (!this.domain.startMs) {
             this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
         }
+
+        let params: TmPersonnelMasterQueryListRequestDTO = {
+            "loginId":        this.userData.loginId,
+            "businessUnit":   this.userData.businessUnit
+        };
+        this.angularDataService.getPersonnelMasterList(params).subscribe(data => {
+            if (data.body && !data.body.message && data.body.tmPersonnelDTO && data.body.tmPersonnelDTO.length > 0) {
+               this.domain.userPersonnelInfo = data.body.tmPersonnelDTO;
+            }
+        });
     }
 
     ngOnDestroy(): void {
@@ -128,7 +139,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
 
     trainingClassDescChanged(value){
         if(this.domain.currentSelectedRecord){
-            this.domain.currentSelectedRecord.trainingClassDesc = value;
+            this.domain.currentSelectedRecord.trainingClassDesc = value.currentTarget.value;
         }
     }
 

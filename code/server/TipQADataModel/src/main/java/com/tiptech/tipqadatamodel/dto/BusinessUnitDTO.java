@@ -209,6 +209,8 @@ public class BusinessUnitDTO{
     private String sfeClockOnAutoPrompt;
     private String prvntNonHostStepLaborChrg;
     private String enableEmailAgent;
+    private String suppHostOrderForWip;
+    private String suppHostOrderForCompleted;
      
      // Non db field for tree list AC
      private String parentId;
@@ -1690,6 +1692,22 @@ public class BusinessUnitDTO{
 
     public void setEnableEmailAgent(String enableEmailAgent) {
         this.enableEmailAgent = enableEmailAgent;
+    }
+
+    public String getSuppHostOrderForWip() {
+        return suppHostOrderForWip;
+    }
+
+    public void setSuppHostOrderForWip(String suppHostOrderForWip) {
+        this.suppHostOrderForWip = suppHostOrderForWip;
+    }
+
+    public String getSuppHostOrderForCompleted() {
+        return suppHostOrderForCompleted;
+    }
+
+    public void setSuppHostOrderForCompleted(String suppHostOrderForCompleted) {
+        this.suppHostOrderForCompleted = suppHostOrderForCompleted;
     }
 
     @Override

@@ -2046,6 +2046,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     }
                     vendorSites.setBusinessUnit(agentInfo.getBusinessUnit());
                     vendorSites.setTransType("A");
+                    vendorSites.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Vendor Site Record: vNumber :" + vNumber + " Site Code : " + siteCode, logs);
 
@@ -2370,7 +2371,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgPoLineItem.setReleaseNum(releaseNum);
         stgPoLineItem.setPoLine(poLine);
         stgPoLineItem.setShipmentNum(shipmentNum);
-        stgPoLineItem.setShipmentQty(isNull(queryResult[7]) ? null : ((Number) queryResult[7]).longValue());
+        stgPoLineItem.setShipmentQty(isNull(queryResult[7]) ? null : ((BigDecimal) queryResult[7]));
         stgPoLineItem.setScheduleDate((Date) queryResult[8]);
         stgPoLineItem.setDateMrpNeeded((Date) queryResult[9]);
         stgPoLineItem.setDateOrgPromised((Date) queryResult[10]);
@@ -2746,8 +2747,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                         hostRecordDate = (Date) queryResult[0];
 
-                        StgRouting stgRouting = new StgRouting();
-                        stgRouting.generateDefaultValues(agentInfo);
+                        StgRouting stgRouting = populateDefaultValuesForStgRouting(agentInfo);
                         stgRouting.setHostLastModifiedDate(hostRecordDate);
                         stgRouting.setHostOrganization((queryResult[1] != null)? queryResult[1].toString() : "");
 
@@ -2764,11 +2764,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgRouting.setOperationCode((queryResult[12] != null)? (String) queryResult[12] : "  ");
                         stgRouting.setOperationDesc(Objects.toString(queryResult[15], null));
 
-                        stgRouting.setRoutingSequenceId(1L);
-
-                        stgRouting.setSupersedePrev("F");
-                        stgRouting.setLaunchExternalType("N");
-                        stgRouting.setAltOperation("N");
                         stgRouting.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                         stgRouting.setStepOrderSub((queryResult[13] != null)? ((Number)queryResult[13]).longValue() : 1L);
                         stgRouting.setWorkCenter(Objects.toString(queryResult[14], null));
@@ -2790,6 +2785,19 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             completeAgentLogForAgent("Routing", interfaceAgentLogDTO);
         }
         return response;
+    }
+
+    private StgRouting populateDefaultValuesForStgRouting(AgentInfoDTO agentInfo) {
+        StgRouting stgRouting = new StgRouting();
+        stgRouting.generateDefaultValues(agentInfo);
+        stgRouting.setAltOperation("N");
+        stgRouting.setLaunchExternalType("N");
+        stgRouting.setOpControlInspection("F");
+        stgRouting.setOpControlManufacturing("F");
+        stgRouting.setOpControlOsp("F");
+        stgRouting.setRoutingSequenceId(1L);
+        stgRouting.setSupersedePrev("F");
+        return stgRouting;
     }
 
     @Override

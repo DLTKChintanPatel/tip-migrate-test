@@ -313,7 +313,7 @@ public class NonconformanceLineDao extends BaseDAO {
         return ncSerialClsList;
     }
     
-    public List<NcSerialDataDTO> getNCSerialClosuresByModLink(long ncsn, String modLinkFrom, long modLinkSn, String businessUnit) {
+    public List<NcSerialDataDTO> getNCSerialClosuresByModLink(long ncsn, String modLinkFrom, long modLinkSn, String businessUnit, List<String> businessUnitList) {
 
         if (ncsn <= 0 || StringHelper.isNullorEmpty(businessUnit)) {
             throw new IllegalArgumentException(
@@ -341,7 +341,7 @@ public class NonconformanceLineDao extends BaseDAO {
         queryBuff.append(" AND (NC_SERIAL_CLS.LINE_NUMBER = NCLINE_D.LINE_NUMBER)");
         queryBuff.append(" AND (NC_SERIAL_CLS.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT)");
         queryBuff.append(" AND (G_DISP_CODES.DIS_CODE = NCLINE_D.DISPOSITION)");
-        queryBuff.append(" AND (G_DISP_CODES.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT)");
+        queryBuff.append(" AND (G_DISP_CODES.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST))");
 //        if(!StringHelper.isNullorEmpty(lotCode)){
 //            queryBuff.append(" AND (NC_SERIAL_MASTER.LOT_CODE = :LOT_CODE)");
 //        } else {
@@ -363,6 +363,7 @@ public class NonconformanceLineDao extends BaseDAO {
         NativeQuery sqlQuery = session.createNativeQuery(queryBuff.toString());
         sqlQuery.setParameter("NCSN", ncsn);
         sqlQuery.setParameter("BUSINESS_UNIT", businessUnit);
+        sqlQuery.setParameter("BUSINESS_UNIT_LIST", businessUnitList);
 //        if(!StringHelper.isNullorEmpty(lotCode)){
 //            sqlQuery.setParameter("LOT_CODE", lotCode);
 //        }

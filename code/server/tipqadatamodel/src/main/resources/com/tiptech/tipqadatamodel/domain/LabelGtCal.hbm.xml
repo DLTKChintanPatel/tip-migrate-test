@@ -60,7 +60,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "LABEL_GT_CAL_PK" ON "LABEL_GT_CAL" ("LABEL_GT_CAL_ID")
+            CREATE UNIQUE INDEX "LABEL_GT_CAL_ID" ON "LABEL_GT_CAL" ("LABEL_GT_CAL_ID")
         </create>
         <drop></drop>
     </database-object>

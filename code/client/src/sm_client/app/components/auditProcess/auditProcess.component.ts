@@ -24,6 +24,10 @@ import { AuditSchedulingTypeRequestDTO } from '../../common/dataservice/dto/audi
 import { AmReverseAuditRequestDTO } from '../../common/dataservice/dto/amReverseAuditRequestDTO.model';
 import { AmTypeUpdateSaveRequestDTO } from '../../common/dataservice/dto/amTypeUpdateSaveRequestDTO.model';
 import { AmReportRequestDTO } from '../../common/dataservice/dto/amReportRequestDTO.model';
+import { copyLinkToClipboard } from '../../utils/clipboardUtils';
+import { auditIdentificationState } from './auditIdentification/auditIdentification.state';
+import { AuditListResultDTO } from '../../common/dataservice/dto/auditListResultDTO.model';
+import { ClipboardLinkParamsType } from '../../utils/utilTypes';
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -767,20 +771,13 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     copyToClipboard(): void {
-        let amRecord = this.domain.getSelectedListRow();
-        let link = window.location.href;
-        let split = link.split("/", 3);
-        let clipboardLink = "%http%//%url%/TipQAWeb/views/home.html?state=app.auditprocess.auditidentification&amsn=%amsn%&businessUnit=%bu%";
-        clipboardLink = clipboardLink.replace("%http%", split[0]);
-        clipboardLink = clipboardLink.replace("%url%", split[2]);
-        clipboardLink = clipboardLink.replace("%amsn%", amRecord.amsn.toString());
-        clipboardLink = clipboardLink.replace("%bu%", amRecord.businessUnit);
-        var textArea = document.createElement("textarea");
-        document.body.appendChild(textArea);
-        textArea.value = clipboardLink;
-        textArea.focus();
-        textArea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textArea);
+        const amRecord: AuditListResultDTO = this.domain.getSelectedListRow();
+        const params: ClipboardLinkParamsType = {
+            "state"        : auditIdentificationState.name,
+            "snKey"        : "amsn",
+            "snValue"      : amRecord.amsn.toString(),
+            "businessUnit" : amRecord.businessUnit
+        };
+        copyLinkToClipboard(params);
     }
 }

@@ -22,8 +22,8 @@ export class DmWhereUsedService {
             {
 				"id":	     'dmWhereUsedGrid1',
                 "alignment": 'center',
-                "dataField": 'atSn',
-                "caption":   lang['SEQUENCE_NUMBER']
+                "dataField": 'seqSuppNum',
+                "caption":   lang['SEQ_SUPP_NUM']
             },
             {
 				"id":	     'dmWhereUsedGrid2',
@@ -41,7 +41,8 @@ export class DmWhereUsedService {
 				"id":	     'dmWhereUsedGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang['REVISED_BY']
+                "caption":   lang['REVISED_BY'],
+                "cellTemplate": "revisedByViewTemplate",
             },
             {
 				"id":	     'dmWhereUsedGrid5',
@@ -66,6 +67,30 @@ export class DmWhereUsedService {
                 "alignment": 'center',
                 "dataField": 'linked',
                 "caption":   lang['LINKED']
+            },
+            {
+				"id":	     'dmWhereUsedGrid9',
+                "alignment": 'center',
+                "dataField": 'partAssetNum',
+                "caption":   lang['PART_ASSET_NUM']
+            },
+            {
+				"id":	     'dmWhereUsedGrid10',
+                "alignment": 'center',
+                "dataField": 'critTaskSerial',
+                "caption":   lang['CRIT_TASK_SERIAL']
+            },
+            {
+				"id":	     'dmWhereUsedGrid11',
+                "alignment": 'center',
+                "dataField": 'paramTypeCode',
+                "caption":   lang['PARAMETER_TYPE_CODE']
+            },
+            {
+				"id":	     'dmWhereUsedGrid12',
+                "alignment": 'center',
+                "dataField": 'attachBarName',
+                "caption":   lang['ATTACH_BAR_NAME']
             }
         ];
         return columns;

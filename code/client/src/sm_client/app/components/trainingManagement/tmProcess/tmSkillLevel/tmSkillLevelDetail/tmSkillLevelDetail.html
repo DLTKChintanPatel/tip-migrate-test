@@ -103,7 +103,7 @@
                             </fieldset>
                         </div>   
                         <div class="col-md-3">
-                            <label >{{vari[0].FREQUENCY}} </label> <input id='tmSkillLevelDetail17' type="text" validate-number class="form-control" [(ngModel)]="domain.currentSelectedRecord.frequency" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].FREQUENCY, 'Frequency', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:15')">
+                            <label >{{vari[0].FREQUENCY}} </label> <input id='tmSkillLevelDetail17' type="text" maxlength="9" validate-number class="form-control" [(ngModel)]="domain.currentSelectedRecord.frequency" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].FREQUENCY, 'Frequency', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:15')">
                         </div>   
                     </div>
                     <div class="row">

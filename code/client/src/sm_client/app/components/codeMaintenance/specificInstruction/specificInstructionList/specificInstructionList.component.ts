@@ -46,7 +46,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
     specificInstructionGridHelper: any;
     
     constructor(specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter) {
-        super("specificinstructionlist", angularDataService, specificInstructionDomain, uiRouter,  tipSharedService, mdManufacturingPlanDomain);
+        super("specificinstructionlist", angularDataService, specificInstructionDomain, uiRouter,  tipSharedService, mdManufacturingPlanDomain, specificInstructionListService);
         super.activate();
         this.specificInstructionListService = specificInstructionListService;
         this.angularDataService = angularDataService;
@@ -101,12 +101,11 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
         });
 
         this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
-            this.domain.clearDomain();
-            this.domain.operationStepsLoaded = false;
-            this.getOperationStepsOfRoutingUnderMFGPlan();
-            this.domain.goToFormViewWithSingleInst = true;
-            this.loadData();
-        
+            this.performPostNavigationOperationOnMfgPlan();
+        });
+
+        this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
+            this.performPostNavigationOperationOnMfgPlan();
         });
 
         this.subscribeToEventQueueService(this.domain, 'CURRENT_OPERATION_SWITCH_TOGGLED', () => {
@@ -135,6 +134,15 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
       this.specificInstructionGridHelper = new GridHelper(this.angularDataService, this.specificInstructionListGridContainer, this.specificInstructionListGenericName, this.specificInstructionListGridComponent.getGridInstance());
       this.loadData();   
     }
+
+    performPostNavigationOperationOnMfgPlan() {
+        this.domain.clearDomain();
+        this.domain.operationStepsLoaded = false;
+        this.getOperationStepsOfRoutingUnderMFGPlan();
+        this.domain.goToFormViewWithSingleInst = true;
+        this.loadData();
+    }
+
     canEditSpecificInstruction() {
         return !(
             this.domain.accessType != 'E' ||
@@ -149,7 +157,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
     loadData() {
         if (this.isInMfgPlanSpecificInstruction()) {
             if (this.domain.specificInstructionGridData && this.domain.specificInstructionGridData.length < 1) {
-                this.getSpecificInstructionForPlan();
+                this.getSpecificInstructionForPlan("List",this);
             } else {
                 this.filterSpecInstGrid();
             }
@@ -171,33 +179,6 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
         this.specificInstrucionListGridConfig = this.listGetGridConfig();
     }
 
-    getSpecificInstructionForPlan() {
-        if (this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit == null) {
-            return;
-        }
-        let params = {
-            "planNumber":   this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
-            "planRevision": this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
-            "businessUnit": this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit,
-            "rStatus":      "A"
-        };
-        this.specificInstructionListService.getSpecificInstructiosForPlan(params).subscribe(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (data.specificInstructionList) {
-                    this.domain.specificInstructionGridData = data.specificInstructionList;
-                } else {
-                    this.domain.specificInstructionGridData = [];
-                }
-                this.mapSource = new DataSource({
-                    "store":    this.domain.specificInstructionGridData.slice(),
-                    "paginate": false
-                });
-                this.filterSpecInstGrid(true);
-            }
-        });
-    }
 
     listGetGridConfig() {
         //Load default config from Grid Component
@@ -388,7 +369,9 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 this.specificInstructionGridData = this.domain.specificInstructionGridData.filter(record => (
                     record.operationCode == this.domain.selectedStep.operationCode &&
                     record.partNumber == this.domain.snSetupObj.substPartNumber &&
-                    record.workOrder == this.domain.snSetupObj.substWorkOrder
+                    record.workOrder == this.domain.snSetupObj.substWorkOrder &&
+                    (record.stepOrder ==  this.domain.selectedStep.stepOrder || isNullOrEmpty(record.stepOrder)) && 
+                    (record.stepOrderSub ==  this.domain.selectedStep.stepOrderSub || isNullOrEmpty(record.stepOrderSub))
                 ));
             }
 

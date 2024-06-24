@@ -14,16 +14,16 @@ import java.util.List;
  */
 public class SupplierNameResponseDTO extends BaseDTO {
     
-    private String SupplierName;
+    private String supplierName;
     private String businessUnit;
     private List<String> siteCodeList;
 
     public String getSupplierName() {
-        return SupplierName;
+        return supplierName;
     }
 
     public void setSupplierName(String SupplierName) {
-        this.SupplierName = SupplierName;
+        this.supplierName = SupplierName;
     }
 
     public String getBusinessUnit() {
@@ -44,7 +44,7 @@ public class SupplierNameResponseDTO extends BaseDTO {
 
     @Override
     public String toString() {
-        return "SupplierNameResponseDTO{" + "SupplierName=" + SupplierName + ", businessUnit=" + businessUnit + ", siteCodeList=" + siteCodeList + '}';
+        return "SupplierNameResponseDTO{" + "SupplierName=" + supplierName + ", businessUnit=" + businessUnit + ", siteCodeList=" + siteCodeList + '}';
     }
     
     

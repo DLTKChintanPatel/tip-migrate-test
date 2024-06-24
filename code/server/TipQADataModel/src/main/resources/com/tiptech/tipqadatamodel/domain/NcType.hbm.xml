@@ -1992,6 +1992,9 @@
         <property name="validateAssignedToDueDateWcl" type="string">
             <column length="1" name="VALIDATE_ASSIGNED_TO_DUE_DATE_WCL"  default="'F'" not-null="true"/>
         </property>
+        <property name="dfltCustomerReportableVal" type="string">
+            <column length="1" name="DFLT_CUSTOMER_REPORTABLE_VAL"  default="'T'" not-null="true"/>
+        </property>
     </class>
 
   <database-object>

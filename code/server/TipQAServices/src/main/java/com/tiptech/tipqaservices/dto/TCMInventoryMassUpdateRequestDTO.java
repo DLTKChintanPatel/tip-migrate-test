@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -43,6 +44,13 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date manufactureDate;
+    private BigDecimal newRemainingContainerQty;
+    private BigDecimal remainingContainerQtyUpdate;
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
+    private Date newStorageLifeExpirationDate;
+    private Long newRemainingHandlingLifeMinutes;
+    private Long remainingHandlingLifeMinutesUpdate;
 
     public String getNewInvnStatus(){
         return newInvnStatus;
@@ -162,5 +170,45 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
 
     public void setManufactureDate(Date manufactureDate) {
         this.manufactureDate = manufactureDate;
+    }
+
+    public BigDecimal getNewRemainingContainerQty() {
+        return newRemainingContainerQty;
+    }
+
+    public void setNewRemainingContainerQty(BigDecimal newRemainingContainerQty) {
+        this.newRemainingContainerQty = newRemainingContainerQty;
+    }
+
+    public BigDecimal getRemainingContainerQtyUpdate() {
+        return remainingContainerQtyUpdate;
+    }
+
+    public void setRemainingContainerQtyUpdate(BigDecimal remainingContainerQtyUpdate) {
+        this.remainingContainerQtyUpdate = remainingContainerQtyUpdate;
+    }
+
+    public Date getNewStorageLifeExpirationDate() {
+        return newStorageLifeExpirationDate;
+    }
+
+    public void setNewStorageLifeExpirationDate(Date newStorageLifeExpirationDate) {
+        this.newStorageLifeExpirationDate = newStorageLifeExpirationDate;
+    }
+
+    public Long getNewRemainingHandlingLifeMinutes() {
+        return newRemainingHandlingLifeMinutes;
+    }
+
+    public void setNewRemainingHandlingLifeMinutes(Long newRemainingHandlingLifeMinutes) {
+        this.newRemainingHandlingLifeMinutes = newRemainingHandlingLifeMinutes;
+    }
+
+    public Long getRemainingHandlingLifeMinutesUpdate() {
+        return remainingHandlingLifeMinutesUpdate;
+    }
+
+    public void setRemainingHandlingLifeMinutesUpdate(Long remainingHandlingLifeMinutesUpdate) {
+        this.remainingHandlingLifeMinutesUpdate = remainingHandlingLifeMinutesUpdate;
     }
 }

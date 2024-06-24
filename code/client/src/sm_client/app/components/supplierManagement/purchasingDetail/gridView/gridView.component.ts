@@ -75,11 +75,8 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         this.subscribeToEventQueueService(this.domain, 'RECORD_DELETED', () => {
             self.createMapSource();
         });
-        $log.info('gvc:poLineList-' + this.purchasingDetailService.poLineList.length);
-        if ( !this.purchasingDetailService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.purchasingdetail") ) {
-            $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.size);
-            this.purchasingDetailService.getDefaultPurchaseData(this.angularDataService.getUser().getUserData());
-        }
+        console.log('gvc:poLineList-' + this.purchasingDetailService.poLineList.length);
+        
         this.createMapSource();
         this.purchasingDetailService.firstLoad = true;
         this.purchasingDetailService.shipFirst = false;
@@ -142,12 +139,13 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
             $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
+
             if (self.purchasingDetailService.poLineList && self.purchasingDetailService.poLineList.length > 0) {
                 if (self.purchasingDetailService.firstLoad) {
                     self.purchasingDetailService.firstLoad = false;
                     self.purchasingDetailService.sortedFilteredGpoLineList = self.mapSource.store() ? (self.mapSource.store() as any)._array : [];
                     let keys = e.component.getSelectedRowKeys();
-                    if ( keys.length == 0 && (!self.purchasingDetailService.origPoLine || lodash.isEqual(self.purchasingDetailService.origPoLine, {}))) {
+                    if ( keys.length == 0 && (!self.purchasingDetailService.origPoLine || lodash.isEqual(self.purchasingDetailService.origPoLine, {}))) { 
                         self.purchasingDetailService.opLineIndex = 0;
                         self.purchasingDetailService.origPoLine = self.purchasingDetailService.sortedFilteredGpoLineList[0];
                         e.component.selectRowsByIndexes([0]);
@@ -188,7 +186,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
                 // this.gridViewService.currentRecordIndex = this.gridViewService.poLineList.indexOf(e.selectedRowsData[0]);
                 if (gridDoubleClick(e)) {
                     $log.info("onRowClick gridDoubleClick: ", e);
-                    this.updateHeaderSection(e.data);
+                    this.purchasingDetailService.updateHeaderSection(e.data);
                     this.purchasingDetailService.opLineIndex = self.purchasingDetailService.sortedFilteredGpoLineList.findIndex( (rec) => {
                         return rec.riPoLineItemPk == e.data.riPoLineItemPk;
                     });
@@ -212,7 +210,6 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
                 self.purchasingDetailService.opLineIndex = self.purchasingDetailService.sortedFilteredGpoLineList.findIndex((row) => row.riPoLineItemPk == e.selectedRowsData[0].riPoLineItemPk);
             } else {
                 this.massUpdateDisabled = true;
-                self.clearGridSelection();
             }
         };
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
@@ -246,16 +243,6 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         this.dataGrid.getGridInstance().refresh();
     }
 
-    updateHeaderSection(rowData) {
-        if(rowData) {
-            this.purchasingDetailService.opLineIndex = this.purchasingDetailService.sortedFilteredGpoLineList.findIndex((row) => rowData && row.riPoLineItemPk == rowData.riPoLineItemPk);
-            this.purchasingDetailService.purchaseData.poNumber = rowData.poNumber;
-            this.purchasingDetailService.purchaseData.releaseNumber = rowData.releaseNumber;
-            this.purchasingDetailService.purchaseData.poLine = rowData.poLine;
-            //this.gridViewService.purchaseData.shipmentNumber = rowData.shipmentNumber;
-            this.purchasingDetailService.purchaseData.businessUnit = rowData.businessUnit;
-        }
-    }
 
     updatePOLines() {
         this.massUpdateRecords = [];
@@ -336,12 +323,11 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         let dataGrid = this.dataGrid.getGridInstance();
         this.purchasingDetailService.origPoLine = this.purchasingDetailService.sortedFilteredGpoLineList[this.purchasingDetailService.opLineIndex];
         if (this.purchasingDetailService.origPoLine) {
-            this.updateHeaderSection(this.purchasingDetailService.origPoLine);
+            this.purchasingDetailService.updateHeaderSection(this.purchasingDetailService.origPoLine);
             setTimeout(() => {
                 dataGrid.selectRows([this.purchasingDetailService.origPoLine],false);
                 GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.purchasingDetailService.opLineIndex, this.purchasingDetailService.origPoLine);
-            }, 800);
-            
+            }, 200);
         }
     }
 
@@ -366,6 +352,5 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
             }
         }
         this.changeSelectedRow();
-        this.selectPOLine(this.purchasingDetailService.origPoLine);
-    }
+    }  
 }

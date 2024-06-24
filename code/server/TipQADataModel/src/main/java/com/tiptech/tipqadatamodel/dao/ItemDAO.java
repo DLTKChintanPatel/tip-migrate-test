@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.as9102form1DTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1064,15 +1065,19 @@ public class ItemDAO extends BaseDAO {
     public List<GWorkOrdersPickList> getPickListValues( Session session, String workOrder, String llPartNumber, String llComponentBomConfigID, List<String> businessUnits) {
         logger.debug("workOrder: " + workOrder);
         List<QueryCondition> conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupConditionsList = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         conditions.add(new QueryCondition(ConditionType.EQ, "component", llPartNumber));
         if(!isNullorEmpty(llComponentBomConfigID)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "llComponentBomConfigId", llComponentBomConfigID));
+            GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+            groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "hostMrpType", EnumTypes.MRP_TYPE.DELTEK.getValue()));
+            groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "llComponentBomConfigId", llComponentBomConfigID));
+            groupConditionsList.add(groupQueryCondition);
         }
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        List<GWorkOrdersPickList> gWorkOrdersPickListList = queryList(GWorkOrdersPickList.class, conditions, session);
+        List<GWorkOrdersPickList> gWorkOrdersPickListList = queryList(GWorkOrdersPickList.class, conditions, session, null, groupConditionsList);
         return gWorkOrdersPickListList;
     }
 
@@ -1495,7 +1500,7 @@ public class ItemDAO extends BaseDAO {
         sql.append("    AND R_STATUS = :rStatus \n");
         sql.append("ORDER BY PART_NUMBER ASC \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && maxRecordCount > 0) {
-            sql.append("FETCH FIRST :numberOfRows ONLY \n");
+            sql.append("FETCH FIRST :numberOfRows ROWS ONLY \n");
         }
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("buList", buList);
@@ -2358,7 +2363,13 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER_EXT.WO_SN_SUFF_PATTERN, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER_EXT.SHELF_LIFE_CALC_DATE_TYPE \n");
+        sql.append("G_ITEM_MASTER_EXT.SHELF_LIFE_CALC_DATE_TYPE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.STORAGE_LIFE_DAYS, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.HANDLING_LIFE_MINUTES, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.HANDLING_LIFE_WARNING_MINUTES \n");
         cnt++;
         return cnt;
     }
@@ -3216,6 +3227,14 @@ public class ItemDAO extends BaseDAO {
             }
         }
 
+        if(!isNull(request.getHandlingLifeMinutes())) {
+            sql.append(" AND (G_ITEM_MASTER_EXT.HANDLING_LIFE_MINUTES = :handlingLifeMinutes)\n");
+        }
+
+        if(!isNull(request.getStorageLifeDays())) {
+            sql.append(" AND (G_ITEM_MASTER_EXT.STORAGE_LIFE_DAYS = :storageLifeDays)\n");
+        }
+
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -3528,6 +3547,14 @@ public class ItemDAO extends BaseDAO {
 
         if(!isNullorEmpty(request.getSegmentName())){
             query.setParameter( "segmentName", request.getSegmentName());
+        }
+
+        if(!isNull(request.getHandlingLifeMinutes())) {
+            query.setParameter( "handlingLifeMinutes",  request.getHandlingLifeMinutes());
+        }
+
+        if(!isNull(request.getStorageLifeDays())) {
+            query.setParameter( "storageLifeDays",  request.getStorageLifeDays());
         }
 
 //        query.setParameter("rStatus", request.getrStatus());

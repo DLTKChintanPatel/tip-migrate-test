@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -24,6 +25,8 @@ import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "gHostTransDispDAO")
 @Transactional
@@ -76,10 +79,13 @@ public class GHostTransDispDAO extends BaseDAO{
     }
 
     public GHostTransDisp getGHostTransDisp (Session session,long gHostTransPk, AgentInfoDTO agentInfo) {
+        GHostTrans gHostTrans = new GHostTrans();
+        gHostTrans.setGHostTransPk(gHostTransPk);
+
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "moduleCode","TCM"));
         conditions.add(new QueryCondition(ConditionType.EQ, "transtat","R"));
-        conditions.add(new QueryCondition(ConditionType.EQ, "gHostTransPk",gHostTransPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "gHostTrans",gHostTrans));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit",agentInfo.getBusinessUnit()));
         GHostTransDisp gHostTransDisp = querySingle(session, GHostTransDisp.class, conditions);
         return gHostTransDisp ;
@@ -169,5 +175,46 @@ public class GHostTransDispDAO extends BaseDAO{
         }
 
         return gHostTransDisp;
+    }
+
+    public Long getHostInspIdForD365(GHostTrans gHostTrans, String moduleType) throws Exception {
+        Long hostInspId = null;
+        Session session = null;
+        try {
+            session = sessionFactory.openSession();
+            StringBuilder sql = new StringBuilder(1024);
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                sql.append("SELECT \n");
+            }else{
+                sql.append("SELECT TOP 1 \n");
+            }
+            sql.append(" HOST_INSP_ID FROM G_HOST_TRANS ");
+            sql.append(" WHERE BUSINESS_UNIT = :businessUnit");
+            sql.append(" AND QA_ORDER_NUMBER = :qaOrderNumber");
+            sql.append(" AND HOST_INSP_ID is not null and HOST_INSP_ID > 0 ");
+            if(!StringHelper.isNullorEmpty(moduleType)) {
+                sql.append(" AND MODULE_CODE = :moduleType");
+            }
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                sql.append(" AND ROWNUM = 1 \n");
+            }
+            NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
+            sqlQuery.setParameter("businessUnit", gHostTrans.getBusinessUnit());
+            sqlQuery.setParameter("qaOrderNumber", gHostTrans.getQaOrderNumber());
+            if(!StringHelper.isNullorEmpty(moduleType)) {
+                sqlQuery.setParameter("moduleType", moduleType);
+            }
+            BigDecimal inspId = (BigDecimal) sqlQuery.uniqueResult();
+            hostInspId = !isNull(inspId) ? inspId.longValue(): null;
+        } catch (Exception ex) {
+            logger.error("GHostTransDispDAO.getHostInspIdForD365 Exception ", ex);
+            throw ex;
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+
+        return hostInspId;
     }
 }

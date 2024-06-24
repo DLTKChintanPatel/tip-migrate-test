@@ -150,7 +150,7 @@
             </div>
             <div class="col-sm-4">
                 <select type="text" class="form-control input-sm" id="supplierType" [(ngModel)]="record.supplierTypeObj"  (change)="valueChanged()" [disabled]="domain.viewOnly || !isScreenActive()" (focus)="helpModalListener(vari[0].SUPPLIER_TYPE, 'Supplier_Type', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:15')">
-                    <option *ngFor="let item of domain.supplierTypeList; trackBy: trackBySrVendorTypePk" [ngValue]="item">{{item.vendorTypeDesc}}</option>
+                    <option *ngFor="let item of domain.supplierTypeList; trackBy: trackBySrVendorTypePk" [ngValue]="item">{{item.vendorType}}/{{item.vendorTypeDesc}}</option>
                 </select>
             </div>
         </div>

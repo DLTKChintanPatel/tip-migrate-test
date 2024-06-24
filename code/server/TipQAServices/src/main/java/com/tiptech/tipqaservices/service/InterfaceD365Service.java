@@ -1,10 +1,12 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.D365AgentServiceName;
+import com.tiptech.tipqadatamodel.domain.D365ToQAOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
@@ -18,6 +20,9 @@ public class InterfaceD365Service extends InterfaceERPService {
     public SimpleDateFormat timeStampFormatterForHost = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
     public SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd");
     private final String OUT_BOUND_STRING_PREFIX = "api/services";
+    
+    @Autowired
+    D365AgentServiceName d365AgentServiceName;
 
     public D365RestService getD365RestService(AgentInfoDTO agentInfo) throws Exception {
         D365RestService restService = new D365RestService();
@@ -32,12 +37,43 @@ public class InterfaceD365Service extends InterfaceERPService {
     }
 
     public String getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE agentName, Date lastRanDate, AgentInfoDTO agentInfo) {
+        return getUrlForD365Agent(agentName, lastRanDate, agentInfo, false);
+    }
+
+    public String getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE agentName, Date lastRanDate, AgentInfoDTO agentInfo, boolean useOrgIdFilter){
+        return getUrlForD365Agent(agentName, lastRanDate, agentInfo, useOrgIdFilter, "dataAreaId");
+    }
+
+    public String getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE agentName, Date lastRanDate, AgentInfoDTO agentInfo, boolean useOrgIdFilter, String companyIdFieldName) {
         String url = getUrlForD365Agent(agentName, agentInfo);
-        return url.replace("%lastRanDate%", timeStampFormatter.format(lastRanDate));
+        url = url.replace("%lastRanDate%", timeStampFormatter.format(lastRanDate));
+        if(useOrgIdFilter) {
+            url = addOrganizationIDFilter(agentInfo.getInterfaceOptions().d365ToQAOptions, url, companyIdFieldName);
+        }
+        return url;
+    }
+
+    private String addOrganizationIDFilter(D365ToQAOptions d365ToQAOptions, String url, String companyIdFieldName) {
+        boolean isFirst = true;
+        String[] organizationIDs = d365ToQAOptions.companyID.split(";");
+        for (String organizationID: organizationIDs) {
+            if (isFirst) {
+                if(!url.contains("filter")){
+                    url = url + "&$filter=(";
+                } else {
+                    url = url + " and (";
+                }
+                isFirst = false;
+            } else {
+                url = url + " or ";
+            }
+            url = url + companyIdFieldName + " eq '" + organizationID + "'";
+        }
+        url = url + ")";
+        return url;
     }
 
     public String getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE agentName, AgentInfoDTO agentInfo) {
-        D365AgentServiceName d365AgentServiceName = new D365AgentServiceName();
         String agentUrl = "";
         switch (agentName) {
             case PERSONNEL:
@@ -98,7 +134,7 @@ public class InterfaceD365Service extends InterfaceERPService {
                 agentUrl = d365AgentServiceName.customer + "?sap-client=%SAP_CLIENT_ID%&$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' &";
                 break;
             case VENDOR:
-                agentUrl = "data/" + d365AgentServiceName.vendor + "?cross-company=true$filter=TTCreatedDateTime_VendTable gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.vendor + "?cross-company=true&$filter=TTModifiedDateTime_VendTable gt %lastRanDate%Z";
                 break;
             case PO_LINE:
                 agentUrl = d365AgentServiceName.POLine + "?sap-client=%SAP_CLIENT_ID%&$filter= Werks eq '%plantCode%' %companyCode% %purchaseTypeParam% and Eindt eq datetime'%lastRanDate%'&";
@@ -131,7 +167,8 @@ public class InterfaceD365Service extends InterfaceERPService {
                 agentUrl =  "data/" + d365AgentServiceName.TTTrackingNumberGroupEntity + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
                 break;
             case TRACKINGDIMENSIONGROUPS:
-                // the Modified_Date field is a virtual field, and MD does not allow filtering on virtual fields
+                // this API has no field dataAreaId
+                // TODO: the Modified_Date field is a virtual field, and MD does not allow filtering on virtual fields
                 agentUrl =  "data/" + d365AgentServiceName.TTTrackingDimensionGroups + "?cross-company=true"; // &$filter=Modified_Date gt %lastRanDate%Z
                 break;
             case INVENTORY:
@@ -164,6 +201,9 @@ public class InterfaceD365Service extends InterfaceERPService {
             case OPERATION:
                 agentUrl = "data/" + d365AgentServiceName.operationIn + "?cross-company=true&$filter=TTModifiedDateTime_RouteOprTable gt %lastRanDate%Z";
                 break;
+            case QUALITYASSOCIATIONENTITY:
+                agentUrl = "data/" + d365AgentServiceName.qualityAssociationEntity + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                break;
             case MATERIAL_TRANSACTIONS:
                 agentUrl = d365AgentServiceName.materialTransaction + "?sap-client=%SAP_CLIENT_ID%";
                 break;
@@ -171,7 +211,7 @@ public class InterfaceD365Service extends InterfaceERPService {
                 agentUrl = "data/" + d365AgentServiceName.productionOrderHeaders + "?cross-company=true&$filter=TTModifiedDateTime_ProdTable gt %lastRanDate%Z";
                 break;
             case PRODUCTION_BILL_OF_MAT_LINES:
-                agentUrl = "data/" + d365AgentServiceName.productionOrderBillOfMaterialLines + "?cross-company=true&$filter=TTModifiedDateTime_ProdTable gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.productionOrderBillOfMaterialLines + "?cross-company=true&$filter=TTModifiedDateTime_ProdBOM gt %lastRanDate%Z";
                 break;
             case PRODUCTION_ROUTE_OPERATIONS:
                 agentUrl = "data/" + d365AgentServiceName.productionOrderRouteOperations + "?cross-company=true&$filter=TTModifiedDateTime_ProdRoute gt %lastRanDate%Z";
@@ -219,10 +259,31 @@ public class InterfaceD365Service extends InterfaceERPService {
                 agentUrl = "data/" + d365AgentServiceName.purchaseOrderHeadersV2 + "?cross-company=true&$filter=TTModifiedDateTime_PurchTable gt %lastRanDate%Z";
                 break;
             case PURCHASE_ORDER_LINE_V2:
-                agentUrl = "data/" + d365AgentServiceName.purchaseOrderLinesV2 + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.purchaseOrderLinesV2 + "?cross-company=true&$filter=TTModifiedDateTime_PurchLine gt %lastRanDate%Z";
                 break;
             case TT_QUALITY_ASSOCIATION_ENTITY:
-                agentUrl = "data/" + d365AgentServiceName.tTQualityAssociationEntity + "?cross-company=true&$filter=TTModifiedDateTime_PurchLine gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.tTQualityAssociationEntity + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                break;
+            case TT_PURCHASE_RETURN_ORDER_HEADERS:
+                agentUrl = "data/" + d365AgentServiceName.tTPurchaseReturnOrderHeaders + "?cross-company=true&$filter=TTModifiedDateTime_PurchTable gt %lastRanDate%Z";
+                break;
+            case TT_PURCHASE_RETURN_ORDER_LINES:
+                agentUrl = "data/" + d365AgentServiceName.tTPurchaseReturnOrderLines + "?cross-company=true&$filter=TTModifiedDateTime_PurchLine gt %lastRanDate%Z";
+                break;
+            case TT_PURCHASE_ORDER_LINE_NOTES:
+                agentUrl = "data/" + d365AgentServiceName.tTPurchaseOrderLineNotes + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                break;
+            case OPERATION_OUT_CREATE:
+                agentUrl = OUT_BOUND_STRING_PREFIX + d365AgentServiceName.operationOutCreate;
+                break;
+            case OPERATION_OUT_UPDATE:
+                agentUrl = OUT_BOUND_STRING_PREFIX + d365AgentServiceName.operationOutUpdate;
+                break;
+            case OPERATION_OUT_ROUTE_CLOSE_STEP:
+                agentUrl = OUT_BOUND_STRING_PREFIX + d365AgentServiceName.operationOutRouteCloseStep;
+                break;
+            case OPERATION_OUT_WO_CLOSE:
+                agentUrl = OUT_BOUND_STRING_PREFIX + d365AgentServiceName.operationOutWoClose;
                 break;
             default:
                 break;

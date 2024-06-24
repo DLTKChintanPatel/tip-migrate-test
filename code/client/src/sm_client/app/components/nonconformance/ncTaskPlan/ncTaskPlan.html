@@ -48,6 +48,7 @@
                             [(value)]="taskPlanText"
                             [readOnly]="instructionReadOnly"
                             [height]="250"
+                            (click)="clickOnTaskPlanOrResultText()"
                         ></dx-html-editor>
                         <tip-attachment-bar #taskInsAttachment
                             [vari]="vari"
@@ -66,6 +67,7 @@
                             [(value)]="resultsText"
                             [readOnly]="resultReadOnly"
                             [height]="250"
+                            (click)="clickOnTaskPlanOrResultText()"
                         ></dx-html-editor>
                         <tip-attachment-bar #resultsAttachment
                             [vari]="vari"
@@ -195,7 +197,9 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="options.setValue($event.value)">
         </dx-text-box>
-        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        <i *ngIf="canEditAssignTo(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openPersonApprovalGroupModal(options.rowIndex)">
+        </i>
     </div>
 </ng-template>
 

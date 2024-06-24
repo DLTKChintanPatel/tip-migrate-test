@@ -2401,7 +2401,10 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("RI_TRANSACT.RI_TRANSACT_PK, \n");
         sql.append("RI_TRANSACT.SHELF_LIFE_EXPIRE, \n");
         sql.append("G_MANUFACTURER.MANUFACTURER_DESC, \n");  // 35
-        sql.append("RI_TRANSACT.INVENTORY_ITEM_NUMBER\n");
+        sql.append("RI_TRANSACT.INVENTORY_ITEM_NUMBER, \n");
+        sql.append("RI_TRANSACT.CUSTOM1, \n");
+        sql.append("RI_TRANSACT.CUSTOM2, \n");
+        sql.append("RI_TRANSACT.CUSTOM3 \n");
         sql.append("FROM RI_TRANSACT \n");
         sql.append("LEFT JOIN G_MANUFACTURER ON G_MANUFACTURER.MANUFACTURER = RI_TRANSACT.MANUFACTURER AND G_MANUFACTURER.BUSINESS_UNIT IN ( :businessUnits ) \n");
         sql.append("WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n");
@@ -2479,6 +2482,10 @@ public class ReceivingDAO extends BaseDAO {
             }
             dto.setManufacturerDesc((String)item[35]);
             dto.setInventoryItemNumber((String) item[36]);
+            dto.setCustom1((String)item[37]);
+            dto.setCustom2((String)item[38]);
+            dto.setCustom3((String)item[39]);
+
             return dto;
         } else {
             return null;
@@ -3807,8 +3814,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("	   GT_CAL_RECORD.GTSN \n");
         sql.append("FROM RI_RESULT_TOOL_USAGE \n");
         sql.append("LEFT JOIN AC_IDS ON ( \n");
-        sql.append("	RI_RESULT_TOOL_USAGE.LOGINID = AC_IDS.LOGINID AND \n");
-        sql.append("	RI_RESULT_TOOL_USAGE.BUSINESS_UNIT = AC_IDS.DFLT_BUSINESS_UNIT) \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.LOGINID = AC_IDS.LOGINID) \n");
         sql.append("LEFT JOIN GT_MASTER ON ( \n");
         sql.append("	RI_RESULT_TOOL_USAGE.TOOL_NUM = GT_MASTER.TOOL_NUM AND \n");
         sql.append("	RI_RESULT_TOOL_USAGE.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT) \n");

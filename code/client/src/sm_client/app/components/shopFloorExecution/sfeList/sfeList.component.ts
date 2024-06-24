@@ -638,6 +638,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 dataGrid.refresh();
                 dataGrid.deselectAll();
                 self.addCustomSegmentInGrid(queryType, data.customDataFields, dataGrid, self);
+                if(data.list.length === 0){
+                    this.domain.parentScope.clearScreen();
+                }
             }
             this.isExecutingQuery = false;
         });

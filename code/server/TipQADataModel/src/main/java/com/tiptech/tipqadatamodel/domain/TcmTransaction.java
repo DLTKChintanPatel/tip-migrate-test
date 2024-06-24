@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class TcmTransaction extends DomainBase {
@@ -61,6 +62,12 @@ public class TcmTransaction extends DomainBase {
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
+    private BigDecimal remainingContainerQty;
+    private Long remainingHandlingLifeMinutes;
+    private Long handlingLifeMinutes;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date handlingLifeExpirationDate;
 
     public TcmTransaction() {
     }
@@ -359,5 +366,36 @@ public class TcmTransaction extends DomainBase {
 
     public void setShelfLifeWipExpirationDate(Date shelfLifeWipExpirationDate) {
         this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
+    }
+    public BigDecimal getRemainingContainerQty() {
+        return remainingContainerQty;
+    }
+
+    public void setRemainingContainerQty(BigDecimal remainingContainerQty) {
+        this.remainingContainerQty = remainingContainerQty;
+    }
+
+    public Long getRemainingHandlingLifeMinutes() {
+        return remainingHandlingLifeMinutes;
+    }
+
+    public void setRemainingHandlingLifeMinutes(Long remainingHandlingLifeMinutes) {
+        this.remainingHandlingLifeMinutes = remainingHandlingLifeMinutes;
+    }
+
+    public Long getHandlingLifeMinutes() {
+        return handlingLifeMinutes;
+    }
+
+    public void setHandlingLifeMinutes(Long handlingLifeMinutes) {
+        this.handlingLifeMinutes = handlingLifeMinutes;
+    }
+
+    public Date getHandlingLifeExpirationDate() {
+        return handlingLifeExpirationDate;
+    }
+
+    public void setHandlingLifeExpirationDate(Date handlingLifeExpirationDate) {
+        this.handlingLifeExpirationDate = handlingLifeExpirationDate;
     }
 }

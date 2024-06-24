@@ -759,7 +759,7 @@ public class LoginController {
         ValidatePasswordResponseDTO response;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"GTfrmCheckInCustomer233", "GTfrmCheckInEmp233", "GTfrmCheckInSupplier233", "GTfrmTransferInEmp233", "GTfrmCheckOutCustomer233",
-        "GTfrmCheckOutEmp233","GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233", "GTfrmConsumableTransaction231", "GTfrmGtIssuedToUpdate233"};
+        "GTfrmCheckOutEmp233","GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233", "GTfrmConsumableTransaction1156", "GTfrmGtIssuedToUpdate233"};
         try{
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = userService.validatePassword(request);

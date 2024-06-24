@@ -21,6 +21,8 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.NCTypeTaskPLanTemplateRequestDTO;
 import com.tiptech.tipqaservices.dto.NCTypeTaskPLanTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
+import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanListDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanTemplateResponseDTO;
@@ -287,7 +289,9 @@ public class NonconformanceTaskService {
         } else {
             response.setNcRecord(ncRecord);
         }
-
+        if (response.getNcRecord() != null) {
+            response.getNcRecord().setAssignedToName(nonconformanceService.getLoginIdOrApprovalGroupDescription(response.getNcRecord().getNcWhoResp(), request.getBusinessUnit()));
+        }
         return response;
     }
     
@@ -367,6 +371,7 @@ public class NonconformanceTaskService {
                             ncRecord.setNcDateCls(dateUtils.getCurrentUTCDate());
                             ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "PROCESS", "", true, true);
                             // TODO: send email for NC Approved
+                            this.performClosingRitualsForLinkedRecords(ncRecord, businessUnitList);
                         }
                     } else {
                         errors.add(validDispCode.getMessage());
@@ -395,6 +400,12 @@ public class NonconformanceTaskService {
         }else{
             return ncResponse;
         }
+    }
+
+    private void performClosingRitualsForLinkedRecords(Nonconform ncRecord, List<String> businessUnitList) throws Exception {
+        NcProcessToNextStatusRequestDTO request = new NcProcessToNextStatusRequestDTO();
+        NcProcessToNextStatusResponseDTO response = new NcProcessToNextStatusResponseDTO();
+        this.nonconformanceService.performClosingRitualsForLinkedRecords(request, ncRecord, response, businessUnitList, false);
     }
     
     private void updateNcTaskPlanMemoText(NcTaskPlanDTO taskPlan) {

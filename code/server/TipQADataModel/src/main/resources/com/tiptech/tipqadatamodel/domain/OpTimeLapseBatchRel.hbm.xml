@@ -41,7 +41,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "OP_TIME_LAPSE_BATCH_REL001" ON "OP_TIME_LAPSE_BATCH_REL" ("SNSN", "OPERATION_TIME_LAPSE_DATA_PK")
+            CREATE  INDEX "OP_TIME_LAPSE_BATCH_REL001" ON "OP_TIME_LAPSE_BATCH_REL" ("SNSN", "OPERATION_TIME_LAPSE_DATA_PK")
         </create>
         <drop></drop>
     </database-object>

@@ -43,6 +43,9 @@ import { CmTaskPlan } from "../../common/dataservice/domain/cmTaskPlan.model";
 import { FlowOverParams, FlowOverService } from "../../sharedTools/flowOverService";
 import { ExtendedCaRecord } from "../correctiveAction/correctiveAction.domain";
 import { ModelTypes } from "../../types/tipBasicTypes";
+import { CmProcessToNextStatusRequestDTO } from "../../common/dataservice/dto/CmProcessToNextStatusRequestDTO.model";
+import { ApprovalGroupRequestDTO } from "../../common/dataservice/dto/approvalGroupRequestDTO.model";
+import { GApprGroupsToLoginRel } from "../../common/dataservice/domain/gApprGroupsToLoginRel.model";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -110,6 +113,15 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     thisContext: any;
     reassignmentSiteCode: string;
     reassignmentSupplier: string;
+    nextStatusAssignee: string;
+    loginIdGridData: GApprGroupsToLoginRel[];
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    loginIdGridHelper: GridHelper;
+    assignToTemp: string;
+    forceLoginidUse: boolean;
+    isCreateApprovalGroup: boolean;
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
     @ViewChild(TipLinkedCaCreationPromptComponent) set linkedCaCreationPromptInit(element: TipLinkedCaCreationPromptComponent) {
         this.linkedCaCreationPrompt.componentSetter(element);
@@ -118,6 +130,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     @ViewChild(CmSubscriptionComponent) set cmSubscriptionComponentInit(element: CmSubscriptionComponent) {
         this.cmSubscriptionComponent.componentSetter(element);
     }
+    @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
 
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public flowOverService: FlowOverService) {
@@ -134,7 +147,9 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         }
         this.cmTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CHANGE_MANAGEMENT_TYPE_LIST_GRID_CONTAINER;
         this.cmTypeListConfigGenericName = GRID_CONTAINERS_GENERIC_NAMES.CHANGE_MANAGEMENT_TYPE_LIST_GRID_GENERIC_NAME;
-
+        this.loginIdContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_APPROVAL_GRID_CONTAINER;
+        this.loginIdGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_APPROVAL_GENERIC_NAME;
+        this.forceLoginidUse = false;
         
         this.subscribeToEventQueueService(this.domain, "PROCESS_TO_NEXT_STATUS", () => {
             this.process();
@@ -146,9 +161,11 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     ngAfterViewInit(): void {
-        this.cmTypeListGridHelper = new GridHelper(this.angularDataService, this.cmTypeListGridContainer, this.cmTypeListConfigGenericName, this.cmTypeGrid.getGridInstance())
+        this.cmTypeListGridHelper = new GridHelper(this.angularDataService, this.cmTypeListGridContainer, this.cmTypeListConfigGenericName, this.cmTypeGrid.getGridInstance());
+        this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
         this.cmTypeListGridConfig = this.getCmTypeListGridConfig();
-        this.setEditorConfigDocRev()
+        this.setEditorConfigDocRev();
+        this.auditTrailComponent.loadComponent();
     }
 
     showAuditTrail(): void {
@@ -416,22 +433,20 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             })
     }
 
-    approvalGroupFindFormGridClickOK(approvalOrLoginId: string): void {
-        if (this.nextTaskAfterApprovalGroupFindFormClickOk == "PROCESS") {
-            this.process(approvalOrLoginId);
-            this.nextTaskAfterApprovalGroupFindFormClickOk = "";
-        }
-    }
-
-    process(approvalOrLoginId?: string){
+    process(){
         if(this.domain.cmData.cmRecord && this.domain.cmData.cmRecord.cmsn){
-            this.getCmTaskPlanGridAndValidate(approvalOrLoginId);
+            this.getCmTaskPlanGridAndValidate();
         }else{
-            this.processToNextStatus(approvalOrLoginId);
+            this.forceLoginidUse = false;
+            if(this.domain.getCmRecord() && this.domain.getCmRecord().cmStatus == 'WP') {
+                this.processToNextCmStatus();
+            } else {
+                this.processToNextStatus();
+            }
         }
     }
 
-    getCmTaskPlanGridAndValidate(approvalOrLoginId?:string){
+    getCmTaskPlanGridAndValidate(){
             let params: CmTaskPlanListRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "cmsn":         this.domain.cmData.cmRecord.cmsn
@@ -443,13 +458,13 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 } else {
                     this.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [];
                     this.domain.cmTaskPlanGridData = this.cmTaskPlanGridData;
-                    this.validateDueDateAssignedToforTaskCode(approvalOrLoginId);
+                    this.validateDueDateAssignedToforTaskCode();
                 }
             });
         
     }
 
-    validateDueDateAssignedToforTaskCode(approvalOrLoginId? : string){
+    validateDueDateAssignedToforTaskCode(){
         let validationMessage = "";
 	    let dateAndAssgnToList:any[] = [];
 	    let dateList:any[] = [];
@@ -489,12 +504,114 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         {
             this.tipSharedService.messageDialogBoxService.show(validationMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }else if(isNullOrEmpty(validationMessage)){
-            this.processToNextStatus(approvalOrLoginId);
+            this.forceLoginidUse = false;
+            if(this.domain.getCmRecord().cmStatus == 'WP') {
+                this.processToNextCmStatus();
+            } else {
+                this.processToNextStatus();
+            }
         }
 
     }
 
-    processToNextStatus(approvalOrLoginId?: string): void {
+    processToNextCmStatus (): void {
+        let self = this;
+        let params: CmProcessToNextStatusRequestDTO = {
+            "cmsn":                       this.domain.getCmRecord().cmsn,
+            "businessUnit":               this.userData.businessUnit,
+            "isCreateApprovalGroup":      false,
+            "loginId":                    this.userData.loginId
+        };
+        this.changeManagementService.getNextStatusAssignTo( params ).subscribe( data => {
+            if ( data.message ) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if ( data.approvalGroup && data.approvalGroup.length > 0 ) {
+                    self.nextStatusAssignee = data.approvalGroup;
+                    let approvalDataParams: ApprovalGroupRequestDTO = {
+                        "businessUnit":  self.userData.businessUnit,
+                        "approvalGroup": self.nextStatusAssignee,
+                        "module": "CM",
+                        "appliesToApprovalOnly": true
+                    };
+                    self.changeManagementService.checkApprForceLoginId( approvalDataParams )
+                        .subscribe( result => {
+                            if ( result.message ) {
+                                this.messageDialogBoxService.show(this.getVariMessage(result.message), MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                self.loginIdGridData = result.loginIdList;
+                                if ( self.loginIdGridData && self.loginIdGridData.length > 0 ) {
+                                    self.loginIdGridConfig = self.getLoginIdGridConfig();
+                                    showModal("#loginIdModal");
+                                } else {
+                                    self.domain.getCmRecord().cmWhoResp = result.approvalGroup;
+                                    self.processToNextStatus();
+                                }
+                            }
+                        } );
+                    
+                } else {
+                    self.processToNextStatus();
+                }
+            }
+        } );
+    }
+
+    loginIdModalClickOk (): void {
+        this.domain.getCmRecord().cmWhoResp = this.assignToTemp;
+        this.forceLoginidUse = true;
+        hideModal("#loginIdModal");
+        this.processToNextStatus();
+    }
+
+    loginIdModalClickCancel (): void {
+        this.assignToTemp = null;
+        hideModal("#loginIdModal");
+    }
+
+    getLoginIdGridConfig (): TipGridConfig<GApprGroupsToLoginRel> {
+        let gridConfig: TipGridConfig<GApprGroupsToLoginRel> = GridComponent.getGridDefaultConfig(this.loginIdContainer); //Load default config from Grid Component
+        gridConfig.columns = this.changeManagementService.getLoginIdGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            let dataGrid = this.loginIdDataGrid.getGridInstance();
+            let keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( [0] );
+                this.setData( e.component.getSelectedRowsData(  )[0] );
+            } else {
+                this.setData( e.component.getSelectedRowsData(  )[0] );
+            }
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick getLoginIdGridConfig', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    setData ( data: GApprGroupsToLoginRel ) {
+        if ( !lodash.isEmpty(data) ) {
+            this.assignToTemp = data.loginid;
+        }
+    }
+
+    processToNextStatus(): void {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.requireGroupForProcess = false;
             let cmsn = this.domain.getCmRecord().cmsn;
@@ -504,24 +621,28 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 "cmsn":              cmsn,
                 "businessUnit":      this.userData.businessUnit,
                 "conditions":        this.getListQueryConditions(),
-                "approvalOrLoginId": approvalOrLoginId,
+                "cmWhoResp": this.domain.getCmRecord().cmWhoResp,
+                "forceLoginidUse": this.forceLoginidUse,
                 ...reassignInfoForProcess
             };
             this.changeManagementService.processToNextStatus(params).subscribe(data => {
                 if (data.validationFailed) {
                     this.handleProcessValidationErrors(data.message);
                 } else if (data.approvalOrLoginIdRequired) {
-                    this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getCmRecord().cmSupplier, this.domain.getCmRecord().siteCode, true, true, true);
+                    this.thisContext = this;
+                    let cmStatus = this.domain.getCmRecord().cmStatus;
+                    let isApproval = cmStatus == "WP";
                     this.reassignFindFormSettings = {
-                        fromModule: "SINGLE_LOGIN_OR_APPROVAL_GROUP",
+                        fromModule: "CM_APPROVAL",
                         approvalOnly: false,
                         supplierRestObj
                     }
                     this.reassignFindForm
                         .loadComponent()
                         .then(element => {
-                            element.showPersonApprovalFindForm(false);
+                            this.isCreateApprovalGroup = data.approvalOrLoginIdRequired;
+                            element.showPersonApprovalFindForm(false, null, isApproval);
                         })
                 } else if (data.message) {
                     let message = data.message;
@@ -540,6 +661,32 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         });
     }
 
+    createCMApprovalGroup ( newWhoResp: string, approvalGroup: string ): void {
+        if ( !lodash.isEmpty(newWhoResp) ) {
+            let reassignInfoForProcess = this.getReassignInfoForProcess();
+            let params: CmProcessStatusRequestDTO = {
+
+                "cmsn":                       this.domain.getCmRecord().cmsn,
+                "businessUnit":               this.userData.businessUnit,
+                "approvalOrLoginId":          approvalGroup,
+                "cmWhoResp":                 newWhoResp,
+                "isCreateApprovalGroup":      true,
+                ...reassignInfoForProcess
+            };
+            this.changeManagementService.processToNextStatus(params).subscribe(data => {
+                let message = data.message;
+                if ( message ) {
+                    this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.saveDataCompleted(data.cmData, data.cmListRow, false);
+                    this.domain.doNotCheckRecordLockStatus = true;
+                    this.domain.dispatchEvent( "CM_RECORD_CHANGED" );
+                    this.navigateToTabBasedOnStatus();
+                }
+            })
+        }
+    }
+
     saveChanges(): void {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.dispatchEvent( "SAVE_CM" );
@@ -548,12 +695,10 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     cancelChanges(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            this.domain.setIsCmCreating(false);
-            this.domain.setIsCmUpdating(false);
+            this.resetEditFlags();
             if (!objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
-                this.domain.setIsCmCreating(false);
-                this.domain.setIsCmUpdating(false);
+                this.resetEditFlags();
             } else {
                 this.setCmDataInScreen(this.getEmptyCmData());
                 this.uiRouter.stateService.go('app.changemanagement.cmlist');
@@ -696,6 +841,9 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.reassignmentSupplier = cmRecord.cmSupplier;
                     this.reassignmentSiteCode = cmRecord.siteCode;  
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(cmRecord.cmSupplier, cmRecord.siteCode, true, true, true);
+                    let cmStatus = this.domain.getCmRecord().cmStatus;
+                    let isApproval = cmStatus == "WA";
+                    this.isCreateApprovalGroup = false;
                     this.reassignFindFormSettings = {
                         fromModule: "CM",
                         parentType: cmType,
@@ -704,10 +852,11 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
                     this.reassignFindForm.loadComponent()
                         .then(element => {
-                            element.openReassignModal(false, supplierRestObj);
+                            element.openReassignModal(false, supplierRestObj, isApproval);
                         })
                 }
             });
+            this.subscribeCmRecord();
         }
     }
 

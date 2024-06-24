@@ -26,6 +26,16 @@ public class GDmCustomerRel extends DomainBase {
 
     private String notification;
 
+    private long dmsn;
+
+    public long getDmsn() {
+        return dmsn;
+    }
+
+    public void setDmsn(long dmsn) {
+        this.dmsn = dmsn;
+    }
+
     public String getCustomer() {
         return customer;
     }
@@ -43,21 +53,17 @@ public class GDmCustomerRel extends DomainBase {
         this.dmDocumentPk = dmDocumentPk;
         this.siteId = siteId;
         this.businessUnit = businessUnit;
-        this.gDmCustomerRelId = new GDmCustomerRelId();
-        this.gDmCustomerRelId.setgCustomerPk(gCustomerPk);
-        this.gDmCustomerRelId.setDmDocumentPk(dmDocumentPk);
+        this.gDmCustomerRelId = new GDmCustomerRelId(gCustomerPk, dmDocumentPk);
     }
 
-    public GDmCustomerRel(long gDmCustomerRelPk, long dmDocumentPk, long siteId, String businessUnit, String whoModified, Date dateModified) {
-        this.gCustomerPk = gDmCustomerRelPk;
+    public GDmCustomerRel(long gCustomerPk, long dmDocumentPk, long siteId, String businessUnit, String whoModified, Date dateModified) {
+        this.gCustomerPk = gCustomerPk;
         this.dmDocumentPk = dmDocumentPk;
         this.siteId = siteId;
         this.businessUnit = businessUnit;
         this.whoModified = whoModified;
         this.dateModified = dateModified;
-        this.gDmCustomerRelId = new GDmCustomerRelId();
-        this.gDmCustomerRelId.setgCustomerPk(gDmCustomerRelPk);
-        this.gDmCustomerRelId.setDmDocumentPk(dmDocumentPk);
+        this.gDmCustomerRelId = new GDmCustomerRelId(gCustomerPk, dmDocumentPk);
     }
 
     public GDmCustomerRelId getgDmCustomerRelId() {
@@ -66,8 +72,8 @@ public class GDmCustomerRel extends DomainBase {
 
     public void setgDmCustomerRelId(GDmCustomerRelId gDmCustomerRelId) {
         this.gDmCustomerRelId = gDmCustomerRelId;
-        this.gCustomerPk = gDmCustomerRelId.getgCustomerPk();
-        this.dmDocumentPk = gDmCustomerRelId.getDmDocumentPk();
+        this.gCustomerPk = gDmCustomerRelId.getgCustomer().getGCustomerPk();
+        this.dmDocumentPk = gDmCustomerRelId.getDmDocument().getDmDocumentPk();
     }
 
     public long getgCustomerPk() {
@@ -76,7 +82,7 @@ public class GDmCustomerRel extends DomainBase {
 
     public void setgCustomerPk(long gCustomerPk) {
         this.gCustomerPk = gCustomerPk;
-        this.gDmCustomerRelId.setgCustomerPk(gCustomerPk);
+        this.gDmCustomerRelId.getgCustomer().setGCustomerPk(gCustomerPk);
     }
     
     public long getDmDocumentPk() {
@@ -85,7 +91,7 @@ public class GDmCustomerRel extends DomainBase {
 
     public void setDmDocumentPk(long dmDocumentPk) {
         this.dmDocumentPk = dmDocumentPk;
-        this.gDmCustomerRelId.setDmDocumentPk(dmDocumentPk);
+        this.gDmCustomerRelId.getDmDocument().setDmDocumentPk(dmDocumentPk);
     }
 
     public long getSiteId() {

@@ -8,7 +8,7 @@ import { ColumnSrcType, QueryBuilderConfig, QueryBuilderQueryType, QueryBuilderR
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import $log from 'hlog';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
-import lodash, { forEach } from 'lodash';
+import lodash from 'lodash';
 import { showModal, showTab, hideTab} from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
@@ -44,7 +44,7 @@ import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../common/fin
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { DmCategoryFindFormComponent, DmCategoryFindFormEvent } from "../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component";
 import { KeywordFindFormComponent, KeywordFindFormEvent } from "../../common/findFormAngular/keywordFindForm/keywordFindForm.component";
 import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
@@ -58,6 +58,7 @@ import { ReassigneeFindFormComponent, ReassignFindFormPersonApprovalEvent } from
 import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
 
 
 @Component({
@@ -73,6 +74,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     @Output() clearQuery = new EventEmitter();
     @Output() query = new EventEmitter<QueryParamsType>();
     @Output() barCodeHandle = new EventEmitter();
+    @Output() assetTypeChanged = new EventEmitter();
 
 	@ViewChild('deleteQueryModal', { static: false }) deleteQueryModal: ElementRef;
 	@ViewChild('quickFindTab', { static: false }) quickFindTabElement: ElementRef;
@@ -114,6 +116,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     @ViewChild(WorkShiftFindFormComponent) workShiftFindFormComponent: WorkShiftFindFormComponent; 
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent; 
     @ViewChild(ProcessFindFormComponent) processFindFormComponent: ProcessFindFormComponent; 
+    @ViewChild(CommodityFindFormComponent) commodityCodeFindFormComponent : CommodityFindFormComponent;
     //Find form component view child - end
 
     messageDialogBoxService: MessageDialogBoxService;
@@ -172,6 +175,15 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     findElementMulti: boolean;
     findFormModuleType: string;
     scope: QueryBuilderComponent;
+
+    // Constants
+    readonly RI_CUSTOM_FIELD_IDS: Map<string, number> = new Map([
+        ["CUSTOM1", 1430],
+        ["CUSTOM2", 1431],
+        ["CUSTOM3", 1432]
+    ]);
+    
+    
 	
     constructor(uiRouter : UIRouter, tipSharedService: TipSharedService, 
             messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
@@ -320,7 +332,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
         element = this.lookUpUIElementById.get(-2);
         condition.operationValue = element.dataSource[element.bindValue];
-
         let op: QueryOperationType = this.getOpById(condition.operationValue as string);
         if (op && op.valueAllowed == "T") {
             element = this.lookUpUIElementById.get(-1);
@@ -521,7 +532,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         return list.map(item => {
             let newCriteria: QueryFieldType = {
                 "id":           item.id,
-                "name":         this.getVariMessage(item.displayKey),
+                "name":         this.isRiCustomField(item.id) ? item.displayKey : this.getVariMessage(item.displayKey),
                 "group":        this.getVariMessage(item.groupingKey),
                 "qOpGroupName": item.qOpGroupName,
                 "modalName":    item.modalName,
@@ -1381,6 +1392,13 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             case "listtextfindmru": {
                 let str = element.dataSource[element.bindValue];
                 $log.info("str: " + str);
+                if(this.appDomain.currentScreenName == "Supplier Master" && this.findFormLoad["supplierName"]){
+                    this.delimiters = "[" + ";" + "]";
+                    this.splitRegEx = new RegExp(this.delimiters);
+                }else{
+                    this.delimiters = "[" + this.angularDataService.getListDelimiters() + "]";
+                    this.splitRegEx = new RegExp(this.delimiters);
+                }
                 let temp = str.split(this.splitRegEx);
                 temp.forEach((s: string) => {
                     if (s.trim()) {
@@ -2076,6 +2094,18 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.findElementMulti = element.multi;
         this.findFormLoad["supplier"] = true;
         this.findFormLoad["siteCode"] = false;
+        this.findFormLoad["supplierName"] = false;
+        setTimeout( () => {
+            this.supplierFindFormComponent.showFindForm(this, null, false, this.findElementMulti);
+        });
+    }
+
+    supplierNameFindForm($event: Event, element: TipQaUiElement){
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["supplierName"] = true;
+        this.findFormLoad["supplier"] =  true;
+        this.findFormLoad["siteCode"] = false;
         setTimeout( () => {
             this.supplierFindFormComponent.showFindForm(this, null, false, this.findElementMulti);
         });
@@ -2086,14 +2116,28 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.findElementMulti = element.multi;
         this.findFormLoad["supplier"] = true;
         this.findFormLoad["siteCode"] = true;
+        this.findFormLoad["supplierName"] = false;
         setTimeout( () => {
             this.supplierFindFormComponent.showFindForm(this, null, true, this.findElementMulti);
         });
     }
 
     supplierSiteCodeFindFormGridClickOK(rows: SupplierFindFormEvent) {
-        let fieldToRead = this.findFormLoad["siteCode"] ? "siteCode" : "supplierNumber";
-        let res = rows.map(item => item[fieldToRead]).join();
+        let fieldToRead = "";
+        if(this.findFormLoad["siteCode"]){
+            fieldToRead = "siteCode";
+        }else if(this.findFormLoad["supplierName"]){
+            fieldToRead = "vName";
+        }else {
+            fieldToRead = "supplierNumber";
+        } 
+        // let fieldToRead = this.findFormLoad["siteCode"] ? "siteCode" : "supplierNumber";
+        let res = "";
+        if(this.findFormLoad["supplierName"]){
+            res = rows.map(item => item[fieldToRead]).join(";");
+        }else{
+            res = rows.map(item => item[fieldToRead]).join();
+        }
         this.setFindValue(res);
     }
 
@@ -2209,6 +2253,21 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.setFindValue(res);
     }
 
+    commodityFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["commodityCode"] = true;
+        setTimeout( () => {
+            this.commodityCodeFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    } 
+
+    commodityFindFormClickOk(event: CommodityFindFormEvent){
+        let res = event.map(item => item.commRefNum).join();
+        this.setFindValue(res);
+        
+    }
+
     updateCheckBoxValues(queryDetails: QueryDetailsType): void {
         if (queryDetails.checkBoxes) {
             for (let checkBox in queryDetails.checkBoxes) {
@@ -2252,5 +2311,14 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
+    }
+
+    changeGTAssetType() {
+        this.assetTypeChanged.emit({"gtype": this.queryBuilderConfig.addCol.gtTypeStockroom.gtType, "stockroom": this.queryBuilderConfig.addCol.gtTypeStockroom.stockroom});
+    }
+
+    isRiCustomField(fieldId: number): boolean {
+        return this.queryBuilderConfig.queryType === "RI" && (fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM1") || fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM2") 
+            || fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM3"));
     }
 }

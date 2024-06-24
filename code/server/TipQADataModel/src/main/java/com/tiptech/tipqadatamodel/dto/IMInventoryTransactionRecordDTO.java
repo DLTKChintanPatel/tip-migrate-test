@@ -89,6 +89,15 @@ public class IMInventoryTransactionRecordDTO {
     private String locationCode;
     private String parentInventoryItemNumber;
     private Long remainingCoolerMinutes;
+    private BigDecimal initialContainerQty;
+    private BigDecimal remainingContainerQty;
+    private Long remainingHandlingLifeMinutes;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date storageLifeExpirationDate;
+    private Long storageLifeDays;
+    private Long handlingLifeMinutes;
+    private Long handlingLifeWarningMinutes;
 
     public IMInventoryTransactionRecordDTO() {
     }
@@ -156,6 +165,10 @@ public class IMInventoryTransactionRecordDTO {
         this.coolerLifeMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
         i++;
         this.lifeLimitExpDate = (Date)element[i++];
+        this.initialContainerQty = (BigDecimal) element[i++];
+        this.remainingContainerQty = (BigDecimal) element[i++];
+        this.remainingHandlingLifeMinutes = (element[i] == null)? 0L : ((BigDecimal) element[i]).longValue();
+        i++;
         if(forWorkOrder){
           this.workOrder = (String) element[i++];
           this.allocationStatus = (String) element[i++];
@@ -615,5 +628,60 @@ public class IMInventoryTransactionRecordDTO {
 
     public void setRemainingCoolerMinutes(Long remainingCoolerMinutes) {
         this.remainingCoolerMinutes = remainingCoolerMinutes;
+    }
+    public BigDecimal getInitialContainerQty() {
+        return initialContainerQty;
+    }
+
+    public void setInitialContainerQty(BigDecimal initialContainerQty) {
+        this.initialContainerQty = initialContainerQty;
+    }
+
+    public BigDecimal getRemainingContainerQty() {
+        return remainingContainerQty;
+    }
+
+    public void setRemainingContainerQty(BigDecimal remainingContainerQty) {
+        this.remainingContainerQty = remainingContainerQty;
+    }
+
+    public Long getRemainingHandlingLifeMinutes() {
+        return remainingHandlingLifeMinutes;
+    }
+
+    public void setRemainingHandlingLifeMinutes(Long remainingHandlingLifeMinutes) {
+        this.remainingHandlingLifeMinutes = remainingHandlingLifeMinutes;
+    }
+
+    public Date getStorageLifeExpirationDate() {
+        return storageLifeExpirationDate;
+    }
+
+    public void setStorageLifeExpirationDate(Date storageLifeExpirationDate) {
+        this.storageLifeExpirationDate = storageLifeExpirationDate;
+    }
+
+    public Long getStorageLifeDays() {
+        return storageLifeDays;
+    }
+
+    public void setStorageLifeDays(Long storageLifeDays) {
+        this.storageLifeDays = storageLifeDays;
+    }
+
+    public Long getHandlingLifeMinutes() {
+        return handlingLifeMinutes;
+    }
+
+    public void setHandlingLifeMinutes(Long handlingLifeMinutes) {
+        this.handlingLifeMinutes = handlingLifeMinutes;
+    }
+
+    public Long getHandlingLifeWarningMinutes() {
+        return handlingLifeWarningMinutes;
+    }
+
+    public void setHandlingLifeWarningMinutes(Long handlingLifeWarningMinutes) {
+        this.handlingLifeWarningMinutes = handlingLifeWarningMinutes;
     }
 }

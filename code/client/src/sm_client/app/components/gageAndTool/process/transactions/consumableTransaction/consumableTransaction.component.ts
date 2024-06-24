@@ -53,7 +53,7 @@ export class ConsumableTransaction extends ConsumableTransactionCommonController
     }
 
     ngAfterViewInit() {
-        
+
     }
 
     ngOnDestroy(): void {
@@ -67,6 +67,7 @@ export class ConsumableTransaction extends ConsumableTransactionCommonController
         };
         this.consumableTransactionService.getGtType(params).subscribe(data => {
             this.domain.gtSetup = data.gtType;
+            this.doFocus('requestingEmployee');
         });
     }
 

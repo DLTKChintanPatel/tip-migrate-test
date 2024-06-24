@@ -52,6 +52,7 @@ import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-
 import { LinkedNcDTO } from 'src/sm_client/app/common/dataservice/dto/linkedNcDTO.model';
 import { TipUidFormComponent } from '../../common/uidForm/tipUidForm.component';
 import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 
 export interface ExtendedInspectionCriteriaDTO extends InspectionCriteriaDTO {
@@ -455,6 +456,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.ipInspectResultgridCanEdit = (this.canEditIP() && this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T');
                 this.checkNcWorkFlowValidation();
                 this.checkToDisableIpCompletionButtons();
+                this.setMeasurementFailed(this.specificCriteriaDTOList);
             } );
         } else {
             return Promise.resolve();
@@ -494,7 +496,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
             var dataGrid = e.component;
-            var lastSelectedRow = this.ipResultTransRow;
+            var lastSelectedRow = !isObjectNullOrEmpty(this.ipResultTransRow)? this.ipResultTransRow: null;
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 && lastSelectedRow == null ) {
                 e.component.selectRowsByIndexes( [0] );
@@ -1588,9 +1590,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         $log.info( "checkOpenNc", this.inspectionData.ipTypeObj.checkForOpenNc );
         //Check for open Nc's
 
+        let serialList = [];
+        serialList = this.ipInspectResultGridData.map(item => item.serialNum);
+        
         let params = {
             "partNumber":   this.inspectionData.ipRec.partNumber,
-            "serialNumber": this.ipResultTransRow ? this.ipResultTransRow.serialNum : null,
+            "serialList": serialList,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -2488,7 +2493,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
             let criteriaHasNoChildNcsn = lodash.isUndefined( c.childNcsn ) || c.childNcsn == null || c.childNcsn <= 0;
             //return c.defectCode && c.failQty > 0 && ( criteriaHasNoChildNcsn || serialAvailable ) && !c.failed; //JPC 4/6/16 ID#31949
-            if (c.failQty > 0 && ( criteriaHasNoChildNcsn || serialAvailable )) {
+            if (c.failQty > 0 && (criteriaHasNoChildNcsn || serialAvailable) 
+                && (c.isMeasurementFailed || (c.measurementType == 'A' && c.attribute == 'FAIL'))) {
                 failedCriteriaTemp.push(c);
             }
         } );
@@ -3080,8 +3086,10 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     if ( m.serialNumber ) {
                         critHeader = critHeader.concat( "<p>SN: " ).concat(m.serialNumber && m.serialNumber != "" ? m.serialNumber : "<blank>").concat( " | " );
                     }
+                    if(m.piece && m.measure){
                     critHeader = critHeader.concat( "Piece: " ).concat( m.piece )
                         .concat( " |  Variable: " ).concat( m.measure.toString() ).concat( "</p>\n" );
+                    }
                 } );
                 critHeader = critHeader.concat("\n");
             }
@@ -3952,7 +3960,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             "businessUnit":  this.inspectionData.ipRec.businessUnit,
             "workCenter":    this.inspectionData.ipRec.workCenter,
             "operationCode": this.inspectionData.ipRec.operationCode,
-            "critSn":        spcCritSn
+            "critSn":        spcCritSn,
+            "workOrder":    this.inspectionData.ipRec.workOrder
         };
         this.spcResultDetailsComponent.loadComponent().then(element => {
             element.openStandaloneSpcPastResultsDetails(params);
@@ -4194,6 +4203,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let dmAttachmentBarComponent = this.traceableRecord ? this.inspectorRemarksAttach : this.inspectorRemarks;
         dmAttachmentBarComponent.settings.prevAttachGrp = dmAttachmentBarComponent.settings.attachmentGrp;
         dmAttachmentBarComponent.settings.attachmentGrp = this.inspectionData.ipRec.attachmentGrp;
+        dmAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow.partNumber, null, "Inspector Remarks", this.domain.ipSelectRow.ipsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
     }
 }

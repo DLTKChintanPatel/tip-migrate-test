@@ -188,6 +188,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.subscribeToEventQueueService(this.domain, "SFE_RECORD_CHANGED", () => {
             this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
             this.domain.setSelectedListRow(null);
+            this.emptyHeaderInfo();
             if (this.domain.lastQuery) {
                 this.loadNcListGrid(this.domain.lastQuery);
             }
@@ -564,6 +565,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     this.domain.setNcList(this.ncListGridData);
                     this.domain.currentNcRecordIndex = 0;
                     this.domain.setSelectedListRow(null);
+                    this.emptyHeaderInfo();
                     this.ncRowData = null;
                     this.firstLoad = true;
                     this.domain.setNcData({});
@@ -679,9 +681,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     let warningMessage = generateRecordLockInfoMessage(this.vari, data);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (this.notificationService) {
-                        this.notificationService.subscribe("NC" + ncsn + this.userData.businessUnit, this);
-                    }
+                    this.manageSubscription("NC" + ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                 }
             }
         });
@@ -1107,6 +1107,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.buildAdditionalGridColumns());
     }
 
+    isDisabledFromSFE() {
+        return (this.domain.isShopFloorNc && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
+    }
+
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
@@ -1116,7 +1120,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     this.goingToStateParam = transitionInfo.goingToStateParams;
                     if (this.domain.isShopFloorNc &&
                         !this.alreadyWarnedForClockOn &&
-                        (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance"))) {
+                        (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance")) &&
+                        this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
                             this.doExtendChecks = true;
                             this.domain.tipSfeClockComponent.loadComponent().then(element => {
                                 element.runClockOn( this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {

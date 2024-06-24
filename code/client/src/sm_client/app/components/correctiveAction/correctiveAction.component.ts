@@ -43,6 +43,9 @@ import { CaTaskPlanService } from "./caTaskPlan/caTaskPlan.service";
 import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model";
 import { map } from "rxjs/operators";
 import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
+import { copyLinkToClipboard } from "../../utils/clipboardUtils";
+import { caIdentificationState } from "./caIdentification/caIdentification.state";
+import { ClipboardLinkParamsType } from "../../utils/utilTypes";
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -139,7 +142,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 		this.thisContext = this;
 		this.domain.setUserData(this.userData);
 		this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createApqApprovalGroup method called in this class
-        this.reportTypeList = null;
+        this.domain.caProcessTypeList = [];
+        this.reportTypeList = [];
         this.processReport = {
             useEmail: false,
             headerImage: true,
@@ -173,6 +177,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.caTypeListGridHelper = new GridHelper(this.angularDataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeGrid.getGridInstance())
         this.caSubscriptionListGridConfig = this.getCaSubscriptionGridConfig();
         this.setEditorConfigDocRev();
+        this.auditTrailComponent.loadComponent();
     }
 
 	getPwadmin (): Promise<any> {
@@ -555,7 +560,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.caRecord = this.domain.getCaRecord();
         this.caType = this.domain.getCaType();
         if (!isNullOrEmpty(this.domain.selectedListRow.casn)) {
-            this.lockCa(this.domain.selectedListRow.casn).then(data => {
+            this.lockCaRecord(this.domain.selectedListRow.casn).then(data => {
                 if (this.domain.lockedSn == this.domain.selectedListRow.casn) {
                     this.reassignmentSupplier = this.caRecord.caSupplier;
                     this.reassignmentSiteCode = this.caRecord.siteCode; 
@@ -623,22 +628,15 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         }
     }
 
-    copyToClipboard() {
-        let link = window.location.href;
-        let split = link.split("/", 3);
-        //let clipboardLink = split[0] + "//" + split[2];
-        let clipboardLink = "%http%//%url%/TipQAWeb/views/home.html?state=app.correctiveaction.caidentification&casn=%casn%&businessUnit=%bu%";
-        clipboardLink = clipboardLink.replace("%http%", split[0]);
-        clipboardLink = clipboardLink.replace("%url%", split[2]);
-        clipboardLink = clipboardLink.replace("%casn%", this.domain.getCaRecord()?.casn.toString());
-        clipboardLink = clipboardLink.replace("%bu%", this.domain.getCaRecord()?.businessUnit);
-        var textArea = document.createElement("textarea");
-        document.body.appendChild(textArea);
-        textArea.value = clipboardLink;
-        textArea.focus();
-        textArea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textArea);
+    copyToClipboard(): void {
+        const caRecord: ExtendedCaRecord = this.domain.getCaRecord();
+        const params: ClipboardLinkParamsType = {
+            "state"        : caIdentificationState.name,
+            "snKey"        : "casn",
+            "snValue"      : caRecord.casn.toString(),
+            "businessUnit" : caRecord.businessUnit
+        };
+        copyLinkToClipboard(params);
     }
 
     downloadProcessReport() {
@@ -738,6 +736,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                                 this.filterReportSetup();
                             }
                         });
+                    } else {
+                        this.filterReportSetup();
                     }
                 }
             });
@@ -1590,8 +1590,11 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         let dateAndAssgnToList:any[] = [];
         let dateList:any[] = [];
         let assignToList: any[] = [];
+        if(!this.caType){
+            this.caType = this.domain.getCaType();
+        }
         for (let i = 0; i < this.caTaskPlanGridData.length; i++) {
-            if(((this.caRecord.caStatus == 'WCA' && this.caTypeSelect.validateAssignedToDueDateWca == 'T') || (this.caRecord.caStatus == 'WFL' && this.caTypeSelect.validateAssignedToDueDateWfl == 'T')) && (isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) || isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue))){
+            if(((this.caRecord.caStatus == 'WCA' && this.caType.validateAssignedToDueDateWca == 'T') || (this.caRecord.caStatus == 'WFL' && this.caType.validateAssignedToDueDateWfl == 'T')) && (isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) || isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue))){
                     if(isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) && isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue))
                     {
                         dateAndAssgnToList.push(this.caTaskPlanGridData[i].correctCode +" Letter: [" +this.caTaskPlanGridData[i].caLetter +"]");

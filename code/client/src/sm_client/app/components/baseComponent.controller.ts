@@ -27,10 +27,12 @@ import { InterfaceProfileListResponseDTO } from '../common/dataservice/dto/inter
 import { dateToFrmtDateDetailed, dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../utils/dateUtils';
 import { RecordLockingRequestDTO } from '../common/dataservice/dto/recordLockingRequestDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/check_box';
-import { Enums } from './common/enums-angular';
+import { Enums, MESSAGE_DIALOG_BOX } from './common/enums-angular';
 import { AppDomain } from '../app.domain';
 import { AngularDataService } from '../common/dataservice/angularDataService.service';
 import { isValueInList } from '../utils/listUtils';
+import { DmWhereUsedChangeRequestDTO } from '../common/dataservice/dto/dmWhereUsedChangeRequestDTO.model';
+import { NotificationService } from '../common/notification/notification.service';
 
 
 export type StateTransitionInfo = {
@@ -951,6 +953,11 @@ class BaseComponentController {
         if (focusId && document.getElementById(focusId)) {
             document.getElementById(focusId).focus();
         }
+    }
+
+    doFocusAndHighlight(elementId: string): void {
+        $('#' + elementId).trigger('focus');
+        $('#' + elementId).trigger('select');
     }
 
     /**
@@ -1946,6 +1953,40 @@ class BaseComponentController {
                 }
                 objName[listName].push(newItem);
             }
+        }
+    }
+
+    /**
+     * Update DM_WHERE_USED data when no attachments are updated, but some associated fields are updated. E.g: partAssetNum (rskRecord.rskPn)
+     */
+    async applyDmWhereUsedChanges(businessUnit: string, moduleType: string, seqSuppNum: string | number, 
+        prevSeqSuppNum: string | number, partAssetNum: string): Promise<void> {
+        let params : DmWhereUsedChangeRequestDTO = {
+            businessUnit:   businessUnit,
+            moduleType:     moduleType,
+            prevSeqSuppNum: prevSeqSuppNum?.toString(),
+            seqSuppNum:     seqSuppNum?.toString(),
+            partAssetNum:   partAssetNum,
+        };
+        const data = await firstValueFrom(this.angularDataService.applyDmWhereUsedChanges(params));
+        if (data.message) {
+            this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+        }
+   }
+
+   showMessageBox(message: string, option: string): Promise<string> {
+       return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), option);
+   }
+
+   manageSubscription(topic: string , scope: any, topicSubscribers: any[], notificationService: NotificationService) {
+        if (notificationService) {
+            let index = topicSubscribers.findIndex(item => item.topic === topic);
+            if (index != -1) {
+                notificationService.unsubscribe(topicSubscribers[index].topic, topicSubscribers[index].scope);
+                topicSubscribers.splice(index,1);
+            }
+            topicSubscribers.push({topic, scope});
+            notificationService.subscribe(topic, scope);
         }
     }
 }

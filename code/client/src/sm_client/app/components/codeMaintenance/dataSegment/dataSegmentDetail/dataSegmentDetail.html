@@ -615,19 +615,19 @@
                 <div class="col-sm-6">
                     <div class="equal-margin" *ngIf="selectedElementType?.id == 'spcDataEntry'">
                         <label class="wrap-lable1" style="width:170px;" attr.title="{{vari[0].MINIMUM}}">{{vari[0].MINIMUM}}<span class="required" [hidden]="screenIsViewOnly">*</span></label>
-                        <input type="text" validate-number class="form-control" id="spcMinimum" [disabled]="screenIsViewOnly || domain.viewOnly"
+                        <input type="text" max="9999999.999999" min="-9999999.999999" validate-number class="form-control" id="spcMinimum" [disabled]="screenIsViewOnly || domain.viewOnly"
                         [(ngModel)]="segmentRecord.minimum" (ngModelChange)="dataModified()"
                         (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Measurement', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:14')" >
                     </div>
                     <div class="equal-margin" *ngIf="selectedElementType?.id == 'spcDataEntry'">
                         <label class="wrap-lable1" style="width:170px;" attr.title="{{vari[0].TARGET_}}">{{vari[0].TARGET_}}<span class="required" [hidden]="screenIsViewOnly">*</span></label>
-                        <input type="text" validate-number class="form-control" id="spcTarget" [disabled]="screenIsViewOnly || domain.viewOnly"
+                        <input type="text" max="9999999.999999" min="-9999999.999999" validate-number class="form-control" id="spcTarget" [disabled]="screenIsViewOnly || domain.viewOnly"
                         [(ngModel)]="segmentRecord.target" (ngModelChange)="dataModified()"
                         (focus)="helpModalListener(vari[0].TARGET_, 'Target', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:15')" >
                     </div>
                     <div class="equal-margin" *ngIf="selectedElementType?.id == 'spcDataEntry'">
                         <label class="wrap-lable1" style="width:170px;" attr.title="{{vari[0].MINIMUM}}">{{vari[0].MAXIMUM}}<span class="required" [hidden]="screenIsViewOnly">*</span></label>
-                        <input type="text" validate-number class="form-control" id="spcMaximum" [disabled]="screenIsViewOnly || domain.viewOnly"
+                        <input type="text" max="9999999.999999" min="-9999999.999999" validate-number class="form-control" id="spcMaximum" [disabled]="screenIsViewOnly || domain.viewOnly"
                         [(ngModel)]="segmentRecord.maximum" (ngModelChange)="dataModified()"
                         (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Measurement', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:16')" >
                     </div>
@@ -658,7 +658,7 @@
                      </div>
                     <div class="equal-margin" *ngIf="selectedElementType?.id == 'spcDataEntry'">
                         <label class="wrap-lable1" style="width:170px;" attr.title="{{vari[0].SAMPLE_SIZE}}">{{vari[0].SAMPLE_SIZE}}<span class="required" [hidden]="screenIsViewOnly">*</span></label>
-                        <input type="text" validate-number step="1" min="0"class="form-control" id="spcSampleSize" 
+                        <input type="text" validate-number step="1" min="0" maxlength="10" max="9999999999" makeValidFloatingPointData [integerLen]="10" [floatLen]="0" class="form-control" id="spcSampleSize" 
                         [(ngModel)]="segmentRecord.sampleSize" (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly || domain.viewOnly"
                         (focus)="helpModalListener(vari[0].SAMPLE_SIZE, 'Sample_Size', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:20')">
                     </div>

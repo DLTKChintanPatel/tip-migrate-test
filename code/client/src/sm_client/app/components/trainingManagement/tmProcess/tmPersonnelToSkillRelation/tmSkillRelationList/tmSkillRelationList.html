@@ -22,11 +22,11 @@
             <button id='tmSkillRelationListButton3' class="btn btn-default" attr.title="{{vari[0].MASS_INSERT}}" [disabled]="objectIsEmpty(domain.selectedListRow) || isTmSkillRelationByPersonnelViewOnly() || isGridDataModified" (click)="openSkillLevelFindFormMultiple()"> {{vari[0].MASS_INSERT}} </button>
         </div>
         <div class="col-md-3">
-            <button id='tmSkillRelationListButton4' class="btn btn-default" attr.title="{{vari[0].NEW}}" [disabled]="disableAddRemove || objectIsEmpty(domain.selectedListRow) || isTmSkillRelationByPersonnelViewOnly()"
+            <button id='tmSkillRelationListButton4' class="btn btn-default" attr.title="{{vari[0].NEW}}" [disabled]="isGridDataModified || objectIsEmpty(domain.selectedListRow) || isTmSkillRelationByPersonnelViewOnly()"
                 (click)="addRowSkillRecord()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
-            <button id='tmSkillRelationListButton5' class="btn btn-default" attr.title="{{vari[0].DELETE}}" [disabled]="disableAddRemove || objectIsEmpty(domain.selectedListRow) || isTmSkillRelationByPersonnelViewOnly() || selectedSkillRowData.businessUnit != userData.businessUnit"
+            <button id='tmSkillRelationListButton5' class="btn btn-default" attr.title="{{vari[0].DELETE}}" [disabled]="isGridDataModified || objectIsEmpty(domain.selectedListRow) || isTmSkillRelationByPersonnelViewOnly() || selectedSkillRowData.businessUnit != userData.businessUnit"
                 (click)="deleteWarn()">
                 <i class="glyphicon glyphicon-minus noMargin"></i>
             </button>

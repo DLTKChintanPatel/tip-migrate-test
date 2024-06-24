@@ -48,6 +48,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import {  SaveGSkillLevelOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DmWhereUsedDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedDTO.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'gt-process-query',
@@ -284,9 +285,9 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         self.screenViewOnly = false;
         if ( self.domain.gtSelectRow && self.domain.gtSelectRow.inspStatus != "S") {
             if (self.domain.gtSelectRow.inspStatus == "C") {
-                if (self.userData.gtData.gtPwadmin.editClosedCal === "T" && self.userData.gtData.gtPwadmin.insertCriteria === "T" && self.domain.processChoice == "C") {
+                if (self.domain.gtData.gtPwadmin?.editClosedCal === "T" && self.domain.gtData.gtPwadmin?.insertCriteria === "T" && self.domain.processChoice == "C") {
                     self.screenViewOnly = false;
-                } else if (self.userData.gtData.gtPwadmin.allowEditClosedPm === "T" && self.userData.gtData.gtPwadmin.insertCriteria === "T" && self.domain.processChoice == "P") {
+                } else if (self.domain.gtData.gtPwadmin?.allowEditClosedPm === "T" && self.domain.gtData.gtPwadmin?.insertCriteria === "T" && self.domain.processChoice == "P") {
                     self.screenViewOnly = false;
                 } else {
                     self.screenViewOnly = true;
@@ -1256,7 +1257,9 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             if(data && data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.updateDmWhereUsedListForSkillOverride(attachmentGrp);
+                this.skillLevelValidation.loadComponent().then((element) => {
+                    element.updateDmWhereUsedList(attachmentGrp);
+                });
             }
         })
        
@@ -1716,7 +1719,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
 
     isEligibleForSkillLevelValidation() {
-        return this.domain.gtSelectRow.inspStatus != 'C' || this.userData.gtData.gtPwadmin.editClosedCal == "T" || this.userData.gtData.gtPwadmin.insertCriteria == "T";
+        return this.domain.gtSelectRow.inspStatus != 'C' || this.domain.gtData.gtPwadmin?.editClosedCal == "T" || this.domain.gtData.gtPwadmin?.insertCriteria == "T";
     }
 
     loadActionCodes() {
@@ -1773,6 +1776,9 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     updateDmWhereUsedList(): void {
         this.instructionEditAttachmentBar.settings.prevAttachGrp = this.instructionEditAttachmentBar.settings.attachmentGrp;
         this.instructionEditAttachmentBar.settings.attachmentGrp = this.insertCriteriaObj.attachmentGroup;
+        this.instructionEditAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow.toolNum,
+            null, "Inserted Criteria Instructions", this.domain.gtSelectRow.gtsn);
+
         this.resultRemarksAttachmentBar.settings.prevAttachGrp = this.resultRemarksAttachmentBar.settings.attachmentGrp;
         this.resultRemarksAttachmentBar.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.gtToolCriteriaGridData) {
@@ -1783,15 +1789,13 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     attachmentGrp: savedRow.resultAttachmentGrp,
                     moduleType:    this.resultRemarksAttachmentBar.settings.moduleType,
                     businessUnit:  this.resultRemarksAttachmentBar.settings.businessUnit,
+                    attachBarName: "Result",
+                    critTaskSerial:savedRow.critCode,
+                    partAssetNum:  this.domain.gtSelectRow.toolNum,
+                    seqSuppNum:    this.domain.gtSelectRow.gtsn,
                 });
             }
         }
         TipAttachmentBarComponent.updateDmWhereUsedList([this.resultRemarksAttachmentBar, this.instructionEditAttachmentBar]);
-    }
-
-    updateDmWhereUsedListForSkillOverride(attachmentGrp: number): void {
-        this.instructionEditAttachmentBar.settings.prevAttachGrp = 0;
-        this.instructionEditAttachmentBar.settings.attachmentGrp = attachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.instructionEditAttachmentBar]);
     }
 }

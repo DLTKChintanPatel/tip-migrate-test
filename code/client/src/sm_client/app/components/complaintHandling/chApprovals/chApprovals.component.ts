@@ -44,6 +44,7 @@ import { ChIdentification } from 'src/sm_client/app/common/dataservice/domain/ch
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'ch-approvals',
@@ -238,7 +239,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                 this.loadCommentMemoText();
             }
             if (!this.getIsStatusViewOnly()) {
-                super.lockCh( this.chRecord.chsn );
+                super.lockChRecord( this.chRecord.chsn );
             }
         }
     }
@@ -1192,6 +1193,8 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     updateDmWhereUsedList(): void {
         this.commentsAttachmentFormModalComponent.settings.prevAttachGrp = this.previousAttachmentGrp;
         this.commentsAttachmentFormModalComponent.settings.attachmentGrp = this.chRecord.attachGrpAppr;
+        this.commentsAttachmentFormModalComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+            null, "Approval Comments", this.chRecord.chsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentFormModalComponent]);
     }
 }

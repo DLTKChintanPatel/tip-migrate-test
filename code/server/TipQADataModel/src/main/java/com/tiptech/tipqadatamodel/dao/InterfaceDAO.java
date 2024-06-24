@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -864,7 +865,7 @@ public class InterfaceDAO extends BaseDAO {
         List<GHostTableDates> queryList = queryList(GHostTableDates.class, conditions, orders, 1);
         GHostTableDates response = null;
         if(queryList.size() > 0){
-            response = queryList.get(0);
+            response = (GHostTableDates) SerializationUtils.clone(queryList.get(0));
         }
         if (Objects.isNull(response)) {
             response = new GHostTableDates();

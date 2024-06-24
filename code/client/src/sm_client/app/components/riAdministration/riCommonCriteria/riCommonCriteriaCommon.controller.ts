@@ -12,6 +12,7 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { SaveDeleteRiCommonCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiCommonCritRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import $log from 'hlog';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export class RiCommonCriteriaCommonController extends BaseComponentController {
 
@@ -211,7 +212,7 @@ export class RiCommonCriteriaCommonController extends BaseComponentController {
                 "isDeleting":        isDeleting ? true : false,
                 "isReactivating":    isReactivating ? true : false,
                 "useHistory":        useHistory ? true : false,
-                "customElement":     this.domain.customDataEdited ? this.domain.segmentRecord : null
+                "customElement":     ( this.domain.customDataEdited && this.domain.selectedListRow.toleranceType == 'C' ) ? this.domain.segmentRecord : null
             };
             return this.riCommonCriteriaService.saveUpdateDeleteRiCommonCriteriaRecord( params ).subscribe( data =>{
                 $log.info( "saveDataToDb result: ", data );
@@ -273,8 +274,8 @@ export class RiCommonCriteriaCommonController extends BaseComponentController {
     }
 
     setRecord(record: RiCommCrit): void {
-        this.domain.selectedListRow = record;
-        this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
+        this.domain.selectedListRow = lodash.cloneDeep(record);
+        this.domain.originalRecord = lodash.cloneDeep(record);
         this.domain.recordCreationInProcess = false;
         this.domain.recordModfied = false;
         this.domain.deleteDisable = this.domain.accessType != "E" ? true : false;
@@ -292,7 +293,11 @@ export class RiCommonCriteriaCommonController extends BaseComponentController {
             });
             this.domain.instructionAttachmentBar.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             this.domain.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrpTemplate;
-            TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+            this.domain.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+                this.domain.selectedListRow.critCode, "Criteria Instructions", null);
+            this.domain.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+                    this.domain.selectedListRow.critCode,  "DM Template Toolbar", null);
+            TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);    
         }
     }
 }

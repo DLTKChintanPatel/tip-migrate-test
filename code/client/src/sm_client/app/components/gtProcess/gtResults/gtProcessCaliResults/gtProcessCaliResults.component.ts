@@ -56,6 +56,7 @@ import { gtToolCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/gtTo
 import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'gt-process-cali-results',
@@ -311,7 +312,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     hasEditClsAccess(): boolean {
-        return this.domain.gtSelectRow.inspStatus != 'C' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal == 'T');
+        return this.domain.gtSelectRow.inspStatus != 'C' || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.editClosedCal == 'T');
     }
 
     setAttachmentSettings(): void {
@@ -1229,8 +1230,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         let datagrid: dxDataGrid = this.stdToolNumDataGrid.getGridInstance();
         this.gridKey = datagrid.getKeyByRowIndex(index);
         let gtData: any = {
-            "gtype":       this.userData.gtData.gtype,
-            "stockRoom":   this.userData.gtData.stockRoom,
+            "gtype":       this.domain.gtData.gtype,
+            "stockRoom":   this.domain.gtData.stockroom,
             "calStandard": true,
             "readOnly":    false
         };
@@ -1241,8 +1242,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     openAssetNumberFindFormModalMutiple(): void {
             let gtData = {
-                "gtype":       this.userData.gtData.gtype,
-                "stockRoom":   this.userData.gtData.stockRoom,
+                "gtype":       this.domain.gtData.gtype,
+                "stockRoom":   this.domain.gtData.stockroom,
                 "calStandard": true,
                 "readOnly":    false
             };
@@ -1715,6 +1716,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     updateDmWhereUsedList(): void {
         this.inspectorRemarksAttachmentBarComponent.settings.prevAttachGrp = this.prevAttachGrp;
+        this.inspectorRemarksAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow.toolNum,
+            null, "Inspector's Remarks", this.domain.gtSelectRow.gtsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorRemarksAttachmentBarComponent]);
     }
 }

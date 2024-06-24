@@ -505,25 +505,18 @@ public class ApprovalGroupService {
         ApprGroupsLoginRelationResponseDTO response = new ApprGroupsLoginRelationResponseDTO();
 
         List<String> buList;
+
         if(req.getQueryLbu()){
             buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         } else {
             buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            if(userInfo!= null && userInfo.getBusinessUnit() != null && req.getModule() != null && !userInfo.getBusinessUnit().equals(req.getBusinessUnit()) && (req.getModule().equals(EnumTypes.MODULE_NAME.CA.toString()) || req.getModule().equals(EnumTypes.MODULE_NAME.NC.toString())) ) {
+                buList.add(userInfo.getBusinessUnit());
+            }
         }
 
         List<GApprGroupsToLoginRel> result = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
-
-        if (result != null) {
-            for (GApprGroupsToLoginRel rel : result) {
-                if (rel.getLoginid() != null) {
-                    AcIds acIds = userDAO.getAcIds(rel.getLoginid());
-                    if (acIds != null) {
-                        rel.setFirstName(acIds.getFirstname());
-                        rel.setLastName(acIds.getLastname());
-                    }
-                }
-            }
-        }
+        setFirstAndLastNameForApprGroupsToLoginRelation(result);
         response.setRelations(result);
 
         return response;
@@ -747,7 +740,7 @@ public class ApprovalGroupService {
         Set<String> loginIdSet = new HashSet<>();
         if(!isNullorEmpty(req.getModule())) {
             List<GApprGroupsToLoginRel> gApprGroupsRelRecords = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(null,
-                    req.getApprovalGroup(), buList, req.getModule(), null);
+                    req.getApprovalGroup(), buList, req.getModule(), req.isApproval()? "T": null);
             if (gApprGroupsRelRecords != null) {
                 for (GApprGroupsToLoginRel relation : gApprGroupsRelRecords) {
                     if (!loginIdSet.contains(relation.getLoginid())) {
@@ -1001,5 +994,19 @@ public class ApprovalGroupService {
         }
         return approvalGroupList;
 
+    }
+
+    public void setFirstAndLastNameForApprGroupsToLoginRelation(List<GApprGroupsToLoginRel> gApprGroupsToLoginRelList) {
+        if (gApprGroupsToLoginRelList!= null) {
+            for (GApprGroupsToLoginRel rel : gApprGroupsToLoginRelList) {
+                if (rel.getLoginid()!= null) {
+                    AcIds acIds = userDAO.getAcIds(rel.getLoginid());
+                    if (acIds!= null) {
+                        rel.setFirstName(acIds.getFirstname());
+                        rel.setLastName(acIds.getLastname());
+                    }
+                }
+            }
+        }
     }
 }

@@ -33,6 +33,7 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
 import { GtProcessReportRequestDTO } from '../../common/dataservice/dto/gtProcessReportRequestDTO.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { dateToFrmtDate } from '../../utils/dateUtils';
+import { isNullOrEmpty } from '../../utils/objectUtils';
 
  
 type PmType = {
@@ -65,6 +66,7 @@ export class GtProcessCommonController extends BaseComponentController {
     ynSelect: string;
     detailedMeasurementDisable: boolean;
     stateParams: StateParams;
+    recordLockIsProcessing: boolean = false;
     
     self: GtProcessCommonController;
     downloadParams: DownloadAttachmentHttpParams;
@@ -81,6 +83,10 @@ export class GtProcessCommonController extends BaseComponentController {
     onInit() : void {
         super.onInit();
         
+        if (isNullOrEmpty(this.domain.gtData.gtype)) {
+            this.domain.gtData.gtype = this.userData.gtData.gtype;
+            this.domain.gtData.stockroom = this.userData.gtData.stockRoom;
+        }
         this.name = "gtProcess";
         this.domain.allAttachmentBarSettings = [];
         this.procedureCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROCEDURE_CODE_LIST_GRID_CONTAINER;
@@ -132,9 +138,9 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     getGtType() : Subscription {
-        if (this.userData.gtData && this.userData.gtData.gtype) {
+        if (this.domain.gtData && this.domain.gtData.gtype) {
             let params : GtTypeGetRequestDTO = {
-                "gtType":       this.userData.gtData.gtype,
+                "gtType":       this.domain.gtData.gtype,
                 "businessUnit": this.userData.businessUnit
             };
             return this.gtProcessService.getGtType(params).subscribe(data => {
@@ -373,7 +379,7 @@ export class GtProcessCommonController extends BaseComponentController {
         this.enableInitOk = hasCheckedPmType;
         let dataGrid: dxDataGrid = this.procedureListGridComponent.getGridInstance();
         if (dataGrid) {
-            dataGrid.selectRows([selectedRowsInInitModal], false);
+            dataGrid.selectRows(selectedRowsInInitModal, false);
         }
     }
 
@@ -428,7 +434,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
                 this.notificationService.unsubscribe("GT" + gtRecord.gtsn + this.userData.businessUnit, this);
             }
-            this.notificationService.subscribe("GT" + gtRecord.gtsn + this.userData.businessUnit, this);
+            this.manageSubscription("GT" + gtRecord.gtsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
         }
     }
 
@@ -644,7 +650,16 @@ export class GtProcessCommonController extends BaseComponentController {
         }
     }
 
-    lockRecord ( lockSn ) {
+    lockRecord( lockSn ): void {
+        if(this.domain.lockedSn != lockSn && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            this.lockGtRecord(lockSn).then(() => {
+                this.recordLockIsProcessing = false;
+            })
+        }
+    }
+
+    lockGtRecord ( lockSn ): Promise<void> {
         if (lockSn) {
             let params : RecordLockingRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
@@ -652,9 +667,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 "lockSN":       lockSn,
                 "moduleCode":   "GT"
             };
-            this.tipSharedService.angularDataService.lockRecord(params).pipe(
-                map(response => response.body)
-                ).subscribe( result => {
+            return firstValueFrom(this.gtProcessService.lockGtRecord(params)).then( result => {
                 if (result && result && result.lockStatus) {
                     if (result.lockStatus.lockedBy == this.userData.loginId) {
                         this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.lockStatus);
@@ -673,8 +686,6 @@ export class GtProcessCommonController extends BaseComponentController {
                         this.updateLockStatus(0, true);
                     }
                 }
-                // this.domain.setSelectedViewOnlyStatus( false );
-                // this.setReassignButton();
             });
         }
     }
@@ -727,7 +738,7 @@ export class GtProcessCommonController extends BaseComponentController {
             let message = this.generateRecordLockInfoMessage(data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
-            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
             this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
             this.handleRecordLockForSameUserOnNotificationArrived(data, "GT", {
@@ -932,5 +943,20 @@ export class GtProcessCommonController extends BaseComponentController {
     updateLockStatus(lockSn, lockByOther) {
         this.domain.lockedSn = lockSn;
         this.domain.lockedByOther = lockByOther;
+    }
+
+    updatePwAdminForGt() {
+        let params: any = {};
+        params.businessUnit = this.userData.businessUnit;
+        params.gtype = this.domain.gtData.gtype;
+        params.stockRoom = this.domain.gtData.stockroom;
+        return firstValueFrom(this.angularDataService.getGtPwadmin(params)).then(data => {
+            $log.info("updatePwAdminForGt: ", data);
+            if (data?.message) {
+                this.uiRouter.stateService.go('error', { "data": data.message });
+            } else {
+                this.domain.gtData.gtPwadmin = data.gtPwadmin;
+            }
+        });
     }
 }

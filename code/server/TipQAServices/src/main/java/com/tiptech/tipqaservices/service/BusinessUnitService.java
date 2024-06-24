@@ -603,6 +603,8 @@ public class BusinessUnitService {
                 businessUnitExt.getPrvntNonHostStepLaborChrg() == null ? "F" : businessUnitExt.getPrvntNonHostStepLaborChrg());
         businessUnitExt.setEnableEmailAgent(
                 businessUnitExt.getEnableEmailAgent() == null ? "F" : businessUnitExt.getEnableEmailAgent());
+        businessUnitExt.setSuppHostOrderForCompleted(isNullorEmpty(businessUnitExt.getSuppHostOrderForCompleted()) ? "F" : businessUnitExt.getSuppHostOrderForCompleted());
+        businessUnitExt.setSuppHostOrderForWip(isNullorEmpty(businessUnitExt.getSuppHostOrderForWip()) ? "F" : businessUnitExt.getSuppHostOrderForWip());
     }
     
     public getToolForBuCreateRequestDTO getToolForBuCreate(BaseRequestDTO req){
@@ -650,6 +652,7 @@ public class BusinessUnitService {
         }
         this.handleAgentsDefaultData(businessUnit, session, null); // TODO
         this.handleLegacyPopupData(businessUnit, session);
+        this.insertDefaultDefectCode(businessUnit, session);
         session.flush();
 
         String gtType = request.getGtType();
@@ -939,10 +942,10 @@ public class BusinessUnitService {
                 businessUnitHelperDao.insertDefaultSapInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
                 businessUnitHelperDao.insertDefaultSapOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
             }
-//            if (isNullorEmpty(mrpType) || EnumTypes.MRP_TYPE.D365.getValue().equals(mrpType)) {
-//                businessUnitHelperDao.insertDefaultD365InboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
-//                businessUnitHelperDao.insertDefaultD365OutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
-//            }
+            if (isNullorEmpty(mrpType) || EnumTypes.MRP_TYPE.D365.getValue().equals(mrpType)) {
+                businessUnitHelperDao.insertDefaultD365InboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+                businessUnitHelperDao.insertDefaultD365OutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            }
             if (isNullorEmpty(mrpType) || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpType)) {
                 businessUnitHelperDao.insertDefaultTipQaInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
             }
@@ -957,7 +960,19 @@ public class BusinessUnitService {
         String toBusinessUnit = businessUnitObj.getBusinessUnit();
         businessUnitHelperDao.insertLegacyPopupData(session, userInfo.getBusinessUnit(), toBusinessUnit);
     }
-    
+
+    private void insertDefaultDefectCode(GBusinessUnit businessUnitObj, Session session) throws SQLException {
+        String businessUnit = businessUnitObj.getBusinessUnit();
+        if(isChildBusinessUnit(businessUnitObj)) {
+            return;
+        }
+        businessUnitHelperDao.insertDefaultDefectCode(session, businessUnit);
+    }
+
+    private boolean isChildBusinessUnit(GBusinessUnit businessUnitObj) {
+        return ("F".equals(businessUnitObj.getBuIsMasterBu()) && !businessUnitObj.getBusinessUnit().equals(businessUnitObj.getParentBu()));
+    }
+
     private void handleTmModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException {
         String businessUnit = businessUnitObj.getBusinessUnit();
         businessUnitHelperDao.insertDefaultTmSetup(session, businessUnit, userInfo.getLoginId());

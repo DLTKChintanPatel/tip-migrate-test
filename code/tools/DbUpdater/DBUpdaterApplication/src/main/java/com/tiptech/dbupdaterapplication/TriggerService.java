@@ -45,13 +45,34 @@ public class TriggerService {
         }
     }
 
+    public boolean isTableExistsInDb(String tableName, ConnectionSettings connectionSettings, Connection connection) throws SQLException {
+        boolean isTableExists = false;
+        String sql = null;
+        if("oracle".equalsIgnoreCase(connectionSettings.getDatabaseType())) {
+            sql = "SELECT COUNT(*) FROM ALL_TABLES WHERE OWNER = '" + connectionSettings.getUserName() + "' AND TABLE_NAME = '" + tableName + "'";
+        } else {
+            sql = "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = '" + tableName + "'";
+        }
+        ResultSet rs = DatabaseConnection.executeSql(connection, sql);
+        rs.next();
+        isTableExists = rs.getInt(1) > 0;
+        rs.close();
+        return isTableExists;
+    }
+
     public void enableTriggers() throws Exception {
         List<TriggerDTO> disabledTriggers = getDisabledTriggers();
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
         Connection connection = DatabaseConnection.makeConnection(connectionSettings);
         try {
             for (TriggerDTO trigger : disabledTriggers) {
-                enableDisableTrigger(trigger, connectionSettings, connection, true);
+                try {
+                    enableDisableTrigger(trigger, connectionSettings, connection, true);
+                } catch (Exception e) {
+                    if (isTableExistsInDb(trigger.getTableName(), connectionSettings, connection)) {
+                        throw e;
+                    }
+                }
                 removeDisabledTriggerFromFile(trigger);
             }
         } finally {
@@ -67,7 +88,7 @@ public class TriggerService {
         } else {
             sql = triggerStatus + " TRIGGER " + trigger.getTriggerName() + " ON " + trigger.getTableName();
         }
-        DatabaseConnection.runSql(connection, sql);
+        DatabaseConnection.runAndCloseSql(connection, sql);
     }
 
     private List<String> getIgnoredTriggerList() {

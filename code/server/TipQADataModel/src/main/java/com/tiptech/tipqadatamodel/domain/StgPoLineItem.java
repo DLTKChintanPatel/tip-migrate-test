@@ -1,6 +1,8 @@
 // LINT_TAG 8527794155C3923BB35CC03ABDF03B8886FED293FC6EA4276C94ECE70AB5AFFE
 package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import java.math.BigDecimal;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Date;
@@ -15,7 +17,7 @@ public class StgPoLineItem extends StgMasterBase{
     private long releaseNum;
     private long poLine;
     private long shipmentNum;
-    private Long shipmentQty;
+    private BigDecimal shipmentQty;
     private Date scheduleDate;
     private Date dateMrpNeeded;
     private Date dateOrgPromised;
@@ -99,11 +101,11 @@ public class StgPoLineItem extends StgMasterBase{
         this.shipmentNum = shipmentNum;
     }
 
-    public Long getShipmentQty() {
+    public BigDecimal getShipmentQty() {
         return shipmentQty;
     }
 
-    public void setShipmentQty(Long shipmentQty) {
+    public void setShipmentQty(BigDecimal shipmentQty) {
         this.shipmentQty = shipmentQty;
     }
 

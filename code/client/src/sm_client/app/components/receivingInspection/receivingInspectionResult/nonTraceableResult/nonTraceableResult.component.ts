@@ -43,6 +43,7 @@ import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponent
 import { map } from 'rxjs/operators';
 import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { MemoTextFindFormComponent } from '../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
+import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     templateUrl: './nonTraceableResult.html',
@@ -131,6 +132,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     opFindParams: any;
     snPwadmin: any;
     tccData: any;
+    isConfigurationCreated: boolean;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
@@ -186,6 +188,8 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.defaultUiFields = this.defaultNonTraceableResultUiFields.bind(this);
         this.getSelectedMrbSerials = this.getNonTraceableResultSelectedMrbSerials.bind(this);
         this.initUISortingOptions = this.initNonTraceableResultUISortingOptions.bind(this);
+        this.fieldReadOnly = !this.isEditAllowedBasedOnInspectionOrigin();
+        this.isConfigurationCreatedForCurrentRecord();
         
         this.getSnSetup().then(() => {
             this.canCreateConfig = this.canCreateConfiguration();
@@ -225,6 +229,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             this.updateRINonTraceResult(this);
         });
         
+        this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_RECORD_CHANGED', () => {
+            this.isConfigurationCreatedForCurrentRecord();
+        });
     }
 
     ngAfterViewInit(): void {
@@ -872,21 +879,25 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         if (this.warningModalOpened) {
             return;
         }
-        if ((this.domain.modifiedRiIdentRec.riRecord[current] + this.quantities[change]) < 0) {
+
+        var currentQty : any = parseFloat(this.domain.modifiedRiIdentRec.riRecord[current]);
+        var changeQty : any = parseFloat(this.quantities[change]);
+
+        if ((currentQty + changeQty) < 0) {
             this.warningModalOpened = true;
             this.showWarningMessages("NEW_LESS_THEN_ZERO").then(() => {
                 this.warningModalOpened = false;
             });
             this.quantities[change] = this.previousQuantity[change];
-        } else if (current === 'qtyAccepted' && (parseFloat(this.domain.modifiedRiIdentRec.riRecord[current]) + parseFloat(this.quantities[change])) < this.domain.modifiedRiIdentRec.riRecord.qtyStocked) {
+        } else if (current === 'qtyAccepted' && (currentQty + changeQty) < this.domain.modifiedRiIdentRec.riRecord.qtyStocked) {
             this.warningModalOpened = true;
             this.showWarningMessages("QUNATITY_ACCEPTED_MUST_BE_GREATER_THEN_OR_EQUAL_TO_STOCKED_QUANTITIES").then(() => {
                 this.warningModalOpened = false;
             });
             this.quantities[change] = this.previousQuantity[change];
         } else if (this.currentSetQuantity() <= this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
-            this.quantities[newQty] = parseFloat(this.quantities[change]) + parseFloat(this.domain.modifiedRiIdentRec.riRecord[current]);
-            this.previousQuantity[change] = parseFloat(this.quantities[change]);
+            this.quantities[newQty] = changeQty + currentQty;
+            this.previousQuantity[change] = changeQty;
         } else {
             this.warningModalOpened = true;
             this.showWarningMessages("NEW_GREATER_THAN_OPEN").then(() => {
@@ -913,6 +924,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     acceptAllOpenComplete() {
+        this.changedNonTraceableOpenQuantity = this.quantities.qtyOpenNew;
         this.quantities.qtyAcceptedNew += this.quantities.qtyOpenNew;
         this.quantities.qtyAcceptedChanged += this.quantities.qtyOpenNew;
         this.quantities.qtyOpenNew = 0;
@@ -1449,6 +1461,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                         }
                     }
                 }
+                this.isConfigurationCreated = true;
                 self.canCreateConfig = self.canCreateConfiguration();
             }
         });
@@ -1477,12 +1490,18 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     canCreateConfiguration() {
-        let canCreate = false;
+        let enableConfigButton = false;
         if (!(this.domain.riPwAdmin && this.domain.riSetup && this.snSetup)) {
             return false;
         }
-        canCreate = (this.domain.riPwAdmin.allowConfigUpdate === 'T' && this.domain.riSetup.enableConfigUpdate == 'T') ? true : false;
-        return canCreate ;
+        
+        if(this.isConfigurationCreated) {
+            enableConfigButton = (this.domain.riPwAdmin.allowConfigUpdate === 'T' && this.domain.riSetup.enableConfigUpdate == 'T') ? true : false;
+        } else {
+            enableConfigButton = (this.domain.riPwAdmin.allowConfigCreate === 'T');
+        }
+
+        return enableConfigButton;
     }
 
     openOperationFind () {
@@ -1521,5 +1540,28 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.spcResultDetailsComponent.loadComponent().then(element => {
             element.openStandaloneSpcPastResultsDetails(params);
         })
+    }
+    
+    isConfigurationCreatedForCurrentRecord() {
+        if(!this.domain.currentSelectedRI || isNullOrEmptyString(this.domain.currentSelectedRI.receiverNum)) {
+            this.canCreateConfig = false;
+            return;
+        }
+        
+        this.isConfigurationCreated = false;
+        let params = {
+            "receiverNumber": this.domain.currentSelectedRI.receiverNum,
+            "businessUnit":   this.userData.businessUnit,
+        };
+        
+        firstValueFrom(this.nonTraceableResultService.getConfigurationForNonTraceableRI( params )).then( data =>{
+            if ( data.message ) {
+                this.isConfigurationCreated = false;
+            } else {
+                this.isConfigurationCreated = data.snUpperLevel ? true : false; 
+            }
+            
+            this.canCreateConfig = this.canCreateConfiguration();
+        });
     }
 }

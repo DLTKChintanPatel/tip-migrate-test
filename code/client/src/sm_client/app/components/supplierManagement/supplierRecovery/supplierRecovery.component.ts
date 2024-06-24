@@ -128,15 +128,14 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
 
         //If user open screen from supplier master then hide header and query fields
         if (this.uiRouter.globals.current.name === "app.suppliermaster.smsupplierrecovery") {
-            let self = this;
             this.isFromSupplierMaster = true;
             this.createParamsAndLoadData();
             // this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED', () => {
             //     self.createParamsAndLoadData();
             // });
-            // this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED', () => {
-            //     self.createParamsAndLoadData();
-            // });
+            this.subscribeToEventQueueService(this.supplierMasterDomain, 'SUPPLIER_CHANGED', () => {
+                this.createParamsAndLoadData();
+            });
         } else {
             this.isFromSupplierMaster = false;
             var params = {

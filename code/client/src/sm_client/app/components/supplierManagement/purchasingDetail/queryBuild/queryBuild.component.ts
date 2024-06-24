@@ -158,6 +158,7 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
         this.purchasingDetailService.opLineIndex = -1;
         this.purchasingDetailService.origPoLine = null;
         this.purchasingDetailService.firstLoad = true;
+        this.purchasingDetailService.updateHeaderSection(this.purchasingDetailService.origPoLine);
         this.purchasingDetailService.getPurchaseData();
     }
 

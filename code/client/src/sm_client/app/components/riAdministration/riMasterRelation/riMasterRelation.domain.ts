@@ -57,6 +57,7 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
     partFamilyDisabled: boolean;
     manufacturerDisabled: boolean;
     uiRouter: UIRouter;
+    relationDataEdited: boolean;
 
     constructor (tipSharedService: TipSharedService) {
         super();

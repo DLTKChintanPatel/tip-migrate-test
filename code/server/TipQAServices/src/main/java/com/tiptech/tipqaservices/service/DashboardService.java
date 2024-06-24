@@ -746,8 +746,8 @@ public class DashboardService {
         startMonth = startMonth + 2;  //Calendar.MONTH is 1 less from current so add 1. getSupplierRatesForBlendRating sql query doesn't return current result if startMonth = ratingMonth so add another 1. So add total 2.
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         SrVendorLetter letterSetupDef = supplierCommunicationDao.getLetterSetupPortalDefaultRecord(businessUnitList);
-        long targetMonthsDeliveryChart = isNull(letterSetupDef) ? 0 : letterSetupDef.getPeriodsDelvryChart() - 1;
-        long targetMonthsQualityChart = isNull(letterSetupDef) ? 0 : letterSetupDef.getPeriodsQualityChart() - 1;
+        long targetMonthsDeliveryChart = isNull(letterSetupDef) ? 0 : letterSetupDef.getPeriodsDelvryChart();
+        long targetMonthsQualityChart = isNull(letterSetupDef) ? 0 : letterSetupDef.getPeriodsQualityChart();
         Date activityDateLimitDeliveryChart = com.tiptech.tipqadatamodel.util.DateUtils.truncate(com.tiptech.tipqadatamodel.util.DateUtils.addOrSubtractMonths(com.tiptech.tipqadatamodel.util.DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsDeliveryChart));
         Date activityDateLimitQualityChart = com.tiptech.tipqadatamodel.util.DateUtils.truncate(com.tiptech.tipqadatamodel.util.DateUtils.addOrSubtractMonths(com.tiptech.tipqadatamodel.util.DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsQualityChart));
         //endYear and endMonth are in the past

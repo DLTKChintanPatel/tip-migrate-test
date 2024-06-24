@@ -65,13 +65,18 @@ export class TipDxListHelper {
         });
     }
 
-    initGridStateStoring(predefinedState?) {
+    initGridStateStoring(predefinedState?, setSelectedRowKeysEmpty?: boolean) {
         let config: CommonStateStoringConfig = {
             "enabled": true,
-            "savingTimeout": 5000,
+            "savingTimeout": 0,
             "type": 'custom',
             "customLoad": () => {
-                return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null);
+                if (!setSelectedRowKeysEmpty) {
+                    return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null);
+                } else {
+                    return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null).then((state)=>state.selectedRowKeys = []);
+                }
+                
             },
             "customSave": (e) => {
                 return this.angularDataService.setGridLayout(this.angularDataService.getUser(), this.genericConfigName, null, e);
@@ -426,6 +431,13 @@ export class TipDxListHelper {
     }
 
     static initDragging ( gridInstance, popupContent ) {
+        let firstChild = $(popupContent).children().first();
+        if(firstChild.length > 0) {
+            firstChild.addClass('dx-scrollable-native dx-scrollable-native-generic');
+        }
+
+        $(popupContent).find(".dx-scrollable-scrollbar").remove();
+        
         ($(popupContent).find( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ) as any).draggable( {
             "cursor": "move",
             "helper": 'clone',

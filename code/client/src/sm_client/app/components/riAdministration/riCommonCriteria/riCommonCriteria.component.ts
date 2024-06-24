@@ -120,11 +120,11 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
     }
 
     allowPrev(): boolean {
-        return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentCritRecordIndex > 0;
+        return this.checkSaveDataFlag() && this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentCritRecordIndex > 0;
     }
 
     allowNext(): boolean {
-        return this.domain.currentGridResults && this.domain.currentGridResults.length 
+        return this.checkSaveDataFlag() && this.domain.currentGridResults && this.domain.currentGridResults.length 
 				&& this.domain.currentCritRecordIndex < (this.domain.currentGridResults.length - 1);
     }
 
@@ -138,6 +138,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
             this.domain.headerDisable = false;
             this.domain.selectedListRow = lodash.cloneDeep(this.domain.originalRecord);
             this.domain.dispatchEvent('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED');
+            this.domain.customDataEdited = false;
         });
     }
 

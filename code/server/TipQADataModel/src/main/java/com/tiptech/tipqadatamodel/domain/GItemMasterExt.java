@@ -36,6 +36,10 @@ public class GItemMasterExt extends DomainBase {
     private String woSnSuffPattern;
     private String shelfLifeCalcDateType;
 
+    private Long storageLifeDays;
+    private Long handlingLifeMinutes;
+    private Long handlingLifeWarningMinutes;
+
     public String getAvailableForMtbfReporting() {
         return availableForMtbfReporting;
     }
@@ -294,10 +298,34 @@ public class GItemMasterExt extends DomainBase {
         this.shelfLifeCalcDateType = shelfLifeCalcDateType;
     }
 
+    public Long getStorageLifeDays() {
+        return storageLifeDays;
+    }
+
+    public void setStorageLifeDays(Long storageLifeDays) {
+        this.storageLifeDays = storageLifeDays;
+    }
+
+    public Long getHandlingLifeMinutes() {
+        return handlingLifeMinutes;
+    }
+
+    public void setHandlingLifeMinutes(Long handlingLifeMinutes) {
+        this.handlingLifeMinutes = handlingLifeMinutes;
+    }
+
+    public Long getHandlingLifeWarningMinutes() {
+        return handlingLifeWarningMinutes;
+    }
+
+    public void setHandlingLifeWarningMinutes(Long handlingLifeWarningMinutes) {
+        this.handlingLifeWarningMinutes = handlingLifeWarningMinutes;
+    }
+
     @Override
     public String toString() {
         return "GItemMasterExt{" + "shelfLifeWarningDays=" + shelfLifeWarningDays + ", shelfLifeDaysWip=" + shelfLifeDaysWip + ", temperatureControlledItem=" + temperatureControlledItem + ", roomLifeMinutes=" + roomLifeMinutes + ", roomLifeWarningMinutes=" + roomLifeWarningMinutes + ", minimumWarmupMinutes=" + minimumWarmupMinutes + ", requalificationLimit=" + requalificationLimit + ", cureType=" + cureType + ", partNumber=" + partNumber + ", businessUnit=" + businessUnit + ", gItemMasterPk=" + gItemMasterPk + ", planningApprovalType=" + planningApprovalType + ", manufacturingPlanRequired=" + manufacturingPlanRequired + ", traceByInventoryItemNumber=" + traceByInventoryItemNumber + ", coolerLifeMinutes=" + coolerLifeMinutes + ", coolerLifeWarningMinutes=" + coolerLifeWarningMinutes + ", tcmOverConsumptionVld=" + tcmOverConsumptionVld + ", sendBuyerMatOverConsNotif=" + sendBuyerMatOverConsNotif + ", requireManufactureDate=" + requireManufactureDate + ", warnDaysPastManufacture=" + warnDaysPastManufacture + ", suppressMatAllocToHost=" + suppressMatAllocToHost + '}';
     }
-    
-    
+
+
 }

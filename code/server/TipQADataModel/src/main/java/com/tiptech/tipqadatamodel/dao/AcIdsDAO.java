@@ -11,7 +11,6 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,9 +29,6 @@ import static java.util.Objects.isNull;
 @Repository(value = "AcIdsDAO")
 public class AcIdsDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(AcIdsDAO.class);
-
-    @Autowired
-    private SessionFactory sessionFactory;
 
     @Autowired
     private AgentLog agentLog;

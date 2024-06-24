@@ -29,6 +29,7 @@ import { FmeApprovalCommentsAttachRequestDTO } from 'src/sm_client/app/common/da
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 interface FmeApprovalData extends FmeData {
     recordAlreadyLocked?: boolean;
@@ -157,6 +158,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
                         }
                     } else {
                         if (this.notificationService) {
+                            this.unsubscribeFmeRecord();
                             this.notificationService.subscribe("FME" + this.fmeRecord.fmesn + this.userData.businessUnit, this);
                         }
                     }
@@ -619,6 +621,8 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
     updateDmWhereUsedList(): void {
         this.updateCommentAttachment.settings.prevAttachGrp = this.previousAttachmentGrp;
         this.updateCommentAttachment.settings.attachmentGrp = this.fmeRecord.attachGrpAppr;
+        this.updateCommentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.fmeRecord.fmePn, 
+            null, "Approval Comments", this.fmeRecord.fmesn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentAttachment]);
     }
 }

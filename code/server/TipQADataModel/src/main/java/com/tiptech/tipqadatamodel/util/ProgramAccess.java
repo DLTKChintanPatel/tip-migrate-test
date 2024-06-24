@@ -104,6 +104,27 @@ public class ProgramAccess {
         }
     }
 
+    public <T> Predicate getProgramCodeRelation(CriteriaBuilder builder, Root<T> root, Subquery<String> subquery, String loginId, String businessUnit, String programCodeAccess) {
+        Root<GProgramCodeRel> subRoot = subquery.from(GProgramCodeRel.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        Predicate programCodePredicate = null;
+        Predicate subPredicate = null;
+        Predicate nullPredicate = null;
+        subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnit));
+        subPredicates.add(builder.equal(subRoot.get("loginid"), loginId));
+        subquery.select(subRoot.get("programCode"))
+                .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                .groupBy(subRoot.get("programCode"));
+        if ("D".equals(programCodeAccess)) {
+            subPredicate = builder.not(builder.in(root.get("programCode")).value(subquery));
+            nullPredicate = builder.isNull(root.get("programCode"));
+        } else if ("A".equals(programCodeAccess)) {
+            subPredicate = builder.in(root.get("programCode")).value(subquery);
+        }
+        programCodePredicate = !isNull(nullPredicate) ? builder.or(subPredicate, nullPredicate) : subPredicate;
+        return programCodePredicate;
+    }
+
     public String getProgramCodeAccess(GBusinessUnit busUnit, String loginId) throws SQLException {
         AcIdsBum userBuInfo = businessUnitDAO.getAcIdsBumByBusinessUnitAndLoginId(busUnit.getBusinessUnit(), loginId, busUnit.getRevisedBy());
         if ( userBuInfo == null ) {

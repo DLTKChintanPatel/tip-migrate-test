@@ -133,6 +133,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
 	firstLetterAdded: boolean;
 	addedNewLine: boolean;
     stepOrderOkClick: Function;
+    topicSubscribers: any[] = [];
     displayLabelID: {
         "supplier":     string;
         "siteCode":     string;
@@ -164,6 +165,10 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         ncSubscriptionNcsn?: number;
         keyDataNcsn?: number;
         ncRev?: string;
+        ncQtyNc?: number;
+        ncRecNum?: string;
+        ncPn?: string;
+        workOrder?: string;
     };
     lineItemUpdated: boolean;
     ignoreUrl: boolean;

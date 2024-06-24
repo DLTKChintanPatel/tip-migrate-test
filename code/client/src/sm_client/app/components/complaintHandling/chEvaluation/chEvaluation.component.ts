@@ -63,7 +63,7 @@ export interface ChEvaluationExtendedDTO extends Omit<ChEvaluationDTO, ChEvaluat
 
 @Component({
     selector: 'ch-evaluation',
-    templateUrl: '/chEvaluation.html'
+    templateUrl: './chEvaluation.html'
 })
 export class ChEvaluationComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -506,9 +506,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         if ( this.chRecord.chsn ) {
             this.domain.isChUpdating = true;
             //Lock the record
-            if (this.domain.lockedChsn != this.chRecord.chsn) {
-                super.lockCh(this.chRecord.chsn);
-            }
+            super.lockChRecord(this.chRecord.chsn);
         }
     }
 
@@ -2422,6 +2420,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                         attachmentGrp: savedLine.attachmentGrp ?? 0,
                         moduleType:    commentAttachment.settings.moduleType,
                         businessUnit:  commentAttachment.settings.businessUnit,
+                        seqSuppNum:    savedLine.chsn?.toString(),
+                        attachBarName: "Evaluation Comments"
                     });
                 }
             };

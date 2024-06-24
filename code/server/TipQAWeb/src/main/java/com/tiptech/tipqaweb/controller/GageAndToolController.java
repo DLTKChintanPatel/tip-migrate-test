@@ -93,7 +93,7 @@ import com.tiptech.tipqaservices.dto.GtInventoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.GtInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtInventoryTransListRequestDTO;
 import com.tiptech.tipqaservices.dto.GtInventoryTransListResponseDTO;
-import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
@@ -156,7 +156,6 @@ import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
@@ -249,7 +248,7 @@ public class GageAndToolController {
         GtTypeRespDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"GTfrmGtRepair233", "GTfrmGtMaintBase231", "GTfrmCheckInCustomer233", "GTfrmCheckInEmp233", "GTfrmCheckInSupplier233", "'GTfrmTransferInEmp233", "GTfrmCheckOutCustomer233",
-            "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233", "GTfrmConsumableTransaction231", "GTfrmGtIssuedToUpdate233", "GTfrmGtMassInventoryUpdate233"};
+            "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233", "GTfrmConsumableTransaction1156", "GTfrmGtIssuedToUpdate233", "GTfrmGtMassInventoryUpdate233"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -451,17 +450,11 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/getAssetStatusList", method = RequestMethod.PUT)
     public GetAssetStatusListResponseDTO getAssetStatusList(@RequestBody GetAssetStatusListRequestDTO request) {
         GetAssetStatusListResponseDTO response = null;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"GTfrmGtMaintBase231", "GTfrmCheckInEmp233", "GTfrmCheckInSupplier233", "GTfrmCheckInSupplier233", "GTfrmTransferInEmp233",
-        "GTfrmCheckOutCustomer233", "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233", "GTfrmGTCalibration231"};
+        //end point is being used from assetNumberFindForm
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
                     response = gageAndToolService.getAssetStatusList(request);
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetAssetStatusListResponseDTO();
@@ -2060,7 +2053,7 @@ public class GageAndToolController {
     public GtInventoryListResponseDTO getConsumableInventoryList(@RequestBody GtInventoryListRequestDTO request) {
         GtInventoryListResponseDTO response = new GtInventoryListResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"GTfrmConsumableInventory1150", "GTfrmConsumableTransaction231"};
+        String[] menuAccessMapValues = {"GTfrmConsumableInventory1150", "GTfrmConsumableTransaction1156"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -2081,7 +2074,7 @@ public class GageAndToolController {
     public GtInventorySaveUpdateResponseDTO saveOrUpdateConsumableInventory(@RequestBody GtInventorySaveUpdateRequestDTO request) {
         GtInventorySaveUpdateResponseDTO response = new GtInventorySaveUpdateResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"GTfrmConsumableInventory1150", "GTfrmConsumableTransaction231"};
+        String[] menuAccessMapValues = {"GTfrmConsumableInventory1150", "GTfrmConsumableTransaction1156"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -2123,7 +2116,7 @@ public class GageAndToolController {
     public ConsumableTransactionResponseDTO checkOutConsumableTransaction(@RequestBody ConsumableTransactionRequestDTO request) {
         ConsumableTransactionResponseDTO response = new ConsumableTransactionResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"GTfrmConsumableTransaction231"};
+        String[] menuAccessMapValues = {"GTfrmConsumableTransaction1156"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -2144,7 +2137,7 @@ public class GageAndToolController {
     public ConsumableTransactionResponseDTO checkInConsumableTransaction(@RequestBody ConsumableTransactionRequestDTO request) {
         ConsumableTransactionResponseDTO response = new ConsumableTransactionResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"GTfrmConsumableTransaction231"};
+        String[] menuAccessMapValues = {"GTfrmConsumableTransaction1156"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {

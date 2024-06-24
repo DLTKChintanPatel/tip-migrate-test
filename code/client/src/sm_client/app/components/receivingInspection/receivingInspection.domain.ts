@@ -173,6 +173,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     editClosedComment: string;
     setIdentificationToEditMode: boolean;
     integrationPromptShown: boolean;
+    topicSubscribers: any[] = [];
 
     constructor() {
         super();
@@ -208,6 +209,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     clear() {
         // General
         this.recordIsEdited = false;
+        this.riPwAdmin = {};
 
         // List Tab
         this.receivingInspectionListData = [];

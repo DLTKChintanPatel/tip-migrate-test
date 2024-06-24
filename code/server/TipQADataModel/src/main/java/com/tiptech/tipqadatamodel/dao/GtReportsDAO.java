@@ -1309,11 +1309,7 @@ public class GtReportsDAO {
             sql.append(" AND (PREVENT_TOOLS_FROM_REPORT IS NULL OR  PREVENT_TOOLS_FROM_REPORT = '' OR PREVENT_TOOLS_FROM_REPORT = 'F') \n");
         }
         if("P".equals(req.getReportSelection())) {
-            String date = new SimpleDateFormat("dd-MM-yyyy").format(currentDbDate);
-            if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-                date = new SimpleDateFormat("dd/MMM/yyyy").format(currentDbDate);
-            }
-            sql.append(" AND GT_MASTER.CAL_DUE_DATE < " + date + " \n");
+            sql.append(" AND (GT_MASTER.CAL_DUE_DATE < '" + df.format(currentDbDate) + "') \n");
         }
         if(!isNullorEmpty(req.getSupplier())) {
             if(req.getSupplier().contains("%")){
@@ -2507,7 +2503,7 @@ public class GtReportsDAO {
         sql.append(" AND ( GT_TRANS_USE.BUSINESS_UNIT = AC_IDS_BUM.BUSINESS_UNIT ), GT_MASTER \n");
         sql.append(" WHERE GT_TRANS_USE.TOOL_NUM_STATUS <> 'I' \n");
         if (!isNullorEmpty(toolNum)) {
-            sql.append(" AND ( GT_TRANS_USE.TOOL_USE_GROUP = ( \n");
+            sql.append(" AND ( GT_TRANS_USE.TOOL_USE_GROUP IN ( \n");
             sql.append(" SELECT TOOL_USE_GROUP FROM GT_TRANS_USE \n"); 
             sql.append(" WHERE TOOL_NUM = :toolNum AND TOOL_NUM_STATUS = :toolNumStatus )) \n");
         } else {
@@ -2566,7 +2562,7 @@ public class GtReportsDAO {
         sql.append(" LEFT JOIN AC_IDS_BUM ON ( GT_TOOL_USE.OUT_EMPLOYEE = AC_IDS_BUM.LOGINID ) AND ( GT_TOOL_USE.BUSINESS_UNIT = AC_IDS_BUM.BUSINESS_UNIT ), \n");
         sql.append(" GT_MASTER WHERE GT_TOOL_USE.TOOL_NUM_STATUS <> 'I' \n");
         if (!isNullorEmpty(toolNum)) {
-            sql.append(" AND ( GT_TOOL_USE.TOOL_USE_GROUP = ( \n");
+            sql.append(" AND ( GT_TOOL_USE.TOOL_USE_GROUP IN ( \n");
             sql.append(" SELECT TOOL_USE_GROUP FROM GT_TOOL_USE \n");
             sql.append(" WHERE TOOL_NUM = :toolNum AND TOOL_NUM_STATUS = :toolNumStatus )) \n");
         } else {

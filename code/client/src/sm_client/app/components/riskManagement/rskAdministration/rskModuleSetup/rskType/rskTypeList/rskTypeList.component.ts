@@ -46,6 +46,7 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
         this.subscribeToEventQueueService(this.domain, "RSK_SHOW_HISTORY_CHANGED", () => {
             this.rskTypeListGridDataSource.refreshMapSource();
             this.handleGridColumnOnRskShowHistoryChanged();
+            this.rskTypeListGridHelper.clearSortAndFilter(this.dataGrid, this.rskTypeListGridHelper);
             this.changeSelectedRow();
         });
 

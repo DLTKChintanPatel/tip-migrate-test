@@ -173,7 +173,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.savedManufacturer = null;
         this.state = this.tipSharedService.stateInfoService.stateInfo.currentState;
 
-        this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
+        this.editAccessBasedOnModuleSetup = this.isEditAllowedBasedOnInspectionOrigin() && (this.domain.allowViewEditInspections || (!objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId));
 
         this.isFieldsReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
                                 (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
@@ -247,14 +247,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.initializeUILayout();
-        this.zoomMemoForm = this.zoomMemoFormIdent
-        if (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
-            this.initializeRiIdentificationFields();
-        }
-
-        this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(this);
-        
         if (this.stateInfoService.getCurrentState().includes('uiconfiguration')) {
             this.isFromRiUIConfig = true;
             this.domain.clear();
@@ -263,11 +255,13 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         }
 
         this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(this);        
-        
-        this.initializeUILayout();
+        this.zoomMemoForm = this.zoomMemoFormIdent;
         if (!objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
             this.initializeRiIdentificationFields();
+        } else {
+            this.initializeUILayout();
         }
+
     }
 
     setLanguageFromUiConfiguration() {
@@ -307,8 +301,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
 
     setIsFieldReadOnly() {
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord ||
-                                (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
+        this.isFieldsReadOnly = !this.isEditAllowedBasedOnInspectionOrigin() || (this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord ||
+                                (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F'));
     }
 
     formatDate(riRecord) {
@@ -2095,7 +2089,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         if (this.domain.modifiedRiIdentRec.riRecord 
             && this.domain.modifiedRiIdentRec.riRecord.risn 
             && this.domain.lockedSn != this.domain.modifiedRiIdentRec.riRecord.risn) {
-            super.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn);
+            this.lockRiRecord(this.domain.modifiedRiIdentRec.riRecord.risn);
         }
         super.valueChanged();
     }
@@ -2397,7 +2391,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then(data => {
+            this.lockRiRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then(data => {
                 if (this.domain.lockedSn == this.domain.modifiedRiIdentRec.riRecord.risn && !this.domain.lockedByOther) {
                     this.openModalBasedOnTraceableElement();
                 } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
@@ -2472,7 +2466,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then(data => {
+            this.lockRiRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then(data => {
                 if (this.domain.lockedSn == this.domain.modifiedRiIdentRec.riRecord.risn && !this.domain.lockedByOther) {
                     this.findFormLoaded.ritraceabilitymodal = true;
                     setTimeout(() => {

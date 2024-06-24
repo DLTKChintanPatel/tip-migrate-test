@@ -2,7 +2,11 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
 
+@Service(value="D365AgentServiceName")
+@Scope("singleton")
 public class D365AgentServiceName {
     @JsonProperty("commodity")
     public String commodity = "etcomcodeSet";
@@ -103,12 +107,24 @@ public class D365AgentServiceName {
     public String receiverOutCreate = "/TTCreateQualityOrderServiceGroup/TTCreateQualityOrderService/create";
 
     @JsonProperty("receiverOutUpdate")
-    public String receiverOutUpdate = "/TTCreateQualityOrderServiceGroup/TTCreateQualityOrderService/create";
-    @JsonProperty("operationOut")
-    public String operationOut = "etoperationconfirmationSet";
+    public String receiverOutUpdate = "/TTUpdateQualityOrderServiceGroup/TTUpdateQualityOrderService/update";
+    @JsonProperty("operationOutCreate")
+    public String operationOutCreate = "/TTProductionOrderQualityOrderServiceGroup/TTProductionOrderQualityOrderService/create";
+    
+    @JsonProperty("operationOutUpdate")
+    public String operationOutUpdate = "/TTPoductionUpdateQualityOrderServiceGroup/TTProductionUpdateQualityOrderService/update";
+    
+    @JsonProperty("operationOutRouteCloseStep")
+    public String operationOutRouteCloseStep = "/TTProductionOrderOprNumServiceGroup/TTProductionOrderOprNumService/create";
+    
+    @JsonProperty("operationOutWoClose")
+    public String operationOutWoClose = "/TTProductionOrderServiceGroup/TTProductionOrderService/create";
 
     @JsonProperty("operationIn")
     public String operationIn = "Operations";
+
+    @JsonProperty("qualityAssociationEntity")
+    public String qualityAssociationEntity = "QualityAssociations";
 
     @JsonProperty("materialTransaction")
     public String materialTransaction = "etmaterialtransactSet";
@@ -161,6 +177,12 @@ public class D365AgentServiceName {
     @JsonProperty("purchaseOrderHeadersV2")
     public String purchaseOrderHeadersV2  = "PurchaseOrderHeadersV2";
 
+    @JsonProperty("tTPurchaseReturnOrderHeaders")
+    public String tTPurchaseReturnOrderHeaders = "TTPurchaseReturnOrderHeaders";
+
+    @JsonProperty("tTPurchaseReturnOrderLines")
+    public String tTPurchaseReturnOrderLines  = "TTPurchaseReturnOrderLines";
+
     @JsonProperty("productReceiptTransactions")
     public String productReceiptTransactions  = "ProductReceiptTransactions";
 
@@ -174,5 +196,8 @@ public class D365AgentServiceName {
     public String tTVendPackingSlipJours  = "TTVendPackingSlipJours";
 
     @JsonProperty("tTQualityAssociationEntity")
-    public String tTQualityAssociationEntity = "TTQualityAssociationEntity";
+    public String tTQualityAssociationEntity = "QualityAssociations";
+    
+    @JsonProperty("tTPurchaseOrderLineNotes")
+    public String tTPurchaseOrderLineNotes = "TT_Lines_Notes";
 }

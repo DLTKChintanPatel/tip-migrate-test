@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolUseDAO;
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ModelNumberDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
@@ -206,6 +207,7 @@ import com.tiptech.tipqaservices.dto.FindFormDmTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormInspectionSkillLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormIpCommonCriteriaResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormIpTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormLoginIdResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormModelNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormNCResponseDTO;
@@ -231,6 +233,7 @@ import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.InspectTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
@@ -480,6 +483,9 @@ public class LookupService {
     @Autowired
     private WorkOrderService workOrderService;
 
+    @Autowired
+    private InspectionDAO inspectionDAO;
+
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
     public FindFormBinLocationResponseDTO getBinLocationList(BinLocationDTO req) throws Exception {
@@ -586,6 +592,7 @@ public class LookupService {
         }
 
         List<FindSupplierRecordDataDTO> supplierList = new ArrayList<>();
+
         for (Object[] temp : supplierDataList) {
             FindSupplierRecordDataDTO supplierRecordData = new FindSupplierRecordDataDTO();
             supplierRecordData.setSupplierNumber((String) temp[0]);
@@ -600,9 +607,19 @@ public class LookupService {
             supplierRecordData.setToolMfgOnly((String) temp[9]);
             supplierRecordData.setSubtierType((String) temp[10]);
             supplierRecordData.setSupplierStatus((String) temp[11]);
-            supplierRecordData.setSiteCode((String) temp[13]);
+            if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
+                supplierRecordData.setSiteCode((String) temp[13]);
+            }
             supplierList.add(supplierRecordData);
         }
+
+        if("F".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
+            supplierList = supplierList.stream()
+                    .collect(Collectors.toMap(FindSupplierRecordDataDTO::getSupplierNumber, obj -> obj, (existing, replacement) -> existing, java.util.LinkedHashMap::new))
+                    .values().stream()
+                    .collect(Collectors.toList());
+        }
+
         response.setgVendorDataList(supplierList);
         return response;
     }
@@ -688,7 +705,13 @@ public class LookupService {
     public GetContractListRequestDTO getContractList(GetContractRequestDTO gContractReq) {
         GetContractListRequestDTO response = new GetContractListRequestDTO();
         List<GProject> contractList = new ArrayList<>();
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         List<String> businessUnitList;
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
         if(gContractReq.getQueryLbu()) {
             businessUnitList = businessUnitService.getChildParentBusinessUnitList(gContractReq.getBusinessUnit());
         } else {
@@ -698,6 +721,13 @@ public class LookupService {
             gContractReq.setLoginId(userInfo.getLoginId());
         }
         contractList = projectDAO.getContractList(gContractReq, businessUnitList);
+
+        if (max > 0 && contractList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            contractList.subList(max, contractList.size()).clear();
+        }
+
         response.setContractList(contractList);
         return response;
     }
@@ -1511,6 +1541,12 @@ public class LookupService {
         FindFormSurveyApprovalListResponseDTO response = new FindFormSurveyApprovalListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setSurveyApprovalList(gApprovalClassDAO.getSurveyApprovalClasses(businessUnitList, "A", request.getAppClass(), request.getAppDescription()));
+        return response;
+    }
+
+    public InspectTypeListResponseDTO getIpTypeList(FindFormIpTypeRequestDTO request) {
+        InspectTypeListResponseDTO response = new InspectTypeListResponseDTO();
+        response.setTypes(inspectionDAO.getIpTypeList(request.getTypeCode(), request.getTypeDesc(), request.getBusinessUnit()));
         return response;
     }
 }

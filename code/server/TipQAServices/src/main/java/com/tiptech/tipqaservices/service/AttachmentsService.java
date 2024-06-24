@@ -175,7 +175,7 @@ public class AttachmentsService {
             } 
         }  else if(aRequest.getDmsn() !=0 && aRequest.getDmsnBusinessUnit() != null) {
 
-            response = attachmentsDAO.getDMDocumentFileByRev(session, aRequest.getDmsn(), aRequest.getDocRev(), aRequest.getDmsnBusinessUnit(), false);
+            response = attachmentsDAO.getDMDocumentFileByRev(session, aRequest.getDmsn(), aRequest.getDocRev(), aRequest.getDmsnBusinessUnit(), false, "");
             response.setFilename((isNull(response.getDocRev()) ? "" : "Rev_" + response.getDocRev() + "_") + response.getFilename());
             response.setStoreFile(attachmentsDAO.getAttachment(session, aRequest).getStoreFile());
 
@@ -244,8 +244,8 @@ public class AttachmentsService {
         return attachmentsDAO.updateAttachment(aRequest);
     }
     
-    public AttachmentResponseDTO getDMDocumentFile(long dmsn, String docRev, String fileName, String businessUnit, boolean useDmDocument) throws SQLException {
-        AttachmentResponseDTO response = attachmentsDAO.getDMDocumentFileByRev(dmsn, docRev, businessUnit, useDmDocument);
+    public AttachmentResponseDTO getDMDocumentFile(long dmsn, String docRev, String fileName, String businessUnit, boolean useDmDocument, String documentStoredAs) throws SQLException {
+        AttachmentResponseDTO response = attachmentsDAO.getDMDocumentFileByRev(dmsn, docRev, businessUnit, useDmDocument, documentStoredAs);
         
         //TODO lgh: we also need to updateRelation DM_NOTIFICATIONS?
 
@@ -268,21 +268,42 @@ public class AttachmentsService {
         }
 
     }
-	
+
+    @Transactional
+    public long copyAttachments(String srcModule, String srcBusinessUnit, long srcAttachmentGroup,
+                                String destModule, String destBusinessUnit) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        return copyAttachments(srcModule, srcBusinessUnit, srcAttachmentGroup, destModule, destBusinessUnit, session);
+    }
+
+    public long copyAttachments(String srcModule, String srcBusinessUnit, long srcAttachmentGroup,
+                                String destModule, String destBusinessUnit, Session session) throws SQLException {
+        AttachmentRequestDTO copyFromAttachmentDTO = new AttachmentRequestDTO(srcModule, "A", srcAttachmentGroup, srcBusinessUnit);
+        AttachmentRequestDTO copyToAttachmentDTO = new AttachmentRequestDTO(destModule, "A", 0, destBusinessUnit);
+        AttachmentCopyRequestDTO copyAttachmentsDTO = new AttachmentCopyRequestDTO(copyFromAttachmentDTO, copyToAttachmentDTO);
+        return copyAttachments(copyAttachmentsDTO, session);
+    }
+
+    @Transactional
     public long copyAttachments(AttachmentCopyRequestDTO request) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        return copyAttachments(request, session);
+    }
+
+    public long copyAttachments(AttachmentCopyRequestDTO request, Session session) throws SQLException {
         long attachGrp;
         AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
-        
+
         AttachmentRequestDTO fromCopy = request.getCopyFromAttachmentDTO();
-        List<AttachmentResponseDTO> attachmentsFrom = attachmentsDAO.getAttachmentList(fromCopy);
-        
-        
+        List<AttachmentResponseDTO> attachmentsFrom = attachmentsDAO.getAttachmentList(session, fromCopy);
+
+
         AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
         copyProperties(attachmentTo, updateRequest, getNullPropertyNames(attachmentTo));
         updateRequest.setUpdateKind(UpdateKind.MoveGroup);
         updateRequest.setLoginId(userInfo.getLoginId());
-        
-        AttachmentResponseDTO moveGroupResponse = attachmentsDAO.updateAttachment(updateRequest);
+
+        AttachmentResponseDTO moveGroupResponse = attachmentsDAO.updateAttachment(updateRequest, session);
 
         attachGrp = moveGroupResponse.getAttachmentGrp();
         
@@ -291,17 +312,17 @@ public class AttachmentsService {
             copyProperties(attachmentFrom, dto, getNullPropertyNames(attachmentFrom));
             dto.setModuleType(fromCopy.getModuleType());
             dto.setrStatus(fromCopy.getrStatus());
-            
-            AttachmentResponseDTO attachment = attachmentsDAO.getAttachment(dto); 
-            
+
+            AttachmentResponseDTO attachment = attachmentsDAO.getAttachment(session, dto);
+
             copyProperties(attachment, updateRequest, getNullPropertyNames(attachment));
             updateRequest.setUpdateKind(UpdateKind.Insert);
             updateRequest.setModuleType(attachmentTo.getModuleType());
             updateRequest.setAttachmentGrp(0);
             updateRequest.setBusinessUnit(request.getCopyToAttachmentDTO().getBusinessUnit());
-            attachmentsDAO.updateAttachment(updateRequest, attachGrp);
+            attachmentsDAO.updateAttachment(updateRequest, attachGrp, session);
         }
-        
+
         return attachGrp;
     }
     
@@ -404,7 +425,7 @@ public class AttachmentsService {
                 dto.setMasterBusinessUnit( masterBusinessUnit );
                 dto.setLoginId( loginID );
                 //dto.setDm(attachmentFrom.getDmsn());
-                AttachmentResponseDTO attachment = attachmentsDAO.getDMDocumentFileByRev(attachmentFrom.getDmsn(), null, attachmentFrom.getDmsnBusinessUnit(), false); //Need to get the latest rev of DM template
+                AttachmentResponseDTO attachment = attachmentsDAO.getDMDocumentFileByRev(attachmentFrom.getDmsn(), null, attachmentFrom.getDmsnBusinessUnit(), false, ""); //Need to get the latest rev of DM template
 
                 copyProperties( dto, updateRequest, getNullPropertyNames( dto ) );
                 updateRequest.setAttachment( attachment.getAttachment() );

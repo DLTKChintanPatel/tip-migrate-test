@@ -42,6 +42,7 @@ import { Subscription } from 'rxjs';
 import { TransactionInAndOutWarningComponent, TransactionInAndOutWarningEvent } from '../../common/transactionInAndOutWarning/transactionInAndOutWarning.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { InventoryRecordForTransactionOutResponse } from '../tcmTransactionIn/tcmTransactionIn.component';
+import dxDataGrid from 'devextreme/ui/data_grid';
 
 interface IMInventoryTransactionExtendedDTO extends IMInventoryTransactionRecordDTO {
     id?: number;
@@ -483,42 +484,32 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
         });
     }
 
-    validateLocationCode () {
-        return new Promise((resolve, reject) => {
-            if (this.currentRecord) {
-                if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'O') {
-                    resolve(true);
-                    return;
-                }
-
-                if (isNullOrEmpty(this.currentRecord.locationCode)) {
-                    if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'N') {
+    validateLocationCode(): Promise<boolean> {
+        return new Promise((resolve) => {
+            if (!isNullOrEmpty(this.currentRecord?.locationCode)) {
+                resolve(true);
+            } else if (this.tcmSetup?.locateCodeValidate === 'L') {
+                let message = this.getVariMessage('INVALID_LOCATION_CODE_WARN');
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         resolve(true);
-                        return;
-                    } else if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'L') {
-                        this.messageDialogBoxService.show(this.getVariMessage('INVALID_LOCATION_CODE_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                resolve(true);
-                            } else {
-                                setTimeout(() => {
-                                    $('#locationCodeld').focus();
-                                    resolve(false);
-                                }, 100);
-                            }
-                        });
                     } else {
-                        this.messageDialogBoxService.show(this.getVariMessage('INVALID_LOCATION_CODE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            setTimeout(() => {
-                                $('#locationCodeld').focus();
-                                resolve(false);
-                            }, 100);
-                        });
+                        setTimeout(() => {
+                            $('#locationCodeld').focus();
+                            resolve(false);
+                        }, 100);
                     }
-                } else {
-                    resolve(true);
-                }
+                });
+            } else if (this.tcmSetup?.locateCodeValidate === 'V') {
+                let message = this.getVariMessage('INVALID_LOCATION_CODE');
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    setTimeout(() => {
+                        $('#locationCodeld').focus();
+                        resolve(false);
+                    }, 100);
+                });
             } else {
-                resolve(false);
+                resolve(true);
             }
         });
     }
@@ -644,13 +635,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
                         } else {
                             this.updateDmWhereUsedList();
                             if (data.transactionSnList && this.tcmSetup.autoGenLabel == 'T') {
-                                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REPRINT_OUT_TIME_MATERIAL_LABEL_WITH_THE_UPDATED_LOCATION_CODE'), MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                                    if(response == MESSAGE_DIALOG_BOX.YES) {
-                                        this.printSheetList(data.transactionSnList);
-                                    } else {
-                                        return;
-                                    }
-                                });
+                                this.printSheetList(data.transactionSnList);
                             }
                             this.resetScreen();
                             if (this.userData.samlUser === true) {
@@ -911,6 +896,13 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
 
     setRecord(record: IMInventoryTransactionExtendedDTO) {
         this.currentSelectedRecord = record;
+        this.changeSelectedRow();
+    }
+
+    changeSelectedRow(): void {
+        let dataGrid: dxDataGrid = this.tcmTransactionOutGridComponent.getGridInstance();
+        dataGrid.selectRows([this.currentSelectedRecord], false);
+        GridHelper.scrollToSelectedListRowStandard(dataGrid);
     }
 
     canDelete() {

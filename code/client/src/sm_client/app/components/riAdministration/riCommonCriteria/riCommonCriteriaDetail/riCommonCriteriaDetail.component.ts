@@ -197,6 +197,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             this.isDataModified = false;
             this.requiredToolChanged = false;
             this.emptyDescriptionFields();
+            this.initAttachmentBars();
             this.loadDataOnScreen();
         } );
 
@@ -299,6 +300,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         ];
         this.domain.instructionAttachmentBar = this.instructionAttachmentBar;
         this.domain.dmTemplateAttachmentBar = this.dmTemplateAttachmentBar;
+        this.domain.visibleAttachmentBar = this.visibleAttachmentBar;
     }
 
     precisionDataChanged(): void {
@@ -1234,6 +1236,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         this.numOfCurrentCustomRows = this.customDataCalcGridData.length;
         this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData);
         this.domain.customDataEdited = false;
+        this.domain.segmentRecord = {};
     }
 
     getCustomDataCalcGridConfig(): TipGridConfig<any> {
@@ -1355,8 +1358,6 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     }
 
     loadCustomElements(): void {
-        this.domain.segmentRecord = {};
-        this.customDataCalcGridData = [];
         this.editCustomDataRow = false;
         let params: CustomElementGetRequestDTO = {
             "moduleFk":   this.domain.selectedListRow.riCommCritPk,
@@ -1365,8 +1366,14 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         };
         this.customDataCaptureView = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            if (this.domain.customDataEdited) {
+                showModal("#customDataCalcModal");
+                return;
+            }
+            this.customDataCalcGridData = [];
+            this.domain.segmentRecord = {};
             this.riCommonCriteriaDetailService.getAllCustomElements(params).subscribe(data => {
-				showModal("#customDataCalcModal");
+                showModal("#customDataCalcModal");
                 let message = data.message;
                 if (message) {
                     this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);

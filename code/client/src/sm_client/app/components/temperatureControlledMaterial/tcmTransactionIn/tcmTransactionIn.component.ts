@@ -218,42 +218,32 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         });
     }
 
-    validateLocationCode () {
-        return new Promise((resolve, reject) => {
-            if (this.currentRecord) {
-                if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'O') {
-                    resolve(true);
-                    return;
-                }
-
-                if (isNullOrEmpty(this.currentRecord.locationCode)) {
-                    if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'N') {
+    validateLocationCode(): Promise<boolean> {
+        return new Promise((resolve) => {
+            if (!isNullOrEmpty(this.currentRecord?.locationCode) || this.inventoryOutStatusDisabled()) {
+                resolve(true);
+            } else if (this.tcmSetup?.locateCodeValidate === 'L') {
+                let message = this.getVariMessage('INVALID_LOCATION_CODE_WARN');
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         resolve(true);
-                        return;
-                    } else if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'L') {
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('INVALID_LOCATION_CODE_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                resolve(true);
-                            } else {
-                                setTimeout(() => {
-                                    $('#locationCodeld').focus();
-                                    resolve(false);
-                                }, 100);
-                            }
-                        });
                     } else {
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('INVALID_LOCATION_CODE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            setTimeout(() => {
-                                $('#locationCodeld').focus();
-                                resolve(false);
-                            }, 100);
-                        });
+                        setTimeout(() => {
+                            $('#locationCodeld').focus();
+                            resolve(false);
+                        }, 100);
                     }
-                } else {
-                    resolve(true);
-                }
+                });
+            } else if (this.tcmSetup?.locateCodeValidate === 'V') {
+                let message = this.getVariMessage('INVALID_LOCATION_CODE');
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    setTimeout(() => {
+                        $('#locationCodeld').focus();
+                        resolve(false);
+                    }, 100);
+                });
             } else {
-                resolve(false);
+                resolve(true);
             }
         });
     }
@@ -1356,9 +1346,11 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                         this.gtLocationList.unshift({location: ""});
                     }
                 });
-        } else {
+        } else if (gtMaster) {
             this.gtLocationList = this.domain.gtLocationList.filter(row => row.gtype == gtMaster.gtype && row.stockRoom == gtMaster.stockRoom);
             this.gtLocationList.unshift({location: ""});
+        } else {
+            this.gtLocationList = [];
         }
     }
 

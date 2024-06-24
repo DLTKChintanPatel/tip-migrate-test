@@ -108,7 +108,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "RI_DATE_CODE004" ON "RI_DATE_CODE" ("BUSINESS_UNIT", "LOT_CODE")
+      CREATE  INDEX "RI_DATE_CODE004" ON "RI_DATE_CODE" ("BUSINESS_UNIT", "LOT_CODE")
     </create>
     <drop></drop>
   </database-object>

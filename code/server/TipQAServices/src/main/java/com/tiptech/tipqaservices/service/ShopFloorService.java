@@ -48,73 +48,7 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
-import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
-import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
-import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import com.tiptech.tipqadatamodel.domain.ActionItem;
-import com.tiptech.tipqadatamodel.domain.ActionItemHistoryRequestDTO;
-import com.tiptech.tipqadatamodel.domain.ActionItemHistoryResponseDTO;
-import com.tiptech.tipqadatamodel.domain.DataSegmentSupOverride;
-import com.tiptech.tipqadatamodel.domain.ExternalClockData;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GCustomer;
-import com.tiptech.tipqadatamodel.domain.GCustomerParts;
-import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
-import com.tiptech.tipqadatamodel.domain.GHostTrans;
-import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
-import com.tiptech.tipqadatamodel.domain.GLotTransactions;
-import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
-import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
-import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GProject;
-import com.tiptech.tipqadatamodel.domain.GProjectTask;
-import com.tiptech.tipqadatamodel.domain.GRouteCode;
-import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GSetup;
-import com.tiptech.tipqadatamodel.domain.GSnTransactions;
-import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
-import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
-import com.tiptech.tipqadatamodel.domain.GUiElements;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
-import com.tiptech.tipqadatamodel.domain.GtMaster;
-import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
-import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
-import com.tiptech.tipqadatamodel.domain.GtStatus;
-import com.tiptech.tipqadatamodel.domain.GtType;
-import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
-import com.tiptech.tipqadatamodel.domain.ImSetup;
-import com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel;
-import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
-import com.tiptech.tipqadatamodel.domain.RiTransact;
-import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
-import com.tiptech.tipqadatamodel.domain.SfeBatchRecordsHist;
-import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
-import com.tiptech.tipqadatamodel.domain.SfeClock;
-import com.tiptech.tipqadatamodel.domain.SfePwadmin;
-import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
-import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
-import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroupsHist;
-import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
-import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
-import com.tiptech.tipqadatamodel.domain.SnCustomData;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstReviewHist;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
-import com.tiptech.tipqadatamodel.domain.SnTransCurr;
-import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
-import com.tiptech.tipqadatamodel.domain.SnTransHist;
-import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
-import com.tiptech.tipqadatamodel.domain.TCMAllocationStatusReasonCode;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateResponseDTO;
@@ -880,7 +814,7 @@ public class ShopFloorService {
             CustomElementGetRequestDTO elementsRequest = new CustomElementGetRequestDTO(row.getGOperationPk(), row.getOpcodeRevision(), "SN", "", row.getStepSn(), row.getBusinessUnit());
             CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(elementsRequest);
             row.setDataCapture((customElementResponse.getCustomRecordDetail() != null && "T".equals(customElementResponse.getCustomRecordDetail().getEnableCustomDataCapture()))
-                                || workOrderService.specificInstructionHasDataSegment(row.getOperationCode(),businessUnitList ));
+                                || workOrderService.specificInstructionHasDataSegment(row.getWorkOrder(), row.getOperationCode(),businessUnitList ));
             //Contains elements other than time controlled
             Map<String, OperationCustomElement> customDataSegments = new HashMap<>();
             //Contains all elements including time controlled
@@ -1907,8 +1841,11 @@ public class ShopFloorService {
         boolean checkChangeEventNumber = (!isNull(gWorkOrders)) && req.isCheckChangeEventNumber() && req.getChangeEventNumber() != null;
         GWorkOrderOperationSteps opStep = new GWorkOrderOperationSteps();
         if(!isBeforeOpStarted && instructions.isEmpty()) {
+            // String.valueOf(null) -> "null"; this causes exception in Long.valueOf("null"); https://docs.oracle.com/javase/8/docs/api/java/lang/String.html#valueOf-java.lang.Object-
+            // Objects.toString(value, default) can handle this; https://docs.oracle.com/javase/8/docs/api/java/util/Objects.html#toString-java.lang.Object-
             opStep = workOrderDAO.getGWorkOrderOperationStep(req.getWorkOrder(), req.getOperationCode(),
-                    String.valueOf(req.getStepOrder()), String.valueOf(req.getSubStepOrder()),req.getBusinessUnit(), "");
+                    Objects.toString(req.getStepOrder(), null), Objects.toString(req.getSubStepOrder(), null),
+                    req.getBusinessUnit(), "");
         }
         if(instructions.isEmpty()  && (checkChangeEventNumber || req.isIgnoreTransHistRelation() || (isBeforeOpStarted ||
                 (!isNull(opStep) && ("W".equals(opStep.getOperationStatus()) || "A".equals(opStep.getOperationStatus())))))) {
@@ -2886,7 +2823,15 @@ public class ShopFloorService {
                 opCtrlMfg = operation.getOpControlManufacturing();
                 opCtrlOsp = operation.getOpControlOsp();
                 opRev = operation.getRevision();
+            } else {
+                AssignedSerialNumberForWorkOrderResponseDTO response = new  AssignedSerialNumberForWorkOrderResponseDTO();
+                response.setMessage( "VALID_OPERAITON_CODE_REQUIRED");
+                return response;
             }
+        } else if (isNullorEmpty(assignName)) {
+            AssignedSerialNumberForWorkOrderResponseDTO response = new  AssignedSerialNumberForWorkOrderResponseDTO();
+            response.setMessage( "VALID_OPERAITON_CODE_REQUIRED");
+            return response;
         }
 
         if ( nextStep != null ) {
@@ -7167,8 +7112,8 @@ public class ShopFloorService {
 
     public void performMatAllocUpdateOnOpCompletion(Session session, String workOrder, String businessUnit, boolean initiateMaterialHandlingLifeFunc, boolean initiateMarkAsCuredFunc, List<ImMaterialAllocation> materialAllocationToUpdate) {
         List<ImMaterialAllocation> materialAllocations = session != null ?
-                tcmInventoryDAO.getMaterialAllocationByWorkOrder(session, workOrder, businessUnit)
-                : tcmInventoryDAO.getMaterialAllocationByWorkOrder(workOrder, businessUnit);
+                tcmInventoryDAO.getMaterialAllocationByWorkOrderMaxLl(session, workOrder, businessUnit)
+                : tcmInventoryDAO.getMaterialAllocationByWorkOrderMaxLl(workOrder, businessUnit);
         Date now = dateUtils.getCurrentUTCDate();
         String whoModified = userInfo.getLoginId();
         List<Long> materialAllocationPkList = materialAllocations.stream().map(ImMaterialAllocation::getImMaterialAllocationPk).toList();
@@ -7182,27 +7127,55 @@ public class ShopFloorService {
                 //if the material is already cured, then do nothing
                 continue;
             }
+
+            GItemMasterExt gItemMasterExt = null;
+
+            if(initiateMaterialHandlingLifeFunc || initiateMarkAsCuredFunc) {
+                gItemMasterExt = getItemMasterExtAssociatedWithInventory(session, matAllocRecord, inventoryAndBuToGItemMasterExtMap);
+            }
+
+            //Grab TCM Transaction
+            List<String> businessUnitList = session != null ?
+                    businessUnitService.getBusinessUnitList(session, matAllocRecord.getBusinessUnit())
+                    : businessUnitService.getBusinessUnitList(matAllocRecord.getBusinessUnit());
+            TcmTransaction tcmTransaction = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(matAllocRecord.getTransactionSn(), businessUnitList);
+
             boolean needToUpdate = false;
             if(initiateMaterialHandlingLifeFunc) {
                 needToUpdate = performMatHandlingLifeFunc(session, matAllocRecord, now, inventoryAndBuToGItemMasterExtMap);
             }
             if(initiateMarkAsCuredFunc) {
-                needToUpdate = performMarkAsCuredFuncBasedOnAssetDataUponOpComp(matAllocRecord, now, whoModified, materialAllocationDetailList);
+                needToUpdate = performMarkAsCuredFuncBasedOnAssetDataUponOpComp(matAllocRecord, now, whoModified, materialAllocationDetailList, tcmTransaction);
             }
+
+            needToUpdate = calculateRemHandlingLifeMinutesCure(session, matAllocRecord,now, initiateMaterialHandlingLifeFunc, initiateMarkAsCuredFunc,
+                    gItemMasterExt, tcmTransaction) | needToUpdate;
+            
             if(needToUpdate) {
                 matAllocRecord.setDateModified(now);
                 matAllocRecord.setWhoModified(whoModified);
                 materialAllocationToUpdate.add(matAllocRecord);
+                if(!isNull(tcmTransaction)) {
+                    if (session != null) {
+                        shopFloorDAO.saveOrUpdate(session, tcmTransaction);
+                    } else {
+                        shopFloorDAO.saveOrUpdate(tcmTransaction);
+                    }
+                }
             }
         }
     }
 
     public boolean performMarkAsCuredFuncBasedOnAssetDataUponOpComp(ImMaterialAllocation matAllocRecToUpdate, Date now, String whoModified,
-                                                                    List<MaterialAllocationDTO> materialAllocationDetailList) {
+                                                                    List<MaterialAllocationDTO> materialAllocationDetailList, TcmTransaction tcmTransaction) {
         setMaterialAllocCuredFields(matAllocRecToUpdate, now, whoModified, materialAllocationDetailList);
         Date matHandlingLifeExpDate = matAllocRecToUpdate.getMatHandlingExpLifeDate();
         if(matHandlingLifeExpDate != null) {
-            matAllocRecToUpdate.setRemHandlingLifeMinCure(dateUtils.getDifferenceBetweenDatesInMinutes(now, matHandlingLifeExpDate));
+            matAllocRecToUpdate.setRemStagingLifeMinCure(dateUtils.getDifferenceBetweenDatesInMinutes(now, matHandlingLifeExpDate));
+            matAllocRecToUpdate.setMatHandlingExpLifeDate(null);
+        }
+        if(!isNull(tcmTransaction)) {
+            tcmTransaction.setRoomTemperatureExpirationDate(null);
         }
         return true;
     }
@@ -7226,17 +7199,63 @@ public class ShopFloorService {
         String keyForItemMasterExtAgainstBuAndInv = getKeyCombiningBuListAndInvItemNum(businessUnitList, matAllocRecToUpdate.getInventoryItemNumber());
         if(inventoryAndBuToGItemMasterExtMap.get(keyForItemMasterExtAgainstBuAndInv) != null) {
             itemMasterExtRecord = inventoryAndBuToGItemMasterExtMap.get(keyForItemMasterExtAgainstBuAndInv);
-        } else {        
+        } else {
             itemMasterExtRecord = session != null ?
                     shopFloorDAO.getItemMasterExtAssociatedWithInventory(session, matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList)
                     : shopFloorDAO.getItemMasterExtAssociatedWithInventory(matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList);
             inventoryAndBuToGItemMasterExtMap.put(keyForItemMasterExtAgainstBuAndInv, itemMasterExtRecord);
         }
-        if(itemMasterExtRecord != null && itemMasterExtRecord.getMatHandlingLifeMinutes() != null) {
+        if(itemMasterExtRecord != null && itemMasterExtRecord.getMatHandlingLifeMinutes() != null && itemMasterExtRecord.getMatHandlingLifeMinutes() > 0) {
             matAllocRecToUpdate.setMatHandlingExpLifeDate(dateUtils.addOrSubtractMinutes(now, itemMasterExtRecord.getMatHandlingLifeMinutes().intValue()));
             return true;
         }
         return false;
+    }
+
+    public GItemMasterExt getItemMasterExtAssociatedWithInventory(Session session, ImMaterialAllocation matAllocRecToUpdate, Map<String, GItemMasterExt> inventoryAndBuToGItemMasterExtMap) {
+        List<String> businessUnitList = session != null ?
+                businessUnitService.getBusinessUnitList(session, matAllocRecToUpdate.getBusinessUnit())
+                : businessUnitService.getBusinessUnitList(matAllocRecToUpdate.getBusinessUnit());
+        GItemMasterExt itemMasterExtRecord = null;
+        String keyForItemMasterExtAgainstBuAndInv = getKeyCombiningBuListAndInvItemNum(businessUnitList, matAllocRecToUpdate.getInventoryItemNumber());
+        if(inventoryAndBuToGItemMasterExtMap.get(keyForItemMasterExtAgainstBuAndInv) != null) {
+            itemMasterExtRecord = inventoryAndBuToGItemMasterExtMap.get(keyForItemMasterExtAgainstBuAndInv);
+        } else {
+            itemMasterExtRecord = session != null ?
+                    shopFloorDAO.getItemMasterExtAssociatedWithInventory(session, matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList)
+                    : shopFloorDAO.getItemMasterExtAssociatedWithInventory(matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList);
+            inventoryAndBuToGItemMasterExtMap.put(keyForItemMasterExtAgainstBuAndInv, itemMasterExtRecord);
+        }
+        return itemMasterExtRecord;
+    }
+
+    public boolean calculateRemHandlingLifeMinutesCure(Session session,ImMaterialAllocation matAllocRecToUpdate, Date now,
+                                                       boolean initiateMaterialHandlingLifeFunc, boolean initiateMarkAsCuredFunc, GItemMasterExt itemMasterExt, TcmTransaction tcmTransaction) {
+
+        boolean needToUpdate = false;
+
+        if(initiateMaterialHandlingLifeFunc) {
+            if(itemMasterExt != null && itemMasterExt.getMatHandlingLifeMinutes() != null && itemMasterExt.getMatHandlingLifeMinutes() > 0
+                    && !isNull(tcmTransaction) && tcmTransaction.getHandlingLifeExpirationDate() != null) {
+                matAllocRecToUpdate.setRemHandlingLifeMinCure(dateUtils.getDifferenceBetweenDatesInMinutes(now, tcmTransaction.getHandlingLifeExpirationDate()));
+                tcmTransaction.setHandlingLifeExpirationDate(null);
+                matAllocRecToUpdate.setHandlingLifeExpirationDate(null);
+                needToUpdate = true;
+            }
+        }
+        if(initiateMarkAsCuredFunc) {
+            if(itemMasterExt != null && itemMasterExt.getMatHandlingLifeMinutes() != null && itemMasterExt.getMatHandlingLifeMinutes() == 0
+                    && !isNull(tcmTransaction) && tcmTransaction.getHandlingLifeExpirationDate() != null) {
+                matAllocRecToUpdate.setRemHandlingLifeMinCure(dateUtils.getDifferenceBetweenDatesInMinutes(now, tcmTransaction.getHandlingLifeExpirationDate()));
+                tcmTransaction.setHandlingLifeExpirationDate(null);
+                matAllocRecToUpdate.setHandlingLifeExpirationDate(null);
+                needToUpdate = true;
+            }
+        }
+
+
+        return needToUpdate;
+
     }
 
     public Map<String, Boolean> decideOnMatAllocUpdateBasedOnAssetDataOnOpCompletion(Session session, List<SnAssetCustomData> assetCustomDataList, String businessUnit, List<SnCustomData> undefinedAssetCustomDataList) {
@@ -8379,7 +8398,8 @@ public class ShopFloorService {
         List<TestInspectDTO> testInspectList = testInspectListDAO.getTestInspectList(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), req.getMasterBusinessUnit(), req.getSerials());
         if(testInspectList != null && testInspectList.size() > 0) {
             //Filtering out 0 qty transactions as they were not inserted by any inspection
-            testInspectList = testInspectList.stream().filter(record -> !record.getDateCodeQuantity().equals(0L)).collect(Collectors.toList());
+            testInspectList = testInspectList.stream().filter(record ->
+                    record.getDateCodeQuantity() != null && !record.getDateCodeQuantity().equals(0L)).collect(Collectors.toList());
             if(testInspectList.size() > 0) {
                 return false;
             }
@@ -9337,7 +9357,8 @@ public class ShopFloorService {
         ReportResponseDTO response = new ReportResponseDTO();
         SfeBatchDataLabel sfeBatchDataLabel = new SfeBatchDataLabel();
         BeanUtils.copyProperties(request, sfeBatchDataLabel);
-        sfeBatchDataLabel.setStep(request.getStepOrder() + "." + request.getStepOrderSub());
+        sfeBatchDataLabel.setStep(request.getStepOrder());
+        sfeBatchDataLabel.setSubStep(request.getStepOrderSub());
         List<LabelValuePairDTO> fieldLabelAndValueList = new ArrayList<>();
         if (request.isForSpecificInstruction()) {
             List<SFEInstructionDTO> sfeInstructions = getInstructionsForBatchDataLevel(request);
@@ -9354,7 +9375,7 @@ public class ShopFloorService {
         JRBeanCollectionDataSource sfeBatchDataLabelDataSource = new JRBeanCollectionDataSource(List.of(sfeBatchDataLabel));
         Map<String, Object> parameters = new HashMap<>();
         parameters.put("fromGroupManagement", !isNullorEmpty(request.getGroupNumber()));
-        parameters.put("datePrinted", new SimpleDateFormat("MM/dd/yyyy hh:mm:ss a").format(new Date()));
+        parameters.put("datePrinted", new SimpleDateFormat("MM/dd/yyyy hh:mm:ss a").format(dateUtils.getCurrentBuTimeZoneDate(request.getBusinessUnit())));
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, sfeBatchDataLabelDataSource);
         System.out.println("Shop Floor Batch Data Level filling time : " + (System.currentTimeMillis() - start));
@@ -9411,9 +9432,11 @@ public class ShopFloorService {
         customElementGetSaveDataRequestDTO.setrStatus("A");
         customElementGetSaveDataRequestDTO.setScreenName(screenName);
         CustomElementGetSaveDataResponseDTO customElementDataList = customDataCaptureService.getSnCustomElementsData(customElementGetSaveDataRequestDTO);
-        for (SnCustomData snCustomData : customElementDataList.getCustomElementsData()) {
-            if (snCustomData.getDateValue() != null) {
-                timeZoneConvertService.convertTimeZoneForSnCustomData(snCustomData);
+        if(!isNull(customElementDataList.getCustomElementsData())) {
+            for (SnCustomData snCustomData : customElementDataList.getCustomElementsData()) {
+                if (snCustomData.getDateValue() != null) {
+                    timeZoneConvertService.convertTimeZoneForSnCustomData(snCustomData);
+                }
             }
         }
 
