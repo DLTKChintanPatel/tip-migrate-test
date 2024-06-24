@@ -2684,9 +2684,16 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string, forceRequired: string, editWoRevValue?: string): void {
         if (readOnlyValue == 'T' || (this.getIsStatusViewOnly() && !(element == "customerNcnumber" || element == "ncSummary"))) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
+            if(this.lookUpUIElementById.get(element).attachmentSettings){
+                this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly = true;
+            }
         } else {
             this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T')) || this.readOnlyBasedOnSupplier(element);
+            if(this.lookUpUIElementById.get(element).attachmentSettings){
+                this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T')) || this.readOnlyBasedOnSupplier(element);
+            }
         }
+        
         this.lookUpUIElementById.get(element).validationType = validateValue;
         this.lookUpUIElementById.get(element).isLocked = readOnlyValue == 'T' ? true : false;
         this.lookUpUIElementById.get(element).forceRequired = forceRequired == 'T' ? true : false;
@@ -7667,7 +7674,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "businessUnit":         parentRecord.businessUnit,
             "riCriteriaRecords":    [],
             "userAcceptedWarnings": [],
-            "disableValidation": true
+            "disableValidation":    true,
+            "inspOrigin":           lodash.get(this, "stateParams.ncDataInfo.inspOrigin", null)
         };
         let saveChecks = {
             "isNewCriteriaRow":             false,

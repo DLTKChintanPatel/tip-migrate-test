@@ -350,6 +350,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
         this.domain.canSubmit = false;
         this.domain.currentInputField.parentWorkOrder = '';
         this.domain.currentInputField.childWorkOrder = '';
+        this.domain.currentSelectedRecord = {};
         this.queryData();
     }
 
