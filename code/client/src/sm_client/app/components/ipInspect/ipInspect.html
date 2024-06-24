@@ -171,7 +171,7 @@
                     </div>
                     <div class="col-sm-2"></div>
                     <div class="col-sm-2">
-                        <button id='ipInspectButton18' class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="createIpCancel()">{{vari[0].CANCEL}}</button>
+                        <button id='ipInspectButton18' class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (mousedown)="createIpCancel($event)">{{vari[0].CANCEL}}</button>
                     </div>
                     <div class="col-sm-2">
                         <button id='ipInspectButton19' class="btn btn-md btn-sm btn-primary" (click)="checkSaveRecord()" [disabled]="!newRec.lotQty || preventIpCreationForHoldItemMaster">{{vari[0].OK}}</button>
@@ -356,16 +356,65 @@
 <!-- Process Code find Form -->
 <tip-process-find-form [lang]="vari[0]" *ngIf="domain.processFindForm.componentLoaded" (onOkClicked)="processCodeFindFormGridClickOK($event)"></tip-process-find-form>
 
-<tip-two-pane-form [lang]="vari[0]" style="z-index: 1090;" (onOkClicked)="twoPaneDone()"></tip-two-pane-form>
+<tip-two-pane-form style="z-index: 1090;" 
+    [lang]="vari[0]" 
+    (onOkClicked)="twoPaneDone()" 
+    (onCancelClicked)="twoPaneCanceled()">
+</tip-two-pane-form>
 
 <tip-zoom-memo-form [lang]='vari[0]'></tip-zoom-memo-form>
+
+<tip-part-criticality-find-form *ngIf="domain.partCriticalityCodeFindForm.componentLoaded" style="z-index: 1090;" 
+    [lang]="vari[0]" 
+    (onOkClicked)="partCriticalityFindFormGridClickOK($event)">
+</tip-part-criticality-find-form>
+
+<tip-product-group-find-form *ngIf="domain.productGroupFindForm.componentLoaded" style="z-index: 1090;" 
+    [lang]="vari[0]" 
+    (onOkClicked)="productGroupFindFormGridClickOK($event)">
+</tip-product-group-find-form>
+
+<tip-product-sub-group-find-form *ngIf="domain.productSubGroupFindForm.componentLoaded" style="z-index: 1090;" 
+    [lang]="vari[0]" 
+    (onOkClicked)="productSubGroupFindFormGridClickOK($event)">
+</tip-product-sub-group-find-form>
+
+<tip-customer-find-form *ngIf="domain.customerFindForm.componentLoaded" style="z-index: 1090;" 
+    [lang]="vari[0]" 
+    (onOkClicked)="customerFindFormGridClickOK($event)">
+</tip-customer-find-form>
+
+<tip-fracas-identifier-find-form *ngIf="domain.fracasIndentifierFindForm.componentLoaded" style="z-index: 1090;" 
+    [lang]="vari[0]" 
+    (onOkClicked)="fracasIdentifierFindFormGridClickOK($event)">
+</tip-fracas-identifier-find-form>
+
+<tip-login-id-find-form *ngIf="domain.loginIdFindForm.componentLoaded" style="z-index: 1090;" 
+    [lang]="vari[0]" 
+    (onOkClicked)="loginIdFindFormGridClickOK($event)" >
+</tip-login-id-find-form>
+
+<tip-alternate-part-find-form *ngIf="domain.alternatePartFindForm.componentLoaded" style="z-index: 1090;" 
+    [lang]="vari[0]" 
+    (onOkClicked)="alternatePartGridClickOK($event)">
+</tip-alternate-part-find-form>
+
+<tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" style="z-index: 1090;" [lang]="vari[0]"></tip-info-drill-down>
+
+<tip-ip-type-find-form *ngIf="domain.ipTypeFindForm.componentLoaded" style="z-index: 1090;" 
+    [lang]="vari[0]" 
+    (onOkClicked)="ipTypeFindFormGridClickOK($event)"
+    (onCancelClicked)="ipTypeFindFormGridClickCancel($event)">
+</tip-ip-type-find-form>
 
 <div class="modal2" #ipInspectWarnWithGrid id="ipInspectWarnWithGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
+            <div class="modal-body">
                 {{getIpInspectMessage()}}
+                <br><br>
                 <label (focus)="helpModalListener(vari[0].INCOMPLETE_OPERATIONS, 'Prevent_Processing_if_Prior_Ops', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:9')" ><u>{{vari[0].INCOMPLETE_OPERATIONS}}</u></label>
+                <br>
                 <div class="row">
                     <div class="col-sm-12">
                         <!-- <tip-grid [lang]="vari[0]" id="incompOpGridContainerIpInspect"></tip-grid> -->

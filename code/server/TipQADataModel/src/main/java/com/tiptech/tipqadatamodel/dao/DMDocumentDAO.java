@@ -130,7 +130,7 @@ public class DMDocumentDAO extends BaseDAO {
         return result;
     }
 
-    public static String getSQLForReleasesDocumentForPortal(String businessUnitParam, String extraSelects, boolean isFromDMDocument) {
+    public static String getSQLForReleasesDocumentForPortal(String businessUnitParam, String extraSelects, boolean isFromDMDocument, List<String> allowedDmTypes) {
         StringBuilder sql = new StringBuilder(  );
         sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
         sql.append( "  DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n" );
@@ -167,11 +167,15 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "  AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
         sql.append( "WHERE DM_DOCUMENT.BUSINESS_UNIT = :").append(businessUnitParam).append(" \n" );
         sql.append( "  AND DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL = 'T' \n" );
+        if(allowedDmTypes != null) {
+            sql.append( "AND DM_DOCUMENT.DM_TYPE_CODE IN (:allowedDmTypes) \n" );
+        }
+
         return sql.toString();
     }
     
     public List<DmDocumentResultDTO> getDmDocumentList (String businessUnit, String supplier, String siteCode,
-                                                         String loginId) throws SQLException {
+                                                         String loginId, List<String> allowedDmTypes) throws SQLException {
         StringBuilder sql = new StringBuilder( 1024 );
         sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
         sql.append( "       DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n" );
@@ -197,19 +201,25 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
         sql.append( "WHERE G_DM_VENDOR_REL.BUSINESS_UNIT = :businessUnit \n" );
         sql.append( "AND G_DM_VENDOR_REL.SUPPLIER = :supplier \n" );
+        if(allowedDmTypes != null) {
+            sql.append( "AND DM_DOCUMENT.DM_TYPE_CODE IN (:allowedDmTypes) \n" );
+        }
         if(siteCode != null && !siteCode.isEmpty()) {
             sql.append( "AND G_DM_VENDOR_REL.SITE_CODE = :siteCode\n" );
         }
         String programAllowDenySql = programAccess.createProgramAllowDenySQL("DM_DOCUMENT.PROGRAM_CODE", loginId, businessUnit);
         sql.append(programAllowDenySql);
         sql.append( "UNION \n" );
-        sql.append(getSQLForReleasesDocumentForPortal("businessUnit", null,true));
+        sql.append(getSQLForReleasesDocumentForPortal("businessUnit", null,true, allowedDmTypes));
         sql.append(programAllowDenySql);
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "supplier", supplier );
+        if(allowedDmTypes != null) {
+            query.setParameterList("allowedDmTypes", allowedDmTypes);
+        }
 
         logger.debug(String.format("%d - LINE:", new Throwable().getStackTrace()[0].getLineNumber()));
         if(siteCode != null && !siteCode.isEmpty()) {
@@ -384,6 +394,40 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append(StringHelper.stringToSQLString(val));
         sb.append(")");
         return sb.toString();
+    }
+
+    public String getDmAllowViewFromPortalSQL(boolean isAuthenticated, List<String> allowedDmTypes) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("( SELECT dm.DMSN FROM DM_DOCUMENT dm \n");
+        sql.append("INNER JOIN DM_RELEASED dmr ON dmr.DMSN = dm.DMSN \n");
+        sql.append("AND dmr.BUSINESS_UNIT = dm.BUSINESS_UNIT \n");
+        sql.append("WHERE dm.BUSINESS_UNIT IN (:businessUnitList) \n");
+        if(allowedDmTypes != null) {
+           sql.append("AND dm.DM_TYPE_CODE IN (:DM_TYPE_CODES) \n");
+        }
+        sql.append("AND dm.ALLOW_VIEW_FROM_PORTAL = 'T' \n");
+        if( !isAuthenticated ) {
+            sql.append("AND dm.DM_TYPE_CODE = t.DM_TYPE_CODE \n");
+            sql.append("AND t.APPLIES_TO_DM_VIEWER = 'T' \n");
+        }
+        sql.append("AND dm.DM_STATUS = 'REL' )\n");
+        return sql.toString();
+    }
+
+    public String getSupplierRestrictSQLForDM(Map<String, Set<String>> supplierSiteCodeMap, String tableName, String supplierColName, String siteCodeColName, boolean activeBySiteCode, boolean isAuthenticated, List<String> allowedDmTypes) {
+        if(supplierSiteCodeMap == null || supplierSiteCodeMap.keySet().size() == 0) {
+            return "";
+        }
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" AND( ");
+        sql.append(" (dd.DMSN in ( \n");
+        sql.append(this.getDmAllowViewFromPortalSQL(isAuthenticated, allowedDmTypes));
+        sql.append(") OR (\n");
+        sql.append( utilDAO.actuallyGetSupplierRestrictSQL(supplierSiteCodeMap, tableName, supplierColName, siteCodeColName, activeBySiteCode) );
+        sql.append(")))");
+
+        return sql.toString();
     }
 
     public List<DmDocumentResultDTO> getDmDocumentQueryList ( DMDocumentQueryRequestDTO req, List<String> businessUnits,
@@ -748,19 +792,22 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( " AND DR.DMSN = DD.DMSN \n" );
             sql.append( " AND DR.BUSINESS_UNIT = DD.BUSINESS_UNIT)) \n" );
         }
-        if ( allowedTypes != null && !allowedTypes.isEmpty() ) {
+        if ( allowedTypes != null ) {
             sql.append( " AND (d.DM_TYPE_CODE IN (:DM_TYPE_CODES)) \n" );
         } else if(req.isAuthenticated()){
             sql.append( " AND (d.DM_TYPE_CODE = '999') \n" );
         }
         if ( StringUtils.isNotEmpty( req.getSupplier() ) ) {
-            sql.append( " AND d.dmsn IN \n" );
+            sql.append( " AND d.dmsn IN (\n" );
             sql.append( " (SELECT dmsn \n" );
             sql.append( " FROM G_DM_VENDOR_REL \n" );
             sql.append(" WHERE ");
             sql.append(equalOrLike("SUPPLIER", req.getSupplier()));
             sql.append(" \n" );
             sql.append( " AND business_unit = d.business_unit) \n" );
+            sql.append(" UNION ( \n");
+            sql.append(this.getDmAllowViewFromPortalSQL(req.isAuthenticated(), allowedTypes));
+            sql.append(" )) \n");
         }
         if ( StringUtils.isNotEmpty( req.getSiteCode() ) ) {
             sql.append( " AND d.dmsn IN \n" );
@@ -771,7 +818,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(" \n" );
             sql.append( " AND business_unit = d.business_unit) \n" );
         }
-	sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE", activeBySiteCode));
+	sql.append(this.getSupplierRestrictSQLForDM(req.getSupplierSiteCodeMap(), "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE", activeBySiteCode, req.isAuthenticated(), allowedTypes));
         if (!StringHelper.isNullorEmpty(programCodeAllowDenySql)) {
             sql.append(programCodeAllowDenySql);
         }
@@ -799,7 +846,7 @@ public class DMDocumentDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( req.getIsFillInTemplate() ) ) {
             query.setParameter( "isFillInTemplate", req.getIsFillInTemplate() );
         }
-        if ( allowedTypes != null && !allowedTypes.isEmpty() ) {
+        if ( allowedTypes != null ) {
             query.setParameterList( "DM_TYPE_CODES", allowedTypes );
         }
 
@@ -1491,20 +1538,57 @@ public class DMDocumentDAO extends BaseDAO {
     public DmChildDocs getDMChildUseGroup ( String businessUnit, Long dmsn, String docRev ) {
         Session session = sessionFactory.getCurrentSession();
 
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
-        conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
+        DmChildDocs response = null;
 
-        List<DmChildDocs> dmChildDocs = queryList(DmChildDocs.class, conditions, session);
+        //List<QueryCondition> conditions = new ArrayList<>();
+        //conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        //conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        //conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
+        //List<DmChildDocs> dmChildDocs = queryList(DmChildDocs.class, conditions, session);
+
+        //TODO: 2098048: Web is not setting child document docRev value correctly, so we cannot use it
+        //Web is also not setting the child document CHILD_USE_GROUP value correctly.  The query below will
+        //get the DM_CHILD_DOCS table records with the highest non-web default (23) value for the CHILD_USE_GROUP
+        //as well as the records with the web default value of 23. We need to do this to support our legacy customers
+        //until we are able to correct the way web handles child documents so we can revert back to using the docRev
+        //to get the desired CHILD_USE_GROUP value.
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append("Select * \n");
+        sb.append("From DM_CHILD_DOCS \n");
+        sb.append("Where DMSN = :dmsn \n");
+        sb.append("And BUSINESS_UNIT = :businessUnit \n");
+        sb.append("And CHILD_USE_GROUP In \n");
+        sb.append("((Select MAX(CHILD_USE_GROUP) \n");
+        sb.append("From DM_CHILD_DOCS \n");
+        sb.append("Where DMSN = :dmsn \n");
+        sb.append("And BUSINESS_UNIT = :businessUnit \n ");
+        sb.append("And CHILD_USE_GROUP <> 23), 23) \n");
+        sb.append("Order By CHILD_USE_GROUP DESC ");
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( DmChildDocs.class );
+
+        query.setParameter( "businessUnit", businessUnit );
+        query.setParameter( "dmsn", dmsn );
+
+        List<DmChildDocs> dmChildDocs = query.list();
         if(!dmChildDocs.isEmpty()) {
-            return dmChildDocs.get(0);
+            response = dmChildDocs.get(0);
+            DmChildDocs nonWebDefaultValue = null;
+            if (response.getChildUseGroup() == 23) {
+                nonWebDefaultValue = dmChildDocs.stream().filter(record -> record.getChildUseGroup() != 23).findFirst().orElse(null);
+            }
+            if (nonWebDefaultValue != null) {
+                return nonWebDefaultValue;
+            } else {
+                return response;
+            }
         } else {
-            return null;
+            return response;
         }
     }
 
-    public List<DMLowerLevelDocumentResponseDTO> getDMLowerLevelDocuments ( String businessUnit, Long dmsn, String loginId, boolean showAllDocs, List<String> businessUnitList ) {
+    public List<DMLowerLevelDocumentResponseDTO> getDMLowerLevelDocuments ( String businessUnit, Long dmsn, String loginId, Long dmChildUseGroup, boolean showAllDocs, List<String> businessUnitList ) {
 
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( "SELECT C.DMSN, \n" );
@@ -1554,7 +1638,13 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "AND x.BUSINESS_UNIT = R.BUSINESS_UNIT \n" );
         sb.append( "AND x.DOC_REV = R.DOC_REV) \n" );
         sb.append( "LEFT JOIN DM_DOCUMENT_HIST D \n");
-        sb.append( "ON (C.BUSINESS_UNIT = D.BUSINESS_UNIT AND C.CHILD_DMSN = D.DMSN AND C.CHILD_DOC_REV = D.DOC_REV ),\n");
+        sb.append( "ON (C.BUSINESS_UNIT = D.BUSINESS_UNIT AND C.CHILD_DMSN = D.DMSN AND C.CHILD_DOC_REV = D.DOC_REV ) \n");
+        sb.append( "AND D.DM_DOCUMENT_HIST_PK = \n");
+        sb.append( "(SELECT MAX (DM_DOCUMENT_HIST_PK) \n");
+        sb.append( "FROM DM_DOCUMENT_HIST x \n");
+        sb.append( "WHERE     x.DMSN = D.DMSN \n");
+        sb.append( "AND x.BUSINESS_UNIT = D.BUSINESS_UNIT \n");
+        sb.append( "AND x.DOC_REV = D.DOC_REV), \n");
         sb.append( "DM_TYPE  T \n" );
         sb.append( "WHERE  T.DM_TYPE_CODE = D.DM_TYPE_CODE \n" );
         sb.append( "AND T.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) \n" );
@@ -1586,6 +1676,9 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "AND ( (D.DM_STATUS <> 'VD')) \n" );
         sb.append( "AND (C.DMSN = :DMSN) \n" );
         sb.append( "AND (C.BUSINESS_UNIT = :BUSINESS_UNIT) \n" );
+        //TODO 2098048: Web is not populating the CHILD_USE_GROUP correctly, so we need to get data for the passed in
+        //value as well as the web default value of 23 until the data is corrected.
+        sb.append( "AND (C.CHILD_USE_GROUP IN(:DM_CHILD_USE_GROUP, 23)) \n" );
         sb.append(" ORDER BY R.DATE_RELEASED DESC \n");
 
         Session session = sessionFactory.getCurrentSession();
@@ -1594,6 +1687,7 @@ public class DMDocumentDAO extends BaseDAO {
         query.setParameter( "LOGIN_ID", loginId );
         query.setParameter( "DMSN", dmsn );
         query.setParameter( "BUSINESS_UNIT_LIST", businessUnitList );
+        query.setParameter( "DM_CHILD_USE_GROUP", dmChildUseGroup );
 
         //Execute query and get lowerLevelResponseDTO:
         List<Object[]> queryResponseList = query.list();
@@ -1930,6 +2024,13 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("inner join dm_document d2 on d2.dmsn = chd.child_dmsn and d2.business_unit = chd.business_unit \n");
         sql.append("WHERE chd.DMSN = :dmsn \n");
         sql.append("and chd.BUSINESS_UNIT= :bu \n");
+        //TODO 2098048: Web is not populating the CHILD_USE_GROUP correctly, so we need to get the max value that is not
+        // using the web default of 23 and any records with the web default of 23 until the data is corrected.
+        sql.append("and chd.child_use_group in \n");
+        sql.append("  ((select max(child_use_group) \n");
+        sql.append("  from DM_CHILD_DOCS x \n");
+        sql.append("  where x.dmsn = doc.dmsn \n");
+        sql.append("  and x.business_unit = doc.business_unit and CHILD_USE_GROUP <> 23), 23) \n");
         sql.append("ORDER BY chd.DMSN \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -2652,6 +2753,34 @@ public class DMDocumentDAO extends BaseDAO {
         return dmChildDocumentList;
     }
 
+    public List<DmChildDocs> getDmChildDocsList(long parentDmsn, List<String> businessUnitList) {
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT DM_CHILD_DOCS.DM_CHILD_DOCS_PK, DM_CHILD_DOCS.DMSN, \n"
+                    + " DM_CHILD_DOCS.CHILD_DMSN, DM_CHILD_DOCS.DOC_REV, \n"
+                    + " DM_DOCUMENT.DOC_REV AS CHILD_DOC_REV, \n" // DM_DOCUMENT.DOC_REV is child docs's revision. Using DM_DOCUMENT.DOC_REV for up-to-date revisions instead of DM_CHILD_DOCS.
+                    + " DM_CHILD_DOCS.BUSINESS_UNIT, DM_CHILD_DOCS.DATE_MODIFIED, DM_CHILD_DOCS.WHO_MODIFIED, \n"
+                    + " DM_CHILD_DOCS.REASON_MODIFIED, DM_CHILD_DOCS.CHILD_USE_GROUP, DM_CHILD_DOCS.OWNED_BY_PARENT \n"
+                    + " FROM DM_CHILD_DOCS LEFT JOIN DM_DOCUMENT \n"
+                    + " ON DM_CHILD_DOCS.CHILD_DMSN = DM_DOCUMENT.DMSN \n"
+                    + " AND DM_CHILD_DOCS.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n"
+                    + " WHERE DM_CHILD_DOCS.DMSN = :parentDmsn \n"
+                    + " AND DM_CHILD_DOCS.BUSINESS_UNIT IN (:businessUnitList)");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        List<DmChildDocs> dmChildDocsList = new ArrayList<>();
+        query.setParameter("parentDmsn", parentDmsn);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> resultList = query.list();
+        for (Object[] element : resultList) {
+            DmChildDocs record = new DmChildDocs(element);
+            dmChildDocsList.add(record);
+        }
+
+        return dmChildDocsList;
+    }
+
     public List<DmAppr> getDmApprovalsList ( String businessUnit, long dmsn) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
@@ -2975,8 +3104,15 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(" and doc.dm_status = 'WR' \n");
         }
         sql.append("and d2.dm_status not in ('WR', 'REL') \n");
+        //TODO 2098048: Web is not populating the CHILD_USE_GROUP correctly, so we need to get the max value that is not
+        // using the web default of 23 and any records with the web default of 23 until the data is corrected.
         sql.append("and (chd.BUSINESS_UNIT=:BU)\n"
                 + "and CHD.OWNED_BY_PARENT = 'T'"
+                + "and chd.child_use_group In \n"
+                + "  ((select max(child_use_group) \n"
+                + "  from DM_CHILD_DOCS x \n"
+                + "  where x.dmsn = doc.dmsn\n"
+                + "  and x.business_unit = doc.business_unit and CHILD_USE_GROUP <> 23), 23)\n"
                 + "ORDER BY chd.DMSN");
 
         Session session = sessionFactory.getCurrentSession();
@@ -3201,6 +3337,28 @@ public class DMDocumentDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "childDmsn", childDmsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "ownedByParent", "T"));
         return queryList(DmChildDocs.class, conditions, session);
+    }
+
+    public boolean saveOrUpdateDmChildDMList( List <DmChildDocs> childDocsList ) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        boolean isSucess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            saveOrUpdateDmChildDocumentList(session, childDocsList);
+            tx.commit();
+            isSucess = true;
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+
+        return isSucess;
     }
 
     public boolean saveOrUpdateDmChildDocumentList(Session session, List <DmChildDocs> childDocs) throws Exception {

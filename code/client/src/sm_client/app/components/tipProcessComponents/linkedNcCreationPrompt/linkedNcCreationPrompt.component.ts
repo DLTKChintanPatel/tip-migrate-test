@@ -60,6 +60,7 @@ export type LinkedNcCreationParams = {
     screenNameforCustomData?: string;
     moduleName?: string;
     currentModule?: string;
+    inspOrigin?: string;
 }
 
 
@@ -89,6 +90,7 @@ export type LinkedNcRecordCreateDataInfo = {
     selectLinesNotSerialNumbers: boolean;
     selectedFailedCriteria: RICriteriaRecordDTO[];
     transactionList: RiTransactDTO[];
+    inspOrigin: string;
 };
 
 export type AttachmentSettingsType = {
@@ -162,6 +164,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     moduleSn: number;
     screenNameforCustomData: string;
     moduleName: string;
+    inspOrigin: string;
 
     selectedLetters: SerialListType & LinkedNcCreationLineLetterType[];
     ncLineList: Ncline[];
@@ -245,6 +248,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         this.moduleSn = params.moduleSn;
         this.screenNameforCustomData = params.screenNameforCustomData;
         this.moduleName = params.moduleName;
+        this.inspOrigin = params.inspOrigin;
     }
 
     isNullOrEmpty(field) : boolean {
@@ -281,13 +285,17 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 this.initNC();
             } else {
                 this.warningMessage = this.lang.LINKED_NC_ALREADY_EXIST;
-                this.showWarningMessage(this.warningMessage);
+                this.showWarningMessage(this.warningMessage).then(() => {
+                    this.cancelBeforeCreate();
+                });
             }
         } else if (this.serialList && this.serialList.length > 0) {
             for (let serial of this.serialList) {
                 if (serial[this.ncDataField]) {
                     this.warningMessage = this.lang.LINKED_NC_ALREADY_EXIST;
-                    this.showWarningMessage(this.warningMessage);
+                    this.showWarningMessage(this.warningMessage).then(() => {
+                        this.cancelBeforeCreate();
+                    });
                     return;
                 }
             }
@@ -296,7 +304,9 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         } else {
             if (this.defaultLine[this.ncDataField]) {
                 this.warningMessage = this.lang.LINKED_NC_ALREADY_EXIST;
-                this.showWarningMessage(this.warningMessage);
+                this.showWarningMessage(this.warningMessage).then(() => {
+                    this.cancelBeforeCreate();
+                });
             } else {
                 let selectedLetter = [];
                 selectedLetter.push(this.defaultLine);
@@ -693,7 +703,8 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             "selectLinesNotSerialNumbers": this.selectLinesNotSerialNumbers,
             "selectedFailedCriteria":      this.selectedFailedCriteria,
             "parentRecord":                this.parentRecord,
-            "transactionList":             this.transactionList
+            "transactionList":             this.transactionList,
+            "inspOrigin":                  this.inspOrigin
         };
 
         if (this.parentModule == 'RI') {

@@ -34,6 +34,8 @@
             <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                 <label class="wrap-lablel">{{vari[0].DATE_NEXT_ESC_DUE}}</label>
                 <tip-date-field
+                    [elementId]="'caEscalationQueryNextEscDateElementId'"
+                    [inputId]="'caEscalationQueryNextEscDateInputId'"
                     class-name="form-control"
                     class="margin-btn-rows"
                     min="1900-01-01"

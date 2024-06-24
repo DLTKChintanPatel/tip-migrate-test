@@ -2804,6 +2804,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //Supplier Find Form
   SUPPLIER_FIND_FORM_GRID_CONTAINER = "supplierFindFormGridContainer",
   SUPPLIER_FIND_FORM_GRID_GENERIC_NAME = "supplierFindFormGridGenericName",
+
+  //IP Type Find Form
+  IP_TYPE_FIND_FORM_GRID_CONTAINER = "ipTypeFindFormGridContainer",
 }
 
 export enum FIND_FORM_USE_CASES {
