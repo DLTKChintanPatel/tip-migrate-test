@@ -389,7 +389,7 @@ public class InterfaceService {
             ResponseEntity<String> restResponse = restService.get(request.getTestUrl());
             statusCode = (HttpStatus) restResponse.getStatusCode();
         } catch (HttpStatusCodeException ex) {
-            statusCode = ex.getStatusCode();
+            statusCode = (HttpStatus)ex.getStatusCode();
         } catch (Exception e) {
             errorMesage = e.getMessage();
         }

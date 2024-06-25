@@ -128415,7 +128415,7 @@ to act on classes which have been obfuscated.
   <field class="com.tiptech.tipqadatamodel.dao.BaseDAO" name="dateUtils" map="C"/>
   <field class="com.tiptech.tipqadatamodel.dao.BaseDAO" name="sessionFactory" map="D"/>
   <method class="com.tiptech.tipqadatamodel.dao.BaseDAO" name="org.hibernate.query.Query createQuery(java.lang.Class, java.util.List, org.hibernate.Session)" map="A"/>
-  <method class="com.tiptech.tipqadatamodel.dao.BaseDAO" name="javax.persistence.criteria.Predicate getPredicate(com.tiptech.tipqadatamodel.dao.BaseDAO$QueryCondition, javax.persistence.criteria.CriteriaBuilder, javax.persistence.criteria.Root)" map="A"/>
+  <method class="com.tiptech.tipqadatamodel.dao.BaseDAO" name="jakarta.persistence.criteria.Predicate getPredicate(com.tiptech.tipqadatamodel.dao.BaseDAO$QueryCondition, jakarta.persistence.criteria.CriteriaBuilder, jakarta.persistence.criteria.Root)" map="A"/>
   <class name="com.tiptech.tipqadatamodel.dao.DesignAuthorityDAO" map="h"/>
   <field class="com.tiptech.tipqadatamodel.dao.DesignAuthorityDAO" name="sessionFactory" map="A"/>
   <method class="com.tiptech.tipqadatamodel.dao.DesignAuthorityDAO" name="java.util.List getBinLocationCodes(java.lang.String, java.lang.String, java.lang.String, java.util.List)" map="A"/>
@@ -128806,7 +128806,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO" name="com.tiptech.tipqadatamodel.domain.TCMInventoryStatus getByPk(long)" map="J"/>
   <method class="com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO" name="com.tiptech.tipqadatamodel.domain.TCMInventoryStatus create(com.tiptech.tipqadatamodel.domain.TCMInventoryStatus)" map="A"/>
   <method class="com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO" name="org.hibernate.Session getSession()" map="E"/>
-  <method class="com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO" name="javax.persistence.criteria.CriteriaBuilder getCriteriaBuilder()" map="F"/>
+  <method class="com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO" name="jakarta.persistence.criteria.CriteriaBuilder getCriteriaBuilder()" map="F"/>
   <method class="com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO" name="java.util.List getDefaultNewInventoryStatus(java.util.List, java.lang.String)" map="O"/>
   <method class="com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO" name="java.util.List getInventoryStatusByStatusType(java.lang.String, java.util.List)" map="c"/>
   <method class="com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO" name="com.tiptech.tipqadatamodel.domain.TCMInventoryStatus update(com.tiptech.tipqadatamodel.domain.TCMInventoryStatus)" map="B"/>
@@ -128983,7 +128983,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqadatamodel.dao.ShopFloorDAO" name="java.util.List getWorkinstructionList(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.Long, java.lang.Long, java.util.List, java.lang.String)" map="A"/>
   <method class="com.tiptech.tipqadatamodel.dao.ShopFloorDAO" name="java.util.List getWorkinstructionListForWorkOrder(java.lang.String, java.lang.Long, java.lang.Long, java.util.List)" map="A"/>
   <method class="com.tiptech.tipqadatamodel.dao.ShopFloorDAO" name="java.util.List getWorkinstructionList(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.Long, java.lang.Long, java.util.List, java.lang.String, java.lang.Long)" map="A"/>
-  <method class="com.tiptech.tipqadatamodel.dao.ShopFloorDAO" name="java.util.List buildPredicatesForSpecInstQuery(javax.persistence.criteria.CriteriaBuilder, javax.persistence.criteria.Root, com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO, java.util.List)" map="A"/>
+  <method class="com.tiptech.tipqadatamodel.dao.ShopFloorDAO" name="java.util.List buildPredicatesForSpecInstQuery(jakarta.persistence.criteria.CriteriaBuilder, jakarta.persistence.criteria.Root, com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO, java.util.List)" map="A"/>
   <method class="com.tiptech.tipqadatamodel.dao.ShopFloorDAO" name="java.util.List getTraceableItemList(java.lang.String, java.util.List, java.lang.String, com.tiptech.tipqadatamodel.dto.QueryOptionsDTO)" map="A"/>
   <method class="com.tiptech.tipqadatamodel.dao.ShopFloorDAO" name="java.util.List getSpecificInstructions(com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO, java.util.List, boolean)" map="A"/>
   <method class="com.tiptech.tipqadatamodel.dao.ShopFloorDAO" name="java.util.List getWitnessOpStepTransListForWitness(java.lang.String, java.lang.String, java.lang.String, java.lang.Long, java.lang.Long, java.util.List, java.lang.String)" map="A"/>
@@ -130777,7 +130777,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqadatamodel.dao.GtReportsDAO" name="java.lang.String lambda$assetHistoryResultByEmployee$2(com.tiptech.tipqadatamodel.dto.AssetHistoryResult)" map="J"/>
   <class name="com.tiptech.tipqadatamodel.dao.TCMWORelationDAO" map="_C"/>
   <field class="com.tiptech.tipqadatamodel.dao.TCMWORelationDAO" name="factory" map="&#x012b;"/>
-  <method class="com.tiptech.tipqadatamodel.dao.TCMWORelationDAO" name="javax.persistence.criteria.CriteriaBuilder getCriteriaBuilder()" map="X"/>
+  <method class="com.tiptech.tipqadatamodel.dao.TCMWORelationDAO" name="jakarta.persistence.criteria.CriteriaBuilder getCriteriaBuilder()" map="X"/>
   <method class="com.tiptech.tipqadatamodel.dao.TCMWORelationDAO" name="com.tiptech.tipqadatamodel.dao.GWorkOrdersWithPartDescription getGWorkOrderWithPartDetails(java.lang.String, boolean, java.util.List)" map="A"/>
   <method class="com.tiptech.tipqadatamodel.dao.TCMWORelationDAO" name="com.tiptech.tipqadatamodel.domain.TCMWORelation getRelationByChildName(java.lang.String)" map="y"/>
   <method class="com.tiptech.tipqadatamodel.dao.TCMWORelationDAO" name="com.tiptech.tipqadatamodel.domain.TCMWORelation getRelation(java.lang.String, java.lang.String, java.lang.String, java.util.List)" map="J"/>
@@ -131920,7 +131920,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqadatamodel.dao.GWorkOrderDAO" name="boolean updaetGWorkOrder(com.tiptech.tipqadatamodel.domain.GWorkOrders, long, com.tiptech.tipqadatamodel.dto.AgentInfoDTO, java.util.List)" map="A"/>
   <method class="com.tiptech.tipqadatamodel.dao.GWorkOrderDAO" name="com.tiptech.tipqadatamodel.domain.GWorkOrders getByWorkOrder(java.lang.String, boolean, java.util.List)" map="A"/>
   <method class="com.tiptech.tipqadatamodel.dao.GWorkOrderDAO" name="org.hibernate.Session getSession()" map="A"/>
-  <method class="com.tiptech.tipqadatamodel.dao.GWorkOrderDAO" name="javax.persistence.criteria.CriteriaBuilder getCriteriaBuilder()" map="B"/>
+  <method class="com.tiptech.tipqadatamodel.dao.GWorkOrderDAO" name="jakarta.persistence.criteria.CriteriaBuilder getCriteriaBuilder()" map="B"/>
   <class name="com.tiptech.tipqadatamodel.dao.GSamplePlanDAO" map="_D"/>
   <field class="com.tiptech.tipqadatamodel.dao.GSamplePlanDAO" name="sessionFactory" map="&#x0164;"/>
   <method class="com.tiptech.tipqadatamodel.dao.GSamplePlanDAO" name="com.tiptech.tipqadatamodel.domain.GSamplePlans getSamplePlan(java.lang.String, java.lang.String)" map="&#x010c;"/>
@@ -133764,7 +133764,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqadatamodel.dao.DMDocumentDAO" name="java.util.List getupperLevelDocumentHistList(org.hibernate.Session, java.lang.String, java.lang.Long)" map="E"/>
   <method class="com.tiptech.tipqadatamodel.dao.DMDocumentDAO" name="java.util.List getDmEscalationList(java.lang.String, java.lang.Long, java.util.Date, java.util.Date, java.util.List, java.util.List, java.lang.String, java.lang.String)" map="A"/>
   <method class="com.tiptech.tipqadatamodel.dao.DMDocumentDAO" name="java.util.List getDmSubscriptionRel(long, java.lang.String, java.util.List)" map="I"/>
-  <method class="com.tiptech.tipqadatamodel.dao.DMDocumentDAO" name="javax.persistence.criteria.Predicate filterByProject(javax.persistence.criteria.CriteriaBuilder, javax.persistence.criteria.CriteriaQuery, javax.persistence.criteria.Path, java.lang.String, java.lang.String)" map="A"/>
+  <method class="com.tiptech.tipqadatamodel.dao.DMDocumentDAO" name="jakarta.persistence.criteria.Predicate filterByProject(jakarta.persistence.criteria.CriteriaBuilder, jakarta.persistence.criteria.CriteriaQuery, jakarta.persistence.criteria.Path, java.lang.String, java.lang.String)" map="A"/>
   <method class="com.tiptech.tipqadatamodel.dao.DMDocumentDAO" name="java.util.List getDmChildDocsList(long, java.lang.String)" map="&#x00f4;"/>
   <method class="com.tiptech.tipqadatamodel.dao.DMDocumentDAO" name="java.lang.Boolean saveDmAppr(com.tiptech.tipqadatamodel.domain.DmAppr)" map="C"/>
   <method class="com.tiptech.tipqadatamodel.dao.DMDocumentDAO" name="java.util.List getDmDocumentHistList(java.lang.String, long)" map="g"/>
@@ -133864,7 +133864,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO" name="com.tiptech.tipqadatamodel.domain.GBusinessUnit getHostOrganizations(java.lang.String)" map="A"/>
   <class name="com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO" map="qF"/>
   <field class="com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO" name="factory" map="&#x0250;"/>
-  <method class="com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO" name="javax.persistence.criteria.CriteriaBuilder getCriteriaBuilder()" map="u"/>
+  <method class="com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO" name="jakarta.persistence.criteria.CriteriaBuilder getCriteriaBuilder()" map="u"/>
   <method class="com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO" name="com.tiptech.tipqadatamodel.domain.TCMAllocationStatus getTCMAllocationToCheckValidation(java.lang.String, java.lang.String)" map="&#x0155;"/>
   <method class="com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO" name="com.tiptech.tipqadatamodel.domain.TCMAllocationStatus getByPk(long)" map="&#x00aa;"/>
   <method class="com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO" name="com.tiptech.tipqadatamodel.domain.TCMAllocationStatus create(com.tiptech.tipqadatamodel.domain.TCMAllocationStatus)" map="A"/>

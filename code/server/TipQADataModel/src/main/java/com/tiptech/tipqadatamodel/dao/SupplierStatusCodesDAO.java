@@ -293,7 +293,7 @@ public class SupplierStatusCodesDAO extends BaseDAO{
             hostOrganizationList = Arrays.asList(hostOrganization.split(";"));
         }
         StringBuilder sb = new StringBuilder();
-        sb.append(" SELECT * \n")
+        sb.append(" SELECT s.* \n")
             .append(" FROM G_HOST_VENDOR_STATUS s, G_VENDOR g\n")
             .append(" WHERE S.V_NUMBER = g.V_NUMBER AND s.BUSINESS_UNIT = g.BUSINESS_UNIT\n")
             .append("  AND g.FROM_HOST = 'T' AND s.BUSINESS_UNIT = :businessUnit AND s.TRANSTAT = 'R' AND s.HOST_ORGANIZATION in :hostOrganization\n")
