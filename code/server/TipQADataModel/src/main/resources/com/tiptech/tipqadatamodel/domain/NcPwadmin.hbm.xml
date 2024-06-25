@@ -233,8 +233,8 @@
     <property name="allowEditAssignedTo" type="string">
       <column length="1" name="ALLOW_EDIT_ASSIGNED_TO" not-null="true"/>
     </property>
-    <property name="allowEditKeyTaskData" type="string">
-      <column length="1" name="ALLOW_EDIT_KEY_TASK_DATA" not-null="true"/>
+    <property name="allowEditDispTaskInstructions" type="string">
+      <column length="1" name="ALLOW_EDIT_DISP_TASK_INSTRUCTIONS" not-null="true"/>
     </property>
     <property name="allowSplitNcFromCreate" type="string">
       <column length="1" name="ALLOW_SPLIT_NC_FROM_CREATE" not-null="true"/>

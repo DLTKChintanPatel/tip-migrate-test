@@ -52,8 +52,7 @@ export class NcTaskPlanService {
         return this.angularDataService.validateAssignToData(request);
     }
 
-    getTaskPlanGridColumns(lang: Map<string, string>, ncPwAdmin: NcPwadmin, userId: string, ncRecord: ExtendedNonconform,
-        keyTaskDataEditVal: string): TipGridColumn[] {
+    getTaskPlanGridColumns(lang: Map<string, string>, ncPwAdmin: NcPwadmin, userId: string, ncRecord: ExtendedNonconform): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment":    'center',
@@ -66,14 +65,14 @@ export class NcTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'taskDesc',
                 "caption":      lang["TASK_CODE_DESC"],
-                "allowEditing": (ncPwAdmin.allowEditDescTaskPlanTemp == 'T') && !(ncRecord.ncStatus == 'WCL' && keyTaskDataEditVal == 'T'),
+                "allowEditing": ncPwAdmin.allowEditDescTaskPlanTemp == 'T',
                 "cssClass":     (ncPwAdmin.allowEditDescTaskPlanTemp == 'F') ? 'readonly' : ''
             },
             {
                 "alignment":        'center',
                 "dataField":        'taskSequence',
                 "caption":          lang["TASK_SEQUENCE"],
-                "allowEditing":     ncPwAdmin?.allowTaskPlanSequence == "T" && !(ncRecord.ncStatus == 'WCL' && keyTaskDataEditVal == 'T'),
+                "allowEditing":     ncPwAdmin?.allowTaskPlanSequence == "T",
                 "editCellTemplate": "taskSequenceEditTemplate"
             },
             {
@@ -129,7 +128,7 @@ export class NcTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'assignTo',
                 "caption":      lang["ASSIGNED_TO"],
-                "allowEditing": ncPwAdmin.allowEditAssignedTo == "T" && !(ncRecord.ncStatus == 'WCL' && keyTaskDataEditVal == 'T'),
+                "allowEditing": ncPwAdmin.allowEditAssignedTo == "T",
                 "cellTemplate": "assignToViewTemplate",
                 "editCellTemplate": "assignToEditTemplate"
             },
@@ -153,15 +152,13 @@ export class NcTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'dateActionDue',
                 "caption":      lang["DATE_ACTION_DUE"],
-                "dataType":     "date",
-                "allowEditing": !(ncRecord.ncStatus == 'WCL' && keyTaskDataEditVal == 'T')
+                "dataType":     "date"
             },
             {
                 "alignment":    'center',
                 "dataField":    'dateExtended',
                 "caption":      lang["DATE_EXTENDED"],
-                "dataType":     "date",
-                "allowEditing": !(ncRecord.ncStatus == 'WCL' && keyTaskDataEditVal == 'T')
+                "dataType":     "date"
             },
             {
                 "alignment":    'center',
@@ -350,13 +347,5 @@ export class NcTaskPlanService {
             "securityGroups": userData.securityGroups,
         };
         return this.angularDataService.getNcRecord(request).pipe(map(result => result.body));
-    }
-
-    getNcKeyTaskEditValue() {
-        let userData = this.angularDataService.getUser().getUserData();
-        let request: BaseRequestDTO = {
-            "businessUnit":   userData.businessUnit,
-        };
-        return this.angularDataService.getNcKeyTaskEditValue(request).pipe(map(result => result.body));
     }
 }

@@ -190,7 +190,7 @@ public class NonconformanceClosureService {
         }
         response.setSerialNumbers(serialNumbers);
         NcPwadmin pwAdminSecurity = nonconformanceClosureDAO.getPWAdminSecurity(businessUnit, request.getSecurityGroups());
-        response.setAllowEditKeyTaskData(pwAdminSecurity.getAllowEditKeyTaskData());
+        response.setAllowEditDispTaskInstructions(pwAdminSecurity.getAllowEditDispTaskInstructions());
         response.setAllowTaskPlanWoSkill(pwAdminSecurity.getAllowTaskPlanWoSkill());
         response.setAllowDocumentCreation(pwAdminSecurity.getAllowDocumentCreation());
         response.setAlwReassign(pwAdminSecurity.getAlwReassign());

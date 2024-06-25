@@ -81,20 +81,4 @@ public class NonconformanceController {
         }
         return response;
     }
-
-    @RequestMapping(value = "/Nonconformances/GetNcKeyTaskEditValue", method = RequestMethod.PUT)
-    public @ResponseBody
-    NcKeyTaskDataResponseDTO getNcKeyTaskEditValue(@RequestBody BaseRequestDTO aRequest) {
-        NcKeyTaskDataResponseDTO response = null;
-        try {
-            if (aRequest != null && aRequest.validate()) {
-                response = nonconformanceService.getNcKeyTaskEditValue(aRequest);
-            }
-        } catch (Exception ex) {
-            logger.error(ex.getMessage(), ex);
-            response = new NcKeyTaskDataResponseDTO();
-            response.setMessage(ex.getMessage());
-        }
-        return response;
-    }
 }

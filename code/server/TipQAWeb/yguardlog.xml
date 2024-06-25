@@ -98888,7 +98888,7 @@ to act on classes which have been obfuscated.
   <field class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="allowDocumentCreation"/>
   <field class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="allowMarkDispActionComp"/>
   <field class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="allowSplitNcFromCreate"/>
-  <field class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="allowEditKeyTaskData"/>
+  <field class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="allowEditDispTaskInstructions"/>
   <field class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="allowFracasReporting"/>
   <field class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="businessUnit"/>
   <field class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="modSpecificMotd"/>
@@ -98922,7 +98922,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="void setAlwEditWoRevCls(java.lang.String)"/>
   <method class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="void setAllowEditAssignedTo(java.lang.String)"/>
   <method class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="void setBusinessUnit(java.lang.String)"/>
-  <method class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="java.lang.String getAllowEditKeyTaskData()"/>
+  <method class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="java.lang.String getAllowEditDispTaskInstructions()"/>
   <method class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="void setAllowConfigUpdate(java.lang.String)"/>
   <method class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="void setAllowPhysicalAccountProcess(java.lang.String)"/>
   <method class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="java.lang.String getAllowMassEmail()"/>
@@ -98970,7 +98970,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="void setAllowMarkTaskComplete(java.lang.String)"/>
   <method class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="void setAllowEditDescTaskPlan(java.lang.String)"/>
   <method class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="void setAllowMassProcess(java.lang.String)"/>
-  <method class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="void setAllowEditKeyTaskData(java.lang.String)"/>
+  <method class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="void setAllowEditDispTaskInstructions(java.lang.String)"/>
   <method class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="void setAllowReassignEmailCc(java.lang.String)"/>
   <method class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="void setAllowEditTaskPlanReq(java.lang.String)"/>
   <method class="com.tiptech.tipqadatamodel.domain.NcPwadmin" name="java.lang.String getAllowEarlyEditWclComments()"/>
@@ -113745,7 +113745,7 @@ to act on classes which have been obfuscated.
   <field class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="ncnumber"/>
   <field class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="allowDocumentCreation"/>
   <field class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="ncLocation"/>
-  <field class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="allowEditKeyTaskData"/>
+  <field class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="allowEditDispTaskInstructions"/>
   <field class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="businessUnit"/>
   <field class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="ncDeptResp"/>
   <field class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="holdOperationCode"/>
@@ -113780,7 +113780,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="void setStepOrder(java.lang.Long)"/>
   <method class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="java.lang.String getNcLocation()"/>
   <method class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="void setBusinessUnit(java.lang.String)"/>
-  <method class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="java.lang.String getAllowEditKeyTaskData()"/>
+  <method class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="java.lang.String getAllowEditDispTaskInstructions()"/>
   <method class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="void setModLInkSN(java.lang.Long)"/>
   <method class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="void setNcQtyNc(java.math.BigDecimal)"/>
   <method class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="java.util.Date getNcDateCreat()"/>
@@ -113819,7 +113819,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="void setWhoModified(java.lang.String)"/>
   <method class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="java.lang.String getOperationCode()"/>
   <method class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="java.util.Date getNextEscDate()"/>
-  <method class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="void setAllowEditKeyTaskData(java.lang.String)"/>
+  <method class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="void setAllowEditDispTaskInstructions(java.lang.String)"/>
   <method class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="void setHoldStepOrderSub(java.lang.Long)"/>
   <method class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="void setAllowDocumentCreation(java.lang.String)"/>
   <method class="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO" name="java.util.List getNcLineLetters()"/>
