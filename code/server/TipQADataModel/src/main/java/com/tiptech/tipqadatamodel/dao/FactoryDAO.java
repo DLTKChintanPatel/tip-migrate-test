@@ -129,7 +129,7 @@ public class FactoryDAO extends BaseDAO {
                 .distinct(true);
 
         List<GFactoryCode> resultList = session.createQuery(criteria).getResultList();
-        System.out.println("Here is the criteria factory DAO ==>"+ session.createQuery(criteria).unwrap(org.hibernate.Query.class).getQueryString());
+        System.out.println("Here is the criteria factory DAO ==>"+ session.createQuery(criteria).unwrap(org.hibernate.query.Query.class).getQueryString());
         return resultList;
     }
 
