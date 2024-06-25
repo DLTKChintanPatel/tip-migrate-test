@@ -63,7 +63,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     @ViewChild("ncTaskTemplateComments") ncTaskTemplateComments: DxHtmlEditorComponent;
 
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    keyTaskDataEditVal: string;
     
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
@@ -188,16 +187,11 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 		this.ncTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTaskCodesGridContainer, this.ncTaskPlanGridGenericName, this.ncTaskPlanGrid.getGridInstance());	
 
 		if (this.vari) {
-            this.getKeyTaskEditVal().then(() => {
-                this.activate();
-            });
-            
+            this.activate();  
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
-                this.getKeyTaskEditVal().then(() => {
-                    this.activate();
-                });
+                this.activate();
             });
         }
         this.setEditorConfigForTaskPlan();
@@ -320,7 +314,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     getTaskPlanGridConfig(): TipGridConfig<NcTaskPlanExtended> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ncTaskPlanGridContainer);
-        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin, this.userData.loginId, this.ncRecord, this.keyTaskDataEditVal);
+        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin, this.userData.loginId, this.ncRecord);
         gridConfig.editing = {
             "mode": 'cell',
             "allowUpdating": this.gridCanEdit
@@ -577,7 +571,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         }
                         $log.info('taskComplete', e.data.taskComplete);
                     } else if (e.column.dataField === 'ncLetter') {
-                        e.cancel = (this.ncType.consolidateTaskPlan != 'T') || !(this.ncRecord.ncStatus != 'WCL' || this.keyTaskDataEditVal != 'T');
+                        e.cancel = (this.ncType.consolidateTaskPlan != 'T');
                     } else if ((this.ncRecord.ncStatus != 'WCL' || (this.ncPwAdmin.allowEditDescTaskPlanTemp == 'T'))) {
                         e.cancel = false;
                     }
@@ -1578,10 +1572,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     disableTextArea(isInstruction: boolean = false): boolean {
-        let canEditInstruction = !this.recordIsViewOnly && (this.ncRecord.ncStatus != 'WCL' || (this.keyTaskDataEditVal == 'F' && this.ncRecord.ncStatus == 'WCL'));
+        let canEditInstruction = !this.recordIsViewOnly && this.ncPwAdmin.allowEditDispTaskInstructions == "T";
         let isDisabled = ((isInstruction && !canEditInstruction) || this.recordIsViewOnly);
-        this.dispoTaskInsAttachSettings.isViewOnly = !canEditInstruction;
-        this.resultsAttachSettings.isViewOnly = this.recordIsViewOnly;
+        if(isInstruction) {
+            this.dispoTaskInsAttachSettings.isViewOnly = !canEditInstruction;
+        } else {
+            this.resultsAttachSettings.isViewOnly = this.recordIsViewOnly;
+        }
+        
         let datagrid = this.ncTaskPlanGrid.getGridInstance();
         if (datagrid) {
             let keys = datagrid.getSelectedRowKeys();
@@ -1607,7 +1605,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.resultsAttachSettings.isViewOnly = true;
                     return true;
                 }
-                isDisabled = keys[0].taskComplete == "T" ? true : isDisabled;
+                isDisabled = (keys[0].taskComplete == "T" || keys[0].inspectComplete == "T") ? true : isDisabled;
                 if (isInstruction) {
                     this.dispoTaskInsAttachSettings.isViewOnly = isDisabled;
                 } else {
@@ -1721,8 +1719,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     canEditAssignTo(data: NcTaskPlanExtended) {
-        return data.isEditable == true && this.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit 
-            && !(this.ncRecord.ncStatus == 'WCL' && this.keyTaskDataEditVal == 'T');
+        return data.isEditable == true && this.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit;
     }
 
     taskSequenceChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
@@ -1793,16 +1790,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
         };
         TipAttachmentBarComponent.updateDmWhereUsedList([this.taskInsAttachment, this.resultsAttachment]);
-    }
-
-    getKeyTaskEditVal() {
-        return firstValueFrom(this.ncTaskPlanService.getNcKeyTaskEditValue()).then(data =>{
-            if (data.message) {
-                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.keyTaskDataEditVal = data.ncKeyTask;
-            }
-        });
     }
 
 }
