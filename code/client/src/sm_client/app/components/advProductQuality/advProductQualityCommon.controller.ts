@@ -1074,7 +1074,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                     }
                     let self = this;
                     if (this.isFromUIConfig && "apqTypeDomain" in self) {
-                        const apqTypeDomain: ApqTypeDomain = self["apqTypeDomain"];
+                        const apqTypeDomain: ApqTypeDomain = self["apqTypeDomain"] as ApqTypeDomain;
                         if (apqTypeDomain.recordEdited) {
                             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
                             .then(() => {});
