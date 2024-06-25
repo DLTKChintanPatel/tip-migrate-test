@@ -3188,7 +3188,7 @@ public class ReceivingInspectionService {
                 critCode = rec.getCritCode();
             }
             if(sampleSize == 0 && rec.getSampleSize() != null) {
-                sampleSize = rec.getSampleSize().longValue();
+                sampleSize = rec.getSampleSize().doubleValue();
             }
             if(max == null) {
                 max = rec.getSpecMax();
