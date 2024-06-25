@@ -2,8 +2,6 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -28,8 +26,8 @@ public class DmWhereUsed extends DomainBase {
     private String critTaskSerial;
     private String paramTypeCode;
     private String attachBarName;
-
     private String seqSuppNum;
+    private String whereUsedModule;
 
     public long getDmWhereUsedPk() {
         return dmWhereUsedPk;
@@ -165,5 +163,13 @@ public class DmWhereUsed extends DomainBase {
 
     public void setSeqSuppNum(String seqSuppNum) {
         this.seqSuppNum = seqSuppNum;
+    }
+
+    public String getWhereUsedModule() {
+        return whereUsedModule;
+    }
+
+    public void setWhereUsedModule(String whereUsedModule) {
+        this.whereUsedModule = whereUsedModule;
     }
 }

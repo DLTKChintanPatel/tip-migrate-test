@@ -1,0 +1,1014 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2024
+    mods by: Enosis
+       date: 08/07/2024
+   versions: 10.18.4
+      issue: 2154142
+       desc: 
+            - Add WHERE_USED_MODULE column in the DM_WHERE_USED table.
+            - Remove all records from the DM_WHERE_USED table.
+            - Backfill the DM_WHERE_USED table.
+*/
+
+-- Drop the procedure if it already exists
+IF OBJECT_ID('backfillDmWhereUsed', 'P') IS NOT NULL
+BEGIN
+    DROP PROCEDURE backfillDmWhereUsed;
+END;
+GO
+
+-- Create the procedure to backfill the DM_WHERE_USED table
+CREATE PROCEDURE backfillDmWhereUsed
+    @attachmentModule NVARCHAR(10),
+    @whereUsedModule NVARCHAR(10),
+    @attachBarName NVARCHAR(40),
+    @sourceTable NVARCHAR(40),
+    @attchmentGrpColumn NVARCHAR(40),
+    @dateRevisedColumn NVARCHAR(40),
+    @revisedByColumn NVARCHAR(40),
+    @partAssetNumColumn NVARCHAR(40) = NULL,
+    @critTaskSerialColumn NVARCHAR(40) = NULL,
+    @paramTypeCodeColumn NVARCHAR(40) = NULL,
+    @paramTypeCodeValue NVARCHAR(40) = NULL,
+    @seqSuppNumColumn NVARCHAR(40) = NULL,
+    @operationCodeColumn NVARCHAR(40) = NULL,
+    @planNumberColumn NVARCHAR(40) = NULL,
+    @planRevisionColumn NVARCHAR(40) = NULL,
+    @revisionColumn NVARCHAR(40) = NULL,
+    @uniqueColumn NVARCHAR(40) = NULL,
+    @joinTable NVARCHAR(40) = NULL,
+    @joinColumn NVARCHAR(40) = NULL,
+    @appliesTo NVARCHAR(40) = NULL,
+    @useSrcTableForPartNum NVARCHAR(1) = 'N'
+AS
+BEGIN
+    DECLARE @critTable NVARCHAR(40);
+    DECLARE @grpTable NVARCHAR(40);
+    DECLARE @sqlStmt NVARCHAR(4000);
+
+    SET NOCOUNT ON;
+
+    SET @critTable = @attachmentModule + '_CRIT_ATTACH';
+    SET @grpTable = @attachmentModule + '_GRP_TO_ATTACH';
+
+    SET @sqlStmt = '
+    MERGE DM_WHERE_USED AS target 
+    USING (
+        SELECT 
+            grp.AT_SN, 
+            grp.ATTACHMENT_GRP, 
+            grp.BUSINESS_UNIT, 
+            crit.DMSN_BUSINESS_UNIT, 
+            crit.DMSN, 
+            crit.STORE_DOC, 
+            src.' + @dateRevisedColumn + ' AS DATE_REVISED, 
+            src.' + @revisedByColumn + ' AS REVISED_BY, ' + 
+            CASE 
+                WHEN @partAssetNumColumn IS NULL THEN 'NULL' 
+                WHEN @joinTable IS NOT NULL AND @useSrcTableForPartNum = 'N' THEN 'src2.' + @partAssetNumColumn 
+                ELSE 'src.' + @partAssetNumColumn 
+            END + ' AS PART_ASSET_NUM, ' + 
+            CASE 
+                WHEN @critTaskSerialColumn IS NULL THEN 'NULL' 
+                ELSE 'src.' + @critTaskSerialColumn 
+            END + ' AS CRIT_TASK_SERIAL, ' + 
+            CASE 
+                WHEN @paramTypeCodeValue IS NOT NULL THEN '''' + @paramTypeCodeValue + ''''
+                WHEN @paramTypeCodeColumn IS NOT NULL THEN 'src.' +  @paramTypeCodeColumn 
+                ELSE 'NULL'
+            END + ' AS PARAM_TYPE_CODE, ' + 
+            CASE 
+                WHEN @seqSuppNumColumn IS NULL THEN 'NULL' 
+                ELSE 'src.' + @seqSuppNumColumn
+            END + ' AS SEQ_SUPP_NUM, ' + 
+            CASE 
+                WHEN @operationCodeColumn IS NULL THEN 'NULL' 
+                ELSE 'src.' + @operationCodeColumn
+            END + ' AS OPERATION_CODE, ' + 
+            CASE 
+                WHEN @planNumberColumn IS NULL THEN 'NULL' 
+                WHEN @joinTable IS NOT NULL THEN 'src2.' + @planNumberColumn
+            END + ' AS PLAN_NUMBER, ' + 
+            CASE 
+                WHEN @planRevisionColumn IS NULL THEN 'NULL' 
+                WHEN @joinTable IS NOT NULL THEN 'src2.' + @planRevisionColumn
+            END + ' AS PLAN_REVISION, 
+            ROW_NUMBER() OVER (
+                PARTITION BY grp.AT_SN, grp.BUSINESS_UNIT 
+                ORDER BY src.' + @dateRevisedColumn + ' DESC
+            ) AS ROW_NUM 
+        FROM ' + @sourceTable + ' src ' + 
+        CASE 
+            WHEN @joinTable IS NULL THEN ''
+            ELSE 'JOIN ' + @joinTable + ' src2 
+                ON src.' + @joinColumn + ' = src2.' + @joinColumn + ' 
+                AND src.BUSINESS_UNIT = src2.BUSINESS_UNIT '
+        END + 
+        'JOIN ' + @grpTable + ' grp 
+        ON grp.ATTACHMENT_GRP = src.' + @attchmentGrpColumn + ' 
+            AND grp.BUSINESS_UNIT = src.BUSINESS_UNIT 
+            AND grp.R_STATUS = ''A'' 
+        JOIN ' + @critTable + ' crit 
+        ON crit.AT_SN = grp.AT_SN 
+            AND crit.AT_REV = grp.AT_REV 
+            AND crit.BUSINESS_UNIT = grp.BUSINESS_UNIT 
+            AND crit.DMSN > 0 
+        WHERE ' + 
+        CASE 
+            WHEN @appliesTo IS NULL THEN '1 = 1 '
+            WHEN @joinTable IS NOT NULL THEN 'src2.' + @appliesTo + ' = ''T'' '
+            ELSE 'src.' + @appliesTo + ' = ''T'' '
+        END + 
+        CASE 
+            WHEN @revisionColumn IS NULL THEN ''
+            ELSE 'AND src.' + @revisionColumn + '= 
+                (SELECT MAX(subSrc.' + @revisionColumn + ') 
+                FROM '+ @sourceTable + ' subSrc 
+                WHERE subSrc.BUSINESS_UNIT = src.BUSINESS_UNIT ' + 
+                CASE 
+                    WHEN @uniqueColumn IS NULL THEN ') '
+                    ELSE 'AND subSrc.' + @uniqueColumn + '= src.' + @uniqueColumn + ') '
+                END
+        END + '
+    ) AS source 
+    ON target.AT_SN = source.AT_SN 
+       AND target.MODULE_CODE = ''' + @attachmentModule + ''' 
+       AND target.BUSINESS_UNIT = source.BUSINESS_UNIT 
+    WHEN NOT MATCHED BY TARGET AND source.ROW_NUM = 1 THEN 
+        INSERT (AT_SN, ATTACHMENT_GRP, BUSINESS_UNIT, ORIGINATING_BUSINESS_UNIT, 
+                MODULE_CODE, WHERE_USED_MODULE, ATTACH_BAR_NAME, 
+                DMSN, LINKED, DATE_REVISED, REVISED_BY, 
+                PART_ASSET_NUM, CRIT_TASK_SERIAL, PARAM_TYPE_CODE, SEQ_SUPP_NUM, 
+                OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION) 
+        VALUES (source.AT_SN, source.ATTACHMENT_GRP, source.BUSINESS_UNIT, source.DMSN_BUSINESS_UNIT, 
+                ''' + @attachmentModule + ''', ''' + @whereUsedModule + ''', ''' + @attachBarName + ''', 
+                source.DMSN, source.STORE_DOC, ISNULL(source.DATE_REVISED, GETDATE()), ISNULL(source.REVISED_BY, ''N/A''), 
+                source.PART_ASSET_NUM, source.CRIT_TASK_SERIAL, source.PARAM_TYPE_CODE, source.SEQ_SUPP_NUM, 
+                source.OPERATION_CODE, source.PLAN_NUMBER, source.PLAN_REVISION);
+    ';
+
+    EXEC sp_executesql @sqlStmt;
+END;
+GO
+
+
+DECLARE @filename NVARCHAR(10);
+DECLARE @res INT;
+DECLARE @ex INT;
+SELECT @filename = 'm240807a';
+EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18.4';
+IF @res = 1
+BEGIN
+	PRINT 'skipped ' + @filename;
+	RETURN;
+END;
+ELSE
+BEGIN
+	PRINT 'execute ' + @filename;
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+
+    DELETE FROM DM_WHERE_USED WHERE MODULE_CODE IN ('G', 'APQ', 'CM', 'DM', 'IP', 'NC', 'SN', 'CA');
+
+    SET @ex = dbo.columnExists('DM_WHERE_USED', 'WHERE_USED_MODULE');
+    IF @ex < 1
+    BEGIN
+        ALTER TABLE DM_WHERE_USED ADD WHERE_USED_MODULE NVARCHAR(10);
+    END;
+
+    -- APQ > APQ Type > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'APQ', 
+        @whereUsedModule = 'APQ', 
+        @attachBarName = 'Type Comments', 
+        @sourceTable = 'APQ_TYPE', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @paramTypeCodeColumn = 'TYPE';
+
+    -- APQ > Adv Product Quality > Processing > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'APQ', 
+        @whereUsedModule = 'APQ', 
+        @attachBarName = 'Comments', 
+        @sourceTable = 'APQ_RECORD', 
+        @attchmentGrpColumn = 'PROCESSING_ATTACH_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'APQ_PN', 
+        @seqSuppNumColumn = 'APQSN';
+
+    -- APQ > Adv Product Quality > Processing > Risk Assessment Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'APQ', 
+        @whereUsedModule = 'APQ', 
+        @attachBarName = 'Risk Assessment Comments', 
+        @sourceTable = 'APQ_RECORD', 
+        @attchmentGrpColumn = 'RISK_ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'APQ_PN', 
+        @seqSuppNumColumn = 'APQSN';
+
+    -- APQ > Adv Product Quality > Approval > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'APQ', 
+        @whereUsedModule = 'APQ', 
+        @attachBarName = 'Approval Comments', 
+        @sourceTable = 'APQ_RECORD', 
+        @attchmentGrpColumn = 'ATTACH_GRP_APPR', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'APQ_PN', 
+        @seqSuppNumColumn = 'APQSN';
+
+    -- APQ > Adv Product Quality > Closure > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'APQ', 
+        @whereUsedModule = 'APQ', 
+        @attachBarName = 'Closure Comments', 
+        @sourceTable = 'APQ_RECORD', 
+        @attchmentGrpColumn = 'CLOSURE_ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'APQ_PN', 
+        @seqSuppNumColumn = 'APQSN';
+
+    -- APQ > Adv Product Quality > Task Plan > Task Description
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'APQ', 
+        @whereUsedModule = 'APQ', 
+        @attachBarName = 'Task Description', 
+        @sourceTable = 'APQ_TASK_PLAN', 
+        @attchmentGrpColumn = 'ATTACH_GRP_TASK_PLAN', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'APQ_PN', 
+        @critTaskSerialColumn = 'TASK_CODE', 
+        @seqSuppNumColumn = 'APQSN', 
+        @joinTable = 'APQ_RECORD', 
+        @joinColumn = 'APQSN';
+
+    -- APQ > Adv Product Quality > Task Plan > Results/Action Taken
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'APQ', 
+        @whereUsedModule = 'APQ', 
+        @attachBarName = 'Results/Action Taken', 
+        @sourceTable = 'APQ_TASK_PLAN', 
+        @attchmentGrpColumn = 'ATTACH_GRP_RESULT', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'APQ_PN', 
+        @critTaskSerialColumn = 'TASK_CODE', 
+        @seqSuppNumColumn = 'APQSN', 
+        @joinTable = 'APQ_RECORD', 
+        @joinColumn = 'APQSN';
+
+    -- APQ > Task Code > Task Instructions
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'G', 
+        @whereUsedModule = 'APQ', 
+        @attachBarName = 'Task Instructions', 
+        @sourceTable = 'G_TASK_CODE', 
+        @attchmentGrpColumn = 'ATTACH_GRP_TASK_PLAN', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @critTaskSerialColumn = 'TASK_CODE', 
+        @appliesTo = 'APPLIES_TO_APQ';
+
+    -- APQ > Task Plan Template > Task Instructions
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'G', 
+        @whereUsedModule = 'APQ', 
+        @attachBarName = 'Task Instructions', 
+        @sourceTable = 'G_TASK_PLAN_TEMPLATE_LOWER', 
+        @attchmentGrpColumn = 'ATTACH_GRP_TASK_PLAN', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @critTaskSerialColumn = 'TASK_CODE', 
+        @joinTable = 'G_TASK_PLAN_TEMPLATE_UPPER', 
+        @joinColumn = 'TEMPLATE_ULSN', 
+        @appliesTo = 'APPLIES_TO_APQ';
+    
+    -- CM > CM Type > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'CM', 
+        @whereUsedModule = 'CM', 
+        @attachBarName = 'Type Comments', 
+        @sourceTable = 'CM_TYPE', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @paramTypeCodeColumn = 'TYPE';
+
+    -- CM > Change Management > Processing > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'CM', 
+        @whereUsedModule = 'CM', 
+        @attachBarName = 'Comments', 
+        @sourceTable = 'CM_RECORD', 
+        @attchmentGrpColumn = 'PROCESSING_ATTACH_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'CM_PN', 
+        @seqSuppNumColumn = 'CMSN';
+
+    -- CM > Change Management > Processing > Change Description
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'CM', 
+        @whereUsedModule = 'CM', 
+        @attachBarName = 'Change Description', 
+        @sourceTable = 'CM_RECORD', 
+        @attchmentGrpColumn = 'CHANGE_DESC_ATTACH_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'CM_PN', 
+        @seqSuppNumColumn = 'CMSN';
+
+    -- CM > Change Management > Processing > Reason For Change
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'CM', 
+        @whereUsedModule = 'CM', 
+        @attachBarName = 'Reason For Change', 
+        @sourceTable = 'CM_RECORD', 
+        @attchmentGrpColumn = 'REASON_CHANGE_ATTACH_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'CM_PN', 
+        @seqSuppNumColumn = 'CMSN';
+
+    -- CM > Change Management > Approval > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'CM', 
+        @whereUsedModule = 'CM', 
+        @attachBarName = 'Approval Comments', 
+        @sourceTable = 'CM_RECORD', 
+        @attchmentGrpColumn = 'ATTACH_GRP_APPR', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'CM_PN', 
+        @seqSuppNumColumn = 'CMSN';
+
+    -- CM > Change Management > Closure > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'CM', 
+        @whereUsedModule = 'CM', 
+        @attachBarName = 'Closure Comments', 
+        @sourceTable = 'CM_RECORD', 
+        @attchmentGrpColumn = 'CLOSURE_ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'CM_PN', 
+        @seqSuppNumColumn = 'CMSN';
+
+    -- CM > Change Management > Task Plan > Task Instructions
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'CM', 
+        @whereUsedModule = 'CM', 
+        @attachBarName = 'Task Instructions', 
+        @sourceTable = 'CM_TASK_PLAN', 
+        @attchmentGrpColumn = 'ATTACH_GRP_TASK_PLAN', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'CM_PN', 
+        @critTaskSerialColumn = 'TASK_CODE', 
+        @seqSuppNumColumn = 'CMSN', 
+        @joinTable = 'CM_RECORD', 
+        @joinColumn = 'CMSN';
+
+    -- CM > Change Management > Task Plan > Results/Action Taken
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'CM', 
+        @whereUsedModule = 'CM', 
+        @attachBarName = 'Results/Action Taken', 
+        @sourceTable = 'CM_TASK_PLAN', 
+        @attchmentGrpColumn = 'ATTACH_GRP_RESULT', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'CM_PN', 
+        @critTaskSerialColumn = 'TASK_CODE', 
+        @seqSuppNumColumn = 'CMSN', 
+        @joinTable = 'CM_RECORD', 
+        @joinColumn = 'CMSN';
+
+    -- CM > Task Code > Task Instructions
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'G', 
+        @whereUsedModule = 'CM', 
+        @attachBarName = 'Task Instructions', 
+        @sourceTable = 'G_TASK_CODE', 
+        @attchmentGrpColumn = 'ATTACH_GRP_TASK_PLAN', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @critTaskSerialColumn = 'TASK_CODE', 
+        @appliesTo = 'APPLIES_TO_CM';
+
+    -- CM > Task Plan Template > Task Instructions
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'G', 
+        @whereUsedModule = 'CM', 
+        @attachBarName = 'Task Instructions', 
+        @sourceTable = 'G_TASK_PLAN_TEMPLATE_LOWER', 
+        @attchmentGrpColumn = 'ATTACH_GRP_TASK_PLAN', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @critTaskSerialColumn = 'TASK_CODE', 
+        @joinTable = 'G_TASK_PLAN_TEMPLATE_UPPER', 
+        @joinColumn = 'TEMPLATE_ULSN', 
+        @appliesTo = 'APPLIES_TO_CM';
+    
+    -- DM > DM Type > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'DM', 
+        @whereUsedModule = 'DM', 
+        @attachBarName = 'Type Comments', 
+        @sourceTable = 'DM_TYPE', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'REVISION_DATE', 
+        @revisedByColumn = 'REVISED_BY', 
+        @paramTypeCodeColumn = 'DM_TYPE_CODE';
+
+    -- DM > Document Management > Evaluation > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'DM', 
+        @whereUsedModule = 'DM', 
+        @attachBarName = 'Evaluation Comments', 
+        @sourceTable = 'DM_DOCUMENT', 
+        @attchmentGrpColumn = 'ATTACH_GRP_EVAL', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @seqSuppNumColumn = 'DMSN';
+
+    -- DM > Document Management > Approval > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'DM', 
+        @whereUsedModule = 'DM', 
+        @attachBarName = 'Approval Comments', 
+        @sourceTable = 'DM_DOCUMENT', 
+        @attchmentGrpColumn = 'ATTACH_GRP_APPR', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @seqSuppNumColumn = 'DMSN';
+
+    -- DM > Document Management > Release > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'DM', 
+        @whereUsedModule = 'DM', 
+        @attachBarName = 'Release Comments', 
+        @sourceTable = 'DM_DOCUMENT', 
+        @attchmentGrpColumn = 'ATTACH_GRP_REL', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @seqSuppNumColumn = 'DMSN';
+
+    -- DM > Document Management > Task Plan > Disposition Task Instruction
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'G', 
+        @whereUsedModule = 'DM', 
+        @attachBarName = 'Disposition Task Instructions', 
+        @sourceTable = 'G_TASK_PLAN', 
+        @attchmentGrpColumn = 'ATTACH_GRP_TASK_PLAN', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @critTaskSerialColumn = 'TASK_CODE', 
+        @seqSuppNumColumn = 'SN';
+
+    -- DM > Document Management > Task Plan > Results
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'G', 
+        @whereUsedModule = 'DM', 
+        @attachBarName = 'Task Plan Results', 
+        @sourceTable = 'G_TASK_PLAN', 
+        @attchmentGrpColumn = 'ATTACH_GRP_TASK_RESULT', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @critTaskSerialColumn = 'TASK_CODE', 
+        @seqSuppNumColumn = 'SN';
+
+    -- DM > Task Code > Task Instructions
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'G', 
+        @whereUsedModule = 'DM', 
+        @attachBarName = 'Task Instructions', 
+        @sourceTable = 'G_TASK_CODE', 
+        @attchmentGrpColumn = 'ATTACH_GRP_TASK_PLAN', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @critTaskSerialColumn = 'TASK_CODE', 
+        @appliesTo = 'APPLIES_TO_DM';
+
+    -- DM > Task Plan Template > Task Instructions
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'G', 
+        @whereUsedModule = 'DM', 
+        @attachBarName = 'Task Instructions', 
+        @sourceTable = 'G_TASK_PLAN_TEMPLATE_LOWER', 
+        @attchmentGrpColumn = 'ATTACH_GRP_TASK_PLAN', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @critTaskSerialColumn = 'TASK_CODE', 
+        @joinTable = 'G_TASK_PLAN_TEMPLATE_UPPER', 
+        @joinColumn = 'TEMPLATE_ULSN', 
+        @appliesTo = 'APPLIES_TO_DM';
+    
+    -- IP > IP Type > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'IP', 
+        @whereUsedModule = 'IP', 
+        @attachBarName = 'Type Comments', 
+        @sourceTable = 'IP_TYPE', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'REVISION_DATE', 
+        @revisedByColumn = 'REVISED_BY', 
+        @paramTypeCodeColumn = 'TYPE_CODE', 
+        @revisionColumn = 'TYPE_REV', 
+        @uniqueColumn = 'TYPE_CODE';
+    
+    -- IP > Global Product Parameters  > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'IP', 
+        @whereUsedModule = 'IP', 
+        @attachBarName = 'Global Comments', 
+        @sourceTable = 'IP_SETUP', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'REVISION_DATE', 
+        @revisedByColumn = 'REVISED_BY',
+        @paramTypeCodeValue = 'IP Global', 
+        @revisionColumn = 'IPSETUP_SN';
+
+    -- IP > Specific Criteria > Criteria Instructions
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'IP', 
+        @whereUsedModule = 'IP', 
+        @attachBarName = 'Criteria Instructions', 
+        @sourceTable = 'IP_CRITERIA', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'CRIT_DATE', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @critTaskSerialColumn = 'CRIT_CODE';
+
+    -- IP > Specific Criteria > DM Template Toolbar
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'IP', 
+        @whereUsedModule = 'IP', 
+        @attachBarName = 'DM Template Toolbar', 
+        @sourceTable = 'IP_CRITERIA', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP_TEMPLATE', 
+        @dateRevisedColumn = 'CRIT_DATE', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @critTaskSerialColumn = 'CRIT_CODE';
+
+    -- IP > Common Criteria > Criteria Instructions
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'IP', 
+        @whereUsedModule = 'IP', 
+        @attachBarName = 'Criteria Instructions', 
+        @sourceTable = 'IP_COMM_CRIT', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'CRIT_DATE', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @critTaskSerialColumn = 'CRIT_CODE';
+
+    -- IP > Common Criteria > DM Template Toolbar
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'IP', 
+        @whereUsedModule = 'IP', 
+        @attachBarName = 'DM Template Toolbar', 
+        @sourceTable = 'IP_COMM_CRIT', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP_TEMPLATE', 
+        @dateRevisedColumn = 'CRIT_DATE', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @critTaskSerialColumn = 'CRIT_CODE';
+
+    -- IP > In-Process Inspection> Inspection > Instructions
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'IP', 
+        @whereUsedModule = 'IP', 
+        @attachBarName = 'Inserted Criteria Instructions', 
+        @sourceTable = 'IP_RESULT', 
+        @attchmentGrpColumn = 'INST_ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'REVISION_DATE', 
+        @revisedByColumn = 'LOGIN_ID', 
+        @partAssetNumColumn = 'PART_NUMBER', 
+        @critTaskSerialColumn = 'CRIT_CODE', 
+        @seqSuppNumColumn = 'IPSN', 
+        @joinTable = 'IP_RECORD', 
+        @joinColumn = 'IPSN';
+
+    -- IP > In-Process Inspection> Inspection > Result Remarks
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'IP', 
+        @whereUsedModule = 'IP', 
+        @attachBarName = 'Result Remarks', 
+        @sourceTable = 'IP_RESULT', 
+        @attchmentGrpColumn = 'RESULT_ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'REVISION_DATE', 
+        @revisedByColumn = 'LOGIN_ID', 
+        @partAssetNumColumn = 'PART_NUMBER', 
+        @critTaskSerialColumn = 'CRIT_CODE', 
+        @seqSuppNumColumn = 'IPSN', 
+        @joinTable = 'IP_RECORD', 
+        @joinColumn = 'IPSN';
+
+    -- IP > In-Process Inspection> Result > Inspector Remarks
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'IP', 
+        @whereUsedModule = 'IP', 
+        @attachBarName = 'Inspector Remarks', 
+        @sourceTable = 'IP_RECORD', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED',
+        @partAssetNumColumn = 'PART_NUMBER', 
+        @seqSuppNumColumn = 'IPSN';
+
+    -- IP > First Article Inspection
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'IP', 
+        @whereUsedModule = 'IP', 
+        @attachBarName = 'Scope of First Article Inspection', 
+        @sourceTable = 'IP_FIRST_RECEIPT', 
+        @attchmentGrpColumn = 'FAI_SCOPE_ATTACH_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED',
+        @partAssetNumColumn = 'PART_NUMBER', 
+        @seqSuppNumColumn = 'IPSN';
+    
+    -- NC > NC Type > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'Type Comments', 
+        @sourceTable = 'NC_TYPE', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'REV_DATE', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @paramTypeCodeColumn = 'TYPE_CODE';
+    
+    -- NC > Standard Closure > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'Closure Comments', 
+        @sourceTable = 'G_STANDARD_CLOSURE', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'NDATE', 
+        @revisedByColumn = 'LOGINID', 
+        @paramTypeCodeColumn = 'SHORT_DESC';
+    
+    -- NC > Standard Closure > DM Template Toolbar
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'DM Template Toolbar', 
+        @sourceTable = 'G_STANDARD_CLOSURE', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP_TEMPLATE', 
+        @dateRevisedColumn = 'NDATE', 
+        @revisedByColumn = 'LOGINID', 
+        @paramTypeCodeColumn = 'SHORT_DESC';
+    
+    -- NC > Standard Disposition > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'Standard Disposition Comments', 
+        @sourceTable = 'G_STANDARD_DISP', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'NDATE', 
+        @revisedByColumn = 'LOGINID', 
+        @paramTypeCodeColumn = 'SHORT_DESC';
+    
+    -- NC > Standard Disposition > DM Template Toolbar
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'DM Template Toolbar', 
+        @sourceTable = 'G_STANDARD_DISP', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP_TEMPLATE', 
+        @dateRevisedColumn = 'NDATE', 
+        @revisedByColumn = 'LOGINID', 
+        @paramTypeCodeColumn = 'SHORT_DESC';
+
+    -- NC > Task Code > Task Instructions
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'Task Code Comments', 
+        @sourceTable = 'NC_TASK_CODE', 
+        @attchmentGrpColumn = 'ATTACH_GRP_TASK_PLAN', 
+        @dateRevisedColumn = 'DATE_REVISED', 
+        @revisedByColumn = 'REVISED_BY', 
+        @critTaskSerialColumn = 'TASK_CODE';
+
+    -- NC > Task Plan Template > Task Instructions
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'Corrective Action/Preventive Action Description', 
+        @sourceTable = 'NC_TASK_PLAN_TEMPLATE_LOWER', 
+        @attchmentGrpColumn = 'ATTACH_GRP_TASK_PLAN', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @critTaskSerialColumn = 'TASK_CODE';
+
+    -- NC > Nonconformance > Task Plan > Disposition Task Instruction
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'Disposition Task Instruction', 
+        @sourceTable = 'NC_TASK_PLAN', 
+        @attchmentGrpColumn = 'ATTACH_GRP_TASK_PLAN', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'NC_PN', 
+        @critTaskSerialColumn = 'TASK_CODE', 
+        @seqSuppNumColumn = 'NCSN', 
+        @joinTable = 'NONCONFORM', 
+        @joinColumn = 'NCSN';
+
+    -- NC > Nonconformance > Task Plan > Results
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'Task Plan Results', 
+        @sourceTable = 'NC_TASK_PLAN', 
+        @attchmentGrpColumn = 'ATTACH_GRP_RESULT', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'NC_PN', 
+        @critTaskSerialColumn = 'TASK_CODE', 
+        @seqSuppNumColumn = 'NCSN', 
+        @joinTable = 'NONCONFORM', 
+        @joinColumn = 'NCSN';
+
+    -- NC > Nonconformance > Approval > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'Approval Comments', 
+        @sourceTable = 'NONCONFORM', 
+        @attchmentGrpColumn = 'ATTACH_GRP_APPR', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'NC_PN', 
+        @seqSuppNumColumn = 'NCSN';
+
+    -- NC > Nonconformance > Discrepancy > Nonconformance Description
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'Nonconformance Description', 
+        @sourceTable = 'NCLINE', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'NDATE', 
+        @revisedByColumn = 'LOGINID', 
+        @partAssetNumColumn = 'NC_PN', 
+        @seqSuppNumColumn = 'NCSN', 
+        @joinTable = 'NONCONFORM', 
+        @joinColumn = 'NCSN';
+
+    -- NC > Nonconformance > Discrepancy > Investigation
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'Discrepancy Investigation', 
+        @sourceTable = 'NCLINE', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP_INVESTIGATION', 
+        @dateRevisedColumn = 'NDATE', 
+        @revisedByColumn = 'LOGINID', 
+        @partAssetNumColumn = 'NC_PN', 
+        @seqSuppNumColumn = 'NCSN', 
+        @joinTable = 'NONCONFORM', 
+        @joinColumn = 'NCSN';
+
+    -- NC > Nonconformance > Disposition > Instruction
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'Instruction', 
+        @sourceTable = 'NCLINE_D', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'NDATE', 
+        @revisedByColumn = 'LOGINID', 
+        @partAssetNumColumn = 'NC_PN', 
+        @seqSuppNumColumn = 'NCSN', 
+        @joinTable = 'NONCONFORM', 
+        @joinColumn = 'NCSN';
+
+    -- NC > Nonconformance > Disposition > Investigation
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'Disposition Investigation', 
+        @sourceTable = 'NCLINE_D', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP_INVESTIGATION', 
+        @dateRevisedColumn = 'NDATE', 
+        @revisedByColumn = 'LOGINID', 
+        @partAssetNumColumn = 'NC_PN', 
+        @seqSuppNumColumn = 'NCSN', 
+        @joinTable = 'NONCONFORM', 
+        @joinColumn = 'NCSN';
+
+    -- NC > Nonconformance > Cause Description
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'Cause Description', 
+        @sourceTable = 'NCLINE_C', 
+        @attchmentGrpColumn = 'ATTACH_GRP_CAUSE', 
+        @dateRevisedColumn = 'NDATE', 
+        @revisedByColumn = 'LOGINID', 
+        @partAssetNumColumn = 'NC_PN', 
+        @seqSuppNumColumn = 'NCSN', 
+        @joinTable = 'NONCONFORM', 
+        @joinColumn = 'NCSN';
+
+    -- NC > Nonconformance > Corrective Action Description
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'Corrective Action Description', 
+        @sourceTable = 'NCLINE_C', 
+        @attchmentGrpColumn = 'ATTACH_GRP_CA', 
+        @dateRevisedColumn = 'NDATE', 
+        @revisedByColumn = 'LOGINID', 
+        @partAssetNumColumn = 'NC_PN', 
+        @seqSuppNumColumn = 'NCSN', 
+        @joinTable = 'NONCONFORM', 
+        @joinColumn = 'NCSN';
+
+    -- NC > Nonconformance > Closure > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'Closure Comments', 
+        @sourceTable = 'NCLINE_CLS', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'NDATE', 
+        @revisedByColumn = 'LOGINID', 
+        @partAssetNumColumn = 'NC_PN', 
+        @seqSuppNumColumn = 'NCSN', 
+        @joinTable = 'NONCONFORM', 
+        @joinColumn = 'NCSN';
+
+    -- NC > Nonconformance > Disposition Manager > Action Needed
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'Action Needed', 
+        @sourceTable = 'NC_DISP_MANAGER', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP_ACTION_NEEDED', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'NC_PN', 
+        @seqSuppNumColumn = 'NCSN', 
+        @joinTable = 'NONCONFORM', 
+        @joinColumn = 'NCSN';
+
+    -- NC > Nonconformance > Disposition Manager > Action Taken
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'NC', 
+        @whereUsedModule = 'NC', 
+        @attachBarName = 'Action Taken', 
+        @sourceTable = 'NC_DISP_MANAGER', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP_ACTION_TAKEN', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'NC_PN', 
+        @seqSuppNumColumn = 'NCSN', 
+        @joinTable = 'NONCONFORM', 
+        @joinColumn = 'NCSN';
+        
+    -- SPC > SPC Parameters > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'CA', 
+        @whereUsedModule = 'SPC(CA)', 
+        @attachBarName = 'SPC Parameter Comments', 
+        @sourceTable = 'SPC_SETUP', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'REVISION_DATE', 
+        @revisedByColumn = 'REVISED_BY', 
+        @paramTypeCodeValue = 'SPC',
+        @revisionColumn = 'SPCSETUP_SN';
+    
+    -- SN > SN Parameters > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'SN', 
+        @whereUsedModule = 'SN', 
+        @attachBarName = 'Parameter Comments', 
+        @sourceTable = 'SN_SETUP', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'REVISION_DATE', 
+        @revisedByColumn = 'REVISED_BY', 
+        @paramTypeCodeValue = 'SN', 
+        @revisionColumn = 'SNSETUP_SN';
+    
+    -- SN > Internal/Customer Serial Number Relation > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'G', 
+        @whereUsedModule = 'SN', 
+        @attachBarName = 'Internal/Customer SN Comments', 
+        @sourceTable = 'G_SERIAL_ASSIGN', 
+        @attchmentGrpColumn = 'CUST_SN_ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'PART_NUMBER', 
+        @critTaskSerialColumn = 'SERIALNUM';
+    
+    -- SN > Test & Inspection > Result Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'SN', 
+        @whereUsedModule = 'SN', 
+        @attachBarName = 'Test & Insp Result Comments', 
+        @sourceTable = 'SN_TRANS_CURR', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'PART_NUMBER';
+    
+    -- SN > Traceable BOM (Upper Level) > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'SN', 
+        @whereUsedModule = 'SN', 
+        @attachBarName = 'Upper Level Comments', 
+        @sourceTable = 'SN_BOM_UPPER', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'UL_PART_NUMBER', 
+        @revisionColumn = 'UL_REV', 
+        @uniqueColumn = 'ULSN';
+    
+    -- -- SN > Traceable BOM (Lower Level) > Comments
+    -- EXECUTE backfillDmWhereUsed 
+    --     @attachmentModule = 'SN', 
+    --     @whereUsedModule = 'SN', 
+    --     @attachBarName = 'Lower Level Comments', 
+    --     @sourceTable = 'SN_BOM_LOWER', 
+    --     @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+    --     @dateRevisedColumn = 'DATE_MODIFIED', -- TODO: Need correct column
+    --     @revisedByColumn = 'WHO_MODIFIED', -- TODO: Need correct column
+    --     @revisionColumn = 'UL_REV', 
+    --     @uniqueColumn = 'LLSN', 
+    --     @partAssetNumColumn = 'LL_PART_NUMBER';
+    
+    -- SN > Traceable Configuration (Upper Level) > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'SN', 
+        @whereUsedModule = 'SN', 
+        @attachBarName = 'Upper Level Comments', 
+        @sourceTable = 'SN_UPPER_LEVEL', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'UL_PART_NUMBER', 
+        @revisionColumn = 'UL_REV', 
+        @uniqueColumn = 'ULSN';
+    
+    -- SN > Traceable Configuration (Lower Level) > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'SN', 
+        @whereUsedModule = 'SN', 
+        @attachBarName = 'Lower Level Comments', 
+        @sourceTable = 'SN_LOWER_LEVEL', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'LL_PART_NUMBER', 
+        @revisionColumn = 'UL_REV', 
+        @uniqueColumn = 'LLSN';
+
+    -- SN > Specific Instructions
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'SN', 
+        @whereUsedModule = 'SN', 
+        @attachBarName = 'Instruction', 
+        @sourceTable = 'SN_SPEC_INSTRUCTIONS', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'PART_NUMBER', 
+        @seqSuppNumColumn = 'SPEC_INST_SN', 
+        @operationCodeColumn = 'OPERATION_CODE', 
+        @planNumberColumn = 'PLAN_NUMBER', 
+        @planRevisionColumn = 'PLAN_REVISION', 
+        @joinTable = 'SN_SPEC_INSTRUCTIONS_EXT', 
+        @joinColumn = 'SN_SPEC_INSTRUCTIONS_PK', 
+        @useSrcTableForPartNum = 'Y';
+	
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+	EXECUTE update_end_step @p_update_filename = @filename;
+END;
+GO
+
+-- Drop the procedure after use
+IF OBJECT_ID('backfillDmWhereUsed', 'P') IS NOT NULL
+BEGIN
+    DROP PROCEDURE backfillDmWhereUsed;
+END;
+GO
