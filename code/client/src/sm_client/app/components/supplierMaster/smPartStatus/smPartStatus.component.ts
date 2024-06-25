@@ -294,7 +294,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
         gridConfig.onCellClick = (e: CellClickEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
             $log.info('onCellClick', e);
-            if (e.column.dataField == "partNumber" || e.column.dataField == "supplierStatus" || e.column.dataField == "hostOrganization" || e.column.dataField == "effectiveFrom" || e.column.dataField == "effectiveTo") {
+            if (e.column && (e.column.dataField == "partNumber" || e.column.dataField == "supplierStatus" || e.column.dataField == "hostOrganization" || e.column.dataField == "effectiveFrom" || e.column.dataField == "effectiveTo")) {
                 e.component.selectRows([e.key], false);
             }
         };
@@ -470,9 +470,11 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     buildFailureMsg(list: PartStatusSaveResponseDTO[]): string {
         let textList: string = "";
-        for (let item of list) {
-            if (!item.isSuccess) {
-                textList = textList ? textList + ', ' + item.smRecord.partNumber : item.smRecord.partNumber;
+        if (!lodash.isEmpty(list)) {
+            for (let item of list) {
+                if (!item.isSuccess) {
+                    textList = textList ? textList + ', ' + item.smRecord.partNumber : item.smRecord.partNumber;
+                }
             }
         }
         let message: string = this.getVariMessage('SAVE_FAILED_FOR').replace("%1%", textList);

@@ -161,9 +161,11 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.supplierPartNumberGridData = data.supplierPartNumberRelList;
+                    if(this.supplierPartNumberGridData.length > 0) {
+                        showModal('#SupplierPartNumberModal');
+                    }
                 }
             });
-        showModal('#SupplierPartNumberModal');
     }
 
     associateSupplierSiteCodeWithDM(): void {
@@ -186,6 +188,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                 "dmsn":                     this.domain.dmData.dmRecord.dmsn,
                 "dmVendorRelList":          lodash.cloneDeep(dataToSave),
                 "businessUnit":             this.userData.businessUnit,
+                "dmsnBusinessUnit":         this.domain.dmData.dmRecord.businessUnit,
                 "ignoreDuplicate":          true,
                 "autoAssociateSuppliers":   true
             };
@@ -193,6 +196,8 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                 this.relationService.saveSupplierDMRelRecord(params).subscribe(data => {
                     if ((data.message != "RECORD_UPDATE") && (data.message != "RECORD_SAVE") && (data.message != "DEFAULT_MESSAGE")) {
                         this.showWarningMessage(data.message);
+                    } else {
+                        this.domain.dmData.suppliers = lodash.cloneDeep(data.suppliers);
                     }
                 });
             } else {

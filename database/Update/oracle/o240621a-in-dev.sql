@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 04/16/2024
+       date: 06/21/2024
    versions: 10.19
       issue: 2113209
        desc: Add INTEGRATE_SM_PART_STATUS_DM column in SR_SETUP and SR_SETUP_HIS tables.
@@ -15,7 +15,7 @@ filename varchar(10);
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o240416a1';
+  filename := 'o240621a';
   res := update_begin_step(filename, '10.19');
   if res = 1 then
 Begin
