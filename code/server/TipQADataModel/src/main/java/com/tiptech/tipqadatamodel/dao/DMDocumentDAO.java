@@ -3482,8 +3482,8 @@ public class DMDocumentDAO extends BaseDAO {
         }
 
         sql.append("DELETE FROM G_Dm_Vendor_Rel\n");
-        sql.append("WHERE DMSN IN (\n");
-        sql.append("    SELECT DISTINCT vr.DMSN\n");
+        sql.append("WHERE G_DM_VENDOR_REL_PK IN (\n");
+        sql.append("    SELECT vr.G_DM_VENDOR_REL_PK\n");
         sql.append("    FROM G_Dm_Vendor_Rel vr\n");
         sql.append("    INNER JOIN G_DM_ITEM_MASTER_REL mr on vr.DMSN = mr.DMSN and vr.BUSINESS_UNIT = mr.BUSINESS_UNIT\n");
         sql.append("    INNER JOIN DM_DOCUMENT dd ON vr.DMSN = dd.DMSN AND vr.DMSN_BUSINESS_UNIT = dd.BUSINESS_UNIT\n");

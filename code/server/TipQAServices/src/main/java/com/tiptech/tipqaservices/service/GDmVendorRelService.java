@@ -113,7 +113,7 @@ public class GDmVendorRelService {
             }
             gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel(req.getDmsn(), gDmVendorRelObj.getSupplier(), gDmVendorRelObj.getSiteCode(), gDmVendorRelObj.getBusinessUnit());
             if (gDmVendorRel != null && gDmVendorRelObj.getGDmVendorRelPk() == 0) {
-                if (req.getIgnoreDuplicate()) {
+                if (req.getIgnoreDuplicate() != null && req.getIgnoreDuplicate()) {
                     continue;
                 }
                 response.setMessage("DUPLICATE_SUPPLIER");
@@ -135,6 +135,9 @@ public class GDmVendorRelService {
 
                 List<DmNotifications> dmNotifications =  updateNotificationGridForGDmVendorRel(req, gDmVendorRel);
                 response.setDmNotifications(dmNotifications);
+                List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+                List<DmSupplierDTO> suppliers = dmDocumentDAO.getDmSupplierList(req.getDmsn(), req.getDmsnBusinessUnit(), businessUnits);
+                response.setSuppliers(suppliers);
             }
         }
 
