@@ -219,11 +219,6 @@ export class PlanningApprovalTypeDomain extends EventQueueService<PlanningApprov
             0 : -1;
     }
 
-    updateNavigationButtonState() {
-        let total = this.recordList.length;
-        this.btnDisabled.first = this.currentSelectedRecord == 0;
-    }
-
     public getGridData(): GPlanningApprovalType[] {
         return this.gridData;
     }
