@@ -734,17 +734,20 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
         let dataGrid = this.dmTaskCodesGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
-        let lastSequence = this.findLastSequenceNumber();
+        let lastSequence = Math.max(this.findLastSequenceNumber(), 1);
         let row = this.getSelectedRow();
         if (row) {
             lastSequence = row.taskSequence;
-            let offset = selectedRows.length;
-            for (let dataIndex = 0; dataIndex < this.dmTaskPlanGridData.length; dataIndex++) {
-                if ((this.dmTaskPlanGridData[dataIndex].taskSequence > lastSequence)) {
-                    this.dmTaskPlanGridData[dataIndex].taskSequence += offset;
-                }
-            }
-        }
+            // let offset = selectedRows.length;
+            // for (let dataIndex = 0; dataIndex < this.dmTaskPlanGridData.length; dataIndex++) {
+            //     if ((this.dmTaskPlanGridData[dataIndex].taskSequence > lastSequence)) {
+            //         this.dmTaskPlanGridData[dataIndex].taskSequence += offset;
+            //     }
+            // }
+        } 
+        // else {
+        //     lastSequence = 1;
+        // }
         let selectedRowsCopy = lodash.cloneDeep(selectedRows);
         this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
     }
@@ -753,12 +756,12 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         $log.info('insertTask Template');
         super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
         hideModal('#taskPlanTemplateSelect');
-        let lastSequence = this.findLastSequenceNumber();
+        let lastSequence = -1;
         let selectedRowsCopy = lodash.cloneDeep(this.taskPlanTemplateLower);
         this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
     }
 
-    insertTask(selectedRows, lastSequence) {
+    insertTask(selectedRows: GTaskPlanTemplateLowerDetailsDTO[], lastSequence: number) {
         if (!selectedRows) {
             return;
         }
@@ -789,7 +792,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 "taskDesc":                selectedRows[i].taskDesc,
                 "taskId":                  1,
                 "taskPlanMtsn":            0,
-                "taskSequence":            ++lastSequence,
+                "taskSequence":            lastSequence < 0? selectedRows[i].taskSequence : lastSequence,
                 "tpsn":                    0,
                 "whoModified":             this.userData.loginId,
                 "resultsText":             '',
