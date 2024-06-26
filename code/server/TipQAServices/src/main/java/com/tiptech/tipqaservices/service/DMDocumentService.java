@@ -1372,9 +1372,9 @@ public class DMDocumentService {
             
             response.setDmDocument(saveDocument);
             if("OBS".equals(req.getDmStatus()) && !dmDocument.equals(req.getDmStatus())) {
-                agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), req.getDmStatus(),
-                        dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
-                        req.getComments(), userInfo.getLoginId(), dmDocument.getBusinessUnit());
+                agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), saveDocument.getDmStatus(),
+                               saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
+                               req.getComments(), userInfo.getLoginId(), saveDocument.getBusinessUnit());
             }
             
             //drop autolink
