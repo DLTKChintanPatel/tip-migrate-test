@@ -1649,6 +1649,9 @@ export class IpInspectCommonController extends BaseComponentController {
                         } else {
                             this.domain.ipDto.userAcceptedWarnings = [];
                             hideModal(this.domain.ipCreateModal.nativeElement);
+                            if(!isNullOrEmpty(this.domain.ipDto.ipSkipLotRecord)) {
+                                this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
+                            }
 
                             if (data.ipRec) {
                                 if (this.domain.externalDomain) {
