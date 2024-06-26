@@ -10,11 +10,11 @@
     </organization>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <org.springframework-version>6.0.11</org.springframework-version>
-        <spring-security-web-version>6.2.0</spring-security-web-version>
+        <org.springframework-version>6.1.10</org.springframework-version>
+        <spring-security-web-version>6.3.1</spring-security-web-version>
         <!-- deploy stuff -->
         <!-- the user/password has to be in your tomcat.users.xml -->
-        <!-- <user username="deploy" password="deploy#!" roles="standard,manager-script,manager-jmx"/>-->
+        <!-- <user username="deploy" password="deploy#!" roles="standard,manager-dscript,manager-jmx"/>-->
         <apache.tomcat.maven.deploy.version>3.0-r1756463</apache.tomcat.maven.deploy.version>
         <!--<deploy.server>prod.server.com</deploy.server>-->
         <deploy.server>localhost:8080</deploy.server>
@@ -31,7 +31,7 @@
         <dependency>
             <groupId>org.jsoup</groupId>
             <artifactId>jsoup</artifactId>
-            <version>1.16.1</version>
+            <version>1.17.2</version>
         </dependency>
         <dependency>
             <groupId>jakarta.annotation</groupId>
@@ -46,7 +46,7 @@
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>
-            <version>3.13.0</version>
+            <version>3.14.0</version>
         </dependency>
         <dependency>
             <groupId>commons-beanutils</groupId>
@@ -104,29 +104,29 @@
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-api</artifactId>
-            <version>2.21.1</version>
+            <version>2.23.1</version>
         </dependency>
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-jakarta-web</artifactId>
-            <version>2.21.1</version>
+            <version>2.23.1</version>
             <scope>runtime</scope>
         </dependency>
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-core</artifactId>
-            <version>2.21.1</version>
+            <version>2.23.1</version>
         </dependency>
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-web</artifactId>
-            <version>2.21.1</version>
+            <version>2.23.1</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-1.2-api</artifactId>
-            <version>2.21.1</version>
+            <version>2.23.1</version>
         </dependency>
         <dependency>
             <groupId>org.apache.maven.plugins</groupId>
@@ -157,17 +157,17 @@
         <dependency>
             <groupId>com.google.zxing</groupId>
             <artifactId>core</artifactId>
-            <version>3.5.2</version>
+            <version>3.5.3</version>
         </dependency>
         <dependency>
             <groupId>com.google.zxing</groupId>
             <artifactId>javase</artifactId>
-            <version>3.5.2</version>
+            <version>3.5.3</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.ldap</groupId>
             <artifactId>spring-ldap-core</artifactId>
-            <version>3.1.1</version>
+            <version>3.2.4</version>
         </dependency>
         <dependency>
             <groupId>jakarta.servlet</groupId>
