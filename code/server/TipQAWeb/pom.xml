@@ -56,7 +56,7 @@
             <dependency>
                 <groupId>com.google.cloud</groupId>
                 <artifactId>libraries-bom</artifactId>
-                <version>26.22.0</version>
+                <version>26.42.0</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -66,7 +66,7 @@
         <dependency>
             <groupId>com.google.cloud</groupId>
             <artifactId>google-cloud-translate</artifactId>
-            <version>2.23.0</version>
+            <version>2.45.0</version>
         </dependency>
         <dependency>
             <groupId>org.springframework</groupId>
@@ -133,7 +133,7 @@
         <dependency>
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
-            <version>2.15.0</version>
+            <version>2.16.0</version>
         </dependency> 
         <dependency>
             <groupId>commons-beanutils</groupId>
@@ -152,6 +152,12 @@
             <artifactId>spring-security-saml2-core</artifactId>
             <version>1.0.10.RELEASE</version>
         </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.security</groupId>-->
+<!--            <artifactId>spring-security-saml2-service-provider</artifactId>-->
+<!--            <version>6.3.1</version>-->
+<!--        </dependency>-->
+
         <dependency>
                 <groupId>org.springframework.security</groupId>
                 <artifactId>spring-security-web</artifactId>
@@ -176,17 +182,17 @@
         <dependency>
             <groupId>jakarta.xml.bind</groupId>
             <artifactId>jakarta.xml.bind-api</artifactId>
-            <version>4.0.1</version>
+            <version>4.0.2</version>
         </dependency>
         <dependency>
         <groupId>com.sun.xml.bind</groupId>
         <artifactId>jaxb-core</artifactId>
-        <version>4.0.3</version>
+        <version>4.0.5</version>
     </dependency>
     <dependency>
         <groupId>com.sun.xml.bind</groupId>
         <artifactId>jaxb-impl</artifactId>
-        <version>4.0.4</version>
+        <version>4.0.5</version>
     </dependency>
         <!-- Uncomment this next dependency if you want to use RSASSA-PSS (PS256, PS384, PS512) algorithms:
         <dependency>
@@ -200,7 +206,7 @@
         <dependency>
             <groupId>io.netty</groupId>
             <artifactId>netty-all</artifactId>
-            <version>4.1.97.Final</version>
+            <version>4.1.111.Final</version>
         </dependency>
 
         <!-- https://mvnrepository.com/artifact/io.projectreactor.ipc/reactor-netty -->
@@ -212,7 +218,7 @@
         <dependency>
             <groupId>io.projectreactor.netty</groupId>
             <artifactId>reactor-netty</artifactId>
-            <version>1.1.10</version>
+            <version>1.1.20</version>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
@@ -234,7 +240,7 @@
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-nop</artifactId>
-            <version>2.0.7</version>
+            <version>2.0.13</version>
         </dependency>
     </dependencies>
 </project>
