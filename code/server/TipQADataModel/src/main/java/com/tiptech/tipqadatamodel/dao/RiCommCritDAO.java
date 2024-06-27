@@ -254,7 +254,7 @@ public class RiCommCritDAO {
             CriteriaQuery<RiCommCritHist> criteriaQuery = builder.createQuery(RiCommCritHist.class);
             Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
             Root<RiCommCritHist> root = criteriaQuery.from(RiCommCritHist.class);
-            Root<RiCommCritHist> subRoot = criteriaQuery.from(RiCommCritHist.class);
+            Root<RiCommCritHist> subRoot = subquery.from(RiCommCritHist.class);
             List<Predicate> predicates = new ArrayList<>();
 
             predicates.add(builder.equal(subRoot.get("critCode"), critCode));

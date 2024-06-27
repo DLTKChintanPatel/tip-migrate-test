@@ -5,7 +5,7 @@ export class RiCommCritHist {
     critDesc?: string;
     aql?: number;
     measurementReq?: string;
-    critDate?: Date;
+    critDate?: string;
     whoModified?: string;
     specMin?: number;
     specMax?: number;
