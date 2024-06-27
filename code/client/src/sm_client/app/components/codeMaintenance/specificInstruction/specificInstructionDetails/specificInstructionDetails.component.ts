@@ -13,7 +13,7 @@ import { SpecificInstructionComponent } from '../specificInstruction.component';
 import { StateOrName, UIRouter } from '@uirouter/core';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { isNullOrEmpty } from '../../../../utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
 import DevExpress from 'devextreme';
 import { addSingleCustomElementToEditor, getSummernoteEditorHtmlElement, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal } from '../../../../utils/htmlComponentUtils';
 import { delay, map } from 'rxjs/operators';
@@ -458,6 +458,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.domain.isCreatingNewSpecificInstruction = true;
         this.domain.screenIsViewOnly = false;
         this.domain.isCopyHeaderDisable = true;
+        this.domain.auditTrailDisable = true;
         this.originalRStatus = 'A';
 
         if (!isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
@@ -533,8 +534,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.domain.reactivateDisable = !this.canEditSpecInst() || this.domain.accessType != 'E';
         this.domain.auditTrailDisable = false;
         this.domain.isCreatingNewSpecificInstruction = false;
-        this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord 
-            : this.getDefaultEmptySpecificInstructionRecord();
+        this.specificInstructionRecord = !objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) 
+            || !isNullOrEmpty(this.domain.currentSelectedSpecificInstructionRecord.specificInstruction) 
+            ? this.domain.currentSelectedSpecificInstructionRecord : this.getDefaultEmptySpecificInstructionRecord();
         this.originalSpecificInstruction = lodash.cloneDeep( this.specificInstructionRecord );
         this.dateModified = this.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
         this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable ? this.specificInstructionRecord.attachmentGrpViewable: 0;
@@ -547,6 +549,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     getDefaultEmptySpecificInstructionRecord() {
+        this.domain.auditTrailDisable = true;
         return {
             specificInstruction: ""
         };
