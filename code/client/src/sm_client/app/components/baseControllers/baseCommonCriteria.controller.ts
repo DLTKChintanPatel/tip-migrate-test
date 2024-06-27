@@ -13,17 +13,31 @@ export class BaseCommonCriteriaController extends BaseComponentController {
         super(name, angularDataService, uiRouter, domain, tipSharedService);
     }
 
-    validateAndUpdateCommonCriteria(self) {
+    validateAndUpdateCommonCriteria(self): void {
         self.getCriteriaDetails().then(crit => {
             if(isObjectNullOrEmpty(crit)) {
+                self.setReactivationFlag(false);
                 return;
             } else {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('USE_AM_COMM_HISTORY'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        self.overWriteDataWithHistory(crit);
-                    }
-                });
+                self.setReactivationFlag(true);
+                this.handleValidationMessage(crit, self);
             }
         })
+    }
+
+    handleValidationMessage(crit: any, self: any): void {
+        if(crit.isActiveRecord) {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('ACTIVE_RI_COMM_CRIT_EXIST'), this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                    self.doFocus(self.getCritCodeFieldId());
+                }
+            })
+        } else {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('DEACTIVE_RI_COMM_CRIT_EXIST'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    self.overWriteDataWithHistory(crit);
+                }
+            });
+        }
     }
 }
