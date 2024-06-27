@@ -577,6 +577,9 @@
     <property name="editReversalMtsn" type="java.lang.Long">
       <column name="EDIT_REVERSAL_MTSN" precision="10" scale="0"/>
     </property>
+    <property name="receiptNum" type="string">
+      <column name="RECEIPT_NUM" length="20"/>
+    </property>
   </class>
 
   <database-object>

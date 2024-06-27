@@ -574,6 +574,12 @@ export class ReceivingInspectionListService {
             "dataField": 'purchasingUom',
             "dataType":  'string',
             "caption":   lang["PURCHASING_UOM"]
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'receiptNum',
+            "dataType":  'string',
+            "caption":   lang["RECEIPT_NUMBER"]
         }
         ];
         return columns;
