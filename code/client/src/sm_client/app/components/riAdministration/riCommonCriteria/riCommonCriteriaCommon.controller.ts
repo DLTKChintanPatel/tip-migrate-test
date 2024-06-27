@@ -204,9 +204,8 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
             }
         }
     }
-
     
-    saveDataToDb(isDeleting?: boolean, isReactivating?: boolean, useHistory?: boolean) {
+    saveDataToDb(isDeleting?: boolean) {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             $log.info("saveDataToDb");
             let params: SaveDeleteRiCommonCritRequestDTO = {
@@ -216,26 +215,14 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
                 "isCreating":        ( this.domain.selectedListRow.riCommCritPk != 0 && this.domain.selectedListRow.riCommCritPk > 0 ) ? false : true,
                 "isUpdating":        !isDeleting && this.domain.selectedListRow.riCommCritPk > 0 ? true : false,
                 "isDeleting":        isDeleting ? true : false,
-                "useHistory":        useHistory ? true : false,
                 "isReactivating":    this.domain.isReactivatingRecord,
                 "customElement":     ( this.domain.customDataEdited && this.domain.selectedListRow.toleranceType == 'C' ) ? this.domain.segmentRecord : null
             };
-            return this.riCommonCriteriaService.saveUpdateDeleteRiCommonCriteriaRecord( params ).subscribe( data =>{
+            return this.riCommonCriteriaService.saveUpdateDeleteRiCommonCriteriaRecord( params ).subscribe( data => {
                 $log.info( "saveDataToDb result: ", data );
                 if ( data.message ) {
 					let warningMessage = this.getVariMessage(data.message);
-					if(data.message == "DEACTIVE_RI_COMM_CRIT_EXIST") {
-						this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNOCANCEL)
-							.then( response => {
-								if(response == MESSAGE_DIALOG_BOX.YES) {
-									this.saveDataToDb(false, true, true);
-								} else if(response == MESSAGE_DIALOG_BOX.NO) {
-									this.saveDataToDb(false, true, false);
-								}
-							})
-					} else {
-						this.showOkWarningMessage(warningMessage);
-					}
+					this.showOkWarningMessage(warningMessage);
                 } else {
                     this.updateDmWhereUsedList();
                     this.fixDecimalPrecision(data.critRecord);

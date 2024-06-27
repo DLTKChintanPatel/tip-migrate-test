@@ -151,14 +151,6 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
         this.uiRouter.stateService.go("app.ricommoncriteria.ricommoncriteriadetail", {}, { "reload": 'app.ricommoncriteria.ricommoncriteriadetail' });
     }
 
-    reactivateClickNo() {
-        this.saveDataToDb(false, true, false);
-    }
-
-    reactivateClickYes() {
-        this.saveDataToDb(false, true, true);
-    }
-
     deleteWarning(): void {
 		let validateDeleteParams = {
 			"loginId":            this.userData.loginId,
@@ -174,7 +166,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 				this.messageDialogBoxService.show(this.getVariMessage(warningMessage), MESSAGE_DIALOG_BOX.YESNO)
 					.then(response => {
 						if (response == MESSAGE_DIALOG_BOX.YES) {
-							this.saveDataToDb(true, false, false);
+							this.saveDataToDb(true);
 						}
 					});
 			} else {

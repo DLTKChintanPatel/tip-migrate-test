@@ -21,9 +21,9 @@ requireRevision?: string;
 prvntIfPriorCritIncmp?: string;
 periodType?: string;
 dateExpires?: string | Date;
-isVisibleAttachmentRevised?: string
-isDmAttachmentRevised?: string
-isInstAttachmentRevised?: string
+isVisibleAttachmentRevised?: string;
+isDmAttachmentRevised?: string;
+isInstAttachmentRevised?: string;
 isActiveRecord?: boolean;
 }
 
