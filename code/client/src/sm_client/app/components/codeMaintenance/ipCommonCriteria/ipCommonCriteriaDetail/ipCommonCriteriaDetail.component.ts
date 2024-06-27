@@ -479,10 +479,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
               $log.info('onContentReady', e);
               superOnContentReady(e);
           };
-        
-        gridConfig['editing'] = {
-            "mode": 'column',
-        };
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {

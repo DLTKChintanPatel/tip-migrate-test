@@ -142,9 +142,7 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
         gridConfig.remoteOperations = {
             "paging": true
         }; 
-        gridConfig.scrolling = {
-            "mode": 'none'
-        };
+        gridConfig.scrolling.mode = 'standard';
         gridConfig.height = 500;
         gridConfig.paging = {
             "enabled":  true,

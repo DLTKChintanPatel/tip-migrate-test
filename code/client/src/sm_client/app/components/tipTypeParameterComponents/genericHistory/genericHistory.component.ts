@@ -34,7 +34,7 @@ export class GenericHistory implements AfterViewInit {
     @Input() moduleType: string;
     @Input() commentMtsnFieldName: string;
     @Input() gridColumns: TipGridColumn[];
-    @Input() gridScrollingMode?: string = "virtual";
+    @Input() gridScrollingMode?: "infinite" | "standard" | "virtual" = "virtual";
     @Input() canEdit: boolean = false;
     @Output() saveAttachmentGrp = new EventEmitter<TipAttachmentBarSaveAttachmentGrpEvent>()
     @Output() onContentReady= new EventEmitter();

@@ -6517,7 +6517,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         gridConfig.height = 200;
         gridConfig.scrolling = {
-            "mode": 'infinte'
+            "mode": 'infinite'
         };
         gridConfig.selection = {
             "mode": 'multiple',
@@ -6549,7 +6549,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         gridConfig.columns = this.ncIdentificationService.getSelectNcLetterGridColumns(this.vari[0]);
         gridConfig.height = 200;
         gridConfig.scrolling = {
-            "mode": 'infinte'
+            "mode": 'infinite'
         };
         gridConfig.selection = {
             "mode": 'multiple',
