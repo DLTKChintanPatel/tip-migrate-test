@@ -328,7 +328,11 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 && !this.domain.lookUpUIElementById.get("whoResp").isReadOnly) {
                 this.domain.lookUpUIElementById.get("whoResp").isReadOnly = true;
             }
-            //
+            if(!this.isFromRiUIConfig && !this.riParametersDomain.isScreenReadOnly
+                && this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord
+                && this.domain.modifiedRiIdentRec.riRecord.hostOrganization === "TIPQA") {
+                this.domain.lookUpUIElementById.get("receiptNumber").isReadOnly = false;
+            }
             if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
                 this.savedManufacturer = this.domain.modifiedRiIdentRec.riRecord.manufacturer;
             } else {
@@ -714,6 +718,24 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PROJECT_DESC"
+            },
+            {
+                "id":                      "receiptNumber",
+                "elementType":             "input",
+                "displayLabelID":          "RECEIPT_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
+                "bindValue":               "receiptNum",
+                "maxlength":               20,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "RECEIPT_NUMBER"
             },
         ];
         this.revisionView = [

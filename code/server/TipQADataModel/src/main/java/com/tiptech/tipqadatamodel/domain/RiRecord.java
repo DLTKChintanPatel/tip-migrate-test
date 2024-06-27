@@ -164,8 +164,8 @@ public class RiRecord  extends DomainBase implements Cloneable {
      private Date dateApproved;
     private String riApproved;
     private String locationAccept;
-
     private Long editReversalMtsn;
+    private String receiptNum;
 
     public Long getEditReversalMtsn() {
         return editReversalMtsn;
@@ -1051,6 +1051,15 @@ public class RiRecord  extends DomainBase implements Cloneable {
     public void setLocationAccept(String locationAccept) {
         this.locationAccept = locationAccept;
     }
+
+    public String getReceiptNum() {
+        return receiptNum;
+    }
+
+    public void setReceiptNum(String receiptNum) {
+        this.receiptNum = receiptNum;
+    }
+
     @Override
     public String toString() {
         return "RiRecord{" + "riRecordPk=" + riRecordPk + ", risn=" + risn + ", receiverNum=" + receiverNum + ", partNumber=" + partNumber + ", partRevision=" + partRevision + ", supplier=" + supplier + ", manufacturer=" + manufacturer + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", RStatus=" + RStatus + ", commRefNum=" + commRefNum + ", inspRequired=" + inspRequired + ", lotQty=" + lotQty + ", qtyOpen=" + qtyOpen + ", qtyAccepted=" + qtyAccepted + ", qtyRejected=" + qtyRejected + ", qtyScrap=" + qtyScrap + ", qtyMrb=" + qtyMrb + ", inspBy=" + inspBy + ", dateRec=" + dateRec + ", dateInsp=" + dateInsp + ", dateCompleted=" + dateCompleted + ", dueDate=" + dueDate + ", drawingRev=" + drawingRev + ", lotNumber=" + lotNumber + ", country=" + country + ", sampleSize=" + sampleSize + ", workOrder=" + workOrder + ", location=" + location + ", warehouse=" + warehouse + ", iitype=" + iitype + ", wdsProject=" + wdsProject + ", purchPrice=" + purchPrice + ", inspPriority=" + inspPriority + ", shelfLifeExpire=" + shelfLifeExpire + ", timeSpent=" + timeSpent + ", partGroup=" + partGroup + ", snPattern=" + snPattern + ", qtyStocked=" + qtyStocked + ", lotResultMtsn=" + lotResultMtsn + ", currentOperation=" + currentOperation + ", currentOperDesc=" + currentOperDesc + ", factoryCode=" + factoryCode + ", hostOrderNumber=" + hostOrderNumber + ", fromHost=" + fromHost + ", origLotQty=" + origLotQty + ", srcsn=" + srcsn + ", srcDateInserted=" + srcDateInserted + ", inspStatus=" + inspStatus + ", inspOrigin=" + inspOrigin + ", isSerialized=" + isSerialized + ", srcTotalQtyRcvd=" + srcTotalQtyRcvd + ", srcRmainQtyAcpt=" + srcRmainQtyAcpt + ", srcFullyReceived=" + srcFullyReceived + ", attachmentGrp=" + attachmentGrp + ", businessUnit=" + businessUnit + ", serializedDateCd=" + serializedDateCd + ", startedBy=" + startedBy + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", reinspect=" + reinspect + ", usedInZ14Samp=" + usedInZ14Samp + ", usedInAutoSamp=" + usedInAutoSamp + ", releaseNum=" + releaseNum + ", autoReceiver=" + autoReceiver + ", revision=" + revision + ", isTextRevised=" + isTextRevised + ", isAttachmentRevised=" + isAttachmentRevised + ", hasDateCodes=" + hasDateCodes + ", auditCommentsMtsn=" + auditCommentsMtsn + ", programCode=" + programCode + ", partBuyer=" + partBuyer + ", isKeyDataModified=" + isKeyDataModified + ", issuingAgencyCode=" + issuingAgencyCode + ", enterpriseIdentifier=" + enterpriseIdentifier + ", siteCode=" + siteCode + ", hasInspectorAttach=" + hasInspectorAttach + ", drawingNumber=" + drawingNumber + ", additionalChanges=" + additionalChanges + ", riFirstArticleId=" + riFirstArticleId + ", mfgProcessRef=" + mfgProcessRef + ", hostOrganization=" + hostOrganization + ", hostPoKey=" + hostPoKey + ", isLotControlled=" + isLotControlled + ", useInvtAbbrv=" + useInvtAbbrv + ", isLotSerial=" + isLotSerial + ", purchDetailViewed=" + purchDetailViewed + ", purchNotesMtsn=" + purchNotesMtsn + ", purchAttachmentGrp=" + purchAttachmentGrp + ", qtyDestroyed=" + qtyDestroyed + ", ardNumber=" + ardNumber + ", mfgPartNumber=" + mfgPartNumber + ", hostInspId=" + hostInspId + ", whoResp=" + whoResp + ", countryOfMelt=" + countryOfMelt + ", dateCreated=" + dateCreated + ", supplierPartNumber=" + supplierPartNumber + ", partFamily=" + partFamily + ", unitOfMeasure=" + unitOfMeasure + ", autoReceivedMethod=" + autoReceivedMethod + ", partCriticalityCode=" + partCriticalityCode + ", stepOrder=" + stepOrder + ", stepOrderDesc=" + stepOrderDesc + ", salesOrderNumber=" + salesOrderNumber + ", salesOrderLineNumber=" + salesOrderLineNumber + ", hostMrpType=" + hostMrpType + ", hostLastImportDate=" + hostLastImportDate + ", customerNumber=" + customerNumber + ", purchasingUom=" + purchasingUom + ", inventoryUom=" + inventoryUom + ", ptiUomConvFactor=" + ptiUomConvFactor + ", ptiUomConvMethod=" + ptiUomConvMethod + ", ptiInvUomConvRounding=" + ptiInvUomConvRounding + ", contract=" + contract + ", receiptLine=" + receiptLine + ", mfgCageCode=" + mfgCageCode + ", usedIn1916Samp=" + usedIn1916Samp + ", traceFromHost=" + traceFromHost + ", dateSourceInspDue=" + dateSourceInspDue + '}';
