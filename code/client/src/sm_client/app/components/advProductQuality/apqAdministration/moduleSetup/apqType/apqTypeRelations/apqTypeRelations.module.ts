@@ -23,7 +23,7 @@ import { ApqTypeRelTaskPlanTemplateModule } from './apqTypeRelTaskPlanTemplate/a
     }),
   ],
   declarations: [ApqTypeRelations],
-  entryComponents: []
+  
 })
 class ApqTypeRelationsModule { }
 

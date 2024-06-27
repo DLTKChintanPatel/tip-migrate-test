@@ -52,7 +52,7 @@ import { caResponsePendingState } from "./caResponsePending.state";
     })
   ],
   declarations: [ CaResponsePending ],
-  entryComponents: []
+  
 })
 class CaResponsePendingModule { }
 

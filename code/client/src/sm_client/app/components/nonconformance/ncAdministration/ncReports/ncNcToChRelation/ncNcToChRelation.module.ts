@@ -18,7 +18,7 @@ import { FormsModule } from "@angular/forms";
     LocationFindFormModule
   ],
   declarations: [ NcNcToChRelation ],
-  entryComponents: []
+  
 })
 class NcNcToChRelationModule { }
 

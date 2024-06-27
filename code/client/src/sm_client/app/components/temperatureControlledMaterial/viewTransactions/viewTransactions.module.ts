@@ -15,7 +15,7 @@ import { ViewTransactionsListModule } from "./viewTransactionsList/viewTransacti
         ViewTransactionsListModule
     ],
     declarations: [ViewTransactionsComponent],
-    entryComponents: []
+    
 })
 class ViewTransactionsModule { }
 export { ViewTransactionsModule };

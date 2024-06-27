@@ -24,7 +24,7 @@ import {FormsModule} from "@angular/forms";
     FmeProcessReportTypeBodyAndClosingModule
   ],
   declarations: [ FmeProcessReportType ],
-  entryComponents: []
+  
 })
 class FmeProcessReportTypeModule { }
 

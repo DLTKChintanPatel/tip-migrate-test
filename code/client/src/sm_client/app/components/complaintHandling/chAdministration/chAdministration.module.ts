@@ -10,7 +10,7 @@ import { ChReportsModule } from "./chReports/chReports.module";
     ChGeneralModule,
     ChReportsModule,
   ],
-  entryComponents: []
+  
 })
 class ChAdministrationModule { }
 

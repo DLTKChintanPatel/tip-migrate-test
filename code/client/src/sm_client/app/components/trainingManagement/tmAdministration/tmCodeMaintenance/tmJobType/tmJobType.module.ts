@@ -20,7 +20,7 @@ import { tmJobTypeState } from './tmJobType.state';
     TmJobTypeFormViewModule
   ],
   declarations: [ TmJobType ],
-  entryComponents: []
+  
 })
 class TmJobTypeModule { }
 

@@ -20,7 +20,7 @@ import { planningTypeState } from './planningType.state';
     PlanningTypeFormViewModule
   ],
   declarations: [ PlanningType ],
-  entryComponents: []
+  
 })
 class PlanningTypeModule { }
 

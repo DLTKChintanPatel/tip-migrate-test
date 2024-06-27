@@ -21,7 +21,7 @@ import { NotificationTemplateFindFormModule } from "src/sm_client/app/components
     NotificationTemplateFindFormModule,
   ],
   declarations: [ NcTypeSetupNotification ],
-  entryComponents: []
+  
 })
 class NcTypeSetupNotificationModule { }
 

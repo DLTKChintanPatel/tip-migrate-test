@@ -21,7 +21,7 @@ import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSet
     }),
   ],
   declarations: [ SecurityGroupList ],
-  entryComponents: []
+  
 })
 class SecurityGroupListModule { }
 

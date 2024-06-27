@@ -18,7 +18,7 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
         }),
     ],
     declarations: [TmCourseTemplateList],
-    entryComponents: []
+    
 })
 
 class TmCourseTemplateListModule{};

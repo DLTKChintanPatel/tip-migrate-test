@@ -20,7 +20,7 @@ import { CaTypeRelReportType } from "./caTypeRelReportType.component";
     }),
   ],
   declarations: [ CaTypeRelReportType ],
-  entryComponents: []
+  
 })
 class CaTypeRelReportTypeModule { }
 

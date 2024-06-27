@@ -37,7 +37,7 @@ import { IpTypeParamsUiConfigModule } from './ipTypeParamsUiConfig/ipTypeParamsU
     IpTypeParamsUiConfigModule,
   ],
   declarations: [ IpTypeParams ],
-  entryComponents: []
+  
 })
 class IpTypeParamsModule { }
 

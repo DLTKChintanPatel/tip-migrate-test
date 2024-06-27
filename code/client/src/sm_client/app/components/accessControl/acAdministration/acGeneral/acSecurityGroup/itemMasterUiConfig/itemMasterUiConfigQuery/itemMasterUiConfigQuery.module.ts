@@ -14,7 +14,7 @@ import { itemMasterUiConfigQueryState } from "./itemMasterUiConfigQuery.state";
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class ItemMasterUiConfigQueryModule { }
 

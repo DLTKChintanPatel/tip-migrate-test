@@ -25,7 +25,7 @@ import { ProductGroupFindFormModule } from "src/sm_client/app/components/common/
     ProductGroupFindFormModule,
   ],
   declarations: [ChTypeRelProductGroupComponent],
-  entryComponents: []
+  
 })
 class ChTypeRelProductGroupModule { }
 

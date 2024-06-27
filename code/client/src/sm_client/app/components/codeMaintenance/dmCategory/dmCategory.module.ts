@@ -28,7 +28,7 @@ import { DmCategoryQueryModule } from "./dmCategoryQuery/dmCategoryQuery.module"
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ DmCategory ],
-  entryComponents: []
+  
 })
 class DmCategoryModule { }
 

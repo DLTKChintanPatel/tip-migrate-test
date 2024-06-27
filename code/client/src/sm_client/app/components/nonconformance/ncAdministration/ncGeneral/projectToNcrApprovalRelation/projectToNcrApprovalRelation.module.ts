@@ -27,7 +27,7 @@ import { ProjectToNcrApprovalRelationResultModule } from "./projectToNcrApproval
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ ProjectToNcrApprovalRelation ],
-  entryComponents: []
+  
 })
 class ProjectToNcrApprovalRelationModule { }
 

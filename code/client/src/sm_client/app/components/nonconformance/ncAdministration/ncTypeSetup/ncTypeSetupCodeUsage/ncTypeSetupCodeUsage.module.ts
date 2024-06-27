@@ -21,7 +21,7 @@ import { NcTypeSetupCodeUsageGeneralModule } from "./ncTypeSetupCodeUsageGeneral
     NcTypeSetupCodeUsageGeneralModule,
   ],
   declarations: [ NcTypeSetupCodeUsage ],
-  entryComponents: []
+  
 })
 class NcTypeSetupCodeUsageModule { }
 

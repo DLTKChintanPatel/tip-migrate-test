@@ -25,7 +25,7 @@ import { standardDispositionState } from "./standardDisposition.state";
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ StandardDisposition ],
-  entryComponents: []
+  
 })
 class StandardDispositionModule { }
 

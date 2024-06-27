@@ -34,7 +34,7 @@ import { IpMasterRelationSamplingModule } from "./ipMasterRelationSampling/ipMas
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ IpMasterRelation ],
-  entryComponents: []
+  
 })
 class IpMasterRelationModule { }
 

@@ -67,7 +67,7 @@ import { PartGroupFindFormModule } from "../../common/findFormAngular/partGroupF
     RISerialNumberModule,
     RITraceabilityModule,
   ],
-  entryComponents: [],
+  
   declarations: [ReceivingInspectionIdentification]
   
 })

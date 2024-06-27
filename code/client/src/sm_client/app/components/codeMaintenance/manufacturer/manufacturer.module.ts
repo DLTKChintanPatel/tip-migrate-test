@@ -21,7 +21,7 @@ import { manufacturerState } from './manufacturer.state';
         ManufacturerListModule,
     ],
     declarations: [Manufacturer],
-    entryComponents: [],
+    
 })
 
 export class ManufacturerModule { };

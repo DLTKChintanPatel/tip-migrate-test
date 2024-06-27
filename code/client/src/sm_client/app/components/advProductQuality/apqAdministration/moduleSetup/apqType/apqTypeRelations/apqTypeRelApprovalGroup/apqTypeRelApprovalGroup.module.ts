@@ -25,7 +25,7 @@ import { LocationFindFormModule } from "src/sm_client/app/components/common/find
     }),
   ],
   declarations: [ApqTypeRelApprovalGroup],
-  entryComponents: []
+  
 })
 class ApqTypeRelApprovalGroupModule { }
 

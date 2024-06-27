@@ -24,7 +24,7 @@ import { gtReprintReceiptsState } from './gtReprintReceipts.state';
     })
   ],
   declarations: [ GtReprintReceipts ],
-  entryComponents: []
+  
 })
 class GtReprintReceiptsModule { }
 

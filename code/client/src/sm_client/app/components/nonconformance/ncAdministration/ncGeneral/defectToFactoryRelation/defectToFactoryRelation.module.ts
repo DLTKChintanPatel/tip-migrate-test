@@ -26,7 +26,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../../../../../app/componen
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ DefectToFactoryRelation ],
-  entryComponents: []
+  
 })
 class DefectToFactoryRelationModule { }
 

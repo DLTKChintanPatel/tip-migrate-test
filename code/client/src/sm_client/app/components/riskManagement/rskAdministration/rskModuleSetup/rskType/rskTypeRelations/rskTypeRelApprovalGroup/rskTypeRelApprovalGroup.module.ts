@@ -20,7 +20,7 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
     }),
   ],
   declarations: [ RskTypeRelApprovalGroup ],
-  entryComponents: []
+  
 })
 class RskTypeRelApprovalGroupModule {}
 

@@ -34,7 +34,7 @@ import { NcWorkOrderSpecificRouterModule } from "./ncWorkOrderSpecificRouter/ncW
     }),
   ],
   declarations: [ NcReports ],
-  entryComponents: []
+  
 })
 class NcReportsModule { }
 

@@ -14,7 +14,7 @@ import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-
     TipDownloadFileModule
 ],
   declarations: [RiLabel],
-  entryComponents: [],
+  
   exports:[RiLabel],
   providers: [RiLabelService],
 })

@@ -26,7 +26,7 @@ import { GtTypeUiConfigGtMasterPropertyRecordModule } from "./gtTypeUiConfigGtMa
     GtTypeUiConfigGtMasterPropertyRecordModule
   ],
   declarations: [ GtTypeUiConfigComponent ],
-  entryComponents: []
+  
 })
 class GtTypeUiConfigModule { }
 

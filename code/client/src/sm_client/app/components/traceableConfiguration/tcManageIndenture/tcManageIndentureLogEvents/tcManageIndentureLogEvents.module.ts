@@ -14,7 +14,7 @@ import {tcManageIndentureLogEventsState} from "./tcManageIndentureLogEvents.stat
             ]
         }),
     ],
-    entryComponents: []
+    
 })
 
 class TcManageIndentureLogEventsModule{ }

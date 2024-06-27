@@ -36,7 +36,7 @@ import { CaReportsParetoModule } from "./caReportsPareto/caReportsPareto.module"
     })
   ],
   declarations: [ CaReports ],
-  entryComponents: []
+  
 })
 class CaReportsModule { }
 

@@ -26,7 +26,7 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
     }),
   ],
   declarations: [FmeTypeRelApprovalGroupComponent],
-  entryComponents: []
+  
 })
 class FmeTypeRelApprovalGroupModule { }
 

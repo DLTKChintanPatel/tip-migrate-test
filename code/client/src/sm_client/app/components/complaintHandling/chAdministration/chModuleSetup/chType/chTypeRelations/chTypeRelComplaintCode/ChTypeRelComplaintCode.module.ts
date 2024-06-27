@@ -25,7 +25,7 @@ import { ComplaintCodeFindFormModule } from "src/sm_client/app/components/common
     ComplaintCodeFindFormModule,
   ],
   declarations: [ChTypeRelComplaintCodeComponent],
-  entryComponents: []
+  
 })
 class ChTypeRelComplaintCodeModule { }
 

@@ -48,7 +48,7 @@ import { caReportsHistoryState } from './caReportsHistory.state';
     })
   ],
   declarations: [ CaReportsHistory ],
-  entryComponents: []
+  
 })
 class CaReportsHistoryModule { }
 

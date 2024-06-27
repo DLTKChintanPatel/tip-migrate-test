@@ -15,7 +15,7 @@ import { cmNotificationTemplateState } from "./cmNotificationTemplate.state";
   
   ],
   declarations: [ CmNotificationTemplate],
-  entryComponents: []
+  
 })
 class CmNotificationTemplateModule { }
 

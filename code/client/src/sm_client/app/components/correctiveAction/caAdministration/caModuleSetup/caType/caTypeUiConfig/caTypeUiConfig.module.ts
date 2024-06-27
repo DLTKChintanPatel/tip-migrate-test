@@ -28,7 +28,7 @@ import { caTypeUiConfigCaClosureModule } from "./uiConfigCaClosure/uiConfigCaClo
     })
   ],
   declarations: [ CaTypeUiConfig ],
-  entryComponents: []
+  
 })
 class CaTypeUiConfigModule { }
 

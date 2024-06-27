@@ -43,7 +43,7 @@ import { ManufacturerFindFormModule } from "../common/findFormAngular/manufactur
     
   ],
   declarations: [ CharManagement ],
-  entryComponents: []
+  
 })
 class CharManagementModule { }
 

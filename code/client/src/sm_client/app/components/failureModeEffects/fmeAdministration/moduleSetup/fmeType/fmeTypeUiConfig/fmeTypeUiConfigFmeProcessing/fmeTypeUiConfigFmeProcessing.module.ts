@@ -14,7 +14,7 @@ import { fmeTypeUiConfigFmeProcessingState } from './fmeTypeUiConfigFmeProcessin
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class FmeTypeUiConfigFmeProcessingModule { }
 

@@ -17,7 +17,7 @@ import { CaTypeValidation } from "./validation.component";
     }),
   ],
   declarations: [ CaTypeValidation ],
-  entryComponents: []
+  
 })
 class CaTypeValidationModule { }
 

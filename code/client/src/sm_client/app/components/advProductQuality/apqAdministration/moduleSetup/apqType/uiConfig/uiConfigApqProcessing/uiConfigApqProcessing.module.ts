@@ -15,7 +15,7 @@ import { apqTypeUiConfigApqProcessingState } from './uiConfigApqProcessing.state
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class ApqTypeUiConfigApqProcessingModule { }
 

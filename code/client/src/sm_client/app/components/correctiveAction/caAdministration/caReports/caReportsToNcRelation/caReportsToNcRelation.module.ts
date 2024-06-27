@@ -26,7 +26,7 @@ import { caReportsToNcRelationState } from './caReportsToNcRelation.state';
     })
   ],
   declarations: [ CaReportsToNcRelation ],
-  entryComponents: []
+  
 })
 class CaReportsToNcRelationModule { }
 

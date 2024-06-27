@@ -26,7 +26,7 @@ import { NcLoginIdRelationComponent } from "./ncLoginIdRelation.component";
     }),
   ],
   declarations: [NcLoginIdRelationComponent],
-  entryComponents: []
+  
 })
 class NcLoginIdRelationModule { }
 

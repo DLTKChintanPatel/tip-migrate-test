@@ -33,7 +33,7 @@ import { DownloadModuleTypeSettingsModule } from "../../downloadModuleTypeSettin
         DownloadModuleTypeSettingsModule,
     ],
     declarations: [ImSetup],
-    entryComponents: []
+    
 })
 class ImSetupModule {
 }

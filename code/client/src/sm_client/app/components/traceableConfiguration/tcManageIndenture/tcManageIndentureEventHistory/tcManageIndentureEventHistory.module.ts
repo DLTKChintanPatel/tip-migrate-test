@@ -22,6 +22,6 @@ import { LogEventsViewEventModule } from "../../../logEvents/logEventsViewEvent/
         }),
     ],
     declarations: [ TcManageIndentureEventHistoryComponent ],
-    entryComponents: []
+    
 })
 export class TcManageIndentureEventHistoryModule {}

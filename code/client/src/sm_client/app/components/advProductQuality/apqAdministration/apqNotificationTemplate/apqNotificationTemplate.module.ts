@@ -15,7 +15,7 @@ import { apqNotificationTemplateState } from "./apqNotificationTemplate.state";
   
   ],
   declarations: [ ApqNotificationTemplate],
-  entryComponents: []
+  
 })
 class ApqNotificationTemplateModule { }
 

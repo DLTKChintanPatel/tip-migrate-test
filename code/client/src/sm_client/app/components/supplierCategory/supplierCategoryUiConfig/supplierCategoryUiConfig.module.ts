@@ -29,7 +29,7 @@ import { SupplierCategoryUiConfigSurveyResultsModule } from "./supplierCategoryU
       
     ],
     declarations: [ SupplierCategoryUiConfigComponent ],
-    entryComponents: []
+    
   })
   class SupplierCategoryUiConfigModule { }
   

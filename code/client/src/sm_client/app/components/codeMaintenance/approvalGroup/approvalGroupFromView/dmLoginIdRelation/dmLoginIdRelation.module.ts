@@ -26,7 +26,7 @@ import { DmLoginIdRelationComponent } from "./dmLoginIdRelation.component";
     }),
   ],
   declarations: [DmLoginIdRelationComponent],
-  entryComponents: []
+  
 })
 class DmLoginIdRelationModule { }
 

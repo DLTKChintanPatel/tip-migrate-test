@@ -26,7 +26,7 @@ import { GenericCodeMaintenanceTabsModule } from "../codeMaintenance/genericCode
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ NcVoid ],
-  entryComponents: []
+  
 })
 class NcVoidModule { }
 

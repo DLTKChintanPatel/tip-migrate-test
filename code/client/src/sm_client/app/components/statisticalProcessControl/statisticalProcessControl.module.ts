@@ -16,7 +16,7 @@ import { StatisticalProcessControlComponent } from "./statisticalProcessControl.
   }),
   ],
   declarations: [StatisticalProcessControlComponent],
-  entryComponents: []
+  
 })
 class StatisticalProcessControlModule { }
 

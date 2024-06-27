@@ -28,7 +28,7 @@ import { TipPivotGridModule } from "../../tipBasicComponents/tip-pivot-grid/tip-
     TipPivotGridModule,
     TipAttributeDirectivesModule,
   ],
-  entryComponents: [],
+  
   declarations: [ReceivingInspectionList]
   
 })

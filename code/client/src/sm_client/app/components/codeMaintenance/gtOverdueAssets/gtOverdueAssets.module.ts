@@ -34,7 +34,7 @@ import { gtOverdueAssetsState } from './gtOverdueAssets.state';
     })
   ],
   declarations: [ GtOverdueAssets ],
-  entryComponents: []
+  
 })
 class GtOverdueAssetsModule { }
 

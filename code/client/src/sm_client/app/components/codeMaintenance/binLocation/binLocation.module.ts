@@ -19,7 +19,7 @@ import { BinLocationQueryModule } from "../binLocation/binLocationQuery/binLocat
     BinLocationQueryModule
   ],
   declarations: [ BinLocation ],
-  entryComponents: []
+  
 })
 class BinLocationModule { }
 

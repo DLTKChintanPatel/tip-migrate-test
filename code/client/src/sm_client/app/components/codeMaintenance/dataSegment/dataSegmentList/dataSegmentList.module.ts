@@ -14,7 +14,7 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
         }),
     ],
     declarations: [ DataSegmentList ],
-    entryComponents: [],
+    
 })
 
 export class DataSegmentListModule { };

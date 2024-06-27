@@ -20,7 +20,7 @@ import { UnauthorizedDocumentViewerQueryModule } from "./dmViewerQuery/dmViewerQ
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceTabsModule
   ],
-  entryComponents: []
+  
 })
 class UnauthorizedDocumentViewerModule { }
 

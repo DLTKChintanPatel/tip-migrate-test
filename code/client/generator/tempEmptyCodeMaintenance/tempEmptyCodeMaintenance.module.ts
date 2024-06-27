@@ -26,7 +26,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ TempEmptyCodeMaintenance ],
-  entryComponents: []
+  
 })
 class TempEmptyCodeMaintenanceModule { }
 

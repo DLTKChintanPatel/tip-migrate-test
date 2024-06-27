@@ -21,7 +21,7 @@ import { woBomState } from "./woBom.state";
     declarations: [
         WOBomComponent
     ],
-    entryComponents: []
+    
 })
 class WOBomModule {};
 

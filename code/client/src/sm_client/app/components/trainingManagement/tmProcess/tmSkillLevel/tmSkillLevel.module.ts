@@ -32,7 +32,7 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ TmSkillLevel ],
-  entryComponents: []
+  
 })
 class TmSkillLevelModule { }
 

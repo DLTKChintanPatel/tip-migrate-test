@@ -24,7 +24,7 @@ import { NotificationTemplateFindFormModule } from "src/sm_client/app/components
     })
   ],
   declarations: [ SnParamsTraceableConfigDetails ],
-  entryComponents: []
+  
 })
 class SnParamsTraceableConfigDetailsModule { }
 

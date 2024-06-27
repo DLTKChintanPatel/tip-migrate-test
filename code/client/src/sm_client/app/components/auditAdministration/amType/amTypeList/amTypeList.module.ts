@@ -18,7 +18,7 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
         }),
     ],
     declarations: [AmTypeListComponent],
-    entryComponents: []
+    
 })
 class AmTypeListModule {};
 export { AmTypeListModule };

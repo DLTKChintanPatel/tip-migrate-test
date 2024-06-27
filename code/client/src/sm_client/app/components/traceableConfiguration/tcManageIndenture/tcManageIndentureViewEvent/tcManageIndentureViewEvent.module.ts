@@ -14,7 +14,7 @@ import {tcManageIndentureViewEventState} from "./tcManageIndentureViewEvent.stat
             ]
         }),
     ],
-    entryComponents: []
+    
 })
 
 class TcManageIndentureViewEventModule{ }

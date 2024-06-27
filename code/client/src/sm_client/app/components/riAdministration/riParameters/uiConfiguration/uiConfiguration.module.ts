@@ -25,7 +25,7 @@ import { RiSetupUiConfigTraceableResultModule } from "./riSetupUiConfigTraceable
     RiSetupUiConfigTraceableResultModule
   ],
   declarations: [ UiConfiguration ],
-  entryComponents: []
+  
 })
 class UiConfigurationModule { }
 

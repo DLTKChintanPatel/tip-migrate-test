@@ -13,7 +13,7 @@ import { RITraceability } from "./RITraceability.component";
     ManufacturerFindFormModule
 ],
   declarations: [RITraceability],
-  entryComponents: [],
+  
   exports:[RITraceability]
 })
 export class RITraceabilityModule { }

@@ -21,7 +21,7 @@ import { CriteriaClassificationQueryModule } from "../criteriaClassification/cri
     CriteriaClassificationQueryModule
   ],
   declarations: [ CriteriaClassification ],
-  entryComponents: []
+  
 })
 
 class CriteriaClassificationModule { }

@@ -23,7 +23,7 @@ import { TcmHostInventoryModule } from "./tcmHostInventory/tcmHostInventory.modu
     MaterialAllocationModule,
     TcmHostInventoryModule
   ],
-  entryComponents: []
+  
 })
 class TemperatureControllerMaterialModule { }
 
