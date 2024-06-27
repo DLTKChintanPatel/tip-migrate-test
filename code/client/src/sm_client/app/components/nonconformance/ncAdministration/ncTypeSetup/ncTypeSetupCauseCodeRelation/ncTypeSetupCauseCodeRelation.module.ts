@@ -23,7 +23,7 @@ import { CauseCodeFindFormModule } from "src/sm_client/app/components/common/fin
     }),
   ],
   declarations: [NcTypeSetupCauseCodeRelation],
-  entryComponents: []
+  
 })
 class NcTypeSetupCauseCodeRelationModule { }
 

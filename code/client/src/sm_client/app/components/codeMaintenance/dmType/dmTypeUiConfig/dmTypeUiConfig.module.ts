@@ -21,7 +21,7 @@ import { DmTypeUiConfigDmParentDocumentModule } from './dmTypeUiConfigDmParentDo
     DmTypeUiConfigDmParentDocumentModule
   ],
   declarations: [ DmTypeUiConfig ],
-  entryComponents: []
+  
 })
 class DmTypeUiConfigModule { }
 

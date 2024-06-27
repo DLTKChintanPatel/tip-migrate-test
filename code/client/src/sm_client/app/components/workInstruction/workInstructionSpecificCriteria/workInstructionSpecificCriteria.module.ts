@@ -22,7 +22,7 @@ import { WorkInstructionSpecCritUsageModule } from "./workInstructionSpecCritUsa
         ]
       }),
     ],
-    entryComponents: []
+    
   })
   class WorkInstructionSpecificCriteriaModule { }
   

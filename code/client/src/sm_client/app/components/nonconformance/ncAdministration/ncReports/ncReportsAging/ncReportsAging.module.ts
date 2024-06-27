@@ -53,7 +53,7 @@ import { ncReportsAgingState } from './ncReportsAging.state';
     }),
   ],
   declarations: [ NcReportsAging ],
-  entryComponents: []
+  
 })
 class NcReportsAgingModule { }
 

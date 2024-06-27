@@ -19,7 +19,7 @@ import { ncWorkOrderSpecificRouterState } from './ncWorkOrderSpecificRouter.stat
     }),
   ],
   declarations: [ NcWorkOrderSpecificRouter ],
-  entryComponents: []
+  
 })
 class NcWorkOrderSpecificRouterModule { }
 

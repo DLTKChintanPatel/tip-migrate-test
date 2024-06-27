@@ -59,7 +59,7 @@ import { Popup5WhyModule } from "../5WhyPopup/5WhyPopup.module";
           }),
     ], 
     declarations: [ CorrectiveActionComponent ],
-    entryComponents: []
+    
 })
 
 export class CorrectiveActionModule {};

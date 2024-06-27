@@ -20,7 +20,7 @@ import { findingCodeState } from './findingCode.state';
     FindingCodeFormViewModule
   ],
   declarations: [ FindingCode ],
-  entryComponents: []
+  
 })
 class FindingCodeModule { }
 

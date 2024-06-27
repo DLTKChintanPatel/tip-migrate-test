@@ -19,7 +19,7 @@ import { GenericHistoryModule } from "src/sm_client/app/components/tipTypeParame
     }),
   ],
   declarations: [ NcTypeSetupHistory ],
-  entryComponents: []
+  
 })
 class NcTypeSetupHistoryModule { }
 

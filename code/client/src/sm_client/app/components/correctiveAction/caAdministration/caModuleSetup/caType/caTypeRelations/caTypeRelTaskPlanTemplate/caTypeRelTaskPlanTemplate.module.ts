@@ -22,7 +22,7 @@ import { CaTaskPlanTemplateFindFormModule } from "src/sm_client/app/components/c
     }),
   ],
   declarations: [ CaTypeRelTaskPlanTemplate ],
-  entryComponents: []
+  
 })
 class CaTypeRelTaskPlanTemplateModule { }
 

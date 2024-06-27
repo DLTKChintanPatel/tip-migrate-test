@@ -26,7 +26,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../../../codeMaintenance/ge
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ ContractToLocationRelation ],
-  entryComponents: []
+  
 })
 class ContractToLocationRelationModule { }
 

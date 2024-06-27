@@ -29,7 +29,7 @@ import { BrowserModule } from "@angular/platform-browser";
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ ProcedureToCommonRelation ],
-  entryComponents: []
+  
 })
 class ProcedureToCommonRelationModule { }
 

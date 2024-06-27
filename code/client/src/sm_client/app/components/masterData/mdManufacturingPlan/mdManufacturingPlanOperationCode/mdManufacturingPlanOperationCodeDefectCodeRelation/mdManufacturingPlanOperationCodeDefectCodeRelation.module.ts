@@ -15,7 +15,7 @@ import { mdManufacturingPlanOperationCodeDefectCodeRelationState } from "./mdMan
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class MdManufacturingPlanOperationCodeDefectCodeRelationModule { }
 

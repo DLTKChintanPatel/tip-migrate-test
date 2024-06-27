@@ -26,7 +26,7 @@ import { CaLoginIdRelationComponent } from "./caLoginIdRelation.component";
     }),
   ],
   declarations: [CaLoginIdRelationComponent],
-  entryComponents: []
+  
 })
 class CaLoginIdRelationModule { }
 

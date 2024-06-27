@@ -25,7 +25,7 @@ import { ApqTypeUiConfigApqClosureModule } from './uiConfigApqClosure/uiConfigAp
     ApqTypeUiConfigApqClosureModule
   ],
   declarations: [ ApqTypeUiConfig ],
-  entryComponents: []
+  
 })
 class ApqTypeUiConfigModule { }
 

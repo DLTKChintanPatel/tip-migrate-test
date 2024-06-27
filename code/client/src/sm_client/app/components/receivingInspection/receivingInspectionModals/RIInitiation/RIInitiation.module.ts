@@ -31,7 +31,7 @@ import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDir
 
 ],
   declarations: [RIInitiation],
-  entryComponents: [],
+  
   exports:[RIInitiation]
 })
 export class RIInitiationModule { }

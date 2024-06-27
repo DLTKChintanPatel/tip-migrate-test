@@ -26,7 +26,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../../codeMaintenance/gener
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ RiPriorityByPoLineNumber ],
-  entryComponents: []
+  
 })
 class RiPriorityByPoLineNumberModule { }
 

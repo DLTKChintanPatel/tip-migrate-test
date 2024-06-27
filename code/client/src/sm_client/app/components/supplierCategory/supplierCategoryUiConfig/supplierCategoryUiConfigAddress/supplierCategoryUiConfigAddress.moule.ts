@@ -14,7 +14,7 @@ import { supplierCategoryUiConfigAddressState } from "./supplierCategoryUiConfig
         ]
       }),
     ],
-    entryComponents: []
+    
   })
   class SupplierCategoryUiConfigAddressModule { }
   

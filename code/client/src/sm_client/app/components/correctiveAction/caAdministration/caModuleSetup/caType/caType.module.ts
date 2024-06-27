@@ -38,7 +38,7 @@ import { CaTypeUiConfigModule } from "./caTypeUiConfig/caTypeUiConfig.module";
     CaTypeUiConfigModule
   ],
   declarations: [ CaType ],
-  entryComponents: []
+  
 })
 class CaTypeModule { }
 

@@ -20,7 +20,7 @@ import { tmPersonnelClassState } from './tmPersonnelClass.state';
     TmPersonnelClassFormViewModule
   ],
   declarations: [ TmPersonnelClass ],
-  entryComponents: []
+  
 })
 class TmPersonnelClassModule { }
 

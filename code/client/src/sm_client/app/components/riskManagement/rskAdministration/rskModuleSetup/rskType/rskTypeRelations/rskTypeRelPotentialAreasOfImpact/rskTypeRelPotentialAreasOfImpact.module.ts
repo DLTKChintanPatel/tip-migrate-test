@@ -20,7 +20,7 @@ import { PotentialAreasOfImpactFindFormModule } from "src/sm_client/app/componen
     }),
   ],
   declarations: [ RskTypeRelPotentialAreasOfImpact ],
-  entryComponents: []
+  
 })
 class RskTypeRelPotentialAreasOfImpactModule {}
 

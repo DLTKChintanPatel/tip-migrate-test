@@ -20,7 +20,7 @@ import { defectCodeState } from './defectCode.state';
     DefectCodeFormViewModule
   ],
   declarations: [ DefectCode ],
-  entryComponents: []
+  
 })
 class DefectCodeModule { }
 

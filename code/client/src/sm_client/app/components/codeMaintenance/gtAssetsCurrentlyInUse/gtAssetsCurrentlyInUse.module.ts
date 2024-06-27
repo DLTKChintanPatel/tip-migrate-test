@@ -42,7 +42,7 @@ import { gtAssetsCurrentlyInUseState } from './gtAssetsCurrentlyInUse.state';
     })
   ],
   declarations: [ GtAssetsCurrentlyInUse ],
-  entryComponents: []
+  
 })
 class GtAssetsCurrentlyInUseModule { }
 

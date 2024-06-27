@@ -27,7 +27,7 @@ import {GenericCodeMaintenanceTabsModule} from "../../../codeMaintenance/generic
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ ProjectToPlanApprovalRelation ],
-  entryComponents: []
+  
 })
 class ProjectToPlanApprovalRelationModule { }
 

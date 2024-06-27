@@ -25,7 +25,7 @@ import { assetCriticalityCodeState } from "./assetCriticalityCode.state";
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ AssetCriticalityCode ],
-  entryComponents: []
+  
 })
 class AssetCriticalityCodeModule { }
 

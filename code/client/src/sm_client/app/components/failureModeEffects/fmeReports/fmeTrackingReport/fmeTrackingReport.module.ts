@@ -48,7 +48,7 @@ import { fmeTrackingReportState } from './fmeTrackingReport.state';
     })
   ],
   declarations: [ FmeTrackingReport ],
-  entryComponents: []
+  
 })
 class FmeTrackingReportModule { }
 

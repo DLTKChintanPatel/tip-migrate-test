@@ -27,7 +27,7 @@ import { ViewDpmResultsIpRecordModule } from "./viewDpmResultsIpRecord/viewDpmRe
     }),
   ],
   declarations: [ ViewDpmResults ],
-  entryComponents: []
+  
 })
 class ViewDpmResultsModule { }
 

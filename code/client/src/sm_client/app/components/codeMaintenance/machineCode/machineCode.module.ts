@@ -21,7 +21,7 @@ import { machineCodeState } from './machineCode.state';
         MachineCodeListModule,
     ],
     declarations: [ MachineCode ],
-    entryComponents: [],
+    
 })
 
 class MachineCodeModule { }

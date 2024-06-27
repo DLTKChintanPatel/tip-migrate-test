@@ -27,7 +27,7 @@ import { partGroupToCommonCritState } from "./amPartGroupToCommonRelation.state"
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ PartGroupToCommonCrit ],
-  entryComponents: []
+  
 })
 class PartGroupToCommonCritModule { }
 

@@ -21,7 +21,7 @@ import { NcTypeSetupIntegrationTypeModule } from "./ncTypeSetupIntegrationType/n
     NcTypeSetupIntegrationTypeModule,
   ],
   declarations: [ NcTypeSetupIntegration ],
-  entryComponents: []
+  
 })
 class NcTypeSetupIntegrationModule { }
 

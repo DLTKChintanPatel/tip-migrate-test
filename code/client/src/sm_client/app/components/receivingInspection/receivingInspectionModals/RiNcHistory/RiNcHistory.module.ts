@@ -10,7 +10,7 @@ import { RiNcHistory } from "./RiNcHistory.component";
     GridModule,
 ],
   declarations: [RiNcHistory],
-  entryComponents: [],
+  
   exports:[RiNcHistory]
 })
 export class RiNcHistoryModule { }

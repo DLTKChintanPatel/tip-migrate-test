@@ -21,7 +21,7 @@ import { processCodeState } from './processCode.state';
         ProcessCodeListModule,
     ],
     declarations: [ProcessCode],
-    entryComponents: [],
+    
 })
 
 export class ProcessCodeModule { }; 

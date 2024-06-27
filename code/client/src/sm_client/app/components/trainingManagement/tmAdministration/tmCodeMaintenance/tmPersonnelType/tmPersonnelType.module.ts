@@ -22,7 +22,7 @@ import { TmPersonnelTypeListModule } from "./tmPersonnelTypeList/tmPersonnelList
 
   ],
   declarations: [ TmPersonnelType ],
-  entryComponents: []
+  
 })
 class TmPersonnelTypeModule { }
 

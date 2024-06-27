@@ -20,7 +20,7 @@ import { defectLocationState } from './defectLocation.state';
     DefectLocationFormViewModule
   ],
   declarations: [ DefectLocation ],
-  entryComponents: []
+  
 })
 class DefectLocationModule { }
 

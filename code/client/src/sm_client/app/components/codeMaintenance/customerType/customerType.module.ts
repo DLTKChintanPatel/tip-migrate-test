@@ -21,7 +21,7 @@ import { customerTypeState } from './customerType.state';
         CustomerTypeListModule,
     ],
     declarations: [CustomerType],
-    entryComponents: [],
+    
 })
 
 export class CustomerTypeModule { };

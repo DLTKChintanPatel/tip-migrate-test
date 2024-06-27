@@ -42,7 +42,7 @@ import { gtPMScheduleState } from './gtPMSchedule.state';
     })
   ],
   declarations: [ GtPMSchedule ],
-  entryComponents: []
+  
 })
 class GtPMScheduleModule { }
 

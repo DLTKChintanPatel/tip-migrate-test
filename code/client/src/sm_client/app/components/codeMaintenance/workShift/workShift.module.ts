@@ -20,7 +20,7 @@ import {WorkShiftFormViewModule} from "./workShiftFormView/workShiftFormView.mod
 		WorkShiftFormViewModule
     ],
     declarations: [WorkShift],
-    entryComponents: [],
+    
 })
 
 class  WorkShiftModule { }

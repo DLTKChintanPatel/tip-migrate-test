@@ -22,7 +22,7 @@ import { DefectLocationFindFormModule } from "../../../../../../common/findFormA
     }),
   ],
   declarations: [ CaTypeRelDefectLocation ],
-  entryComponents: []
+  
 })
 class CaTypeRelDefectLocationModule { }
 

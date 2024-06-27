@@ -20,7 +20,7 @@ import { FormsModule } from "@angular/forms";
         DataSegmentDetailModule
     ],
     declarations: [DataSegment],
-    entryComponents: []
+    
 })
 class DataSegmentModule { }
 

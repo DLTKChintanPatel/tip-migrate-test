@@ -77,7 +77,6 @@ import { MotdPopUpModule } from './components/accessControl/acAdministration/acG
   ],
   bootstrap: [AppComponent],
   declarations: [AppComponent],
-  entryComponents: [ SpecInstWithDataSegmentsComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 

@@ -32,7 +32,7 @@ import { CmTypeUiConfigModule } from "./uiConfig/uiConfig.module";
     }),
   ],
   declarations: [ CmTypeComponent ],
-  entryComponents: []
+  
 })
 class CmTypeModule { }
 

@@ -88,7 +88,7 @@ import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/t
   SourceCreateModule,
   InspectionLevelToLotQtyModule,
   ],
-  entryComponents: [],
+  
   declarations: [ReceivingInspection]
   
 })

@@ -20,7 +20,7 @@ import { projectState } from './project.state';
     ProjectFormViewModule
   ],
   declarations: [ Project ],
-  entryComponents: []
+  
 })
 class ProjectModule { }
 

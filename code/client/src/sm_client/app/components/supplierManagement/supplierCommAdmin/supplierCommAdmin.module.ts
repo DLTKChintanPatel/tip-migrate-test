@@ -30,7 +30,7 @@ import {FormsModule} from "@angular/forms";
         GenericCodeMaintenanceTabsModule,
     ],
     declarations: [SupplierCommAdmin],
-    entryComponents: []
+    
 })
 class SupplierCommAdminModule {
 }

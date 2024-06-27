@@ -49,7 +49,7 @@ import { caReportsAgingState } from './caReportsAging.state';
     }),
   ],
   declarations: [ CaReportsAging ],
-  entryComponents: []
+  
 })
 class CaReportsAgingModule { }
 

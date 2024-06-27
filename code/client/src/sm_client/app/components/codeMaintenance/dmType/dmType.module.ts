@@ -41,7 +41,7 @@ import { DmTypeUiConfigModule } from "./dmTypeUiConfig/dmTypeUiConfig.module";
     DmTypeUiConfigModule
   ],
   declarations: [ DmType ],
-  entryComponents: []
+  
 })
 class DmTypeModule { }
 

@@ -28,7 +28,7 @@ import { ProgramToPlanApprovalRelationFormViewModule } from "./programToPlanAppr
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ ProgramToPlanApprovalRelation ],
-  entryComponents: []
+  
 })
 class ProgramToPlanApprovalRelationModule { }
 

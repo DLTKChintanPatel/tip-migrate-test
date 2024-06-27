@@ -23,7 +23,7 @@ import { MdManufacturingPlanSpecificInstructionsApprovalsModule } from "./mdManu
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class MdManufacturingPlanSpecificInstructionsModule { }
 

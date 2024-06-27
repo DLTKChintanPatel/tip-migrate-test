@@ -22,7 +22,7 @@ import { WorkOrderFindFormModule } from 'src/sm_client/app/components/common/fin
         TcmWorkOrderRelationListModule
     ],
     declarations: [TcmWorkOrderRelationComponent],
-    entryComponents: []
+    
 })
 class TcmWorkOrderRelationModule { }
 export { TcmWorkOrderRelationModule };

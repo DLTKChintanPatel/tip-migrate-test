@@ -41,7 +41,7 @@ import { workOrderState } from "./workOrder.state";
     declarations: [
         WorkOrderComponent
     ],
-    entryComponents: []
+    
 })
 class WorkOrderModule {};
 

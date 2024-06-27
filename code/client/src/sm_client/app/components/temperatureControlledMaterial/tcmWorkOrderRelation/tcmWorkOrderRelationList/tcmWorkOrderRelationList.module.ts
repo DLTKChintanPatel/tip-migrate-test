@@ -22,7 +22,7 @@ import { TipDownloadFileModule } from '../../../tipBasicComponents/tip-download-
         }),
     ],
     declarations: [TcmWorkOrderRelationListComponent],
-    entryComponents: []
+    
 })
 class TcmWorkOrderRelationListModule{};
 export { TcmWorkOrderRelationListModule };

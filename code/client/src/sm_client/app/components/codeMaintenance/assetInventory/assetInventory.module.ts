@@ -23,7 +23,7 @@ import { assetInventoryState } from './assetInventory.state';
       AssetNumberFindFormModule
     ],
     declarations: [ AssetInventory ],
-    entryComponents: []
+    
   })
   class AssetInventoryModule { }
   

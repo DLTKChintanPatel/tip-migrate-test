@@ -12,7 +12,7 @@ import { RiAuditTrail } from "./RiAuditTrail.component";
     DxHtmlEditorModule
 ],
   declarations: [RiAuditTrail],
-  entryComponents: [],
+  
   exports:[RiAuditTrail]
 })
 export class RiAuditTrailModule { }

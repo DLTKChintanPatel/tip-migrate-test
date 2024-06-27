@@ -24,7 +24,7 @@ import {FormsModule} from "@angular/forms";
     NcProcessReportTypeBodyAndClosingModule
   ],
   declarations: [ NcProcessReportType ],
-  entryComponents: []
+  
 })
 class NcProcessReportTypeModule { }
 

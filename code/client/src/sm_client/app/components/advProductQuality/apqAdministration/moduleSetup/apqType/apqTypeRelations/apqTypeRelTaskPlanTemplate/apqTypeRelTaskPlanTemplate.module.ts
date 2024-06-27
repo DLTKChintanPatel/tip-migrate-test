@@ -23,7 +23,7 @@ import { TaskPlanTemplateFindFormModule } from "src/sm_client/app/components/com
     }),
   ],
   declarations: [ApqTypeRelTaskPlanTemplate],
-  entryComponents: []
+  
 })
 class ApqTypeRelTaskPlanTemplateModule { }
 

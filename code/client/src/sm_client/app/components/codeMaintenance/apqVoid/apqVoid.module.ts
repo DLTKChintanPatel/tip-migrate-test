@@ -20,7 +20,7 @@ import { apqVoidState } from './apqVoid.state';
     ApqVoidFormModule
   ],
   declarations: [ ApqVoid ],
-  entryComponents: []
+  
 })
 class ApqVoidModule { }
 

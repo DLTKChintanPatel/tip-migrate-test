@@ -29,7 +29,7 @@ import { StepOrderFindFormModule } from "../../../../common/findFormAngular/step
         }),
     ],
     declarations: [RecordToolUsage],
-    entryComponents: [],
+    
 })
 
 export class RecordToolUsageModule { };

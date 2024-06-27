@@ -23,7 +23,7 @@ import { CategoryCodeFindFormModule } from "../../../../../../common/findFormAng
     }),
   ],
   declarations: [ CaTypeRelCategoryCode ],
-  entryComponents: []
+  
 })
 class CaTypeRelCategoryCodeModule { }
 

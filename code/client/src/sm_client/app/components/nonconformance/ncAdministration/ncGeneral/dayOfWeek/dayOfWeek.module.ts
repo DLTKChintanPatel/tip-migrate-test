@@ -19,7 +19,7 @@ import { TipAttributeDirectivesModule } from '../../../../../common/tipAttribute
         }),
     ],
     declarations: [DayOfWeek],
-    entryComponents: [],
+    
 })
 
 export class DayOfWeekModule { };

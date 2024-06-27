@@ -26,7 +26,7 @@ import { caReportsToAmRelationState } from "./caReportsToAmRelation.state";
     })
   ],
   declarations: [ CaReportsToAmRelation ],
-  entryComponents: []
+  
 })
 class CaReportsToAmRelationModule { }
 

@@ -25,7 +25,7 @@ import { standardClosureState } from "./standardClosure.state";
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ StandardClosure ],
-  entryComponents: []
+  
 })
 class StandardClosureModule { }
 
