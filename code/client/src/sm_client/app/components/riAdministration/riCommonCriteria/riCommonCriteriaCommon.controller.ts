@@ -13,8 +13,14 @@ import { SaveDeleteRiCommonCritRequestDTO } from 'src/sm_client/app/common/datas
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import $log from 'hlog';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { BaseCommonCriteriaController } from '../../baseControllers/baseCommonCriteria.controller';
+import { RiCommonCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritQueryRequestDTO.model';
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { RiCommonCritListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritListResponseDTO.model';
 
-export class RiCommonCriteriaCommonController extends BaseComponentController {
+export class RiCommonCriteriaCommonController extends BaseCommonCriteriaController {
 
     messageDialogBoxService: MessageDialogBoxService
     displayToleranceWarning: boolean;
@@ -210,8 +216,8 @@ export class RiCommonCriteriaCommonController extends BaseComponentController {
                 "isCreating":        ( this.domain.selectedListRow.riCommCritPk != 0 && this.domain.selectedListRow.riCommCritPk > 0 ) ? false : true,
                 "isUpdating":        !isDeleting && this.domain.selectedListRow.riCommCritPk > 0 ? true : false,
                 "isDeleting":        isDeleting ? true : false,
-                "isReactivating":    isReactivating ? true : false,
                 "useHistory":        useHistory ? true : false,
+                "isReactivating":    this.domain.isReactivatingRecord,
                 "customElement":     ( this.domain.customDataEdited && this.domain.selectedListRow.toleranceType == 'C' ) ? this.domain.segmentRecord : null
             };
             return this.riCommonCriteriaService.saveUpdateDeleteRiCommonCriteriaRecord( params ).subscribe( data =>{
@@ -277,6 +283,7 @@ export class RiCommonCriteriaCommonController extends BaseComponentController {
         this.domain.selectedListRow = lodash.cloneDeep(record);
         this.domain.originalRecord = lodash.cloneDeep(record);
         this.domain.recordCreationInProcess = false;
+        this.domain.isReactivatingRecord = false;
         this.domain.recordModfied = false;
         this.domain.deleteDisable = this.domain.accessType != "E" ? true : false;
         this.domain.createNewDisable = this.domain.accessType != "E" ? true : false;
@@ -299,5 +306,68 @@ export class RiCommonCriteriaCommonController extends BaseComponentController {
                     this.domain.selectedListRow.critCode,  "DM Template Toolbar", null);
             TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);    
         }
+    }
+
+    queryAndPopulateListGrid(): void {
+        let params = this.getQueryParams();
+        this.queryData(params).then(data => {
+            this.populateListGridData(data.riCommCritList);
+            this.navigateToListTab();
+        })
+    }
+
+    getCriteriaCodeDetails(critCode: string): Promise<RiCommonCritListResponseDTO> {
+        let params = this.getCritCodeOnlyQueryParams(critCode);
+        return this.queryData(params);
+    }
+
+    getQueryParams(): RiCommonCritQueryRequestDTO {
+        return {
+            "critCode":            this.domain.queryObject.critCode,
+            "critDesc":            this.domain.queryObject.critDesc,
+            "classification":      this.domain.queryObject.classification,
+            "revisedBy":           this.domain.queryObject.revisedBy,
+            "skillLevel":          this.domain.queryObject.skillLevel,
+            "accountabilityType":  this.domain.queryObject.accountabilityType,
+            "revisedDateFrom":     this.domain.queryObject.revisedDateFrom ? dateToFrmtDate(this.domain.queryObject.revisedDateFrom) : this.domain.queryObject.revisedDateFrom,
+            "revisedDateTo":       this.domain.queryObject.revisedDateTo ?  dateToFrmtDate(this.domain.queryObject.revisedDateTo) : this.domain.queryObject.revisedDateTo,
+            "includeChildBu":      this.domain.includeChildBu,
+            "businessUnit":        this.userData.businessUnit,
+            "machineDataDeviceId": this.domain.queryObject.machineDataDeviceId
+        };
+    }
+
+    getCritCodeOnlyQueryParams(critCode: string): RiCommonCritQueryRequestDTO {
+        return {
+            "critCode":               critCode,
+            "businessUnit":           this.userData.businessUnit,
+            "includeChildBu":         true,
+            "queryRecordFromHistory": 'T',
+        }
+    }
+
+    queryData(params: RiCommonCritQueryRequestDTO): Promise<RiCommonCritListResponseDTO> {
+        return firstValueFrom(this.riCommonCriteriaService.getRiCommonCriteriaList(params)).then(data => {
+            if (data.message) {
+                this.showOkWarningMessage(data.message);
+                return null;
+            } else {               
+                return data;
+            }
+        });
+    }
+
+    populateListGridData(data: ExtendedRiCommCrit[]) {
+        this.domain.clear();
+        this.domain.criteriaGridData = data;
+        this.domain.criteriaGridData = this.domain.criteriaGridData.map((data) => {
+            return this.fixDecimalPrecision(data);
+        });
+        this.domain.newQueryExecuted = true;
+        this.domain.modifiedCritRecord = null;
+    }
+
+    navigateToListTab(): void {
+        this.uiRouter.stateService.go( 'app.ricommoncriteria.ricommoncriterialist' );
     }
 }

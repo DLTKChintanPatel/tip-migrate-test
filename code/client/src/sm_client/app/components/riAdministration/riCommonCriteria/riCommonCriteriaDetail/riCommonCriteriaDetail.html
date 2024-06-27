@@ -5,6 +5,7 @@
             <label class="wrap-lablel" style="width:160px;"  [attr.title]="vari[0].SPECIFIC_CRIT_CODE">{{vari[0].COMMON_CRITERIA_CODE }}</label>
             <input type="text" id="critCode" [disabled]="!domain.recordCreationInProcess" [(ngModel)]="domain.selectedListRow.critCode" class="form-control"
             (ngModelChange)="dataChanged()"  capitalize="true" name="critCode" autocomplete="off" maxlength="20"
+            (blur)="onCritCodeFocusOut()"
             (focus)="helpModalListener(vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:0')" />
         </div>
         <div class="col-md-3">

@@ -24,6 +24,7 @@ dateExpires?: string | Date;
 isVisibleAttachmentRevised?: string
 isDmAttachmentRevised?: string
 isInstAttachmentRevised?: string
+isActiveRecord?: boolean;
 }
 
 export interface CustomElementDTOExt extends CustomElementDTO {
@@ -66,7 +67,7 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
     instructionAttachmentBar: TipAttachmentBarComponent;
     dmTemplateAttachmentBar: TipAttachmentBarComponent;
     visibleAttachmentBar: TipAttachmentBarComponent;
-
+    isReactivatingRecord: boolean;
 
     constructor () {
         super();
@@ -100,6 +101,7 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
         this.segmentRecord = {};
         this.customDataEdited = false;
         this.gridSettings = {};
+        this.isReactivatingRecord = false;
     }
 
     clear(): void {
