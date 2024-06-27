@@ -134,9 +134,9 @@ public class LicenseService {
 
             //Get overgae count
             if("SFE".equals(moduleId)) {
-                licenseInfo.setOverageCount(licenseDAO.getOverageCount((int) Math.round(licenseInfo.qaLicense.sfeSeats * 1.2)));  //20% buffer
+                licenseInfo.setOverageCount(licenseDAO.getOverageCount((int) Math.round(licenseInfo.qaLicense.sfeSeats * 1.2), "S"));  //20% buffer
             } else {
-                licenseInfo.setOverageCount(licenseDAO.getOverageCount((int) Math.round(licenseInfo.qaLicense.modSeats * 1.2)));  //20% buffer
+                licenseInfo.setOverageCount(licenseDAO.getOverageCount((int) Math.round(licenseInfo.qaLicense.modSeats * 1.2), "T"));  //20% buffer
             }
 
             //6.  The application shall display a warning message for every user that exceeds license count, adding a 3 second delay per user over the license count, up to a 10% buffer
