@@ -228,9 +228,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             "mode": 'row',
             "confirmDelete": false
         };
-        gridConfig.scrolling = {
-            "mode": 'none'
-        };
+        gridConfig.scrolling.mode = 'standard';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<DmDocumentResultDTO, DmDocumentResultDTO>) => {
             $log.info('onContentReady', e);

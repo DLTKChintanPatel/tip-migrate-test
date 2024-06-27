@@ -29,7 +29,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
     vari: any[];
     purchasingDetailService: PurchasingDetailService;
     fromName: string;
-    selectMode : string;
+    selectMode : 'single' | 'multiple' | 'none';
     routeCode: string;
     inspectionRequired: any;
     gridContainer: string;

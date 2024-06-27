@@ -143,9 +143,7 @@ export class AgentLogComponent extends BusinessUnitPoDetailCommonController impl
         gridConfig.remoteOperations = {
             "paging": true
         }; 
-        gridConfig.scrolling = {
-            "mode": 'none'
-        };
+        gridConfig.scrolling.mode = 'standard';
         gridConfig.height = 500;
         gridConfig.paging = {
             "enabled":  true,

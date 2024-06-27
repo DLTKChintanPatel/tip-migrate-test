@@ -178,9 +178,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                 "groupPaging": true
             };
         }
-        gridConfig.scrolling = {
-            "mode": 'none'
-        };
+        gridConfig.scrolling.mode = 'standard';
         gridConfig.paging = {
             "enabled":  true,
             "pageSize": 50
