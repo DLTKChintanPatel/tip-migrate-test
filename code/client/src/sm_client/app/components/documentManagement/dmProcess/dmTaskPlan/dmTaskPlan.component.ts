@@ -656,29 +656,6 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 		return selectedRows ? selectedRows[0] : null;
     }
 
-    onReorderTask(e: RowDraggingReorderEvent): void {
-        const visibleRows = e.component.getVisibleRows();
-        const targetIndex = this.dmTaskPlanGridData.indexOf(visibleRows[e.toIndex].data);
-        const draggingIndex = this.dmTaskPlanGridData.indexOf(e.itemData);
-        const draggingRowKey = this.dmTaskPlanGridData[draggingIndex];
-        const targetRowKey = this.dmTaskPlanGridData[targetIndex];
-        let draggingSequence = draggingRowKey.taskSequence;
-        let targetSequence = targetRowKey.taskSequence;
-        let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
-        let moveTo = lodash.cloneDeep( targetRowKey );
-        this.dmTaskPlanGridData.forEach(row => {
-            if (row.taskSequence > Math.min(targetSequence, draggingSequence) && row.taskSequence < Math.max(targetSequence, draggingSequence)) {
-                row.taskSequence += draggingDirection;
-            }
-        });
-        this.dmTaskPlanGridData[targetIndex].taskSequence += draggingDirection;
-        this.dmTaskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
-        this.dmTaskPlanGridData.splice(draggingIndex, 1);
-        this.dmTaskPlanGridData.splice(targetIndex, 0, draggingRowKey);
-        this.dmTaskPlanGrid.getGridInstance().refresh();
-        this.dmTaskPlanGrid.getGridInstance().repaint();
-    }
-
     deleteTasks(): void {
         let dataGrid = this.dmTaskPlanGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();

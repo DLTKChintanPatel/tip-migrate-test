@@ -72,16 +72,7 @@ export class TaskPlanGridUtil {
         const draggingIndex = this[taskPlanGridDataName].indexOf(e.itemData);
         const draggingRowKey = this[taskPlanGridDataName][draggingIndex];
         const targetRowKey = this[taskPlanGridDataName][targetIndex];
-        // let draggingSequence = draggingRowKey.taskSequence;
-        // let targetSequence = targetRowKey.taskSequence;
-        // let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
         let moveTo = lodash.cloneDeep(targetRowKey);
-        // this[taskPlanGridDataName].forEach(row => {
-        //     if (row.taskSequence > Math.min(targetSequence, draggingSequence) && row.taskSequence < Math.max(targetSequence, draggingSequence)) {
-        //         row.taskSequence += draggingDirection;
-        //     }
-        // });
-        // this[taskPlanGridDataName][targetIndex].taskSequence += draggingDirection;
         this[taskPlanGridDataName][draggingIndex].taskSequence =
             moveTo.taskSequence;
         this[taskPlanGridDataName].splice(draggingIndex, 1);
