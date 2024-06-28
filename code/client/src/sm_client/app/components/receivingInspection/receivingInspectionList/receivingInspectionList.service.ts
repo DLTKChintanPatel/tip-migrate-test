@@ -59,521 +59,609 @@ export class ReceivingInspectionListService {
     }
 
     getListGridColumns(lang: Map<string, string>) {
+        // allowSorting flag is turning off inexplicably after grid config update
+        // or additional column re-building without being explicitly set to true
         let columns: TipGridColumn[] = [ {
             "alignment": 'center',
             "dataField": 'receiverNum',
             "dataType":  'string',
-            "caption":   lang["RECEIVER_NUMBER"]
+            "caption":   lang["RECEIVER_NUMBER"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'risn',
             "dataType":  'number',
-            "caption":   lang["RISN"]
+            "caption":   lang["RISN"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'inspOrigin',
             "dataType":  'string',
-            "caption":   lang["INSPECTION_ORIGIN"]
+            "caption":   lang["INSPECTION_ORIGIN"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'inspStatus',
             "dataType":  'string',
-            "caption":   lang["INSPECTION_STATUS"]
+            "caption":   lang["INSPECTION_STATUS"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'inspPriority',
             "dataType":  'string',
-            "caption":   lang["PRIORITY"]
+            "caption":   lang["PRIORITY"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'partIsOnHold',
             "dataType":  'string',
-            "caption":   lang["PART_IS_ON_HOLD"]
+            "caption":   lang["PART_IS_ON_HOLD"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'partNumber',
             "dataType":  'string',
-            "caption":   lang["PART_NUMBER"]
+            "caption":   lang["PART_NUMBER"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'partDesc',
             "dataType":  'string',
-            "caption":   lang["PART_DESCRIPTION"]
+            "caption":   lang["PART_DESCRIPTION"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'lotQty',
             "dataType":  'number',
-            "caption":   lang["LOT_QUANTITY"]
+            "caption":   lang["LOT_QUANTITY"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'partCriticalityCode',
             "dataType":  'string',
-            "caption":   lang["PART_CRITICALITY_CODE"]
+            "caption":   lang["PART_CRITICALITY_CODE"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'partFamily',
             "dataType":  'string',
-            "caption":   lang["PART_FAMILY"]
+            "caption":   lang["PART_FAMILY"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'supplier',
             "dataType":  'string',
-            "caption":   lang["SUPPLIER"]
+            "caption":   lang["SUPPLIER"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'vname',
             "dataType":  'string',
-            "caption":   lang["SUPPLIER_NAME"]
+            "caption":   lang["SUPPLIER_NAME"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'siteCode',
             "dataType":  'string',
-            "caption":   lang["SITE_CODE"]
+            "caption":   lang["SITE_CODE"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'supplierPartNumber',
             "dataType":  'string',
-            "caption":   lang["SUPPLIER_PART_NUMBER"]
+            "caption":   lang["SUPPLIER_PART_NUMBER"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'manufacturer',
             "dataType":  'string',
-            "caption":   lang["MANUFACTURER"]
+            "caption":   lang["MANUFACTURER"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'mfgPartNumber',
             "dataType":  'string',
-            "caption":   lang["MANUFACTURER_PART_NUMBER"]
+            "caption":   lang["MANUFACTURER_PART_NUMBER"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'mfgCageCode',
             "dataType":  'string',
-            "caption":   lang["MANUFACTURER_CAGE_CODE"]
+            "caption":   lang["MANUFACTURER_CAGE_CODE"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'dueDate',
             "dataType":  'date',
-            "caption":   lang["DATE_MRP_NEEDED"]
+            "caption":   lang["DATE_MRP_NEEDED"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'unitOfMeasure',
             "dataType":  'string',
-            "caption":   lang["UNIT_OF_MEASURE"]
+            "caption":   lang["UNIT_OF_MEASURE"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'poNumber',
             "dataType":  'string',
-            "caption":   lang["PO_NUMBER"]
+            "caption":   lang["PO_NUMBER"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'releaseNum',
             "dataType":  'number',
-            "caption":   lang["RELEASE_NUMBER"]
+            "caption":   lang["RELEASE_NUMBER"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'lineNumber',
             "dataType":  'number',
-            "caption":   lang["PO_LINE_NUMBER"]
+            "caption":   lang["PO_LINE_NUMBER"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'purchPrice',
             "dataType":  'number',
-            "caption":   lang["PO_UNIT_COST"]
+            "caption":   lang["PO_UNIT_COST"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'receiptLine',
             "dataType":  'number',
-            "caption":   lang["RECEIPT_LINE"]
+            "caption":   lang["RECEIPT_LINE"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'inspBy',
             "dataType":  'string',
-            "caption":   lang["INSPECTED_BY"]
+            "caption":   lang["INSPECTED_BY"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'inspByName',
             "dataType":  'string',
-            "caption":   lang["INSPECTED_BY_NAME"]
+            "caption":   lang["INSPECTED_BY_NAME"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'dateInsp',
             "dataType":  'datetime',
-            "caption":   lang["DATE_INSPECTION_STARTED"]
+            "caption":   lang["DATE_INSPECTION_STARTED"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'qtyAccepted',
             "dataType":  'number',
-            "caption":   lang["QUANTITY_ACCEPTED"]
+            "caption":   lang["QUANTITY_ACCEPTED"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'qtyRejected',
             "dataType":  'number',
-            "caption":   lang["QUANTITY_RTV"]
+            "caption":   lang["QUANTITY_RTV"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'qtyMrb',
             "dataType":  'number',
-            "caption":   lang["QUANTITY_NCR"]
+            "caption":   lang["QUANTITY_NCR"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'qtyScrap',
             "dataType":  'number',
-            "caption":   lang["QUANTITY_SCRAPPED"]
+            "caption":   lang["QUANTITY_SCRAPPED"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'qtyDestroyed',
             "dataType":  'number',
-            "caption":   lang["QUANTITY_DESTROYED_IN_TEST"]
+            "caption":   lang["QUANTITY_DESTROYED_IN_TEST"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'factoryCode',
             "dataType":  'string',
-            "caption":   lang["FACTORY_CODE"]
+            "caption":   lang["FACTORY_CODE"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'country',
             "dataType":  'string',
-            "caption":   lang["COUNTRY_OF_ORIGIN"]
+            "caption":   lang["COUNTRY_OF_ORIGIN"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'countryOfMelt',
             "dataType":  'string',
-            "caption":   lang["COUNTRY_OF_MELT"]
+            "caption":   lang["COUNTRY_OF_MELT"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'workOrder',
             "dataType":  'string',
-            "caption":   lang["WORK_ORDER"]
+            "caption":   lang["WORK_ORDER"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'stepOrder',
             "dataType":  'number',
-            "caption":   lang["OPERATION_STEP_ORDER"]
+            "caption":   lang["OPERATION_STEP_ORDER"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'stepOrderDesc',
             "dataType":  'string',
-            "caption":   lang["OPERATION_STEP_ORDER_DESCRIPTION"]
+            "caption":   lang["OPERATION_STEP_ORDER_DESCRIPTION"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'location',
             "dataType":  'string',
-            "caption":   lang["LOCATION_CODE"]
+            "caption":   lang["LOCATION_CODE"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'partBuyer',
             "dataType":  'string',
-            "caption":   lang["BUYER"]
+            "caption":   lang["BUYER"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'warehouse',
             "dataType":  'string',
-            "caption":   lang["WAREHOUSE"]
+            "caption":   lang["WAREHOUSE"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'dateCompleted',
             "dataType":  'datetime',
-            "caption":   lang["DATE_COMPLETED"]
+            "caption":   lang["DATE_COMPLETED"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'wdsProject',
             "dataType":  'string',
-            "caption":   lang["PROJECT"]
+            "caption":   lang["PROJECT"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'wdsProjectDesc',
             "dataType":  'string',
-            "caption":   lang["PROJECT_DESC"]
+            "caption":   lang["PROJECT_DESC"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'contract',
             "dataType":  'string',
-            "caption":   lang["CONTRACT"]
+            "caption":   lang["CONTRACT"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'partRevision',
             "dataType":  'string',
-            "caption":   lang["PART_REVISION"]
+            "caption":   lang["PART_REVISION"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'qtyOpen',
             "dataType":  'number',
-            "caption":   lang["QUANTITY_OPEN"]
+            "caption":   lang["QUANTITY_OPEN"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'inspRequired',
             "dataType":  'string',
-            "caption":   lang["INSPECTION_REQUIRED"]
+            "caption":   lang["INSPECTION_REQUIRED"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'dateRec',
             "dataType":  'date',
-            "caption":   lang["DATE_RECEIVED"]
+            "caption":   lang["DATE_RECEIVED"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'timeSpent',
             "dataType":  'number',
-            "caption":   lang["TIME_SPENT"]
+            "caption":   lang["TIME_SPENT"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'commRefNum',
             "dataType":  'string',
-            "caption":   lang["COMMODITY_CODE"]
+            "caption":   lang["COMMODITY_CODE"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'partGroup',
             "dataType":  'string',
-            "caption":   lang["PART_GROUP"]
+            "caption":   lang["PART_GROUP"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'currentOperation',
             "dataType":  'string',
-            "caption":   lang["CURRENT_OPERATION"]
+            "caption":   lang["CURRENT_OPERATION"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'currentOperDesc',
             "dataType":  'string',
-            "caption":   lang["CURRENT_OPERATION_DESCRIPTION"]
+            "caption":   lang["CURRENT_OPERATION_DESCRIPTION"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'hostOrderNumber',
             "dataType":  'string',
-            "caption":   lang["HOST_ORDER_NUMBER"]
+            "caption":   lang["HOST_ORDER_NUMBER"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'isSerialized',
             "dataType":  'string',
-            "caption":   lang["SERIALIZED_RECEIPT"]
+            "caption":   lang["SERIALIZED_RECEIPT"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'srcDateInserted',
             "dataType":  'date',
-            "caption":   lang["DATE_SOURCE_INSERTED"]
+            "caption":   lang["DATE_SOURCE_INSERTED"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'iitype',
             "dataType":  'string',
-            "caption":   lang["INSPECTION_TYPE"]
+            "caption":   lang["INSPECTION_TYPE"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'startedBy',
             "dataType":  'string',
-            "caption":   lang["STARTED_BY"]
+            "caption":   lang["STARTED_BY"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'whoModified',
             "dataType":  'string',
-            "caption":   lang["REVISED_BY"]
+            "caption":   lang["REVISED_BY"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'autoReceiver',
             "dataType":  'string',
-            "caption":   lang["AUTOMATED_RECEIVER"]
+            "caption":   lang["AUTOMATED_RECEIVER"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'programCode',
             "dataType":  'string',
-            "caption":   lang["PROGRAM_CODE"]
+            "caption":   lang["PROGRAM_CODE"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'reinspect',
             "dataType":  'string',
-            "caption":   lang["REINSPECTION"]
+            "caption":   lang["REINSPECTION"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'hasInspectorAttach',
             "dataType":  'string',
-            "caption":   lang["HAS_INSPECTORS_REMARK_ATTACHMENT"]
+            "caption":   lang["HAS_INSPECTORS_REMARK_ATTACHMENT"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'ardNumber',
             "dataType":  'string',
-            "caption":   lang["ALTERNATE_REJECTION_DOCUMENT"]
+            "caption":   lang["ALTERNATE_REJECTION_DOCUMENT"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'dateCreated',
             "dataType":  'date',
-            "caption":   lang["DATE_CREATED"]
+            "caption":   lang["DATE_CREATED"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'contractHeader',
             "dataType":  'string',
-            "caption":   lang["PO_CONTRACT_HEADER"]
+            "caption":   lang["PO_CONTRACT_HEADER"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'contractLineItem',
             "dataType":  'number',
-            "caption":   lang["PO_CONTRACT_LINE_ITEM"]
+            "caption":   lang["PO_CONTRACT_LINE_ITEM"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'priorityRating',
             "dataType":  'string',
-            "caption":   lang["PO_PRIORITY_RATING"]
+            "caption":   lang["PO_PRIORITY_RATING"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'salesOrderNumber',
             "dataType":  'string',
-            "caption":   lang["SALES_ORDER_NUMBER"]
+            "caption":   lang["SALES_ORDER_NUMBER"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'salesOrderLineNumber',
             "dataType":  'string',
-            "caption":   lang["SALES_ORDER_LINE_NUMBER"]
+            "caption":   lang["SALES_ORDER_LINE_NUMBER"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'customerNumber',
             "dataType":  'string',
-            "caption":   lang["CUSTOMER"]
+            "caption":   lang["CUSTOMER"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'hostOrganization',
             "dataType":  'string',
-            "caption":   lang["HOST_ORGANIZATION"]
+            "caption":   lang["HOST_ORGANIZATION"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'skippable',
             "dataType":  'string',
-            "caption":   lang["SKIPPABLE"]
+            "caption":   lang["SKIPPABLE"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'lotsSkipped',
             "dataType":  'number',
-            "caption":   lang["LOTS_SKIPPED"]
+            "caption":   lang["LOTS_SKIPPED"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'skipFrequency',
             "dataType":  'number',
-            "caption":   lang["SKIP_LOTS"]
+            "caption":   lang["SKIP_LOTS"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'qualLotsCompl',
             "dataType":  'number',
-            "caption":   lang["QUALIFYING_LOTS_COMPLETED"]
+            "caption":   lang["QUALIFYING_LOTS_COMPLETED"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'qualLotsReq',
             "dataType":  'number',
-            "caption":   lang["QUALIFYING_LOTS_REQUESTED"]
+            "caption":   lang["QUALIFYING_LOTS_REQUESTED"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'srcsn',
             "dataType":  'number',
-            "caption":   lang["SOURCE_INSPECTION"]
+            "caption":   lang["SOURCE_INSPECTION"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'whoResp',
             "dataType":  'string',
-            "caption":   lang["ASSIGNED_TO"]
+            "caption":   lang["ASSIGNED_TO"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'dateSourceInspDue',
             "dataType":  'string',
-            "caption":   lang["DATE_SOURCE_INSPECTION_DUE"]
+            "caption":   lang["DATE_SOURCE_INSPECTION_DUE"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'modelNumber',
             "dataType":  'string',
-            "caption":   lang["END_USE_PART_MODEL_NUM"]
+            "caption":   lang["END_USE_PART_MODEL_NUM"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'approvedBy',
             "dataType":  'string',
-            "caption":   lang["APPROVED_BY"]
+            "caption":   lang["APPROVED_BY"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'dateApproved',
             "dataType":  'string',
-            "caption":   lang["DATE_APPROVED"]
+            "caption":   lang["DATE_APPROVED"],
+            "allowSorting": true
         },
         {
             "alignment": 'center',
             "dataField": 'purchasingUom',
             "dataType":  'string',
-            "caption":   lang["PURCHASING_UOM"]
+            "caption":   lang["PURCHASING_UOM"],
+            "allowSorting": true
         }
         ];
         return columns;
