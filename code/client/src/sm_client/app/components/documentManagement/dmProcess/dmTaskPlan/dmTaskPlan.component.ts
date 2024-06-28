@@ -39,8 +39,8 @@ import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoo
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from '../../../common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { isNullOrEmpty, isNullOrUndefined } from '../../../../utils/objectUtils';
 import { MODULE_NAME } from '../../../common/enums-angular';
+import { TaskPlanGridUtil } from '../../../tipBasicComponents/grid/taskPlanGrid.util';
 
 @Component({
     selector: 'dm-task-plan',
@@ -274,22 +274,11 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         this.setupAttachBars(this.dmTaskTemplateCodeAttachSettings);
     }
 
-    getTaskPlanGridConfig(): TipGridConfig<GTaskCode> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.dmTaskPlanGridContainer); //Load default config from Grid Component
+    getTaskPlanGridConfig() {
+        let gridConfig = TaskPlanGridUtil.getTaskPlanGridConfig<DmTaskPlanComponent, GTaskCode>(this, this.dmTaskPlanGridContainer, 
+            this.gridCanEdit, "dmTaskPlanGridData", "dmTaskPlanGrid", this.dmTaskPlanGridHelper); //Load default config from Grid Component
         gridConfig.columns = this.dmTaskPlanService.getTaskPlanGridColumns(this.vari[0]);
-        gridConfig.editing = {
-            "mode": 'cell',
-            "allowUpdating": this.gridCanEdit
-        };
-        gridConfig.selection = {
-            "mode": "multiple"
-        };
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.height = 400;
-        gridConfig.scrolling = {
-            "mode": 'infinite'
-        };
+        
         gridConfig.onCellClick = (clickedCell) =>{
             $log.info('onCellClick ', clickedCell);
             if (clickedCell.columnIndex != 0) { //Exclude multi select checkbox
@@ -301,6 +290,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 clickedCell.component.columnOption("assignTo", "allowEditing", clickedCell.data.header == 'F');
             }
         };
+        
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -311,17 +301,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             }
             this.updateViews();
         };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                e.component.selectRows(e.key, true);
-            }
-        };
-		gridConfig.rowDragging = {
-            allowReordering: this.gridCanEdit,
-            onReorder: this.onReorderTask.bind(this),
-            showDragIcons: false
-        };
+
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
 
@@ -333,11 +313,13 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
             this.updateViews();
         };
+
         gridConfig.onRowRemoved = (e) => {
             $log.info('onRowRemoved', e);
             e.component.saveEditData();
             this.saveTaskPlans(true);
         };
+
         gridConfig.onRowUpdated = (e) =>{
             $log.info('onRowUpdated', e);
             e.component.saveEditData().then(() => {
@@ -345,6 +327,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             });
             super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
         };
+
         gridConfig.onRowUpdating = (e) =>{
             $log.info('onRowUpdating', e);
             if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
@@ -370,15 +353,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 				e.cancel = Promise.resolve();
 			}
         };
-        gridConfig.onRowPrepared = (e) => {
-            $log.info('rowPrepared', e);
-            if (e.rowType != 'data') {
-                return;
-            }
-        };
-        gridConfig.stateStoring = this.dmTaskPlanGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.dmTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.hoverStateEnabled = true;
+        
         return gridConfig;
     }
 
@@ -681,29 +656,6 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 		return selectedRows ? selectedRows[0] : null;
     }
 
-    onReorderTask(e: RowDraggingReorderEvent): void {
-        const visibleRows = e.component.getVisibleRows();
-        const targetIndex = this.dmTaskPlanGridData.indexOf(visibleRows[e.toIndex].data);
-        const draggingIndex = this.dmTaskPlanGridData.indexOf(e.itemData);
-        const draggingRowKey = this.dmTaskPlanGridData[draggingIndex];
-        const targetRowKey = this.dmTaskPlanGridData[targetIndex];
-        let draggingSequence = draggingRowKey.taskSequence;
-        let targetSequence = targetRowKey.taskSequence;
-        let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
-        let moveTo = lodash.cloneDeep( targetRowKey );
-        this.dmTaskPlanGridData.forEach(row => {
-            if (row.taskSequence > Math.min(targetSequence, draggingSequence) && row.taskSequence < Math.max(targetSequence, draggingSequence)) {
-                row.taskSequence += draggingDirection;
-            }
-        });
-        this.dmTaskPlanGridData[targetIndex].taskSequence += draggingDirection;
-        this.dmTaskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
-        this.dmTaskPlanGridData.splice(draggingIndex, 1);
-        this.dmTaskPlanGridData.splice(targetIndex, 0, draggingRowKey);
-        this.dmTaskPlanGrid.getGridInstance().refresh();
-        this.dmTaskPlanGrid.getGridInstance().repaint();
-    }
-
     deleteTasks(): void {
         let dataGrid = this.dmTaskPlanGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
@@ -759,17 +711,20 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
         let dataGrid = this.dmTaskCodesGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
-        let lastSequence = this.findLastSequenceNumber();
+        let lastSequence = Math.max(this.findLastSequenceNumber(), 1);
         let row = this.getSelectedRow();
         if (row) {
             lastSequence = row.taskSequence;
-            let offset = selectedRows.length;
-            for (let dataIndex = 0; dataIndex < this.dmTaskPlanGridData.length; dataIndex++) {
-                if ((this.dmTaskPlanGridData[dataIndex].taskSequence > lastSequence)) {
-                    this.dmTaskPlanGridData[dataIndex].taskSequence += offset;
-                }
-            }
-        }
+            // let offset = selectedRows.length;
+            // for (let dataIndex = 0; dataIndex < this.dmTaskPlanGridData.length; dataIndex++) {
+            //     if ((this.dmTaskPlanGridData[dataIndex].taskSequence > lastSequence)) {
+            //         this.dmTaskPlanGridData[dataIndex].taskSequence += offset;
+            //     }
+            // }
+        } 
+        // else {
+        //     lastSequence = 1;
+        // }
         let selectedRowsCopy = lodash.cloneDeep(selectedRows);
         this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
     }
@@ -778,12 +733,12 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         $log.info('insertTask Template');
         super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
         hideModal('#taskPlanTemplateSelect');
-        let lastSequence = this.findLastSequenceNumber();
+        let lastSequence = -1;
         let selectedRowsCopy = lodash.cloneDeep(this.taskPlanTemplateLower);
         this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
     }
 
-    insertTask(selectedRows, lastSequence) {
+    insertTask(selectedRows: GTaskPlanTemplateLowerDetailsDTO[], lastSequence: number) {
         if (!selectedRows) {
             return;
         }
@@ -814,7 +769,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 "taskDesc":                selectedRows[i].taskDesc,
                 "taskId":                  1,
                 "taskPlanMtsn":            0,
-                "taskSequence":            ++lastSequence,
+                "taskSequence":            lastSequence < 0? selectedRows[i].taskSequence : lastSequence,
                 "tpsn":                    0,
                 "whoModified":             this.userData.loginId,
                 "resultsText":             '',
