@@ -917,7 +917,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgVendorSites.setAdd4(vendorSitesObject.get("Add4").asText());
         stgVendorSites.setAdd5(vendorSitesObject.get("Add5").asText());
         stgVendorSites.setAdd6(vendorSitesObject.get("Add6").asText());
-        stgVendorSites.setvName2(vendorSitesObject.get("VName2").asText());
+        stgVendorSites.setVName2(vendorSitesObject.get("VName2").asText());
         stgVendorSites.setTransType(getTransType(vendorSitesObject.get("TransType").asText()));
         return stgVendorSites;
     }

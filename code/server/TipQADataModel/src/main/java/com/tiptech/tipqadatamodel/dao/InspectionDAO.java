@@ -1500,12 +1500,13 @@ public class InspectionDAO extends BaseDAO {
         return openInspectionCount;
     }
 
-    public List<IpRecord> getIpRecord ( String workOrder, String businessUnit, String operationCode, Long stepOrder ) {
+    public List<IpRecord> getIpRecord ( String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub ) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
 
         List<IpRecord> ipRecordList = queryList(IpRecord.class, conditions);
 
@@ -4327,10 +4328,10 @@ public class InspectionDAO extends BaseDAO {
 
     }
 
-    public List<IpType> getIpTypeList(String typeCode, String typeDesc, List<String> businessUnitList) {
+    public List<IpType> getIpTypeList(String typeCode, String typeDesc, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orders = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if (StringUtils.isNotEmpty(typeCode)) {
             if (typeCode.contains("%") || typeCode.contains("_")) {

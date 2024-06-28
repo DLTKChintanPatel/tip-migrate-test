@@ -2782,17 +2782,28 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         return true;
     }
 
+    updateApprovalChanges (data) {
+        this.params.auditApproved = data.auditApproved;
+        this.params.whoApproved = data.whoApproved;
+        this.params.dateApproved = data.dateApproved;
+        this.params.whoModified = data.whoModified;
+        this.params.dateModified = data.dateModified;
+
+        //Update Am Record as well
+        this.domain.amRecord.auditApproved = data.auditApproved;
+        this.domain.amRecord.whoApproved = data.whoApproved;
+        this.domain.amRecord.dateApproved = data.dateApproved;
+        this.domain.amRecord.whoModified = data.whoModified;
+        this.domain.amRecord.dateModified = data.dateModified;
+    }
+
     updateApproved(req: AmApprovalRequestDTO) {
         this.auditResultService.setAuditApproval(req).subscribe( data => {
             if (data.message) {
                 this.warningMessage = data.message;
                 showModal('#warningMessAm');
             } else {
-                this.params.auditApproved = data.auditApproved;
-                this.params.whoApproved = data.whoApproved;
-                this.params.dateApproved = data.dateApproved;
-                this.params.whoModified = data.whoModified;
-                this.params.dateModified = data.dateModified;
+                this.updateApprovalChanges(data);
             }
         });
     }

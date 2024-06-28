@@ -374,10 +374,14 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		gridConfig.onEditingStart = (e) => {
 			$log.info('onEditingStart', e);
 			let currentRow = e.component.getRowIndexByKey(e.key);
+
 			if (this.selectedRowIndex !== currentRow) {
 				e.component.selectRows(e.key, false);
 			}
-
+			if(this.caRecord.caStatus === 'WA'){
+				e.cancel =  true;
+				return;
+			}
 			if (e.data) {
 				if (e.data.daysRequired && (e.data.daysRequired > 0) && (e.column?.dataField == 'dateActionDue')) {
 					e.cancel = true;

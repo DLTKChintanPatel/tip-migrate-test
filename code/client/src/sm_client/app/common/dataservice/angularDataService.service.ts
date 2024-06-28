@@ -2915,6 +2915,7 @@ import { DmWhereUsedRequestDTO } from './dto/dmWhereUsedRequestDTO.model';
 import { DmWhereUsedChangeRequestDTO } from './dto/dmWhereUsedChangeRequestDTO.model';
 import { CmProcessToNextStatusRequestDTO } from './dto/CmProcessToNextStatusRequestDTO.model';
 import { FindFormIpTypeRequestDTO } from './dto/findFormIpTypeRequestDTO.model';
+import { NcKeyTaskDataResponseDTO } from './dto/NcKeyTaskDataResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -9240,6 +9241,10 @@ export class AngularDataService {
         return this.doPut<ApprGroupsOverviewResponseDTO>("ac/getApprGrpRelationOverview", params);
     }
 
+    checkApprForceLoginId(params: ApprovalGroupRequestDTO) {
+        return this.doPut<ApprovalGroupResponseDTO>("ac/checkApprForceLoginId", params);
+    }
+
     inactivateOrActiveCustomer(params: CustomerMasterInactivateCustomerRequestDTO) {
         return this.doPut<BaseDTO>('cm/inactivateOrActiveCustomer', params);
     }
@@ -13466,5 +13471,9 @@ saveOrUpdateAccessControlModule(params) {
 
     findIpTypeList(params: FindFormIpTypeRequestDTO): Observable<InspectTypeListResponseDTO> {
         return this.doPut<InspectTypeListResponseDTO>('find/getIpTypeList', params).pipe(map(response => response.body));
+    }
+
+    getNcKeyTaskEditValue(params: BaseRequestDTO) {
+        return this.doPut<NcKeyTaskDataResponseDTO>('Nonconformances/GetNcKeyTaskEditValue', params);
     }
 }

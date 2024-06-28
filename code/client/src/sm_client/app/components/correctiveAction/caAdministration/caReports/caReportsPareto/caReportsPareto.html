@@ -27,8 +27,9 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
-                                <tip-date-field 
-                                    inputId="dateFrom" 
+                                <tip-date-field
+                                    [elementId]="'caReportsParetoDateFromElementId'"
+                                    [inputId]="'caReportsParetoDateFromInputId'"
                                     className="form-control" 
                                     min="1900-01-01"
                                     max="9999-12-31"
@@ -40,7 +41,8 @@
                             <div class="col-md-6">
                                 <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
                                 <tip-date-field 
-                                    input-id="dateTo" 
+                                    [elementId]="'caReportsParetoDateToElementId'"
+                                    [inputId]="'caReportsParetoDateToInputId'"
                                     class-name="form-control" 
                                     class="margin-btn-rows"
                                     type="date" 
