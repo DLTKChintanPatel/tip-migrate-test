@@ -32,7 +32,7 @@
     ],
     "types": [
       "angular",
-      "@types/wicg-file-system-access",
+      "wicg-file-system-access",
 	  "jquery", 
 	  "summernote"
     ], 
