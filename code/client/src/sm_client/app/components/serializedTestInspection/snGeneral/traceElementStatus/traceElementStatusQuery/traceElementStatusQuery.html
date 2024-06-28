@@ -173,6 +173,8 @@
                         </div>
                         <div class="col-md-6 col-sm-6">
                             <tip-date-field  
+                                [elementId]="'opFromId'"
+                                [inputId]="'opFromInputId'"
                                 className="form-control" 
                                 type="date" 
                                 min="1900-01-01"
@@ -189,6 +191,8 @@
                         </div>
                         <div class="col-md-6 col-sm-6">
                             <tip-date-field  
+                                [elementId]="'opToId'"
+                                [inputId]="'opToInputId'"
                                 className="form-control" 
                                 type="date" 
                                 min="1900-01-01"
@@ -345,7 +349,9 @@
                                         <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_RELEASED_FROM}}" >{{vari[0].DATE_RELEASED_FROM}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">                               
-                                        <tip-date-field  
+                                        <tip-date-field
+                                            [elementId]="'releasedFromId'"
+                                            [inputId]="'releasedFromInputId'"  
                                             className="form-control" 
                                             type="date" 
                                             min="1900-01-01"
@@ -362,6 +368,8 @@
                                     </div>
                                     <div class="col-md-6 col-sm-6">
                                         <tip-date-field  
+                                            [elementId]="'releasedToId'"
+                                            [inputId]="'releasedToInputId'"
                                             className="form-control" 
                                             type="date" 
                                             min="1900-01-01"
@@ -377,7 +385,9 @@
                                         <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_COMP_SCHED_FROM}}" >{{vari[0].DATE_COMP_SCHED_FROM}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <tip-date-field  
+                                        <tip-date-field 
+                                            [elementId]="'compSchedFromId'"
+                                            [inputId]="'compSchedFromInputId'" 
                                             className="form-control" 
                                             type="date" 
                                             min="1900-01-01"
@@ -394,6 +404,8 @@
                                     </div>
                                     <div class="col-md-6 col-sm-6">
                                         <tip-date-field  
+                                            [elementId]="'compSchedToId'"
+                                            [inputId]="'compSchedToInputId'"
                                             className="form-control" 
                                             type="date" 
                                             min="1900-01-01"

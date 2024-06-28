@@ -14,6 +14,7 @@ public class ApprovalGroupRequestDTO extends NcBaseDTO {
 
     private String approvalGroup;
     private String module;
+    private boolean appliesToApprovalOnly;
 
     public ApprovalGroupRequestDTO() {
     }
@@ -38,6 +39,14 @@ public class ApprovalGroupRequestDTO extends NcBaseDTO {
 
     public void setApprovalGroup(String approvalGroup) {
         this.approvalGroup = approvalGroup;
+    }
+
+    public boolean getAppliesToApprovalOnly() {
+        return appliesToApprovalOnly;
+    }
+
+    public void setAppliesToApprovalOnly(boolean appliesToApprovalOnly) {
+        this.appliesToApprovalOnly = appliesToApprovalOnly;
     }
 
     @Override

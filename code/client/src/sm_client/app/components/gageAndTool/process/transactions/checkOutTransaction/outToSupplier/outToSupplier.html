@@ -101,7 +101,7 @@
                         <label>{{vari[0].PO_RELEASE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-8 ">
-                        <input type="number" validate-number id="poLineNumber" class="form-control"  [(ngModel)]="domain.outToSupplierInfo.poReleaseNum">
+                        <input type="number" validate-number id="poReleaseNumberId" class="form-control"  [(ngModel)]="domain.outToSupplierInfo.poReleaseNum">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -141,6 +141,8 @@
                         <!-- <input id='outToSupplier3' type="datetime-local" class="form-control" [(ngModel)]="domain.outToSupplierInfo.dateOfShipperDocument"
                             (focus)="helpModalListener(vari[0].DATE_OF_SHIPPER_DOCUMENT, 'Date_of_Shipper_Document', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:7')" > -->
                         <tip-date-field
+                            [elementId]="'dateOfShipperDocId'"
+                            [inputId]="'dateOfShipperDocInputId'"
                             type="datetime"
                             className="form-control"
                             [(value)]="domain.outToSupplierInfo.dateOfShipperDocument"
@@ -159,6 +161,8 @@
                         <!-- <input id='outToSupplier4' type="datetime-local" class="form-control" [(ngModel)]="domain.outToSupplierInfo.dateSent" [disabled]="domain.gtSetup.allowModDtTaken == 'F'"
                             (focus)="helpModalListener(vari[0].DATE_SENT, 'Date_Sent', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:8')" > -->
                         <tip-date-field
+                            [elementId]="'dateSentId'"
+                            [inputId]="'dateSentInputId'"
                             type="datetime"
                             className="form-control"
                             [(value)]="domain.outToSupplierInfo.dateSent"
@@ -178,6 +182,8 @@
                         <!-- <input id='outToSupplier5' type="datetime-local" class="form-control"  [(ngModel)]="domain.outToSupplierInfo.dateOfExpectedReturn"
                             (focus)="helpModalListener(vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:9')" > -->
                         <tip-date-field
+                            [elementId]="'dateOfExpectedReturnId'"
+                            [inputId]="'dateOfExpectedReturnInputId'"
                             type="datetime"
                             className="form-control"
                             [(value)]="domain.outToSupplierInfo.dateOfExpectedReturn"
