@@ -2100,5 +2100,4 @@ export class NonconformanceCommonController extends BaseComponentController {
 
         return findIndex != -1? true : false;
     }
-
 }

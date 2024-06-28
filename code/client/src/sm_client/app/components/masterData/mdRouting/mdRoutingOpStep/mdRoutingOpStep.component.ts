@@ -109,7 +109,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
             self.domain.isRouteReadOnly = true;
         }
 
-        if (self.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
+        if (this.domain.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
             self.domain.screenIsViewOnly = true;
         } else {
             self.domain.screenIsViewOnly = false;
@@ -126,7 +126,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
             self.domain.isRouteReadOnly = (self.domain.routingData.routeCode &&
                 self.domain.routingData.routeCode.planNumber &&
                 self.domain.routingData.routeCode.planNumber > 0) || false;
-                if (self.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
+                if (this.domain.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
                 self.domain.screenIsViewOnly = true;
                 } else {
                 self.domain.screenIsViewOnly = false;
@@ -163,7 +163,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
     }
 
     ngAfterViewInit(): void{
-        this.opStepGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.opStepListGenericName, this.opStepGridListComponent.getGridInstance());
+        this.opStepGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, this.opStepListGenericName, this.opStepGridListComponent.getGridInstance());
     }
 
     updateColumnEditOption(self, dataGrid) {
