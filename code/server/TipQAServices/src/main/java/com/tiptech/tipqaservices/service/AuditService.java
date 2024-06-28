@@ -1820,7 +1820,7 @@ public class AuditService {
             businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         }
 //        List<AmCommCrit> amCommonCritList = criteriaDAO.getAmCommCritList(request.getCommonCritCode(), businessUnitList, request.getDescription());
-        List<AmCommCrit> amCommonCritList = criteriaDAO.getAmCommonCriteriaList(businessUnitList, req.getCommonCritCode(), req.getDescription(), req.getrStatus());
+        List<AmCommCrit> amCommonCritList = criteriaDAO.getAmCommonCriteriaList(businessUnitList, req.getCommonCritCode(), req.getDescription(), req.getrStatus(), "T".equals(req.getQuerActiveInactive()));
         response.setAuditCommonCriteriaList(amCommonCritList);
         return response;
     }

@@ -7,4 +7,5 @@ export interface GetAuditCommonCriteriaListRequestDTO extends BaseRequestDTO{
     parentBusinessUnit?: string;
     allowQueryLbuCodeMaint?: string;
     usingChildren?: boolean;
+    querActiveInactive?: string;
 }
