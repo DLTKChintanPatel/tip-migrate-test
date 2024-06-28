@@ -516,17 +516,17 @@ public class UserDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(req.getFirstName())){
            if(req.getFirstName().contains("%") || req.getFirstName().contains("_")){
-             sql.append(" AND ac.firstname LIKE :firstName");
+             sql.append(" AND UPPER(ac.firstname) LIKE UPPER(:firstName)");
            }else{
-             sql.append(" AND ac.firstname = :firstName");  
+             sql.append(" AND UPPER(ac.firstname) = UPPER(:firstName)");
            }
             
         }
         if(!StringHelper.isNullorEmpty(req.getLastName())){
             if(req.getLastName().contains("%") || req.getLastName().contains("_")){
-                sql.append(" AND ac.lastname LIKE :lastName"); 
+                sql.append(" AND UPPER(ac.lastname) LIKE UPPER(:lastName)");
             }else{
-                sql.append(" AND ac.lastname = :lastName");
+                sql.append(" AND UPPER(ac.lastname) = UPPER(:lastName)");
             } 
         }
         if(!StringHelper.isNullorEmpty(req.getInspectionStamp())){
