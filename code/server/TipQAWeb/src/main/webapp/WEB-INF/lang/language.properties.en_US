@@ -11889,3 +11889,4 @@ OPERATION_METHOD_IN_PROCESS_INSPECTION = I - In-Process Inspection
 OPERATION_METHOD_SIMPLE_TEST_INSPECTION = S - Simple Test/Inspection
 OPERATION_METHOD_NORMAL_MANUFACTURING = N - Normal Manufacturing
 OPERATION_METHOD_PARENT_OPERATION = P - Parent Operation
+RI_CRIT_EXIST = A duplicate active or inactive Criteria record with a matching header already exists in the database.
