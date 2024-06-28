@@ -8398,7 +8398,8 @@ public class ShopFloorService {
         List<TestInspectDTO> testInspectList = testInspectListDAO.getTestInspectList(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), req.getMasterBusinessUnit(), req.getSerials());
         if(testInspectList != null && testInspectList.size() > 0) {
             //Filtering out 0 qty transactions as they were not inserted by any inspection
-            testInspectList = testInspectList.stream().filter(record -> !record.getDateCodeQuantity().equals(0L)).collect(Collectors.toList());
+            testInspectList = testInspectList.stream().filter(record ->
+                    record.getDateCodeQuantity() != null && !record.getDateCodeQuantity().equals(0L)).collect(Collectors.toList());
             if(testInspectList.size() > 0) {
                 return false;
             }

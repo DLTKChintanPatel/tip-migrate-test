@@ -3158,32 +3158,28 @@ public class ReceivingInspectionService {
                 return false;
             }
         }
-        if("T".equals(rec.getMeasurementReq())) {
-            BigDecimal measure = rec.getMeasure();
-            BigDecimal min = rec.getSpecMin();
-            BigDecimal max = rec.getSpecMax();
-            if(measure == null) {
-                return true;
-            }
-            if(min != null && measure.compareTo(min) < 0) {
-                return true;
-            }
-            if(max != null && measure.compareTo(max) > 0) {
-                return true;
-            }
+        BigDecimal measure = rec.getMeasure();
+        BigDecimal min = rec.getSpecMin();
+        BigDecimal max = rec.getSpecMax();
+
+        if(min != null && measure!= null && measure.compareTo(min) < 0) {
+            return true;
+        }
+        if(max != null && measure!= null && measure.compareTo(max) > 0) {
+            return true;
         }
         return false;
     }
 
     private void validateCriteriaList(List<RICriteriaRecordDTO> critList, List<String> buList, RiSetup riSetup, RiRecord riRecord, List<String> warningsAccepted, Map<String, String[]> fails) throws Exception {
         ResultAndMessage resultPair;
-
         BigDecimal max = null;
         BigDecimal min = null;
         ValidationType validationType;
-        long passCnt = 0;
-        long failCnt = 0;
-        long sampleSize = 0;
+        double passCnt = 0;
+        double failCnt = 0;
+        double sampleSize = 0;
+
         String critCode = null;
         Map<String, String> serialPieceMap = new HashMap<>();
 
@@ -3192,7 +3188,7 @@ public class ReceivingInspectionService {
                 critCode = rec.getCritCode();
             }
             if(sampleSize == 0 && rec.getSampleSize() != null) {
-                sampleSize = rec.getSampleSize().longValue();
+                sampleSize = rec.getSampleSize().doubleValue();
             }
             if(max == null) {
                 max = rec.getSpecMax();
@@ -3226,10 +3222,12 @@ public class ReceivingInspectionService {
                     passCnt++;
                 }
             } else {
-                failCnt += !isNull(rec.getFailQty()) ? rec.getFailQty().longValue() : 0;
-                passCnt += !isNull(rec.getPassQty()) ? rec.getPassQty().longValue() : 0;
+                failCnt += !isNull(rec.getFailQty()) ? rec.getFailQty().doubleValue() : 0;
+                passCnt += !isNull(rec.getPassQty()) ? rec.getPassQty().doubleValue() : 0;
                 isFail = failCnt > 0;
             }
+
+
             // defect code
             if(StringUtils.isEmpty(rec.getDefectCode()) && isFail) {
                 resultPair = new ResultAndMessage();
@@ -4060,13 +4058,7 @@ public class ReceivingInspectionService {
     }
 
     private String getLocalMemoText(String businessUnit, Long notesMtsn) {
-        MemoRequestDTO memoReq = new MemoRequestDTO();
-        memoReq.setBusinessUnit(businessUnit);
-        memoReq.setModuleType("RI");
-        memoReq.setrStatus("A");
-        memoReq.setMtsn(notesMtsn);
-        MemoResponseDTO memoText = memoService.getMemoText(memoReq, businessUnit);
-        return memoText.getText();
+        return getLocalMemoText(businessUnit, notesMtsn, null);
     }
 
     public PoClauseDetailResponseDTO getPoClauseDetailList(PoClauseDetailRequestDTO req) {
@@ -6333,6 +6325,7 @@ public class ReceivingInspectionService {
                 if (processed.contains(item.getCritCode() + ":" + item.getCritSn())) {
                     continue;
                 }
+                getMemoTextOfCriteria(item, session);
 
                 first = (first == null ? item : first);
 
@@ -11208,5 +11201,21 @@ public class ReceivingInspectionService {
         dmWhereUsedDTOList.add(dmWhereUsedDTO);
         dmWhereUsedRequestDTO.setDmWhereUsedDTOList(dmWhereUsedDTOList);
         dmDocumentService.updateDmWhereUsedList(dmWhereUsedRequestDTO);
+    }
+
+    private void getMemoTextOfCriteria(RICriteriaRecordDTO criteriaRecord, Session session) {
+        if (criteriaRecord.getResultMtsn() != null && criteriaRecord.getResultMtsn() > 0L) {
+            criteriaRecord.setResultText(getLocalMemoText(criteriaRecord.getBusinessUnit(), criteriaRecord.getResultMtsn(), session));
+        }
+    }
+
+    private String getLocalMemoText(String businessUnit, Long notesMtsn, Session session) {
+        MemoRequestDTO memoReq = new MemoRequestDTO();
+        memoReq.setBusinessUnit(businessUnit);
+        memoReq.setModuleType("RI");
+        memoReq.setrStatus("A");
+        memoReq.setMtsn(notesMtsn);
+        MemoResponseDTO memoText = memoService.getMemoText(memoReq, businessUnit, false, session);
+        return memoText.getText();
     }
 }
