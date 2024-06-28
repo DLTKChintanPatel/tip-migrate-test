@@ -64,7 +64,11 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     constructor () {
         super();
         this.buIndependent = true;
-        this.menuAccessKey = 'SNfrmSnTransHist214';
+        if(this.isShopFloorTransaction){
+            this.menuAccessKey = 'SFEfrmSfeProcess822';
+        }else{
+            this.menuAccessKey = 'SNfrmSnTransHist214';
+        }
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.traceableelementtransactions");
         this.clear();
         this.clearQueryData();

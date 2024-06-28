@@ -383,4 +383,15 @@ public class CmTypeDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(className, conditions);
     }
+
+    public List<CmApprovals> getCmApprovalGroups(String cmType, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmType", cmType));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
+        List<CmApprovals> cmApprovals = queryList(CmApprovals.class, conditions, orderConditions, session);
+        return cmApprovals;
+    }
 }

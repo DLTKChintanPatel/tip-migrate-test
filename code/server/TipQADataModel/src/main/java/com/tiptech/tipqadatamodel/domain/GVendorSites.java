@@ -359,13 +359,15 @@ public class GVendorSites  extends DomainBase {
     public void setAdd6(String add6) {
         this.add6 = add6;
     }
+
     public String getVName2() {
-        return this.VName2;
+        return VName2;
     }
-    
+
     public void setVName2(String VName2) {
         this.VName2 = VName2;
     }
+
     public String getHostSiteId() {
         return this.hostSiteId;
     }

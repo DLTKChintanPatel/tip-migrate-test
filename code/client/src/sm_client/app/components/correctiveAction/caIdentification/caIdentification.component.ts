@@ -129,7 +129,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	casn: number;ExtendedCaLinkedDocuments
 	stateParams: StateParams;
 	goToApprovals: boolean;
-	supportedModules: any;
+	supportedModules: { modLinkFrom: string; }[];
 	caData: CaData;
 	caRecord: ExtendedCaRecord;
 	conditionalModules: string[];
@@ -1003,7 +1003,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			}
 			if (!alreadyHidden) {
 				//Field is on screen, then move field to side drawer
-				let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
+				//let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
+				let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));
 				this.lookUpUIElementById.delete(element)
 				elmentToMove.isVisible = true;
 				this.criticalView = this.criticalView.filter((el) => {
@@ -1649,6 +1650,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
+				if (e.dataField == 'modLinkFrom' && !['FME', 'RSK'].includes(e.row.data.modLinkFrom)) {
+					e.editorOptions.dataSource = this.supportedModules.filter(
+						item => item.modLinkFrom != 'FME' && item.modLinkFrom != 'RSK'
+					);
+				}
                 if (this.conditionalModules.includes(e.row.data.modLinkFrom) && e.row.data.ismaster == 'T') {
                     e.editorOptions.disabled = true;
                 } else if ((this.caLinkedDocumentModified &&
@@ -2101,7 +2107,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "bindValue":               "caPn",
             "ngClickEvent":            this.openPartNumberFindForm.bind(this),
             "ngChangeEvent":      	   this.dataModified.bind(this),
-            "ngBlurEvent":         	   this.lookupPartNumber.bind(this),
+            "ngBlurEvent":         	   this.partNumberEdited.bind(this),
             "maxlength":               50,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
@@ -5210,4 +5216,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
 		}, 500);
     }
+
+	partNumberEdited(): void {
+		this.lookupPartNumber(false);
+	}
 }
