@@ -173,7 +173,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
             if ((this.moduleType == "NC" && isNullOrEmpty(e.newData.ncWhoResp)) || (this.moduleType == "CA" && isNullOrEmpty(e.newData.caWhoResp))) {
                 this.warningMessage = this.lang.ENTER_VALID_LOGINID_OR_APPROVAL_GROUP;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                e.cancel = Promise.reject(this.warningMessage);
+                e.cancel = Promise.resolve(true);
             }
             if ( ( this.moduleType == "NC" && ( e.oldData.ncWhoResp != e.newData.ncWhoResp ) && e.newData.ncWhoResp ) ||
                 ( this.moduleType == "CA" && ( e.oldData.caWhoResp != e.newData.caWhoResp ) && e.newData.caWhoResp )) {
@@ -192,16 +192,16 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
                             this.warningMessage = this.lang.ENTER_VALID_APPROVAL_GROUP;
                             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
-                        return Promise.reject(this.warningMessage);
+                        return Promise.resolve(true);
                     } else {
                         if (this.moduleType == "NC") {
                             e.key.ncWhoResp = e.newData.ncWhoResp;
                         } else if (this.moduleType == "CA") {
                             e.key.caWhoResp = e.newData.caWhoResp;
                         }
-                        return Promise.resolve();
+                        return Promise.resolve(false);
                     }
-                } );
+                } ).catch(() => Promise.resolve(true));
             } else {
                 e.cancel = Promise.resolve();
             }

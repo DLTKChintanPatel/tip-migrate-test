@@ -292,6 +292,9 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			e.cancel = this.saveApprovalRecord(e.data)
 				.then(() => {
 					this.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
+					return Promise.resolve(false);
+				}). catch(err => {
+					return Promise.resolve(true);
 				});
 		};
 
