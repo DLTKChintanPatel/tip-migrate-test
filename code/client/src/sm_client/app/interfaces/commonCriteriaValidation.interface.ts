@@ -1,4 +1,4 @@
-export interface BaseCommonCriteriaInterface<T> {
+export interface CommonCriteriaValidationInterface<T> {
     getCriteriaDetails(): Promise<T>;
     overWriteDataWithHistory(historyData: T): void;
     getCritCodeFieldId(): string;
