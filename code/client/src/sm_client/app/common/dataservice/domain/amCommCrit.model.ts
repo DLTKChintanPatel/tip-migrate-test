@@ -22,3 +22,9 @@ export interface AmCommCrit extends DomainBase {
     commRefNum?: string;
     partGroup?: string;
 }
+
+export interface ExtendedAmCommCrit extends Omit<AmCommCrit, ""> {
+    minimumDecimalPrecision?: number;
+    instText?: string;
+    reviewText?: string;
+}

@@ -12,12 +12,15 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GetAuditCommonCriteriaListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAuditCommonCriteriaListRequestDTO.model';
+import { AmCommonCriteriaCommonController } from '../amCommonCriteriaCommon.controller';
+import { AmCommonCriteriaService } from '../amCommonCriteria.service';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
 	selector: 'am-common-criteria-query',
 	templateUrl: './amCommonCriteriaQuery.html'
   })
-export class AmCommonCriteriaQuery extends BaseComponentController implements OnInit, OnDestroy {
+export class AmCommonCriteriaQuery extends AmCommonCriteriaCommonController implements OnInit, OnDestroy {
     amCommonCriteriaQueryService: AmCommonCriteriaQueryService;
     angularDataService: AngularDataService;
     vari: any[];
@@ -28,8 +31,9 @@ export class AmCommonCriteriaQuery extends BaseComponentController implements On
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(amCommonCriteriaQueryService: AmCommonCriteriaQueryService, angularDataService: AngularDataService, 
-        amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amCommonCriteriaQuery", angularDataService, uiRouter, amCommonCriteriaDomain, tipSharedService);
+        amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter,
+        tipSharedService: TipSharedService, amCommonCriteriaService: AmCommonCriteriaService) {
+        super("amCommonCriteriaQuery", angularDataService, uiRouter, amCommonCriteriaDomain, tipSharedService, amCommonCriteriaService);
         
         this.amCommonCriteriaQueryService = amCommonCriteriaQueryService;
         this.angularDataService = angularDataService;
@@ -46,30 +50,17 @@ export class AmCommonCriteriaQuery extends BaseComponentController implements On
         super.onDestroy();
     }
 
-    queryData(){
-        let params: GetAuditCommonCriteriaListRequestDTO = {
-            "businessUnit":   this.userData.businessUnit,
-            "commonCritCode": this.domain.queryData.critCode || "",
-            "description":    this.domain.queryData.critDesc || "",
-            "rStatus":        this.domain.queryData.active ? 'A' : 'I',
-            "usingChildren":  this.domain.queryData.usingChildren
-        };
-        this.amCommonCriteriaQueryService.getAmCommonCriteriaList( params ).subscribe( data => {
-            if ( data.message ) {
-                let message = this.vari[0][data.message] || data.message;
-                this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
-             } else {
-                 this.domain.setCurrentGridResults(data.auditCommonCriteriaList);
-                 this.domain.setOriginalGridData(data.auditCommonCriteriaList);
-                 this.domain.currentSelectedRecord = {};
-                 this.domain.currentRecordIndex = -1;
-                // for ( let row of this.domain.originalGridData ) {
-                //     row.isInstTextRevised = 'F';
-                // }
+    queryData() {
+        this.getCommonCriteriaList(false).then(critList => {
+            if(!listNullOrEmpty(critList)) {
+                this.domain.setCurrentGridResults(critList);
+                this.domain.setOriginalGridData(critList);
+                this.domain.currentSelectedRecord = {};
+                this.domain.currentRecordIndex = -1;
                 this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-
             }
-        } );
+        })
+        
     }
 
 }
