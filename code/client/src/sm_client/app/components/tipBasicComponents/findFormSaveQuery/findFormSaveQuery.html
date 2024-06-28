@@ -31,13 +31,13 @@
                             <input id='findFormSaveQuery1' type="text" class="form-control" (ngModelChange)="canEdit = true" [(ngModel)]="configName" name="none" autocomplete="off"/> 
                         </div>
                         <div>
-                            <input id='findFormSaveQuery2' type="checkbox" [(ngModel)]="isPublic" [(disabled)]=" !canEdit || !hasSecGroups">
+                            <input id='findFormSaveQuery2' type="checkbox" [(ngModel)]="isPublic" [disabled]=" !canEdit || !hasSecGroups">
                             <label attr.title={{lang.PUBLIC}}>{{lang.PUBLIC}}</label>                           
                         </div>
                         <label attr.title={{lang.SECURITY_GROUPS}} class="wrap-lablel" style="width:95px">{{lang.SECURITY_GROUPS}}</label>
                         <div class="grid-save-dialog">
                             <div *ngFor="let group of securityGroups">
-                                <input id='findFormSaveQuery3' type="checkbox" [(ngModel)]="group.enabled" [(disabled)]="!canEdit || !isPublic"> {{group.group}}<br>
+                                <input id='findFormSaveQuery3' type="checkbox" [(ngModel)]="group.enabled" [disabled]="!canEdit || !isPublic"> {{group.group}}<br>
                             </div>
                         </div>
                     </div>
@@ -45,7 +45,7 @@
             </div>
             <div class="modal-footer">
                 <button id='findFormSaveQueryButton1' type="button" class="btn-sm"  (click)="closeSaveQueryModal()">{{lang.CANCEL}}</button>
-                <button id='findFormSaveQueryButton2' type="button" class="btn-sm btn-primary" [(disabled)]="!canEdit" (click)="saveQueryModalClickOk(false)">{{lang.OK}}</button>
+                <button id='findFormSaveQueryButton2' type="button" class="btn-sm btn-primary" [disabled]="!canEdit" (click)="saveQueryModalClickOk(false)">{{lang.OK}}</button>
             </div>
         </div>
     </div>
