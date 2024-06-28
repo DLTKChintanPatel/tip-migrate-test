@@ -36,7 +36,7 @@ import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.m
 import { GtToolFamilyResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
-import { BaseCommonCriteriaInterface } from 'src/sm_client/app/interfaces/commonCriteriaValidation.interface';
+import { CommonCriteriaValidationInterface } from 'src/sm_client/app/interfaces/commonCriteriaValidation.interface';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 type CustomDataType = {
@@ -63,7 +63,7 @@ type AqlType = {
 	selector: 'ri-common-criteria-detail',
 	templateUrl: './riCommonCriteriaDetail.html'
   })
-export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit, BaseCommonCriteriaInterface<ExtendedRiCommCrit> {
+export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit, CommonCriteriaValidationInterface<ExtendedRiCommCrit> {
 	gdtPrimaryList: string[];
 	searchOnAssetType: string;
 	requiredToolsEdit: boolean;
