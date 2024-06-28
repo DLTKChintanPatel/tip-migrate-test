@@ -405,27 +405,24 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         gridConfig.onRowUpdating = ( e ) =>{
             $log.info( 'onRowUpdating', e );
             this.isModified = true;
-            e.cancel = new Promise((resolve, reject) => {
-                this.isTaskPlanGridCellUpdating = true;
-                if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
-                    this.loginInputValidityTest(e, "assignTo", resolve, reject);
-                } else if ( e.key.dateCompleted && e.newData.completedBy != undefined
-                                && !isNullOrEmptyZeroAsNotNull(e.oldData.completedBy)
-                                    && isNullOrEmptyZeroAsNotNull(e.newData.completedBy) ) {
-                    e.component.cancelEditData();
-                    this.showMessageBox('PLEASE_ENTER_COMPLETE_BY', this.enums.MESSAGE_DIALOG_BOX.OK)
-                        .then((res) => {
-                            this.focusOnACell("completedBy");
-                        });
-                    this.isTaskPlanGridCellUpdating = false;
-                    reject();
-                } else if (e.newData.completedBy && (e.oldData.completedBy != e.newData.completedBy)) {
-                    this.loginInputValidityTest( e, "completedBy", resolve, reject);
-                } else {
-                    resolve();
-                }
-
-            });
+            this.isTaskPlanGridCellUpdating = true;
+            if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
+                e.cancel = this.loginInputValidityTest(e, "assignTo");
+            } else if (e.key.dateCompleted && e.newData.completedBy != undefined
+                && !isNullOrEmptyZeroAsNotNull(e.oldData.completedBy)
+                && isNullOrEmptyZeroAsNotNull(e.newData.completedBy) ) {
+                e.component.cancelEditData();
+                this.showMessageBox('PLEASE_ENTER_COMPLETE_BY', this.enums.MESSAGE_DIALOG_BOX.OK)
+                    .then((res) => {
+                        this.focusOnACell("completedBy");
+                    });
+                this.isTaskPlanGridCellUpdating = false;
+                e.cancel = true;
+            } else if (e.newData.completedBy && (e.oldData.completedBy != e.newData.completedBy)) {
+                e.cancel = this.loginInputValidityTest(e, "completedBy");
+            } else {
+                e.cancel = false;
+            }
         };
 
         // Drop Down
@@ -480,27 +477,27 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         });
     }
 
-    loginInputValidityTest(gridEvent, field, resolveFn, rejectFn) {
+    loginInputValidityTest(gridEvent, field) {
         let params = {
-            "loginId":      gridEvent.newData[field],
+            "loginId": gridEvent.newData[field],
             "businessUnit": this.userData.businessUnit
         };
-        this.apqTaskPlanService.validateAssignToData( params ).subscribe( data =>{
-            if ( data.message ) {
-                if ( data.message.includes( "INVALID" ) ) {
+        return firstValueFrom(this.apqTaskPlanService.validateAssignToData(params)).then(data => {
+            if (data.message) {
+                if (data.message.includes("INVALID")) {
                     gridEvent.component.cancelEditData();
-                    this.showMessageBox(data.message ? data.message : 'ENTER_VALID_LOGINID', this.enums.MESSAGE_DIALOG_BOX.OK).then (() =>{
+                    this.showMessageBox(data.message ? data.message : 'ENTER_VALID_LOGINID', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.focusOnACell(field);
                     });
                 }
                 this.isTaskPlanGridCellUpdating = false;
-                rejectFn();
+                return Promise.resolve(true);
             } else {
                 gridEvent.key[field] = gridEvent.newData[field];
                 this.isModified = true;
-                resolveFn();
+                return Promise.resolve(false);
             }
-        } );
+        }).catch(() => Promise.resolve(true));
     }
 
     focusOnACell(cellName) {

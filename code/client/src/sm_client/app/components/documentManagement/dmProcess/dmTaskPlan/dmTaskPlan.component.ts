@@ -353,21 +353,23 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     "businessUnit": this.userData.businessUnit
                 };
 
-                e.cancel = firstValueFrom(this.dmTaskPlanService.validateAssignToDataForDm(params)).then(data =>{
+                e.cancel = firstValueFrom(this.dmTaskPlanService.validateAssignToDataForDm(params)).then((data) => {
                     if (data.message) {
                         if (data.message.includes("INVALID")) {
                             e.component.cancelEditData();
                             let warningMessage = this.vari[0][data.message] || this.vari[0].ENTER_VALID_LOGINID;
 							this.showWarningMessage(warningMessage);
-							return Promise.reject();
+							return Promise.resolve(true);
                         }
                     } else {
                         e.key.assignTo = e.newData.assignTo;
-						return Promise.resolve();
+						return Promise.resolve(false);
                     }
-                });
+                }).catch(() => {
+                    return Promise.resolve(true);
+                })
             } else {
-				e.cancel = Promise.resolve();
+				e.cancel = Promise.resolve(false);
 			}
         };
         gridConfig.onRowPrepared = (e) => {
