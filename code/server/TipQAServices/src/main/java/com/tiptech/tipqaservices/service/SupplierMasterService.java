@@ -398,6 +398,9 @@ public class SupplierMasterService {
     @Autowired
     private NextDateInRange nextDateInRange;
 
+    @Autowired
+    UserService userService;
+
     private void enterpriseId(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables, int varArg) {
         List<String> columns = new ArrayList<>();
         columns.add("G_VENDOR_SITES.ENTID_D_CAGE_CODE");
@@ -2048,9 +2051,12 @@ public class SupplierMasterService {
     public List<DmDocumentResultDTO> getDmDocumentList ( DmDocumentRequestDTO req ) throws SQLException {
         //DmDocumentListResponseDTO response = new DmDocumentListResponseDTO();
         List<DmDocumentResultDTO> responseList = null;
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        Map<String, List<String> > allowDenyMap = userService.getAllowDenyMap(req.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        List<String> allowedDmTypes = allowDenyMap.get("DMTypesView");
         responseList = dmDocumentDAO.getDmDocumentList(req.getBusinessUnit(),
                 req.getSupplierNumber(),
-                req.getSiteCode(), userInfo.getLoginId());
+                req.getSiteCode(), userInfo.getLoginId(), allowedDmTypes);
 
         //response.setPartStatusResponseDTO(responseList);
         //response.setBusinessUnit(req.getBusinessUnit());
@@ -2844,8 +2850,11 @@ public class SupplierMasterService {
 
     public BaseSupplierHistoryListResponseDTO getDocumentsForSupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
         BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(req.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        List<String> allowedDmTypes = allowDenyMap.get("DMTypesView");
         List<SmDocumentHistory> historyList = supplierMasterHistDAO.getDocumentsForSupplierRevision(req.getSupplierNumber(),
-                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit(), allowedDmTypes);
         for(SmDocumentHistory hist: historyList) {
             response.addHistoryRecord(hist);
         }

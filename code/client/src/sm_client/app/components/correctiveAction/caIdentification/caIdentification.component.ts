@@ -129,7 +129,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	casn: number;ExtendedCaLinkedDocuments
 	stateParams: StateParams;
 	goToApprovals: boolean;
-	supportedModules: any;
+	supportedModules: { modLinkFrom: string; }[];
 	caData: CaData;
 	caRecord: ExtendedCaRecord;
 	conditionalModules: string[];
@@ -1003,7 +1003,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			}
 			if (!alreadyHidden) {
 				//Field is on screen, then move field to side drawer
-				let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
+				//let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
+				let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));
 				this.lookUpUIElementById.delete(element)
 				elmentToMove.isVisible = true;
 				this.criticalView = this.criticalView.filter((el) => {
@@ -1408,6 +1409,18 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				}
 			}
 
+			if (this.caRecord.caDateCreat && this.caRecord.caDateReq ) {
+				let caCreationDate =  new Date(this.caRecord.caDateCreat).getTime();
+				let caDateReq =  new Date(this.caRecord.caDateReq).getTime();
+				if (caDateReq < caCreationDate) {
+					this.warningMessage = this.vari[0].DATE_RESPONSE_DUE_MUST_BE_GREATER_THAN_OR_EQUAL_TO_DATE_CREATED;
+					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+					this.focusId = "caDateReq";
+					this.validData = false;
+					resolve(false);
+				}
+			}
+
 			// 40756 - If supplier validation type set to "N" and supplier is not null then a site code is required.
 			if (this.userData && (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') && this.caType && ('N' == this.caType.snValidate)) {
 				if (this.caRecord.caSupplier != "" && this.caRecord.caSupplier != undefined && (this.caRecord.siteCode == null || this.caRecord.siteCode == "")) {
@@ -1649,6 +1662,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
+				if (e.dataField == 'modLinkFrom' && !['FME', 'RSK'].includes(e.row.data.modLinkFrom)) {
+					e.editorOptions.dataSource = this.supportedModules.filter(
+						item => item.modLinkFrom != 'FME' && item.modLinkFrom != 'RSK'
+					);
+				}
                 if (this.conditionalModules.includes(e.row.data.modLinkFrom) && e.row.data.ismaster == 'T') {
                     e.editorOptions.disabled = true;
                 } else if ((this.caLinkedDocumentModified &&

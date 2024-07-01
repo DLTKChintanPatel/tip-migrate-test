@@ -208,16 +208,8 @@ public class UtilDAO extends BaseDAO {
         return inputValue.longValue();
     }
 
-    String getSupplierRestrictSQL(Map<String, Set<String>> supplierSiteCodeMap, String tableName, String supplierColName, String siteCodeColName, boolean activeBySiteCode) {
-        if(supplierSiteCodeMap == null || supplierSiteCodeMap.keySet().size() == 0) {
-            return "";
-        }
+    public String actuallyGetSupplierRestrictSQL(Map<String, Set<String>> supplierSiteCodeMap, String tableName, String supplierColName, String siteCodeColName, boolean activeBySiteCode) {
         StringBuilder sql = new StringBuilder();
-        Set<String> suppliers = supplierSiteCodeMap.keySet();
-
-        if(suppliers.size() > 0){
-            sql.append(" AND( ");
-        }
         boolean hasMultipleSupplier = false;
         for(String supplier : supplierSiteCodeMap.keySet()){
             StringBuilder siteCodes = new StringBuilder();
@@ -243,6 +235,21 @@ public class UtilDAO extends BaseDAO {
             }
             hasMultipleSupplier = true;
         }
+
+        return sql.toString();
+    }
+
+    String getSupplierRestrictSQL(Map<String, Set<String>> supplierSiteCodeMap, String tableName, String supplierColName, String siteCodeColName, boolean activeBySiteCode) {
+        if(supplierSiteCodeMap == null || supplierSiteCodeMap.keySet().size() == 0) {
+            return "";
+        }
+        StringBuilder sql = new StringBuilder();
+        Set<String> suppliers = supplierSiteCodeMap.keySet();
+
+        if(suppliers.size() > 0){
+            sql.append(" AND( ");
+        }
+        sql.append( utilDAO.actuallyGetSupplierRestrictSQL(supplierSiteCodeMap, tableName, supplierColName, siteCodeColName, activeBySiteCode) );
         if(suppliers.size() > 0){
             sql.append(") ");
         }

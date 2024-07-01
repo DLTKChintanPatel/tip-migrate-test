@@ -501,7 +501,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     lockChRecord(casn: number): Promise<RecordLockStatusDTO> {
         if (this.domain.lockedChsn != casn && !this.recordLockIsProcessing) {
             this.recordLockIsProcessing = true;
-            this.lockCh(casn).then((result)=>{
+            return this.lockCh(casn).then((result)=>{
                 this.recordLockIsProcessing = false;
                 return result;
             });
@@ -1379,10 +1379,10 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             "salesOrderLineNumber": "orgSalesOrderLineNumber",
             "workSupervisor":       "workSupervisor",
             "ncLotQty":             "chQtyCh",
-            "ncQtyNc":              "chQtyCh"
+            "ncQtyNc":              "lineQty"
         };
         // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
-        Promise.all(promiseList).then(function () {
+        Promise.all(promiseList).then( () => {
             let params: LinkedNcCreationParams = {
                 "parentRecord":            chRecord,     //Object from where you want to copy data to NC identification
                 "parentLines":             chEvaluations,       //Object(s) from where you want to copy data to NC Discrepancy

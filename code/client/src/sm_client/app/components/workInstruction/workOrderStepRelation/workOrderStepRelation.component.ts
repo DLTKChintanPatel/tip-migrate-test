@@ -24,7 +24,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { isNullOrEmptyString, objectIsEmpty } from "../../../utils/objectUtils";
+import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from "../../../utils/objectUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -161,8 +161,12 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             this.activate();
         } );
 
-        this.subscribeToEventQueueService(this.domain, 'OP_STEP_LIST_CHANGED', () => {
-            this.setOpStepListGridData(this.domain.workInstructions.opListGridData);
+        this.subscribeToEventQueueService(this.domain, 'OP_STEP_LIST_CHANGED', (fromChangeEvent?) => {
+            if(fromChangeEvent.payload == true){
+                this.setOpStepListGridData(this.domain.workInstructions.opListGridData, true);
+            }else{
+                this.setOpStepListGridData(this.domain.workInstructions.opListGridData, false);
+            }
         } );
 
 
@@ -502,21 +506,27 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         return value && (value === 'T' || value === true);
     }
 
-    setOpStepListGridData(stepList) {
+    setOpStepListGridData(stepList, fromChangeEvent?: boolean) {
         this.opStepListGridData = stepList;
         this.initOpStepListGridData = lodash.cloneDeep(stepList);
         this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
         if (this.opStepListGridData && this.opStepListGridData.length > 0) {
-            this.domain.workInstructions.selectedOperationStepIndex = 0;
-            this.domain.workInstructions.selectedOperationStep = this.opStepListGridData[0];
-            this.selectedStepIndex = 0;
-            this.newRec = 0;
+            if(fromChangeEvent == false || !this.isValidOperationStepIndex(this.domain.workInstructions.selectedOperationStepIndex, this.opStepListGridData.length)){
+                this.domain.workInstructions.selectedOperationStepIndex = 0;
+            }
+            this.domain.workInstructions.selectedOperationStep = this.opStepListGridData[this.domain.workInstructions.selectedOperationStepIndex];
+            this.selectedStepIndex = this.domain.workInstructions.selectedOperationStepIndex;
+            this.newRec = this.domain.workInstructions.selectedOperationStepIndex;
             this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
         } else {
             this.newRec = 0;
             this.selectedStepIndex = 0;
             this.selectedStep = null;
         }
+    }
+
+    isValidOperationStepIndex(selectedOperationStepIndex, gridDataLengh): boolean {
+        return !isNullOrUndefined(selectedOperationStepIndex) && selectedOperationStepIndex >= 0 && selectedOperationStepIndex < gridDataLengh;
     }
 
     activate() {

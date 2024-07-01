@@ -1168,8 +1168,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         plist.push(p);
         p = this.requireTextValidation( this.ipType, rows );
         plist.push(p);
-        // p = this.requirePassFailValidation( this, rows );
-        // plist.push(p);
+        p = this.requirePassFailValidation( this, rows );
+        plist.push(p);
         // p = this.measurementsValidation( this, rows );
         // plist.push(p);
         p = this.duplicateSnCheckValidation( this );

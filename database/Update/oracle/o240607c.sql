@@ -2,9 +2,9 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 01/18/2024
-   versions: 10.18
-   issue: 2059249
+   date: 06/07/2024
+   versions: 10.18.2
+   issue: 2158573
    desc:  script to add indexes
 
 */
@@ -21,8 +21,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
   PRAGMA EXCEPTION_INIT(duplicate_keys_found, -1452);
 BEGIN
-  filename := 'o240118h';
-  res := update_begin_step(filename, '10.18');
+  filename := 'o240607c';
+  res := update_begin_step(filename, '10.18.2');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));
