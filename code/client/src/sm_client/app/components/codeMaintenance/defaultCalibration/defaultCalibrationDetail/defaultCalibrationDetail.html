@@ -52,7 +52,7 @@
             </div>
             <div class="col-md-4">
                 <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DISPLAY_ORDER}}">{{vari[0].DISPLAY_ORDER}}</label>
-                <input type="text" validate-number id="" [disabled]="isScreenReadOnly"  [(ngModel)]="critRecord.critCodeOrder" class="form-control"
+                <input type="text" validate-number id="defaultCriteriaDisplayOrderId" [disabled]="isScreenReadOnly"  [(ngModel)]="critRecord.critCodeOrder" class="form-control"
                     (ngModelChange)="dataChanged()" [ngClass]="{'required-field': drawRedBorder}"  name="" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_local_GT', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:6')"/>
             </div>

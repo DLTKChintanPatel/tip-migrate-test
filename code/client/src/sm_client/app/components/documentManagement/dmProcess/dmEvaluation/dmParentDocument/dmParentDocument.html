@@ -371,7 +371,7 @@
 <ng-template #keyWordViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!screenIsViewOnly" class="fa fa-ellipsis-v absolute-icon-middle-right"
+        <i *ngIf="!screenIsViewOnly || keywordEditable" class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openKeyword()"></i>
     </div>
 </ng-template>
@@ -381,7 +381,7 @@
         <dx-text-box [value]="options.data.keyword"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="keywordChanged($event)">
         </dx-text-box>
-        <i *ngIf="!screenIsViewOnly" class="fa fa-ellipsis-v absolute-icon-middle-right"
+        <i *ngIf="!screenIsViewOnly || keywordEditable" class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openKeyword()"></i>
     </div>
 </ng-template>

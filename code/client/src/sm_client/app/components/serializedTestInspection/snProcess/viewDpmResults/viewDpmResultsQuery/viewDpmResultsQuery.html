@@ -85,8 +85,9 @@
                         type="date"
                         [cssClassMap]="{'form-control': true}"
                         (onFocusIn)="helpModalListener(vari[0].DATE_CALCULATED_FROM, 'Date_Calculated', '7f7da27e4f25c5174ec84caf803784d50f93576861f34d28799b159321bd7be4:7')"
-                    >
-                    </tip-date-field>
+                        [elementId]="'viewDpmResultsQueryDateCalculatedFromElementId'"
+                        [inputId]="'viewDpmResultsQueryDateCalculatedFromInputId'"
+                    ></tip-date-field>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -100,9 +101,10 @@
                         max="9999-12-31"
                         type="date"
                         [cssClassMap]="{'form-control': true}"
-                        (onFocusIn)="helpModalListener(vari[0].DATE_CALCULATED_TO, 'Date_Calculated', '7f7da27e4f25c5174ec84caf803784d50f93576861f34d28799b159321bd7be4:8')"               
-                    >
-                    </tip-date-field>
+                        (onFocusIn)="helpModalListener(vari[0].DATE_CALCULATED_TO, 'Date_Calculated', '7f7da27e4f25c5174ec84caf803784d50f93576861f34d28799b159321bd7be4:8')"
+                        [elementId]="'viewDpmResultsQueryDateCalculatedToElementId'"
+                        [inputId]="'viewDpmResultsQueryDateCalculatedToInputId'"
+                    ></tip-date-field>
                 </div>
             </div>
             <div class="row margin-btn-rows">

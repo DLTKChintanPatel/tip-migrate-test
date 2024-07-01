@@ -71,14 +71,9 @@
 </div>
 
 <tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
-<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]">
-</tip-info-drill-down>
 
 <tip-program-find-form [lang]="vari[0]" *ngIf="programCodeFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)" >
 </tip-program-find-form>
-
-<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)" >
-</tip-login-id-find-form>
 
 <tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)" >
 </tip-part-number-find-form>
@@ -90,14 +85,6 @@
 </tip-part-group-find-form>
 
 
-<tip-product-group-find-form [lang]="vari[0]" *ngIf="productGroupFindForm.componentLoaded" (onOkClicked)="productGroupFindFormGridClickOK($event)">
-</tip-product-group-find-form>
-
-
-<tip-product-sub-group-find-form [lang]="vari[0]" *ngIf="productSubGroupFindForm.componentLoaded" (onOkClicked)="productSubGroupFindFormGridClickOK($event)">
-</tip-product-sub-group-find-form>
-
-
 <tip-project-find-form [lang]="vari[0]" *ngIf="projectFindForm.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)">
 </tip-project-find-form>
 
@@ -106,19 +93,6 @@
 
 <tip-work-center-find-form [lang]="vari[0]" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)">
 </tip-work-center-find-form>
-
-
-<tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)">
-</tip-customer-find-form>
-
-<tip-alternate-part-find-form [lang]="vari[0]" *ngIf="alternatePartFindForm.componentLoaded" (onOkClicked)="alternatePartGridClickOK($event)">
-</tip-alternate-part-find-form>
-
-<tip-part-criticality-find-form [lang]="vari[0]" *ngIf="partCriticalityCodeFindForm.componentLoaded" (onOkClicked)="partCriticalityFindFormGridClickOK($event)">
-</tip-part-criticality-find-form>
-
-<tip-fracas-identifier-find-form [lang]="vari[0]" *ngIf="fracasIndentifierFindForm.componentLoaded" (onOkClicked)="fracasIdentifierFindFormGridClickOK($event)">
-</tip-fracas-identifier-find-form>
 
 <tip-warehouse-find-form [lang]="vari[0]" *ngIf="warehouseFindForm.componentLoaded" (onOkClicked)="warehouseFindFormGridClickOK($event)">
 </tip-warehouse-find-form>

@@ -254,7 +254,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgVendorSites.setCountry(vendorSitesObject.get("AddressCountryRegionISOCode").asText());
         stgVendorSites.setContact1Phone(vendorSitesObject.get("PrimaryPhoneNumber").asText());
         stgVendorSites.setContact1Email(vendorSitesObject.get("PrimaryEmailAddress").asText());
-        stgVendorSites.setvName2(vendorSitesObject.get("VendorSearchName").asText());
+        stgVendorSites.setVName2(vendorSitesObject.get("VendorSearchName").asText());
         stgVendorSites.setSiteCode(vendorSitesObject.get("AddressDescription").asText());
         stgVendorSites.setUseForReports("F");
 

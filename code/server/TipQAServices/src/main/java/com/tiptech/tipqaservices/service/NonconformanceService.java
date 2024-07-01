@@ -69,6 +69,7 @@ import com.tiptech.tipqadatamodel.dto.NcCaCoLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCaCoLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcKeyTaskDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDataDTO;
@@ -3222,6 +3223,7 @@ public class NonconformanceService {
         String newNcRev = StringHelper.IncRevLetter(fetched.getNcRev());
         fetched.setNcStatus(newNcStatus);
         fetched.setNcRev(newNcRev);
+        fetched.setPartExtendedCost(fetched.getNcQtyNc().multiply(fetched.getNcPnCost()));
         String whoResp = null;
 
 
@@ -9816,5 +9818,13 @@ public class NonconformanceService {
             return false;
         }
         return !codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit, "NC");
+    }
+
+    public NcKeyTaskDataResponseDTO getNcKeyTaskEditValue(BaseRequestDTO req) {
+        NcKeyTaskDataResponseDTO response = new NcKeyTaskDataResponseDTO();
+        response.setNcKeyTask(nonconformanceDAO.getAllowEditKeyTaskData(userInfo.getLoginId(), req.getBusinessUnit())
+                .stream().filter(keyTaskEdit -> "T".equals(keyTaskEdit))
+                .findAny().orElse("F"));
+        return response;
     }
 }
