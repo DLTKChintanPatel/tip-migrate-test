@@ -87,6 +87,7 @@ import com.tiptech.tipqaservices.dto.FindFormCountryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDispositionResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormIpCommonCriteriaResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormIpTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormLoginIdResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormModelNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormNCResponseDTO;
@@ -110,6 +111,7 @@ import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.InspectTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
@@ -424,7 +426,7 @@ public class LookupController {
         FracasIdentifierListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"AMfrmAmType472", "AMfrmAMAudit384", "MDfrmFracasIdentifier953", "CHfrmChType506", "CHfrmChProcess502", "CAfrmCaType416",
-        "CAfrmCaProcess1", "DMtsEvaluation659", "NCfrmNcType372","NCfrmNcProcess65"};
+        "CAfrmCaProcess1", "DMtsEvaluation659", "NCfrmNcType372","NCfrmNcProcess65", "SFEfrmSfeWorkInstructions822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -1467,6 +1469,20 @@ public class LookupController {
             logger.error(e.getMessage(), e);
             response = new FindCustomElementsResponseDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/find/getIpTypeList", method = RequestMethod.PUT)
+    public InspectTypeListResponseDTO getIpTypeList(@RequestBody FindFormIpTypeRequestDTO request) {
+        InspectTypeListResponseDTO response = new InspectTypeListResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = lookupService.getIpTypeList(request);
+            }
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
         }
         return response;
     }

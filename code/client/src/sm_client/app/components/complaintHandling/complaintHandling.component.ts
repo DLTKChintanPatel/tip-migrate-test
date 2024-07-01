@@ -1827,8 +1827,8 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         }
     }
 
-    cancelCreationUnlock(self: any): void {
-        self.unlockCh(self.domain.lockedChsn, false);
+    cancelCreationUnlock(): void {
+        this.unlockCh(this.domain.lockedChsn, false);
     }
 
     canClickDone(): boolean {

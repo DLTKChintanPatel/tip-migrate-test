@@ -2632,7 +2632,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.append(" FAX, ");
         sql.append(" WWW, ");
         sql.append(" PURCHASING_SITE_FLAG, ");
-        sql.append(" END_DATE_ACTIVE FROM ");
+        sql.append(" END_DATE_ACTIVE, ");
+        sql.append(" V_NAME_2 FROM ");
         sql.append(viewName);
         sql.append(" WHERE ( UPPER(ORG_ID) IN :operatingUnits OR  UPPER(ORG_ID) is NULL ) ");
         sql.append(" AND (LAST_UPDATE_DATE > :lastRan ) ");
@@ -2714,6 +2715,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     vendorSites.setPhone((String) queryResult[16]);
                     vendorSites.setFax((String) queryResult[17]);
                     vendorSites.setWww((String) queryResult[18]);
+                    vendorSites.setVName2((String) queryResult[21]);
                     vendorSites.setUseForReports("F");
                     vendorSites.setHostSiteId(vendorSiteId.toString());
 
@@ -4093,7 +4095,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
 
                     if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
-                        Boolean viewVersionMatchDeletionView = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, deletionViewName);
+                        Boolean viewVersionMatchDeletionView = isViewVersionMatch(sessionFactoryORA, deletionViewName, lastRan, agentInfo, manifestViewVersion);
                         if (!viewVersionMatchDeletionView) {
                             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing agent Warning: " + deletionViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
                         }

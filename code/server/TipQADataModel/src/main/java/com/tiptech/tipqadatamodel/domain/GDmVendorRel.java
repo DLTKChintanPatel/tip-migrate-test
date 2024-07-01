@@ -51,6 +51,18 @@ public class GDmVendorRel  extends DomainBase {
        this.dateModified = dateModified;
        this.dmsnBusinessUnit = dmsnBusinessUnit;
     }
+
+    public GDmVendorRel(long GDmVendorRelPk, long dmsn, String supplier, String siteCode, String businessUnit, String whoModified, Date dateModified, String dmsnBusinessUnit, String notification) {
+        this.GDmVendorRelPk = GDmVendorRelPk;
+        this.dmsn = dmsn;
+        this.supplier = supplier;
+        this.siteCode = siteCode;
+        this.businessUnit = businessUnit;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
+        this.dmsnBusinessUnit = dmsnBusinessUnit;
+        this.notification = notification;
+    }
    
     public long getGDmVendorRelPk() {
         return this.GDmVendorRelPk;
