@@ -676,7 +676,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isRequired":               this.domain.riSetup.programValidate == 'V',
                 "drawRedBorder":            this.domain.drawRedBorderRiIdent['programCode'],
                 "dataSource":               this.inspectionParams,
-                "maxlength":                255,
+                "maxlength":                20,
                 "bindValue":                "programCode",
                 "ngChangeEvent":            this.valueChanged.bind(this),
                 "isLockIconVisible":        false,
