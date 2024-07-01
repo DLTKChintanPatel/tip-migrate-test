@@ -1,13 +1,11 @@
 // LINT_TAG A6377CAE899B75239BD799080DBE6DFCDB8628C330199106E23FB840EA57F4E3
 'use strict';
 import { Injectable } from '@angular/core';
-import DataSource from 'devextreme/data/data_source';
 import $log from 'hlog';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { SfePwadmin } from '../../../common/dataservice/domain/sfePwadmin.model';
-import { RoutingDataResponseDTO } from '../../../common/dataservice/dto/routingDataResponseDTO.model';
 export type MdRoutingDomainEventType = "ROUTING_CHANGED" | "ROUTING_CHANGED_AND_GRID_UPDATED" | "ROUTING_CREATE" | "ROUTING_SAVE";
-const AP = new WeakMap();
+
 @Injectable({
     providedIn: 'root',
 })
@@ -32,6 +30,7 @@ export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType,
     isRouteReadOnly: boolean;
     isNew: boolean;
     userData: any;
+    businessUnit: string;
 
     constructor () {
         super();
@@ -39,7 +38,6 @@ export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType,
     }
 
     clear () {
-        AP.set( this, {} );
         this.active = true;
         this.mapSource = {};
         this.memoMap = new Map();
@@ -55,12 +53,8 @@ export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType,
         this.emptyHeader();
     }
 
-    dumpToLog () {
-        $log.info( 'mdRoutingDomainDomain ', AP.get( this ) );
-    }
-
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.businessUnit = userData.businessUnit;
     }
 
     setUserData(userData: any) {
@@ -68,7 +62,7 @@ export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType,
     }
 
     shouldClear(userData: any): boolean {
-        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
+        return (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     emptyHeader() {
