@@ -1627,7 +1627,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isRequired":               this.domain.riSetup.programValidate == 'V',
                 "drawRedBorder":            this.domain.drawRedBorderRiIdent['programCode'],
                 "dataSource":               this.domain.modifiedRiIdentRec.riRecord,
-                "maxlength":                255,
+                "maxlength":                20,
                 "bindValue":                "programCode",
                 "ngChangeEvent":            this.valueChanged.bind(this),
                 "isLockIconVisible":        false,

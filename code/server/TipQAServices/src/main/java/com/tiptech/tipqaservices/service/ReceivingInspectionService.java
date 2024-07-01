@@ -4169,7 +4169,7 @@ public class ReceivingInspectionService {
     }
 
     private Map<String, String[]> validateRiRecord(Session session, RiRecord rec, RiSetup riSetup, List<String> warningsAccepted, boolean isFromNC, boolean isFromInterface) throws Throwable {
-        return validateRiRecord(session, rec, riSetup, warningsAccepted, isFromNC, isFromInterface,false);
+        return validateRiRecord(session, rec, riSetup, warningsAccepted, isFromNC, isFromInterface, false);
     }
 
     private Map<String, String[]> validateRiRecord(Session session, RiRecord rec, RiSetup riSetup, List<String> warningsAccepted, boolean isFromNC, boolean isFromInterface, boolean isFromRiMaint) throws Throwable {
