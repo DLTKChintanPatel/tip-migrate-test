@@ -144,6 +144,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
 
     changeRecordTo(record) {
         this.record = record ? lodash.cloneDeep(record) : {};
+        this.setAccess();
     }
 
     setAccess() {
