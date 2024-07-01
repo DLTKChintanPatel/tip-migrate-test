@@ -1229,7 +1229,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     }
 
                     if (this.domain.dmData.dmRecord.dmStatus == "WE") {
-                        this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+                        this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {}, { "reload": true});
                     } else if (this.domain.dmData.dmRecord.dmStatus == "WA") {
                         this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmapprovals', {});
                     } else if (this.domain.dmData.dmRecord.dmStatus == "WR") {
@@ -1296,6 +1296,10 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         return disable;
     }
 
+    shouldDisableUpdateBtnForCurrentTab() {
+        return !(this.stateCurrentNameIncludes("dmevaluation") || this.stateCurrentNameIncludes("dmapprovals") || this.stateCurrentNameIncludes("dmrelease"))
+    }
+
     updateDisable(): boolean {
         let disable = false;
         if (this.stateCurrentNameIncludes("dmreleaseddocument")) {
@@ -1303,7 +1307,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         } else if (this.domain.lockedByOther) {
             disable = true;
         } else if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess()) {
-            if (!this.stateCurrentNameIncludes("dmrelease")) {
+            if(this.shouldDisableUpdateBtnForCurrentTab()) {
                 disable = true;
             }
             if (this.domain.dmData.dmRecord.dmStatus != "REL") {
