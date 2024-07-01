@@ -81,7 +81,7 @@ export class AmCommonCriteria extends AmCommonCriteriaCommonController implement
                 "memoText":            this.domain.memoText,
                 "memoTextEdited":      this.domain.memoTextEdited,
                 "isDeleting":          isReactivating == true ? false : true,
-                "histReactivate":      isReactivating == true ? 'Y' : this.domain.histReactivate
+                "histReactivate":      isReactivating == true ? 'T' : this.domain.histReactivate
             };
             this.amCommonCriteriaService.deleteAmCommonCriteria( params ).subscribe( data => {
                 if ( data.message ) {

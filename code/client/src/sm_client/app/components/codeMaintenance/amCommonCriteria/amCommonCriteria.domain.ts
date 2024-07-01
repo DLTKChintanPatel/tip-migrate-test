@@ -130,6 +130,7 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
     clearFlags() {
         this.recordEdited = false;
         this.newRecord = false;
+        this.histReactivate = 'F';
     }
 
     getNewRecord(userData: any) {

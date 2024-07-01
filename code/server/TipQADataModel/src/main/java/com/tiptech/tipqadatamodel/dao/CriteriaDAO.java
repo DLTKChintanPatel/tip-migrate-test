@@ -1252,7 +1252,7 @@ public class CriteriaDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createSQLQuery(sb.toString());
         query.setParameterList("businessUnitList", businessUnits);
-        if(!isNullorEmpty(RStatus)){
+        if(!queryActiveInactive && !isNullorEmpty(RStatus)){
             query.setParameter("RStatus", RStatus);
         }
 
