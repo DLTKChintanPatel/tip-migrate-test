@@ -6321,6 +6321,7 @@ public class NotificationTemplateService {
         if (!isNullorEmpty(text) && text.contains("<br>") && "<br>".equals(text.substring(0,4))) {
             text = text.replaceFirst("<br>","");
         }
+        // We are replacing all <p> tags as <br> tags later. <p><br> will become 2 <br> tags consecutively. That's why first <p> tag before <br> should be removed
         if (!isNullorEmpty(text) && text.contains("<p><br>")) {
             text = text.replaceAll("<p><br>","<br>");
         }
