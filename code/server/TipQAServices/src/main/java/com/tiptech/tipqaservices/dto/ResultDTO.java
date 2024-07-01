@@ -13,6 +13,8 @@ import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
+import java.util.List;
+import com.tiptech.tipqadatamodel.domain.DmNotifications;
 
 /**
  *
@@ -26,6 +28,7 @@ public class ResultDTO extends BaseDTO {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private String revisedBy;
+    private List<DmNotifications> dmNotifications;
 
     public ResultDTO() {
     }
@@ -60,5 +63,13 @@ public class ResultDTO extends BaseDTO {
 
     public void setRevisedBy(String revisedBy) {
         this.revisedBy = revisedBy;
+    }
+
+    public List<DmNotifications> getDmNotifications() {
+        return dmNotifications;
+    }
+
+    public void setDmNotifications(List<DmNotifications> dmNotifications) {
+        this.dmNotifications = dmNotifications;
     }
 }

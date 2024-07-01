@@ -275,13 +275,22 @@
                         <div>
                             <fieldset class="scheduler-border">
                                 <div class="col-xs-12"> 
-                                    <input type="radio" value="PP" [(ngModel)]="domain.ncType.pieceCostUsed" id="WA" [disabled]="screenIsViewOnly || domain.ncType.enablePartCostEvaluation != 'T'"
-                                    (ngModelChange)="domain.setEditedNcType('pieceCostUsed', domain.ncType.pieceCostUsed)"
-                                    (focus)="helpModalListener(vari[0].NCTYPE_PIECE_COST_USED_PP, 'Part_Cost_Evaluation', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:34')">
+                                    <input type="radio"
+                                        value="PP" 
+                                        [(ngModel)]="domain.ncType.pieceCostUsed" 
+                                        id="partCostId" 
+                                        [disabled]="screenIsViewOnly || domain.ncType.enablePartCostEvaluation != 'T'"
+                                        (ngModelChange)="domain.setEditedNcType('pieceCostUsed', domain.ncType.pieceCostUsed)"
+                                        (focus)="helpModalListener(vari[0].NCTYPE_PIECE_COST_USED_PP, 'Part_Cost_Evaluation', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:34')">
                                     <label class="ng-binding">{{vari[0].NCTYPE_PIECE_COST_USED_PP}}</label>
-                                    <input type="radio" value="TP" [(ngModel)]="domain.ncType.pieceCostUsed" id="WCL" [disabled]="screenIsViewOnly || domain.ncType.enablePartCostEvaluation != 'T'"
-                                    (ngModelChange)="domain.setEditedNcType('pieceCostUsed', domain.ncType.pieceCostUsed)"
-                                    (focus)="helpModalListener(vari[0].NCTYPE_PIECE_COST_USED_TP, 'Part_Cost_Evaluation', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:35')" >
+                                    <input 
+                                        type="radio" 
+                                        value="TP" 
+                                        [(ngModel)]="domain.ncType.pieceCostUsed" 
+                                        id="pieceCostId" 
+                                        [disabled]="screenIsViewOnly || domain.ncType.enablePartCostEvaluation != 'T'"
+                                        (ngModelChange)="domain.setEditedNcType('pieceCostUsed', domain.ncType.pieceCostUsed)"
+                                        (focus)="helpModalListener(vari[0].NCTYPE_PIECE_COST_USED_TP, 'Part_Cost_Evaluation', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:35')" >
                                     <label class="ng-binding">{{vari[0].NCTYPE_PIECE_COST_USED_TP}}</label>
                                 </div>
                             </fieldset>

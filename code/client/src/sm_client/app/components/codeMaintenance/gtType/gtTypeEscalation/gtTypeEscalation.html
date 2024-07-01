@@ -116,8 +116,8 @@
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <div class="active-box" style="display: inline-block;">
-                                <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                [disabled]="domain.screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtType.sendWarnDirectToEscid"
+                                <input type="checkbox" id="sendWarningEmailCheckId" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                    [disabled]="domain.screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtType.sendWarnDirectToEscid"
                                     (ngModelChange)="domain.setEditedGTType('sendWarnDirectToEscid', domain.gtType.sendWarnDirectToEscid);" 
                                     (focus)="helpModalListener(vari[0].SEND_WARNING_EMAIL_DIRECTLY_TO_ESC_ID, 'Send_Warning_Email_Directly_To_Esc_ID', 'dec28a9f9b90bba893b3e917f4506727988e439ee2f2105a68f751b26064a341:8')" />
                             </div>{{vari[0].SEND_WARNING_EMAIL_DIRECTLY_TO_ESC_ID}}
@@ -137,7 +137,7 @@
                             <div class="col-md-6 col-sm-6">
                                 <label>
                                     <div class="active-box" style="display: inline-block;">
-                                        <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                        <input type="checkbox" id="ccPrimaryCheckId" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         [disabled]="domain.screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                             [(ngModel)]="domain.gtType.ccPrimaryLocationContact" (ngModelChange)="domain.setEditedGTType('ccPrimaryLocationContact', domain.gtType.ccPrimaryLocationContact);" 
                                             (focus)="helpModalListener(vari[0].CC_PRIMARY_LOCATION_CONTACT, 'Stock_Room_Contact', 'dec28a9f9b90bba893b3e917f4506727988e439ee2f2105a68f751b26064a341:9')" />
@@ -153,7 +153,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6"> <label>
                                     <div class="active-box" style="display: inline-block;">
-                                        <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                        <input type="checkbox" id="ccSecondaryCheckId" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         [disabled]="domain.screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                             [(ngModel)]="domain.gtType.ccSecondaryLocationContact" (ngModelChange)="domain.setEditedGTType('ccSecondaryLocationContact', domain.gtType.ccSecondaryLocationContact);"
                                             (focus)="helpModalListener(vari[0].CC_SECONDARY_LOCATION_CONTACT, 'Stock_Room_Contact', 'dec28a9f9b90bba893b3e917f4506727988e439ee2f2105a68f751b26064a341:10')" />
@@ -171,7 +171,7 @@
                             <div class="col-md-6 col-sm-6">
                                 <label>
                                     <div class="active-box" style="display: inline-block;">
-                                        <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                        <input type="checkbox" id="ccAlterCheckId" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         [disabled]="domain.screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                             [(ngModel)]="domain.gtType.ccAlternateLocationContact" (ngModelChange)="domain.setEditedGTType('ccAlternateLocationContact', domain.gtType.ccAlternateLocationContact);"
                                             (focus)="helpModalListener(vari[0].CC_ALTER_LOCATION_CONTACT, 'Stock_Room_Contact', 'dec28a9f9b90bba893b3e917f4506727988e439ee2f2105a68f751b26064a341:11')" />
@@ -198,7 +198,7 @@
                             <div class="col-md-12 col-sm-6">
                                 <label>
                                     <div class="active-box" style="display: inline-block;">
-                                        <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                        <input type="checkbox" id="clearDateNextCalCheckId" class="ng-pristine ng-untouched ng-valid ng-empty"
                                             [disabled]="domain.screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                             [(ngModel)]="domain.gtType.clearCalEscDue" (ngModelChange)="domain.setEditedGTType('clearCalEscDue', domain.gtType.clearCalEscDue);"
                                             (focus)="helpModalListener(vari[0].CLEAR_DATE_NEST_CAL_OM_CAL_DUE_TO_INACTIVE, 'Inactive_Tools_GB', 'dec28a9f9b90bba893b3e917f4506727988e439ee2f2105a68f751b26064a341:12')" />
@@ -216,7 +216,7 @@
                             <div class="col-md-12 col-sm-12">
                                 <label>
                                     <div class="active-box" style="display: inline-block;">
-                                        <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                        <input type="checkbox" id="clearDateNextTransactCheckId" class="ng-pristine ng-untouched ng-valid ng-empty"
                                             [disabled]="domain.screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                             [(ngModel)]="domain.gtType.clearTransEscDue" (ngModelChange)="domain.setEditedGTType('clearTransEscDue', domain.gtType.clearTransEscDue);"
                                             (focus)="helpModalListener(vari[0].CLEAR_NEXT_TRANSACT_ESC_DUE_TO_INACTIVE, 'Inactive_Tools_GB', 'dec28a9f9b90bba893b3e917f4506727988e439ee2f2105a68f751b26064a341:13')" />

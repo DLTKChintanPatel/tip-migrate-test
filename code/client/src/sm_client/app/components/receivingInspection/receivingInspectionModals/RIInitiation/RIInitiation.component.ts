@@ -222,8 +222,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         }
         if (promise) {
             promise.then( () => {
-                this.updateSiteCode();
                 this.setInspectParams();
+                this.updateSiteCode();
                 this.getDefaultUIConfig();
                 this.initUISortingOptions();
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
@@ -241,8 +241,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 this.originalTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
             });
         } else {
-            this.updateSiteCode();
             this.setInspectParams();
+            this.updateSiteCode();
             this.getDefaultUIConfig();
             this.initUISortingOptions();
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
