@@ -672,7 +672,8 @@ public class NonconformanceListService {
                         joins.add(join);
                     }
                     if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_MEMO_TEXT ")) {
-                        String join = " LEFT JOIN ( SELECT NC_TASK_PLAN.NCSN, NC_TASK_PLAN.TASK_PLAN_MTSN, NC_TASK_PLAN.RESULT_MTSN, NC_TASK_PLAN.NC_LETTER, NC_TASK_PLAN.BUSINESS_UNIT FROM NC_TASK_PLAN) NCT ON NCLINE.NCSN = NCT.NCSN AND NCLINE.NC_LETTER = NCT.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCT.BUSINESS_UNIT" +
+                        String join = " LEFT JOIN ( SELECT NC_TASK_PLAN.NCSN, NC_TASK_PLAN.TASK_PLAN_MTSN, NC_TASK_PLAN.RESULT_MTSN, NC_TASK_PLAN.NC_LETTER, NC_TASK_PLAN.BUSINESS_UNIT FROM NC_TASK_PLAN) NCT " +
+                                " ON NCLINE.NCSN = NCT.NCSN AND NCLINE.NC_LETTER = NCT.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCT.BUSINESS_UNIT" +
                                 " LEFT JOIN NC_MEMO_TEXT NC_MEMO_TEXT ON " +
                                 " NC_MEMO_TEXT.R_STATUS = 'A' " +
                                 " AND NC_MEMO_TEXT.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT" +
