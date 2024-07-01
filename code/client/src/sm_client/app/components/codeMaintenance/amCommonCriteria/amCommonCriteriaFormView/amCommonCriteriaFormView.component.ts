@@ -578,10 +578,16 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                 this.record.maxScore = this.convertToDecimalPlaces( this.record.maxScore );
                 this.populateDescriptionField( this.skillLevelList );
                 this.domain.critCode = this.record.critCode;      
-                this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || record.businessUnit != this.userData.businessUnit || record.rstatus == 'I';
+                this.readOnly = this.isScreenReadonly(record)
                 this.setMemoAndAttachment(); 
             }
         })
+    }
+
+    isScreenReadonly(record: ExtendedAmCommCrit): boolean {
+        return this.domain.isNewRecord() ? false 
+                : (this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) 
+                || record.businessUnit != this.userData.businessUnit || record.rstatus == 'I');
     }
 
     
@@ -606,6 +612,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     }
     
     getCriteriaDetails(): Promise<ExtendedAmCommCrit> {
+        this.domain.queryData.critCode = this.record.critCode;
         return this.getCommonCriteriaList(true).then(critList => {
             if(listNullOrEmpty(critList)) {
                 return null;
@@ -616,7 +623,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     }
 
     overWriteDataWithHistory(historyData: ExtendedAmCommCrit): void {
-        throw new Error('Method not implemented.');
+        this.recordChanged(historyData);
     }
 
     getCritCodeFieldId(): string {
@@ -624,7 +631,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     }
 
     setReactivationFlag(flag: boolean): void {
-        throw new Error('Method not implemented.');
+        this.domain.histReactivate = flag ? 'T' : 'F';
     }
 
     isRecordActive(record: ExtendedAmCommCrit): boolean {

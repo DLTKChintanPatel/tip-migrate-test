@@ -1810,7 +1810,7 @@ public class AuditService {
         GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         List<String> businessUnitList = null;
         if ("T".equals(gBusUnit.getBuIsMasterBu())) {
-            if(req.isUsingChildren()) {
+            if(req.isUsingChildren() || "T".equals(req.getQuerActiveInactive())) {
                 businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
             } else {
                 businessUnitList = new ArrayList<>();
@@ -1845,14 +1845,9 @@ public class AuditService {
                 auditDAO.updateCommonCriteria(saveCrit, true, false, new AmCommCrit());
                 response.setAuditCommonCriteria(auditDAO.getAmCommonCriteria(request.getAuditCommonCriteria().getCritCode(), businessUnitList));
             }
-            //if current record is active
-            else if(amCrit.getRStatus().equals("A")){
-                response.setMessage("DUPLICATE_COMMON_CRITERIA_CODE_EXISTS");
-            }
             else{
-                if(!isNullorEmpty(request.getHistReactivate())){
                     //use history
-                    if(request.getHistReactivate().equals("Y")){
+                    if("T".equals(request.getHistReactivate())){
                         AmCommCrit saveCrit = new AmCommCrit();
                         BeanUtils.copyProperties(amCrit, saveCrit);
                         saveCrit.setCritRev(saveCrit.getCritRev() + 1);
@@ -1876,9 +1871,6 @@ public class AuditService {
                         auditDAO.updateCommonCriteria(saveCrit, false, false, amCrit);
                         response.setAuditCommonCriteria(auditDAO.getAmCommonCriteria(request.getAuditCommonCriteria().getCritCode(), businessUnitList));
                     }
-                }else{
-                   response.setMessage("USE_AM_COMM_HISTORY");
-                }
             }
         }
         else if(request.isIsDeleting()){
@@ -1905,7 +1897,7 @@ public class AuditService {
             saveCrit.setCritDate(dateUtils.getCurrentUTCDate());
             saveCrit.setCritRev(saveCrit.getCritRev() + 1);
 
-            if (!isNullorEmpty(request.getHistReactivate()) && request.getHistReactivate().equals("Y")) {
+            if (!isNullorEmpty(request.getHistReactivate()) && "T".equals(request.getHistReactivate())) {
                 //On reactivation, if criteria has instruction then move it from AM_MEMO_HIST to AM_MEMO_TEXT
                 String memoTextHist = memoService.getMemoText(new MemoRequestDTO("AM", "A",saveCrit.getInstMtsn()),  saveCrit.getBusinessUnit(), true).getMemoHtml();
                 saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), memoTextHist, 0L));
