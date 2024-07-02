@@ -4095,7 +4095,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
 
                     if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
-                        Boolean viewVersionMatchDeletionView = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, deletionViewName);
+                        Boolean viewVersionMatchDeletionView = isViewVersionMatch(sessionFactoryORA, deletionViewName, lastRan, agentInfo, manifestViewVersion);
                         if (!viewVersionMatchDeletionView) {
                             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing agent Warning: " + deletionViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
                         }

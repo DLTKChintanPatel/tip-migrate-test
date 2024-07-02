@@ -274,11 +274,11 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     changeSelectedRow () {
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.tcSelectedRow], false).then(()=>{
-            setTimeout(()=> {
+        setTimeout(() => {
+            dataGrid.selectRows([this.domain.tcSelectedRow], false).then(() => {
                 GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.tcSelectedRow);
-            }, 100);
-        });
+            });
+        }, 0)
     }
 
     getListGridConfig () {
@@ -361,7 +361,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                         "ulRev":    e.key.ulRev,
                         "partDesc": e.key.partDescription
                     });
-                    e.component.selectRows(e.key, true);
+                    e.component.selectRows([e.key], false);
                 }
             }
         };

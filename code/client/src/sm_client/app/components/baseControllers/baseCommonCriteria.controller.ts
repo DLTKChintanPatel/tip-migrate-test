@@ -19,21 +19,17 @@ export class BaseCommonCriteriaController extends BaseComponentController {
                 self.setReactivationFlag(false);
                 return;
             } else {
-                self.setReactivationFlag(true);
                 this.handleValidationMessage(crit, self);
             }
         })
     }
 
     handleValidationMessage(crit: any, self: any): void {
-        if(crit.isActiveRecord) {
-            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('ACTIVE_RI_COMM_CRIT_EXIST'), this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                    self.doFocus(self.getCritCodeFieldId());
-                }
-            })
+        if(self.isRecordActive(crit)) {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('ACTIVE_RI_COMM_CRIT_EXIST'), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('DEACTIVE_RI_COMM_CRIT_EXIST'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('DEACTIVE_RI_COMM_CRIT_EXIST'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {                
+                self.setReactivationFlag(true);
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     self.overWriteDataWithHistory(crit);
                 }
