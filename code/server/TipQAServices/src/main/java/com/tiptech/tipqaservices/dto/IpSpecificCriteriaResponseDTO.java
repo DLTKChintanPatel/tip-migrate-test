@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
+import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
@@ -15,6 +16,7 @@ import java.util.List;
  */
 public class IpSpecificCriteriaResponseDTO extends BaseDTO{
     private List<IpCriteria> ipCriteriaList;
+    private List<IpCriteriaHist> ipCriteriaHistList;
 
     public List<IpCriteria> getIpCriteriaList() {
         return ipCriteriaList;
@@ -23,5 +25,12 @@ public class IpSpecificCriteriaResponseDTO extends BaseDTO{
     public void setIpCriteriaList(List<IpCriteria> ipCriteriaList) {
         this.ipCriteriaList = ipCriteriaList;
     }
-    
+
+    public List<IpCriteriaHist> getIpCriteriaHistList() {
+        return ipCriteriaHistList;
+    }
+
+    public void setIpCriteriaHistList(List<IpCriteriaHist> ipCriteriaHistList) {
+        this.ipCriteriaHistList = ipCriteriaHistList;
+    }
 }
