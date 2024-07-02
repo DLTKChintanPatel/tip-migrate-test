@@ -1675,10 +1675,6 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         this.loadDataOnScreen();
     }
 
-    getCritCodeFieldId(): string {
-        return "critCode";
-    }
-
     setReactivationFlag(flag: boolean): void {
         this.domain.isReactivatingRecord = flag;
     }
