@@ -243,10 +243,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.operationRecord = this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord : {};
         this.requiredToolChanged(false);
         this.isCreatingNewRelation = false;
-        if (this.operationRecord && this.operationRecord.allowEditPieceLevelData) {
-            this.operationRecord.allowEditPieceLevelData = this.operationRecord.allowEditPieceLevelData == 'T' ? true : false;
-        }
-
+        
         this.dateModified = this.operationRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
         this.originalOperationRecord = lodash.cloneDeep( this.operationRecord );
         this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
@@ -410,7 +407,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
         this.operationRecord.commonOperation = "F";
         this.operationRecord.cloneAssociatedSpecInst = "T";
-        this.operationRecord.allowEditPieceLevelData = false;
+        this.operationRecord.allowEditPieceLevelData = "F";
 
         this.operationRecord.planNumber = this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
         && !objectIsEmpty(this.mdManufacturingPlanDomain)
@@ -784,7 +781,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 // angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             } else {
                 if ( this.isDataModified ) {
-                    this.operationRecord.allowEditPieceLevelData = this.operationRecord.allowEditPieceLevelData == false ? "F" : "T";
+                    this.operationRecord.allowEditPieceLevelData = this.operationRecord.allowEditPieceLevelData ? this.operationRecord.allowEditPieceLevelData : "F";
                     this.operationRecord.reqSfeWitness = this.operationRecord.reqSfeWitness ? this.operationRecord.reqSfeWitness : "N";
                     this.operationRecord.operationCode = this.operationRecord.operationCode.toUpperCase();
                     let params = {
@@ -806,7 +803,6 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                         } else {
                             this.updateDmWhereUsedList();
                             this.operationRecord = data.operationRecord;
-                            this.operationRecord.allowEditPieceLevelData = data.operationRecord.allowEditPieceLevelData == 'T' ? true : false;
                             this.dateModified = this.operationRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
                             this.updateOperationCodeGridData();
                             this.requiredToolsList = data.requiredToolsList;
