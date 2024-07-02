@@ -118,7 +118,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_PROCESS", () => {
-			this.process(true);
+			this.process(true, true);
 		});
 
 		if (this.stateParams.reverse) {
@@ -461,7 +461,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         this.ncRecord.attachGrpAppr = attachmentGrp;
     }
 
-    process(canAutoProcess: boolean = false): void {
+    process(canAutoProcess: boolean = false, processButtonPressed: boolean = false): void {
         if (canAutoProcess) {
             let approvedList = [];
             for (let i = 0; i < this.ncApprovalsGridData.length; i++) {
@@ -477,6 +477,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             }
             if (count == 0) {
                 this.processToNextNcStatus();
+            } else {
+                if (processButtonPressed) {
+                    this.warningMessage = this.vari[0].ALL_RECORDS_MUST_BE_APPROVED;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             }
         }
     }
