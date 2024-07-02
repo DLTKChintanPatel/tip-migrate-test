@@ -208,6 +208,9 @@ public class CorrectiveActionReportService {
     @Autowired
     private CommonCodeMaintService commonCodeMaintService;
 
+    @Autowired
+    private DynamicReportService dynamicReportService;
+
     @Transactional
     public ReportResponseDTO generateCorrectiveActionReport(
             CaReportRequestDTO request) throws JRException, IOException, Exception {
@@ -2425,11 +2428,14 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         return memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(mtsn) ? 0 : mtsn), businessUnit);
     }
 
-    private JRBeanCollectionDataSource fillMemoTextForCaLateLetterReport(MemoResponseDTO memo) {
+    private JRBeanCollectionDataSource fillMemoTextForCaLateLetterReport(MemoResponseDTO memo) throws Exception {
         JRBeanCollectionDataSource response = null;
         String memoHtml = StringHelper.filterMemoTextForPdf(memo.getMemoHtml());
         memo.setMemoHtml(memoHtml);
         List<MemoTextForReportDTO> memoTextForReportDtoData = utilService.getMemoTextForReportDTO(memo.getMemoHtml());
+        for (MemoTextForReportDTO memoHtmlTable : memoTextForReportDtoData) {
+            dynamicReportService.createSubReportForHTMLTable(memoHtmlTable.getHtmlTable());
+        }
         if(!memoTextForReportDtoData.isEmpty()){
             response = new JRBeanCollectionDataSource(memoTextForReportDtoData);
         }
