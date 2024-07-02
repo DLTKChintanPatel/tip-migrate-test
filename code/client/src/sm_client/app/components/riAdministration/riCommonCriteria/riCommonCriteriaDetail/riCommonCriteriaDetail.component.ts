@@ -1682,6 +1682,10 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     setReactivationFlag(flag: boolean): void {
         this.domain.isReactivatingRecord = flag;
     }
+
+    isRecordActive(record: ExtendedRiCommCrit): boolean {
+        return record.isActiveRecord;
+    }
 	
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info( "cleanup eventType =" + eventType );
