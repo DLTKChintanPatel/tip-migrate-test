@@ -4914,15 +4914,24 @@ public class InspectionService {
         } else {
             businessUnits = businessUnitService.getBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
         }
-        GetIpCriteriaHistAuditTrailResponseDTO critList = inspectionDAO.getSpecificCriteriaList( request, businessUnits , false);
+        GetIpCriteriaHistAuditTrailResponseDTO critList = inspectionDAO.getSpecificCriteriaList( request, businessUnits , "I".equals(request.getActiveDeactive()) );
         if(!isNull(critList)){
-            for(IpCriteria ipCriteria: critList.getIpCriteriaList()){
-                ipCriteria.setIsInstTextRevised("F");
-                ipCriteria.setIsReviewTextRevised("F");
+            if(critList.getIpCriteriaList() != null && !critList.getIpCriteriaList().isEmpty()) {
+                for(IpCriteria ipCriteria: critList.getIpCriteriaList()){
+                    ipCriteria.setIsInstTextRevised("F");
+                    ipCriteria.setIsReviewTextRevised("F");
+                }
+            }
+
+            if(critList.getIpCriteriaHistList() != null && !critList.getIpCriteriaHistList().isEmpty()) {
+                for(IpCriteriaHist ipCriteriaHist: critList.getIpCriteriaHistList()){
+                    ipCriteriaHist.setIsReviewTextRevised("F");
+                }
             }
         }
 
         response.setIpCriteriaList(critList.getIpCriteriaList());
+        response.setIpCriteriaHistList(critList.getIpCriteriaHistList());
         return response;
     }
 
