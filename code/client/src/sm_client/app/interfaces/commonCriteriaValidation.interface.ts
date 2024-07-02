@@ -3,4 +3,5 @@ export interface CommonCriteriaValidationInterface<T> {
     overWriteDataWithHistory(historyData: T): void;
     getCritCodeFieldId(): string;
     setReactivationFlag(flag: boolean): void;
+    isRecordActive(record: T): boolean;
 }
