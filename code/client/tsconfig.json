@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "allowJs": true,
-    "target": "ES2015",
+    "target": "ES2022",
     "rootDir": "./src",
     "outDir": "./dist",
     "noImplicitAny": false,
@@ -48,7 +48,8 @@
     ],
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": false,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "useDefineForClassFields": false
   },
   "compileOnSave": true,
   "angularCompilerOptions": { 
