@@ -174,6 +174,7 @@ public class ReceivingInspectionRecordReportDTO  extends BaseDTO{
      //CONTRACT_HEADER,CONTRACT_LINE_ITEM,PRIORITY_RATING
     private String finalQry;
     private String modelNumber;
+    private String receiptNum;
 
     public ReceivingInspectionRecordReportDTO() {
     }
@@ -463,7 +464,7 @@ public class ReceivingInspectionRecordReportDTO  extends BaseDTO{
         this.modifiedLast = (String) element[130];
         this.partCriticalityDesc = (String) element[131];
         this.modelNumber = (String) element[132];
-
+        this.receiptNum = (String) element[133];
     }
 
     public BigDecimal getRiRecordPk() {
@@ -1544,5 +1545,13 @@ public class ReceivingInspectionRecordReportDTO  extends BaseDTO{
 
     public void setModelNumber(String modelNumber) {
         this.modelNumber = modelNumber;
+    }
+
+    public String getReceiptNum() {
+        return receiptNum;
+    }
+
+    public void setReceiptNum(String receiptNum) {
+        this.receiptNum = receiptNum;
     }
 }

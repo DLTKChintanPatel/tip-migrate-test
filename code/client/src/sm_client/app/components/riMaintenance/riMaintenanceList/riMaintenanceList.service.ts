@@ -584,6 +584,12 @@ export class RiMaintenanceListService {
             "dataType":  'string',
             "caption":   lang["DATE_SOURCE_INSPECTION_DUE"]
         },
+        {
+            "alignment": 'center',
+            "dataField": 'receiptNum',
+            "dataType":  'string',
+            "caption":   lang["RECEIPT_NUMBER"]
+        }
         ];
         return columns;
     }

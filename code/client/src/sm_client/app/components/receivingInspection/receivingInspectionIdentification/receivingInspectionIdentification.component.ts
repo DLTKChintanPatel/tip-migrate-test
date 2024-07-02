@@ -328,10 +328,11 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 && !this.domain.lookUpUIElementById.get("whoResp").isReadOnly) {
                 this.domain.lookUpUIElementById.get("whoResp").isReadOnly = true;
             }
-            if(!this.isFromRiUIConfig && !this.riParametersDomain.isScreenReadOnly
-                && this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord
-                && this.domain.modifiedRiIdentRec.riRecord.hostOrganization === "TIPQA") {
-                this.domain.lookUpUIElementById.get("receiptNumber").isReadOnly = false;
+            // 2069279: make receipt number editable for HOST_MRP_TYPE==TIPQA
+            if(this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord
+                && this.domain.modifiedRiIdentRec.riRecord.hostMrpType !== "TIPQA"
+            ) {
+                this.domain.lookUpUIElementById.get("receiptNumber").isReadOnly = true;
             }
             if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
                 this.savedManufacturer = this.domain.modifiedRiIdentRec.riRecord.manufacturer;
@@ -724,7 +725,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "elementType":             "input",
                 "displayLabelID":          "RECEIPT_NUMBER",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              this.isFieldsReadOnly,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
