@@ -626,10 +626,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         this.recordChanged(historyData);
     }
 
-    getCritCodeFieldId(): string {
-        return "critCode";
-    }
-
     setReactivationFlag(flag: boolean): void {
         this.domain.histReactivate = flag ? 'T' : 'F';
     }
