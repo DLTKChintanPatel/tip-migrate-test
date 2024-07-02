@@ -497,7 +497,7 @@ export class TraceableElementTransactionsFormViewService {
                 "caption":      lang.DURATION_IN_MINUTES,
                 "cellTemplate": (container, options) => {
                     let cellElement = $(container);
-                    $(container).addClass(this.getTimeLapseCellBackgroundColor(options.data.duration,
+                    cellElement.addClass(this.getTimeLapseCellBackgroundColor(options.data.duration,
                         options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
                     cellElement[0].innerText = options.data.duration || "";
                 }
