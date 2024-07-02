@@ -98,4 +98,5 @@ export interface ReceivingInspectionRecordDTO {
     rStatus?: string;
     wdsProjectDesc?: string;
     purchasingUom?: string;
+    receiptNum?: string;
 }
