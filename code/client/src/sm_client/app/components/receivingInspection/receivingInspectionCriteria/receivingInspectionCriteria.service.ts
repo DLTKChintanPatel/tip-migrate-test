@@ -169,11 +169,11 @@ export  class ReceivingInspectionCriteriaService {
             "caption":      lang['MIN_FOR_CRITERIA_COLUMN'],
             "allowEditing": false,
             "cellTemplate": ( ( container, options ) => {
-                container = $(container);
+                const cellElement = $(container);
                 if (options.data.specMin != null && options.data.minDecimalPrecision != null) {
-                    container[0].innerText = Number(options.data.specMin).toFixed(options.data.minDecimalPrecision);
+                    cellElement[0].innerText = Number(options.data.specMin).toFixed(options.data.minDecimalPrecision);
                 } else {
-                    container[0].innerText = options.data.specMin;
+                    cellElement[0].innerText = options.data.specMin;
                 }
             }),
             "cssClass": 'readonly',
@@ -186,23 +186,23 @@ export  class ReceivingInspectionCriteriaService {
             "caption":      lang['VARIABLE_ACTUAL'],
             "allowEditing": allowEdit,
             "cellTemplate": ( ( container, options ) => {
-                container = $(container);
+                const cellElement = $(container);
                 if(options.data.measure != null && options.data.minDecimalPrecision != null) {
-                    container[0].innerText = Number(options.data.measure).toFixed(options.data.minDecimalPrecision);
+                    cellElement[0].innerText = Number(options.data.measure).toFixed(options.data.minDecimalPrecision);
                 } else {
-                    container[0].innerText = options.data.measure;
+                    cellElement[0].innerText = options.data.measure;
                 }
                 if(options.data.measurementType == 'A') {
-                    container.prop('readonly', true);
+                    $(container).prop('readonly', 'true');
                 }
                 if(options.data.measure !== null && options.data.measure !== undefined && !options.data.isMeasurementFailed) {
-                    container.addClass('tip-green-background')
+                    cellElement.addClass('tip-green-background')
                 } else if (options.data.measure !== null && options.data.measure !== undefined  && options.data.isMeasurementFailed) {
-                    container.addClass('tip-red-background');
+                    cellElement.addClass('tip-red-background');
                 }
                 if(options.data.measurementType == "V" && options.data.toleranceType == "P" && (options.data.charDimProperties != null && options.data.charDimProperties != '')) {
                 var inspect = $('<i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openRecordMeasurementPopUp(options.rowIndex)"></i>');
-                container.append(inspect);
+                cellElement.append(inspect);
                 }
             }), 
         },
@@ -213,11 +213,11 @@ export  class ReceivingInspectionCriteriaService {
             "caption":      lang['MAX_FOR_CRITERIA_COLUMN'],
             "allowEditing": false,
             "cellTemplate": ( ( container, options ) => {
-                container = $(container);
+                const cellElement = $(container);
                 if (options.data.specMax != null && options.data.minDecimalPrecision != null) {
-                    container[0].innerText = Number(options.data.specMax).toFixed(options.data.minDecimalPrecision);
+                    cellElement[0].innerText = Number(options.data.specMax).toFixed(options.data.minDecimalPrecision);
                 } else {
-                    container[0].innerText = options.data.specMax;
+                    cellElement[0].innerText = options.data.specMax;
                 }
             }),
             "cssClass": 'readonly',
@@ -228,11 +228,11 @@ export  class ReceivingInspectionCriteriaService {
             "dataField":    'passQty',
             "caption":      lang['PASS_QUANTITY'],
             "cellTemplate": ( ( container, options ) => {
-                container = $(container);
+                const cellElement = $(container);
                 if (this.shouldShowPassFailQty(options, riCriteriaListData)) {
-                    container[0].innerText = options.data.passQty;
+                    cellElement[0].innerText = options.data.passQty;
                 } else {
-                    container[0].innerText = '';
+                    cellElement[0].innerText = '';
                 }
             }),
             "editorOptions": {
@@ -246,11 +246,11 @@ export  class ReceivingInspectionCriteriaService {
             "dataField":    'failQty',
             "caption":      lang['FAIL_QUANTITY'],
             "cellTemplate": ( ( container, options ) => {
-                container = $(container);
+                const cellElement = $(container);
                 if (this.shouldShowPassFailQty(options, riCriteriaListData)) {
-                    container[0].innerText = options.data.failQty;
+                    cellElement[0].innerText = options.data.failQty;
                 } else {
-                    container[0].innerText = '';
+                    cellElement[0].innerText = '';
                 }
             }),
             "editorOptions": {
@@ -272,13 +272,13 @@ export  class ReceivingInspectionCriteriaService {
                 "displayExpr": 'value'
             },
             "cellTemplate": ( ( container, options ) => {
-                container = $(container);
+                const cellElement = $(container);
                 if(options.data.measurementType !== 'V'){
-                    container[0].innerText = options.data.attribute;
+                    cellElement[0].innerText = options.data.attribute;
                     if (options.data.attribute == 'PASS') {
-                        container.addClass('tip-green-background');
+                        cellElement.addClass('tip-green-background');
                     } else if (options.data.attribute == 'FAIL') {
-                        container.addClass('tip-red-background');
+                        cellElement.addClass('tip-red-background');
                     }
                 }
                 
@@ -308,11 +308,11 @@ export  class ReceivingInspectionCriteriaService {
                 }
             },
             "cellTemplate": ( (container, options) => {
-                container = $(container);
+                const cellElement = $(container);
                 if (options.data && ((options.data.sampleSize > 1 && options.data.measurementType == 'A' && this.countRIResultRows(options.data.riResultPk, riCriteriaListData) == 1 && options.data.failQty > 0) || options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
-                    container[0].innerText = options.data.defectCode ? this.calculateCellValueForDefectCode(options.data.defectCode, self.inspectionData) : "";
+                    cellElement[0].innerText = options.data.defectCode ? this.calculateCellValueForDefectCode(options.data.defectCode, self.inspectionData) : "";
                 } else {
-                    container[0].innerText = '';
+                    cellElement[0].innerText = '';
                 }
             }),
             "allowEditing": allowEdit
@@ -551,11 +551,11 @@ export  class ReceivingInspectionCriteriaService {
             "caption":      lang['TARGET'],
             "allowEditing": false,
             "cellTemplate": ( ( container, options ) => {
-                container = $(container);
+                const cellElement = $(container);
                 if (options.data.target != null && options.data.minDecimalPrecision != null) {
-                    container[0].innerText = Number(options.data.target).toFixed(options.data.minDecimalPrecision);
+                    cellElement[0].innerText = Number(options.data.target).toFixed(options.data.minDecimalPrecision);
                 } else {
-                    container[0].innerText = options.data.target;
+                    cellElement[0].innerText = options.data.target;
                 }
             }),
             "cssClass": 'readonly',
@@ -774,16 +774,16 @@ export  class ReceivingInspectionCriteriaService {
                 "dataField":    'measure',
                 "caption":      lang['VARIABLE_ACTUAL'],
                 "cellTemplate": ( container, options ) => {
-                    container = $(container);
+                    const cellElement = $(container);
                     if (options.data.measure != null && options.data.minDecimalPrecision != null) {
-                        container[0].innerText = Number(options.data.measure).toFixed(options.data.minDecimalPrecision);
+                        cellElement[0].innerText = Number(options.data.measure).toFixed(options.data.minDecimalPrecision);
                     } else {
-                        container[0].innerText = options.data.measure;
+                        cellElement[0].innerText = options.data.measure;
                     }
                     if ( options.data.retrievalMethod == 'Formula' ) {
-                        container.addClass('readonly');
+                        cellElement.addClass('readonly');
                     } else {
-                        container.addClass('tip-yellow-background');
+                        cellElement.addClass('tip-yellow-background');
                     }
                     if (options.data.toleranceMin && options.data.toleranceMax) {
                         if (options.data.measure) {
@@ -792,13 +792,13 @@ export  class ReceivingInspectionCriteriaService {
                             let maxVar = Number(options.data.toleranceMax);
                             if (measureVar >= minVar
                                 && measureVar <= maxVar) {
-                                container.addClass('tip-green-background');
+                                cellElement.addClass('tip-green-background');
                             } else {
-                                container.addClass('tip-red-background');
+                                cellElement.addClass('tip-red-background');
                             }
                         } else  {
                             if (options.data.retrievalMethod != 'Formula') {
-                                container.addClass('tip-yellow-background');
+                                cellElement.addClass('tip-yellow-background');
                             }
                         }
                     }
