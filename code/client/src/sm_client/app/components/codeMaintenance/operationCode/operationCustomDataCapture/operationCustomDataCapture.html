@@ -216,7 +216,7 @@
         </tip-ui-sortable>
 
         <label class="wrap-lablel" style="font-size: large;" attr.title="{{vari[0].PIECE_LEVEL_DATA}}">{{vari[0].PIECE_LEVEL_DATA}}</label>
-        <input id='operationCustomDataCapture9' type="checkbox" [(ngModel)]="operationRecord.allowEditPieceLevelData" style="margin-left: 100px;"  (ngModelChange)="dataModified()" attr.title="{{vari[0].ALLOW_USER_TO_ADD_DELETE_PIECE_LEVEL_DATA_ROW}}" [disabled]="screenIsViewOnly || domain.currentSelectedOperationRecord.allowGroupOpCompletion === 'T' || enableCustomDataCapture != true || disableEditPieceLevelData == true" />
+        <input id='operationCustomDataCapture9' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="operationRecord.allowEditPieceLevelData" style="margin-left: 100px;"  (ngModelChange)="dataModified()" attr.title="{{vari[0].ALLOW_USER_TO_ADD_DELETE_PIECE_LEVEL_DATA_ROW}}" [disabled]="screenIsViewOnly || domain.currentSelectedOperationRecord.allowGroupOpCompletion === 'T' || enableCustomDataCapture != true || disableEditPieceLevelData == true" />
         <label> {{vari[0].ALLOW_USER_TO_ADD_DELETE_PIECE_LEVEL_DATA_ROW}}</label>
         <hr style="margin-top: 0px;"/>
         <div [hidden]="!viewPieceGrid">
@@ -433,9 +433,8 @@
 
 <ng-template #cellnHeaderTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <a (click)="openModalForPieceLevelElements(options.column.dataField)"
-            [value]="customDataCaptureView[i].label"></a> 
-            <i class="fa fa-ellipsis-v pull-right cell-findform" 
+        <a (click)="openModalForPieceLevelElements(options.column.dataField)">{{options.column.caption}}</a> 
+            <i class="glyphicon glyphicon-remove show-pointer" 
             (click)="deleteElementGridClick(options.column.dataField)">
             </i>
     </div>
