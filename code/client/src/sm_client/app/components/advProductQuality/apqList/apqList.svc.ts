@@ -302,13 +302,14 @@ export class ApqListService {
                 "dataType":     'string',
                 "caption":      lang.SCHEDULE_STATUS,
                 "cellTemplate": function ( container, options ) {
-                    container[0].innerText = options.data.scheduleStatus;
+                    let cellElement = $(container);
+                    cellElement[0].innerText = options.data.scheduleStatus;
                     if (options.data.scheduleStatus == 'Yellow') {
-                        container.addClass('tip-yellow-background');
+                        cellElement.addClass('tip-yellow-background');
                     } else if (options.data.scheduleStatus == 'Red') {
-                        container.addClass('tip-red-background');
+                        cellElement.addClass('tip-red-background');
                     } else if (options.data.scheduleStatus == 'Suspended') {
-                        container.addClass('tip-orange-background');
+                        cellElement.addClass('tip-orange-background');
                     }
                 }
             },

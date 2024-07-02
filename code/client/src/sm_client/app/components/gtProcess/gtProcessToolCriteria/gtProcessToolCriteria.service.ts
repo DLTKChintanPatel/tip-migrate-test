@@ -11,6 +11,7 @@ import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { GtProcessToolCriteria } from './gtProcessToolCriteria.component';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { SaveGSkillLevelOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
+import { $injector } from '@uirouter/core';
 
 
 
@@ -106,11 +107,11 @@ export class GtProcessToolCriteriaService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "cellTemplate": ( container, options ) => {
-                    container = $(container);
+                    let cellElement = $(container);
                     if (options.data.specMin != null && options.data.minimumDecimalPrecision != null) {
-                        container[0].innerText = Number(options.data.specMin).toFixed(options.data.minimumDecimalPrecision);
+                        cellElement[0].innerText = Number(options.data.specMin).toFixed(options.data.minimumDecimalPrecision);
                     } else {
-                        container[0].innerText = options.data.specMin;
+                        cellElement[0].innerText = options.data.specMin;
                     }
                 }
             },
@@ -123,11 +124,11 @@ export class GtProcessToolCriteriaService {
                 "cssClass":     'readonly',
                 "dataType": 'number',
                 "cellTemplate": ( container, options ) => {
-                    container = $(container);
+                    let cellElement = $(container);
                     if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
-                        container[0].innerText = Number(options.data.target).toFixed(options.data.minimumDecimalPrecision);
+                        cellElement[0].innerText = Number(options.data.target).toFixed(options.data.minimumDecimalPrecision);
                     } else {
-                        container[0].innerText = options.data.target;
+                        cellElement[0].innerText = options.data.target;
                     }
                 },
             },
@@ -139,11 +140,11 @@ export class GtProcessToolCriteriaService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "cellTemplate": ( container, options ) => {
-                    container = $(container);
+                    let cellElement = $(container);
                     if (options.data.specMax != null && options.data.minimumDecimalPrecision != null) {
-                        container[0].innerText = Number(options.data.specMax).toFixed(options.data.minimumDecimalPrecision);
+                        cellElement[0].innerText = Number(options.data.specMax).toFixed(options.data.minimumDecimalPrecision);
                     } else {
-                        container[0].innerText = options.data.specMax;
+                        cellElement[0].innerText = options.data.specMax;
                     }
                 }
             },
@@ -177,41 +178,41 @@ export class GtProcessToolCriteriaService {
                 "caption":      lang["VARIABLE_ACTUAL"],
                 "dataType":     'string',
                 "cellTemplate": function (container, options) {
-                    container = $(container);
+                    let cellElement = $(container);
                     if (options.data.measure != null && options.data.minimumDecimalPrecision != null) {
-                        container.append(`${Number(options.data.measure).toFixed(options.data.minimumDecimalPrecision)} `);
+                        cellElement.append(`${Number(options.data.measure).toFixed(options.data.minimumDecimalPrecision)} `);
                     } else if (options.data.measure) {
-                        container.append(`${options.data.measure}`);
+                        cellElement.append(`${options.data.measure}`);
                     } else {
-                        container.append(`${""} `);
+                        cellElement.append(`${""} `);
                     }
                     if (options.data.measurementType == "A") {
-                        container.addClass('readonly');
+                        cellElement.addClass('readonly');
                     } else {
                         if (options.data.measure || options.data.measure === 0) {
                             if ((options.data.specMin || options.data.specMin === 0) && (options.data.specMax || options.data.specMax === 0)) {
                                 if ((options.data.measure >= options.data.specMin) && (options.data.measure <= options.data.specMax)) {
-                                      container.addClass('tip-green-background');
+                                    cellElement.addClass('tip-green-background');
                                 } else {
-                                      container.addClass('tip-red-background');
+                                    cellElement.addClass('tip-red-background');
                                 }
                               } else if ((options.data.specMin || options.data.specMin === 0) && !options.data.specMax) {
                                 if ((options.data.measure >= options.data.specMin)) {
-                                    container.addClass('tip-green-background');
+                                    cellElement.addClass('tip-green-background');
                                 } else {
-                                    container.addClass('tip-red-background');
+                                    cellElement.addClass('tip-red-background');
                                 }
                             } else if ((options.data.specMax || options.data.specMax === 0) && !options.data.specMin) {
                                 if ((options.data.measure <= options.data.specMax)) {
-                                    container.addClass('tip-green-background');
+                                    cellElement.addClass('tip-green-background');
                                 } else {
-                                    container.addClass('tip-red-background');
+                                    cellElement.addClass('tip-red-background');
                                 }
                             } else {
-								container.addClass('tip-yellow-background');
+								cellElement.addClass('tip-yellow-background');
                             }
                         } else {
-                            container.addClass('tip-yellow-background');
+                            cellElement.addClass('tip-yellow-background');
                         }
                     }
                 }
@@ -230,17 +231,17 @@ export class GtProcessToolCriteriaService {
                     "displayExpr": 'value'
                 },
                 "cellTemplate": function (container, options) {
-                    container = $(container);
-                    container[0].innerText = options.data.attribute;
+                    let cellElement = $(container);
+                    cellElement[0].innerText = options.data.attribute;
                     if (options.data.measurementType != "A") {
-                        container.addClass('readonly');
+                        cellElement.addClass('readonly');
                     } else {
                         if (options.data.attribute == 'PASS') {
-                            container.addClass('tip-green-background');
+                            cellElement.addClass('tip-green-background');
                         } else if (options.data.attribute == 'FAIL') {
-                            container.addClass('tip-red-background');
+                            cellElement.addClass('tip-red-background');
                         } else {
-                            container.addClass('tip-yellow-background');
+                            cellElement.addClass('tip-yellow-background');
                         }
                     }
                 }
@@ -372,11 +373,11 @@ export class GtProcessToolCriteriaService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "cellTemplate": ( container, options ) => {
-                    container = $(container);
+                    let cellElement = $(container);
                     if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
-                        container[0].innerText = Number(options.data.negativeTolerance).toFixed(options.data.minimumDecimalPrecision);
+                        cellElement[0].innerText = Number(options.data.negativeTolerance).toFixed(options.data.minimumDecimalPrecision);
                     } else {
-                        container[0].innerText = options.data.negativeTolerance;
+                        cellElement[0].innerText = options.data.negativeTolerance;
                     }
                 }
             },
@@ -387,11 +388,11 @@ export class GtProcessToolCriteriaService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "cellTemplate": ( container, options ) => {
-                    container = $(container);
+                    let cellElement = $(container);
                     if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
-                        container[0].innerText = Number(options.data.bilateralTolerance).toFixed(options.data.minimumDecimalPrecision);
+                        cellElement[0].innerText = Number(options.data.bilateralTolerance).toFixed(options.data.minimumDecimalPrecision);
                     } else {
-                        container[0].innerText = options.data.bilateralTolerance;
+                        cellElement[0].innerText = options.data.bilateralTolerance;
                     }
                 }
             },
@@ -402,11 +403,11 @@ export class GtProcessToolCriteriaService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "cellTemplate": ( container, options ) => {
-                    container = $(container);
+                    let cellElement = $(container);
                     if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
-                        container[0].innerText = Number(options.data.positiveTolerance).toFixed(options.data.minimumDecimalPrecision);
+                        cellElement[0].innerText = Number(options.data.positiveTolerance).toFixed(options.data.minimumDecimalPrecision);
                     } else {
-                        container[0].innerText = options.data.positiveTolerance;
+                        cellElement[0].innerText = options.data.positiveTolerance;
                     }
                 }
             },
@@ -415,8 +416,7 @@ export class GtProcessToolCriteriaService {
                 "dataField":    'gdtPrimary',
                 "caption":      lang["GDT"],
                 "cellTemplate": function (cellElement, cellInfo) {
-                    cellElement = $(cellElement);
-                    cellElement.append("<div>" + cellInfo.text + "</div>")
+                    $(cellElement).append("<div>" + cellInfo.text + "</div>")
                         .css("font-family", "verisurfgdt");
                 },
                 "allowEditing": false,
@@ -531,11 +531,11 @@ export class GtProcessToolCriteriaService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "cellTemplate": ( container, options ) => {
-                    container = $(container);
+                    let cellElement = $(container);
                     if (options.data.specMin != null && options.data.minimumDecimalPrecision != null) {
-                        container[0].innerText = Number(options.data.specMin).toFixed(options.data.minimumDecimalPrecision);
+                        cellElement[0].innerText = Number(options.data.specMin).toFixed(options.data.minimumDecimalPrecision);
                     } else {
-                        container[0].innerText = options.data.specMin;
+                        cellElement[0].innerText = options.data.specMin;
                     }
                 }
             },
