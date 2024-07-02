@@ -136,6 +136,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = queryDataCopy.active ? data.ipCriteriaList : data.ipCriteriaHistList;
+                    this.domain.setViewOnly(!queryDataCopy.active);
                     // TWJ-10582 Backend already converts UTC times. convertDataForUI method again converts dates to client's time zone. Removed this code to prevent double conversion.
                     // this.domain.originalGridData.forEach(item =>  this.convertDataForUI(item));
                     this.domain.currentRecordIndex = 0;
