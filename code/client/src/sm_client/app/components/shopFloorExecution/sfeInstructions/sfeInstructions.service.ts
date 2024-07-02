@@ -124,7 +124,7 @@ export class SfeInstructionsService {
                 "caption":      lang["VARIABLE"],
                 "cellTemplate": (container, options) => {
                     let cellElement = $(container);
-                    $(container).addClass(this.getSpcDataEntryCellClass(options.data.variable, element.minimum, element.maximum));
+                    cellElement.addClass(this.getSpcDataEntryCellClass(options.data.variable, element.minimum, element.maximum));
                     cellElement[0].innerText = options.data.variable || "";
                 }
             },
@@ -180,7 +180,7 @@ export class SfeInstructionsService {
                 "caption":      lang["DURATION_IN_MINUTES"],
                 "cellTemplate": (container, options) => {
                     let cellElement = $(container);
-                    $(container).addClass(this.getTimeLapseCellBackgroundColor(options.data.duration,
+                    cellElement.addClass(this.getTimeLapseCellBackgroundColor(options.data.duration,
                         options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
                     cellElement[0].innerText = options.data.duration || "";
                 }
@@ -277,7 +277,7 @@ export class SfeInstructionsService {
                 "caption":      lang["ELAPSED_TIME"],
                 "cellTemplate": (container, options) => {
                     let cellElement = $(container);
-                    $(container).addClass(this.getTimeLapseCellBackgroundColor(options.data.elapsedTime,
+                    cellElement.addClass(this.getTimeLapseCellBackgroundColor(options.data.elapsedTime,
                         options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
                     cellElement[0].innerText = options.data.elapsedTime || "";
                 }
