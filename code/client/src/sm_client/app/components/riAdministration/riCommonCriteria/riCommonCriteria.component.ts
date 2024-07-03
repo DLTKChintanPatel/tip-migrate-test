@@ -139,6 +139,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
             this.domain.selectedListRow = lodash.cloneDeep(this.domain.originalRecord);
             this.domain.dispatchEvent('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED');
             this.domain.customDataEdited = false;
+            this.domain.isReactivatingRecord = false;
         });
     }
 
@@ -146,15 +147,8 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
         this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
         this.domain.selectedListRow = {};
         this.domain.recordCreationInProcess = true;
+        this.domain.isReactivatingRecord = false;
         this.uiRouter.stateService.go("app.ricommoncriteria.ricommoncriteriadetail", {}, { "reload": 'app.ricommoncriteria.ricommoncriteriadetail' });
-    }
-
-    reactivateClickNo() {
-        this.saveDataToDb(false, true, false);
-    }
-
-    reactivateClickYes() {
-        this.saveDataToDb(false, true, true);
     }
 
     deleteWarning(): void {
@@ -172,7 +166,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 				this.messageDialogBoxService.show(this.getVariMessage(warningMessage), MESSAGE_DIALOG_BOX.YESNO)
 					.then(response => {
 						if (response == MESSAGE_DIALOG_BOX.YES) {
-							this.saveDataToDb(true, false, false);
+							this.saveDataToDb(true);
 						}
 					});
 			} else {

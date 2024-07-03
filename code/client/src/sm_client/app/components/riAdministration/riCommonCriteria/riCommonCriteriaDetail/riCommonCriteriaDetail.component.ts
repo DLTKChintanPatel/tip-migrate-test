@@ -1,14 +1,14 @@
 import $log from 'hlog';
 import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
+import { ExtendedRiCommCrit, RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaService } from '../riCommonCriteria.service';
 import { RiCommonCriteriaDetailService } from './riCommonCriteriaDetail.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -36,6 +36,8 @@ import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.m
 import { GtToolFamilyResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
+import { CommonCriteriaValidationInterface } from 'src/sm_client/app/interfaces/commonCriteriaValidation.interface';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 type CustomDataType = {
 	identifier?: string,
@@ -61,7 +63,7 @@ type AqlType = {
 	selector: 'ri-common-criteria-detail',
 	templateUrl: './riCommonCriteriaDetail.html'
   })
-export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit, CommonCriteriaValidationInterface<ExtendedRiCommCrit> {
 	gdtPrimaryList: string[];
 	searchOnAssetType: string;
 	requiredToolsEdit: boolean;
@@ -342,7 +344,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             this.handleTolearenceTypeSelection();
             this.isToleranceTypeCustom = this.domain.selectedListRow.toleranceType == "C";
             this.methodChanged();
-            if (!this.domain.recordCreationInProcess) {
+            if (!this.domain.recordCreationInProcess || this.domain.isReactivatingRecord) {
                 if (!this.domain.selectedListRow.isInstTextRevised || this.domain.selectedListRow.isInstTextRevised == "F") {
                     this.loadInstructionMemoText();
                 } else {
@@ -352,7 +354,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             this.getRequiredToolsGridList(this.domain.selectedListRow);
             this.handleRequiredToolChanged ();
         }
-        if (!this.domain.recordCreationInProcess) {
+        if (!this.domain.recordCreationInProcess || this.domain.isReactivatingRecord) {
             this.manageScreenAccess();
             setTimeout( () => {
                 this.dataLoading = false;
@@ -648,7 +650,8 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 				"moduleType":   "RI",
 				"rStatus":      "A",
 				"mtsn":         this.domain.selectedListRow.instMtsn,
-				"businessUnit": this.domain.selectedListRow.businessUnit
+				"businessUnit": this.domain.selectedListRow.businessUnit,
+                "useHistory":   this.domain.isReactivatingRecord ? "T" : "F"
 			};
 	
 			if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
@@ -795,6 +798,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
     createNewCrit(): void {
         this.domain.recordCreationInProcess = true;
+        this.setReactivationFlag(false);
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
         this.domain.selectedListRow = {};
@@ -1643,6 +1647,40 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             }
             return val;
         }
+    }
+
+    onCritCodeFocusOut(): void {
+        if(!isNullOrEmptyString(this.domain.selectedListRow.critCode)) {
+            this.validateAndUpdateCommonCriteria(this);
+        }
+    }
+
+    getCriteriaDetails(): Promise<ExtendedRiCommCrit> {
+        return this.getCriteriaCodeDetails(this.domain.selectedListRow.critCode).then(data => {
+            let record: ExtendedRiCommCrit = null;
+            if(!listNullOrEmpty(data.riCommCritList)) {
+                record = lodash.cloneDeep(data.riCommCritList[0]);
+                record.isActiveRecord = true;
+            } else if(!listNullOrEmpty(data.riCommCritHistList)) {
+                record = lodash.cloneDeep(data.riCommCritHistList[0] as ExtendedRiCommCrit);
+                record.isActiveRecord = false;
+            }
+
+            return record;
+        });
+    }
+
+    overWriteDataWithHistory(historyData: ExtendedRiCommCrit): void {
+        this.domain.selectedListRow = lodash.cloneDeep(historyData);
+        this.loadDataOnScreen();
+    }
+
+    setReactivationFlag(flag: boolean): void {
+        this.domain.isReactivatingRecord = flag;
+    }
+
+    isRecordActive(record: ExtendedRiCommCrit): boolean {
+        return record.isActiveRecord;
     }
 	
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

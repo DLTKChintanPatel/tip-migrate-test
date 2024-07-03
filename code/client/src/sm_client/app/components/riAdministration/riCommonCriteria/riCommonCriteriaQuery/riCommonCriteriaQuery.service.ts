@@ -9,9 +9,7 @@ import { RiCommonCritQueryRequestDTO } from "src/sm_client/app/common/dataservic
 export class RiCommonCriteriaQueryService {
     constructor (private angularDataService: AngularDataService ) {}
 
-    getRiCommonCriteriaList(request: RiCommonCritQueryRequestDTO){
-        return this.angularDataService.getRiCommonCriteriaList(request);
-    }
+    
 
 }
 

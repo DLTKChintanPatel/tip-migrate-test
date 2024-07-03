@@ -7,6 +7,7 @@ import { ValidatePermissionToDeleteRequestDTO } from 'src/sm_client/app/common/d
 import { SaveDeleteRiCommonCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiCommonCritRequestDTO.model';
 import { RiCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
+import { RiCommonCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritQueryRequestDTO.model';
 
 @Injectable({
     providedIn: "root"
@@ -33,6 +34,10 @@ export class RiCommonCriteriaService {
 
     getAllCustomElements(params: CustomElementGetRequestDTO) {
         return this.angularDataService.getAllCustomElements(params).pipe(map(response => response.body));
+    }
+
+    getRiCommonCriteriaList(request: RiCommonCritQueryRequestDTO){
+        return this.angularDataService.getRiCommonCriteriaList(request);
     }
 
     getListGridColumns(lang: Map<string, string>): TipGridColumn[] {
