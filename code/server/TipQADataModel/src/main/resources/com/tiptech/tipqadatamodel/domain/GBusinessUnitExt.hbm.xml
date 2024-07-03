@@ -100,7 +100,11 @@
                 <comment>Parameter to check if the agent should process the CMP Work order which is complete state in host.</comment>
             </column>
         </property>
-
+        <property name="dfltItemType" type="string">
+            <column name="DFLT_ITEM_TYPE" length="1" not-null="true" default="'E'">
+                <comment>Default Item Type for Item Mater records.</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

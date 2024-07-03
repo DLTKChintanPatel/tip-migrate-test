@@ -448,23 +448,56 @@
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].ITEM_MASTER_CONTROL}}">{{vari[0].ITEM_MASTER_CONTROL}}</legend>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-6 col-sm-6 col-xs-12">
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    <label class="section-font-size-header">{{vari[0].DFLT_ITEM_TYPE}}</label>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-6">
+                            <label attr.title="{{vari[0].ENGINEERING }}" class="fixed-length">
+                                <input id='integrationItemTypeEngineering' type="radio" name="integrationItemType" [disabled]="screenIsViewOnly"
+                                [(ngModel)]="domain.currentBuRecord.gBusinessUnitExt.dfltItemType" (ngModelChange)="dataModified()" value="E">
+                                {{vari[0].ENGINEERING}}
+                            </label>
+                        </div>
+                        <div class="col-sm-6">
+                            <label attr.title="{{vari[0].MANUFACTURING }}" class="fixed-length">
+                                <input id='integrationItemTypeManufacturing' type="radio" name="integrationItemType" [disabled]="screenIsViewOnly"
+                                [(ngModel)]="domain.currentBuRecord.gBusinessUnitExt.dfltItemType" (ngModelChange)="dataModified()" value="M">
+                                {{vari[0].MANUFACTURING}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-6">
+                            <label attr.title="{{vari[0].PHANTOM }}" class="fixed-length">
+                                <input id='integrationItemTypePhantom' type="radio" name="integrationItemType" [disabled]="screenIsViewOnly"
+                                [(ngModel)]="domain.currentBuRecord.gBusinessUnitExt.dfltItemType" (ngModelChange)="dataModified()" value="P">
+                                {{vari[0].PHANTOM}}
+                            </label>
+                        </div>
+                        <div class="col-sm-6">
+                            <label attr.title="{{vari[0].REPAIR }}" class="fixed-length">
+                                <input id='integrationItemTypeRepair' type="radio" name="integrationItemType" [disabled]="screenIsViewOnly"
+                                [(ngModel)]="domain.currentBuRecord.gBusinessUnitExt.dfltItemType" (ngModelChange)="dataModified()" value="R">
+                                {{vari[0].REPAIR}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    <div class="row margin-btn-rows">
                         <label style="float:right"> {{vari[0].USE_BUYER_CODE_FROM_RECEIVER_INSTEAD_OF_FROM_THE_ITEM_MASTER }} <span>
                             <input id="integrationUseBuyerCodeFromReceiver" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.loadBuyerCodeFromReceiver"
                             tipTrueFalseValue trueValue="T" falseValue="F"
                             (focus)="helpModalListener(vari[0].USE_BUYER_CODE_FROM_RECEIVER_INSTEAD_OF_FROM_THE_ITEM_MASTER, 'Use_Buyer_Code_RI', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:42')" >
                         </span></label>
                     </div>
-                    <div class="col-md-6 col-sm-6 col-xs-12">
+                    <div class="row margin-btn-rows">
                         <label style="float:right"> {{vari[0].ACTIVATE_ITEM_MASTER_RELEASED }} <span>
                             <input id="integrationActivateItemMasterReleased" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.allowReleasedFlag"
                             tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ACTIVATE_ITEM_MASTER_RELEASED, 'Activate_Item_Master_Released', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:43')">
                         </span></label>
                     </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-offset-6 col-md-6 col-sm-offset-6 col-sm-6 col-xs-12">
+                    <div class="row margin-btn-rows">
                         <label style="float:right" > {{vari[0].ACTIVATE_ITEM_MASTER_MOISTURE_SENSITIVITY_LEVEL }} <span>
                             <input id="integrationActivateItemMasterMoistureSensitivityLevel" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.allowMslLevel"
                             tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ACTIVATE_ITEM_MASTER_MOISTURE_SENSITIVITY_LEVEL, 'Activate_Item_Master_Moisture', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:44')">

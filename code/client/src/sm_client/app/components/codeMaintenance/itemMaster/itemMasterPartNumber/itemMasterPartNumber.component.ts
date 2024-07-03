@@ -690,7 +690,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.itemMasterRecord.traceByUid = "F";
         this.itemMasterRecord.traceByInventoryItemNumber = "F";
         this.itemMasterRecord.shelfLife = 0;
-        this.itemMasterRecord.itemType = "E";
+        this.itemMasterRecord.itemType = this.userData.businessUnitObj.gBusinessUnitExt.dfltItemType;
         this.itemMasterRecord.appliesToFracas = "F";
         this.itemMasterRecord.hazmatControlled = "F";
         this.itemMasterRecord.softwareRequired = "F";

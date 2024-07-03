@@ -2716,8 +2716,8 @@ public class InterfaceToTipQaDataService {
                     String itemType = itemMaster.getItemType();
                     if ( itemType == null ||
                             (!("E".equals(itemType) || "M".equals(itemType) || "P".equals(itemType) || "R".equals(itemType)))) {
-                        itemType = "E";
-                        itemMaster.setItemType("E");
+                        itemType = businessUnitObject.getgBusinessUnitExt().getDfltItemType();
+                        itemMaster.setItemType(itemType);
                     }
                     itemMaster.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     itemMaster.setDateModified(dateUtils.getCurrentUTCDate());

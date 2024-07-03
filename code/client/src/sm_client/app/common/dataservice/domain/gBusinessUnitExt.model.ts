@@ -20,4 +20,5 @@ export class GBusinessUnitExt implements BaseInterface{
     enableEmailAgent?: string;
     suppHostOrderForWip?: string;
     suppHostOrderForCompleted?: string;
+    dfltItemType?: string;
 }

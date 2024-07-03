@@ -28,6 +28,7 @@ public class GBusinessUnitExt {
     private String enableEmailAgent;
     private String suppHostOrderForWip;
     private String suppHostOrderForCompleted;
+    private String dfltItemType;
 
     @JsonIgnore
     private GBusinessUnit gBusinessUnit;
@@ -189,5 +190,13 @@ public class GBusinessUnitExt {
 
     public void setSuppHostOrderForCompleted(String suppHostOrderForCompleted) {
         this.suppHostOrderForCompleted = suppHostOrderForCompleted;
+    }
+
+    public String getDfltItemType() {
+        return dfltItemType;
+    }
+
+    public void setDfltItemType(String dfltItemType) {
+        this.dfltItemType = dfltItemType;
     }
 }

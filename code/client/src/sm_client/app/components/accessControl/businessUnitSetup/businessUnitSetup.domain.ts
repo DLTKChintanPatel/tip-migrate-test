@@ -280,7 +280,8 @@ export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetup
                 "prvntNonHostStepLaborChrg":  "F",
                 "enableEmailAgent":           "F",
                 "suppHostOrderForWip":        "F",
-                "suppHostOrderForCompleted":  "F"
+                "suppHostOrderForCompleted":  "F",
+                "dfltItemType":               "E"
             }
         };
         this.recordEdited = true;
