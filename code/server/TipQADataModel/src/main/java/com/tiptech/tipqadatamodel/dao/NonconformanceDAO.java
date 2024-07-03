@@ -4150,10 +4150,8 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameterList("ncType", req.getNcType());
         query.setParameter("minPareto", req.getMinPareto());
         if(req.getDateCreatedTo() != null){
-            DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-            LocalDate dateToLocalDate = LocalDate.parse(df.format(req.getDateCreatedTo()), DateTimeFormatter.ofPattern("MM/dd/yyyy"));
-            dateToLocalDate = dateToLocalDate.plusDays(1);
-            String dateTo = dateToLocalDate.format(DateTimeFormatter.ofPattern("MM/dd/yyyy"));
+            Date dateToLocalDate = dateUtils.addDay(req.getDateCreatedTo(),1);
+            String dateTo = dateUtils.convertDateToString(dateToLocalDate,"MM/dd/yyyy");
             query.setParameter("dateTo", dateTo);
         }
         if(req.getDateCreatedFrom() != null){
@@ -4210,10 +4208,8 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameterList("ncStatus", req.getNcStatus());
         query.setParameterList("ncType", req.getNcType());
         if(req.getDateCreatedTo() != null){
-            DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-            LocalDate dateToLocalDate = LocalDate.parse(df.format(req.getDateCreatedTo()), DateTimeFormatter.ofPattern("MM/dd/yyyy"));
-            dateToLocalDate = dateToLocalDate.plusDays(1);
-            String dateTo = dateToLocalDate.format(DateTimeFormatter.ofPattern("MM/dd/yyyy"));
+            Date dateToLocalDate = dateUtils.addDay(req.getDateCreatedTo(),1);
+            String dateTo = dateUtils.convertDateToString(dateToLocalDate,"MM/dd/yyyy");
             query.setParameter("dateTo", dateTo);
         }
         if(req.getDateCreatedFrom() != null){
@@ -4596,10 +4592,8 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameterList("ncType", req.getNcType());
         query.setParameter("minPareto", req.getMinPareto());
         if(req.getDateCreatedTo() != null){
-            DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-            LocalDate dateToLocalDate = LocalDate.parse(df.format(req.getDateCreatedTo()), DateTimeFormatter.ofPattern("MM/dd/yyyy"));
-            dateToLocalDate = dateToLocalDate.plusDays(1);
-            String dateTo = dateToLocalDate.format(DateTimeFormatter.ofPattern("MM/dd/yyyy"));
+            Date dateToLocalDate = dateUtils.addDay(req.getDateCreatedTo(),1);
+            String dateTo = dateUtils.convertDateToString(dateToLocalDate,"MM/dd/yyyy");
             query.setParameter("dateTo", dateTo);
         }
         if(req.getDateCreatedFrom() != null){
@@ -5564,11 +5558,9 @@ public class NonconformanceDAO extends BaseDAO {
         NativeQuery ncListingQuery = session.createNativeQuery(ncListingSql.toString() );
         
         if(request.getDateCreatedFrom() != null){
-            DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-            String dateFrom = df.format(request.getDateCreatedFrom());
-            LocalDate dateToLocalDate = LocalDate.parse(df.format(request.getDateCreatedTo()), DateTimeFormatter.ofPattern("MM/dd/yyyy"));
-            dateToLocalDate = dateToLocalDate.plusDays(1);
-            String dateTo = dateToLocalDate.format(DateTimeFormatter.ofPattern("MM/dd/yyyy"));
+            String dateFrom = dateUtils.convertDateToString(request.getDateCreatedFrom(),"MM/dd/yyyy");
+            Date dateToLocalDate = dateUtils.addDay(request.getDateCreatedTo(),1);
+            String dateTo = dateUtils.convertDateToString(dateToLocalDate,"MM/dd/yyyy");
             ncListingQuery.setParameter("creationDateFrom", dateFrom);
             if(request.getDateCreatedTo() != null){
                 ncListingQuery.setParameter("creationDateTo", dateTo);
