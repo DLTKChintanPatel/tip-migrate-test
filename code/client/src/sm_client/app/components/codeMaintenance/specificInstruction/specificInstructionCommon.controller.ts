@@ -7,7 +7,7 @@ import { MdManufacturingPlanDomain } from "../../masterData/mdManufacturingPlan/
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import lodash from "lodash";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { isNullOrEmpty, isNullOrUndefined } from "../../../utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined} from "../../../utils/objectUtils";
 import { map } from "rxjs/operators";
 import { SpecificInstructionListService } from "./specificInstructionList/specificInstructionList.service";
 import DataSource from "devextreme/data/data_source";
@@ -47,6 +47,8 @@ export class SpecificInstructionCommonController extends BaseComponentController
         super.onInit();
         this.initStateForManufacturingPlan();
     }
+
+    
 
     isInMfgPlanSpecificInstruction() {
         let currentUrl = this.tipSharedService.stateInfoService.stateInfo.currentState;
@@ -216,12 +218,17 @@ export class SpecificInstructionCommonController extends BaseComponentController
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = { "mode": 'single' };
         gridConfig.scrolling = {
-            "mode": 'none'
+            "mode": 'none',
+            "showScrollbar": 'always'
         }
+        
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
-            if ((!e.component.getSelectedRowsData() || (e.component.getSelectedRowsData() && e.component.getSelectedRowsData().length < 1)) && !self.objectIsEmpty(self.domain.selectedStep)) {
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0  && !self.domain.selectedStep) {
+                e.component.selectRowsByIndexes([0]);
+            }else{
                 let selectedIndex = self.domain.operationStepsGridData.indexOf(self.domain.selectedStep);
                 e.component.selectRowsByIndexes([ selectedIndex ]);
             }
