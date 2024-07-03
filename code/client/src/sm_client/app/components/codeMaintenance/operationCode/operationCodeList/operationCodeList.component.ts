@@ -126,7 +126,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
     }
 
     loadData() {
-        if (this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
             if (this.domain.operationCodeGridData && this.domain.operationCodeGridData.length < 1) {
                 this.getOperationCodeForPlan();
             }
@@ -177,7 +177,8 @@ export class OperationCodeListComponent extends BaseComponentController implemen
             "enabled": true
         };
         gridConfig['scrolling'] = {
-            "mode": 'virtual'
+            "mode": 'none',
+            "showScrollbar": 'always'
         };
         gridConfig['height'] = 500;
 

@@ -92,7 +92,7 @@
                             <label>{{ vari[0].APPROVAL_STATUS}}</label>
                         </div>
                         <div class="col-md-4">
-                            <input id='operationCode3' type="text" [value]="domain.currentSelectedOperationRecord.planApprovalStatus"
+                            <input id='operationCode3' type="text" [value]="domain.currentSelectedOperationRecord.planApprovalStatus ? domain.currentSelectedOperationRecord.planApprovalStatus : ''"
                                 class="form-control" readonly>
                         </div>
                     </div>
@@ -103,7 +103,7 @@
                             <label>{{ vari[0].PLAN_NUMBER}}</label>
                         </div>
                         <div class="col-md-7">
-                            <input id='operationCode4' type="text" [value]="domain.currentSelectedOperationRecord.planNumber"
+                            <input id='operationCode4' type="text" [value]="domain.currentSelectedOperationRecord.planNumber ? domain.currentSelectedOperationRecord.planNumber : ''"
                                 class="form-control" readonly>
                         </div>
                     </div>
@@ -114,7 +114,7 @@
                                 <label>{{ vari[0].APPROVAL_TYPE}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input id='operationCode5' type="text" [value]="domain.currentSelectedOperationRecord.planningApprovalType"
+                                <input id='operationCode5' type="text" [value]="domain.currentSelectedOperationRecord.planningApprovalType ? domain.currentSelectedOperationRecord.planningApprovalType : ''"
                                     class="form-control" readonly>
                             </div>
                     </div>

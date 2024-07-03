@@ -1465,7 +1465,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         }
         this.customDataCalcIndex = 0;
         this.customDataCalc(snTransHistSn);
-        this.specInstDisplayComponent
     }
 
     clearCustomDataCaptureElementValues(customDataCaptureInst: SfeTipQaUiElement): void {
