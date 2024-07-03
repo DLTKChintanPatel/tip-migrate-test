@@ -2096,7 +2096,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     initiateShopData(groupManagementInfo?: OperationStepBatchDTO): void {
         this.domain.shopDataOpenedFromGroupManagement = !objectIsEmpty(groupManagementInfo);
         showModal("#shopDataModal");
-        document.getElementById("operationNotesTab").click()
+        document.getElementById("operationNotesTab").click();
         this.domain.shopDataInfo = {};
         if (groupManagementInfo) {
             this.domain.shopDataInfo.stepOrder = groupManagementInfo.stepOrder;
@@ -2341,7 +2341,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
             }
         }
-        this.elementMap = {} as  Map<TipQaUiElementId, SfeTipQaUiElement>;
+        this.elementMap = new Map<number, SfeTipQaUiElement>();
         this.pieceLevelDataCaptureView.forEach((element) => {
             this.elementMap.set(element.elementId, element);
         });
