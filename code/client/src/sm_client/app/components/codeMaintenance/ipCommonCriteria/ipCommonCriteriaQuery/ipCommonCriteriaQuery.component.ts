@@ -94,34 +94,9 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
         if ( this.ipCommonCriteriaDomain.query.defectLocation ) {
             this.angularDataService.addMRUEntry( "defectLocationMRU", this.ipCommonCriteriaDomain.query.defectLocation );
         }
-        let params = {
-            "businessUnit":          this.userData.businessUnit,
-            "critCode":              this.ipCommonCriteriaDomain.query.critCode,
-            "skillLevel":            this.ipCommonCriteriaDomain.query.skillLevel,
-            "accountabilityType":    this.ipCommonCriteriaDomain.query.accountabilityType,
-            "defectLocation":        this.ipCommonCriteriaDomain.query.defectLocation,
-            "referenceLocation":     this.ipCommonCriteriaDomain.query.referenceLocation,
-            "critDate":              this.ipCommonCriteriaDomain.query.critDate ? dateToFrmtDate( this.ipCommonCriteriaDomain.query.critDate ) : null,
-            "whoModified":           this.ipCommonCriteriaDomain.query.whoModified,
-            "critStatus":            this.ipCommonCriteriaDomain.query.critStatus,
-            "requireRevision":       this.ipCommonCriteriaDomain.query.revisionRequired,
-            "approvedBy":            this.ipCommonCriteriaDomain.query.approvedBy,
-            "completedBy":           this.ipCommonCriteriaDomain.query.completedBy,
-            "critDesc":              this.ipCommonCriteriaDomain.query.critDesc,
-            "classification":        this.ipCommonCriteriaDomain.query.classification,
-            "prvntIfPriorCritIncmp": this.ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp == true ? "T" : (this.ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp == false ? 'F' : this.ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp),
-            "approved":              this.ipCommonCriteriaDomain.query.approved == true ? "T" : (this.ipCommonCriteriaDomain.query.approved == false ? 'F' : this.ipCommonCriteriaDomain.query.approved),
-            "completed":             this.ipCommonCriteriaDomain.query.completed == true ? "T" : (this.ipCommonCriteriaDomain.query.completed == false ? 'F' : this.ipCommonCriteriaDomain.query.completed),
-            "dateApproved":          this.ipCommonCriteriaDomain.query.dateApproved ? dateToFrmtDate( this.ipCommonCriteriaDomain.query.dateApproved ) : this.ipCommonCriteriaDomain.query.dateApproved,
-            "dateCompleted":         this.ipCommonCriteriaDomain.query.dateCompleted ? dateToFrmtDate( this.ipCommonCriteriaDomain.query.dateCompleted ) : this.ipCommonCriteriaDomain.query.dateCompleted,
-            "machineDataDeviceId":   this.ipCommonCriteriaDomain.query.deviceId,
-            "queryLbu":              this.ipCommonCriteriaDomain.usingChildren
-        };
-        this.ipCommonCriteriaQueryService.queryIpCommonCriteria( params ).subscribe( data => {
-            if ( data.message ) {
-                let warningMessage = this.vari[0][data.message] || data.message;
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
-            } else {
+        
+        this.queryRecordsForListTab().then( data => {
+            if (data != null) {
                 this.ipCommonCriteriaDomain.clearList();
                 this.ipCommonCriteriaDomain.criteriaGridData = lodash.cloneDeep(data.commonCriteriaList);
                 for ( let row of this.ipCommonCriteriaDomain.criteriaGridData ) {

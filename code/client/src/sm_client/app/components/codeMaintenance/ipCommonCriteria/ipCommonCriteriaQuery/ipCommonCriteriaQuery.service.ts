@@ -9,11 +9,4 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 })
 export class IpCommonCriteriaQueryService {
     constructor(private angularDataService: AngularDataService) {};
-
-
-    queryIpCommonCriteria(params) {
-        return this.angularDataService.queryIpCommonCriteria(params).pipe(
-            map(response => response.body)
-        );
-    }
 }
