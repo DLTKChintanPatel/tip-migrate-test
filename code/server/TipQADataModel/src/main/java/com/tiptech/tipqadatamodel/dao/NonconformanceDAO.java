@@ -3568,7 +3568,6 @@ public class NonconformanceDAO extends BaseDAO {
         List<NcSerialMaster> result = queryList(NcSerialMaster.class, conditions, session);
         return result;
     }
-
     
     public List<Nonconform> getNonconformList(List<Long> ncsn, String businessUnits) {
         List<Nonconform> ncList = new ArrayList<>();
@@ -6881,7 +6880,7 @@ public class NonconformanceDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        
+
         query.setParameter("loginId", loginId);
         query.setParameter("businessUnit", businessUnit);
 

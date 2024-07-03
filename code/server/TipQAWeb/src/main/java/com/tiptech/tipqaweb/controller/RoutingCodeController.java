@@ -122,7 +122,7 @@ public class RoutingCodeController {
     public BaseDTO deleteRoutingData(@RequestBody RoutingDataRequestDTO req){
         BaseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmGRouting829"};
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmGRouting829", "SFEfrmManufacturingPlan822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
