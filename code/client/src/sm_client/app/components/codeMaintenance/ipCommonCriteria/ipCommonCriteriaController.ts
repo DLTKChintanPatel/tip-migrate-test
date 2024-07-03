@@ -9,6 +9,12 @@ import { IpCommonCriteriaDomain } from "./ipCommonCriteria.domain";
 import { SaveIpCommonCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveIpCommonCriteriaRequestDTO.model";
 import lodash from "lodash";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
+import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { QueryIpCommonCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryIpCommonCriteriaRequestDTO.model";
+import { FindFormIpCommonCriteriaResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormIpCommonCriteriaResponseDTO.model";
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 
 
 export class IpCommonCriteriaController extends BaseComponentController {
@@ -661,6 +667,64 @@ export class IpCommonCriteriaController extends BaseComponentController {
             this.ipCommonCriteriaDomain.dmTemplateAttachmentBar.settings.attachmentGrp = this.ipCommonCriteriaDomain.modifiedCritRecord.attachmentGrpTemplate;
             this.ipCommonCriteriaDomain.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.ipCommonCriteriaDomain.modifiedCritRecord.critCode, "DM Template Toolbar", null);
             TipAttachmentBarComponent.updateDmWhereUsedList(this.ipCommonCriteriaDomain.allAttachmentBarComponents);
+        }
+    }
+
+    performCritValidationQuery(critCode: string): Promise<FindFormIpCommonCriteriaResponseDTO> {
+        let params = this.getValidationQueryParams(critCode);
+        return this.queryRecords(params);
+    }
+
+    queryRecordsForListTab(): Promise<FindFormIpCommonCriteriaResponseDTO> {
+        let params = this.getQueryParams();
+        return this.queryRecords(params);
+    }
+
+    queryRecords(params: QueryIpCommonCriteriaRequestDTO): Promise<FindFormIpCommonCriteriaResponseDTO> {
+        return firstValueFrom(this.ipCommonCriteriaService.queryIpCommonCriteria( params )).then( data => {
+            if ( data.message ) {
+                let warningMessage = this.vari[0][data.message] || data.message;
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
+                return null;
+            } else {
+                return data;
+            }
+        } );
+    }
+
+    getQueryParams(): QueryIpCommonCriteriaRequestDTO {
+        return {
+            "businessUnit":          this.userData.businessUnit,
+            "critCode":              this.ipCommonCriteriaDomain.query.critCode,
+            "skillLevel":            this.ipCommonCriteriaDomain.query.skillLevel,
+            "accountabilityType":    this.ipCommonCriteriaDomain.query.accountabilityType,
+            "defectLocation":        this.ipCommonCriteriaDomain.query.defectLocation,
+            "referenceLocation":     this.ipCommonCriteriaDomain.query.referenceLocation,
+            "critDate":              this.ipCommonCriteriaDomain.query.critDate ? dateToFrmtDate( this.ipCommonCriteriaDomain.query.critDate ) : null,
+            "whoModified":           this.ipCommonCriteriaDomain.query.whoModified,
+            "critStatus":            this.ipCommonCriteriaDomain.query.critStatus,
+            "requireRevision":       this.ipCommonCriteriaDomain.query.revisionRequired,
+            "approvedBy":            this.ipCommonCriteriaDomain.query.approvedBy,
+            "completedBy":           this.ipCommonCriteriaDomain.query.completedBy,
+            "critDesc":              this.ipCommonCriteriaDomain.query.critDesc,
+            "classification":        this.ipCommonCriteriaDomain.query.classification,
+            "prvntIfPriorCritIncmp": this.ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp == true ? "T" : (this.ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp == false ? 'F' : this.ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp),
+            "approved":              this.ipCommonCriteriaDomain.query.approved == true ? "T" : (this.ipCommonCriteriaDomain.query.approved == false ? 'F' : this.ipCommonCriteriaDomain.query.approved),
+            "completed":             this.ipCommonCriteriaDomain.query.completed == true ? "T" : (this.ipCommonCriteriaDomain.query.completed == false ? 'F' : this.ipCommonCriteriaDomain.query.completed),
+            "dateApproved":          this.ipCommonCriteriaDomain.query.dateApproved ? dateToFrmtDate( this.ipCommonCriteriaDomain.query.dateApproved ) : this.ipCommonCriteriaDomain.query.dateApproved,
+            "dateCompleted":         this.ipCommonCriteriaDomain.query.dateCompleted ? dateToFrmtDate( this.ipCommonCriteriaDomain.query.dateCompleted ) : this.ipCommonCriteriaDomain.query.dateCompleted,
+            "machineDataDeviceId":   this.ipCommonCriteriaDomain.query.deviceId,
+            "queryLbu":              this.ipCommonCriteriaDomain.usingChildren
+        };
+    }
+
+    getValidationQueryParams(critCode): QueryIpCommonCriteriaRequestDTO {
+        return {
+            "businessUnit":         this.userData.businessUnit,
+            "critCode":             critCode,
+            "getInactiveRecord":    "T",
+            "queryLbu":             this.ipCommonCriteriaDomain.usingChildren
+
         }
     }
 }

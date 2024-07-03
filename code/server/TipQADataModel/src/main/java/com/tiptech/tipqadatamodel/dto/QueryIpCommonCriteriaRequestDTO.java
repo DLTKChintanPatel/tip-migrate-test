@@ -43,6 +43,7 @@ public class QueryIpCommonCriteriaRequestDTO extends BaseRequestDTO{
     private String approved;
     private String completed;
     private String machineDataDeviceId;
+    private String getInactiveRecord;
 
     public String getCritCode() {
         return critCode;
@@ -196,7 +197,15 @@ public class QueryIpCommonCriteriaRequestDTO extends BaseRequestDTO{
     public void setMachineDataDeviceId(String machineDataDeviceId) {
         this.machineDataDeviceId = machineDataDeviceId;
     }
-    
+
+    public String getGetInactiveRecord() {
+        return getInactiveRecord;
+    }
+
+    public void setGetInactiveRecord(String getInactiveRecord) {
+        this.getInactiveRecord = getInactiveRecord;
+    }
+
     public boolean validate() throws Exception {
         if(this.getBusinessUnit() != null && !this.getBusinessUnit().equals("")) {
             return true;

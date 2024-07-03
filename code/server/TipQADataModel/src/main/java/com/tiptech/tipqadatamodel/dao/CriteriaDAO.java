@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCritHist;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
+import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
 import com.tiptech.tipqadatamodel.domain.IpCommToCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommToCritExt;
 import com.tiptech.tipqadatamodel.domain.IpOperationToCrit;
@@ -25,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.IpProcessToCritExt;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCritExt;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
+import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
 import com.tiptech.tipqadatamodel.domain.RiCommToCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommToCritExt;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -1115,6 +1117,33 @@ public class CriteriaDAO extends BaseDAO{
         for(IpCommCrit entry : response) {
             entry.setIsReviewTextRevised("F");
         }
+        return response;
+    }
+
+    public IpCommCritHist getIpCommonCriteriaHistWithMaxRev(String businessUnit, String critCode){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+
+        CriteriaQuery<IpCommCritHist> criteriaQuery = builder.createQuery(IpCommCritHist.class);
+        Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
+        Root<IpCommCritHist> root = criteriaQuery.from(IpCommCritHist.class);
+        Root<IpCommCritHist> subRoot = criteriaQuery.from(IpCommCritHist.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(subRoot.get("critCode"), critCode));
+        predicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
+        subquery.select(builder.max(subRoot.get("critRev"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("critRev"), subquery));
+
+        criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        IpCommCritHist response = session.createQuery(criteriaQuery).uniqueResult();
+
+        response.setIsReviewTextRevised("F");
+
         return response;
     }
 

@@ -19,4 +19,5 @@ export interface QueryIpCommonCriteriaRequestDTO extends BaseRequestDTO {
     approved?: string;
     completed?: string;
     machineDataDeviceId?: string;
+    getInactiveRecord?: string;
 }
