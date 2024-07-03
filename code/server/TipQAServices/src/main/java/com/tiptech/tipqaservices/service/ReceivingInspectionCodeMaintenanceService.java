@@ -331,6 +331,12 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
         response.setRiCommCritList(riCommCritDAO.getRiCommonCriteriaList(request.getCritCode(), request.getCritDesc(), request.getClassification(), request.getRevisedDateFrom(), request.getRevisedDateTo(),
                 request.getRevisedBy(), request.getSkillLevel(), request.getAccountabilityType(), businessUnitList, request.getMachineDataDeviceId()));
+
+        if(!isNullorEmpty(request.getCritCode()) && (response.getRiCommCritList() == null || response.getRiCommCritList().isEmpty()) && "T".equals(request.shouldQueryRecordFromHistory())) {
+            RiCommCritHist histRecord = riCommCritDAO.getRiCommonCriteriaHistRecord(request.getCritCode(), request.getBusinessUnit());
+            response.setRiCommCritHistList(List.of(histRecord));
+        }
+
         return response;
     }
 
@@ -381,34 +387,20 @@ public class ReceivingInspectionCodeMaintenanceService {
                 return request;
             }
         }
-        else if(request.isIsCreating()){
-            if(!request.isIsReactivating()){
-                riCriteria = riCommCritDAO.getRiCommonCriteria(requestData.getCritCode(), businessUnitList);
-                if(!isNull(riCriteria)){
-                    request.setMessage("ACTIVE_RI_COMM_CRIT_EXIST");
-                    request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    return request;
-                }
-                else{
-                    maxRevCritHist = riCommCritDAO.getRiCommonCriteriaHistRecord(requestData.getCritCode(), requestData.getBusinessUnit());
-                    if(!isNull(maxRevCritHist)){
-                        request.setMessage("DEACTIVE_RI_COMM_CRIT_EXIST");
-                        request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-//                        org.springframework.beans.BeanUtils.copyProperties(maxRevCritHist, riCriteria, PropertyHelper.getNullPropertyNames(maxRevCritHist));
-//                        request.setCritRecord(riCriteria);
-                        return request;
-                    }
-                }
+        else if(request.isIsCreating()) {
+            riCriteria = riCommCritDAO.getRiCommonCriteria(requestData.getCritCode(), businessUnitList);
+            if(!isNull(riCriteria)){
+                request.setMessage("ACTIVE_RI_COMM_CRIT_EXIST");
+                request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return request;
             }
-            else{
+
+            if(request.isIsReactivating()) {
                 maxRevCritHist = riCommCritDAO.getRiCommonCriteriaHistRecord(requestData.getCritCode(), requestData.getBusinessUnit());
-                if(request.getUseHistory()){
-                    org.springframework.beans.BeanUtils.copyProperties(maxRevCritHist, requestData, PropertyHelper.getNullPropertyNames(maxRevCritHist));
-                    if (maxRevCritHist.getInstMtsn() != null && !maxRevCritHist.getInstMtsn().equals(0L)) {
-                        String htmlText = memoService.getMemoText(new MemoRequestDTO("RI", "A", maxRevCritHist.getInstMtsn()), requestData.getBusinessUnit(), true).getMemoHtml();
-                        long instMtsnNew = memoService.saveMemoHtml("RI", requestData.getBusinessUnit(), htmlText, 0L);
-                        requestData.setInstMtsn(instMtsnNew);
-                    }
+                if (maxRevCritHist.getInstMtsn() != null && !maxRevCritHist.getInstMtsn().equals(0L)) {
+                    String htmlText = memoService.getMemoText(new MemoRequestDTO("RI", "A", maxRevCritHist.getInstMtsn()), requestData.getBusinessUnit(), true).getMemoHtml();
+                    long instMtsnNew = memoService.saveMemoHtml("RI", requestData.getBusinessUnit(), htmlText, 0L);
+                    requestData.setInstMtsn(instMtsnNew);
                 }
             }
 
@@ -495,7 +487,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 
             if(request.isIsCreating() || request.isIsReactivating()){
                 riCommCritDAO.saveRiCommonCriteriaAndHist(riCriteria, true, request.getRequiredToolsList(), instMtsnHist);
-            } else if(request.isIsUpdating() || request.isIsReactivating()){
+            } else if(request.isIsUpdating()){
                 riCommCritDAO.saveRiCommonCriteriaAndHist(riCriteria, false, request.getRequiredToolsList(), instMtsnHist);
             }
             riCriteria.setIsInstTextRevised("F");

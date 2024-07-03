@@ -32,6 +32,7 @@ public class RiCommonCritQueryRequestDTO {
     private String businessUnit;
     private boolean includeChildBu;
     private String machineDataDeviceId;
+    private String queryRecordFromHistory;
 
     public String getCritCode() {
         return critCode;
@@ -121,8 +122,14 @@ public class RiCommonCritQueryRequestDTO {
         this.machineDataDeviceId = machineDataDeviceId;
     }
 
+    public String shouldQueryRecordFromHistory() {
+        return queryRecordFromHistory;
+    }
 
-    
+    public void setQueryRecordFromHistory(String queryRecordFromHistory) {
+        this.queryRecordFromHistory = queryRecordFromHistory;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

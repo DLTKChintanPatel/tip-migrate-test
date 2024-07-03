@@ -5,4 +5,5 @@ export interface MemoRequestDTO extends BaseDTO {
     rStatus?: string;
     businessUnit?: string;
     mtsn?: number;
+    useHistory?: string;
 }
