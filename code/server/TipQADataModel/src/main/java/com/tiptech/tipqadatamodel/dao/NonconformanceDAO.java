@@ -4146,8 +4146,8 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameterList("ncType", req.getNcType());
         query.setParameter("minPareto", req.getMinPareto());
         if(req.getDateCreatedTo() != null){
-            Date dateToLocalDate = dateUtils.addDay(req.getDateCreatedTo(),1);
-            String dateTo = dateUtils.convertDateToString(dateToLocalDate,"MM/dd/yyyy");
+            Date dateCreatedTo = dateUtils.addDay(req.getDateCreatedTo(),1);
+            String dateTo = dateUtils.convertDateToString(dateCreatedTo,"MM/dd/yyyy");
             query.setParameter("dateTo", dateTo);
         }
         if(req.getDateCreatedFrom() != null){
@@ -4204,8 +4204,8 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameterList("ncStatus", req.getNcStatus());
         query.setParameterList("ncType", req.getNcType());
         if(req.getDateCreatedTo() != null){
-            Date dateToLocalDate = dateUtils.addDay(req.getDateCreatedTo(),1);
-            String dateTo = dateUtils.convertDateToString(dateToLocalDate,"MM/dd/yyyy");
+            Date dateCreatedTo = dateUtils.addDay(req.getDateCreatedTo(),1);
+            String dateTo = dateUtils.convertDateToString(dateCreatedTo,"MM/dd/yyyy");
             query.setParameter("dateTo", dateTo);
         }
         if(req.getDateCreatedFrom() != null){
@@ -4588,8 +4588,8 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameterList("ncType", req.getNcType());
         query.setParameter("minPareto", req.getMinPareto());
         if(req.getDateCreatedTo() != null){
-            Date dateToLocalDate = dateUtils.addDay(req.getDateCreatedTo(),1);
-            String dateTo = dateUtils.convertDateToString(dateToLocalDate,"MM/dd/yyyy");
+            Date dateCreatedTo = dateUtils.addDay(req.getDateCreatedTo(),1);
+            String dateTo = dateUtils.convertDateToString(dateCreatedTo,"MM/dd/yyyy");
             query.setParameter("dateTo", dateTo);
         }
         if(req.getDateCreatedFrom() != null){
@@ -5555,8 +5555,8 @@ public class NonconformanceDAO extends BaseDAO {
         
         if(request.getDateCreatedFrom() != null){
             String dateFrom = dateUtils.convertDateToString(request.getDateCreatedFrom(),"MM/dd/yyyy");
-            Date dateToLocalDate = dateUtils.addDay(request.getDateCreatedTo(),1);
-            String dateTo = dateUtils.convertDateToString(dateToLocalDate,"MM/dd/yyyy");
+            Date dateCreatedTo = dateUtils.addDay(request.getDateCreatedTo(),1);
+            String dateTo = dateUtils.convertDateToString(dateCreatedTo,"MM/dd/yyyy");
             ncListingQuery.setParameter("creationDateFrom", dateFrom);
             if(request.getDateCreatedTo() != null){
                 ncListingQuery.setParameter("creationDateTo", dateTo);
