@@ -2286,7 +2286,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         .then(element => {
             element.showInfoDrilldown(this.vari[0].SUPPLIER, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER,
-                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.siteCode,
+                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.supplier,
                 businessUnit: this.userData.businessUnit
             });
         });
