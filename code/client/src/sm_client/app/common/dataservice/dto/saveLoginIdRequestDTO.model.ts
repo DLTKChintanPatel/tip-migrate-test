@@ -3,7 +3,8 @@ import { GCountryCode } from '../domain/gCountryCode.model';
 import { AcIdAssociation } from '../domain/acIdAssociation.model';
 import { CurrentBusinessUnitDTO } from '../dto/currentBusinessUnitDTO.model';
 import { AcIdSecgrpRel } from '../domain/acIdSecgrpRel.model';
-export interface SaveLoginIdRequestDTO {
+import { BaseRequestDTO } from './baseRequestDTO.model';
+export interface SaveLoginIdRequestDTO extends BaseRequestDTO {
     loginid?: string;
     acIds?: AcIdsDTO;
     addedCountryCodeList?: GCountryCode[];
