@@ -15,9 +15,10 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { QueryIpCommonCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryIpCommonCriteriaRequestDTO.model";
 import { FindFormIpCommonCriteriaResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormIpCommonCriteriaResponseDTO.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { BaseCommonCriteriaController } from "../../baseControllers/baseCommonCriteria.controller";
 
 
-export class IpCommonCriteriaController extends BaseComponentController {
+export class IpCommonCriteriaController extends BaseCommonCriteriaController {
 
     ipCommonCriteriaDomain: IpCommonCriteriaDomain;
     ipCommonCriteriaService: IpCommonCriteriaService;
@@ -70,6 +71,7 @@ export class IpCommonCriteriaController extends BaseComponentController {
         this.ipCommonCriteriaDomain.modifiedCritRecord = {};
         this.ipCommonCriteriaDomain.selectedListRow = record;
         this.ipCommonCriteriaDomain.recordCreationInProcess = false;
+        this.ipCommonCriteriaDomain.isReactivating = false;
         this.setScreenDisables();
         this.updateButtons();
         this.updateHeaderInfo( record );
@@ -174,6 +176,7 @@ export class IpCommonCriteriaController extends BaseComponentController {
     createNewCrit () {
         this.ipCommonCriteriaDomain.doCreateNew = true;
         this.displayToleranceWarning = false;
+        this.ipCommonCriteriaDomain.isReactivating = false;
         this.ipCommonCriteriaDomain.dispatchEvent( 'CREATE_NEW_CRIT' );
         this.uiRouter.stateService.go('app.ipcommoncriteria.ipcommoncriteriadetail');
     }
@@ -227,6 +230,7 @@ export class IpCommonCriteriaController extends BaseComponentController {
             this.ipCommonCriteriaDomain.createNewDisable = false;
             this.ipCommonCriteriaDomain.deleteDisable = false;
             this.ipCommonCriteriaDomain.recordCreationInProcess = false;
+            this.ipCommonCriteriaDomain.isReactivating = false;
             this.updateButtons();
             this.updateTextRevision();
             this.ipCommonCriteriaDomain.dispatchEvent( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
@@ -313,6 +317,7 @@ export class IpCommonCriteriaController extends BaseComponentController {
                 }
                 this.ipCommonCriteriaDomain.userAcceptedWarnings = [];
                 this.checkCustomTolerance(true);
+                this.ipCommonCriteriaDomain.isReactivating = false;
             }
         });
     }
@@ -428,7 +433,8 @@ export class IpCommonCriteriaController extends BaseComponentController {
             "isUpdating":           this.ipCommonCriteriaDomain.modifiedCritRecord.ipCommCritPk > 0 ? true : false,
             "userAcceptedWarnings": this.ipCommonCriteriaDomain.userAcceptedWarnings,
             "requiredToolsList":    this.ipCommonCriteriaDomain.requiredToolsList,
-            "customElement":        this.ipCommonCriteriaDomain.customDataEdited ? this.ipCommonCriteriaDomain.segmentRecord : null
+            "customElement":        this.ipCommonCriteriaDomain.customDataEdited ? this.ipCommonCriteriaDomain.segmentRecord : null,
+            "isReactivating":       this.ipCommonCriteriaDomain.isReactivating
         };
         return this.ipCommonCriteriaService.saveIpCommonCriteria( params ).subscribe( data =>{
             $log.info( "saveDataToDb result: ", data );
