@@ -537,13 +537,24 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     isFailingCriteriaNullOrEmptyChildNcsn(criteria: RICriteriaRecordDTO): boolean {
-        if (criteria.failQty > 0 && isNullOrEmpty(criteria.childNcsn) && (this.name == "nonTraceableResultRI" || (this.name == "traceableResultRI" && criteria.serialNum)) &&
-            ((criteria.measurementType == 'A' && criteria.attribute == 'FAIL')
-                || (criteria.measurementType == "V" && criteria.measure !== null && !this.isMeasurementPass(criteria.measure, criteria.specMin, criteria.specMax, criteria.target, criteria.toleranceType)))) {
-            return true;
-        } else {
-            return false;
+        if (criteria.failQty > 0 && isNullOrEmpty(criteria.childNcsn)) {
+            if (criteria.measurementType == 'A' && criteria.attribute == 'FAIL') {
+                return true;
+            } else if (criteria.measurementType == "V" && criteria.measure !== null && !this.isMeasurementPass(criteria.measure, criteria.specMin, criteria.specMax, criteria.target, criteria.toleranceType)) {
+                if (this.name == "nonTraceableResultRI") {
+                    return true;
+                } else if (this.name == "traceableResultRI") {
+                    if (isNullOrEmpty(criteria.serialNum) && !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().lotCode)) {
+                        return true;
+                    } else if (this.domain.riSetup.requireSerialMeasurements == 'F') {
+                        return true;
+                    } else if (this.domain.riSetup.requireSerialMeasurements == 'T' && !isNullOrEmpty(criteria.serialNum)) {
+                        return true;
+                    }
+                }
+            }
         }
+        return false;
     }
 
     inspectionComplete(ignoreRequiredToolValidation?: boolean) {
