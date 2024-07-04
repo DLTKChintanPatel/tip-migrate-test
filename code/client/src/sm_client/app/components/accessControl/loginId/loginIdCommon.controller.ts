@@ -419,7 +419,8 @@ export class LoginIdCommonController extends BaseComponentController {
             "deletedAssociationList":      associationToDelete,
             "currentBusinessUnit":         currentBusinessUnitToSave,
             "isPersonnelIdRecordModified": this.isPersonnelIdRecordModified,
-            "createPersonnelRecord":       this.createPersonnelRecord
+            "createPersonnelRecord":       this.createPersonnelRecord,
+            "businessUnit":                this.domain.currentBusinessUnitDetail.businessUnit
         };
 
         if (this.domain.isCreatingNew) {
