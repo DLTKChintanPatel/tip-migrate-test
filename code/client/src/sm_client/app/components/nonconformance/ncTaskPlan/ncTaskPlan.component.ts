@@ -35,6 +35,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/number_box";
+import { TaskPlanGridUtil } from "../../tipBasicComponents/grid/taskPlanGrid.util";
 
 @Component({
     selector: 'nc-task-plan',
@@ -319,18 +320,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     getTaskPlanGridConfig(): TipGridConfig<NcTaskPlanExtended> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.ncTaskPlanGridContainer);
+        // let gridConfig = GridComponent.getGridDefaultConfig(this.ncTaskPlanGridContainer);
+        let gridConfig = TaskPlanGridUtil.getTaskPlanGridConfig<NcTaskPlanComponent, NcTaskPlanExtended>(this, this.ncTaskPlanGridContainer, 
+            this.gridCanEdit, "ncTaskPlanGridData", "ncTaskPlanGrid", this.ncTaskPlanGridHelper); //Load default config from Task Plan Grid Component
         gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin, this.userData.loginId, this.ncRecord, this.keyTaskDataEditVal);
-        gridConfig.editing = {
-            "mode": 'cell',
-            "allowUpdating": this.gridCanEdit
-        };
-        gridConfig.selection = {
-            "mode": "multiple"
-        };
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.height = 400;
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
@@ -378,12 +371,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.taskPlanTextChanged = false;
                     this.resultTextChanged = false;
                 }
-            }
-        };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                e.component.selectRows(e.key, true);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -631,38 +618,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
         };
         
-        gridConfig.stateStoring = this.ncTaskPlanGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.ncTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.hoverStateEnabled = true;
-        gridConfig.rowDragging = {
-            allowReordering: this.gridCanEdit,
-            onReorder: this.onReorderTask.bind(this),
-            showDragIcons: false
-        };
         return gridConfig;
-    }
-
-    onReorderTask(e: RowDraggingReorderEvent): void {
-        const visibleRows = e.component.getVisibleRows();
-        const targetIndex = this.ncTaskPlanGridData.indexOf(visibleRows[e.toIndex].data);
-        const draggingIndex = this.ncTaskPlanGridData.indexOf(e.itemData);
-        const draggingRowKey = this.ncTaskPlanGridData[draggingIndex];
-        const targetRowKey = this.ncTaskPlanGridData[targetIndex];
-        let draggingSequence = draggingRowKey.taskSequence;
-        let targetSequence = targetRowKey.taskSequence;
-        let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
-        let moveTo = lodash.cloneDeep( targetRowKey );
-        this.ncTaskPlanGridData.forEach(row => {
-            if (row.taskSequence > Math.min(targetSequence, draggingSequence) && row.taskSequence < Math.max(targetSequence, draggingSequence)) {
-                row.taskSequence += draggingDirection;
-            }
-        });
-        this.ncTaskPlanGridData[targetIndex].taskSequence += draggingDirection;
-        this.ncTaskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
-        this.ncTaskPlanGridData.splice(draggingIndex, 1);
-        this.ncTaskPlanGridData.splice(targetIndex, 0, draggingRowKey);
-        this.ncTaskPlanGrid.getGridInstance().refresh();
-        this.ncTaskPlanGrid.getGridInstance().repaint();
     }
 
     loadTaskPlanGrid(): void {
@@ -1106,21 +1062,27 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             if (a.taskSequence > b.taskSequence) {
                 return 1;
             }
+            if (a.taskCode < b.taskCode) {
+                return -1;
+            }
+            if (a.taskCode > b.taskCode) {
+                return 1;
+            }
             return 0;
         });
     }
 
-    reSequence(): void {
-        this.saveTaskPlans().then(() =>{
-            let sortedList = lodash.cloneDeep(this.ncTaskPlanGridData);
-            this.sortTaskPlansBySequence(sortedList);
-            for (var i = 0; i < sortedList.length; i++) {
-                sortedList[i].taskSequence = i + 1;
-            }
-            this.ncTaskPlanGridData = lodash.cloneDeep(sortedList);
-            this.saveTaskPlans();
-        });
-    }
+    // reSequence(): void {
+    //     this.saveTaskPlans().then(() =>{
+    //         let sortedList = lodash.cloneDeep(this.ncTaskPlanGridData);
+    //         this.sortTaskPlansBySequence(sortedList);
+    //         for (var i = 0; i < sortedList.length; i++) {
+    //             sortedList[i].taskSequence = i + 1;
+    //         }
+    //         this.ncTaskPlanGridData = lodash.cloneDeep(sortedList);
+    //         this.saveTaskPlans();
+    //     });
+    // }
 
     updateTaskPlanText(): void {
         if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
@@ -1229,16 +1191,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
         let dataGrid = this.ncTaskCodesGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
-        let lastSequence = this.findLastSequenceNumber();
+        let lastSequence = Math.max(this.findLastSequenceNumber(), 1);
         let row = this.getSelectedRow();
         if (row) {
             lastSequence = row.taskSequence;
-            let offset = selectedRows.length;
-            for (let dataIndex = 0; dataIndex < this.ncTaskPlanGridData.length; dataIndex++) {
-                if ((this.ncTaskPlanGridData[dataIndex].taskSequence > lastSequence)) {
-                    this.ncTaskPlanGridData[dataIndex].taskSequence += offset;
-                }
-            }
         }
         let selectedRowsCopy = lodash.cloneDeep(selectedRows);
         this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
@@ -1250,7 +1206,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             super.lockNc(this.ncRecord.ncsn);
         }
         hideModal('#taskPlanTemplateSelect');
-        let lastSequence = this.findLastSequenceNumber();
+        let lastSequence = 0;
         let selectedRowsCopy = lodash.cloneDeep(this.taskPlanTemplateLower);
         this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
     }
@@ -1261,6 +1217,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
 
         for (var i = 0; i < selectedRows.length; i++) {
+            // Use the task sequence from the task plan template
+            let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
             let taskObject = {
                 "index":                   0,
                 "assignTo":                selectedRows[i].assignTo ? selectedRows[i].assignTo : null,
@@ -1297,7 +1255,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 "taskDesc":                selectedRows[i].taskDesc,
                 "taskId":                  1,
                 "taskPlanMtsn":            0,
-                "taskSequence":            ++lastSequence,
+                "taskSequence":            taskSequence,
                 "tpsn":                    0,
                 "whoModified":             this.userData.loginId,
                 "resultsText":             '',
