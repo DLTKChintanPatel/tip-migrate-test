@@ -4146,7 +4146,8 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameterList("ncType", req.getNcType());
         query.setParameter("minPareto", req.getMinPareto());
         if(req.getDateCreatedTo() != null){
-            query.setParameter("dateTo", req.getDateCreatedTo());
+            Date dateTo = dateUtils.addDay(req.getDateCreatedTo(),1);
+            query.setParameter("dateTo", dateTo);
         }
         if(req.getDateCreatedFrom() != null){
             query.setParameter("dateFrom", req.getDateCreatedFrom());
@@ -4180,7 +4181,7 @@ public class NonconformanceDAO extends BaseDAO {
                 + " and nc.NC_TYPE in :ncType \n"
                 + " and nc.NC_STATUS in :ncStatus \n");
         sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "nc", "NC_SUPPLIER", "SITE_CODE", activeBySiteCode));
-        if(group != null){
+        if(!isNullorEmpty(group)){
            sb.append(" and " + joinNc + " = :group \n" );
         } else {
             sb.append(" and " + joinNc + " IS NULL \n" );
@@ -4202,12 +4203,13 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameterList("ncStatus", req.getNcStatus());
         query.setParameterList("ncType", req.getNcType());
         if(req.getDateCreatedTo() != null){
-            query.setParameter("dateTo", req.getDateCreatedTo());
+            Date dateTo = dateUtils.addDay(req.getDateCreatedTo(),1);
+            query.setParameter("dateTo", dateTo);
         }
         if(req.getDateCreatedFrom() != null){
             query.setParameter("dateFrom", req.getDateCreatedFrom());
         }
-        if(group != null){
+        if(!isNullorEmpty(group)){
             query.setParameter("group", group);
         }
         List<Object[]> qlist = query.list();
@@ -4584,7 +4586,8 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameterList("ncType", req.getNcType());
         query.setParameter("minPareto", req.getMinPareto());
         if(req.getDateCreatedTo() != null){
-            query.setParameter("dateTo", req.getDateCreatedTo());
+            Date dateTo = dateUtils.addDay(req.getDateCreatedTo(),1);
+            query.setParameter("dateTo", dateTo);
         }
         if(req.getDateCreatedFrom() != null){
             query.setParameter("dateFrom", req.getDateCreatedFrom());
@@ -4936,7 +4939,7 @@ public class NonconformanceDAO extends BaseDAO {
             sb.append(" and nc.NC_DATE_CREAT < :dateTo \n");
         }
         if(req.getDateCreatedFrom() != null){
-            sb.append(" and nc.NC_DATE_CREAT > :dateFrom \n");
+            sb.append(" and nc.NC_DATE_CREAT >= :dateFrom \n");
         }
         
         if(!StringHelper.isNullorEmpty(req.getNcPn())) {
@@ -5548,12 +5551,14 @@ public class NonconformanceDAO extends BaseDAO {
         NativeQuery ncListingQuery = session.createNativeQuery(ncListingSql.toString() );
         
         if(request.getDateCreatedFrom() != null){
-            ncListingQuery.setParameter("creationDateFrom", request.getDateCreatedFrom());
+            Date dateFrom = dateUtils.removeTime(request.getDateCreatedFrom());
+            Date dateTo = dateUtils.addDay(request.getDateCreatedTo(),1);
+            ncListingQuery.setParameter("creationDateFrom", dateFrom);
             if(request.getDateCreatedTo() != null){
-                ncListingQuery.setParameter("creationDateTo", request.getDateCreatedTo());
+                ncListingQuery.setParameter("creationDateTo", dateTo);
             }
             else{
-                ncListingQuery.setParameter("creationDateFrom", request.getDateCreatedFrom());
+                ncListingQuery.setParameter("creationDateFrom", dateFrom);
             }
         }
         
