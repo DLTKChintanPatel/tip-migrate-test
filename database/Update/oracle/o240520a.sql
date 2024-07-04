@@ -1,6 +1,6 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2020
+   Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
        date: 05/20/2024
    versions: 10.18.3
@@ -26,8 +26,8 @@ DECLARE
 
 	CURSOR sn_memo_text_cur_bum IS
 		SELECT SN_MEMO_TEXT.MTSN, SN_MEMO_TEXT.R_STATUS, SN_MEMO_TEXT.MEMO_TEXT, AC_IDS_BUM.LOGINID, AC_IDS_BUM.BUSINESS_UNIT
-		FROM AC_IDS_BUM 
-		INNER JOIN SN_MEMO_TEXT
+		FROM SN_MEMO_TEXT 
+		INNER JOIN AC_IDS_BUM
 		ON (SN_MEMO_TEXT.MTSN=AC_IDS_BUM.COMMENTS_MTSN AND SN_MEMO_TEXT.BUSINESS_UNIT=AC_IDS_BUM.BUSINESS_UNIT);
 
 BEGIN
