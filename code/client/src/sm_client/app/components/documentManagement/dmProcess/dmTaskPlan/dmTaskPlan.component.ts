@@ -275,8 +275,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     }
 
     getTaskPlanGridConfig() {
-        let gridConfig = TaskPlanGridUtil.getTaskPlanGridConfig<DmTaskPlanComponent, GTaskCode>(this, this.dmTaskPlanGridContainer, 
-            this.gridCanEdit, "dmTaskPlanGridData", "dmTaskPlanGrid", this.dmTaskPlanGridHelper); //Load default config from Grid Component
+        let gridConfig = TaskPlanGridUtil.getTaskPlanGridConfig<DmTaskPlanComponent, GTaskPlanDTO>(this, this.dmTaskPlanGridContainer, 
+            this.gridCanEdit, "dmTaskPlanGridData", "dmTaskPlanGrid", this.dmTaskPlanGridHelper); //Load default config from Task Plan Grid Component
         gridConfig.columns = this.dmTaskPlanService.getTaskPlanGridColumns(this.vari[0]);
         
         gridConfig.onCellClick = (clickedCell) =>{
@@ -715,16 +715,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         let row = this.getSelectedRow();
         if (row) {
             lastSequence = row.taskSequence;
-            // let offset = selectedRows.length;
-            // for (let dataIndex = 0; dataIndex < this.dmTaskPlanGridData.length; dataIndex++) {
-            //     if ((this.dmTaskPlanGridData[dataIndex].taskSequence > lastSequence)) {
-            //         this.dmTaskPlanGridData[dataIndex].taskSequence += offset;
-            //     }
-            // }
-        } 
-        // else {
-        //     lastSequence = 1;
-        // }
+        }
         let selectedRowsCopy = lodash.cloneDeep(selectedRows);
         this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
     }
@@ -733,7 +724,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         $log.info('insertTask Template');
         super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
         hideModal('#taskPlanTemplateSelect');
-        let lastSequence = -1;
+        let lastSequence = 0;
         let selectedRowsCopy = lodash.cloneDeep(this.taskPlanTemplateLower);
         this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
     }
@@ -744,6 +735,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         }
 
         for (var i = 0; i < selectedRows.length; i++) {
+            // Use the task sequence from the task plan template
+            let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
             let taskObject = {
                 "index":                   0,
                 "assignTo":                null,
@@ -769,7 +762,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 "taskDesc":                selectedRows[i].taskDesc,
                 "taskId":                  1,
                 "taskPlanMtsn":            0,
-                "taskSequence":            lastSequence < 0? selectedRows[i].taskSequence : lastSequence,
+                "taskSequence":            taskSequence,
                 "tpsn":                    0,
                 "whoModified":             this.userData.loginId,
                 "resultsText":             '',
