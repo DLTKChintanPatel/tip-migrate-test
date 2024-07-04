@@ -43,7 +43,6 @@ import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { ValueChangedEvent as NumberBoxValueChangedEvent } from "devextreme/ui/number_box";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-import { isNullOrUndefined } from "../../../utils/objectUtils";
 
 @Component({
     templateUrl: "./apqTaskPlan.html",
@@ -555,23 +554,23 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.saveTaskPlans();
     }
 
-    clickResequence() {
-        this.showMessageBox('YOU_ARE_ABOUT_TO_RESEQUENCE_TASK_PLAN_DO_YOU_WISH_TO_CONTINUE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(resp => {
-            if (resp == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.resequence();
-            }
-        });
-    }
+    // clickResequence() {
+    //     this.showMessageBox('YOU_ARE_ABOUT_TO_RESEQUENCE_TASK_PLAN_DO_YOU_WISH_TO_CONTINUE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(resp => {
+    //         if (resp == this.enums.MESSAGE_DIALOG_BOX.YES) {
+    //             this.resequence();
+    //         }
+    //     });
+    // }
 
-    resequence() {
-        let unSortedList = lodash.cloneDeep(this.apqTaskPlanGridData);
-        let sortedList = lodash.sortBy(unSortedList, 'taskSequence');
-        for (let i = 0; i < sortedList.length; i++) {
-            sortedList[i].taskSequence = i + 1;
-        }
-        this.apqTaskPlanGridData = lodash.cloneDeep(sortedList);
-        this.saveTaskPlans();
-    }
+    // resequence() {
+    //     let unSortedList = lodash.cloneDeep(this.apqTaskPlanGridData);
+    //     let sortedList = lodash.sortBy(unSortedList, 'taskSequence');
+    //     for (let i = 0; i < sortedList.length; i++) {
+    //         sortedList[i].taskSequence = i + 1;
+    //     }
+    //     this.apqTaskPlanGridData = lodash.cloneDeep(sortedList);
+    //     this.saveTaskPlans();
+    // }
 
     isOkToCompleteTask(row: ApqTaskPlanDTO) {
         if ( !this.loginIdApprGrpValidity() ) {
@@ -954,16 +953,10 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         let dataGrid = this.apqTaskCodeGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         hideModal('#ApqTaskCodeModal');
-        let lastSequence = this.findLastSequenceNumber();
+        let lastSequence = Math.max(this.findLastSequenceNumber(), 1);
         let row = this.getSelectedRow();
         if (row) {
             lastSequence = row.taskSequence;
-            let offset = selectedRows.length;
-            for (let dataIndex = 0; dataIndex < this.apqTaskPlanGridData.length; dataIndex++) {
-                if (this.apqTaskPlanGridData[dataIndex].taskSequence > lastSequence) {
-                    this.apqTaskPlanGridData[dataIndex].taskSequence += offset;
-                }
-            }
         }
         let selectedRowsCopy = lodash.cloneDeep(selectedRows);
         this.cloneAttachments(selectedRowsCopy, lastSequence);
@@ -981,6 +974,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         ];
 
         for (let i = 0; i < selectedRows.length; i++) {
+            // Use the task sequence from the task plan template
+            let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
             let taskObject: ApqTaskPlanDTO = {
                 "apqsn":                 this.apqRecord.apqsn,
                 "businessUnit":          this.userData.businessUnit,
@@ -988,7 +983,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 "taskDesc":              selectedRows[i].taskDesc,
                 "whoModified":           this.userData.loginId,
                 "isHeader":              selectedRows[i].header,
-                "taskSequence":          ++lastSequence,
+                "taskSequence":          taskSequence,
                 "taskPlanMtsn":          selectedRows[i].taskPlanMtsn,
                 "attachGrpTaskPlan":     selectedRows[i].attachGrpTaskPlan,
                 "isTaskPlanTextRevised": isNullOrEmpty(selectedRows[i].taskPlanMtsn) ? "F" : "T",
@@ -1140,21 +1135,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
             this.lockApq(this.apqRecord.apqsn);
         }
-        let lastSequence = this.findLastSequenceNumber();
-        let row = this.getSelectedRow();
-        if (row) {
-            lastSequence = row.taskSequence;
-            let offset = this.taskPlanTemplateLower.length;
-            for (let dataIndex = 0; dataIndex < this.apqTaskPlanGridData.length; dataIndex++) {
-                if (this.apqTaskPlanGridData[dataIndex].taskSequence > lastSequence) {
-                    this.apqTaskPlanGridData[dataIndex].taskSequence += offset;
-                }
-            }
-        }
+        let lastSequence = 0;
         let selectedRowsCopy = lodash.cloneDeep(this.taskPlanTemplateLower);
-        selectedRowsCopy.sort((a, b)=>{
-            return a.taskSequence - b.taskSequence;
-        });
         this.cloneAttachments(selectedRowsCopy, lastSequence);
     }
 
@@ -1200,16 +1182,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         const draggingRowKey = this.apqTaskPlanGridData[draggingIndex];
         const targetRowKey = this.apqTaskPlanGridData[targetIndex];
         if (this.draggingAllowed(draggingIndex, targetIndex)) {
-            let draggingSequence = draggingRowKey.taskSequence;
-            let targetSequence = targetRowKey.taskSequence;
-            let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
             let moveTo = lodash.cloneDeep( targetRowKey );
-            this.apqTaskPlanGridData.forEach(row => {
-                if (row.taskSequence > Math.min(targetSequence, draggingSequence) && row.taskSequence < Math.max(targetSequence, draggingSequence)) {
-                    row.taskSequence += draggingDirection;
-                }
-            });
-            this.apqTaskPlanGridData[targetIndex].taskSequence += draggingDirection;
             this.apqTaskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
             this.apqTaskPlanGridData.splice(draggingIndex, 1);
             this.apqTaskPlanGridData.splice(targetIndex, 0, draggingRowKey);
