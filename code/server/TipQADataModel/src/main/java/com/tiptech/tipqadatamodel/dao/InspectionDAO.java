@@ -3068,13 +3068,6 @@ public class InspectionDAO extends BaseDAO {
                 session.delete( ipCommonCriteria );
                 StringBuilder sb = new StringBuilder( 256 );
 
-                sb.append( "DELETE FROM IP_COMM_CRIT_HIST WHERE CRIT_CODE = :critCode AND BUSINESS_UNIT =:businessUnit " );
-                NativeQuery query = session.createNativeQuery( sb.toString() );
-
-                query.setParameter( "businessUnit", ipCommonCriteria.getBusinessUnit() );
-                query.setParameter( "critCode", ipCommonCriteria.getCritCode() );
-                query.executeUpdate();
-
                 if (!isNull(ipCritRequiredTools) && !ipCritRequiredTools.isEmpty()) {
                     for(IpCritRequiredTools ipCritRequiredTool : ipCritRequiredTools) {
                         session.delete(ipCritRequiredTool);
