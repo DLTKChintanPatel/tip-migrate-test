@@ -1127,7 +1127,7 @@ public class CriteriaDAO extends BaseDAO{
         CriteriaQuery<IpCommCritHist> criteriaQuery = builder.createQuery(IpCommCritHist.class);
         Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
         Root<IpCommCritHist> root = criteriaQuery.from(IpCommCritHist.class);
-        Root<IpCommCritHist> subRoot = criteriaQuery.from(IpCommCritHist.class);
+        Root<IpCommCritHist> subRoot = subquery.from(IpCommCritHist.class);
         List<Predicate> predicates = new ArrayList<>();
 
         predicates.add(builder.equal(subRoot.get("critCode"), critCode));
@@ -1142,7 +1142,9 @@ public class CriteriaDAO extends BaseDAO{
         criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         IpCommCritHist response = session.createQuery(criteriaQuery).uniqueResult();
 
-        response.setIsReviewTextRevised("F");
+        if(response != null) {
+            response.setIsReviewTextRevised("F");
+        }
 
         return response;
     }

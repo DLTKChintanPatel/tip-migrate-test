@@ -1172,8 +1172,10 @@ public class LookupService {
         }
         else if(!isNullorEmpty(req.getCritCode()) && "T".equals(req.getGetInactiveRecord())) {
             IpCommCritHist hist = critieraDAO.getIpCommonCriteriaHistWithMaxRev(req.getBusinessUnit(), req.getCritCode());
-            response.setCommonCriteriaHistList(List.of(hist));
-            response.setIsActiveList("F");
+            if(hist != null) {
+                response.setCommonCriteriaHistList(List.of(hist));
+                response.setIsActiveList("F");
+            }
         }
 
         return response;

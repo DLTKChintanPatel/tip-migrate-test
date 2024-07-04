@@ -58,3 +58,7 @@ export interface IpCommCrit extends DomainBase {
     machineDataDeviceId?: string;
     machineDataTestName?: string;
 }
+
+export interface ExtendedIpCommCrit extends IpCommCrit {
+    isActiveRecord?: boolean;
+}

@@ -31,6 +31,10 @@ import dxHtmlEditor from "devextreme/ui/html_editor";
 import { GtToolFamilyResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { CommonCriteriaValidationInterface } from "src/sm_client/app/interfaces/commonCriteriaValidation.interface";
+import { ExtendedIpCommCrit } from "src/sm_client/app/common/dataservice/domain/ipCommCrit.model";
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 
 
 
@@ -38,7 +42,7 @@ import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 	selector: 'ip-common-criteria-detail',
     templateUrl: './ipCommonCriteriaDetail.html'
   })
-export class IpCommonCriteriaDetail extends IpCommonCriteriaController implements OnInit, OnDestroy {
+export class IpCommonCriteriaDetail extends IpCommonCriteriaController implements OnInit, OnDestroy, CommonCriteriaValidationInterface<ExtendedIpCommCrit> {
 
 
     ipCommonCriteriaDetailService : IpCommonCriteriaDetailService;
@@ -335,8 +339,14 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             { "label": "F - Functional Test", "value": "F" },
             { "label": "P - Product", "value": "P" }
         ];
-        this.critRecord = !this.objectIsEmpty(this.ipCommonCriteriaDomain.modifiedCritRecord) ? lodash.cloneDeep( this.ipCommonCriteriaDomain.modifiedCritRecord ) : lodash.cloneDeep( this.ipCommonCriteriaDomain.selectedListRow );
-        if ( this.critRecord.ipCommCritPk ) {
+        
+        if(!this.ipCommonCriteriaDomain.isReactivating) {
+            this.critRecord = !this.objectIsEmpty(this.ipCommonCriteriaDomain.modifiedCritRecord) 
+                                ? lodash.cloneDeep( this.ipCommonCriteriaDomain.modifiedCritRecord ) 
+                                : lodash.cloneDeep( this.ipCommonCriteriaDomain.selectedListRow );
+        }
+
+        if ( this.critRecord.ipCommCritPk || this.ipCommonCriteriaDomain.isReactivating ) {
             this.critRecord.specMin = this.convertToDecimalPlaces( this.critRecord.specMin );
             this.critRecord.specMax = this.convertToDecimalPlaces( this.critRecord.specMax );
             this.critRecord.critDate = dateToFrmtDate( this.critRecord.critDate );
@@ -358,7 +368,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             this.methodChanged();
             this.inspectLevelChanged();
             if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
-                this.loadInstructionMemoText();
+                this.loadInstructionMemoText(this.ipCommonCriteriaDomain.isReactivating ? "T" : "F");
             }
             this.updateHeaderInfo( this.critRecord );
             this.getRequiredToolsGridList(this.critRecord);
@@ -783,13 +793,14 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.dataChanged();
     }
 
-    loadInstructionMemoText () {
+    loadInstructionMemoText (useHistory: string = 'F') {
         // crit instruction
         let memoTextReqDto = {
             "moduleType":   "IP",
             "rStatus":      "A",
             "mtsn":         this.critRecord.instMtsn,
-            "businessUnit": this.critRecord.businessUnit
+            "businessUnit": this.critRecord.businessUnit,
+            "useHistory":   useHistory
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
@@ -959,6 +970,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 { "label": "P - Product", "value": "P" }
             ];
         }
+        this.ipCommonCriteriaDomain.isReactivating = false;
         this.ipCommonCriteriaDomain.doCreateNew = false;
         this.ipCommonCriteriaDomain.recordCreationInProcess = true;
         this.ipCommonCriteriaDomain.saveDataDisable = false;
@@ -1664,6 +1676,44 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 });
             }
         }
+    }
+
+    onCritCodeEdit(): void {
+        if(!isNullOrEmptyString(this.critRecord.critCode)) {
+            this.validateAndUpdateCommonCriteria(this);
+        }
+    }
+
+    getCriteriaDetails(): Promise<ExtendedIpCommCrit> {
+        return this.performCritValidationQuery(this.critRecord.critCode).then(data => {
+            if(data == null || (listNullOrEmpty(data.commonCriteriaList) && listNullOrEmpty(data.commonCriteriaHistList))) {
+                return null;
+            } else {
+                if(!listNullOrEmpty(data.commonCriteriaList)) {
+                    let res: ExtendedIpCommCrit = data.commonCriteriaList[0];
+                    res.isActiveRecord = true;
+                    return res;
+                } else {
+                    let res: ExtendedIpCommCrit = data.commonCriteriaHistList[0];
+                    res.isActiveRecord = false;
+                    return res;
+                }             
+            }
+        })
+    }
+
+    overWriteDataWithHistory(historyData: ExtendedIpCommCrit): void {
+        this.critRecord = lodash.cloneDeep(historyData);
+        this.ipCommonCriteriaDomain.setSelectedListRow(lodash.cloneDeep(this.critRecord));
+        this.loadDataOnScreen();
+    }
+
+    setReactivationFlag(flag: boolean): void {
+        this.ipCommonCriteriaDomain.isReactivating = flag;
+    }
+
+    isRecordActive(record: ExtendedIpCommCrit): boolean {
+        return record.isActiveRecord;
     }
 
     cleanup(eventType, transitionInfo?) {
