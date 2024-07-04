@@ -8,7 +8,6 @@
        desc: Migrate MTSN related to records of AC_IDS table from SN_MEMO_TEXT table to AC_MEMO_TEXT table
 */
 
-set serveroutput on;
 
 DECLARE
   filename varchar(10);
