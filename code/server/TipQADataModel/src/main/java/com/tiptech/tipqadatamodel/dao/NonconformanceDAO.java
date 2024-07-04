@@ -4146,8 +4146,7 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameterList("ncType", req.getNcType());
         query.setParameter("minPareto", req.getMinPareto());
         if(req.getDateCreatedTo() != null){
-            Date dateCreatedTo = dateUtils.addDay(req.getDateCreatedTo(),1);
-            String dateTo = dateUtils.convertDateToString(dateCreatedTo,"MM/dd/yyyy");
+            Date dateTo = dateUtils.addDay(req.getDateCreatedTo(),1);
             query.setParameter("dateTo", dateTo);
         }
         if(req.getDateCreatedFrom() != null){
@@ -4204,8 +4203,7 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameterList("ncStatus", req.getNcStatus());
         query.setParameterList("ncType", req.getNcType());
         if(req.getDateCreatedTo() != null){
-            Date dateCreatedTo = dateUtils.addDay(req.getDateCreatedTo(),1);
-            String dateTo = dateUtils.convertDateToString(dateCreatedTo,"MM/dd/yyyy");
+            Date dateTo = dateUtils.addDay(req.getDateCreatedTo(),1);
             query.setParameter("dateTo", dateTo);
         }
         if(req.getDateCreatedFrom() != null){
@@ -4588,8 +4586,7 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameterList("ncType", req.getNcType());
         query.setParameter("minPareto", req.getMinPareto());
         if(req.getDateCreatedTo() != null){
-            Date dateCreatedTo = dateUtils.addDay(req.getDateCreatedTo(),1);
-            String dateTo = dateUtils.convertDateToString(dateCreatedTo,"MM/dd/yyyy");
+            Date dateTo = dateUtils.addDay(req.getDateCreatedTo(),1);
             query.setParameter("dateTo", dateTo);
         }
         if(req.getDateCreatedFrom() != null){
@@ -5554,9 +5551,8 @@ public class NonconformanceDAO extends BaseDAO {
         NativeQuery ncListingQuery = session.createNativeQuery(ncListingSql.toString() );
         
         if(request.getDateCreatedFrom() != null){
-            String dateFrom = dateUtils.convertDateToString(request.getDateCreatedFrom(),"MM/dd/yyyy");
-            Date dateCreatedTo = dateUtils.addDay(request.getDateCreatedTo(),1);
-            String dateTo = dateUtils.convertDateToString(dateCreatedTo,"MM/dd/yyyy");
+            Date dateFrom = dateUtils.removeTime(request.getDateCreatedFrom());
+            Date dateTo = dateUtils.addDay(request.getDateCreatedTo(),1);
             ncListingQuery.setParameter("creationDateFrom", dateFrom);
             if(request.getDateCreatedTo() != null){
                 ncListingQuery.setParameter("creationDateTo", dateTo);
