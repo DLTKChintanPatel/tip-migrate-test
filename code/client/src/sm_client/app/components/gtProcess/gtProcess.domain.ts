@@ -97,6 +97,7 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     lastQuery: QueryBuilderQueryType;
     allAttachmentBar: TipAttachmentBarComponent[];
     gtData: any;
+    topicSubscribers: any[] = [];
     accessType: string;
 
 

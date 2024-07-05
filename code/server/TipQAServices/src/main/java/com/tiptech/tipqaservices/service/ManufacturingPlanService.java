@@ -2115,7 +2115,7 @@ public class ManufacturingPlanService {
         }
 
         List<SnSpecInstructions> copiedInstructionList = new ArrayList<>(snSpecInstructionsList);
-        List<SnSpecInstructions> snSpecInstructionsListOfNonPlan = getSnSpecificInstrunctionsOfNonPlan(copiedInstructionList, request.getPlanNumber(), request.getPlanRevision(), snSetup.getSubstWorkOrder(), businessUnitList, false);
+        List<SnSpecInstructions> snSpecInstructionsListOfNonPlan = getSnSpecificInstrunctionsOfNonPlan(copiedInstructionList, request.getPlanNumber(), request.getPlanRevision(), snSetup.getSubstWorkOrder(), businessUnitList, false, null);
 
         snSpecInstructionsList.addAll(snSpecInstructionsListOfNonPlan);
         response.setSpecificInstructionList(snSpecInstructionsList);
@@ -4261,7 +4261,8 @@ public class ManufacturingPlanService {
         }
         List<SnSpecInstructionsReportDTO> specificInstructionData = new ArrayList<>();
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
-        List<SnSpecInstructions> specificInstructionList = getSnSpecificInstrunctionsForPlanReport(request.getPlanNumber(), request.getPlanRevision(), snSetup.getSubstWorkOrder(), businessUnits);
+        List<SnSpecInstructions> specificInstructionList = getSnSpecificInstrunctionsForPlanReport(request.getPlanNumber(), request.getPlanRevision(), snSetup.getSubstWorkOrder(), businessUnits,
+                request.getSelectedRouteOpSteps());
         specificInstructionList = timeZoneConvertService.convertTimeZoneForSpecInstruction(specificInstructionList);
         Collections.sort(specificInstructionList, SnSpecInstructions.snSpecInstrucComparatorByStepSubStep);
 
@@ -5046,8 +5047,7 @@ public class ManufacturingPlanService {
     }
 
     public GOperation getOperationOfSpecificInstruction(SnSpecInstructions specInstructions) {
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(specInstructions.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(specInstructions.getBusinessUnit());
         GOperation response = operationCodeService.getPlanSpecificOperation(specInstructions.getOperationCode(),
                 specInstructions.getPlanNumber(), specInstructions.getPlanRevision(), businessUnitList);
         return response;
@@ -5188,23 +5188,35 @@ public class ManufacturingPlanService {
         }
     }
 
-    private List<SnSpecInstructions> getSnSpecificInstrunctionsForPlanReport (long planNumber, long planRevision, String substWorkOrder, List<String> businessUnitList) throws Exception {
+    private List<SnSpecInstructions> getSnSpecificInstrunctionsForPlanReport (long planNumber, long planRevision, String substWorkOrder, List<String> businessUnitList, List<OperationStepForFilter> selectedRouteOpSteps) throws Exception {
         List<SnSpecInstructions> specificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(planNumber, planRevision, businessUnitList, true, substWorkOrder);
         List<SnSpecInstructions> copiedList = new ArrayList<>(specificInstructionList);
-        List<SnSpecInstructions> snSpecInstructionsListOfNonPlan = getSnSpecificInstrunctionsOfNonPlan(copiedList, planNumber, planRevision, substWorkOrder, businessUnitList, true);
+        List<SnSpecInstructions> snSpecInstructionsListOfNonPlan = getSnSpecificInstrunctionsOfNonPlan(copiedList, planNumber, planRevision, substWorkOrder, businessUnitList, true,
+                selectedRouteOpSteps);
         specificInstructionList.addAll(snSpecInstructionsListOfNonPlan);
 
         return specificInstructionList;
     }
 
     private List<SnSpecInstructions> getSnSpecificInstrunctionsOfNonPlan (List<SnSpecInstructions> takenSnSpecInstructionsList,
-                                                      long planNumber, long planRevision, String substWorkOrder, List<String> businessUnitList, boolean isForReport) throws Exception {
+                                                      long planNumber, long planRevision, String substWorkOrder, List<String> businessUnitList, boolean isForReport,
+                                                                          List<OperationStepForFilter> selectedRouteOpSteps) throws Exception {
         Set<String> opCodeSet = new HashSet<>();
         List<SnSpecInstructions> snSpecInstructionsListOfNonPlan = new ArrayList<>();
         RoutingStepRelationResponseDTO resp = getRouteCodeByManufacturingPlan(planNumber, planRevision, userInfo.getBusinessUnit());
         GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
         if (resp != null && resp.getOperationSteps() != null) {
             for (GRouteOperationSteps step : resp.getOperationSteps()) {
+                if (!isNull(selectedRouteOpSteps)) {
+                    OperationStepForFilter operationStepSelected = selectedRouteOpSteps.stream().filter(x ->
+                                    x.getOperationCode().equals(step.getOperationCode()) &&
+                                            !isNull(x.getStepOrder()) && Objects.equals(x.getStepOrder(), step.getStepOrder()) &&
+                                            !isNull(x.getStepOrderSub()) && Objects.equals(x.getStepOrderSub(),  step.getStepOrderSub())).
+                            findFirst().orElse(null);
+                    if (operationStepSelected == null) {
+                        continue;
+                    }
+                }
                 SnSpecInstructions inst = takenSnSpecInstructionsList.stream().filter(x ->
                                 x.getOperationCode().equals(step.getOperationCode()) &&
                                         x.getStepOrder() != null && Objects.equals(x.getStepOrder(), step.getStepOrder()) &&

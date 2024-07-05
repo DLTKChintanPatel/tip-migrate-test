@@ -96,6 +96,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         fromModule?: string;
     } = {};
     fiveWhyPopUpTitle: string;
+    recordLockIsProcessing: boolean = false;
 
 
     constructor(public name: string, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
@@ -497,6 +498,18 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
     }
 
+    lockChRecord(casn: number): Promise<RecordLockStatusDTO> {
+        if (this.domain.lockedChsn != casn && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            return this.lockCh(casn).then((result)=>{
+                this.recordLockIsProcessing = false;
+                return result;
+            });
+        } else {
+            return Promise.resolve(null);
+        }
+    }
+
     lockCh(chsn: number): Promise<RecordLockStatusDTO> {
         if (chsn) {
             let params: ChRecordGetRequestDTO = {
@@ -610,11 +623,13 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         });
     }
 
-    
+    setScreenViewOnly(value: boolean) {
+        // this is a placeholder, this child class should implement this
+    }
 
-    onNotificationArrived(data,setScreenViewOnlyMethod: Function): void {
+    onNotificationArrived(data: RecordLockStatusDTO): void {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-            setScreenViewOnlyMethod(true);
+            this.setScreenViewOnly(true);
             let message: string = generateRecordLockInfoMessage(this.vari, data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
@@ -625,7 +640,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
                 "handleLockInOtherSession": () => {
-                    setScreenViewOnlyMethod(true);
+                    this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);
                 },
                 "onClickOkInPrompt": () => this.resetEditFlags()
@@ -1369,10 +1384,10 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             "salesOrderLineNumber": "orgSalesOrderLineNumber",
             "workSupervisor":       "workSupervisor",
             "ncLotQty":             "chQtyCh",
-            "ncQtyNc":              "chQtyCh"
+            "ncQtyNc":              "lineQty"
         };
         // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
-        Promise.all(promiseList).then(function () {
+        Promise.all(promiseList).then( () => {
             let params: LinkedNcCreationParams = {
                 "parentRecord":            chRecord,     //Object from where you want to copy data to NC identification
                 "parentLines":             chEvaluations,       //Object(s) from where you want to copy data to NC Discrepancy

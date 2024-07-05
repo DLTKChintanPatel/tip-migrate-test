@@ -57,6 +57,7 @@ import { stringifyWithCircularReference } from 'src/sm_client/app/utils/stringUt
 import { isValueInList } from 'src/sm_client/app/utils/listUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { priorStepOrdersIncomplete } from 'src/sm_client/app/utils/priorStepOrdersIncompleteUtils';
 
 @Component({
 	selector: 'tc-detail',
@@ -292,6 +293,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
      @ViewChild('processReport', { static: false }) processReportModal: ElementRef;
      @ViewChild('shelfLifeUpdateModal', { static: false }) shelfLifeUpdateModal: ElementRef;
      @ViewChild('stockRoomLocation', { static: false }) stockRoomLocationField: ElementRef;
+     @ViewChild('incompleteOpModalTcDetail') incompleteOpModalTcDetail: ElementRef;
+     incompleteOpCodeGridId: string;
+     priorOpNotCompletedMsg: string;
 
      @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
         if(element) {
@@ -570,6 +574,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        });
 
        this.confirmRowButtonClicked = false;
+       this.incompleteOpCodeGridId = "incompleteOpModalTcDetail";
     }
     ngOnDestroy(): void {
        super.onDestroy();
@@ -3151,19 +3156,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     completeTc () {
         if ( this.domain.isShopFloorTc  ) {
-            let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
-            if ( priorOpCompleted ) {
-                this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE ;
-                this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
-                ($("#incompOpGridContainer")as any).dxDataGrid({
-                    "dataSource": {
-                        "store": {
-                            "data": this.failedOpCodeList
-                        }
-                    }
-                });
-               
-                ($(this.testInspectWarningMessWithGrid.nativeElement) as any).modal('show');
+            let failedOpCodeList = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData);
+            if ( failedOpCodeList ) {
+                this.failedOpCodeList =  failedOpCodeList;
+                this.priorOpNotCompletedMsg = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
+                showModal(this.incompleteOpModalTcDetail.nativeElement);
                 return;
             }
         }
@@ -3708,21 +3705,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         });
     }
 
-    priorStepOrdersIncomplete(row, gridData) {
-        let response = null;
-        this.failedOpCodeList = [];
-        if (row && gridData && gridData.length > 1) {
-            let selectedRowIndex = gridData.indexOf(row);
-            for (let i = 0; i < selectedRowIndex; i++) {
-                if (gridData[i].operationStatus != "C") {
-                    response = gridData[i].operationCode;
-                    this.failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
-                }
-            }
-        }
-        return response;
-    }
-
     getOpCodeFailiedDataGridConfig(gridId) {
         
         let gridContainer = "sfeClockFailedDataGridContainer";
@@ -3817,18 +3799,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     openModifyKeyDataModal () {
         if ( this.domain.isShopFloorTc  ) {
-            let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
-            if ( this.domain.externalDomain.currentOperationInfo.operation && this.domain.externalDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null ) {
-                this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
-                this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
-                ($("#incompOpGridContainer")as any).dxDataGrid({
-                    "dataSource": {
-                        "store": {
-                            "data": this.failedOpCodeList
-                        }
-                    }
-                });
-                ($(this.testInspectWarningMessWithGrid.nativeElement) as any).modal('show');
+            let failedOpCodeList = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData);
+            if ( failedOpCodeList ) {
+                this.failedOpCodeList =  failedOpCodeList;
+                this.priorOpNotCompletedMsg = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
+                showModal(this.incompleteOpModalTcDetail.nativeElement);
                 return;
             }
         }

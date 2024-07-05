@@ -458,7 +458,7 @@ public class WorkOrderService {
         specificInstruction.setOperationCode(operation);
         specificInstruction.setrStatus("A");
         specificInstruction.setWorkOrder(workOrder);
-        SpecificInstructionQueryResponseDTO specificInstructions = shopFloorDAO.getSpecificInstructionQueryResult(specificInstruction, businessUnitList);
+        SpecificInstructionQueryResponseDTO specificInstructions = shopFloorDAO.getSpecificInstructionList(specificInstruction, businessUnitList);
         boolean specInstHasDataSegment = false;
         if(specificInstructions != null) {
             for (SnSpecInstructions snSpecInstruction : specificInstructions.getSpecificInstructionList()) {
@@ -1900,7 +1900,7 @@ public class WorkOrderService {
         return response;
     }
 
-    public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest req, Boolean isBeforeCompletingStepOrder, GWorkOrders gWorkOrders) {
+    public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest req, Boolean isBeforeCompletingStepOrder, GWorkOrders gWorkOrders) throws SQLException {
         if(isNull(req)) {
             throw new IllegalArgumentException(objToString(req, WorkOrderCompleteRequest.class));
         }
@@ -2119,6 +2119,20 @@ public class WorkOrderService {
                     }
                 }
             }
+        }
+
+        List<ActionItem> actionItemList = shopFloorDAO.getActionItemList(gWorkOrders.getWorkOrder(), null, null, null, gWorkOrders.getBusinessUnit());
+        if(actionItemList.size() > 0) {
+
+            String openAction = actionItemList.stream().filter(action -> !action.getStatus().equals("CLS")).
+                    map(action -> action.getStepOrder() + "/" + action.getStepOrderSub()).
+                    distinct().
+                    collect((Collectors.joining(",")));
+            if(openAction.length() > 0 ) {
+                response.setCanClose("N");
+                response.getResults().add("One or more unresolved action items exist for Operation Step/Sub-Steps: " + openAction);
+            }
+
         }
 
         if("N".equals(response.getCanClose())) {

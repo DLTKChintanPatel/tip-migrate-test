@@ -38,6 +38,18 @@ BEGIN
         BEGIN            
             UPDATE TM_PERSONNEL_AUDIT SET PERSONNEL_ID = UPPER(PERSONNEL_ID);
         END;
+		
+	SET @ex = dbo.columnExists('AC_IDS', 'PERSONNEL_ID');
+    IF @ex > 0
+        BEGIN            
+            UPDATE AC_IDS SET PERSONNEL_ID = UPPER(PERSONNEL_ID);
+        END;
+		
+	SET @ex = dbo.columnExists('AC_IDS_AUDIT', 'PERSONNEL_ID');
+    IF @ex > 0
+        BEGIN            
+            UPDATE AC_IDS_AUDIT SET PERSONNEL_ID = UPPER(PERSONNEL_ID);
+        END;
    
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

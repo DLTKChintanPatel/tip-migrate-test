@@ -129,7 +129,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	casn: number;ExtendedCaLinkedDocuments
 	stateParams: StateParams;
 	goToApprovals: boolean;
-	supportedModules: any;
+	supportedModules: { modLinkFrom: string; }[];
 	caData: CaData;
 	caRecord: ExtendedCaRecord;
 	conditionalModules: string[];
@@ -728,7 +728,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 								}
 							} else {
 								if (this.notificationService) {
-									this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+									this.manageSubscription("CA" + this.caRecord.casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 								}
 							}
 						}
@@ -1003,7 +1003,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			}
 			if (!alreadyHidden) {
 				//Field is on screen, then move field to side drawer
-				let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
+				//let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
+				let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));
 				this.lookUpUIElementById.delete(element)
 				elmentToMove.isVisible = true;
 				this.criticalView = this.criticalView.filter((el) => {
@@ -1649,6 +1650,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
+				if (e.dataField == 'modLinkFrom' && !['FME', 'RSK'].includes(e.row.data.modLinkFrom)) {
+					e.editorOptions.dataSource = this.supportedModules.filter(
+						item => item.modLinkFrom != 'FME' && item.modLinkFrom != 'RSK'
+					);
+				}
                 if (this.conditionalModules.includes(e.row.data.modLinkFrom) && e.row.data.ismaster == 'T') {
                     e.editorOptions.disabled = true;
                 } else if ((this.caLinkedDocumentModified &&
@@ -2101,7 +2107,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "bindValue":               "caPn",
             "ngClickEvent":            this.openPartNumberFindForm.bind(this),
             "ngChangeEvent":      	   this.dataModified.bind(this),
-            "ngBlurEvent":         	   this.lookupPartNumber.bind(this),
+            "ngBlurEvent":         	   this.partNumberEdited.bind(this),
             "maxlength":               50,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
@@ -2974,10 +2980,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.userAcceptedAllWarnings = false;
 		this.userAcceptedClientWarnings = false;
 		this.domain.setIsCaUpdating(true);
-		//Lock the record
-		if (this.domain.lockedSn != this.caRecord.casn) {
-			super.lockCa(this.caRecord.casn);
-		}
+		this.lockCaRecord(this.caRecord.casn);
 	}
 
 	poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent): void {
@@ -3025,7 +3028,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			// this.caRecord.partFamily = rec.partFamily;
 			this.caRecord.mslLevel = rec.mslLevel;
 			// this.caRecord.unitOfMeasure = rec.unitOfMeasure;
-			this.caRecord.productGroup = rec.partGroup;
+			this.caRecord.productGroup = rec.prodGroup;
 			this.caRecord.productSubgroup = rec.productSubgroup;
 			this.caRecord.caEndItemSn = rec.endingSerialNumber;
 			this.caRecord.caDrawNum = rec.drawingNumber;
@@ -5213,4 +5216,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
 		}, 500);
     }
+
+	partNumberEdited(): void {
+		this.lookupPartNumber(false);
+	}
 }

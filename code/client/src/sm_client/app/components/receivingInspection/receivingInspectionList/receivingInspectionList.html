@@ -2,34 +2,26 @@
 <div class=" white-bk" style="padding:20px"  ng-keydown="checkEscape($event)">
     <div class="row">
         <div style="border: 1px solid #e2e0e1; padding: 10px;">
-            <!-- <label class="wrap-lablel equal-margin" attr.title="{{vari[0].PART}}">{{vari[0].REVISION}}</label> -->
             <div class="row">
                 <div class="col-md-4">
-                    <!-- <div dx-check-box='{value: null, text: vari[0].WAITING_INSPECTION}' [(ngModel)]="domain.queryCheckBoxData.waitingInspection" class="dx-check-box-font-fix"></div> -->
                     <dx-check-box id='receivingInspectionListCheckbox1' [(value)]="domain.queryCheckBoxData.waitingInspection" text="{{vari[0].WAITING_INSPECTION}}" class="dx-check-box-font-fix"></dx-check-box>
                 </div>
                 <div class="col-md-4">
-                    <!-- <div dx-check-box='{value: null, text: vari[0].STARTED_INSPECTION}' [(ngModel)]="domain.queryCheckBoxData.startedInspection" class="dx-check-box-font-fix"></div> -->
                     <dx-check-box id='receivingInspectionListCheckbox2' [(value)]="domain.queryCheckBoxData.startedInspection" text="{{vari[0].STARTED_INSPECTION}}" class="dx-check-box-font-fix"></dx-check-box>
                 </div>
                 <div class="col-md-4">
-                    <!-- <div dx-check-box='{value: null, text: vari[0].COMPLETED_INSPECTION}' [(ngModel)]="domain.queryCheckBoxData.completedInspection" class="dx-check-box-font-fix"></div> -->
                     <dx-check-box id='receivingInspectionListCheckbox3' [(value)]="domain.queryCheckBoxData.completedInspection" text="{{vari[0].COMPLETED_INSPECTION}}" class="dx-check-box-font-fix"></dx-check-box>
                 </div>
                 <div class="col-md-4">
-                    <!-- <div dx-check-box='{value: null, text: vari[0].WAITING_SOURCE_INSPECTION}' [(ngModel)]="domain.queryCheckBoxData.waitingSourceInspection" ng-hide="!isSourceInspActive()" class="dx-check-box-font-fix"></div> -->
                     <dx-check-box id='receivingInspectionListCheckbox4' [(value)]="domain.queryCheckBoxData.waitingSourceInspection" text="{{vari[0].WAITING_SOURCE_INSPECTION}}" class="dx-check-box-font-fix"></dx-check-box>
                 </div>
                 <div class="col-md-4">
-                    <!-- <div dx-check-box='{value: null, text: vari[0].STARTED_SOURCE_INSPECTION}' [(ngModel)]="domain.queryCheckBoxData.startedSourceInspection" ng-hide="!isSourceInspActive()" class="dx-check-box-font-fix"></div> -->
                     <dx-check-box id='receivingInspectionListCheckbox5' [(value)]="domain.queryCheckBoxData.startedSourceInspection" text="{{vari[0].STARTED_SOURCE_INSPECTION}}" class="dx-check-box-font-fix"></dx-check-box>
                 </div>
                 <div class="col-md-4">
-                    <!-- <div dx-check-box='{value: null, text: vari[0].COMPLETED_SOURCE_INSPECTION}' [(ngModel)]="domain.queryCheckBoxData.completedSourceInspection" ng-hide="!isSourceInspActive()" class="dx-check-box-font-fix"></div> -->
                     <dx-check-box id='receivingInspectionListCheckbox6' [(value)]="domain.queryCheckBoxData.completedSourceInspection" text="{{vari[0].COMPLETED_SOURCE_INSPECTION}}" class="dx-check-box-font-fix"></dx-check-box>
                 </div>
                 <div class="col-md-4">
-                    <!-- <div id="riListQuerySkippable" dx-check-box='{value: null, text: vari[0].SKIPPABLE, onValueChanged: checkBoxToggled }' [(ngModel)]="domain.queryCheckBoxData.skippable" class="dx-check-box-font-fix"></div> -->
                     <dx-check-box text="{{vari[0].SKIPPABLE}}" id="riListQuerySkippable" class="dx-check-box-font-fix"
                         [(value)]="domain.queryCheckBoxData.skippable" (onValueChanged)="checkBoxToggled($event)" >
                     </dx-check-box>
@@ -43,18 +35,6 @@
             <button id='receivingInspectionListButton2' class="btn btn-sm btn-primary"  *ngIf="canReProcessForAutomation()" type="button" (click)="reprocessForAutomation()" attr.title="{{vari[0].RE_PROCESS_FOR_AUTOMATION}}">{{vari[0].RE_PROCESS_FOR_AUTOMATION}}</button>
         </div>
     </div>
-    <!-- <div id="" class="white-bk">
-        <div id="QueryParentId">
-            <tipquery lang='vari[0]' pagescope='vm'></tipquery>
-        </div> -->
-        <!-- <div id="SISurveyResultsParentId" class="white-bk"></div>
-        <div class="tipitem margin-betn-divs-no-border" ui-sortable="sortableOptionsStandardView" [(ngModel)]="standardView">
-            <div class="form-group col-xs-12" ng-repeat="element in standardView">
-                <tipqaui element="element" lang="vari[0]"></tipqaui>
-            </div> -->
-            <!-- <div style="clear: both;"></div> -->
-        <!-- </div> -->
-    <!-- </div> -->
     <div id="" class="white-bk">
         <div id="QueryParentId" class="white-bk">
             <tip-query-builder 
@@ -69,18 +49,6 @@
     </div>
     <div class="row">
         <div class='col-xs-12'>
-            <!-- <tipgrid 
-                gridcontainer="receivingInspectionGridContainer"
-                gridconfig="receivingInspectionGridConfig"
-                results="domain.receivingInspectionListData"
-                stategenericname="receivingInspectionGenericName"
-                selectedgridlayoutconfig="selectedGridLayoutConfig[receivingInspectionGridContainer]"
-                lang="vari[0]"
-                securitygroups= "securityGroups"
-                savestate="saveGridConfigOkClick"
-                deletestate="onGridConfigDeleteClick"
-                pagescope="vm">
-            </tipgrid> -->
             <tip-grid #receivingInspectionGrid
                 [gridContainer]="receivingInspectionGridContainer" 
                 [gridConfig]="receivingInspectionGridConfig" 
@@ -89,7 +57,6 @@
                 [stateGenericName]="receivingInspectionGenericName"
                 [lang]="vari[0]">
             </tip-grid>
-            <!-- [gridHelper]="receivingInspectionListGridHelper" -->
         </div>
     </div>
 </div>
@@ -132,21 +99,12 @@
                 </div>
                 <div class="row">
                     <div class="col-xs-12">
-                        <!-- <tipgrid 
-                            gridcontainer="riAssigneeGridContainer"
-                            gridconfig="riAssigneeGridConfig"
-                            results="riAssigneeListData"
-                            lang="vari[0]"
-                            pagescope="vm">
-                        </tipgrid> -->
                         <tip-grid #riAssigneeGrid
                             [gridContainer]="riAssigneeGridContainer" 
                             [gridConfig]="riAssigneeGridConfig" 
                             [results]="riAssigneeListData" 
                             [lang]="vari[0]">
                         </tip-grid>
-                        <!-- [stateGenericName]="riMaintenanceGenericName"
-                        [gridHelper]="riMaintenanceListGridHelper" -->
                     </div>
                 </div>
             </div>
@@ -157,24 +115,6 @@
 </div>
 
 <!-- Pivot Grid Modal -->
-<!-- <tippivotgrid
-    pivotgridcontainer="pivotGridConfig.pivotgridcontainer"
-    stategenericname="pivotGridConfig.stategenericname"
-    pivotgridconfig="pivotGridConfig.gridConfig"
-    pivotchartconfig="pivotGridConfig.chartConfig"
-    pivotgridfieldchooser="pivotGridConfig.fieldChooserOptions"
-    securitygroups= "securityGroups"
-    savestate="saveGridConfigOkClick"
-    savepivotconfig="pivotGridConfig.savePivConfig"
-    deletestate="onGridConfigDeleteClick"
-    deletepivotconfig="pivotGridConfig.deletePivConfig"
-    selectedgridlayoutconfig="selectedGridLayoutConfig[pivotGridConfig.pivotgridcontainer]"
-    gridlayoutselect="pivotGridConfig.gridLayoutSelectConfig"
-    lang= "vari[0]"
-    pagescope= "vm"
-    *ngIf= "findFormLoaded.pivotGrid && loadPivotGrid">
-</tippivotgrid> -->
-
 <tip-pivot-grid
     [pivotGridContainer]="pivotGridContainer"
     [stateGenericName]="pivotGridGenericName"

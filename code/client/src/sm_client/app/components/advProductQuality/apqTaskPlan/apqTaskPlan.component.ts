@@ -395,7 +395,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             this.indexNeedsToBeSelectedAfterUpdate = -1;
             this.isTaskPlanGridCellUpdating = false;
             if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
-                this.lockApq(this.apqRecord.apqsn);
+                this.lockApqRecord(this.apqRecord.apqsn);
                 this.subscribeApqRecord();
             }
             if (e.key.dateCompleted && this.isNullOrEmptyZeroAsNotNull(e.key.completedBy)) {
@@ -719,7 +719,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             row.isTaskPlanTextRevised = 'T';
             row.taskPlanText = this.zoomDataSource.taskDescText;
             if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
-                this.lockApq(this.apqRecord.apqsn);
+                this.lockApqRecord(this.apqRecord.apqsn);
             }
         }
     }
@@ -745,7 +745,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     updateTaskResultsText() {
         if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
-            this.lockApq(this.apqRecord.apqsn);
+            this.lockApqRecord(this.apqRecord.apqsn);
         }
         let row = this.getSelectedRow();
         if (row != null) {

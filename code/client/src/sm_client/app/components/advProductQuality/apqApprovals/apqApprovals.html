@@ -3,11 +3,11 @@
     <div id="" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button id='apqApprovalsButton1' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || apqPwadmin.alwApprGroupAdd =='F'" (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
-                <button id='apqApprovalsButton2' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || apqPwadmin.apprOverride == 'F'" (click)="markNotApplicable()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
-                <button id='apqApprovalsButton3' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsApproved()">{{vari[0].MARK_AS_APPROVED}}</button>
-                <button id='apqApprovalsButton4' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsReject()">{{vari[0].MARK_AS_REJECT}}</button>
-                <button id='apqApprovalsButton5' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="addCommentsAndAttach()">{{vari[0].COMMENTS}}</button>
+                <button id='apqApprovalsButton1' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="canAddNewRequirements()" (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
+                <button id='apqApprovalsButton2' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="canMarkRequirementAsNotApplicable()" (click)="markNotApplicable()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
+                <button id='apqApprovalsButton3' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="canAddApprovalGroup()" (click)="markAsApproved()">{{vari[0].MARK_AS_APPROVED}}</button>
+                <button id='apqApprovalsButton4' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="canAddApprovalGroup()" (click)="markAsReject()">{{vari[0].MARK_AS_REJECT}}</button>
+                <button id='apqApprovalsButton5' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="canAddApprovalGroup()" (click)="addCommentsAndAttach()">{{vari[0].COMMENTS}}</button>
             </div>
         </div>
         <br/>

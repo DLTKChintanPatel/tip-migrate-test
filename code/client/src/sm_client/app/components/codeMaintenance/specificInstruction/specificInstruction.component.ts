@@ -26,6 +26,7 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { SpecificInstructionCommonController } from './specificInstructionCommon.controller';
 import { SpecificInstructionListService } from './specificInstructionList/specificInstructionList.service';
+import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 
 export interface StateInfoObjectType  {
 	state: any;
@@ -64,6 +65,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
   @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent: WorkOrderFindFormComponent;
   @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;
   operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
+    operationStepsGridHelper: any;
     @ViewChild(OperationFindFormComponent) set operationFindFormComponentInit(element: OperationFindFormComponent) {
         this.operationFindFormComponent.componentSetter(element);
     }
@@ -88,7 +90,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         this.domain.isNew = false;
         this.operationStepsGridContainer = "specInstSplitScreenOpStepGridContainer";
         this.operationStepsGridGenericName = "specInstSplitScreenOpStepGridGenericName";
-        this.operationStepsGridConfig = this.getOperationStepsGridConfig();        
+            
     }
 
     ngOnDestroy(): void {
@@ -132,7 +134,9 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     }
     
     ngAfterViewInit(): void {
+        this.operationStepsGridHelper = new GridHelper(this.angularDataService, this.operationStepsGridContainer, this.operationStepsGridGenericName, this.operationStepsGridComponent.getGridInstance());
         this.domain.operationStepsGridComponent = this.operationStepsGridComponent;
+        this.operationStepsGridConfig = this.getOperationStepsGridConfig();   
     }
     
     refreshSpecificInstructionsList() {
