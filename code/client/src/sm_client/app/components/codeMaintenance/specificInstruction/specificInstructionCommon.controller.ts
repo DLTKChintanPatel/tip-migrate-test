@@ -226,7 +226,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0  && !self.domain.selectedStep) {
+            if (keys.length == 0  && (isNullOrUndefined(self.domain.selectedStep) || Object.keys(self.domain.selectedStep).length == 0 ) ) {
                 e.component.selectRowsByIndexes([0]);
             }else{
                 let selectedIndex = self.domain.operationStepsGridData.indexOf(self.domain.selectedStep);

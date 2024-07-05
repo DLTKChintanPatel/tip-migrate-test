@@ -123,8 +123,16 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindFormComponent.componentSetter(element)
     }
-    @ViewChild(AssetFamilyFindFormComponent) assetFamilyFindFormComponent: AssetFamilyFindFormComponent;
-    @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
+
+    assetFamilyFindFormComponent = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
+    @ViewChild(AssetFamilyFindFormComponent) set assetFamilyFindFormInit(element: AssetFamilyFindFormComponent) {
+        this.assetFamilyFindFormComponent.componentSetter(element)
+    }
+
+    assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
+    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
+        this.assetNumberFindFormComponent.componentSetter(element);
+    }
     @ViewChild('timeLapseEventListGridComponent') timeLapseEventListGridComponent: GridComponent;
     @ViewChild('recordAssetGroupsGridComponent') recordAssetGroupsGridComponent: GridComponent;
     @ViewChild('summernoteElementRef') summernoteElementRef:ElementRef;
@@ -1494,7 +1502,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     openAssetFamilyFindForm () {
         //marker
-        this.assetFamilyFindFormComponent.showFindForm();
+      //  this.assetFamilyFindFormComponent.showFindForm();
+        this.assetFamilyFindFormComponent.loadComponent().then(component=>{
+            component.showFindForm();
+        });
     }
 
     assetFamilyFindFormGridClickOK(selectedRows) {
@@ -1506,7 +1517,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     openAssetNumberFindForm() {
         //angular.element( '#assetNumberQuery' ).modal( 'show' );
-        this.assetNumberFindFormComponent.showFindForm();
+       // this.assetNumberFindFormComponent.showFindForm();
+        this.assetNumberFindFormComponent.loadComponent().then(component => {
+            component.showFindForm();
+        });
     }
 
     assetNumberFindFormGridClickOK(rows) {
