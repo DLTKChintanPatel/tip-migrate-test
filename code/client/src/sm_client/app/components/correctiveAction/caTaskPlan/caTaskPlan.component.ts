@@ -36,6 +36,7 @@ import { CaTaskPlanTemplateDTO } from "../../../common/dataservice/dto/CaTaskPla
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { CAToAMRelationRequestDTO } from "src/sm_client/app/common/dataservice/dto/cAToAMRelationRequestDTO.model";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { TaskPlanGridUtil } from "../../tipBasicComponents/grid/taskPlanGrid.util";
 
 @Component({
 	selector: 'ca-task-plan',
@@ -290,22 +291,10 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	getTaskPlanGridConfig(): TipGridConfig<CaTaskPlanDTO> {
-		let gridConfig = GridComponent.getGridDefaultConfig(this.caTaskPlanGridContainer);
-		gridConfig.columns = this.caTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.caData, this.caPwadmin, this.caRecord);
-		gridConfig.editing = {
-			"mode": 'cell',
-			"allowUpdating": this.gridCanEdit
-		};
-		// if(this.caPwadmin.allowTaskPlanSequence === "T"){
-		//     gridConfig.bindingOptions['editing.allowDeleting'] = 'vm.gridcanedit';
-		// }
-		gridConfig.selection = {
-			"mode": "multiple"
-		};
-		gridConfig.scrolling = {
-			"mode": 'virtual'
-		};
-		gridConfig.height = 400;
+		let gridConfig = TaskPlanGridUtil.getTaskPlanGridConfig<CaTaskPlanComponent, CaTaskPlanDTO>(this, "CA", this.caTaskPlanGridContainer, 
+            this.gridCanEdit, "caTaskPlanGridData", "caTaskPlanGrid", this.caTaskPlanGridHelper); //Load default config for Task Plan Grid Component
+        gridConfig.columns = this.caTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.caData, this.caPwadmin, this.caRecord);
+		
 		let superCustomizeColumns = gridConfig.customizeColumns;
 		gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
 			superCustomizeColumns(columns);
@@ -355,9 +344,6 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                     this.followUpTextChanged = false;
                 }
             }
-			// if (this.caPwadmin.allowTaskPlanSequence === "T") {
-			// 	this.initDragging(e.element);
-			// }
 		};
 		gridConfig.onEditorPreparing = (e) => {
 			$log.info('onEditorPreparing', e);
@@ -387,9 +373,6 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					e.cancel = true;
 				}
 			}
-			// if(this.caPwadmin.allowTaskPlanSequence === "F"){
-			//     e.component.columnOption("taskSequence", "allowEditing", false);
-			// }
 		};
 		gridConfig.onSelectionChanged = (e) => {
 			$log.info('onSelectionChanged', e);
@@ -401,24 +384,6 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				let currentRow = e.component.getRowIndexByKey(e.selectedRowsData[0]);
 				if ((this.selectedRowIndex !== currentRow) && (currentRow != -1)) {
 					e.component.saveEditData().then(() => {
-						let promise: Promise<void>;
-						// if (e.currentDeselectedRowKeys[0]) {
-						//     this.targetRow = e.currentDeselectedRowKeys[0];
-						//     if (this.targetRow) {
-						//         promise = saveAttachmentBars(this.taskPlanAttachmentBarSettings).then(() => {
-						//             this.targetRow = null;
-						//         });
-						//     }
-						// }
-						// promise.then(() => {
-						//     if ( this.isModified ) {
-						//         this.saveTaskPlans(false, false, true).then( () => {
-						//             this.updateViews();
-						//         } );
-						//     } else {
-						//         this.updateViews();
-						//     }
-						// });
 						if (this.isModified) {
 							this.saveTaskPlans(false, false).then(() => {
 								e.component.selectRowsByIndexes([currentRow]);
@@ -481,9 +446,6 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				e.cancel = Promise.resolve();
 			}
 		};
-		gridConfig.stateStoring = this.caTaskPlanGridHelper.initGridStateStoring()
-		gridConfig.toolbar = this.caTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
-		gridConfig.hoverStateEnabled = true;
 		return gridConfig;
 	}
 
@@ -800,16 +762,10 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		let dataGrid = this.caCodesGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
 		hideModal('#CategoryCodeSelect');
-        let lastSequence = this.findLastSequenceNumber();
+        let lastSequence = Math.max(this.findLastSequenceNumber(), 1);
         let row = this.getSelectedRow();
         if ( row ) {
             lastSequence = row.taskSequence;
-            let offset = selectedRows.length;
-            for ( var dataIndex = 0; dataIndex < this.caTaskPlanGridData.length; dataIndex++ ) {
-                if ( ( this.caTaskPlanGridData[dataIndex].taskSequence > lastSequence ) ) {
-                    this.caTaskPlanGridData[dataIndex].taskSequence += offset;
-                }
-            }
         }
         this.insertTask( selectedRows, lastSequence );
     }
@@ -820,6 +776,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         }
 
         for ( var i = 0; i < selectedRows.length; i++ ) {
+            // Use the task sequence from the task plan template
+            let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
             let taskObject = {
                 "index":                 0,
                 "tpsn":                  0,
@@ -852,11 +810,11 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                 "attachGrpFollowup":     0,
                 "isFollowupTextRevised": "F",
                 "escsn":                 1,
-                "taskSequence":          ++lastSequence,
+                "taskSequence":          taskSequence,
                 "followupText":          null,
                 "taskPlanText":          selectedRows[i].caTaskCodeText
             };
-			this.caTaskPlanGridData.splice(lastSequence-1, 0, taskObject);
+			this.caTaskPlanGridData.push(taskObject);
         }
         this.isModified = true;
         this.saveTaskPlans( true, false, true);
@@ -867,7 +825,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         $log.info( 'insertTask' );
         this.lockCaRecord(this.caRecord.casn);
 		hideModal('#TaskPlanTemplateSelect');
-        let lastSequence = this.findLastSequenceNumber();
+        let lastSequence = 0;
         let selectedRowsCopy = lodash.cloneDeep(this.taskPlanTemplateLower);
         this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
     }
@@ -960,16 +918,16 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         });
     }
 
-	resequence () {
-        let sortedList = lodash.cloneDeep( this.caTaskPlanGridData );
-		this.sortTaskPlansBySequence(sortedList);
-        for ( var i = 0; i < sortedList.length; i++ ) {
-            sortedList[i].taskSequence = i + 1;
-        }
-        this.caTaskPlanGridData = lodash.cloneDeep( sortedList );
-        this.isModified = true;
-        this.saveTaskPlans();
-    }
+	// resequence () {
+    //     let sortedList = lodash.cloneDeep( this.caTaskPlanGridData );
+	// 	this.sortTaskPlansBySequence(sortedList);
+    //     for ( var i = 0; i < sortedList.length; i++ ) {
+    //         sortedList[i].taskSequence = i + 1;
+    //     }
+    //     this.caTaskPlanGridData = lodash.cloneDeep( sortedList );
+    //     this.isModified = true;
+    //     this.saveTaskPlans();
+    // }
 
     openTaskPlanTemplatesGrid(): void {
 		this.taskPlanTemplates = [];
@@ -1197,50 +1155,6 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		return this.caPwadmin.alwEditTaskPlanFlw === 'T'
 			&& this.caData?.caTypes?.editTaskPlanDateComplete === 'T'
 			&& this.caRecord.caStatus === 'WFL' && !this.screenReadOnly
-	}
-
-	initDragging($gridElement) {
-		$gridElement.find('.myRow').draggable({
-			"cursor": "move",
-			"helper": 'clone',
-			"start":  ( event, ui ) => {
-				var $originalRow = $(this),
-					$clonedRow = ui.helper;
-				var $originalRowCells = $originalRow.children(),
-					$clonedRowCells = $clonedRow.children();
-				for (var i = 0; i < $originalRowCells.length; i++) {
-					$($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
-				}
-				$clonedRow
-					.width($originalRow.width())
-					.addClass('drag-helper');
-			}
-		});
-		$gridElement.find('.myRow').droppable({
-			"drop":  ( event, ui ) => {
-				let draggingRowKey = ui.draggable.data("keyValue");
-				let targetRowKey = $(event.target).data("keyValue");
-				let draggingIndex = null;
-				let targetIndex = null;
-				draggingIndex = this.caTaskPlanGridData.indexOf(draggingRowKey);
-				targetIndex = this.caTaskPlanGridData.indexOf(targetRowKey);
-				let draggingSequence = null;
-				let targetSequence = null;
-				draggingSequence = draggingRowKey.taskSequence;
-				targetSequence = targetRowKey.taskSequence;
-				var draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
-				var moveTo = lodash.clone(this.caTaskPlanGridData[targetIndex]);
-				for (var dataIndex = 0; dataIndex < this.caTaskPlanGridData.length; dataIndex++) {
-					if ((this.caTaskPlanGridData[dataIndex].taskSequence > Math.min(targetSequence, draggingSequence)) && (this.caTaskPlanGridData[dataIndex].taskSequence < Math.max(targetSequence, draggingSequence))) {
-						this.caTaskPlanGridData[dataIndex].taskSequence += draggingDirection;
-					}
-				}
-				this.caTaskPlanGridData[targetIndex].taskSequence += draggingDirection;
-				this.caTaskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
-				$gridElement.dxDataGrid("instance").refresh();
-				$gridElement.dxDataGrid("instance").repaint();
-			}
-		});
 	}
 
 	updateDmWhereUsedList(): void {
