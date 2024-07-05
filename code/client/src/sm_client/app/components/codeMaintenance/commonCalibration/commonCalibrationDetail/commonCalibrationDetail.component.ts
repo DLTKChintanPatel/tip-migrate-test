@@ -8,7 +8,7 @@ import { CommonCalibrationDomain } from '../commonCalibration.domain';
 import { CommonCalibrationService } from '../commonCalibration.svc';
 import { CommonCalibrationCommonController } from '../commonCalibrationCommon.controller';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -32,22 +32,19 @@ import { GtCommCritHistRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { GtCommCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritRequestDTO.model';
-import { GtCommCrit } from 'src/sm_client/app/common/dataservice/domain/gtCommCrit.model';
+import { ExtendedGtCommCrit, GtCommCrit } from 'src/sm_client/app/common/dataservice/domain/gtCommCrit.model';
 import { GtCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCriteriaReqToolListRequestDTO.model';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-
-interface ExtendedGtCommCrit extends GtCommCrit {
-    instText?: string,
-    isInstTextRevised?: string,
-}
+import { CommonCriteriaValidationInterface } from 'src/sm_client/app/interfaces/commonCriteriaValidation.interface';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'common-calibration-detail',
     templateUrl: './commonCalibrationDetail.html'
 })
-export class CommonCalibrationDetailComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class CommonCalibrationDetailComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit, CommonCriteriaValidationInterface<ExtendedGtCommCrit> {
     commonCalibrationHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     commonCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     requiredToolsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -253,6 +250,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
     createNewCrit(): void {
         this.isScreenReadOnly = false;
         this.critRecord = this.domain.getNewRecord(this.userData);
+        this.domain.isReactivating = false;
         this.critDate = null;
         this.classificationCodeDesc = null;
         this.skillLevelDesc = null;
@@ -295,7 +293,8 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
             "moduleType":   "GT",
             "rStatus":      "A",
             "mtsn":         this.critRecord.instMtsn,
-            "businessUnit": this.critRecord.businessUnit
+            "businessUnit": this.critRecord.businessUnit,
+            "useHistory":   this.domain.isReactivating ? "T" : "F",
         };
 
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
@@ -636,6 +635,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
         this.enableDisableToolNumberBtns();
         this.requiredToolChanged = false;
         this.newRequiredTool = false;
+        this.domain.isReactivating = false;
     }
 
     openGTCommonCriteriaHistory (): void {
@@ -745,23 +745,17 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
         });
     }
 
-    saveDataToDb(useHist?: string): void {
+    saveDataToDb(): void {
         $log.info("saveDataToDb");
         this.critRecord.instText = !isNullOrEmptyZeroAsNotNull(this.critRecord.instText) ? removeHeadAndBodyTagsFromHTML(this.critRecord.instText) : null;
         let params: GtCommCritRequestDTO = lodash.cloneDeep(this.critRecord);
         params.isNew = params.critSn == 0;
-        params.useHist = useHist;
+        params.isReactivating = this.domain.isReactivating;
         params.requiredToolsList = this.requiredToolsList;
         this.commonCalibrationService.saveOrUpdateCommonCalibration(params).subscribe(data =>{
             $log.info("saveOrUpdateCommonCalibration: ", data);
             if (data.message) {
-                if (data.message == "USE_COMM_HISTORY") {
-                    this.showWarningMessage(data.message, MESSAGE_DIALOG_BOX.YESNO).then((response) => {
-                        this.saveDataToDb(response == MESSAGE_DIALOG_BOX.YES ? "T": "F");
-                    });
-                } else {
-                    this.showWarningMessage(data.message, MESSAGE_DIALOG_BOX.OK);
-                }
+                this.showWarningMessage(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.updateDmWhereUsedList();
                 if (!params.isNew) {
@@ -795,6 +789,42 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
         this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
             this.critRecord.critCode, "DM Template Toolbar", null);
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+    }
+
+    onCritCodeEdited(): void {
+        if(this.critRecord.critCode) {
+            this.validateAndUpdateCommonCriteria(this);
+        }
+    }
+
+    getCriteriaDetails(): Promise<ExtendedGtCommCrit> {
+        return this.queryFromAllRecordsByCritCode(this.critRecord.critCode).then(data => {
+            if(isObjectNullOrEmpty(data) || (listNullOrEmpty(data.gtCommCritList) && listNullOrEmpty(data.gtCommCritHistList))) {
+                return null;
+            } else if(!listNullOrEmpty(data.gtCommCritList)) {
+                let res: ExtendedGtCommCrit = data.gtCommCritList[0];
+                res.isRecordActive = true;
+                return res;
+            } else {
+                let res: ExtendedGtCommCrit = data.gtCommCritHistList[0];
+                res.isRecordActive = false;
+                return res;
+            }
+        })
+    }
+    overWriteDataWithHistory(historyData: ExtendedGtCommCrit): void {
+        this.domain.currentSelectedRecord = lodash.cloneDeep(historyData);
+        this.loadDataOnScreen();
+    }
+    setReactivationFlag(flag: boolean): void {
+        this.domain.isReactivating = flag;
+    }
+    isRecordActive(record: ExtendedGtCommCrit): boolean {
+        return record.isRecordActive;
+    }
+
+    isCritCodeEditable(): boolean {
+        return !this.isScreenReadOnly && (this.critRecord.critSn == 0 || this.domain.isReactivating);
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.GtCommCrit;
 import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
+import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtCalResultInfoObj;
 import com.tiptech.tipqadatamodel.dto.GtCommCritRequestDTO;
@@ -20,6 +21,8 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
+
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -344,15 +347,33 @@ public class GtCommCritDAO extends BaseDAO {
         return commCrit;
     }
     
-    public GtCommCritHist getCommonCalibrationHist(List<String> businessUnitList, String critCode) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        List<OrderCondition> orders = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+    public GtCommCritHist getCommonCalibrationHistWithMaxRev(List<String> businessUnitList, String critCode) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+
+        CriteriaQuery<GtCommCritHist> criteriaQuery = builder.createQuery(GtCommCritHist.class);
+        Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
+        Root<GtCommCritHist> root = criteriaQuery.from(GtCommCritHist.class);
+        Root<GtCommCritHist> subRoot = subquery.from(GtCommCritHist.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(subRoot.get("critCode"), critCode));
+        predicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnitList));
+        subquery.select(builder.max(subRoot.get("critRev"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("critRev"), subquery));
+
         logger.log(Level.INFO, "31. About to check GtCommCritHist uniqueness for BU list : "+Arrays.toString(businessUnitList.toArray()));
-        GtCommCritHist commCrit = querySingle(GtCommCritHist.class, conditions);
-        logger.log(Level.INFO, "32. Finished checking GtCommCritHist uniqueness :\n"+commCrit);
-        return commCrit;
+
+        criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GtCommCritHist response = session.createQuery(criteriaQuery).uniqueResult();
+
+        logger.log(Level.INFO, "32. Finished checking GtCommCritHist uniqueness :\n" + response);
+
+        return response;
     }
 
     public GtCommCrit getCommonCalibration(String critCode, List<String> businessUnits) {

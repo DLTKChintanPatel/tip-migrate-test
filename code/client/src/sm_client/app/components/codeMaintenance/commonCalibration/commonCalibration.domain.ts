@@ -46,6 +46,7 @@ export class CommonCalibrationDomain extends EventQueueService<CommonCalibration
     }
     skillLevelList: GInspSkillLevel[];
     classCodeList: GClassCode[];
+    isReactivating?: boolean;
     
     constructor() {
         super();
@@ -72,11 +73,13 @@ export class CommonCalibrationDomain extends EventQueueService<CommonCalibration
         this.currentGridResults = [];
         this.currentSelectedRecord = {};
         this.currentRecordIndex = -1;
+        this.isReactivating = false;
     }
 
     clearFlags(): void {
         this.recordEdited = false;
         this.newRecord = false;
+        this.isReactivating = false;
     }
 
     clearQueryData(): void {

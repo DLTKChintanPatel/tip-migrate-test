@@ -32,4 +32,8 @@ export class CommonCalibrationService {
     deleteCommonCalibration(params: GtCommCritRequestDTO): Observable<GtCommCritResponseDTO> {
         return this.angularDataService.deleteCommonCalibration(params).pipe(map(response => response.body));
     }
+
+    getCommonCalibration(params: GtCommCritRequestDTO): Observable<GtCommCritResponseDTO> {
+        return this.angularDataService.findCommonCriteriaList(params);
+    }
 }

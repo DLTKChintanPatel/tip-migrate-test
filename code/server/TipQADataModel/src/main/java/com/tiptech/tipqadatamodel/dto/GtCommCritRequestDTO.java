@@ -69,9 +69,10 @@ public class GtCommCritRequestDTO extends BaseRequestDTO{
      private boolean isNew;
      private String instText;
      private String isInstTextRevised;
-     private String useHist;
      private List<GtCritRequiredTools> requiredToolsList;
      private Long minimumDecimalPrecision;
+     private String getInactiveRecord;
+     private boolean isReactivating;
 
     public List<GtCritRequiredTools> getRequiredToolsList() {
         return requiredToolsList;
@@ -79,14 +80,6 @@ public class GtCommCritRequestDTO extends BaseRequestDTO{
 
     public void setRequiredToolsList(List<GtCritRequiredTools> requiredToolsList) {
         this.requiredToolsList = requiredToolsList;
-    }
-
-    public String getUseHist() {
-        return useHist;
-    }
-
-    public void setUseHist(String useHist) {
-        this.useHist = useHist;
     }
 
     public long getCritSn() {
@@ -457,4 +450,19 @@ public class GtCommCritRequestDTO extends BaseRequestDTO{
         this.minimumDecimalPrecision = minimumDecimalPrecision;
     }
 
+    public String getGetInactiveRecord() {
+        return getInactiveRecord;
+    }
+
+    public void setGetInactiveRecord(String getInactiveRecord) {
+        this.getInactiveRecord = getInactiveRecord;
+    }
+
+    public boolean getIsReactivating() {
+        return isReactivating;
+    }
+
+    public void setIsReactivating(boolean reactivating) {
+        isReactivating = reactivating;
+    }
 }

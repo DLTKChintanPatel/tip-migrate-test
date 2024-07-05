@@ -4933,16 +4933,18 @@ public class CommonCodeMaintService {
     public GtCommCritResponseDTO getCommonCalibration(GtCommCritRequestDTO req) {
         GtCommCritResponseDTO response = new GtCommCritResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GtCommCrit> commcrit = gtCommCritDAO.getCommonCalibration(businessUnits, req);
-        List<GtCommCrit> commcritList = new ArrayList<GtCommCrit>();
-        for (GtCommCrit cc : commcrit) {
-            GtCommCrit gtCommCrit = new GtCommCrit();
+        List<GtCommCrit> commcritList = gtCommCritDAO.getCommonCalibration(businessUnits, req);
 
-            copyProperties(cc, gtCommCrit);
-
-            commcritList.add(gtCommCrit);
+        if(commcritList != null && !commcritList.isEmpty()) {
+            response.setGtCommCritList(commcritList);
         }
-        response.setGtCommCritList(commcritList);
+        else if(!isNullorEmpty(req.getCritCode()) && "T".equals(req.getGetInactiveRecord())) {
+            GtCommCritHist critHist = gtCommCritDAO.getCommonCalibrationHistWithMaxRev(businessUnits, req.getCritCode());
+            if(critHist != null) {
+                response.setGtCommCritHistList(List.of(critHist));
+            }
+        }
+
         return response;
     }
 
@@ -4952,17 +4954,10 @@ public class CommonCodeMaintService {
         GtCommCrit gtCommCrit = null;
         gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(), businessUnits);
         GtCommCrit newGtCommCrit = new GtCommCrit();
-        if (req.isIsNew()) {
+        if (req.isIsNew() || req.getIsReactivating()) {
             if (!isNull(gtCommCrit)) {
                 response.setMessage("DUPLICATE_COMM_CRIT_CODE");
                 return response;
-            }
-            GtCommCritHist critHist = gtCommCritDAO.getCommonCalibrationHist(businessUnits, req.getCritCode());
-            if (!isNull(critHist) && isNullorEmpty(req.getUseHist())) {
-                response.setMessage("USE_COMM_HISTORY");
-                return response;
-            } else if (!isNull(critHist) && !isNullorEmpty(req.getUseHist()) && ("T").equals(req.getUseHist())) {
-                copyProperties(critHist, req);
             }
         } else if (!isNull(gtCommCrit)) {
             BeanUtils.copyProperties(gtCommCrit, newGtCommCrit);
@@ -4970,19 +4965,31 @@ public class CommonCodeMaintService {
             response.setMessage("CRITERIA_RECORD_NOT_FOUND");
             return response;
         }
+
         String[] excluded = {"gtCommCritPk", "businessUnit", "whoModified"};
         copyProperties(req, newGtCommCrit, excluded);
         if (req.isIsNew()) {
             newGtCommCrit.setBusinessUnit(req.getBusinessUnit());
         }
-        newGtCommCrit.setCritRev(newGtCommCrit.getCritRev() + 1);
+        if(req.getIsReactivating()) {
+            GtCommCritHist hist = gtCommCritDAO.getCommonCalibrationHistWithMaxRev(businessUnits, req.getCritCode());
+            newGtCommCrit.setBusinessUnit(req.getBusinessUnit());
+            newGtCommCrit.setCritRev(hist.getCritRev() + 1);
+        }
+        else {
+            newGtCommCrit.setCritRev(newGtCommCrit.getCritRev() + 1);
+        }
+
         newGtCommCrit.setCritDate(dateUtils.getCurrentUTCDate());
         newGtCommCrit.setWhoModified(userInfo.getLoginId());
+
         if ("T".equals(req.getIsInstTextRevised())) {
             newGtCommCrit.setInstMtsn(memoService.saveMemo("GT", newGtCommCrit.getBusinessUnit(), req.getInstText(), newGtCommCrit.getInstMtsn()));
         }
         long memoHistMtsn = memoService.saveMemoHist("GT", req.getBusinessUnit(), req.getInstText());
-        gtCommCritDAO.saveOrUpdateCommonCalibration(newGtCommCrit, req.isIsNew(), req.getRequiredToolsList(), memoHistMtsn);
+
+        gtCommCritDAO.saveOrUpdateCommonCalibration(newGtCommCrit, req.isIsNew() || req.getIsReactivating(), req.getRequiredToolsList(), memoHistMtsn);
+
         gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(), businessUnits);
         response.setCommCrit(gtCommCrit);
         return response;

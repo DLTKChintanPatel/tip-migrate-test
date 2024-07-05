@@ -46,3 +46,9 @@ export interface GtCommCrit extends DomainBase {
     minimumDecimalPrecision?: number;
     appliesToPmDays?: string;
 }
+
+export interface ExtendedGtCommCrit extends GtCommCrit {
+    instText?: string;
+    isInstTextRevised?: string;
+    isRecordActive?: boolean;
+}
