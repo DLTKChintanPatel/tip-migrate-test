@@ -134,19 +134,6 @@ public class QueryService {
             entry("CUSTOM3", 1432L)
     );
 
-    public   List<QFieldDTO> sortQFields(List<QFieldDTO> temp) {
-        List<QFieldDTO> sortedQFieldList = new ArrayList<>();
-        Map<String, List<QFieldDTO>> groupes = temp.stream()
-                .collect(Collectors.groupingBy(QFieldDTO::getGroupingKey, LinkedHashMap::new, Collectors.toList()));
-
-        groupes.forEach((key, qFields) -> {
-            List<QFieldDTO> sortedQfields = qFields.stream()
-                    .sorted(Comparator.comparing(QFieldDTO::getDisplayName, String.CASE_INSENSITIVE_ORDER))
-                    .collect(Collectors.toList());
-            sortedQfields.forEach(qField -> sortedQFieldList.add(qField));
-        });
-        return sortedQFieldList;
-    }
 
     public QuerySetupDTO getQuerySetup(String qType) throws Exception {
         if ("RI_M".equals(qType)) {
@@ -157,7 +144,7 @@ public class QueryService {
 
         List<QFieldDTO> temp = queryDAO.getQueryFields(qType, userInfo.getBusinessUnit());
         temp.stream().forEach(item -> item.setDisplayName(PropertyUtil.getString(item.getDisplayKey())));
-        List<QFieldDTO> sortedQFields = sortQFields(temp);
+        List<QFieldDTO> sortedQFields = sortQFieldsByDisplayName(temp);
         temp = sortedQFields;
         if ("SFE_TI".equals(qType) || "SFE_WO".equals(qType)) {
             List<QFieldDTO> temp2 = temp.stream().filter( item -> item.getId() < 100000).collect( Collectors.toList());
@@ -1654,5 +1641,19 @@ public class QueryService {
 
         crit.append(template);
         return varCnt;
+    }
+
+    public   List<QFieldDTO> sortQFieldsByDisplayName(List<QFieldDTO> temp) {
+        List<QFieldDTO> sortedQFieldList = new ArrayList<>();
+        Map<String, List<QFieldDTO>> groupes = temp.stream()
+                .collect(Collectors.groupingBy(QFieldDTO::getGroupingKey, LinkedHashMap::new, Collectors.toList()));
+
+        groupes.forEach((key, qFields) -> {
+            List<QFieldDTO> sortedQfields = qFields.stream()
+                    .sorted(Comparator.comparing(QFieldDTO::getDisplayName, String.CASE_INSENSITIVE_ORDER))
+                    .collect(Collectors.toList());
+            sortedQfields.forEach(qField -> sortedQFieldList.add(qField));
+        });
+        return sortedQFieldList;
     }
 }
