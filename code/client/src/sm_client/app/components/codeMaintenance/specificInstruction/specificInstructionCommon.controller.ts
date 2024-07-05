@@ -214,8 +214,10 @@ export class SpecificInstructionCommonController extends BaseComponentController
         gridConfig.columns = this.getSplitScreenOpStepsGridColums(this.vari ? this.vari[0] : {});
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig['selection'] = { "mode": 'single' };
-        
+        gridConfig.selection = { "mode": 'single' };
+        gridConfig.scrolling = {
+            "mode": 'none'
+        }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
