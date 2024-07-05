@@ -410,11 +410,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             } else {
                 this.openAssetFamilyFindForm();
             }
-            hideModal('#assetTypeModal');
-        } else if (showOrHide == 'show') {
-            showModal("#assetTypeModal");
         } else {
-            hideModal("#assetTypeModal");
+            showModal("#assetTypeModal");
         }
     }
 
