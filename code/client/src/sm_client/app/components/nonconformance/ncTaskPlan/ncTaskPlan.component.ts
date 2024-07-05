@@ -617,6 +617,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
         };
         
+        gridConfig.toolbar = this.ncTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 

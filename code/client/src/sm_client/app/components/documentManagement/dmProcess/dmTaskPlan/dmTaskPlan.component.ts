@@ -354,6 +354,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 			}
         };
         
+        gridConfig.toolbar = this.dmTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 

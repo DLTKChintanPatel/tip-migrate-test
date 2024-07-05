@@ -57,7 +57,6 @@ export class TaskPlanGridUtil {
             }
         };
         gridConfig.stateStoring = gridHelper.initGridStateStoring();
-        gridConfig.toolbar = gridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
     }
