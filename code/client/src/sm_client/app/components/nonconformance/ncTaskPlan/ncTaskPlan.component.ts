@@ -1061,12 +1061,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             if (a.taskSequence > b.taskSequence) {
                 return 1;
             }
-            if (a.taskCode < b.taskCode) {
-                return -1;
-            }
-            if (a.taskCode > b.taskCode) {
-                return 1;
-            }
             return 0;
         });
     }
