@@ -22,7 +22,7 @@ import { GTaskCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gT
 import { GTaskCode } from "src/sm_client/app/common/dataservice/domain/gTaskCode.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { ColumnEditCellTemplateData, RowDraggingReorderEvent, SelectionChangedEvent } from "devextreme/ui/data_grid";
+import { ColumnEditCellTemplateData, SelectionChangedEvent } from "devextreme/ui/data_grid";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { GTaskPlanTemplateDTO } from "src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateDTO.model";
 import { GTaskPLanTemplateListRequestDTO } from "src/sm_client/app/common/dataservice/dto/gTaskPLanTemplateListRequestDTO.model";
@@ -43,6 +43,7 @@ import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { ValueChangedEvent as NumberBoxValueChangedEvent } from "devextreme/ui/number_box";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { TaskPlanGridUtil } from "../../tipBasicComponents/grid/taskPlanGrid.util";
 
 @Component({
     templateUrl: "./apqTaskPlan.html",
@@ -244,22 +245,12 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     getApqTaskPlanGridConfig () {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.apqTaskCodeGridContainer);
+        let gridConfig = TaskPlanGridUtil.getTaskPlanGridConfig<ApqTaskPlanComponent, ApqTaskPlanDTO>(this, "APQ", this.apqTaskCodeGridContainer, 
+            this.gridCanEdit, "apqTaskPlanGridData", "apqTaskPlanGrid", this.apqTaskPlanGridHelper); //Load default config for Task Plan Grid Component
         gridConfig.columns = this.apqTaskPlanService.getApqTaskPlanGridColumns( this.vari[0], this.domain.apqData.apqType);
-        gridConfig.editing = {
-            "mode": 'cell',
-            "allowUpdating": this.gridCanEdit
-        };
-        gridConfig.selection = {
-            "mode": "multiple"
-        };
         gridConfig.sorting =  {
             "mode": 'none'
         };
-        // gridConfig.scrolling = {
-        //     "mode":            "virtual"
-        // },
-        gridConfig.height = 400;
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -289,11 +280,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             }
         };
 
-        gridConfig.rowDragging = {
-            allowReordering: this.gridCanEdit,
-            onReorder: this.onReorderTask.bind(this),
-            showDragIcons: false
-        };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
             let currentRow = e.component.getRowIndexByKey( e.key );
@@ -454,10 +440,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 }
             })
         };
-
-        gridConfig.stateStoring = this.apqTaskPlanGridHelper.initGridStateStoring()
-        gridConfig.toolbar = this.apqTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.hoverStateEnabled = true;
+        
         return gridConfig;
     }
 
@@ -1173,31 +1156,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]).then(() => {
             this.uiRouter.stateService.go('app.advproductquality.apqprocessing');
         });
-    }
-
-    onReorderTask(e: RowDraggingReorderEvent) {
-        const visibleRows = e.component.getVisibleRows();
-        const targetIndex = this.apqTaskPlanGridData.indexOf(visibleRows[e.toIndex].data);
-        const draggingIndex = this.apqTaskPlanGridData.indexOf(e.itemData);
-        const draggingRowKey = this.apqTaskPlanGridData[draggingIndex];
-        const targetRowKey = this.apqTaskPlanGridData[targetIndex];
-        if (this.draggingAllowed(draggingIndex, targetIndex)) {
-            let moveTo = lodash.cloneDeep( targetRowKey );
-            this.apqTaskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
-            this.apqTaskPlanGridData.splice(draggingIndex, 1);
-            this.apqTaskPlanGridData.splice(targetIndex, 0, draggingRowKey);
-            this.apqTaskPlanGrid.getGridInstance().refresh();
-            this.apqTaskPlanGrid.getGridInstance().repaint();
-        }
-    }
-
-    draggingAllowed(draggingIndex, targetIndex) {
-        for (let index = Math.min(draggingIndex, targetIndex); index <= Math.max(draggingIndex, targetIndex); index += 1) {
-            if (this.apqTaskPlanGridData[index] && this.apqTaskPlanGridData[index].isHeader === "T") {
-                return false;
-            }
-        }
-        return true;
     }
 
     loadApqTaskPlanGrid () {

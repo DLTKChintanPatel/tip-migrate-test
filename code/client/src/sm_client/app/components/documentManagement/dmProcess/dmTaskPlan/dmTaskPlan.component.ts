@@ -19,7 +19,7 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import $log from 'hlog';
 import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
 import lodash from 'lodash';
-import { RowDraggingReorderEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
+import { SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GTaskLoadRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskLoadRequestDTO.model';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
@@ -275,8 +275,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     }
 
     getTaskPlanGridConfig() {
-        let gridConfig = TaskPlanGridUtil.getTaskPlanGridConfig<DmTaskPlanComponent, GTaskPlanDTO>(this, this.dmTaskPlanGridContainer, 
-            this.gridCanEdit, "dmTaskPlanGridData", "dmTaskPlanGrid", this.dmTaskPlanGridHelper); //Load default config from Task Plan Grid Component
+        let gridConfig = TaskPlanGridUtil.getTaskPlanGridConfig<DmTaskPlanComponent, GTaskPlanDTO>(this, "DM", this.dmTaskPlanGridContainer, 
+            this.gridCanEdit, "dmTaskPlanGridData", "dmTaskPlanGrid", this.dmTaskPlanGridHelper); //Load default config for Task Plan Grid Component
         gridConfig.columns = this.dmTaskPlanService.getTaskPlanGridColumns(this.vari[0]);
         
         gridConfig.onCellClick = (clickedCell) =>{

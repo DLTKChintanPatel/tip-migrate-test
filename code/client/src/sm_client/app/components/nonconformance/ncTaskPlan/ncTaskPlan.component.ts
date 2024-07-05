@@ -18,7 +18,7 @@ import lodash, { List } from 'lodash';
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import config from "devextreme/core/config";
-import { ColumnEditCellTemplateData, RowDraggingReorderEvent } from "devextreme/ui/data_grid";
+import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
@@ -320,9 +320,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     getTaskPlanGridConfig(): TipGridConfig<NcTaskPlanExtended> {
-        // let gridConfig = GridComponent.getGridDefaultConfig(this.ncTaskPlanGridContainer);
-        let gridConfig = TaskPlanGridUtil.getTaskPlanGridConfig<NcTaskPlanComponent, NcTaskPlanExtended>(this, this.ncTaskPlanGridContainer, 
-            this.gridCanEdit, "ncTaskPlanGridData", "ncTaskPlanGrid", this.ncTaskPlanGridHelper); //Load default config from Task Plan Grid Component
+        let gridConfig = TaskPlanGridUtil.getTaskPlanGridConfig<NcTaskPlanComponent, NcTaskPlanExtended>(this, "NC", this.ncTaskPlanGridContainer, 
+            this.gridCanEdit, "ncTaskPlanGridData", "ncTaskPlanGrid", this.ncTaskPlanGridHelper); //Load default config for Task Plan Grid Component
         gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin, this.userData.loginId, this.ncRecord, this.keyTaskDataEditVal);
         gridConfig.scrolling = {
             "mode": 'infinite'

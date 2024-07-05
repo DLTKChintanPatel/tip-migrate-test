@@ -10,6 +10,7 @@ export class TaskPlanGridUtil {
 
     static getTaskPlanGridConfig<ComponentType, GridConfigType>(
         parentComponent: ComponentType,
+        moduleName: string,
         container: string,
         gridCanEdit: boolean,
         taskPlanGridDataName: string,
@@ -42,6 +43,7 @@ export class TaskPlanGridUtil {
             allowReordering: gridCanEdit,
             onReorder: this.onReorderTask.bind(
                 parentComponent,
+                moduleName,
                 taskPlanGridDataName,
                 taskPlanGridName,
             ),
@@ -61,6 +63,7 @@ export class TaskPlanGridUtil {
     }
 
     static onReorderTask(
+        moduleName: string,
         taskPlanGridDataName: string,
         taskPlanGridName: string,
         e: RowDraggingReorderEvent
@@ -72,12 +75,25 @@ export class TaskPlanGridUtil {
         const draggingIndex = this[taskPlanGridDataName].indexOf(e.itemData);
         const draggingRowKey = this[taskPlanGridDataName][draggingIndex];
         const targetRowKey = this[taskPlanGridDataName][targetIndex];
-        let moveTo = lodash.cloneDeep(targetRowKey);
-        this[taskPlanGridDataName][draggingIndex].taskSequence =
-            moveTo.taskSequence;
-        this[taskPlanGridDataName].splice(draggingIndex, 1);
-        this[taskPlanGridDataName].splice(targetIndex, 0, draggingRowKey);
-        this[taskPlanGridName].getGridInstance().refresh();
-        this[taskPlanGridName].getGridInstance().repaint();
+        if (TaskPlanGridUtil.draggingAllowed(moduleName, this[taskPlanGridDataName], draggingIndex, targetIndex)) {
+            let moveTo = lodash.cloneDeep(targetRowKey);
+            this[taskPlanGridDataName][draggingIndex].taskSequence =
+                moveTo.taskSequence;
+            this[taskPlanGridDataName].splice(draggingIndex, 1);
+            this[taskPlanGridDataName].splice(targetIndex, 0, draggingRowKey);
+            this[taskPlanGridName].getGridInstance().refresh();
+            this[taskPlanGridName].getGridInstance().repaint();
+        }
+    }
+
+    static draggingAllowed(moduleName: string, taskPlanGridData: any[], draggingIndex: number, targetIndex: number): boolean {
+        if (moduleName == "APQ") {
+            for (let index = Math.min(draggingIndex, targetIndex); index <= Math.max(draggingIndex, targetIndex); index++) {
+                if (taskPlanGridData[index] && taskPlanGridData[index].isHeader === "T") {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }
