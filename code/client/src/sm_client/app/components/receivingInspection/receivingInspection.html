@@ -985,6 +985,10 @@
 
 <ri-skip-lot-modal [lang]="vari[0]" *ngIf="domain.riSkipLotModal.componentLoaded" [parentScope]="thisContext"></ri-skip-lot-modal>
 
+<ri-nc-history-modal
+    *ngIf="domain.riNcHistoryModal.componentLoaded"
+></ri-nc-history-modal>
+
 
 <source-create #sourceCreateModal [lang]="vari[0]" *ngIf="sourceCreateModal.componentLoaded" [parentScope]="thisContext"></source-create>
 <tip-email-report [vari]="vari"></tip-email-report>
