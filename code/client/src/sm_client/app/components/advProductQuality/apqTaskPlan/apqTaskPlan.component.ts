@@ -441,6 +441,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             })
         };
         
+        gridConfig.toolbar = this.apqTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 

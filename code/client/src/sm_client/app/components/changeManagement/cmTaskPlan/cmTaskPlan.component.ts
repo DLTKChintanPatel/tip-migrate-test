@@ -373,6 +373,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             }
         };
 
+        gridConfig.toolbar = this.cmTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 

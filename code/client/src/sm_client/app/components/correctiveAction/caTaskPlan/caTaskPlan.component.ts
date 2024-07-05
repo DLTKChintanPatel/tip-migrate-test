@@ -444,6 +444,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				e.cancel = Promise.resolve();
 			}
 		};
+		
+		gridConfig.toolbar = this.caTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
 		return gridConfig;
 	}
 
