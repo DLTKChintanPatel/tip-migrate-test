@@ -4,8 +4,8 @@
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].SPECIFIC_CRIT_CODE}}">{{vari[0].COMMON_CALIBRATION_CODE
                 }}</label>
-            <input type="text" id="critCode" [disabled]="isScreenReadOnly || critRecord.critSn != 0"
-                [(ngModel)]="critRecord.critCode" class="form-control" (ngModelChange)="dataChanged()" maxlength="20" capitalize="true"
+            <input type="text" id="critCode" [disabled]="!isCritCodeEditable()"
+                [(ngModel)]="critRecord.critCode" class="form-control" (ngModelChange)="dataChanged()" (blur)="onCritCodeEdited()" maxlength="20" capitalize="true"
                 (focus)="helpModalListener(vari[0].COMMON_CALIBRATION_CODE, 'Common_Calibration_Code')" name="critCode" autocomplete="off"/>
         </div>
         <div class="col-md-3">

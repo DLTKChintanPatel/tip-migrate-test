@@ -60,7 +60,7 @@ public class MemoController {
         MemoResponseDTO resp = null;
         try {
             if (req != null && req.validate()) {
-                resp = memoService.getMemoText(req, req.getBusinessUnit(), false);
+                resp = memoService.getMemoText(req, req.getBusinessUnit(), "T".equals(req.getUseHistory()));
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

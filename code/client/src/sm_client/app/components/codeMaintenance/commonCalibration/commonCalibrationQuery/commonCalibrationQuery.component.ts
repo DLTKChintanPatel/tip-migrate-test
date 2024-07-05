@@ -11,6 +11,7 @@ import { GtCommCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/g
 import { InspectionSkillLevelFindFormComponent } from '../../../common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.component';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'common-calibration-queryData',
@@ -36,27 +37,8 @@ export class CommonCalibrationQueryComponent extends CommonCalibrationCommonCont
     }
 
     queryOk(): void {
-        let params: GtCommCritRequestDTO = {
-            "businessUnit":          this.userData.businessUnit,
-            "critCode":              this.domain.queryData.critCode,
-            "skillLevel":            this.domain.queryData.skillLevel,
-            "critDesc":              this.domain.queryData.critDesc,
-            "classification":        this.domain.queryData.classification,
-            "newArticle":            prepareCheckboxParams(this.domain.queryData, "newArticle"),
-            "calArticle":            prepareCheckboxParams(this.domain.queryData, "calArticle"),
-            "appliesToPmNewArticle": prepareCheckboxParams(this.domain.queryData, "appliesToPmNewArticle"),
-            "appliesToPmQuarterly":  prepareCheckboxParams(this.domain.queryData, "appliesToPmQuarterly"),
-            "appliesToPmUses":       prepareCheckboxParams(this.domain.queryData, "appliesToPmUses"),
-            "appliesToPmWeekly":     prepareCheckboxParams(this.domain.queryData, "appliesToPmWeekly"),
-            "appliesToPmSemiAnnual": prepareCheckboxParams(this.domain.queryData, "appliesToPmSemiAnnual"),
-            "appliesToPmIntervals":  prepareCheckboxParams(this.domain.queryData, "appliesToPmIntervals"),
-            "appliesToPmMonthly":    prepareCheckboxParams(this.domain.queryData, "appliesToPmMonthly"),
-            "appliesToPmAnnual":     prepareCheckboxParams(this.domain.queryData, "appliesToPmAnnual"),
-        };
-        this.commonCalibrationQueryService.getCommonCalibration(params).subscribe(data => {
-            if (data.message) {
-                this.showWarningMessage(data.message, MESSAGE_DIALOG_BOX.OK);
-            } else {
+        this.queryActiveRecords().then(data => {
+             if(!isObjectNullOrEmpty(data)) {
                 this.domain.clear();
                 this.domain.originalGridData = data.gtCommCritList;
                 this.domain.currentRecordIndex = -1;
