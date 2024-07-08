@@ -19,17 +19,17 @@
                     style="padding-top:5px; padding-bottom:5px;line-height: 30px;"
                     class="form-group"
                     (click)="clickOnTemplate(template)"
-                    *ngFor="let template of templateList"                      
+                    *ngFor="let template of templateList; index as idx"                      
                     >
                     <div class="row">
                             <div class="col-xs-12 col-md-12">
                                 {{template.description}}
-                                <button id='genericNotificationTemplateButton2' style="margin-left: 5px" [disabled]="readOnly" class="btn btn-sm btn-default pull-right"
+                                <button id='genericNotificationTemplateButton2_{{idx}}' style="margin-left: 5px" [disabled]="readOnly" class="btn btn-sm btn-default pull-right"
                                     (click)="triggerDeleteTemplate(template)"
                                     [attr.title]="vari[0].DELETE_TEMPLATE">
                                     <i class="fa fa-remove"></i>
                                 </button>
-                                <button id='genericNotificationTemplateButton3' style="margin-left: 5px" class="btn btn-sm btn-default pull-right"
+                                <button id='genericNotificationTemplateButton3_{{idx}}' style="margin-left: 5px" class="btn btn-sm btn-default pull-right"
                                     (click)="editTemplate(template)" [attr.title]="vari[0].EDIT_TEMPLATE">
                                     <i class="fa fa-gears"></i>
                                 </button>

@@ -51,7 +51,7 @@ export class LetterDistributionListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'supplierTypeDesc',
+                "dataField": 'supplierType',
                 "caption":   lang['SUPPLIER_TYPE']
             },
             {

@@ -148,6 +148,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             this.fmeTypeListConfigGenericName, this.fmeTypeListGridComponent.getGridInstance());
         this.fmeTypeListGridConfig = this.getFmeTypeListGrid();
         this.getEditorConfigDocRev();
+        this.auditTrailComponent.loadComponent();
     }
 
     isInFmeTaskPlan () {

@@ -240,7 +240,7 @@ public class WorkOrderController {
     public WorkOrderPreQueryResponseDTO getFracasIdentifier(@RequestBody WorkOrderQueryRequestDTO request) {
         WorkOrderPreQueryResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmGWorkOrders822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request.validate()) {
@@ -262,7 +262,8 @@ public class WorkOrderController {
     public WorkOrderQueryResponseDTO getWOQueryResult(@RequestBody WorkOrderQueryRequestDTO request) {
         WorkOrderQueryResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmSfeWorkInstructions822", "SNfrmSnConfiguration5",
+                                        "SNfrmSnSetup482", "SFEfrmWorkOrderPriority822", "SFEfrmGWorkOrders822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request.validate()) {
@@ -285,7 +286,7 @@ public class WorkOrderController {
     public SaveWorkOrderResponseDTO saveOrUpdateWorkOrderData(@RequestBody SaveWorkOrderDataRequestDTO request) throws Throwable {
         SaveWorkOrderResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmGWorkOrders822", "SFEfrmSfeWorkInstructions822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -323,7 +324,7 @@ public class WorkOrderController {
     public SaveWorkOrderResponseDTO updateWorkOrder(@RequestBody SaveWorkOrderDataRequestDTO request) throws Throwable {
         SaveWorkOrderResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmGWorkOrders822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -348,7 +349,7 @@ public class WorkOrderController {
     public BaseDTO deleteRoutingData(@RequestBody WorkOrderQueryRequestDTO req) {
         BaseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmGWorkOrders822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -370,7 +371,7 @@ public class WorkOrderController {
     public validatePartNumAndPopulateResponseDTO validatePartNumber(@RequestBody validatePartNumAndPopulateRequestDTO req) {
         validatePartNumAndPopulateResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmGWorkOrders822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null) {
@@ -391,7 +392,7 @@ public class WorkOrderController {
     public WorkOrderNotesResponseDTO getOperationNotes ( @RequestBody WorkOrderNotesRequestDTO req ) {
         WorkOrderNotesResponseDTO response = new WorkOrderNotesResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmGWorkOrders822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -415,7 +416,7 @@ public class WorkOrderController {
     public WorkOrderNotesResponseDTO updateOperationNotes ( @RequestBody WorkOrderNotesRequestDTO req ) {
         WorkOrderNotesResponseDTO response = new WorkOrderNotesResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmGWorkOrders822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -463,7 +464,7 @@ public class WorkOrderController {
     public WoPickListResponseDTO getWoPickList ( @RequestBody WoPickListRequestDTO req ) {
         WoPickListResponseDTO response = new WoPickListResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmGWorkOrders822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null) {
@@ -510,7 +511,7 @@ public class WorkOrderController {
     public WoOpStepRelResponseDTO getWoOpStepRel ( @RequestBody WoOpStepRelRequestDTO req ) {
         WoOpStepRelResponseDTO response = new WoOpStepRelResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmSfeWorkInstructions822", "SFEfrmGWorkOrders822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 logger.debug("TWJ-8149: Started API call from MD Work Order.");
@@ -732,7 +733,7 @@ public class WorkOrderController {
     public SfePriorityResponseDTO getSfePriority(@RequestBody GetSfePriorityRequestDTO request) {
         SfePriorityResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmGWorkOrders822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -754,7 +755,7 @@ public class WorkOrderController {
     public SfePriorityResponseDTO updateSaveSfePriority(@RequestBody UpdateOrSaveSfePriorityRequestDTO request) {
         SfePriorityResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmGWorkOrders822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -776,7 +777,7 @@ public class WorkOrderController {
     public BaseDTO deleteSfePriority(@RequestBody UpdateOrSaveSfePriorityRequestDTO request) {
         BaseDTO response = new BaseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmGWorkOrders822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -820,7 +821,7 @@ public class WorkOrderController {
     public MassUpdateOrSaveSfePriorityResponseDTO massUpdateSaveSfePriority(@RequestBody MassUpdateOrSaveSfePriorityRequsetDTO request) {
         MassUpdateOrSaveSfePriorityResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmGWorkOrders822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -986,7 +987,7 @@ public class WorkOrderController {
     public WorkOrderAssociatedPlanResponseDTO getWorkOrderAssociatedPlan(@RequestBody WorkOrderAssociatedPlanRequestDTO req) {
         WorkOrderAssociatedPlanResponseDTO response = new WorkOrderAssociatedPlanResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmGWorkOrders822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {

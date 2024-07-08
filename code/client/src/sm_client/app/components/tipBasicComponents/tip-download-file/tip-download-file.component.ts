@@ -133,6 +133,7 @@ export class TipDownloadFileComponent implements OnInit {
       let parts = contentDisposition.split(';').map(part => part.split('=', 2).map(fields => fields.trim()));
       for (let part of parts) {
         if (part[0] == 'filename') {
+          part[1] = decodeURIComponent(part[1]);
           if (part[1]) {
             return TipDownloadFileComponent.convertFilename(part[1].substring(1, part[1].length - 1));
           }

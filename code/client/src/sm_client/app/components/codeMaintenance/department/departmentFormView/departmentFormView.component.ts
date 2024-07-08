@@ -43,7 +43,7 @@ export class DepartmentFormView extends DepartmentCommonController implements On
         if (this.domain.recordEdited) {
             this.record = {
                 "businessUnit":      this.userData.businessUnit,
-                "appliesToDmViewer": false
+                "appliesToDmViewer": "F"
             };
         }
 
@@ -65,7 +65,7 @@ export class DepartmentFormView extends DepartmentCommonController implements On
             this.record = [];
             this.record = {
                 "businessUnit":      this.userData.businessUnit,
-                "appliesToDmViewer": false
+                "appliesToDmViewer": "F"
             };
         })
 
