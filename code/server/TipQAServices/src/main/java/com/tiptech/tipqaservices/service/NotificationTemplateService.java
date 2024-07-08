@@ -2290,6 +2290,8 @@ public class NotificationTemplateService {
         if (isNullorEmpty(comments)) {
             text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "Reassignment Comment: " + "");
         } else {
+            comments = removeFirstNewLine(comments);
+            comments = replaceAllPTags(comments);
             text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "Reassignment Comment: " + comments);
         }
         String evalComment = "",  relComment = "";
@@ -2301,7 +2303,12 @@ public class NotificationTemplateService {
             MemoRequestDTO req = new MemoRequestDTO("DM", "A", dmRecord.getRelMtsn());
             relComment = memoService.getMemoText(req, dmRecord.getBusinessUnit()).getText();
         }
+        evalComment = removeFirstNewLine(evalComment);
+        evalComment = replaceAllPTags(evalComment);
         text = text.replace(generateKeyForFields(forSubject, "EVAL_COMMENTS"), "Evaluation comment: " + evalComment);
+        relComment = relComment.replaceAll("\n","<br>");
+        relComment = removeFirstNewLine(relComment);
+        relComment = replaceAllPTags(relComment);
         text = text.replace(generateKeyForFields(forSubject, "REL_COMMENTS"), "Release comment: " + relComment);
 
 
@@ -6304,5 +6311,28 @@ public class NotificationTemplateService {
             emailMsg.setFromEmail(template.getFromEmail());
         }
         emailMsgWebDAO.insertEmailMsgWebRecord(emailMsg);
+    }
+
+    private String removeFirstNewLine(String text) {
+        if (!isNullorEmpty(text) && text.contains("<p>") && "<p>".equals(text.substring(0,3))) {
+            text = text.replaceFirst("</p>","");
+            text = text.replaceFirst("<p>","");
+        }
+        if (!isNullorEmpty(text) && text.contains("<br>") && "<br>".equals(text.substring(0,4))) {
+            text = text.replaceFirst("<br>","");
+        }
+        // We are replacing all <p> tags as <br> tags later. <p><br> will become 2 <br> tags consecutively. That's why first <p> tag before <br> should be removed
+        if (!isNullorEmpty(text) && text.contains("<p><br>")) {
+            text = text.replaceAll("<p><br>","<br>");
+        }
+        return text;
+    }
+
+    private String replaceAllPTags(String text) {
+        if (!isNullorEmpty(text)) {
+            text = text.replaceAll("</p>","");
+            text = text.replaceAll("<p>","<br>");
+        }
+        return text;
     }
 }
