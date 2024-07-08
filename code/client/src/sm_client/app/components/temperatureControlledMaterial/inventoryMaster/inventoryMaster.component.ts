@@ -115,6 +115,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         this.setChangeStatusAttachmentConfig();
         this.getEditorConfigInvMasMemo();
         this.getEditorConfigChangeStatusMemo();
+        this.auditTrailComponent.loadComponent();
     }
 
     prepareWarningMessageList() {

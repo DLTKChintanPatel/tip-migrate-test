@@ -142,7 +142,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 		this.thisContext = this;
 		this.domain.setUserData(this.userData);
 		this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createApqApprovalGroup method called in this class
-        this.reportTypeList = null;
+        this.domain.caProcessTypeList = [];
+        this.reportTypeList = [];
         this.processReport = {
             useEmail: false,
             headerImage: true,
@@ -176,6 +177,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.caTypeListGridHelper = new GridHelper(this.angularDataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeGrid.getGridInstance())
         this.caSubscriptionListGridConfig = this.getCaSubscriptionGridConfig();
         this.setEditorConfigDocRev();
+        this.auditTrailComponent.loadComponent();
     }
 
 	getPwadmin (): Promise<any> {
@@ -734,6 +736,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                                 this.filterReportSetup();
                             }
                         });
+                    } else {
+                        this.filterReportSetup();
                     }
                 }
             });

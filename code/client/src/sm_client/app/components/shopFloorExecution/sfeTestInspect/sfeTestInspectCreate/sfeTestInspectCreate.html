@@ -187,7 +187,7 @@
                     <button class="btn btn-md btn-sm btn-primary" style="width:98px" (click)="createTimeStamp()" [disabled]="recordIsViewOnly || inspectionViewOnly">
                         {{vari[0].TIMESTAMP}}</button>
                     <button class="btn btn-md btn-sm btn-primary" [disabled]="domain.shopDataDisabled || inspectionViewOnly" (click)="shopData()">{{vari[0].RECORD_TOOLS}}</button>
-                    <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" [hidden]="hideDateCodeEntry" [disabled]="!isSerialized" data-target="#dateCodeEntry" (click)="openDateCodeEntry()">{{vari[0].DATE_LOT_HEAT_CODE_ENTRY}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" [hidden]="hideDateCodeEntry" [disabled]="!isSerialized || inspectionViewOnly" data-target="#dateCodeEntry" (click)="openDateCodeEntry()">{{vari[0].DATE_LOT_HEAT_CODE_ENTRY}}</button>
                 </div>
             </div>
             <!-- Custom Popup -->

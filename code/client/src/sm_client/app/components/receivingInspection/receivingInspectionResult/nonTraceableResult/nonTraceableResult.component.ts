@@ -879,21 +879,25 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         if (this.warningModalOpened) {
             return;
         }
-        if ((this.domain.modifiedRiIdentRec.riRecord[current] + this.quantities[change]) < 0) {
+
+        var currentQty : any = parseFloat(this.domain.modifiedRiIdentRec.riRecord[current]);
+        var changeQty : any = parseFloat(this.quantities[change]);
+
+        if ((currentQty + changeQty) < 0) {
             this.warningModalOpened = true;
             this.showWarningMessages("NEW_LESS_THEN_ZERO").then(() => {
                 this.warningModalOpened = false;
             });
             this.quantities[change] = this.previousQuantity[change];
-        } else if (current === 'qtyAccepted' && (parseFloat(this.domain.modifiedRiIdentRec.riRecord[current]) + parseFloat(this.quantities[change])) < this.domain.modifiedRiIdentRec.riRecord.qtyStocked) {
+        } else if (current === 'qtyAccepted' && (currentQty + changeQty) < this.domain.modifiedRiIdentRec.riRecord.qtyStocked) {
             this.warningModalOpened = true;
             this.showWarningMessages("QUNATITY_ACCEPTED_MUST_BE_GREATER_THEN_OR_EQUAL_TO_STOCKED_QUANTITIES").then(() => {
                 this.warningModalOpened = false;
             });
             this.quantities[change] = this.previousQuantity[change];
         } else if (this.currentSetQuantity() <= this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
-            this.quantities[newQty] = parseFloat(this.quantities[change]) + parseFloat(this.domain.modifiedRiIdentRec.riRecord[current]);
-            this.previousQuantity[change] = parseFloat(this.quantities[change]);
+            this.quantities[newQty] = changeQty + currentQty;
+            this.previousQuantity[change] = changeQty;
         } else {
             this.warningModalOpened = true;
             this.showWarningMessages("NEW_GREATER_THAN_OPEN").then(() => {
@@ -920,6 +924,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     acceptAllOpenComplete() {
+        this.changedNonTraceableOpenQuantity = this.quantities.qtyOpenNew;
         this.quantities.qtyAcceptedNew += this.quantities.qtyOpenNew;
         this.quantities.qtyAcceptedChanged += this.quantities.qtyOpenNew;
         this.quantities.qtyOpenNew = 0;

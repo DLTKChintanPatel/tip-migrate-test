@@ -1546,8 +1546,7 @@ public class LookupService {
 
     public InspectTypeListResponseDTO getIpTypeList(FindFormIpTypeRequestDTO request) {
         InspectTypeListResponseDTO response = new InspectTypeListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setTypes(inspectionDAO.getIpTypeList(request.getTypeCode(), request.getTypeDesc(), businessUnitList));
+        response.setTypes(inspectionDAO.getIpTypeList(request.getTypeCode(), request.getTypeDesc(), request.getBusinessUnit()));
         return response;
     }
 }

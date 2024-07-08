@@ -141,7 +141,8 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     ngAfterViewInit(): void {
         this.apqTypeListGridHelper = new GridHelper(this.angularDataService, this.apqTypeListGridContainer, this.apqTypeListConfigGenericName, this.apqTypeGrid.getGridInstance())
         this.apqTypeListGridConfig = this.getApqTypeListGrid();
-        this.setEditorConfigDocRev()
+        this.setEditorConfigDocRev();
+        this.auditTrailComponent.loadComponent();
     }
 
     showAuditTrail() {
