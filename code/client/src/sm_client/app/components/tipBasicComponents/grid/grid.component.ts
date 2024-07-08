@@ -286,14 +286,18 @@ export function gridDoubleClick ( e ) {
   if ( component.clickCount == 1 ) {
       // Capture clicktime on first click
       component.clickTime = new Date();
-
+      console.log("first click time: ", component.clickTime);
       /* Set a timer to clear the click info if no second click occurs within the interval...
           should be just longer than your double click interval test */
       setTimeout( function () {
+        console.log("time reset: ", component.clickTime);
           component.clickTime = 0; component.clickCount = 0;
       }, 350 );
   } else if ( component.clickCount == 2 ) {
       // Check your click interval.
+      console.log("second click time: ", new Date().getTime());
+      console.log("first click time: ", component.clickTime);
+      console.log('diff: ',  ( new Date().getTime() ) - component.clickTime );
       if ( ( ( new Date().getTime() ) - component.clickTime ) < 300 ) {
           //Double click code
           // $log.info( 'doubleClick', e );
