@@ -186,6 +186,8 @@
                 <div class="col-sm-3">
                     <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
                     <tip-date-field
+                            [elementId]="'commonCalibrationDateRevisedId'"
+                            [inputId]="'commonCalibrationDateRevisedInputId'"
                             [readOnly]="true"
                             [(value)]="critDate"
                             type="date"

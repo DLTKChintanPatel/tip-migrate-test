@@ -45,6 +45,7 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TCMTransactionUpdateLocationCodeDTO } from 'src/sm_client/app/common/dataservice/dto/tCMTransactionUpdateLocationCodeDTO.model';
 import { FindFormLocationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLocationCodeRequestDTO.model';
 import { TCMInventorySaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model';
+import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 
 interface TcmInventoryExtenedType extends TcmInventory {
     siteCode?: string;
@@ -109,6 +110,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 
     @ViewChild('inventoryTabMemoEditor') inventoryTabMemoEditorComponent: DxHtmlEditorComponent;
     @ViewChild("inventoryMasterAttach") inventoryMasterAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
     constructor(private inventoryService: InventoryService, public domain: InventoryMasterDomain,
         public inventoryMasterService: InventoryMasterService, public tipSharedService: TipSharedService) {
@@ -651,10 +653,29 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                                         $('#containerInput').focus();
                                     } else if (data.inventory) {
                                         this.updateDmWhereUsedList([data.inventory]);
+                                        if (this.locationCodeEdited && data.inventory.transactionSn) {
+                                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REPRINT_OUT_TIME_MATERIAL_LABEL_WITH_THE_UPDATED_LOCATION_CODE'), MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                                if(response == MESSAGE_DIALOG_BOX.YES) {
+                                                    this.printSheetList([data.inventory.transactionSn]);
+                                                } else {
+                                                    return;
+                                                }
+                                            });
+                                        }
                                         this.handleLastSavedInventory(data);
                                         this.domain.partNumberOnly = this.isPartNumberOnly();
                                     } else if (data.inventoryList && data.inventoryList.length > 1) {
                                         this.updateDmWhereUsedList(data.inventoryList);
+                                        const transactionSnList:number[] = data.inventoryList.map(obj => obj.transactionSn);
+                                        if (this.locationCodeEdited && transactionSnList) {
+                                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REPRINT_OUT_TIME_MATERIAL_LABEL_WITH_THE_UPDATED_LOCATION_CODE'), MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                                if(response == MESSAGE_DIALOG_BOX.YES) {
+                                                    this.printSheetList(transactionSnList);
+                                                } else {
+                                                    return;
+                                                }
+                                            });
+                                        }
                                         this.inventoryList = lodash.cloneDeep(data.inventoryList);
                                         for ( let inventoryItem = 0 ; inventoryItem <  this.inventoryList.length; inventoryItem++) {
                                             this.inventoryList[inventoryItem].siteCode = this.record.siteCode;
@@ -1723,4 +1744,15 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     isPoNumberDisabled() {
         return this.disablePoNumberFields() || this.domain.partNumberOnly || this.domain.supplierRestricted;
     }
+
+    printSheetList(transactionSnList: number[]) {
+        let params = {
+            "transactionSnList": transactionSnList,
+            "businessUnit":      this.userData.businessUnit
+        };
+        return this.tipDownloadFileComponent
+                   .downloadFileFromServer({method: 'PUT', name: 'label/printBondingMaterialLabel', fields: params});
+    }
+
+
 }

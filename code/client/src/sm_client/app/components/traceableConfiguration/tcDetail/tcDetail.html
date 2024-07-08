@@ -529,23 +529,26 @@
 </div>
 
 <!-- Prior step incomplete warning -->
-<div class="modal3" #testInspectWarningMessWithGrid id="testInspectWarningMessWithGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
+<div class="modal2" #incompleteOpModalTcDetail id="incompleteOpModalTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-                <label><u>{{vari[0].INCOMPLETE_OPERATIONS}}</u></label>
+            <div class="modal-body">
+                {{priorOpNotCompletedMsg}}
+                <br><br>
+                <label ><u>{{vari[0].INCOMPLETE_OPERATIONS}}</u></label>
+                <br>
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid id="incompOpGridContainer">
-                            #incompOpGridContainer
-
-                        </tip-grid>
+                        <tip-sfe-incomplete-operation
+                            [lang]="vari[0]"
+                            [gridId]="incompleteOpCodeGridId"
+                            [gridData]="failedOpCodeList">
+                        </tip-sfe-incomplete-operation>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='tcDetailButton59' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='tcDetailButton59' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -909,15 +912,27 @@
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
-                            <div class=" col-md-offset-3 col-sm-offset-6 col-md-5 col-sm-6 col-xs-6">    
+                            <div class="col-md-3 col-sm-6 col-xs-6">
+                                <!-- empty place -->
+                            </div>
+                            <div class="col-md-1 col-sm-1 col-xs-1">
                                 <input id='tcDetail23' [(ngModel)]="specifyUseTraceBom" type="checkbox" (change)="specifyUseTraceBomChanged()"
-                                g-focus="helpModalListener(vari[0].USE_TRACE_BOM, 'USE_TRACE_BOM', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:46')" > <label>{{ vari[0].USE_TRACE_BOM}}</label>
+                                (focus)="helpModalListener(vari[0].USE_TRACE_BOM, 'USE_TRACE_BOM', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:46')" />
+                            </div>
+                            <div class="col-md-8 col-sm-5 col-xs-5">
+                                <label for="tcDetail23">{{ vari[0].USE_TRACE_BOM}}</label>
                             </div>
                         </div> 
                         <div class="row margin-btn-rows">
-                            <div class=" col-md-offset-3 col-sm-offset-6 col-md-5 col-sm-6 col-xs-6">    
+                            <div class="col-md-3 col-sm-6 col-xs-6">
+                                <!-- empty place -->
+                            </div>
+                            <div class="col-md-1 col-sm-1 col-xs-1">
                                 <input id='tcDetail24' [(ngModel)]="newTcRecord.popLowerLvlUsingWoPickList" type="checkbox" [disabled]="!newTcRecord.workOrder"
-                                g-focus="helpModalListener(vari[0].USE_WO_PICK_LIST, 'USE_WO_PICK_LIST', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:47')" > <label>{{ vari[0].USE_WO_PICK_LIST}}</label>
+                                (focus)="helpModalListener(vari[0].USE_WO_PICK_LIST, 'USE_WO_PICK_LIST', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:47')" />
+                            </div>
+                            <div class="col-md-8 col-sm-5 col-xs-5">
+                                <label for="tcDetail24">{{ vari[0].USE_WO_PICK_LIST}}</label>
                             </div>
                         </div> 
                         <hr style="margin-bottom: 2px">

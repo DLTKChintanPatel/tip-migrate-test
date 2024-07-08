@@ -568,7 +568,7 @@
         <div class="col-sm-12 col-md-12">
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <label class="wrap-lablel equal-margin" attr.title="{{vari[0].BUSINESS_UNIT_COMMENTS}}">{{vari[0].BUSINESS_UNIT_COMMENTS}}</label>
-                <textarea id="" class="form-control" rows="15" (ngModelChange)="commentTextUpdated()" [(ngModel)]="domain.currentBusinessUnitDetail.commentText" [disabled]="domain.isScreenReadOnly"
+                <textarea id="buCommentsId" class="form-control" rows="15" (ngModelChange)="commentTextUpdated()" [(ngModel)]="domain.currentBusinessUnitDetail.commentText" [disabled]="domain.isScreenReadOnly"
                 (focus)="helpModalListener(vari[0].BUSINESS_UNIT_COMMENTS, 'Comments_Global', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:38')" ></textarea>
             </div>
         </div>

@@ -64,7 +64,8 @@
             <div class="equal-margin col-md-4 col-sm-12">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].DATE_PREPARED}}</label>
                 <tip-date-field
-                    id="elDatePrepared"
+                    [elementId]="'datePreparedId'" 
+                    [inputId]="'datePreparedInputId'"
                     [readOnly]="domain.readOnly"
                     type="date" 
                     class="form-control"
@@ -79,7 +80,8 @@
             <div class="equal-margin col-md-4 col-sm-12">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].LICENSE_VALID_UNTIL}}</label>
                 <tip-date-field
-                    id="elLicenseValidUntil"
+                    [elementId]="'licenseValidUntilId'" 
+                    [inputId]="'licenseValidUntilInputId'"
                     [readOnly]="domain.readOnly"
                     type="date" 
                     class="form-control"

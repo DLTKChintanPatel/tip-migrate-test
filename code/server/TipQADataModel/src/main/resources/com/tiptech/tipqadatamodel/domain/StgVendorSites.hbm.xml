@@ -85,7 +85,7 @@
     <property name="add6" type="string">
       <column name="ADD6" length="35"/>
     </property>
-    <property name="vName2" type="string">
+    <property name="VName2" type="string">
       <column name="V_NAME_2" length="80"/>
     </property>
     <property name="transType" type="string">

@@ -18,8 +18,7 @@ export class TipHelpModalComponent implements OnInit, OnDestroy {
     fileHelpPage: any; 
     fileData: any; // used in the modal template and service
     modalName: string; // used in the modal template and service
-    disableMoreInfoButton: boolean; // used in the modal template and service
-
+    
 	constructor(angularDataService: AngularDataService, tipHelpModalService: TipHelpModalService) {
 		this.angularDataService = angularDataService;
         this.tipHelpModalService = tipHelpModalService;
