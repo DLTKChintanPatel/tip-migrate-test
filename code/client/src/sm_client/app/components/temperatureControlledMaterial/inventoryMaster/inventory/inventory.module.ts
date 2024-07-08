@@ -13,6 +13,8 @@ import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfo
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
+
 
 @NgModule({
     imports:[
@@ -30,7 +32,7 @@ import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachme
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
-
+        TipDownloadFileModule,
     ],
     declarations: [InventoryComponent]
 })

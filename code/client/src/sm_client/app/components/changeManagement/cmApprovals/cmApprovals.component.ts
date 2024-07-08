@@ -224,7 +224,7 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
         this.lockCm(this.cmRecord.cmsn);
         this.reassignFindForm.loadComponent().then(element => {
             this.addApprovalGrp = true;
-            element.showPersonApprovalFindForm(false);
+            element.showPersonApprovalFindForm(false, null, true);
         });
     }
 
@@ -232,7 +232,7 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
         this.unlockCm(this.cmRecord.cmsn);
     }
 
-    createCmApprovalGroup(newApprovalGroupOrLoginId: string): void {
+    createCMApprovalGroup(newApprovalGroupOrLoginId: string): void {
         let params: CmApprovalsCreateOrUpdateRequestDTO = {
             "cmAppr": {
                 "cmApprPk":     0,

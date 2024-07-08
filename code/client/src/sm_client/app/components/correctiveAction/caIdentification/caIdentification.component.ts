@@ -1409,6 +1409,18 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				}
 			}
 
+			if (this.caRecord.caDateCreat && this.caRecord.caDateReq ) {
+				let caCreationDate =  new Date(this.caRecord.caDateCreat).getTime();
+				let caDateReq =  new Date(this.caRecord.caDateReq).getTime();
+				if (caDateReq < caCreationDate) {
+					this.warningMessage = this.vari[0].DATE_RESPONSE_DUE_MUST_BE_GREATER_THAN_OR_EQUAL_TO_DATE_CREATED;
+					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+					this.focusId = "caDateReq";
+					this.validData = false;
+					resolve(false);
+				}
+			}
+
 			// 40756 - If supplier validation type set to "N" and supplier is not null then a site code is required.
 			if (this.userData && (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') && this.caType && ('N' == this.caType.snValidate)) {
 				if (this.caRecord.caSupplier != "" && this.caRecord.caSupplier != undefined && (this.caRecord.siteCode == null || this.caRecord.siteCode == "")) {

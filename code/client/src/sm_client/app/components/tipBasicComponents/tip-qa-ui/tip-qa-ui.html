@@ -870,8 +870,8 @@
 				<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 			</div>
 			<div class="row">
-				<div class="form-group col-xs-12 col-sm-6 col-md-6" *ngFor="let option of element.radioGroupOptions">
-					<input id='tip-qa-ui3' type="radio" name="{{element.id}}" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" [(ngModel)]="element.dataSource[element.bindValue]" 
+				<div class="form-group col-xs-12 col-sm-6 col-md-6" *ngFor="let option of element.radioGroupOptions; let i = index">
+					<input id='tip-qa-ui3-{{i}}' type="radio" name="{{element.id}}" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" [(ngModel)]="element.dataSource[element.bindValue]" 
 					(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [value]="option.displayKey || option" 
 					[disabled]="element.isReadOnly" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
 					{{option.displayValue || option}}
@@ -919,7 +919,7 @@
 					class="form-control-feedback glyphicon glyphicon-fullscreen">
 				</span>
 			</div>
-			<dx-html-editor id='tip-qa-uiHTMLEditor2' class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+			<dx-html-editor id="{{element.id ? element.id+'_uiHTMLEditorId' : element.bindValue+'_uiHTMLEditorId'}}" class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 				[ngStyle]="{'resize': element.disableResize ? '' : 'vertical'}" height="83px" valueType="html"
 				(click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
 				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
@@ -1187,7 +1187,7 @@
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/> -->
 			<tip-date-field 
-				inputId="{{element.id}}"
+				inputId="{{element.id}}-from"
 				type="date"
 				max="2999-12-31"
 				min="1753-01-01"
@@ -1206,7 +1206,7 @@
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/> -->
 			<tip-date-field 
-				inputId="{{element.id}}"
+				inputId="{{element.id}}-to"
 				type="date"
 				max="2999-12-31"
 				min="1753-01-01"
@@ -2240,7 +2240,7 @@
 -->
 <span class="slimAttachmentBar" *ngIf="element.elementType == 'attachmentbarWithTextarea' && element.embeddedHtml" [hidden]="!element.isVisible">
 	<span *ngIf="element.updateElement" class="req-span">
-		<input id='tip-qa-ui29' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
+		<input id="{{element.id ? element.id+'checkbox': 'tip-qa-ui29'}}" type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span>
@@ -2250,7 +2250,7 @@
 		</label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-		<dx-html-editor id='tip-qa-uiHTMLEditor5' class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+		<dx-html-editor id="{{element.id ? element.id+'_uiHTMLEditorId' : element.bindValue+'_uiHTMLEditorId'}}" class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 			[ngStyle]="{'resize': element.disableResize ? '' : 'vertical'}" height="83px" valueType="html"
 			(click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
 			(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"

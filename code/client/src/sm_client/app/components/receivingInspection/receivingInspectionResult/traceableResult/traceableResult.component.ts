@@ -978,10 +978,11 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     acceptAllOpenComplete() {
         let openQtyToDecrement = 0;
-        this.domain.modifiedRiIdentRec.transactList.forEach(row => {
+        this.domain.currentRITraceableResultList.forEach(row => {
             if (row.action == 'O') {
                 row.action = 'A';
                 openQtyToDecrement = this.roundDecimal(openQtyToDecrement + row.qtySn);
+                this.acceptingRiTransactPkList.push(row.riTransactPk);
             }
         });
         this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyAccepted + openQtyToDecrement);

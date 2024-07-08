@@ -26,6 +26,7 @@ import { DeviceApprovalModule } from "../deviceApproval/deviceApproval.module";
 import { TcDetail } from "./tcDetail.component";
 import { TcDetailState } from "./tcDetail.state";
 import { DxTextBoxModule } from 'devextreme-angular';
+import { TipSfeIncompleteOperationModule } from "../../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
 
 
 
@@ -56,6 +57,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
     TipDownloadFileModule,
     TipRiTraceSelectModule,
     DxTextBoxModule,
+    TipSfeIncompleteOperationModule,
 
     UIRouterModule.forChild({
         states: [

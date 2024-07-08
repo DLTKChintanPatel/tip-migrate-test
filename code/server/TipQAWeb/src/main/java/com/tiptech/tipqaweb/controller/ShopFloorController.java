@@ -1040,7 +1040,7 @@ public class ShopFloorController {
     public SnTransactionsResponseDTO getTransactionsHistory(@RequestBody SnTransactionsRequestDTO req) {
         SnTransactionsResponseDTO resp = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"SNfrmSnTransHist214"};
+        String[] menuAccessMapValues = {"SNfrmSnTransHist214", "SFEfrmSfeWorkInstructions822", "SFEfrmSfeProcess822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req.validate()) {

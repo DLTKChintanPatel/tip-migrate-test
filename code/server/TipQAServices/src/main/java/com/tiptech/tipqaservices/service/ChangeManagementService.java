@@ -1185,7 +1185,10 @@ public class ChangeManagementService {
             default:
                 break;
         }
-        if (req.getForceLoginidUse()) {
+        if (req.getIsCreateApprovalGroup()!= null && req.getIsCreateApprovalGroup()) {
+            reassignGroupId = req.getCmWhoResp();
+        }
+        if (req.getForceLoginidUse() != null && req.getForceLoginidUse()) {
             reassignGroupId = req.getCmWhoResp();
         }
         if (isNullorEmpty(reassignGroupId)) {
