@@ -581,7 +581,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                             "ncModelNumber":        this.parentRecord[this.propertyMap.get("ncModelNumber")] ? this.parentRecord[this.propertyMap.get("ncModelNumber")] : '',
                             "ncProject":            this.parentRecord[this.propertyMap.get("ncProject")] ? this.parentRecord[this.propertyMap.get("ncProject")] : '',
                             "ncPo":                 this.parentRecord[this.propertyMap.get("ncPo")] ? this.parentRecord[this.propertyMap.get("ncPo")] : '',
-                            "ncQtyNc":              this.parentRecord[this.propertyMap.get("ncQtyNc")] ? this.parentRecord[this.propertyMap.get("ncQtyNc")] : 1,
+                            "ncQtyNc":              this.allowLetterSelect ? this.selectedLetters.length : this.parentRecord[this.propertyMap.get("ncQtyNc")] ? this.parentRecord[this.propertyMap.get("ncQtyNc")] : 1,
                             "ncLotQty":             this.parentRecord[this.propertyMap.get("ncLotQty")] ? this.parentRecord[this.propertyMap.get("ncLotQty")] : 1,
                             "ncQtyInsp":            this.parentRecord[this.propertyMap.get("ncQtyInsp")] ? this.parentRecord[this.propertyMap.get("ncQtyInsp")] : 1,
                             "ncLn":                 this.parentRecord[this.propertyMap.get("ncLn")] ? this.parentRecord[this.propertyMap.get("ncLn")] : 0, //PO Line Number
@@ -732,6 +732,14 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             setTimeout(() => {
                 this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "SN", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
             }, 0);
+        } else  if (this.parentModule == 'CH') {
+            this.goToState('app.nonconformance.ncidentification', { 
+                ncType: ncType, 
+                stateToReturn: this.currentStateName, 
+                fromModule: "CH", 
+                ncDataInfo: ncDataInfo, 
+                isCreateFromOtherMod: true  
+            });
         } else {
             //TODO - Need to handle other module similar to RI
             this.angularDataService.saveNcIdentification(ncRecordParams).pipe(map(response => response.body)).subscribe(data => {

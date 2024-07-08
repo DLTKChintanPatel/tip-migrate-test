@@ -1627,7 +1627,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isRequired":               this.domain.riSetup.programValidate == 'V',
                 "drawRedBorder":            this.domain.drawRedBorderRiIdent['programCode'],
                 "dataSource":               this.domain.modifiedRiIdentRec.riRecord,
-                "maxlength":                255,
+                "maxlength":                20,
                 "bindValue":                "programCode",
                 "ngChangeEvent":            this.valueChanged.bind(this),
                 "isLockIconVisible":        false,
@@ -2286,7 +2286,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         .then(element => {
             element.showInfoDrilldown(this.vari[0].SUPPLIER, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER,
-                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.siteCode,
+                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.supplier,
                 businessUnit: this.userData.businessUnit
             });
         });
