@@ -1,13 +1,10 @@
 // LINT_TAG A6377CAE899B75239BD799080DBE6DFCDB8628C330199106E23FB840EA57F4E3
 'use strict';
 import { Injectable } from '@angular/core';
-import DataSource from 'devextreme/data/data_source';
-import $log from 'hlog';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { SfePwadmin } from '../../../common/dataservice/domain/sfePwadmin.model';
-import { RoutingDataResponseDTO } from '../../../common/dataservice/dto/routingDataResponseDTO.model';
 export type MdRoutingDomainEventType = "ROUTING_CHANGED" | "ROUTING_CHANGED_AND_GRID_UPDATED" | "ROUTING_CREATE" | "ROUTING_SAVE";
-const AP = new WeakMap();
+
 @Injectable({
     providedIn: 'root',
 })
@@ -32,15 +29,19 @@ export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType,
     isRouteReadOnly: boolean;
     isNew: boolean;
     userData: any;
+    businessUnit: string;
 
     constructor () {
         super();
-        AP.set( this, {} );
+        this.clear();
+    }
+
+    clear () {
+        this.active = true;
         this.mapSource = {};
         this.memoMap = new Map();
         this.screenIsViewOnly = false;
         this.routingList = [];
-        this.active = true;
         this.gridSettings = {};
         this.gridDataResults = [];
         this.selectedRoutingIndex = -1;
@@ -48,30 +49,11 @@ export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType,
         this.alwEditRouteInspStepOnly = false;
         this.allowedOpMethods = [ "I", "S" ];
         this.routingData = {};
-        this.routingData.routeCode = {
-            routeCode: "",
-            routeRev: "",
-            routeNumber: "",
-            mrpRouteRev: "",
-            planNumber: "",
-            routeDesc: "",
-            alternate: "",
-            hostOrganization: "",
-            planRevision: "",
-        };
-    }
-
-    clear () {
-        AP.set( this, {} );
-        this.active = true;
-    }
-
-    dumpToLog () {
-        $log.info( 'mdRoutingDomainDomain ', AP.get( this ) );
+        this.emptyHeader();
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.businessUnit = userData.businessUnit;
     }
 
     setUserData(userData: any) {
@@ -79,7 +61,21 @@ export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType,
     }
 
     shouldClear(userData: any): boolean {
-        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
+        return (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+    }
+
+    emptyHeader() {
+        this.routingData.routeCode = {
+            routeCode: null,
+            routeRev: null,
+            routeNumber: null,
+            mrpRouteRev: null,
+            planNumber: null,
+            routeDesc: null,
+            alternate: null,
+            hostOrganization: null,
+            planRevision: null,
+        };
     }
 
     // Object that holds current CA being edited/viewed as returned from the DB, plus any associated vars
