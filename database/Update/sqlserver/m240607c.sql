@@ -2,9 +2,9 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 01/18/2024
-   versions: 10.18
-   issue: 2059249
+   date: 06/07/2024
+   versions: 10.18.2
+   issue: 2158573
    desc:  script to add indexes
 */
 
@@ -12,9 +12,9 @@ DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
 DECLARE @dupKey int
-select @filename = 'm240118h'
+select @filename = 'm240607c'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18.2';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename 

@@ -686,7 +686,9 @@ public class CorrectiveActionService extends BaseDAO {
                         joins.add(join);
                     }
                     if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN CA_MEMO_TEXT ")) {
-                        String join = "LEFT JOIN CA_MEMO_TEXT CA_MEMO_TEXT ON " +
+                        String join = " LEFT JOIN ( SELECT CA_TASK_PLAN.CASN, CA_TASK_PLAN.TASK_PLAN_MTSN, CA_TASK_PLAN.FOLLOWUP_MTSN, CA_TASK_PLAN.CA_LETTER, CA_TASK_PLAN.BUSINESS_UNIT FROM CA_TASK_PLAN) CAT" +
+                                " ON CALINE_D.CASN = CAT.CASN AND CALINE_D.CA_LETTER = CAT.CA_LETTER AND CALINE_D.BUSINESS_UNIT = CAT.BUSINESS_UNIT" +
+                                " LEFT JOIN CA_MEMO_TEXT CA_MEMO_TEXT ON " +
                                 " CA_MEMO_TEXT.R_STATUS = 'A' " +
                                 " AND CA_MEMO_TEXT.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT" +
                                 " AND (CALINE_CA_CO.CAUSE_MTSN = CA_MEMO_TEXT.MTSN " +
@@ -699,7 +701,9 @@ public class CorrectiveActionService extends BaseDAO {
                                 " OR CALINE_D.RISK_MTSN = CA_MEMO_TEXT.MTSN " +
                                 " OR CORRECT.APPROVAL_MTSN = CA_MEMO_TEXT.MTSN " +
                                 " OR CORRECT.EFFECT_MTSN = CA_MEMO_TEXT.MTSN " +
-                                " OR CORRECT.FOLLOWUP_MTSN = CA_MEMO_TEXT.MTSN) ";
+                                " OR CORRECT.FOLLOWUP_MTSN = CA_MEMO_TEXT.MTSN " +
+                                " OR CAT.TASK_PLAN_MTSN = CA_MEMO_TEXT.MTSN " +
+                                " OR CAT.FOLLOWUP_MTSN = CA_MEMO_TEXT.MTSN )";
                         joins.add(join);
                     }
                     break;

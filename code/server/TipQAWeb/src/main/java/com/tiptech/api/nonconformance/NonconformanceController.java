@@ -6,6 +6,8 @@
  */
 package com.tiptech.api.nonconformance;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcKeyTaskDataResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
@@ -76,6 +78,22 @@ public class NonconformanceController {
             logger.error(e.getMessage(), e);
             response.add(new DefectCodeResponseDTO());
             response.get(0).setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/Nonconformances/GetNcKeyTaskEditValue", method = RequestMethod.PUT)
+    public @ResponseBody
+    NcKeyTaskDataResponseDTO getNcKeyTaskEditValue(@RequestBody BaseRequestDTO aRequest) {
+        NcKeyTaskDataResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = nonconformanceService.getNcKeyTaskEditValue(aRequest);
+            }
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new NcKeyTaskDataResponseDTO();
+            response.setMessage(ex.getMessage());
         }
         return response;
     }

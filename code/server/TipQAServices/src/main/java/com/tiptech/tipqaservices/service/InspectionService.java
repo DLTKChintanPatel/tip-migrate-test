@@ -1056,30 +1056,31 @@ public class InspectionService {
         if(req.isAutoCreateIp()) {
             //Only applicable for auto creation of IP from external system
             //Need to open existing IP if there is one already
-            if(req.getSerialList() != null && !req.getSerialList().isEmpty()) { //NOPMD
-                List<IpRecord> ipRecordList = inspectionDAO.getIpRecord(req.getIpRec().getWorkOrder(), req.getIpRec().getBusinessUnit(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder());
-                if (!ipRecordList.isEmpty()) {
-                    Map<Long, IpRecord> ipByIpsn = new HashMap<>();
-                    List<Long> ipRecordsSn = new ArrayList<>();
-                    for (IpRecord ip : ipRecordList) {
-                        ipRecordsSn.add(ip.getIpsn());
-                        ipByIpsn.put(ip.getIpsn(), ip);
-                    }
-                    List<String> buList = new ArrayList<>();
-                    buList.add(req.getIpRec().getBusinessUnit());
-                    List<IpTransact> ipTransacts = inspectionDAO.getIpTransactionData(buList, ipRecordsSn);
-                    if(!ipTransacts.isEmpty()) {
-                        for (IpTransact ipTransact : ipTransacts) {
-                            for (SerialDTO serial : req.getSerialList()) {
-                                if(ipTransact.getSerialNum().equals(serial.getSerialNum()) && ipByIpsn.get(ipTransact.getIpsn()) != null) {
-                                    IPInspectRecord ipRecResp = new IPInspectRecord();
-                                    BeanUtils.copyProperties(ipRecResp, ipByIpsn.get(ipTransact.getIpsn()));
-                                    response.setIpRec(ipRecResp);
-                                    response.setAutoCreateIp(req.isAutoCreateIp());
-                                    response.setMessage("EXISTING_IP_AVAILABLE_TO_OPEN");
-                                    return response;
-                                }
-                            }
+            List<IpRecord> ipRecordList = inspectionDAO.getIpRecord(req.getIpRec().getWorkOrder(), req.getIpRec().getBusinessUnit(),
+                    req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder(), req.getIpRec().getStepOrderSub());
+            if (!ipRecordList.isEmpty()) {
+                Map<Long, IpRecord> ipByIpsn = new HashMap<>();
+                List<Long> ipRecordsSn = new ArrayList<>();
+                for (IpRecord ip : ipRecordList) {
+                    ipRecordsSn.add(ip.getIpsn());
+                    ipByIpsn.put(ip.getIpsn(), ip);
+                }
+                List<String> buList = new ArrayList<>();
+                buList.add(req.getIpRec().getBusinessUnit());
+                List<IpTransact> ipTransacts = inspectionDAO.getIpTransactionData(buList, ipRecordsSn);
+                if(!ipTransacts.isEmpty()) {
+                    for (IpTransact ipTransact : ipTransacts) {
+                        boolean serialAlreadyAllocated = true;
+                        if (req.getSerialList() != null && !req.getSerialList().isEmpty()) {
+                            serialAlreadyAllocated = req.getSerialList().stream().anyMatch(serial -> serial.getSerialNum().equals(ipTransact.getSerialNum()));
+                        }
+                        if (serialAlreadyAllocated && ipByIpsn.get(ipTransact.getIpsn()) != null) {
+                            IPInspectRecord ipRecResp = new IPInspectRecord();
+                            BeanUtils.copyProperties(ipRecResp, ipByIpsn.get(ipTransact.getIpsn()));
+                            response.setIpRec(ipRecResp);
+                            response.setAutoCreateIp(req.isAutoCreateIp());
+                            response.setMessage("EXISTING_IP_AVAILABLE_TO_OPEN");
+                            return response;
                         }
                     }
                 }

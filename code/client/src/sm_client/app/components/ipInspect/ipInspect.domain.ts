@@ -149,7 +149,6 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     ipTypes: IpType[];
     ignoreUrl: boolean;
     part: any;
-    partObj: any;
     locus: string;
     woInfo: any;
     alreadyWarnedForClockOn: boolean;
