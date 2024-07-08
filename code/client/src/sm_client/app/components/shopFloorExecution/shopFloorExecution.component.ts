@@ -159,6 +159,7 @@ import { TcmInventoryWorkOrderDataDTO } from '../../common/dataservice/dto/TcmIn
 import { isValueInList } from '../../utils/listUtils';
 import { removeTrailingZeros } from '../../utils/numberUtils';
 import { TcFilterRequestDTO } from '../../common/dataservice/dto/tcFilterRequestDTO.model';
+import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
 
 
 @Component({
@@ -2796,8 +2797,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.height = function() {
             return window.innerHeight / 1.35;
         };
+        gridConfig.scrolling = {
+            "mode" : 'none',
+            "showScrollbar": 'always',
+        }
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.mode = 'standard';
         gridConfig.keyExpr = 'stepSn';
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -4623,6 +4627,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     saveOperationData(): void {
+        if (this.priorStepOrdersIncomplete()) {
+            return;
+        }
         TipAttachmentBarComponent.saveAttachmentBars([ this.operationNoteAttachmentComponent ]).then(() => {
             let operationStepObj = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : this.domain.currentOperationInfo.woOperationStepRecord;
             let request = {
@@ -4640,11 +4647,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         this.updateDmWhereUsedListFromOperationNotesTab();
                         this.domain.operationNotes = data ? data : {};
                         this.domain.setSfeOperationNotesData(data);
-                        let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
-                        let failedOpList = this.getIncompleteOperationsList(groupManagementInfo, true);
-                        if (!(failedOpList && failedOpList.length > 0)) {
-                            this.startOperationIfNotStarted(groupManagementInfo);
-                        }
                         this.domain.savedAttachmentGroupForCurrentOpStep = operationStepObj.stepOrderAttachmentGrp;
                         this.isOperationNotesEdited = false;
                         this.addRedBorderToShopDataButton();
@@ -8139,6 +8141,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     checkTraceability(): void {
+        let failedOpCodeList = priorStepOrdersIncomplete(this.domain.currentOperationInfo.woOperationStepRecord, this.domain.originalOperationGridData);
+        if (this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
+            this.domain.warningMessage = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
+            this.domain.sfeIncompleteOpGridData = failedOpCodeList;
+            showModal("#sfeWarningMessWithGrid");
+            return;
+        }
         if (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.gBusinessUnitExt &&
             this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
              && !this.domain.sfeViewOnly) {

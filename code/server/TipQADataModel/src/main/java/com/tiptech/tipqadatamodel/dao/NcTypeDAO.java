@@ -547,7 +547,6 @@ public class NcTypeDAO extends BaseDAO {
                     break;
                 case "CH":
                     predicates.add(builder.equal(root.get("appliesToCh"), "T"));
-                    predicates.add(builder.equal(root.get("typeSrClass"), "C"));
                     break;
                 case "DM":
                     predicates.add(builder.equal(root.get("appliesToDm"), "T"));

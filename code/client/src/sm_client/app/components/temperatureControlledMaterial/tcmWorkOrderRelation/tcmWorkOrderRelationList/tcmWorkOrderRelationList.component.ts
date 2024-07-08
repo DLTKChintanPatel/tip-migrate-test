@@ -108,6 +108,9 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
                         this.domain.originalGridData = this.domain.originalGridData.concat(newRecords);
                     }
                     this.tcmWorkOrderGridData = this.domain.originalGridData;
+                    if(this.domain.originalGridData.length == 0){
+                        this.domain.currentSelectedRecord = {};
+                    }
                 } else {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

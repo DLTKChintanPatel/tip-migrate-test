@@ -221,8 +221,8 @@ public class AttachmentController {
                 //MediaType myMediaType = new MediaType("application","msword");
                 //headers.setContentType(myMediaType);
                 String filename = attachment.getFilename();
-
-                headers.setContentDispositionFormData("attachment", filename);
+                String encodedFileName = URLEncoder.encode(filename, StandardCharsets.UTF_8.toString()).replace("+", "%20");
+                headers.setContentDispositionFormData("attachment", encodedFileName);
                 //headers.setContentDispositionFormData("inline", filename);
                 headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
