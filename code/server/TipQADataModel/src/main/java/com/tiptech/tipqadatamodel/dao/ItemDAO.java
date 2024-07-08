@@ -3851,7 +3851,7 @@ public class ItemDAO extends BaseDAO {
            if(req.getCureStepOrder() != null) {
                sql.append(" LEFT JOIN SN_BOM_LOWER_EXT lwext ON lw.SN_BOM_LOWER_PK = lwext.SN_BOM_LOWER_PK \n ");
            }
-           sql.append(" WHERE 1=1 AND lw.BUSINESS_UNIT = up.BUSINESS_UNIT \n ");
+           sql.append(" WHERE 1=1 AND lw.BUSINESS_UNIT = up.BUSINESS_UNIT AND lw.UL_REV = up.UL_REV  \n ");
            sql.append( llQuery );
            sql.append(" ) ) \n ");
         }
