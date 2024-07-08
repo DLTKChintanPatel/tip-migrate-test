@@ -5,8 +5,8 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.interfaces.CritAttach;
 import com.tiptech.tipqadatamodel.util.Pair;
-import fr.opensagres.poi.xwpf.converter.pdf.PdfConverter;
-import fr.opensagres.poi.xwpf.converter.pdf.PdfOptions;
+//import fr.opensagres.poi.xwpf.converter.pdf.PdfConverter;
+//import fr.opensagres.poi.xwpf.converter.pdf.PdfOptions;
 import org.apache.commons.codec.binary.Base64;
 import org.apache.fop.apps.FOPException;
 import org.apache.fop.apps.FOUserAgent;
@@ -27,7 +27,7 @@ import org.apache.poi.hwpf.converter.WordToFoConverter;
 import org.apache.poi.hwpf.model.PicturesTable;
 import org.apache.poi.hwpf.usermodel.Picture;
 import org.apache.poi.util.XMLHelper;
-import org.apache.poi.xwpf.usermodel.XWPFDocument;
+//import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import org.fit.cssbox.swingbox.BrowserPane;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -300,9 +300,9 @@ public class ConversionUtility {
                 BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream(newFile))
         ){
 
-            XWPFDocument xwpfDocument = new XWPFDocument(src);
-            PdfOptions options = PdfOptions.create();
-            PdfConverter.getInstance().convert(xwpfDocument, out, options);
+//            XWPFDocument xwpfDocument = new XWPFDocument(src);
+//            PdfOptions options = PdfOptions.create();
+//            PdfConverter.getInstance().convert(xwpfDocument, out, options);
 
         } catch (IOException e) {
             e.printStackTrace();
