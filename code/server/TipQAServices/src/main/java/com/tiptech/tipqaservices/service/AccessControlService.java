@@ -849,7 +849,7 @@ public class AccessControlService {
         TmPersonnelDTO tmPersonnelDTO = new TmPersonnelDTO();
         AcIdsDTO acIdsDTO = request.getAcIds();
 
-        tmPersonnelDTO.setPersonnelId(request.getLoginid());
+        tmPersonnelDTO.setPersonnelId(isNullorEmpty(request.getLoginid()) ? request.getLoginid() : request.getLoginid().toUpperCase());
         tmPersonnelDTO.setLoginid(request.getLoginid());
         tmPersonnelDTO.setFirstname(acIdsDTO.getFirstname());
         tmPersonnelDTO.setLastname(acIdsDTO.getLastname());

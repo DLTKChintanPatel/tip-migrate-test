@@ -155,8 +155,8 @@
                         </div>
                         <div class="col-md-3">
                             <label class="formText">{{vari[0].CURRENT_SHELF_LIFE_EXPIRATION_DATE}}</label>
-                            <input id='inventoryMaster5' type="date" max="9999-12-31" [disabled]="!(domain.pwAdmin.allowEntryShelflifeExpdate === 'T')"
-                                   [(ngModel)]="domain.currentSelectedIM.shelfLifeExpirationDate" class="form-control"
+                            <input id='inventoryMaster5' type="date" max="9999-12-31" [disabled]="true"
+                            type="text" [value]="dateToFrmtDate(domain.currentSelectedIM.shelfLifeExpirationDate)" class="form-control"
                                    style="width:80%">
                         </div>
                     </div>
@@ -170,8 +170,8 @@
                         </div>
                         <div class="col-md-3">
                             <label class="formText">{{vari[0].CURRENT_REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
-                            <input id='inventoryMaster6' type="text" validate-number [(ngModel)]="domain.currentSelectedIM.remainingRoomMinutes"
-                                    [disabled]="!(domain.pwAdmin.allowEntryRemRoomMins === 'T')" class="form-control" style="width:80%">
+                            <input id='inventoryMaster6' type="text" validate-number [value]="domain.currentSelectedIM.remainingRoomMinutes"
+                                    [disabled]="true" class="form-control" style="width:80%">
                         </div>
                         <div class="col-md-3">
                             <label class="formText">{{vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
@@ -182,8 +182,8 @@
                         </div>
                         <div class="col-md-3">
                             <label class="formText">{{vari[0].CURRENT_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
-                            <input id='inventoryMaster7' type="datetime-local" max="9999-12-31" [disabled]="!(domain.pwAdmin.allowEntryShelflifeExpdate === 'T')"
-                                   [(ngModel)]="domain.currentSelectedIM.shelfLifeWipExpirationDate" class="form-control"
+                            <input id='inventoryMaster7' max="9999-12-31" [disabled]="true"
+                                type="text" [value]="dateToFrmtDateDetailed(domain.currentSelectedIM.shelfLifeWipExpirationDate)" class="form-control"
                                    style="width:80%">
                         </div>
                     </div>

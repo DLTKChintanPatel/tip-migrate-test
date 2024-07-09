@@ -1423,6 +1423,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         } else {
             this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
         }
+        if(this.lookUpUIElementById.get(element).attachmentSettings){
+            this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly = this.lookUpUIElementById.get(element).isReadOnly;
+        }
         this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessNcType;
         this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
         this.lookUpUIElementById.get(element).isLocked = readOnlyValue == 'T' ? true : false;
@@ -3774,7 +3777,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                                     this.displayErrorMessage();
                                 }
                             } else {
-                                this.manageSubscriptionForNC("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                             }
                         }
                     });
@@ -5073,7 +5076,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let standardDispoMemoReqDto: MemoRequestDTO = {
             "moduleType":   "NC",
             "rStatus":      "A",
-            "mtsn":         selectedRowData.standardDispMtsn || selectedRowData.standardDispMtsn,
+            "mtsn":         selectedRowData.standDispMtsn || selectedRowData.standardDispMtsn,
             "businessUnit": selectedRowData.businessUnit
         };
 

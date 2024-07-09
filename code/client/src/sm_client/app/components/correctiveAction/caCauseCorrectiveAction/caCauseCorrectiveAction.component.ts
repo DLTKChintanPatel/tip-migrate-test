@@ -578,7 +578,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 								}
 							} else {
 								if (this.notificationService) {
-									this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+									this.manageSubscription("CA" + this.caRecord.casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 								}
 							}
 						}
@@ -1888,10 +1888,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	dataModified (): void {
         this.userAcceptedAllWarnings = false;
         this.domain.setIsCaUpdating( true );
-        //Lock the record
-        if (this.domain.lockedSn != this.caRecord.casn) {
-            super.lockCa(this.caRecord.casn);
-        }
+        this.lockCaRecord(this.caRecord.casn);
     }
 
 	causeCodeModified(): void {

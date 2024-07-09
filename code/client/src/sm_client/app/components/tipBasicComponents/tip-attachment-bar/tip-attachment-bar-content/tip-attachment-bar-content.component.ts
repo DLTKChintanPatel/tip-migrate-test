@@ -10,6 +10,7 @@ import { TipAttachmentBarService } from '../tip-attachment-bar.service';
 export class TipAttachmentBarContentComponent implements OnInit {
   @Input() attachments: ExtendedTipAttachment[];
   @Input() vari: any[];
+  @Input() uniqueId: string;
   @Output() downloadAttachment = new EventEmitter<ExtendedTipAttachment>()
 
   constructor(private attachmentService: TipAttachmentBarService) { }

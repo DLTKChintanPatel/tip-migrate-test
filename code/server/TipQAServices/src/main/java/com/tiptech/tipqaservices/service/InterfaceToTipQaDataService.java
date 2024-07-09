@@ -662,23 +662,20 @@ public class InterfaceToTipQaDataService {
         if (!Objects.equals(gVendorSites.getProvince(), stgVendorSites.getProvince())) {
             return true;
         }
+        if (!Objects.equals(gVendorSites.getVName2(), stgVendorSites.getVName2())) {
+            return true;
+        }
         return false;
     }
-    
-    private void updateSrStateChange(StgVendorSites sites, Boolean newRecord, String siteCode) throws Exception {
-        updateSrStateChange(sites, newRecord, siteCode, null);
-    }
+
 
     private void updateSrStateChange(StgVendorSites sites, Boolean newRecord, String siteCode, SrValidStatus srValidStatus) throws Exception {
         SrStatChange srStatChange = new SrStatChange();
         srStatChange.setSiteCode(siteCode);
-        if (isNull(srValidStatus)) {
-            srStatChange.setNewStatus("U");
-            srStatChange.setSupplierStatus("U");
-        } else {
-            srStatChange.setNewStatus(srValidStatus.getStatusCode());
-            srStatChange.setSupplierStatus(srValidStatus.getSupplierStatus());
-        }
+
+        srStatChange.setNewStatus("U");
+        srStatChange.setSupplierStatus(srValidStatus.getSupplierStatus());
+
         srStatChange.setLoginid(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         srStatChange.setVNumber(sites.getvNumber());
         srStatChange.setCDatetime(dateUtils.getDateTime());
@@ -694,10 +691,6 @@ public class InterfaceToTipQaDataService {
 
     //private String getHostStatusDesc()
     
-    private void updateHostVendorStatus(GVendor gVendor, String siteCode, String masterBusinessUnit) throws Exception {
-        updateHostVendorStatus(gVendor, siteCode, masterBusinessUnit, null);
-    }
-    
     private void updateHostVendorStatus(GVendor gVendor, String SiteCode, String masterBusinessUnit, SrValidStatus srValidStatus) throws Exception {
         GHostVendorStatus gHostVendorStatus = new GHostVendorStatus();
         ZNextId zNextIdGHostVendorStatus = itemDAO.getNext("G_HOST_VENDOR_STATUS", gVendor.getBusinessUnit(),
@@ -705,13 +698,10 @@ public class InterfaceToTipQaDataService {
         gHostVendorStatus.setTransId(zNextIdGHostVendorStatus.getNextId());
         gHostVendorStatus.setVNumber(gVendor.getVNumber());
         gHostVendorStatus.setSiteCode(SiteCode);
-        if (isNull(srValidStatus)) {
-            gHostVendorStatus.setVStatus("U");
-            gHostVendorStatus.setSupplierStatus("U");
-        } else {
-            gHostVendorStatus.setVStatus(srValidStatus.getStatusCode());
-            gHostVendorStatus.setSupplierStatus(srValidStatus.getSupplierStatus());
-        }
+
+        gHostVendorStatus.setVStatus("U");
+        gHostVendorStatus.setSupplierStatus(srValidStatus.getSupplierStatus());
+
         
         gHostVendorStatus.setCReason("Vendor Address Change");
         gHostVendorStatus.setLoginid(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
@@ -2639,7 +2629,7 @@ public class InterfaceToTipQaDataService {
 
                 if(!saveResult) {
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIndentifier, logs);
-                    updateStgItemMaster(stgItemMaster, !saveResult, errorMessage, interfaceAgentLogDTO, uniqueIndentifier, logId, agentInfo, logs);
+                    updateStgItemMaster(stgItemMaster, !saveResult, logs.get(0).getLogTrace(), interfaceAgentLogDTO, uniqueIndentifier, logId, agentInfo, logs);
                     continue;
                 }
 
@@ -4952,7 +4942,7 @@ public class InterfaceToTipQaDataService {
                         if ("D".equals(stgVendor.getTransType())) {
                             gVendor.setRStatus("I");
                         }
-                        if (newRecord || "T".equals(gBusinessUnit.getModSupStatChng())) {
+                        if (newRecord) {
                             gVendor.setVStatus("U");
                         }
 
@@ -5087,9 +5077,9 @@ public class InterfaceToTipQaDataService {
                                 gVendor.setVStatus("U");
                                 gVendorDAO.saveOrUpdateGVendor(gVendor, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), dateUtils.getCurrentUTCDate());
                             }
-                            updateVendorSiteChanges(stgSites, gVendor, gBusinessUnit, ASBSC, newRecord, updateSrStatChng);
+                            updateVendorSiteChanges(stgSites, gVendor, gBusinessUnit, ASBSC, newRecord, updateSrStatChng, srUnapporovedStatus);
                         } else if (updateSrStatChng){
-                            updateVendorSiteChanges(stgSites, gVendor, gBusinessUnit, ASBSC, newRecord, updateSrStatChng);
+                            updateVendorSiteChanges(stgSites, gVendor, gBusinessUnit, ASBSC, newRecord, updateSrStatChng, srUnapporovedStatus);
                         }
                         vendorSites.setRStatus("A");
                         if ("D".equals(stgSites.getTransType())) {
@@ -5161,9 +5151,9 @@ public class InterfaceToTipQaDataService {
                                     gVendorByParentNumber.setSupplierStatus(srUnapporovedStatus.getSupplierStatus());
                                 }
                                 if (!Objects.equals(gVendorByParentNumber.getSupplierStatus(), supStatus)) {
-                                    updateVendorSiteChanges(stgSites, gVendorByParentNumber, gBusinessUnit, ASBSC, newRecord, updateSrStatChng);
+                                    updateVendorSiteChanges(stgSites, gVendorByParentNumber, gBusinessUnit, ASBSC, newRecord, updateSrStatChng, srUnapporovedStatus);
                                 } else if (updateSrStatChng) {
-                                    updateVendorSiteChanges(stgSites, gVendorByParentNumber, gBusinessUnit, ASBSC, newRecord, updateSrStatChng);
+                                    updateVendorSiteChanges(stgSites, gVendorByParentNumber, gBusinessUnit, ASBSC, newRecord, updateSrStatChng, srUnapporovedStatus);
                                 }
                             }
                         } catch (Exception ex) {
@@ -5226,16 +5216,20 @@ public class InterfaceToTipQaDataService {
     }
     
     private void updateVendorSiteChanges(StgVendorSites stgSites, GVendor gVendor, GBusinessUnit gBusinessUnit,
-                                          String ASBSC, boolean newRecord, boolean updatesrStatChng) throws Exception {
+                                          String ASBSC, boolean newRecord, boolean updatesrStatChng, SrValidStatus srValidStatus) throws Exception {
         if (updatesrStatChng) {
+            if("F".equals(ASBSC)) {
+                gVendor.setVStatus("U");
+                gVendor.setSupplierStatus("U");
+            }
             gVendorDAO.updateSmRecord(gVendor, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), dateUtils.getCurrentUTCDate());
         }
         
         String siteCode = "T".equals(
                 ASBSC) ? stgSites.getSiteCode() :
                                   gBusinessUnit.getDefaultSiteCode();
-        updateSrStateChange(stgSites, newRecord, siteCode);
-        updateHostVendorStatus(gVendor, siteCode, gBusinessUnit.getParentBu());
+        updateSrStateChange(stgSites, newRecord, siteCode, srValidStatus);
+        updateHostVendorStatus(gVendor, siteCode, gBusinessUnit.getParentBu(), srValidStatus);
     }
 
     public <S extends StgCommon, G extends Identifiable> void processAgent(String businessUnit, AgentInfoDTO agentInfo,
@@ -5341,13 +5335,12 @@ public class InterfaceToTipQaDataService {
                             srPartNumberStatus = new SrPartNumberStatus();
                             isNewSrPartNumber = true;
                         }
-
+                        asl.setSupplierStatus(asl.getStatus());
                         applyOverwriteSettings(logId, agentInfo, asl, srPartNumberStatus, isNewSrPartNumber,
                                 new HashMap<>(), null);
 
 
                         srPartNumberStatus.setHostLastImportDate(asl.getHostImportedAt());
-                        srPartNumberStatus.setSupplierStatus(asl.getStatus());
                         srPartNumberStatus.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         srPartNumberStatus.setDateModified(dateUtils.getDateTime());
 
@@ -5786,6 +5779,7 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = agentRecordProcessCount + stgPoLineItemClauses.size();
             }
             try {
+                List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
                 for (StgPoLineItemClause stgPoLineItemClause : stgPoLineItemClauses) {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
@@ -5808,13 +5802,21 @@ public class InterfaceToTipQaDataService {
                         }
                     } else {
 
+                        String clauseCodeBU = riPoLineItemClause != null ? riPoLineItemClause.getOrigBusinessUnit() : null;
+                        GClauseCode gClauseCode = null;
+                        String gClauseCodeBU = businessUnit;
+                        if (newRecord) {
+                            gClauseCode = stgPoLineDAO.getClauseCode(businessUnit, stgPoLineItemClause.getClauseCode(), businessUnits);
+                            gClauseCodeBU = gClauseCode.getBusinessUnit();
+                        }
+
                         riPoLineItemClause.setPoLine(stgPoLineItemClause.getPoLine());
                         riPoLineItemClause.setPoNumber(stgPoLineItemClause.getPoNumber());
                         riPoLineItemClause.setBusinessUnit(stgPoLineItemClause.getBusinessUnit());
                         riPoLineItemClause.setClauseCode(stgPoLineItemClause.getClauseCode());
                         riPoLineItemClause.setReleaseNum(stgPoLineItemClause.getReleaseNum());
                         riPoLineItemClause.setShipmentNum(stgPoLineItemClause.getShipmentNum());
-                        riPoLineItemClause.setOrigBusinessUnit(businessUnit);
+                        riPoLineItemClause.setOrigBusinessUnit(newRecord ? gClauseCodeBU : clauseCodeBU);
 
                         try {
                             riPoLineItemClauseDAO.updateSavePoLineItemClause(riPoLineItemClause, newRecord);
@@ -7504,7 +7506,13 @@ public class InterfaceToTipQaDataService {
                 riTransact.setReceiverNum(stgSerialNum.getReceiverNum());
 
                 if (isNewRecord || !isNull(stgSerialNum.getAction())) {
-                    riTransact.setAction(stgSerialNum.getAction());
+                    // set the action to "A" if receiver is to be autocompleted, stgSerialNum action is "O" or null
+                    // otherwise, set whatever stgSerialNum has.
+                    if("F".equals(receiver.getInspRequired()) && (isNull(stgSerialNum.getAction()) || "O".equals(stgSerialNum.getAction()))){
+                        riTransact.setAction("A");
+                    } else {
+                        riTransact.setAction(stgSerialNum.getAction());
+                    }
                 }
                 if (isNewRecord || !isNull(stgSerialNum.getQuantity())) {
                     riTransact.setQtySn(stgSerialNum.getQuantity());

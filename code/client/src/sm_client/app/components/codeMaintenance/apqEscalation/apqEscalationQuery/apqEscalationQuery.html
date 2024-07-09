@@ -31,7 +31,10 @@
                     max="9999-12-31"
                     showMessageInModal="true"
                     (onValueChanged)="domain.queryData.nextEscDate = $event"
-                    (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Escalation', '3a35af4ac55bf80e569cce94a63f824e58dc0c4e54e83e124cfd9df9e7d57989:2')" ></tip-date-field>
+                    [elementId]="'apqEscalationNextEscDateQueryElementId'"
+                    [inputId]="'apqEscalationNextEscDateQueryInputId'"
+                    (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Escalation', '3a35af4ac55bf80e569cce94a63f824e58dc0c4e54e83e124cfd9df9e7d57989:2')"
+                ></tip-date-field>
             </div><br />
         </div><br/>
         <div class="row">

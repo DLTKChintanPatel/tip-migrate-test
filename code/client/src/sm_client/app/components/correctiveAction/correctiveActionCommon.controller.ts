@@ -139,6 +139,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     fiveWhyPopUpTitle: string;
     moduleName: string;
+    recordLockIsProcessing: boolean = false;
 
     constructor(public name: string,
         public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
@@ -1074,6 +1075,18 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             this.domain.setSelectedViewOnlyStatus(true);
             this.setReassignButton();
             this.updateLockStatus(0, false);
+        }
+    }
+
+    lockCaRecord(casn): Promise<RecordLockStatusDTO> {
+        if (this.domain.lockedSn != this.caRecord.casn && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            return this.lockCa(casn).then((result)=>{
+                this.recordLockIsProcessing = false;
+                return result;
+            });
+        } else {
+            return Promise.resolve(null);
         }
     }
 

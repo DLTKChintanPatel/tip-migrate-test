@@ -138,15 +138,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         this.purchasingDetailService.activeDelete = false;
         this.purchasingDetailService.activeSave = false;
         this.purchasingDetailService.activeCancel = false;
-    }
 
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-    
-    ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.purchasePOLineGenericName, this.dataGrid.getGridInstance());
-        this.gridConfig = this.listGridConfig();
         this.subscribeToEventQueueService(this.domain, 'PO_RECORD_CHANGED', () => {
             setTimeout(() => {
                 this.purchasingDetailService.activeNew = this.purchasingDetailService.userCanEdit;
@@ -158,8 +150,48 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( this.purchaseOrderLineNotes );
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( this.clauseNotes );
                 this.getCurrentPoLineRelatedNotes(this.purchasingDetailService.currentPOLine);
+                this.purchaseOrderLineNotes = [
+                        {
+                            "id":                      "purchaseOrderLineNotes",
+                            "elementType":             "attachmentbarWithTextarea",
+                            "displayLabelID":          "PURCHASE_ORDER_LINE_NOTES",
+                            "isVisible":               true,
+                            "isReadOnly":              !this.purchasingDetailService.canEditAndIsActivePO,
+                            "dataSource":              this.purchasingDetailService.currentPOLine,
+                            "bindValue":               "poLineNotes",
+                            "attachmentSettings":      this.poLineNoteAttachSettings,
+                            "attachmentSaveEvent":     this.savePOLineNoteAttachments.bind(this),
+                            "ngChangeEvent":           this.needUpdateForPurchaseOrderLineNotes.bind(this),
+                            "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
+                        }
+                    ];
+                    this.clauseNotes = [
+                        {
+                            "id":                      "clauseNotes",
+                            "elementType":             "attachmentbarWithTextarea",
+                            "displayLabelID":          "CLAUSE_ID_NOTES",
+                            "isVisible":               true,
+                            "isReadOnly":              true,
+                            "dataSource":              this.selectedClauseNote,
+                            "bindValue":               "descriptionText",
+                            "attachmentSettings":      this.clauseNotesAttachSettings,
+                            "attachmentSaveEvent":     "",
+                            "ngChangeEvent":           "",
+                            "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
+                        }
+                    ];
             }, 0);
         });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+    
+    ngAfterViewInit(): void {
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.purchasePOLineGenericName, this.dataGrid.getGridInstance());
+        this.gridConfig = this.listGridConfig();
+       
         if ( !this.purchasingDetailService.routeCodeList || this.purchasingDetailService.routeCodeList.length == 0 ) {
             var params =
             {
@@ -388,11 +420,11 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             this.selectedClauseNote.descriptionText = "";
         }
     }
-
+  
     getCurrentPoLineRelatedNotes(rowData) {
         if (!this.objectIsEmpty(rowData)) {
-            this.getPolineHeaderNote(rowData);
-            this.getPolineNote(rowData);
+           this.getPolineHeaderNote(rowData);
+           this.getPolineNote(rowData);
         }
     }
 
