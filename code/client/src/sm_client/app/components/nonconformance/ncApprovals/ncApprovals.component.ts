@@ -118,7 +118,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_PROCESS", () => {
-			this.process(true);
+			this.process(true, true);
 		});
 
 		if (this.stateParams.reverse) {
@@ -178,7 +178,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 						}
 					} else {
 						if (this.notificationService) {
-							this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+							this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 						}
 					}
 				}
@@ -406,9 +406,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             this.ncApprovalsService.getMemoText(descriptionMemoReqDto)
                 .subscribe(data => {
                     this.ncData.descriptionText = data.text;
+                    this.previousComments = this.ncData.descriptionText;
                 });
         } else {
             this.ncData.descriptionText = '';
+            this.previousComments =  '';
         }
     }
 
@@ -459,7 +461,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         this.ncRecord.attachGrpAppr = attachmentGrp;
     }
 
-    process(canAutoProcess: boolean = false): void {
+    process(canAutoProcess: boolean = false, processButtonPressed: boolean = false): void {
         if (canAutoProcess) {
             let approvedList = [];
             for (let i = 0; i < this.ncApprovalsGridData.length; i++) {
@@ -475,6 +477,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             }
             if (count == 0) {
                 this.processToNextNcStatus();
+            } else {
+                if (processButtonPressed) {
+                    this.warningMessage = this.vari[0].ALL_RECORDS_MUST_BE_APPROVED;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             }
         }
     }

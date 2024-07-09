@@ -358,7 +358,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openInitiationModal() {
-        this.lockRecord(this.domain.currentSelectedRI.risn).then(data => {
+        this.lockRiRecord(this.domain.currentSelectedRI.risn).then(data => {
             if (this.domain.lockedSn == this.domain.currentSelectedRI.risn && !this.domain.lockedByOther) {
                 if (this.tipShardService.stateInfoService.getCurrentState().includes('receivinginspectionlist')) {
                     let params: any = {};
@@ -440,7 +440,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     integrateInventory() {
         return new Promise((resolve, reject) => {
-            if (this.domain.riSetup.promptToAssociateInventory == 'F' || this.domain.integrationPromptShown) {
+            if (this.domain.riSetup.promptToAssociateInventory != 'T' || this.domain.integrationPromptShown) {
                 resolve("");
             } else {
                 //Some reason riinventorymaster constructor is not getting call before calling openRIInventoryMasterModal
@@ -946,7 +946,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     // Modify key Data
     showModifyKeyData() {
-        this.lockRecord(this.domain.currentSelectedRI.risn).then(data => {
+        this.lockRiRecord(this.domain.currentSelectedRI.risn).then(data => {
             if (this.domain.lockedSn == this.domain.currentSelectedRI.risn && !this.domain.lockedByOther) {
                 this.keyDataGridData = [];
                 this.keyDataModified = false;

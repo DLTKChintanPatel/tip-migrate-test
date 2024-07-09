@@ -550,7 +550,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                                 }
                             } else {
                                 if (this.notificationService) {
-                                    this.notificationService.subscribe("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this);
+                                    this.manageSubscription("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                                 }
                             }
                         }
@@ -559,7 +559,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 this.enableDisableFields();
                 if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
                     if (this.notificationService) {
-                        this.notificationService.subscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
+                        this.manageSubscription("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                     }
                 }
                 $('#toolLimitationComments').attr('contenteditable', `${!this.lookUpUIElementById.get("toolLimitationComments").isReadOnly}`);
@@ -699,7 +699,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     dataModified() {
         if (this.domain.gtMaster && this.domain.gtMaster.toolNum && !this.getIsStatusViewOnly()) {
             this.domain.recordIsEdited();
-            super.lockGtMaster(this.domain.gtMaster.toolNum);
+            this.lockGtMasterRecord(this.domain.gtMaster.toolNum);
         }
     }
 

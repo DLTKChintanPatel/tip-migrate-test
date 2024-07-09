@@ -65,7 +65,7 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
     currentTab: string;
     processEnabled: boolean;
     userHasEditAccess: boolean;
-    subscribedRecords: number[];
+    subscribedRecords: any[];
     showDetail: boolean;
     allAttachmentBarSettings: TipAttachmentSettings[];
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];

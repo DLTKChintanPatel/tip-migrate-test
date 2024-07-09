@@ -235,6 +235,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.auditCriteriaGridData = [];
         this.auditToCaListGridData = [];
         this.params = this.domain.getAuditIdentificationParams();
+        this.isRecordViewOnly = this.params.isAuditViewOnly ? true : false;
         if (!this.domain.isAuditReadOnly) {
             this.domain.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly) ? true : false);
         } else if (this.params) {
@@ -262,7 +263,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             this.setHeaderInfo(this.domain.getSelectedListRow());
         }
         this.gridCanEdit = this.params.isAuditViewOnly ? false : true;
-        this.isRecordViewOnly = this.params.isAuditViewOnly ? true : false;
         this.instructionText = "Describe Instruction";
         this.placeholderText = "Placeholder Text";
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
@@ -2671,7 +2671,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             showModal('#warningMessAm');
             return;
         }
-        this.lockAudit(this.uiDataSource.amsn).then(data => {
+        this.lockAuditRecord(this.uiDataSource.amsn).then(data => {
             if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
                 this.reassignmentSupplier = this.uiDataSource.supplier;
                 this.reassignmentSiteCode = this.uiDataSource.siteCode;
@@ -2782,17 +2782,28 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         return true;
     }
 
+    updateApprovalChanges (data) {
+        this.params.auditApproved = data.auditApproved;
+        this.params.whoApproved = data.whoApproved;
+        this.params.dateApproved = data.dateApproved;
+        this.params.whoModified = data.whoModified;
+        this.params.dateModified = data.dateModified;
+
+        //Update Am Record as well
+        this.domain.amRecord.auditApproved = data.auditApproved;
+        this.domain.amRecord.whoApproved = data.whoApproved;
+        this.domain.amRecord.dateApproved = data.dateApproved;
+        this.domain.amRecord.whoModified = data.whoModified;
+        this.domain.amRecord.dateModified = data.dateModified;
+    }
+
     updateApproved(req: AmApprovalRequestDTO) {
         this.auditResultService.setAuditApproval(req).subscribe( data => {
             if (data.message) {
                 this.warningMessage = data.message;
                 showModal('#warningMessAm');
             } else {
-                this.params.auditApproved = data.auditApproved;
-                this.params.whoApproved = data.whoApproved;
-                this.params.dateApproved = data.dateApproved;
-                this.params.whoModified = data.whoModified;
-                this.params.dateModified = data.dateModified;
+                this.updateApprovalChanges(data);
             }
         });
     }
@@ -2834,7 +2845,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.markRecordChanged();
         //Lock the record
         if (this.uiDataSource.amsn && this.domain.lockedSn != this.uiDataSource.amsn) {
-            super.lockAudit(this.uiDataSource.amsn);
+            super.lockAuditRecord(this.uiDataSource.amsn);
         }
     }
 

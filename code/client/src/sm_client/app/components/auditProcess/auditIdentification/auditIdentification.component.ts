@@ -1507,7 +1507,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.markRecordChanged();
             //Lock the record
             if (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn && this.domain.lockedSn != this.auditIdentificationData.amRecord.amsn) {
-                super.lockAudit(this.auditIdentificationData.amRecord.amsn);
+                super.lockAuditRecord(this.auditIdentificationData.amRecord.amsn);
             }
         }
     }
@@ -2460,7 +2460,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_BEFORE_REASSIGN"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        this.lockAudit(this.amRecord.amsn).then(data => {
+        this.lockAuditRecord(this.amRecord.amsn).then(data => {
             if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
                 this.reassignmentSupplier = this.amRecord.supplier;
                 this.reassignmentSiteCode = this.amRecord.siteCode;
@@ -2638,7 +2638,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (isPreview) {
             showModal('#setAuditParams');
         } else {
-            this.lockAudit(this.domain.selectedListRow.amsn).then(data => {
+            this.lockAuditRecord(this.domain.selectedListRow.amsn).then(data => {
                 if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
                     showModal('#setAuditParams');
                 } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
@@ -2905,7 +2905,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             }
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
-                let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
+                let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));                
                 this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
                 this.criticalView = this.criticalView.filter(function (el) {

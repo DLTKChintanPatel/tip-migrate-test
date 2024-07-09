@@ -52,9 +52,50 @@ public class CalineCaCoDAO extends BaseDAO {
      */
     public List<CalineCaCo> getCalineCaCoForCaReport(String businessUnit, Long casn) {
         Session session = sessionFactory.getCurrentSession();
-
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT * FROM CALINE_CA_CO \n");
+
+        sql.append("SELECT CASN,");
+        sql.append(" CA_LETTER,");
+        sql.append(" CAUSE_CODE,");
+        sql.append(" CAUSE_MTSN,");
+        sql.append(" CORRECT_CODE,");
+        sql.append(" CORRECT_MTSN,");
+        sql.append(" REVISED_BY,");
+        sql.append(" REVISED_DATE,");
+        sql.append(" POPUP_COMPLETE,");
+        sql.append(" PREVENT_MTSN,");
+        sql.append(" ATTACH_GRP_CAUSE,");
+        sql.append(" ATTACH_GRP_CA,");
+        sql.append(" ATTACH_GRP_PA,");
+        sql.append(" BUSINESS_UNIT,");
+        sql.append(" REVISION,");
+        sql.append(" IS_CAUSE_TEXT_REVISED,");
+        sql.append(" IS_CA_TEXT_REVISED,");
+        sql.append(" IS_PREVENT_TEXT_REVISED,");
+        sql.append(" CA_LETTER_ORD,");
+        sql.append(" IS_POPUP_REVISED,");
+        sql.append(" IS_CAUSE_ATTACHMENT_REVISED,");
+        sql.append(" IS_CA_ATTACHMENT_REVISED,");
+        sql.append(" IS_PA_ATTACHMENT_REVISED,");
+        sql.append(" RCA_DEFINED,");
+        sql.append(" RCA_PERFORMED_BY,");
+        sql.append(" DATE_RCA_DEFINED,");
+        sql.append(" PCA_DEFINED,");
+        sql.append(" PCA_PERFORMED_BY,");
+        sql.append(" DATE_PCA_DEFINED,");
+        sql.append(" DETAIL_TASK_PLAN_REQ,");
+        sql.append(" PREVENTIVE_ACTION,");
+        sql.append(" CORRECTIVE_ACTION,");
+        sql.append(" ACTION_DUE_DATE,");
+        sql.append(" IS_LETTER_DELETED,");
+        sql.append(" FIRST_PASS_YIELD,");
+        sql.append(" FIRST_PASS_APPROVAL_DATE,");
+        sql.append(" COST_OF_QUALITY,");
+        sql.append(" HUMAN_FACTOR_CATEGORY,");
+        sql.append(" HUMAN_FACTOR_CONTRIBUTION,");
+        sql.append(" CALINE_CA_CO_PK,");
+        sql.append(" SUBTIER_SUPPLIER \n");
+        sql.append("FROM CALINE_CA_CO \n");
         sql.append("WHERE BUSINESS_UNIT = :businessUnit \n");
         sql.append("AND CASN = :casn \n");
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {

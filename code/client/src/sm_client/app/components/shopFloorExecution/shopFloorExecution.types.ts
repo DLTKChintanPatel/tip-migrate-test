@@ -79,6 +79,7 @@ export interface ShopFloorOperationInfo {
     isOperationEditable?: boolean;
     overrideComments?: string;
     overrideAttachmentGrp?: number;
+    isActionItemsReadOnly?: boolean;
 }
 
 export type ShopFloorWorkOrderItem = SfeWorkOrderDTO & SFETraceableItemDTO & {

@@ -1320,7 +1320,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                 List<RiCommToCrit> existingCriteria = criteriaDAO.getRiCommodityToCritList(critRelRecord.getCommRefNum(), critRelRecord.getCritCode(), critRelRecord.getWarehouse(), businessUnitList);
                 if(!request.getRiCommodityToCommList().get(i).isIsDeleting()
                         && ((request.getRiCommodityToCommList().get(i).isIsCreating() && existingCriteria.size() > 0 )
-                        || (existingCriteria.size() > 0 && !isNullorEmpty(existingCriteria.get(0).getWarehouse()))
+                        || (existingCriteria.size() > 0 && !isNullorEmpty(critRelRecord.getWarehouse()) && critRelRecord.getWarehouse().equals(existingCriteria.get(0).getWarehouse()))
                         || existingCriteria.size() > 1 )){
                     response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
                     return response;

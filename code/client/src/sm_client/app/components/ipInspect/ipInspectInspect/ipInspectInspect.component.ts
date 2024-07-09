@@ -264,13 +264,18 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 let  saveDefer = this.saveMultiRow( rows ,null);
                 saveDefer.then( () => {
                     this.loadInspectionData();
+                    this.changeSelectedRow();
+                    this.getData();               
                 });
             }, reason => {
                 $log.info("validateCriteria reason: ", reason);
                 if (reason) {
                     this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
+            }).finally(()=>{
+                this.changeSelectedRow();
             });
+
         });
 
 
@@ -516,6 +521,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.ipOperationToCommRelGridDataSource.applyFilterAndSortingChanges(e.component,{
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             });
+            e.component.selectRowsByIndexes([this.domain.selectedRowIndex]);
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -775,6 +781,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             this.checkSkillValidation(params);
                         }
                     }
+                    e.component.selectRows([ e.row.data ], false);
                 };
             }
         };
@@ -1161,8 +1168,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         plist.push(p);
         p = this.requireTextValidation( this.ipType, rows );
         plist.push(p);
-        // p = this.requirePassFailValidation( this, rows );
-        // plist.push(p);
+        p = this.requirePassFailValidation( this, rows );
+        plist.push(p);
         // p = this.measurementsValidation( this, rows );
         // plist.push(p);
         p = this.duplicateSnCheckValidation( this );
@@ -1485,6 +1492,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.image = this.sanitizer.bypassSecurityTrustUrl(objectURL);
         }
         this.tryAutoExpandInstructions();
+        this.changeSelectedRow();
     }
 
     openInsertCriteria () {
@@ -1966,7 +1974,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         } );
     }
 
-    saveMultiRow ( rowData, gridAdd ) {
+     saveMultiRow ( rowData, gridAdd ) : Promise<void> {
         return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             $log.info( 'saveMultiRow' );
 
@@ -2039,11 +2047,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             if (findingPopulatedWithoutAction) {
                 let message = this.vari[0].PLEASE_ENTER_ACTION;
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return Promise.reject();
             } else {
-                return this.ipInspectInspectService.ipInspectionSave( saveInspectionRowRequestDTO ).subscribe( result =>{
+                return firstValueFrom( this.ipInspectInspectService.ipInspectionSave( saveInspectionRowRequestDTO )).then( result =>{
                     if (result.message) {
                         let warningMessage = this.getVariMessage(result.message);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return Promise.reject();
                     } else {
                         this.updateDmWhereUsedList();
                         saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
@@ -2108,8 +2118,9 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             this.resetSaveChecks();
                             this.isInAutoAcceptMode = false;
                         }
+                        return Promise.resolve();
                     }
-                } );
+                });
             }
         });
     }

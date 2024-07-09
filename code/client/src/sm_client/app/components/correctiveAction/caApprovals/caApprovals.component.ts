@@ -215,7 +215,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 						}
 					} else {
 						if (this.notificationService) {
-							this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+							this.manageSubscription("CA" + this.caRecord.casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 						}
 					}
 				}
@@ -560,7 +560,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	addRequirement(): void {
-		super.lockCa(this.caRecord.casn);
+		this.lockCaRecord(this.caRecord.casn);
 		this.reassignFindForm.loadComponent()
 			.then(element => {
 				this.addApprovalGrp = true;
@@ -569,7 +569,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	markNotAppli() {
-		super.lockCa(this.caRecord.casn);
+		this.lockCaRecord(this.caRecord.casn);
 		if (this.selectedRowData.datetimeAppr != null) {
 			this.warningMessage = "This approval has already been marked.";
 			this.showCaApprovalsWarning(this.warningMessage)
@@ -628,7 +628,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	markAsApprove() {
-		super.lockCa(this.caRecord.casn);
+		this.lockCaRecord(this.caRecord.casn);
 		if (this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby) {
 			this.warningMessage = "This approval has already been marked.";
 			this.showCaApprovalsWarning(this.warningMessage);
@@ -682,7 +682,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	markAsReject() {
-		super.lockCa(this.caRecord.casn);
+		this.lockCaRecord(this.caRecord.casn);
 		if (this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby) {
 			this.warningMessage = "This approval has already been marked.";
 			this.showCaApprovalsWarning(this.warningMessage);
@@ -1032,7 +1032,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
         this.previousComments = this.caData.descriptionText;
         this.previousMemoAttachement = this.caRecord.attachGrpAppr;
         this.updateCommentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
-        super.lockCa(this.caRecord.ncsn);
+        this.lockCaRecord(this.caRecord.casn);
 		showModal("#approvalCommentsModel");
     }
 

@@ -6,6 +6,7 @@ import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/fi
 import { WarehouseFindFormComponent } from "./warehouseFindForm.component";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
 import { DxCheckBoxModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
@@ -14,7 +15,8 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
-        DxCheckBoxModule
+        DxCheckBoxModule,
+        TipAttributeDirectivesModule
     ],
     declarations: [
         WarehouseFindFormComponent
