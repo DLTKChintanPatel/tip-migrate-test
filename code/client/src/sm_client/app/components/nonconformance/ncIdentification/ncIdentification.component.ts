@@ -4800,7 +4800,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             return;
         }
 
-        if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && [ "V", "N", "L" ].includes(this.ncType.poNumberValidate)) {
+        if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0)) {
             this.loadPOAndAssociatedDetails([ "V", "N", "L" ].includes(this.ncType.poNumberValidate));
         }
     }
