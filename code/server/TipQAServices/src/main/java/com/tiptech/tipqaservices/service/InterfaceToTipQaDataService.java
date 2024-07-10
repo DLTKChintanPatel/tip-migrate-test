@@ -5335,13 +5335,12 @@ public class InterfaceToTipQaDataService {
                             srPartNumberStatus = new SrPartNumberStatus();
                             isNewSrPartNumber = true;
                         }
-
+                        asl.setSupplierStatus(asl.getStatus());
                         applyOverwriteSettings(logId, agentInfo, asl, srPartNumberStatus, isNewSrPartNumber,
                                 new HashMap<>(), null);
 
 
                         srPartNumberStatus.setHostLastImportDate(asl.getHostImportedAt());
-                        srPartNumberStatus.setSupplierStatus(asl.getStatus());
                         srPartNumberStatus.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         srPartNumberStatus.setDateModified(dateUtils.getDateTime());
 
@@ -7507,7 +7506,13 @@ public class InterfaceToTipQaDataService {
                 riTransact.setReceiverNum(stgSerialNum.getReceiverNum());
 
                 if (isNewRecord || !isNull(stgSerialNum.getAction())) {
-                    riTransact.setAction(stgSerialNum.getAction());
+                    // set the action to "A" if receiver is to be autocompleted, stgSerialNum action is "O" or null
+                    // otherwise, set whatever stgSerialNum has.
+                    if("F".equals(receiver.getInspRequired()) && (isNull(stgSerialNum.getAction()) || "O".equals(stgSerialNum.getAction()))){
+                        riTransact.setAction("A");
+                    } else {
+                        riTransact.setAction(stgSerialNum.getAction());
+                    }
                 }
                 if (isNewRecord || !isNull(stgSerialNum.getQuantity())) {
                     riTransact.setQtySn(stgSerialNum.getQuantity());
