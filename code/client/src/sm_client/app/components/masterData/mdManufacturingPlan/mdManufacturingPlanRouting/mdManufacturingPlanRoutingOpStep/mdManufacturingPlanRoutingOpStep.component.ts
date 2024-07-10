@@ -451,6 +451,11 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
             "mode": 'cell',
             "allowUpdating": true,
         };
+
+        gridConfig.scrolling = {
+            "mode": 'none',
+            "showScrollbar": 'always'
+        }
         
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

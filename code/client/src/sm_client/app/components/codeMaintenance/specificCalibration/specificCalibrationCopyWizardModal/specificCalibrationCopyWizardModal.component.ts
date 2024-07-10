@@ -112,7 +112,6 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
             "gtype":         this.userData.gtData.gtype,
             "stockRoom":     this.userData.gtData.stockRoom,
             "stockRoomList": this.userData.gtData.stockRoomList,
-            "calStandard":   true,
             "readOnly":      true
         };
         this.domain.assetNumberFindFormComponent.loadComponent().then(component => {
