@@ -542,9 +542,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.domain.reactivateDisable = !this.canEditSpecInst() || this.domain.accessType != 'E';
         this.domain.auditTrailDisable = false;
         this.domain.isCreatingNewSpecificInstruction = false;
-        this.specificInstructionRecord = !objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) 
-            || !isNullOrEmpty(this.domain.currentSelectedSpecificInstructionRecord.specificInstruction) 
-            ? this.domain.currentSelectedSpecificInstructionRecord : this.getDefaultEmptySpecificInstructionRecord();
+        this.specificInstructionRecord = !objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) ? this.domain.currentSelectedSpecificInstructionRecord 
+        : this.getDefaultEmptySpecificInstructionRecord();
         this.originalSpecificInstruction = lodash.cloneDeep( this.specificInstructionRecord );
         this.dateModified = this.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
         this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable ? this.specificInstructionRecord.attachmentGrpViewable: 0;
