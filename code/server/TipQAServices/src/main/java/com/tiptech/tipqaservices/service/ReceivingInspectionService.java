@@ -3125,14 +3125,16 @@ public class ReceivingInspectionService {
             if (("S".equals(riCriteria.getPeriodType()) && (!isNull(riCriteria.getDateNextLoad()) && riCriteria.getDateNextLoad().after(currentDBDate)))) {
                 loadThisCrit = false;
             }
-            if (("E".equals(riCriteria.getPeriodType()) && (isNull(riCriteria.getDateExpires()) || (!isNull(riCriteria.getDateExpires()) && riCriteria.getDateExpires().before(currentDBDate))))) {
-                loadThisCrit = false;
-            }
-            if (("E".equals(riCriteria.getPeriodType()) && (qtyCompare == 1) && ("P".equals(riCriteria.getQuantityType())) && (totalQtyCompare == 1))) {
-                loadThisCrit = false;
-            }
-            if (("E".equals(riCriteria.getPeriodType()) && ("L".equals(riCriteria.getQuantityType())) && (qtyPlusOneCompare == 1))) {
-                loadThisCrit = false;
+            if (("E".equals(riCriteria.getPeriodType()))) {
+                if (!isNull(riCriteria.getDateExpires()) && riCriteria.getDateExpires().before(currentDBDate)) {
+                    loadThisCrit = false;
+                }
+                if ("L".equals(riCriteria.getQuantityType()) && (qtyPlusOneCompare == 1)) {
+                    loadThisCrit = false;
+                }
+                if("P".equals(riCriteria.getQuantityType()) && (totalQtyCompare == 1)) {
+                    loadThisCrit = false;
+                }
             }
             if (("Q".equals(riCriteria.getPeriodType()) && ("P".equals(riCriteria.getQuantityType())) && (totalQtyCompare <= 0))) {
                 loadCritHidden = true;
