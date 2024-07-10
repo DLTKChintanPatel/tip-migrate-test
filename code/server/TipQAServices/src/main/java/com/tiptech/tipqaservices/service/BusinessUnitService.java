@@ -1209,4 +1209,15 @@ public class BusinessUnitService {
         }
         return businessUList;
     }
+
+    public List<String> getChildOrParentChildBuList(String businessUnit) {
+        List<String> buList = new ArrayList<>();
+        buList.add(businessUnit);
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit);
+        if(gBusinessUnit != null && !isChildBusinessUnit(gBusinessUnit)) {
+            List<String> childBuList = businessUnitDao.getChildBusinessUnits(businessUnit);
+            buList.addAll(childBuList);
+        }
+        return buList;
+    }
 }
