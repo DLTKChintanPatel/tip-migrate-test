@@ -839,7 +839,7 @@ public class ValidationService {
     public ResultAndMessage validateWorkOrder(String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GWorkOrders aRecord = workOrderDAO.getGWorkOrder(value, aBusinessUnit);
@@ -1150,7 +1150,7 @@ public class ValidationService {
     public ResultAndMessage validateReceiver(String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             RiRecord aRecord = receivingDAO.getRiRecord(aBusinessUnit, 0L, value);
