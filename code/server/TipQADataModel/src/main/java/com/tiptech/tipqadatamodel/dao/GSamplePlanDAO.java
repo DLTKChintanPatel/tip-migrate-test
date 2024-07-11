@@ -61,6 +61,29 @@ public class GSamplePlanDAO extends BaseDAO{
 
         return queryList(GSamplePlans.class, conditions, session, null, groupConditionList);
     }
+
+    @Transactional
+    public List<GSamplePlans> getSamplePlanList(List<String> businessUnitList, String module) {
+        Session session = sessionFactory.getCurrentSession();
+        return getSamplePlanList(session, businessUnitList, module);
+    }
+
+    public List<GSamplePlans> getSamplePlanList(Session session, List<String> businessUnitList, String module) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupConditionList = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if("IR".equals(module)) {
+            groupConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+            groupConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "samplForIpTrace", "T"));
+            groupConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "samplForRiTrace", "T"));
+        } else if("IP".equals(module)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "samplForIpTrace", "T"));
+        } else if("RI".equals(module)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "samplForRiTrace", "T"));
+        }
+
+        return queryList(GSamplePlans.class, conditions, session, null, groupConditionList);
+    }
     
     public List<GSamplePlans> getSamplePlanList(Session session, String busUnit, String planCode, String planName, Long planOrder, String appliesToRi, String appliesToIp, String tipDefault) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
