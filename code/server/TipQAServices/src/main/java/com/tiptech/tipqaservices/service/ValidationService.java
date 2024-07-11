@@ -2523,7 +2523,6 @@ public class ValidationService {
                     }
                 }
                 else{
-                    isInventoryValid = true;
                     TcmInventory inventory = tcmInventoryDAO.getInventoryByItemNumber(inventoryItemNumber, partNumber, businessUnits);
                     if(!isNull(inventory) && !isNull(inventory.getLifeLimitExpDate()) && dateUtils.getTruncateDBDate().after(inventory.getLifeLimitExpDate())){
                         isInventoryValid = false;
