@@ -79,6 +79,7 @@ import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.dto.WhyPopUpDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CaLetterListResponseDTO;
@@ -101,6 +102,7 @@ import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.tuple.Triple;
@@ -131,6 +133,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
@@ -2434,7 +2437,11 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         memo.setMemoHtml(memoHtml);
         List<MemoTextForReportDTO> memoTextForReportDtoData = utilService.getMemoTextForReportDTO(memo.getMemoHtml());
         for (MemoTextForReportDTO memoHtmlTable : memoTextForReportDtoData) {
-            dynamicReportService.createSubReportForHTMLTable(memoHtmlTable.getHtmlTable());
+            Pair<JasperReport, Collection> p = dynamicReportService.createSubReportForHTMLTable(memoHtmlTable.getHtmlTable());
+            if(p != null) {
+                memoHtmlTable.setDynamicReport(p.getLeft());
+                memoHtmlTable.setDynamicReportData(p.getRight());
+            }
         }
         if(!memoTextForReportDtoData.isEmpty()){
             response = new JRBeanCollectionDataSource(memoTextForReportDtoData);
