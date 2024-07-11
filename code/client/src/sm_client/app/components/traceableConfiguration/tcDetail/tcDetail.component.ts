@@ -975,6 +975,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
     }
 
+    // separate method because filterChange method expects a scope/context as first param and current tipui will always send an event in that place
     upperLevelFilterChanged(): void {
         this.filterChange();
     }
