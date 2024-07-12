@@ -138,7 +138,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public boolean validateTraceableCode(String lotCode, String businessUnit) {
+    public boolean validateTraceableCode(String lotCode, String businessUnit, String partNumber) {
 
         StringBuilder sql = new StringBuilder(512);
         /**
@@ -148,11 +148,13 @@ public class ReceivingDAO extends BaseDAO {
         sql.append(" from RI_TRANSACT ");
         sql.append(" where RI_TRANSACT.LOT_CODE = :LOT_CODE ");
         sql.append("  and RI_TRANSACT.BUSINESS_UNIT =:BU ");
+        sql.append("  and RI_TRANSACT.PART_NUMBER = :partNumber ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("LOT_CODE", lotCode);
         query.setParameter("BU", businessUnit);
+        query.setParameter("partNumber", partNumber);
 
         Object result = (Number)query.uniqueResult();
         BigDecimal count = new BigDecimal(result.toString());
@@ -179,7 +181,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public boolean validateHeatCode(String heatCode, String businessUnit) {
+    public boolean validateHeatCode(String heatCode, String businessUnit, String partNumber) {
 
         StringBuilder sql = new StringBuilder(512);
         /**
@@ -189,10 +191,12 @@ public class ReceivingDAO extends BaseDAO {
         sql.append(" from RI_TRANSACT ");
         sql.append(" where RI_TRANSACT.HEAT_CODE = :HEAT_CODE ");
         sql.append("  and RI_TRANSACT.BUSINESS_UNIT =:BU ");
+        sql.append("  and RI_TRANSACT.PART_NUMBER = :partNumber ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("HEAT_CODE", heatCode);
         query.setParameter("BU", businessUnit);
+        query.setParameter("partNumber", partNumber);
 
         Object result = (Number)query.uniqueResult();
         BigDecimal count = new BigDecimal(result.toString());
@@ -202,7 +206,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public boolean validateDateCode(String dateCode, String businessUnit) {
+    public boolean validateDateCode(String dateCode, String businessUnit, String partNumber) {
 
         StringBuilder sql = new StringBuilder(512);
         /**
@@ -212,10 +216,12 @@ public class ReceivingDAO extends BaseDAO {
         sql.append(" from RI_TRANSACT ");
         sql.append(" where RI_TRANSACT.DATE_CODE = :DATE_CODE ");
         sql.append("  and RI_TRANSACT.BUSINESS_UNIT =:BU ");
+        sql.append("  and RI_TRANSACT.PART_NUMBER = :partNumber ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("DATE_CODE", dateCode);
         query.setParameter("BU", businessUnit);
+        query.setParameter("partNumber", partNumber);
 
         Object result = (Number)query.uniqueResult();
         BigDecimal count = new BigDecimal(result.toString());
@@ -225,7 +231,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public boolean validateTraceCode(String traceCode, String businessUnit) {
+    public boolean validateTraceCode(String traceCode, String businessUnit, String partNumber) {
 
         StringBuilder sql = new StringBuilder(512);
         /**
@@ -235,10 +241,12 @@ public class ReceivingDAO extends BaseDAO {
         sql.append(" from RI_TRANSACT ");
         sql.append(" where RI_TRANSACT.TRACE_CODE = :TRACE_CODE ");
         sql.append("  and RI_TRANSACT.BUSINESS_UNIT =:BU ");
+        sql.append("  and RI_TRANSACT.PART_NUMBER = :partNumber ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("TRACE_CODE", traceCode);
         query.setParameter("BU", businessUnit);
+        query.setParameter("partNumber", partNumber);
 
         Object result = (Number)query.uniqueResult();
         BigDecimal count = new BigDecimal(result.toString());
