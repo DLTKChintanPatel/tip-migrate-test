@@ -35,6 +35,7 @@ import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/number_box";
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
+import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
 
 @Component({
     selector: 'nc-task-plan',
@@ -319,9 +320,20 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     getTaskPlanGridConfig(): TipGridConfig<NcTaskPlanExtended> {
-        let columns = this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin, this.userData.loginId, this.ncRecord, this.keyTaskDataEditVal);
-        let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<NcTaskPlanComponent, NcTaskPlanExtended>(this, "NC", this.ncTaskPlanGridContainer, 
-            this.gridCanEdit, columns, "ncTaskPlanGridData", "ncTaskPlanGrid", this.ncTaskPlanGridHelper); //Load default config for Task Plan Grid Component
+        const params: TaskPlanUtilParamsType<NcTaskPlanComponent> = {
+			parentComponent: this,
+			module: "NC",
+			container: this.ncTaskPlanGridContainer,
+			gridCanEdit: this.gridCanEdit,
+			columns: this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin, 
+                this.userData.loginId, this.ncRecord, this.keyTaskDataEditVal),
+			taskPlanGridDataName: "ncTaskPlanGridData",
+			taskPlanGridName: "ncTaskPlanGrid",
+			gridHelper: this.ncTaskPlanGridHelper,
+		}
+		//Load default config for Task Plan Grid Component
+		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<NcTaskPlanComponent, NcTaskPlanExtended>(params);
+
         gridConfig.scrolling = {
             "mode": 'infinite'
         };

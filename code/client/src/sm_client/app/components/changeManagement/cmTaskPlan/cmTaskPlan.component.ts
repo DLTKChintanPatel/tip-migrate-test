@@ -47,6 +47,7 @@ import { Properties } from 'devextreme/ui/html_editor';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { isNullOrUndefined } from '../../../utils/objectUtils';
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
+import { TaskPlanUtilParamsType } from 'src/sm_client/app/utils/utilTypes';
 
 @Component({
     selector: 'cm-task-plan',
@@ -207,10 +208,19 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     getCmTaskPlanGridConfig(): TipGridConfig<CmTaskPlanDTO> {
-        let columns = this.cmTaskPlanService.getCmTaskPlanGridColumns(this.vari[0]);
-        let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<CmTaskPlanComponent, CmTaskPlanDTO>(this, "CM", this.cmTaskPlanGridContainer, 
-            this.gridCanEdit, columns, "cmTaskPlanGridData", "cmTaskPlanGrid", this.cmTaskPlanGridHelper); //Load default config for Task Plan Grid Component
-
+        const params: TaskPlanUtilParamsType<CmTaskPlanComponent> = {
+			parentComponent: this,
+			module: "CM",
+			container: this.cmTaskPlanGridContainer,
+			gridCanEdit: this.gridCanEdit,
+			columns: this.cmTaskPlanService.getCmTaskPlanGridColumns(this.vari[0]),
+			taskPlanGridDataName: "cmTaskPlanGridData",
+			taskPlanGridName: "cmTaskPlanGrid",
+			gridHelper: this.cmTaskPlanGridHelper,
+		}
+		//Load default config for Task Plan Grid Component
+		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<CmTaskPlanComponent, CmTaskPlanDTO>(params);
+        
         gridConfig.sorting =  {
             "mode": 'none'
         };

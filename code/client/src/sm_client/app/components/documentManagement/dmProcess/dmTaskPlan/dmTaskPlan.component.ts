@@ -41,6 +41,7 @@ import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from '../../../c
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { MODULE_NAME } from '../../../common/enums-angular';
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
+import { TaskPlanUtilParamsType } from 'src/sm_client/app/utils/utilTypes';
 
 @Component({
     selector: 'dm-task-plan',
@@ -275,9 +276,18 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     }
 
     getTaskPlanGridConfig() {
-        let columns = this.dmTaskPlanService.getTaskPlanGridColumns(this.vari[0]);
-        let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<DmTaskPlanComponent, GTaskPlanDTO>(this, "DM", this.dmTaskPlanGridContainer, 
-            this.gridCanEdit, columns, "dmTaskPlanGridData", "dmTaskPlanGrid", this.dmTaskPlanGridHelper); //Load default config for Task Plan Grid Component
+        const params: TaskPlanUtilParamsType<DmTaskPlanComponent> = {
+			parentComponent: this,
+			module: "DM",
+			container: this.dmTaskPlanGridContainer,
+			gridCanEdit: this.gridCanEdit,
+			columns: this.dmTaskPlanService.getTaskPlanGridColumns(this.vari[0]),
+			taskPlanGridDataName: "dmTaskPlanGridData",
+			taskPlanGridName: "dmTaskPlanGrid",
+			gridHelper: this.dmTaskPlanGridHelper,
+		}
+		//Load default config for Task Plan Grid Component
+		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<DmTaskPlanComponent, GTaskPlanDTO>(params);
         
         gridConfig.onCellClick = (clickedCell) =>{
             $log.info('onCellClick ', clickedCell);

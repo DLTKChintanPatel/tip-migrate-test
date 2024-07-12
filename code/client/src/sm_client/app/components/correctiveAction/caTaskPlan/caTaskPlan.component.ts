@@ -35,6 +35,7 @@ import { firstValueFrom } from "../../../utils/observableUtils";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
+import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
 
 @Component({
 	selector: 'ca-task-plan',
@@ -289,9 +290,19 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	getTaskPlanGridConfig(): TipGridConfig<CaTaskPlanDTO> {
-		let columns = this.caTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.caData, this.caPwadmin, this.caRecord);
-		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<CaTaskPlanComponent, CaTaskPlanDTO>(this, "CA", this.caTaskPlanGridContainer, 
-            this.gridCanEdit, columns, "caTaskPlanGridData", "caTaskPlanGrid", this.caTaskPlanGridHelper); //Load default config for Task Plan Grid Component
+		const params: TaskPlanUtilParamsType<CaTaskPlanComponent> = {
+			parentComponent: this,
+			module: "CA",
+			container: this.caTaskPlanGridContainer,
+			gridCanEdit: this.gridCanEdit,
+			columns: this.caTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.caData, 
+				this.caPwadmin, this.caRecord),
+			taskPlanGridDataName: "caTaskPlanGridData",
+			taskPlanGridName: "caTaskPlanGrid",
+			gridHelper: this.caTaskPlanGridHelper,
+		}
+		//Load default config for Task Plan Grid Component
+		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<CaTaskPlanComponent, CaTaskPlanDTO>(params); 
 		
 		let superCustomizeColumns = gridConfig.customizeColumns;
 		gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
