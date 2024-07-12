@@ -212,7 +212,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                             self.modalYesEvent = self.llInvokeTraceContinue;
                             self.modalNoEvent = self.llInvokeTraceCancel;
                          
-                            ($(this.domain.continueMessageTcDetail.nativeElement) as any).modal('show');
+                            ($(self.domain.continueMessageTcDetail.nativeElement) as any).modal('show');
                             //defer continue message click
                             self.UlCompleteDefer.llInvokeTraceDefer = $.Deferred();
                             self.UlCompleteDefer.llInvokeTraceDefer.done( e => {
@@ -328,7 +328,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                     self.modalYesEvent = self.llSoftwareReqContinue;
                     self.modalNoEvent = self.llSoftwareReqCancel;
                   
-                    ($(this.domain.continueMessageTcDetail.nativeElement) as any).modal('show');
+                    ($(self.domain.continueMessageTcDetail.nativeElement) as any).modal('show');
                     //defer continue message click
                     self.UlCompleteDefer.llSoftwareReqDefer = $.Deferred();
                     self.UlCompleteDefer.llSoftwareReqDefer.done( e => {

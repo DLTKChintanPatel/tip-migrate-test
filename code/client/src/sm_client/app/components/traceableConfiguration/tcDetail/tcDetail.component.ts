@@ -782,7 +782,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "displayLabelID":  "LOT_CODE",
                 "isVisible":       showTraceCodes,
                 "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
-                "ngBlurEvent": this.filterChange.bind(this),
+                "ngBlurEvent": this.upperLevelFilterChanged.bind(this),
                 "dataSource":  this.snUpperLevelFilter,
                 "bindValue":       "ulLotCode",
             }, {
@@ -793,7 +793,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
                 "dataSource":  this.otherFilter,
                 "bindValue":       "opStepSub",
-                "ngBlurEvent": this.filterChange.bind(this)
+                "ngBlurEvent": this.upperLevelFilterChanged.bind(this)
             },
             {
             
@@ -802,7 +802,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "displayLabelID":  "SERIAL_NUMBER",
                 "isVisible":       showTraceCodes,
                 "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
-                "ngBlurEvent": this.filterChange.bind(this),
+                "ngBlurEvent": this.upperLevelFilterChanged.bind(this),
                 "dataSource":  this.snUpperLevelFilter,
                 "bindValue":       "ulSerialNumber",
             }, 
@@ -812,7 +812,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "displayLabelID":  "HEAT_CODE",
                 "isVisible":       showTraceCodes,
                 "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
-                "ngBlurEvent": this.filterChange.bind(this),
+                "ngBlurEvent": this.upperLevelFilterChanged.bind(this),
                 "dataSource":  this.snUpperLevelFilter,
                 "bindValue":       "ulHeatCode",
             }, {
@@ -821,7 +821,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "displayLabelID":  "DATE_CODE",
                 "isVisible":       showTraceCodes,
                 "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
-                "ngBlurEvent": this.filterChange.bind(this),
+                "ngBlurEvent": this.upperLevelFilterChanged.bind(this),
                 "dataSource":  this.snUpperLevelFilter,
                 "bindValue":       "ulDateCode",
             }, {
@@ -830,7 +830,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "displayLabelID":  "WORK_ORDER",
                 "isVisible":       showTraceCodes,
                 "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
-                "ngBlurEvent": this.filterChange.bind(this),
+                "ngBlurEvent": this.upperLevelFilterChanged.bind(this),
                 "dataSource":  this.snUpperLevelFilter,
                 "bindValue":       "workOrder",
             }, {
@@ -839,7 +839,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "displayLabelID":  "RECEIVER",
                 "isVisible":       showTraceCodes,
                 "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
-                "ngBlurEvent": this.filterChange.bind(this),
+                "ngBlurEvent": this.upperLevelFilterChanged.bind(this),
                 "dataSource":  this.snUpperLevelFilter,
                 "bindValue":       "ulReceiverNumber",
             }, {
@@ -848,7 +848,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "displayLabelID":  "TRACE_CODE",
                 "isVisible":       showTraceCodes,
                 "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
-                "ngBlurEvent": this.filterChange.bind(this),
+                "ngBlurEvent": this.upperLevelFilterChanged.bind(this),
                 "dataSource":  this.snUpperLevelFilter,
                 "bindValue":       "ulTraceCode",
             // }, {
@@ -973,6 +973,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 }
             }
         }
+    }
+
+    // separate method because filterChange method expects a scope/context as first param and current tipui will always send an event in that place
+    upperLevelFilterChanged(): void {
+        this.filterChange();
     }
 
     filterChange ( self?:any ) {
