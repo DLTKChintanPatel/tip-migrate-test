@@ -40,7 +40,7 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from '../../../common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { MODULE_NAME } from '../../../common/enums-angular';
-import { TaskPlanGridUtil } from '../../../tipBasicComponents/grid/taskPlanGrid.util';
+import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 
 @Component({
     selector: 'dm-task-plan',
@@ -275,9 +275,9 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     }
 
     getTaskPlanGridConfig() {
-        let gridConfig = TaskPlanGridUtil.getTaskPlanGridConfig<DmTaskPlanComponent, GTaskPlanDTO>(this, "DM", this.dmTaskPlanGridContainer, 
-            this.gridCanEdit, "dmTaskPlanGridData", "dmTaskPlanGrid", this.dmTaskPlanGridHelper); //Load default config for Task Plan Grid Component
-        gridConfig.columns = this.dmTaskPlanService.getTaskPlanGridColumns(this.vari[0]);
+        let columns = this.dmTaskPlanService.getTaskPlanGridColumns(this.vari[0]);
+        let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<DmTaskPlanComponent, GTaskPlanDTO>(this, "DM", this.dmTaskPlanGridContainer, 
+            this.gridCanEdit, columns, "dmTaskPlanGridData", "dmTaskPlanGrid", this.dmTaskPlanGridHelper); //Load default config for Task Plan Grid Component
         
         gridConfig.onCellClick = (clickedCell) =>{
             $log.info('onCellClick ', clickedCell);
@@ -354,7 +354,6 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 			}
         };
         
-        gridConfig.toolbar = this.dmTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -736,7 +735,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         }
 
         for (var i = 0; i < selectedRows.length; i++) {
-            // Use the task sequence from the task plan template
+            // Use the task sequence from the task plan template when lastSequence is 0
             let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
             let taskObject = {
                 "index":                   0,
