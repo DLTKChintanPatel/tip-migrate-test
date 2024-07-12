@@ -1,29 +1,20 @@
 import lodash from "lodash";
 import $log from "hlog";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
-import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TaskPlanUtilParamsType } from "./utilTypes";
 
 export default class TaskPlanUtil {
     constructor() {}
 
-    static getTaskPlanGridConfig<ComponentType, GridConfigType>(
-        parentComponent: ComponentType,
-        module: string,
-        container: string,
-        gridCanEdit: boolean,
-        columns: TipGridColumn[],
-        taskPlanGridDataName: string,
-        taskPlanGridName: string,
-        gridHelper: GridHelper
-    ): TipGridConfig<GridConfigType> {
+    static getTaskPlanGridConfig<ComponentType, GridConfigType>(params: TaskPlanUtilParamsType<ComponentType>): TipGridConfig<GridConfigType> {
         
-        let gridConfig = GridComponent.getGridDefaultConfig(container); //Load default config from Grid Component
-        gridConfig.columns = columns;
+        let gridConfig = GridComponent.getGridDefaultConfig(params.container); //Load default config from Grid Component
+        gridConfig.columns = params.columns;
         gridConfig.editing = {
             mode: "cell",
-            allowUpdating: gridCanEdit,
+            allowUpdating: params.gridCanEdit,
         };
         gridConfig.selection = {
             mode: "multiple",
@@ -42,12 +33,12 @@ export default class TaskPlanUtil {
             }
         };
         gridConfig.rowDragging = {
-            allowReordering: gridCanEdit,
+            allowReordering: params.gridCanEdit,
             onReorder: this.onReorderTask.bind(
-                parentComponent,
-                module,
-                taskPlanGridDataName,
-                taskPlanGridName,
+                params.parentComponent,
+                params.module,
+                params.taskPlanGridDataName,
+                params.taskPlanGridName,
             ),
             showDragIcons: false,
         };
@@ -58,8 +49,8 @@ export default class TaskPlanUtil {
                 return;
             }
         };
-        gridConfig.stateStoring = gridHelper.initGridStateStoring();
-		gridConfig.toolbar = gridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = params.gridHelper.initGridStateStoring();
+		gridConfig.toolbar = params.gridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
     }

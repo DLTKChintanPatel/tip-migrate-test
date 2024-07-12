@@ -44,6 +44,7 @@ import { ValueChangedEvent as NumberBoxValueChangedEvent } from "devextreme/ui/n
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
+import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
 
 @Component({
     templateUrl: "./apqTaskPlan.html",
@@ -245,9 +246,19 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     getApqTaskPlanGridConfig () {
-        let columns = this.apqTaskPlanService.getApqTaskPlanGridColumns( this.vari[0], this.domain.apqData.apqType);
-        let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<ApqTaskPlanComponent, ApqTaskPlanDTO>(this, "APQ", this.apqTaskCodeGridContainer, 
-            this.gridCanEdit, columns, "apqTaskPlanGridData", "apqTaskPlanGrid", this.apqTaskPlanGridHelper); //Load default config for Task Plan Grid Component
+        const params: TaskPlanUtilParamsType<ApqTaskPlanComponent> = {
+			parentComponent: this,
+			module: "APQ",
+			container: this.apqTaskCodeGridContainer,
+			gridCanEdit: this.gridCanEdit,
+			columns: this.apqTaskPlanService.getApqTaskPlanGridColumns(this.vari[0], this.domain.apqData.apqType),
+			taskPlanGridDataName: "apqTaskPlanGridData",
+			taskPlanGridName: "apqTaskPlanGrid",
+			gridHelper: this.apqTaskPlanGridHelper,
+		}
+		//Load default config for Task Plan Grid Component
+		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<ApqTaskPlanComponent, ApqTaskPlanDTO>(params);
+        
         gridConfig.sorting =  {
             "mode": 'none'
         };
