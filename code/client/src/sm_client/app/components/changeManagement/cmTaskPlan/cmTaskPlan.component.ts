@@ -409,24 +409,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         this.saveTaskPlans();
     }
 
-    // clickResequence(): void {
-    //     this.showMessageBox('YOU_ARE_ABOUT_TO_RESEQUENCE_TASK_PLAN_DO_YOU_WISH_TO_CONTINUE', MESSAGE_DIALOG_BOX.YESNO).then(resp => {
-    //         if (resp == MESSAGE_DIALOG_BOX.YES) {
-    //             this.resequence();
-    //         }
-    //     });
-    // }
-
-    // resequence(): void {
-    //     let unSortedList: CmTaskPlanDTO[] = lodash.cloneDeep(this.cmTaskPlanGridData);
-    //     let sortedList: CmTaskPlanDTO[] = lodash.sortBy(unSortedList, 'taskSequence');
-    //     for (let i = 0; i < sortedList.length; i++) {
-    //         sortedList[i].taskSequence = i + 1;
-    //     }
-    //     this.cmTaskPlanGridData = lodash.cloneDeep(sortedList);
-    //     this.saveTaskPlans();
-    // }
-
     clickComplete(): void {
         let row: CmTaskPlanDTO = this.getSelectedRow();
         if (row) {

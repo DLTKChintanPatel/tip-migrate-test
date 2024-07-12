@@ -928,17 +928,6 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         });
     }
 
-	// resequence () {
-    //     let sortedList = lodash.cloneDeep( this.caTaskPlanGridData );
-	// 	this.sortTaskPlansBySequence(sortedList);
-    //     for ( var i = 0; i < sortedList.length; i++ ) {
-    //         sortedList[i].taskSequence = i + 1;
-    //     }
-    //     this.caTaskPlanGridData = lodash.cloneDeep( sortedList );
-    //     this.isModified = true;
-    //     this.saveTaskPlans();
-    // }
-
     openTaskPlanTemplatesGrid(): void {
 		this.taskPlanTemplates = [];
         this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
