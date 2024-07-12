@@ -46,7 +46,7 @@ import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { Properties } from 'devextreme/ui/html_editor';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { isNullOrUndefined } from '../../../utils/objectUtils';
-import { TaskPlanGridUtil } from '../../tipBasicComponents/grid/taskPlanGrid.util';
+import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 
 @Component({
     selector: 'cm-task-plan',
@@ -207,9 +207,9 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     getCmTaskPlanGridConfig(): TipGridConfig<CmTaskPlanDTO> {
-        let gridConfig = TaskPlanGridUtil.getTaskPlanGridConfig<CmTaskPlanComponent, CmTaskPlanDTO>(this, "CM", this.cmTaskPlanGridContainer, 
-            this.gridCanEdit, "cmTaskPlanGridData", "cmTaskPlanGrid", this.cmTaskPlanGridHelper); //Load default config for Task Plan Grid Component
-        gridConfig.columns = this.cmTaskPlanService.getCmTaskPlanGridColumns(this.vari[0]);
+        let columns = this.cmTaskPlanService.getCmTaskPlanGridColumns(this.vari[0]);
+        let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<CmTaskPlanComponent, CmTaskPlanDTO>(this, "CM", this.cmTaskPlanGridContainer, 
+            this.gridCanEdit, columns, "cmTaskPlanGridData", "cmTaskPlanGrid", this.cmTaskPlanGridHelper); //Load default config for Task Plan Grid Component
 
         gridConfig.sorting =  {
             "mode": 'none'
@@ -373,7 +373,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             }
         };
 
-        gridConfig.toolbar = this.cmTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -766,7 +765,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         ];
 
         for (let i = 0; i < selectedRows.length; i++) {
-            // Use the task sequence from the task plan template
+            // Use the task sequence from the task plan template when lastSequence is 0
             let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
             let taskObject: CmTaskPlanDTO = {
                 "cmsn":                  this.cmRecord.cmsn,

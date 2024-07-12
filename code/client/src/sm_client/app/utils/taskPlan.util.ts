@@ -1,24 +1,26 @@
 import lodash from "lodash";
 import $log from "hlog";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
-import { TipGridConfig } from "./grid.types";
-import { GridComponent } from "./grid.component";
-import { GridHelper } from "./gridHelper.util";
+import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 
-export class TaskPlanGridUtil {
+export default class TaskPlanUtil {
     constructor() {}
 
     static getTaskPlanGridConfig<ComponentType, GridConfigType>(
         parentComponent: ComponentType,
-        moduleName: string,
+        module: string,
         container: string,
         gridCanEdit: boolean,
+        columns: TipGridColumn[],
         taskPlanGridDataName: string,
         taskPlanGridName: string,
         gridHelper: GridHelper
     ): TipGridConfig<GridConfigType> {
         
         let gridConfig = GridComponent.getGridDefaultConfig(container); //Load default config from Grid Component
+        gridConfig.columns = columns;
         gridConfig.editing = {
             mode: "cell",
             allowUpdating: gridCanEdit,
@@ -43,7 +45,7 @@ export class TaskPlanGridUtil {
             allowReordering: gridCanEdit,
             onReorder: this.onReorderTask.bind(
                 parentComponent,
-                moduleName,
+                module,
                 taskPlanGridDataName,
                 taskPlanGridName,
             ),
@@ -57,12 +59,13 @@ export class TaskPlanGridUtil {
             }
         };
         gridConfig.stateStoring = gridHelper.initGridStateStoring();
+		gridConfig.toolbar = gridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
     }
 
     static onReorderTask(
-        moduleName: string,
+        module: string,
         taskPlanGridDataName: string,
         taskPlanGridName: string,
         e: RowDraggingReorderEvent
@@ -74,7 +77,7 @@ export class TaskPlanGridUtil {
         const draggingIndex = this[taskPlanGridDataName].indexOf(e.itemData);
         const draggingRowKey = this[taskPlanGridDataName][draggingIndex];
         const targetRowKey = this[taskPlanGridDataName][targetIndex];
-        if (TaskPlanGridUtil.draggingAllowed(moduleName, this[taskPlanGridDataName], draggingIndex, targetIndex)) {
+        if (TaskPlanUtil.draggingAllowed(module, this[taskPlanGridDataName], draggingIndex, targetIndex)) {
             let moveTo = lodash.cloneDeep(targetRowKey);
             this[taskPlanGridDataName][draggingIndex].taskSequence =
                 moveTo.taskSequence;
@@ -85,8 +88,8 @@ export class TaskPlanGridUtil {
         }
     }
 
-    static draggingAllowed(moduleName: string, taskPlanGridData: any[], draggingIndex: number, targetIndex: number): boolean {
-        if (moduleName == "APQ") {
+    static draggingAllowed(module: string, taskPlanGridData: any[], draggingIndex: number, targetIndex: number): boolean {
+        if (module == "APQ") {
             for (let index = Math.min(draggingIndex, targetIndex); index <= Math.max(draggingIndex, targetIndex); index++) {
                 if (taskPlanGridData[index] && taskPlanGridData[index].isHeader === "T") {
                     return false;

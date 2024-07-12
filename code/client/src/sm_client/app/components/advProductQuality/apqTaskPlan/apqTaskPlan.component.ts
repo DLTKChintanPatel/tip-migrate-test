@@ -43,7 +43,7 @@ import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { ValueChangedEvent as NumberBoxValueChangedEvent } from "devextreme/ui/number_box";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-import { TaskPlanGridUtil } from "../../tipBasicComponents/grid/taskPlanGrid.util";
+import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 
 @Component({
     templateUrl: "./apqTaskPlan.html",
@@ -245,9 +245,9 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     getApqTaskPlanGridConfig () {
-        let gridConfig = TaskPlanGridUtil.getTaskPlanGridConfig<ApqTaskPlanComponent, ApqTaskPlanDTO>(this, "APQ", this.apqTaskCodeGridContainer, 
-            this.gridCanEdit, "apqTaskPlanGridData", "apqTaskPlanGrid", this.apqTaskPlanGridHelper); //Load default config for Task Plan Grid Component
-        gridConfig.columns = this.apqTaskPlanService.getApqTaskPlanGridColumns( this.vari[0], this.domain.apqData.apqType);
+        let columns = this.apqTaskPlanService.getApqTaskPlanGridColumns( this.vari[0], this.domain.apqData.apqType);
+        let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<ApqTaskPlanComponent, ApqTaskPlanDTO>(this, "APQ", this.apqTaskCodeGridContainer, 
+            this.gridCanEdit, columns, "apqTaskPlanGridData", "apqTaskPlanGrid", this.apqTaskPlanGridHelper); //Load default config for Task Plan Grid Component
         gridConfig.sorting =  {
             "mode": 'none'
         };
@@ -441,7 +441,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             })
         };
         
-        gridConfig.toolbar = this.apqTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -958,7 +957,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         ];
 
         for (let i = 0; i < selectedRows.length; i++) {
-            // Use the task sequence from the task plan template
+            // Use the task sequence from the task plan template when lastSequence is 0
             let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
             let taskObject: ApqTaskPlanDTO = {
                 "apqsn":                 this.apqRecord.apqsn,

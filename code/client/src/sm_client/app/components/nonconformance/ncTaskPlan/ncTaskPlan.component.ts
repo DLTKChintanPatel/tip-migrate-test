@@ -31,11 +31,10 @@ import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMe
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { NcTaskCode } from "src/sm_client/app/common/dataservice/domain/ncTaskCode.model";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/number_box";
-import { TaskPlanGridUtil } from "../../tipBasicComponents/grid/taskPlanGrid.util";
+import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 
 @Component({
     selector: 'nc-task-plan',
@@ -320,9 +319,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     getTaskPlanGridConfig(): TipGridConfig<NcTaskPlanExtended> {
-        let gridConfig = TaskPlanGridUtil.getTaskPlanGridConfig<NcTaskPlanComponent, NcTaskPlanExtended>(this, "NC", this.ncTaskPlanGridContainer, 
-            this.gridCanEdit, "ncTaskPlanGridData", "ncTaskPlanGrid", this.ncTaskPlanGridHelper); //Load default config for Task Plan Grid Component
-        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin, this.userData.loginId, this.ncRecord, this.keyTaskDataEditVal);
+        let columns = this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin, this.userData.loginId, this.ncRecord, this.keyTaskDataEditVal);
+        let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<NcTaskPlanComponent, NcTaskPlanExtended>(this, "NC", this.ncTaskPlanGridContainer, 
+            this.gridCanEdit, columns, "ncTaskPlanGridData", "ncTaskPlanGrid", this.ncTaskPlanGridHelper); //Load default config for Task Plan Grid Component
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
@@ -617,7 +616,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
         };
         
-        gridConfig.toolbar = this.ncTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -1211,7 +1209,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
 
         for (var i = 0; i < selectedRows.length; i++) {
-            // Use the task sequence from the task plan template
+            // Use the task sequence from the task plan template when lastSequence is 0
             let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
             let taskObject = {
                 "index":                   0,
