@@ -22,7 +22,7 @@
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].PART_REVISION }}</label>
-                    <input id='riSpecificCriteriaQuery2' type="text" maxlength = "20" [(ngModel)]="domain.queryData.partRevision" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
+                    <input id='riSpecificCriteriaQuery2' type="text" maxlength = "20" [(ngModel)]="domain.queryData.partRevision" class="form-control" [ngClass]="{'required-field': drawRedBorder}" capitalize="true"
                     name="partRevision" autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:1')" />
                 </div>
                 <div class="equal-margin has-feedback">

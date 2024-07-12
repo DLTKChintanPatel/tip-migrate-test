@@ -182,7 +182,7 @@
                                 <label>{{vari[0].PART_REVISION}}</label>
                             </div>
                             <div class="col-sm-2">
-                                <input id='riSpecificCriteria6' type="text" class="form-control input-sm uppercase" maxlength = "20" [(ngModel)]="domain.copyWizQuery.partRevision"  name="none" autocomplete="off"
+                                <input id='riSpecificCriteria6' type="text" class="form-control input-sm uppercase" maxlength = "20" [(ngModel)]="domain.copyWizQuery.partRevision"  name="none" autocomplete="off" capitalize="true"
                                 (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:10')" />
                             </div>
                         </div>
@@ -294,7 +294,7 @@
                             </div>
                             <div class="col-sm-2">
                                 <input id='riSpecificCriteria12' type="text" maxlength = "20" class="form-control input-sm uppercase" 
-                                [(ngModel)]="domain.newHeaderObj.partRevision" name="none" autocomplete="off" [disabled]="domain.riSetup?.ignorePartRev == 'T'"
+                                [(ngModel)]="domain.newHeaderObj.partRevision" name="none" autocomplete="off" [disabled]="domain.riSetup?.ignorePartRev == 'T'" capitalize="true"
                                 (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:17')" />
                             </div>
                         </div>
