@@ -42,7 +42,7 @@
             <div class="col-md-3 col-sm-3">
                 <label>{{ vari[0].PART_REVISION}}</label>
                 <input id='riSpecificCriteria1' type="text" maxlength = "20" [(ngModel)]="domain.record.partRevision" class="form-control"
-                [disabled]="!domain.isNewRecord() || domain.riSetup?.ignorePartRev == 'T'" name="partRevision" autocomplete="off"
+                [disabled]="!domain.isNewRecord() || domain.riSetup?.ignorePartRev == 'T'" name="partRevision" autocomplete="off" capitalize="true"
                 (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:1')" >
             </div>
             <div class="col-md-3 col-sm-3 has-feedback">
