@@ -573,31 +573,6 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         
     }
 
-    // sortTaskPlansBySequence(dmTaskPlans: GTaskPlanDTO[]): GTaskPlanDTO[] {
-    //     dmTaskPlans.sort((a, b) => {
-    //         if (a.taskSequence < b.taskSequence) {
-    //             return -1;
-    //         }
-    //         if (a.taskSequence > b.taskSequence) {
-    //             return 1;
-    //         }
-    //         return 0;
-    //     });
-    //     return dmTaskPlans;
-    // }
-
-    // reSequence(): void {
-    //     this.saveTaskPlans().then(() =>{
-    //         let unSortedList = lodash.cloneDeep(this.dmTaskPlanGridData);
-    //         let sortedList = this.sortTaskPlansBySequence(unSortedList);
-    //         for (var i = 0; i < sortedList.length; i++) {
-    //             sortedList[i].taskSequence = i + 1;
-    //         }
-    //         this.dmTaskPlanGridData = lodash.cloneDeep(sortedList);
-    //         this.saveTaskPlans();
-    //     });
-    // }
-
     updateTaskPlanText(): void {
         if (!this.dmRecordLocked) {
             super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);

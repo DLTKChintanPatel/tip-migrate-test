@@ -548,24 +548,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.saveTaskPlans();
     }
 
-    // clickResequence() {
-    //     this.showMessageBox('YOU_ARE_ABOUT_TO_RESEQUENCE_TASK_PLAN_DO_YOU_WISH_TO_CONTINUE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(resp => {
-    //         if (resp == this.enums.MESSAGE_DIALOG_BOX.YES) {
-    //             this.resequence();
-    //         }
-    //     });
-    // }
-
-    // resequence() {
-    //     let unSortedList = lodash.cloneDeep(this.apqTaskPlanGridData);
-    //     let sortedList = lodash.sortBy(unSortedList, 'taskSequence');
-    //     for (let i = 0; i < sortedList.length; i++) {
-    //         sortedList[i].taskSequence = i + 1;
-    //     }
-    //     this.apqTaskPlanGridData = lodash.cloneDeep(sortedList);
-    //     this.saveTaskPlans();
-    // }
-
     isOkToCompleteTask(row: ApqTaskPlanDTO) {
         if ( !this.loginIdApprGrpValidity() ) {
             this.showMessageBox('CURRENT_TASK_PLAN_ROW_IS_NOT_ALLOWED_ASSIGNEE_IS_NOT_PROPER', this.enums.MESSAGE_DIALOG_BOX.OK);

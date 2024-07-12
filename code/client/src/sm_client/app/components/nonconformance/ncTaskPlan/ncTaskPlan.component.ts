@@ -1076,18 +1076,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         });
     }
 
-    // reSequence(): void {
-    //     this.saveTaskPlans().then(() =>{
-    //         let sortedList = lodash.cloneDeep(this.ncTaskPlanGridData);
-    //         this.sortTaskPlansBySequence(sortedList);
-    //         for (var i = 0; i < sortedList.length; i++) {
-    //             sortedList[i].taskSequence = i + 1;
-    //         }
-    //         this.ncTaskPlanGridData = lodash.cloneDeep(sortedList);
-    //         this.saveTaskPlans();
-    //     });
-    // }
-
     updateTaskPlanText(): void {
         if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
             this.lockNc(this.ncRecord.ncsn);
