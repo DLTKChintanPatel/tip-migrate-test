@@ -11,6 +11,8 @@ import ar.com.fdvs.dj.domain.constants.VerticalTextAlign;
 import ar.com.fdvs.dj.domain.entities.columns.AbstractColumn;
 import com.tiptech.tipqadatamodel.util.Pair;
 import net.sf.jasperreports.engine.JasperReport;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -25,63 +27,70 @@ import java.util.Map;
 @Service(value = "DynamicReportService")
 public class DynamicReportService {
 
-    public Pair<JasperReport, Collection> createSubReportForHTMLTable(String htmlTable) throws Exception {
-        if (htmlTable == null || htmlTable.isEmpty()) {
-            return null;
-        }
-        Document doc = Jsoup.parse(htmlTable);
-        Elements tables = doc.select("table");
-        if (tables == null || tables.isEmpty()) {
-            return null;
-        }
+    final static Logger logger = LogManager.getLogger(com.tiptech.tipqaservices.service.DynamicReportService.class);
 
-        Element table = tables.get(0);
-        //Get all rows
-        Elements rows = table.select("tr");
-        ArrayList<String> columnName = new ArrayList<>();
-        int numberOfColumn = rows.get(0).select("th, td").size();
-
-        // Adding dummy column names. These will be only used for dynamic column creation. These will not be printed in the report.
-        for (int i = 0; i < numberOfColumn; i++) {
-            columnName.add("Column"+i);
-        }
-
-        DynamicReportBuilder reportBuilder = new DynamicReportBuilder();
-        Style rowStyle = new Style();
-        rowStyle.setBorderTop(Border.THIN());
-        rowStyle.setBorderBottom(Border.THIN());
-        rowStyle.setBorderLeft(Border.THIN());
-        rowStyle.setBorderRight(Border.THIN());
-        rowStyle.setVerticalTextAlign(VerticalTextAlign.MIDDLE);
-        rowStyle.setHorizontalTextAlign(HorizontalTextAlign.CENTER);
-
-        for (String column : columnName) {
-            AbstractColumn columnBuilder = ColumnBuilder.getNew()
-                    .setColumnProperty(column, String.class.getName())
-                    .setTitle(column)
-                    .setWidth(130)
-                    .setStyle(rowStyle)
-                    .setHeaderStyle(rowStyle)
-                    .build();
-            columnBuilder.setPrintWhenDetailOverflows(false);
-            reportBuilder.addColumn(columnBuilder)
-                    .setPrintColumnNames(false); // Do not print dummy column names in the report
-        }
-
-        DynamicReport dynamicReport = reportBuilder.build();
-        List<Map<String, String>> rowDataList = new ArrayList<>();
-
-        for (int i = 0; i < rows.size(); i++) {
-            Elements columns = rows.get(i).select("th, td");
-            Map<String, String> colDataForEachRow = new HashMap<>();
-            for (int j = 0; j < columns.size(); j++) {
-                colDataForEachRow.put(columnName.get(j), columns.get(j).text().replace("\"", "\""));
+    public Pair<JasperReport, Collection> createSubReportForHTMLTable(String htmlTable) {
+        try {
+            if (htmlTable == null || htmlTable.isEmpty()) {
+                return null;
             }
-            rowDataList.add(colDataForEachRow);
-        }
+            Document doc = Jsoup.parse(htmlTable);
+            Elements tables = doc.select("table");
+            if (tables == null || tables.isEmpty()) {
+                return null;
+            }
 
-        Collection collection = new ArrayList<>(rowDataList);
-        JasperReport jasperReport = DynamicJasperHelper.generateJasperReport(dynamicReport, new ClassicLayoutManager(), new HashMap<>());
-        return new Pair<>(jasperReport, collection);
+            Element table = tables.get(0);
+            //Get all rows
+            Elements rows = table.select("tr");
+            ArrayList<String> columnName = new ArrayList<>();
+            int numberOfColumn = rows.get(0).select("th, td").size();
+
+            // Adding dummy column names. These will be only used for dynamic column creation. These will not be printed in the report.
+            for (int i = 0; i < numberOfColumn; i++) {
+                columnName.add("Column" + i);
+            }
+
+            DynamicReportBuilder reportBuilder = new DynamicReportBuilder();
+            Style rowStyle = new Style();
+            rowStyle.setBorderTop(Border.THIN());
+            rowStyle.setBorderBottom(Border.THIN());
+            rowStyle.setBorderLeft(Border.THIN());
+            rowStyle.setBorderRight(Border.THIN());
+            rowStyle.setVerticalTextAlign(VerticalTextAlign.MIDDLE);
+            rowStyle.setHorizontalTextAlign(HorizontalTextAlign.CENTER);
+
+            for (String column : columnName) {
+                AbstractColumn columnBuilder = ColumnBuilder.getNew()
+                        .setColumnProperty(column, String.class.getName())
+                        .setTitle(column)
+                        .setWidth(130)
+                        .setStyle(rowStyle)
+                        .setHeaderStyle(rowStyle)
+                        .build();
+                reportBuilder.addColumn(columnBuilder)
+                        .setPrintColumnNames(false); // Do not print dummy column names in the report
+            }
+
+            DynamicReport dynamicReport = reportBuilder.build();
+            List<Map<String, String>> rowDataList = new ArrayList<>();
+
+            for (int rowId = 0; rowId < rows.size(); rowId++) {
+                Elements columns = rows.get(rowId).select("th, td");
+                Map<String, String> colDataForEachRow = new HashMap<>();
+                for (int colId = 0; colId < columns.size(); colId++) {
+                    colDataForEachRow.put(columnName.get(colId), columns.get(colId).text().replace("\"", "\""));
+                }
+                rowDataList.add(colDataForEachRow);
+            }
+
+
+            Collection collection = new ArrayList<>(rowDataList);
+            JasperReport jasperReport = DynamicJasperHelper.generateJasperReport(dynamicReport, new ClassicLayoutManager(), new HashMap<>());
+            return new Pair<>(jasperReport, collection);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            return null;
+        }
     }
 }
