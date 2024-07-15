@@ -2436,13 +2436,6 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         String memoHtml = StringHelper.filterMemoTextForPdf(memo.getMemoHtml());
         memo.setMemoHtml(memoHtml);
         List<MemoTextForReportDTO> memoTextForReportDtoData = utilService.getMemoTextForReportDTO(memo.getMemoHtml());
-        for (MemoTextForReportDTO memoHtmlTable : memoTextForReportDtoData) {
-            Pair<JasperReport, Collection> p = dynamicReportService.createSubReportForHTMLTable(memoHtmlTable.getHtmlTable());
-            if(p != null) {
-                memoHtmlTable.setDynamicReport(p.getLeft());
-                memoHtmlTable.setDynamicReportData(p.getRight());
-            }
-        }
         if(!memoTextForReportDtoData.isEmpty()){
             response = new JRBeanCollectionDataSource(memoTextForReportDtoData);
         }
