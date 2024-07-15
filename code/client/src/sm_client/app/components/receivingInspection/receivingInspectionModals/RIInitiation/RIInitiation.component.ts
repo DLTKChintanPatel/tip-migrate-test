@@ -28,6 +28,8 @@ import { RISerialNumber } from '../RISerialNumber/RISerialNumber.component';
 import { RiTraceableElementSelect } from '../riTraceableElementSelect/riTraceableElementSelect.component';
 import { connectableObservableDescriptor } from 'rxjs/internal/observable/ConnectableObservable';
 import { map } from 'rxjs/operators';
+import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../../common/findFormAngular/programFindForm/programFindForm.component';
+import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
 
 @Component({
     selector: 'ri-initiation-modal',
@@ -88,6 +90,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     riTraceabilityModal = new LazyLoadedChildHelper<RiTraceableElementSelect>();
     @ViewChild(RiTraceableElementSelect) set riTraceabilityModalInit(e: RiTraceableElementSelect) {
         this.riTraceabilityModal.componentSetter(e);
+    }
+
+    programCodeFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
+    @ViewChild(ProgramFindFormComponent) set ProgramCodeFindFormInit(e: ProgramFindFormComponent) {
+        this.programCodeFindForm.componentSetter(e);
     }
     
     constructor(public riInitiationService: RIInitiationService, public domain: ReceivingInspectionDomain, public receivingInspectionService:ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService ) {
@@ -448,6 +455,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "iitype":        this.domain.currentSelectedRI.iitype ? this.domain.currentSelectedRI.iitype : (this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L'),
                 "reinspect":     this.domain.currentSelectedRI.reinspect == 'T' ? true : false,
                 "faiIncomplete": 'F',
+                "programCode":   this.domain.currentSelectedRI.programCode
             };
             this.savedManufacturer = this.domain.currentSelectedRI.manufacturer;
             this.oldIitype = this.inspectionParams.iitype;
@@ -658,6 +666,27 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
+            },
+            {
+                "id":                       "programCode",
+                "elementType":              "searchableinput",
+                "displayLabelID":           "PROGRAM_CODE",
+                "isVisible":                true,
+                "isReadOnly":               this.isFieldsReadOnly,
+                "isRequired":               this.domain.riSetup.programValidate == 'V',
+                "drawRedBorder":            this.domain.drawRedBorderRiIdent['programCode'],
+                "dataSource":               this.inspectionParams,
+                "maxlength":                20,
+                "bindValue":                "programCode",
+                "ngChangeEvent":            this.valueChanged.bind(this),
+                "isLockIconVisible":        false,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNullIconVisible":        true,
+                "isValidationIconVisible":  true,
+                "isAppliesToSiIconVisible": true,
+                "ngClickEvent":             this.openProgramFindForm.bind(this),
+                "helpdoc_key":              "PROGRAM_CODE"
             },
         ];
     }
@@ -931,6 +960,25 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }) 
+    }
+
+    openProgramFindForm() {
+        let params = {};
+        let riRecord: RiRecord = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord');
+
+        if (!isNullOrEmpty(riRecord)) {
+            params = {
+                "useProjectToProgram": riRecord.wdsProject ? this.domain.riSetup.useProjectToProgram : "F",
+                "project":             riRecord.wdsProject ? riRecord.wdsProject : null
+            };
+        }
+
+        this.programCodeFindForm.loadComponent().then(element=>{
+            element.showFindForm(params);
+        })
+    }
+    programFindFormGridClickOK(rowData: ProgramFindFormEvent) {
+        this.inspectionParams.programCode = rowData[0].programCode;
     }
 }
 

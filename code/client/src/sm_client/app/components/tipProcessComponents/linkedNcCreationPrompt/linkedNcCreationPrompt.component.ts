@@ -732,6 +732,14 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             setTimeout(() => {
                 this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "SN", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
             }, 0);
+        } else  if (this.parentModule == 'CH') {
+            this.goToState('app.nonconformance.ncidentification', { 
+                ncType: ncType, 
+                stateToReturn: this.currentStateName, 
+                fromModule: "CH", 
+                ncDataInfo: ncDataInfo, 
+                isCreateFromOtherMod: true  
+            });
         } else {
             //TODO - Need to handle other module similar to RI
             this.angularDataService.saveNcIdentification(ncRecordParams).pipe(map(response => response.body)).subscribe(data => {

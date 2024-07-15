@@ -1138,7 +1138,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
     }
 
     public List<ChListDTO> queryChList(List<String> buList, String customer, List<String> chTypesViewable,
-                                       QueryOptionsDTO qOptions, int limit, String businessUnit) {
+                                       QueryOptionsDTO qOptions, int limit, String businessUnit, String filterOption) {
         List<ChListDTO> response = new ArrayList<>();
 
         Session session = sessionFactory.getCurrentSession();
@@ -1220,10 +1220,12 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append("ID1.FIRSTNAME ASSIGN_FIRST, \n");
         sql.append("ID1.LASTNAME ASSIGN_LAST, \n");                             // 70
         sql.append("ID2.FIRSTNAME AUTHOR_FIRST, \n");
-        sql.append("ID2.LASTNAME AUTHOR_LAST, \n");
-        sql.append("CH_PRODUCT.PART_NUMBER, \n");
-        sql.append("IM.PROPRIETARY, \n");
-        sql.append("IM.COUNTRY_CODE ");
+        sql.append("ID2.LASTNAME AUTHOR_LAST ");
+        if (!("SUM".equals(filterOption))) {
+            sql.append(", \n CH_PRODUCT.PART_NUMBER, \n");
+            sql.append("IM.PROPRIETARY, \n");
+            sql.append("IM.COUNTRY_CODE ");
+        }
 
         // handle selection additions here
         for (SelectDTO s : selects) {
@@ -1443,17 +1445,20 @@ public class ComplaintHandlingDAO extends BaseDAO {
             idx++;
             slist.add((String) item[idx]);
             dto.setAuthorName(StringHelper.getConcatenatedString(slist, " "));
-            idx++;
-            dto.setPartNumber((String) item[idx]);
-            idx++;
-            dto.setProprietary((String) item[idx]);
-            idx++;
-            dto.setCountryCode((String) item[idx]);
+
+            if (!("SUM".equals(filterOption))) {
+                idx++;
+                dto.setPartNumber((String) item[idx]);
+                idx++;
+                dto.setProprietary((String) item[idx]);
+                idx++;
+                dto.setCountryCode((String) item[idx]);
+            }
 
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if (selects.size() > 0) {
-                int i = 75;
+                int i = idx;
                 for (SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();

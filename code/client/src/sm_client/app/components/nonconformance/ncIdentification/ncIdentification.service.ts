@@ -48,6 +48,9 @@ import { SupplierNameResponseDTO } from "src/sm_client/app/common/dataservice/dt
 import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 import { LocationFactoryRelListResponseDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelListResponseDTO.model";
 import { LocationWorkCenterRelListResponseDTO } from "src/sm_client/app/common/dataservice/dto/locationWorkCenterRelListResponseDTO.model";
+import { ChSerialEvaluationListResponseDTO } from "src/sm_client/app/common/dataservice/dto/chSerialEvaluationListResponseDTO.model";
+import { ChEvaluationListDTO } from "src/sm_client/app/common/dataservice/dto/chEvaluationListDTO.model";
+import { BaseDTO } from "src/sm_client/app/common/dataservice/dto/baseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -226,6 +229,14 @@ export class NcIdentificationService {
 
     getLocationWorkCenterRelList(params: LocationCodeListRequestDTO): Observable<LocationWorkCenterRelListResponseDTO> {
         return this.angularDataService.getLocationWorkCenterRelList(params).pipe(map(response => response.body));
+    }
+
+    updateChSerialEvaluation(params: ChSerialEvaluationListResponseDTO): Observable<BaseDTO> {
+        return this.angularDataService.updateChSerialEvaluation(params).pipe(map(response => response.body));
+    }
+
+    saveChEvaluation(params: ChEvaluationListDTO): Observable<ChEvaluationListDTO> {
+        return this.angularDataService.saveChEvaluation(params).pipe(map(response => response.body));
     }
 
     getAssociatedReceiversGridColumns(lang: Map<string, string>): TipGridColumn[] {
