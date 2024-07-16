@@ -61,6 +61,7 @@ export type LinkedNcCreationParams = {
     moduleName?: string;
     currentModule?: string;
     inspOrigin?: string;
+    ncType?: string;
 }
 
 
@@ -177,6 +178,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     customElements: CustomElementDTO[];
     ncTypeListGridData: NcTypeExtDTO[];
     lettersForCreateNCListData: SerialListType;
+    ncTypeCode: string;
 
     @ViewChild('letterSelectForNc', { static: false }) letterSelectForNcElement: ElementRef;
     @ViewChild('ncTypeModal', { static: false }) ncTypeModalElement: ElementRef;
@@ -217,6 +219,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     }
 
     openLinkedNcCreationPrompt(params: LinkedNcCreationParams): void {
+        this.ncTypeCode = params.ncType;
         this.setup(params);
         this.createNc();
     }
@@ -346,6 +349,9 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         };
         if (this.parentModule == "SN" && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
             params.typeSrClass = "P";
+        }
+        if(!this.isNullOrEmpty(this.ncTypeCode)) {
+            params.typeCode = this.ncTypeCode;
         }
         this.angularDataService.getNcTypeList(params).pipe(map(response => response.body)).subscribe(data => {
             if (data.message) {
