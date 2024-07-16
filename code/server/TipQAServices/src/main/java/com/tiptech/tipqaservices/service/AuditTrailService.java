@@ -259,6 +259,7 @@ public class AuditTrailService {
         addMemoAttach(TcmInventoryRequalification.class.getSimpleName(), "REQUALIFICATION_COMMENTS", "commentMtsn", "attachmentGrp");
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.TCM.toString(), tcmInventoryHistTables);
 
+        //Work Order Audit Trail config
         Map workOrderHistTables = new LinkedHashMap();
         workOrderHistTables.put(GWorkOrdersAudit.class, "workOrder");
         addMemoAttach(GWorkOrdersAudit.class.getSimpleName(), "WORK_ORDER_NOTES", "workOrderNoteMtsn", "attachmentGrp");
@@ -336,7 +337,7 @@ public class AuditTrailService {
                 //Other way of doing the same is to do join with main table of the module
                 long moduleSn = Long.parseLong(moduleParam);
                 criteria.put(auditTrailTables.get(classType), "SRC"+String.valueOf(moduleSn));
-            }else if(auditTrailTables.get(classType).equals("workOrder")){
+            }else if(auditTrailTables.get(classType).equals("workOrder")) {
                 criteria.put(auditTrailTables.get(classType), moduleParam);
                 List<String> removedColumns = Arrays.asList(
                         "workOrderNoteMtsn",
