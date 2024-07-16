@@ -33,6 +33,9 @@
                     (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
+                <button id='woOpStepRelButton12' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showWoOpStepRelAuditTrailWarningModal()" [disabled]="this.opStepListGridData.length == 0">
+                    <i class="fa fa-history"></i>
+                </button>
             </div>
         </div>
     </div>
@@ -97,7 +100,7 @@
 <tip-skill-level-find-form [lang]="vari[0]"  *ngIf="skillLevelFindForm.componentLoaded" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
 <tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)" [lookupParams]="lookUpParams
 "></tip-operation-find-form>
-
+<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
 
 
 
