@@ -7518,7 +7518,13 @@ public class InterfaceToTipQaDataService {
                 riTransact.setReceiverNum(stgSerialNum.getReceiverNum());
 
                 if (isNewRecord || !isNull(stgSerialNum.getAction())) {
-                    riTransact.setAction(stgSerialNum.getAction());
+                    // set the action to "A" if receiver is to be autocompleted, stgSerialNum action is "O" or null
+                    // otherwise, set whatever stgSerialNum has.
+                    if("F".equals(receiver.getInspRequired()) && (isNull(stgSerialNum.getAction()) || "O".equals(stgSerialNum.getAction()))){
+                        riTransact.setAction("A");
+                    } else {
+                        riTransact.setAction(stgSerialNum.getAction());
+                    }
                 }
                 if (isNewRecord || !isNull(stgSerialNum.getQuantity())) {
                     riTransact.setQtySn(stgSerialNum.getQuantity());

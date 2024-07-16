@@ -1236,6 +1236,9 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 }
             });
         }
+        else {
+            this.customerPart = {};
+        }
     }
 
     loadSerialAssign () {
@@ -1263,6 +1266,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 }
             } );
         }
+       
     }
 
     updateHeaderQtys () {
