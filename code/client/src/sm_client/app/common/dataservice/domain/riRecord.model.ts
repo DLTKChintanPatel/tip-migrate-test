@@ -125,4 +125,5 @@ export interface RiRecord extends BaseInterface {
     riApproved?: string;
     locationAccept?: string;
     editReversalMtsn?: number;
+    receiptNum?: string;
 }
