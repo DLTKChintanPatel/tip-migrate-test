@@ -1496,7 +1496,7 @@ public class WorkOrderService {
                 memoReq.setMtsn(step.getStepOrderMtsn());
                 memoReq.setrStatus("A");
                 memoReq.setBusinessUnit(userInfo.getBusinessUnit());
-                step.setText(memoService.getMemoText(memoReq, step.getBusinessUnit()).getText());
+                step.setText(memoService.getMemoTextAudit(memoReq, step.getBusinessUnit()).getText());
             }
             WoOpStepRelTextList.add(step);
         }
