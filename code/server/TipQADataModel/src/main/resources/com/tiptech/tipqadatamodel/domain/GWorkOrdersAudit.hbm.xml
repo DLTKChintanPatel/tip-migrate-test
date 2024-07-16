@@ -288,19 +288,29 @@
             </column>
         </property>
         <property name="bldInvtAbbrv" type="string">
-            <column name="BLD_INVT_ABBRV" length="20"/>
+            <column name="BLD_INVT_ABBRV" length="20">
+                <comment>This will be populated from interface. Added to incorporate TIPQA_WORK_ORDER_V view</comment>
+            </column>
         </property>
         <property name="bldProjAbbvr" type="string">
-            <column name="BLD_PROJ_ABBRV" length="6"/>
+            <column name="BLD_PROJ_ABBRV" length="6">
+                <comment>This will be populated from interface. Added to incorporate TIPQA_WORK_ORDER_V view</comment>
+            </column>
         </property>
         <property name="sasyInvtAbbrv" type="string">
-            <column name="SASY_INVT_ABBRV" length="20"/>
+            <column name="SASY_INVT_ABBRV" length="20">
+                <comment>This will be populated from interface. Added to incorporate TIPQA_WORK_ORDER_V view</comment>
+            </column>
         </property>
         <property name="rmInvtAbbrv" type="string">
-            <column name="RM_INVT_ABBRV" length="20"/>
+            <column name="RM_INVT_ABBRV" length="20">
+                <comment>This will be populated from interface. Added to incorporate TIPQA_WORK_ORDER_V view</comment>
+            </column>
         </property>
         <property name="csInvtAbbrv" type="string">
-            <column name="CS_INVT_ABBRV" length="20"/>
+            <column name="CS_INVT_ABBRV" length="20">
+                <comment>This will be populated from interface. Added to incorporate TIPQA_WORK_ORDER_V view</comment>
+            </column>
         </property>
     </class>
 
