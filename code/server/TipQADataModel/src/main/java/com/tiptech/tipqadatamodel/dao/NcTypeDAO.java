@@ -520,7 +520,7 @@ public class NcTypeDAO extends BaseDAO {
     }
     
     public List<NcTypeExtDTO> getNcTypesToCreate(List<String> ncTypesToCreate, List<String> businessUnitList, String modLinkFrom,
-                                                 String typeSrClass, List<String> viewAllowedNcTypes) throws Exception {
+                                                 String typeSrClass, List<String> viewAllowedNcTypes, String typeCode) throws Exception {
         List<NcType> NcTypesForNc = null;
         
         try {
@@ -532,6 +532,9 @@ public class NcTypeDAO extends BaseDAO {
 
             predicates.add(builder.in(root.get("typeCode")).value(ncTypesToCreate));
             predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+            if(typeCode != null && !("".equals(typeCode))) {
+                predicates.add(builder.equal(root.get("typeCode"), typeCode));
+            }
             if(!isNull(viewAllowedNcTypes)) {
                 predicates.add(builder.in(root.get("typeCode")).value(viewAllowedNcTypes));
             }
@@ -547,7 +550,6 @@ public class NcTypeDAO extends BaseDAO {
                     break;
                 case "CH":
                     predicates.add(builder.equal(root.get("appliesToCh"), "T"));
-                    predicates.add(builder.equal(root.get("typeSrClass"), "C"));
                     break;
                 case "DM":
                     predicates.add(builder.equal(root.get("appliesToDm"), "T"));
