@@ -4021,6 +4021,7 @@ public class DMDocumentService {
     public DmWhereUsedResponseDTO getDmWhereUsedList(DmDocumentManagementRequestDTO req) {
         DmWhereUsedResponseDTO response = new DmWhereUsedResponseDTO();
         List<String> buList = businessUnitService.getChildOrParentChildBuList(req.getBusinessUnit());
+        List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(buList, req.getDmsn());
         response.setDmWhereUsedList(dmWhereUsedList);
         return response;
     }

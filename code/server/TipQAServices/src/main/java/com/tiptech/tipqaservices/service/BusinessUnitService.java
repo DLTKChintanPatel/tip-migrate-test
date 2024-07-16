@@ -1210,6 +1210,7 @@ public class BusinessUnitService {
         return businessUList;
     }
 
+    //If BU is the parent, it will return the parent and its children. If BU is the child, it will return the child.
     public List<String> getChildOrParentChildBuList(String businessUnit) {
         List<String> buList = new ArrayList<>();
         buList.add(businessUnit);
