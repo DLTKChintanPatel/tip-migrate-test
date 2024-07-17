@@ -1385,7 +1385,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     isPurchasingDetailEnabled(): boolean {
-        return this.domain.selectedListRow && this.domain.selectedListRow.ncStatus && this.domain.getPwAdmin() && this.domain.getPwAdmin().allowViewPurchDetailsBtn == 'T';
+        return this.domain.selectedListRow && this.domain.selectedListRow.ncStatus && this.domain.getPwAdmin() && this.domain.getPwAdmin().allowViewPurchDetailsBtn == 'T' && !isNullOrUndefined(this.domain.getNcData().ncRecord?.ncRecNum) && !isNullOrEmpty(this.domain.getNcData().ncRecord?.ncRecNum);
     }
 
     reassignNcPrompt(): void {
