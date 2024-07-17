@@ -135,6 +135,25 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
             this.processToCommonCriteriaService.saveOrUpdateIpProcessToCommonCriteria( params ).subscribe( data =>{
                 $log.info( 'inserting row: ', data );
                 if ( data.message ) {
+                    if (data.message == "PLEASE_ENTER_VALID_OPERATION") {
+                        this.warningMessage = this.getVariMessage("PLEASE_ENTER_VALID_OPERATION");
+                        row.criteriaCode = "";
+                        //this.warningMessage = data.message; //update for vari[0] message;
+                    } else if (data.message == "RELATION_EXIST") {
+                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                        row.criteriaCode = "";
+                    } else if (data.message == "PLEASE_ENTER_VALID_CRITERIA") {
+                        this.warningMessage = this.vari[0].INVALID_CRITERIA_CODE;
+                        row.criteriaCode = "";
+                    } else if (data.message == "PLEASE_ENTER_VALID_OPERATION") {
+                        this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
+                        row.operationCode = "";
+                    } else if (data.message == "PLEASE_ENTER_VALID_WAREHOUSE") {
+                        this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_WAREHOUSE;
+                        row.warehouse = "";
+                    } else  {
+                        this.warningMessage = this.getVariMessage(data.message);
+                    }
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.loadProcessCommonCriteriaList();
@@ -309,7 +328,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         let recordExist: boolean = false;
         for (let i = 0; i < data.length; i++) {
             for (let j = 0; j < this.ipProcessToCommonCritGridData.length; j++) {
-                if (this.ipProcessToCommonCritGridData[j].criteriaCode === data[i].critCode) {
+                if (this.ipProcessToCommonCritGridData[j].criteriaCode === data[i].critCode ) {
                     recordExist = true;
                     break;
                 }
@@ -321,13 +340,21 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         return false;
     }
 
-    commonCriteriaFindFormGridClickOK ( selectedCriterias: IpCommCrit[] ): void {
-        if (lodash.size(selectedCriterias) > 0) {
-            let recordAlreadyExist = this.checkDuplicatedRecordExist(selectedCriterias);
-            if (recordAlreadyExist) {
-                this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_CRITERIA_EXISTS"), MESSAGE_DIALOG_BOX.OK);
-                return;
+    checkDuplicatedCritCodeExist( critCode: string, warehouse: string): boolean {
+        let recordExist: boolean = false;
+        for (let i = 0; i <this.ipProcessToCommonCritGridData.length; i++) {
+            if(this.ipProcessToCommonCritGridData[i].criteriaCode === critCode && this.ipProcessToCommonCritGridData[i].warehouse === warehouse) {
+                return true;
             }
+        }
+        return false;
+
+    } 
+
+    commonCriteriaFindFormGridClickOK ( selectedCriterias: IpCommCrit[] ): void {
+        console.log(selectedCriterias.length)
+        if (lodash.size(selectedCriterias) > 0) {
+           
             if (!this.selectMultipleRelation) {
                 this.addSingleCriteriaRelationToGrid(selectedCriterias[0]);
             } else {
