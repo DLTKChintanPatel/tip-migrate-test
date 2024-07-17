@@ -2083,7 +2083,7 @@ export class TcDetailService {
                 e.editorOptions.maxLength = 20;
                 e.editorOptions.onValueChanged = (args) => {
                     scope?.checkAndClearQaConfirmedFields(args.value);
-                    e.row.data.dateCode = args.value;
+                    e.setValue(args.value);
                 };
             }
             if ( e.dataField == 'heatCode' ) {
@@ -2098,7 +2098,7 @@ export class TcDetailService {
                 e.editorOptions.maxLength = 20;
                 e.editorOptions.onValueChanged = (args) => {
                     scope?.checkAndClearQaConfirmedFields(args.value);
-                    e.row.data.heatCode = args.value;
+                    e.setValue(args.value);
                 };
             }
             if ( e.dataField == 'llDesignRevision' ) {
@@ -2629,7 +2629,7 @@ export class TcDetailService {
                         invalidFieldsArray.push( "WO" );
                         break;
                     case "REC_NUM":
-                        invalidFields += " " + lang['REC_NUM'];
+                        invalidFields += " " + lang['RECEIVER_NUMBER'];
                         invalidFieldsArray.push( "REC_NUM" );
                         break;
                     case "PN":
