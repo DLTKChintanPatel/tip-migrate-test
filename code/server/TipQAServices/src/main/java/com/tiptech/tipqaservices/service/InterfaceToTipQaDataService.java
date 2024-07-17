@@ -4559,6 +4559,7 @@ public class InterfaceToTipQaDataService {
                     }
 
                     GWorkOrders baseWorkOrder = workOrderDAO.getGWorkOrder(transTmp.getWorkOrder(), transTmp.getBusinessUnit());
+                    GWorkOrderType baseWorkOrderType = workOrderDAO.getWorkOrderType(baseWorkOrder.getWorkOrderType(), buList);
                     partRev = !isNull(baseWorkOrder) && !isNullorEmpty(baseWorkOrder.getPartRevision()) ? baseWorkOrder.getPartRevision() : snSetup.getSubstPartRev();
 
                     if(!isNullorEmpty(transTmp.getLotCode())
@@ -4571,7 +4572,7 @@ public class InterfaceToTipQaDataService {
                     }
 
                     lotQty = BigDecimal.ONE;
-                    if ("T".equals(transTmp.getCreateConfiguration())) {
+                    if ("T".equals(transTmp.getCreateConfiguration())  && !(!isNull(baseWorkOrderType) && "T".equals(baseWorkOrderType.getSuppressAutoCreateTc()))) {
                         Boolean hasCreatedTraceableConfig = false;
                         Map<String, Object> woInfo = stgWorkOrderDAO.getWoInfoForWoProcessSn(businessUnit,
                                 transTmp.getWorkOrder(), transTmp.getSerialnum(), transTmp.getPartNumber(), partRev);
@@ -4594,11 +4595,11 @@ public class InterfaceToTipQaDataService {
                                         "DOES_CONFIG_EXIST")).intValue() : 0;
                             }
                             if (configExist > 0) {
+                                SnUpperLevel duplicateConfig = itemDAO.getSnUpperLevelActiveOrInactive(transTmp.getBusinessUnit(),transTmp.getPartNumber(), transTmp.getSerialnum());
                                 agentLog.addNextAgentLog(agentInfo, logId,
                                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format(
-                                                "This serial number <%s> is already part of either an active or " +
-                                                 "inactive Configuration",
-                                                transTmp.getSerialnum()), logs);
+                                                "Duplicate Traceable Configuration exist for Part Number %s, Work Order %s, for Serial Number %s",
+                                                duplicateConfig.getUlPartNumber(),duplicateConfig.getWorkOrder(),duplicateConfig.getUlSerialNumber()), logs);
                                 response = changeStgSerialAssignRStatus(transTmp, logId, agentInfo, logs, false);
                                 continue;
                             }

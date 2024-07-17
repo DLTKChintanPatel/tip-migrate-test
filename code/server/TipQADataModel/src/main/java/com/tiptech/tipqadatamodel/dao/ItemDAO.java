@@ -113,6 +113,29 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
+    public SnUpperLevel getSnUpperLevelActiveOrInactive(String businessUnit, String partNumber, String serialNumber) throws Exception {
+        return getSnUpperLevelActiveOrInactive(sessionFactory.getCurrentSession(), businessUnit, partNumber, serialNumber);
+    }
+    public SnUpperLevel getSnUpperLevelActiveOrInactive(Session session, String businessUnit, String partNumber, String serialNumber) throws Exception {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber",partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulSerialNumber", serialNumber));
+        List<String> status = new ArrayList<>();
+        status.add("A");
+        status.add( "D");
+        conditions.add(new QueryCondition(ConditionType.IN, "RStatus", status));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "ulRev"));
+        List<SnUpperLevel> snUpperLevelList = queryList(SnUpperLevel.class, conditions, orderConditions,session, 1);
+        if(snUpperLevelList != null && snUpperLevelList.size() > 0 ) {
+            return snUpperLevelList.get(0);
+        } else {
+            return null;
+        }
+    }
+
+    @Transactional
     public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber,
                                         String traceBySerialNumber, String workOrder, String substWorkOrder,
                                         Boolean aIsSerialized, String ulLotCode, String inventoryItemNumber) {
