@@ -403,15 +403,6 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
         }
     }
 
-
-    checkCritCode(critCode: string, warehouse: string) {
-        let index = lodash.findIndex(this.ipCommodityToCommonCriteriaGridData, (data => {
-            return data.critCode === critCode && data.warehouse === warehouse;
-        }));
-
-        return index != -1;
-    }
-
     onOperationCodeValueChanged(e: ValueChangedEvent) {
         this.selectedRelation.operationCode = lodash.toUpper(e.value);
         this.relationDataEdited = true;

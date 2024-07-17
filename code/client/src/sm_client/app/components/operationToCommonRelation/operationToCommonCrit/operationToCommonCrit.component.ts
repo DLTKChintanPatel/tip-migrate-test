@@ -313,16 +313,12 @@ export class OperationToCommonCrit extends BaseComponentController implements On
                 if (data.message == "PLEASE_ENTER_VALID_OPERATION") {
                     this.warningMessage = this.getVariMessage("PLEASE_ENTER_VALID_OPERATION");
                     row.criteriaCode = "";
-                    //this.warningMessage = data.message; //update for vari[0] message;
                 } else if (data.message == "RELATION_EXIST") {
                     this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                     row.criteriaCode = "";
                 } else if (data.message == "PLEASE_ENTER_VALID_CRITERIA") {
                     this.warningMessage = this.vari[0].INVALID_CRITERIA_CODE;
                     row.criteriaCode = "";
-                } else if (data.message == "PLEASE_ENTER_VALID_OPERATION") {
-                    this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
-                    row.operationCode = "";
                 } else if (data.message == "PLEASE_ENTER_VALID_WAREHOUSE") {
                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_WAREHOUSE;
                     row.warehouse = "";
