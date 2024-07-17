@@ -2634,7 +2634,7 @@ public class ValidationService {
                 ResultAndMessage receiverResultAndMessage = validateReceiver(receiverNumber, businessUnit, receiverNumberValidationType, partNumber);
                 isReceiverNumberValid = receiverResultAndMessage.isIsSuccessful();
                 if(!isReceiverNumberValid) {
-                    if(receiverResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {
+                    if(receiverResultAndMessage.getMessage().equals("ENTER_VALID_VARIABLE")) {
                         setValueinInvalidAndNotFoundFieldHashMaps("REC_NUM", invalidFieldResultMap, requestDTO.getId());
                     } else {
                         setValueinInvalidAndNotFoundFieldHashMaps("REC_NUM", notFoundFieldResultMap, requestDTO.getId());
@@ -2646,7 +2646,7 @@ public class ValidationService {
                 ResultAndMessage woResultAndMessage = validateWorkOrder(workOrder, businessUnit, workOrderValidationType, partNumber);
                 isWorkOrderValid = woResultAndMessage.isIsSuccessful();
                 if(!isWorkOrderValid) {
-                    if(woResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {
+                    if(woResultAndMessage.getMessage().equals("ENTER_VALID_VARIABLE")) {
                         setValueinInvalidAndNotFoundFieldHashMaps("WO", invalidFieldResultMap, requestDTO.getId());
                     } else {
                         setValueinInvalidAndNotFoundFieldHashMaps("WO", notFoundFieldResultMap, requestDTO.getId());
