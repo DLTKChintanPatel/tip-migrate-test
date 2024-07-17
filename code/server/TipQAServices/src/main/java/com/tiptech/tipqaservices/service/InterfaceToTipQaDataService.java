@@ -6602,6 +6602,15 @@ public class InterfaceToTipQaDataService {
         }
     }
 
+    private void updateReceiptNumInRiRecordFromStgReceiver(StgReceiver stgReceiver, RiRecord riRecord, String mrpType){
+        if(!isNullorEmpty(stgReceiver.getReceiptNum())
+                && (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpType)
+                || EnumTypes.MRP_TYPE.ORACLE.getValue().equals(mrpType))
+        ){
+            riRecord.setReceiptNum(stgReceiver.getReceiptNum());
+        }
+    }
+
     private void processSubAgentReceiverDates(String businessUnit, StgReceiver receiver, String recieverUniqueIdentifier, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
@@ -6786,6 +6795,7 @@ public class InterfaceToTipQaDataService {
                     }
                     riRecord.setLotQty(riLotQty == null ? null : riLotQty.add(lotToAdd));
                     riRecord.setQtyOpen(riRecord.getLotQty());
+                    this.updateReceiptNumInRiRecordFromStgReceiver(stgReceiver, riRecord, agentInfo.getMrpType());
                     receivingDAO.saveRiRecord(riRecord);
                 }
                 tx.commit();
@@ -6837,6 +6847,7 @@ public class InterfaceToTipQaDataService {
             for (RiRecord riRecord : riRecords) {
                 if(riRecordsByReceiverNum.get(riRecord.getReceiverNum()) == null || (riRecordsByReceiverNum.get(riRecord.getReceiverNum()) != null && "W".equals(riRecordsByReceiverNum.get(riRecord.getReceiverNum()).getInspStatus()))) {
                     riRecord.setHostOrderNumber(stgReceiver.getHostOrderNumber());
+                    this.updateReceiptNumInRiRecordFromStgReceiver(stgReceiver, riRecord, agentInfo.getMrpType());
                     session.update(riRecord);
                 }
             }
@@ -7325,6 +7336,7 @@ public class InterfaceToTipQaDataService {
                 }
 
                 try {
+                    this.updateReceiptNumInRiRecordFromStgReceiver(stgReceiver, riRecord, agentInfo.getMrpType());
                     receivingDAO.saveRiRecord(riRecord);
                     populateReceiverCustomData(stgReceiver, riRecord, newRecord, agentInfo);
                 } catch (Exception e) {
