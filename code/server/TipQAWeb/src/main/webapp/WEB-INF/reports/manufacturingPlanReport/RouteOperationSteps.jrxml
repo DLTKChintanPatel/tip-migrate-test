@@ -54,7 +54,7 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="160" splitType="Prevent">
+		<band height="278" splitType="Prevent">
 			<rectangle>
 				<reportElement x="4" y="2" width="744" height="153" isPrintWhenDetailOverflows="true" uuid="5143daf8-58c0-4037-ad59-4ef238a1f4a4">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
