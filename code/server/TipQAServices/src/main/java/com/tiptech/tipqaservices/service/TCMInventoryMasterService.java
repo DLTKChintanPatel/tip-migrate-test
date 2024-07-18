@@ -3183,7 +3183,7 @@ public class TCMInventoryMasterService {
             if(request.getSerialNumbers().size() > 0) {
                 snLowerLevelList = new ArrayList<>();
                 for(String serialNumber : request.getSerialNumbers()) {
-                    SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(request.getBusinessUnit(), request.getPartNumber(), serialNumber);
+                    SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(request.getBusinessUnit(), request.getPartNumber(), serialNumber, false);
                     if (!isNull(upperLevel)) {
                         snLowerLevelList.addAll(tcmInventoryDAO.getSnLowerLevelList(upperLevel.getUlsn(), upperLevel.getUlRev(), inventory.getPartNumber(), businessUnitList));
                     }
