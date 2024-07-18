@@ -193,6 +193,15 @@
                         </label>
                     </div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <input id='createOutboundHostRoutingRecords' type="checkbox" [disabled]="screenIsViewOnly"
+                            [(ngModel)]="domain.currentBuRecord.createOutboundHostRoutingRecords" (ngModelChange)="dataModified()"
+                            tipTrueFalseValue trueValue="T" falseValue="F"
+                        />
+                        <label>{{vari[0].CREATE_OUTBOUND_HOST_ROUTING_RECORDS}}</label>
+                    </div>
+                </div>
             </fieldset>
         </div>
     </div>

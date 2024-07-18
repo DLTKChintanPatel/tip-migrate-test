@@ -19,10 +19,8 @@ import lombok.ToString;
 public class MdPwadmin extends DomainBase {
     private String securityGroup;
     private String businessUnit;
-    private String alwAddRequirement;
-    private String allowApprovalOverride;
-    private String alwEditWorkOrder;
     private long mdPwadminPk;
+    private String alwManageHostRouting;
 
     public String getParentRecordBusinessUnitKey() {
         return securityGroup + "-" + businessUnit;
