@@ -2554,7 +2554,9 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER.RECEIVING_OPPORTUNITY_COUNT, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER.DFLT_LOCATION_ACCEPT");
+        sql.append("G_ITEM_MASTER.DFLT_LOCATION_ACCEPT, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PART_TYPE");
         cnt++;
         return cnt;
     }
@@ -3235,6 +3237,10 @@ public class ItemDAO extends BaseDAO {
             sql.append(" AND (G_ITEM_MASTER_EXT.STORAGE_LIFE_DAYS = :storageLifeDays)\n");
         }
 
+        if(!isNullorEmpty(request.getPartType())){
+            sql.append(" AND (PART_TYPE = :partType) ");
+        }
+
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -3555,6 +3561,10 @@ public class ItemDAO extends BaseDAO {
 
         if(!isNull(request.getStorageLifeDays())) {
             query.setParameter( "storageLifeDays",  request.getStorageLifeDays());
+        }
+
+        if(!isNullorEmpty(request.getPartType())) {
+            query.setParameter("partType", request.getPartType());
         }
 
 //        query.setParameter("rStatus", request.getrStatus());

@@ -158,6 +158,7 @@ public class GetItemMasterQueryResponseObject {
      private String itemTypeFullName;
      private String modelLoginId;
      private String suppressMatAllocToHost;
+     private String partType;
 
     public String getIntervalControlledItem() {
         return intervalControlledItem;
@@ -288,37 +289,38 @@ public class GetItemMasterQueryResponseObject {
         this.allowDupLlForQty = (queryResult[87] != null) ? ((BigDecimal)queryResult[87]).longValue() : null;
         this.receivingOpportunityCount = (queryResult[88] != null) ? ((BigDecimal)queryResult[88]).longValue() : null;
         this.dfltLocationAccept = (String)queryResult[89];
+        this.partType = (String)queryResult[90];
         //ext fields
-        this.shelfLifeWarningDays = (queryResult[90] != null) ? ((BigDecimal)queryResult[90]).longValue() : null;
-        this.shelfLifeDaysWip = (queryResult[91] != null) ? ((BigDecimal)queryResult[91]).longValue() : null;
-        this.temperatureControlledItem = (String)queryResult[92];
-        this.roomLifeMinutes = (queryResult[93] != null) ? ((BigDecimal)queryResult[93]).longValue() : null;
-        this.roomLifeWarningMinutes = (queryResult[94] != null) ? ((BigDecimal)queryResult[94]).longValue() : null;
-        this.minimumWarmupMinutes = (queryResult[95] != null) ? ((BigDecimal)queryResult[95]).longValue() : null;
-        this.requalificationLimit = (queryResult[96] != null) ? ((BigDecimal)queryResult[96]).longValue() : null;
-        this.cureType = (String)queryResult[97];
-        this.planningApprovalType = (String)queryResult[98];
-        this.manufacturingPlanRequired = (String)queryResult[99];
-        this.traceByInventoryItemNumber = (String)queryResult[100];
-        this.coolerLifeMinutes = (queryResult[101] != null) ? ((BigDecimal)queryResult[101]).longValue() : null;
-        this.coolerLifeWarningMinutes = (queryResult[102] != null) ? ((BigDecimal)queryResult[102]).longValue() : null;
-        this.tcmOverConsumptionVld = (String)queryResult[103];
-        this.sendBuyerMatOverConsNotif = (String)queryResult[104];
-        this.requireManufactureDate = (String)queryResult[105];
-        this.warnDaysPastManufacture = (queryResult[106] != null) ? ((BigDecimal)queryResult[106]).longValue() : null;
-        this.suppressMatAllocToHost = (String)queryResult[107];
-        this.lifeLimitDays = (queryResult[108] != null) ? ((BigDecimal)queryResult[108]).longValue() : 0;
-        this.treatInventoryAsSingleItem = (String)queryResult[109];
-        this.intervalControlledItem = (String)queryResult[110];
-        this.availableForMtbfReporting = (String)queryResult[111];
-        this.matHandlingLifeMinutes = (queryResult[112] != null) ? ((BigDecimal)queryResult[112]).longValue() : null;
-        this.matHandlingLifeWarnMinutes = (queryResult[113] != null) ? ((BigDecimal)queryResult[113]).longValue() : null;
-        this.autoGenSnWorkOrder = (String)queryResult[114];
-        this.woSnSuffPattern = (String)queryResult[115];
-        this.shelfLifeCalcDateType = (String)queryResult[116];
-        this.storageLifeDays = (queryResult[117] != null) ? ((BigDecimal)queryResult[117]).longValue() : 0L;
-        this.handlingLifeMinutes = (queryResult[118] != null) ? ((BigDecimal)queryResult[118]).longValue() : null;
-        this.handlingLifeWarningMinutes = (queryResult[119] != null) ? ((BigDecimal)queryResult[119]).longValue() : null;
+        this.shelfLifeWarningDays = (queryResult[91] != null) ? ((BigDecimal)queryResult[91]).longValue() : null;
+        this.shelfLifeDaysWip = (queryResult[92] != null) ? ((BigDecimal)queryResult[92]).longValue() : null;
+        this.temperatureControlledItem = (String)queryResult[93];
+        this.roomLifeMinutes = (queryResult[94] != null) ? ((BigDecimal)queryResult[94]).longValue() : null;
+        this.roomLifeWarningMinutes = (queryResult[95] != null) ? ((BigDecimal)queryResult[95]).longValue() : null;
+        this.minimumWarmupMinutes = (queryResult[96] != null) ? ((BigDecimal)queryResult[96]).longValue() : null;
+        this.requalificationLimit = (queryResult[97] != null) ? ((BigDecimal)queryResult[97]).longValue() : null;
+        this.cureType = (String)queryResult[98];
+        this.planningApprovalType = (String)queryResult[99];
+        this.manufacturingPlanRequired = (String)queryResult[100];
+        this.traceByInventoryItemNumber = (String)queryResult[101];
+        this.coolerLifeMinutes = (queryResult[102] != null) ? ((BigDecimal)queryResult[102]).longValue() : null;
+        this.coolerLifeWarningMinutes = (queryResult[103] != null) ? ((BigDecimal)queryResult[103]).longValue() : null;
+        this.tcmOverConsumptionVld = (String)queryResult[104];
+        this.sendBuyerMatOverConsNotif = (String)queryResult[105];
+        this.requireManufactureDate = (String)queryResult[106];
+        this.warnDaysPastManufacture = (queryResult[107] != null) ? ((BigDecimal)queryResult[107]).longValue() : null;
+        this.suppressMatAllocToHost = (String)queryResult[108];
+        this.lifeLimitDays = (queryResult[109] != null) ? ((BigDecimal)queryResult[109]).longValue() : 0;
+        this.treatInventoryAsSingleItem = (String)queryResult[110];
+        this.intervalControlledItem = (String)queryResult[111];
+        this.availableForMtbfReporting = (String)queryResult[112];
+        this.matHandlingLifeMinutes = (queryResult[113] != null) ? ((BigDecimal)queryResult[113]).longValue() : null;
+        this.matHandlingLifeWarnMinutes = (queryResult[114] != null) ? ((BigDecimal)queryResult[114]).longValue() : null;
+        this.autoGenSnWorkOrder = (String)queryResult[115];
+        this.woSnSuffPattern = (String)queryResult[116];
+        this.shelfLifeCalcDateType = (String)queryResult[117];
+        this.storageLifeDays = (queryResult[118] != null) ? ((BigDecimal)queryResult[118]).longValue() : 0L;
+        this.handlingLifeMinutes = (queryResult[119] != null) ? ((BigDecimal)queryResult[119]).longValue() : null;
+        this.handlingLifeWarningMinutes = (queryResult[120] != null) ? ((BigDecimal)queryResult[120]).longValue() : null;
 
         // non db, fixed value (for now)
         this.modelLoginId = "xxx";
@@ -1303,5 +1305,13 @@ public class GetItemMasterQueryResponseObject {
 
     public void setHandlingLifeWarningMinutes(Long handlingLifeWarningMinutes) {
         this.handlingLifeWarningMinutes = handlingLifeWarningMinutes;
+    }
+
+    public String getPartType() {
+        return partType;
+    }
+
+    public void setPartType(String partType) {
+        this.partType = partType;
     }
 }
