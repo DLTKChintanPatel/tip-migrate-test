@@ -6,17 +6,13 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { MdPwadmin } from "src/sm_client/app/common/dataservice/domain/mdPwadmin.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { MasterDataModuleService } from "./masterDataModule.service";
+import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
+import { MdPwadminResponseDTO } from "src/sm_client/app/common/dataservice/dto/mdPwadminResponseDTO.model";
 
-export type mdPwadminBooleanKeys = 'allowApprovalOverride' |
-    'alwAddRequirement' |
-    'alwEditWorkOrder' |
-    'mdPwadminPk';
+export type mdPwadminBooleanKeys = 'alwManageHostRouting';
 
 export interface mdPwadminExtended extends Omit<MdPwadmin, mdPwadminBooleanKeys> {
-    allowApprovalOverride?: boolean | string;
-    alwAddRequirement?: boolean | string;
-    alwEditWorkOrder?: boolean | string;
-    mdPwadminPk?: boolean | string | number;
+    alwManageHostRouting?: boolean | string;
 }
 
 @Component({
@@ -52,7 +48,7 @@ export class MasterDataModuleComponent {
     
 
     initializeData(): void {
-        let params = {
+        let params: ModuleSetupRequestDTO = {
             "securityGroup":this. parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
             "moduleType": 'MD'
@@ -61,22 +57,18 @@ export class MasterDataModuleComponent {
         this.masterDataModuleService.getModuleSetupDataForMD(params).subscribe(data => {
             if (data) {
                 this.accessControl = data.mdPwadmin;
-                this.accessControl.alwAddRequirement = data.mdPwadmin.alwAddRequirement == 'T' ? true : false;
-                this.accessControl.allowApprovalOverride = data.mdPwadmin.allowApprovalOverride == 'T' ? true : false;
-                this.accessControl.alwEditWorkOrder = data.mdPwadmin.alwEditWorkOrder == 'T' ? true : false;
+                this.accessControl.alwManageHostRouting = data.mdPwadmin.alwManageHostRouting == 'T' ? true : false;
                 
             }
         });
     }
 
     performUpdate(): void {
-        let request: mdPwadminExtended = {};
-        request.alwAddRequirement = this.accessControl.alwAddRequirement == true ? 'T' : 'F';
-        request.allowApprovalOverride = this.accessControl.allowApprovalOverride == true ? 'T' : 'F';
-        request.alwEditWorkOrder = this.accessControl.alwEditWorkOrder == true ? 'T' : 'F';
-        request.mdPwadminPk = this.accessControl.mdPwadminPk;
-        let params = {
-            "mdPwadmin": request,
+        let params: MdPwadminResponseDTO = {
+            "mdPwadmin": {
+                "mdPwadminPk": this.accessControl.mdPwadminPk,
+                "alwManageHostRouting": this.accessControl.alwManageHostRouting == true ? 'T' : 'F',
+            },
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit
         };

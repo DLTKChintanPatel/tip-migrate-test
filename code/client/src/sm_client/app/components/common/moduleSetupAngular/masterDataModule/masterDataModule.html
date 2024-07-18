@@ -12,42 +12,15 @@
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{ vari[0].MANUFACTURING_PLAN }}</h5>
+                <h5 class="modal-title text-center">{{ vari[0].MASTER_DATA_SETUP }}</h5>
             </div>
             <div class="modal-body module-setup" *ngIf='accessControl'>
                 <div class="row equal-margin">
-                    <label>
-                        <dx-check-box id='masterDataModuleCheckbox1'
-                            [(value)]='accessControl.alwEditWorkOrder'
-                            [disabled]="viewOnlyUser"
-                        ></dx-check-box>
-                        {{ vari[0].ALLOW_USER_TO_MODIFY_WORK_ORDER_OPERATIONS_FROM_THE_WORK_INSTRUCTION_MENU_SCREEN }}
-                    </label>
-                </div>
-                <div class="row equal-margin">
-                    <div class="col-md-12">
-                        <fieldset class="scheduler-border">
-                            <legend class="scheduler-border"><b> {{vari[0].APPROVALS_TAB}} </b></legend>
-                            <div class="row equal-margin">
-                                <label>
-                                    <dx-check-box id='masterDataModuleCheckbox2'
-                                        [(value)]='accessControl.alwAddRequirement'
-                                        [disabled]="viewOnlyUser"
-                                    ></dx-check-box>
-                                    {{ vari[0].ALLOW_REQUIREMENTS_TO_BE_ADDED }}
-                                </label>
-                            </div>
-                            <div class="row equal-margin">
-                                <label>
-                                    <dx-check-box id='masterDataModuleCheckbox3'
-                                        [(value)]='accessControl.allowApprovalOverride'
-                                        [disabled]="viewOnlyUser"
-                                    ></dx-check-box>
-                                    {{ vari[0].ALLOW_APPROVAL_OVERRIDE_TO_MARK_AS_NOT_APPLICABLE }}
-                                </label>
-                            </div>
-                        </fieldset>
-                    </div>
+                    <dx-check-box id='alwManageHostRoutings'
+                        [(value)]='accessControl.alwManageHostRouting'
+                        [disabled]="viewOnlyUser"
+                    ></dx-check-box>
+                    <label for="alwManageHostRoutings">{{ vari[0].ALLOW_USER_TO_MANAGE_HOST_ROUTINGS }}</label>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-6 text-right">
