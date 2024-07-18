@@ -173,4 +173,5 @@ export interface BusinessUnitDTO extends BaseDTO{
     escLimitExcContact?: string;
     suppHostOrderForCompleted?: string;
     suppHostOrderForWip?: string;
+    createOutboundHostRoutingRecords?: string;
 }
