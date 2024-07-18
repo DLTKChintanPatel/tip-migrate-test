@@ -5065,7 +5065,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     "       from (select TRANSACTION_ID " +
                     "             from APPS.RCV_TRANSACTIONS RCV2 " +
                     "             where PO_HEADER_ID = :poHeaderId " +
-                    "             order by RCV2.CREATION_DATE ASC) RNLU) RNV " +
+                    "             order by RCV2.CREATION_DATE ASC, RCV2.TRANSACTION_ID ASC) RNLU) RNV " +
                     " where RNV.TRANSACTION_ID = :hostOrderNumber ");
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("poHeaderId", poHeaderId);
