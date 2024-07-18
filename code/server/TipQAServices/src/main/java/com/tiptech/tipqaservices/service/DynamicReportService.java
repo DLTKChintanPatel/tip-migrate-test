@@ -64,7 +64,7 @@ public class DynamicReportService {
                 AbstractColumn columnBuilder = ColumnBuilder.getNew()
                         .setColumnProperty(column, String.class.getName())
                         .setTitle(column)
-                        .setWidth(130)
+                        .setWidth(100)
                         .setStyle(rowStyle)
                         .setHeaderStyle(rowStyle)
                         .build();
