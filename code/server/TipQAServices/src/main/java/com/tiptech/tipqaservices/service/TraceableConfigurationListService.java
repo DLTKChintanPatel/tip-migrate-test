@@ -468,7 +468,7 @@ public class TraceableConfigurationListService {
         }
         if (!gSerialAssignRecords.isEmpty()) {
             foundSn = true;
-            SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getPartNumber(), req.getSerialNumber());
+            SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getPartNumber(), req.getSerialNumber(), false);
             if (!isNull(snUpperLevel) && !isNullorEmpty(snUpperLevel.getUlLotCode())) {
                 lotCodes.add(snUpperLevel.getUlLotCode());
             }
@@ -523,7 +523,7 @@ public class TraceableConfigurationListService {
                 currentList.remove(item);
                 if (!prevSet.contains(item)) {
                     prevSet.add(item);
-                    snUpperLevel = itemDAO.getSnUpperLevel(session, item.getRight(), item.getLeft(), item.getMiddle());
+                    snUpperLevel = itemDAO.getSnUpperLevel(session, item.getRight(), item.getLeft(), item.getMiddle(), false);
                     if (!isNull(snUpperLevel)) {
                         lowerLevels = itemDAO.getSnLowerLevel(session, req.getBusinessUnit(), snUpperLevel.getUlsn(), snUpperLevel.getUlRev(), businessUnitList, null);
                         SnUpperLevel newSnUpperLevel = new SnUpperLevel();
