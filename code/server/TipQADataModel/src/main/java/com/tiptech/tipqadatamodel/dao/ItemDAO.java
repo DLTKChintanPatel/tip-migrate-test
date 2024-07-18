@@ -92,17 +92,22 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber) throws Exception {
-        return getSnUpperLevel(sessionFactory.getCurrentSession(), businessUnit, partNumber, serialNumber);
+    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber, Boolean includeInactive) throws Exception {
+        return getSnUpperLevel(sessionFactory.getCurrentSession(), businessUnit, partNumber, serialNumber, includeInactive);
     }
 
-    public SnUpperLevel getSnUpperLevel(Session session, String businessUnit, String partNumber, String serialNumber) throws Exception {
+    public SnUpperLevel getSnUpperLevel(Session session, String businessUnit, String partNumber, String serialNumber, Boolean includeInactive) throws Exception {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber",partNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "ulSerialNumber", serialNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus","A"));
+        List<String> status = new ArrayList<>();
+        status.add("A");
+        if(includeInactive) {
+            status.add( "D");
+        }
+        conditions.add(new QueryCondition(ConditionType.IN, "RStatus", status));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "ulRev"));
         List<SnUpperLevel> snUpperLevelList = queryList(SnUpperLevel.class, conditions, orderConditions,session, 1);
         if(snUpperLevelList != null && snUpperLevelList.size() > 0 ) {
@@ -1309,7 +1314,7 @@ public class ItemDAO extends BaseDAO {
     public PartNumberResponseDTO getPartNumByPO(List<String> businessUnitList, String poNumber, long poLine, long releaseNum, String supplierNumber){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
-        sql.append("SELECT RI.PO_NUMBER, RI.PO_LINE, RI.BUSINESS_UNIT, RI.PART_NUMBER, RI.MFG_PART_NUMBER, GI.PART_DESC, GI.COMM_REF_NUM, GI.PART_REVISION, GI.MSL_LEVEL, GI.PART_BUYER, GI.TRACE_BY_HEAT_CODE, GI.TRACE_BY_DATE_CODE, GI.TRACE_BY_LOT_CODE, GI.TRACE_BY_SERIAL_NUMBER, GI.MODEL_NUMBER, GI.PART_CRITICALITY_CODE, RI.SUPPLIER, RI.SITE_CODE  ");
+        sql.append("SELECT RI.PO_NUMBER, RI.PO_LINE, RI.BUSINESS_UNIT, RI.PART_NUMBER, RI.MFG_PART_NUMBER, GI.PART_DESC, GI.COMM_REF_NUM, RI.PART_REVISION, GI.MSL_LEVEL, GI.PART_BUYER, GI.TRACE_BY_HEAT_CODE, GI.TRACE_BY_DATE_CODE, GI.TRACE_BY_LOT_CODE, GI.TRACE_BY_SERIAL_NUMBER, GI.MODEL_NUMBER, GI.PART_CRITICALITY_CODE, RI.SUPPLIER, RI.SITE_CODE  ");
         sql.append("FROM RI_PO_LINE_ITEM RI ");
         sql.append("LEFT JOIN G_ITEM_MASTER GI ON RI.PART_NUMBER = GI.PART_NUMBER AND GI.BUSINESS_UNIT IN (:businessUnitList) AND GI.R_STATUS = :rStatus ");
         sql.append("WHERE RI.PO_NUMBER = :poNumber ");
