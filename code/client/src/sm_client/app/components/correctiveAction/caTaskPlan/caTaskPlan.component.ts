@@ -14,7 +14,7 @@ import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMe
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { isNullOrEmpty, objectIsEmpty } from "../../../utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from "../../../utils/objectUtils";
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { CaTaskPlanTemplateResponseDTO } from "../../../common/dataservice/dto/CaTaskPlanTemplateResponseDTO.model";
@@ -201,20 +201,46 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 		if (this.recordIsViewOnly == false &&
 			((this.caRecord.caStatus == 'CLS' || this.caRecord.caStatus == 'VD' || this.caRecord.caStatus == 'WA')
-				|| (this.caPwadmin.alwEditTaskPlanFlw === "F" && this.caRecord.caStatus === "WFL")
 				|| (this.caPwadmin.allowTaskPlanWca === "F" && this.caRecord.caStatus === "WCA")
 			)) {
 			this.recordIsViewOnly = true;
-			if(this.caPwadmin.alwEditTaskPlanFlw === "F" && this.caRecord.caStatus === "WFL"){
-				this.canCompleteReopen = true;
-				this.gridCanEdit = false;
-			}else{
-				this.canCompleteReopen = false;
-			}
+			// if(this.caPwadmin.alwEditTaskPlanFlw === "F" && this.caRecord.caStatus === "WFL"){
+			// 	this.canCompleteReopen = true;
+			// 	this.gridCanEdit = false;
+			// }else{
+			// 	this.canCompleteReopen = false;
+			// }
+			this.canCompleteReopen = false;
 			this.canAddFollowupComments = false;
 			this.followUpAttachSettings.isViewOnly = true;
 		}
 
+		if(this.caPwadmin.allowTaskPlanWca === "T" && this.caRecord.caStatus === "WCA" && this.caTaskPlanGridData && this.caTaskPlanGridData.length > 0)
+		{
+			this.canAddFollowupComments = true;
+			this.followUpAttachSettings.isViewOnly = false;
+		}
+
+		if (this.caRecord.caStatus === "WFL" && this.caTaskPlanGridData && this.caTaskPlanGridData.length > 0){
+			this.canCompleteReopen = true;
+			if(this.caPwadmin.alwEditTaskPlanFlw === "F"){
+				this.gridCanEdit = false;
+			}else if(this.caPwadmin.alwEditTaskPlanFlw === "T"){
+				this.gridCanEdit = true;
+			}
+			this.canAddFollowupComments = true;
+			this.followUpAttachSettings.isViewOnly = false;
+		}else if(isNullOrUndefined(this.caTaskPlanGridData)){
+			this.canCompleteReopen = false;
+			this.canAddFollowupComments = false;
+			this.followUpAttachSettings.isViewOnly = true;
+			this.canEditTextBox = false;
+		}
+
+		this.caTaskPlanGrid.getGridInstance().repaint();
+		console.log("ngAfterView follow up comments", this.canAddFollowupComments);
+		console.log("ngAfterView follow up attachment",this.followUpAttachSettings.isViewOnly);
+		console.log("gridCanEdit ===>", this.gridCanEdit);
         this.setEditorConfigForTaskPlan();
 		this.setEditorConfigForFollowUpText();
 	}
@@ -274,7 +300,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			"viewingDoc": false
 		};
 		this.followUpAttachSettings = {
-			"isViewOnly": (this.screenReadOnly || this.caRecord.caStatus !== 'WFL') ? true : false,
+			"isViewOnly": (this.screenReadOnly) ? true : false,
 			"moduleType": "CA",
 			"canInsertAttachment": true,
 			"maxAttachmentSize": 0,
@@ -396,8 +422,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			//On grid data update this event is getting fired with null selected data
 			if (e.selectedRowsData.length > 0) {
 				this.capaAttachSettings.isViewOnly = (this.screenReadOnly || this.caRecord.caStatus !== 'WCA') ? true : false;
-				this.followUpAttachSettings.isViewOnly = (this.screenReadOnly || this.caRecord.caStatus !== 'WFL') ? true : false;
+				this.followUpAttachSettings.isViewOnly = (this.screenReadOnly || (this.caRecord.caStatus !== 'WFL' && this.caRecord.caStatus !== 'WCA')) ? true : false;
 				this.canEditTextBox = true;
+				this.canAddFollowupComments = true;
 				let currentRow = e.component.getRowIndexByKey(e.selectedRowsData[0]);
 				if ((this.selectedRowIndex !== currentRow) && (currentRow != -1)) {
 					e.component.saveEditData().then(() => {
@@ -436,6 +463,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				this.taskPlanText = "";
 				this.followupText = "";
 				this.selectedRowIndex = -1;
+				this.canAddFollowupComments = false;
 			}
 		};
 		gridConfig.onRowRemoved = (e) => {
@@ -694,8 +722,13 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			this.canAddFollowupComments = false;
 			this.followUpAttachSettings.isViewOnly = true;
 		}
+		
 		if (this.caPwadmin.alwEditTaskPlanFlw === "F" && this.caRecord.caStatus === "WFL") {
 			this.gridCanEdit = false;
+		}
+		if(this.caRecord.caStatus === "WFL"){
+			this.canAddFollowupComments = true;
+			this.followUpAttachSettings.isViewOnly = false;
 		}
 		if (this.caRecord.caStatus !== "WFL" && this.caRecord.caStatus !== "WCA") { // Badri sent email to fix in NC and CA on WA status
 			this.canCompleteReopen = false;
@@ -703,6 +736,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			this.followUpAttachSettings.isViewOnly = true;
 			this.gridCanEdit = false;
 		}
+
+		console.log("Follow up comments", this.canAddFollowupComments);
+		console.log("follow up attachment settings", this.followUpAttachSettings.isViewOnly);
 
 		// if (this.gridCanEdit) {
 		//     //Lock the record
