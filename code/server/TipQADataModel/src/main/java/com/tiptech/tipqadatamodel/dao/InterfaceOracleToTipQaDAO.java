@@ -4080,7 +4080,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
 
                     if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
-                        Boolean viewVersionMatchDeletionView = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, deletionViewName);
+                        Boolean viewVersionMatchDeletionView = isViewVersionMatch(sessionFactoryORA, deletionViewName, lastRan, agentInfo, manifestViewVersion);
                         if (!viewVersionMatchDeletionView) {
                             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing agent Warning: " + deletionViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
                         }
@@ -5065,7 +5065,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     "       from (select TRANSACTION_ID " +
                     "             from APPS.RCV_TRANSACTIONS RCV2 " +
                     "             where PO_HEADER_ID = :poHeaderId " +
-                    "             order by RCV2.CREATION_DATE ASC) RNLU) RNV " +
+                    "             order by RCV2.CREATION_DATE ASC, RCV2.TRANSACTION_ID ASC) RNLU) RNV " +
                     " where RNV.TRANSACTION_ID = :hostOrderNumber ");
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("poHeaderId", poHeaderId);

@@ -3221,7 +3221,11 @@ public class NonconformanceService {
         String newNcRev = StringHelper.IncRevLetter(fetched.getNcRev());
         fetched.setNcStatus(newNcStatus);
         fetched.setNcRev(newNcRev);
-        fetched.setPartExtendedCost(fetched.getNcQtyNc().multiply(fetched.getNcPnCost()));
+        BigDecimal partExtendedCost = BigDecimal.ZERO;
+        if (fetched.getNcPnCost() != null && fetched.getNcQtyNc() != null) {
+            partExtendedCost = fetched.getNcPnCost().multiply(fetched.getNcQtyNc());
+        }
+        fetched.setPartExtendedCost(partExtendedCost);
         String whoResp = null;
 
 
@@ -3881,7 +3885,7 @@ public class NonconformanceService {
             // only call if list not empty
             List<NcTypeExtDTO> ncTypeList;
             if (!ncTypesToCreate.isEmpty()) {
-                ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList, modLinkFrom, request.getTypeSrClass(), viewAllowedNCTypes);
+                ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList, modLinkFrom, request.getTypeSrClass(), viewAllowedNCTypes, request.getTypeCode());
             } else {
                 ncTypeList = new ArrayList<>();
             }

@@ -32,6 +32,7 @@ import { TipSfeMultiOpClockComponent } from './components/common/tipSfeMultiOpCl
 import { DomSanitizer } from "@angular/platform-browser";
 import { MasterBUDTO } from './common/dataservice/dto/masterBUDTO.model';
 import { BusinessUnitComponent } from './common/html/admin/businessUnit.component';
+import { MESSAGE_DIALOG_BOX } from './components/common/enums-angular';
 
  let context1: AppComponent;
 @Component({
@@ -1042,8 +1043,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.angularDataService.getUserFromServerWhenChangeBusinessUnit(buObj).pipe(map(response => response.body)).subscribe(result => {
             // console.log("NEW User Data", result.data);
             if (result.message) {
-                // angular.element("#selectBU").modal("hide");
-                // angular.element("#buChangeFailed").modal("hide");
+                this.messageDialogBoxService.show(result.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.angularDataService.getUser().setUserData(result);
                 this.openedModules = [];

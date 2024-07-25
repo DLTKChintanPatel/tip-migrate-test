@@ -4559,6 +4559,7 @@ public class InterfaceToTipQaDataService {
                     }
 
                     GWorkOrders baseWorkOrder = workOrderDAO.getGWorkOrder(transTmp.getWorkOrder(), transTmp.getBusinessUnit());
+                    GWorkOrderType baseWorkOrderType = workOrderDAO.getWorkOrderType(baseWorkOrder.getWorkOrderType(), buList);
                     partRev = !isNull(baseWorkOrder) && !isNullorEmpty(baseWorkOrder.getPartRevision()) ? baseWorkOrder.getPartRevision() : snSetup.getSubstPartRev();
 
                     if(!isNullorEmpty(transTmp.getLotCode())
@@ -4571,7 +4572,7 @@ public class InterfaceToTipQaDataService {
                     }
 
                     lotQty = BigDecimal.ONE;
-                    if ("T".equals(transTmp.getCreateConfiguration())) {
+                    if ("T".equals(transTmp.getCreateConfiguration())  && (isNull(baseWorkOrderType) || !"T".equals(baseWorkOrderType.getSuppressAutoCreateTc()))) {
                         Boolean hasCreatedTraceableConfig = false;
                         Map<String, Object> woInfo = stgWorkOrderDAO.getWoInfoForWoProcessSn(businessUnit,
                                 transTmp.getWorkOrder(), transTmp.getSerialnum(), transTmp.getPartNumber(), partRev);
@@ -4594,11 +4595,11 @@ public class InterfaceToTipQaDataService {
                                         "DOES_CONFIG_EXIST")).intValue() : 0;
                             }
                             if (configExist > 0) {
+                                SnUpperLevel duplicateConfig = itemDAO.getSnUpperLevel(transTmp.getBusinessUnit(),transTmp.getPartNumber(), transTmp.getSerialnum(), true);
                                 agentLog.addNextAgentLog(agentInfo, logId,
                                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format(
-                                                "This serial number <%s> is already part of either an active or " +
-                                                 "inactive Configuration",
-                                                transTmp.getSerialnum()), logs);
+                                                "Duplicate Traceable Configuration exist for Part Number %s, Work Order %s, for Serial Number %s",
+                                                duplicateConfig.getUlPartNumber(),duplicateConfig.getWorkOrder(),duplicateConfig.getUlSerialNumber()), logs);
                                 response = changeStgSerialAssignRStatus(transTmp, logId, agentInfo, logs, false);
                                 continue;
                             }
@@ -5335,13 +5336,12 @@ public class InterfaceToTipQaDataService {
                             srPartNumberStatus = new SrPartNumberStatus();
                             isNewSrPartNumber = true;
                         }
-
+                        asl.setSupplierStatus(asl.getStatus());
                         applyOverwriteSettings(logId, agentInfo, asl, srPartNumberStatus, isNewSrPartNumber,
                                 new HashMap<>(), null);
 
 
                         srPartNumberStatus.setHostLastImportDate(asl.getHostImportedAt());
-                        srPartNumberStatus.setSupplierStatus(asl.getStatus());
                         srPartNumberStatus.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         srPartNumberStatus.setDateModified(dateUtils.getDateTime());
 
@@ -7507,7 +7507,13 @@ public class InterfaceToTipQaDataService {
                 riTransact.setReceiverNum(stgSerialNum.getReceiverNum());
 
                 if (isNewRecord || !isNull(stgSerialNum.getAction())) {
-                    riTransact.setAction(stgSerialNum.getAction());
+                    // set the action to "A" if receiver is to be autocompleted, stgSerialNum action is "O" or null
+                    // otherwise, set whatever stgSerialNum has.
+                    if("F".equals(receiver.getInspRequired()) && (isNull(stgSerialNum.getAction()) || "O".equals(stgSerialNum.getAction()))){
+                        riTransact.setAction("A");
+                    } else {
+                        riTransact.setAction(stgSerialNum.getAction());
+                    }
                 }
                 if (isNewRecord || !isNull(stgSerialNum.getQuantity())) {
                     riTransact.setQtySn(stgSerialNum.getQuantity());

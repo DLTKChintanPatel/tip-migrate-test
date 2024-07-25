@@ -7929,7 +7929,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         gridConfig.columns = self.shopFloorExecutionService.getMaterialExpirViewOverrideGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.scrolling.mode = 'standard';
+        gridConfig.scrolling = {
+            "mode": 'none',
+            "showScrollbar" : 'always'
+        };
         gridConfig.height = 200;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady - getMaterialExpirViewOverrideGridConfig');
@@ -8144,7 +8147,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         gridConfig['columns'] = this.shopFloorExecutionService.getDefaultColumnsForPieceLevelDataSegments(this.vari[0]);
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.gridcanedit,
+            "allowUpdating": this.pieceLevelElementsGridCanEdit,
         };
         gridConfig['stateStoring'] = {
             "enabled":       true,
