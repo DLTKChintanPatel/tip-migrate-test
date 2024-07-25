@@ -27,6 +27,8 @@ import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -544,7 +546,8 @@ public class ChangeManagementDAO extends BaseDAO{
         sql.append(" CM_RECORD.CM_PN, \n");
         sql.append(" CM_RECORD.CM_SUPPLIER, \n");
         sql.append(" CM_RECORD.BUSINESS_UNIT, \n");
-        sql.append(" CM_RECORD.CM_STATUS \n");
+        sql.append(" CM_RECORD.CM_STATUS, \n");
+        sql.append(" CM_RECORD.CMSN \n");
         sql.append("FROM CM_RECORD \n");
         sql.append("    LEFT JOIN CM_TYPE_HIST ON (CM_RECORD.TYPE_REV = CM_TYPE_HIST.TYPE_REV) \n");
         sql.append("    AND (CM_RECORD.CM_TYPE = CM_TYPE_HIST.TYPE) \n");
@@ -625,6 +628,7 @@ public class ChangeManagementDAO extends BaseDAO{
             changeManagement.setCmSupplier((String) item[5]);
             changeManagement.setBusinessUnit((String) item[6]);
             changeManagement.setCmStatus((String) item[7]);
+            changeManagement.setCmsn((BigDecimal) item[8]);
             response.add(changeManagement);
         }
         return response;
