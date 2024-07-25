@@ -20,6 +20,7 @@ import DevExpress from "devextreme/bundles/dx.all";
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { isNullOrUndefined } from '../../../../utils/objectUtils';
 
 @Component({
 	selector: 'operation-code-list',
@@ -257,6 +258,11 @@ export class OperationCodeListComponent extends BaseComponentController implemen
                         && row.planNumber == self.domain.currentSelectedOperationRecord.planNumber
                         && row.planRevision == self.domain.currentSelectedOperationRecord.planRevision);
                 self.domain.commonOperationCheckbox = self.domain.currentSelectedOperationRecord.commonOperation == 'T' ? true : false;
+            } else if (!isNullOrUndefined(this.domain.currentSelectedOperationRecord)) {
+                self.domain.currentRecordIndex = 0;
+                self.domain.currentSelectedOperationRecord = lodash.cloneDeep(self.domain.currentOperationCodeGridResults[0]);
+                self.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T';
+                self.changeSelectedRow();
             } else {
                 self.clearGridSelection();
             }
