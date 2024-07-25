@@ -5740,7 +5740,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncRecord.ncFactoryCode = selectedRow.factoryCode;
                 this.locationFactoryWorkCenterChanged();
             }
-            this.updateSiteCode();
+            if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0)) {
+                this.lookUpPO();
+            } else {
+                this.updateSiteCode();
+            }
             this.loadPartNumberDetails(this.ncRecord.ncPn);
             this.dataModified();
         } else {
@@ -5786,7 +5790,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         this.ncRecord.ncFactoryCode = receiverData.factoryCode;
                         this.locationFactoryWorkCenterChanged();
                     }
-                    this.updateSiteCode();
+                    if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0)) {
+                        this.lookUpPO();
+                    } else {
+                        this.updateSiteCode();
+                    }
                     this.loadPartNumberDetails(this.ncRecord.ncPn);
                 }
             } );

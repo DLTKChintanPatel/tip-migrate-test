@@ -2230,14 +2230,14 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         super.valueChanged();
     }
 
-    updateSiteCode() {
+    updateSiteCode(hasSiteCode = false) {
         if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
             this.domain.modifiedRiIdentRec.riRecord.siteCodeList = [];
-            this.validateSupplierAndGetSiteCodes();
+            this.validateSupplierAndGetSiteCodes(hasSiteCode);
         }
     }
 
-    validateSupplierAndGetSiteCodes() {
+    validateSupplierAndGetSiteCodes(hasSiteCode = false) {
         if (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.supplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
@@ -2245,11 +2245,13 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             };
             this.riMaintenanceIdentificationService.getSupplierName(params).subscribe(data => {
                 this.domain.modifiedRiIdentRec.riRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-                if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList.length === 1) {
-                    this.domain.modifiedRiIdentRec.riRecord.siteCode = this.domain.modifiedRiIdentRec.riRecord.siteCodeList[0];
-                } else if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList && this.domain.modifiedRiIdentRec.riRecord.siteCode && this.domain.modifiedRiIdentRec.riRecord.siteCodeList.indexOf(this.domain.modifiedRiIdentRec.riRecord.siteCode) < 0) {
-                    this.domain.modifiedRiIdentRec.riRecord.siteCode = "";
-                }
+                if (!hasSiteCode) {
+                    if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList.length === 1) {
+                        this.domain.modifiedRiIdentRec.riRecord.siteCode = this.domain.modifiedRiIdentRec.riRecord.siteCodeList[0];
+                    } else if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList && this.domain.modifiedRiIdentRec.riRecord.siteCode && this.domain.modifiedRiIdentRec.riRecord.siteCodeList.indexOf(this.domain.modifiedRiIdentRec.riRecord.siteCode) < 0) {
+                        this.domain.modifiedRiIdentRec.riRecord.siteCode = "";
+                    }
+                } 
                 this.domain.modifiedRiIdentRec.vname = data.supplierName;
                 this.domain.modifiedRiIdentRec.riRecord.siteCodeList.sort();
             });
@@ -2839,7 +2841,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.domain.modifiedRiIdentRec.riRecord.partNumber = selectedRow[0].partNumber;
         this.domain.modifiedRiIdentRec.riRecord.supplier = selectedRow[0].supplier;
         this.domain.modifiedRiIdentRec.riRecord.partRevision = selectedRow[0].partRevision;
-        this.updateSiteCode();
+        this.domain.modifiedRiIdentRec.riRecord.siteCode = selectedRow[0].siteCode;
+        this.updateSiteCode(this.domain.modifiedRiIdentRec.riRecord.siteCode != null);
         this.valueChanged();
     }
 
@@ -2861,6 +2864,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                                 this.domain.modifiedRiIdentRec.riRecord.partNumber = data.partNumber;
                                 this.domain.modifiedRiIdentRec.riRecord.supplier = data.supplier;
                                 this.domain.modifiedRiIdentRec.riRecord.partRevision = data.partRevision;
+                                this.domain.modifiedRiIdentRec.riRecord.siteCode = data.siteCode;
+                                this.updateSiteCode(data.siteCode != null);
                             }
                         }
                     });
