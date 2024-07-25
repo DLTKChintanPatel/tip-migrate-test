@@ -1546,16 +1546,6 @@ public class CorrectiveActionService extends BaseDAO {
                     if(request.getInitialLinkedDocuments() != null) {
                         for(int i=0; i < request.getInitialLinkedDocuments().size(); i++) {
                             CaLinkedDocumentsRequestDTO linkedDocumentFromRequest = request.getInitialLinkedDocuments().get(i);
-//                            if("AM".equals(linkedDocumentFromRequest.getModLinkFrom())) {
-//                                linkedDocumentFromRequest.setModLinkSn(Long.valueOf(linkedDocumentFromRequest.getModLinkNum()));
-//                            } else if ("CM".equals(linkedDocumentFromRequest.getModLinkFrom())){
-//                                linkedDocumentFromRequest.setModLinkSn(utilService.processReordNumString(linkedDocumentFromRequest.getModLinkNum()));
-//                            } else {
-//                                if(!isNullorEmpty(linkedDocumentFromRequest.getModLinkNum())) {
-//                                    long paddedCasn = Long.valueOf(linkedDocumentFromRequest.getModLinkNum().substring(2));
-//                                    linkedDocumentFromRequest.setModLinkSn(paddedCasn);
-//                                }
-//                            }
                             linkedDocumentFromRequest.setCasn(caRecord.getCasn());
                             linkedDocumentFromRequest.setBusinessUnit(caRecord.getBusinessUnit());
                             CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
