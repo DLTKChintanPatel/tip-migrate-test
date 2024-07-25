@@ -100,12 +100,12 @@ public class ProcessCodeService {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<IpProcessToCrit> existingCriteria = criteriaDAO.getIpProcessToCritList(request.getProcessCode(), request.getCriteriaCode(), request.getWarehouse(), businessUnitList, request.getIpProcessToCritPk(), true);
         IpProcessToCritExt existingCriteriaExt = null;
-        if((request.isIsNew() && existingCriteria.size() > 0 )){
-            existingCriteriaExt = criteriaDAO.getIpProcessToCritExt(existingCriteria.get(0).getIpProcessToCritPk());
-            if(isNull(existingCriteriaExt) || StringHelper.isNullorEmpty(existingCriteriaExt.getRStatus()) || "A".equals(existingCriteriaExt.getRStatus())) {
-                response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
-                return response;
-            }
+        if((request.isIsNew() && existingCriteria.size() > 0 )
+                || (existingCriteria.size() > 0 && !StringHelper.isNullorEmpty(existingCriteria.get(0).getWarehouse())
+                && existingCriteria.get(0).getIpProcessToCritPk()!= request.getIpProcessToCritPk()) || existingCriteria.size() > 1){
+            response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
+            return response;
+
         }
         boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
         if(!critExists){
