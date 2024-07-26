@@ -596,8 +596,7 @@ public class SupplierPerformanceReportService {
                 siteCode = vendorList.get(i).getSiteCode();
             }
             SupplierAddressDTO supplierAddress = supplierPerformanceReportDAO.getSupplierAddressForReport(vendorList.get(i), siteCode, userInfo.getBusinessUnit());
-            String primaryInternalContact = supplierAddress.getDefaultInternalContact1();
-            AcIds  contactInfo = accessControlDAO.getLoginId(primaryInternalContact);
+            AcIds contactInfo = null;
             if(supplierAddress == null){
                 vendorList.get(i).setUseForPrinting(false);
             }else{
@@ -605,6 +604,8 @@ public class SupplierPerformanceReportService {
                 vendorList.get(i).setDestinationEmail(supplierAddress.getDestinationEmail());
                 supplierAddress.setSiteCode(vendorList.get(i).getSiteCode());
                 reportDtoList.get(i).setSupplierDetails(supplierAddress.toString());
+                String primaryInternalContact = supplierAddress.getDefaultInternalContact1();
+                contactInfo = accessControlDAO.getLoginId(primaryInternalContact);
             }
             reportDtoList.get(i).setSupplier(vendorList.get(i).getSupplier());
             reportDtoList.get(i).setSiteCode(vendorList.get(i).getSiteCode());

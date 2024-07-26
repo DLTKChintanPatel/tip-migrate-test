@@ -361,6 +361,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
         //TWJ-5875 -- inspection required needs to be set to read only on status C
         this.lookUpUIElementById.get('inspRequired').isReadOnly = this.domain.isFieldsReadOnly || this.domain.modifiedRiIdentRec.riRecord.inspStatus == "C";
+        this.lookUpUIElementById.get('receiptNumber').isReadOnly = this.domain.isFieldsReadOnly || this.domain.modifiedRiIdentRec.riRecord.hostMrpType !== "TIPQA";
     }
 
     activateTypeCodeSetup() {
@@ -984,6 +985,25 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "RECEIPT_LINE"
+            },
+            {
+                "id":                      "receiptNumber",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "RECEIPT_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              this.domain.isFieldsReadOnly,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
+                "ngChangeEvent":           this.valueChanged.bind(this),
+                "bindValue":               "receiptNum",
+                "maxlength":               20,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "RECEIPT_NUMBER"
             },
             {
                 "id":                      "lotQty",
