@@ -577,7 +577,9 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     this.performInspectionComplete(ignoreRequiredToolValidation);
                 }
             }).catch(err => { });
-        }   
+        } else {
+            this.performInspectionComplete(ignoreRequiredToolValidation);
+        }  
     }
 
     performInspectionComplete(ignoreRequiredToolValidation?: boolean){
