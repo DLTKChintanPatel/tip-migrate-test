@@ -524,6 +524,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             } else {
                 e.cancel = true;
             }
+
+            if(!isEditable) {
+                e.cancel = true;
+            }
         };
         gridConfig.onCellPrepared = (e) =>{
             if (e.rowType == "data") {
@@ -1535,6 +1539,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     return true;
                 }
 
+                isDisabled = !(datagrid.getSelectedRowsData()[0].isEditable) ? true : isDisabled;
                 isDisabled = this.isTaskInspectionComplete(datagrid.getSelectedRowsData()[0]) ? true: isDisabled;
 
                 if (isInstruction) {
@@ -1652,7 +1657,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     canEditAssignTo(data: NcTaskPlanExtended) {
-        return data.isEditable == true && this.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit;
+        return data.isEditable == true && this.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit && !this.isTaskInspectionComplete(data);
     }
 
     taskSequenceChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
