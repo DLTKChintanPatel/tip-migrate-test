@@ -37,6 +37,7 @@
 	<field name="launchExternalType" class="java.lang.String"/>
 	<field name="isWas" class="java.lang.String"/>
 	<field name="deleted" class="java.lang.Boolean"/>
+	<field name="dataSegmentTypeReportDTOList" class="java.util.ArrayList"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
@@ -54,9 +55,9 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="278" splitType="Prevent">
+		<band height="397" splitType="Prevent">
 			<rectangle>
-				<reportElement x="4" y="2" width="744" height="153" isPrintWhenDetailOverflows="true" uuid="5143daf8-58c0-4037-ad59-4ef238a1f4a4">
+				<reportElement x="4" y="2" width="744" height="276" isPrintWhenDetailOverflows="true" uuid="5143daf8-58c0-4037-ad59-4ef238a1f4a4">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 			</rectangle>
@@ -328,6 +329,18 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{isWas}]]></textFieldExpression>
 			</textField>
+			<subreport>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="210" width="741" height="28" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f0d0274a-3e7d-4677-aad5-f22b1af611b4"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{dataSegmentTypeReportDTOList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../dataSegmentTypeReports/DataSegmentTypeReport.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement positionType="Float" mode="Opaque" x="320" y="170" width="125" height="17" backcolor="#CCCCCC" uuid="bbf26d7a-513e-42b9-9e51-0f965a476da9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Shop Data Collection]]></text>
+			</staticText>
 		</band>
 	</detail>
 </jasperReport>

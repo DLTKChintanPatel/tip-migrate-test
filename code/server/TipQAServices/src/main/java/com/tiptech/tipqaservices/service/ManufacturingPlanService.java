@@ -3901,7 +3901,7 @@ public class ManufacturingPlanService {
                 convertOperationStepDataForMFGReport(routeOpStepData);
             }
 
-            if(isRoutingListData){
+            if(isRoutingListData == false){
                 for(GRouteOperationStepsDetailsDTO routeOperationStepsDetailsDTO : routeOpStepData){
                     //operationDAO.getOperation(step.getOperationCode(), req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
                     GOperation operation = operationDAO.getOperation(routeOperationStepsDetailsDTO.getOperationCode(),
