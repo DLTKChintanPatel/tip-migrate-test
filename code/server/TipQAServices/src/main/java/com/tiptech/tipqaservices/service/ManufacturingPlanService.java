@@ -24,14 +24,136 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
-import com.tiptech.tipqadatamodel.domain.*;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.CmRecord;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
+import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlanAudit;
+import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GOperationExt;
+import com.tiptech.tipqadatamodel.domain.GOperationHist;
+import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
+import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
+import com.tiptech.tipqadatamodel.domain.GPlanAppr;
+import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
+import com.tiptech.tipqadatamodel.domain.GPlanningApprovalType;
+import com.tiptech.tipqadatamodel.domain.GPlanningType;
+import com.tiptech.tipqadatamodel.domain.GRouteCode;
+import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
+import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
+import com.tiptech.tipqadatamodel.domain.GdProgramToLogin;
+import com.tiptech.tipqadatamodel.domain.GdProjectToLogin;
+import com.tiptech.tipqadatamodel.domain.OperationStepForFilter;
+import com.tiptech.tipqadatamodel.domain.SnCustomData;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.DataSegmentTypeReportDTO;
+import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
+import com.tiptech.tipqadatamodel.dto.GRouteOperationStepsDetailsDTO;
+import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
+import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
+import com.tiptech.tipqadatamodel.dto.PageHeaderInfoMfgPlanReportDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.SerialOperationStepRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepResultTextDTO;
+import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepModifiedResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import com.tiptech.tipqaservices.dto.*;
+import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.CancelChangeEventRequestDTO;
+import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.CancelPlanApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.CloneOperationCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.CopyStepsToWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateUpdatePlanApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
+import com.tiptech.tipqaservices.dto.GPlanApprListRequestDTO;
+import com.tiptech.tipqaservices.dto.GPlanApprListResponseDTO;
+import com.tiptech.tipqaservices.dto.GPlanningTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.GPlanningTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.GPlanningTypeResponseListDTO;
+import com.tiptech.tipqaservices.dto.GPlanningTypeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.GdProgramToLoginListRequestDTO;
+import com.tiptech.tipqaservices.dto.GdProgramToLoginListResponseDTO;
+import com.tiptech.tipqaservices.dto.GdProjectToLoginListRequestDTO;
+import com.tiptech.tipqaservices.dto.GdProjectToLoginListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetManufacturingPlanReportRequestDTO;
+import com.tiptech.tipqaservices.dto.GetRouteCodeByPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.LoadLayoutRequestDTO;
+import com.tiptech.tipqaservices.dto.LoadLayoutResponseDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailResponseDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanListRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanListResponseDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanReportApprovalDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanReportRouteDataDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.MfgOperationCodeForReportDTO;
+import com.tiptech.tipqaservices.dto.MfgOperationSkillDefectForReportDTO;
+import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
+import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
+import com.tiptech.tipqaservices.dto.SavePlanApprovalCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateGdProjectToLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
+import com.tiptech.tipqaservices.dto.SnSpecInstructionsReportDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataForAllBatchesResponseDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRequestDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
@@ -3969,26 +4091,9 @@ public class ManufacturingPlanService {
                                 .filter(elem -> elem.getElementId() == uiElement.get("id").asLong()).findFirst().orElse(null);
                         if (!isNull(customElement) && !"P".equals(customElement.getDataCaptureLevel())) {
                             SnCustomData customData = null;
-                                /*
-                                if (!isNull(customElementDataList.getCustomElementsData()) && !customElementDataList.getCustomElementsData().isEmpty()) {
-                                    customData = customElementDataList.getCustomElementsData().stream().
-                                            filter(element -> element.getElementId() == customElement.getElementId()
-                                                    && batchRecord.getBatchNumber().equals(element.getBatchNumber())).findAny().orElse(null);
-                                }
-
-                                List <SnAssetCustomData> assetCustomData = new ArrayList<>();
-                                if ("recordAsset".equals(customElement.getElementType()) && !isNull(customData)
-                                        && !isNull(customElementDataList.getAssetCustomData()) && !customElementDataList.getAssetCustomData().isEmpty()) {
-                                    SnCustomData finalCustomData = customData;
-                                    assetCustomData = customElementDataList.getAssetCustomData().stream().
-                                            filter(element -> finalCustomData.getSnCustomDataPk() == element.getSnCustomDataPk()).collect(Collectors.toList());
-                                }
-                                 */
-
                             TimeLapseOperationDataResponseDTO timeLapseOperationData = null;
                             if ("timeLapseEvent".equals(customElement.getElementType()) && !isNull(timeLapseDataList)
                                     && !isNull(timeLapseDataList.getTimeLapseOperationDataList()) && !timeLapseDataList.getTimeLapseOperationDataList().isEmpty()) {
-                                //timeLapseOperationData = timeLapseDataList.getTimeLapseOperationDataList();
                             }
                             dataSegmentTypesList.add(reportService.getFormattedCustomDataForReport(customElement, operationPkForTimeLapse,
                                     "shopData", customData, null, null, timeLapseOperationData, null));
