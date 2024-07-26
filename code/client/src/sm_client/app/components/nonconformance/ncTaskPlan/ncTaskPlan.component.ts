@@ -534,6 +534,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                             e.cancel = true;
                         }
                     }
+                } else {
+                    e.cancel = true;
                 }
             } else {
                 e.cancel = true;
