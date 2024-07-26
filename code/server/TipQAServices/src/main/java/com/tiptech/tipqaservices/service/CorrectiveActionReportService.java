@@ -730,7 +730,7 @@ public class CorrectiveActionReportService {
         //Multiple ncApprovalData
         if ("T".equals(reportType.getShowApprovals())) {
             parameters.put("caApprovalsDataSource", caApprovalRows);
-            parameters.put("caApprovalText", approvalData.getCaApprovalText());
+            parameters.put("caApprovalText", utilService.getMemoTextForReportDTO(approvalData.getCaApprovalText()));
             parameters.put("caApprovalAttachments", approvalData.getCaApprovalAttachments());
         }
         //
@@ -1413,10 +1413,12 @@ public class CorrectiveActionReportService {
                     new MemoRequestDTO("CA", "A",
                             isNull(caTaskPlan.getTaskPlanMtsn()) ? 0 : caTaskPlan.getTaskPlanMtsn()),
                     caRecord.getBusinessUnit(), false).getText()));
+            row.setFollowUpMemoText(utilService.getMemoTextForReportDTO(row.getTaskPlanText()));
             row.setFollowUpText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
                     new MemoRequestDTO("CA", "A",
                             isNull(caTaskPlan.getFollowupMtsn()) ? 0 : caTaskPlan.getFollowupMtsn()),
                     caRecord.getBusinessUnit(), false).getText()));
+            row.setFollowUpMemoText(utilService.getMemoTextForReportDTO(row.getFollowUpText()));
             //attachments
             if (!isNull(caTaskPlan.getAttachGrpTaskPlan()) && (caTaskPlan.getAttachGrpTaskPlan() > 0)) {
                 List<String> list = reportService.getAttachmentList(attachMgr,
