@@ -2097,7 +2097,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     initiateShopData(groupManagementInfo?: OperationStepBatchDTO): void {
         this.domain.shopDataOpenedFromGroupManagement = !objectIsEmpty(groupManagementInfo);
         showModal("#shopDataModal");
-        document.getElementById("operationNotesTab").click()
+        document.getElementById("operationNotesTab").click();
         this.domain.shopDataInfo = {};
         if (groupManagementInfo) {
             this.domain.shopDataInfo.stepOrder = groupManagementInfo.stepOrder;
@@ -2364,7 +2364,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
             }
         }
-        this.elementMap = {} as  Map<TipQaUiElementId, SfeTipQaUiElement>;
+        this.elementMap = new Map<number, SfeTipQaUiElement>();
         this.pieceLevelDataCaptureView.forEach((element) => {
             this.elementMap.set(element.elementId, element);
         });
@@ -11150,10 +11150,22 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     completeAllClicked(): void {
         if (this.domain.isMultipleOperationStepSelected) {
             this.domain.completingMultipleSteps = true;
-            this.completeMultipleSteps();
+            this.completeMultipleSteps().then(() => {
+                this.selectNextOperationStepOnCompleteAll();
+            });
         } else {
             this.completions(true);
         }
+    }
+
+    selectNextOperationStepOnCompleteAll() {
+        let indexNext = this.domain.originalOperationGridData.indexOf(this.multiSelectedStepsForOperations[this.multiSelectedStepsForOperations.length - 1]) + 1;
+        let dataGrid = this.domain.sfeOperationsDataGrid.getGridInstance();
+        dataGrid.deselectAll();
+        if(indexNext >= 0 && indexNext < this.domain.originalOperationGridData.length - 1) { 
+            dataGrid.selectRowsByIndexes([indexNext]);
+        }
+        this.multiSelectedStepsForOperations = [];
     }
 
     async completeMultipleSteps(): Promise<void> {
