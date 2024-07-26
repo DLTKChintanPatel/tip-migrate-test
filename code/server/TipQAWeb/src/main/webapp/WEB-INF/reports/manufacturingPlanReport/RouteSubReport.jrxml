@@ -246,7 +246,7 @@
 				<reportElement positionType="Float" x="0" y="0" width="752" height="31" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="3d40b336-047b-47e2-8d66-35da9337179c">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[$F{approvalList} != null && !$F{routingStep}.isEmpty()]]></printWhenExpression>
+					<printWhenExpression><![CDATA[$F{approvalList} != null && !$F{approvalList}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<subreportParameter name="whoCompleted">
 					<subreportParameterExpression><![CDATA[$F{completedBy}]]></subreportParameterExpression>
