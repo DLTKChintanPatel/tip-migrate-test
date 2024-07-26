@@ -9306,6 +9306,12 @@ public class CommonCodeMaintService {
         whyPopUpDTO.setWhyText5(StringHelper.replaceUnsupportedHtmlTagsInJasper((data.getFiveWhyText5())));
         whyPopUpDTO.setRootCauseText(StringHelper.replaceUnsupportedHtmlTagsInJasper((data.getRootCauseText())));
         whyPopUpDTO.setWhoModified(data.getWhoModified());
+        whyPopUpDTO.setWhyMemoText1(utilService.getMemoTextForReportDTO(whyPopUpDTO.getWhyText1()));
+        whyPopUpDTO.setWhyMemoText2(utilService.getMemoTextForReportDTO(whyPopUpDTO.getWhyText2()));
+        whyPopUpDTO.setWhyMemoText3(utilService.getMemoTextForReportDTO(whyPopUpDTO.getWhyText3()));
+        whyPopUpDTO.setWhyMemoText4(utilService.getMemoTextForReportDTO(whyPopUpDTO.getWhyText4()));
+        whyPopUpDTO.setWhyMemoText5(utilService.getMemoTextForReportDTO(whyPopUpDTO.getWhyText5()));
+        whyPopUpDTO.setRootMemoCauseText(utilService.getMemoTextForReportDTO(whyPopUpDTO.getRootCauseText()));
         return whyPopUpDTO;
     }
 
