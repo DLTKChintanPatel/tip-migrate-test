@@ -4217,6 +4217,18 @@ public class ManufacturingPlanService {
             for (MfgOperationCodeForReportDTO operationCode: operationCodeData) {
                 operationCode.setDateModified(dateUtils.convertToBuTimeZone(operationCode.getDateModified(), buTimeZoneInfo));
                 operationCode.convertOperationMethodKeyToValue();
+
+                GOperation operation = operationDAO.getOperation(operationCode.getOperationCode(),
+                        request.getPlanNumber(),
+                        request.getPlanRevision(),
+                        Collections.singletonList(request.getBusinessUnit()));
+
+                List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOS =
+                        getShopDataByOperation(operation.getOperationCode(),
+                                operation.getGOperationPk(),
+                                operation.getRevision(),
+                                operation.getBusinessUnit());
+                operationCode.setDataSegmentTypeReportDTOList(dataSegmentTypeReportDTOS);
             }
             response = new JRBeanCollectionDataSource(operationCodeData);
         }
