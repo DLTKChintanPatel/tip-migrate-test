@@ -1537,6 +1537,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     return true;
                 }
 
+                isDisabled = !(datagrid.getSelectedRowsData()[0].isEditable) ? true : isDisabled;
                 isDisabled = this.isTaskInspectionComplete(datagrid.getSelectedRowsData()[0]) ? true: isDisabled;
 
                 if (isInstruction) {
