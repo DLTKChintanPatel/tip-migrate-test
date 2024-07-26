@@ -5316,3 +5316,15 @@ input:checked + .slider-enabled:before {
   border: 1px solid $tipweb-red-clr;
   border-radius: 3px;
 }
+
+ngx-dropzone-label {
+  &.custom-dropzone-label {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      color: #000000;
+      font-size: 16px;
+      font-weight: bold;
+      overflow-x: auto;
+  }
+}

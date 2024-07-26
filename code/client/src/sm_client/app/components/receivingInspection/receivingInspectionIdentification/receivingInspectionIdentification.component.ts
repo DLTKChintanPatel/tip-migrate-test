@@ -328,7 +328,12 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 && !this.domain.lookUpUIElementById.get("whoResp").isReadOnly) {
                 this.domain.lookUpUIElementById.get("whoResp").isReadOnly = true;
             }
-            //
+            // 2069279: make receipt number editable for HOST_MRP_TYPE==TIPQA
+            if(this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord
+                && this.domain.modifiedRiIdentRec.riRecord.hostMrpType !== "TIPQA"
+            ) {
+                this.domain.lookUpUIElementById.get("receiptNumber").isReadOnly = true;
+            }
             if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
                 this.savedManufacturer = this.domain.modifiedRiIdentRec.riRecord.manufacturer;
             } else {
@@ -714,6 +719,25 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PROJECT_DESC"
+            },
+            {
+                "id":                      "receiptNumber",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "RECEIPT_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              this.isFieldsReadOnly,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
+                "ngChangeEvent":           this.valueChanged.bind(this),
+                "bindValue":               "receiptNum",
+                "maxlength":               20,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "RECEIPT_NUMBER"
             },
         ];
         this.revisionView = [

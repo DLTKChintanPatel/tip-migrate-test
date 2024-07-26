@@ -348,7 +348,8 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0 &&
                 (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
                 this.domain.relatedChTypeAllowsEdit
-                && this.userData.businessUnitObj.buIsMasterBu == 'F') {
+                && this.userData.businessUnitObj.buIsMasterBu == 'F'
+                && !this.domain.isChUpdating) {
             result = true;
         }
         return result;
@@ -1395,7 +1396,8 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 "moduleRev":               self.domain.chData.chTypeObject.typeRev,
                 "moduleName":              "CH",
                 "moduleSn":                self.domain.chData.chRecord.chsn,
-                "screenNameforCustomData": "chIdentification"
+                "screenNameforCustomData": "chIdentification",
+                "ncType":                self.chTypeObject.ncType
             };
             self.domain.linkedNcCreationPrompt.loadComponent().then(linkedNcCreationPrompt => {
                 linkedNcCreationPrompt.openLinkedNcCreationPrompt(params);
