@@ -18,6 +18,7 @@ import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { ModuleSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model';
 
 @Component({
     selector: 'md-routing',
@@ -92,6 +93,7 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
             this.domain.recordEdited = false;
             this.domain.newRecord = false;
         }
+        this.getAcPwAdmin();
     }
 
     ngOnDestroy(): void {
@@ -372,6 +374,23 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
     }
 
     createRouting() {
+        if (this.domain.mdPwAdmin.alwManageHostRouting === 'T' && this.userData.businessUnitObj.createOutboundHostRoutingRecords ===  'T') {
+            this.warningMessage = "Do you wish to make this routing a Host Routing?";
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.domain.fromHost = true;
+                    this.create(); 
+                } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                    this.create();  
+                } 
+            });
+        } else {
+            this.create();
+        }     
+        
+    }
+
+    create() {
         this.domain.selectedRouting = null;
         this.domain.routingData = {};
         this.domain.newRecord = true;
@@ -883,6 +902,21 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
             },
         ];
         return columns;
+    }
+
+    getAcPwAdmin() {
+        let params: ModuleSetupRequestDTO = {
+            "securityGroup":this.userData.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "moduleType": 'MD'
+        };
+
+        this.mdRoutingService.getModuleSetupDataForMD(params).subscribe(data => {
+            if (data) {
+                this.domain.mdPwAdmin = data.mdPwadmin;
+                //this.accessControl.alwManageHostRouting = data.mdPwadmin.alwManageHostRouting == 'T' ? true : false;
+            }
+        });
     }
 }
 

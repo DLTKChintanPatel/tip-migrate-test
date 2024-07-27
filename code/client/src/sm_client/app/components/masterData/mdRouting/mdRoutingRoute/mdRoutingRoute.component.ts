@@ -13,6 +13,7 @@ import BaseComponentController from "../../../baseComponent.controller";
 import { MdRoutingDomain } from "../mdRouting.domain";
 import { MassUpdateWorkOrderComponent } from "../mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.component";
 import { MdRoutingRouteService } from "./mdRoutingRoute.service";
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'md-routing-route',
@@ -89,7 +90,7 @@ export class MdRoutingRouteComponent extends BaseComponentController implements 
         });
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_SAVE', () => {
-            self.validateRecord();
+            self.saveRouting();
         });
        
         this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
@@ -128,19 +129,42 @@ export class MdRoutingRouteComponent extends BaseComponentController implements 
         this.domain.isNew = false;
     }
 
-    validateRecord () {
-        if ( this.routeCode.routeCode ) {
-            if ( this.routeCode.routeNumber ) {
-                this.saveRecord();
-            } else {
-                this.warningMessage = this.vari[0].BLANK_ROUTE_NUMBER;
-                this.focusId = "routeNumber";
-                showModal("#generalRoutingRouteWarningModal");
-            }
-        } else {
-            this.warningMessage = this.vari[0].BLANK_ROUTE_CODE;
+    validateRoutingRecord() {
+        if (isNullOrEmpty(this.routeCode.routeCode)) {
+            this.warningMessage = this.getVariMessage('BLANK_ROUTE_CODE');
             this.focusId = "routeCode";
-            showModal("#generalRoutingRouteWarningModal");
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus();
+            });
+            return false;
+        }
+
+        if (isNullOrEmpty(this.routeCode.routeNumber)) {
+            this.warningMessage = this.getVariMessage('BLANK_ROUTE_NUMBER');
+            this.focusId = "routeNumber";
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus();
+            });
+            return false;
+        }
+
+        if (isNullOrEmpty(this.routeCode.hostOrganization)) {
+            this.warningMessage = "Please Enter Host organization";
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        if (isNullOrEmpty(this.routeCode.mrpRouteRev) && this.domain.fromHost) {
+            this.warningMessage = "Please Enter Host Mrp Route Revision";
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
+    }
+
+    saveRouting () {
+        if (this.validateRoutingRecord()) {
+            this.saveRecord();
         }
     }
 

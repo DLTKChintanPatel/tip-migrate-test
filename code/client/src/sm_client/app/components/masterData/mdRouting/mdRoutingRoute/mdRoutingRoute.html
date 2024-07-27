@@ -10,6 +10,7 @@
                                 <input id="routeCode" capitalize="true" type="text" class="form-control" maxlength="50"
                                 [disabled]="domain.active == false || domain.screenIsViewOnly || !domain.newRecord" (ngModelChange)="startedEditing()"
                                 [(ngModel)]="routeCode.routeCode" name="routeCode" autocomplete="off"
+                                [ngClass]="{'required-field': true}"
                                 (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:0')" >
                             </div>
                         </div>
@@ -27,7 +28,16 @@
                                 <input id="routeNumber" type="text" validate-number class="form-control"
                                 [disabled]="domain.active == false || domain.screenIsViewOnly || !domain.newRecord" max="9999999999" (ngModelChange)="startedEditing()"
                                 [(ngModel)]="routeCode.routeNumber"
+                                [ngClass]="{'required-field': true}"
                                 (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:2')" >
+                            </div>
+                            <div class="col-md-6">
+                                <label class="wrap-lablel" attr.title="{{vari[0].HOST_ORGANIZATION}}" *ngIf="domain.fromHost">{{vari[0].HOST_ORGANIZATION}}</label>
+                                <input id="hostOrganization" type="text" class="form-control" *ngIf="domain.fromHost"
+                                [disabled]="domain.active == false || domain.screenIsViewOnly || !domain.newRecord"  (ngModelChange)="startedEditing()"
+                                [(ngModel)]="routeCode.hostOrganization"
+                                [ngClass]="{'required-field': true}"
+                                 >
                             </div>
                             <div class="col-md-6" style="padding-top: 20px" [hidden]="isBUOracleERPIntegrated">
                                 <input id='mdRoutingRoute2' type="checkbox" tipTrueFalseValue (ngModelChange)="startedEditing()"
@@ -43,12 +53,17 @@
                                 <input id='mdRoutingRoute4' type="text" class="form-control" [(ngModel)]="routeCode.businessUnit" readonly name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:5')" >
                             </div>
+                            <div class="col-md-6">
+                                <label class="wrap-lablel" attr.title="{{vari[0].HOST_MRP_TYPE}}" *ngIf="domain.fromHost">{{vari[0].HOST_MRP_TYPE}}</label>
+                                <input id='mrpType' type="text" class="form-control" *ngIf="domain.fromHost" [(ngModel)]="routeCode.mrpType" readonly name="none" autocomplete="off">
+                            </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <label class="wrap-lablel" attr.title="{{vari[0].MRP_REVISION}}">{{vari[0].MRP_REVISION}}</label>
                                 <input id='mdRoutingRoute5' type="text" capitalize="true" class="form-control"
                                     [disabled]="domain.screenIsViewOnly || !domain.newRecord" maxlength="20"
+                                    [ngClass]="{'required-field': domain.fromHost}"
                                     (ngModelChange)="startedEditing()" [(ngModel)]="routeCode.mrpRouteRev" autocomplete="off">
                             </div>
                         </div>

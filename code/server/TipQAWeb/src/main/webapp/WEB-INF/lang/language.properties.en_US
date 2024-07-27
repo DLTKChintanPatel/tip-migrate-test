@@ -11902,3 +11902,6 @@ ALLOW_EDIT_OF_TASK_PLANNING_DISPOSITION_TASK_INSTRUCTIONS=Allow edit of Task Pla
 CREATE_OUTBOUND_HOST_ROUTING_RECORDS=Create Outbound Host Routing Records
 ALLOW_USER_TO_MANAGE_HOST_ROUTINGS=Allow user to manage Host Routings
 MASTER_DATA_SETUP=Master Data Setup
+ENTER_HOST_ORGANIZATION=Please enter a Host Organization
+ENTER_MRP_REVISION=Please enter a MRP Revision
+REQUIRED_AT_LEAST_ONE_OPERATION_STEPS=At least one Operation Step Record is required prior to saving the record

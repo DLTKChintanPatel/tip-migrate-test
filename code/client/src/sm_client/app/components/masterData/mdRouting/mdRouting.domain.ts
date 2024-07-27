@@ -3,6 +3,8 @@
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { SfePwadmin } from '../../../common/dataservice/domain/sfePwadmin.model';
+import { AcPwadmin } from 'src/sm_client/app/common/dataservice/domain/acPwadmin.model';
+import { MdPwadmin } from 'src/sm_client/app/common/dataservice/domain/mdPwadmin.model';
 export type MdRoutingDomainEventType = "ROUTING_CHANGED" | "ROUTING_CHANGED_AND_GRID_UPDATED" | "ROUTING_CREATE" | "ROUTING_SAVE";
 
 @Injectable({
@@ -30,6 +32,8 @@ export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType,
     isNew: boolean;
     userData: any;
     businessUnit: string;
+    mdPwAdmin: MdPwadmin;
+    fromHost: boolean;
 
     constructor () {
         super();
