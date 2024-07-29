@@ -513,7 +513,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         e.cancel = false;
                     }
 
-                    if(e.component.getSelectedRowsData()[0] && this.isTaskInspectionComplete(e.component.getSelectedRowsData()[0])) {
+                    if(e.component.getSelectedRowsData() && e.component.getSelectedRowsData().length > 0 
+                        && this.isTaskInspectionComplete(e.component.getSelectedRowsData()[0])) {
                         if(!(e.column.dataField === 'inspectComplete' || e.column.dataField === 'taskComplete')) {
                             e.cancel = true;
                         }
@@ -1539,7 +1540,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     return true;
                 }
 
-                if(datagrid.getSelectedRowsData()[0]) {
+                if(datagrid.getSelectedRowsData() && datagrid.getSelectedRowsData().length > 0) {
                     isDisabled = !(datagrid.getSelectedRowsData()[0].isEditable) ? true : isDisabled;
                     isDisabled = this.isTaskInspectionComplete(datagrid.getSelectedRowsData()[0]) ? true: isDisabled;
                 }
