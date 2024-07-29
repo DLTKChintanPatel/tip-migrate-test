@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 06/04/2024
+   date: 07/29/2024
    versions: 10.19
    issue: TFS-1920646
    desc:  Updating PART_REVISION of RI_CRITERIA to be uppercase
@@ -16,7 +16,7 @@ DECLARE
     column_not_exists EXCEPTION;
     PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-    filename := 'o240604x1';
+    filename := 'o240729a';
     res := update_begin_step(filename, '10.19');
     IF res = 1 THEN
     BEGIN
