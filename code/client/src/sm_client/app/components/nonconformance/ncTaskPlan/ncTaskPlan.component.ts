@@ -123,8 +123,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     taskPlanTextChanged: boolean = false;
     resultTextChanged: boolean = false;
     taskPlanGridDataCopy: NcTaskPlanExtended[];
-    isInspectionCompleteViewOnly: boolean = false;
-    isTaskCompleteViewOnly: boolean = false;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, 
@@ -379,8 +377,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
 
-            this.instructionReadOnly = this.disableTextArea(true);
-            this.resultReadOnly = this.disableTextArea(false);
             let promise: Promise<void>;
 
             if(e.selectedRowsData.length > 0) {
@@ -423,13 +419,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         }
                     }
 
-                    if(clickedRow.inspectCompleteIsEditable) {
-                        this.isInspectionCompleteViewOnly = this.checkInspectionCompleteViewOnly(clickedRow);
-                        this.isTaskCompleteViewOnly = this.checkTaskCompleteViewOnly(clickedRow);
-                    } else {
-                        this.isInspectionCompleteViewOnly = true;
-                        this.isTaskCompleteViewOnly = true;
+                    if(clickedRow) {
+                        this.setTaskInspectionCompleteViewOnlyValue(clickedRow);
                     }
+
+                    this.instructionReadOnly = this.disableTextArea(true);
+                    this.resultReadOnly = this.disableTextArea(false);
                 }, 0);
             });
         };
@@ -483,6 +478,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             let editAccess = true;
             let clickedRow = e.data;
             let hasSkillz = clickedRow && !clickedRow.skillLevel;
+
+            this.setTaskInspectionCompleteViewOnlyValue(e.data);
+
             if (clickedRow && clickedRow.skillLevel) {
                 if (this.skillLevels.indexOf(clickedRow.skillLevel) >= 0) {
                     hasSkillz = true;
@@ -515,7 +513,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         e.cancel = false;
                     }
 
-                    if(this.isTaskInspectionComplete(e.component.getSelectedRowsData()[0])) {
+                    if(e.component.getSelectedRowsData()[0] && this.isTaskInspectionComplete(e.component.getSelectedRowsData()[0])) {
                         if(!(e.column.dataField === 'inspectComplete' || e.column.dataField === 'taskComplete')) {
                             e.cancel = true;
                         }
@@ -1231,7 +1229,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 "taskPlanText":            selectedRows[i].ncTaskCodeText,
                 "taskPlanType":            selectedRows[i].taskPlanType,
                 "isEditable":              true,
-                "preventPriorTaskEditSeq": selectedRows[i].preventPriorTaskEditSeq
+                "preventPriorTaskEditSeq": selectedRows[i].preventPriorTaskEditSeq,
+                "isInspectionCompleteViewOnly": false,
+                "isTaskCompleteViewOnly": false
             };
             this.ncTaskPlanGridData.push(taskObject);
         }
@@ -1539,8 +1539,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     return true;
                 }
 
-                isDisabled = !(datagrid.getSelectedRowsData()[0].isEditable) ? true : isDisabled;
-                isDisabled = this.isTaskInspectionComplete(datagrid.getSelectedRowsData()[0]) ? true: isDisabled;
+                if(datagrid.getSelectedRowsData()[0]) {
+                    isDisabled = !(datagrid.getSelectedRowsData()[0].isEditable) ? true : isDisabled;
+                    isDisabled = this.isTaskInspectionComplete(datagrid.getSelectedRowsData()[0]) ? true: isDisabled;
+                }
 
                 if (isInstruction) {
                     this.dispoTaskInsAttachSettings.isViewOnly = isDisabled;
@@ -1612,11 +1614,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         let datagrid = this.ncTaskPlanGrid.getGridInstance();
         let key = datagrid.getKeyByRowIndex(rowIndex);
         this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == key.tpsn));
-        if(!this.isTaskInspectionComplete(datagrid.getSelectedRowsData()[0])) {
-            this.reassignFindForm.loadComponent().then(element => {
-                element.showPersonApprovalFindForm(false);
-            });
-        }
+        this.reassignFindForm.loadComponent().then(element => {
+            element.showPersonApprovalFindForm(false);
+        });     
     }
 
     approvalGroupFindFormGridClickOK(selectedRow: AssigneeRecordDataDTO[]): void {
@@ -1657,7 +1657,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     canEditAssignTo(data: NcTaskPlanExtended) {
-        return data.isEditable == true && this.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit && !this.isTaskInspectionComplete(data);
+        return data && data.isEditable == true && this.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit && !this.isTaskInspectionComplete(data);
     }
 
     taskSequenceChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
@@ -1802,21 +1802,35 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     isTaskInspectionComplete(selectedRow: NcTaskPlanExtended): boolean {
-        if(!this.isTaskCompleteViewOnly && !this.isInspectionCompleteViewOnly) {
+        if(!selectedRow.isTaskCompleteViewOnly && !selectedRow.isInspectionCompleteViewOnly) {
             if(selectedRow.taskComplete == "T" && selectedRow.inspectComplete == "T") {
                 return true;
             } 
-        } else if(!this.isTaskCompleteViewOnly) {
+        } else if(!selectedRow.isTaskCompleteViewOnly) {
             if(selectedRow.taskComplete == "T") {
                 return true;
             } 
-        } else if(!this.isInspectionCompleteViewOnly) {
+        } else if(!selectedRow.isInspectionCompleteViewOnly) {
             if(selectedRow.inspectComplete == "T") {
                 return true;
             } 
         } 
 
         return false;
+    }
+
+    setTaskInspectionCompleteViewOnlyValue(selectedRow: NcTaskPlanExtended): void {
+        if(selectedRow.isEditable && selectedRow.taskCompleteIsEditable) {
+            selectedRow.isTaskCompleteViewOnly = this.checkTaskCompleteViewOnly(selectedRow);
+        } else {
+            selectedRow.isTaskCompleteViewOnly = true;
+        }
+        
+        if(selectedRow.isEditable && selectedRow.inspectCompleteIsEditable) {
+            selectedRow.isInspectionCompleteViewOnly = this.checkInspectionCompleteViewOnly(selectedRow);        
+        } else {
+            selectedRow.isInspectionCompleteViewOnly = true;
+        }
     }
 
 }
