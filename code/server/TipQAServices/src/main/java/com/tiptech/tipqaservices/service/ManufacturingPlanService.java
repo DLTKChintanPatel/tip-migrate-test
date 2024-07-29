@@ -4024,13 +4024,10 @@ public class ManufacturingPlanService {
             }
 
             if(isRoutingListData == false){
+                List<GOperation> operationList =  operationDAO.getOperationListForMfg(request.getPlanNumber(), request.getPlanRevision(), Collections.singletonList(request.getBusinessUnit()));
                 for(GRouteOperationStepsDetailsDTO routeOperationStepsDetailsDTO : routeOpStepData){
-                    //operationDAO.getOperation(step.getOperationCode(), req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
-                    GOperation operation = operationDAO.getOperation(routeOperationStepsDetailsDTO.getOperationCode(),
-                            request.getPlanNumber(),
-                            request.getPlanRevision(),
-                            Collections.singletonList(request.getBusinessUnit()));
-
+                    GOperation operation = getOperation(operationList, routeOperationStepsDetailsDTO.getOperationCode(), request.getPlanNumber(), request.getPlanRevision());
+                    
                     List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOS =
                             getShopDataByOperation(operation.getOperationCode(),
                                     operation.getGOperationPk(),
@@ -4048,6 +4045,19 @@ public class ManufacturingPlanService {
             routeDataSource = reportService.convertSingleObjectToJRBeanCollection(routeData);
         }
         return routeDataSource;
+    }
+
+    private GOperation getOperation(List<GOperation> operationList, String operationCode, long planNumber, long planRevision) {
+        return operationList.stream()
+                .filter(op -> op.getOperationCode().equals(operationCode) &&
+                        op.getRevision() == planRevision &&
+                        op.getPlanNumber() == planNumber)
+                .findFirst()
+                .orElseGet(() -> operationList.stream()
+                        .filter(opFallback -> opFallback.getOperationCode().equals(operationCode) &&
+                                opFallback.getCommonOperation().equals("T"))
+                        .findFirst()
+                        .orElse(null));
     }
 
     private List<DataSegmentTypeReportDTO> getShopDataByOperation(String operationCode, long operationPk, long operationRevision, String businessUnit) throws Exception {
@@ -4319,14 +4329,14 @@ public class ManufacturingPlanService {
         }
 
         if (!isNull(operationCodeData) && operationCodeData.size() > 0) {
+
+            List<GOperation> operationList =  operationDAO.getOperationListForMfg(request.getPlanNumber(), request.getPlanRevision(), Collections.singletonList(request.getBusinessUnit()));
+
             for (MfgOperationCodeForReportDTO operationCode: operationCodeData) {
                 operationCode.setDateModified(dateUtils.convertToBuTimeZone(operationCode.getDateModified(), buTimeZoneInfo));
                 operationCode.convertOperationMethodKeyToValue();
 
-                GOperation operation = operationDAO.getOperation(operationCode.getOperationCode(),
-                        request.getPlanNumber(),
-                        request.getPlanRevision(),
-                        Collections.singletonList(request.getBusinessUnit()));
+                GOperation operation = getOperation(operationList, operationCode.getOperationCode(), request.getPlanNumber(), request.getPlanRevision());
 
                 List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOS =
                         getShopDataByOperation(operation.getOperationCode(),
