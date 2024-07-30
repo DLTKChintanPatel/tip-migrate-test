@@ -75,7 +75,7 @@ export class RiFaiListService {
             {
                 "alignment": "center",
                 "dataField": 'reason',
-                "caption":   lang['PARTIAL_REASON']
+                "caption":   lang['FAI_FULL_PARTIAL_REASON']
             },
             {
                 "alignment": "center",
@@ -100,8 +100,8 @@ export class RiFaiListService {
             },
             {
                 "alignment": "center",
-                "dataField": 'ipsn',
-                "caption":   lang['SEQUENCE_NUMBER']
+                "dataField": 'risn',
+                "caption":   lang['FAI_IDENTIFIER']
             },
             {
                 "alignment": "center",

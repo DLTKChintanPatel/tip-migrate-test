@@ -292,8 +292,8 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
             this.warningMessage = this.vari[0].WARNING_ENTER_VALID_OPERATION_CODE;
             this.focusId = "operationCode";
         }
-        if ( this.domain.currentRecord.faiType == 'P' && !this.domain.currentRecord.reason ) {
-            this.warningMessage = this.vari[0].PARTIALREASON_REQUIRED;
+        if ( !this.domain.currentRecord.reason ) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_REASON_FOR_FULL_PARTIAL_FAI_BEFORE_CONTINUING;
             this.focusId = "reason";
         }
         if ( this.domain.currentRecord.forceFiOnNextR == 'T' && !this.domain.currentRecord.reasonForReactivation ) {
@@ -410,7 +410,16 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
-                    warningMessage === this.vari[0].FAI_UNREVIEW_QUESTION ? this.clearReview() : this.setReview();
+                    if (warningMessage === this.vari[0].FAI_UNREVIEW_QUESTION ) {
+                        this.clearReview();
+                    } else {
+                        if (this.domain.currentRecord.completedBy == this.userData.loginId) {
+                            this.warningMessage = this.vari[0].AS9102_REVISION_C_SAME_REVIEWER_WARNING_MESSAGE;
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.setReview();
+                        }
+                    }
                 }
             });
     }

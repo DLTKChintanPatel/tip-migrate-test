@@ -60,11 +60,11 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-5">
-                                    <label class="pull-right" attr.title="{{vari[0].FAI_PARTIAL_REASON}}">{{vari[0].FAI_PARTIAL_REASON}}</label>
+                                    <label class="pull-right" attr.title="{{vari[0].FAI_FULL_PARTIAL_REASON}}">{{vari[0].FAI_FULL_PARTIAL_REASON}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <input id='riFaiInspect3' type="text" class="form-control" [(ngModel)]="domain.currentRecord.reason" (ngModelChange)="valChanged()" [disabled]="userViewOnly"
-                                        name="none" autocomplete="off" maxlength="30" (focus)="helpModalListener(vari[0].FAI_PARTIAL_REASON, 'Reason_for_Partial_FAI', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:5')" >
+                                    <input id='riFaiInspect3' type="text" class="required-field form-control" [(ngModel)]="domain.currentRecord.reason" (ngModelChange)="valChanged()" [disabled]="userViewOnly"
+                                        name="none" autocomplete="off" maxlength="30" (focus)="helpModalListener(vari[0].FAI_FULL_PARTIAL_REASON, 'Reason_for_Full_Partial_FAI', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:5')" >
                                 </div>
                             </div>
                         </div>
@@ -92,12 +92,12 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" attr.title="{{vari[0].SEQUENCE_NUMBER}}">{{vari[0].SEQUENCE_NUMBER}}</label>
+                        <label class="pull-right" attr.title="{{vari[0].INSPECTION_SEQUENCE_NUMBER}}">{{vari[0].FAI_IDENTIFIER}}</label>
                     </div>
                     <div class="col-md-5">
                         <input id='riFaiInspect6' type="text" maxlength="10" class="form-control" [(ngModel)]="domain.currentRecord.risn"
                             readonly name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:8')" >
+                            (focus)="helpModalListener(vari[0].FAI_IDENTIFIER, 'Inspection_Sequence_Number', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:8')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
