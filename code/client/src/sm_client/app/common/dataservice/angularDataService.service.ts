@@ -2917,6 +2917,7 @@ import { UserSettingsGenericRequestDTO } from './dto/userSettingsGenericRequestD
 import { CmProcessToNextStatusRequestDTO } from './dto/CmProcessToNextStatusRequestDTO.model';
 import { FindFormIpTypeRequestDTO } from './dto/findFormIpTypeRequestDTO.model';
 import { NcKeyTaskDataResponseDTO } from './dto/NcKeyTaskDataResponseDTO.model';
+import { IpFaiReportRequestDTO } from './dto/ipFaiReportRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13484,5 +13485,9 @@ saveOrUpdateAccessControlModule(params) {
 
     getNcKeyTaskEditValue(params: BaseRequestDTO) {
         return this.doPut<NcKeyTaskDataResponseDTO>('Nonconformances/GetNcKeyTaskEditValue', params);
+    }
+
+    evaluateFAIRecords(params: IpFaiReportRequestDTO) {
+        return this.doPut<IpRecordResponseDTO>('ip/getFAIRecordsEvaluation', params);
     }
 }
