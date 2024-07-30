@@ -124,6 +124,8 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
                     params.skippable = "F";
                 }
             }
+            //TFS-2180483 As RI Maintenance is admin screen we don't want to filter RI records based on log in id 
+            params.allowViewRecordsInpectedByOthers = true;
             this.savedQuery = lodash.cloneDeep(params);
             this.loadRIListGrid(params, $event.querySource);
         }
