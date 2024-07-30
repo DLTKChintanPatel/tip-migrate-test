@@ -108,6 +108,8 @@ import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
 import com.tiptech.tipqadatamodel.dto.SerialDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
@@ -219,6 +221,7 @@ import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.NcLetterLineNumberComparator;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import com.tiptech.tipqaservices.util.TipPopupMapUtilService;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -503,6 +506,9 @@ public class NonconformanceService {
 
     @Autowired
     private AcIdsDAO acIdsDAO;
+
+    @Autowired
+    private TipPopupMapUtilService tipPopupMapUtilService;
 
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -9818,5 +9824,19 @@ public class NonconformanceService {
             return false;
         }
         return !codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit, "NC");
+    }
+
+    public TipPopupResponseDTO getNcCaPopupData(TipPopupRequestDTO request) {
+        List<NCCAPopup> ncCaPopupList = codeMaintenanceUtilDAO.getTipPopupData(NCCAPopup.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModulesn());
+        TipPopupResponseDTO response = new TipPopupResponseDTO();
+        response.setNcCaPopupList(ncCaPopupList);
+        return response;
+    }
+
+    public BaseDTO saveNcCaPopupData(TipPopupResponseDTO request) {
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcCaPopupList());
+        return new BaseDTO();
     }
 }

@@ -13,6 +13,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import static java.util.Objects.isNull;
+
 @Repository(value = "CodeMaintenanceUtilDAO")
 @Transactional
 public class CodeMaintenanceUtilDAO extends BaseDAO {
@@ -133,5 +135,18 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
         List<T> response = popUpList;
 
         return response;
+    }
+
+    public <T> List<T> getTipPopupData(Class<T> domain, Map<String, String> propertyPair,
+                                       String snFieldName, long moduleSn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, snFieldName, moduleSn));
+        for (Map.Entry propertyValue : propertyPair.entrySet()) {
+            if (!isNull(propertyValue.getValue())) {
+                conditions.add(new QueryCondition(ConditionType.EQ, (String) propertyValue.getKey(), propertyValue.getValue()));
+            }
+        }
+        List<T> result = queryList(domain, conditions);
+        return result;
     }
 }
