@@ -17,7 +17,7 @@ import { snReportsState } from './snReports.state';
 
   ],
   declarations: [ SnReports ],
-  entryComponents: []
+  
 })
 class SnReportsModule { }
 

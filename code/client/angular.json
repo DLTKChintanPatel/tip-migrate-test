@@ -197,10 +197,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "tipiframe:build:production"
+              "buildTarget": "tipiframe:build:production"
             },
             "development": {
-              "browserTarget": "tipiframe:build:development"
+              "buildTarget": "tipiframe:build:development"
             }
           },
           "defaultConfiguration": "development",
@@ -212,7 +212,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "tipiframe:build"
+            "buildTarget": "tipiframe:build"
           }
         },
         "test": {
@@ -244,8 +244,10 @@
       }
     }
   },
-  "defaultProject": "tipiframe",
   "cli": {
-    "defaultCollection": "@angular-eslint/schematics"
+    "analytics": false,
+    "schematicCollections": [
+      "@angular-eslint/schematics"
+    ]
   }
 }

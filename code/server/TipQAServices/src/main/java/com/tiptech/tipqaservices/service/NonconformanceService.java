@@ -9819,12 +9819,4 @@ public class NonconformanceService {
         }
         return !codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit, "NC");
     }
-
-    public NcKeyTaskDataResponseDTO getNcKeyTaskEditValue(BaseRequestDTO req) {
-        NcKeyTaskDataResponseDTO response = new NcKeyTaskDataResponseDTO();
-        response.setNcKeyTask(nonconformanceDAO.getAllowEditKeyTaskData(userInfo.getLoginId(), req.getBusinessUnit())
-                .stream().filter(keyTaskEdit -> "T".equals(keyTaskEdit))
-                .findAny().orElse("F"));
-        return response;
-    }
 }

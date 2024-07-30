@@ -20,7 +20,7 @@ import { riskAssessmentLevelState } from './riskAssessmentLevel.state';
     RiskAssessmentLevelFormViewModule
   ],
   declarations: [ RiskAssessmentLevel ],
-  entryComponents: []
+  
 })
 class RiskAssessmentLevelModule { }
 

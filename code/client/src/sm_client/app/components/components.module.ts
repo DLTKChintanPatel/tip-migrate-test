@@ -334,7 +334,7 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     LocationToFactoryRelationModule,
     LocationToWorkCenterRelationModule,
   ],
-  entryComponents: []
+  
 })
 class ComponentModule { }
 

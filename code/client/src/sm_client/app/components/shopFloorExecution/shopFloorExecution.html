@@ -615,7 +615,7 @@
                                 {{vari[0].DATA_COLLECTION}}
                             </a>
                         </li>
-                        <li id="operationNotesTab" role="presentation" class="shopDataTabLink tablinks active" [ngClass]="{'disabled': unsavedChangesInDataCollectionTab()}" (click)="openTabFunction($event, 'operationNotes', 'shopDataTabContent', 'shopDataTabLink')">
+                        <li id="operationNotesTab" role="presentation" class="shopDataTabLink tablinks" [ngClass]="{'disabled': unsavedChangesInDataCollectionTab()}" (click)="openTabFunction($event, 'operationNotes', 'shopDataTabContent', 'shopDataTabLink')">
                             <a id="mtffopnote" attr.title="{{vari[0].SFE_OPERATION_NOTES}}" class="inner_tab wrap-lablel " aria-controls="">
                                 {{vari[0].SFE_OPERATION_NOTES}}
                             </a>
