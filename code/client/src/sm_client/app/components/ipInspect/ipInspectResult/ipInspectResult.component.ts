@@ -1943,11 +1943,32 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 return false;
             }
         }
-        if ( this.faiFaiType == "P" && !this.faiPartialReason ) {
-            this.warningMessage = this.vari[0].PARTIALREASON_REQUIRED;
+        if ( !this.faiPartialReason ) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_REASON_FOR_FULL_PARTIAL_FAI_BEFORE_CONTINUING;
             this.focusId = "faiPartialReason";
             showModal(this.ipWarningMessageResult.nativeElement);
             return false;
+        } else if ( this.faiComplete ) {
+            if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0 ) {
+                let params = {
+                    "modLinkFrom":  "IP",
+                    "modLinkSN":    this.domain.inspectDetails.ipRec.ipsn,
+                    "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
+                };
+                this.ipInspectResultService.getTotalNcQtyForLinkedNC( params ).subscribe( data =>{
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
+                        this.messageDialogBoxService.show(this.warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if( data.totalNcQty > 0 ){
+                            this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
+                            this.focusId = "faiComplete";
+                            showModal(this.ipWarningMessageResult.nativeElement);
+                            return false;
+                        }
+                    }
+                } );
+            }
         }
         return true;
     }

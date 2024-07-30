@@ -28,6 +28,8 @@ import { CleanUpEvents, StateTransitionInfo } from './../../baseComponent.contro
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { DmWhereUsedRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model";
+import { IpRecordRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipRecordRequestDTO.model";
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'fai-inspect',
@@ -402,15 +404,15 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                 "id":                "reason",
                 "maxlength":               30,
                 "elementType":       "input",
-                "displayLabelID":    "PARTIAL_REASON",
+                "displayLabelID":    "FAI_FULL_PARTIAL_REASON",
                 "isVisible":         true,
                 "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
+                "isRequired":        true,
+                "drawRedBorder":     true,
                 "dataSource":       this.domain.currentRecord,
                 "bindValue":         "reason",
                 "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "REASON_FOR_PARTIAL_FAI"
+                "helpdoc_key":       "FAI_FULL_PARTIAL_REASON"
             },
             {
                 "id":                "forceFiOnNextR",
@@ -730,14 +732,14 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
             {
                 "id":             "ipsn",
                 "elementType":    "input",
-                "displayLabelID": "SEQUENCE_NUMBER",
+                "displayLabelID": "FAI_IDENTIFIER",
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSource":   this.domain.currentRecord,
                 "bindValue":      "ipsn",
-                "helpdoc_key":    "SEQUENCE_NUMBER"
+                "helpdoc_key":    "FAI_IDENTIFIER"
             },
             {
                 "id":             "businessUnit",
@@ -927,8 +929,8 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
             this.focusId = "operationCode";
             res = false;            
             this.showWarningDialogOk(this.warningMessage);
-        } else if ( this.domain.currentRecord.faiType == 'P' && !this.domain.currentRecord.reason ) {
-            this.warningMessage = this.vari[0].PARTIALREASON_REQUIRED;
+        } else if ( !this.domain.currentRecord.reason ) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_REASON_FOR_FULL_PARTIAL_FAI_BEFORE_CONTINUING;
             this.focusId = "reason";
             res = false;
             this.showWarningDialogOk(this.warningMessage);
@@ -937,6 +939,36 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
             this.focusId = "reasonForReactivation";
             res = false;
             this.showWarningDialogOk(this.warningMessage);
+        } else if ( this.domain.currentRecord.faiComplete == 'T' && !isNullOrUndefined(this.domain.currentRecord.ipsn)) {
+            
+
+            
+            let params: IpRecordRequestDTO = {
+                "sequenceNumber": this.domain.currentRecord.ipsn,
+                "businessUnit":   this.userData.businessUnit
+            };
+            this.faiInspectService.getIpRecord(params).subscribe(data => {
+                if ( data && data.ipRecord && data.ipRecord.ipsn > 0 ) {
+                    let params = {
+                        "modLinkFrom":  "IP",
+                        "modLinkSN":    data.ipRecord.ipsn,
+                        "businessUnit": data.ipRecord.businessUnit
+                    };
+                    this.faiInspectService.getTotalNcQtyForLinkedNC( params ).subscribe( data =>{
+                        if ( data.message ) {
+                            this.warningMessage = data.message;
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            if( data.totalNcQty > 0 ){
+                                this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
+                                this.focusId = "faiComplete";
+                                res = false;
+                                this.showWarningDialogOk(this.warningMessage);
+                            }
+                        }
+                    } );
+                }
+            });
         }
 
         return res;
@@ -1045,7 +1077,15 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                 this.clearReview();
                 break;
             case "setReview":
-                this.setReview();
+                // Set validation on review functionality
+                if (this.domain.currentRecord.completedBy == this.userData.loginId) {
+                    this.warningMessage = this.vari[0].AS9102_REVISION_C_SAME_REVIEWER_WARNING_MESSAGE;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.warningClickOk();
+                    })
+                } else {
+                    this.setReview();
+                }
                 break;
             default: {
                 let index = this.savedDataWarningMsgs.findIndex(( element ) => {

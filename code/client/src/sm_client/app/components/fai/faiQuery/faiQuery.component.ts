@@ -491,14 +491,14 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
             {
                 "id":             "ipsn",
                 "elementType":    "input",
-                "displayLabelID": "SEQUENCE_NUMBER",
+                "displayLabelID": "FAI_IDENTIFIER",
                 "isVisible":      true,
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSource":     this.domain.queryData,
                 "bindValue":      "ipsn",
-                "helpdoc_key":    "SEQUENCE_NUMBER"
+                "helpdoc_key":    "FAI_IDENTIFIER"
             },
             {
                 "id":               "completedBy",

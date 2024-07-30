@@ -1994,5 +1994,25 @@ public class IPInspectionController {
         }
         return response;
     }
+
+    @RequestMapping(value = "ip/getFAIRecordsEvaluation", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO getFAIRecordsEvaluation(@RequestBody IpFaiReportRequestDTO req) {
+        BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpFirstArticleRpt1092"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = inspectionService.evaluateFAIRecordReviewedBy(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }
 

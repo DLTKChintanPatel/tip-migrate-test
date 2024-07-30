@@ -53,7 +53,6 @@ export class IpFai extends BaseComponentController implements OnInit, OnDestroy 
   }
 
   runReport() {
-      fillUpFromToDatesIfNull(this.params, "firstDateFrom", "firstDateTo");
       if (!this.isValid(this.params)) {
           this.tipSharedService.messageDialogBoxService.show("FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE", this.enums.MESSAGE_DIALOG_BOX.OK);
           return ;
@@ -61,17 +60,35 @@ export class IpFai extends BaseComponentController implements OnInit, OnDestroy 
       if ( this.params.ipsn || this.params.partNumber || this.params.partRevision || this.params.firstDateFrom || this.params.firstDateTo ||
               this.params.serialNum || this.params.reviewedBy || this.params.mfgProcessRef || this.params.workOrder ) {
           this.addMruEntries();
-          this.getFaiReport();
+          this.evaluateAndDownloadFAIReports();
       } else {
           this.tipSharedService.messageDialogBoxService.show("RPT_GEN_AT_LEAST_ONE", this.enums.MESSAGE_DIALOG_BOX.OK);
       }
   }
 
-  getFaiReport() {
+  evaluateAndDownloadFAIReports() {
     let params = lodash.cloneDeep(this.params);
     params.firstDateFrom = dateToFrmtDate(params.firstDateFrom);
     params.firstDateTo = dateToFrmtDate(params.firstDateTo);
-    
+
+    this.ipFaiService.evaluateFAIRecords(params).subscribe(result => {
+        if (result.body.messageType == 'WARNING') {
+          this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(result.body.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+              this.getFaiReport(params);
+            }
+          });
+        } else if (result.body.messageType == 'ERROR') {
+          this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(result.body.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+          return;
+        } else {
+          this.getFaiReport(params);
+        }
+        
+    });
+  }
+
+  getFaiReport(params: IpFaiReportRequestDTO) {
     this.tipDowloadFileComponent.downloadFileFromServer( 
       {
         method: "PUT", 
