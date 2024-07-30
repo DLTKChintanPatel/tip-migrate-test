@@ -1,9 +1,11 @@
 package com.tiptech.tipqaweb.config;
 
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.DefaultResourceLoader;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
@@ -19,10 +21,16 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.security.KeyStore;
 import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.PrivateKey;
+import java.security.UnrecoverableKeyException;
+import java.security.cert.CertificateException;
+import java.security.cert.X509Certificate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -40,25 +48,20 @@ public class CustomRelyingPartyRegistration  implements RelyingPartyRegistration
 
     private  String applicationBaseUrl = PropertyUtil.getSystemPropertiesValue("application.base.url");
 
-    private String samlMetadataUrl =  PropertyUtil.getSystemPropertiesValue("saml.metadata.url");
+    private String metaDataUrl =  PropertyUtil.getSystemPropertiesValue("saml.metadata.url");
 
     private String metaDataLocation = PropertyUtil.getSystemPropertiesValue("saml.metadata.filepath");
 
-    public CustomRelyingPartyRegistration() throws IOException, KeyStoreException {
+    private String metaDataPreference = PropertyUtil.getSystemPropertiesValue("saml.metadata.preference");
 
-        ResourceLoader resourceLoader = new DefaultResourceLoader();
-        InputStream inputStream =  new FileInputStream(metaDataLocation);
+    private String keyStoreAlias = PropertyUtil.getSystemPropertiesValue("saml.keystore.alias.name");
 
-        KeyStore ks = KeyStore.getInstance(KeyStore.getDefaultType());
+    private String registrationId = PropertyUtil.getSystemPropertiesValue("saml.registration.id");
 
-        RelyingPartyRegistration registration = RelyingPartyRegistrations
-                .fromMetadata(inputStream)
-                .assertionConsumerServiceLocation(applicationBaseUrl + "/TipQAWeb/saml/SSO")
-                .entityId(applicationBaseUrl + "/TipQAWeb/saml/metadata")
-                .registrationId("okta")
-                .authnRequestsSigned(true)
-                .build();
 
+    public CustomRelyingPartyRegistration(SamlEncryptedPasswordsKeyManager samlEncryptedPasswordsKeyManager)  {
+
+        RelyingPartyRegistration registration = getRelyingPartyRegistration(samlEncryptedPasswordsKeyManager);
 
         this.byRegistrationId = createMappingToIdentityProvider(Arrays.asList(registration));
         this.byAssertingPartyEntityId = createMappingByAssertingPartyEntityId(Arrays.asList(registration));
@@ -74,6 +77,41 @@ public class CustomRelyingPartyRegistration  implements RelyingPartyRegistration
         this.byRegistrationId = createMappingToIdentityProvider(registrations);
         this.byAssertingPartyEntityId = createMappingByAssertingPartyEntityId(registrations);
     }
+
+    private RelyingPartyRegistration getRelyingPartyRegistration(SamlEncryptedPasswordsKeyManager samlEncryptedPasswordsKeyManager)  {
+
+        try {
+            PrivateKey privateRSAKey =  samlEncryptedPasswordsKeyManager.getKey();
+            X509Certificate cert =  samlEncryptedPasswordsKeyManager.getCertificate(keyStoreAlias);
+
+            RelyingPartyRegistration registration = getRelyingPartyRegistrationBuilder()
+                    .assertionConsumerServiceLocation(applicationBaseUrl + "/TipQAWeb/saml/SSO")
+                    .entityId(applicationBaseUrl + "/TipQAWeb/saml/metadata")
+                    .signingX509Credentials((c) -> c.add(Saml2X509Credential.signing(privateRSAKey, cert)))
+                    .decryptionX509Credentials((c) -> c.add(Saml2X509Credential.decryption(privateRSAKey, cert)))
+                    .registrationId(registrationId)
+                    .assertionConsumerServiceBinding(Saml2MessageBinding.POST)
+                    .authnRequestsSigned(true)
+                    .singleLogoutServiceBinding(Saml2MessageBinding.POST)
+                    .singleLogoutServiceLocation(applicationBaseUrl + "/TipQAWeb/logout/saml2/slo")
+                    .build();
+
+            return registration;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+    private RelyingPartyRegistration.Builder getRelyingPartyRegistrationBuilder() throws FileNotFoundException {
+        if(metaDataPreference.equals("useMetadataUrl")) {
+            return RelyingPartyRegistrations.fromMetadataLocation(metaDataUrl);
+        } else {
+            InputStream inputStream =  new FileInputStream(metaDataLocation);
+            return RelyingPartyRegistrations.fromMetadata(inputStream);
+        }
+    }
+
+
 
     private static Map<String, RelyingPartyRegistration> createMappingToIdentityProvider(Collection<RelyingPartyRegistration> rps) {
         LinkedHashMap<String, RelyingPartyRegistration> result = new LinkedHashMap();
