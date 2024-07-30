@@ -28,7 +28,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../../../codeMaintenance/ge
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ FactoryToOperationRelation ],
-  entryComponents: []
+  
 })
 class FactoryToOperationRelationModule { }
 

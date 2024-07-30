@@ -25,7 +25,7 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
     ReassigneeFindFormModule,
   ],
   declarations: [ChTypeRelApprovalGroupComponent],
-  entryComponents: []
+  
 })
 class ChTypeRelApprovalGroupModule { }
 

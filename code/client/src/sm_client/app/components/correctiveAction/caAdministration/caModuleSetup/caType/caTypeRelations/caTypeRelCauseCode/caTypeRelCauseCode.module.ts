@@ -22,7 +22,7 @@ import { CauseCodeFindFormModule } from "../../../../../../common/findFormAngula
     }),
   ],
   declarations: [ CaTypeRelCauseCode ],
-  entryComponents: []
+  
 })
 class CaTypeRelCauseCodeModule { }
 

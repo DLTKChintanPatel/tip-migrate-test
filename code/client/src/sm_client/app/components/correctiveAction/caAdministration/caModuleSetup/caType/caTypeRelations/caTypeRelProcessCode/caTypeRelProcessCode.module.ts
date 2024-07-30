@@ -22,7 +22,7 @@ import { ProcessFindFormModule } from "src/sm_client/app/components/common/findF
     }),
   ],
   declarations: [ CaTypeRelProcessCode ],
-  entryComponents: []
+  
 })
 class CaTypeRelProcessCodeModule { }
 

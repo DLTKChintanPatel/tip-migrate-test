@@ -20,7 +20,7 @@ import {ProductSubgroupFormViewModule} from "./productSubgroupFormView/productSu
         ProductSubgroupFormViewModule
     ],
     declarations: [ProductSubgroup],
-    entryComponents: [],
+    
 })
 
 class ProductSubgroupModule { }

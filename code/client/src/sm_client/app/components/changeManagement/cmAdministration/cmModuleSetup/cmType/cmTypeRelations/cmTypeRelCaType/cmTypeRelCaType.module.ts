@@ -16,7 +16,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     }),
   ],
   declarations: [CmTypeRelCaTypeComponent],
-  entryComponents: []
+  
 })
 class CmTypeRelCaTypeModule { }
 
