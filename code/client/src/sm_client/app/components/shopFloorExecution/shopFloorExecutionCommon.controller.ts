@@ -8147,7 +8147,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         gridConfig['columns'] = this.shopFloorExecutionService.getDefaultColumnsForPieceLevelDataSegments(this.vari[0]);
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.gridcanedit,
+            "allowUpdating": this.pieceLevelElementsGridCanEdit,
         };
         gridConfig['stateStoring'] = {
             "enabled":       true,
@@ -8416,8 +8416,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     snCompletionRightAllBeforeLoadingModal(): void {
         // similar method as above, but instead of JQuery using logic since ui is not loaded yet
-        let serialNumbers: string[] = lodash.get(this, 'domain.serialNumbers', [])
-            .filter(serial => !this.doesSerialHaveScrapStatus(serial));
+        let serialNumbersList: string[] = lodash.get(this, 'domain.serialNumbers', []);
+
+        let serialNumbers: string[] = serialNumbersList.filter(serial => !this.doesSerialHaveScrapStatus(serial));
         let selectedOpts: { value: string; }[] = serialNumbers.map(row => ({ "value": row })); // mocking
         if (this.validateSnCompletionRight(serialNumbers)) {
             this.manageAssignedUnassignedSerials(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts);

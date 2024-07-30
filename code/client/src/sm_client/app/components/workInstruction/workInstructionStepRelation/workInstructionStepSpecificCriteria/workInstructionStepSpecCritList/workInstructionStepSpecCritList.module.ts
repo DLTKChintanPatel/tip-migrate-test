@@ -14,7 +14,7 @@ import { WorkInstructionStepSpecCritListState } from './workInstructionStepSpecC
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class WorkInstructionStepSpecCritListModule { }
 

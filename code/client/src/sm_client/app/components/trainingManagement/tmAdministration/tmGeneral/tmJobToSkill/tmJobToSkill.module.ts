@@ -27,7 +27,7 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ TmJobToSkill ],
-  entryComponents: []
+  
 })
 class TmJobToSkillModule { }
 

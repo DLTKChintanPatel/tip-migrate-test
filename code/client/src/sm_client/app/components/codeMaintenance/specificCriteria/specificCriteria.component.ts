@@ -476,6 +476,11 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         }
     }
 
+    copyCritDoneClick() {
+        this.createCritFromWizard();
+        hideModal('#copyWizardModal');
+    }
+
     navBackTab(backToTabName: string) {
         $("#" + backToTabName).hide();
         if (backToTabName == "critQueryResultTab") {

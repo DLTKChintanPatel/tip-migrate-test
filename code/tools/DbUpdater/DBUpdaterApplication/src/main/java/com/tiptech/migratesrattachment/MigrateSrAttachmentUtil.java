@@ -128,7 +128,7 @@ where ssh.ATTACHMENT_GRP > 0;
         sql.append("    select SUM(counts) from  \n");
         sql.append("    ( select count(*) as counts from SR_CRIT_ATTACH  \n");
         sql.append("    union all  \n");
-        sql.append("    select count(*) as counts from SR_GRP_TO_ATTACH) as temp \n");
+        sql.append("    select count(*) as counts from SR_GRP_TO_ATTACH) temp \n");
         return sql;
     }
 

@@ -16,7 +16,7 @@ import { caTypeVoidRevisionReassignmentState } from "./voidRevisionReassignment.
     }),
   ],
   declarations: [ CaTypeVoidRevisionReassignment ],
-  entryComponents: []
+  
 })
 class CaTypeVoidRevisionReassignmentModule { }
 

@@ -26,7 +26,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../../codeMaintenance/gener
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ ViewConsumableTransactions ],
-  entryComponents: []
+  
 })
 class ViewConsumableTransactionsModule { }
 
