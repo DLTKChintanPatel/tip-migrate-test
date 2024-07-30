@@ -42,7 +42,7 @@ import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirect
     TipAttributeDirectivesModule,
   ],
   declarations: [ AmSpecificCriteria ],
-  entryComponents: []
+  
 })
 class AmSpecificCriteriaModule { }
 

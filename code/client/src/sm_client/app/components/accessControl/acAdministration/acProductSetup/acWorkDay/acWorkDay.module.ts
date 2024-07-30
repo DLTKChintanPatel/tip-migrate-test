@@ -26,7 +26,7 @@ import { FormsModule } from "@angular/forms";
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ AcWorkDay ],
-  entryComponents: []
+  
 })
 class AcWorkDayModule { }
 

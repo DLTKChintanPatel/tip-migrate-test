@@ -15,7 +15,7 @@ import { ncNotificationTemplateState } from "./ncNotificationTemplate.state";
   
   ],
   declarations: [ NcNotificationTemplate],
-  entryComponents: []
+  
 })
 class NcNotificationTemplateModule { }
 

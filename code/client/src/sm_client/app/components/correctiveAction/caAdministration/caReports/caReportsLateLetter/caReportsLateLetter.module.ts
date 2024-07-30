@@ -38,7 +38,7 @@ import { caReportsLateLetterState } from "./caReportsLateLetter.state";
     })
   ],
   declarations: [ CaReportsLateLetter ],
-  entryComponents: []
+  
 })
 class CaReportsLateLetterModule { }
 

@@ -3915,7 +3915,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         gridConfig.columns = this.getPopup75SerialNumGridColumns(this.vari[0]);
         gridConfig.height = 250;
         gridConfig.scrolling = {
-            "mode": 'infinte'
+            "mode": 'infinite'
         };
         gridConfig.showBorders = true;
 

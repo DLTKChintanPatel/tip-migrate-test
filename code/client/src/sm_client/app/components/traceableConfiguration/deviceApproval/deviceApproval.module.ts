@@ -25,7 +25,7 @@ import { DeviceApprovalState } from "./deviceApproval.state";
       }),
   ],
   declarations: [ DeviceApproval ],
-  entryComponents: []
+  
 })
 export class DeviceApprovalModule { }
 
