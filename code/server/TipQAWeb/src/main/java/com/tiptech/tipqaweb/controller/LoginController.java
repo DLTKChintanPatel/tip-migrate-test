@@ -44,15 +44,20 @@ import org.springframework.security.authentication.AuthenticationServiceExceptio
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.context.SecurityContextHolderStrategy;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.saml.SAMLCredential;
+//import org.springframework.security.saml.SAMLCredential;
+import org.springframework.security.saml2.provider.service.authentication.Saml2AuthenticatedPrincipal;
+import org.springframework.security.saml2.provider.service.authentication.Saml2Authentication;
+import org.springframework.security.saml2.provider.service.web.HttpSessionSaml2AuthenticationRequestRepository;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -193,14 +198,14 @@ public class LoginController {
         boolean addTipInfoToAuth = false;
          boolean samlAuthEnabled = false;
         try{
-            SAMLCredential credential = (SAMLCredential)authentication.getCredentials();
-            logger.info("credential:"+ credential); 
-            logger.info("credential attribute:"+ credential.getAttributes().toString());
-            logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
-            requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
-            addTipInfoToAuth = true;
-            logger.info("SAML Login Enabled");
-            samlAuthEnabled = true;
+//            SAMLCredential credential = (SAMLCredential)authentication.getCredentials();
+//            logger.info("credential:"+ credential);
+//            logger.info("credential attribute:"+ credential.getAttributes().toString());
+//            logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
+//            requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
+//            addTipInfoToAuth = true;
+//            logger.info("SAML Login Enabled");
+//            samlAuthEnabled = true;
         }catch(Throwable e){
             logger.info(e.getMessage());
             requestDTO.setLoginId(authentication.getName());
@@ -335,6 +340,7 @@ public class LoginController {
     
    @RequestMapping(value = "/sqm/getUser", method = RequestMethod.PUT)
     public UserLoginResponseDTO sqmGetUser(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
+
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         UserLoginResponseDTO response = new UserLoginResponseDTO();
         logger.info("sessionId :"+request.getSession().getId());
@@ -345,30 +351,30 @@ public class LoginController {
         boolean samlAuthEnabled = false;
         String userParams = null;
         try {
-            Object credentialObj = authentication.getCredentials();
-            SAMLCredential credential = (SAMLCredential)credentialObj;
-            logger.info("credential attribute:"+ credential.getAttributes().toString());
-            logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
-            requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
+            Saml2Authentication saml2Authentication = (Saml2Authentication)authentication;
+            Saml2AuthenticatedPrincipal principal = (Saml2AuthenticatedPrincipal) authentication.getPrincipal();
+            logger.info("credential loginid:"+ principal.getFirstAttribute("loginid"));
+            requestDTO.setLoginId(principal.getFirstAttribute("loginid"));
+            String relayState = principal.getFirstAttribute("relayState");
             logger.info("SAML Login Enabled");
             samlAuthEnabled = true;
-            logger.info("RelayState attribute:"+ credential.getRelayState());
             if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getModuleId())) {
                 //when switching to SFE from TIPQA
-                requestDTO.setModuleId(userLoginRequestDTO.getModuleId());
-                applicationId = userLoginRequestDTO.getModuleId();
-            } else if(isNullorEmpty(credential.getRelayState())) {
+            requestDTO.setModuleId(userLoginRequestDTO.getModuleId());
+            applicationId = userLoginRequestDTO.getModuleId();
+          }
+            else if(isNullorEmpty(relayState)) {
                 //saml/login
-                requestDTO.setModuleId(credential.getAttributeAsString("moduleId"));
-                applicationId = credential.getAttributeAsString("moduleId");
+                requestDTO.setModuleId(principal.getFirstAttribute("moduleId"));
+                applicationId = principal.getFirstAttribute("moduleId");
             } else {
-                if(!"SFE".equalsIgnoreCase(credential.getRelayState())) {
-                    userParams = credential.getRelayState();
+                if(!"SFE".equalsIgnoreCase(relayState)) {
+                    userParams = relayState;
                     System.out.println("userParams2: " + userParams);
                 } else {
                     //saml/login?moduleId=SFE
-                    requestDTO.setModuleId(credential.getRelayState().toUpperCase());
-                    applicationId = credential.getRelayState().toUpperCase();
+                    requestDTO.setModuleId(relayState.toUpperCase());
+                    applicationId = relayState.toUpperCase();
                     System.out.println("userParams3: " + userParams);
                 }
             }

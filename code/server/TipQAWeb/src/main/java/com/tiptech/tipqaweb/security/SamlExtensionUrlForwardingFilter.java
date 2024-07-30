@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.RequestDispatcher;
@@ -41,101 +42,31 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 @Component(value = "SamlExtensionUrlForwardingFilter")
-@Order(-101)
 public class SamlExtensionUrlForwardingFilter implements Filter {
 
-    // @formatter:off
-    private static final Map<String, String> urlMapping = Map.of("/TipQAWeb/saml/SSO", "/login/saml2/sso/{registrationId}",
-            "/TipQAWeb/saml/login", "/saml2/authenticate/{registrationId}",
-            "/TipQAWeb/saml/logout", "/logout/saml2/slo",
-            "/TipQAWeb/saml/SingleLogout", "/logout/saml2/slo",
-            "/TipQAWeb/saml/metadata", "/saml2/service-provider-metadata/{registrationId}");
-    // @formatter:on
-
-    private static final Map<String, String> urlMapping1 = Map.of("/saml/SSO", "/login/saml2/sso/okta",
-            "/saml/login", "/saml2/authenticate/okta",
-            "/saml/logout", "/logout/saml2/slo",
-            "/saml/SingleLogout", "/logout/saml2/slo",
-            "/saml/metadata", "/saml2/service-provider-metadata/okta");
-
-    private final RequestMatcher matcher = createRequestMatcher();
-
-    private RequestMatcher createRequestMatcher() {
-        Set<String> urls = urlMapping1.keySet();
-        List<RequestMatcher> matchers = new LinkedList<>();
-        urls.forEach((url) -> matchers.add(new AntPathRequestMatcher(url)));
-        return new OrRequestMatcher(matchers);
-    }
-
-//    @Override
-//    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
-//            throws ServletException, IOException {
-//        boolean match = this.matcher.matches(request);
-//        if (!match) {
-//            filterChain.doFilter(request, response);
-//            return;
-//        }
-//        String forwardUrl = urlMapping.get(request.getRequestURI());
-//        RequestDispatcher dispatcher = request.getRequestDispatcher(forwardUrl);
-//        dispatcher.forward(request, response);
-//    }
-
-//    @Override
-//    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
-//        final HttpServletRequestWrapper wrapped = new HttpServletRequestWrapper((HttpServletRequest) request) {
-//            @Override
-//            public StringBuffer getRequestURL() {
-//                StringBuffer originalUrl = ((HttpServletRequest) getRequest()).getRequestURL();
-////                String forwardUrl = urlMapping.get(originalUrl);
-////                if(forwardUrl != null) {
-////                    originalUrl = "http://localhost:8080/TipQAWeb" + "/login/saml2/sso";
-////                }  else {
-////                    originalUrl = "http://localhost:8080/TipQAWeb" + originalUrl;
-////                }
-//                return new StringBuffer(originalUrl);
-//            }
-//
-//            @Override
-//            public String getRequestURI() {
-//                String originalUrl = ((HttpServletRequest) getRequest()).getRequestURI();
-//                String forwardUrl = urlMapping.get(originalUrl);
-////                if(forwardUrl != null) {
-////                    return "/login/saml2/sso";
-////                } else {
-////                    return originalUrl;
-////                }
-//                return originalUrl;
-//            }
-//        };
-//        chain.doFilter(wrapped, response);
-//    }
-
+    private String registrationId = PropertyUtil.getSystemPropertiesValue("saml.registration.id");
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
         HttpServletRequest httpServletRequest = (HttpServletRequest) request;
-        if (httpServletRequest.getRequestURI().contains("/saml/SSO") || (httpServletRequest.getRequestURI().contains("/saml/login"))) {
+        if (httpServletRequest.getRequestURI().contains("/saml/SSO") || (httpServletRequest.getRequestURI().contains("/saml/login"))
+        || httpServletRequest.getRequestURI().contains("/saml/metadata")) {
             HttpServletRequest modifiedRequest = new HttpServletRequestWrapper((httpServletRequest)) {
                 @Override
                 public String getRequestURI() {
-                    if((httpServletRequest.getRequestURI().contains("/saml/SSO"))) {
-                        return httpServletRequest.getRequestURI().replaceAll("/saml/SSO", "/login/saml2/sso/okta");
-                    } else if((httpServletRequest.getRequestURI().contains("/saml/login"))){
-                        return httpServletRequest.getRequestURI().replaceAll("/saml/login", "/saml2/authenticate/okta");
-                    }
-                    return httpServletRequest.getServletPath().replaceAll("/saml", "/saml2");
+                   return httpServletRequest.getRequestURI();
                 }
 
                 @Override
                 public String getServletPath() {
                     if((httpServletRequest.getRequestURI().contains("/saml/SSO"))) {
-                        return httpServletRequest.getServletPath().replaceAll("/saml/SSO", "/login/saml2/sso/okta");
+                        return httpServletRequest.getServletPath().replaceAll("/saml/SSO", "/login/saml2/sso/" + registrationId);
                     }
                     else if((httpServletRequest.getServletPath().contains("/saml/login"))){
-                        return httpServletRequest.getServletPath().replaceAll("/saml/login", "/saml2/authenticate/okta");
+                        return httpServletRequest.getServletPath().replaceAll("/saml/login", "/saml2/authenticate/" + registrationId);
                     }
 
-                    return httpServletRequest.getServletPath().replaceAll("/saml", "/saml2");
+                    return httpServletRequest.getServletPath().replaceAll("/saml/metadata", "/saml2/service-provider-metadata/" + registrationId);
 
                 }
 

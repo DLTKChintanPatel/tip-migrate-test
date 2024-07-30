@@ -43,7 +43,7 @@ public class SamlEncryptedPasswordsKeyManager {
         this.keyStore = null;
         this.availableKeys = null;
         this.defaultKey = defaultKey;
-        getAvailableCredentials();
+        setAvailableCredentials();
     }
 
     private Set<String> getAvailableKeys(KeyStore keyStore) {
@@ -92,7 +92,7 @@ public class SamlEncryptedPasswordsKeyManager {
         return null;
     }
 
-    public Set<String> getAvailableCredentials() {
+    public Set<String> setAvailableCredentials() {
         TIPEncryptor decripter = null;
         try {
             decripter = new TIPEncryptor();
@@ -118,9 +118,18 @@ public class SamlEncryptedPasswordsKeyManager {
         return availableKeys;
     }
 
-    PrivateKey getKey() throws UnrecoverableKeyException, KeyStoreException, NoSuchAlgorithmException {
-       return (PrivateKey) keyStore.getKey(defaultKey, this.passwords.get(defaultKey).toCharArray());
+    public PrivateKey getKey() {
+        PrivateKey privateKey = null;
+        try {
+            privateKey = (PrivateKey) keyStore.getKey(defaultKey, this.passwords.get(defaultKey).toCharArray());
+        } catch (UnrecoverableKeyException e) {
+            e.printStackTrace();
+        } catch (KeyStoreException e) {
+            e.printStackTrace();
+        } catch (NoSuchAlgorithmException e) {
+            e.printStackTrace();
+        }
+        return privateKey;
     }
-
 
 }
