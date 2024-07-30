@@ -536,6 +536,8 @@ import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WarehouseItemRelationDTO;
 import com.tiptech.tipqadatamodel.dto.WarehouseMassUpdateRequestDTO;
@@ -761,6 +763,7 @@ import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import com.tiptech.tipqaservices.util.TipPopupMapUtilService;
 import org.apache.commons.collections.map.MultiKeyMap;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.ImmutablePair;
@@ -1226,6 +1229,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private MemosDAO memosDAO;
+
+    @Autowired
+    private TipPopupMapUtilService tipPopupMapUtilService;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -9472,5 +9478,13 @@ public class CommonCodeMaintService {
             sum = sum.add(value);
         }
         return sum.divide(new BigDecimal(values.size()), 6, RoundingMode.HALF_UP);
+    }
+
+    public TipPopupResponseDTO getTipPopupData(TipPopupRequestDTO request) {
+        return tipPopupMapUtilService.getTipPopupDataFetchFunctionMap().get(request.getPopupId()).apply(request);
+    }
+
+    public BaseDTO saveTipPopupData(TipPopupResponseDTO request) {
+        return tipPopupMapUtilService.getTipPopupDataSaveFunctionMap().get(request.getPopupId()).apply(request);
     }
 }
