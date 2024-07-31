@@ -92,17 +92,22 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber) throws Exception {
-        return getSnUpperLevel(sessionFactory.getCurrentSession(), businessUnit, partNumber, serialNumber);
+    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber, Boolean includeInactive) throws Exception {
+        return getSnUpperLevel(sessionFactory.getCurrentSession(), businessUnit, partNumber, serialNumber, includeInactive);
     }
 
-    public SnUpperLevel getSnUpperLevel(Session session, String businessUnit, String partNumber, String serialNumber) throws Exception {
+    public SnUpperLevel getSnUpperLevel(Session session, String businessUnit, String partNumber, String serialNumber, Boolean includeInactive) throws Exception {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber",partNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "ulSerialNumber", serialNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus","A"));
+        List<String> status = new ArrayList<>();
+        status.add("A");
+        if(includeInactive) {
+            status.add( "D");
+        }
+        conditions.add(new QueryCondition(ConditionType.IN, "RStatus", status));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "ulRev"));
         List<SnUpperLevel> snUpperLevelList = queryList(SnUpperLevel.class, conditions, orderConditions,session, 1);
         if(snUpperLevelList != null && snUpperLevelList.size() > 0 ) {
@@ -3851,7 +3856,7 @@ public class ItemDAO extends BaseDAO {
            if(req.getCureStepOrder() != null) {
                sql.append(" LEFT JOIN SN_BOM_LOWER_EXT lwext ON lw.SN_BOM_LOWER_PK = lwext.SN_BOM_LOWER_PK \n ");
            }
-           sql.append(" WHERE 1=1 AND lw.BUSINESS_UNIT = up.BUSINESS_UNIT \n ");
+           sql.append(" WHERE 1=1 AND lw.BUSINESS_UNIT = up.BUSINESS_UNIT AND lw.UL_REV = up.UL_REV  \n ");
            sql.append( llQuery );
            sql.append(" ) ) \n ");
         }
