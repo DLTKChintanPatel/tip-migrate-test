@@ -114,6 +114,9 @@ import { GFracasIdentifier } from "src/sm_client/app/common/dataservice/domain/g
 import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
 import { LocationWorkCenterRelDTO } from "src/sm_client/app/common/dataservice/dto/locationWorkCenterRelDTO.model";
+import { LinkedNcCreationLetterTypeForCh } from "../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
+import { ChSerialEvaluationListResponseDTO } from "src/sm_client/app/common/dataservice/dto/chSerialEvaluationListResponseDTO.model";
+import { ChEvaluationListDTO } from "src/sm_client/app/common/dataservice/dto/chEvaluationListDTO.model";
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -2756,7 +2759,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let statusList = [ "WA", "WCL", "CLS" ];
         let allStatusList = [ "WA", "WCL", "WCA", "WD", "WPD", "SPR", "CLS" ];
         this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
-        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, this.ncType.forceCustNcNum, this.checkEditableAccess("T", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
+        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, this.ncType.forceCustNcNum, this.checkEditableAccess("T", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR", "CLS" ]));
         this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F", this.checkEditableAccess(this.ncType.editCustomerWoReverse, allStatusList));
         this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F", this.checkEditableAccess(this.ncType.editDateDueWoReverse, allStatusList));
         this.setElementState("dmDocRev", "T", "O", "F");
@@ -2782,7 +2785,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.setElementState("ncQtyNc", this.ncType.activateDispositionManager, "O", this.ncType.activateDispositionManager == 'T' ? 'F' : 'T');
         this.setElementState("ncRecNum", "F", this.ncType.rNmbrValidate, "F");
         this.setElementState("ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc);
-        this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary, this.checkEditableAccess("T", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
+        this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary, this.checkEditableAccess("T", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR", "CLS" ]));
         this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.checkEditableAccess(this.ncType.editSupplierWoReverse, allStatusList));
         this.setElementState("ncSupPn", "F", this.ncType.supplierPartValidate, "F");
         this.setElementState("operationCode", this.ncType.lockOperFld, this.ncType.operValidate, "F");
@@ -4797,7 +4800,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             return;
         }
 
-        if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && [ "V", "N", "L" ].includes(this.ncType.poNumberValidate)) {
+        if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0)) {
             this.loadPOAndAssociatedDetails([ "V", "N", "L" ].includes(this.ncType.poNumberValidate));
         }
     }
@@ -6517,7 +6520,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         gridConfig.height = 200;
         gridConfig.scrolling = {
-            "mode": 'infinte'
+            "mode": 'infinite'
         };
         gridConfig.selection = {
             "mode": 'multiple',
@@ -6549,7 +6552,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         gridConfig.columns = this.ncIdentificationService.getSelectNcLetterGridColumns(this.vari[0]);
         gridConfig.height = 200;
         gridConfig.scrolling = {
-            "mode": 'infinte'
+            "mode": 'infinite'
         };
         gridConfig.selection = {
             "mode": 'multiple',
@@ -7314,7 +7317,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             case "GT_REPAIR":
             case "DM":
             case "IP":
-                this.initializeDataToCreateNcFromRI();
+            case "CH":
+                this.initializeDataToCreateNcFromOtherModule();
                 break;
             default:
                 break;
@@ -7324,24 +7328,27 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     handleCreatedNcRecordFromOtherMods(): void {
         switch (this.stateParams.fromModule) {
             case "RI":
-                this.handleCreatedNcRecordFromRI(this.ncRecord);
+                this.handleCreatedNcRecordFromRiDmCh(this.ncRecord, this.stateParams.fromModule);
                 break;
             case "GT_PROCESS":
             case "GT_REPAIR":
                 this.handleCreatedNcRecordFromGTRepair(this.ncRecord);
                 break;
             case "DM":
-                this.handleCreatedNcRecordFromRI(this.ncRecord, true);
+                this.handleCreatedNcRecordFromRiDmCh(this.ncRecord, this.stateParams.fromModule);
                 break;
             case "SN":
                 this.handleCreatedNcRecordFromSNTraceableElemTrans(this.ncRecord);
+                break;
+            case "CH":
+                this.handleCreatedNcRecordFromRiDmCh(this.ncRecord, this.stateParams.fromModule);
                 break;
             default:
                 break;
         }
     }
 
-    initializeDataToCreateNcFromRI(): void {
+    initializeDataToCreateNcFromOtherModule(): void {
         this.domain.isNcCreating = true;
         this.domain.isNcCreateInit = true;
         this.domain.isNcUpdating = false;
@@ -7367,14 +7374,15 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             case "SN":
             case "DM":
             case "IP":
-                this.setRiDataToNc();
+            case "CH":
+                this.setDataFromOtherModToNc();
                 break;
             default:
                 break;
         }
     }
 
-    setRiDataToNc(): void {
+    setDataFromOtherModToNc(): void {
         this.ncRecord = this.stateParams.ncDataInfo.ncRecordParams.nonconformance;
         this.isTraceBySerial = this.stateParams.ncDataInfo.ncRecordParams.isSerialized;
         this.isTraceByLotDateHeat = this.stateParams.ncDataInfo.ncRecordParams.isLotControlled;
@@ -7420,7 +7428,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
-    handleCreatedNcRecordFromRI(ncRecord: Nonconform, isFromDM: boolean = false) {
+    handleCreatedNcRecordFromRiDmCh(ncRecord: Nonconform, fromModule: string) {
         let letterFieldName = this.stateParams.ncDataInfo.letterFieldName;
         let selectLinesNotSerialNumbers = this.stateParams.ncDataInfo.selectLinesNotSerialNumbers;
         let selectedLetters = this.stateParams.ncDataInfo.selectedLetters;
@@ -7454,14 +7462,18 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         }
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        if (!isFromDM) {
+                        if (fromModule == "RI") {
                             this.createLinkedNcFromRICallback(ncRecord);
+                        } else if (fromModule == "CH") {
+                            this.createLinkedNcFromCHCallback(ncRecord, selectedLetters);
                         }
                     }
                 });
         } else {
-            if (!isFromDM) {
+            if (fromModule == "RI") {
                 this.createLinkedNcFromRICallback(ncRecord);
+            } else if (fromModule == "CH") {
+                this.createLinkedNcFromCHCallback(ncRecord, selectedLetters);
             }
         }
     }
@@ -7622,6 +7634,35 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     createLinkedNcFromGTRepairCallback(): void {
         this.getNcRecordInfoAfterDescrpCreation();
+    }
+
+    createLinkedNcFromCHCallback(ncRecord: Nonconform, selectedLetters: LinkedNcCreationLetterTypeForCh[]): void {
+        for (let letter of selectedLetters) {
+            letter.ncsn = ncRecord.ncsn;
+            letter.ncStatus= ncRecord.ncStatus;
+        }
+        if (this.isTraceBySerial) {
+            let params: ChSerialEvaluationListResponseDTO = {
+                "chSerialEvaluationList": selectedLetters
+            };
+            this.ncIdentificationService.updateChSerialEvaluation(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        } else {
+            let params: ChEvaluationListDTO = {
+                "chEvaluation": selectedLetters,
+                "chsn":         this.ncRecord.modLinkSn,
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId
+            };
+            this.ncIdentificationService.saveChEvaluation(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        }
     }
 
     navigateToParentDoc(): void {
@@ -7819,6 +7860,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (this.isShopFloorNcViewOnly() || this.getIsStatusViewOnly()) {
             return true;
         } else if (this.ncRecord && this.ncType && this.ncPwAdmin) {
+            if (this.ncRecord.ncStatus === 'NEW') return false;
             let pwadminFlag = this.ncRecord.ncStatus == 'CLS' ? this.ncPwAdmin.alwEditWoRevCls : this.ncPwAdmin.alwEditWoRev;
             return this.domain.isNcCreating ? false : !(pwadminFlag == 'T' && this.ncType[field] == 'T');
         } else {

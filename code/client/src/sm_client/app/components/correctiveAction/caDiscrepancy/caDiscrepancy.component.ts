@@ -183,10 +183,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			this.saveData();
 		});
 
-		this.subscribeToEventQueueService(this.domain, "CA_RECORD_PROCESS", (assignTo ) => {
-			if (assignTo && typeof assignTo === 'string') {
-				console.log("child", assignTo);
-				this.process(assignTo);
+		this.subscribeToEventQueueService(this.domain, "CA_RECORD_PROCESS", (assignTo) => {
+			if (assignTo?.payload?.assignTo && typeof assignTo.payload.assignTo === 'string') {
+				this.process(assignTo.payload.assignTo);
 			} else {
 				this.process();
 			}

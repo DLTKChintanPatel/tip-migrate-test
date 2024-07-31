@@ -3299,7 +3299,7 @@ public class WorkOrderService {
         return pieceLevelSerialDTOList;
     }
 
-    private CustomElementDTO elementInCustomElementList(List<CustomElementDTO> elementList, String elementType) {
+    public CustomElementDTO elementInCustomElementList(List<CustomElementDTO> elementList, String elementType) {
         return elementList.stream().filter(element -> elementType.equals(element.getElementType())).findAny().orElse(null);
     }
 

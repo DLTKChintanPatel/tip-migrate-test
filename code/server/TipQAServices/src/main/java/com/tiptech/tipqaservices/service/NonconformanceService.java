@@ -3884,7 +3884,7 @@ public class NonconformanceService {
             // only call if list not empty
             List<NcTypeExtDTO> ncTypeList;
             if (!ncTypesToCreate.isEmpty()) {
-                ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList, modLinkFrom, request.getTypeSrClass(), viewAllowedNCTypes);
+                ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList, modLinkFrom, request.getTypeSrClass(), viewAllowedNCTypes, request.getTypeCode());
             } else {
                 ncTypeList = new ArrayList<>();
             }
@@ -9818,13 +9818,5 @@ public class NonconformanceService {
             return false;
         }
         return !codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit, "NC");
-    }
-
-    public NcKeyTaskDataResponseDTO getNcKeyTaskEditValue(BaseRequestDTO req) {
-        NcKeyTaskDataResponseDTO response = new NcKeyTaskDataResponseDTO();
-        response.setNcKeyTask(nonconformanceDAO.getAllowEditKeyTaskData(userInfo.getLoginId(), req.getBusinessUnit())
-                .stream().filter(keyTaskEdit -> "T".equals(keyTaskEdit))
-                .findAny().orElse("F"));
-        return response;
     }
 }

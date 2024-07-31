@@ -20,7 +20,7 @@ import { riLotCertificationLetterState } from './riLotCertificationLetter.state'
     }),
   ],
   declarations: [ RiLotCertificationLetter ],
-  entryComponents: []
+  
 })
 class RiLotCertificationLetterModule { }
 

@@ -25,7 +25,7 @@ import { RiCommodityToCommonCritModule } from "./riCommodityToCommonCrit/riCommo
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ CommodityToCommonCrit ],
-  entryComponents: []
+  
 })
 class CommodityToCommonCritModule { }
 

@@ -28,7 +28,7 @@ import { FormsModule } from "@angular/forms";
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ AmCommonCriteria ],
-  entryComponents: []
+  
 })
 class AmCommonCriteriaModule { }
 
