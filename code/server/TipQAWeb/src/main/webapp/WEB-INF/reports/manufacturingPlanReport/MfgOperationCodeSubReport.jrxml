@@ -70,6 +70,7 @@
 	<field name="approvalWhoModified" class="java.lang.String"/>
 	<field name="isWas" class="java.lang.String"/>
 	<field name="deleted" class="java.lang.Boolean"/>
+	<field name="dataSegmentTypeReportDTOList" class="java.util.ArrayList"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
@@ -577,7 +578,7 @@
 				<textFieldExpression><![CDATA[$F{reqToolUsage}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="57" splitType="Stretch">
+		<band height="129" splitType="Stretch">
 			<printWhenExpression><![CDATA[$F{dataCaptureDateModified} != null || $F{dataCaptureAuditRevision} != null || ($F{dataCaptureWhoModified} != null && !$F{dataCaptureWhoModified}.isEmpty())]]></printWhenExpression>
 			<staticText>
 				<reportElement x="0" y="29" width="73" height="16" uuid="08542203-2efa-4c60-9376-0feb80098e93"/>
@@ -630,6 +631,20 @@
 				</textElement>
 				<text><![CDATA[Data Capture]]></text>
 			</staticText>
+			<staticText>
+				<reportElement positionType="Float" mode="Opaque" x="314" y="55" width="125" height="17" backcolor="#CCCCCC" uuid="a40f3f1a-d0fd-44c4-ae3c-04cc3e523e2a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Shop Data Collection]]></text>
+			</staticText>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="80" width="752" height="35" isRemoveLineWhenBlank="true" uuid="f9b588bd-1313-422c-a8f8-6ffe27b47de2">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{dataSegmentTypeReportDTOList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../dataSegmentTypeReports/DataSegmentTypeReport.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 		<band height="94">
 			<printWhenExpression><![CDATA[$F{skillLevelRelationData} != null && $F{skillLevelRelationData}.size() > 0]]></printWhenExpression>
