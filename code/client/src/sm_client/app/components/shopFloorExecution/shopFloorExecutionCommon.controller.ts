@@ -7930,7 +7930,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
-            "mode": 'none',
+            "mode": 'standard',
             "showScrollbar" : 'always'
         };
         gridConfig.height = 200;

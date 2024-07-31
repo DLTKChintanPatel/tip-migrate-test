@@ -2798,7 +2798,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             return window.innerHeight / 1.35;
         };
         gridConfig.scrolling = {
-            "mode" : 'none',
+            "mode" : 'standard',
             "showScrollbar": 'always',
         }
         gridConfig.scrolling.columnRenderingMode = 'virtual';
