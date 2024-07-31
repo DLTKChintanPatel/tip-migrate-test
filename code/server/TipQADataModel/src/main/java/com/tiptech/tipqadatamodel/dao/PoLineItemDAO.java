@@ -47,7 +47,8 @@ public class PoLineItemDAO extends BaseDAO{
          sql.append("G_ITEM_MASTER.COMM_REF_NUM, \n");
          sql.append("G_ITEM_MASTER.PART_GROUP, \n");
          sql.append("G_VENDOR.V_NAME, \n");
-         sql.append("RI_PO_LINE_ITEM.SITE_CODE \n");
+         sql.append("RI_PO_LINE_ITEM.SITE_CODE, \n");
+        sql.append("RI_PO_LINE_ITEM.PART_REVISION \n");
          sql.append("FROM RI_PO_LINE_ITEM \n");
          sql.append("LEFT JOIN G_ITEM_MASTER \n");
          sql.append(" ON (RI_PO_LINE_ITEM.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n");
@@ -162,6 +163,7 @@ public class PoLineItemDAO extends BaseDAO{
              temp.setCommodity((String) item[7]);
              temp.setPartGroup((String) item[8]);
              temp.setSiteCode((String) item[10]);
+             temp.setPartRevision((String) item[11]);
              response.add(temp);
          }
         

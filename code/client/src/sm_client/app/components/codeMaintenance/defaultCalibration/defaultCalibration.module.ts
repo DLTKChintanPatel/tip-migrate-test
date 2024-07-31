@@ -20,7 +20,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     DefaultCalibrationDetailModule
   ],
   declarations: [ DefaultCalibration ],
-  entryComponents: []
+  
 })
 class DefaultCalibrationModule { }
 

@@ -30,7 +30,7 @@ import { gtInactiveToolsState } from './gtInactiveTools.state';
     })
   ],
   declarations: [ GtInactiveTools ],
-  entryComponents: []
+  
 })
 class GtInactiveToolsModule { }
 

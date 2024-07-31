@@ -51,7 +51,7 @@ import { ncReportsListingState } from './ncReportsListing.state';
     }),
   ],
   declarations: [ NcReportsListing ],
-  entryComponents: []
+  
 })
 class NcReportsListingModule { }
 

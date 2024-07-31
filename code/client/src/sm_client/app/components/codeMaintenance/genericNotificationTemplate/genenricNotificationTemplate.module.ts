@@ -17,7 +17,7 @@ import { GenericNotificationTemplate } from "./genericNotificationTemplate.compo
   exports: [
     GenericNotificationTemplate
   ],
-  entryComponents: []
+  
 })
 class GenericNotificationTemplateModule { }
 
