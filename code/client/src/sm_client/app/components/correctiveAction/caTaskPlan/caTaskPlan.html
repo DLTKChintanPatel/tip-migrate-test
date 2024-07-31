@@ -59,7 +59,7 @@
                         </span>
                         <dx-html-editor id='caTaskPlanHTMLEditor2' #followUpComments
                             [(value)]="followupText"
-                            [readOnly]="caRecord?.caStatus !== 'WFL' || !canAddFollowupComments || screenReadOnly || !this.canEditTextBox"
+                            [readOnly]="!canAddFollowupComments || screenReadOnly || !this.canEditTextBox"
                             [height]="250"
                         ></dx-html-editor>
                         <tip-attachment-bar #followUpAttachment
@@ -73,10 +73,10 @@
         </div>
         <div class="fixed-footer-button">
            <div class="div-display-inline">
-                <button id='caTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="!gridCanEdit || screenReadOnly" (click)="saveButtonClick()">{{vari[0].SAVE}}</button>
+                <button id='caTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenReadOnly || (!canAddFollowupComments && !gridCanEdit && !canEditTextBox)" (click)="saveButtonClick()">{{vari[0].SAVE}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='caTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" [disabled]="!gridCanEdit || screenReadOnly" (click)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
+                <button id='caTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenReadOnly || (!canAddFollowupComments && !gridCanEdit && !canEditTextBox)" (click)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='caTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button" (click)="closeAndNavBack()">{{vari[0].CLOSE}}</button>
