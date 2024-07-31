@@ -1015,6 +1015,8 @@ public class ValidationService {
             } else {
                 //Get tool record
                 GtMaster toolRecord = toolDAO.getToolNumber(req.getToolNum(), req.getBusinessUnit());
+                List<GtPreventMaintenance> toolRecordPreventMaintenances = gtPreventMaintenanceDAO.getGtPreventMaintenance(toolRecord.getBusinessUnit(), toolRecord.getToolNum(), 0);
+
                 if(!isNull(toolRecord)) {
                     response.setToolNumDesc(toolRecord.getToolNumDesc());
                     Date currentDBDate = dateUtils.getCurrentUTCDate();
@@ -1030,6 +1032,22 @@ public class ValidationService {
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(false);
                             done = true;
+                        }
+                    }
+                    if(!done && !isNull(toolRecordPreventMaintenances)) {
+                        boolean hasOverDuePM = toolRecordPreventMaintenances.stream().anyMatch(x -> x.getPmDueDate() != null && x.getPmDueDate().before(currentDBDate));
+
+                        if(hasOverDuePM) {
+                            if(gageValidate.equals(ValidationType.Lookup)) {
+                                message.append("The Asset Number entered is due for Calibration and/or Preventive Maintenance. ");
+                                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                                response.setAskToContinue(true);
+                            } else if(gageValidate.equals(ValidationType.Validation) || gageValidate.equals(ValidationType.NullAllow)) {
+                                message.append("The Asset Number entered is due for Calibration and/or Preventive Maintenance and cannot be used.");
+                                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                                response.setAskToContinue(false);
+                                done = true;
+                            }
                         }
                     }
                     if(!done && toolRecord.getGtStatusCode() != null) {
