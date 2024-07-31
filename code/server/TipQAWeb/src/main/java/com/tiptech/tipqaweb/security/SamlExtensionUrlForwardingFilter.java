@@ -80,7 +80,4 @@ public class SamlExtensionUrlForwardingFilter implements Filter {
             chain.doFilter(request, response);
         }
     }
-
-
-
 }
