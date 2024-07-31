@@ -177,7 +177,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
             "enabled": true
         };
         gridConfig['scrolling'] = {
-            "mode": 'none',
+            "mode": 'standard',
             "showScrollbar": 'always'
         };
         gridConfig['height'] = 500;
