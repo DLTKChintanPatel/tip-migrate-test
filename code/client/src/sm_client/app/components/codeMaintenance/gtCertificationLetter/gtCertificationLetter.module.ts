@@ -22,7 +22,7 @@ import { gtCertificationLetterState } from './gtCertificationLetter.state';
     })
   ],
   declarations: [ GtCertificationLetter ],
-  entryComponents: []
+  
 })
 class GtCertificationLetterModule { }
 

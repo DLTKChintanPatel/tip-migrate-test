@@ -954,7 +954,8 @@ public class DeviceApprovalDAO extends BaseDAO{
                         sb.append("  and gwo.OPERATION_STATUS <> 'A' \n");
                     }
                     sb.append("  and gwo.business_unit = :businessUnit\n "+
-                                " and gwo.work_order = :workOrder ");
+                                " and gwo.work_order = :workOrder \n" +
+                                " and gwo.r_status = 'A' ");
 
 
         Session session = sessionFactory.getCurrentSession();

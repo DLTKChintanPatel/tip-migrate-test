@@ -447,6 +447,9 @@ public class SerialDAO extends BaseDAO {
         }
         List<String> buList = new ArrayList<>();
         buList.add(buObject.getBusinessUnit());
+        if (!isNullorEmpty(buObject.getParentBu())) {
+            buList.add(buObject.getParentBu());
+        }
         GItemMaster itemFamily = null;
         if(itemMaster != null) {
             itemFamily = itemDAO.getPartFamily(itemMaster.getPartFamily(), buList);
@@ -514,6 +517,9 @@ public class SerialDAO extends BaseDAO {
         }
         List<String> buList = new ArrayList<>();
         buList.add(buObject.getBusinessUnit());
+        if (!isNullorEmpty(buObject.getParentBu())) {
+            buList.add(buObject.getParentBu());
+        }
         GItemMaster itemFamily = new GItemMaster();
         if(itemMaster != null) {
             BeanUtils.copyProperties(itemMaster, itemFamily);

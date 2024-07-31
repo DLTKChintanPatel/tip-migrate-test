@@ -1138,7 +1138,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
     }
 
     public List<ChListDTO> queryChList(List<String> buList, String customer, List<String> chTypesViewable,
-                                       QueryOptionsDTO qOptions, int limit, String businessUnit) {
+                                       QueryOptionsDTO qOptions, int limit, String businessUnit, String filterOption) {
         List<ChListDTO> response = new ArrayList<>();
 
         Session session = sessionFactory.getCurrentSession();
@@ -1220,10 +1220,12 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append("ID1.FIRSTNAME ASSIGN_FIRST, \n");
         sql.append("ID1.LASTNAME ASSIGN_LAST, \n");                             // 70
         sql.append("ID2.FIRSTNAME AUTHOR_FIRST, \n");
-        sql.append("ID2.LASTNAME AUTHOR_LAST, \n");
-        sql.append("CH_PRODUCT.PART_NUMBER, \n");
-        sql.append("IM.PROPRIETARY, \n");
-        sql.append("IM.COUNTRY_CODE ");
+        sql.append("ID2.LASTNAME AUTHOR_LAST ");
+        if (!("SUM".equals(filterOption))) {
+            sql.append(", \n CH_PRODUCT.PART_NUMBER, \n");
+            sql.append("IM.PROPRIETARY, \n");
+            sql.append("IM.COUNTRY_CODE ");
+        }
 
         // handle selection additions here
         for (SelectDTO s : selects) {
@@ -1445,17 +1447,20 @@ public class ComplaintHandlingDAO extends BaseDAO {
             idx++;
             slist.add((String) item[idx]);
             dto.setAuthorName(StringHelper.getConcatenatedString(slist, " "));
-            idx++;
-            dto.setPartNumber((String) item[idx]);
-            idx++;
-            dto.setProprietary((String) item[idx]);
-            idx++;
-            dto.setCountryCode((String) item[idx]);
+
+            if (!("SUM".equals(filterOption))) {
+                idx++;
+                dto.setPartNumber((String) item[idx]);
+                idx++;
+                dto.setProprietary((String) item[idx]);
+                idx++;
+                dto.setCountryCode((String) item[idx]);
+            }
 
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if (selects.size() > 0) {
-                int i = 75;
+                int i = idx;
                 for (SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
@@ -1964,7 +1969,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
                                                                  String programCode, String businessUnit, String chType) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(
-                "SELECT CH_IDENTIFICATION.CHNUMBER, CH_IDENTIFICATION.CH_SUMMARY, CH_IDENTIFICATION.CUSTOMER_NUMBER, CH_IDENTIFICATION.CH_DATE_CREAT, CH_IDENTIFICATION.DATE_MODIFIED, CH_IDENTIFICATION.CH_TYPE, CH_PRODUCT.PART_NUMBER, CH_IDENTIFICATION.BUSINESS_UNIT, CH_IDENTIFICATION.CH_STATUS FROM CH_IDENTIFICATION ");
+                "SELECT CH_IDENTIFICATION.CHNUMBER, CH_IDENTIFICATION.CH_SUMMARY, CH_IDENTIFICATION.CUSTOMER_NUMBER, CH_IDENTIFICATION.CH_DATE_CREAT, CH_IDENTIFICATION.DATE_MODIFIED, CH_IDENTIFICATION.CH_TYPE, CH_PRODUCT.PART_NUMBER, CH_IDENTIFICATION.BUSINESS_UNIT, CH_IDENTIFICATION.CH_STATUS, CH_IDENTIFICATION.CHSN FROM CH_IDENTIFICATION ");
         sql.append(" LEFT JOIN CH_PRODUCT ON (CH_IDENTIFICATION.CHSN = CH_PRODUCT.CHSN)").append(
                 " AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT)");
 

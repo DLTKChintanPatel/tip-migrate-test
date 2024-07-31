@@ -22,7 +22,7 @@ import { NcTypeSetupActivationAutoAssignModule } from "./ncTypeSetupActivationAu
     NcTypeSetupActivationAutoAssignModule,
   ],
   declarations: [ NcTypeSetupActivation ],
-  entryComponents: []
+  
 })
 class NcTypeSetupActivationModule { }
 

@@ -2558,10 +2558,10 @@ public class ShopFloorDAO extends BaseDAO {
                 for ( String serialNum : snList ) {
                     saveTrans.setSerialNum( serialNum );
                     SfeWitnessTrans tempSaveTrans = new SfeWitnessTrans();
-                    session.flush();
-                    session.clear();
                     BeanUtils.copyProperties( saveTrans, tempSaveTrans );
                     session.save( tempSaveTrans );
+                    session.flush();
+                    session.clear();
                 }
             }
 

@@ -20,7 +20,7 @@ import {ProgramCodeFormViewModule} from "./programCodeFormView/programCodeFormVi
         ProgramCodeFormViewModule
     ],
     declarations: [ProgramCode],
-    entryComponents: [],
+    
 })
 
 class ProgramCodeModule { }
