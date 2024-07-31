@@ -24,7 +24,7 @@
 
     <import resource="classpath:tipQADataModelContext.xml"/>
 
-    <context:component-scan base-package="com.tiptech.tipqaservices, com.tiptech.tipqaweb.security, org.springframework.security.saml" />
+    <context:component-scan base-package="com.tiptech.tipqaservices, com.tiptech.tipqaweb.security, org.springframework.security.saml2" />
 <!--      <bean id="configProperties" class="org.springframework.beans.factory.config.PropertiesFactoryBean">-->
 <!--            <property name="location">-->
 <!--                <value>/WEB-INF/security.properties</value>-->
@@ -111,16 +111,16 @@
 <!--    </bean>-->
 
     <!--Central storage of cryptographic keys-->
-    <bean id="keyManager" class="com.tiptech.tipqaweb.config.EncryptedPasswordsKeyManager">
-        <constructor-arg value="${saml.keystore.filepath}"/>
-        <constructor-arg type="java.lang.String" value="${saml.keystore.password}"/>
-        <constructor-arg>
-            <map>
-                <entry key="${saml.keystore.alias.name}" value="${saml.keystore.alias.password}"/>
-            </map>
-        </constructor-arg>
-        <constructor-arg type="java.lang.String" value="${saml.keystore.alias.name}"/>
-    </bean>
+<!--    <bean id="keyManager" class="com.tiptech.tipqaweb.config.EncryptedPasswordsKeyManager">-->
+<!--        <constructor-arg value="${saml.keystore.filepath}"/>-->
+<!--        <constructor-arg type="java.lang.String" value="${saml.keystore.password}"/>-->
+<!--        <constructor-arg>-->
+<!--            <map>-->
+<!--                <entry key="${saml.keystore.alias.name}" value="${saml.keystore.alias.password}"/>-->
+<!--            </map>-->
+<!--        </constructor-arg>-->
+<!--        <constructor-arg type="java.lang.String" value="${saml.keystore.alias.name}"/>-->
+<!--    </bean>-->
     <!--<bean id="keyManager" class="org.springframework.security.saml.key.EmptyKeyManager"/>-->
 
     <!-- Entry point to initialize authentication, default values taken from properties file -->
@@ -197,9 +197,6 @@
 <!--        <constructor-arg ref="${saml.metadata.preference}" />-->
 <!--    </bean>-->
 
-    <!-- SAML Authentication Provider responsible for validating of received SAML messages -->
-<!--    <bean id="samlAuthenticationProvider" class="org.springframework.security.saml.SAMLAuthenticationProvider">-->
-<!--    </bean>-->
 
     <!-- Provider of default SAML Context -->
 <!--    <bean id="contextProvider" class="org.springframework.security.saml.context.SAMLContextProviderImpl"/>-->
@@ -313,20 +310,18 @@
 <!--        <constructor-arg ref="parserPool"/>-->
 <!--    </bean>-->
 
-    <!-- Initialization of OpenSAML library-->
-    <bean class="com.tiptech.tipqaweb.config.CustomSAMLBootstrap"/>
 
     <!-- Initialization of the velocity engine -->
 <!--    <bean id="velocityEngine" class="org.springframework.security.saml.util.VelocityFactory" factory-method="getEngine"/>-->
 
-    <bean id="parserPool" class="org.opensaml.xml.parse.StaticBasicParserPool" init-method="initialize"/>
+<!--    <bean id="parserPool" class="org.opensaml.xml.parse.StaticBasicParserPool" init-method="initialize"/>-->
 
 <!--    <bean id="parserPoolHolder" class="org.springframework.security.saml.parser.ParserPoolHolder"/>-->
 
     <!-- Authentication manager -->
     <security:authentication-manager alias="authenticationManager">
         <security:authentication-provider ref="tipAuthenticationProvider" />
-<!--        <security:authentication-provider ref="samlAuthenticationProvider" />-->
+        <security:authentication-provider ref="samlAuthenticationProvider" />
         <security:authentication-provider ref="jwtAuthenticationProvider" />
     </security:authentication-manager>
 
@@ -435,11 +430,19 @@
         <!--<security:session-management invalid-session-url="/views/home.html">
             <security:concurrency-control max-sessions="100" expired-url="/views/home.html"/>
         </security:session-management> -->
+        <security:custom-filter ref="customRelyingPartyRegistration" before="FIRST"></security:custom-filter>
+        <security:custom-filter ref="metadataFilter" before="SAML2_AUTHENTICATION_FILTER" />
+        <security:saml2-login
+                relying-party-registration-repository-ref="customRelyingPartyRegistration"
+                authentication-request-resolver-ref="customAuthenticationRequestResolve"
+                               authentication-manager-ref="authenticationManager"
+                               authentication-success-handler-ref="successRedirectHandler"
+                               authentication-failure-handler-ref="failureRedirectHandler"/>
+        <security:saml2-logout relying-party-registration-repository-ref="customRelyingPartyRegistration"/>
         <security:headers>
             <security:frame-options policy="SAMEORIGIN" />
         </security:headers>
     </security:http>
-
 
 
     <!-- Secured pages with SAML as entry point -->
@@ -449,5 +452,42 @@
             <security:custom-filter before="FIRST" ref="metadataGeneratorFilter"/>
             <security:custom-filter after="BASIC_AUTH_FILTER" ref="samlFilter"/>
         </security:http>-->
+
+    <bean id="samlExtensionUrlForwardingFilter" class="com.tiptech.tipqaweb.security.SamlExtensionUrlForwardingFilter" />
+    <bean name="customResponseAuthenticationConverter" class="com.tiptech.tipqaweb.security.CustomResponseAuthenticationConverter" />
+    <bean name="relayStateResolver" class="com.tiptech.tipqaweb.config.RelayStateResolver"/>
+    <bean name="customAuthnRequest" class="com.tiptech.tipqaweb.security.CustomAuthnRequest"/>
+    <bean name="customAuthenticationRequestResolve" class="org.springframework.security.saml2.provider.service.web.authentication.OpenSaml4AuthenticationRequestResolver">
+        <constructor-arg ref="customRelyingPartyRegistration" />
+        <property name="relayStateResolver" ref="relayStateResolver"/>
+        <property name="authnRequestCustomizer" ref="customAuthnRequest"/>
+     </bean>
+
+    <bean id="keyManager" class="com.tiptech.tipqaweb.config.SamlEncryptedPasswordsKeyManager" >
+        <constructor-arg value="${saml.keystore.filepath}" />
+        <constructor-arg type="java.lang.String" value="${saml.keystore.password}"/>
+        <constructor-arg>
+            <map>
+                <entry key="${saml.keystore.alias.name}" value="${saml.keystore.alias.password}"/>
+            </map>
+        </constructor-arg>
+        <constructor-arg type="java.lang.String" value="${saml.keystore.alias.name}"/>
+    </bean>
+
+    <bean name="customRelyingPartyRegistration" class="com.tiptech.tipqaweb.config.CustomRelyingPartyRegistration">
+        <constructor-arg ref="keyManager" />
+    </bean>
+    <bean name="openSamlMetadataResolver" class="org.springframework.security.saml2.provider.service.metadata.OpenSamlMetadataResolver">
+    </bean>
+
+    <bean name="metadataFilter" class="org.springframework.security.saml2.provider.service.web.Saml2MetadataFilter">
+        <constructor-arg ref="customRelyingPartyRegistration" />
+        <constructor-arg ref="openSamlMetadataResolver" />
+    </bean>
+
+    <!-- SAML Authentication Provider responsible for validating of received SAML messages -->
+    <bean id="samlAuthenticationProvider" class="org.springframework.security.saml2.provider.service.authentication.OpenSaml4AuthenticationProvider">
+        <property name="responseAuthenticationConverter" ref="customResponseAuthenticationConverter" />
+    </bean>
 
 </beans>
