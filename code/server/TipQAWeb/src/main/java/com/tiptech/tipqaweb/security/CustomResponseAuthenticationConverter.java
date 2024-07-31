@@ -1,6 +1,9 @@
 package com.tiptech.tipqaweb.security;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.tiptech.tipqadatamodel.util.JsonHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.RelayStateDTO;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -10,6 +13,8 @@ import org.springframework.security.saml2.provider.service.authentication.Saml2A
 
 import java.util.Collections;
 import java.util.function.Consumer;
+
+import static java.util.Objects.isNull;
 
 public class CustomResponseAuthenticationConverter implements Converter<OpenSaml4AuthenticationProvider.ResponseToken, Saml2Authentication> {
     @Override
@@ -21,11 +26,14 @@ public class CustomResponseAuthenticationConverter implements Converter<OpenSaml
 
         Saml2Authentication saml2Authentication = delegate.convert(source);
 
-       String relayState = source.getToken().getAuthenticationRequest().getRelayState();
-       if(!StringHelper.isNullorEmpty(relayState)) {
-           Saml2AuthenticatedPrincipal saml2AuthenticatedPrincipal = (Saml2AuthenticatedPrincipal) saml2Authentication.getPrincipal();
-           saml2AuthenticatedPrincipal.getAttributes().put("relayState", Collections.singletonList(relayState));
-       }
+        if(!isNull(source.getToken().getAuthenticationRequest())) {
+            String relayState = source.getToken().getAuthenticationRequest().getRelayState();
+            if(!StringHelper.isNullorEmpty(relayState)) {
+                Saml2AuthenticatedPrincipal saml2AuthenticatedPrincipal = (Saml2AuthenticatedPrincipal) saml2Authentication.getPrincipal();
+                saml2AuthenticatedPrincipal.getAttributes().put("relayState", Collections.singletonList(relayState));
+            }
+        }
+
        return saml2Authentication;
     }
 
