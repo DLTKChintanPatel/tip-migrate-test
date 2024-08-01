@@ -3000,4 +3000,27 @@ public class NonconformanceController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/nc/getOpenLinkedNCCount", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetOpenLinkedNCCountResponseDTO getOpenLinkedNCCount(@RequestBody GetTotalNcQtyForLinkedNCRequestDTO req) {
+        GetOpenLinkedNCCountResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "IPfrmIpFirstReceipt121", "RIfrmRIInspect2", "RIfrmRiFirstArticle70"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceService.getTotalOpenLinkedNC(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
+            response = new GetOpenLinkedNCCountResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

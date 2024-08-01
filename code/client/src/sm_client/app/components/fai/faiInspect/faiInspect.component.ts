@@ -739,7 +739,8 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                 "drawRedBorder":  false,
                 "dataSource":   this.domain.currentRecord,
                 "bindValue":      "ipsn",
-                "helpdoc_key":    "FAI_IDENTIFIER"
+                "helpdoc_key":    "FAI_IDENTIFIER",
+                "title":          "INSPECTION_SEQUENCE_NUMBER"
             },
             {
                 "id":             "businessUnit",
@@ -940,9 +941,6 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
             res = false;
             this.showWarningDialogOk(this.warningMessage);
         } else if ( this.domain.currentRecord.faiComplete == 'T' && !isNullOrUndefined(this.domain.currentRecord.ipsn)) {
-            
-
-            
             let params: IpRecordRequestDTO = {
                 "sequenceNumber": this.domain.currentRecord.ipsn,
                 "businessUnit":   this.userData.businessUnit
@@ -954,12 +952,12 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                         "modLinkSN":    data.ipRecord.ipsn,
                         "businessUnit": data.ipRecord.businessUnit
                     };
-                    this.faiInspectService.getTotalNcQtyForLinkedNC( params ).subscribe( data =>{
+                    this.faiInspectService.getOpenLinkedNCCount( params ).subscribe( data =>{
                         if ( data.message ) {
                             this.warningMessage = data.message;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            if( data.totalNcQty > 0 ){
+                            if( data.openLinkedNcCount > 0 ){
                                 this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
                                 this.focusId = "faiComplete";
                                 res = false;

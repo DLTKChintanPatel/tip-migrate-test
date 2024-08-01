@@ -141,6 +141,7 @@ import com.tiptech.tipqadatamodel.dto.GetRiTransactListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ItemMasterDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcForLotCertLetterReportDTO;
@@ -10784,6 +10785,14 @@ public class ReceivingInspectionService {
         parameters.put("reviewedByName", rec.getReviewedByName());
         parameters.put("reviewedByDate", rec.getReviewedByDate());
 
+        String faiScopeText = "";
+        if (rec.getFaiScopeMtsn() > 0) {
+            MemoRequestDTO memoReq = new MemoRequestDTO("RI", null, rec.getFaiScopeMtsn(), rec.getBusinessUnit());
+            MemoResponseDTO memoDTO = memoService.getMemoText(memoReq, rec.getBusinessUnit());
+            faiScopeText = memoDTO.getMemoHtml();
+        }
+        parameters.put("f1Comments", faiScopeText);
+
         List<as9102form1DTO> form1List = getAs9102Form1Data(rec, buList);
         JRBeanCollectionDataSource form1Source = new JRBeanCollectionDataSource(form1List);
         parameters.put("form1Source", form1Source);
@@ -10965,8 +10974,8 @@ public class ReceivingInspectionService {
             AttachmentManager attachMgr = new AttachmentManager();
             JasperPrint jasperPrint = this.fillAs9102Report(compiledReportFilePath, req.isPrintAttach(), rec, attachMgr, buList, orgiginationBusinessUnit);
             ReportResponseDTO responsePdf = new ReportResponseDTO();
-            reportService.exportToPdf(jasperPrint, responsePdf,
-                    rec.getName() + "_" + "As9102Report.pdf");
+            reportService.exportToPdfCustomFont(jasperPrint, responsePdf,
+                    rec.getName() + "_" + "As9102Report.pdf", "Source Han Sans");
             reports.add(Triple.of(rec.getName(), responsePdf, attachMgr));
         }
 
@@ -11288,5 +11297,27 @@ public class ReceivingInspectionService {
         memoReq.setMtsn(notesMtsn);
         MemoResponseDTO memoText = memoService.getMemoText(memoReq, businessUnit, false, session);
         return memoText.getText();
+    }
+
+    public BaseDTO evaluateFAIRecordReviewedBy (RiFaiReportRequestDTO req) throws Exception {
+        BaseDTO response = new BaseDTO();
+        response.setMessage("");
+        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+
+        List<String> buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+        List<as9102DTO> recList =  receivingDAO.getAs9102InitialData(req, buList);
+        if (recList.isEmpty()) {
+            response.setMessage("AS9102_NOT_FOUND_FOR_SEARCH");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        for (as9102DTO rec : recList) {
+            if (isNullorEmpty(rec.getReviewedBy())) {
+                response.setMessage("FAI_NOT_REVIEWED_WARNING");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                break;
+            }
+        }
+        return response;
     }
 }

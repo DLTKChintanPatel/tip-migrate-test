@@ -15,7 +15,7 @@
 		<band height="15" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
-				<reportElement mode="Opaque" x="447" y="0" width="153" height="15" backcolor="#C4E7FF" uuid="14781d21-ee37-4724-b8db-abab22f405ed">
+				<reportElement mode="Transparent" x="447" y="0" width="153" height="15" backcolor="#C4E7FF" uuid="14781d21-ee37-4724-b8db-abab22f405ed">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -28,10 +28,10 @@
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[ 17. Part Serial Number]]></text>
+				<text><![CDATA[ 17. Part Type]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="226" y="0" width="220" height="15" backcolor="#C4E7FF" uuid="7d9efc1f-c45e-4211-9ddf-59e7d749ad16">
+				<reportElement mode="Transparent" x="226" y="0" width="220" height="15" backcolor="#C4E7FF" uuid="7d9efc1f-c45e-4211-9ddf-59e7d749ad16">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -47,7 +47,7 @@
 				<text><![CDATA[ 16. Part Name]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="0" width="226" height="15" backcolor="#C4E7FF" uuid="5e7cfe27-981c-4f29-8bd6-ca5e91d1e7c6">
+				<reportElement mode="Transparent" x="0" y="0" width="226" height="15" backcolor="#C4E7FF" uuid="5e7cfe27-981c-4f29-8bd6-ca5e91d1e7c6">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -76,7 +76,7 @@
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[ 18. FAI Report Number]]></text>
+				<text><![CDATA[ 18. FAIR Number]]></text>
 			</staticText>
 		</band>
 	</columnHeader>
@@ -85,7 +85,7 @@
 			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="0" y="0" width="226" height="15" backcolor="#C4E7FF" uuid="08b9241a-4f6c-4721-befe-1fe5390ffd09">
+				<reportElement mode="Transparent" x="0" y="0" width="226" height="15" backcolor="#C4E7FF" uuid="08b9241a-4f6c-4721-befe-1fe5390ffd09">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -102,7 +102,7 @@
 				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="225" y="0" width="220" height="15" backcolor="#C4E7FF" uuid="6e4d2c9e-8d6b-46eb-9ec3-9c1f08dfce04">
+				<reportElement mode="Transparent" x="225" y="0" width="220" height="15" backcolor="#C4E7FF" uuid="6e4d2c9e-8d6b-46eb-9ec3-9c1f08dfce04">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -118,7 +118,7 @@
 				<textFieldExpression><![CDATA[$F{partDesc}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="446" y="0" width="153" height="15" backcolor="#C4E7FF" uuid="5fa5a6f9-277b-475d-8916-7b9bcb24a2b4">
+				<reportElement mode="Transparent" x="446" y="0" width="153" height="15" backcolor="#C4E7FF" uuid="5fa5a6f9-277b-475d-8916-7b9bcb24a2b4">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
