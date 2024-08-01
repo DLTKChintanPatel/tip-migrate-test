@@ -15,7 +15,7 @@ import { cmTypeUiConfigCmClosureState } from "./uiConfigCmClosure.state";
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class CmTypeUiConfigCmClosureModule { }
 

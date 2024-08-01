@@ -413,7 +413,8 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
 
     validateGtStockRoomSelection() {
         let valid = true;
-        if (this.record.appliesToGt && lodash.get(this, "gtDataSource.selectedAssetTypeStockRoomRel", []).length == 0) {
+        let selectedAssetTypeStockRoomRel: any[] = lodash.get(this, "gtDataSource.selectedAssetTypeStockRoomRel", []);
+        if (this.record.appliesToGt && selectedAssetTypeStockRoomRel.length == 0) {
             valid = false;
         }
         return valid;
