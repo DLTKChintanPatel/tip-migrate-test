@@ -138,6 +138,7 @@ import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestD
 import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
 import com.tiptech.tipqaservices.dto.GetTotalNcQtyForLinkedNCRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTotalNcQtyForLinkedNCResponseDTO;
+import com.tiptech.tipqaservices.dto.GetOpenLinkedNCCountResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.MassReassCommNcCaReesponseDTO;
@@ -8137,6 +8138,13 @@ public class NonconformanceService {
         GetTotalNcQtyForLinkedNCResponseDTO response = new GetTotalNcQtyForLinkedNCResponseDTO();
         BigDecimal totalNcQty = nonconformanceDAO.getNonconformanceQtyTotalForLinkedNC(request.getBusinessUnit(), request.getModLinkFrom(), request.getModLinkSN());
         response.setTotalNcQty(totalNcQty);
+        return response;
+    }
+
+    public GetOpenLinkedNCCountResponseDTO getTotalOpenLinkedNC(GetTotalNcQtyForLinkedNCRequestDTO request){
+        GetOpenLinkedNCCountResponseDTO response = new GetOpenLinkedNCCountResponseDTO();
+        Long openLinkedNcCount = nonconformanceDAO.getTotalOpenLinkedNC(request.getBusinessUnit(), request.getModLinkFrom(), request.getModLinkSN());
+        response.setOpenLinkedNcCount(openLinkedNcCount);
         return response;
     }
 

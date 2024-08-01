@@ -35,6 +35,7 @@ import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 import { RiResultSaveRequestDTO } from "../../common/dataservice/dto/riResultSaveRequestDTO.model";
 import { AgentsInfoRequestDTO } from "../../common/dataservice/dto/agentsInfoRequestDTO.model";
 import { LocationCodeListRequestDTO } from "../../common/dataservice/dto/locationCodeListRequestDTO.model";
+import { GetTotalNcQtyForLinkedNCRequestDTO } from "../../common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -218,6 +219,12 @@ export class ReceivingInspectionService {
 
     getLocationFactoryRelList(params: LocationCodeListRequestDTO) {
         return this.angularDataService.getLocationFactoryRelList(params).pipe(map(response => response.body));
+    }
+
+    getOpenLinkedNCCount ( params: GetTotalNcQtyForLinkedNCRequestDTO ) {
+        return this.angularDataService.getOpenLinkedNCCount(params).pipe(
+            map(response => response.body)
+        );
     }
 
 

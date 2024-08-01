@@ -498,7 +498,8 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "drawRedBorder":  false,
                 "dataSource":     this.domain.queryData,
                 "bindValue":      "ipsn",
-                "helpdoc_key":    "FAI_IDENTIFIER"
+                "helpdoc_key":    "FAI_IDENTIFIER",
+                "title":          "INSPECTION_SEQUENCE_NUMBER"
             },
             {
                 "id":               "completedBy",
