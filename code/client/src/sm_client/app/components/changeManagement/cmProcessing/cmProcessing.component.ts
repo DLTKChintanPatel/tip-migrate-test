@@ -1911,7 +1911,6 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         this.validationWarningMessage = "";
 
         this.validateGridRequiredCustomFields(record);
-        this.validateGridRequiredNonCustomFields(record);
 
         if (!isNullOrEmptyString(this.validationWarningMessage)) {
             this.showWarningMessage(this.validationWarningMessage);
