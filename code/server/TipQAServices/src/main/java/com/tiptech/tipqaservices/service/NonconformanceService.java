@@ -69,7 +69,6 @@ import com.tiptech.tipqadatamodel.dto.NcCaCoLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCaCoLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterResponseDTO;
-import com.tiptech.tipqadatamodel.dto.NcKeyTaskDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDataDTO;
@@ -109,7 +108,7 @@ import com.tiptech.tipqadatamodel.dto.SerialDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TipPopupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
@@ -232,7 +231,6 @@ import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.BeanCreationException;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -9827,16 +9825,16 @@ public class NonconformanceService {
         return !codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit, "NC");
     }
 
-    public TipPopupResponseDTO getNcCaPopupData(TipPopupRequestDTO request) {
+    public TipPopupRequestResponseDTO getNcCaPopupData(TipPopupRequestDTO request) {
         List<NcCaPopup> ncCaPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcCaPopup.class,
                 tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
                 "ncsn", request.getModulesn());
-        TipPopupResponseDTO response = new TipPopupResponseDTO();
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
         response.setNcCaPopupList(ncCaPopupList);
         return response;
     }
 
-    public BaseDTO saveNcCaPopupData(TipPopupResponseDTO request) {
+    public BaseDTO saveNcCaPopupData(TipPopupRequestResponseDTO request) {
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcCaPopupList());
         return new BaseDTO();
     }

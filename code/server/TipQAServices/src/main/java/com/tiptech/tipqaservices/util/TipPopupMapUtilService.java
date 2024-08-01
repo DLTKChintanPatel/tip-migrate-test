@@ -2,7 +2,7 @@ package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TipPopupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.service.NonconformanceService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,15 +20,15 @@ public class TipPopupMapUtilService {
     @Autowired
     private NonconformanceService nonconformanceService;
 
-    public Map<Long, Function<TipPopupRequestDTO, TipPopupResponseDTO>> getTipPopupDataFetchFunctionMap() {
-        Map<Long, Function<TipPopupRequestDTO, TipPopupResponseDTO>> tipPopupDataFetchFunctionMap = new HashMap<>();
+    public Map<Long, Function<TipPopupRequestDTO, TipPopupRequestResponseDTO>> getTipPopupDataFetchFunctionMap() {
+        Map<Long, Function<TipPopupRequestDTO, TipPopupRequestResponseDTO>> tipPopupDataFetchFunctionMap = new HashMap<>();
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), nonconformanceService::getNcCaPopupData);
         // Add more Tip popup data fetch function map entries as needed.
         return tipPopupDataFetchFunctionMap;
     }
 
-    public Map<Long, Function<TipPopupResponseDTO, BaseDTO>> getTipPopupDataSaveFunctionMap() {
-        Map<Long, Function<TipPopupResponseDTO, BaseDTO>> tipPopupDataSaveFunctionMap = new HashMap<>();
+    public Map<Long, Function<TipPopupRequestResponseDTO, BaseDTO>> getTipPopupDataSaveFunctionMap() {
+        Map<Long, Function<TipPopupRequestResponseDTO, BaseDTO>> tipPopupDataSaveFunctionMap = new HashMap<>();
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), nonconformanceService::saveNcCaPopupData);
         // Add more Tip popup data save function map entries as needed.
         return tipPopupDataSaveFunctionMap;

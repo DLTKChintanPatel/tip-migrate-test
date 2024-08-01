@@ -247,7 +247,7 @@ import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TipPopupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WarehouseMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateResponseDTO;
@@ -6127,8 +6127,8 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "/getTipPopupData", method = RequestMethod.PUT)
-    public TipPopupResponseDTO getTipPopupData(@RequestBody TipPopupRequestDTO request) {
-        TipPopupResponseDTO response = new TipPopupResponseDTO();
+    public TipPopupRequestResponseDTO getTipPopupData(@RequestBody TipPopupRequestDTO request) {
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {};
         try{
@@ -6158,7 +6158,7 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "/saveTipPopupData", method = RequestMethod.PUT)
-    public BaseDTO save5WhyPopupData(@RequestBody TipPopupResponseDTO request) {
+    public BaseDTO save5WhyPopupData(@RequestBody TipPopupRequestResponseDTO request) {
         BaseDTO response = new BaseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {};
