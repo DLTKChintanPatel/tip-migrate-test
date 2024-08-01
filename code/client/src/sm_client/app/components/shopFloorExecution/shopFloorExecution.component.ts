@@ -2820,7 +2820,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             return window.innerHeight / 1.35;
         };
         gridConfig.scrolling = {
-            "mode" : 'none',
+            "mode" : 'standard',
             "showScrollbar": 'always',
         }
         gridConfig.scrolling.columnRenderingMode = 'virtual';
@@ -3176,7 +3176,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.messageDialogBoxService.show(warnMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     if (this.domain.workOrderSerializable) {
-                        let serialNumbers = lodash.get(this, 'domain.serialNumbers', []);
+                        let serialNumbers: any[] = lodash.get(this, 'domain.serialNumbers', []);
                         if (!serialNumbers || !serialNumbers.length) {
                             serialNumbers = lodash.get(this, 'domain.notCompletedSerials', []);
                         }

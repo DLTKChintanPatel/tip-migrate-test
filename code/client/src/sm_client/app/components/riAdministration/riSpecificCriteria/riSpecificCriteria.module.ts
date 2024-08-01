@@ -44,7 +44,7 @@ import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFin
     TipAttributeDirectivesModule,
   ],
   declarations: [ RiSpecificCriteria ],
-  entryComponents: []
+  
 })
 class RiSpecificCriteriaModule { }
 

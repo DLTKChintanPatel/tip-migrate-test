@@ -36,7 +36,7 @@ import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSet
     DownloadModuleTypeSettingsModule,
   ],
   declarations: [ SnParams ],
-  entryComponents: []
+  
 })
 class SnParamsModule { }
 

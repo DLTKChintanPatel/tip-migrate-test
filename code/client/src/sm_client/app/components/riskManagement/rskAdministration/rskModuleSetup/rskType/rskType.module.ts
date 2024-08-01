@@ -30,7 +30,7 @@ import { RskTypeUiConfigModule } from "./uiConfig/uiConfig.module";
     }),
   ],
   declarations: [ RskTypeComponent ],
-  entryComponents: []
+  
 })
 class RskTypeModule { }
 
