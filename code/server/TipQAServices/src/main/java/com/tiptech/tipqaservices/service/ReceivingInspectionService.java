@@ -10785,6 +10785,14 @@ public class ReceivingInspectionService {
         parameters.put("reviewedByName", rec.getReviewedByName());
         parameters.put("reviewedByDate", rec.getReviewedByDate());
 
+        String faiScopeText = "";
+        if (rec.getFaiScopeMtsn() > 0) {
+            MemoRequestDTO memoReq = new MemoRequestDTO("RI", null, rec.getFaiScopeMtsn(), rec.getBusinessUnit());
+            MemoResponseDTO memoDTO = memoService.getMemoText(memoReq, rec.getBusinessUnit());
+            faiScopeText = memoDTO.getMemoHtml();
+        }
+        parameters.put("f1Comments", faiScopeText);
+
         List<as9102form1DTO> form1List = getAs9102Form1Data(rec, buList);
         JRBeanCollectionDataSource form1Source = new JRBeanCollectionDataSource(form1List);
         parameters.put("form1Source", form1Source);
@@ -10966,8 +10974,8 @@ public class ReceivingInspectionService {
             AttachmentManager attachMgr = new AttachmentManager();
             JasperPrint jasperPrint = this.fillAs9102Report(compiledReportFilePath, req.isPrintAttach(), rec, attachMgr, buList, orgiginationBusinessUnit);
             ReportResponseDTO responsePdf = new ReportResponseDTO();
-            reportService.exportToPdf(jasperPrint, responsePdf,
-                    rec.getName() + "_" + "As9102Report.pdf");
+            reportService.exportToPdfCustomFont(jasperPrint, responsePdf,
+                    rec.getName() + "_" + "As9102Report.pdf", "Source Han Sans");
             reports.add(Triple.of(rec.getName(), responsePdf, attachMgr));
         }
 

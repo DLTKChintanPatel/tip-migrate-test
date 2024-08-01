@@ -1,13 +1,15 @@
 package com.tiptech.tipqaservices.dto;
 
-public class GetTotalOpenLinkedNCCountResponseDTO {
-    Long totalOpenLinkedNcCount;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
-    public Long getTotalOpenLinkedNcCount() {
-        return totalOpenLinkedNcCount;
+public class GetOpenLinkedNCCountResponseDTO extends BaseDTO {
+    Long openLinkedNcCount;
+
+    public Long getOpenLinkedNcCount() {
+        return openLinkedNcCount;
     }
 
-    public void setTotalOpenLinkedNcCount(Long totalOpenLinkedNcCount) {
-        this.totalOpenLinkedNcCount = totalOpenLinkedNcCount;
+    public void setOpenLinkedNcCount(Long totalOpenLinkedNcCount) {
+        this.openLinkedNcCount = totalOpenLinkedNcCount;
     }
 }

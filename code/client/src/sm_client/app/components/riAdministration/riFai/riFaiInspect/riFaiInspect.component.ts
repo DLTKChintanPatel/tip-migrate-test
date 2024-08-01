@@ -19,6 +19,8 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordRequestDTO.model';
 
 @Component({
 	selector: 'ri-fai-inspect',
@@ -299,7 +301,28 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         if ( this.domain.currentRecord.forceFiOnNextR == 'T' && !this.domain.currentRecord.reasonForReactivation ) {
             this.warningMessage = this.vari[0].ENTER_REASON_FOR_REACTIVATION;
             this.focusId = "reasonForReactivation";
+        } else if ( this.domain.currentRecord.faiComplete == 'T' && !isNullOrUndefined(this.domain.currentRecord.risn)) {
+            let params = {
+                "modLinkFrom":  "RI",
+                "modLinkSN":    this.domain.currentRecord.risn,
+                "businessUnit": this.domain.currentRecord.businessUnit
+            };
+            this.riFaiInspectService.getOpenLinkedNCCount( params ).subscribe( data =>{
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if( data.openLinkedNcCount > 0 ){
+                        this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
+                        this.focusId = "faiComplete";
+                        res = false;
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                }
+            } );
         }
+
+
         if(this.warningMessage) {
             res = false;
             this.showOkWarningMessage(this.warningMessage).then(() => {
