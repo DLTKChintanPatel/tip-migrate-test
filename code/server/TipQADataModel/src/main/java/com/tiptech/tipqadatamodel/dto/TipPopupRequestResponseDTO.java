@@ -4,7 +4,7 @@ import com.tiptech.tipqadatamodel.domain.NcCaPopup;
 
 import java.util.List;
 
-public class TipPopupResponseDTO extends BaseDTO {
+public class TipPopupRequestResponseDTO extends BaseDTO {
 
     private String moduleType;
 

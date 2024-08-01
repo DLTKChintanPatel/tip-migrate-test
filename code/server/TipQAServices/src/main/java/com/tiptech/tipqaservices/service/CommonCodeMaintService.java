@@ -537,7 +537,7 @@ import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TipPopupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WarehouseItemRelationDTO;
 import com.tiptech.tipqadatamodel.dto.WarehouseMassUpdateRequestDTO;
@@ -557,7 +557,6 @@ import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -9480,11 +9479,11 @@ public class CommonCodeMaintService {
         return sum.divide(new BigDecimal(values.size()), 6, RoundingMode.HALF_UP);
     }
 
-    public TipPopupResponseDTO getTipPopupData(TipPopupRequestDTO request) {
+    public TipPopupRequestResponseDTO getTipPopupData(TipPopupRequestDTO request) {
         return tipPopupMapUtilService.getTipPopupDataFetchFunctionMap().get(request.getPopupId()).apply(request);
     }
 
-    public BaseDTO saveTipPopupData(TipPopupResponseDTO request) {
+    public BaseDTO saveTipPopupData(TipPopupRequestResponseDTO request) {
         return tipPopupMapUtilService.getTipPopupDataSaveFunctionMap().get(request.getPopupId()).apply(request);
     }
 }
