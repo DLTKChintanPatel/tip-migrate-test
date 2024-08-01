@@ -232,6 +232,7 @@ import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.BeanCreationException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -9827,7 +9828,7 @@ public class NonconformanceService {
     }
 
     public TipPopupResponseDTO getNcCaPopupData(TipPopupRequestDTO request) {
-        List<NCCAPopup> ncCaPopupList = codeMaintenanceUtilDAO.getTipPopupData(NCCAPopup.class,
+        List<NcCaPopup> ncCaPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcCaPopup.class,
                 tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
                 "ncsn", request.getModulesn());
         TipPopupResponseDTO response = new TipPopupResponseDTO();

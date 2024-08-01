@@ -10,7 +10,7 @@ import java.util.Date;
 
 
 
-public class NCCAPopup extends DomainBase  {
+public class NcCaPopup extends DomainBase  {
     private String businessUnit;
     private long ncCaPopupPk;
     private String ncLetter;
@@ -30,7 +30,7 @@ public class NCCAPopup extends DomainBase  {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date qaSupvrhDate;
-    private String RespDept;
+    private String respDept;
     private String respForImpl;
     private String wcCode;
 
@@ -147,11 +147,11 @@ public class NCCAPopup extends DomainBase  {
     }
 
     public String getRespDept() {
-        return RespDept;
+        return respDept;
     }
 
     public void setRespDept(String respDept) {
-        RespDept = respDept;
+        this.respDept = respDept;
     }
 
     public String getRespForImpl() {
