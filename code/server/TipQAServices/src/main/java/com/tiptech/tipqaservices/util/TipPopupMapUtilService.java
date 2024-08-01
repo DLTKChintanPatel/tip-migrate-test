@@ -42,4 +42,12 @@ public class TipPopupMapUtilService {
         // Add more NC popup data fetch map entries as needed.
         return commonNcPopupDataFetchMap;
     }
+
+    public Map<Long, String[]> getTipPopupMenuAccessKeyList() {
+        Map<Long, String[]> tipPopupMenuAccessKeyListMap = new HashMap<>();
+        String[] menuAccessKeyListForNcCaPopup = {"NCtsCauseCorrect349", "NCtsDisposition349", "NCfrmNcProcess65", "NCtsClosure349"};
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), menuAccessKeyListForNcCaPopup);
+        return tipPopupMenuAccessKeyListMap;
+        // Add more NC popup menu Access keys as needed.
+    }
 }

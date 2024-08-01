@@ -435,6 +435,7 @@ import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import com.tiptech.tipqaservices.service.FactoryService;
+import com.tiptech.tipqaservices.util.TipPopupMapUtilService;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -470,6 +471,9 @@ public class CommonCodeMaintController {
 
     @Autowired
     private HttpSession httpSession;
+
+    @Autowired
+    private TipPopupMapUtilService tipPopupMapUtilService;
 
     
     @RequestMapping(value = "gt/getGtPwadmin", method = RequestMethod.PUT)
@@ -6132,21 +6136,15 @@ public class CommonCodeMaintController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {};
         try{
-            if ("CH".equals(request.getModuleName())) {
-                String[] menuAccessMapValuesOfCh = {"CHfrmChProcess502", "CHtsProduct503", "CHtsComplaint503", "CHtsEvaluation503", "CHtsCause503", "CHtsClosure503"};
-                menuAccessMapValues = menuAccessMapValuesOfCh;
-            } else if ("NC".equals(request.getModuleName())) {
-                String[] menuAccessMapValuesOfNc = {"NCtsCauseCorrect349", "NCtsDisposition349", "NCfrmNcProcess65", "NCtsClosure349"};
-                menuAccessMapValues = menuAccessMapValuesOfNc;
-            }else if ("CA".equals(request.getModuleName())) {
-                String[] menuAccessMapValuesOfCa = {"CAtsDiscrepancy336", "CAfrmCaProcess1", "CAtsCauseCorrect336"};
-                menuAccessMapValues = menuAccessMapValuesOfCa;
+            if ("CH".equals(request.getModuleName()) || "NC".equals(request.getModuleName()) || "CA".equals(request.getModuleName())) {
+                menuAccessMapValues = tipPopupMapUtilService.getTipPopupMenuAccessKeyList().get(request.getPopupId());
             } else {
                 throw new IllegalStateException("Module not supported");
             }
+            response = commonCodeMaintService.getTipPopupData(request);
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = commonCodeMaintService.getTipPopupData(request);
-            }else{
+            } else{
                 throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception ex) {
@@ -6163,21 +6161,14 @@ public class CommonCodeMaintController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {};
         try{
-            if ("CH".equals(request.getModuleType())) {
-                String[] menuAccessMapValuesOfCh = {"CHfrmChProcess502", "CHtsProduct503", "CHtsComplaint503", "CHtsEvaluation503", "CHtsCause503", "CHtsClosure503"};
-                menuAccessMapValues = menuAccessMapValuesOfCh;
-            } else if ("NC".equals(request.getModuleType())) {
-                String[] menuAccessMapValuesOfNc = {"NCtsCauseCorrect349", "NCtsDisposition349", "NCfrmNcProcess65", "NCtsClosure349"};
-                menuAccessMapValues = menuAccessMapValuesOfNc;
-            }else if ("CA".equals(request.getModuleType())) {
-                String[] menuAccessMapValuesOfCa = {"CAtsDiscrepancy336", "CAfrmCaProcess1", "CAtsCauseCorrect336"};
-                menuAccessMapValues = menuAccessMapValuesOfCa;
+            if ("CH".equals(request.getModuleType()) || "NC".equals(request.getModuleType()) || "CA".equals(request.getModuleType())) {
+                menuAccessMapValues = tipPopupMapUtilService.getTipPopupMenuAccessKeyList().get(request.getPopupId());
             } else {
                 throw new IllegalStateException("Module not supported");
             }
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = commonCodeMaintService.saveTipPopupData(request);
-            }else{
+            } else{
                 throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception ex) {
