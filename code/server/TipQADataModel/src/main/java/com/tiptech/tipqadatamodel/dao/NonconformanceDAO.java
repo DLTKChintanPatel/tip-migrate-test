@@ -3550,6 +3550,27 @@ public class NonconformanceDAO extends BaseDAO {
 
     }
 
+    public Long getTotalOpenLinkedNC(String businessUnit, String moduleLinkFrom, Long moduleLinkSN) {
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = null;
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT \n"
+                + " count(*) \n"
+                + " FROM NONCONFORM\n"
+                + " WHERE NONCONFORM.BUSINESS_UNIT = :businessUnit \n"
+                + " AND NONCONFORM.MOD_LINK_SN = :moduleLinkSN \n"
+                + " AND NONCONFORM.MOD_LINK_FROM = :moduleLinkFrom \n"
+                + " AND NONCONFORM.NC_STATUS NOT IN ('VD', 'CLS') ");
+
+        query = session.createNativeQuery(sql.toString());
+        query.setParameter("moduleLinkSN", moduleLinkSN);
+        query.setParameter("moduleLinkFrom", moduleLinkFrom);
+        query.setParameter("businessUnit", businessUnit);
+
+        Long openLinkedNcQty = ((Number) query.uniqueResult()).longValue();
+        return openLinkedNcQty;
+    }
+
     
     public List<NcSerialMaster> getNcPerSerials(String serialNum, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();

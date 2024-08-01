@@ -12,7 +12,6 @@ import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../commo
 import { ManufacturerFindFormComponent } from '../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 
-import {fillUpFromToDatesIfNull} from '../../../../utils/tipElementUtils'
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
@@ -95,7 +94,6 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
     runReport() {
         this.params.firstDateFrom = this.firstDateFrom;
         this.params.firstDateTo = this.firstDateTo;
-        fillUpFromToDatesIfNull(this.params, "firstDateFrom", "firstDateTo");
         this.firstDateFrom = this.params.firstDateFrom;
         this.firstDateTo = this.params.firstDateTo;
         // validate
@@ -111,11 +109,29 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
                 if (this.params.vNumber) {
                     this.angularDataService.addMRUEntry('supplierMRU', this.params.vNumber);
                 }
-                this.getFaiReport();
+                this.evaluateAndDownloadFaiReports();
             }
         } else {
             this.messageDialogBoxService.show("RPT_GEN_AT_LEAST_ONE", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
+    }
+
+    evaluateAndDownloadFaiReports () {
+        this.riFaiReportService.evaluateRIFAIRecords(this.params).subscribe(result => {
+            if (result.body.messageType == 'WARNING') {
+              this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(result.body.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                  this.getFaiReport();
+                }
+              });
+            } else if (result.body.messageType == 'ERROR') {
+              this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(result.body.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+              return;
+            } else {
+              this.getFaiReport();
+            }
+            
+        });
     }
 
     getFaiReport() {

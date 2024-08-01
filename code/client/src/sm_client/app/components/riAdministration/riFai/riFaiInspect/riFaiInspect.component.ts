@@ -19,6 +19,8 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordRequestDTO.model';
 
 @Component({
 	selector: 'ri-fai-inspect',
@@ -292,14 +294,35 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
             this.warningMessage = this.vari[0].WARNING_ENTER_VALID_OPERATION_CODE;
             this.focusId = "operationCode";
         }
-        if ( this.domain.currentRecord.faiType == 'P' && !this.domain.currentRecord.reason ) {
-            this.warningMessage = this.vari[0].PARTIALREASON_REQUIRED;
+        if ( !this.domain.currentRecord.reason ) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_REASON_FOR_FULL_PARTIAL_FAI_BEFORE_CONTINUING;
             this.focusId = "reason";
         }
         if ( this.domain.currentRecord.forceFiOnNextR == 'T' && !this.domain.currentRecord.reasonForReactivation ) {
             this.warningMessage = this.vari[0].ENTER_REASON_FOR_REACTIVATION;
             this.focusId = "reasonForReactivation";
+        } else if ( this.domain.currentRecord.faiComplete == 'T' && !isNullOrUndefined(this.domain.currentRecord.risn)) {
+            let params = {
+                "modLinkFrom":  "RI",
+                "modLinkSN":    this.domain.currentRecord.risn,
+                "businessUnit": this.domain.currentRecord.businessUnit
+            };
+            this.riFaiInspectService.getOpenLinkedNCCount( params ).subscribe( data =>{
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if( data.openLinkedNcCount > 0 ){
+                        this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
+                        this.focusId = "faiComplete";
+                        res = false;
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                }
+            } );
         }
+
+
         if(this.warningMessage) {
             res = false;
             this.showOkWarningMessage(this.warningMessage).then(() => {
@@ -410,7 +433,16 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
-                    warningMessage === this.vari[0].FAI_UNREVIEW_QUESTION ? this.clearReview() : this.setReview();
+                    if (warningMessage === this.vari[0].FAI_UNREVIEW_QUESTION ) {
+                        this.clearReview();
+                    } else {
+                        if (this.domain.currentRecord.completedBy == this.userData.loginId) {
+                            this.warningMessage = this.vari[0].AS9102_REVISION_C_SAME_REVIEWER_WARNING_MESSAGE;
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.setReview();
+                        }
+                    }
                 }
             });
     }

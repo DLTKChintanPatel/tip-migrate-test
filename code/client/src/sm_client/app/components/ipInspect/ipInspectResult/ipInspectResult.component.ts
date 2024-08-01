@@ -1955,12 +1955,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     "modLinkSN":    this.domain.inspectDetails.ipRec.ipsn,
                     "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
                 };
-                this.ipInspectResultService.getTotalNcQtyForLinkedNC( params ).subscribe( data =>{
+                this.ipInspectResultService.getOpenLinkedNCCount( params ).subscribe( data =>{
                     if ( data.message ) {
                         this.warningMessage = data.message;
-                        this.messageDialogBoxService.show(this.warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        if( data.totalNcQty > 0 ){
+                        if( data.openLinkedNcCount > 0 ){
                             this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
                             this.focusId = "faiComplete";
                             showModal(this.ipWarningMessageResult.nativeElement);

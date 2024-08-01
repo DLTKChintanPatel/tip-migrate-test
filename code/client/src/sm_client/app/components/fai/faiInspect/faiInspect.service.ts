@@ -48,10 +48,9 @@ export class FaiInspectService {
         );
     }
 
-    getTotalNcQtyForLinkedNC ( params: GetTotalNcQtyForLinkedNCRequestDTO ) {
-        // return this.angularDataService.getTotalNcQtyForLinkedNC( params ).then( data => data.data );
-         return this.angularDataService.getTotalNcQtyForLinkedNC(params).pipe(
-             map(response => response.body)
-         );
-     }
+    getOpenLinkedNCCount ( params: GetTotalNcQtyForLinkedNCRequestDTO ) {
+        return this.angularDataService.getOpenLinkedNCCount(params).pipe(
+            map(response => response.body)
+        );
+    }
 }
