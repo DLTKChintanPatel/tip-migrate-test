@@ -141,12 +141,11 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
                                        String snFieldName, long moduleSn) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, snFieldName, moduleSn));
-        for (Map.Entry propertyValue : propertyPair.entrySet()) {
+        for (Map.Entry<String, String> propertyValue : propertyPair.entrySet()) {
             if (!isNull(propertyValue.getValue())) {
                 conditions.add(new QueryCondition(ConditionType.EQ, (String) propertyValue.getKey(), propertyValue.getValue()));
             }
         }
-        List<T> result = queryList(domain, conditions);
-        return result;
+        return queryList(domain, conditions);
     }
 }
