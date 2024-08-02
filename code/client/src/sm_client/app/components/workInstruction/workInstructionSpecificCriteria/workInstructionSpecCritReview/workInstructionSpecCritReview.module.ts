@@ -14,7 +14,7 @@ import { workInstructionSpecCritReviewState } from "./workInstructionSpecCritRev
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class WorkInstructionSpecCritReviewModule { }
 

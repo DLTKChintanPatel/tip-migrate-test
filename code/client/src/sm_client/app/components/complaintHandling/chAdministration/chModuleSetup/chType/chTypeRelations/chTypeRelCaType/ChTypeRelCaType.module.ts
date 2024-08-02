@@ -23,7 +23,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     }),
   ],
   declarations: [ChTypeRelCaTypeComponent],
-  entryComponents: []
+  
 })
 class ChTypeRelCaTypeModule { }
 

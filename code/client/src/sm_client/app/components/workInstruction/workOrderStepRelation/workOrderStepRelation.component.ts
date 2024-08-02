@@ -256,30 +256,30 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "caption":      lang.OPERATION_STATUS,
                 "cellTemplate": function (container, options) {
                     self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
-                    container = $(container);
+                    const cellElement = $(container);
                     if (options.data.operationStatus == "W") {
                         if (options.data.launchExternalType == "P") {
-                            container.addClass('tip-light-gray-background');
+                            cellElement.addClass('tip-light-gray-background');
                         } else {
-                            container.addClass('tip-light-blue-background');
+                            cellElement.addClass('tip-light-blue-background');
                         }
                     } else if (options.data.operationStatus == "C") {
-                        container.addClass('tip-green-background');
+                        cellElement.addClass('tip-green-background');
                     } else if (options.data.operationStatus == "S") {
-                        container.addClass('tip-yellow-background');
+                        cellElement.addClass('tip-yellow-background');
                     }
                     if (options.data.operationStatus  && options.data.operationStatus == "W") {
                         if (options.data.launchExternalType == "P") {
-                            container[0].innerText = lang.PARENT_OPERATION;
+                            cellElement[0].innerText = lang.PARENT_OPERATION;
                         } else {
-                            container[0].innerText = lang.WAITING;
+                            cellElement[0].innerText = lang.WAITING;
                         }
                     } else if (options.data.operationStatus  && options.data.operationStatus == "S") {
-                        container[0].innerText = lang.STARTED;
+                        cellElement[0].innerText = lang.STARTED;
                     } else if (options.data.operationStatus  && options.data.operationStatus == "C") {
-                        container[0].innerText = lang.COMPLETED;
+                        cellElement[0].innerText = lang.COMPLETED;
                     } else if (options.data.operationStatus  && options.data.operationStatus == "A") {
-                        container[0].innerText = lang.ALTERNATE;
+                        cellElement[0].innerText = lang.ALTERNATE;
                     }
                 },
                 "allowEditing": false,

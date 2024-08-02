@@ -25,7 +25,7 @@ import { SourceCodeFindFormModule } from "src/sm_client/app/components/common/fi
     SourceCodeFindFormModule,
   ],
   declarations: [ChTypeRelSourceCodeComponent],
-  entryComponents: []
+  
 })
 class ChTypeRelSourceCodeModule { }
 
