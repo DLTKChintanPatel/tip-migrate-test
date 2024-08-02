@@ -9828,7 +9828,7 @@ public class NonconformanceService {
     public TipPopupRequestResponseDTO getNcCaPopupData(TipPopupRequestDTO request) {
         List<NcCaPopup> ncCaPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcCaPopup.class,
                 tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
-                "ncsn", request.getModulesn());
+                "ncsn", request.getModuleSn());
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
         response.setNcCaPopupList(ncCaPopupList);
         return response;
