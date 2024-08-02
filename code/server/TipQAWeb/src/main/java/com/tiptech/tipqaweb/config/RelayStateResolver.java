@@ -16,6 +16,4 @@ public class RelayStateResolver implements Converter<HttpServletRequest, String>
         return source.getParameter("relayState");
     }
 
-
-    // ... your custom implementation
 }

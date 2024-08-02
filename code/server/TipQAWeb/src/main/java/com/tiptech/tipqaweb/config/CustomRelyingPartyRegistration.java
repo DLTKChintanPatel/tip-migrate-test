@@ -93,7 +93,8 @@ public class CustomRelyingPartyRegistration  implements RelyingPartyRegistration
                     .assertionConsumerServiceBinding(Saml2MessageBinding.POST)
                     .authnRequestsSigned(true)
                     .singleLogoutServiceBinding(Saml2MessageBinding.POST)
-                    .singleLogoutServiceLocation(applicationBaseUrl + "/TipQAWeb/logout/saml2/slo")
+                    .singleLogoutServiceLocation(applicationBaseUrl + "/TipQAWeb/saml/logout")
+                    .singleLogoutServiceResponseLocation(applicationBaseUrl + "/TipQAWeb/saml/SingleLogout")
                     .build();
 
             return registration;

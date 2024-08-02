@@ -50,31 +50,40 @@ public class SamlExtensionUrlForwardingFilter implements Filter {
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
         HttpServletRequest httpServletRequest = (HttpServletRequest) request;
         if (httpServletRequest.getRequestURI().contains("/saml/SSO") || (httpServletRequest.getRequestURI().contains("/saml/login"))
-        || httpServletRequest.getRequestURI().contains("/saml/metadata")) {
+        || httpServletRequest.getRequestURI().contains("/saml/metadata") || httpServletRequest.getRequestURI().contains("/saml/logout") || httpServletRequest.getRequestURI().contains("/saml/SingleLogout") ) {
             HttpServletRequest modifiedRequest = new HttpServletRequestWrapper((httpServletRequest)) {
                 @Override
                 public String getRequestURI() {
-                   return httpServletRequest.getRequestURI();
+                    return httpServletRequest.getRequestURI();
                 }
 
                 @Override
                 public String getServletPath() {
+
                     if((httpServletRequest.getRequestURI().contains("/saml/SSO"))) {
                         return httpServletRequest.getServletPath().replaceAll("/saml/SSO", "/login/saml2/sso/" + registrationId);
-                    }
-                    else if((httpServletRequest.getServletPath().contains("/saml/login"))){
+                    } else if((httpServletRequest.getServletPath().contains("/saml/login"))){
                         return httpServletRequest.getServletPath().replaceAll("/saml/login", "/saml2/authenticate/" + registrationId);
+                    } else if((httpServletRequest.getServletPath().contains("/saml/metadata"))){
+                        return httpServletRequest.getServletPath().replaceAll("/saml/metadata", "/saml2/service-provider-metadata/" + registrationId);
                     }
-
-                    return httpServletRequest.getServletPath().replaceAll("/saml/metadata", "/saml2/service-provider-metadata/" + registrationId);
-
+                    return httpServletRequest.getServletPath().replaceAll("/saml/logout", "/logout");
                 }
 
                 @Override
                 public StringBuffer getRequestURL() {
                     return httpServletRequest.getRequestURL();
                 }
+
+                @Override
+                public String getMethod() {
+                    if((httpServletRequest.getRequestURI().contains("/saml/logout")) || (httpServletRequest.getRequestURI().contains("/logout/saml2/slo"))){
+                        return "POST";
+                    }
+                    return httpServletRequest.getMethod();
+                }
             };
+
             chain.doFilter(modifiedRequest, response);
         } else {
             chain.doFilter(request, response);
