@@ -4,7 +4,7 @@ public class TipPopupRequestDTO extends BaseRequestDTO {
 
     private long popupId;
     private String letter;
-    private long modulesn;
+    private long moduleSn;
     private String moduleName;
     private Boolean fromAuditTrail;
 
@@ -16,12 +16,12 @@ public class TipPopupRequestDTO extends BaseRequestDTO {
         this.letter = letter;
     }
 
-    public long getModulesn() {
-        return modulesn;
+    public long getModuleSn() {
+        return moduleSn;
     }
 
-    public void setModulesn(long modulesn) {
-        this.modulesn = modulesn;
+    public void setModuleSn(long moduleSn) {
+        this.moduleSn = moduleSn;
     }
 
     public String getModuleName() {

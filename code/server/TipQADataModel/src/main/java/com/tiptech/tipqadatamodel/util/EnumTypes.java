@@ -1365,7 +1365,7 @@ public final class EnumTypes {
         }
     }
 
-    public static enum TIP_POPUPS_TYPES {
+    public enum TIP_POPUPS_TYPES {
         NC_CA_POPUP (11);
 
         private final long value;
@@ -1377,5 +1377,5 @@ public final class EnumTypes {
             return value;
         }
 
-    };
+    }
 }
