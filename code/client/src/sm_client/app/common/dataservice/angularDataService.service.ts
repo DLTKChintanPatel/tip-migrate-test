@@ -2917,6 +2917,7 @@ import { UserSettingsGenericRequestDTO } from './dto/userSettingsGenericRequestD
 import { CmProcessToNextStatusRequestDTO } from './dto/CmProcessToNextStatusRequestDTO.model';
 import { FindFormIpTypeRequestDTO } from './dto/findFormIpTypeRequestDTO.model';
 import { NcKeyTaskDataResponseDTO } from './dto/NcKeyTaskDataResponseDTO.model';
+import { CommonTipPopupResponseDTO } from './dto/commonTipPopupResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13480,5 +13481,13 @@ saveOrUpdateAccessControlModule(params) {
 
     findIpTypeList(params: FindFormIpTypeRequestDTO): Observable<InspectTypeListResponseDTO> {
         return this.doPut<InspectTypeListResponseDTO>('find/getIpTypeList', params).pipe(map(response => response.body));
+    }
+
+    saveTipPopupData(params: CommonTipPopupResponseDTO) {
+        return this.doPut<BaseDTO>('saveTipPopupData', params);
+    }
+
+    getTipPopupData(params: Get5WhyPopupRequestDTO) {
+        return this.doPut<CommonTipPopupResponseDTO>('getTipPopupData', params);
     }
 }
