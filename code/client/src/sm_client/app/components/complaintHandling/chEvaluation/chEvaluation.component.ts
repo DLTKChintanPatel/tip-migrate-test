@@ -909,7 +909,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             this.setElementState("defectCode", "F", "O", this.chTypeObject.reqDefectCode);
             this.setElementState("returnAuthNumber", "F", "O", this.chTypeObject.reqRmaNumber);
             this.setElementState("casn", this.chTypeObject.chTypeExt.allowAssociationExistingCa == "T" ? "F" : "T", "O", "F");
-            if ( this.chRecord ) {
+            if ( !isNullOrUndefined(this.chRecord) && Object.keys(this.chRecord).length > 0 ) {
+                //this.chRecord.chSerials is undefined so isChNonTraceable is set to False 
+                //leading to ncFieldsVisible to be D and that is what hiding ncStatus and Ncsn
                 this.isChNonTraceable = this.chRecord.chSerials == 'F';
                 let ncFieldsVisible = this.isChNonTraceable ? "O" : "D";
                 this.setElementState("ncsn", "T", ncFieldsVisible, "F");
