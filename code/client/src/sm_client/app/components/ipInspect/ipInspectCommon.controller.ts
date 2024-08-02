@@ -379,10 +379,16 @@ export class IpInspectCommonController extends BaseComponentController {
             if (luobj.get("partGroup")) {
                 item = luobj.get("partGroup");
                 item.isRequired = false;
+                item.isVisible = true;
                 if(this.myType.partgroupValidate === 'V' ){
                     item.isRequired = true;
                 }
+                if(this.myType.partgroupValidate === 'D' ){
+                    item.isVisible = true;
+                }
             }
+
+
         }
 
         if ( this.domain.locus === 'SFE' ) {
