@@ -1584,25 +1584,23 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     saveCmProcessingRelationChanges(): void {
         let record: CmEngChngReqRelDTO = lodash.cloneDeep(this.currentProcessingGridRecord);
-        if (this.validateGridRecordBeforeSave(record)) {
-            let params: CmEngChngReqRelSaveDeleteRequestDTO = {
-                "cmEngChngReqRel": this.prepareProcessingRecordCustomElementDataBeforeSave(record),
-                "businessUnit":    this.userData.businessUnit
-            };
+        let params: CmEngChngReqRelSaveDeleteRequestDTO = {
+            "cmEngChngReqRel": this.prepareProcessingRecordCustomElementDataBeforeSave(record),
+            "businessUnit":    this.userData.businessUnit
+        };
 
-            this.cmProcessingService.saveDeleteCmEngChngReqRel(params).subscribe(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else if (data.cmEngChngReqRel) {
-                    let index: number = this.cmProcessingGridData.indexOf(this.currentProcessingGridRecord);
-                    if (index != -1) {
-                        this.cmProcessingGridData[index] = data.cmEngChngReqRel;
-                    }
-                    this.clearFlags();
-                    this.addCustomElementDataToCmProcessingGridRecords();
+        this.cmProcessingService.saveDeleteCmEngChngReqRel(params).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else if (data.cmEngChngReqRel) {
+                let index: number = this.cmProcessingGridData.indexOf(this.currentProcessingGridRecord);
+                if (index != -1) {
+                    this.cmProcessingGridData[index] = data.cmEngChngReqRel;
                 }
-            });
-        }
+                this.clearFlags();
+                this.addCustomElementDataToCmProcessingGridRecords();
+            }
+        });
     }
 
     openDeleteRelationConfirmation(): void {
@@ -1905,19 +1903,6 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                 this.validationWarningMessage += message + '\n';
             }
         });
-    }
-
-    validateGridRecordBeforeSave(record: CmEngChngReqRelDTO): boolean {
-        this.validationWarningMessage = "";
-
-        this.validateGridRequiredCustomFields(record);
-
-        if (!isNullOrEmptyString(this.validationWarningMessage)) {
-            this.showWarningMessage(this.validationWarningMessage);
-            return false;
-        }
-
-        return true;
     }
 
     clearProcessingGridFieldsValues(processingGridRowIndex: number, columnFieldName: string): void {
