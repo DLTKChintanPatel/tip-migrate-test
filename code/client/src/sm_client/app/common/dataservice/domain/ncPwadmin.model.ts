@@ -49,7 +49,7 @@ export interface NcPwadmin extends DomainBase {
     allowEarlyEditWcaComments?: string;
     allowCompleteBesidesAssign?: string;
     allowEditAssignedTo?: string;
-    allowEditKeyTaskData?: string;
+    allowEditDispTaskInstructions?: string;
     allowSplitNcFromCreate?: string;
     allowSplitNcFromDisp?: string;
     allowPhysicalAccountProcess?: string;

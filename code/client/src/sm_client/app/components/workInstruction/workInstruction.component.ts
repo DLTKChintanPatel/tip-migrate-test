@@ -732,25 +732,25 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        this.vari[0].OPERATION_STATUS,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
-                    container = $(container);
+                    let cellElement = $(container);
                     if ((options.data.openNcCount == 0) && (options.data.closedNcCount > 0)) {
-                        container.addClass('tip-purple-background');
+                        cellElement.addClass('tip-purple-background');
                     } else if ((options.data.openNcCount + options.data.closedNcCount) > 0 ) {
-                        container.addClass('tip-red-background');
+                        cellElement.addClass('tip-red-background');
                     } else if (options.data.operationStatus == "W" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
-                        container.addClass('tip-light-blue-background');
+                        cellElement.addClass('tip-light-blue-background');
                     } else if (options.data.operationStatus == "C" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
-                        container.addClass('tip-green-background');
+                        cellElement.addClass('tip-green-background');
                     } else if (options.data.operationStatus == "S" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
-                        container.addClass('tip-yellow-background');
+                        cellElement.addClass('tip-yellow-background');
                     } else if (options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0 )) {
-                        container.addClass('tip-orange-background');
+                        cellElement.addClass('tip-orange-background');
                     }
 
                     if (options.data.rstatus == "I") {
-                        container.addClass('strike');
+                        cellElement.addClass('strike');
                     }
-                    container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+                    cellElement[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
                 },
             },
             {
@@ -760,11 +760,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].STEP_ORDER,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
-                    container = $(container);
+                    let cellElement = $(container);
                     if (options.data.rstatus == "I") {
-                        container.addClass('strike');
+                        cellElement.addClass('strike');
                     }
-                    container[0].innerText = options.data.stepOrder ? options.data.stepOrder : null;
+                    cellElement[0].innerText = options.data.stepOrder ? options.data.stepOrder : null;
                 }
             },
             {
@@ -774,11 +774,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].SUB_STEP_ORDER,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
-                    container = $(container);
+                    let cellElement = $(container);
                     if (options.data.rstatus == "I") {
-                        container.addClass('strike');
+                        cellElement.addClass('strike');
                     }
-                    container[0].innerText = options.data.stepOrderSub ? options.data.stepOrderSub : null;
+                    cellElement[0].innerText = options.data.stepOrderSub ? options.data.stepOrderSub : null;
                 }
             },
             {
@@ -787,11 +787,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].STEP_ORDER_DESC,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
-                    container = $(container);
+                    let cellElement = $(container);
                     if (options.data.rstatus == "I") {
-                        container.addClass('strike');
+                        cellElement.addClass('strike');
                     }
-                    container[0].innerText = options.data.stepOrderDesc ? options.data.stepOrderDesc : "";
+                    cellElement[0].innerText = options.data.stepOrderDesc ? options.data.stepOrderDesc : "";
                 }
             },
             {
@@ -800,11 +800,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].OPERATION_CODE,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
-                    container = $(container);
+                    let cellElement = $(container);
                     if (options.data.rstatus == "I") {
-                        container.addClass('strike');
+                        cellElement.addClass('strike');
                     }
-                    container[0].innerText = options.data.operationCode ? options.data.operationCode : "";
+                    cellElement[0].innerText = options.data.operationCode ? options.data.operationCode : "";
                 }
             },
             {
@@ -813,11 +813,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].OPERATION_METHOD,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
-                    container = $(container);
+                    let cellElement = $(container);
                     if (options.data.rstatus == "I") {
-                        container.addClass('strike');
+                        cellElement.addClass('strike');
                     }
-                    container[0].innerText = options.data.altOperation ? options.data.altOperation : "";
+                    cellElement[0].innerText = options.data.altOperation ? options.data.altOperation : "";
                 }
             },
             {

@@ -42,7 +42,7 @@ export class DataSegmentListService {
                 "dataField":    'elementType',
                 "caption":      lang['SEGMENT_TYPE'],
                 "cellTemplate": (container, options) => {
-                    const cellElement = $(container);
+                    let cellElement = $(container);
                     let segmentType = segmentTypeList.find( x => x.id === options.data.elementType );
                     // container[0].innerText = segmentType ? segmentType.name : options.data.elementType;
                     cellElement[0].innerText = segmentType ? segmentType.name : options.data.elementType;
@@ -58,7 +58,7 @@ export class DataSegmentListService {
                 "dataField":    'dataCaptureLevel',
                 "caption":      lang['DATA_CAPTURE_LEVEL'],
                 "cellTemplate": (container, options) => {
-                    const cellElement = $(container);
+                    let cellElement = $(container);
                     let segmentType = this.getSegmentTypeList(lang).find( x => x.type === options.data.dataCaptureLevel );
                     // container[0].innerText = segmentType ? segmentType.name : options.data.dataCaptureLevel;
                     cellElement[0].innerText = segmentType ? segmentType.name : options.data.dataCaptureLevel;

@@ -1550,16 +1550,6 @@ public class CorrectiveActionService extends BaseDAO {
                     if(request.getInitialLinkedDocuments() != null) {
                         for(int i=0; i < request.getInitialLinkedDocuments().size(); i++) {
                             CaLinkedDocumentsRequestDTO linkedDocumentFromRequest = request.getInitialLinkedDocuments().get(i);
-                            if("AM".equals(linkedDocumentFromRequest.getModLinkFrom())) {
-                                linkedDocumentFromRequest.setModLinkSn(Long.valueOf(linkedDocumentFromRequest.getModLinkNum()));
-                            } else if ("CM".equals(linkedDocumentFromRequest.getModLinkFrom())){
-                                linkedDocumentFromRequest.setModLinkSn(utilService.processReordNumString(linkedDocumentFromRequest.getModLinkNum()));
-                            } else {
-                                if(!isNullorEmpty(linkedDocumentFromRequest.getModLinkNum())) {
-                                    long paddedCasn = Long.valueOf(linkedDocumentFromRequest.getModLinkNum().substring(2));
-                                    linkedDocumentFromRequest.setModLinkSn(paddedCasn);
-                                }
-                            }
                             linkedDocumentFromRequest.setCasn(caRecord.getCasn());
                             linkedDocumentFromRequest.setBusinessUnit(caRecord.getBusinessUnit());
                             CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
@@ -3056,9 +3046,6 @@ public class CorrectiveActionService extends BaseDAO {
             if (isNullorEmpty(linkedDocumentFromRequest.getModLinkFrom())) {
                 message = PropertyUtil.getString("ENTER_VALID_MODULE");
             }
-            else if (isNullorEmpty(linkedDocumentFromRequest.getModLinkNum())) {
-                message = PropertyUtil.getString("ENTER_VALID_DOCUMENT_NUMBER");
-            }
             else {
                 CaLinkedDocumentUpdateRequestDTO req = new CaLinkedDocumentUpdateRequestDTO();
                 req.setLinkedDocument(linkedDocumentFromRequest);
@@ -4080,21 +4067,21 @@ public class CorrectiveActionService extends BaseDAO {
         BaseDTO response = new BaseDTO();
 
         if ("CA".equals(request.getLinkedDocument().getModLinkFrom())) {
-            Correct caRecord = correctiveActionDAO.getCaRecordByCaNumber(request.getLinkedDocument().getBusinessUnit(), request.getLinkedDocument().getModLinkNum());
+            Correct caRecord = correctiveActionDAO.getCaRecords(request.getLinkedDocument().getBusinessUnit(), request.getLinkedDocument().getModLinkSn());
             if (isNull(caRecord)) {
                 response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             }
         } else if ("CH".equals(request.getLinkedDocument().getModLinkFrom())) {
-            ChIdentification chRecord = complaintHandlingDAO.getChRecord(request.getLinkedDocument().getModLinkNum(), request.getLinkedDocument().getBusinessUnit());
+            ChIdentification chRecord = complaintHandlingDAO.getChRecord(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
             if (isNull(chRecord)) {
                 response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             }
         } else if ("NC".equals(request.getLinkedDocument().getModLinkFrom())) {
-            Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getLinkedDocument().getModLinkNum(), request.getLinkedDocument().getBusinessUnit());
+            Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
             if (isNull(ncRecord)) {
                 response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

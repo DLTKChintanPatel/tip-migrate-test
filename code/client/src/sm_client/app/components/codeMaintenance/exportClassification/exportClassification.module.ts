@@ -20,7 +20,7 @@ import {ExportClassificationFormViewModule} from "./exportClassificationFormView
         ExportClassificationFormViewModule
     ],
     declarations: [ExportClassification],
-    entryComponents: [],
+    
 })
 
 class ExportClassificationModule { }

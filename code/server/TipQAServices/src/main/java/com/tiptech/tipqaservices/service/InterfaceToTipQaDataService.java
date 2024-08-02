@@ -4559,6 +4559,7 @@ public class InterfaceToTipQaDataService {
                     }
 
                     GWorkOrders baseWorkOrder = workOrderDAO.getGWorkOrder(transTmp.getWorkOrder(), transTmp.getBusinessUnit());
+                    GWorkOrderType baseWorkOrderType = workOrderDAO.getWorkOrderType(baseWorkOrder.getWorkOrderType(), buList);
                     partRev = !isNull(baseWorkOrder) && !isNullorEmpty(baseWorkOrder.getPartRevision()) ? baseWorkOrder.getPartRevision() : snSetup.getSubstPartRev();
 
                     if(!isNullorEmpty(transTmp.getLotCode())
@@ -4571,7 +4572,7 @@ public class InterfaceToTipQaDataService {
                     }
 
                     lotQty = BigDecimal.ONE;
-                    if ("T".equals(transTmp.getCreateConfiguration())) {
+                    if ("T".equals(transTmp.getCreateConfiguration())  && (isNull(baseWorkOrderType) || !"T".equals(baseWorkOrderType.getSuppressAutoCreateTc()))) {
                         Boolean hasCreatedTraceableConfig = false;
                         Map<String, Object> woInfo = stgWorkOrderDAO.getWoInfoForWoProcessSn(businessUnit,
                                 transTmp.getWorkOrder(), transTmp.getSerialnum(), transTmp.getPartNumber(), partRev);
@@ -4594,11 +4595,11 @@ public class InterfaceToTipQaDataService {
                                         "DOES_CONFIG_EXIST")).intValue() : 0;
                             }
                             if (configExist > 0) {
+                                SnUpperLevel duplicateConfig = itemDAO.getSnUpperLevel(transTmp.getBusinessUnit(),transTmp.getPartNumber(), transTmp.getSerialnum(), true);
                                 agentLog.addNextAgentLog(agentInfo, logId,
                                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format(
-                                                "This serial number <%s> is already part of either an active or " +
-                                                 "inactive Configuration",
-                                                transTmp.getSerialnum()), logs);
+                                                "Duplicate Traceable Configuration exist for Part Number %s, Work Order %s, for Serial Number %s",
+                                                duplicateConfig.getUlPartNumber(),duplicateConfig.getWorkOrder(),duplicateConfig.getUlSerialNumber()), logs);
                                 response = changeStgSerialAssignRStatus(transTmp, logId, agentInfo, logs, false);
                                 continue;
                             }
@@ -6602,6 +6603,15 @@ public class InterfaceToTipQaDataService {
         }
     }
 
+    private void updateReceiptNumInRiRecordFromStgReceiver(StgReceiver stgReceiver, RiRecord riRecord, String mrpType){
+        if(!isNullorEmpty(stgReceiver.getReceiptNum())
+                && (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpType)
+                || EnumTypes.MRP_TYPE.ORACLE.getValue().equals(mrpType))
+        ){
+            riRecord.setReceiptNum(stgReceiver.getReceiptNum());
+        }
+    }
+
     private void processSubAgentReceiverDates(String businessUnit, StgReceiver receiver, String recieverUniqueIdentifier, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
@@ -6786,6 +6796,7 @@ public class InterfaceToTipQaDataService {
                     }
                     riRecord.setLotQty(riLotQty == null ? null : riLotQty.add(lotToAdd));
                     riRecord.setQtyOpen(riRecord.getLotQty());
+                    this.updateReceiptNumInRiRecordFromStgReceiver(stgReceiver, riRecord, agentInfo.getMrpType());
                     receivingDAO.saveRiRecord(riRecord);
                 }
                 tx.commit();
@@ -6837,6 +6848,7 @@ public class InterfaceToTipQaDataService {
             for (RiRecord riRecord : riRecords) {
                 if(riRecordsByReceiverNum.get(riRecord.getReceiverNum()) == null || (riRecordsByReceiverNum.get(riRecord.getReceiverNum()) != null && "W".equals(riRecordsByReceiverNum.get(riRecord.getReceiverNum()).getInspStatus()))) {
                     riRecord.setHostOrderNumber(stgReceiver.getHostOrderNumber());
+                    this.updateReceiptNumInRiRecordFromStgReceiver(stgReceiver, riRecord, agentInfo.getMrpType());
                     session.update(riRecord);
                 }
             }
@@ -7325,6 +7337,7 @@ public class InterfaceToTipQaDataService {
                 }
 
                 try {
+                    this.updateReceiptNumInRiRecordFromStgReceiver(stgReceiver, riRecord, agentInfo.getMrpType());
                     receivingDAO.saveRiRecord(riRecord);
                     populateReceiverCustomData(stgReceiver, riRecord, newRecord, agentInfo);
                 } catch (Exception e) {
