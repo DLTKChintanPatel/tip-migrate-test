@@ -34,7 +34,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         }),
     ],
     declarations: [IssuedToUpdate],
-    entryComponents: [],
+    
 })
 
 export class IssuedToUpdateModule { };

@@ -33,7 +33,7 @@ import { chParetoState } from "./chPareto.state";
   
   ],
   declarations: [ ChPareto],
-  entryComponents: []
+  
 })
 class ChParetoModule { }
 

@@ -14,7 +14,7 @@ import { workInstructionStepSpecificInstructionsDataState } from "./workInstruct
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class WorkInstructionSpecificInstructionsDataModule { }
 

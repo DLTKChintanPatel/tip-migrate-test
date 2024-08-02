@@ -24,7 +24,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../../../codeMaintenance/ge
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ TransactionLog ],
-  entryComponents: []
+  
 })
 class TransactionLogModule { }
 

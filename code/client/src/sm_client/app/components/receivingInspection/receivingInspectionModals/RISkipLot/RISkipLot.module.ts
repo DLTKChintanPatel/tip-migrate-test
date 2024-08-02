@@ -18,7 +18,7 @@ import { RITraceabilityModule } from "../RITraceability/RITraceability.module";
     RITraceabilityModule
 ],
   declarations: [RISkipLot],
-  entryComponents: [],
+  
   exports:[RISkipLot]
 })
 export class RISkipLotModule { }
