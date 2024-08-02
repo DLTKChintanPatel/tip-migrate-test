@@ -453,7 +453,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
         };
 
         gridConfig.scrolling = {
-            "mode": 'none',
+            "mode": 'standard',
             "showScrollbar": 'always'
         }
         
