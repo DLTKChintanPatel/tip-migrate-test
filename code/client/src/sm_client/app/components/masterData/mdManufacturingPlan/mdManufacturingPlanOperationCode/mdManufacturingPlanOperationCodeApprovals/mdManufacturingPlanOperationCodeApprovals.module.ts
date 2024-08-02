@@ -16,7 +16,7 @@ import { mdManufacturingPlanOperationCodeApprovalsState } from './mdManufacturin
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class MdManufacturingPlanOperationCodeApprovalsModule { }
 

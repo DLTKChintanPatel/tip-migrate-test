@@ -1125,7 +1125,6 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         let gridConfig = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.riCommonCriteriaDetailService.getrequiredToolsGridColumns( this.vari[0] );
         gridConfig['editing'] = {
-            "mode": 'column',
             "newRowPosition": 'last',
         };
         gridConfig.onRowClick = (e) => {

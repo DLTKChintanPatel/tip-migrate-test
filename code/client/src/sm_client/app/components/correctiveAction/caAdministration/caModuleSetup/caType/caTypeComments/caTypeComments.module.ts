@@ -20,7 +20,7 @@ import { TipAttachmentBarModule } from "../../../../../tipBasicComponents/tip-at
     }),
   ],
   declarations: [ CaTypeComments ],
-  entryComponents: []
+  
 })
 class CaTypeCommentsModule { }
 
