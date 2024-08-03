@@ -3,15 +3,8 @@ import { AfterViewInit, Component, OnInit, ViewChild, Input, EventEmitter, Outpu
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
-import { tcmHostInventoryState } from '../temperatureControlledMaterial/tcmHostInventory/tcmHostInventory.state';
-import { Get5WhyPopupRequestDTO } from '../../common/dataservice/dto/get5WhyPopupRequestDTO.model';
-import { Common5WhyPopupResponseDTO } from '../../common/dataservice/dto/common5WhyPopupResponseDTO.model';
-import { isNullOrEmpty } from '../../utils/objectUtils';
-import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { WhyPopUpAuditComponent } from '../5WhyPopupAudit/5whyauditTrail.component';
 import { TipPopupService } from './tip-popup.service';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
     selector: 'tip-popup',
@@ -19,28 +12,14 @@ import { TipPopupService } from './tip-popup.service';
 })
 export class TipPopupComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
-    @Input() element: any;
-    @Input() modalTitle: string;
     @Input() moduleType: any;
-    @Input() lookUpUIElementById: any;
-    @Input() auditTrail: boolean;
     angularDataService: AngularDataService;
     userData: any;
     name: string;
-    popup5WhyData: Common5WhyPopupResponseDTO;
+    popupData: any;
     screenIsViewOnly: boolean = false;
-    @ViewChild('5WhyHTMLEditor1') fiveWhyHTMLEditor1: DxHtmlEditorComponent;
-    @ViewChild('5WhyHTMLEditor2') fiveWhyHTMLEditor2: DxHtmlEditorComponent;
-    @ViewChild('5WhyHTMLEditor3') fiveWhyHTMLEditor3: DxHtmlEditorComponent;
-    @ViewChild('5WhyHTMLEditor4') fiveWhyHTMLEditor4: DxHtmlEditorComponent;
-    @ViewChild('5WhyHTMLEditor5') fiveWhyHTMLEditor5: DxHtmlEditorComponent;
-    @ViewChild('5WhyRootCauseHTMLEditor') fiveWhyRootCauseHTMLEditor: DxHtmlEditorComponent; 
-    auditTrailModal = new LazyLoadedChildHelper<WhyPopUpAuditComponent>();
-    @ViewChild(WhyPopUpAuditComponent) set fiveWhyPopUpInit(element: WhyPopUpAuditComponent) {
-        this.auditTrailModal.componentSetter(element);
-    }
-    caRecord: any;
-    caLineItem: any;
+    popupId: number;
+    popupView: any[];
     record: any;
     lineItem: any;
     moduleSn: number;
@@ -48,7 +27,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     letterOrd: number;
     isPreview: boolean;
     isRequired: boolean;
-
+    dataEdited: boolean;
 
     constructor(public tipPopupService: TipPopupService, public tipSharedService: TipSharedService) {   
         this.angularDataService = tipSharedService.angularDataService;
@@ -62,72 +41,37 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
     
     ngAfterViewInit(): void {
-        this.setFiveWhyHTMLEditor1();
-        this.setFiveWhyHTMLEditor2();
-        this.setFiveWhyHTMLEditor3();
-        this.setFiveWhyHTMLEditor4();
-        this.setFiveWhyHTMLEditor5();
-        this.setFiveWhyRootCauseHTMLEditor();
+        this.popupData = this.popupView.find((element) => element.popupId === this.popupId);
     }
 
-    initialize() {
-        this.popup5WhyData = {};
-    }
-
-    clickPopup5WhyOkFunction() {
-        if (this.isPreview || !this.popUpDataEdited()) {
-            hideModal('#popup5WhyForm');
+    clickPopupOkFunction() {
+        if (this.isPreview || !this.dataEdited) {
+            hideModal('#tipPopupModal');
         } else {
-            let params: Common5WhyPopupResponseDTO = this.prepareParamsFor5WhyOkFunction();
+            let params: any = this.prepareParamsForOkFunction();
             this.tipPopupService.saveTipPopupData(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 }  {
-                    hideModal('#popup5WhyForelsem');
+                    hideModal('#tipPopupModal');
                 }
             });
         }
     }
 
-    popUpDataEdited() {
-        return this.popup5WhyData.fiveWhyText1Revised
-        || this.popup5WhyData.fiveWhyText2Revised
-        || this.popup5WhyData.fiveWhyText3Revised
-        || this.popup5WhyData.fiveWhyText4Revised
-        || this.popup5WhyData.fiveWhyText5Revised
-        || this.popup5WhyData.rootCauseTextRevised
-
-    }
-
-    prepareParamsFor5WhyOkFunction() {
-        return {
+    prepareParamsForOkFunction() {
+        let popupParams = {
+            popupId: this.popupId,
             businessUnit: this.record.businessUnit, 
-            module5WhyPopupPk: this.popup5WhyData.module5WhyPopupPk ? this.popup5WhyData.module5WhyPopupPk : 0,
             moduleType: this.moduleType,
             letter: this.letter,
             modulesn: this.moduleSn,
             letterOrd: this.letterOrd,
             rstatus: "A",
-            rootCauseMtsn: this.popup5WhyData.rootCauseMtsn ? this.popup5WhyData.rootCauseMtsn : 0,
-            why1Mtsn: this.popup5WhyData.why1Mtsn ? this.popup5WhyData.why1Mtsn : 0,
-            why2Mtsn: this.popup5WhyData.why2Mtsn ? this.popup5WhyData.why2Mtsn : 0,
-            why3Mtsn: this.popup5WhyData.why3Mtsn ? this.popup5WhyData.why3Mtsn : 0,
-            why4Mtsn: this.popup5WhyData.why4Mtsn ? this.popup5WhyData.why4Mtsn : 0,
-            why5Mtsn: this.popup5WhyData.why5Mtsn ? this.popup5WhyData.why5Mtsn : 0,
-            fiveWhyText1: this.popup5WhyData.fiveWhyText1 ? this.popup5WhyData.fiveWhyText1: null,
-            fiveWhyText2: this.popup5WhyData.fiveWhyText2 ? this.popup5WhyData.fiveWhyText2: null,
-            fiveWhyText3: this.popup5WhyData.fiveWhyText3 ? this.popup5WhyData.fiveWhyText3: null,
-            fiveWhyText4: this.popup5WhyData.fiveWhyText4 ? this.popup5WhyData.fiveWhyText4: null,
-            fiveWhyText5: this.popup5WhyData.fiveWhyText5 ? this.popup5WhyData.fiveWhyText5: null,
-            rootCauseText: this.popup5WhyData.rootCauseText ? this.popup5WhyData.rootCauseText: null,
-            revision: this.popup5WhyData.revision,
-            fiveWhyText1Revised: this.popup5WhyData.fiveWhyText1Revised ? this.popup5WhyData.fiveWhyText1Revised: null,
-            fiveWhyText2Revised: this.popup5WhyData.fiveWhyText2Revised ? this.popup5WhyData.fiveWhyText2Revised: null,
-            fiveWhyText3Revised: this.popup5WhyData.fiveWhyText3Revised ? this.popup5WhyData.fiveWhyText3Revised: null,
-            fiveWhyText4Revised: this.popup5WhyData.fiveWhyText4Revised ? this.popup5WhyData.fiveWhyText4Revised: null,
-            fiveWhyText5Revised: this.popup5WhyData.fiveWhyText5Revised ? this.popup5WhyData.fiveWhyText5Revised: null,
-            rootCauseTextRevised: this.popup5WhyData.rootCauseTextRevised ? this.popup5WhyData.rootCauseTextRevised: null,
         };
+        // popupParams[this.popupData.model] = {};
+
+        return popupParams;
     }
 
     showWarningMessage(msg: string) {        
@@ -135,7 +79,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     getPopupData() {
-        let params: Get5WhyPopupRequestDTO = {
+        let params: any = {
+            "popupId": this.popupId,
             "modulesn":         this.moduleSn,
             "businessUnit": this.record.businessUnit, 
             "letter": this.letter,
@@ -144,17 +89,18 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             "rStatus": "A"
         };
 
-        this.popup5WhyService.get5WhyPopupData(params).subscribe(data => {
+        this.tipPopupService.getTipPopupData(params).subscribe(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
-                this.popup5WhyData = data.whyPopUPList[0]? data.whyPopUPList[0] : {};
+                // this.popupData = data.popUPList[0]? data.popUPList[0] : {};
             }
         });
     }
 
-    openPopup5Why(params?: {screenIsViewOnly: boolean, moduleSn?: number, letter?: string
-    ,record?: any, lineItem?: any, isPreview?: boolean, isRequired?: boolean}) {
+    openTipPopup(params: {popupId: number, screenIsViewOnly: boolean, moduleSn?: number, letter?: string,
+    record?: any, lineItem?: any, isPreview?: boolean, isRequired?: boolean}) {
+        this.popupId = params.popupId;
         this.screenIsViewOnly = params.screenIsViewOnly;
         this.moduleSn = params.moduleSn;
         this.letter = params.letter ? params.letter.charAt(0) : null;
@@ -168,113 +114,12 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         }
         
         setTimeout(() => {
-            showModal('#popup5WhyForm');
+            showModal('#tipPopupModal');
         }, 0);
     }
 
-    setFiveWhyHTMLEditor1() {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 100;
-        editorConfig.readOnly = false;
-                editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
-                    this.popup5WhyData.fiveWhyText1Revised = true;
-                }
-            });
-        };
-        setHtmlConfigToComponent(this.fiveWhyHTMLEditor1, editorConfig);
-    }
-
-    setFiveWhyHTMLEditor2() {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 100;
-        editorConfig.readOnly = false;
-                editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
-                    this.popup5WhyData.fiveWhyText2Revised = true;
-                }
-            });
-        };
-        setHtmlConfigToComponent(this.fiveWhyHTMLEditor2, editorConfig);
-    }
-
-    setFiveWhyHTMLEditor3() {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 100;
-        editorConfig.readOnly = false;
-                editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
-                    this.popup5WhyData.fiveWhyText3Revised = true;
-                }
-            });
-        };
-        setHtmlConfigToComponent(this.fiveWhyHTMLEditor3, editorConfig);
-    }
-
-    setFiveWhyHTMLEditor4() {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 100;
-        editorConfig.readOnly = false;
-                editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
-                    this.popup5WhyData.fiveWhyText4Revised = true;
-                }
-            });
-        };
-        setHtmlConfigToComponent(this.fiveWhyHTMLEditor4, editorConfig);
-    }
-
-    setFiveWhyHTMLEditor5() {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 100;
-        editorConfig.readOnly = false;
-                editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
-                    this.popup5WhyData.fiveWhyText5Revised = true;
-                }
-            });
-        };
-        setHtmlConfigToComponent(this.fiveWhyHTMLEditor5, editorConfig);
-    }
-
-    setFiveWhyRootCauseHTMLEditor() {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 100;
-        editorConfig.readOnly = false;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
-                    this.popup5WhyData.rootCauseTextRevised = true;
-                }
-            });
-        };
-        setHtmlConfigToComponent(this.fiveWhyRootCauseHTMLEditor, editorConfig);
-    }
-
-    clickPopup5WhyCancelFunction() {
-        this.popup5WhyData.rootCauseTextRevised = false;
-        this.popup5WhyData.fiveWhyText1Revised = false;
-        this.popup5WhyData.fiveWhyText2Revised = false;
-        this.popup5WhyData.fiveWhyText3Revised = false;
-        this.popup5WhyData.fiveWhyText4Revised = false;
-        this.popup5WhyData.fiveWhyText5Revised = false;
+    clickPopupCancelFunction() {
+        
     }
 
     clickAudit() {
@@ -285,8 +130,38 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             "moduleName": this.moduleType,
             "isPreview" : this.isPreview,
         };
-        this.auditTrailModal.loadComponent().then((element) => {
-            element.showAuditTrail(params);
-        });
+        // this.auditTrailModal.loadComponent().then((element) => {
+        //     element.showAuditTrail(params);
+        // });
+    }
+
+    initialize() {
+        this.popupView = [
+            {
+                "popupId": 12,
+                "popupTitle": "NC_CA_POPUP_1",
+                "model": "ncCaPopup1List",
+                "moduleType": "NC",
+                "auditTrail": false,
+                "data": [
+                    {
+                        "id":                      "apqSummary",
+                        "elementType":             "textareaForTextSummary",
+                        "displayLabelID":          "APQ_SUMMARY",
+                        "cssClass":                "",
+                        "isVisible":               true,
+                        "isReadOnly":              false,
+                        "isRequired":              true,
+                        "drawRedBorder":           false,
+                        "maxlength":               255,
+                        "dataSource":              {},
+                        "bindValue":               "apqSummary",
+                        "ngChangeEvent":           null,
+                        "zoomMemoEvent":           null,
+                        "helpdoc_key":             "SUMMARY"
+                    }
+                ]
+            },
+        ];
     }
 }
