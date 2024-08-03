@@ -42,6 +42,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     tmSkillRelationListGridContainer: string;
     tmSkillRelationListGenericName: string;
     tmSkillRelationListGridData: SkillRelationRecord[];
+    originalTmSkillRelationListData: SkillRelationRecord[];
     selectedRelationIndex: number;
     newRecIndex: number;
     isGridDataModified: boolean;
@@ -104,6 +105,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         this.tmSkillRelationListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_SKILL_RELATION_BY_PERSONNEL_GRID_CONTAINER;
         this.tmSkillRelationListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_SKILL_RELATION_BY_PERSONNEL_GRID_GENERIC_NAME;
         this.tmSkillRelationListGridData = [];
+        this.originalTmSkillRelationListData = [];
         this.selectedRelationIndex = 0;
         this.newRecIndex = 0;
         this.isGridDataModified = false;
@@ -207,6 +209,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     loadListData(selectedRelationIndex?: number, newRecIndex?: number) {
         if (!objectIsEmpty(this.domain.selectedListRow) && this.domain.selectedListRow.pisn > 0) {
             this.tmSkillRelationListGridData = [];
+            this.originalTmSkillRelationListData = [];
             this.selectedRelationIndex = selectedRelationIndex ? selectedRelationIndex : 0;
             this.newRecIndex = newRecIndex ? newRecIndex : 0;
             this.isGridDataModified = false;
@@ -221,7 +224,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 } else {
                     this.listDataUpdated = true;
                     this.tmSkillRelationListGridData = data.skillRealtionList ? data.skillRealtionList : [];
-                    this.domain.tmSkillRelationListData = lodash.cloneDeep(this.tmSkillRelationListGridData);
+                    this.originalTmSkillRelationListData = lodash.cloneDeep(this.tmSkillRelationListGridData);
                     this.refreshMapSource();
                 }
             });
@@ -268,25 +271,26 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     this.loadSkillRelatedData();
                 }
             }
+
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
-            this.tmSkillRelationListGridData = (this.mapSource.store() as any)._array;
+            this.domain.tmSkillRelationListData = (this.mapSource.store() as any)._array;
+
             if (filter || sortOptions) {
-                this.mapSource.load()
-                    .then((items) => {
-                        $log.info('My filtered datasource', items);
-                        this.tmSkillRelationListGridData = items;
-                        if (this.newRecIndex == -1) {
-                            this.newRecIndex = this.tmSkillRelationListGridData?.length > 0? 0: -1;
-                            if (this.newRecIndex >= 0) {
-                                e.component.selectRowsByIndexes([this.newRecIndex]);
-                            }
-                            this.selectedSkillRowData = this.tmSkillRelationListGridData?.length > 0? this.tmSkillRelationListGridData[this.newRecIndex]: {};
-                            this.loadSkillRelatedData();
+                this.mapSource.load().then((items) => {
+                    $log.info('My filtered datasource', items);
+                    this.domain.tmSkillRelationListData = items;
+                    if (this.newRecIndex == -1) {
+                        this.newRecIndex = this.tmSkillRelationListGridData?.length > 0? 0: -1;
+                        if (this.newRecIndex >= 0) {
+                            e.component.selectRowsByIndexes([this.newRecIndex]);
                         }
-                    });
+                        this.selectedSkillRowData = this.tmSkillRelationListGridData?.length > 0? this.tmSkillRelationListGridData[this.newRecIndex]: {};
+                        this.loadSkillRelatedData();
+                    }
+                });
             }
         };
 
@@ -443,7 +447,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             };
             setTimeout(() => {
                 this.tmSkillRelationListGridData.push(row);
-                this.domain.tmSkillRelationListData.push(lodash.cloneDeep(row));
+                this.originalTmSkillRelationListData.push(lodash.cloneDeep(row));
                 this.refreshMapSource();
                 this.selectedRelationIndex = this.tmSkillRelationListGridData.length - 1;
                 this.newRecIndex = this.selectedRelationIndex;
