@@ -209,18 +209,18 @@
         </security:session-management> -->
         <security:custom-filter ref="samlExtensionUrlForwardingFilter" before="FIRST"></security:custom-filter>
         <security:custom-filter ref="metadataFilter" before="SAML2_AUTHENTICATION_FILTER" />
+        <security:custom-filter ref="samlLogoutFilter" after="SAML2_LOGOUT_FILTER"/>
         <security:saml2-login
                 relying-party-registration-repository-ref="customRelyingPartyRegistration"
                 authentication-request-resolver-ref="customAuthenticationRequestResolve"
                                authentication-manager-ref="authenticationManager"
                                authentication-success-handler-ref="successRedirectHandler"
                                authentication-failure-handler-ref="failureRedirectHandler"/>
-        <security:saml2-logout relying-party-registration-repository-ref="customRelyingPartyRegistration"/>
+        <security:saml2-logout logout-request-url="/saml/SingleLogout" logout-response-url="/saml/SingleLogout" relying-party-registration-repository-ref="customRelyingPartyRegistration"/>
         <security:headers>
             <security:frame-options policy="SAMEORIGIN" />
         </security:headers>
     </security:http>
-
 
     <!-- Secured pages with SAML as entry point -->
 
@@ -265,6 +265,16 @@
     <!-- SAML Authentication Provider responsible for validating of received SAML messages -->
     <bean id="samlAuthenticationProvider" class="org.springframework.security.saml2.provider.service.authentication.OpenSaml4AuthenticationProvider">
         <property name="responseAuthenticationConverter" ref="customResponseAuthenticationConverter" />
+    </bean>
+
+    <bean id="samlLogoutRequestMatcher" class="org.springframework.security.web.util.matcher.AntPathRequestMatcher">
+        <constructor-arg value="/saml/logout"/>
+    </bean>
+
+    <bean id="samlLogoutFilter" class="org.springframework.security.web.authentication.logout.LogoutFilter">
+        <constructor-arg index="0" ref="successLogoutHandler"/>
+        <constructor-arg index="1" ref="logoutHandler"/>
+        <property name="logoutRequestMatcher" ref="samlLogoutRequestMatcher" />
     </bean>
 
 </beans>
