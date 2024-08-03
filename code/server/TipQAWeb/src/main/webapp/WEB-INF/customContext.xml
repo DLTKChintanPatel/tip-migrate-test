@@ -231,10 +231,10 @@
         </security:http>-->
 
     <bean id="samlExtensionUrlForwardingFilter" class="com.tiptech.tipqaweb.security.SamlExtensionUrlForwardingFilter" />
-    <bean name="customResponseAuthenticationConverter" class="com.tiptech.tipqaweb.security.CustomResponseAuthenticationConverter" />
-    <bean name="relayStateResolver" class="com.tiptech.tipqaweb.config.RelayStateResolver"/>
-    <bean name="customAuthnRequest" class="com.tiptech.tipqaweb.security.CustomAuthnRequest"/>
-    <bean name="customAuthenticationRequestResolve" class="org.springframework.security.saml2.provider.service.web.authentication.OpenSaml4AuthenticationRequestResolver">
+    <bean id="customResponseAuthenticationConverter" class="com.tiptech.tipqaweb.security.CustomResponseAuthenticationConverter" />
+    <bean id="relayStateResolver" class="com.tiptech.tipqaweb.config.RelayStateResolver"/>
+    <bean id="customAuthnRequest" class="com.tiptech.tipqaweb.security.CustomAuthnRequest"/>
+    <bean id="customAuthenticationRequestResolve" class="org.springframework.security.saml2.provider.service.web.authentication.OpenSaml4AuthenticationRequestResolver">
         <constructor-arg ref="customRelyingPartyRegistration" />
         <property name="relayStateResolver" ref="relayStateResolver"/>
         <property name="authnRequestCustomizer" ref="customAuthnRequest"/>
@@ -251,13 +251,13 @@
         <constructor-arg type="java.lang.String" value="${saml.keystore.alias.name}"/>
     </bean>
 
-    <bean name="customRelyingPartyRegistration" class="com.tiptech.tipqaweb.config.CustomRelyingPartyRegistration">
+    <bean id="customRelyingPartyRegistration" class="com.tiptech.tipqaweb.config.CustomRelyingPartyRegistration">
         <constructor-arg ref="keyManager" />
     </bean>
-    <bean name="openSamlMetadataResolver" class="org.springframework.security.saml2.provider.service.metadata.OpenSamlMetadataResolver">
+    <bean id="openSamlMetadataResolver" class="org.springframework.security.saml2.provider.service.metadata.OpenSamlMetadataResolver">
     </bean>
 
-    <bean name="metadataFilter" class="org.springframework.security.saml2.provider.service.web.Saml2MetadataFilter">
+    <bean id="metadataFilter" class="org.springframework.security.saml2.provider.service.web.Saml2MetadataFilter">
         <constructor-arg ref="customRelyingPartyRegistration" />
         <constructor-arg ref="openSamlMetadataResolver" />
     </bean>
