@@ -10784,16 +10784,7 @@ public class ReceivingInspectionService {
         parameters.put("reviewedBy", rec.getReviewedBy());
         parameters.put("reviewedByName", rec.getReviewedByName());
         parameters.put("reviewedByDate", rec.getReviewedByDate());
-        parameters.put("fxComments", "Hello");
-
-        String faiScopeText = "";
-        if (rec.getFaiScopeMtsn() > 0) {
-            MemoRequestDTO memoReq = new MemoRequestDTO("RI", null, rec.getFaiScopeMtsn(), rec.getBusinessUnit());
-            MemoResponseDTO memoDTO = memoService.getMemoText(memoReq, rec.getBusinessUnit());
-            faiScopeText = memoDTO.getMemoHtml();
-        }
-        String temp = "Hello World";
-        parameters.put("f1Comments", temp);
+        parameters.put("f1Comments", reportService.getTextForReport(rec.getFaiScopeMtsn(), riRecord.getBusinessUnit(), true,  "RI", "A"));
 
         List<as9102form1DTO> form1List = getAs9102Form1Data(rec, buList);
         JRBeanCollectionDataSource form1Source = new JRBeanCollectionDataSource(form1List);
@@ -10978,6 +10969,7 @@ public class ReceivingInspectionService {
             ReportResponseDTO responsePdf = new ReportResponseDTO();
             reportService.exportToPdfCustomFont(jasperPrint, responsePdf,
                     rec.getName() + "_" + "As9102Report.pdf", "Source Han Sans");
+
             reports.add(Triple.of(rec.getName(), responsePdf, attachMgr));
         }
 
