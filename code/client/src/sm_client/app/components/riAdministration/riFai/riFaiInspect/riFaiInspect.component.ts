@@ -21,6 +21,7 @@ import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attac
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordRequestDTO.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
 	selector: 'ri-fai-inspect',
@@ -41,6 +42,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
     savedDataWarningMsgs: string[][];
     goingToStateWithoutSaving: string;
     isReviewed: boolean;
+    openLinkedNCExist: boolean;
     gridHelper: GridHelper;
     @ViewChild("faiScopeTextContainer") faiScopeTextContainer: DxHtmlEditorComponent;
     @ViewChild('riFaiTraceListGrid') riFaiTraceListDataGrid: GridComponent;
@@ -204,9 +206,18 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         this.domain.setCurrentModified();
     }
 
-    saveRecord(): void {
+    async saveRecord() {
         // validate required fields
         if ( this.validateRecord() ) {
+            this.openLinkedNCExist = false;
+            if ( this.domain.currentRecord.faiComplete == 'T' && !isNullOrUndefined(this.domain.currentRecord.risn)) {
+                await this.getOpenLinkedNCCount().then(() => {});
+            }
+
+            if (this.openLinkedNCExist) {
+                return;
+            }
+
             $log.info( "saveRecord" );
 
             if (this.domain.isNewRecord && this.domain.currentRecord.partNumber) {
@@ -301,27 +312,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         if ( this.domain.currentRecord.forceFiOnNextR == 'T' && !this.domain.currentRecord.reasonForReactivation ) {
             this.warningMessage = this.vari[0].ENTER_REASON_FOR_REACTIVATION;
             this.focusId = "reasonForReactivation";
-        } else if ( this.domain.currentRecord.faiComplete == 'T' && !isNullOrUndefined(this.domain.currentRecord.risn)) {
-            let params = {
-                "modLinkFrom":  "RI",
-                "modLinkSN":    this.domain.currentRecord.risn,
-                "businessUnit": this.domain.currentRecord.businessUnit
-            };
-            this.riFaiInspectService.getOpenLinkedNCCount( params ).subscribe( data =>{
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if( data.openLinkedNcCount > 0 ){
-                        this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
-                        this.focusId = "faiComplete";
-                        res = false;
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }
-                }
-            } );
         }
-
 
         if(this.warningMessage) {
             res = false;
@@ -332,6 +323,29 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
             })
         }
         return res;
+    }
+
+    getOpenLinkedNCCount () {
+        let params = {
+            "modLinkFrom":  "RI",
+            "modLinkSN":    this.domain.currentRecord.risn,
+            "businessUnit": this.domain.currentRecord.businessUnit
+        };
+        return firstValueFrom(this.riFaiInspectService.getOpenLinkedNCCount( params )).then( data =>{
+            if ( data.message ) {
+                this.warningMessage = data.message;
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if( data.openLinkedNcCount > 0 ){
+                    this. openLinkedNCExist = true;
+                    this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
+                    this.focusId = "faiComplete";
+                    this.showOkWarningMessage(this.warningMessage).then(() => {
+                        this.doFocus(this.focusId);
+                    }) 
+                }
+            }
+        } );
     }
 
     handleValidationErrors( message: string ): void {

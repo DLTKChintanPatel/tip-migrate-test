@@ -829,11 +829,12 @@
 				</textElement>
 				<text><![CDATA[ 26. Comments]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight">
-				<reportElement stretchType="ContainerHeight" x="99" y="100" width="652" height="51" uuid="f27b2ee4-047a-4412-9e5f-13f837492770"/>
-				<textElement markup="html">
-					<font size="11"/>
-				</textElement>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="ContainerHeight" x="100" y="100" width="440" height="40" uuid="5fa22ac3-c30a-474c-9f88-645550d6d96c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle" markup="html"/>
 				<textFieldExpression><![CDATA[$P{f1Comments}]]></textFieldExpression>
 			</textField>
 		</band>

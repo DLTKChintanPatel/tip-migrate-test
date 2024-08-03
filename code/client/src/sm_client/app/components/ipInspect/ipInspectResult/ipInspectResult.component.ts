@@ -278,6 +278,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     traceHistoryMemoText: string;
     moduleTypeForStandardRemark: string;
     inspectorRemarkFirstLoad: boolean;
+    openLinkedNCExist: boolean;
     memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
     @ViewChild(MemoTextFindFormComponent) set memoTextFindFormInit(element: MemoTextFindFormComponent) {
         this.memoTextFindForm.componentSetter(element);
@@ -1923,9 +1924,20 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.saveFai = false;
     }
 
-    faiCompletionOK () {
+    async faiCompletionOK () {
         // validate
         if ( this.faiValidate() ) {
+            this.openLinkedNCExist = false;
+            if ( this.faiComplete ) {
+                if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0 ) {
+                    await this.getOpenLinkedNCCount().then(() => {});
+                }
+            }
+
+            if (this.openLinkedNCExist) {
+                return;
+            }
+
             hideModal(this.faiCompletionModal.nativeElement);
             // save
             this.saveFai = true;
@@ -1948,29 +1960,29 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.focusId = "faiPartialReason";
             showModal(this.ipWarningMessageResult.nativeElement);
             return false;
-        } else if ( this.faiComplete ) {
-            if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0 ) {
-                let params = {
-                    "modLinkFrom":  "IP",
-                    "modLinkSN":    this.domain.inspectDetails.ipRec.ipsn,
-                    "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
-                };
-                this.ipInspectResultService.getOpenLinkedNCCount( params ).subscribe( data =>{
-                    if ( data.message ) {
-                        this.warningMessage = data.message;
-                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        if( data.openLinkedNcCount > 0 ){
-                            this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
-                            this.focusId = "faiComplete";
-                            showModal(this.ipWarningMessageResult.nativeElement);
-                            return false;
-                        }
-                    }
-                } );
-            }
         }
         return true;
+    }
+
+    getOpenLinkedNCCount () {
+        let params = {
+            "modLinkFrom":  "IP",
+            "modLinkSN":    this.domain.inspectDetails.ipRec.ipsn,
+            "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
+        };
+        return firstValueFrom(this.ipInspectResultService.getOpenLinkedNCCount( params )).then( data =>{
+            if ( data.message ) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if( data.openLinkedNcCount > 0 ){
+                    this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
+                    this.focusId = "faiComplete";
+                    this.openLinkedNCExist = true;
+                    showModal(this.ipWarningMessageResult.nativeElement);
+                }
+            }
+        } );
     }
 
     saveCompletion () {
