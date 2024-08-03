@@ -21,7 +21,9 @@
                         [templates]="[
                             {templateName: 'revisedByViewTemplate', template: revisedByViewTemplate},
                             {templateName: 'passFailViewTemplate', template: passFailViewTemplate},
-                            {templateName: 'caNumberViewTemplate', template: caNumberViewTemplate}
+                            {templateName: 'caNumberViewTemplate', template: caNumberViewTemplate},
+                            {templateName: 'scoreEditTemplate', template: scoreEditTemplate},
+                            {templateName: 'scoreViewTemplate', template: scoreViewTemplate}
                         ]">
                     </tip-grid>
                 </div>
@@ -441,6 +443,18 @@
         {{options.value}}
         <i *ngIf="!isNullOrEmpty(options.value)" class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="goToCA(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #scoreEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-number-box [value]="options.data.amResult.score" (onInput)="onScoreValueInput($event, options)" (onValueChanged)="onScoreValueChanged($event, options)" format="#"></dx-number-box>
+    </div>
+</ng-template>
+
+<ng-template #scoreViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
     </div>
 </ng-template>
 

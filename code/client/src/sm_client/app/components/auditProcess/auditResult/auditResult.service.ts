@@ -198,7 +198,9 @@ export class AuditResultService {
                 "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
                 "alignment": 'center',
                 "dataField": 'amResult.score',
-                "caption":   lang.SCORE
+                "caption":   lang.SCORE,
+                "editCellTemplate": 'scoreEditTemplate',
+                "cellTemplate": 'scoreViewTemplate'
             },
             {
                 "allowEditing":       false,
