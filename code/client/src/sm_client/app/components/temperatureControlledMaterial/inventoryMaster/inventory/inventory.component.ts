@@ -1568,7 +1568,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     disablePoNumberFields() {
-        return this.disableFldBasedOnCondition() || this.record.workOrder || this.record.receiverNumber;
+        return this.disableFldBasedOnCondition() || this.record.workOrder || this.record.receiverNumber || !this.domain.newRecord;
     }
 
     isOnlyNullOrEmpty(field) {
