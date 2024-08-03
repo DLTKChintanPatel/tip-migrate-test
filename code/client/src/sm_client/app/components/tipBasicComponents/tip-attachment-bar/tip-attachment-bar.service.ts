@@ -401,8 +401,11 @@ export class TipAttachmentBarService {
       if (fileObj.attachmentDTO) {
         const attachmentUploadDTO = fileObj.attachmentDTO;
         attachmentUploadDTO.attachment = undefined;
-        this.uploadFile(attachmentUploadDTO, fileObj.fileRef, fileObj.name, settings, vari, onSaveEachAttachment).then(() => {
-          this.uploadFileRefList(fileRefList, settings, vari, onSaveEachAttachment);
+        this.uploadFile(attachmentUploadDTO, fileObj.fileRef, fileObj.name, settings, vari, onSaveEachAttachment).then((attachmentGrp) => {
+          let newSettings = lodash.cloneDeep(settings);
+          newSettings.attachmentGrp = attachmentGrp;
+          newSettings.reuseAttachGrp = true;
+          this.uploadFileRefList(fileRefList, newSettings, vari, onSaveEachAttachment);
         });
       }
     }
@@ -433,9 +436,11 @@ export class TipAttachmentBarService {
           attachmentUploadDTO.atSn = response.body.atSn;
           attachmentUploadDTO.atRev = response.body.atRev;
           attachmentUploadDTO.attachmentGrp = response.body.attachmentGrp;
-          onSaveEachAttachment(this.convertUploadRequestToExtendedAttachment(attachmentUploadDTO))
+          onSaveEachAttachment(this.convertUploadRequestToExtendedAttachment(attachmentUploadDTO));
+          return attachmentUploadDTO.attachmentGrp;
         } else {
-          this.showGenericErrorInModal(response.body.message, vari)
+          this.showGenericErrorInModal(response.body.message, vari);
+          return 0;
         }
       });
   }
