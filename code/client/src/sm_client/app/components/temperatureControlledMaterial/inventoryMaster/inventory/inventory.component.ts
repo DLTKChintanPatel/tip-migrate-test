@@ -1547,7 +1547,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     disablePoNumberFields() {
-        return this.disableFldBasedOnCondition() || this.record.workOrder || this.record.receiverNumber;
+        return this.disableFldBasedOnCondition() || this.record.workOrder || this.record.receiverNumber || (!this.domain.newRecord && this.record.poNumber);
     }
 
     isOnlyNullOrEmpty(field) {
@@ -1721,6 +1721,6 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     isPoNumberDisabled() {
-        return this.disablePoNumberFields() || this.domain.partNumberOnly || this.domain.supplierRestricted;
+        return this.disablePoNumberFields() || this.domain.partNumberOnly || this.domain.supplierRestricted || (!this.domain.newRecord && this.record.poNumber);
     }
 }
