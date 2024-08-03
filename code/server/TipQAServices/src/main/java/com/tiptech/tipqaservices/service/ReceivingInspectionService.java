@@ -10784,6 +10784,7 @@ public class ReceivingInspectionService {
         parameters.put("reviewedBy", rec.getReviewedBy());
         parameters.put("reviewedByName", rec.getReviewedByName());
         parameters.put("reviewedByDate", rec.getReviewedByDate());
+        parameters.put("fxComments", "Hello");
 
         String faiScopeText = "";
         if (rec.getFaiScopeMtsn() > 0) {
@@ -10791,7 +10792,8 @@ public class ReceivingInspectionService {
             MemoResponseDTO memoDTO = memoService.getMemoText(memoReq, rec.getBusinessUnit());
             faiScopeText = memoDTO.getMemoHtml();
         }
-        parameters.put("f1Comments", faiScopeText);
+        String temp = "Hello World";
+        parameters.put("f1Comments", temp);
 
         List<as9102form1DTO> form1List = getAs9102Form1Data(rec, buList);
         JRBeanCollectionDataSource form1Source = new JRBeanCollectionDataSource(form1List);
