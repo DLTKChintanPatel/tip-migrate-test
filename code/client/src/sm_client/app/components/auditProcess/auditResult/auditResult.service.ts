@@ -197,7 +197,9 @@ export class AuditResultService {
             {
                 "alignment": 'center',
                 "dataField": 'amResult.score',
-                "caption":   lang.SCORE
+                "caption":   lang.SCORE,
+                "editCellTemplate": 'scoreEditTemplate',
+                "cellTemplate": 'scoreViewTemplate'
             },
             {
                 "allowEditing":       false,
