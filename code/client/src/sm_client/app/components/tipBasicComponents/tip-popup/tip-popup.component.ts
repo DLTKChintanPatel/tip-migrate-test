@@ -5,6 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPopupService } from './tip-popup.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 
 @Component({
     selector: 'tip-popup',
@@ -19,7 +20,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     popupData: any;
     screenIsViewOnly: boolean = false;
     popupId: number;
-    popupView: any[];
+    popupView: TipPopupUiElement[];
     record: any;
     lineItem: any;
     moduleSn: number;
@@ -145,9 +146,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 "auditTrail": false,
                 "data": [
                     {
-                        "id":                      "apqSummary",
-                        "elementType":             "textareaForTextSummary",
-                        "displayLabelID":          "APQ_SUMMARY",
+                        "id":                      "",
+                        "elementType":             "",
+                        "displayLabelID":          "",
                         "cssClass":                "",
                         "isVisible":               true,
                         "isReadOnly":              false,
@@ -155,13 +156,23 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "drawRedBorder":           false,
                         "maxlength":               255,
                         "dataSource":              {},
-                        "bindValue":               "apqSummary",
+                        "bindValue":               "",
                         "ngChangeEvent":           null,
                         "zoomMemoEvent":           null,
-                        "helpdoc_key":             "SUMMARY"
+                        "helpdoc_key":             ""
                     }
                 ]
             },
         ];
     }
 }
+
+interface TipPopupUiElement {
+    popupId: number;
+    popupTitle: string;
+    model: string;
+    moduleType: string;
+    auditTrail: boolean;
+    data: TipQaUiElement[];
+}
+

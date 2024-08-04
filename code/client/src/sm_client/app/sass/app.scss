@@ -552,6 +552,11 @@ input[type="button"].btn-block {
   overflow-y:scroll;
   outline: 0; }
 
+.tip-pop-up-parent-div {
+  text-align: right;
+  margin-bottom: 10px !important;
+}
+
 .modal.fade .modal-dialog {
   -webkit-transform: translate(0, -25%);
   -ms-transform: translate(0, -25%);
@@ -4698,6 +4703,11 @@ span.left-menu-icon {
 //     overflow: hidden !important;
 
 // }
+
+.tip-popup-icon-position-1 {
+  left: calc(10% - 170px) !important;
+  line-height: 24px;
+}
 
 .icon-position-1 {
     left: calc(100% - 46px) !important;
