@@ -9,6 +9,7 @@ export type TipQaUiDateChangeEvent = (event?: Event, element?: TipQaUiElement, f
 export type TipQaUiElementId = number | string;
 
 export type TipQaUiElement = {
+    cssClassParent?: string,
     isDataModified?: boolean;
     dataCaptureLevel?: string;
     customGrid?: any;
@@ -81,6 +82,7 @@ export type TipQaUiElement = {
     inputBindValue?: string;
     optionValues?: string;
     cssClass?: string;
+    cssClassLabel?: string;
     helpdoc_key?: string;
     validationType?: string;
     codePropertyName?: string;
