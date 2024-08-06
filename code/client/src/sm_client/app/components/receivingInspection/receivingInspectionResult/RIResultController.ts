@@ -1086,18 +1086,18 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         return isValid;
     }
 
-    getOpenLinkedNCCount () {
+    getLinkedNCCount () {
         let params = {
             "modLinkFrom":  "RI",
             "modLinkSN":    this.domain.currentSelectedRI.risn,
             "businessUnit": this.domain.currentSelectedRI.businessUnit
         };
-        return firstValueFrom(this.receivingInspectionService.getOpenLinkedNCCount( params )).then(data => {
+        return firstValueFrom(this.receivingInspectionService.getLinkedNCCount( params )).then(data => {
             if ( data.message ) {
                 this.warningMessage = data.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if( data.openLinkedNcCount > 0 ){
+                if( data.linkedNcCount > 0 ){
                     this.openLinkedNCExist = true;
                     this.messageDialogBoxService.show(this.vari[0].FAI_NC_ASSOCIATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
                         this.doFocus('faiComplete');
@@ -1115,7 +1115,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.openLinkedNCExist = false;
         if ( this.riFirstArticle.faiComplete == 'T' ) {
             if ( this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn ) {
-                await this.getOpenLinkedNCCount().then(() => {});
+                await this.getLinkedNCCount().then(() => {});
             }
         }
 

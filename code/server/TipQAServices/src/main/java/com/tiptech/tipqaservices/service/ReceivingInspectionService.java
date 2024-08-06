@@ -10943,7 +10943,7 @@ public class ReceivingInspectionService {
         List<String> buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
 
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "as9102RevB" + File.separator + "as9102RevB.jasper";
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "as9102RevC" + File.separator + "as9102RevC.jasper";
 
         List<as9102DTO> recList =  receivingDAO.getAs9102InitialData(req, buList);
         if (recList.isEmpty()) {
@@ -10953,10 +10953,10 @@ public class ReceivingInspectionService {
         GSetup gSetup = gSetupDAO.getGSetup("WEB");
 
         String tempName = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator +
-                "as9102RevB";
+                "as9102RevC";
         //File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
         String strDate = getCurrentLocalDateTimeStamp();
-        String zipFileName = "as9102RevBreport";
+        String zipFileName = "as9102RevCreport";
         String zipName = zipFileName + "_" + strDate;
 
         List<Triple<String, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();

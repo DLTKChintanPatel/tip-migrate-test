@@ -221,8 +221,8 @@ export class ReceivingInspectionService {
         return this.angularDataService.getLocationFactoryRelList(params).pipe(map(response => response.body));
     }
 
-    getOpenLinkedNCCount ( params: GetTotalNcQtyForLinkedNCRequestDTO ) {
-        return this.angularDataService.getOpenLinkedNCCount(params).pipe(
+    getLinkedNCCount ( params: GetTotalNcQtyForLinkedNCRequestDTO ) {
+        return this.angularDataService.getLinkedNCCount(params).pipe(
             map(response => response.body)
         );
     }
