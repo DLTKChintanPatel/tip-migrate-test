@@ -45,9 +45,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         this.popupListforWD = [];
         this.popupListforCA = [];
         this.popupListforCLS = [];
-        this.getPopupListForWPD();
-        this.getPopupListForWD();
-        this.get5WhyPopupList();
+        this.getPopupListForNc();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
@@ -77,61 +75,24 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         }
     }
 
-    getPopupListForWPD() {
+    getPopupListForNc() {
         let params = {
             "businessUnit": this.domain.ncType.businessUnit,
             "module":       "NC",
-            "dllFormSn":    75
+            "dllFormSn":    [11,67,75,84]
         };
         this.ncTypeSetupPopupService.getPopupListData(params).subscribe(data =>{
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.popupListforWPD = data.gDllFormsList || [];
+                this.popupListforWPD = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.appliesToWpd === 'T')) : [];
+                this.popupListforCA = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.appliesToWca === 'T')) : [];
+                this.popupListforWD = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.appliesToDis === 'T')) : [];
+                this.popupListforCLS = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.appliesToWcl === 'T')) : [];
                 this.popupListforWPD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-            }
-        });
-    }
-
-    get5WhyPopupList() {
-        let params = {
-            "businessUnit": this.domain.ncType.businessUnit,
-            "module":       "NC",
-            "dllFormSn":    84
-        };
-        this.ncTypeSetupPopupService.getPopupListData(params).subscribe(data =>{
-            if (data.message) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                let popup5WhyData = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.dllFormSn === 84)) : [];
-                this.popupListforWPD = this.popupListforWPD.concat(popup5WhyData);
-                this.popupListforWPD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-                this.popupListforCA = this.popupListforCA.concat(data.gDllFormsList ? data.gDllFormsList : []);
                 this.popupListforCA.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-                this.popupListforWD = this.popupListforWD.concat(popup5WhyData);
                 this.popupListforWD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-                this.popupListforCLS = this.popupListforCLS.concat(popup5WhyData);
-                this.popupListforCLS.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-            }
-        });
-    }
-
-    getPopupListForWD() {
-        let params = {
-            "businessUnit": this.domain.ncType.businessUnit,
-            "module":       "NC",
-            "dllFormSn":    67
-        };
-        this.ncTypeSetupPopupService.getPopupListData(params).subscribe(data =>{
-            if (data.message) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.popupListforWD = data.gDllFormsList || [];
-                this.popupListforWD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-                this.popupListforCLS = data.gDllFormsList || [];
                 this.popupListforCLS.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
             }
         });
