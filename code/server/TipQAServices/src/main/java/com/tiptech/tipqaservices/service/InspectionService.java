@@ -7769,7 +7769,7 @@ public class InspectionService {
         parameters.put("reviewedByName", rec.getReviewedByName());
         parameters.put("reviewedByDate", rec.getReviewedByDate());
         String faiScopeText = reportService.getTextForReport(rec.getFaiScopeMtsn(), rec.getBusinessUnit(), true, "IP", "A");
-        parameters.put("comments", faiScopeText);
+        parameters.put("f1Comments", faiScopeText);
 
         List<as9102form1DTO> form1List = getAs9102Form1Data(rec, buList);
         JRBeanCollectionDataSource form1Source = new JRBeanCollectionDataSource(form1List);
@@ -8170,7 +8170,7 @@ public class InspectionService {
         }
 
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath +"WEB-INF"+File.separator+"reports"+File.separator+"as9102RevB"+File.separator+"as9102RevB.jasper";
+        String compiledReportFilePath = webAppContextPath +"WEB-INF"+File.separator+"reports"+File.separator+"as9102RevC"+File.separator+"as9102RevC.jasper";
 
         List<as9102DTO> recList =  inspectionDAO.getAs9102InitialData(req, buList, controlInspectionsAtMbu);
         if (recList.isEmpty()) {
@@ -8180,10 +8180,10 @@ public class InspectionService {
         GSetup gSetup = gSetupDAO.getGSetup("WEB");
 
         String tempName = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator +
-                "as9102RevB";
+                "as9102RevC";
         //File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
         String strDate = getCurrentLocalDateTimeStamp();
-        String zipFileName = "as9102RevBreport";
+        String zipFileName = "as9102RevCreport";
         String zipName = zipFileName + "_" + strDate;
 
         List<Triple<String, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();

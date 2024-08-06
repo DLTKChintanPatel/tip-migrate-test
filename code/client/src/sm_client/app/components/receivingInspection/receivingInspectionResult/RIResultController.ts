@@ -108,6 +108,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     zoomElement: ZoomElementDataType;
     acceptingRiTransactPkList: number[];
     changedNonTraceableOpenQuantity: number;
+    openLinkedNCExist: boolean;
     
     zoomMemo = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
     riNcHistory = new LazyLoadedChildHelper<RiNcHistory>();
@@ -1081,33 +1082,44 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REASON_FOR_FULL_PARTIAL_FAI_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
                 this.doFocus('faiPartialReason');
             });
-        }  else if ( this.riFirstArticle.faiComplete ) {
-            if ( this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn ) {
-                let params = {
-                    "modLinkFrom":  "RI",
-                    "modLinkSN":    this.domain.currentSelectedRI.risn,
-                    "businessUnit": this.domain.currentSelectedRI.businessUnit
-                };
-                this.receivingInspectionService.getOpenLinkedNCCount( params ).subscribe( data =>{
-                    if ( data.message ) {
-                        this.warningMessage = data.message;
-                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        if( data.openLinkedNcCount > 0 ){
-                            isValid = false;
-                            this.messageDialogBoxService.show(this.vari[0].FAI_NC_ASSOCIATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
-                                this.doFocus('faiComplete');
-                            });
-                        }
-                    }
-                } );
-            }
         }
         return isValid;
     }
 
-    saveRiResult(fai?, approvalToggle?) {
+    getLinkedNCCount () {
+        let params = {
+            "modLinkFrom":  "RI",
+            "modLinkSN":    this.domain.currentSelectedRI.risn,
+            "businessUnit": this.domain.currentSelectedRI.businessUnit
+        };
+        return firstValueFrom(this.receivingInspectionService.getLinkedNCCount( params )).then(data => {
+            if ( data.message ) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if( data.linkedNcCount > 0 ){
+                    this.openLinkedNCExist = true;
+                    this.messageDialogBoxService.show(this.vari[0].FAI_NC_ASSOCIATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+                        this.doFocus('faiComplete');
+                    });
+                }
+            }
+        });
+    }
+
+    async saveRiResult(fai?, approvalToggle?) {
         if (fai && !this.validateFai()) {
+            return;
+        }
+
+        this.openLinkedNCExist = false;
+        if ( this.riFirstArticle.faiComplete == 'T' ) {
+            if ( this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn ) {
+                await this.getLinkedNCCount().then(() => {});
+            }
+        }
+
+        if (this.openLinkedNCExist) {
             return;
         }
 

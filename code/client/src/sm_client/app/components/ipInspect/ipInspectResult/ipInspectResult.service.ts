@@ -808,8 +808,8 @@ export class ipInspectResultService {
         );
     }
 
-    getOpenLinkedNCCount ( params: GetTotalNcQtyForLinkedNCRequestDTO ) {
-         return this.angularDataService.getOpenLinkedNCCount(params).pipe(
+    getLinkedNCCount ( params: GetTotalNcQtyForLinkedNCRequestDTO ) {
+         return this.angularDataService.getLinkedNCCount(params).pipe(
              map(response => response.body)
          );
      }
