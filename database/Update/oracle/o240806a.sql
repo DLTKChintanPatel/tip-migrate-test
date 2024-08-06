@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 07/17/2024
+       date: 08/06/2024
    versions: 10.19
       issue: 2010853
        desc: add PART_TYPE column in G_ITEM_MASTER
@@ -19,7 +19,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 
 BEGIN
-	filename := 'o240717z';
+	filename := 'o240806a';
 	res := update_begin_step(filename, '10.19');
 	IF res = 1 then
 		BEGIN
