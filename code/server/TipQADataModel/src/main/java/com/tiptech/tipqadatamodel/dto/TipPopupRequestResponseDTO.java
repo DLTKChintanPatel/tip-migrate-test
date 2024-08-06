@@ -1,0 +1,38 @@
+package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.NcCaPopup;
+
+import java.util.List;
+
+public class TipPopupRequestResponseDTO extends BaseDTO {
+
+    private String moduleType;
+
+    private List<NcCaPopup> ncCaPopupList;
+
+    private long popupId;
+
+    public List<NcCaPopup> getNcCaPopupList() {
+        return ncCaPopupList;
+    }
+
+    public void setNcCaPopupList(List<NcCaPopup> ncCaPopupList) {
+        this.ncCaPopupList = ncCaPopupList;
+    }
+
+    public String getModuleType() {
+        return moduleType;
+    }
+
+    public void setModuleType(String moduleType) {
+        this.moduleType = moduleType;
+    }
+
+    public long getPopupId() {
+        return popupId;
+    }
+
+    public void setPopupId(long popupId) {
+        this.popupId = popupId;
+    }
+}

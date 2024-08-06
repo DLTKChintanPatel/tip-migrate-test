@@ -14,7 +14,7 @@ import { supplierCategoryUiConfigGeneralState } from "./supplierCategoryUiConfig
         ]
       }),
     ],
-    entryComponents: []
+    
   })
   class SupplierCategoryUiConfigGeneralModule { }
   

@@ -23,7 +23,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ ChPersonOrApprovalGroup ],
-  entryComponents: []
+  
 })
 class ChPersonOrApprovalGroupModule { }
 
