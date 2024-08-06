@@ -38,7 +38,7 @@ import { ExportLicenseCountryCodeRelModule } from "./exportLicenseCountryCodeRel
     PartNumberFindFormModule,
   ],
   declarations: [ ExportLicense ],
-  entryComponents: []
+  
 })
 class ExportLicenseModule { }
 

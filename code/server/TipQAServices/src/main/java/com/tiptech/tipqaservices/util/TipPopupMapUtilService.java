@@ -1,0 +1,53 @@
+package com.tiptech.tipqaservices.util;
+
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.service.NonconformanceService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Function;
+
+@Service(value = "TipPopupMapUtilService")
+@Scope("singleton")
+public class TipPopupMapUtilService {
+
+    @Autowired
+    private NonconformanceService nonconformanceService;
+
+    public Map<Long, Function<TipPopupRequestDTO, TipPopupRequestResponseDTO>> getTipPopupDataFetchFunctionMap() {
+        Map<Long, Function<TipPopupRequestDTO, TipPopupRequestResponseDTO>> tipPopupDataFetchFunctionMap = new HashMap<>();
+        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), nonconformanceService::getNcCaPopupData);
+        // Add more Tip popup data fetch function map entries as needed.
+        return tipPopupDataFetchFunctionMap;
+    }
+
+    public Map<Long, Function<TipPopupRequestResponseDTO, BaseDTO>> getTipPopupDataSaveFunctionMap() {
+        Map<Long, Function<TipPopupRequestResponseDTO, BaseDTO>> tipPopupDataSaveFunctionMap = new HashMap<>();
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), nonconformanceService::saveNcCaPopupData);
+        // Add more Tip popup data save function map entries as needed.
+        return tipPopupDataSaveFunctionMap;
+    }
+
+    public Map<String, String> getCommonNcPopupDataFetchMap(TipPopupRequestDTO request) {
+
+        Map<String, String> commonNcPopupDataFetchMap = new HashMap<>();
+        commonNcPopupDataFetchMap.put("ncLetter", request.getLetter());
+        commonNcPopupDataFetchMap.put("businessUnit", request.getBusinessUnit());
+        // Add more NC popup data fetch map entries as needed.
+        return commonNcPopupDataFetchMap;
+    }
+
+    public Map<Long, String[]> getTipPopupMenuAccessKeyList() {
+        Map<Long, String[]> tipPopupMenuAccessKeyListMap = new HashMap<>();
+        String[] menuAccessKeyListForNcCaPopup = {"NCtsCauseCorrect349", "NCtsDisposition349", "NCfrmNcProcess65", "NCtsClosure349"};
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), menuAccessKeyListForNcCaPopup);
+        return tipPopupMenuAccessKeyListMap;
+        // Add more NC popup menu Access keys as needed.
+    }
+}

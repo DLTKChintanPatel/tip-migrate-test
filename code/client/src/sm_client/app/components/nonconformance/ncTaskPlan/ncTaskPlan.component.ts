@@ -460,13 +460,13 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         if (data.message.includes("INVALID")) {
                             e.key.assignTo = oldAssignTo;
                             this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            e.cancel = Promise.reject();
+                            e.cancel = Promise.resolve(true);
                         }
                     } else {
                         this.skipDateActionDueValidation = true;
-                        e.cancel = Promise.resolve();
+                        e.cancel = Promise.resolve(false);
                     }
-                });
+                }). catch(() => Promise.resolve(true));
             } else {
                 e.cancel = Promise.resolve();
             }

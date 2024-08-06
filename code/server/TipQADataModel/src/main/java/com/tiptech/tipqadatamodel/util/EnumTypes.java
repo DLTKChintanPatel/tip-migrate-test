@@ -1364,4 +1364,18 @@ public final class EnumTypes {
             }
         }
     }
+
+    public enum TIP_POPUPS_TYPES {
+        NC_CA_POPUP (11);
+
+        private final long value;
+        private TIP_POPUPS_TYPES(long value) {
+            this.value = value;
+        }
+
+        public long getValue() {
+            return value;
+        }
+
+    }
 }

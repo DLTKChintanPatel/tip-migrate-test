@@ -28,7 +28,7 @@ import { TcMassDataEntryState } from "./tcMassDataEntry.state";
       }),
   ],
   declarations: [ TcMassDataEntry ],
-  entryComponents: []
+  
 })
 export class TcMassDataEntryModule { }
 

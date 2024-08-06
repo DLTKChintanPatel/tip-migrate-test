@@ -437,7 +437,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "NC_DESC"
+                "helpdoc_key":             "NC_DESC",
+                "width":                   "col-xs-12 col-sm-6 col-md-6"
             }
         ];
         this.popupView = [
@@ -1354,7 +1355,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         gridConfig.columns = this.ncClosureService.getTraceGridColumns(this.vari[0]);
         gridConfig.height = 400;
         gridConfig.scrolling = {
-            "mode": 'infinte'
+            "mode": 'infinite'
         };
         gridConfig.selection = {
             "mode": 'multiple',
@@ -1385,7 +1386,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         gridConfig.columns = this.ncClosureService.getAssignGridColumns(this.vari[0]);
         gridConfig.height = 400;
         gridConfig.scrolling = {
-            "mode": 'infinte'
+            "mode": 'infinite'
         };
         gridConfig.selection = {
             "mode": 'multiple',
