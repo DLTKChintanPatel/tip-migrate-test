@@ -30,6 +30,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { DmWhereUsedRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model";
 import { IpRecordRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipRecordRequestDTO.model";
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     selector: 'fai-inspect',
@@ -50,6 +51,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     ynSelect: string;
     goingToStateWithoutSaving: string;
     zoomElement: TipQaUiElement;
+    openLinkedNCExist: boolean;
 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
 
@@ -838,13 +840,24 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         if (this.domain.currentRecord.faiComplete == 'F') {
             this.domain.currentRecord.completedBy = null;
             this.domain.currentRecord.dateCompleted = null;
+            this.domain.currentRecord.reviewedBy = null;
+            this.domain.currentRecord.reviewDate = null;
         }
         this.valChanged();
     }
 
-    saveRecord () {
+    async saveRecord () {
         // validate required fields
         if ( this.validateRecord() ) {
+            this.openLinkedNCExist = false;
+            if ( this.domain.currentRecord.faiComplete == 'T' && !isNullOrUndefined(this.domain.currentRecord.ipsn)) {
+                await this.getLinkedNCCount().then(() => {});
+            }
+
+            if (this.openLinkedNCExist) {
+                return;
+            }
+
             $log.info( "saveRecord" );
             // save
             if ( this.domain.isNewRecord ) {
@@ -940,36 +953,30 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
             this.focusId = "reasonForReactivation";
             res = false;
             this.showWarningDialogOk(this.warningMessage);
-        } else if ( this.domain.currentRecord.faiComplete == 'T' && !isNullOrUndefined(this.domain.currentRecord.ipsn)) {
-            let params: IpRecordRequestDTO = {
-                "sequenceNumber": this.domain.currentRecord.ipsn,
-                "businessUnit":   this.userData.businessUnit
-            };
-            this.faiInspectService.getIpRecord(params).subscribe(data => {
-                if ( data && data.ipRecord && data.ipRecord.ipsn > 0 ) {
-                    let params = {
-                        "modLinkFrom":  "IP",
-                        "modLinkSN":    data.ipRecord.ipsn,
-                        "businessUnit": data.ipRecord.businessUnit
-                    };
-                    this.faiInspectService.getOpenLinkedNCCount( params ).subscribe( data =>{
-                        if ( data.message ) {
-                            this.warningMessage = data.message;
-                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            if( data.openLinkedNcCount > 0 ){
-                                this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
-                                this.focusId = "faiComplete";
-                                res = false;
-                                this.showWarningDialogOk(this.warningMessage);
-                            }
-                        }
-                    } );
-                }
-            });
         }
 
         return res;
+    }
+
+    getLinkedNCCount () {
+        let params = {
+            "modLinkFrom":  "IP",
+            "modLinkSN":    this.domain.currentRecord.ipsn,
+            "businessUnit": this.domain.currentRecord.businessUnit
+        };
+        return firstValueFrom(this.faiInspectService.getLinkedNCCount( params )).then( data =>{
+            if ( data.message ) {
+                this.warningMessage = data.message;
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if( data.linkedNcCount > 0 ){
+                    this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
+                    this.focusId = "faiComplete";
+                    this.openLinkedNCExist = true;
+                    this.showWarningDialogOk(this.warningMessage);
+                }
+            }
+        } );
     }
 
     showWarningDialogOk(message: string) {

@@ -87,13 +87,8 @@ import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import javax.servlet.http.HttpSession;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 
 @RestController(value = "NonconformanceController")
 public class NonconformanceController {
@@ -3001,22 +2996,22 @@ public class NonconformanceController {
         return response;
     }
 
-    @RequestMapping(value = "/nc/getOpenLinkedNCCount", method = RequestMethod.PUT)
+    @RequestMapping(value = "/nc/getLinkedNCCount", method = RequestMethod.PUT)
     public @ResponseBody
-    GetOpenLinkedNCCountResponseDTO getOpenLinkedNCCount(@RequestBody GetTotalNcQtyForLinkedNCRequestDTO req) {
-        GetOpenLinkedNCCountResponseDTO response = null;
+    GetLinkedNCCountResponseDTO getOpenLinkedNCCount(@RequestBody GetTotalNcQtyForLinkedNCRequestDTO req) {
+        GetLinkedNCCountResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"IPfrmIpInspect4", "IPfrmIpFirstReceipt121", "RIfrmRIInspect2", "RIfrmRiFirstArticle70"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
-                    response = nonconformanceService.getTotalOpenLinkedNC(req);
+                    response = nonconformanceService.getTotalLinkedNC(req);
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
-            response = new GetOpenLinkedNCCountResponseDTO();
+            response = new GetLinkedNCCountResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());

@@ -10784,14 +10784,7 @@ public class ReceivingInspectionService {
         parameters.put("reviewedBy", rec.getReviewedBy());
         parameters.put("reviewedByName", rec.getReviewedByName());
         parameters.put("reviewedByDate", rec.getReviewedByDate());
-
-        String faiScopeText = "";
-        if (rec.getFaiScopeMtsn() > 0) {
-            MemoRequestDTO memoReq = new MemoRequestDTO("RI", null, rec.getFaiScopeMtsn(), rec.getBusinessUnit());
-            MemoResponseDTO memoDTO = memoService.getMemoText(memoReq, rec.getBusinessUnit());
-            faiScopeText = memoDTO.getMemoHtml();
-        }
-        parameters.put("f1Comments", faiScopeText);
+        parameters.put("f1Comments", reportService.getTextForReport(rec.getFaiScopeMtsn(), riRecord.getBusinessUnit(), true,  "RI", "A"));
 
         List<as9102form1DTO> form1List = getAs9102Form1Data(rec, buList);
         JRBeanCollectionDataSource form1Source = new JRBeanCollectionDataSource(form1List);
@@ -10950,7 +10943,7 @@ public class ReceivingInspectionService {
         List<String> buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
 
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "as9102RevB" + File.separator + "as9102RevB.jasper";
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "as9102RevC" + File.separator + "as9102RevC.jasper";
 
         List<as9102DTO> recList =  receivingDAO.getAs9102InitialData(req, buList);
         if (recList.isEmpty()) {
@@ -10960,10 +10953,10 @@ public class ReceivingInspectionService {
         GSetup gSetup = gSetupDAO.getGSetup("WEB");
 
         String tempName = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator +
-                "as9102RevB";
+                "as9102RevC";
         //File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
         String strDate = getCurrentLocalDateTimeStamp();
-        String zipFileName = "as9102RevBreport";
+        String zipFileName = "as9102RevCreport";
         String zipName = zipFileName + "_" + strDate;
 
         List<Triple<String, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
@@ -10976,6 +10969,7 @@ public class ReceivingInspectionService {
             ReportResponseDTO responsePdf = new ReportResponseDTO();
             reportService.exportToPdfCustomFont(jasperPrint, responsePdf,
                     rec.getName() + "_" + "As9102Report.pdf", "Source Han Sans");
+
             reports.add(Triple.of(rec.getName(), responsePdf, attachMgr));
         }
 

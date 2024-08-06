@@ -88,6 +88,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
+					<font fontName="Source Han Sans"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{partNumber}]]></textFieldExpression>
@@ -116,6 +117,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
+					<font fontName="Source Han Sans"/>
 					<paragraph firstLineIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{partDesc}]]></textFieldExpression>
@@ -144,6 +146,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
+					<font fontName="Source Han Sans"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{serialNum}]]></textFieldExpression>
@@ -172,6 +175,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
+					<font fontName="Source Han Sans"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{sn}]]></textFieldExpression>
@@ -244,6 +248,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
+					<font fontName="Source Han Sans"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{partRevision}]]></textFieldExpression>
@@ -260,6 +265,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
+					<font fontName="Source Han Sans"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{drawingNumber}]]></textFieldExpression>
@@ -275,6 +281,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
+					<font fontName="Source Han Sans"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{drawingRev}]]></textFieldExpression>
@@ -290,6 +297,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
+					<font fontName="Source Han Sans"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{additionalChanges}]]></textFieldExpression>
@@ -362,6 +370,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
+					<font fontName="Source Han Sans"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{mfgProcessRef}]]></textFieldExpression>
@@ -377,12 +386,13 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
+					<font fontName="Source Han Sans"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{organizationName}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement x="447" y="78" width="153" height="15" uuid="dc5fb94b-96dc-4e7e-a696-b417e48e0fbe">
+				<reportElement stretchType="ContainerHeight" x="447" y="78" width="153" height="15" uuid="dc5fb94b-96dc-4e7e-a696-b417e48e0fbe">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -392,6 +402,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
+					<font fontName="Source Han Sans"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{vNumber}]]></textFieldExpression>
@@ -407,6 +418,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
+					<font fontName="Source Han Sans"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{poNumber}]]></textFieldExpression>
@@ -476,7 +488,7 @@
 				<text><![CDATA[         Baseline Part Number (including revision level):]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="199" y="139" width="553" height="34" backcolor="#FCFAA4" uuid="5be98a65-92f7-4ce3-82d6-bf3f26d445cd">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="199" y="139" width="553" height="34" backcolor="#FCFAA4" uuid="5be98a65-92f7-4ce3-82d6-bf3f26d445cd">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -544,13 +556,14 @@
 				<textElement textAlignment="Center" verticalAlignment="Justified"/>
 				<textFieldExpression><![CDATA[$P{partialFAI}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="220" y="153" width="510" height="15" uuid="7fdf765d-5c47-4dd6-940e-db91d2e6e331">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="ElementGroupHeight" x="220" y="153" width="510" height="15" uuid="7fdf765d-5c47-4dd6-940e-db91d2e6e331">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
 				<textElement>
+					<font fontName="Source Han Sans"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reason}]]></textFieldExpression>
@@ -607,16 +620,6 @@
 	<summary>
 		<band height="151" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<rectangle>
-				<reportElement stretchType="ContainerHeight" mode="Transparent" x="0" y="0" width="752" height="30" backcolor="#FCFAA4" uuid="342a2a26-5628-4897-a268-93e4a5277632">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.x" value="px"/>
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-				</reportElement>
-				<graphicElement>
-					<pen lineStyle="Solid"/>
-				</graphicElement>
-			</rectangle>
 			<staticText>
 				<reportElement mode="Transparent" x="0" y="30" width="501" height="18" backcolor="#FCFAA4" uuid="3734ccf8-d3f6-4c4d-9179-95cdfbbd935d">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -645,7 +648,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement verticalAlignment="Middle">
-					<font isBold="true"/>
+					<font fontName="Source Han Sans" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 22. FAIR Approved/Reviewed By]]></text>
 			</staticText>
@@ -712,14 +715,20 @@
 				<text><![CDATA[   25.  Date]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="4" y="9" width="330" height="15" uuid="f2f72f30-27b6-41a8-b67b-4359371799e5">
+				<reportElement mode="Transparent" x="0" y="0" width="752" height="30" uuid="f2f72f30-27b6-41a8-b67b-4359371799e5">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
 				<textElement verticalAlignment="Middle">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[19. Does FAIR Contain a Documented Nonconformance(s)?]]></text>
+				<text><![CDATA[ 19. Does FAIR Contain a Documented Nonconformance(s)?]]></text>
 			</staticText>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement x="421" y="9" width="15" height="15" uuid="8535444e-f1b8-4221-9973-3a148e70030a">
@@ -772,19 +781,23 @@
 				</textElement>
 				<text><![CDATA[No]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ContainerHeight" x="182" y="31" width="97" height="15" uuid="2ba3888f-d617-4888-91fb-086a40934657">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement x="182" y="31" width="97" height="15" uuid="2ba3888f-d617-4888-91fb-086a40934657">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement verticalAlignment="Middle"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Source Han Sans"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{completedBy}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ContainerHeight" x="299" y="31" width="201" height="15" uuid="1a74af0e-e41c-4330-a2c5-af82432f9e46">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement x="299" y="31" width="201" height="15" uuid="1a74af0e-e41c-4330-a2c5-af82432f9e46">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement verticalAlignment="Middle"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Source Han Sans"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{completedByName}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
@@ -794,18 +807,22 @@
 				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$P{completedByDate}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ContainerHeight" x="183" y="54" width="96" height="15" uuid="cae6cdd6-5a8e-48e2-ba12-d94494c7dc00">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement x="183" y="54" width="96" height="15" uuid="cae6cdd6-5a8e-48e2-ba12-d94494c7dc00">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement verticalAlignment="Middle"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Source Han Sans"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{reviewedBy}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="299" y="54" width="200" height="15" uuid="ddeea5df-d0d2-4e1b-b921-48926b371176">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement x="299" y="54" width="200" height="15" uuid="ddeea5df-d0d2-4e1b-b921-48926b371176">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement verticalAlignment="Middle"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Source Han Sans"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{reviewedByName}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
@@ -816,7 +833,7 @@
 				<textFieldExpression><![CDATA[$P{reviewedByDate}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="0" y="100" width="752" height="51" uuid="901d0790-851b-4135-a421-b4d654e18e1f">
+				<reportElement stretchType="ContainerHeight" x="0" y="100" width="752" height="51" uuid="901d0790-851b-4135-a421-b4d654e18e1f">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box>
@@ -829,10 +846,13 @@
 				</textElement>
 				<text><![CDATA[ 26. Comments]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight">
-				<reportElement stretchType="ContainerHeight" x="99" y="100" width="652" height="51" uuid="f27b2ee4-047a-4412-9e5f-13f837492770"/>
-				<textElement markup="html">
-					<font size="11"/>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="ContainerHeight" x="90" y="100" width="651" height="45" uuid="5fa22ac3-c30a-474c-9f88-645550d6d96c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Top" markup="html">
+					<font fontName="Source Han Sans"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{f1Comments}]]></textFieldExpression>
 			</textField>

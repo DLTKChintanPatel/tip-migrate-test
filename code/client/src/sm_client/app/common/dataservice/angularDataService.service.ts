@@ -2919,7 +2919,7 @@ import { FindFormIpTypeRequestDTO } from './dto/findFormIpTypeRequestDTO.model';
 import { NcKeyTaskDataResponseDTO } from './dto/NcKeyTaskDataResponseDTO.model';
 import { IpFaiReportRequestDTO } from './dto/ipFaiReportRequestDTO.model';
 import { RiFaiReportRequestDTO } from './dto/riFaiReportRequestDTO.model';
-import { GetOpenLinkedNCCountResponseDTO } from './dto/getOpenLinkedNCCountResponseDTO.model';
+import { GetLinkedNCCountResponseDTO } from './dto/getLinkedNCCountResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13497,7 +13497,7 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<IpRecordResponseDTO>('ri/getFAIRecordsEvaluation', params);
     }
 
-    getOpenLinkedNCCount(params: GetTotalNcQtyForLinkedNCRequestDTO) {
-        return this.doPut<GetOpenLinkedNCCountResponseDTO>('nc/getOpenLinkedNCCount', params);
+    getLinkedNCCount(params: GetTotalNcQtyForLinkedNCRequestDTO) {
+        return this.doPut<GetLinkedNCCountResponseDTO>('nc/getLinkedNCCount', params);
     }
 }
