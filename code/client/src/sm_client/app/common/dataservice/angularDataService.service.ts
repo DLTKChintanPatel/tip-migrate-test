@@ -2918,6 +2918,8 @@ import { CmProcessToNextStatusRequestDTO } from './dto/CmProcessToNextStatusRequ
 import { FindFormIpTypeRequestDTO } from './dto/findFormIpTypeRequestDTO.model';
 import { NcKeyTaskDataResponseDTO } from './dto/NcKeyTaskDataResponseDTO.model';
 import { CommonTipPopupResponseDTO } from './dto/commonTipPopupResponseDTO.model';
+import { TipPopupRequestResponseDTO } from './dto/tipPopupRequestResponseDTO.model';
+import { TipPopupRequestDTO } from './dto/tipPopupRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13483,11 +13485,11 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<InspectTypeListResponseDTO>('find/getIpTypeList', params).pipe(map(response => response.body));
     }
 
-    saveTipPopupData(params: CommonTipPopupResponseDTO) {
+    saveTipPopupData(params: TipPopupRequestResponseDTO) {
         return this.doPut<BaseDTO>('saveTipPopupData', params);
     }
 
-    getTipPopupData(params: Get5WhyPopupRequestDTO) {
-        return this.doPut<CommonTipPopupResponseDTO>('getTipPopupData', params);
+    getTipPopupData(params: TipPopupRequestDTO) {
+        return this.doPut<TipPopupRequestResponseDTO>('getTipPopupData', params);
     }
 }
