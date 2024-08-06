@@ -242,7 +242,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         });
        
         this.subscribeToEventQueueService(this.domain, "MANUFACTURING_PLAN_RECORD_CHANGED", () => {
-            self.domain.clearDomain();
+            //self.domain.clearDomain();
             this.performPostNavigationOperationOnMfgPlan(self);
         });
 
@@ -308,8 +308,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     performPostNavigationOperationOnMfgPlan(self: any) {
-        self.domain.reloadOpSteps = true;
-        self.getOperationStepsOfRoutingUnderMFGPlan();
+        this.domain.reloadOpSteps = true;
+        this.getOperationStepsOfRoutingUnderMFGPlan();
     }
 
     getSummerNoteConfig() {
