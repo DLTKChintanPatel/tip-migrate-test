@@ -1,0 +1,35 @@
+<!-- --ignore-html-conversion -->
+<div class="modal" id="tipPopupModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{lang[popupData.popupTitle]}}</h5>
+            </div>
+            <div class="modal-body">
+                <div *ngFor="let element of popupData.data"
+                    class="tip-ui-sortable-item"
+                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                    <tip-popup-ui-elements [lang]="vari[0]" [element]="element"></tip-popup-ui-elements>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row margin-btn-rows">
+                    <div class="text-left" [hidden]="!popupData.auditTrail">
+                        <button id='popupModalButton1' type="button" class="btn btn-primary"  attr.title="{{lang.AUDIT_TRAIL}}" (click) = "clickAudit()">
+                            <div>{{lang.AUDIT_TRAIL}}</div>
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <button id='popupModalButton2' type="button" class="btn btn-primary" (click)="clickPopupCancelFunction()" data-dismiss="modal" attr.title="{{lang.CANCEL}}">
+                            <div>{{lang.CANCEL}}</div>
+                        </button>
+                        <button id='popupModalButton3' type="button" class="btn btn-primary" attr.title="{{lang.OK}}"
+                              (click)="clickPopupOkFunction()">
+                            <div>{{lang.OK}}</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
