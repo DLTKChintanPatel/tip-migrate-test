@@ -25,7 +25,7 @@ import { sessionVariablesState } from "./sessionVariables.state";
       }),
   ],
   declarations: [ SessionVariables ],
-  entryComponents: []
+  
 })
 class SessionVariablesModule { }
 

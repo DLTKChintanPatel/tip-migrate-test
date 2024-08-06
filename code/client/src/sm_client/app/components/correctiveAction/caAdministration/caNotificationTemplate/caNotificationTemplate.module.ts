@@ -15,7 +15,7 @@ import { GenericNotificationTemplateModule } from '../../../codeMaintenance/gene
   
   ],
   declarations: [ CaNotificationTemplate],
-  entryComponents: []
+  
 })
 class CaNotificationTemplateModule { }
 

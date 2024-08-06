@@ -2003,6 +2003,7 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("CORRECT.CA_DRAW_NUM"), sanitizeString(caRecord.getCaDrawNum()));
             text = text.replace(generateKeyForFields("CORRECT.CA_DRAW_REV"), sanitizeString(caRecord.getCaDrawRev()));
             text = text.replace(generateKeyForFields("CORRECT.DATE_EFFECTIVENESS_DUE"), sanitizeString(getDateString(caRecord.getDateEffectivenessDue())));
+            text = text.replace(generateKeyForFields("CORRECT.CA_FLW_ACTION_DUE"), sanitizeString(getDateStringWithoutTime(caRecord.getCaFlwActionDue())));
 
             if (isNullorEmpty(comments)) {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");

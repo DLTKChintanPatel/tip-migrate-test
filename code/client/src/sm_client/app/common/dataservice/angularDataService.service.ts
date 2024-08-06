@@ -13485,10 +13485,6 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<InspectTypeListResponseDTO>('find/getIpTypeList', params).pipe(map(response => response.body));
     }
 
-    getNcKeyTaskEditValue(params: BaseRequestDTO) {
-        return this.doPut<NcKeyTaskDataResponseDTO>('Nonconformances/GetNcKeyTaskEditValue', params);
-    }
-
     evaluateFAIRecords(params: IpFaiReportRequestDTO) {
         return this.doPut<IpRecordResponseDTO>('ip/getFAIRecordsEvaluation', params);
     }

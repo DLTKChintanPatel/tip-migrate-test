@@ -3610,7 +3610,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
                     this.snBOMUpperList = data.snBOMUpperList;
                     this.multipleTCBom = true;
-                    showModal(this.noTcBomWarningMessYesNo.nativeElement);
+                    showModal(this.bomPartRevisionModal.nativeElement);
                     if (this.snBOMUpperList.length > 0) {
                         this.selectBOMPartRevGrid.getGridInstance().selectRows(this.snBOMUpperList[0] as any[], false);
                     }
