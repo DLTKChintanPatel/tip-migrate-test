@@ -1771,8 +1771,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.customDataCalcGridData = {};
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
         
-        if(this.domain.currentSelectedSpecificInstructionRecord &&  this.domain.currentSelectedSpecificInstructionRecord.length 
-            && this.domain.currentSelectedSpecificInstructionRecord.length != 0) {
+        if(this.domain.currentSelectedSpecificInstructionRecord && this.domain.currentSelectedSpecificInstructionRecord.length > 0) {
             this.selectOperationStepBasedOnSelectedInstructionRecord();
         }
     }
