@@ -3915,7 +3915,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         gridConfig.columns = this.getPopup75SerialNumGridColumns(this.vari[0]);
         gridConfig.height = 250;
         gridConfig.scrolling = {
-            "mode": 'infinte'
+            "mode": 'infinite'
         };
         gridConfig.showBorders = true;
 
@@ -5489,7 +5489,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "taskPlanText":            selectedRows[i].ncTaskCodeText,
                 "taskPlanType":            selectedRows[i].taskPlanType,
                 "isEditable":              true,
-                "preventPriorTaskEditSeq": selectedRows[i].preventPriorTaskEditSeq
+                "preventPriorTaskEditSeq": selectedRows[i].preventPriorTaskEditSeq,
+                "isInspectionCompleteViewOnly": false,
+                "isTaskCompleteViewOnly": false
             };
             this.ncTaskPlanGridData.push(taskObject);
         }

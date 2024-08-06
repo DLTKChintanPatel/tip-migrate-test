@@ -218,7 +218,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = { "mode": 'single' };
         gridConfig.scrolling = {
-            "mode": 'none',
+            "mode": 'standard',
             "showScrollbar": 'always'
         }
         

@@ -123,8 +123,9 @@ export class SfeInstructionsService {
                 "visible":      true,
                 "caption":      lang["VARIABLE"],
                 "cellTemplate": (container, options) => {
-                    container.addClass(this.getSpcDataEntryCellClass(options.data.variable, element.minimum, element.maximum));
-                    container[0].innerText = options.data.variable || "";
+                    let cellElement = $(container);
+                    cellElement.addClass(this.getSpcDataEntryCellClass(options.data.variable, element.minimum, element.maximum));
+                    cellElement[0].innerText = options.data.variable || "";
                 }
             },
             {
@@ -178,9 +179,10 @@ export class SfeInstructionsService {
                 "dataType":     'number',
                 "caption":      lang["DURATION_IN_MINUTES"],
                 "cellTemplate": (container, options) => {
-                    container.addClass(this.getTimeLapseCellBackgroundColor(options.data.duration,
+                    let cellElement = $(container);
+                    cellElement.addClass(this.getTimeLapseCellBackgroundColor(options.data.duration,
                         options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
-                    container[0].innerText = options.data.duration || "";
+                    cellElement[0].innerText = options.data.duration || "";
                 }
             },
             {
@@ -274,9 +276,10 @@ export class SfeInstructionsService {
                 "dataType":     'number',
                 "caption":      lang["ELAPSED_TIME"],
                 "cellTemplate": (container, options) => {
-                    container.addClass(this.getTimeLapseCellBackgroundColor(options.data.elapsedTime,
+                    let cellElement = $(container);
+                    cellElement.addClass(this.getTimeLapseCellBackgroundColor(options.data.elapsedTime,
                         options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
-                    container[0].innerText = options.data.elapsedTime || "";
+                    cellElement[0].innerText = options.data.elapsedTime || "";
                 }
             },
             {

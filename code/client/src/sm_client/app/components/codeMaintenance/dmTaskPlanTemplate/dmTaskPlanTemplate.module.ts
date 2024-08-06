@@ -28,7 +28,7 @@ import { DmTaskPlanTemplateQueryModule } from "./dmTaskPlanTemplateQuery/dmTaskP
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ DmTaskPlanTemplate ],
-  entryComponents: []
+  
 })
 class DmTaskPlanTemplateModule { }
 

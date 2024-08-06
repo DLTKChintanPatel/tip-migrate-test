@@ -23,7 +23,7 @@ import { DefectCodeFindFormModule } from "src/sm_client/app/components/common/fi
     }),
   ],
   declarations: [NcTypeSetupDefectCodeRelation],
-  entryComponents: []
+  
 })
 class NcTypeSetupDefectCodeRelationModule { }
 

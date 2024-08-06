@@ -29,7 +29,7 @@ import { GenericCodeMaintenanceTabsModule } from "./../codeMaintenance/genericCo
         GenericCodeMaintenanceTabsModule
     ],
     declarations: [ PartGroupToCommonRelation ],
-    entryComponents: []
+    
   })
   class IPpartGroupToCommonRelationModule { }
 

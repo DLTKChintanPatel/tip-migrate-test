@@ -52,7 +52,7 @@ import { caReportsParetoState } from './caReportsPareto.state';
     })
   ],
   declarations: [ CaReportsPareto ],
-  entryComponents: []
+  
 })
 class CaReportsParetoModule { }
 
