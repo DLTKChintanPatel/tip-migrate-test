@@ -2917,7 +2917,6 @@ import { UserSettingsGenericRequestDTO } from './dto/userSettingsGenericRequestD
 import { CmProcessToNextStatusRequestDTO } from './dto/CmProcessToNextStatusRequestDTO.model';
 import { FindFormIpTypeRequestDTO } from './dto/findFormIpTypeRequestDTO.model';
 import { NcKeyTaskDataResponseDTO } from './dto/NcKeyTaskDataResponseDTO.model';
-import { CommonTipPopupResponseDTO } from './dto/commonTipPopupResponseDTO.model';
 import { TipPopupRequestResponseDTO } from './dto/tipPopupRequestResponseDTO.model';
 import { TipPopupRequestDTO } from './dto/tipPopupRequestDTO.model';
 
