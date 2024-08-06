@@ -202,6 +202,19 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         this.valChanged();
     }
 
+    completeChanged () {
+        if ( !this.domain.currentRecord.completedBy && this.domain.currentRecord.faiComplete == 'T' ) {
+            this.domain.currentRecord.completedBy = this.userData.loginId;
+        }
+        if (this.domain.currentRecord.faiComplete == 'F') {
+            this.domain.currentRecord.completedBy = null;
+            this.domain.currentRecord.dateCompleted = null;
+            this.domain.currentRecord.reviewedBy = null;
+            this.domain.currentRecord.reviewDate = null;
+        }
+        this.valChanged();
+    }
+
     valChanged(): void {
         this.domain.setCurrentModified();
     }
@@ -211,7 +224,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         if ( this.validateRecord() ) {
             this.openLinkedNCExist = false;
             if ( this.domain.currentRecord.faiComplete == 'T' && !isNullOrUndefined(this.domain.currentRecord.risn)) {
-                await this.getOpenLinkedNCCount().then(() => {});
+                await this.getLinkedNCCount().then(() => {});
             }
 
             if (this.openLinkedNCExist) {
@@ -325,18 +338,18 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         return res;
     }
 
-    getOpenLinkedNCCount () {
+    getLinkedNCCount () {
         let params = {
             "modLinkFrom":  "RI",
             "modLinkSN":    this.domain.currentRecord.risn,
             "businessUnit": this.domain.currentRecord.businessUnit
         };
-        return firstValueFrom(this.riFaiInspectService.getOpenLinkedNCCount( params )).then( data =>{
+        return firstValueFrom(this.riFaiInspectService.getLinkedNCCount( params )).then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if( data.openLinkedNcCount > 0 ){
+                if( data.linkedNcCount > 0 ){
                     this. openLinkedNCExist = true;
                     this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
                     this.focusId = "faiComplete";

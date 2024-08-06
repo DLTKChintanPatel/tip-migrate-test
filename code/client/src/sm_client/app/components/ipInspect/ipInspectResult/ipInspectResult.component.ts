@@ -1930,7 +1930,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.openLinkedNCExist = false;
             if ( this.faiComplete ) {
                 if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0 ) {
-                    await this.getOpenLinkedNCCount().then(() => {});
+                    await this.getLinkedNCCount().then(() => {});
                 }
             }
 
@@ -1964,18 +1964,18 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         return true;
     }
 
-    getOpenLinkedNCCount () {
+    getLinkedNCCount () {
         let params = {
             "modLinkFrom":  "IP",
             "modLinkSN":    this.domain.inspectDetails.ipRec.ipsn,
             "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
         };
-        return firstValueFrom(this.ipInspectResultService.getOpenLinkedNCCount( params )).then( data =>{
+        return firstValueFrom(this.ipInspectResultService.getLinkedNCCount( params )).then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if( data.openLinkedNcCount > 0 ){
+                if( data.linkedNcCount > 0 ){
                     this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
                     this.focusId = "faiComplete";
                     this.openLinkedNCExist = true;
