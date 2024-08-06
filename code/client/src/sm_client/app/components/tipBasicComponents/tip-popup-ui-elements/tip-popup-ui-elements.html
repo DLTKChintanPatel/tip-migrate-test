@@ -114,7 +114,7 @@
 				[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" 
 				name="{{element.id}}" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" [attr.list]="element.id+'MRUList'"/>
 			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent($event, element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" ><i class="glyphicon glyphicon-info-sign"></i></span>
-			<span class="col-sm-1 icon-position-3" (click)="!element.isReadOnly && element.ngClickEvent && element.ngClickEvent && element.ngClickEvent && element.ngClickEvent($event, element)" 
+			<span class="col-sm-1 tip-popup-icon-position-1" (click)="!element.isReadOnly && element.ngClickEvent && element.ngClickEvent && element.ngClickEvent && element.ngClickEvent($event, element)" 
 				(mousedown)="!element.isReadOnly && element.ngMouseDownEvent && element.ngMouseDownEvent($event, element)"
 				*ngIf="element.showSearch === undefined || element.showSearch === null || element.showSearch" 
 				style="pointer-events: auto;cursor:pointer;">
