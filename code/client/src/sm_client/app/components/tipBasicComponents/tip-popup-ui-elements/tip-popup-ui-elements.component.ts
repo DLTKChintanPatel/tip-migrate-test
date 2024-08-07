@@ -11,7 +11,7 @@ import { TipSharedService } from '../../../sharedTools/tipSharedService.service'
 
 export class TipPopupUiElements implements AfterViewInit {
     @Input() element: any;
-    @Input() lang: Map<string, string>;
+    @Input() lang: any;
     name: string;
     vari: Array<Map<string, string>>
     
