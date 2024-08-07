@@ -1639,7 +1639,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     openPopup(popupVal): void {
         if (popupVal === 84) {
             this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter);
+        } else {
+            this.openNcPopup(popupVal,this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter)
         }
+        
     }
 	getAllAttachments() {
         this.domain.allAttachmentBarComponents = [];

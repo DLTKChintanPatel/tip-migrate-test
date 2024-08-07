@@ -79,17 +79,17 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         let params = {
             "businessUnit": this.domain.ncType.businessUnit,
             "module":       "NC",
-            "dllFormSn":    [11,67,75,84]
+            "dllFormSnList":    [11,67,75,84]
         };
         this.ncTypeSetupPopupService.getPopupListData(params).subscribe(data =>{
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.popupListforWPD = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.appliesToWpd === 'T')) : [];
-                this.popupListforCA = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.appliesToWca === 'T')) : [];
-                this.popupListforWD = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.appliesToDis === 'T')) : [];
-                this.popupListforCLS = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.appliesToWcl === 'T')) : [];
+                this.popupListforWPD = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.appliesToWpd === 'T' || rec.dllFormSn == 0)) : [];
+                this.popupListforCA = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.appliesToWca === 'T' || rec.dllFormSn == 0)) : [];
+                this.popupListforWD = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.appliesToDis === 'T' || rec.dllFormSn == 0)) : [];
+                this.popupListforCLS = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.appliesToWcl === 'T' || rec.dllFormSn == 0)) : [];
                 this.popupListforWPD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
                 this.popupListforCA.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
                 this.popupListforWD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
