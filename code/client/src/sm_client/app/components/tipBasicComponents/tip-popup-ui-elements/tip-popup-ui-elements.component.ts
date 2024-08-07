@@ -3,6 +3,7 @@ import { AngularDataService } from '../../../common/dataservice/angularDataServi
 import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../grid/grid.component';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 
 @Component({
   selector: 'tip-popup-ui-elements',
@@ -10,7 +11,7 @@ import { TipSharedService } from '../../../sharedTools/tipSharedService.service'
 })
 
 export class TipPopupUiElements implements AfterViewInit {
-    @Input() element: any;
+    @Input() element: TipQaUiElement;
     @Input() lang: any;
     name: string;
     vari: Array<Map<string, string>>
