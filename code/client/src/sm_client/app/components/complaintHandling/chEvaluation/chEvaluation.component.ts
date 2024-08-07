@@ -1280,6 +1280,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                             }
                             let ncsnRecord:any = {};
                             let chEvaluationTemp:any = {};
+                            let ncsn:any = {};
                             if(!isNullOrUndefined(currentNumber) && currentNumber >= 0){
                                 chEvaluationTemp = this.getChEvaluation(currentNumber);
                             }else if(isNullOrUndefined(currentNumber)){
@@ -1287,8 +1288,13 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                             }
                             if(this.serialAssignGridData.length > 0){
                                 ncsnRecord = this.serialAssignGridData.find(obj => obj.chLetter == chEvaluationTemp.chLetter);
+                                ncsn = ncsnRecord?.ncsn;
                             }
-                            if (chEvaluationTemp.complaintValid == "T" && !isNullOrUndefined(ncsnRecord) && isNullOrEmpty(ncsnRecord.ncsn) && this.chTypeObject.reqNcIfValid == "T" && this.chTypeObject.usingNcTrace == "T" ) {
+                            if(this.chRecord?.chSerials == 'F' && this.serialAssignGridData?.length == 0)
+                            {
+                                ncsn = chEvaluationTemp.ncsn;
+                            } 
+                            if (chEvaluationTemp.complaintValid == "T" && (isNullOrEmpty(ncsn) || isNullOrUndefined(ncsn)) && this.chTypeObject.reqNcIfValid == "T" && this.chTypeObject.usingNcTrace == "T" ) {
                                 if(!isNullOrUndefined(currentNumber) && currentNumber >= 0){
                                     self.createNc(currentNumber);
                                 }else{
