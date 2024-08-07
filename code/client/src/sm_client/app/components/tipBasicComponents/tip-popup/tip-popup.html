@@ -3,16 +3,16 @@
     <div class="modal-dialog" role="document" style="margin-top: 90px !important;width:1000px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{lang[popupData?.popupTitle]}}</h5>
+                <h5 class="modal-title text-center">{{lang[currentPopupInfo.popupTitle]}}</h5>
             </div>
             <div class="modal-body">
-                <div *ngFor="let element of popupData?.data">
+                <div *ngFor="let element of currentPopupInfo.data">
                     <tip-popup-ui-elements [lang]="lang" [element]="element"></tip-popup-ui-elements>
                 </div>
             </div>
             <div class="modal-footer">
                 <div class="row margin-btn-rows">
-                    <div class="text-left" [hidden]="!popupData?.auditTrail">
+                    <div class="text-left" [hidden]="!currentPopupInfo.auditTrail">
                         <button id='popupModalButton1' type="button" class="btn btn-primary"  attr.title="{{lang.AUDIT_TRAIL}}" (click) = "clickAudit()">
                             <div>{{lang.AUDIT_TRAIL}}</div>
                         </button>
