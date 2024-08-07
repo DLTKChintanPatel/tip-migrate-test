@@ -29,7 +29,6 @@ interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
 export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
   @Input() vari: any[];
   @Output() loadAuditDataSegment = new EventEmitter<any>()
-
   @ViewChild('auditTrailGrid') auditTrailGridModal: ElementRef;
   @ViewChildren('auditGrid') auditGridComponents: QueryList<GridComponent>;
   auditTrailWarningMessage: string = null;
@@ -42,7 +41,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   auditTrailMemoAttach: AuditMemoAttach[][];
   auditTrailModule: string;
   currentResultRemarkMemoText: string;
-  auditCustomElementListByAuditIndex: any[];
+  auditCustomElementListByAuditIndex: Map<number, any> = new Map();
   userData: any;
   moduleAuditTablesMapper: any = {
     "NC": [ "NonconformHist", "NclineHist", "NclineDHist", "NclineCHist", "NclineClsHist" ]
@@ -102,7 +101,6 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     if (typeof moduleParam === 'number') {
       moduleParam.toString();
     }
-    this.moduleAuditTablesMapper = {};
     this.allAuditTrails = [];
     this.getAllAuditTrails(moduleName, moduleParam, businessUnit).then(data => {
       this.allAuditTrailsLoaded = true;
@@ -115,8 +113,6 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       this.initAuditTrailMemoAttach();
       this.currentResultRemarkMemoText = "";
       this.editReversalCommentMemoText = "";
-      this.auditCustomElementListByAuditIndex = [];
-      this.auditCustomElementListByAuditIndex = this.allAuditTrails.map(() => []);
       setTimeout(() => {
       }, 0);
     });
@@ -409,5 +405,13 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       .pipe(map(response => response.body)).subscribe( data => {
         this.editReversalCommentMemoText = data.text;
       } );
+  }
+
+  showAuditDataSegment (auditCustomElementListByAuditIndex) {
+    this.auditCustomElementListByAuditIndex = auditCustomElementListByAuditIndex;
+  }
+  
+  getCustomElementList(index) {
+    return this.auditCustomElementListByAuditIndex.get(index);
   }
 }
