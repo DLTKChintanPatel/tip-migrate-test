@@ -6,6 +6,8 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { TipPopupService } from './tip-popup.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
+import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
+import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
 
 @Component({
     selector: 'tip-popup',
@@ -23,7 +25,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     popupView: TipPopupUiElement[];
     record: any;
     lineItem: any;
-    moduleSn: number;
     letter: string;
     letterOrd: number;
     isPreview: boolean;
@@ -50,7 +51,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         if (this.isPreview || !this.dataEdited) {
             hideModal('#tipPopupModal');
         } else {
-            let params: any = this.prepareParamsForOkFunction();
+            let params: TipPopupRequestResponseDTO = this.prepareParamsForOkFunction();
             this.tipPopupService.saveTipPopupData(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -62,14 +63,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     prepareParamsForOkFunction() {
-        let popupParams = {
+        let popupParams: TipPopupRequestResponseDTO = {
             popupId: this.popupId,
-            businessUnit: this.record.businessUnit, 
             moduleType: this.moduleType,
-            letter: this.letter,
-            modulesn: this.moduleSn,
-            letterOrd: this.letterOrd,
-            rstatus: "A",
         };
         // popupParams[this.popupData.model] = {};
 
@@ -81,9 +77,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     getPopupData() {
-        let params: any = {
+        let params: TipPopupRequestDTO = {
             "popupId": this.popupId,
-            "modulesn":         this.moduleSn,
             "businessUnit": this.record.businessUnit, 
             "letter": this.letter,
             "moduleName": this.moduleType,
@@ -100,11 +95,10 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         });
     }
 
-    openTipPopup(params: {popupId: number, screenIsViewOnly: boolean, moduleSn?: number, letter?: string,
+    openTipPopup(params: {popupId: number, screenIsViewOnly: boolean, letter?: string,
     record?: any, lineItem?: any, isPreview?: boolean, isRequired?: boolean}) {
         this.popupId = params.popupId;
         this.screenIsViewOnly = params.screenIsViewOnly;
-        this.moduleSn = params.moduleSn;
         this.letter = params.letter ? params.letter.charAt(0) : null;
         this.record = params.record;
         this.lineItem = params.lineItem;
@@ -127,7 +121,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     clickAudit() {
         let params: any = {
-            "modulesn":         this.moduleSn,
             "businessUnit":  this.record?.businessUnit, 
             "letter": this.letter,
             "moduleName": this.moduleType,
