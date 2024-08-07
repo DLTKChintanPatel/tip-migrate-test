@@ -38,6 +38,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     ngOnInit(): void {
         this.userData = this.angularDataService.getUser().getUserData();
         this.screenIsViewOnly = false;
+        this.popupData = [{ "data": []}];
         this.initialize();
     }
     
@@ -110,9 +111,10 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.letterOrd = params.letter ? params.letter.charCodeAt(0) : 0;
         this.isPreview = params.isPreview;
         this.isRequired = params.isRequired;
-        if (!this.isPreview) {
-            this.getPopupData();
-        }
+        this.popupData = this.popupView.find((element) => element.popupId === this.popupId);
+        // if (!this.isPreview) {
+        //     this.getPopupData();
+        // }
         
         setTimeout(() => {
             showModal('#tipPopupModal');
@@ -146,7 +148,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 "auditTrail": false,
                 "data": [
                     {
-                        "id":             "ncLetter",
+                        "id":             "ncCaLine",
                         "elementType":    "tippopupinput",
                         "displayLabelID": "LINE",
                         "isVisible":      true,
@@ -160,7 +162,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "cssClassParent":      "col-sm-12 tip-pop-up-parent-div",
                     },
                     {
-                        "id":                      "loginid",
+                        "id":                      "ncCaEffectivity",
                         "elementType":             "tippopupinput",
                         "displayLabelID":          "EFFECTIVITY",
                         "isVisible":               true,
@@ -176,7 +178,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "cssClassParent":      "col-sm-12 tip-pop-up-parent-div",
                     },
                     {
-                        "id":                      "workCenter",
+                        "id":                      "ncCaWorkCenter",
                         "elementType":             "tippopupsearchableinput",
                         "displayLabelID":          "W_C_CODE",
                         "isVisible":               true,
@@ -200,7 +202,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "cssClassParent":      "col-sm-12 tip-pop-up-parent-div",
                     },
                     {
-                        "id":                      "loginid",
+                        "id":                      "ncCaRespDept",
                         "elementType":             "tippopupinput",
                         "displayLabelID":          "RESP_DEPT",
                         "isVisible":               true,
@@ -216,7 +218,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "cssClassParent":      "col-sm-12 tip-pop-up-parent-div",
                     },
                     {
-                        "id":                      "loginid",
+                        "id":                      "ncCaRespForImpl",
                         "elementType":             "tippopupinput",
                         "displayLabelID":          "RESP_FOR_IMPL",
                         "isVisible":               true,
@@ -232,7 +234,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "cssClassParent":      "col-sm-12 tip-pop-up-parent-div",
                     },
                     {
-                        "id":                      "loginid",
+                        "id":                      "ncCaMfgPurch",
                         "elementType":             "tippopupinput",
                         "displayLabelID":          "MFG_PURCH",
                         "isVisible":               true,
@@ -248,7 +250,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "cssClassParent":      "col-sm-12 tip-pop-up-parent-div",
                     },
                     {
-                        "id":                      "dueDate",
+                        "id":                      "ncCaMfgPurchDate",
                         "elementType":             "tippopupdate",
                         "displayLabelID":          "MFG_PURCH_DATE",
                         "isVisible":               true,
@@ -271,7 +273,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "cssClassParent":      "col-sm-12 tip-pop-up-parent-div",
                     },
                     {
-                        "id":                      "loginid",
+                        "id":                      "ncCaQaSupr",
                         "elementType":             "tippopupinput",
                         "displayLabelID":          "QA_SUPERVISOR",
                         "isVisible":               true,
@@ -287,7 +289,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "cssClassParent":      "col-sm-12 tip-pop-up-parent-div",
                     },
                     {
-                        "id":                      "dueDate",
+                        "id":                      "ncCaQaSuprDate",
                         "elementType":             "tippopupdate",
                         "displayLabelID":          "QA_SUPERVISOR_DATE",
                         "isVisible":               true,
@@ -310,7 +312,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "cssClassParent":      "col-sm-12 tip-pop-up-parent-div",
                     },
                     {
-                        "id":                "detailTaskPlanReq",
+                        "id":                "ncCaCaReq",
                         "elementType":       "tippopupcheckbox",
                         "displayLabelID":    "CA_REQUIRED",
                         "isVisible":         true,
@@ -325,7 +327,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "cssClassParent":      "col-sm-3 tip-pop-up-parent-div",
                     },
                     {
-                        "id":                      "customerNcnumber",
+                        "id":                      "ncCaCanumber",
                         "elementType":             "tippopupinput",
                         "displayLabelID":          "CANUMBER",
                         "isVisible":               true,
@@ -347,7 +349,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "cssClassParent":      "col-sm-6 tip-pop-up-parent-div",
                     },
                     {
-                        "id":                      "customerNcnumber",
+                        "id":                      "ncCaCaStatus",
                         "elementType":             "tippopupinput",
                         "displayLabelID":          "CA_STATUS",
                         "isVisible":               true,

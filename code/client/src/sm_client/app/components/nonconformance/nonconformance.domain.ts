@@ -28,6 +28,7 @@ import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecuti
 import { ShopFloorOperationInfo, ShopFloorWorkOrderItem } from '../shopFloorExecution/shopFloorExecution.types';
 import lodash from 'lodash';
 import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
+import { TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "SET_SCREEN_VIEW_ONLY";
@@ -130,6 +131,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     stepOrderFindForm = new LazyLoadedChildHelper<StepOrderFindFormComponent>();
     ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
+    tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
 	firstLetterAdded: boolean;
 	addedNewLine: boolean;
     stepOrderOkClick: Function;
