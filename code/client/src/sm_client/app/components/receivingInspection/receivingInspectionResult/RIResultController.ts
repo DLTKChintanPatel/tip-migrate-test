@@ -108,7 +108,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     zoomElement: ZoomElementDataType;
     acceptingRiTransactPkList: number[];
     changedNonTraceableOpenQuantity: number;
-    openLinkedNCExist: boolean;
+    linkedNCExist: boolean;
     
     zoomMemo = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
     riNcHistory = new LazyLoadedChildHelper<RiNcHistory>();
@@ -1100,7 +1100,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if( data.linkedNcCount > 0 ){
-                    this.openLinkedNCExist = true;
+                    this.linkedNCExist = true;
                     this.messageDialogBoxService.show(this.vari[0].FAI_NC_ASSOCIATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
                         this.doFocus('faiComplete');
                     });
@@ -1114,14 +1114,14 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             return;
         }
 
-        this.openLinkedNCExist = false;
+        this.linkedNCExist = false;
         if ( this.riFirstArticle.faiComplete == 'T' ) {
             if ( this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn ) {
                 await this.getLinkedNCCount().then(() => {});
             }
         }
 
-        if (this.openLinkedNCExist) {
+        if (this.linkedNCExist) {
             return;
         }
 
