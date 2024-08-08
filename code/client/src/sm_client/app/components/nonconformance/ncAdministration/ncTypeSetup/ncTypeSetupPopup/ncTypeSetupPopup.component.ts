@@ -11,7 +11,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { GDllForms } from 'src/sm_client/app/common/dataservice/domain/gDllForms.model';
 import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
+import { POP_UP_5_WHY_TITLES, TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
 5
 @Component({
 	selector: 'nc-type-setup-popup',
@@ -79,7 +79,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         let params = {
             "businessUnit": this.domain.ncType.businessUnit,
             "module":       "NC",
-            "dllFormSnList":    [11,67,75,84]
+            "dllFormSnList":    [TIP_POPUP_IDS.NC_CA_POPUP,TIP_POPUP_IDS.NC_COST_POPUP,TIP_POPUP_IDS.TRCABLE_SUBCOM_INFO_POPUP,TIP_POPUP_IDS.NC_5_WHY_POPUP]
         };
         this.ncTypeSetupPopupService.getPopupListData(params).subscribe(data =>{
             if (data.message) {
