@@ -278,7 +278,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     traceHistoryMemoText: string;
     moduleTypeForStandardRemark: string;
     inspectorRemarkFirstLoad: boolean;
-    openLinkedNCExist: boolean;
+    linkedNCExist: boolean;
     memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
     @ViewChild(MemoTextFindFormComponent) set memoTextFindFormInit(element: MemoTextFindFormComponent) {
         this.memoTextFindForm.componentSetter(element);
@@ -1927,14 +1927,14 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     async faiCompletionOK () {
         // validate
         if ( this.faiValidate() ) {
-            this.openLinkedNCExist = false;
+            this.linkedNCExist = false;
             if ( this.faiComplete ) {
                 if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0 ) {
                     await this.getLinkedNCCount().then(() => {});
                 }
             }
 
-            if (this.openLinkedNCExist) {
+            if (this.linkedNCExist) {
                 return;
             }
 
@@ -1978,7 +1978,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 if( data.linkedNcCount > 0 ){
                     this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
                     this.focusId = "faiComplete";
-                    this.openLinkedNCExist = true;
+                    this.linkedNCExist = true;
                     showModal(this.ipWarningMessageResult.nativeElement);
                 }
             }

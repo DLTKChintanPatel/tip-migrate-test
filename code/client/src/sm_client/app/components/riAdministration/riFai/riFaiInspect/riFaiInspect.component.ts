@@ -42,7 +42,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
     savedDataWarningMsgs: string[][];
     goingToStateWithoutSaving: string;
     isReviewed: boolean;
-    openLinkedNCExist: boolean;
+    linkedNCExist: boolean;
     gridHelper: GridHelper;
     @ViewChild("faiScopeTextContainer") faiScopeTextContainer: DxHtmlEditorComponent;
     @ViewChild('riFaiTraceListGrid') riFaiTraceListDataGrid: GridComponent;
@@ -222,12 +222,12 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
     async saveRecord() {
         // validate required fields
         if ( this.validateRecord() ) {
-            this.openLinkedNCExist = false;
+            this.linkedNCExist = false;
             if ( this.domain.currentRecord.faiComplete == 'T' && !isNullOrUndefined(this.domain.currentRecord.risn)) {
                 await this.getLinkedNCCount().then(() => {});
             }
 
-            if (this.openLinkedNCExist) {
+            if (this.linkedNCExist) {
                 return;
             }
 
@@ -281,8 +281,15 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                     } else {
                         this.updateDmWhereUsedList();
                         // copy to selectedRow
-                        this.domain.riFaiListData[this.domain.riFaiListIdx] = lodash.cloneDeep(data);;
-                        this.domain.currentGridResults[this.domain.riFaiListIdx] = lodash.cloneDeep(data);;
+                        if ( data.riFirstArticlePk ) {
+                            let idx: number = this.domain.riFaiListData.findIndex( function ( element ) {
+                                return element.riFirstArticlePk == data.riFirstArticlePk;
+                            });
+                            if ( idx > -1 ) {
+                                this.domain.riFaiListData[idx] = lodash.cloneDeep(data);
+                            }
+                        }
+                        this.domain.currentGridResults[this.domain.riFaiListIdx] = lodash.cloneDeep(data);
                         this.domain.selectedRow = lodash.cloneDeep(data);
                         this.domain.currentRecord = lodash.cloneDeep(data);;
                         this.changeSelectedRow();
@@ -352,7 +359,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if( data.linkedNcCount > 0 ){
-                    this. openLinkedNCExist = true;
+                    this. linkedNCExist = true;
                     this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
                     this.focusId = "faiComplete";
                     this.showOkWarningMessage(this.warningMessage).then(() => {

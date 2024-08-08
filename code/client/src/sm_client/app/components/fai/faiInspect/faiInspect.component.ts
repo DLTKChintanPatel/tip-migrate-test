@@ -28,7 +28,6 @@ import { CleanUpEvents, StateTransitionInfo } from './../../baseComponent.contro
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { DmWhereUsedRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model";
-import { IpRecordRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipRecordRequestDTO.model";
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
@@ -51,7 +50,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     ynSelect: string;
     goingToStateWithoutSaving: string;
     zoomElement: TipQaUiElement;
-    openLinkedNCExist: boolean;
+    linkedNCExist: boolean;
 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
 
@@ -849,12 +848,12 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     async saveRecord () {
         // validate required fields
         if ( this.validateRecord() ) {
-            this.openLinkedNCExist = false;
+            this.linkedNCExist = false;
             if ( this.domain.currentRecord.faiComplete == 'T' && !isNullOrUndefined(this.domain.currentRecord.ipsn)) {
                 await this.getLinkedNCCount().then(() => {});
             }
 
-            if (this.openLinkedNCExist) {
+            if (this.linkedNCExist) {
                 return;
             }
 
@@ -905,8 +904,16 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                     } else {
                         this.updateDmWhereUsedList();
                         // copy to selectedRow
-                        this.domain.faiListData[this.domain.faiListIdx] = data;
-                        this.domain.gridResults[this.domain.faiListIdx] = data;
+                        if ( data.ipFirstReceiptPk ) {
+                            let idx = this.domain.faiListData.findIndex(( element ) => {
+                                return element.ipFirstReceiptPk == data.ipFirstReceiptPk;
+                            } );
+                            if ( idx > -1 ) {
+                                this.domain.faiListData[idx] = lodash.cloneDeep(data);
+                            }
+                        }
+
+                        this.domain.gridResults[this.domain.faiListIdx] = lodash.cloneDeep(data);
                         this.domain.selectedRow = lodash.cloneDeep(data);
                         this.domain.currentRecord = data;
                         this.changeSelectedRow();
@@ -974,7 +981,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                 if( data.linkedNcCount > 0 ){
                     this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
                     this.focusId = "faiComplete";
-                    this.openLinkedNCExist = true;
+                    this.linkedNCExist = true;
                     this.showWarningDialogOk(this.warningMessage);
                 }
             }
