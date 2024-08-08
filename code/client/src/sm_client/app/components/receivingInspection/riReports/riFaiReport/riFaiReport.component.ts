@@ -91,7 +91,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
         return true;
     }
 
-    runReport() {
+    runReport(): void {
         this.params.firstDateFrom = this.firstDateFrom;
         this.params.firstDateTo = this.firstDateTo;
         this.firstDateFrom = this.params.firstDateFrom;
@@ -116,7 +116,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
         }
     }
 
-    evaluateAndDownloadFaiReports () {
+    evaluateAndDownloadFaiReports (): void {
         this.riFaiReportService.evaluateRIFAIRecords(this.params).subscribe(result => {
             if (result.body.messageType == 'WARNING') {
               this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(result.body.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {

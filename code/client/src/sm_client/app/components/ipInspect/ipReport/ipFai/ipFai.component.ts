@@ -52,7 +52,7 @@ export class IpFai extends BaseComponentController implements OnInit, OnDestroy 
     return true;
   }
 
-  runReport() {
+  runReport(): void {
       if (!this.isValid(this.params)) {
           this.tipSharedService.messageDialogBoxService.show("FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE", this.enums.MESSAGE_DIALOG_BOX.OK);
           return ;
@@ -66,7 +66,7 @@ export class IpFai extends BaseComponentController implements OnInit, OnDestroy 
       }
   }
 
-  evaluateAndDownloadFAIReports() {
+  evaluateAndDownloadFAIReports(): void {
     let params = lodash.cloneDeep(this.params);
     params.firstDateFrom = dateToFrmtDate(params.firstDateFrom);
     params.firstDateTo = dateToFrmtDate(params.firstDateTo);

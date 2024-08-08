@@ -41,6 +41,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { RICriteriaRecordDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRecordDTO.model';
+import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
 
 // For handling the common functionality
 @Component({
@@ -1088,8 +1089,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         return isValid;
     }
 
-    getLinkedNCCount () {
-        let params = {
+    getLinkedNCCount (): Promise<void> {
+        let params: GetTotalNcQtyForLinkedNCRequestDTO = {
             "modLinkFrom":  "RI",
             "modLinkSN":    this.domain.currentSelectedRI.risn,
             "businessUnit": this.domain.currentSelectedRI.businessUnit
@@ -1109,7 +1110,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         });
     }
 
-    async saveRiResult(fai?, approvalToggle?) {
+    async saveRiResult(fai?, approvalToggle?): Promise<void> {
         if (fai && !this.validateFai()) {
             return;
         }

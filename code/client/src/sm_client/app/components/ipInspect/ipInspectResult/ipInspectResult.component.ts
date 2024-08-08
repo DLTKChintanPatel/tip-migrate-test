@@ -53,6 +53,7 @@ import { LinkedNcDTO } from 'src/sm_client/app/common/dataservice/dto/linkedNcDT
 import { TipUidFormComponent } from '../../common/uidForm/tipUidForm.component';
 import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
 
 
 export interface ExtendedInspectionCriteriaDTO extends InspectionCriteriaDTO {
@@ -1924,7 +1925,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.saveFai = false;
     }
 
-    async faiCompletionOK () {
+    async faiCompletionOK (): Promise<void> {
         // validate
         if ( this.faiValidate() ) {
             this.linkedNCExist = false;
@@ -1964,8 +1965,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         return true;
     }
 
-    getLinkedNCCount () {
-        let params = {
+    getLinkedNCCount (): Promise<void> {
+        let params: GetTotalNcQtyForLinkedNCRequestDTO = {
             "modLinkFrom":  "IP",
             "modLinkSN":    this.domain.inspectDetails.ipRec.ipsn,
             "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
