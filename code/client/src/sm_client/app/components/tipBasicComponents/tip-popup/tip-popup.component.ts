@@ -1,5 +1,5 @@
 
-import { Component, OnInit, ViewChild, Input, EventEmitter, Output, ChangeDetectorRef, AfterViewInit } from '@angular/core';
+import { Component, OnInit, ViewChild, Input, EventEmitter, Output, ChangeDetectorRef, AfterViewInit, ViewChildren, QueryList } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -9,6 +9,9 @@ import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { TipQaUiComponent } from '../tip-qa-ui/tip-qa-ui.component';
+import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
+import lodash from 'lodash';
 
 @Component({
     selector: 'tip-popup',
@@ -32,6 +35,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     isPreview: boolean;
     isRequired: boolean;
     dataEdited: boolean;
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
     constructor(public tipPopupService: TipPopupService, public tipSharedService: TipSharedService, public changeDetector: ChangeDetectorRef) {   
         this.angularDataService = tipSharedService.angularDataService;
@@ -65,7 +69,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             this.tipPopupService.saveTipPopupData(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
-                }  {
+                } else {
                     hideModal('#tipPopupModal');
                 }
             });
@@ -77,8 +81,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             popupId: this.popupId,
             moduleType: this.moduleType,
         };
-        // popupParams[this.popupData.model] = {};
-
+        let params = lodash.cloneDeep(this.currentPopupData);
+        popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, this.currentPopupInfo.data)];
         return popupParams;
     }
 
@@ -240,7 +244,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "isReadOnly":              false,
                         "dataSource":              this.currentPopupData,
                         "dataSourceName":          "currentPopupData",
-                        "bindValue":               "respDeptImpl",
+                        "bindValue":               "respForImpl",
                         "isDrilldown":             true,
                         "ngChangeEvent":           this.dataModified.bind(this),
                         "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY",

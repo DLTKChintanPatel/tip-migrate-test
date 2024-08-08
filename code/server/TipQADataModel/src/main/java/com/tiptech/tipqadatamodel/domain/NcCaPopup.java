@@ -29,7 +29,7 @@ public class NcCaPopup extends DomainBase  {
     private String qaSupvr;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
-    private Date qaSupvrhDate;
+    private Date qaSupvrDate;
     private String respDept;
     private String respForImpl;
     private String wcCode;
@@ -138,12 +138,12 @@ public class NcCaPopup extends DomainBase  {
         this.qaSupvr = qaSupvr;
     }
 
-    public Date getQaSupvrhDate() {
-        return qaSupvrhDate;
+    public Date getQaSupvrDate() {
+        return qaSupvrDate;
     }
 
-    public void setQaSupvrhDate(Date qaSupvrhDate) {
-        this.qaSupvrhDate = qaSupvrhDate;
+    public void setQaSupvrDate(Date qaSupvrDate) {
+        this.qaSupvrDate = qaSupvrDate;
     }
 
     public String getRespDept() {
