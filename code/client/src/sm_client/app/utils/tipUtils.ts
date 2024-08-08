@@ -2,8 +2,6 @@ import dxDataGrid from "devextreme/ui/data_grid";
 import { BasicDropdownElement, TipTriStateCheckbox } from "../types/tipBasicTypes";
 import {isNullOrEmpty} from "./objectUtils";
 import { AdditionalDmWhereUsedData } from "../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { QueryList } from "@angular/core";
-import { TipQaUiComponent } from "../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipQaUiElement } from "../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { dateToFrmtDate } from "./dateUtils";
 
