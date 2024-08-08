@@ -8,7 +8,7 @@ import $log from 'hlog';
 import { hideModal, openTabFunction, showModal } from '../../utils/htmlComponentUtils';
 import { TipQaUiElement, TipQaUiElementId } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import lodash from 'lodash';
+import lodash, { first } from 'lodash';
 import { generateRecordLockInfoMessage, createRecordLockSubscriptionTopic, RecordLockInfo } from "../../utils/recordLockUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -2231,22 +2231,30 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         });
     }
 
-    isValidDesignRevision(): boolean {
+    revisionValidationCheckAndAction(): boolean {
+        let firstFailedIndex: any = undefined;
         if ( this.snSetup.activateRevDiffCheck == "T" ) {
             let listOfFailedPartNumber: string[] = [];
+            let index = 0;
             this.domain.tcLowerLevelList.forEach( ( element ) => {
                 if ( element.allowRevDifference == "F" ) {
                     let llDesignRevision = isNullOrEmptyString(element.llDesignRevision) ? null : element.llDesignRevision;
                     let llPartRevision = isNullOrEmptyString(element.llPartRevision) ? null : element.llPartRevision;
                     if (llDesignRevision != llPartRevision) {
                         listOfFailedPartNumber.push( element.llPartNumber );
+                        if(firstFailedIndex == undefined) {
+                            firstFailedIndex = index;
+                        }
                     }
                 }
+                index++;
             } );
             if ( listOfFailedPartNumber.length > 0 ) {
                 let warningMessage: string = this.vari[0].DESIGN_AND_BUILD_REV_MISMATCH;
                 warningMessage = warningMessage.replace( "%1%", listOfFailedPartNumber.toString() );
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
+                    this.tcLowerLevelGrid.getGridInstance().selectRowsByIndexes([firstFailedIndex]);
+                });
                 return false;
             }
         }
@@ -5284,7 +5292,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     clickApplyChanges(fromTransactMaterial: boolean = false): void {
-        if(!this.isValidDesignRevision()) {
+        if(!this.revisionValidationCheckAndAction()) {
             return;
         }
         this.prepareIssuedQuantityChanges().then(success => {
