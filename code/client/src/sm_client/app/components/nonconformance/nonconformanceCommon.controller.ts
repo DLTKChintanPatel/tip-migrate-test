@@ -2122,7 +2122,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         });
     }
 
-    openNcPopup(popupId, isScreenViewOnly: boolean, ncRecord, isRequired, letter) {
+    openNcPopup(popupId: number, isScreenViewOnly: boolean, ncRecord: ExtendedNonconform, isRequired: boolean, letter: string) : Promise<string> {
         return new Promise((resolve, reject) => {
             this.domain.tipPopupComponent.loadComponent().then((element) => {
                 let params = {
