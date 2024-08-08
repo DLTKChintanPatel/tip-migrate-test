@@ -42,7 +42,6 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     tmSkillRelationListGridContainer: string;
     tmSkillRelationListGenericName: string;
     tmSkillRelationListGridData: SkillRelationRecord[];
-    originalTmSkillRelationListData: SkillRelationRecord[];
     selectedRelationIndex: number;
     newRecIndex: number;
     isGridDataModified: boolean;
@@ -105,7 +104,6 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         this.tmSkillRelationListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_SKILL_RELATION_BY_PERSONNEL_GRID_CONTAINER;
         this.tmSkillRelationListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_SKILL_RELATION_BY_PERSONNEL_GRID_GENERIC_NAME;
         this.tmSkillRelationListGridData = [];
-        this.originalTmSkillRelationListData = [];
         this.selectedRelationIndex = 0;
         this.newRecIndex = 0;
         this.isGridDataModified = false;
@@ -209,7 +207,6 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     loadListData(selectedRelationIndex?: number, newRecIndex?: number) {
         if (!objectIsEmpty(this.domain.selectedListRow) && this.domain.selectedListRow.pisn > 0) {
             this.tmSkillRelationListGridData = [];
-            this.originalTmSkillRelationListData = [];
             this.selectedRelationIndex = selectedRelationIndex ? selectedRelationIndex : 0;
             this.newRecIndex = newRecIndex ? newRecIndex : 0;
             this.isGridDataModified = false;
@@ -224,7 +221,6 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 } else {
                     this.listDataUpdated = true;
                     this.tmSkillRelationListGridData = data.skillRealtionList ? data.skillRealtionList : [];
-                    this.originalTmSkillRelationListData = lodash.cloneDeep(this.tmSkillRelationListGridData);
                     this.refreshMapSource();
                 }
             });
@@ -447,7 +443,6 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             };
             setTimeout(() => {
                 this.tmSkillRelationListGridData.push(row);
-                this.originalTmSkillRelationListData.push(lodash.cloneDeep(row));
                 this.refreshMapSource();
                 this.selectedRelationIndex = this.tmSkillRelationListGridData.length - 1;
                 this.newRecIndex = this.selectedRelationIndex;
