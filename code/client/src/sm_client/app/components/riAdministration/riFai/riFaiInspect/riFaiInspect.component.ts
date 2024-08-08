@@ -281,8 +281,10 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                     } else {
                         this.updateDmWhereUsedList();
                         // copy to selectedRow
+                        this.domain.riFaiListData[this.domain.riFaiListIdx] = lodash.cloneDeep(data);;
+                        this.domain.currentGridResults[this.domain.riFaiListIdx] = lodash.cloneDeep(data);;
                         this.domain.selectedRow = lodash.cloneDeep(data);
-                        this.domain.currentRecord = data;
+                        this.domain.currentRecord = lodash.cloneDeep(data);;
                         this.changeSelectedRow();
                     }
                 } );

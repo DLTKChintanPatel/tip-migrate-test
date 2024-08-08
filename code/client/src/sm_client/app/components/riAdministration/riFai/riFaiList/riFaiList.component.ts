@@ -96,7 +96,7 @@ export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestro
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if(e.key) {
                     this.domain.selectedRow = e.key;
-                    this.domain.riFaiListIdx = e.component.getRowIndexByKey(e.key);
+                    this.domain.riFaiListIdx =this.domain.riFaiListData.indexOf(e.key);
                     this.setCurrentRecordFromSelected();
                 }
                 if (gridDoubleClick(e)) {
