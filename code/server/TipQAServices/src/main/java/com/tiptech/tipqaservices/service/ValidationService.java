@@ -501,9 +501,8 @@ public class ValidationService {
         return resultPair;
     }
     
-    public ResultAndMessage validateInventoryItemNumber(String inventoryItemNumber, String businessUnit, ValidationType validationType, String partNumber) {
+    public ResultAndMessage validateInventoryItemNumber(String inventoryItemNumber, List<String> businessUnits, ValidationType validationType, String partNumber) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
         
         if(commonValidate(inventoryItemNumber, validationType)) {
             resultPair.isSuccessful = true;
@@ -830,20 +829,17 @@ public class ValidationService {
     }
 
     public ResultAndMessage validateWorkOrder(String value, String aBusinessUnit, ValidationType aValidationType) {
-        return validateWorkOrder(value, aBusinessUnit, aValidationType, null);
+        return validateWorkOrder(value, List.of(aBusinessUnit), aValidationType, null);
     }
 
-    public ResultAndMessage validateWorkOrder(String value, String aBusinessUnit, ValidationType aValidationType, String partNumber) {
+    public ResultAndMessage validateWorkOrder(String value, List<String> buList, ValidationType aValidationType, String partNumber) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GWorkOrders aRecord = workOrderDAO.getGWorkOrder(value, aBusinessUnit);
-            if (!isNullorEmpty(partNumber) && !isNull(aRecord) && !partNumber.equals(aRecord.getPartNumber())) {
-                aRecord = null;
-            }
-            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getWorkOrder()) && "A".equals(aRecord.getRStatus()));
+            List<GWorkOrders> workOrders = workOrderDAO.getWorkOrders(buList, value, partNumber);
+            resultPair.isSuccessful = !workOrders.isEmpty();
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "work order", value);
             }
@@ -957,8 +953,8 @@ public class ValidationService {
 
             //mob 7/15/16 #32909: I believe we should check AllowDupLlForAQty flag first
             if(gItemMaster != null) {
-
-                duplicateCount = itemDAO.getUlLlDupCount(requestDTO.getSerialNumber(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getUlsn());
+                List<String> relatedBusinessUnits = businessUnitService.getRelatedBusinessUnits(requestDTO.getBusinessUnit());
+                duplicateCount = itemDAO.getUlLlDupCount(requestDTO.getSerialNumber(), relatedBusinessUnits, requestDTO.getPartNumber(), requestDTO.getUlsn());
                 if(duplicateCount != null) {
                     //mwi 6/16/2016 #32861 - changed the comparison to match the thick client.
                     if(ulLlDupCheckResponseDTO.getAllowDupLlForQty() < (duplicateCount.longValue() + 1)) {
@@ -1166,20 +1162,17 @@ public class ValidationService {
     }
 
     public ResultAndMessage validateReceiver(String value, String aBusinessUnit, ValidationType aValidationType) {
-        return validateReceiver(value, aBusinessUnit, aValidationType, null);
+        return validateReceiver(value, List.of(aBusinessUnit), aValidationType, null);
     }
 
-    public ResultAndMessage validateReceiver(String value, String aBusinessUnit, ValidationType aValidationType, String partNumber) {
+    public ResultAndMessage validateReceiver(String value, List<String> buList, ValidationType aValidationType, String partNumber) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            RiRecord aRecord = receivingDAO.getRiRecord(aBusinessUnit, 0L, value);
-            if (!isNullorEmpty(partNumber) && !isNull(aRecord) && !partNumber.equals(aRecord.getPartNumber())) {
-                aRecord = null;
-            }
-            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getReceiverNum()) && "A".equals(aRecord.getRStatus()));
+            List<RiRecord> riRecords = receivingDAO.getRiRecords(buList, value, partNumber);
+            resultPair.isSuccessful = !riRecords.isEmpty();
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Receiver number", value);
             }
@@ -2252,7 +2245,7 @@ public class ValidationService {
         return shelfLifeWipExpirValidationResult;
     }
     
-    private ResultAndMessage validateLotCode(String lotCode, ValidationType snSetUpLotCodeValidationType, String businessUnit, String partNumber) {
+    private ResultAndMessage validateLotCode(String lotCode, ValidationType snSetUpLotCodeValidationType, List<String> buList, String partNumber) {
         ResultAndMessage lotCodeValidationResult = new ResultAndMessage();
 
         if(!snSetUpLotCodeValidationType.equals(ValidationType.Off)) {
@@ -2261,7 +2254,7 @@ public class ValidationService {
                 lotCodeValidationResult.setMessage(String.format(REQUIRED, "Lot Code"));
                 lotCodeValidationResult.setIsSuccessful(false);
             } else {
-                lotCodeValidationResult = validateTraceableCode(lotCode, snSetUpLotCodeValidationType, businessUnit, partNumber);
+                lotCodeValidationResult = validateTraceableCode(lotCode, snSetUpLotCodeValidationType, buList, partNumber);
 //                if (lotCodeValidationResult.isIsSuccessful()) {
 //                    lotCodeValidationResult = validateTraceablePart(lotCode, partNumber, snSetUpLotCodeValidationType, businessUnit);
 //                }
@@ -2272,9 +2265,9 @@ public class ValidationService {
         return lotCodeValidationResult;
     }
 
-    private ResultAndMessage validateTraceableCode(String lotCode, ValidationType snSetUpLotCodeValidationType, String businessUnit, String partNumber) {
+    private ResultAndMessage validateTraceableCode(String lotCode, ValidationType snSetUpLotCodeValidationType, List<String> buList, String partNumber) {
         ResultAndMessage traceableCodeValidationResult = new ResultAndMessage();
-        boolean isTraceableCodeValid = receivingDAO.validateTraceableCode(lotCode, businessUnit, partNumber);
+        boolean isTraceableCodeValid = receivingDAO.validateTraceableCode(lotCode, buList, partNumber);
         if(!isTraceableCodeValid) {
             traceableCodeValidationResult.setIsSuccessful(false);
             switch(snSetUpLotCodeValidationType) {
@@ -2292,14 +2285,14 @@ public class ValidationService {
         return traceableCodeValidationResult;
     }
 
-    private ResultAndMessage validateHeatCode(String heatCode, ValidationType snSetUpHeatCodeValidationType, String businessUnit, String partNumber) {
+    private ResultAndMessage validateHeatCode(String heatCode, ValidationType snSetUpHeatCodeValidationType, List<String> buList, String partNumber) {
         ResultAndMessage traceableCodeValidationResult = new ResultAndMessage();
         if(!snSetUpHeatCodeValidationType.equals(ValidationType.Off)) {
             if(isNull(heatCode) && !snSetUpHeatCodeValidationType.equals(ValidationType.NullAllow)) {
                 traceableCodeValidationResult.setMessage("NOT_VALID_VALUE");
                 traceableCodeValidationResult.setIsSuccessful(false);
             } else {
-                boolean isTraceableCodeValid = receivingDAO.validateHeatCode(heatCode, businessUnit, partNumber);
+                boolean isTraceableCodeValid = receivingDAO.validateHeatCode(heatCode, buList, partNumber);
                 if(!isTraceableCodeValid) {
                     traceableCodeValidationResult.setIsSuccessful(false);
                     switch(snSetUpHeatCodeValidationType) {
@@ -2321,14 +2314,14 @@ public class ValidationService {
         return traceableCodeValidationResult;
     }
 
-    private ResultAndMessage validateTraceCode(String traceCode, ValidationType snSetUpTraceCodeValidationType, String businessUnit, String partNumber) {
+    private ResultAndMessage validateTraceCode(String traceCode, ValidationType snSetUpTraceCodeValidationType, List<String> buList, String partNumber) {
         ResultAndMessage traceableCodeValidationResult = new ResultAndMessage();
         if(!snSetUpTraceCodeValidationType.equals(ValidationType.Off)) {
             if(isNull(traceCode) && !snSetUpTraceCodeValidationType.equals(ValidationType.NullAllow)) {
                 traceableCodeValidationResult.setMessage("NOT_VALID_VALUE");
                 traceableCodeValidationResult.setIsSuccessful(false);
             } else {
-                boolean isTraceableCodeValid = receivingDAO.validateTraceCode(traceCode, businessUnit, partNumber);
+                boolean isTraceableCodeValid = receivingDAO.validateTraceCode(traceCode, buList, partNumber);
                 if(!isTraceableCodeValid) {
                     traceableCodeValidationResult.setIsSuccessful(false);
                     switch(snSetUpTraceCodeValidationType) {
@@ -2350,14 +2343,14 @@ public class ValidationService {
         return traceableCodeValidationResult;
     }
 
-    private ResultAndMessage validateDateCode(String dateCode, ValidationType snSetUpDateCodeValidationType, String businessUnit, String partNumber) {
+    private ResultAndMessage validateDateCode(String dateCode, ValidationType snSetUpDateCodeValidationType, List<String> buList, String partNumber) {
         ResultAndMessage traceableCodeValidationResult = new ResultAndMessage();
         if(!snSetUpDateCodeValidationType.equals(ValidationType.Off)) {
             if(isNull(dateCode) && !snSetUpDateCodeValidationType.equals(ValidationType.NullAllow)) {
                 traceableCodeValidationResult.setMessage("NOT_VALID_VALUE");
                 traceableCodeValidationResult.setIsSuccessful(false);
             } else {
-                boolean isTraceableCodeValid = receivingDAO.validateDateCode(dateCode, businessUnit, partNumber);
+                boolean isTraceableCodeValid = receivingDAO.validateDateCode(dateCode, buList, partNumber);
                 if(!isTraceableCodeValid) {
                     traceableCodeValidationResult.setIsSuccessful(false);
                     switch(snSetUpDateCodeValidationType) {
@@ -2473,6 +2466,7 @@ public class ValidationService {
             logger.debug(debugMessage.toString());
 
             List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+            List<String> relatedBusinessUnits = businessUnitService.getRelatedBusinessUnits(businessUnit);
             GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnits);
             GItemMasterExt gItemMasterExt;
             gItemMasterExt = itemDAO.getItemMasterExt(partNumber, businessUnits);
@@ -2527,7 +2521,7 @@ public class ValidationService {
             }
 
             if ( !isNull(gItemMaster) &&  ("T").equals(gItemMasterExt.getTraceByInventoryItemNumber())) {
-                ResultAndMessage inResultAndMessage = validateInventoryItemNumber(inventoryItemNumber, businessUnit, inventoryValidationType, partNumber);
+                ResultAndMessage inResultAndMessage = validateInventoryItemNumber(inventoryItemNumber, relatedBusinessUnits, inventoryValidationType, partNumber);
                 isInventoryValid = inResultAndMessage.isIsSuccessful();
                 if(!isInventoryValid) {
                     if(inResultAndMessage.getMessage().equals("ENTER_VALID_VARIABLE")) {
@@ -2537,7 +2531,7 @@ public class ValidationService {
                     }
                 }
                 else{
-                    TcmInventory inventory = tcmInventoryDAO.getInventoryByItemNumber(inventoryItemNumber, partNumber, businessUnits);
+                    TcmInventory inventory = tcmInventoryDAO.getInventoryByItemNumber(inventoryItemNumber, partNumber, relatedBusinessUnits);
                     if(!isNull(inventory) && !isNull(inventory.getLifeLimitExpDate()) && dateUtils.getTruncateDBDate().after(inventory.getLifeLimitExpDate())){
                         isInventoryValid = false;
                         setValueinInvalidAndNotFoundFieldHashMaps("ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE_TC_LL", invalidFieldResultMap, requestDTO.getId());
@@ -2557,9 +2551,9 @@ public class ValidationService {
                     } else if(!isValidateSerialNumber && ValidationType.Lookup.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
                         isSerialNumberValid = true;
                     } else if (!isNull(serialNumber) && !serialNumber.isEmpty() && !isNull(partNumber) && !partNumber.isEmpty()) {
-                        isSerialNumberValid = snProcDAO.gSerialAssignExists(serialNumber, partNumber, businessUnit, snSetup.getSnUniqueOrSnPn());
+                        isSerialNumberValid = snProcDAO.gSerialAssignExists(serialNumber, partNumber, relatedBusinessUnits, snSetup.getSnUniqueOrSnPn());
                         if (!isSerialNumberValid && snSetup.getUseSnFromRi().equals("T")) {
-                            Collection<RiRecord> riRecords = receivingDAO.getPartRevAndRISNFromRiRecord(partNumber, serialNumber, businessUnit);
+                            Collection<RiRecord> riRecords = receivingDAO.getPartRevAndRISNFromRiRecord(partNumber, serialNumber, relatedBusinessUnits);
                             if (riRecords != null && riRecords.size() > 0) {
                                 isSerialNumberValid = true;
                             } else {
@@ -2597,7 +2591,7 @@ public class ValidationService {
 //                  isSerialNumberValid = false;
 //            }
             if(isValidateLotCode) {
-                ResultAndMessage lotCodeResultAndMessage = validateLotCode(lotCode, lotCodeValidationType, businessUnit, partNumber);
+                ResultAndMessage lotCodeResultAndMessage = validateLotCode(lotCode, lotCodeValidationType, relatedBusinessUnits, partNumber);
                 isLotCodeValid = lotCodeResultAndMessage.isIsSuccessful();
                 if(!isLotCodeValid) {
                     if(lotCodeResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {
@@ -2609,7 +2603,7 @@ public class ValidationService {
             }
 
             if(isValidateHeatCode) {
-                ResultAndMessage heatCodeResultAndMessage = validateHeatCode(heatCode, heatCodeValidationType, businessUnit, partNumber);
+                ResultAndMessage heatCodeResultAndMessage = validateHeatCode(heatCode, heatCodeValidationType, relatedBusinessUnits, partNumber);
                 isHeatCodeValid = heatCodeResultAndMessage.isIsSuccessful();
                 if(!isHeatCodeValid) {
                     if(heatCodeResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {
@@ -2621,7 +2615,7 @@ public class ValidationService {
             }
 
             if(isValidateTraceCode) {
-                ResultAndMessage traceCodeResultAndMessage = validateTraceCode(traceCode, traceCodeValidationType, businessUnit, partNumber);
+                ResultAndMessage traceCodeResultAndMessage = validateTraceCode(traceCode, traceCodeValidationType, relatedBusinessUnits, partNumber);
                 isTraceCodeValid = traceCodeResultAndMessage.isIsSuccessful();
                 if(!isTraceCodeValid) {
                     if(traceCodeResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {
@@ -2633,7 +2627,7 @@ public class ValidationService {
             }
 
             if(isValidateDateCode) {
-                ResultAndMessage dateCodeResultAndMessage = validateDateCode(dateCode, dateCodeValidationType, businessUnit, partNumber);
+                ResultAndMessage dateCodeResultAndMessage = validateDateCode(dateCode, dateCodeValidationType, relatedBusinessUnits, partNumber);
                 isDateCodeValid = dateCodeResultAndMessage.isIsSuccessful();
                 if(!isDateCodeValid) {
                     if(dateCodeResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {
@@ -2645,7 +2639,7 @@ public class ValidationService {
             }
 
             if(isValidateReceiverNumber) {
-                ResultAndMessage receiverResultAndMessage = validateReceiver(receiverNumber, businessUnit, receiverNumberValidationType, partNumber);
+                ResultAndMessage receiverResultAndMessage = validateReceiver(receiverNumber, relatedBusinessUnits, receiverNumberValidationType, partNumber);
                 isReceiverNumberValid = receiverResultAndMessage.isIsSuccessful();
                 if(!isReceiverNumberValid) {
                     if(receiverResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {
@@ -2657,7 +2651,7 @@ public class ValidationService {
             }
 
             if(isValidateWorkOrder) {
-                ResultAndMessage woResultAndMessage = validateWorkOrder(workOrder, businessUnit, workOrderValidationType, partNumber);
+                ResultAndMessage woResultAndMessage = validateWorkOrder(workOrder, relatedBusinessUnits, workOrderValidationType, partNumber);
                 isWorkOrderValid = woResultAndMessage.isIsSuccessful();
                 if(!isWorkOrderValid) {
                     if(woResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {

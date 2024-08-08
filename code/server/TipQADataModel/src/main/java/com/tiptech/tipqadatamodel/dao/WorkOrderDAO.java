@@ -4086,4 +4086,17 @@ public class WorkOrderDAO extends BaseDAO {
             }
         }
     }
+
+    public List<GWorkOrders> getWorkOrders(List<String> businessUnits, String workOrder, String partNumber) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        if (!isNullorEmpty(workOrder)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        }
+        if (!isNullorEmpty(partNumber)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        }
+        return queryList(GWorkOrders.class, conditions);
+    }
 }

@@ -138,7 +138,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public boolean validateTraceableCode(String lotCode, String businessUnit, String partNumber) {
+    public boolean validateTraceableCode(String lotCode, List<String> buList, String partNumber) {
 
         StringBuilder sql = new StringBuilder(512);
         /**
@@ -147,13 +147,13 @@ public class ReceivingDAO extends BaseDAO {
         sql.append(" select count(*) ");
         sql.append(" from RI_TRANSACT ");
         sql.append(" where RI_TRANSACT.LOT_CODE = :LOT_CODE ");
-        sql.append("  and RI_TRANSACT.BUSINESS_UNIT =:BU ");
+        sql.append("  and RI_TRANSACT.BUSINESS_UNIT IN (:buList) ");
         sql.append("  and RI_TRANSACT.PART_NUMBER = :partNumber ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("LOT_CODE", lotCode);
-        query.setParameter("BU", businessUnit);
+        query.setParameter("buList", buList);
         query.setParameter("partNumber", partNumber);
 
         Object result = (Number)query.uniqueResult();
@@ -168,10 +168,10 @@ public class ReceivingDAO extends BaseDAO {
             sql.append("select count(*) ");
             sql.append("from RI_DATE_CODE ");
             sql.append("where RI_DATE_CODE.LOT_CODE = :LOT_CODE ");
-            sql.append("  and RI_DATE_CODE.BUSINESS_UNIT =:BU ");
+            sql.append("  and RI_DATE_CODE.BUSINESS_UNIT IN (:buList) ");
             query = session.createNativeQuery(sql.toString());
             query.setParameter("LOT_CODE", lotCode);
-            query.setParameter("BU", businessUnit);
+            query.setParameter("buList", buList);
 
             result = (Number)query.uniqueResult();
             count = new BigDecimal(result.toString());
@@ -181,7 +181,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public boolean validateHeatCode(String heatCode, String businessUnit, String partNumber) {
+    public boolean validateHeatCode(String heatCode, List<String> buList, String partNumber) {
 
         StringBuilder sql = new StringBuilder(512);
         /**
@@ -190,12 +190,12 @@ public class ReceivingDAO extends BaseDAO {
         sql.append(" select count(*) ");
         sql.append(" from RI_TRANSACT ");
         sql.append(" where RI_TRANSACT.HEAT_CODE = :HEAT_CODE ");
-        sql.append("  and RI_TRANSACT.BUSINESS_UNIT =:BU ");
+        sql.append("  and RI_TRANSACT.BUSINESS_UNIT IN (:buList) ");
         sql.append("  and RI_TRANSACT.PART_NUMBER = :partNumber ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("HEAT_CODE", heatCode);
-        query.setParameter("BU", businessUnit);
+        query.setParameter("buList", buList);
         query.setParameter("partNumber", partNumber);
 
         Object result = (Number)query.uniqueResult();
@@ -206,7 +206,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public boolean validateDateCode(String dateCode, String businessUnit, String partNumber) {
+    public boolean validateDateCode(String dateCode, List<String> buList, String partNumber) {
 
         StringBuilder sql = new StringBuilder(512);
         /**
@@ -215,12 +215,12 @@ public class ReceivingDAO extends BaseDAO {
         sql.append(" select count(*) ");
         sql.append(" from RI_TRANSACT ");
         sql.append(" where RI_TRANSACT.DATE_CODE = :DATE_CODE ");
-        sql.append("  and RI_TRANSACT.BUSINESS_UNIT =:BU ");
+        sql.append("  and RI_TRANSACT.BUSINESS_UNIT IN (:buList) ");
         sql.append("  and RI_TRANSACT.PART_NUMBER = :partNumber ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("DATE_CODE", dateCode);
-        query.setParameter("BU", businessUnit);
+        query.setParameter("buList", buList);
         query.setParameter("partNumber", partNumber);
 
         Object result = (Number)query.uniqueResult();
@@ -231,7 +231,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public boolean validateTraceCode(String traceCode, String businessUnit, String partNumber) {
+    public boolean validateTraceCode(String traceCode, List<String> buList, String partNumber) {
 
         StringBuilder sql = new StringBuilder(512);
         /**
@@ -240,12 +240,12 @@ public class ReceivingDAO extends BaseDAO {
         sql.append(" select count(*) ");
         sql.append(" from RI_TRANSACT ");
         sql.append(" where RI_TRANSACT.TRACE_CODE = :TRACE_CODE ");
-        sql.append("  and RI_TRANSACT.BUSINESS_UNIT =:BU ");
+        sql.append("  and RI_TRANSACT.BUSINESS_UNIT IN (:buList) ");
         sql.append("  and RI_TRANSACT.PART_NUMBER = :partNumber ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("TRACE_CODE", traceCode);
-        query.setParameter("BU", businessUnit);
+        query.setParameter("buList", buList);
         query.setParameter("partNumber", partNumber);
 
         Object result = (Number)query.uniqueResult();
@@ -312,15 +312,19 @@ public class ReceivingDAO extends BaseDAO {
      * @param aBusinessUnit
      * @return Collection of RiRecords
      */
-    @Transactional
     public Collection<RiRecord> getPartRevAndRISNFromRiRecord(String aPartNumber, String aSerialNumber, String aBusinessUnit) {
+        return getPartRevAndRISNFromRiRecord(aPartNumber, aSerialNumber, List.of(aBusinessUnit));
+    }
+
+    @Transactional
+    public Collection<RiRecord> getPartRevAndRISNFromRiRecord(String aPartNumber, String aSerialNumber, List<String> buList) {
 
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT RI_RECORD.RISN, RI_RECORD.PART_REVISION ");
         sql.append(" FROM RI_RECORD, RI_SERIAL ");
         sql.append(" WHERE RI_RECORD.RECEIVER_NUM = RI_SERIAL.RECEIVER_NUM ");
         sql.append("  AND RI_SERIAL.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT ");
-        sql.append("  AND RI_RECORD.BUSINESS_UNIT =:BU ");
+        sql.append("  AND RI_RECORD.BUSINESS_UNIT IN (:buList) ");
         sql.append("  AND RI_SERIAL.RI_SERIAL_SN = :SERIAL_NUMBER ");
         sql.append("  AND RI_SERIAL.PART_NUMBER = :PART_NUMBER ");
 
@@ -328,7 +332,7 @@ public class ReceivingDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("SERIAL_NUMBER", aSerialNumber);
         query.setParameter("PART_NUMBER", aPartNumber);
-        query.setParameter("BU", aBusinessUnit);
+        query.setParameter("buList", buList);
 
         Collection<RiRecord> riRecords = new ArrayList<>();
         List<Object[]> queryResult = query.list();
@@ -4377,6 +4381,17 @@ public class ReceivingDAO extends BaseDAO {
 
         List<RiSetup> riSetupList = query.list();
         return riSetupList;
+    }
+
+    public List<RiRecord> getRiRecords(List<String> buList, String receiverNum, String partNumber) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        if (!isNullorEmpty(partNumber)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        }
+        return queryList(RiRecord.class, conditions);
     }
 
 }
