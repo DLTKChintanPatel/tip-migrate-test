@@ -22,6 +22,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
 
 @Component({
 	selector: 'ri-fai-inspect',
@@ -219,7 +220,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         this.domain.setCurrentModified();
     }
 
-    async saveRecord() {
+    async saveRecord(): Promise<void> {
         // validate required fields
         if ( this.validateRecord() ) {
             this.linkedNCExist = false;
@@ -347,8 +348,8 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         return res;
     }
 
-    getLinkedNCCount () {
-        let params = {
+    getLinkedNCCount (): Promise<void> {
+        let params: GetTotalNcQtyForLinkedNCRequestDTO = {
             "modLinkFrom":  "RI",
             "modLinkSN":    this.domain.currentRecord.risn,
             "businessUnit": this.domain.currentRecord.businessUnit

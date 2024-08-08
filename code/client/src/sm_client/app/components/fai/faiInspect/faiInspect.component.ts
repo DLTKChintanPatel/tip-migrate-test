@@ -30,6 +30,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { DmWhereUsedRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model";
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { GetTotalNcQtyForLinkedNCRequestDTO } from "src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model";
 
 @Component({
     selector: 'fai-inspect',
@@ -845,7 +846,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         this.valChanged();
     }
 
-    async saveRecord () {
+    async saveRecord (): Promise<void> {
         // validate required fields
         if ( this.validateRecord() ) {
             this.linkedNCExist = false;
@@ -967,8 +968,8 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         return res;
     }
 
-    getLinkedNCCount () {
-        let params = {
+    getLinkedNCCount (): Promise<void> {
+        let params: GetTotalNcQtyForLinkedNCRequestDTO = {
             "modLinkFrom":  "IP",
             "modLinkSN":    this.domain.currentRecord.ipsn,
             "businessUnit": this.domain.currentRecord.businessUnit

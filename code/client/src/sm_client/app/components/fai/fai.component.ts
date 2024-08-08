@@ -76,7 +76,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
         this.faiYN = "";
     }
 
-    canCreateFai () {
+    canCreateFai (): boolean {
         if ( this.domain.userCanEdit && !this.domain.isNewRecord && !this.domain.currentModified ) {
             return true;
         } else {
@@ -84,7 +84,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
         }
     }
 
-    isFaiIdentPopulated () {
+    isFaiIdentPopulated (): boolean {
         if ( this.domain.userCanEdit && this.domain.currentRecord && !isNullOrUndefined(this.domain.currentRecord.ipsn) ) {
             return true;
         } else {

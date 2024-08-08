@@ -324,7 +324,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
             })
     }
 
-    isFaiIdentPopulated () {
+    isFaiIdentPopulated (): boolean {
         if ( this.domain.userCanEdit && this.domain.currentRecord && !isNullOrUndefined(this.domain.currentRecord.risn) ) {
             return true;
         } else {
