@@ -27,7 +27,9 @@
             </column>
         </property>
         <property name="moduleType" type="string">
-            <column length="10" name="MODULE_CODE" not-null="true"/>
+            <column length="10" name="MODULE_CODE" not-null="true">
+                <comment>Module Code of the related attachment bar, found in the TipAttachmentSettings.</comment>
+            </column>
         </property>
         <property name="dateRevised" type="timestamp">
             <column length="7" name="DATE_REVISED" not-null="true"/>
@@ -76,6 +78,11 @@
         <property name="seqSuppNum" type="string">
             <column length="30" name="SEQ_SUPP_NUM">
                 <comment>Module Sn or Supplier Number.</comment>
+            </column>
+        </property>
+        <property name="whereUsedModule" type="string">
+            <column length="10" name="WHERE_USED_MODULE">
+                <comment>The original module where the attachment bar is located.</comment>
             </column>
         </property>
     </class>
