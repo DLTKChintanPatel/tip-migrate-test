@@ -24,19 +24,17 @@ import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-
 import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { RiMassReassignRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riMassReassignRequestDTO.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
     templateUrl: './receivingInspectionList.html',
     selector: 'receiving-inspection-list'
 })
 export class ReceivingInspectionList extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-
-    //
     @ViewChild("receivingInspectionGrid") dataGrid: GridComponent;
     @ViewChild("riAssigneeGrid") riAssigneeGrid: GridComponent;
     receivingInspectionGridHelper: GridHelper;
@@ -109,12 +107,10 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         this.fromModuleScreen = "RI_ASSIGN";
         this.parentType = this;
 
-        
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_RECORD_CHANGED', () => {
             this.changeSelectedRow();
             this.initializeRiIdentificationFields();
         });
-        
 
         this.autoLoad = (this.domain.receivingInspectionListData.length > 0 || this.passedQuery ) ? false : true;
         this.addCol = {};
@@ -122,15 +118,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             "display": 'SHOW_TRACE',
             "val":     false
         };
-        // this.queryArg = {
-        //     "queryType":    'RI',
-        //     "accessName":   '',
-        //     "useDefault":   true,
-        //     "loadFunction": this.handleQuery,
-        //     "autoLoad":     this.autoLoad,
-        //     "ctx":          this,
-        //     "addCol":       this.addCol
-        // };
 
         this.queryArg = {
             "queryType":    'RI',
@@ -151,7 +138,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
         this.domain.firstRILoad = true;
         this.checkRiRecordLockStatus();
-        
     }
 
     ngAfterViewInit(): void {
@@ -162,7 +148,15 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             "store":    this.domain.receivingInspectionListData ? this.domain.receivingInspectionListData.slice() : [],
             "paginate": false,
         } );
-        this.receivingInspectionGridConfig = this.getListGridConfig(this);
+
+        if ( this.vari ) {
+            this.receivingInspectionGridConfig = this.getListGridConfig(this.vari);
+        } else {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
+                this.receivingInspectionGridConfig = this.getListGridConfig(this.vari);
+            } );
+        }
 
         setTimeout(() => {
             this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
@@ -173,7 +167,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     checkEscape(e) {
         $log.info("checkEscape: ", e);
@@ -299,6 +292,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 self.pivotGridConfig = {};
                 self.loadPivotGrid = false;
                 self.domain.clear();
+                self.getPwAdmin();
                 self.domain.receivingInspectionListData = data.riRecords;
                 self.mapSource = new DataSource({
                     "store":    self.domain.receivingInspectionListData,
@@ -377,8 +371,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                                 }
                             });
                         }
-                        // let dg = this.dataGrid.getGridInstance();
-                        // dg.refresh();
                         this.dataGrid.getGridInstance().refresh();
                         hideModal(this.massReassign.nativeElement);
                         this.assigneeChanged = false;
@@ -430,6 +422,9 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         }
     }
 
+
+    
+    
     
     checkRiRecordLockStatus() {
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
@@ -464,9 +459,9 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         }
     }
 
-    getListGridConfig(self) {
+    getListGridConfig(vari) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.receivingInspectionGridContainer, true);
-        gridConfig.columns = self.receivingInspectionListService.getListGridColumns(self.vari[0]);
+        gridConfig.columns = this.receivingInspectionListService.getListGridColumns(vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -488,55 +483,54 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
-            $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
 
-            if (self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0) {
-                if (self.domain.firstRILoad) {
-                    self.domain.firstRILoad = false;
+            if (this.domain.receivingInspectionListData && this.domain.receivingInspectionListData.length > 0) {
+                if (this.domain.firstRILoad) {
+                    this.domain.firstRILoad = false;
 
-                    self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._array.slice();
+                    this.domain.currentReceivingInspectionGridResults = (this.mapSource.store() as any)._array.slice();
 
-                    if (self.tipSharedService.stateInfoService.getPreviousState().includes("app.dashboard") && self.domain.receivingInspectionListData.length == 1) {
-                        self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0] ?? {};
-                        self.domain.modifiedRiIdentRec = {};
-                        self.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
+                    if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.dashboard") && this.domain.receivingInspectionListData.length == 1) {
+                        this.domain.currentSelectedRI = this.domain.receivingInspectionListData[0] ?? {};
+                        this.domain.modifiedRiIdentRec = {};
+                        this.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
                     }
 
                     let keys = e.component.getSelectedRowKeys();
-                    if (keys.length == 0 && (self.domain.currentSelectedRI == null || Object.keys(self.domain.currentSelectedRI).length === 0)) {
-                        self.domain.currentSelectedRI = self.domain.currentReceivingInspectionGridResults[0] ?? {};
+                    if (keys.length == 0 && (this.domain.currentSelectedRI == null || Object.keys(this.domain.currentSelectedRI).length === 0)) {
+                        this.domain.currentSelectedRI = this.domain.currentReceivingInspectionGridResults[0] ?? {};
                     }
-                    self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(self.domain.currentSelectedRI);
-                    if (self.domain.currentRIIndex >= 0) {
-                        self.changeSelectedRow();
-                        self.initializeRiIdentificationFields();
+                    this.domain.currentRIIndex = this.domain.currentReceivingInspectionGridResults.indexOf(this.domain.currentSelectedRI);
+                    if (this.domain.currentRIIndex >= 0) {
+                        this.changeSelectedRow();
+                        this.initializeRiIdentificationFields();
                     }
-                    self.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
+                    this.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
                 }
 
                 let newFilter = e.component.getCombinedFilter();
                 let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
 
-                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+                let isFilterOrSortChanged = this.isNewFilterOrSortApplied(this.filter, newFilter, this.sortOptions, newSortOptions);
 
                 if (isFilterOrSortChanged) {
-                    self.filter = newFilter;
-                    self.sortOptions = newSortOptions;
-                    self.mapSource.filter(self.filter ? self.filter : null);
-                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    this.filter = newFilter;
+                    this.sortOptions = newSortOptions;
+                    this.mapSource.filter(this.filter ? this.filter : null);
+                    this.mapSource.sort(this.sortOptions ? this.sortOptions : null);
 
-                    self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._array.slice();
+                    this.domain.currentReceivingInspectionGridResults = (this.mapSource.store() as any)._array.slice();
 
-                    if (self.filter || self.sortOptions) {
-                        self.mapSource.load().done((items) => {
+                    if (newFilter || newSortOptions) {
+                        this.mapSource.load().then((items) => {
                             $log.info('My filtered datasource', items);
-                            self.domain.currentReceivingInspectionGridResults = items;
-                            self.setRecordAfterSortOrFilterChanged();
+                            this.domain.currentReceivingInspectionGridResults = items;
+                            this.setRecordAfterSortOrFilterChanged();
                         });
                     } else {
-                        self.setRecordAfterSortOrFilterChanged();
+                        this.setRecordAfterSortOrFilterChanged();
                     }
                 }
             }
@@ -545,9 +539,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         };
         gridConfig.stateStoring = this.receivingInspectionGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.receivingInspectionGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
-
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(vari[0], this.refreshList.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(vari[0], this.pivotGridComponent));
         
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -571,14 +564,13 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
         gridConfig.onSelectionChanged = (e) => {
             if (e.selectedRowsData.length > 0) {
-                self.domain.allSelectedListRows = e.selectedRowsData;
-                self.domain.currentSelectedRI = e.selectedRowsData[0] ?? {};
-                self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(e.selectedRowsData[0]);
-                self.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
+                this.domain.allSelectedListRows = e.selectedRowsData;
+                this.domain.currentSelectedRI = e.selectedRowsData[0] ?? {};
+                this.domain.currentRIIndex = this.domain.currentReceivingInspectionGridResults.indexOf(e.selectedRowsData[0]);
+                this.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
             } else {
-                self.clearGridSelection();
+                this.clearGridSelection();
             }
-
         };
 
         return gridConfig;
@@ -609,7 +601,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         gridConfig.columnChooser = {
             "enabled": false
         };
-        // gridConfig.stateStoring = false;
+        
         gridConfig.height = 600;
         gridConfig.onContentReady = (e) => {
             $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
@@ -638,13 +630,13 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     this.formatDate(data.riRecord);
                     this.domain.riIdentRec = data;
                     if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                        // this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                        this.domain.riIdentRec.calculatedShelfLifeExpirationDate =  dateToFrmtDate(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
                     }
                     this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                 }
             });
         }
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord;
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord;
     }
 
     formatDate(riRecord) {
@@ -701,7 +693,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 } else if (data.automatedReceivers || data.notAutomatedReceiver) {
                     let message = "";
                     let automatedReceivers = data.automatedReceivers;
-                    if (!this.objectIsEmpty(automatedReceivers)) {
+                    if (!objectIsEmpty(automatedReceivers)) {
                         message = message + this.vari[0].FOLLOWING_RECEIVER_AUTOMATED + "\n";
                         for (let receiverNum in automatedReceivers) {
                             if (automatedReceivers[receiverNum] == "SKIP_LOT") {
@@ -719,7 +711,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     }
 
                     let notAutomatedReceiver = data.notAutomatedReceiver;
-                    if (!this.objectIsEmpty(notAutomatedReceiver)) {
+                    if (!objectIsEmpty(notAutomatedReceiver)) {
                         message = message + this.vari[0].FOLLOWING_RECEIVER_DID_NOT_AUTOMATE + "\n";
                         for (let receiverNum in notAutomatedReceiver) {
                             let tempMsg = receiverNum + ": " + this.getAutomationValidationError(notAutomatedReceiver[receiverNum]) + "\n";
@@ -728,7 +720,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     }
 
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK && !this.objectIsEmpty(automatedReceivers)) {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK && !objectIsEmpty(automatedReceivers)) {
                             //Change the status in the List or requery
                             this.loadRIListGrid(this.savedQuery);
                         }
@@ -844,8 +836,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         let columns = this.buildAdditionalGridColumns();
         this.pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
         this.pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
-        // this.pivotGridConfig = updatePivotGridConfig(this.domain.receivingInspectionListData, this.pivotGridContainer, this, this.gridConfigList, this.pivotGridGenericName, columns);
-        // this.pivotGridConfig.stateStoring = initGridStateStoring(this, this.pivotGridContainer, this.pivotGridGenericName);
         this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.domain.receivingInspectionListData, columns);
     }
 

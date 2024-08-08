@@ -91,6 +91,12 @@ export class DmWhereUsedService {
                 "alignment": 'center',
                 "dataField": 'attachBarName',
                 "caption":   lang['ATTACH_BAR_NAME']
+            },
+            {
+				"id":        'dmWhereUsedGrid13',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang['BUSINESS_UNIT']
             }
         ];
         return columns;

@@ -162,8 +162,8 @@ public class StgWorkOrderDAO extends BaseDAO{
         }else{
             sql.append("            and UL_SERIAL_NUMBER IS NULL \n");
         }
-        sql.append("            and UL_PART_NUMBER = :partNumber and WORK_ORDER = :workOrder \n");
-        sql.append("            and UL_PART_REV = :partRev and (R_STATUS = 'A' or R_STATUS = 'D')) as DOES_CONFIG_EXIST, \n");
+        sql.append("            and UL_PART_NUMBER = :partNumber \n");
+        sql.append("            and (R_STATUS = 'A' or R_STATUS = 'D')) as DOES_CONFIG_EXIST, \n");
         sql.append(" (select count(ULSN) from SN_BOM_UPPER ");
         sql.append("        where BUSINESS_UNIT = :businessUnit and UL_PART_NUMBER = :partNumber \n");
         sql.append("            and R_STATUS = 'A' and WORK_ORDER = :workOrder and UL_PART_REV = :partRev) as DOES_BOM_UPPER_EXIST, \n");

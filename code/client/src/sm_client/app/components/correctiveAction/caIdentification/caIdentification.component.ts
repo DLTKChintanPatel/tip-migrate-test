@@ -79,6 +79,8 @@ import { LocationWorkCenterRelDTO } from "src/sm_client/app/common/dataservice/d
 import { ItemMasterRequestDTO } from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
 import { DmWhereUsedRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model";
 import { DmWhereUsedDTO } from "src/sm_client/app/common/dataservice/dto/dmWhereUsedDTO.model";
+import { ValueChangedEvent } from "devextreme/ui/number_box";
+import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];
@@ -164,6 +166,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	newMaster: ExtendedCaLinkedDocuments;
 	linkNcLetter: any;
 	currentDateExtended?: string;
+	linkedDocTempPk?: number = -1;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
@@ -1203,7 +1206,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					coRecordParams.businessUnit = this.userData.businessUnit;
 					coRecordParams.dateExtendedComments = this.dateExtendedComments ? this.dateExtendedComments : "";
 					coRecordParams.modLinkNum = this.caRecord.modLinkNum;
-					coRecordParams.initialLinkedDocuments = this.caLinkedDocumentGridData.concat(this.caLinkedDocumentGridDataDeleteData);
+					coRecordParams.initialLinkedDocuments = this.getLinkedDocumentsToBeSaved();
 					coRecordParams.caLinkedDocumentModified = this.caLinkedDocToBeSaved;
 
 					let prevPn = coRecordParams.isCaUpdating ? this.caRecordOrig.caPn : null;
@@ -1345,6 +1348,16 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		//  else {
 		//     this.drawRedBorders();
 		// }
+	}
+
+	getLinkedDocumentsToBeSaved(): ExtendedCaLinkedDocuments[] {
+		return this.caLinkedDocumentGridData.concat(this.caLinkedDocumentGridDataDeleteData).map(linkedDoc => {
+			if(linkedDoc.caLinkedDocumentsPk < 0) {
+				linkedDoc.caLinkedDocumentsPk = 0;
+			}
+
+			return linkedDoc;
+		})
 	}
 
     validateRequiredFields(): Promise<boolean> {
@@ -1711,10 +1724,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             $log.info('onCellClick ', e);
 			if ( (e.data && e.data.businessUnit != this.userData.businessUnit)) {
                 e.component.columnOption("modLinkFrom", "allowEditing", false);
-				e.component.columnOption("modLinkNum", "allowEditing", false);
+				e.component.columnOption("modLinkSn", "allowEditing", false);
             } else {
                 e.component.columnOption("modLinkFrom", "allowEditing", true);
-				e.component.columnOption("modLinkNum", "allowEditing", true);
+				e.component.columnOption("modLinkSn", "allowEditing", true);
             }
             e.component.selectRows(e.key, false);
         };
@@ -3489,7 +3502,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	auditFindFormGridClickOK(rows): void {
 		if (rows && rows.length > 0) {
-			this.updateModLinkNumForFindForm(rows[0].amsn.toString(), rows[0].amsn.toString());
+			this.updateModLinkNumForFindForm(rows[0].amsn.toString(), rows[0].amsn);
 		}
 	}
 
@@ -3527,9 +3540,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				}
 			}
 			data.modLinkNum = modLinkNum;
-			if (data.modLinkFrom == "AM" || data.modLinkFrom == "FME" || data.modLinkFrom == "RSK" || data.modLinkFrom == "CM") {
-				data.modLinkSn = modLinkSn;
-			}
+			data.modLinkSn = modLinkSn;
 		});
 		this.dataModified();
 	}
@@ -4073,6 +4084,33 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         };
     }
 
+	onLinkedDocumentNumberChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
+		let sequenceNumber: number = parseInt(e.value);
+        let rowIndex: number = options.rowIndex;
+        this.setLinkedDocumentSequenceNumber(sequenceNumber, rowIndex);
+	}
+
+	setLinkedDocumentSequenceNumber(sequence: number, rowIndex: number): void {
+		let dataGrid = this.caLinkedDocumentGrid.getGridInstance();
+        let key = dataGrid.getKeyByRowIndex(rowIndex);
+        let index: number = this.caLinkedDocumentGridData.findIndex(row => row.caLinkedDocumentsPk === key.caLinkedDocumentsPk);
+
+		if (index > -1) {
+            this.caLinkedDocumentGrid.results[index].modLinkSn = sequence;
+			this.updateLinkedDocumentModificationDetails(this.caLinkedDocumentGrid.results[index]);
+        }
+	}
+
+	updateLinkedDocumentModificationDetails(modifiedRow: ExtendedCaLinkedDocuments) {
+		if (!this.caLinkedDocumentModified && !this.caLinkedDocumentSavedRow) {
+			this.caLinkedDocumentSavedRow = lodash.clone(modifiedRow);
+		}
+		this.caLinkedDocumentModified = true;
+		this.caLinkedDocumentModifiedRow = modifiedRow;
+		this.caLinkedDocToBeSaved = true;
+		this.dataModified();
+	}
+
 	isAssociatedPartFindFormEnable() {
 		return (this.caRecord.caStatus == 'NEW' || ((this.caRecord.caStatus == 'WA' || this.caRecord.caStatus == 'WCL' || this.caRecord.caStatus == 'CLS')
 			&& this.caType && this.caType.editAssocPartsWoReverse == 'T')) && this.domain.userHasEditAccess && this.domain.relatedCaTypeAllowsEdit;
@@ -4598,7 +4636,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
                 this.caLinkedDocumentModified &&
                 !this.isStatusViewOnly &&
-                this.caLinkedDocumentModifiedRow.modLinkNum && this.caLinkedDocumentModifiedRow.modLinkFrom);
+                this.caLinkedDocumentModifiedRow.modLinkSn && this.caLinkedDocumentModifiedRow.modLinkFrom);
         }
     }
 
@@ -4614,12 +4652,13 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         if (this.canCreateCaLinkedDocument()) {
             let dataGrid = this.caLinkedDocumentGrid.getGridInstance();
             let caLinkedDocument= {
-                "casn":         this.caRecord.casn,
-                "modLinkFrom":  null,
-                "modLinkSn":    0,
-                "modLinkNum":   null,
-                "ismaster":     'F',
-                "businessUnit": this.userData.businessUnit
+				"caLinkedDocumentsPk": 	this.getTempLinkedDocPk(),
+                "casn":         		this.caRecord.casn,
+                "modLinkFrom":  		null,
+                "modLinkSn":    		0,
+                "modLinkNum":   		null,
+                "ismaster":     		'F',
+                "businessUnit": 		this.userData.businessUnit
             };
             this.caLinkedDocumentGridData.push(caLinkedDocument);
             this.caLinkedDocumentModified = true;
@@ -4641,10 +4680,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     this.getNcLettersAndPromptUser();
                 } else {
                     this.linkNcLetter = false;
-                    let modLinkSn = this.parseSerialNumber(this.caLinkedDocumentModifiedRow.modLinkNum);
-                    if (this.caLinkedDocumentModifiedRow.modLinkFrom === "AM") {
-                        modLinkSn = this.caLinkedDocumentModifiedRow.modLinkNum;
-                    }
+                    let modLinkSn = this.caLinkedDocumentModifiedRow.modLinkSn;
+					
                     if ((modLinkSn !== null && this.caRecord.casn) || !this.caRecord.casn) {
                         this.caLinkedDocumentModified = false;
                         this.caLinkedDocumentModifiedRow = null;
@@ -5219,5 +5256,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	partNumberEdited(): void {
 		this.lookupPartNumber(false);
+	}
+
+	getTempLinkedDocPk(): number {
+		return this.linkedDocTempPk--;
 	}
 }
