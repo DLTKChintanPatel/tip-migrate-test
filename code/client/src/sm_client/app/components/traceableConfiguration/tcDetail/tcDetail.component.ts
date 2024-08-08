@@ -1231,6 +1231,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         return gridConfig;
     }
 
+    selectLowerRecordByIndex( index ): void {
+        let dataGrid = this.tcLowerLevelGrid.getGridInstance();
+        dataGrid.selectRowsByIndexes([index]);      
+    }
+
     getLowerLevelGridConfig ( lang ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcLowerLevelGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.tcDetailService.getLowerLevelGridColumns( lang, true /* this.gridCanEdit */, this.domain );
