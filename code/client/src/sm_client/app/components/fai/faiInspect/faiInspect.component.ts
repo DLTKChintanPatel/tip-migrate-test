@@ -905,6 +905,8 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                     } else {
                         this.updateDmWhereUsedList();
                         // copy to selectedRow
+                        this.domain.faiListData[this.domain.faiListIdx] = data;
+                        this.domain.gridResults[this.domain.faiListIdx] = data;
                         this.domain.selectedRow = lodash.cloneDeep(data);
                         this.domain.currentRecord = data;
                         this.changeSelectedRow();
