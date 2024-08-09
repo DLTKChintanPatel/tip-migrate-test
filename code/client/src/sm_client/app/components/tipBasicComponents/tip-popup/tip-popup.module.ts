@@ -3,6 +3,7 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { TipPopupComponent } from "./tip-popup.component";
 import { DxHtmlEditorModule } from "devextreme-angular";
+import { TipPopupUiElementsModule } from "../tip-popup-ui-elements/tip-popup-ui-elements.module";
 
 
 
@@ -11,6 +12,7 @@ import { DxHtmlEditorModule } from "devextreme-angular";
         CommonModule,
         FormsModule,
         DxHtmlEditorModule,
+        TipPopupUiElementsModule,
     ],
     declarations: [ TipPopupComponent ],
     exports: [
