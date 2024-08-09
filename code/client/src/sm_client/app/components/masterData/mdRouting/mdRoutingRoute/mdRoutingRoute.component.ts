@@ -3,7 +3,6 @@
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import lodash from "lodash";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
@@ -13,24 +12,22 @@ import BaseComponentController from "../../../baseComponent.controller";
 import { MdRoutingDomain } from "../mdRouting.domain";
 import { MassUpdateWorkOrderComponent } from "../mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.component";
 import { MdRoutingRouteService } from "./mdRoutingRoute.service";
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { MdRoutingCommonController } from '../mdRoutingCommon';
 
 @Component({
     selector: 'md-routing-route',
     templateUrl: './mdRoutingRoute.html',
 })
-export class MdRoutingRouteComponent extends BaseComponentController implements OnInit, OnDestroy{
+export class MdRoutingRouteComponent extends MdRoutingCommonController implements OnInit, OnDestroy{
     domain: MdRoutingDomain;
     mdRoutingRouteService: MdRoutingRouteService;
     angularDataService: AngularDataService;
-    routeCode: any;
-    historyRecord: any;
-    focusId: string;
-    oldRouteCode: any;
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent: MassUpdateWorkOrderComponent;
     isBUOracleERPIntegrated: boolean;
 
     constructor(mdRoutingRouteService : MdRoutingRouteService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("mdRoutingRoute", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
+        super("mdRoutingRoute", mdRoutingDomain,  tipSharedService);
         this.domain = mdRoutingDomain;
         // this.$stateParams = $stateParams;
            this.angularDataService = angularDataService;
@@ -41,12 +38,12 @@ export class MdRoutingRouteComponent extends BaseComponentController implements 
             this.isBUOracleERPIntegrated = data;
         }); 
         if ( this.domain.routingData ) {
-            this.routeCode = this.domain.routingData.routeCode;
-            if (this.routeCode) {
-                this.routeCode.dateModifiedValue = dateToFrmtDateDetailedWithoutAmPm(this.routeCode.dateModified);
+            this.domain.routeCode = this.domain.routingData.routeCode;
+            if (this.domain.routeCode) {
+                this.domain.routeCode.dateModifiedValue = dateToFrmtDateDetailedWithoutAmPm(this.domain.routeCode.dateModified);
             }
         } else {
-            this.routeCode = {};
+            this.domain.routeCode = {};
         }
 
         this.historyRecord = {};
@@ -79,13 +76,13 @@ export class MdRoutingRouteComponent extends BaseComponentController implements 
             } else {
             self.domain.screenIsViewOnly = false;
             }
-            self.routeCode = self.domain.routingData.routeCode;
-            self.routeCode.dateModifiedValue = dateToFrmtDateDetailedWithoutAmPm(self.routeCode.dateModified);
+            self.domain.routeCode = self.domain.routingData.routeCode;
+            self.domain.routeCode.dateModifiedValue = dateToFrmtDateDetailedWithoutAmPm(self.domain.routeCode.dateModified);
         });
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CREATE', () => {
-            self.routeCode = self.domain.routingData.routeCode;
-            self.routeCode.dateModifiedValue = dateToFrmtDateDetailedWithoutAmPm(self.routeCode.dateModified);
+            self.domain.routeCode = self.domain.routingData.routeCode;
+            self.domain.routeCode.dateModifiedValue = dateToFrmtDateDetailedWithoutAmPm(self.domain.routeCode.dateModified);
         });
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_SAVE', () => {
@@ -128,19 +125,42 @@ export class MdRoutingRouteComponent extends BaseComponentController implements 
         this.domain.isNew = false;
     }
 
-    validateRecord () {
-        if ( this.routeCode.routeCode ) {
-            if ( this.routeCode.routeNumber ) {
-                this.saveRecord();
-            } else {
-                this.warningMessage = this.vari[0].BLANK_ROUTE_NUMBER;
-                this.focusId = "routeNumber";
-                showModal("#generalRoutingRouteWarningModal");
-            }
-        } else {
-            this.warningMessage = this.vari[0].BLANK_ROUTE_CODE;
+    validateRoutingRecord() {
+        if (isNullOrEmpty(this.routeCode.routeCode)) {
+            this.warningMessage = this.getVariMessage('BLANK_ROUTE_CODE');
             this.focusId = "routeCode";
-            showModal("#generalRoutingRouteWarningModal");
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus();
+            });
+            return false;
+        }
+
+        if (isNullOrEmpty(this.routeCode.routeNumber)) {
+            this.warningMessage = this.getVariMessage('BLANK_ROUTE_NUMBER');
+            this.focusId = "routeNumber";
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus();
+            });
+            return false;
+        }
+
+        if (isNullOrEmpty(this.routeCode.hostOrganization)) {
+            this.warningMessage = "Please Enter Host organization";
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        if (isNullOrEmpty(this.routeCode.mrpRouteRev) && this.domain.fromHost) {
+            this.warningMessage = "Please Enter Host Mrp Route Revision";
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
+    }
+
+    saveRouting () {
+        if (this.validateRoutingRecord()) {
+            this.saveRecord();
         }
     }
 
@@ -159,51 +179,6 @@ export class MdRoutingRouteComponent extends BaseComponentController implements 
     routeWarnNo() {
         hideModal("#duplicateRoutingRouteWarningModal");
         this.doFocus();
-    }
-
-    saveRecord () {
-        let params = {
-            "businessUnit":   this.userData.businessUnit,
-            "isNew":          this.domain.newRecord,
-            "routeCode":      this.routeCode,
-            "operationSteps": this.domain.routingData.operationSteps,
-        };
-        this.oldRouteCode = lodash.cloneDeep(this.domain.routingData.routeCode); // for mass update
-        this.angularDataService.saveUpdateRouting( params ).pipe(map(response => response.body ))
-            .subscribe( data => {
-                $log.info( 'routingList: ', data );
-                if ( data.message ) {
-                    if ( data.message == "DUPLICATE_ROUTING" ) {
-                        this.warningMessage = this.vari[0].DUPLICATE_ROUTING;
-                        this.focusId = "routeCode";
-                        showModal("#generalRoutingRouteWarningModal");
-                    } else if ( data.message == "ROUTING_HISTORY_EXISTS" ) {
-                        this.warningMessage = this.vari[0].ROUTING_HISTORY_EXISTS;
-                        this.historyRecord = data.routeCode;
-                        this.focusId = "routeCode";
-                        showModal("#duplicateRoutingRouteWarningModal");
-                    } else {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        showModal("#generalRoutingRouteWarningModal");
-                    }
-                } else {
-                    //data.data.routeCode.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(data.data.routeCode.dateModified);
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.routingList.push( data.routeCode );
-                        this.domain.selectedRouting = data.routeCode;
-                        this.domain.selectedRoutingIndex = ( this.domain.routingList.length - 1 );
-                    } else {
-                        this.domain.routingList[this.domain.selectedRoutingIndex] = data.routeCode;
-                        this.domain.selectedRouting = data.routeCode;
-                    }
-                    this.domain.routingData = data;
-                    this.routeCode = data.routeCode;
-                    this.domain.newRecord = false;
-                    this.domain.recordEdited = false;
-                    this.routeCode.dateModifiedValue = dateToFrmtDateDetailedWithoutAmPm(this.routeCode.dateModified);
-                    this.openMassUpdate();
-                }
-            } );
     }
 
     usehistory () {
@@ -225,7 +200,7 @@ export class MdRoutingRouteComponent extends BaseComponentController implements 
                     this.domain.selectedRoutingIndex = ( this.domain.routingList.length - 1 );
 
                     this.domain.routingData = data;
-                    this.routeCode = data.routeCode;
+                    this.domain.routeCode = data.routeCode;
                     this.domain.newRecord = false;
                     this.domain.recordEdited = false;
                 }

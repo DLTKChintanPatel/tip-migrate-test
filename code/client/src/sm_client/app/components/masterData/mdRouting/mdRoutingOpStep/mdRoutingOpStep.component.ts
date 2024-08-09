@@ -22,18 +22,18 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { MassUpdateWorkOrderComponent } from './massUpdateWorkOrder/massUpdateWorkOrder.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { MdRoutingCommonController } from '../mdRoutingCommon';
 
 @Component({
     selector: 'md-routing-op-step',
     templateUrl: './mdRoutingOpStep.html',
 })
-export class MdRoutingOpStepComponent extends BaseComponentController implements OnInit, OnDestroy {
+export class MdRoutingOpStepComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
     domain: MdRoutingDomain;
     messageDialogBoxService: any;
     angularDataService: AngularDataService;
     mdRoutingOpStepService: MdRoutingOpStepService;
     operationCodes: any[];
-    opStepListGridData: any[];
     gridListContainer: string;
     opStepListGenericName: string;
     opRecordedEdited: boolean;
@@ -57,8 +57,6 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
     }
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent : MassUpdateWorkOrderComponent;
     opStepGridHelper: GridHelper;
-    selectedStepIndex: number;
-    selectedStep: any;
     selectedStepCopy: any;
     oldRouteCode: any;
     gridListConfig: TipGridConfig<any>;
@@ -66,7 +64,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
     opFindFormParams: any;
 
     constructor(mdRoutingOpStepService : MdRoutingOpStepService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent){
-        super("mdRoutingOpStep", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
+        super("mdRoutingOpStep", mdRoutingDomain,  tipSharedService);
         this.domain = mdRoutingDomain;
         // this.$stateParams = $stateParams;
         this.angularDataService = angularDataService;
@@ -386,45 +384,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
         }
 
         if (allowSave == true) {
-            let params = {
-                "businessUnit":   this.userData.businessUnit,
-                "isNew":          false,
-                "routeCode":      this.domain.routingData.routeCode,
-                "operationSteps": this.opStepListGridData
-            };
-            this.oldRouteCode = lodash.cloneDeep(this.domain.routingData.routeCode);
-            this.angularDataService.saveUpdateRouting(params).pipe(map(response => response.body ))
-                .subscribe(data => {
-                    $log.info('routingList: ', data);
-                    if (data.message) {
-                        this.warningMessage = data.message;
-                        showModal("#generalRoutingOpWarningModal");
-                    } else {
-                        if (this.domain.newRecord == true) {
-                            this.domain.routingList.push(data.routeCode);
-                            this.domain.selectedRouting = data.routeCode;
-                            this.domain.selectedRoutingIndex = (this.domain.routingList.length - 1);
-                        } else {
-                            this.domain.routingList[this.domain.selectedRoutingIndex] = data.routeCode;
-                            this.domain.selectedRouting = data.routeCode;
-                        }
-
-                        this.domain.routingData = data;
-                        this.opStepListGridData = data.operationSteps;
-                        this.domain.newRecord = false;
-                        this.domain.recordEdited = false;
-
-                        for (let j = 0; j < this.opStepListGridData.length; j++) {
-                            if (this.selectedStep.stepOrder == this.opStepListGridData[j].stepOrder) {
-                                this.selectedStepIndex = j;
-                            }
-                        }
-                        this.domain.applyOrCancelShow = false;
-                        this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
-                        this.fillOpCodeDesc();
-                        this.openMassUpdate();
-                    }
-                });
+            this.saveRoutingRecord();
         }
     }
 

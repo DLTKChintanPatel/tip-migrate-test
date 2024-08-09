@@ -30,6 +30,10 @@ export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType,
     isNew: boolean;
     userData: any;
     businessUnit: string;
+    mdPwAdmin: MdPwadmin;
+    fromHost: boolean = true;
+    routeCodeData: any;
+    routeCode: any;
 
     constructor () {
         super();
