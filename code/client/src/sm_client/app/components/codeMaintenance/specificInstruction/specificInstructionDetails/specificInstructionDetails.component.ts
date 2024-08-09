@@ -15,7 +15,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../comm
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { isNullOrEmpty } from '../../../../utils/objectUtils';
 import DevExpress from 'devextreme';
-import { addSingleCustomElementToEditor, getSummernoteEditorHtmlElement, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal } from '../../../../utils/htmlComponentUtils';
+import { addElementsToEditor, addSingleCustomElementToEditor, getSummernoteEditorHtmlElement, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal } from '../../../../utils/htmlComponentUtils';
 import { delay, map } from 'rxjs/operators';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -114,6 +114,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     opCodeCustomDataCalcGridLoaded: boolean;
 	summernoteOptions: any;
     elementRef: ElementRef;
+    dividedHtmlStrings: string[];
     @ViewChild('visibleAttachement') visibleAttachement: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAttachment') specificInstructionAttachment: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
@@ -931,11 +932,19 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.isSpecificInstructionCommentUpdated = false;
                         data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
                         this.firstLoad = true;
-                        this.specificInstructionRecord.specificInstruction = lodash.cloneDeep(data.memoHtml);
+                        this.specificInstructionRecord.specificInstruction = "";
+                        this.divideHtmlSegmentsBySpan(data.memoHtml);
                         this.domain.cancelDataModified(this);
                         return this.loadElements(instruction);
                     } );
             } else {
+                let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
+       
+                if(!parentSummernoteEditorElement) {
+                    parentSummernoteEditorElement = $('.note-editable')[0];
+                }
+
+                parentSummernoteEditorElement.innerHTML = '';
                 this.specificInstructionRecord.specificInstruction = '';
                 this.domain.cancelDataModified(this);
             }
@@ -957,6 +966,50 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.domain.isDataModified = false;
         
         }
+    }
+
+    divideHtmlSegmentsBySpan (html: string) {
+        this.dividedHtmlStrings = [];
+        let tempString: string = '';
+        let spanStack: number[] = [];
+        
+        for(let i = 0; i < html.length; i++) {
+            if(html[i] == '<') {
+                if((i+1)<html.length) {
+                    if(html[i+1] == '/') {
+                        if((i+2)<html.length && this.checkForSpanTag(html,i+2)) {
+                            spanStack.pop();
+                            i+=6;
+                            continue;
+                        }
+                    } else if(this.checkForSpanTag(html,i+1)) {
+                        spanStack.push(i);
+                    }
+                }
+            }
+
+            if(spanStack.length === 0) {
+                tempString += html[i];
+            } else {
+                if(!isNullOrEmpty(tempString)) {
+                    this.dividedHtmlStrings.push(tempString);
+                    tempString = '';
+                }
+            } 
+        }
+
+        if(!isNullOrEmpty(tempString)) {
+            this.dividedHtmlStrings.push(tempString);
+        }
+    }
+
+    checkForSpanTag (html: string, index: number): boolean {
+        if(html[index] =='s' && (index+1) < html.length && html[index+1] == 'p' && (index+2) < html.length 
+            && html[index+2] == 'a' && (index+3) < html.length && html[index+3] == 'n') {
+            return true;
+        }
+
+        return false;
     }
 
     updateSpecificInstructionText () {
@@ -1333,8 +1386,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         });
                         this.customDataCaptureView = data.elements;
                         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureView);
-                        this.buildCustomDataElements(false);
                     }
+                    this.buildCustomDataElements(false);
                     this.domain.cancelDataModified(this);
                 }
             });
@@ -1380,7 +1433,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if(!parentSummernoteEditorElement) {
                 parentSummernoteEditorElement = $('.note-editable')[0];
             }
-            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, fillElementId, true, this.angularDataService, this.renderer, this, "specificInstructions");
+            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, fillElementId, true, this.angularDataService, this.renderer, this, "specificInstructions", "#" + this.ngxSummerNote.nativeElement.id);
             //  html = `<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>`;
             //  if (isNaN(fillElementId)) {
             //      html = `<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>`;
@@ -1405,12 +1458,17 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             //preparing for paint all the segments freshly
             removeDataSegmentElementFromEditor(element.id, this.renderer);
         })
-        elementIdMap.forEach((value: string | number, key: string | number) => {
-            if(key != 0 ) {
-                let html = this.getDataSegmentHtml(isAuditTrail, value)
-                self.domain.cancelDataModified(self);
-            }
-        })
+
+        let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
+        // When the component loads for the first time, the elementRef property doesn't contain the reference to the summerNote element.
+        // In these types of cases we would use the jQuery and directly access the 'note-editable' class of the summerNote Element.
+        if(!parentSummernoteEditorElement) {
+            parentSummernoteEditorElement = $('.note-editable')[0];
+        }
+
+        parentSummernoteEditorElement.innerHTML = '';
+
+        addElementsToEditor(parentSummernoteEditorElement, this.customDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions", this.dividedHtmlStrings);
         
         this.domain.cancelDataModified(this);
     }
@@ -1697,7 +1755,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
             }
             let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
-            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "specificInstructions");
+            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "specificInstructions", "#" + this.ngxSummerNote.nativeElement.id);
             this.isSpecificInstructionCommentUpdated = true;
         } else {
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;

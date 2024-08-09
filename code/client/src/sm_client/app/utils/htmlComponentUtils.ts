@@ -2,6 +2,7 @@ import { ElementRef, Renderer2 } from "@angular/core";
 import { SfeTipQaUiElement } from "../components/shopFloorExecution/shopFloorExecution.types";
 import { AngularDataService } from "../common/dataservice/angularDataService.service";
 import lodash from 'lodash';
+import angular from "angular";
 
 export function makeModalResizableAndDraggable(selector: string | HTMLElement) {
     ($(selector as any).find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
@@ -130,7 +131,7 @@ export function removeDataSegmentElementFromEditor(id: string | number, renderer
 }
 
 export function addSingleCustomElementToEditor(parentSummernoteEditorElement: any, customElements: SfeTipQaUiElement[], elementId: string | number, newSegment: boolean, angularDataService: AngularDataService, renderer: Renderer2, parentScope: any,
-    screenName: string) {
+    screenName: string, parentSummernoteEditorElementId: string) {
     angularDataService.setSpecificInstructionScopeForRenderingDs(parentScope);
     let spanId: string = "" + elementId + "";
     if(newSegment) {
@@ -138,7 +139,8 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
         renderer.setAttribute(dsSpanElement, "id", spanId);
         renderer.setAttribute(dsSpanElement, "class", "customElement");
         renderer.setAttribute(dsSpanElement, "contenteditable", "false");
-        parentSummernoteEditorElement.appendChild(dsSpanElement);
+        const rng = $(parentSummernoteEditorElementId).summernote('editor.getLastRange');
+        const node = (rng as any).insertNode(dsSpanElement);
     }
     // let htmlCode = '<br><span id="element' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
     // parentScope.specificInstructionRecord.specificInstruction = parentScope.specificInstructionRecord.specificInstruction + htmlCode;
@@ -163,6 +165,54 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
 
     const breakLine = renderer.createElement("br");
     parentSummernoteEditorElement.appendChild(breakLine);
+}
+
+export function addElementsToEditor(parentSummernoteEditorElement: any, customElements: SfeTipQaUiElement[], angularDataService: AngularDataService, renderer: Renderer2, parentScope: any,
+    screenName: string, dividedHtmlStrings: string[]) {
+    angularDataService.setSpecificInstructionScopeForRenderingDs(parentScope);
+    let j=0;
+    
+    for(var i=0; i<dividedHtmlStrings.length; i++) {
+        const tempDiv = renderer.createElement('div');
+        renderer.setProperty(tempDiv, 'innerHTML', dividedHtmlStrings[i]);
+        while(tempDiv.childNodes.length != 0) {
+            const htmlnode = tempDiv.childNodes[0];
+            parentSummernoteEditorElement.appendChild(htmlnode);
+        }
+
+        if(j<customElements.length) {
+            let spanId: string = "" + customElements[j].id + "";
+            
+            let dsSpanElement = renderer.createElement('span');
+            renderer.setAttribute(dsSpanElement, "id", spanId);
+            renderer.setAttribute(dsSpanElement, "class", "customElement");
+            renderer.setAttribute(dsSpanElement, "contenteditable", "false");
+            
+            parentSummernoteEditorElement.appendChild(dsSpanElement);
+        
+           
+            let dsSpanElementInstance = document.getElementById(spanId);
+
+            const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
+            renderer.setAttribute(instWithDsElement, 'screen-name', screenName);
+            let cusArray = [];
+            cusArray.push(customElements[j]);
+            renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(cusArray));
+            renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
+            dsSpanElementInstance.appendChild(instWithDsElement);
+            renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
+                parentScope.deleteElement(event?.detail);
+            });
+
+            const breakLine = renderer.createElement("br");
+            parentSummernoteEditorElement.appendChild(breakLine);
+
+            j++;
+        }
+
+        const breakLine = renderer.createElement("br");
+        parentSummernoteEditorElement.appendChild(breakLine);
+    }
 }
 
 export function getSummernoteEditorHtmlElement(elementRef: ElementRef): any {

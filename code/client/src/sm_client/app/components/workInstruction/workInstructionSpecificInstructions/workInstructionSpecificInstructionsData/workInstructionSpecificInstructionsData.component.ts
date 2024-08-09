@@ -616,7 +616,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 customElements = this.customDataCaptureView.filter(element => element.elementId == fillElementId);
             }
             let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
-            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, fillElementId, true, this.angularDataService, this.renderer, this, "workInstructions");
+            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, fillElementId, true, this.angularDataService, this.renderer, this, "workInstructions", "#" + this.summernoteElementRef.nativeElement.id);
         }
         return html;
     }
@@ -1187,7 +1187,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
             }
             let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
-            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions");
+            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions", "#" + this.summernoteElementRef.nativeElement.id);
             this.domain.workInstructions.recordEdited = true;
             this.domain.workInstructions.textEdited = true;
         //     let htmlCode = '<br><span id="' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
