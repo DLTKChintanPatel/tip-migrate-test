@@ -5598,6 +5598,15 @@ public class InspectionService {
             } else {
                 ipCriteria.setWhoModified(userInfo.getLoginId());
             }
+
+            if (!"%".equals(ipCriteria.getPlanCode()) && !"F".equals(ipCriteria.getPlanCode()) && isNull(ipCriteria.getAql())) {
+                if (!isNull(ipSetup.getAqlDflt())) {
+                    ipCriteria.setAql(ipSetup.getAqlDflt());
+                } else {
+                    ipCriteria.setAql(BigDecimal.valueOf(0));
+                }
+            }
+
             if(request.isIsCreating()){
                 if (ipCriteria.getOperationCode() == null) {
                     ipCriteria.setOperationCode("");    //Not nullable column and legacy also supports the same by populating an empty string
@@ -5933,6 +5942,14 @@ public class InspectionService {
 
             ipCommonCriteria.setCritDate(now);
             ipCommonCriteria.setWhoModified(userInfo.getLoginId());
+
+            if (!"%".equals(ipCommonCriteria.getPlanCode()) && !"F".equals(ipCommonCriteria.getPlanCode()) && isNull(ipCommonCriteria.getAql())) {
+                if (!isNull(ipSetup.getAqlDflt())) {
+                    ipCommonCriteria.setAql(ipSetup.getAqlDflt());
+                } else {
+                    ipCommonCriteria.setAql(BigDecimal.valueOf(0));
+                }
+            }
 
 //            if (request.isIsCreating()) {
 //                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList());

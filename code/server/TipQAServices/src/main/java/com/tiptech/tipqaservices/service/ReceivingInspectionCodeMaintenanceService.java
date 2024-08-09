@@ -493,6 +493,14 @@ public class ReceivingInspectionCodeMaintenanceService {
                 }
             }
 
+            if (!"%".equals(riCriteria.getPlanCode()) && !"F".equals(riCriteria.getPlanCode()) && isNull(riCriteria.getAql())) {
+                if (!isNull(riSetup.getAqlDflt())) {
+                    riCriteria.setAql(riSetup.getAqlDflt());
+                } else {
+                    riCriteria.setAql(BigDecimal.valueOf(0));
+                }
+            }
+
             if(request.isIsCreating() || request.isIsReactivating()){
                 riCommCritDAO.saveRiCommonCriteriaAndHist(riCriteria, true, request.getRequiredToolsList(), instMtsnHist);
             } else if(request.isIsUpdating() || request.isIsReactivating()){
@@ -632,7 +640,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         } else if(request.isIsUpdating()) {
             if (requestData.getRiCriteriaPk() > 0) {
                 riCriteria = riCriteriaDAO.getRiSpecCriteria(requestData.getCritCode(), requestData.getBusinessUnit(), requestData.getRiCriteriaPk());
-        } else {
+            } else {
                 riCriteria = riCriteriaDAO.getRiSpecCriteriaByRequest(requestData);
             }
             if(!isNull(riCriteria)){
@@ -768,6 +776,15 @@ public class ReceivingInspectionCodeMaintenanceService {
             } else {
                 riCriteria.setWhoModified(userInfo.getLoginId());
             }
+
+            if (!"%".equals(riCriteria.getPlanCode()) && !"F".equals(riCriteria.getPlanCode()) && isNull(riCriteria.getAql())) {
+                if (!isNull(riSetup.getAqlDflt())) {
+                    riCriteria.setAql(riSetup.getAqlDflt());
+                } else {
+                    riCriteria.setAql(BigDecimal.valueOf(0));
+                }
+            }
+
             if(request.isIsCreating()){
                 riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, true, request.getRequiredToolsList());
             }
