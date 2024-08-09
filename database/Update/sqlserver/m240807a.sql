@@ -74,25 +74,25 @@ BEGIN
                 ELSE 'src.' + @critTaskSerialColumn 
             END + ' AS CRIT_TASK_SERIAL, ' + 
             CASE 
-                WHEN @paramTypeCodeValue IS NOT NULL THEN '''' + @paramTypeCodeValue + ''''
+                WHEN @paramTypeCodeValue IS NOT NULL THEN '''' + @paramTypeCodeValue + '''' 
                 WHEN @paramTypeCodeColumn IS NOT NULL THEN 'src.' +  @paramTypeCodeColumn 
-                ELSE 'NULL'
+                ELSE 'NULL' 
             END + ' AS PARAM_TYPE_CODE, ' + 
             CASE 
                 WHEN @seqSuppNumColumn IS NULL THEN 'NULL' 
-                ELSE 'src.' + @seqSuppNumColumn
+                ELSE 'src.' + @seqSuppNumColumn 
             END + ' AS SEQ_SUPP_NUM, ' + 
             CASE 
                 WHEN @operationCodeColumn IS NULL THEN 'NULL' 
-                ELSE 'src.' + @operationCodeColumn
+                ELSE 'src.' + @operationCodeColumn 
             END + ' AS OPERATION_CODE, ' + 
             CASE 
                 WHEN @planNumberColumn IS NULL THEN 'NULL' 
-                WHEN @joinTable IS NOT NULL THEN 'src2.' + @planNumberColumn
+                WHEN @joinTable IS NOT NULL THEN 'src2.' + @planNumberColumn 
             END + ' AS PLAN_NUMBER, ' + 
             CASE 
                 WHEN @planRevisionColumn IS NULL THEN 'NULL' 
-                WHEN @joinTable IS NOT NULL THEN 'src2.' + @planRevisionColumn
+                WHEN @joinTable IS NOT NULL THEN 'src2.' + @planRevisionColumn 
             END + ' AS PLAN_REVISION, 
             ROW_NUMBER() OVER (
                 PARTITION BY grp.AT_SN, grp.BUSINESS_UNIT 
@@ -100,10 +100,10 @@ BEGIN
             ) AS ROW_NUM 
         FROM ' + @sourceTable + ' src ' + 
         CASE 
-            WHEN @joinTable IS NULL THEN ''
+            WHEN @joinTable IS NULL THEN '' 
             ELSE 'JOIN ' + @joinTable + ' src2 
                 ON src.' + @joinColumn + ' = src2.' + @joinColumn + ' 
-                AND src.BUSINESS_UNIT = src2.BUSINESS_UNIT '
+                AND src.BUSINESS_UNIT = src2.BUSINESS_UNIT ' 
         END + 
         'JOIN ' + @grpTable + ' grp 
         ON grp.ATTACHMENT_GRP = src.' + @attchmentGrpColumn + ' 
@@ -116,19 +116,19 @@ BEGIN
             AND crit.DMSN > 0 
         WHERE ' + 
         CASE 
-            WHEN @appliesTo IS NULL THEN '1 = 1 '
-            WHEN @joinTable IS NOT NULL THEN 'src2.' + @appliesTo + ' = ''T'' '
-            ELSE 'src.' + @appliesTo + ' = ''T'' '
+            WHEN @appliesTo IS NULL THEN '1 = 1 ' 
+            WHEN @joinTable IS NOT NULL THEN 'src2.' + @appliesTo + ' = ''T'' ' 
+            ELSE 'src.' + @appliesTo + ' = ''T'' ' 
         END + 
         CASE 
-            WHEN @revisionColumn IS NULL THEN ''
+            WHEN @revisionColumn IS NULL THEN '' 
             ELSE 'AND src.' + @revisionColumn + '= 
                 (SELECT MAX(subSrc.' + @revisionColumn + ') 
                 FROM '+ @sourceTable + ' subSrc 
                 WHERE subSrc.BUSINESS_UNIT = src.BUSINESS_UNIT ' + 
                 CASE 
-                    WHEN @uniqueColumn IS NULL THEN ') '
-                    ELSE 'AND subSrc.' + @uniqueColumn + '= src.' + @uniqueColumn + ') '
+                    WHEN @uniqueColumn IS NULL THEN ') ' 
+                    ELSE 'AND subSrc.' + @uniqueColumn + '= src.' + @uniqueColumn + ') ' 
                 END
         END + '
     ) AS source 
@@ -535,11 +535,11 @@ BEGIN
         @sourceTable = 'IP_SETUP', 
         @attchmentGrpColumn = 'ATTACHMENT_GRP', 
         @dateRevisedColumn = 'REVISION_DATE', 
-        @revisedByColumn = 'REVISED_BY',
+        @revisedByColumn = 'REVISED_BY', 
         @paramTypeCodeValue = 'IP Global', 
         @revisionColumn = 'IPSETUP_SN';
 
-    -- IP > Specific Criteria > Criteria Instructions
+    -- IP > Default/Specific Criteria > Criteria Instructions
     EXECUTE backfillDmWhereUsed 
         @attachmentModule = 'IP', 
         @whereUsedModule = 'IP', 
@@ -550,7 +550,7 @@ BEGIN
         @revisedByColumn = 'WHO_MODIFIED', 
         @critTaskSerialColumn = 'CRIT_CODE';
 
-    -- IP > Specific Criteria > DM Template Toolbar
+    -- IP > Default/Specific Criteria > DM Template Toolbar
     EXECUTE backfillDmWhereUsed 
         @attachmentModule = 'IP', 
         @whereUsedModule = 'IP', 
@@ -583,7 +583,7 @@ BEGIN
         @revisedByColumn = 'WHO_MODIFIED', 
         @critTaskSerialColumn = 'CRIT_CODE';
 
-    -- IP > In-Process Inspection> Inspection > Instructions
+    -- IP > In-Process Inspection > Inspection > Instructions
     EXECUTE backfillDmWhereUsed 
         @attachmentModule = 'IP', 
         @whereUsedModule = 'IP', 
@@ -598,7 +598,7 @@ BEGIN
         @joinTable = 'IP_RECORD', 
         @joinColumn = 'IPSN';
 
-    -- IP > In-Process Inspection> Inspection > Result Remarks
+    -- IP > In-Process Inspection > Inspection > Result Remarks
     EXECUTE backfillDmWhereUsed 
         @attachmentModule = 'IP', 
         @whereUsedModule = 'IP', 
@@ -613,7 +613,7 @@ BEGIN
         @joinTable = 'IP_RECORD', 
         @joinColumn = 'IPSN';
 
-    -- IP > In-Process Inspection> Result > Inspector Remarks
+    -- IP > In-Process Inspection > Result > Inspector Remarks
     EXECUTE backfillDmWhereUsed 
         @attachmentModule = 'IP', 
         @whereUsedModule = 'IP', 
@@ -621,7 +621,7 @@ BEGIN
         @sourceTable = 'IP_RECORD', 
         @attchmentGrpColumn = 'ATTACHMENT_GRP', 
         @dateRevisedColumn = 'DATE_MODIFIED', 
-        @revisedByColumn = 'WHO_MODIFIED',
+        @revisedByColumn = 'WHO_MODIFIED', 
         @partAssetNumColumn = 'PART_NUMBER', 
         @seqSuppNumColumn = 'IPSN';
 
@@ -633,7 +633,7 @@ BEGIN
         @sourceTable = 'IP_FIRST_RECEIPT', 
         @attchmentGrpColumn = 'FAI_SCOPE_ATTACH_GRP', 
         @dateRevisedColumn = 'DATE_MODIFIED', 
-        @revisedByColumn = 'WHO_MODIFIED',
+        @revisedByColumn = 'WHO_MODIFIED', 
         @partAssetNumColumn = 'PART_NUMBER', 
         @seqSuppNumColumn = 'IPSN';
     
@@ -891,7 +891,7 @@ BEGIN
         @attchmentGrpColumn = 'ATTACHMENT_GRP', 
         @dateRevisedColumn = 'REVISION_DATE', 
         @revisedByColumn = 'REVISED_BY', 
-        @paramTypeCodeValue = 'SPC',
+        @paramTypeCodeValue = 'SPC', 
         @revisionColumn = 'SPCSETUP_SN';
     
     -- SN > SN Parameters > Comments
