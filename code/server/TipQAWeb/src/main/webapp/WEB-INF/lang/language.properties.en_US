@@ -11890,3 +11890,4 @@ OPERATION_METHOD_NORMAL_MANUFACTURING = N - Normal Manufacturing
 OPERATION_METHOD_PARENT_OPERATION = P - Parent Operation
 RI_CRIT_EXIST = A duplicate active or inactive Criteria record with a matching header already exists in the database.
 ALLOW_EDIT_OF_TASK_PLANNING_DISPOSITION_TASK_INSTRUCTIONS=Allow edit of Task Planning Disposition Task Instructions
+ASSET_NUMBER_IS_DUE_FOR_CAL_AND_OR_PM=The Asset Number entered is due for Calibration and/or Preventive Maintenance.
