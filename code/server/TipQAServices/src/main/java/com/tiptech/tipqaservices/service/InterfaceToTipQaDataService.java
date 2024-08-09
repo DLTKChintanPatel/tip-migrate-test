@@ -10499,13 +10499,14 @@ stgSpecificCriteria.getSiteCode() : null,
     }
 
     GtMaster populateGtMasterRecord(StgGageMaster stgGageMaster, GtMaster gtMaster, String loginid,
-                                    Date now, AgentInfoDTO agentInfo) throws Exception {
+                                    Date now, AgentInfoDTO agentInfo, long logId) throws Exception {
         Set<String> names = new HashSet<>();
         names.add("gtMasterPk");
         names.add("toolNum");
         names.add("businessUnit");
         String[] propertiesToIgnore = names.toArray(new String[0]);
-        copyProperties(stgGageMaster, gtMaster, propertiesToIgnore);
+        applyOverwriteSettings(logId, agentInfo, stgGageMaster, gtMaster, false,
+                new HashMap<>(), propertiesToIgnore);
         timeZoneConvertService.convertTimeZoneForGtMaster(gtMaster, getInterfaceTimeZoneId(agentInfo));
         if("D".equals(stgGageMaster.getTransType())) {
             gtMaster.setRStatus("I");
@@ -10527,12 +10528,12 @@ stgSpecificCriteria.getSiteCode() : null,
         return gtMaster;
     }
 
-    GtMaster setGtMasterObject(StgGageMaster stgGageMaster, GtMaster gtMaster, AgentInfoDTO agentInfo) throws Exception {
+    GtMaster setGtMasterObject(StgGageMaster stgGageMaster, GtMaster gtMaster, AgentInfoDTO agentInfo, long logId) throws Exception {
         Long gtMasterPk = gtMaster.getGtMasterPk();
         String loginid = EnumTypes.LOG_MESSAGE.SYSTEM.getValue();
         Date now = dateUtils.getCurrentUTCDate();
         if (gtMasterPk != null && gtMasterPk > 0) {
-            gtMaster = populateGtMasterRecord(stgGageMaster, gtMaster, loginid, now, agentInfo);
+            gtMaster = populateGtMasterRecord(stgGageMaster, gtMaster, loginid, now, agentInfo, logId);
         } else {
             gtMaster = new GtMaster();
             gtMaster = populateNewGtMasterRecord(stgGageMaster, gtMaster, loginid, now, agentInfo);
@@ -10659,14 +10660,14 @@ stgSpecificCriteria.getSiteCode() : null,
         }
     }
 
-    private GtMaster saveGtMaster(StgGageMaster stgGageMaster, AgentInfoDTO agentInfo) throws Exception {
+    private GtMaster saveGtMaster(StgGageMaster stgGageMaster, AgentInfoDTO agentInfo, long logId) throws Exception {
         GtMaster gtMaster = gtMasterDAO.getGtMaster(agentInfo.getBusinessUnit(), stgGageMaster.getToolNum());
         if (gtMaster == null) {
             gtMaster = new GtMaster();
 
         }
         populateOtherRelatedTablesOfGtMaster(stgGageMaster);
-        gtMaster = setGtMasterObject(stgGageMaster, gtMaster, agentInfo);
+        gtMaster = setGtMasterObject(stgGageMaster, gtMaster, agentInfo, logId);
 
         return gtMaster;
     }
@@ -10682,7 +10683,7 @@ stgSpecificCriteria.getSiteCode() : null,
                         logs, logId);
                 return;
             }
-            saveGtMaster(stgGtMaster, agentInfo);
+            saveGtMaster(stgGtMaster, agentInfo, logId);
         } catch (Exception e) {
             errorMessage = processErrorInAgentOperation(e.getMessage(), e, "processStgGageItem", agentInfo, logs,
                     logId);
