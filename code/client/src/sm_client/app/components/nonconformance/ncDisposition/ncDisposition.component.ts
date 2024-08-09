@@ -987,7 +987,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "NC_DESC"
+                "helpdoc_key":             "NC_DESC",
+                "width":                   "col-xs-12 col-sm-6 col-md-6"
             }
         ];
         this.popupView = [
