@@ -311,7 +311,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   }
 
   private loadMemoText(data, attachment, businessUnit) {
-    let value = (data.hasOwnProperty(attachment.memoMtsn)) ? data[attachment.memoMtsn] : 0;
+    let value = data && data.hasOwnProperty(attachment.memoMtsn) ? data[attachment.memoMtsn] : 0;
     if (value == 0) {
       attachment.memoText = "";
     } else {
