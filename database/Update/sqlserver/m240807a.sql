@@ -170,7 +170,7 @@ BEGIN
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-    DELETE FROM DM_WHERE_USED WHERE MODULE_CODE IN ('G', 'APQ', 'CM', 'DM', 'IP', 'NC', 'SN', 'CA');
+    DELETE FROM DM_WHERE_USED WHERE MODULE_CODE IN ('G', 'APQ', 'CM', 'DM', 'IP', 'NC', 'SN', 'CA', 'RSK', 'FME', 'CH');
 
     SET @ex = dbo.columnExists('DM_WHERE_USED', 'WHERE_USED_MODULE');
     IF @ex < 1
@@ -998,6 +998,200 @@ BEGIN
         @joinTable = 'SN_SPEC_INSTRUCTIONS_EXT', 
         @joinColumn = 'SN_SPEC_INSTRUCTIONS_PK', 
         @useSrcTableForPartNum = 'Y';
+
+    -- RSK > Risk Management > Processing > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'RSK', 
+        @whereUsedModule = 'RSK', 
+        @attachBarName = 'Processing Comments', 
+        @sourceTable = 'RSK_RECORD', 
+        @attchmentGrpColumn = 'PROCESSING_ATTACH_GRP', 
+        @partAssetNumColumn = 'RSK_PN', 
+        @seqSuppNumColumn = 'RSKSN',
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED';
+
+    -- RSK > Risk Management > Approval > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'RSK', 
+        @whereUsedModule = 'RSK', 
+        @attachBarName = 'Approval Comments', 
+        @sourceTable = 'RSK_RECORD', 
+        @attchmentGrpColumn = 'ATTACH_GRP_APPR', 
+        @partAssetNumColumn = 'RSK_PN', 
+        @seqSuppNumColumn = 'RSKSN',
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED'; 
+
+    -- RSK > Risk Management > Closure > Closure Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'RSK', 
+        @whereUsedModule = 'RSK', 
+        @attachBarName = 'Closure Comments', 
+        @sourceTable = 'RSK_RECORD', 
+        @attchmentGrpColumn = 'CLOSURE_ATTACHMENT_GRP', 
+        @partAssetNumColumn = 'RSK_PN', 
+        @seqSuppNumColumn = 'RSKSN',
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED';
+
+    -- RSK > RSK Type > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'RSK', 
+        @whereUsedModule = 'RSK', 
+        @attachBarName = 'Type Comments', 
+        @sourceTable = 'RSK_TYPE', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED',
+        @paramTypeCodeColumn = 'TYPE'
+
+    -- FME > Failure Mode & Effects  > Processing > Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'FME', 
+        @whereUsedModule = 'FME', 
+        @attachBarName = 'Processing Comments', 
+        @sourceTable = 'FME_RECORD', 
+        @attchmentGrpColumn = 'PROCESSING_ATTACH_GRP', 
+        @partAssetNumColumn = 'FME_PN', 
+        @seqSuppNumColumn = 'FMESN',
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED';
+            
+    -- FME > Failure Mode & Effects > Approval > Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'FME', 
+        @whereUsedModule = 'FME', 
+        @attachBarName = 'Approval Comments', 
+        @sourceTable = 'FME_RECORD', 
+        @attchmentGrpColumn = 'ATTACH_GRP_APPR', 
+        @partAssetNumColumn = 'FME_PN', 
+        @seqSuppNumColumn = 'FMESN',
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED'; 
+    
+    --FME > Failure Mode & Effects > Closure > Closure Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'FME', 
+        @whereUsedModule = 'FME', 
+        @attachBarName = 'Closure Comments', 
+        @sourceTable = 'FME_RECORD', 
+        @attchmentGrpColumn = 'CLOSURE_ATTACHMENT_GRP', 
+        @partAssetNumColumn = 'FME_PN', 
+        @seqSuppNumColumn = 'FMESN',
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED';
+        
+    -- FME > FME Type > Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'FME', 
+        @whereUsedModule = 'FME', 
+        @attachBarName = 'Type Comments', 
+        @sourceTable = 'FME_TYPE', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED',
+        @paramTypeCodeColumn = 'TYPE';
+
+    -- CH > Process> Complaint Handling > Product/Complaint > Product/Complaint Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CH', 
+        @whereUsedModule = 'CH', 
+        @attachBarName = 'Product/Complaint Comments', 
+        @sourceTable = 'CH_PRODUCT', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @seqSuppNumColumn = 'CHSN',
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED';
+
+    -- CH> Process> Complaint Handling > Product/Complaint > Event / Problem Description
+    EXECUTE backfillDmWhereUsed  
+        @attachmentModule = 'CH', 
+        @whereUsedModule = 'CH', 
+        @attachBarName = 'Event / Problem Description', 
+        @sourceTable = 'CH_COMPLAINT', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @seqSuppNumColumn = 'CHSN',
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED';  
+
+    -- CH> Process> Complaint Handling > Evaluation > Comments
+    EXECUTE backfillDmWhereUsed  
+        @attachmentModule = 'CH', 
+        @whereUsedModule = 'CH', 
+        @attachBarName = 'Evaluation Comments', 
+        @sourceTable = 'CH_EVALUATION', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @seqSuppNumColumn = 'CHSN',
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED'; 
+
+    -- CH> Process> Complaint Handling > Cause/Corrective Action > Corrective Action Description
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CH', 
+        @whereUsedModule = 'CH', 
+        @attachBarName = 'Corrective Action Description', 
+        @sourceTable = 'CH_CCA', 
+        @attchmentGrpColumn = 'ATTACH_GRP_CORR', 
+        @seqSuppNumColumn = 'CHSN',
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED'; 
+
+     -- CH> Process> Complaint Handling > Cause/Corrective Action > Preventive Action Description
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CH', 
+        @whereUsedModule = 'CH', 
+        @attachBarName = 'Preventive Action Description', 
+        @sourceTable = 'CH_CCA', 
+        @attchmentGrpColumn = 'ATTACH_GRP_PREV', 
+        @seqSuppNumColumn = 'CHSN',
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED'; 
+
+    -- CH> Process> Complaint Handling > Cause/Corrective Action > Cause Description
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CH', 
+        @whereUsedModule = 'CH', 
+        @attachBarName = 'Cause Description', 
+        @sourceTable = 'CH_CCA', 
+        @attchmentGrpColumn = 'ATTACH_GRP_CAUSE', 
+        @seqSuppNumColumn = 'CHSN',
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED'; 
+    
+    -- CH> Process> Complaint Handling > Approval > Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CH', 
+        @whereUsedModule = 'CH', 
+        @attachBarName = 'Approval Comments', 
+        @sourceTable = 'CH_IDENTIFICATION', 
+        @attchmentGrpColumn = 'ATTACH_GRP_APPR', 
+        @seqSuppNumColumn = 'CHSN',
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED'; 
+    
+    -- CH> Process> Complaint Handling > Closure > Closure Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CH', 
+        @whereUsedModule = 'CH', 
+        @attachBarName = 'Closure Comments', 
+        @sourceTable = 'CH_CLOSURE', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @seqSuppNumColumn = 'CHSN',
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED'; 
+    
+    -- CH > CH Type > Comments > Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CH', 
+        @whereUsedModule = 'CH', 
+        @attachBarName = 'Type Comments', 
+        @sourceTable = 'CH_TYPE', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_REVISED', 
+        @revisedByColumn = 'WHO_MODIFIED',
+        @paramTypeCodeColumn = 'CH_TYPE';
+
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
