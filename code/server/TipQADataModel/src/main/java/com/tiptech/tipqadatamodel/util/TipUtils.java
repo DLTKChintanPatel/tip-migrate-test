@@ -200,12 +200,4 @@ public final class TipUtils {
             return null;
         }
     }
-
-    public static String convertCharacterToString(Character c) {
-        try {
-            return String.valueOf(c);
-        } catch (Exception e) {
-            return null;
-        }
-    }
 }
