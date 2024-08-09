@@ -557,6 +557,22 @@ input[type="button"].btn-block {
   margin-bottom: 10px !important;
 }
 
+.tip-pop-up-box-1 {
+  width: 80px !important;
+}
+
+.tip-pop-up-box-2 {
+  width: 120px !important;
+}
+
+.tip-pop-up-box-3 {
+  width: 300px !important;
+}
+
+.tip-pop-up-box-4 {
+  width: 400px !important;
+}
+
 .modal.fade .modal-dialog {
   -webkit-transform: translate(0, -25%);
   -ms-transform: translate(0, -25%);
@@ -4708,9 +4724,9 @@ span.left-menu-icon {
 
 // }
 
-.tip-popup-icon-position-1 {
+.tip-pop-up-icon-position-1 {
   left: calc(10% - 170px) !important;
-  line-height: 24px;
+  line-height: 31px;
 }
 
 .icon-position-1 {

@@ -69,6 +69,7 @@ import { copyLinkToClipboard } from '../../utils/clipboardUtils';
 import { ncIdentificationState } from './ncIdentification/ncIdentification.state';
 import { ClipboardLinkParamsType } from '../../utils/utilTypes';
 import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
+import { TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -240,6 +241,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
     @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
         this.domain.popup5WhyComponent.componentSetter(element);
+    }
+    @ViewChild(TipPopupComponent) set tipPopupInit(element: TipPopupComponent) {
+        this.domain.tipPopupComponent.componentSetter(element);
     }
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,

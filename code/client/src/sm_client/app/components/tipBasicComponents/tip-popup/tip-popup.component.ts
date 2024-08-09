@@ -1,5 +1,5 @@
 
-import { AfterViewInit, Component, OnInit, ViewChild, Input, EventEmitter, Output } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectorRef, AfterViewInit, ViewChildren, QueryList } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -8,6 +8,10 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
+import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { TipQaUiComponent } from '../tip-qa-ui/tip-qa-ui.component';
+import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
+import lodash from 'lodash';
 
 @Component({
     selector: 'tip-popup',
@@ -19,7 +23,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     angularDataService: AngularDataService;
     userData: any;
     name: string;
-    popupData: any;
+    currentPopupData: any;
+    currentPopupInfo: TipPopupUiElement;
     screenIsViewOnly: boolean = false;
     popupId: number;
     popupView: TipPopupUiElement[];
@@ -30,8 +35,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     isPreview: boolean;
     isRequired: boolean;
     dataEdited: boolean;
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
-    constructor(public tipPopupService: TipPopupService, public tipSharedService: TipSharedService) {   
+    constructor(public tipPopupService: TipPopupService, public tipSharedService: TipSharedService, public changeDetector: ChangeDetectorRef) {   
         this.angularDataService = tipSharedService.angularDataService;
         this.name = 'tipPopup';
     }
@@ -39,11 +45,20 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     ngOnInit(): void {
         this.userData = this.angularDataService.getUser().getUserData();
         this.screenIsViewOnly = false;
+        this.currentPopupInfo = { 
+            "data": [],
+            "popupId": 0,
+            "popupTitle": "",
+            "model": "",
+            "moduleType": "",
+            "auditTrail": false,
+        };
+        this.currentPopupData = {};
         this.initialize();
     }
-    
-    ngAfterViewInit(): void {
-        this.popupData = this.popupView.find((element) => element.popupId === this.popupId);
+
+    ngAfterViewInit() {
+        this.updateViews();
     }
 
     clickPopupOkFunction() {
@@ -54,7 +69,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             this.tipPopupService.saveTipPopupData(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
-                }  {
+                } else {
                     hideModal('#tipPopupModal');
                 }
             });
@@ -66,8 +81,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             popupId: this.popupId,
             moduleType: this.moduleType,
         };
-        // popupParams[this.popupData.model] = {};
-
+        let params = lodash.cloneDeep(this.currentPopupData);
+        popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, this.currentPopupInfo.data)];
         return popupParams;
     }
 
@@ -89,7 +104,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
-                // this.popupData = data.popUPList[0]? data.popUPList[0] : {};
+                this.currentPopupData = data[this.currentPopupInfo.model] ? data[this.currentPopupInfo.model][0] : {};
+                this.updateViews();
             }
         });
     }
@@ -104,6 +120,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.letterOrd = params.letter ? params.letter.charCodeAt(0) : 0;
         this.isPreview = params.isPreview;
         this.isRequired = params.isRequired;
+        this.currentPopupInfo = this.popupView.find((element) => element.popupId === this.popupId);
         if (!this.isPreview) {
             this.getPopupData();
         }
@@ -129,34 +146,256 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         // });
     }
 
+    updateViews(): void {
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.currentPopupInfo.data);
+        this.updateUiElementDataSource();
+    }
+
+    updateUiElementDataSource(): void {
+        let combinedArrayOfAllSection = [this.currentPopupInfo.data];
+        uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
+    }
+
     initialize() {
         this.popupView = [
             {
-                "popupId": 12,
-                "popupTitle": "NC_CA_POPUP_1",
+                "popupId": 11,
+                "popupTitle": "NC_CA_POPUP",
                 "model": "ncCaPopupList",
                 "moduleType": "NC",
                 "auditTrail": false,
                 "data": [
                     {
-                        "id":                      "",
-                        "elementType":             "",
-                        "displayLabelID":          "",
-                        "cssClass":                "",
+                        "id":             "ncCaLine",
+                        "elementType":    "tippopupinput",
+                        "displayLabelID": "LINE",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSource":     this.currentPopupData,
+                        "dataSourceName": "currentPopupData",
+                        "bindValue":      "ncLetter",
+                        "ngChangeEvent":           this.dataModified.bind(this),
+                        "helpdoc_key":    "LETTER",
+                        "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
+                        "cssClassLabel":             "col-sm-3",
+                        "cssClassParent":      "col-sm-12 tip-pop-up-parent-div form-inline",
+                    },
+                    {
+                        "id":                      "ncCaEffectivity",
+                        "elementType":             "tippopupinput",
+                        "displayLabelID":          "EFFECTIVITY",
                         "isVisible":               true,
                         "isReadOnly":              false,
-                        "isRequired":              true,
+                        "dataSource":              this.currentPopupData,
+                        "dataSourceName":          "currentPopupData",
+                        "bindValue":               "effectivity",
+                        "isDrilldown":             true,
+                        "ngChangeEvent":           this.dataModified.bind(this),
+                        "helpdoc_key":             "EFFECTIVITY",
+                        "cssClass":             "col-sm-1 tip-pop-up-box-3 form-control",
+                        "cssClassLabel":             "col-sm-3",
+                        "cssClassParent":      "col-sm-12 tip-pop-up-parent-div form-inline",
+                    },
+                    {
+                        "id":                      "ncCaWorkCenter",
+                        "elementType":             "tippopupsearchableinput",
+                        "displayLabelID":          "W_C_CODE",
+                        "isVisible":               true,
                         "drawRedBorder":           false,
-                        "maxlength":               255,
-                        "dataSource":              {},
-                        "bindValue":               "",
-                        "ngChangeEvent":           null,
-                        "zoomMemoEvent":           null,
-                        "helpdoc_key":             ""
-                    }
+                        "isReadOnly":              false,
+                        "dataSource":              this.currentPopupData,
+                        "dataSourceName":          "currentPopupData",
+                        "bindValue":               "wcCode",
+                        "ngChangeEvent":           this.dataModified.bind(this),
+                        // "ngClickEvent":            this.openWorkCenterFindForm.bind(this),
+                        // "ngBlurEvent":             this.locationFactoryWorkCenterChanged.bind(this),
+                        "maxlength":               30,
+                        "isLockIconVisible":       true,
+                        "isRequiredIconVisible":   false,
+                        "isLookupIconVisible":     true,
+                        "isNullIconVisible":       true,
+                        "isValidationIconVisible": true,
+                        "helpdoc_key":             "WORK_CENTER",
+                        "cssClass":             "col-sm-6 form-control tip-pop-up-box-4",
+                        "cssClassLabel":             "col-sm-3",
+                        "cssClassParent":      "col-sm-12 tip-pop-up-parent-div form-inline",
+                    },
+                    {
+                        "id":                      "ncCaRespDept",
+                        "elementType":             "tippopupinput",
+                        "displayLabelID":          "RESP_DEPT",
+                        "isVisible":               true,
+                        "isReadOnly":              false,
+                        "dataSource":              this.currentPopupData,
+                        "dataSourceName":          "currentPopupData",
+                        "bindValue":               "respDept",
+                        "isDrilldown":             true,
+                        "ngChangeEvent":           this.dataModified.bind(this),
+                        "helpdoc_key":             "RESP_DEPT",
+                        "cssClass":             "col-sm-6 form-control tip-pop-up-box-3",
+                        "cssClassLabel":             "col-sm-3",
+                        "cssClassParent":      "col-sm-12 tip-pop-up-parent-div form-inline",
+                    },
+                    {
+                        "id":                      "ncCaRespForImpl",
+                        "elementType":             "tippopupinput",
+                        "displayLabelID":          "RESP_FOR_IMPL",
+                        "isVisible":               true,
+                        "isReadOnly":              false,
+                        "dataSource":              this.currentPopupData,
+                        "dataSourceName":          "currentPopupData",
+                        "bindValue":               "respForImpl",
+                        "isDrilldown":             true,
+                        "ngChangeEvent":           this.dataModified.bind(this),
+                        "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY",
+                        "cssClass":             "col-sm-7 form-control tip-pop-up-box-4",
+                        "cssClassLabel":             "col-sm-3",
+                        "cssClassParent":      "col-sm-12 tip-pop-up-parent-div form-inline",
+                    },
+                    {
+                        "id":                      "ncCaMfgPurch",
+                        "elementType":             "tippopupinput",
+                        "displayLabelID":          "MFG_PURCH",
+                        "isVisible":               true,
+                        "isReadOnly":              false,
+                        "dataSource":              this.currentPopupData,
+                        "dataSourceName":          "currentPopupData",
+                        "bindValue":               "mfgPurch",
+                        "isDrilldown":             true,
+                        "ngChangeEvent":           this.dataModified.bind(this),
+                        "helpdoc_key":             "MFG_PURCH",
+                        "cssClass":             "col-sm-2 form-control",
+                        "cssClassLabel":             "col-sm-3",
+                        "cssClassParent":      "col-sm-12 tip-pop-up-parent-div form-inline",
+                    },
+                    {
+                        "id":                      "ncCaMfgPurchDate",
+                        "elementType":             "tippopupdate",
+                        "displayLabelID":          "MFG_PURCH_DATE",
+                        "isVisible":               true,
+                        "drawRedBorder":           false,
+                         "isReadOnly":              false,
+                        "dataSource":              this.currentPopupData,
+                        "dataSourceName":          "currentPopupData",
+                        "bindValue":               "mfgPurchDate",
+                        "max":                     "9999-12-31",
+                        "min":                     "1900-01-01",
+                        "ngChangeEvent":           this.dataModified.bind(this),
+                        "isLockIconVisible":       true,
+                        "isRequiredIconVisible":   false,
+                        "isLookupIconVisible":     false,
+                        "isNullIconVisible":       false,
+                        "isValidationIconVisible": false,
+                        "helpdoc_key":             "DATE_DUE",
+                        "cssClass":             "col-sm-5 form-control",
+                        "cssClassLabel":             "col-sm-3",
+                        "cssClassParent":      "col-sm-12 tip-pop-up-parent-div form-inline",
+                    },
+                    {
+                        "id":                      "ncCaQaSupr",
+                        "elementType":             "tippopupinput",
+                        "displayLabelID":          "QA_SUPERVISOR",
+                        "isVisible":               true,
+                        "isReadOnly":              false,
+                        "dataSource":              this.currentPopupData,
+                        "dataSourceName":          "currentPopupData",
+                        "bindValue":               "qaSupvr",
+                        "isDrilldown":             true,
+                        "ngChangeEvent":           this.dataModified.bind(this),
+                        "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY",
+                        "cssClass":             "col-sm-2 tip-pop-up-box-3 form-control",
+                        "cssClassLabel":             "col-sm-3",
+                        "cssClassParent":      "col-sm-12 tip-pop-up-parent-div form-inline",
+                    },
+                    {
+                        "id":                      "ncCaQaSuprDate",
+                        "elementType":             "tippopupdate",
+                        "displayLabelID":          "QA_SUPERVISOR_DATE",
+                        "isVisible":               true,
+                        "drawRedBorder":           false,
+                        "isReadOnly":              false,
+                        "dataSource":              this.currentPopupData,
+                        "dataSourceName":          "currentPopupData",
+                        "bindValue":               "qaSupvrDate",
+                        "max":                     "9999-12-31",
+                        "min":                     "1900-01-01",
+                        "ngChangeEvent":           this.dataModified.bind(this),
+                        "isLockIconVisible":       true,
+                        "isRequiredIconVisible":   false,
+                        "isLookupIconVisible":     false,
+                        "isNullIconVisible":       false,
+                        "isValidationIconVisible": false,
+                        "helpdoc_key":             "DATE_DUE",
+                        "cssClass":             "col-sm-5 form-control",
+                        "cssClassLabel":             "col-sm-3",
+                        "cssClassParent":      "col-sm-12 tip-pop-up-parent-div form-inline",
+                    },
+                    {
+                        "id":                "ncCaCaReq",
+                        "elementType":       "tippopupcheckbox",
+                        "displayLabelID":    "CA_REQUIRED",
+                        "isVisible":         true,
+                        "isReadOnly":        false,
+                       "ngChangeEvent":           this.dataModified.bind(this),
+                        "dataSource":                  this.currentPopupData,
+                        "dataSourceName":          "currentPopupData",
+                        "bindValue":         "caReq",
+                        "helpdoc_key":       "TASK_PLAN_REQUIRED",
+                        // "cssClass":             "col-sm-1",
+                        "cssClassLabel":             "col-sm-10",
+                        "cssClassParent":      "col-sm-3 tip-pop-up-parent-div form-inline",
+                    },
+                    {
+                        "id":                      "ncCaCanumber",
+                        "elementType":             "tippopupinput",
+                        "displayLabelID":          "CANUMBER",
+                        "isVisible":               true,
+                        "drawRedBorder":           false,
+                        "isReadOnly":              false,
+                        "dataSource":              this.currentPopupData,
+                        "dataSourceName":          "currentPopupData",
+                        "bindValue":               "caNumber",
+                        "ngChangeEvent":           this.dataModified.bind(this),
+                        "maxlength":               40,
+                        "isLockIconVisible":       false,
+                        "isRequiredIconVisible":   true,
+                        "isLookupIconVisible":     false,
+                        "isNullIconVisible":       false,
+                        "isValidationIconVisible": false,
+                        "helpdoc_key":             "CUSTOMER_NUM",
+                        "cssClass":             "col-sm-7 form-control",
+                        "cssClassLabel":             "col-sm-5",
+                        "cssClassParent":      "col-sm-5 tip-pop-up-parent-div form-inline",
+                    },
+                    {
+                        "id":                      "ncCaCaStatus",
+                        "elementType":             "tippopupinput",
+                        "displayLabelID":          "CA_STATUS",
+                        "isVisible":               true,
+                        "drawRedBorder":           false,
+                        "isReadOnly":              false,
+                        "dataSource":              this.currentPopupData,
+                        "dataSourceName":          "currentPopupData",
+                        "bindValue":               "caStatus",
+                        "ngChangeEvent":           this.dataModified.bind(this),
+                        "maxlength":               40,
+                        "isLockIconVisible":       false,
+                        "isRequiredIconVisible":   true,
+                        "isLookupIconVisible":     false,
+                        "isNullIconVisible":       false,
+                        "isValidationIconVisible": false,
+                        "helpdoc_key":             "CA_STATUS",
+                        "cssClass":             "col-sm-5 tip-pop-up-box-1 form-control",
+                        "cssClassLabel":             "col-sm-7",
+                        "cssClassParent":      "col-sm-4 tip-pop-up-parent-div form-inline",
+                    },
                 ]
             },
         ];
+    }
+
+    dataModified() {
+        this.dataEdited = true;
     }
 }
 

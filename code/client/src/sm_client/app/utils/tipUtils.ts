@@ -2,6 +2,8 @@ import dxDataGrid from "devextreme/ui/data_grid";
 import { BasicDropdownElement, TipTriStateCheckbox } from "../types/tipBasicTypes";
 import {isNullOrEmpty} from "./objectUtils";
 import { AdditionalDmWhereUsedData } from "../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipQaUiElement } from "../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { dateToFrmtDate } from "./dateUtils";
 
 export function getVariMessage(vari, keyFori18nTranslation) {
     /** Trim the key first and then
@@ -188,3 +190,13 @@ export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum
     };
     return additionalDmWhereUsedData;
 }
+
+export function convertDateBeforeSavingToDb(params, elementList: TipQaUiElement[]) {
+    elementList.forEach(element => {
+        if (element.elementType.startsWith("tipdate") || element.elementType.startsWith("tippopupdate")) {
+            params[element.bindValue] = dateToFrmtDate(params[element.bindValue]);
+        }
+    });
+    return params;
+}
+
