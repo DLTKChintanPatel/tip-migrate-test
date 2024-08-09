@@ -1065,8 +1065,7 @@ BEGIN
                 partAssetNumColumn => 'RSK_PN', 
                 seqSuppNumColumn => 'RSKSN',
                 dateRevisedColumn => 'DATE_MODIFIED', 
-                revisedByColumn => 'WHO_MODIFIED' 
-                
+                revisedByColumn => 'WHO_MODIFIED'                              
             );
 
             -- RSK > Risk Management > Approval > Comments
