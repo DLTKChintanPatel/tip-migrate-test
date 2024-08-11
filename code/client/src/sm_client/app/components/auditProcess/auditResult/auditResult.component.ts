@@ -3164,12 +3164,12 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         }
     }
 
-    onScoreValueInput(e, options) {
+    onScoreValueInput(e): void {
         this.updatedScoreValue = e.component._parsedValue;
         this.recChanged();
     }
 
-    onScoreValueChanged(e, options) {
+    onScoreValueChanged(e, options): void {
         options.setValue(e.value);
         this.updatedScoreValue = null;
     }
