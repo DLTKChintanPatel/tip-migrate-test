@@ -3245,7 +3245,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.recChanged();
     }
 
-    onScoreValueChanged(e, options) {
+    onScoreValueChanged(e, options): void {
         options.setValue(e.value);
         this.updatedScoreValue = null;
     }
