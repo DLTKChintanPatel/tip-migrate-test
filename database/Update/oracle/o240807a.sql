@@ -32,7 +32,7 @@ CREATE OR REPLACE PROCEDURE backfillDmWhereUsed(
     uniqueColumn NVARCHAR2 DEFAULT NULL,
     joinTable NVARCHAR2 DEFAULT NULL,
     joinColumn NVARCHAR2 DEFAULT NULL,
-    additonalCondition NVARCHAR2 DEFAULT NULL,
+    whereCondition NVARCHAR2 DEFAULT NULL,
     useSrcTableForPartNum NVARCHAR2 DEFAULT 'N',
     useJoinTableForSeqNum NVARCHAR2 DEFAULT 'N',
     useJoinTableForRevInfo NVARCHAR2 DEFAULT 'N'
@@ -122,8 +122,8 @@ BEGIN
                 AND crit.DMSN > 0 
         WHERE ' || 
         CASE 
-            WHEN additonalCondition IS NULL THEN '1 = 1 ' 
-            ELSE additonalCondition 
+            WHEN whereCondition IS NULL THEN '1 = 1 ' 
+            ELSE whereCondition 
         END || 
         CASE 
             WHEN revisionColumn IS NULL THEN '' 
@@ -293,7 +293,7 @@ BEGIN
                 dateRevisedColumn => 'DATE_MODIFIED', 
                 revisedByColumn => 'WHO_MODIFIED', 
                 critTaskSerialColumn => 'TASK_CODE', 
-                additonalCondition => 'src.APPLIES_TO_APQ = ''T''');
+                whereCondition => 'src.APPLIES_TO_APQ = ''T''');
 
             -- APQ > Task Plan Template > Task Instructions
             backfillDmWhereUsed(
@@ -307,7 +307,7 @@ BEGIN
                 critTaskSerialColumn => 'TASK_CODE', 
                 joinTable => 'G_TASK_PLAN_TEMPLATE_UPPER', 
                 joinColumn => 'TEMPLATE_ULSN', 
-                additonalCondition => 'src2.APPLIES_TO_APQ = ''T''');
+                whereCondition => 'src2.APPLIES_TO_APQ = ''T''');
             
             -- CM > CM Type > Comments
             backfillDmWhereUsed(
@@ -428,7 +428,7 @@ BEGIN
                 dateRevisedColumn => 'DATE_MODIFIED', 
                 revisedByColumn => 'WHO_MODIFIED', 
                 critTaskSerialColumn => 'TASK_CODE', 
-                additonalCondition => 'src.APPLIES_TO_CM = ''T'''
+                whereCondition => 'src.APPLIES_TO_CM = ''T'''
             );
 
             -- CM > Task Plan Template > Task Instructions
@@ -443,7 +443,7 @@ BEGIN
                 critTaskSerialColumn => 'TASK_CODE', 
                 joinTable => 'G_TASK_PLAN_TEMPLATE_UPPER', 
                 joinColumn => 'TEMPLATE_ULSN', 
-                additonalCondition => 'src2.APPLIES_TO_CM = ''T'''
+                whereCondition => 'src2.APPLIES_TO_CM = ''T'''
             );
             
             -- DM > DM Type > Comments
@@ -530,7 +530,7 @@ BEGIN
                 dateRevisedColumn => 'DATE_MODIFIED', 
                 revisedByColumn => 'WHO_MODIFIED', 
                 critTaskSerialColumn => 'TASK_CODE', 
-                additonalCondition => 'src.APPLIES_TO_DM = ''T'''
+                whereCondition => 'src.APPLIES_TO_DM = ''T'''
             );
 
             -- DM > Task Plan Template > Task Instructions
@@ -545,7 +545,7 @@ BEGIN
                 critTaskSerialColumn => 'TASK_CODE', 
                 joinTable => 'G_TASK_PLAN_TEMPLATE_UPPER', 
                 joinColumn => 'TEMPLATE_ULSN', 
-                additonalCondition => 'src2.APPLIES_TO_DM = ''T'''
+                whereCondition => 'src2.APPLIES_TO_DM = ''T'''
             );
 
             -- IP > IP Type > Comments
@@ -1343,7 +1343,7 @@ BEGIN
                 dateRevisedColumn => 'CRIT_DATE', 
                 revisedByColumn => 'WHO_MODIFIED', 
                 critTaskSerialColumn => 'CRIT_CODE', 
-                additonalCondition => 'src.TOOL_NUM = ''DFLT'''
+                whereCondition => 'src.TOOL_NUM = ''DFLT'''
             );
 
             -- GT > Specific Criteria > Criteria Instructions
@@ -1368,7 +1368,7 @@ BEGIN
                 dateRevisedColumn => 'CRIT_DATE', 
                 revisedByColumn => 'WHO_MODIFIED', 
                 critTaskSerialColumn => 'CRIT_CODE', 
-                additonalCondition => 'src.TOOL_NUM != ''DFLT'''
+                whereCondition => 'src.TOOL_NUM != ''DFLT'''
             );
 
             -- GT > Common Criteria > Criteria Instructions
