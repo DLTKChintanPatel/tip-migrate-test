@@ -2979,6 +2979,9 @@ public class SupplierMasterService {
                 }
 
                 dmDocument = dmDocumentDAO.getDmDocument(dmItemMasterRel.getDmsn(), dmItemMasterRel.getBusinessUnit());
+                if("VD".equals(dmDocument.getDmStatus())) {
+                    continue;
+                }
                 for(DmDocumentResultDTO dto: resultDTOS){
                     if(dto.getDmsn() == dmDocument.getDmsn()){
                         shouldAddThisDmDocument = false;
