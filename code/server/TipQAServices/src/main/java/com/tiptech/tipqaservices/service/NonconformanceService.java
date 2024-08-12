@@ -4649,7 +4649,7 @@ public class NonconformanceService {
 
         int ncLetterCnt = nclines.stream()
                 .filter(ncLine -> ncLine.getNcLetter().length() == 1).toList().size();
-        if (checkPopupDataNeeded(ncTypeHistObj, originalStatus, nonconformObj.getNcsn(), req.getBusinessUnit(), ncLetterCnt)) {
+        if (!req.isAlreadyCheckedPopupData() && checkPopupDataNeeded(ncTypeHistObj, originalStatus, nonconformObj.getNcsn(), req.getBusinessUnit(), ncLetterCnt)) {
             response.setMessage("THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES");
             return response;
         }

@@ -4,6 +4,7 @@ import { FormsModule } from "@angular/forms";
 import { TipPopupComponent } from "./tip-popup.component";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipPopupUiElementsModule } from "../tip-popup-ui-elements/tip-popup-ui-elements.module";
+import { WorkCenterFindFormModule } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 
 
 
@@ -13,6 +14,7 @@ import { TipPopupUiElementsModule } from "../tip-popup-ui-elements/tip-popup-ui-
         FormsModule,
         DxHtmlEditorModule,
         TipPopupUiElementsModule,
+        WorkCenterFindFormModule,
     ],
     declarations: [ TipPopupComponent ],
     exports: [
