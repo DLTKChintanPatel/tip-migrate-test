@@ -189,8 +189,15 @@ where ssh.ATTACHMENT_GRP > 0;
                 } else if (srPnCertAuditMap.containsKey(pair) && isSrAttachmentBelongsToPnCert(pair, srAttachmentScriptCompletionDate)) {
                     SrPnCertAudit srPnCertAudit = srPnCertAuditMap.get(pair).get(0);
                     long pnCertAuditPk = srPnCertAudit.getSrPnCertAuditPk();
-                    long pnCertPk = srPnCertAndAuditMap.get(pnCertAuditPk).getSrPnCertPk();
-                    SrPnCert pnCert = srPnCertPkMap.get(pnCertPk);
+                    SrPnCert pnCert = null;
+                    if (srPnCertAndAuditMap.get(pnCertAuditPk) != null) {
+                        long pnCertPk = srPnCertAndAuditMap.get(pnCertAuditPk).getSrPnCertPk();
+                        pnCert = srPnCertPkMap.get(pnCertPk);
+                    }
+                    if (pnCert == null) {
+                        continue;
+                    }
+
                     if (pnCert.getPnCertAttachmentGrp() == srAttachment.getAttachmentGrp()) {
                         if (gVendorHistMap.containsKey(pair) || !srGrpToAttachMSet.contains(pair)) {
                             nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
