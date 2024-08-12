@@ -115,6 +115,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
 	summernoteOptions: any;
     elementRef: ElementRef;
     dividedHtmlStrings: string[];
+    customElementSpanIds: number[];
     @ViewChild('visibleAttachement') visibleAttachement: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAttachment') specificInstructionAttachment: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
@@ -970,6 +971,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     divideHtmlSegmentsBySpan (html: string) {
         this.dividedHtmlStrings = [];
+        this.customElementSpanIds = [];
         let tempString: string = '';
         let spanStack: number[] = [];
         
@@ -991,6 +993,18 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if(spanStack.length === 0) {
                 tempString += html[i];
             } else {
+                if(spanStack.length === 1) {
+                    if(html[i] == 'i' && this.checkForIdOfTag(html,i)) {
+                        i+=4;
+                        let id: number = 0;
+                        while(html[i] != '"') {
+                            id = (id*10) + parseInt(html[i], 10);
+                            i++;
+                        }
+                        this.customElementSpanIds.push(id);
+                    }
+                }
+                
                 if(!isNullOrEmpty(tempString)) {
                     this.dividedHtmlStrings.push(tempString);
                     tempString = '';
@@ -1006,6 +1020,14 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     checkForSpanTag (html: string, index: number): boolean {
         if(html[index] =='s' && (index+1) < html.length && html[index+1] == 'p' && (index+2) < html.length 
             && html[index+2] == 'a' && (index+3) < html.length && html[index+3] == 'n') {
+            return true;
+        }
+
+        return false;
+    }
+
+    checkForIdOfTag (html: string, index: number): boolean {
+        if(html[index] == 'i' && (index+1) < html.length && html[index+1] == 'd' && (index+2) < html.length && html[index+2] == '=') {
             return true;
         }
 
@@ -1468,7 +1490,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         parentSummernoteEditorElement.innerHTML = '';
 
-        addElementsToEditor(parentSummernoteEditorElement, this.customDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions", this.dividedHtmlStrings);
+        addElementsToEditor(parentSummernoteEditorElement, this.customDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions", this.dividedHtmlStrings, this.customElementSpanIds);
         
         this.domain.cancelDataModified(this);
     }

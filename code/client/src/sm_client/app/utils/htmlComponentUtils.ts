@@ -139,8 +139,12 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
         renderer.setAttribute(dsSpanElement, "id", spanId);
         renderer.setAttribute(dsSpanElement, "class", "customElement");
         renderer.setAttribute(dsSpanElement, "contenteditable", "false");
+
+        const tempHtml = renderer.createElement('p');
+        tempHtml.append(dsSpanElement);
+
         const rng = $(parentSummernoteEditorElementId).summernote('editor.getLastRange');
-        const node = (rng as any).insertNode(dsSpanElement);
+        const node = (rng as any).insertNode(tempHtml);
     }
     // let htmlCode = '<br><span id="element' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
     // parentScope.specificInstructionRecord.specificInstruction = parentScope.specificInstructionRecord.specificInstruction + htmlCode;
@@ -168,7 +172,7 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
 }
 
 export function addElementsToEditor(parentSummernoteEditorElement: any, customElements: SfeTipQaUiElement[], angularDataService: AngularDataService, renderer: Renderer2, parentScope: any,
-    screenName: string, dividedHtmlStrings: string[]) {
+    screenName: string, dividedHtmlStrings: string[], customElementSpanIds: number[]) {
     angularDataService.setSpecificInstructionScopeForRenderingDs(parentScope);
     let j=0;
     
@@ -180,8 +184,10 @@ export function addElementsToEditor(parentSummernoteEditorElement: any, customEl
             parentSummernoteEditorElement.appendChild(htmlnode);
         }
 
-        if(j<customElements.length) {
-            let spanId: string = "" + customElements[j].id + "";
+        if(j<customElementSpanIds.length) {
+            let element = customElements.filter(element => element.id == customElementSpanIds[j]);
+
+            let spanId: string = "" + element[0].id + "";
             
             let dsSpanElement = renderer.createElement('span');
             renderer.setAttribute(dsSpanElement, "id", spanId);
@@ -196,7 +202,7 @@ export function addElementsToEditor(parentSummernoteEditorElement: any, customEl
             const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
             renderer.setAttribute(instWithDsElement, 'screen-name', screenName);
             let cusArray = [];
-            cusArray.push(customElements[j]);
+            cusArray.push(element[0]);
             renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(cusArray));
             renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
             dsSpanElementInstance.appendChild(instWithDsElement);
