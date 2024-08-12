@@ -6090,6 +6090,15 @@ public class InspectionService {
         criteria.setWhoModified(userInfo.getLoginId());
         criteria.setCritRev(criteria.getCritRev() + 1);
 
+        IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
+        if (!"%".equals(criteria.getPlanCode()) && !"F".equals(criteria.getPlanCode()) && isNull(criteria.getAql())) {
+            if (!isNull(ipSetup.getAqlDflt())) {
+                criteria.setAql(ipSetup.getAqlDflt());
+            } else {
+                criteria.setAql(BigDecimal.valueOf(0));
+            }
+        }
+
         inspectionDAO.saveIpCriteria(session, criteria);
 
         IpCriteriaHist histRecord = new IpCriteriaHist();

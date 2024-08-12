@@ -1001,6 +1001,15 @@ public class ReceivingInspectionCodeMaintenanceService {
         riCriteria.setCritRev(riCriteria.getCritRev() + 1L);
         riCriteria.setRiCriteriaPk(0);
 
+        RiSetup riSetup = riSetupDao.getSiConfig(req.getBusinessUnit());
+        if (!"%".equals(riCriteria.getPlanCode()) && !"F".equals(riCriteria.getPlanCode()) && isNull(riCriteria.getAql())) {
+            if (!isNull(riSetup.getAqlDflt())) {
+                riCriteria.setAql(riSetup.getAqlDflt());
+            } else {
+                riCriteria.setAql(BigDecimal.valueOf(0));
+            }
+        }
+
         //riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false);
         riCriteriaDAO.saveOrUpdate(riCriteria);
         riCriteria.setIsInstTextRevised("F");
