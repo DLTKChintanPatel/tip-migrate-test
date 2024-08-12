@@ -2,10 +2,10 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
    mods by: Enosis
-   date: 08/09/2024
+   date: 08/12/2024
    versions: 10.19
    issue: 2080260
-   desc:  Set AQL = 0 if AQL is NULL for PLAN_CODE <> '%' or 'F' of IP_COMM_CRIT, IP_CRITERI, RI_COMM_CRIT, RI_CRITERIA
+   desc:  Set AQL = 0 if AQL is NULL for PLAN_CODE <> '%' or 'F' of IP_COMM_CRIT, IP_CRITERI, IP_CRITERI_HIST, RI_COMM_CRIT, RI_CRITERIA, IP_COMM_CRIT_HIST, RI_COMM_CRIT_HIST
 */
 
 DECLARE 
@@ -14,7 +14,7 @@ DECLARE
     column_not_exists EXCEPTION;
     PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-    filename := 'o240809a';
+    filename := 'o240812a';
     res := update_begin_step(filename, '10.19');
     IF res = 1 THEN
     BEGIN
@@ -34,7 +34,15 @@ BEGIN
 			EXCEPTION
 			WHEN column_not_exists THEN
 				NULL;
-            END; 
+            END;
+
+			--RI_COMM_CRIT_HIST
+            BEGIN
+                EXECUTE IMMEDIATE 'UPDATE RI_COMM_CRIT_HIST SET AQL = 0 WHERE AQL IS NULL AND PLAN_CODE NOT IN (''%'', ''F'')';
+			EXCEPTION
+			WHEN column_not_exists THEN
+				NULL;
+            END;
 
 			--RI_CRITERIA
 			BEGIN
@@ -51,10 +59,26 @@ BEGIN
 			WHEN column_not_exists THEN
 				NULL;
             END; 
+			
+			--IP_COMM_CRIT_HIST
+            BEGIN
+                EXECUTE IMMEDIATE 'UPDATE IP_COMM_CRIT_HIST SET AQL = 0 WHERE AQL IS NULL AND PLAN_CODE NOT IN (''%'', ''F'')';
+			EXCEPTION
+			WHEN column_not_exists THEN
+				NULL;
+            END; 
 
 			--IP_CRITERIA
 			BEGIN
                 EXECUTE IMMEDIATE 'UPDATE IP_CRITERIA SET AQL = 0 WHERE AQL IS NULL AND PLAN_CODE NOT IN (''%'', ''F'')';
+			EXCEPTION
+			WHEN column_not_exists THEN
+				NULL;
+            END; 
+
+			--IP_CRITERIA_HIST
+			BEGIN
+                EXECUTE IMMEDIATE 'UPDATE IP_CRITERIA_HIST SET AQL = 0 WHERE AQL IS NULL AND PLAN_CODE NOT IN (''%'', ''F'')';
 			EXCEPTION
 			WHEN column_not_exists THEN
 				NULL;
