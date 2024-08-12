@@ -26,7 +26,7 @@
                     <button id='ncCauseCorrectiveActionButton7' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(ncType.typeCaPopup)"
                     [ngClass]="{'required-button': ncType?.frcCmpltCaPop == 'T'}"
                     [hidden]="ncType?.typeCaPopup === 0"
-                    [disabled]="!ncLineItem || !ncLineItem?.ncLetter || isStatusViewOnly || isFromNcUIConfig || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit">{{vari[0].POP_UP_DETAILS}}</button>
+                    [disabled]="!ncLineItem || !ncLineItem?.ncLetter || isFromNcUIConfig || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit">{{vari[0].POP_UP_DETAILS}}</button>
                 </div>
             </div>
         </div>

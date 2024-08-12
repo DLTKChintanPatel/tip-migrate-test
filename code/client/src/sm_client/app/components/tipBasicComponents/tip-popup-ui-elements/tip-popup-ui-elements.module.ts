@@ -6,6 +6,7 @@ import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipQaUiLabelModule } from "../tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 import { TipDateFieldModule } from "../tip-date-field/tip-date-field.module";
 import { BrowserModule } from "@angular/platform-browser";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
@@ -14,7 +15,8 @@ import { BrowserModule } from "@angular/platform-browser";
         BrowserModule,
         DxHtmlEditorModule,
         TipQaUiLabelModule,
-        TipDateFieldModule
+        TipDateFieldModule,
+        TipAttributeDirectivesModule,
     ],
     declarations: [ TipPopupUiElements ],
     exports: [

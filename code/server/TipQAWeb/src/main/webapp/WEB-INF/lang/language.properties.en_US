@@ -11910,3 +11910,4 @@ QA_SUPERVISOR=QA Supervisor
 QA_SUPERVISOR_DATE=QA Supervisor Date
 NC_CA_POPUP=POP UP ID 11 NC CORRECTIVE ACTION POPUP (1)
 PRINTABLE=Printable
+POP_UP_INCOMPLETE_PRIOR_PROCESS=The Associated Pop Up must be completed before processing can occur for NC Letter: %s%
