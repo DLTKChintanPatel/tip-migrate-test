@@ -180,7 +180,7 @@ BEGIN
 		
         BEGIN
             EXECUTE IMMEDIATE 'DELETE FROM DM_WHERE_USED WHERE MODULE_CODE IN (''G'', ''APQ'', ''CM'', ''DM'', ''IP'', ''NC'', ''SN'', ''CA'', 
-                ''RSK'', ''FME'', ''CH'', ''GT'', ''AC'', ''TCM'')';
+                ''RSK'', ''FME'', ''CH'', ''GT'', ''AC'', ''TCM'', ''RI'')';
             BEGIN
                 EXECUTE IMMEDIATE 'ALTER TABLE DM_WHERE_USED ADD WHERE_USED_MODULE VARCHAR2(10 CHAR)';
             EXCEPTION
@@ -1566,6 +1566,137 @@ BEGIN
                 seqSuppNumColumn => 'INVENTORY_ITEM_NUMBER', 
                 joinTable => 'TCM_TRANSACTION', 
                 joinCondition => 'src.TRANSACTION_SN = src2.TRANSACTION_SN'
+            );
+    
+            -- RI > RI Parameters  > Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'RI', 
+                whereUsedModule => 'RI', 
+                attachBarName => 'Parameter Comments', 
+                sourceTable => 'RI_SETUP', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'REVISION_DATE', 
+                revisedByColumn => 'REVISED_BY', 
+                paramTypeCodeValue => 'RI Parameters', 
+                revisionColumn => 'RISETUP_SN'
+            );
+            
+            -- RI > Clause
+            backfillDmWhereUsed(
+                attachmentModule => 'RI', 
+                whereUsedModule => 'RI', 
+                attachBarName => 'Clause ID', 
+                sourceTable => 'G_CLAUSE_CODE', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'DATE_REVISED', 
+                revisedByColumn => 'REVISED_BY', 
+                paramTypeCodeValue => 'Clause ID'
+            );
+
+            -- RI > Default/Specific Criteria > Criteria Instructions
+            backfillDmWhereUsed(
+                attachmentModule => 'RI', 
+                whereUsedModule => 'RI', 
+                attachBarName => 'Criteria Instructions', 
+                sourceTable => 'RI_CRITERIA', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'CRIT_DATE', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                critTaskSerialColumn => 'CRIT_CODE'
+            );
+
+            -- RI > Default/Specific Criteria > DM Template Toolbar
+            backfillDmWhereUsed(
+                attachmentModule => 'RI', 
+                whereUsedModule => 'RI', 
+                attachBarName => 'DM Template Toolbar', 
+                sourceTable => 'RI_CRITERIA', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP_TEMPLATE', 
+                dateRevisedColumn => 'CRIT_DATE', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                critTaskSerialColumn => 'CRIT_CODE'
+            );
+
+            -- RI > Common Criteria > Criteria Instructions
+            backfillDmWhereUsed(
+                attachmentModule => 'RI', 
+                whereUsedModule => 'RI', 
+                attachBarName => 'Criteria Instructions', 
+                sourceTable => 'RI_COMM_CRIT', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'CRIT_DATE', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                critTaskSerialColumn => 'CRIT_CODE'
+            );
+
+            -- RI > Common Criteria > DM Template Toolbar
+            backfillDmWhereUsed(
+                attachmentModule => 'RI', 
+                whereUsedModule => 'RI', 
+                attachBarName => 'DM Template Toolbar', 
+                sourceTable => 'RI_COMM_CRIT', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP_TEMPLATE', 
+                dateRevisedColumn => 'CRIT_DATE', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                critTaskSerialColumn => 'CRIT_CODE'
+            );
+
+            -- RI > Receiving Inspection > Criteria > Instructions
+            backfillDmWhereUsed(
+                attachmentModule => 'RI', 
+                whereUsedModule => 'RI', 
+                attachBarName => 'Inserted Criteria Instructions', 
+                sourceTable => 'RI_RESULT', 
+                attchmentGrpColumn => 'INST_ATTACHMENT_GRP', 
+                dateRevisedColumn => 'REVISION_DATE', 
+                revisedByColumn => 'LOGIN_ID', 
+                partAssetNumColumn => 'PART_NUMBER', 
+                critTaskSerialColumn => 'CRIT_CODE', 
+                seqSuppNumColumn => 'RISN', 
+                joinTable => 'RI_RECORD', 
+                joinCondition => 'src.RISN = src2.RISN'
+            );
+
+            -- RI > Receiving Inspection > Criteria > Result
+            backfillDmWhereUsed(
+                attachmentModule => 'RI', 
+                whereUsedModule => 'RI', 
+                attachBarName => 'Result', 
+                sourceTable => 'RI_RESULT', 
+                attchmentGrpColumn => 'RESULT_ATTACHMENT_GRP', 
+                dateRevisedColumn => 'REVISION_DATE', 
+                revisedByColumn => 'LOGIN_ID', 
+                partAssetNumColumn => 'PART_NUMBER', 
+                critTaskSerialColumn => 'CRIT_CODE', 
+                seqSuppNumColumn => 'RISN', 
+                joinTable => 'RI_RECORD', 
+                joinCondition => 'src.RISN = src2.RISN'
+            );
+
+            -- RI > Receiving Inspection > Result > Inspector Remarks
+            backfillDmWhereUsed(
+                attachmentModule => 'RI', 
+                whereUsedModule => 'RI', 
+                attachBarName => 'Inspector Remarks', 
+                sourceTable => 'RI_RECORD', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'DATE_MODIFIED', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                partAssetNumColumn => 'PART_NUMBER', 
+                seqSuppNumColumn => 'RISN'
+            );
+
+            -- RI > First Article Inspection
+            backfillDmWhereUsed(
+                attachmentModule => 'RI', 
+                whereUsedModule => 'RI', 
+                attachBarName => 'Scope of First Article Inspection', 
+                sourceTable => 'RI_FIRST_ARTICLE', 
+                attchmentGrpColumn => 'FAI_SCOPE_ATTACH_GRP', 
+                dateRevisedColumn => 'DATE_MODIFIED', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                partAssetNumColumn => 'PART_NUMBER', 
+                seqSuppNumColumn => 'RISN'
             );
         END;
 		
