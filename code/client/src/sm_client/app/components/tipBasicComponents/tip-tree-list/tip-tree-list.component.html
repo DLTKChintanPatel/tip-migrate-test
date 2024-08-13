@@ -35,6 +35,16 @@
     <dxo-column-chooser *ngIf="treeListConfig.columnChooser" [enabled]="treeListConfig.columnChooser.enabled"
         [height]="treeListConfig.columnChooser.height" [width]="treeListConfig.columnChooser.width"
         [mode]="treeListConfig.columnChooser.mode" [emptyPanelText]="treeListConfig.columnChooser.emptyPanelText">
+        
+        <dxo-search
+        [enabled]="true"
+       ></dxo-search>
+      <dxo-selection
+        [allowSelectAll]="true"
+        [selectByClick]="true"
+        [recursive]="false"
+      ></dxo-selection>
+
     </dxo-column-chooser>
     
     <dxo-editing *ngIf="treeListConfig.editing" [mode]="treeListConfig.editing.mode" [allowUpdating]="treeListConfig.editing.allowUpdating">
