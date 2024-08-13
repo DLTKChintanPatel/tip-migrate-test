@@ -292,7 +292,7 @@ export function divideHtmlStringIntoSegmentsBySpan (html: string) {
                 if (html[i+1] == '/') {
                     if ((i+2) < html.length && checkForSpanTag(html,i+2)) {
                         spanStack.pop();
-                        i+=6;
+                        i+=6; //If it is </span>, we are skipping through this tag so that it is not inserted into tempString when the stack is empty after pop.
                         continue;
                     }
                 } else if (checkForSpanTag(html,i+1)) {
@@ -305,14 +305,8 @@ export function divideHtmlStringIntoSegmentsBySpan (html: string) {
             tempString += html[i];
         } else {
             if (spanStack.length === 1) {
-                if (html[i] == 'i' && checkForIdOfTag(html,i)) {
-                    i+=4;
-                    let id: number = 0;
-                    while (html[i] != '"') {
-                        id = (id*10) + parseInt(html[i], 10);
-                        i++;
-                    }
-                    customElementSpanIds.push(id);
+                if (html[i] == 'i' && checkForIdOfTag(html,i)) {                   
+                    customElementSpanIds.push(getIdFromHtmlTag(html, i+4));
                 }
             }
 
@@ -354,4 +348,14 @@ function checkForIdOfTag (html: string, index: number): boolean {
     }
 
     return false;
+}
+
+function getIdFromHtmlTag(html: string, index: number): number {
+    let id: number = 0;
+    while (html[index] != '"') {
+        id = (id*10) + parseInt(html[index], 10);
+        index++;
+    }
+
+    return id;
 }
