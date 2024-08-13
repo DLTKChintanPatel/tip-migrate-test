@@ -3,7 +3,7 @@ echo on
 Echo "TeamCity SQM Build version : " %DATE%
 cd TIP\code\client
 
-call npm install
+call npm install --force
 
 REM Make backups of files that need to change for production build. 
 copy /Y .\src\sm_client\login.html .\src\sm_client\login.bak.html
