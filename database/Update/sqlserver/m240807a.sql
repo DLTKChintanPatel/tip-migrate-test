@@ -1137,7 +1137,7 @@ BEGIN
         @dateRevisedColumn = 'DATE_MODIFIED', 
         @revisedByColumn = 'WHO_MODIFIED'; 
 
-     -- CH> Process> Complaint Handling > Cause/Corrective Action > Preventive Action Description
+    -- CH> Process> Complaint Handling > Cause/Corrective Action > Preventive Action Description
     EXECUTE backfillDmWhereUsed
         @attachmentModule = 'CH', 
         @whereUsedModule = 'CH', 
@@ -1214,7 +1214,7 @@ BEGIN
         @dateRevisedColumn = 'DATE_MODIFIED',
         @revisedByColumn = 'WHO_MODIFIED';
 
-     -- TM > Personnel to Skill > Skill Relation > Comments
+    -- TM > Personnel to Skill > Skill Relation > Comments
     EXECUTE backfillDmWhereUsed
         @attachmentModule = 'TM', 
         @whereUsedModule = 'TM', 
@@ -1282,6 +1282,224 @@ BEGIN
        @dateRevisedColumn = 'DATE_MODIFIED',
        @revisedByColumn = 'WHO_MODIFIED',
        @seqSuppNumColumn = 'TRAINING_CLASS_SN';
+
+       
+
+    -- CA > Corrective Action > Discrepancy > Discrepancy Description
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CA', 
+        @whereUsedModule = 'CA', 
+        @attachBarName = 'Discrepancy Description', 
+        @sourceTable = 'CALINE_D', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @seqSuppNumColumn = 'CASN',
+        @partAssetNumColumn = 'CA_PN', 
+        @dateRevisedColumn = 'REVISED_DATE', 
+        @revisedByColumn = 'REVISED_BY',
+        @joinTable = 'CORRECT', 
+        @joinColumn = 'CASN';
+    
+
+    -- CA > Corrective Action > Discrepancy > ERA Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CA', 
+        @whereUsedModule = 'CA', 
+        @attachBarName = 'ERA Comments', 
+        @sourceTable = 'CALINE_D', 
+        @attchmentGrpColumn = 'ERA_ATTACHMENT_GRP', 
+        @seqSuppNumColumn = 'CASN',
+        @partAssetNumColumn = 'CA_PN', 
+        @dateRevisedColumn = 'REVISED_DATE', 
+        @revisedByColumn = 'REVISED_BY',
+        @joinTable = 'CORRECT', 
+        @joinColumn = 'CASN';
+    
+
+    -- CA > Corrective Action > Discrepancy > Containment Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CA', 
+        @whereUsedModule = 'CA', 
+        @attachBarName = 'Containment Comments', 
+        @sourceTable = 'CALINE_D', 
+        @attchmentGrpColumn = 'CONTAIN_ATTACHMENT_GRP', 
+        @seqSuppNumColumn = 'CASN',
+        @partAssetNumColumn = 'CA_PN', 
+        @dateRevisedColumn = 'REVISED_DATE', 
+        @revisedByColumn = 'REVISED_BY',
+        @joinTable = 'CORRECT', 
+        @joinColumn = 'CASN';
+    
+
+    -- CA > Corrective Action > Discrepancy > Risk Assessment Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CA', 
+        @whereUsedModule = 'CA', 
+        @attachBarName = 'Risk Assessment Comments', 
+        @sourceTable = 'CALINE_D', 
+        @attchmentGrpColumn = 'RISK_ATTACHMENT_GRP', 
+        @seqSuppNumColumn = 'CASN',
+        @partAssetNumColumn = 'CA_PN', 
+        @dateRevisedColumn = 'REVISED_DATE', 
+        @revisedByColumn = 'REVISED_BY',
+        @joinTable = 'CORRECT', 
+        @joinColumn = 'CASN';
+    
+
+    -- CA > Corrective Action > Cause Corrective/Action > Root Cause Analysis  
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CA', 
+        @whereUsedModule = 'CA', 
+        @attachBarName = 'Root Cause Analysis', 
+        @sourceTable = 'CALINE_CA_CO', 
+        @attchmentGrpColumn = 'ATTACH_GRP_CAUSE', 
+        @seqSuppNumColumn = 'CASN',
+        @partAssetNumColumn = 'CA_PN', 
+        @dateRevisedColumn = 'REVISED_DATE', 
+        @revisedByColumn = 'REVISED_BY',
+        @joinTable = 'CORRECT', 
+        @joinColumn = 'CASN';
+    
+
+    -- CA > Corrective Action >  Cause Corrective/Action > Corrective Action Description 
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CA', 
+        @whereUsedModule = 'CA', 
+        @attachBarName = 'Corrective Action Description', 
+        @sourceTable = 'CALINE_CA_CO', 
+        @attchmentGrpColumn = 'ATTACH_GRP_CA', 
+        @seqSuppNumColumn = 'CASN',
+        @partAssetNumColumn = 'CA_PN', 
+        @dateRevisedColumn = 'REVISED_DATE', 
+        @revisedByColumn = 'REVISED_BY',
+        @joinTable = 'CORRECT', 
+        @joinColumn = 'CASN';
+    
+
+    -- CA > Corrective Action >  Cause Corrective/Action > Preventive Action Description
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CA', 
+        @whereUsedModule = 'CA', 
+        @attachBarName = 'Preventive Action Description', 
+        @sourceTable = 'CALINE_CA_CO', 
+        @attchmentGrpColumn = 'ATTACH_GRP_PA', 
+        @seqSuppNumColumn = 'CASN',
+        @partAssetNumColumn = 'CA_PN', 
+        @dateRevisedColumn = 'REVISED_DATE', 
+        @revisedByColumn = 'REVISED_BY',
+        @joinTable = 'CORRECT', 
+        @joinColumn = 'CASN';
+    
+
+    -- CA > Corrective Action >  Cause Corrective/Action > Task Plan > Follow Up Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CA', 
+        @whereUsedModule = 'CA', 
+        @attachBarName = 'Follow Up Comments', 
+        @sourceTable = 'CA_TASK_PLAN', 
+        @attchmentGrpColumn = 'ATTACH_GRP_FOLLOWUP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED',
+        @seqSuppNumColumn = 'CASN',
+        @partAssetNumColumn = 'CA_PN',
+        @joinTable = 'CORRECT', 
+        @joinColumn = 'CASN',
+        @critTaskSerialColumn = 'CORRECT_CODE';
+    
+
+    -- CA > Corrective Action >  Cause Corrective/Action > Task Plan > Corrective Action/Preventive Action Description
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CA', 
+        @whereUsedModule = 'CA', 
+        @attachBarName = 'Corrective Action/Preventive Action', 
+        @sourceTable = 'CA_TASK_PLAN', 
+        @attchmentGrpColumn = 'ATTACH_GRP_TASK_PLAN', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED',
+        @critTaskSerialColumn = 'CORRECT_CODE',
+        @seqSuppNumColumn = 'CASN',
+        @partAssetNumColumn = 'CA_PN',
+        @joinTable = 'CORRECT', 
+        @joinColumn = 'CASN';
+    
+
+    -- CA > Corrective Action >  Approval > Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CA', 
+        @whereUsedModule = 'CA', 
+        @attachBarName = 'Approval Comments', 
+        @sourceTable = 'CORRECT', 
+        @attchmentGrpColumn = 'ATTACH_GRP_APPR', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED',
+        @seqSuppNumColumn = 'CASN',
+        @partAssetNumColumn = 'CA_PN';
+    
+    -- CA > Corrective Action >  Follow Up > Follow Up Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CA', 
+        @whereUsedModule = 'CA', 
+        @attachBarName = 'Follow Up Comments', 
+        @sourceTable = 'CORRECT', 
+        @attchmentGrpColumn = 'ATTACH_GRP_FLW', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED',
+        @seqSuppNumColumn = 'CASN',
+        @partAssetNumColumn = 'CA_PN'; 
+    
+    -- CA > Corrective Action >  Closure > Closure Comment
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CA', 
+        @whereUsedModule = 'CA', 
+        @attachBarName = 'Closure Comments', 
+        @sourceTable = 'CALINE_CLS', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'REVISED_DATE', 
+        @revisedByColumn = 'REVISED_BY',
+        @seqSuppNumColumn = 'CASN',
+        @partAssetNumColumn = 'CA_PN',
+        @joinTable = 'CORRECT', 
+        @joinColumn = 'CASN';
+    
+
+    -- CA > Corrective Action >  Closure > Effectiveness Comment
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CA', 
+        @whereUsedModule = 'CA', 
+        @attachBarName = 'Effectiveness Comments', 
+        @sourceTable = 'CORRECT', 
+        @attchmentGrpColumn = 'EFFECT_ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED',
+        @seqSuppNumColumn = 'CASN',
+        @partAssetNumColumn = 'CA_PN';
+    
+
+    -- CA> CA Type > Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CA', 
+        @whereUsedModule = 'CA', 
+        @attachBarName = 'Type Comments', 
+        @sourceTable = 'CA_TYPE', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'REV_DATE', 
+        @revisedByColumn = 'WHO_MODIFIED',
+        @paramTypeCodeColumn = 'TYPE';
+    
+
+    -- CA > Corrective Action >  Discrepancy > Pre-fill Closure Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'CA', 
+        @whereUsedModule = 'CA', 
+        @attachBarName = 'Closure Comments', 
+        @sourceTable = 'CALINE_CLS', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'REVISED_DATE', 
+        @revisedByColumn = 'REVISED_BY',
+        @seqSuppNumColumn = 'CASN',
+        @partAssetNumColumn = 'CA_PN', 
+        @joinTable = 'CORRECT', 
+        @joinColumn = 'CASN';
+    
     
 
 	
