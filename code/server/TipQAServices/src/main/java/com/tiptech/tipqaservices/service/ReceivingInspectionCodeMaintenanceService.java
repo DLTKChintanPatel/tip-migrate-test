@@ -56,9 +56,6 @@ import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.CreateOrUpdateRICommonDTO;
-import com.tiptech.tipqadatamodel.dto.CreateOrUpdateRISpecificDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
@@ -493,13 +490,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                 }
             }
 
-            if (!"%".equals(riCriteria.getPlanCode()) && !"F".equals(riCriteria.getPlanCode()) && isNull(riCriteria.getAql())) {
-                if (!isNull(riSetup.getAqlDflt())) {
-                    riCriteria.setAql(riSetup.getAqlDflt());
-                } else {
-                    riCriteria.setAql(BigDecimal.valueOf(0));
-                }
-            }
+            riCriteria.setAql(utilService.setDefaultAqlIfNull(riCriteria.getPlanCode(), riCriteria.getAql(), riSetup.getAqlDflt()));
 
             if(request.isIsCreating() || request.isIsReactivating()){
                 riCommCritDAO.saveRiCommonCriteriaAndHist(riCriteria, true, request.getRequiredToolsList(), instMtsnHist);
@@ -777,13 +768,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                 riCriteria.setWhoModified(userInfo.getLoginId());
             }
 
-            if (!"%".equals(riCriteria.getPlanCode()) && !"F".equals(riCriteria.getPlanCode()) && isNull(riCriteria.getAql())) {
-                if (!isNull(riSetup.getAqlDflt())) {
-                    riCriteria.setAql(riSetup.getAqlDflt());
-                } else {
-                    riCriteria.setAql(BigDecimal.valueOf(0));
-                }
-            }
+            riCriteria.setAql(utilService.setDefaultAqlIfNull(riCriteria.getPlanCode(), riCriteria.getAql(), riSetup.getAqlDflt()));
 
             if(request.isIsCreating()){
                 riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, true, request.getRequiredToolsList());
@@ -1002,13 +987,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         riCriteria.setRiCriteriaPk(0);
 
         RiSetup riSetup = riSetupDao.getSiConfig(req.getBusinessUnit());
-        if (!"%".equals(riCriteria.getPlanCode()) && !"F".equals(riCriteria.getPlanCode()) && isNull(riCriteria.getAql())) {
-            if (!isNull(riSetup.getAqlDflt())) {
-                riCriteria.setAql(riSetup.getAqlDflt());
-            } else {
-                riCriteria.setAql(BigDecimal.valueOf(0));
-            }
-        }
+        riCriteria.setAql(utilService.setDefaultAqlIfNull(riCriteria.getPlanCode(), riCriteria.getAql(), riSetup.getAqlDflt()));
 
         //riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false);
         riCriteriaDAO.saveOrUpdate(riCriteria);

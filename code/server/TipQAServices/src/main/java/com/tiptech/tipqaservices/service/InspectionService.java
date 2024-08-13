@@ -5599,13 +5599,7 @@ public class InspectionService {
                 ipCriteria.setWhoModified(userInfo.getLoginId());
             }
 
-            if (!"%".equals(ipCriteria.getPlanCode()) && !"F".equals(ipCriteria.getPlanCode()) && isNull(ipCriteria.getAql())) {
-                if (!isNull(ipSetup.getAqlDflt())) {
-                    ipCriteria.setAql(ipSetup.getAqlDflt());
-                } else {
-                    ipCriteria.setAql(BigDecimal.valueOf(0));
-                }
-            }
+            ipCriteria.setAql(utilService.setDefaultAqlIfNull(ipCriteria.getPlanCode(), ipCriteria.getAql(), ipSetup.getAqlDflt()));
 
             if(request.isIsCreating()){
                 if (ipCriteria.getOperationCode() == null) {
@@ -5943,13 +5937,7 @@ public class InspectionService {
             ipCommonCriteria.setCritDate(now);
             ipCommonCriteria.setWhoModified(userInfo.getLoginId());
 
-            if (!"%".equals(ipCommonCriteria.getPlanCode()) && !"F".equals(ipCommonCriteria.getPlanCode()) && isNull(ipCommonCriteria.getAql())) {
-                if (!isNull(ipSetup.getAqlDflt())) {
-                    ipCommonCriteria.setAql(ipSetup.getAqlDflt());
-                } else {
-                    ipCommonCriteria.setAql(BigDecimal.valueOf(0));
-                }
-            }
+            ipCommonCriteria.setAql(utilService.setDefaultAqlIfNull(ipCommonCriteria.getPlanCode(), ipCommonCriteria.getAql(), ipSetup.getAqlDflt()));
 
 //            if (request.isIsCreating()) {
 //                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList());
@@ -6091,13 +6079,8 @@ public class InspectionService {
         criteria.setCritRev(criteria.getCritRev() + 1);
 
         IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
-        if (!"%".equals(criteria.getPlanCode()) && !"F".equals(criteria.getPlanCode()) && isNull(criteria.getAql())) {
-            if (!isNull(ipSetup.getAqlDflt())) {
-                criteria.setAql(ipSetup.getAqlDflt());
-            } else {
-                criteria.setAql(BigDecimal.valueOf(0));
-            }
-        }
+
+        criteria.setAql(utilService.setDefaultAqlIfNull(criteria.getPlanCode(), criteria.getAql(), ipSetup.getAqlDflt()));
 
         inspectionDAO.saveIpCriteria(session, criteria);
 
