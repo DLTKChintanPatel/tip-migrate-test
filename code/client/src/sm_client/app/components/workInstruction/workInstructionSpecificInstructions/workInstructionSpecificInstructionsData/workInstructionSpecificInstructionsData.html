@@ -36,7 +36,7 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <button id='workInstructionSpecificInstructionsDataButton2' class="btn btn-md btn-primary" [disabled]="!canEditOrDeleteSpecificInstruction()" (click)="addDataSegment()">{{vari[0].ADD_SEGMENT}}</button>
-            <div #summernoteElementRef
+            <div #summernoteElementRef id="summernote"
                 [ngxSummernote]="summerNoteConfig"
                 [ngxSummernoteDisabled]="summernoteDisabled"
                 [ngxSummernoteView]="htmlElementTemp"
