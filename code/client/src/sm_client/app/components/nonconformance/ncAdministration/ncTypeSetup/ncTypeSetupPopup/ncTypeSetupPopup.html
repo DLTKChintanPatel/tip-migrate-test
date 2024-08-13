@@ -7,6 +7,9 @@
         <div class="col-md-2">
             <label (focus)="helpModalListener(vari[0].AUTO_DISPLAY, 'Automatically_display_popup', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:1')" >{{ vari[0].AUTO_DISPLAY }}</label>
         </div>
+        <div class="col-md-1">
+            <label>{{ vari[0].PRINTABLE}}</label>
+        </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
@@ -30,6 +33,9 @@
         <div class="col-md-2">
             <input id='ncTypeSetupPopup2' type="checkbox" [(ngModel)]="domain.ncType.frcDsplyPrePop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typePrePopup == 0" (ngModelChange)="dataModified()"
             (focus)="helpModalListener(vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
+        </div>
+        <div class="col-md-1">
+            <input id='ncTypeSetupPopup7' type="checkbox" [(ngModel)]="domain.ncType.printPrePop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typePrePopup == 0" (ngModelChange)="dataModified()">
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -55,6 +61,9 @@
             <input id='ncTypeSetupPopup4' type="checkbox" [(ngModel)]="domain.ncType.frcDsplyDisPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeDisPopup == 0" (ngModelChange)="dataModified()"
             (focus)="helpModalListener(vari[0].DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
         </div>
+        <div class="col-md-1">
+            <input id='ncTypeSetupPopup8' type="checkbox" [(ngModel)]="domain.ncType.printDisPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeDisPopup == 0" (ngModelChange)="dataModified()">
+        </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
@@ -75,6 +84,9 @@
         </div>
         <div class="col-md-2">
             <input id='ncTypeSetupPopup6' type="checkbox" [(ngModel)]="domain.ncType.frcDsplyCaPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeCaPopup == 0" (ngModelChange)="dataModified()">
+        </div>
+        <div class="col-md-1">
+            <input id='ncTypeSetupPopup9' type="checkbox" [(ngModel)]="domain.ncType.printCaPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeCaPopup == 0" (ngModelChange)="dataModified()">
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -99,6 +111,9 @@
         <div class="col-md-2">
             <input id='ncTypeSetupPopup6' type="checkbox" [(ngModel)]="domain.ncType.frcDsplyClsPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeClsPopup == 0" (ngModelChange)="dataModified()"
             (focus)="helpModalListener(vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
+        </div>
+        <div class="col-md-1">
+            <input id='ncTypeSetupPopup10' type="checkbox" [(ngModel)]="domain.ncType.printClsPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeClsPopup == 0" (ngModelChange)="dataModified()">
         </div>
     </div>
 </div>
