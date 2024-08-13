@@ -27,7 +27,6 @@ import { map } from "rxjs/operators";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 
 @Component({
