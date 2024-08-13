@@ -1265,7 +1265,7 @@ BEGIN
                 revisedByColumn => 'WHO_MODIFIED' 
             );
 
-                -- TM > Class Scheduling > Class > Instructor Comments
+            -- TM > Class Scheduling > Class > Instructor Comments
             backfillDmWhereUsed(
                 attachmentModule => 'TM', 
                 whereUsedModule => 'TM', 
