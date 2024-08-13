@@ -11,6 +11,8 @@
 DECLARE
 	filename varchar(10);
 	res NUMBER;
+	column_not_exists EXCEPTION;
+	PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 
 BEGIN
 	filename := 'o240812b';
@@ -26,21 +28,21 @@ BEGIN
 			-- ----------------------------------------------------------------------
 			--			Put all SQL statements here
 			-- ----------------------------------------------------------------------
-			
-			UPDATE IM_MATERIAL_ALLOCATION
-			SET IM_MATERIAL_ALLOCATION.TRANSACTION_TYPE=(
-				SELECT TCM_ALLOC_STAT.TRANSACTION_TYPE
-				FROM TCM_ALLOC_STAT
-				WHERE
-					IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS=TCM_ALLOC_STAT.ALLOCATION_STATUS
-					AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT=TCM_ALLOC_STAT.BUSINESS_UNIT
-			)
-			WHERE EXISTS (
-				SELECT 1 FROM TCM_ALLOC_STAT
-				WHERE
-					IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS=TCM_ALLOC_STAT.ALLOCATION_STATUS
-					AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT=TCM_ALLOC_STAT.BUSINESS_UNIT
-			);
+
+			BEGIN
+        		EXECUTE IMMEDIATE
+					'MERGE INTO IM_MATERIAL_ALLOCATION
+					USING TCM_ALLOC_STAT
+					ON (
+						IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_ALLOC_STAT.BUSINESS_UNIT
+						AND IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS = TCM_ALLOC_STAT.ALLOCATION_STATUS
+					)
+					WHEN MATCHED THEN
+						UPDATE SET IM_MATERIAL_ALLOCATION.TRANSACTION_TYPE = TCM_ALLOC_STAT.TRANSACTION_TYPE';
+				EXCEPTION
+					WHEN column_not_exists THEN NULL;
+			END;
+
 			-- ----------------------------------------------------------------------
 			-- This EXECUTE MUST be here to prevent this batch from running again
 			-- ----------------------------------------------------------------------
