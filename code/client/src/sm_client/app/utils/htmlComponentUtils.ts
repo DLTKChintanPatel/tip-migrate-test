@@ -2,7 +2,7 @@ import { ElementRef, Renderer2 } from "@angular/core";
 import { SfeTipQaUiElement } from "../components/shopFloorExecution/shopFloorExecution.types";
 import { AngularDataService } from "../common/dataservice/angularDataService.service";
 import lodash from 'lodash';
-import angular from "angular";
+import { isNullOrEmpty } from "./objectUtils";
 
 export function makeModalResizableAndDraggable(selector: string | HTMLElement) {
     ($(selector as any).find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
@@ -144,7 +144,7 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
         tempHtml.append(dsSpanElement);
 
         const rng = $(parentSummernoteEditorElementId).summernote('editor.getLastRange');
-        const node = (rng as any).insertNode(tempHtml);
+        (rng as any).insertNode(tempHtml);
     }
     // let htmlCode = '<br><span id="element' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
     // parentScope.specificInstructionRecord.specificInstruction = parentScope.specificInstructionRecord.specificInstruction + htmlCode;
@@ -176,15 +176,15 @@ export function addElementsToEditor(parentSummernoteEditorElement: any, customEl
     angularDataService.setSpecificInstructionScopeForRenderingDs(parentScope);
     let j=0;
     
-    for(var i=0; i<dividedHtmlStrings.length; i++) {
+    for (let i=0; i < dividedHtmlStrings.length; i++) {
         const tempDiv = renderer.createElement('div');
         renderer.setProperty(tempDiv, 'innerHTML', dividedHtmlStrings[i]);
-        while(tempDiv.childNodes.length != 0) {
+        while (tempDiv.childNodes.length != 0) {
             const htmlnode = tempDiv.childNodes[0];
             parentSummernoteEditorElement.appendChild(htmlnode);
         }
 
-        if(j<customElementSpanIds.length) {
+        if (j < customElementSpanIds.length) {
             let element = customElements.filter(element => element.id == customElementSpanIds[j]);
 
             let spanId: string = "" + element[0].id + "";
@@ -247,5 +247,111 @@ export function removeSpanElementIfRedundant(htmlContent: string, id: string | n
         htmlContent = htmlContent.replace(customElementHtml, "");
         return true;
     }
+    return false;
+}
+
+export function cleanInstructionEditor(elementRef: ElementRef) {
+    let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(elementRef);
+
+    // When the component loads for the first time, the elementRef property doesn't contain the reference to the summerNote element.
+    // In these types of cases we would use the jQuery and directly access the 'note-editable' class of the summerNote Element.  
+    if(!parentSummernoteEditorElement) {
+        parentSummernoteEditorElement = $('.note-editable')[0];
+    }
+
+    parentSummernoteEditorElement.innerHTML = '';
+
+    return parentSummernoteEditorElement;
+}
+
+/*
+    The purpose of this method is to divide a html string into multiple segments based on the '<span>' element. 
+    For example, we have a html string like following:
+
+    "<p>te</p><span id="1"></span><p>s</p><span id="2"><span id="3"></span></span><p>t</p>"
+
+    So this method will divide the html string into multiple segments based on the '<span>' element and push those segments into instructionStringsPartionedBySpan.
+    instructionStringsPartionedBySpan will look like following after execution of this method:
+
+    instructionStringsPartionedBySpan = ["<p>te</p>", "<p>s</p>", "<p>t</p>"]
+
+    Another purpose of this method is to also get the outer spans' ids and store them into customElementSpanIds.
+    customElementSpanIds will look like following after execution of this method:
+
+    customElementSpanIds = [1, 2]
+*/
+export function divideHtmlStringIntoSegmentsBySpan (html: string) {
+    let instructionStringsPartionedBySpan = [];
+    let customElementSpanIds = [];
+    let tempString: string = '';
+    let spanStack: number[] = [];
+    
+    for (let i = 0; i < html.length; i++) {
+        if (html[i] == '<') {
+            if ((i+1) < html.length) {
+                if (html[i+1] == '/') {
+                    if ((i+2) < html.length && checkForSpanTag(html,i+2)) {
+                        spanStack.pop();
+                        i+=6;
+                        continue;
+                    }
+                } else if (checkForSpanTag(html,i+1)) {
+                    spanStack.push(i);
+                }
+            }
+        }
+
+        if (spanStack.length === 0) {
+            tempString += html[i];
+        } else {
+            if (spanStack.length === 1) {
+                if (html[i] == 'i' && checkForIdOfTag(html,i)) {
+                    i+=4;
+                    let id: number = 0;
+                    while (html[i] != '"') {
+                        id = (id*10) + parseInt(html[i], 10);
+                        i++;
+                    }
+                    customElementSpanIds.push(id);
+                }
+            }
+
+            if (!isNullOrEmpty(tempString)) {
+                instructionStringsPartionedBySpan.push(tempString);
+                tempString = '';
+            }
+        } 
+    }
+
+    if (!isNullOrEmpty(tempString)) {
+        instructionStringsPartionedBySpan.push(tempString);
+    }
+
+    return {instructionStringsPartionedBySpan, customElementSpanIds};
+}
+
+function checkForSpanTag (html: string, index: number): boolean {
+    if ((index+3) < html.length) {
+        let targetString: string = "span";
+        let sourceString: string = html.substring(index, index+4);
+
+        if (sourceString === targetString) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function checkForIdOfTag (html: string, index: number): boolean {
+    if ((index+2) < html.length) {
+        let targetString: string = "id=";
+        let sourceString: string = html.substring(index, index+3);
+
+        if (sourceString === targetString) {
+            return true;
+        }
+    }
+
     return false;
 }

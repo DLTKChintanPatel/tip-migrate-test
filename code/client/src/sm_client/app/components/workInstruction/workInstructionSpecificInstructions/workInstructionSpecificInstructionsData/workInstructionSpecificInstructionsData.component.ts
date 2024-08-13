@@ -4,14 +4,14 @@ import { Component, OnDestroy, ElementRef, OnInit, ViewChild, Renderer2 } from "
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { WorkInstructionSpecificInstructionsDataService } from "./workInstructionSpecificInstructionsData.service";
-import { WorkInstructionDomain } from "../../workInstruction.domain";
+import { PartitionedHtmlStringsAndSpanIds, WorkInstructionDomain } from "../../workInstruction.domain";
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import angular from 'angular';
-import { addElementsToEditor, addSingleCustomElementToEditor, getSummernoteEditorHtmlElement, hideModal, removeDataSegmentElementFromEditor, showModal } from '../../../../utils/htmlComponentUtils';
+import { addElementsToEditor, addSingleCustomElementToEditor, cleanInstructionEditor, divideHtmlStringIntoSegmentsBySpan, getSummernoteEditorHtmlElement, hideModal, removeDataSegmentElementFromEditor, showModal } from '../../../../utils/htmlComponentUtils';
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/GOperation.model";
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
@@ -89,8 +89,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     opCodeCustomDataCalcGridHelper: GridHelper;
     customDataCalcGridGenericName: string;
     specificInstructionAuditTrailListGridConfig: any;
-    dividedHtmlStrings: string[];
-    customElementSpanIds: number[];
+    partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds;
 
     @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
     @ViewChild('customDataCalcGridComponent') customDataCalcGridComponent: GridComponent;
@@ -394,7 +393,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
         this.setAttachmentGrps();
         this.htmlElementTemp = "";
-        this.divideHtmlSegmentsBySpan(this.domain.workInstructions.specificInstructionsHeaderText);
+        this.partitionedHtmlStringsAndSpanIds = divideHtmlStringIntoSegmentsBySpan(this.domain.workInstructions.specificInstructionsHeaderText);
         //set custom data
         if ((this.domain.workInstructions.specificInstructionsHeaderText && this.domain.workInstructions.specificInstructionsHeaderText != null) || this.domain.workInstructions.recordEdited) {
             if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
@@ -424,84 +423,13 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 }, 500);
             }
         } else {
-            let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
-    
-            if(!parentSummernoteEditorElement) {
-                parentSummernoteEditorElement = $('.note-editable')[0];
-            }
-
-            parentSummernoteEditorElement.innerHTML = '';
+            cleanInstructionEditor(this.elementRef);
 
             setTimeout(() => {
                 $('.note-editable').attr('contenteditable', "false");
                 this.summernoteDisabled = true;
             }, 500);
         }
-    }
-
-    divideHtmlSegmentsBySpan (html: string) {
-        this.dividedHtmlStrings = [];
-        this.customElementSpanIds = [];
-        let tempString: string = '';
-        let spanStack: number[] = [];
-        
-        for(let i = 0; i < html.length; i++) {
-            if(html[i] == '<') {
-                if((i+1)<html.length) {
-                    if(html[i+1] == '/') {
-                        if((i+2)<html.length && this.checkForSpanTag(html,i+2)) {
-                            spanStack.pop();
-                            i+=6;
-                            continue;
-                        }
-                    } else if(this.checkForSpanTag(html,i+1)) {
-                        spanStack.push(i);
-                    }
-                }
-            }
-
-            if(spanStack.length === 0) {
-                tempString += html[i];
-            } else {
-                if(spanStack.length === 1) {
-                    if(html[i] == 'i' && this.checkForIdOfTag(html,i)) {
-                        i+=4;
-                        let id: number = 0;
-                        while(html[i] != '"') {
-                            id = (id*10) + parseInt(html[i], 10);
-                            i++;
-                        }
-                        this.customElementSpanIds.push(id);
-                    }
-                }
-                
-                if(!isNullOrEmpty(tempString)) {
-                    this.dividedHtmlStrings.push(tempString);
-                    tempString = '';
-                }
-            } 
-        }
-
-        if(!isNullOrEmpty(tempString)) {
-            this.dividedHtmlStrings.push(tempString);
-        }
-    }
-
-    checkForSpanTag (html: string, index: number): boolean {
-        if(html[index] =='s' && (index+1) < html.length && html[index+1] == 'p' && (index+2) < html.length 
-            && html[index+2] == 'a' && (index+3) < html.length && html[index+3] == 'n') {
-            return true;
-        }
-
-        return false;
-    }
-
-    checkForIdOfTag (html: string, index: number): boolean {
-        if(html[index] == 'i' && (index+1) < html.length && html[index+1] == 'd' && (index+2) < html.length && html[index+2] == '=') {
-            return true;
-        }
-
-        return false;
     }
 
     checkEditOrDeleteSpecificInstruction(self) {
@@ -713,17 +641,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             //preparing for paint all the segments freshly
             removeDataSegmentElementFromEditor(element.id, this.renderer);
         })
-        let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
-        // When the component loads for the first time, the elementRef property doesn't contain the reference to the summerNote element.
-        // In these types of cases we would use the jQuery and directly access the 'note-editable' class of the summerNote Element.
-        
-        if(!parentSummernoteEditorElement) {
-            parentSummernoteEditorElement = $('.note-editable')[0];
-        }
+        let parentSummernoteEditorElement = cleanInstructionEditor(this.elementRef);
 
-        parentSummernoteEditorElement.innerHTML = '';
-
-        addElementsToEditor(parentSummernoteEditorElement, this.customDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions", this.dividedHtmlStrings, this.customElementSpanIds);
+        addElementsToEditor(parentSummernoteEditorElement, this.customDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions", this.partitionedHtmlStringsAndSpanIds.instructionStringsPartionedBySpan, this.partitionedHtmlStringsAndSpanIds.customElementSpanIds);
         self.cancelDataModified(isAuditTrail);
     }
 
