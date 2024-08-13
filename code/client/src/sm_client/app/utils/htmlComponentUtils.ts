@@ -286,28 +286,24 @@ export function divideHtmlStringIntoSegmentsBySpan (html: string) {
     let tempString: string = '';
     let spanStack: number[] = [];
     
-    for (let i = 0; i < html.length; i++) {
-        if (html[i] == '<') {
-            if ((i+1) < html.length) {
-                if (html[i+1] == '/') {
-                    if ((i+2) < html.length && checkForSpanTag(html,i+2)) {
-                        spanStack.pop();
-                        i+=6; //If it is </span>, we are skipping through this tag so that it is not inserted into tempString when the stack is empty after pop.
-                        continue;
-                    }
-                } else if (checkForSpanTag(html,i+1)) {
-                    spanStack.push(i);
+    for (let idx = 0; idx < html.length; idx++) {
+        if (html[idx] == '<' && (idx+1) < html.length) {      
+            if (html[idx+1] == '/') {
+                if ((idx+2) < html.length && checkForSpanTag(html,idx+2)) {
+                    spanStack.pop();
+                    idx = idx+6; //If it is </span>, we are skipping through this tag so that it is not inserted into tempString when the stack is empty after pop.
+                    continue;
                 }
+            } else if (checkForSpanTag(html,idx+1)) {
+                spanStack.push(idx);
             }
         }
 
         if (spanStack.length === 0) {
-            tempString += html[i];
+            tempString += html[idx];
         } else {
-            if (spanStack.length === 1) {
-                if (html[i] == 'i' && checkForIdOfTag(html,i)) {                   
-                    customElementSpanIds.push(getIdFromHtmlTag(html, i+4));
-                }
+            if (spanStack.length === 1 && html[idx] == 'i' && checkForIdOfTag(html,idx)) {                 
+                customElementSpanIds.push(getIdFromHtmlTag(html, idx+4));
             }
 
             if (!isNullOrEmpty(tempString)) {
