@@ -180,7 +180,7 @@ BEGIN
 		
         BEGIN
             EXECUTE IMMEDIATE 'DELETE FROM DM_WHERE_USED WHERE MODULE_CODE IN (''G'', ''APQ'', ''CM'', ''DM'', ''IP'', ''NC'', ''SN'', ''CA'', 
-                ''RSK'', ''FME'', ''CH'', ''GT'', ''AC'', ''TCM'', ''RI'')';
+                ''RSK'', ''FME'', ''CH'', ''GT'', ''AC'', ''TCM'', ''RI'', ''SR'')';
             BEGIN
                 EXECUTE IMMEDIATE 'ALTER TABLE DM_WHERE_USED ADD WHERE_USED_MODULE VARCHAR2(10 CHAR)';
             EXCEPTION
@@ -1697,6 +1697,79 @@ BEGIN
                 revisedByColumn => 'WHO_MODIFIED', 
                 partAssetNumColumn => 'PART_NUMBER', 
                 seqSuppNumColumn => 'RISN'
+            );
+    
+            -- SM > Supplier Category > Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'SR', 
+                whereUsedModule => 'SR', 
+                attachBarName => 'Supplier Category Comments', 
+                sourceTable => 'SR_SETUP', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'REVISION_DATE', 
+                revisedByColumn => 'REVISED_BY', 
+                paramTypeCodeValue => 'Supplier Category'
+            );
+    
+            -- SM > General > Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'SR', 
+                whereUsedModule => 'SR', 
+                attachBarName => 'General Comments', 
+                sourceTable => 'G_VENDOR_HIST', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'DATE_MODIFIED', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                seqSuppNumColumn => 'V_NUMBER', 
+                revisionColumn => 'SUPPLIER_REVISION'
+            );
+            
+            -- SM > Survey Results > Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'SR', 
+                whereUsedModule => 'SR', 
+                attachBarName => 'Survey Results Comments', 
+                sourceTable => 'G_VENDOR_SURVEY', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                seqSuppNumColumn => 'SUPPLIER'
+            );
+            
+            -- SM > Part Certification > Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'SR', 
+                whereUsedModule => 'SR', 
+                attachBarName => 'Part Certification Comments', 
+                sourceTable => 'SR_PN_CERT', 
+                attchmentGrpColumn => 'PN_CERT_ATTACHMENT_GRP', 
+                dateRevisedColumn => 'CHANGE_DATE', 
+                revisedByColumn => 'LOGIN_ID', 
+                partAssetNumColumn => 'PART_NUMBER', 
+                seqSuppNumColumn => 'SUPPLIER_NUMBER'
+            );
+            
+            -- SM > Process Capability > Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'SR', 
+                whereUsedModule => 'SR', 
+                attachBarName => 'Process Capability Comments', 
+                sourceTable => 'SR_P_CODES', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'ADD_DATE', 
+                revisedByColumn => 'LOGIN_ID', 
+                partAssetNumColumn => 'PROCESS_CODE', 
+                seqSuppNumColumn => 'SUPPLIER_NUMBER'
+            );
+            
+            -- SM > Qualitative Analysis > Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'SR', 
+                whereUsedModule => 'SR', 
+                attachBarName => 'Qualitative Comments', 
+                sourceTable => 'SR_QIC_RANKS', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'DATE_REVISED', 
+                revisedByColumn => 'REVISED_BY', 
+                seqSuppNumColumn => 'SUPPLIER_NUMBER'
             );
         END;
 		
