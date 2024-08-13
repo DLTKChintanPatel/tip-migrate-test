@@ -1486,19 +1486,6 @@ BEGIN
         @paramTypeCodeColumn = 'TYPE';
     
 
-    -- CA > Corrective Action >  Discrepancy > Pre-fill Closure Comments
-    EXECUTE backfillDmWhereUsed
-        @attachmentModule = 'CA', 
-        @whereUsedModule = 'CA', 
-        @attachBarName = 'Closure Comments', 
-        @sourceTable = 'CALINE_CLS', 
-        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
-        @dateRevisedColumn = 'REVISED_DATE', 
-        @revisedByColumn = 'REVISED_BY',
-        @seqSuppNumColumn = 'CASN',
-        @partAssetNumColumn = 'CA_PN', 
-        @joinTable = 'CORRECT', 
-        @joinColumn = 'CASN';
     
     
 
