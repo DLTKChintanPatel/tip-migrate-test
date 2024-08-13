@@ -20,12 +20,6 @@
 				[readonly]="element.isReadOnly" [disabled]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
 				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
 				autocomplete="off" name="{{element.id}}"/>
-
-				<!-- <input id="{{element.id}}" class="{{element.cssClass}}" type="text" maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" 
-				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired, 'tip-red-background': element.isImportant}"
-				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
-				[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" 
-				name="{{element.id}}" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" [attr.list]="element.id+'MRUList'"/> -->
 		</div>
 </div>
 
