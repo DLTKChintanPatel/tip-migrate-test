@@ -170,7 +170,7 @@ BEGIN
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-    DELETE FROM DM_WHERE_USED WHERE MODULE_CODE IN ('G', 'APQ', 'CM', 'DM', 'IP', 'NC', 'SN', 'CA', 'RSK', 'FME', 'CH');
+    DELETE FROM DM_WHERE_USED WHERE MODULE_CODE IN ('G', 'APQ', 'CM', 'DM', 'IP', 'NC', 'SN', 'CA', 'RSK', 'FME', 'CH', 'TM');
 
     SET @ex = dbo.columnExists('DM_WHERE_USED', 'WHERE_USED_MODULE');
     IF @ex < 1
@@ -1191,6 +1191,98 @@ BEGIN
         @dateRevisedColumn = 'DATE_REVISED', 
         @revisedByColumn = 'WHO_MODIFIED',
         @paramTypeCodeColumn = 'CH_TYPE';
+
+    -- TM > Class Scheduling > Class > Instructor Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'TM', 
+        @whereUsedModule = 'TM', 
+        @attachBarName = 'Instructor Comments', 
+        @sourceTable = 'TM_TRAINING_CLASS', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP2', 
+        @seqSuppNumColumn = 'TRAINING_CLASS_SN', 
+        @dateRevisedColumn = 'DATE_MODIFIED',
+        @revisedByColumn = 'WHO_MODIFIED';
+
+    -- TM > Class Scheduling > Class > Class Purpose
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'TM', 
+        @whereUsedModule = 'TM', 
+        @attachBarName = 'Class Purpose', 
+        @sourceTable = 'TM_TRAINING_CLASS', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @seqSuppNumColumn = 'TRAINING_CLASS_SN', 
+        @dateRevisedColumn = 'DATE_MODIFIED',
+        @revisedByColumn = 'WHO_MODIFIED';
+
+     -- TM > Personnel to Skill > Skill Relation > Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'TM', 
+        @whereUsedModule = 'TM', 
+        @attachBarName = 'Personnel to Skill Comments', 
+        @sourceTable = 'G_SKILLS_TO_EMP', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @seqSuppNumColumn = 'LOGINID', 
+        @dateRevisedColumn = 'DATE_MODIFIED',
+        @revisedByColumn = 'WHO_MODIFIED',
+        @partAssetNumColumn = 'SKILL_LEVEL';
+    
+
+    -- TM > Skill Level  > Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'G', 
+        @whereUsedModule = 'TM', 
+        @attachBarName = 'Skill Level Comments', 
+        @sourceTable = 'G_INSP_SKILL_LEVEL', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @partAssetNumColumn = 'SKILL_LEVEL', 
+        @dateRevisedColumn = 'DATE_MODIFIED',
+        @revisedByColumn = 'WHO_MODIFIED';
+
+    -- TM > Skill Level > Skill Training > Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'TM', 
+        @whereUsedModule = 'TM', 
+        @attachBarName = 'Skill Level Training Comments', 
+        @sourceTable = 'G_INSP_SKILL_LEVEL', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP2', 
+        @partAssetNumColumn = 'SKILL_LEVEL', 
+        @dateRevisedColumn = 'DATE_MODIFIED',
+        @revisedByColumn = 'WHO_MODIFIED';
+
+    -- TM > Course Template > Course Purpose
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'TM', 
+        @whereUsedModule = 'TM', 
+        @attachBarName = 'Course Purpose', 
+        @sourceTable = 'TM_COURSE_TEMPLATES', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @seqSuppNumColumn = 'COURSE_ID', 
+        @dateRevisedColumn = 'DATE_MODIFIED',
+        @revisedByColumn = 'WHO_MODIFIED';
+
+    -- TM > Parameters > Comments
+    EXECUTE backfillDmWhereUsed
+        @attachmentModule = 'TM', 
+        @whereUsedModule = 'TM', 
+        @attachBarName = 'Parameters Comments', 
+        @sourceTable = 'TM_SETUP', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP',  
+        @dateRevisedColumn = 'REVISION_DATE',
+        @revisedByColumn = 'REVISED_BY',
+        @revisionColumn = 'TMSETUP_SN';
+
+
+    -- TM > Class Scheduling > Class Scheduling
+    EXECUTE backfillDmWhereUsed
+       @attachmentModule = 'TM', 
+       @whereUsedModule = 'TM', 
+       @attachBarName = 'Class Schedule Comments', 
+       @sourceTable = 'TM_CLASS_SCHEDULE', 
+       @attchmentGrpColumn = 'ATTACHMENT_GRP',  
+       @dateRevisedColumn = 'DATE_MODIFIED',
+       @revisedByColumn = 'WHO_MODIFIED',
+       @seqSuppNumColumn = 'TRAINING_CLASS_SN';
+    
 
 	
 	-- ----------------------------------------------------------------------
