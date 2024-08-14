@@ -342,6 +342,23 @@
 				<subreportExpression><![CDATA["ncCauseAndCaSubreport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
+		<band height="71">
+			<printWhenExpression><![CDATA[new Boolean ($P{ncCaPopupDataSource}  != null)]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="8" y="0" width="539" height="15" backcolor="#CCCCCC" uuid="28d1494f-03f8-494b-8ed7-3f37563503cc">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["NC CORRECTIVE ACTION POPUP (1)"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="20" y="30" width="524" height="20" uuid="e44b6564-8fc0-464e-b0b0-a6de61fbd7b7"/>
+				<dataSourceExpression><![CDATA[$P{ncCaPopupDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncCaPopup.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
 		<band height="35">
 			<printWhenExpression><![CDATA[new Boolean("T".equals($F{showClosure}))]]></printWhenExpression>
 			<textField>
@@ -478,23 +495,6 @@
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{nc5WhyPopUpDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncWhyPopup.jasper"]]></subreportExpression>
-			</subreport>
-		</band>
-		<band height="71">
-			<printWhenExpression><![CDATA[new Boolean ($P{ncCaPopupDataSource}  != null)]]></printWhenExpression>
-			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="8" y="0" width="539" height="15" backcolor="#CCCCCC" uuid="28d1494f-03f8-494b-8ed7-3f37563503cc">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
-				</textElement>
-				<textFieldExpression><![CDATA["POP UP ID 11 NC CORRECTIVE ACTION POPUP (1)"]]></textFieldExpression>
-			</textField>
-			<subreport>
-				<reportElement x="20" y="30" width="524" height="20" uuid="e44b6564-8fc0-464e-b0b0-a6de61fbd7b7"/>
-				<dataSourceExpression><![CDATA[$P{ncCaPopupDataSource}]]></dataSourceExpression>
-				<subreportExpression><![CDATA["ncCaPopup.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>

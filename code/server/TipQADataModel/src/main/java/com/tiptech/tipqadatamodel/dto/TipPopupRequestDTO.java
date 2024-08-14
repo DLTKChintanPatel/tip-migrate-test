@@ -8,7 +8,7 @@ public class TipPopupRequestDTO extends BaseRequestDTO {
     private String moduleName;
     private Boolean fromAuditTrail;
 
-    private Boolean fromReport;
+    private boolean fromReport;
 
     public TipPopupRequestDTO() {
     }
@@ -59,11 +59,11 @@ public class TipPopupRequestDTO extends BaseRequestDTO {
         this.popupId = popupId;
     }
 
-    public Boolean getFromReport() {
+    public boolean isFromReport() {
         return fromReport;
     }
 
-    public void setFromReport(Boolean fromReport) {
+    public void setFromReport(boolean fromReport) {
         this.fromReport = fromReport;
     }
 }
