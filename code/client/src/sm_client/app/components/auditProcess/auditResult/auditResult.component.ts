@@ -51,7 +51,6 @@ import { AmApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/a
 import { AuditResultAddRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditResultAddRequestDTO.model';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
-import { ReassignAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/reassignAuditRequestDTO.model';
 import { SavedCriteriaListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/savedCriteriaListRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model';
@@ -175,6 +174,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     clickNo: Function;
     clickYes: Function;
     pfCodeToStatus: Map<string, string>;
+    updatedScoreValue: number;
 
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -268,6 +268,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.selRowKey = {};
         this.selRowData = {};
+        this.updatedScoreValue = null;
 
         this.subscribeToEventQueueService(this.domain, 'AM_RECORD_SAVE', () => {
             this.saveAudit();
@@ -3161,5 +3162,15 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             this.selRowData.amResult.critCode, "Results", this.domain.amRecord.amsn);
             TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
         }
+    }
+
+    onScoreValueInput(e): void {
+        this.updatedScoreValue = e.component._parsedValue;
+        this.recChanged();
+    }
+
+    onScoreValueChanged(e, options): void {
+        options.setValue(e.value);
+        this.updatedScoreValue = null;
     }
 }

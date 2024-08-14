@@ -3142,7 +3142,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	openWorkCenterFindForm(): void {
 		this.workCenterFindForm.loadComponent().then(element => {
-			element.showFindForm(false, this.caType.useLocationWorkCenterRel ? this.caRecord.caLocation : null);
+			element.showFindForm(false, this.caType.useLocationWorkCenterRel == 'T' ? this.caRecord.caLocation : null);
 		});
 	}
 
@@ -3297,7 +3297,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	openFactoryFindForm(): void {
 		this.factoryFindForm.loadComponent().then(element => {
-			element.showFindForm("CA", false, this.caType.useLocationFactoryRel ? this.caRecord.caLocation : null);
+			element.showFindForm("CA", false, this.caType.useLocationFactoryRel == 'T' ? this.caRecord.caLocation : null);
 		});
 	}
 
