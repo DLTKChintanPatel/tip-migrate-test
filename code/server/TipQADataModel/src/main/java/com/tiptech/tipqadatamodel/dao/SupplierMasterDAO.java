@@ -1069,8 +1069,8 @@ public class SupplierMasterDAO extends BaseDAO{
         List<DmDocumentResultDTO> dmResults = dmDocumentDAO.getDmDocumentList(businessUnit, supplier, siteCode, loginId, null);
         List<SupplierMasterAssocitedDocumentsForReportDTO> result = new ArrayList<>();
         for (DmDocumentResultDTO dmResult : dmResults) {
-            SupplierMasterAssocitedDocumentsForReportDTO record = new SupplierMasterAssocitedDocumentsForReportDTO(dmResult);
-            result.add(record);
+            SupplierMasterAssocitedDocumentsForReportDTO smAssociatedDmForReport = new SupplierMasterAssocitedDocumentsForReportDTO(dmResult);
+            result.add(smAssociatedDmForReport);
         }
         return result;
     }

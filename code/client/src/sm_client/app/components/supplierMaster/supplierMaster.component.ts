@@ -302,7 +302,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         };
         params.vnumber = this.domain.currentSupplier.supplier;
         if (params.reportOption == reportOptionEnum.ALL_SM_IN_CQ) {
-           
+          //TODO will be implemented in the next subtask
         } else {
             params.vnumberList = [];
             if (this.domain.currentSupplier.supplier) {

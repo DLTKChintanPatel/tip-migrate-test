@@ -2555,7 +2555,7 @@ public class SupplierMasterService {
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"supplierMasterReport" + File.separator + "supplierMaster.jasper";
         if ("allSmInCq".equals(request.getReportOption())) {
-
+            //TODO will be implemented in the next subtask
         } else {
             response = this.fillSupplierMasterReport(compiledReportFilePath, request);
         }
