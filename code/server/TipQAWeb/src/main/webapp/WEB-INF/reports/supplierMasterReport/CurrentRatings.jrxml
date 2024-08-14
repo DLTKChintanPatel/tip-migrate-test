@@ -40,10 +40,10 @@
 				<text><![CDATA[Current Ratings]]></text>
 			</staticText>
 			<rectangle>
-				<reportElement x="7" y="40" width="145" height="145" uuid="3c7b2777-3e3c-4b37-abc4-6a441972d441"/>
+				<reportElement x="3" y="40" width="145" height="145" uuid="3c7b2777-3e3c-4b37-abc4-6a441972d441"/>
 			</rectangle>
 			<rectangle>
-				<reportElement x="377" y="41" width="174" height="144" uuid="428f5641-ae55-4d34-9158-1a6ab127fe1e"/>
+				<reportElement x="370" y="41" width="174" height="144" uuid="428f5641-ae55-4d34-9158-1a6ab127fe1e"/>
 			</rectangle>
 			<staticText>
 				<reportElement x="21" y="47" width="109" height="24" uuid="ed7c6daf-4d10-4820-acd8-4096f51e2ced"/>
@@ -143,7 +143,7 @@
 				<text><![CDATA[Other Rating]]></text>
 			</staticText>
 			<rectangle>
-				<reportElement x="157" y="40" width="215" height="145" uuid="560ff866-f4da-4c50-9fb2-3d5c5a957e79"/>
+				<reportElement x="151" y="40" width="215" height="145" uuid="560ff866-f4da-4c50-9fb2-3d5c5a957e79"/>
 			</rectangle>
 			<staticText>
 				<reportElement x="218" y="47" width="100" height="20" uuid="88f07f76-1392-4232-9eb2-a7bab46eb726"/>
