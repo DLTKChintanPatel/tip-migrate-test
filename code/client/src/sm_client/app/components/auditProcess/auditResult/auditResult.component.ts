@@ -350,6 +350,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             this.setLanguageFromUiConfiguration();
             this.adminUiDrawer.handleAdminUIPaneOpenClose("parentId", false);
         }
+
     }
 
     getAttachmentSettingsOfResultTab() {
@@ -481,7 +482,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         };
         this.gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": this.gridCanEdit
+            "allowUpdating": this.gridCanEdit && this.params?.auditApproved == 'F'
         };
         let superOnContentReady = this.gridConfig.onContentReady;
         this.gridConfig.onContentReady = (e) => {
@@ -570,8 +571,14 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
             if (this.lookUpUIElementById) {
-                this.lookUpUIElementById.get("resultText").isReadOnly = this.domain.isAuditReadOnly;
-                this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly;
+                if(this.params?.auditApproved == 'T')
+                {
+                    this.lookUpUIElementById.get("resultText").isReadOnly = true;
+                    this.resultAttachSettings.isViewOnly = true;
+                } else{
+                    this.lookUpUIElementById.get("resultText").isReadOnly = this.domain.isAuditReadOnly;
+                    this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly;
+                }  
             }
         };
 
@@ -1042,7 +1049,11 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     this.lookUpUIElementById.get("resultText").isReadOnly = this.domain.isAuditReadOnly;
                     this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly;
                 }
-
+                if(this.params?.auditApproved == 'T'){
+                    setTimeout(() => {
+                        this.setAuditReadOnlyWhenApproved();
+                    }, 0);
+                }
                 //not needed handled at method applyMenuItemAccess()
                 // if (!this.canEditThisRecord(this.uiDataSource)) {
                 //     this.setScreenViewOnly();
@@ -1222,7 +1233,15 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             && !(this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.auditCriteriaAndDetails.auditRecord.assignedTo, "AM"))) {
             this.setScreenViewOnly();
         } else {
-            this.setScreenEditable();
+            if(this.params?.auditApproved == 'T'){
+                setTimeout(() => {
+                    this.setAuditReadOnlyWhenApproved();
+                }, 0);
+            }else{
+                setTimeout(() => {
+                    this.setAuditInEditModeWhenUnapproved();
+                }, 0);  
+            } 
         }
     }
 
@@ -1325,12 +1344,18 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     this.domain.amRecord = this.auditCriteriaAndDetails.auditRecord;
                     this.setAttachmentBars();
                     this.setGridConfigForCriteriaGrid();
+                    
                     this.setAuditToCaListGrid();
                     this.mapPfCodeToStatus();
-                    if (params && params.isAuditViewOnly) {
+                    if ((params && params.isAuditViewOnly) ) {
                         this.setScreenViewOnly();
                     } else if (this.userData.restrictSupplier) {
                         this.getDefaultContacts();
+                    }
+                    if((this.params?.auditApproved == 'T')){
+                        setTimeout(() => {
+                            this.setAuditReadOnlyWhenApproved();
+                        }, 0);
                     }
                     this.checkForCaRequired();
                     if (this.auditCriteriaGridData && this.auditCriteriaGridData.length > 0 && this.gridInstance) {
@@ -2796,6 +2821,16 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.domain.amRecord.dateApproved = data.dateApproved;
         this.domain.amRecord.whoModified = data.whoModified;
         this.domain.amRecord.dateModified = data.dateModified;
+        if(this.params?.auditApproved == 'T'){
+           setTimeout(() => {
+            this.setAuditReadOnlyWhenApproved();
+        }, 0);
+        }else{
+            setTimeout(() => {
+                this.setAuditInEditModeWhenUnapproved();
+            }, 0);  
+        }
+        
     }
 
     updateApproved(req: AmApprovalRequestDTO) {
@@ -3172,5 +3207,46 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     onScoreValueChanged(e, options): void {
         options.setValue(e.value);
         this.updatedScoreValue = null;
+    }
+
+    setAuditReadOnlyWhenApproved() {
+        this.gridCanEdit = false;
+        this.auditorsRemarksAttachSettings.isViewOnly = true;
+        $("#2").attr('contenteditable', `${false}`);
+        $("#5").attr('contenteditable', `${false}`);
+        let combinedArrayOfAllSection = [];
+        if ( this.criteriaSectionElements ) {
+            combinedArrayOfAllSection.push(this.criteriaSectionElements);
+        }
+        if ( this.resultSectionElements ) {
+            combinedArrayOfAllSection.push(this.resultSectionElements);
+        }
+        uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
+        this.lookUpUIElementById.get("resultText").isReadOnly = true;
+        this.resultAttachSettings.isViewOnly = true;
+        this.setGridConfigForCriteriaGrid();
+       
+    }
+
+    setAuditInEditModeWhenUnapproved(){
+        this.gridCanEdit = true;
+        this.domain.isAuditReadOnly = false;
+        this.auditorsRemarksAttachSettings.isViewOnly = false;
+        $("#2").attr('contenteditable', `${true}`);
+        $("#5").attr('contenteditable', `${true}`);
+        this.resultAttachSettings.isViewOnly = false;
+        let combinedArrayOfAllSection = [];
+        if (this.criteriaSectionElements) {
+            combinedArrayOfAllSection.push(this.criteriaSectionElements);
+        }
+        if (this.resultSectionElements) {
+            combinedArrayOfAllSection.push(this.resultSectionElements);
+        }
+        uiLayoutUtils.restoreScreenViewable(combinedArrayOfAllSection);
+        this.lookUpUIElementById.get("resultText").isReadOnly = false;
+        this.resultAttachSettings.isViewOnly = false;
+        this.setGridConfigForCriteriaGrid();
+        this.loadCustomElements();
+       
     }
 }
