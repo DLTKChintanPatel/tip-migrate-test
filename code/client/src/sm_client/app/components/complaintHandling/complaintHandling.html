@@ -460,7 +460,9 @@
 <tip-linked-ca-creation-prompt #linkedCaCreationPrompt *ngIf="domain.linkedCaCreationPrompt.componentLoaded" [vari]="vari" 
     (cancelCreationUnlock)="cancelCreationUnlock()">
 </tip-linked-ca-creation-prompt>
-<tip-linked-nc-creation-prompt [lang]="vari[0]" *ngIf="domain.linkedNcCreationPrompt.componentLoaded" (createLinkedNcCallback)="createLinkedNcCallback($event)"></tip-linked-nc-creation-prompt>
+<tip-linked-nc-creation-prompt [lang]="vari[0]" *ngIf="domain.linkedNcCreationPrompt.componentLoaded"
+    (cancelCreationUnlock)="cancelCreationUnlock()">
+</tip-linked-nc-creation-prompt>
 <tip-standard-text-find-form #chStandardTextFindForm [lang]="vari[0]" [businessUnit]="userData.businessUnit" [module]="domain.standartTextAppliesToModule"
     *ngIf="domain.standardTextFindFormComponent.componentLoaded" (onOkClicked)="domain.standardTextFindFormClickOk($event)">
 </tip-standard-text-find-form>

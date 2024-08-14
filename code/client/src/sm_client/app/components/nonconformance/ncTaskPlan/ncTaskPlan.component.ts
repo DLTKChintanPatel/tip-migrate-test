@@ -174,7 +174,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         config({
 			forceIsoDateParsing: false,
 		})
-
 	}
 
 	ngOnDestroy(): void {
@@ -188,7 +187,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 		this.ncTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTaskCodesGridContainer, this.ncTaskPlanGridGenericName, this.ncTaskPlanGrid.getGridInstance());	
 
 		if (this.vari) {
-            this.activate();
+            this.activate();  
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
@@ -384,8 +383,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
 
-            this.instructionReadOnly = this.disableTextArea(true);
-            this.resultReadOnly = this.disableTextArea(false);
             let promise: Promise<void>;
 
             if(e.selectedRowsData.length > 0) {
@@ -427,6 +424,13 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     }
+
+                    if(clickedRow) {
+                        this.setTaskInspectionCompleteViewOnlyValue(clickedRow);
+                    }
+
+                    this.instructionReadOnly = this.disableTextArea(true);
+                    this.resultReadOnly = this.disableTextArea(false);
                 }, 0);
             });
         };
@@ -456,13 +460,13 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         if (data.message.includes("INVALID")) {
                             e.key.assignTo = oldAssignTo;
                             this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            e.cancel = Promise.reject();
+                            e.cancel = Promise.resolve(true);
                         }
                     } else {
                         this.skipDateActionDueValidation = true;
-                        e.cancel = Promise.resolve();
+                        e.cancel = Promise.resolve(false);
                     }
-                });
+                }). catch(() => Promise.resolve(true));
             } else {
                 e.cancel = Promise.resolve();
             }
@@ -488,6 +492,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             let editAccess = true;
             let clickedRow = e.data;
             let hasSkillz = clickedRow && !clickedRow.skillLevel;
+
+            this.setTaskInspectionCompleteViewOnlyValue(e.data);
+
             if (clickedRow && clickedRow.skillLevel) {
                 if (this.skillLevels.indexOf(clickedRow.skillLevel) >= 0) {
                     hasSkillz = true;
@@ -508,76 +515,30 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 if (this.checkNcInWaitingStatus(this.ncRecord.ncStatus) && !this.recordIsViewOnly && isEditable) {
                     if (e.column.dataField === 'inspectComplete' && e.data.inspectCompleteIsEditable) {
                         $log.info(' Before inspectComplete', e.data.inspectComplete);
-                        if (this.ncPwAdmin.allowMarkInspectComplete == 'F' && this.ncPwAdmin.allowRemoveTaskComplete == 'F') {
-                            e.cancel = true;
-                        } else if (this.ncPwAdmin.allowMarkInspectComplete == 'T' && this.ncPwAdmin.allowRemoveTaskComplete == 'T') {
-                            if ((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
-                                e.cancel = false;
-                            } else if (!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) && e.data.assignTo) {
-                                e.cancel = true;
-                            }
-                        } else if (this.ncPwAdmin.allowMarkInspectComplete == 'T' && this.ncPwAdmin.allowRemoveTaskComplete == 'F') {
-                            if (e.data.inspectComplete == false || e.data.inspectComplete == 'F') {
-                                if ((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
-                                    e.cancel = false;
-                                } else if (!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) && e.data.assignTo) {
-                                    e.cancel = true;
-                                }
-                            } else {
-                                e.cancel = true;
-                            }
-                        } else if (this.ncPwAdmin.allowMarkInspectComplete == 'F' && this.ncPwAdmin.allowRemoveTaskComplete == 'T') {
-                            if (e.data.inspectComplete == true || e.data.inspectComplete == 'T') {
-                                if ((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) == this.userData.loginId || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
-                                    e.cancel = false;
-                                } else if (!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) && e.data.assignTo) {
-                                    e.cancel = true;
-                                }
-                            } else {
-                                e.cancel = true;
-                            }
-                        }
-
+                        e.cancel = this.checkInspectionCompleteViewOnly(e.data);
                         $log.info('inspectComplete', e.data.inspectComplete);
                     } else if (e.column.dataField === 'taskComplete' && e.data.taskCompleteIsEditable) {
                         $log.info(' Before taskComplete', e.data.taskComplete);
-                        if (this.ncPwAdmin.allowMarkTaskComplete == 'F' && this.ncPwAdmin.allowRemoveTaskComplete == 'F') {
-                            e.cancel = true;
-                        } else if (this.ncPwAdmin.allowMarkTaskComplete == 'T' && this.ncPwAdmin.allowRemoveTaskComplete == 'T') {
-                            if ((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
-                                e.cancel = false;
-                            } else if (!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) && e.data.assignTo) {
-                                e.cancel = true;
-                            }
-                        } else if (this.ncPwAdmin.allowMarkTaskComplete == 'T' && this.ncPwAdmin.allowRemoveTaskComplete == 'F') {
-                            if (e.data.taskComplete == false || e.data.taskComplete == 'F') {
-                                if ((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
-                                    e.cancel = false;
-                                } else if (!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) && e.data.assignTo) {
-                                    e.cancel = true;
-                                }
-                            } else {
-                                e.cancel = true;
-                            }
-                        } else if (this.ncPwAdmin.allowMarkTaskComplete == 'F' && this.ncPwAdmin.allowRemoveTaskComplete == 'T') {
-                            if (e.data.taskComplete == true || e.data.taskComplete == 'T') {
-                                if ((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
-                                    e.cancel = false;
-                                } else if (!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) && e.data.assignTo) {
-                                    e.cancel = true;
-                                }
-                            } else {
-                                e.cancel = true;
-                            }
-                        }
+                        e.cancel = this.checkTaskCompleteViewOnly(e.data);
                         $log.info('taskComplete', e.data.taskComplete);
                     } else if (e.column.dataField === 'ncLetter') {
-                        e.cancel = (this.ncType.consolidateTaskPlan != 'T') || !(this.ncRecord.ncStatus != 'WCL' || this.ncPwAdmin.allowEditKeyTaskData != 'T');
+                        e.cancel = (this.ncType.consolidateTaskPlan != 'T');
                     } else if ((this.ncRecord.ncStatus != 'WCL' || (this.ncPwAdmin.allowEditDescTaskPlanTemp == 'T'))) {
                         e.cancel = false;
                     }
+
+                    if(e.component.getSelectedRowsData() && e.component.getSelectedRowsData().length > 0 
+                        && this.isTaskInspectionComplete(e.component.getSelectedRowsData()[0])) {
+                        if(!(e.column.dataField === 'inspectComplete' || e.column.dataField === 'taskComplete')) {
+                            e.cancel = true;
+                        }
+                    }
                 }
             } else {
+                e.cancel = true;
+            }
+
+            if(!isEditable) {
                 e.cancel = true;
             }
         };
@@ -1299,7 +1260,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 "taskPlanText":            selectedRows[i].ncTaskCodeText,
                 "taskPlanType":            selectedRows[i].taskPlanType,
                 "isEditable":              true,
-                "preventPriorTaskEditSeq": selectedRows[i].preventPriorTaskEditSeq
+                "preventPriorTaskEditSeq": selectedRows[i].preventPriorTaskEditSeq,
+                "isInspectionCompleteViewOnly": false,
+                "isTaskCompleteViewOnly": false
             };
             this.ncTaskPlanGridData.push(taskObject);
         }
@@ -1573,10 +1536,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     disableTextArea(isInstruction: boolean = false): boolean {
-        let canEditInstruction = !this.recordIsViewOnly && (this.ncRecord.ncStatus != 'WCL' || (this.ncPwAdmin.allowEditKeyTaskData == 'F' && this.ncRecord.ncStatus == 'WCL'));
+        let canEditInstruction = !this.recordIsViewOnly && this.ncPwAdmin.allowEditDispTaskInstructions == "T";
         let isDisabled = ((isInstruction && !canEditInstruction) || this.recordIsViewOnly);
-        this.dispoTaskInsAttachSettings.isViewOnly = !canEditInstruction;
-        this.resultsAttachSettings.isViewOnly = this.recordIsViewOnly;
+        if(isInstruction) {
+            this.dispoTaskInsAttachSettings.isViewOnly = !canEditInstruction;
+        } else {
+            this.resultsAttachSettings.isViewOnly = this.recordIsViewOnly;
+        }
+        
         let datagrid = this.ncTaskPlanGrid.getGridInstance();
         if (datagrid) {
             let keys = datagrid.getSelectedRowKeys();
@@ -1602,7 +1569,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.resultsAttachSettings.isViewOnly = true;
                     return true;
                 }
-                isDisabled = keys[0].taskComplete == "T" ? true : isDisabled;
+
+                if(datagrid.getSelectedRowsData() && datagrid.getSelectedRowsData().length > 0) {
+                    isDisabled = !(datagrid.getSelectedRowsData()[0].isEditable) ? true : isDisabled;
+                    isDisabled = this.isTaskInspectionComplete(datagrid.getSelectedRowsData()[0]) ? true: isDisabled;
+                }
+
                 if (isInstruction) {
                     this.dispoTaskInsAttachSettings.isViewOnly = isDisabled;
                 } else {
@@ -1675,7 +1647,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == key.tpsn));
         this.reassignFindForm.loadComponent().then(element => {
             element.showPersonApprovalFindForm(false);
-        });
+        });     
     }
 
     approvalGroupFindFormGridClickOK(selectedRow: AssigneeRecordDataDTO[]): void {
@@ -1716,8 +1688,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     canEditAssignTo(data: NcTaskPlanExtended) {
-        return data.isEditable == true && this.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit 
-            && !(this.ncRecord.ncStatus == 'WCL' && this.ncPwAdmin.allowEditKeyTaskData == 'T');
+        return data && data.isEditable == true && this.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit && !this.isTaskInspectionComplete(data);
     }
 
     taskSequenceChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
@@ -1788,6 +1759,109 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
         };
         TipAttachmentBarComponent.updateDmWhereUsedList([this.taskInsAttachment, this.resultsAttachment]);
+    }
+
+    checkInspectionCompleteViewOnly(selectedRow: NcTaskPlanExtended): boolean {
+
+        if (this.ncPwAdmin.allowMarkInspectComplete == 'F' && this.ncPwAdmin.allowRemoveTaskComplete == 'F') {
+            return true;
+        } else if (this.ncPwAdmin.allowMarkInspectComplete == 'T' && this.ncPwAdmin.allowRemoveTaskComplete == 'T') {
+            if ((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) || !selectedRow.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
+                return false;
+            } else if (!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) && selectedRow.assignTo) {
+                return true;
+            }
+        } else if (this.ncPwAdmin.allowMarkInspectComplete == 'T' && this.ncPwAdmin.allowRemoveTaskComplete == 'F') {
+            if (selectedRow.inspectComplete == false || selectedRow.inspectComplete == 'F') {
+                if ((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) || !selectedRow.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
+                    return false;
+                } else if (!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) && selectedRow.assignTo) {
+                    return true;
+                }
+            } else {
+                return true;
+            }
+        } else if (this.ncPwAdmin.allowMarkInspectComplete == 'F' && this.ncPwAdmin.allowRemoveTaskComplete == 'T') {
+            if (selectedRow.inspectComplete == true || selectedRow.inspectComplete == 'T') {
+                if ((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) == this.userData.loginId || !selectedRow.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
+                    return false;
+                } else if (!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) && selectedRow.assignTo) {
+                    return true;
+                }
+            } else {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    checkTaskCompleteViewOnly(selectedRow: NcTaskPlanExtended): boolean {      
+      
+        if (this.ncPwAdmin.allowMarkTaskComplete == 'F' && this.ncPwAdmin.allowRemoveTaskComplete == 'F') {
+            return true;
+        } else if (this.ncPwAdmin.allowMarkTaskComplete == 'T' && this.ncPwAdmin.allowRemoveTaskComplete == 'T') {
+            if ((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) || !selectedRow.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
+                return false;
+            } else if (!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) && selectedRow.assignTo) {
+                return true;
+            }
+        } else if (this.ncPwAdmin.allowMarkTaskComplete == 'T' && this.ncPwAdmin.allowRemoveTaskComplete == 'F') {
+            if (selectedRow.taskComplete == false || selectedRow.taskComplete == 'F') {
+                if ((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) || !selectedRow.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
+                    return false;
+                } else if (!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) && selectedRow.assignTo) {
+                    return true;
+                }
+            } else {
+                return true;
+            }
+        } else if (this.ncPwAdmin.allowMarkTaskComplete == 'F' && this.ncPwAdmin.allowRemoveTaskComplete == 'T') {
+            if (selectedRow.taskComplete == true || selectedRow.taskComplete == 'T') {
+                if ((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) || !selectedRow.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
+                    return false;
+                } else if (!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) && selectedRow.assignTo) {
+                    return true;
+                }
+            } else {
+                return true;
+            }
+        }
+
+
+        return false;
+    }
+
+    isTaskInspectionComplete(selectedRow: NcTaskPlanExtended): boolean {
+        if(!selectedRow.isTaskCompleteViewOnly && !selectedRow.isInspectionCompleteViewOnly) {
+            if(selectedRow.taskComplete == "T" && selectedRow.inspectComplete == "T") {
+                return true;
+            } 
+        } else if(!selectedRow.isTaskCompleteViewOnly) {
+            if(selectedRow.taskComplete == "T") {
+                return true;
+            } 
+        } else if(!selectedRow.isInspectionCompleteViewOnly) {
+            if(selectedRow.inspectComplete == "T") {
+                return true;
+            } 
+        } 
+
+        return false;
+    }
+
+    setTaskInspectionCompleteViewOnlyValue(selectedRow: NcTaskPlanExtended): void {
+        if(selectedRow.isEditable && selectedRow.taskCompleteIsEditable) {
+            selectedRow.isTaskCompleteViewOnly = this.checkTaskCompleteViewOnly(selectedRow);
+        } else {
+            selectedRow.isTaskCompleteViewOnly = true;
+        }
+        
+        if(selectedRow.isEditable && selectedRow.inspectCompleteIsEditable) {
+            selectedRow.isInspectionCompleteViewOnly = this.checkInspectionCompleteViewOnly(selectedRow);        
+        } else {
+            selectedRow.isInspectionCompleteViewOnly = true;
+        }
     }
 
 }

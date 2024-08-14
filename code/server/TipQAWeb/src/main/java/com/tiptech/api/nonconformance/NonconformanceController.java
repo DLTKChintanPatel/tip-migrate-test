@@ -6,6 +6,8 @@
  */
 package com.tiptech.api.nonconformance;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcKeyTaskDataResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;

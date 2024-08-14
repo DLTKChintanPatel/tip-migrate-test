@@ -60,7 +60,7 @@ import { ShopFloorExecutionModuleModule } from "../../../common/moduleSetupAngul
     }),
   ],
   declarations: [ MenuItemAccessDetails ],
-  entryComponents: []
+  
 })
 class MenuItemAccessDetailsModule { }
 

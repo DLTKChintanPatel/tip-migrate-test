@@ -963,9 +963,16 @@ public class BusinessUnitService {
 
     private void insertDefaultDefectCode(GBusinessUnit businessUnitObj, Session session) throws SQLException {
         String businessUnit = businessUnitObj.getBusinessUnit();
+        if(isChildBusinessUnit(businessUnitObj)) {
+            return;
+        }
         businessUnitHelperDao.insertDefaultDefectCode(session, businessUnit);
     }
-    
+
+    private boolean isChildBusinessUnit(GBusinessUnit businessUnitObj) {
+        return ("F".equals(businessUnitObj.getBuIsMasterBu()) && !businessUnitObj.getBusinessUnit().equals(businessUnitObj.getParentBu()));
+    }
+
     private void handleTmModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException {
         String businessUnit = businessUnitObj.getBusinessUnit();
         businessUnitHelperDao.insertDefaultTmSetup(session, businessUnit, userInfo.getLoginId());
@@ -1201,5 +1208,17 @@ public class BusinessUnitService {
             }
         }
         return businessUList;
+    }
+
+    //If BU is the parent, it will return the parent and its children. If BU is the child, it will return the child.
+    public List<String> getChildOrParentChildBuList(String businessUnit) {
+        List<String> buList = new ArrayList<>();
+        buList.add(businessUnit);
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit);
+        if(gBusinessUnit != null && !isChildBusinessUnit(gBusinessUnit)) {
+            List<String> childBuList = businessUnitDao.getChildBusinessUnits(businessUnit);
+            buList.addAll(childBuList);
+        }
+        return buList;
     }
 }

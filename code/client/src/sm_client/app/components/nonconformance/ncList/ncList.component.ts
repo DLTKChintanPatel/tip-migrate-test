@@ -379,7 +379,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     listGetGridConfig() {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.ncListGridContainer);
+        let gridConfig = GridComponent.getGridDefaultConfig(this.ncListGridContainer, true);
         gridConfig.columns = this.ncListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;

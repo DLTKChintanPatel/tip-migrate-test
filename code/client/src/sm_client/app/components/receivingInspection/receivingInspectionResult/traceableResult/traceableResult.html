@@ -321,7 +321,7 @@
                 <br />
             </div>
             <div class="modal-footer">
-                <button id='traceableResultButton27' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='traceableResultButton27' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="resetTraceableRiQuantitiesAndActionCode()">{{vari[0].CANCEL}}</button>
                 <button id='traceableResultButton28' type="button" class="btn btn-md btn-sm btn-primary" (click)="saveRiResult(true)">{{vari[0].OK}}</button>
             </div>
         </div>
@@ -424,7 +424,7 @@
     </div>
 </div>
 
-<div class="modal" id="failedInventory" tabindex="-1" role="dialog" data-backdrop="static"
+<div class="modal" #failedInventory id="failedInventory" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px; width:50%;">
         <div class="modal-content">

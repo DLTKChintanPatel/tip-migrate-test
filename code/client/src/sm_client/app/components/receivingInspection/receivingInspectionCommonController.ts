@@ -80,28 +80,28 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
     zoomElement: TipQaUiElement;
     zoomMemoForm: TipZoomMemoFormComponent;
     recordLockIsProcessing: boolean = false;
-    
-    constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain, 
+
+    constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain,
         public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
         super(name,  tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
-       
+
         if (!this.domain.startMs) {
             this.domain.startMs = this.angularDataService.getStartMs();
         }
-     
+
         this.userData = this.angularDataService.getUser().getUserData(); this.receivingInspectionService = receivingInspectionService;
-      
+
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
-     
-       
+
+
         this.domain.allAttachmentBarSettings = [];
         this.domain.allAttachmentBarComponents = [];
-      
-       
+
+
         if (!this.domain.riPwadmin) {
             this.getRiPwadmin();
         }
-        
+
         let self = this;
         // $scope.$on('UPDATE_LANG', function (event, arg) {
         //     this.vari = this.angularDataService.returnLanguage();
@@ -110,8 +110,8 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
             this.vari = this.angularDataService.returnLanguage();
         });
 
-        if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState()) 
-            && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection') 
+        if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState())
+            && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')
             && !this.tipSharedService.stateInfoService.getPreviousState().includes('app.nonconformance')) {
             //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
@@ -141,7 +141,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         this.validateUnAuthorizedAccess("RIfrmRIInspect2");
         this.domain.onBusinessUnitUpdated(this.userData);
     }
-    
+
 
     // checkAssignTraceCodesActive() {
     //     return this.$q((resolve, reject) => {
@@ -1197,7 +1197,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         return isTracebleRI;
     }
 
-   
+
 
     includeInspectionCriteriaChanged() {
         if (this.processReport.includeInspectionCriteria == false) {
@@ -1208,7 +1208,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         }
     }
 
-  
+
 
     validateRequestData() {
         let isValid = true;
@@ -1524,7 +1524,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (transactList.length) ? 'T' : 'F';
         }
     }
-    
+
     showEditClosedCommentModalAndSaveChanges() {
         if(this.getInspStatus() == 'C') {
             this.domain.dispatchEvent('SHOW_EDIT_CLOSED_COMMENT_MODAL');
@@ -1532,7 +1532,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
             this.saveChanges();
         }
     }
-    
+
     saveChanges() {
         let promise = new Promise<any>((resolve)=>{
              resolve([]);
@@ -1704,7 +1704,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
                     let index = this.domain.savedDataConfirmMsgs.findIndex(function (element) {
                         return element[0] == self.domain.focusId;
                     });
-            
+
                     if (index > -1) {
                         this.domain.savedDataConfirmMsgs.splice(index, 1);
                         if (this.domain.modifiedRiIdentRec.userAcceptedWarnings) {
@@ -1735,7 +1735,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
                 resolve([]);
             });
         }
-    
+
         return this.validateAssociatedSubTierSuppliers().then(response => {
             if (response) {
                 for (let i = 0; i < this.domain.currentSelectedAssociatedSubTierSuppliers.length; i++) {
@@ -1784,14 +1784,14 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
             } else {
                 resolve(true);
             }
-            
+
         });
     }
 
     attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
         elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
-        if (this.domain.modifiedRiIdentRec.riRecord 
-            && this.domain.modifiedRiIdentRec.riRecord.risn 
+        if (this.domain.modifiedRiIdentRec.riRecord
+            && this.domain.modifiedRiIdentRec.riRecord.risn
             && this.domain.lockedSn != this.domain.modifiedRiIdentRec.riRecord.risn) {
             this.lockRiRecord(this.domain.modifiedRiIdentRec.riRecord.risn);
         }
@@ -1801,9 +1801,34 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
     isEditAllowedBasedOnInspectionOrigin(): boolean {
         if(this.domain.currentSelectedRI && this.domain.currentSelectedRI.inspOrigin === 'S') {
             return this.domain.riPwadmin.allowUserToEditSrcInsp === 'T';
-        }        
+        }
 
         return true;
+    }
+
+    isMeasurementPass(measure: number, specMin: number, specMax: number, target: number, toleranceType: string) {
+        let measurementPass = true;
+        if (toleranceType == null) toleranceType = "T"; //JPC - Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
+        switch (toleranceType.toUpperCase()) {
+            case "B":
+            case "U":
+            case "M": // Strict
+                measurementPass = ((specMin <= measure) && (measure <= specMax)); // || (measure == target);
+                break;
+            case "N": //Min only
+                measurementPass = (measure >= specMin); // || (measure == target);
+                break;
+            case "X": //Max only
+                measurementPass = (measure <= specMax); // || (measure == target);
+                break;
+            case "T":
+            case "D":
+                measurementPass = true;
+                break;
+            default:
+                $log.warn("Unknown Tolernace type when evaluating new measurement.");
+        }
+        return measurementPass;
     }
 }
 

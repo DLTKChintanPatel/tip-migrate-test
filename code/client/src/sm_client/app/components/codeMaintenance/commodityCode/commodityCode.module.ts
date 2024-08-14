@@ -34,7 +34,7 @@ import { FormsModule } from "@angular/forms";
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ CommodityCode ],
-  entryComponents: []
+  
 })
 class CommodityCodeModule { }
 

@@ -20,7 +20,7 @@
                 <span *ngIf="isRequired" class="required">*</span>
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                        <select id='riSpecificCriteriaFormViewDropdown1' [(ngModel)]="domain.record.classification" name="classification" (ngModelChange)="classificationCodeToggle()" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
+                        <select id='riSpecificCriteriaFormViewDropdown1' [(ngModel)]="domain.record.classification" name="classification" (ngModelChange)="classCodeOrMethodToggle('classification')" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
                             [disabled]="readOnly" (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:2')" >
                             <option *ngFor="let classCode of classCodeElementArrayList" name="classificationSelect" [value]="classCode.value">{{ classCode.label }}</option>
                         </select>
@@ -188,7 +188,7 @@
                             <span *ngIf="isRequired" class="required">*</span>
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                    <select id='riSpecificCriteriaFormViewDropdown5' [(ngModel)]="domain.record.planCode" (ngModelChange)="methodToggle()" class="form-control" ngClass="{'required-field': element.drawRedBorder}" name="planCode"
+                                    <select id='riSpecificCriteriaFormViewDropdown5' [(ngModel)]="domain.record.planCode" (ngModelChange)="classCodeOrMethodToggle('planCode')" class="form-control" ngClass="{'required-field': element.drawRedBorder}" name="planCode"
                                         [disabled]="readOnly" (focus)="helpModalListener(vari[0].METHOD, 'Sample_Method', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:19')" >
                                         <option *ngFor="let method of methodElementArrayList" name="planCodeSelect" [value]="method.value">{{ method.label }}</option>
                                     </select>

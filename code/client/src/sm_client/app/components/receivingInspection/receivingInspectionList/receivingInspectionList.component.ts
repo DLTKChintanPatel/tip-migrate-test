@@ -299,6 +299,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 self.pivotGridConfig = {};
                 self.loadPivotGrid = false;
                 self.domain.clear();
+                self.getPwAdmin();
                 self.domain.receivingInspectionListData = data.riRecords;
                 self.mapSource = new DataSource({
                     "store":    self.domain.receivingInspectionListData,

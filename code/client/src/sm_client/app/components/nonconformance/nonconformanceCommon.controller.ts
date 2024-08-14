@@ -136,6 +136,8 @@ export interface NcTaskPlanExtended extends NcTaskPlanDTO {
     inspectCompleteIsEditable?: boolean;
     isTaskCompleting?: boolean;
     isTaskReopening?: boolean;
+    isInspectionCompleteViewOnly?: boolean;
+    isTaskCompleteViewOnly?: boolean;
 }
 export interface ExtendedNonconform extends Nonconform {
     siteCodeList?: string[];
@@ -2128,5 +2130,4 @@ export class NonconformanceCommonController extends BaseComponentController {
 
         return findIndex != -1? true : false;
     }
-
 }

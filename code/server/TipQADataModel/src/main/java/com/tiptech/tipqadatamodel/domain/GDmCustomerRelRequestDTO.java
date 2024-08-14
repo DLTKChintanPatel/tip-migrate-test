@@ -16,6 +16,18 @@ public class GDmCustomerRelRequestDTO {
     private long dmDocumentPk;
     private List<GDmCustomerRel> dmCustomerRelList;
 
+    private String businessUnit;
+
+    private long dmsn;
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
     public long getDmDocumentPk() {
         return dmDocumentPk;
     }
@@ -26,6 +38,14 @@ public class GDmCustomerRelRequestDTO {
 
     public List<GDmCustomerRel> getDmCustomerRelList() {
         return dmCustomerRelList;
+    }
+
+    public long getDmsn() {
+        return dmsn;
+    }
+
+    public void setDmsn(long dmsn) {
+        this.dmsn = dmsn;
     }
 
     public void setDmCustomerRelList(List<GDmCustomerRel> dmCustomerRelList) {

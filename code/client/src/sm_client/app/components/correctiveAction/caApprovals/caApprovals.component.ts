@@ -167,7 +167,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				this.caApprovalsGridConfig = this.getApprovalsGridConfig();
 			});
 		}
-		this.getForceLoginIdApprGridConfig();
+		this.forceLoginIdApprGridConfig = this.getForceLoginIdApprGridConfig();
 	}
 
 	setEditorConfig() {

@@ -20,7 +20,7 @@ import { SubscriptionIdentifierFormViewModule } from "./subscriptionIdentifierFo
       SubscriptionIdentifierFormViewModule,
   ],
   declarations: [ SubscriptionIdentifier ],
-  entryComponents: [],
+  
 })
 class SubscriptionIdentifierModule { }
  

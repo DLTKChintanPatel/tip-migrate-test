@@ -22,7 +22,7 @@ import { Popup5WhyModule } from "src/sm_client/app/components/5WhyPopup/5WhyPopu
     }),
   ],
   declarations: [ ChTypePopup ],
-  entryComponents: []
+  
 })
 class ChTypePopupModule { }
 

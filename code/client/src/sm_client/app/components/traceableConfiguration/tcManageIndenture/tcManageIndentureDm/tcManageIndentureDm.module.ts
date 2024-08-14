@@ -19,7 +19,7 @@ import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
     ],
 
     declarations: [ TcManageIndentureDmComponent ],
-    entryComponents: []
+    
 })
 
 class TcManageIndentureDmModule{ }

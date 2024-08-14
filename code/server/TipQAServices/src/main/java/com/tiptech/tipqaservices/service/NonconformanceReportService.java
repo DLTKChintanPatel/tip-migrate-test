@@ -417,6 +417,13 @@ public class NonconformanceReportService {
     private ReportResponseDTO fillJasperReportFromUI(Session session, String compiledReportFilePath, NcReportRequestDTO request, List<Long> attachmentList) throws Exception {
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
         Nonconform ncRecordFromDb = nonconformanceDAO.getNonconformance(session, request.getNcsn(), request.getBusinessUnit());
+        // fetch supplier name since NONCONFORM table does not store it.
+        if(!isNullorEmpty(ncRecordFromDb.getNcSupplier())){
+            GVendor supplier = getGVendor(ncRecordFromDb.getNcSupplier(), request.getBusinessUnit());
+            if(!isNull(supplier) && !isNullorEmpty(supplier.getVName())) {
+                ncRecordFromDb.setSupplierName(supplier.getVName());
+            }
+        }
         Nonconform ncRecord = new Nonconform();
         BeanUtils.copyProperties(ncRecordFromDb, ncRecord);
         GItemMaster itemMaster = itemDAO.getItemMaster(ncRecord.getNcPn(), buList, session);

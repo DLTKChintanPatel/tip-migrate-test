@@ -278,7 +278,9 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
             if (dataToSave.length > 0) {
                 let params: GDmCustomerRelRequestDTO = {
                     "dmDocumentPk":      this.domain.dmData.dmRecord.dmDocumentPk,
-                    "dmCustomerRelList": lodash.cloneDeep(dataToSave)
+                    "dmCustomerRelList": lodash.cloneDeep(dataToSave),
+                    "businessUnit":     this.userData.businessUnit,
+                    "dmsn":            this.domain.dmData.dmRecord.dmsn,
                 };
                 if (params.dmDocumentPk > 0) {
                     this.relationService.updateSaveRelationRecord(params).subscribe(data => {
@@ -294,6 +296,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                             this.isCreatingNewRelation = false;
                             this.domain.relationDataEdited = false;
                             this.domain.dmData.customers = lodash.cloneDeep(this.gridData);
+                            this.domain.dmData.dmNotoficationsList = data.dmNotifications;
                             this.domain.makeDmCopy();
                         }
                     });
@@ -321,12 +324,16 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
             "siteId":           this.gridData[this.selectedRelationIndex].siteId,
             "businessUnit":     this.userData.businessUnit,
             "whoModified":      this.userData.loginId,
-            "dateModified":     dateToFrmtDate(this.todayDate)
+            "dateModified":     dateToFrmtDate(this.todayDate),
+            "dmsn":            this.domain.dmData.dmRecord.dmsn,
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
             if (!data.success) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                if(data.dmNotifications){
+                    this.domain.dmData.dmNotoficationsList = data.dmNotifications;
+                }
                 this.removeFromRelationGrid();
             }
         });

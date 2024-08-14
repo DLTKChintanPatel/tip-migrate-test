@@ -351,8 +351,7 @@ public class DMDocumentController {
     
     @RequestMapping(value = "/dm/saveOrUpdateDmType", method = RequestMethod.PUT)
     public DmTypeResponseDTO saveOrUpdateDmType(@RequestBody DmTypePageHeaderRequestDTO request) throws Throwable {
-        ResultDTO response = new ResultDTO();
-        DmTypeResponseDTO dmType = null;
+        DmTypeResponseDTO dmType = new DmTypeResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"DMfrmDmType651"};
         try {
@@ -363,9 +362,8 @@ public class DMDocumentController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new ResultDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            dmType.setMessage(e.getMessage());
+            dmType.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return dmType;
     }
