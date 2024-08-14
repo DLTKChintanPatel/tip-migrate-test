@@ -229,7 +229,7 @@ where ssh.ATTACHMENT_GRP > 0;
         if (gVendorHistMap.containsKey(pair)) {
             List<GVendorHist> gVendorHistList = gVendorHistMap.getOrDefault(pair, new ArrayList<>());
             for (GVendorHist gVendorHist : gVendorHistList) {
-                if (gVendorHist.getDateModified().compareTo(gVendorScriptCompletionDate) <= 0) {
+                if ((gVendorHist.getDateModified() == null) || (gVendorHist.getDateModified().compareTo(gVendorScriptCompletionDate) <= 0)) {
                     return true;
                 }
             }
@@ -241,7 +241,7 @@ where ssh.ATTACHMENT_GRP > 0;
         if (srPnCertAuditMap.containsKey(pair)) {
             List<SrPnCertAudit> srPnCertAuditList = srPnCertAuditMap.getOrDefault(pair, new ArrayList<>());
             for (SrPnCertAudit srPnCertAudit : srPnCertAuditList) {
-                if (srPnCertAudit.getChangeDate().compareTo(srAttachmentScriptCompletionDate) <= 0) {
+                if ((srPnCertAudit.getChangeDate() == null) || (srPnCertAudit.getChangeDate().compareTo(srAttachmentScriptCompletionDate) <= 0)) {
                     return true;
                 }
             }
