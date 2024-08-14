@@ -194,11 +194,8 @@ where ssh.ATTACHMENT_GRP > 0;
                         long pnCertPk = srPnCertAndAuditMap.get(pnCertAuditPk).getSrPnCertPk();
                         pnCert = srPnCertPkMap.get(pnCertPk);
                     }
-                    if (pnCert == null) {
-                        continue;
-                    }
 
-                    if (pnCert.getPnCertAttachmentGrp() == srAttachment.getAttachmentGrp()) {
+                    if (pnCert == null || (pnCert.getPnCertAttachmentGrp() == srAttachment.getAttachmentGrp())) {
                         if (gVendorHistMap.containsKey(pair) || !srGrpToAttachMSet.contains(pair)) {
                             nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
                             nextGroup = getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT_GRP");
@@ -207,7 +204,7 @@ where ssh.ATTACHMENT_GRP > 0;
                             addCorrespondingPnCertRecordForUpdate(srAttachment, nextGroup);
                         }  else if (srGrpToAttachMSet.contains(pair)) {
                             nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
-                            nextGroup = pnCert.getPnCertAttachmentGrp();
+                            nextGroup = srAttachment.getAttachmentGrp();
                             addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
                             addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
                         }
