@@ -107,6 +107,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
@@ -581,7 +582,7 @@ public class NonconformanceReportService {
 
         // Nc Ca Popup data
         JRBeanCollectionDataSource ncCaPopupDataSource = null;
-        if(request.isIncludePopUpInformation()) {
+        if(request.isIncludePopUpInformation() && "T".equals(ncType.getPrintCaPop())) {
             List<NcCaPopup> ncCaPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue()
             ,ncRecord.getNcsn(), true)).getNcCaPopupList();
             List<NcCaPopupPrintReportDTO> ncCaPopupPrintList = new ArrayList<>();
@@ -593,7 +594,9 @@ public class NonconformanceReportService {
                 ncCaPopupPrint.setQaSupvrDate(formatDateToString(dateUtils.convertToBuTimeZone(ncCaPopup.getQaSupvrDate(), buTimeZoneId)));
                 ncCaPopupPrintList.add(ncCaPopupPrint);
             }
-            ncCaPopupDataSource = new JRBeanCollectionDataSource(ncCaPopupPrintList);
+            if (!ListUtils.isListNullOrEmpty(ncCaPopupList)) {
+                ncCaPopupDataSource = new JRBeanCollectionDataSource(ncCaPopupPrintList);
+            }
         }
 
         JRBeanCollectionDataSource ncCreatePredispDataSource = new JRBeanCollectionDataSource(ncPredispData);
