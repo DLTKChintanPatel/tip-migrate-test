@@ -419,7 +419,8 @@ export class LoginIdCommonController extends BaseComponentController {
             "deletedAssociationList":      associationToDelete,
             "currentBusinessUnit":         currentBusinessUnitToSave,
             "isPersonnelIdRecordModified": this.isPersonnelIdRecordModified,
-            "createPersonnelRecord":       this.createPersonnelRecord
+            "createPersonnelRecord":       this.createPersonnelRecord,
+            "businessUnit":                this.domain.currentBusinessUnitDetail.businessUnit
         };
 
         if (this.domain.isCreatingNew) {
@@ -701,10 +702,10 @@ export class LoginIdCommonController extends BaseComponentController {
     loadLoginIdCommentText() {
         if (this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.commentsMtsn != null && this.domain.currentSelectedLoginIdDetail.commentsMtsn != 0) {
             let loginIdCommentTextParams: MemoRequestDTO = {
-                "moduleType":   "SN",
+                "moduleType":   "AC",
                 "rStatus":      "A",
                 "mtsn":         this.domain.currentSelectedLoginIdDetail.commentsMtsn,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": "???"
             };
 
             this.loginIdService.getMemoText( loginIdCommentTextParams )
@@ -719,10 +720,10 @@ export class LoginIdCommonController extends BaseComponentController {
     loadCurrentBusinessUnitCommentText() {
         if (this.domain.currentBusinessUnitDetail && this.domain.currentBusinessUnitDetail.commentsMtsn != null && this.domain.currentBusinessUnitDetail.commentsMtsn != 0) {
             let currentBusinessUnitCommentTextParams = {
-                "moduleType":   "SN",
+                "moduleType":   "AC",
                 "rStatus":      "A",
                 "mtsn":         this.domain.currentBusinessUnitDetail.commentsMtsn,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.domain.currentBusinessUnitDetail.businessUnit
             };
 
             this.loginIdService.getMemoText(currentBusinessUnitCommentTextParams)

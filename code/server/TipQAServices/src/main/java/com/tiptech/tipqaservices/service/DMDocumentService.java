@@ -1373,9 +1373,11 @@ public class DMDocumentService {
             getProjectDescForDm(saveDocument);
             
             response.setDmDocument(saveDocument);
-//            agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
-//                                saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
-//                                req.getComments(), userInfo.getLoginId(), saveDocument.getBusinessUnit());
+            if("OBS".equals(req.getDmStatus())) {
+                agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), saveDocument.getDmStatus(),
+                               saveDocument.getWhoResp(), saveDocument.getDeptNumber(), saveDocument.getDocRev(),
+                               req.getComments(), userInfo.getLoginId(), saveDocument.getBusinessUnit());
+            }
             
             //drop autolink
             if(req.isDropAutoLink()){
@@ -4020,7 +4022,8 @@ public class DMDocumentService {
 
     public DmWhereUsedResponseDTO getDmWhereUsedList(DmDocumentManagementRequestDTO req) {
         DmWhereUsedResponseDTO response = new DmWhereUsedResponseDTO();
-        List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(req.getBusinessUnit(), req.getDmsn());
+        List<String> buList = businessUnitService.getChildOrParentChildBuList(req.getBusinessUnit());
+        List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(buList, req.getDmsn());
         response.setDmWhereUsedList(dmWhereUsedList);
         return response;
     }

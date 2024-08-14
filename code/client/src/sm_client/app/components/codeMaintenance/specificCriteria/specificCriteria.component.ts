@@ -112,6 +112,11 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         if (this.userData.restrictCustomer) {
             this.domain.record.customerNumber = this.userData.restrictCustomer;
         }
+        if(this.domain.fromWorkInstruction){
+            this.domain.menuAccessKey = 'SFEfrmSfeWorkInstructions822';
+        }else{
+            this.domain.menuAccessKey = 'IPfrmIpCriteria121';
+        }
     }
 
     ngOnDestroy(): void {
@@ -469,6 +474,11 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         } else {
             hideModal('#copyWizardModal');
         }
+    }
+
+    copyCritDoneClick() {
+        this.createCritFromWizard();
+        hideModal('#copyWizardModal');
     }
 
     navBackTab(backToTabName: string) {

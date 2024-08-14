@@ -52,6 +52,15 @@
     <dxo-column-chooser *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.columnChooser.enabled"
         [height]="gridConfig.columnChooser.height" [width]="gridConfig.columnChooser.width"
         [mode]="gridConfig.columnChooser.mode" [emptyPanelText]="gridConfig.columnChooser.emptyPanelText">
+        <dxo-search
+        [enabled]="true"
+       ></dxo-search>
+  
+      <dxo-selection
+        [allowSelectAll]="true"
+        [selectByClick]="true"
+        [recursive]="false"
+      ></dxo-selection>
     </dxo-column-chooser>
 
     <dxo-editing *ngIf="gridConfig.editing" [mode]="gridConfig.editing.mode" [allowUpdating]="gridConfig.editing.allowUpdating" 

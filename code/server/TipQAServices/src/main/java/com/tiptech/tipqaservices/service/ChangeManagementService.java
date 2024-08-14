@@ -522,7 +522,9 @@ public class ChangeManagementService {
 
     private void validateCmRecordAtWp(CmRecord cmRecord, CmTypeHist cmTypeHist, Map<String, String> fails) {
         EnumTypes.CM_TYPE_STYLE cmStyle = EnumTypes.CM_TYPE_STYLE.from(cmTypeHist.getCmStyle());
-        if(cmStyle != EnumTypes.CM_TYPE_STYLE.ENGINEERING_CHANGE_REQUEST) {
+        if (cmStyle.equals(EnumTypes.CM_TYPE_STYLE.ENGINEERING_CHANGE_REQUEST)) {
+            this.validateCmEngChangeRequestFields(cmRecord, cmTypeHist, fails);
+        } else {
             if ("T".equals(cmTypeHist.getReqCategoryCode()) && isNullorEmpty(cmRecord.getCategory())) {
                 fails.put("category", "V");
             }
@@ -544,6 +546,35 @@ public class ChangeManagementService {
 //            fails.put("reasonForChangeComment", "V");
 //        }
 
+    }
+
+    private void validateCmEngChangeRequestFields (CmRecord cmRecord, CmTypeHist cmTypeHist, Map<String, String> fails) {
+        List<CmEngChngReqRelDTO> cmEngChngReqRelList = changeManagementDAO.getCmEngChngReqRelList(cmRecord.getCmsn(), cmRecord.getBusinessUnit());
+        for (int i = 0; i < cmEngChngReqRelList.size(); i++) {
+            if ("T".equals(cmTypeHist.getReqCategoryCode()) && isNullorEmpty(cmEngChngReqRelList.get(i).getCategory())) {
+                if (!fails.containsKey("category")) {
+                    fails.put("category", "V");
+                }
+            }
+
+            if ("T".equals(cmTypeHist.getReqChangeClassification()) && isNullorEmpty(cmEngChngReqRelList.get(i).getChangeClassification())) {
+                if (!fails.containsKey("changeClassification")) {
+                    fails.put("changeClassification", "V");
+                }
+            }
+
+            if ("T".equals(cmTypeHist.getReqChangeEffectivity()) && isNullorEmpty(cmEngChngReqRelList.get(i).getChangeEffectivity())) {
+                if (!fails.containsKey("changeEffectivity")) {
+                    fails.put("changeEffectivity", "V");
+                }
+            }
+
+            if ("T".equals(cmTypeHist.getForceChangeDisposition()) && isNullorEmpty(cmEngChngReqRelList.get(i).getChangeDisposition())) {
+                if (!fails.containsKey("changeDisposition")) {
+                    fails.put("changeDisposition", "V");
+                }
+            }
+        }
     }
 
     private Long getWarnUserDays(CmTypeHist typeHist, EnumTypes.CM_RECORD_STATUS cmStatus) {
@@ -1297,8 +1328,7 @@ public class ChangeManagementService {
     public CmTaskPlanListResponseDTO saveCmTaskPlans(CmTaskPlanSaveRequestDTO req) throws Exception {
         CmTaskPlanListResponseDTO response = new CmTaskPlanListResponseDTO();
         CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(req.getCmsn(), req.getRecordBusinessUnit());
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CmTypeHist cmType = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
         CmType cmTypeWithoutRevision = cmTypeDAO.getCmType(cmRecord.getCmType(), businessUnitList);
         List<CmTaskPlanDTO> cmTaskPlans = req.getCmTaskPlans();

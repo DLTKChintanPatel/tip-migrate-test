@@ -293,7 +293,6 @@ export function gridDoubleClick ( e ) {
   if ( component.clickCount == 1 ) {
       // Capture clicktime on first click
       component.clickTime = new Date();
-
       /* Set a timer to clear the click info if no second click occurs within the interval...
           should be just longer than your double click interval test */
       setTimeout( function () {

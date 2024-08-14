@@ -18,7 +18,7 @@ import { CmTypeRelTaskPlanTemplateModule } from "./cmTypeRelTaskPlanTemplate/cmT
     }),
   ],
   declarations: [ CmTypeRelationsComponent ],
-  entryComponents: []
+  
 })
 class CmTypeRelationsModule { }
 
