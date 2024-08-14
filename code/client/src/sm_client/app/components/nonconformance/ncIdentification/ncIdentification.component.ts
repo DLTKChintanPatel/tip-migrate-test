@@ -729,9 +729,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.ncType = this.ncType.typeCode;
         this.ncRecord.modLinkTransactSn = 0;
         this.ncRecord.ncPn = dispPn;
-        this.ncRecord.ncPn = dispPn;
         this.ncRecord.ncLineDCompSerialNum = dispPnSn;
-        this.ncRecord.ncRecord.ncLineDCompSerialNum = dispPnSn;
     }
 
     populateInfoFromParentToChild(parentNcRecord) {
