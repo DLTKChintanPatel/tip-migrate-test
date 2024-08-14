@@ -13,12 +13,12 @@ export class TipPopupService {
     constructor(private angularDataService: AngularDataService) {}
 
     getTipPopupData(params: TipPopupRequestDTO) {
-        return this.angularDataService.get5WhyPopupData(params).pipe(
+        return this.angularDataService.getTipPopupData(params).pipe(
             map(response => response.body));
     }
 
     saveTipPopupData(params: TipPopupRequestResponseDTO) {
-        return this.angularDataService.save5WhyPopupData(params).pipe(
+        return this.angularDataService.saveTipPopupData(params).pipe(
             map(response => response.body));
     }
 }

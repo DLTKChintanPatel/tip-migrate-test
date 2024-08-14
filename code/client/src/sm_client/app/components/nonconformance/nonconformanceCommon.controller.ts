@@ -2122,6 +2122,23 @@ export class NonconformanceCommonController extends BaseComponentController {
         });
     }
 
+    openNcPopup(popupId: number, isScreenViewOnly: boolean, ncRecord: ExtendedNonconform, isRequired: boolean, letter: string) : Promise<string> {
+        return new Promise((resolve, reject) => {
+            this.domain.tipPopupComponent.loadComponent().then((element) => {
+                let params = {
+                    popupId: popupId,
+                    screenIsViewOnly : isScreenViewOnly,
+                    moduleSn : ncRecord.ncsn,
+                    letter : letter,
+                    record : ncRecord,
+                    isRequired : isRequired
+                };
+                element.openTipPopup(params);
+                resolve('');
+             });
+        });
+    }
+
     validateNCLineCauseCode(causeCode: string, ncCauseCodes: GCauseCodesExtended[]): boolean {
         if(!causeCode) {
             return true; //pass cause code validation when cause code is not required.
