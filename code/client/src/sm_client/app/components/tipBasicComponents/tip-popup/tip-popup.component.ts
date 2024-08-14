@@ -1,5 +1,5 @@
 
-import { Component, OnInit, Input, ChangeDetectorRef, AfterViewInit, ViewChildren, QueryList, ViewChild, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, AfterViewInit, ViewChild, Output, EventEmitter } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
