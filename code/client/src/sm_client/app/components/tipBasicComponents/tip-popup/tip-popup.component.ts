@@ -9,7 +9,6 @@ import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipQaUiComponent } from '../tip-qa-ui/tip-qa-ui.component';
 import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
 import lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
@@ -38,7 +37,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     isPreview: boolean;
     isRequired: boolean;
     dataEdited: boolean;
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     additionalParams: any;
     moduleSn: any;
@@ -46,7 +45,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.workCenterFindForm.componentSetter(element);
     }
 
-    constructor(public tipPopupService: TipPopupService, public tipSharedService: TipSharedService, public changeDetector: ChangeDetectorRef) {   
+    constructor(public tipPopupService: TipPopupService, public tipSharedService: TipSharedService) {   
         this.angularDataService = tipSharedService.angularDataService;
         this.name = 'tipPopup';
     }
