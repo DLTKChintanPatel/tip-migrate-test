@@ -92,24 +92,19 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.populatePopupLists(data);
-                this.sortPopupLists();
+                if (data.gDllFormsList) {
+                    data.gDllFormsList.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
+                    this.populatePopupLists(data);
+                }
             }
         });
     }
 
     populatePopupLists(data) {
-        this.popupListforWPD = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.appliesToWpd === 'T' || rec.dllFormSn == 0)) : [];
-        this.popupListforCA = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.appliesToWca === 'T' || rec.dllFormSn == 0)) : [];
-        this.popupListforWD = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.appliesToDis === 'T' || rec.dllFormSn == 0)) : [];
-        this.popupListforCLS = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.appliesToWcl === 'T' || rec.dllFormSn == 0)) : [];
-    }
-
-    sortPopupLists() {
-        this.popupListforWPD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-        this.popupListforCA.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-        this.popupListforWD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-        this.popupListforCLS.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
+        this.popupListforWPD = data.gDllFormsList.filter((rec) => rec.appliesToWpd === 'T' || rec.dllFormSn == 0);
+        this.popupListforCA = data.gDllFormsList.filter((rec) => rec.appliesToWca === 'T' || rec.dllFormSn == 0);
+        this.popupListforWD = data.gDllFormsList.filter((rec) => rec.appliesToDis === 'T' || rec.dllFormSn == 0);
+        this.popupListforCLS = data.gDllFormsList.filter((rec) => rec.appliesToWcl === 'T' || rec.dllFormSn == 0);
     }
 
     popupModified() {
