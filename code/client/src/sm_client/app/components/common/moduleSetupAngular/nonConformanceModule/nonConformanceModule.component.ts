@@ -23,7 +23,7 @@ export type ncPwAdminBooleanKeys = 'allowCompleteBesidesAssign' |
     'allowEditInvestigation' |
     'allowEditInvestigation;' |
     'allowEditKeyData' |
-    'allowEditKeyTaskData' |
+    'allowEditDispTaskInstructions' |
     'allowEditTaskPlanReq' |
     'allowFracasReporting' |
     'allowLinkIpToNc' |
@@ -80,7 +80,7 @@ export interface ncPwAdminExtended extends Omit<NcPwadmin, ncPwAdminBooleanKeys>
     allowEditDescTaskPlanTemp?: boolean | string;
     allowEditInvestigation?: boolean | string;
     allowEditKeyData?: boolean | string;
-    allowEditKeyTaskData?: boolean | string;
+    allowEditDispTaskInstructions?: boolean | string;
     allowEditTaskPlanReq?: boolean | string;
     allowFracasReporting?: boolean | string;
     allowLinkIpToNc?: boolean | string;
@@ -211,7 +211,7 @@ export class NonConformanceModuleComponent {
         data.ncPwAdmin.allowEditDescTaskPlan = data.ncPwAdmin.allowEditDescTaskPlan == 'T' ? true : false;
         data.ncPwAdmin.allowCompleteBesidesAssign = data.ncPwAdmin.allowCompleteBesidesAssign == 'T' ? true : false;
         data.ncPwAdmin.allowEditAssignedTo = data.ncPwAdmin.allowEditAssignedTo == 'T' ? true : false;
-        data.ncPwAdmin.allowEditKeyTaskData = data.ncPwAdmin.allowEditKeyTaskData == 'T' ? true : false;
+        data.ncPwAdmin.allowEditDispTaskInstructions = data.ncPwAdmin.allowEditDispTaskInstructions == 'T' ? true : false;
         if (!data.ncPwAdmin.allowEditInvestigation) data.ncPwAdmin.allowEditInvestigation = 0;
         if (!data.ncPwAdmin.allowTaskPlanWoSkill) data.ncPwAdmin.allowTaskPlanWoSkill = 2;
         if (data.ncPwAdmin.ncPwAdminExt) {
@@ -277,7 +277,7 @@ export class NonConformanceModuleComponent {
         nonConformance.allowEditDescTaskPlan = nonConformance.allowEditDescTaskPlan == true ? 'T' : 'F';
         nonConformance.allowCompleteBesidesAssign = nonConformance.allowCompleteBesidesAssign == true ? 'T' : 'F';
         nonConformance.allowEditAssignedTo = nonConformance.allowEditAssignedTo == true ? 'T' : 'F';
-        nonConformance.allowEditKeyTaskData = nonConformance.allowEditKeyTaskData == true ? 'T' : 'F';
+        nonConformance.allowEditDispTaskInstructions = nonConformance.allowEditDispTaskInstructions == true ? 'T' : 'F';
         nonConformance.allowTaskPlanWoSkill = nonConformance.allowTaskPlanWoSkill;
         nonConformance.allowEditInvestigation = nonConformance.allowEditInvestigation;
         if (!nonConformance.securityGroup) nonConformance.securityGroup = this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup;

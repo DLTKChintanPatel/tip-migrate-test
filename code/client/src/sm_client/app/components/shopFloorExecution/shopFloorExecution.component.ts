@@ -159,6 +159,7 @@ import { TcmInventoryWorkOrderDataDTO } from '../../common/dataservice/dto/TcmIn
 import { isValueInList } from '../../utils/listUtils';
 import { removeTrailingZeros } from '../../utils/numberUtils';
 import { TcFilterRequestDTO } from '../../common/dataservice/dto/tcFilterRequestDTO.model';
+import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
 
 
 @Component({
@@ -2096,7 +2097,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     initiateShopData(groupManagementInfo?: OperationStepBatchDTO): void {
         this.domain.shopDataOpenedFromGroupManagement = !objectIsEmpty(groupManagementInfo);
         showModal("#shopDataModal");
-        document.getElementById("operationNotesTab").click()
+        document.getElementById("operationNotesTab").click();
         this.domain.shopDataInfo = {};
         if (groupManagementInfo) {
             this.domain.shopDataInfo.stepOrder = groupManagementInfo.stepOrder;
@@ -2119,6 +2120,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.loadPartNumberRecord(groupManagementInfo);
         this.customCalcNeedToBeSaved = false;
         this.domain.currentSelectedBatchIndex = 0;
+        this.isNcWorkFlowResolved = false;
         //Load custom data capture elements
         let promise1: Promise<void> = this.loadCustomElementsAndUiLayout(groupManagementInfo, true);
         let promise2: Promise<number|void> = this.loadSnTransHist(groupManagementInfo);
@@ -2340,7 +2342,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
             }
         }
-        this.elementMap = {} as  Map<TipQaUiElementId, SfeTipQaUiElement>;
+        this.elementMap = new Map<number, SfeTipQaUiElement>();
         this.pieceLevelDataCaptureView.forEach((element) => {
             this.elementMap.set(element.elementId, element);
         });
@@ -2795,8 +2797,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.height = function() {
             return window.innerHeight / 1.35;
         };
+        gridConfig.scrolling = {
+            "mode" : 'standard',
+            "showScrollbar": 'always',
+        }
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.mode = 'standard';
         gridConfig.keyExpr = 'stepSn';
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -3149,7 +3154,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.messageDialogBoxService.show(warnMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     if (this.domain.workOrderSerializable) {
-                        let serialNumbers = lodash.get(this, 'domain.serialNumbers', []);
+                        let serialNumbers: any[] = lodash.get(this, 'domain.serialNumbers', []);
                         if (!serialNumbers || !serialNumbers.length) {
                             serialNumbers = lodash.get(this, 'domain.notCompletedSerials', []);
                         }
@@ -4622,6 +4627,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     saveOperationData(): void {
+        if (this.priorStepOrdersIncomplete()) {
+            return;
+        }
         TipAttachmentBarComponent.saveAttachmentBars([ this.operationNoteAttachmentComponent ]).then(() => {
             let operationStepObj = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : this.domain.currentOperationInfo.woOperationStepRecord;
             let request = {
@@ -4639,11 +4647,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         this.updateDmWhereUsedListFromOperationNotesTab();
                         this.domain.operationNotes = data ? data : {};
                         this.domain.setSfeOperationNotesData(data);
-                        let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
-                        let failedOpList = this.getIncompleteOperationsList(groupManagementInfo, true);
-                        if (!(failedOpList && failedOpList.length > 0)) {
-                            this.startOperationIfNotStarted(groupManagementInfo);
-                        }
                         this.domain.savedAttachmentGroupForCurrentOpStep = operationStepObj.stepOrderAttachmentGrp;
                         this.isOperationNotesEdited = false;
                         this.addRedBorderToShopDataButton();
@@ -8138,6 +8141,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     checkTraceability(): void {
+        let failedOpCodeList = priorStepOrdersIncomplete(this.domain.currentOperationInfo.woOperationStepRecord, this.domain.originalOperationGridData);
+        if (this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
+            this.domain.warningMessage = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
+            this.domain.sfeIncompleteOpGridData = failedOpCodeList;
+            showModal("#sfeWarningMessWithGrid");
+            return;
+        }
         if (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.gBusinessUnitExt &&
             this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
              && !this.domain.sfeViewOnly) {
@@ -11114,10 +11124,22 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     completeAllClicked(): void {
         if (this.domain.isMultipleOperationStepSelected) {
             this.domain.completingMultipleSteps = true;
-            this.completeMultipleSteps();
+            this.completeMultipleSteps().then(() => {
+                this.selectNextOperationStepOnCompleteAll();
+            });
         } else {
             this.completions(true);
         }
+    }
+
+    selectNextOperationStepOnCompleteAll() {
+        let indexNext = this.domain.originalOperationGridData.indexOf(this.multiSelectedStepsForOperations[this.multiSelectedStepsForOperations.length - 1]) + 1;
+        let dataGrid = this.domain.sfeOperationsDataGrid.getGridInstance();
+        dataGrid.deselectAll();
+        if(indexNext >= 0 && indexNext < this.domain.originalOperationGridData.length - 1) { 
+            dataGrid.selectRowsByIndexes([indexNext]);
+        }
+        this.multiSelectedStepsForOperations = [];
     }
 
     async completeMultipleSteps(): Promise<void> {
@@ -12310,7 +12332,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "workOrder":        this.domain.selectedWorkOrderData.workOrder,
             "stepOrder":        this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
             "stepOrderSub":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-            "operationCode":    this.domain.currentOperationInfo.woOperationStepRecord.operationCode
+            "operationCode":    this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+            "resolvedBy":       "",
+            "dateResolved":     "",
+            "dateCreated":      "",
+            "revisedBy":        "",
+            "dateRevised":      ""
         };
         this.actionItemText = null;
         this.resolutionText = null;

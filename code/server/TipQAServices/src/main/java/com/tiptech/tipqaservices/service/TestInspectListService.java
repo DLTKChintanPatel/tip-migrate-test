@@ -74,7 +74,8 @@ public class TestInspectListService {
         List<TestInspectDTO> testInspectList = testInspectListDAO.getTestInspectList(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), req.getMasterBusinessUnit(), req.getSerials());
 
         if(testInspectList != null && testInspectList.size() > 0) {
-            testInspectList = testInspectList.stream().filter(rec -> !rec.getDateCodeQuantity().equals(0L)).collect(Collectors.toList());
+            testInspectList = testInspectList.stream().filter(rec ->
+                    rec.getDateCodeQuantity() != null && !rec.getDateCodeQuantity().equals(0L)).collect(Collectors.toList());
         }
 
         TestInspectListResponseDTO response = new TestInspectListResponseDTO(partIsOnHold, userHasSkillLevel, partNumber, partDesc, testInspectList);

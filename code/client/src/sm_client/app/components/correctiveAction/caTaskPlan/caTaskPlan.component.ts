@@ -23,7 +23,7 @@ import { GCaCode } from "../../../common/dataservice/domain/gCaCode.model";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { CaTaskPlanDTO } from "../../../common/dataservice/dto/caTaskPlanDTO.model";
 import { CaTaskPlanService } from "./caTaskPlan.service";
-import { dateToFrmtDate } from "../../../utils/dateUtils";
+import { dateToFrmtDate, frmtDateToDate } from "../../../utils/dateUtils";
 import { AttachmentCopyRequestDTO } from "../../../common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
 import { AssigneeRecordDataDTO } from "../../../common/dataservice/dto/assigneeRecordDataDTO.model";
@@ -469,16 +469,16 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 							e.component.cancelEditData();
 							this.warningMessage = this.vari[0][data.message] || this.vari[0].ENTER_VALID_LOGINID;
 							this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-							return Promise.reject();
+							return Promise.resolve(true);
 						}
 					} else {
 						e.key.assignTo = e.newData.assignTo;
 						this.isModified = true;
-						return Promise.resolve();
+						return Promise.resolve(false);
 					}
-				});
+				}).catch(() => Promise.resolve(true));
 			} else {
-				e.cancel = Promise.resolve();
+				e.cancel = Promise.resolve(false);
 			}
 		};
 		gridConfig.stateStoring = this.caTaskPlanGridHelper.initGridStateStoring()
@@ -585,6 +585,16 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
 					this.validFail = true;
 					return Promise.resolve();
+				}
+				if (this.caTaskPlanGridData[i].dateExtended && this.caTaskPlanGridData[i].dateActionDue) {
+					let dateExtended = frmtDateToDate(lodash.clone(this.caTaskPlanGridData[i].dateExtended));
+					let dateActionDue = frmtDateToDate(lodash.clone(this.caTaskPlanGridData[i].dateActionDue));
+					if (dateExtended < dateActionDue) {
+						let message = this.getVariMessage("DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE") + " " + this.caTaskPlanGridData[i].correctCode + " " + this.getVariMessage("W_TASKSEQ") + " " + this.caTaskPlanGridData[i].taskSequence;
+						this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+						this.validFail = true;
+						return Promise.resolve();
+					}
 				}
 			}
 			

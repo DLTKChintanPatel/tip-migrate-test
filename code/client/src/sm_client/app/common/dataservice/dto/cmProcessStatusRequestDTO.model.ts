@@ -10,4 +10,5 @@ export interface CmProcessStatusRequestDTO extends BaseRequestDTO {
     approvalOrLoginId?: string;
     cmWhoResp?: string;
     forceLoginidUse?: boolean;
+    isCreateApprovalGroup?: boolean;
 }

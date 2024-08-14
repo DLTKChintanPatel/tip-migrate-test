@@ -28,7 +28,7 @@ import { NcTaskPlanTemplateQueryModule } from "./ncTaskPlanTemplateQuery/ncTaskP
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ NcTaskPlanTemplate ],
-  entryComponents: []
+  
 })
 class NcTaskPlanTemplateModule { }
 
