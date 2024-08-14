@@ -55,7 +55,7 @@
 	<pageHeader>
 		<band height="128" splitType="Immediate">
 			<rectangle>
-				<reportElement x="4" y="0" width="547" height="126" uuid="0aeeb03a-5d6a-4d05-b8ce-a16aba851565"/>
+				<reportElement x="5" y="0" width="547" height="126" uuid="0aeeb03a-5d6a-4d05-b8ce-a16aba851565"/>
 			</rectangle>
 			<frame>
 				<reportElement positionType="Float" mode="Transparent" x="0" y="0" width="555" height="21" isPrintWhenDetailOverflows="true" uuid="aa9b7b94-ae73-425c-8ea3-036c522f2f4e"/>
@@ -124,7 +124,7 @@
 				<text><![CDATA[Applies to FRACAS:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="248" y="106" width="32" height="16" uuid="c4405ee6-3ca2-4724-b66b-0d868759bd60"/>
+				<reportElement x="246" y="106" width="32" height="16" uuid="c4405ee6-3ca2-4724-b66b-0d868759bd60"/>
 				<textElement>
 					<font size="11"/>
 				</textElement>
@@ -145,7 +145,7 @@
 				<text><![CDATA[Supplier Name:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="33" y="106" width="218" height="16" uuid="16c68c08-ce66-4a2f-ae42-772ce39355e6"/>
+				<reportElement x="9" y="106" width="241" height="16" uuid="16c68c08-ce66-4a2f-ae42-772ce39355e6"/>
 				<textElement>
 					<font size="11" isBold="true"/>
 				</textElement>
