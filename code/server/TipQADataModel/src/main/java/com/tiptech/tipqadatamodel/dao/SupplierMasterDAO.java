@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusResponseDTO;
@@ -45,6 +46,7 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -95,6 +97,9 @@ public class SupplierMasterDAO extends BaseDAO{
     
     @Autowired
     private SupplierRecoveryDAO supplierRecoveryDAO;
+
+    @Autowired
+    private DMDocumentDAO dmDocumentDAO;
         
     public SupplierBySiteCodeDTO getSupplierBySiteCode(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
@@ -1059,20 +1064,12 @@ public class SupplierMasterDAO extends BaseDAO{
         
         return response;
     }
-    
-    public List<SupplierMasterAssocitedDocumentsForReportDTO> getGDmVendorRelListForReport(String supplier, String businesUnit) {
 
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("select GDM.DMSN , DM.REVISION,DM.DM_STATUS,DM.OWNER,DM.DOC_TITLE FROM  G_DM_VENDOR_REL GDM, DM_DOCUMENT DM \n"
-                + "WHERE GDM.SUPPLIER=:SUPPLIER AND GDM.DMSN=DM.DMSN AND GDM.DMSN=DM.DMSN AND GDM.BUSINESS_UNIT= DM.BUSINESS_UNIT AND GDM.BUSINESS_UNIT= :BUSINESS_UNIT ");
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+    public List<SupplierMasterAssocitedDocumentsForReportDTO> getGDmVendorRelListForReport (String businessUnit, String supplier, String siteCode, String loginId)  throws SQLException {
+        List<DmDocumentResultDTO> dmResults = dmDocumentDAO.getDmDocumentList(businessUnit, supplier, siteCode, loginId, null);
         List<SupplierMasterAssocitedDocumentsForReportDTO> result = new ArrayList<>();
-        query.setParameter("SUPPLIER", supplier);
-        query.setParameter("BUSINESS_UNIT", businesUnit);
-        List<Object[]> resultList = query.list();
-        for (Object[] element : resultList) {
-            SupplierMasterAssocitedDocumentsForReportDTO record = new SupplierMasterAssocitedDocumentsForReportDTO(element); //QARBON -->G_DM_VENDOR_REL
+        for (DmDocumentResultDTO dmResult : dmResults) {
+            SupplierMasterAssocitedDocumentsForReportDTO record = new SupplierMasterAssocitedDocumentsForReportDTO(dmResult);
             result.add(record);
         }
         return result;

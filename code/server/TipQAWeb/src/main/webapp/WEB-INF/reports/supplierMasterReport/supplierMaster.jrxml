@@ -51,108 +51,7 @@
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
-	<group name="ReportContents" isReprintHeaderOnEachPage="true">
-		<groupHeader>
-			<band height="363">
-				<subreport overflowType="Stretch">
-					<reportElement positionType="Float" x="2" y="-1" width="545" height="38" uuid="6548ea53-9f9e-4e3d-aa3e-4db25902d19c"/>
-					<subreportParameter name="VNumber">
-						<subreportParameterExpression><![CDATA[$P{VNumber}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="VName">
-						<subreportParameterExpression><![CDATA[$P{VName}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="vQualEmail">
-						<subreportParameterExpression><![CDATA[$P{vQualEmail}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="vQualFirst">
-						<subreportParameterExpression><![CDATA[$P{vQualFirst}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="vQualLast">
-						<subreportParameterExpression><![CDATA[$P{vQualLast}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="qltyPrfmTrgt">
-						<subreportParameterExpression><![CDATA[$P{qltyPrfmTrgt}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="rStatus">
-						<subreportParameterExpression><![CDATA[$P{rStatus}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="dlvrPrfmTrgt">
-						<subreportParameterExpression><![CDATA[$P{dlvrPrfmTrgt}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="letterGroup">
-						<subreportParameterExpression><![CDATA[$P{letterGroup}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="SupplierStatus">
-						<subreportParameterExpression><![CDATA[$P{SupplierStatus}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="VLastRec">
-						<subreportParameterExpression><![CDATA[$P{VLastRec}]]></subreportParameterExpression>
-					</subreportParameter>
-					<dataSourceExpression><![CDATA[$P{gVendorSitesDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["SupplierMasterSubReport.jasper"]]></subreportExpression>
-				</subreport>
-				<subreport>
-					<reportElement positionType="Float" x="2" y="38" width="545" height="38" uuid="169e6775-8623-4b7b-8efc-15ccd6e7b386"/>
-					<dataSourceExpression><![CDATA[$P{gVendorSurveyDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["SurveyResults.jasper"]]></subreportExpression>
-				</subreport>
-				<subreport>
-					<reportElement positionType="Float" x="3" y="77" width="545" height="41" uuid="1392ca4a-b7db-417e-97a5-e9209beb5ef9"/>
-					<dataSourceExpression><![CDATA[$P{vendorSitesDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["OtherAddresses.jasper"]]></subreportExpression>
-				</subreport>
-				<subreport>
-					<reportElement positionType="Float" x="4" y="119" width="545" height="41" uuid="7bb09da7-79fc-4ac8-a54c-48fd89144d50"/>
-					<dataSourceExpression><![CDATA[$P{gVendorDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["CurrentRatings.jasper"]]></subreportExpression>
-				</subreport>
-				<subreport>
-					<reportElement positionType="Float" x="4" y="161" width="545" height="38" uuid="ef702ab4-4e43-46cc-b4be-433cfefffff5"/>
-					<dataSourceExpression><![CDATA[$P{capabilitiesDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["ProcessCapability.jasper"]]></subreportExpression>
-				</subreport>
-				<subreport>
-					<reportElement positionType="Float" x="5" y="200" width="545" height="40" uuid="9ef517ce-0853-48fa-ab7b-ad4c573d163c"/>
-					<dataSourceExpression><![CDATA[$P{statusUpdatesDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["StatusUpdates.jasper"]]></subreportExpression>
-				</subreport>
-				<subreport>
-					<reportElement positionType="Float" x="5" y="241" width="545" height="40" uuid="3cec61c5-0b5d-4d04-b2a2-0faf4ad4a3d6"/>
-					<dataSourceExpression><![CDATA[$P{srPnCertListDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["PNCertifications.jasper"]]></subreportExpression>
-				</subreport>
-				<subreport>
-					<reportElement positionType="Float" x="5" y="282" width="545" height="40" uuid="cab4203a-99bd-49e7-94de-3ba2f5b080b5"/>
-					<dataSourceExpression><![CDATA[$P{documentsListDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["AssociatedDocuments.jasper"]]></subreportExpression>
-				</subreport>
-				<subreport>
-					<reportElement x="4" y="323" width="545" height="38" uuid="d2f4e5db-6cee-4c32-8587-c4c0850c08c4"/>
-					<subreportParameter name="bussCode">
-						<subreportParameterExpression><![CDATA[$P{bussCode}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="laborType">
-						<subreportParameterExpression><![CDATA[$P{laborType}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="deliverRate">
-						<subreportParameterExpression><![CDATA[$P{deliverRate}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="qualityRate">
-						<subreportParameterExpression><![CDATA[$P{qualityRate}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="priceRate">
-						<subreportParameterExpression><![CDATA[$P{priceRate}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="otherRate">
-						<subreportParameterExpression><![CDATA[$P{otherRate}]]></subreportParameterExpression>
-					</subreportParameter>
-					<dataSourceExpression><![CDATA[$P{supplierRatingsListDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["RatingHistory.jasper"]]></subreportExpression>
-				</subreport>
-			</band>
-		</groupHeader>
-	</group>
+	<group name="ReportContents" isReprintHeaderOnEachPage="true"/>
 	<pageHeader>
 		<band height="128" splitType="Immediate">
 			<rectangle>
@@ -363,6 +262,131 @@
 			</textField>
 		</band>
 	</pageHeader>
+	<detail>
+		<band height="40">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<subreport overflowType="Stretch">
+				<reportElement positionType="Float" x="5" y="2" width="545" height="38" uuid="bb855765-fb2a-4ddf-97b6-2b339b3013cf"/>
+				<subreportParameter name="VNumber">
+					<subreportParameterExpression><![CDATA[$P{VNumber}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="VName">
+					<subreportParameterExpression><![CDATA[$P{VName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="vQualEmail">
+					<subreportParameterExpression><![CDATA[$P{vQualEmail}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="vQualFirst">
+					<subreportParameterExpression><![CDATA[$P{vQualFirst}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="vQualLast">
+					<subreportParameterExpression><![CDATA[$P{vQualLast}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="qltyPrfmTrgt">
+					<subreportParameterExpression><![CDATA[$P{qltyPrfmTrgt}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="rStatus">
+					<subreportParameterExpression><![CDATA[$P{rStatus}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dlvrPrfmTrgt">
+					<subreportParameterExpression><![CDATA[$P{dlvrPrfmTrgt}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="letterGroup">
+					<subreportParameterExpression><![CDATA[$P{letterGroup}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SupplierStatus">
+					<subreportParameterExpression><![CDATA[$P{SupplierStatus}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="VLastRec">
+					<subreportParameterExpression><![CDATA[$P{VLastRec}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{gVendorSitesDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["SupplierMasterSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="40">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<subreport>
+				<reportElement positionType="Float" x="5" y="2" width="545" height="38" uuid="5d8a4876-0bf4-4325-994f-bfbe5e8c4dac"/>
+				<dataSourceExpression><![CDATA[$P{gVendorSurveyDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["SurveyResults.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="45">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<subreport>
+				<reportElement positionType="Float" x="5" y="2" width="545" height="41" uuid="5a330856-8321-4fb5-a381-9c38f2afdb36"/>
+				<dataSourceExpression><![CDATA[$P{vendorSitesDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["OtherAddresses.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="45">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<subreport>
+				<reportElement positionType="Float" x="5" y="1" width="545" height="41" uuid="99d2160c-a628-40f5-a5b2-625c2861a5a0"/>
+				<dataSourceExpression><![CDATA[$P{gVendorDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["CurrentRatings.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="40">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<subreport>
+				<reportElement positionType="Float" x="5" y="1" width="545" height="38" uuid="a7072d5d-1fe8-41c2-89b9-07408b099da8"/>
+				<dataSourceExpression><![CDATA[$P{capabilitiesDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ProcessCapability.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="45">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<subreport>
+				<reportElement positionType="Float" x="5" y="3" width="545" height="40" uuid="84b9a804-6992-4d8e-b16d-7c6080f593e3"/>
+				<dataSourceExpression><![CDATA[$P{statusUpdatesDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["StatusUpdates.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="45">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<subreport>
+				<reportElement positionType="Float" x="5" y="3" width="545" height="40" uuid="9a0724a5-810b-427d-8ff7-347b3a804c36"/>
+				<dataSourceExpression><![CDATA[$P{srPnCertListDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["PNCertifications.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="45">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<subreport>
+				<reportElement positionType="Float" x="5" y="4" width="545" height="40" uuid="3ec4feb7-566a-46a6-8777-ff68593eaf12"/>
+				<dataSourceExpression><![CDATA[$P{documentsListDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["AssociatedDocuments.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="45">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<subreport>
+				<reportElement x="5" y="4" width="545" height="38" uuid="800686ea-50c7-4eeb-a14e-343d52db3c82"/>
+				<subreportParameter name="bussCode">
+					<subreportParameterExpression><![CDATA[$P{bussCode}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="laborType">
+					<subreportParameterExpression><![CDATA[$P{laborType}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="deliverRate">
+					<subreportParameterExpression><![CDATA[$P{deliverRate}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="qualityRate">
+					<subreportParameterExpression><![CDATA[$P{qualityRate}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="priceRate">
+					<subreportParameterExpression><![CDATA[$P{priceRate}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="otherRate">
+					<subreportParameterExpression><![CDATA[$P{otherRate}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{supplierRatingsListDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["RatingHistory.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
 	<pageFooter>
 		<band height="32">
 			<textField>

@@ -11890,3 +11890,7 @@ OPERATION_METHOD_NORMAL_MANUFACTURING = N - Normal Manufacturing
 OPERATION_METHOD_PARENT_OPERATION = P - Parent Operation
 RI_CRIT_EXIST = A duplicate active or inactive Criteria record with a matching header already exists in the database.
 ALLOW_EDIT_OF_TASK_PLANNING_DISPOSITION_TASK_INSTRUCTIONS=Allow edit of Task Planning Disposition Task Instructions
+PRINT_ALL_SM_RECORDS_IN_THE_CURRENT_QUERY=Print all SM Records in the Current Query
+PRINT_CURRENTLY_SELECTED_SM_RECORD=Print Currently Selected SM Record
+INCLUDE_RATING_HISTORY=Include Rating History
+INCLUDE_ALL_AS_ONE_REPORT=Include All as one Report
