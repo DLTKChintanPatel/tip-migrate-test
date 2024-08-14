@@ -39,6 +39,7 @@ import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataS
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { StateParams } from "@uirouter/core";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { TIP_POPUP_IDS } from "../../common/enums-angular";
 
 @Component({
     selector: 'nc-cause-corrective-action',
@@ -566,7 +567,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.addDeletedItemToListIfSelected(this.ncLineItem, 'subtierSupplierList', 'subtierSupplier', ['name', 'id'])
     }
 
-    saveData(cleanup: boolean = false, fromParentSave?: boolean): Promise<void> {
+    saveData(cleanup: boolean = false, shouldCheckAutoDisplay?: boolean): Promise<void> {
 		let ncLineList = lodash.cloneDeep(this.ncDomainData.nclinesCaCo);
 		for (let i = 0; i < ncLineList.length; i++) {
 			if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
@@ -613,7 +614,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 							if (!this.processClick) {
 								this.checkFromState();
 							}
-                            if (fromParentSave) {
+                            if (shouldCheckAutoDisplay) {
                                 this.checkAutoDisplayPopup();
                             }
 							setTimeout(() => {
@@ -625,7 +626,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 		}
     }
 
-    checkAutoDisplayPopup() {
+    checkAutoDisplayPopup(): void {
         let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyCaPop == 'T') ? true : false;
         if (isAutoDisplayPopup) {
             this.openNcPopup(this.ncType.typeCaPopup,this.isPopupViewOnly(), this.domain.ncData.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter);
@@ -899,7 +900,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             });
         });
     }
-    isPopupComplete() {
+    isPopupComplete(): boolean {
         if (this.ncType.frcCmpltCaPop == 'T') {
             let incompleteLetters = this.ncDomainData.nclinesCaCo.filter(ncLine => ncLine.popupComplete == 'F')
             .map(ncLine => ncLine.ncLetter);
@@ -1116,7 +1117,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             "loginId":                    this.userData.loginId,
             "ncWhoResp":                  this.ncRecord.ncWhoResp,
             "userAcceptedAllWarnings":    userAcceptedAllWarnings,
-            "alreadyCheckedPopupData":    this.ncType.typeCaPopup != 84
+            "alreadyCheckedPopupData":    this.ncType.typeCaPopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
         };
         this.ncCaCoService.processToNextNcStatus(params)
             .subscribe(data => {
@@ -1672,7 +1673,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         
     }
 
-    isPopupViewOnly() {
+    isPopupViewOnly(): boolean {
         return this.isStatusViewOnly || (this.ncType.editPopupWoReverseWca === 'F' && this.ncRecord.ncStatus != 'WCA');
     }
 
