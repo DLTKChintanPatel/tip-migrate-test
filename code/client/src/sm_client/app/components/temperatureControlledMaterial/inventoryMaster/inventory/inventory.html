@@ -199,8 +199,20 @@
                 <label >{{vari[0].DATE_OF_INVENTORY}}</label>
             </div>
             <div class="row">
-                <input id='inventory8' class="form-control" [disabled]="disableFldBasedOnCondition() || !domain.newRecord" type="datetime-local" max="9999-12-31"
-                       [(ngModel)]="record.dateOfInventory" style="width:80%" (focus)="helpModalListener(vari[0].DATE_OF_INVENTORY, 'Date_of_Inventory', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:14')">
+                <div style="width: 80%;">
+                    <tip-date-field
+                        [elementId]="'dateOfInventoryElementId'"
+                        [inputId]="'dateOfInventoryInputId'"
+                        [(value)]="record.dateOfInventory"
+                        [readOnly]="disableFldBasedOnCondition() || !domain.newRecord"
+                        min="1900-01-01"
+                        max="9999-12-31"
+                        type="datetime"
+                        showMessageInModal="true"
+                        [cssClassMap]="{'form-control': true}"
+                        (focus)="helpModalListener(vari[0].DATE_OF_INVENTORY, 'Date_of_Inventory', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:14')"
+                    ></tip-date-field>
+                </div>
             </div>
         </div>
         <div class="col-xs-4">
