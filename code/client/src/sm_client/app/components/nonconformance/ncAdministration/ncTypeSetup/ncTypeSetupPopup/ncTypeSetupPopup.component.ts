@@ -11,7 +11,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { GDllForms } from 'src/sm_client/app/common/dataservice/domain/gDllForms.model';
 import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
+import { POP_UP_5_WHY_TITLES, TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
 5
 @Component({
 	selector: 'nc-type-setup-popup',
@@ -45,9 +45,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         this.popupListforWD = [];
         this.popupListforCA = [];
         this.popupListforCLS = [];
-        this.getPopupListForWPD();
-        this.getPopupListForWD();
-        this.get5WhyPopupList();
+        this.getPopupListForNc();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
@@ -77,64 +75,30 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         }
     }
 
-    getPopupListForWPD() {
+    getPopupListForNc() {
         let params = {
             "businessUnit": this.domain.ncType.businessUnit,
             "module":       "NC",
-            "dllFormSn":    75
+            "dllFormSnList":    [TIP_POPUP_IDS.NC_CA_POPUP,TIP_POPUP_IDS.NC_COST_POPUP,TIP_POPUP_IDS.TRCABLE_SUBCOM_INFO_POPUP,TIP_POPUP_IDS.NC_5_WHY_POPUP]
         };
         this.ncTypeSetupPopupService.getPopupListData(params).subscribe(data =>{
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.popupListforWPD = data.gDllFormsList || [];
-                this.popupListforWPD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
+                if (data.gDllFormsList) {
+                    data.gDllFormsList.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
+                    this.populatePopupLists(data);
+                }
             }
         });
     }
 
-    get5WhyPopupList() {
-        let params = {
-            "businessUnit": this.domain.ncType.businessUnit,
-            "module":       "NC",
-            "dllFormSn":    84
-        };
-        this.ncTypeSetupPopupService.getPopupListData(params).subscribe(data =>{
-            if (data.message) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                let popup5WhyData = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.dllFormSn === 84)) : [];
-                this.popupListforWPD = this.popupListforWPD.concat(popup5WhyData);
-                this.popupListforWPD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-                this.popupListforCA = this.popupListforCA.concat(data.gDllFormsList ? data.gDllFormsList : []);
-                this.popupListforCA.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-                this.popupListforWD = this.popupListforWD.concat(popup5WhyData);
-                this.popupListforWD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-                this.popupListforCLS = this.popupListforCLS.concat(popup5WhyData);
-                this.popupListforCLS.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-            }
-        });
-    }
-
-    getPopupListForWD() {
-        let params = {
-            "businessUnit": this.domain.ncType.businessUnit,
-            "module":       "NC",
-            "dllFormSn":    67
-        };
-        this.ncTypeSetupPopupService.getPopupListData(params).subscribe(data =>{
-            if (data.message) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.popupListforWD = data.gDllFormsList || [];
-                this.popupListforWD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-                this.popupListforCLS = data.gDllFormsList || [];
-                this.popupListforCLS.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-            }
-        });
+    populatePopupLists(data) {
+        this.popupListforWPD = data.gDllFormsList.filter((rec) => rec.appliesToWpd === 'T' || rec.dllFormSn == 0);
+        this.popupListforCA = data.gDllFormsList.filter((rec) => rec.appliesToWca === 'T' || rec.dllFormSn == 0);
+        this.popupListforWD = data.gDllFormsList.filter((rec) => rec.appliesToDis === 'T' || rec.dllFormSn == 0);
+        this.popupListforCLS = data.gDllFormsList.filter((rec) => rec.appliesToWcl === 'T' || rec.dllFormSn == 0);
     }
 
     popupModified() {

@@ -34,14 +34,15 @@ public class GDllFormsDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
-    public GDllForms getGDllFromsRecord(long dllFormSn, String aBusinessUnit, String module) {
+    public List<GDllForms>
+
+    getGDllFromsRecord(List<Long> dllFormSnList, String aBusinessUnit, String module) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", aBusinessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "dllFormSn", dllFormSn));
+        conditions.add(new QueryCondition(ConditionType.IN, "dllFormSn", dllFormSnList));
         conditions.add(new QueryCondition(ConditionType.EQ, "module", module));
-        GDllForms response = querySingle(session, GDllForms.class, conditions);
-        return response;
+        return queryList(GDllForms.class, conditions, session);
     }
     
     public List<GDllForms> getGDllForms(String businessUnit) {

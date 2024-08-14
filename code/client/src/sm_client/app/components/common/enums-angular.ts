@@ -3076,3 +3076,10 @@ export  const INVENTORY_STATUS_TYPES = {
   'IN':  'IN',
   'INV': 'INV'
 };
+
+export enum TIP_POPUP_IDS {
+  NC_CA_POPUP = 11,
+  NC_5_WHY_POPUP = 84,
+  NC_COST_POPUP = 67,
+  TRCABLE_SUBCOM_INFO_POPUP = 75,
+};
