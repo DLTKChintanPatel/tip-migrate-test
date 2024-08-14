@@ -14,7 +14,7 @@ import {eventsUiConfigState} from "./eventsUiConfig.state";
             ]
         }),
     ],
-    entryComponents: []
+    
 })
 class EventsUiConfigModule { }
 

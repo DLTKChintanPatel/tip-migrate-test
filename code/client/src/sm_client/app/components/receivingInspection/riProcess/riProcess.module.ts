@@ -11,7 +11,7 @@ import { RiPriorityByInspectionModule } from "./riPriorityByInspection/riPriorit
     RiPriorityByPoLineNumberModule,
     RiPriorityByInspectionModule,
   ],
-  entryComponents: []
+  
 })
 class RiProcessModule { }
 
