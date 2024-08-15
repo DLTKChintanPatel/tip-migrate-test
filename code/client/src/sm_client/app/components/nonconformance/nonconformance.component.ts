@@ -399,15 +399,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
             this.auditCustomElementDataObj = {};
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.auditCustomElementListByAuditIndex.get(param.auditTrailIndex));
-            this.assignAuditCustomDataToElement(customElementsData, param.auditTrailIndex).then(() => {
-                this.updateAuditDataSegmentDatasource(param.auditTrailIndex);
-                setTimeout(() => {
+            this.assignAuditCustomDataToElement(customElementsData, param.auditTrailIndex).then(() => {              
+                    this.updateAuditDataSegmentDatasource(param.auditTrailIndex);
                     this.auditTrailComponent.loadComponent().then(element => {
                         element.showAuditDataSegment(this.auditCustomElementListByAuditIndex);
-                    }); 
-                }, 10);
-                    
-                
+                    });      
             });
         });
     }
@@ -492,7 +488,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     assignAuditCustomDataToElement(dataFromDb: NcCustomData[], auditTrailIndex: number): Promise<void> {
+        const allPromises: Promise<any>[] = [];
         if (!listNullOrEmpty(dataFromDb && dataFromDb)) {
+            
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let j = 0; j < this.auditCustomElementListByAuditIndex.get(auditTrailIndex).length; j++) {
                     if (dataFromDb[i].elementId == this.auditCustomElementListByAuditIndex.get(auditTrailIndex)[j].elementId) {
@@ -507,9 +505,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if (dataFromDb[i].textMtsn) {
-                                    this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                    const promise = this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                         this.auditCustomElementDataObj[dataFromDb[i].elementId] = data.text;
                                     });
+                                    allPromises.push(promise);
                                 } else {
                                     this.auditCustomElementDataObj[dataFromDb[i].elementId] = "";
                                 }
@@ -540,7 +539,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 }
             }
         }
-        return Promise.resolve();
+        return Promise.all(allPromises).then(() => {});
     }
 
     getScreenNameByTableNameForAudit(tableName: string): string {
