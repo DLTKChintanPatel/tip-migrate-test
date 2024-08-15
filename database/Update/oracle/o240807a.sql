@@ -31,7 +31,7 @@ CREATE OR REPLACE PROCEDURE backfillDmWhereUsed(
     revisionColumn NVARCHAR2 DEFAULT NULL,
     uniqueColumn NVARCHAR2 DEFAULT NULL,
     joinTable NVARCHAR2 DEFAULT NULL,
-    joinColumn NVARCHAR2 DEFAULT NULL,
+    joinCondition NVARCHAR2 DEFAULT NULL,
     whereCondition NVARCHAR2 DEFAULT NULL,
     useSrcTableForPartNum NVARCHAR2 DEFAULT 'N',
     useJoinTableForSeqNum NVARCHAR2 DEFAULT 'N',
@@ -108,7 +108,7 @@ BEGIN
         CASE 
             WHEN joinTable IS NULL THEN '' 
             ELSE 'JOIN ' || joinTable || ' src2 
-                ON src.' || joinColumn || ' = src2.' || joinColumn || ' 
+                ON ' || joinCondition || ' 
                 AND src.BUSINESS_UNIT = src2.BUSINESS_UNIT ' 
         END || 
         'JOIN ' || grpTable || ' grp 
@@ -264,7 +264,7 @@ BEGIN
                 critTaskSerialColumn => 'TASK_CODE', 
                 seqSuppNumColumn => 'APQSN', 
                 joinTable => 'APQ_RECORD', 
-                joinColumn => 'APQSN'
+                joinCondition => 'src.APQSN = src2.APQSN'
             );
 
             -- APQ > Adv Product Quality > Task Plan > Results/Action Taken
@@ -280,7 +280,7 @@ BEGIN
                 critTaskSerialColumn => 'TASK_CODE', 
                 seqSuppNumColumn => 'APQSN', 
                 joinTable => 'APQ_RECORD', 
-                joinColumn => 'APQSN'
+                joinCondition => 'src.APQSN = src2.APQSN'
             );
 
             -- APQ > Task Code > Task Instructions
@@ -306,7 +306,7 @@ BEGIN
                 revisedByColumn => 'WHO_MODIFIED', 
                 critTaskSerialColumn => 'TASK_CODE', 
                 joinTable => 'G_TASK_PLAN_TEMPLATE_UPPER', 
-                joinColumn => 'TEMPLATE_ULSN', 
+                joinCondition => 'src.TEMPLATE_ULSN = src2.TEMPLATE_ULSN', 
                 whereCondition => 'src2.APPLIES_TO_APQ = ''T''');
             
             -- CM > CM Type > Comments
@@ -399,7 +399,7 @@ BEGIN
                 critTaskSerialColumn => 'TASK_CODE', 
                 seqSuppNumColumn => 'CMSN', 
                 joinTable => 'CM_RECORD', 
-                joinColumn => 'CMSN'
+                joinCondition => 'src.CMSN = src2.CMSN'
             );
 
             -- CM > Change Management > Task Plan > Results/Action Taken
@@ -415,7 +415,7 @@ BEGIN
                 critTaskSerialColumn => 'TASK_CODE', 
                 seqSuppNumColumn => 'CMSN', 
                 joinTable => 'CM_RECORD', 
-                joinColumn => 'CMSN'
+                joinCondition => 'src.CMSN = src2.CMSN'
             );
 
             -- CM > Task Code > Task Instructions
@@ -442,7 +442,7 @@ BEGIN
                 revisedByColumn => 'WHO_MODIFIED', 
                 critTaskSerialColumn => 'TASK_CODE', 
                 joinTable => 'G_TASK_PLAN_TEMPLATE_UPPER', 
-                joinColumn => 'TEMPLATE_ULSN', 
+                joinCondition => 'src.TEMPLATE_ULSN = src2.TEMPLATE_ULSN', 
                 whereCondition => 'src2.APPLIES_TO_CM = ''T'''
             );
             
@@ -544,7 +544,7 @@ BEGIN
                 revisedByColumn => 'WHO_MODIFIED', 
                 critTaskSerialColumn => 'TASK_CODE', 
                 joinTable => 'G_TASK_PLAN_TEMPLATE_UPPER', 
-                joinColumn => 'TEMPLATE_ULSN', 
+                joinCondition => 'src.TEMPLATE_ULSN = src2.TEMPLATE_ULSN', 
                 whereCondition => 'src2.APPLIES_TO_DM = ''T'''
             );
 
@@ -636,7 +636,7 @@ BEGIN
                 critTaskSerialColumn => 'CRIT_CODE', 
                 seqSuppNumColumn => 'IPSN', 
                 joinTable => 'IP_RECORD', 
-                joinColumn => 'IPSN'
+                joinCondition => 'src.IPSN = src2.IPSN'
             );
 
             -- IP > In-Process Inspection > Inspection > Result Remarks
@@ -652,7 +652,7 @@ BEGIN
                 critTaskSerialColumn => 'CRIT_CODE', 
                 seqSuppNumColumn => 'IPSN', 
                 joinTable => 'IP_RECORD', 
-                joinColumn => 'IPSN'
+                joinCondition => 'src.IPSN = src2.IPSN'
             );
 
             -- IP > In-Process Inspection > Result > Inspector Remarks
@@ -778,7 +778,7 @@ BEGIN
                 critTaskSerialColumn => 'TASK_CODE', 
                 seqSuppNumColumn => 'NCSN', 
                 joinTable => 'NONCONFORM', 
-                joinColumn => 'NCSN'
+                joinCondition => 'src.NCSN = src2.NCSN'
             );
 
             -- NC > Nonconformance > Task Plan > Results
@@ -794,7 +794,7 @@ BEGIN
                 critTaskSerialColumn => 'TASK_CODE', 
                 seqSuppNumColumn => 'NCSN', 
                 joinTable => 'NONCONFORM', 
-                joinColumn => 'NCSN'
+                joinCondition => 'src.NCSN = src2.NCSN'
             );
 
             -- NC > Nonconformance > Approval > Comments
@@ -822,7 +822,7 @@ BEGIN
                 partAssetNumColumn => 'NC_PN', 
                 seqSuppNumColumn => 'NCSN', 
                 joinTable => 'NONCONFORM', 
-                joinColumn => 'NCSN'
+                joinCondition => 'src.NCSN = src2.NCSN'
             );
 
             -- NC > Nonconformance > Discrepancy > Investigation
@@ -837,7 +837,7 @@ BEGIN
                 partAssetNumColumn => 'NC_PN', 
                 seqSuppNumColumn => 'NCSN', 
                 joinTable => 'NONCONFORM', 
-                joinColumn => 'NCSN'
+                joinCondition => 'src.NCSN = src2.NCSN'
             );
 
             -- NC > Nonconformance > Disposition > Instruction
@@ -852,7 +852,7 @@ BEGIN
                 partAssetNumColumn => 'NC_PN', 
                 seqSuppNumColumn => 'NCSN', 
                 joinTable => 'NONCONFORM', 
-                joinColumn => 'NCSN'
+                joinCondition => 'src.NCSN = src2.NCSN'
             );
 
             -- NC > Nonconformance > Disposition > Investigation
@@ -867,7 +867,7 @@ BEGIN
                 partAssetNumColumn => 'NC_PN', 
                 seqSuppNumColumn => 'NCSN', 
                 joinTable => 'NONCONFORM', 
-                joinColumn => 'NCSN'
+                joinCondition => 'src.NCSN = src2.NCSN'
             );
 
             -- NC > Nonconformance > Cause Description
@@ -882,7 +882,7 @@ BEGIN
                 partAssetNumColumn => 'NC_PN', 
                 seqSuppNumColumn => 'NCSN', 
                 joinTable => 'NONCONFORM', 
-                joinColumn => 'NCSN'
+                joinCondition => 'src.NCSN = src2.NCSN'
             );
 
             -- NC > Nonconformance > Corrective Action Description
@@ -897,7 +897,7 @@ BEGIN
                 partAssetNumColumn => 'NC_PN', 
                 seqSuppNumColumn => 'NCSN', 
                 joinTable => 'NONCONFORM', 
-                joinColumn => 'NCSN'
+                joinCondition => 'src.NCSN = src2.NCSN'
             );
 
             -- NC > Nonconformance > Closure > Comments
@@ -912,7 +912,7 @@ BEGIN
                 partAssetNumColumn => 'NC_PN', 
                 seqSuppNumColumn => 'NCSN', 
                 joinTable => 'NONCONFORM', 
-                joinColumn => 'NCSN'
+                joinCondition => 'src.NCSN = src2.NCSN'
             );
 
             -- NC > Nonconformance > Disposition Manager > Action Needed
@@ -927,7 +927,7 @@ BEGIN
                 partAssetNumColumn => 'NC_PN', 
                 seqSuppNumColumn => 'NCSN', 
                 joinTable => 'NONCONFORM', 
-                joinColumn => 'NCSN'
+                joinCondition => 'src.NCSN = src2.NCSN'
             );
 
             -- NC > Nonconformance > Disposition Manager > Action Taken
@@ -942,7 +942,7 @@ BEGIN
                 partAssetNumColumn => 'NC_PN', 
                 seqSuppNumColumn => 'NCSN', 
                 joinTable => 'NONCONFORM', 
-                joinColumn => 'NCSN'
+                joinCondition => 'src.NCSN = src2.NCSN'
             );
         
             -- SPC > SPC Parameters > Comments
@@ -989,7 +989,7 @@ BEGIN
                 attachmentModule => 'SN', 
                 whereUsedModule => 'SN', 
                 attachBarName => 'Test & Insp Result Comments', 
-                sourceTable => 'SN_TRANS_CURR', 
+                sourceTable => 'SN_TRANS_HIST', 
                 attchmentGrpColumn => 'ATTACHMENT_GRP', 
                 dateRevisedColumn => 'DATE_MODIFIED', 
                 revisedByColumn => 'WHO_MODIFIED', 
@@ -1000,7 +1000,7 @@ BEGIN
             backfillDmWhereUsed(
                 attachmentModule => 'SN', 
                 whereUsedModule => 'SN', 
-                attachBarName => 'Upper Level Comments', 
+                attachBarName => 'BOM Upper Level Comments', 
                 sourceTable => 'SN_BOM_UPPER', 
                 attchmentGrpColumn => 'ATTACHMENT_GRP', 
                 dateRevisedColumn => 'DATE_MODIFIED', 
@@ -1010,19 +1010,23 @@ BEGIN
                 uniqueColumn => 'ULSN'
             );
             
-            -- -- SN > Traceable BOM (Lower Level) > Comments
-            -- backfillDmWhereUsed(
-            --     attachmentModule => 'SN', 
-            --     whereUsedModule => 'SN', 
-            --     attachBarName => 'Lower Level Comments', 
-            --     sourceTable => 'SN_BOM_LOWER', 
-            --     attchmentGrpColumn => 'ATTACHMENT_GRP', 
-            --     dateRevisedColumn => 'LAST_MODIFIED_DATE', -- TODO: Need correct column
-            --     revisedByColumn => 'WHO_MODIFIED', -- TODO: Need correct column
-            --     revisionColumn => 'UL_REV', 
-            --     uniqueColumn => 'LLSN', 
-            --     partAssetNumColumn => 'LL_PART_NUMBER'
-            -- );
+            -- SN > Traceable BOM (Lower Level) > Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'SN', 
+                whereUsedModule => 'SN', 
+                attachBarName => 'BOM Lower Level Comments', 
+                sourceTable => 'SN_BOM_LOWER', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'DATE_MODIFIED', 
+                partAssetNumColumn => 'LL_PART_NUMBER', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                revisionColumn => 'UL_REV', 
+                uniqueColumn => 'LLSN', 
+                joinTable => 'SN_BOM_UPPER', 
+                joinCondition => 'src.LL_ULSN = src2.ULSN AND src.UL_REV = src2.UL_REV', 
+                useSrcTableForPartNum => 'Y', 
+                useJoinTableForRevInfo => 'Y'
+            );
             
             -- SN > Traceable Configuration (Upper Level) > Comments
             backfillDmWhereUsed(
@@ -1067,7 +1071,7 @@ BEGIN
                 planNumberColumn => 'PLAN_NUMBER', 
                 planRevisionColumn => 'PLAN_REVISION', 
                 joinTable => 'SN_SPEC_INSTRUCTIONS_EXT', 
-                joinColumn => 'SN_SPEC_INSTRUCTIONS_PK', 
+                joinCondition => 'src.SN_SPEC_INSTRUCTIONS_PK = src2.SN_SPEC_INSTRUCTIONS_PK', 
                 useSrcTableForPartNum => 'Y'
             );
 		
@@ -1390,7 +1394,7 @@ BEGIN
                 dateRevisedColumn => 'REVISED_DATE', 
                 revisedByColumn => 'REVISED_BY',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN'
+                joinCondition => 'src.CASN = src2.CASN'
             );
 
             -- CA > Corrective Action > Discrepancy > ERA Comments
@@ -1405,7 +1409,7 @@ BEGIN
                 dateRevisedColumn => 'REVISED_DATE', 
                 revisedByColumn => 'REVISED_BY',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN'
+                joinCondition => 'src.CASN = src2.CASN'
             );
 
             -- CA > Corrective Action > Discrepancy > Containment Comments
@@ -1420,7 +1424,7 @@ BEGIN
                 dateRevisedColumn => 'REVISED_DATE', 
                 revisedByColumn => 'REVISED_BY',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN'
+                joinCondition => 'src.CASN = src2.CASN'
             );
 
             -- CA > Corrective Action > Discrepancy > Risk Assessment Comments
@@ -1435,7 +1439,7 @@ BEGIN
                 dateRevisedColumn => 'REVISED_DATE', 
                 revisedByColumn => 'REVISED_BY',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN'
+                joinCondition => 'src.CASN = src2.CASN'
             );
 
             -- CA > Corrective Action > Cause Corrective/Action > Root Cause Analysis  
@@ -1450,7 +1454,7 @@ BEGIN
                 dateRevisedColumn => 'REVISED_DATE', 
                 revisedByColumn => 'REVISED_BY',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN'
+                joinCondition => 'src.CASN = src2.CASN'
             );
 
             -- CA > Corrective Action >  Cause Corrective/Action > Corrective Action Description 
@@ -1465,7 +1469,7 @@ BEGIN
                 dateRevisedColumn => 'REVISED_DATE', 
                 revisedByColumn => 'REVISED_BY',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN'
+                joinCondition => 'src.CASN = src2.CASN'
             );
 
             -- CA > Corrective Action >  Cause Corrective/Action > Preventive Action Description
@@ -1480,7 +1484,7 @@ BEGIN
                 dateRevisedColumn => 'REVISED_DATE', 
                 revisedByColumn => 'REVISED_BY',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN'
+                joinCondition => 'src.CASN = src2.CASN'
             );
 
             -- CA > Corrective Action >  Cause Corrective/Action > Task Plan > Follow Up Comments
@@ -1496,7 +1500,7 @@ BEGIN
                 seqSuppNumColumn => 'CASN',
                 partAssetNumColumn => 'CA_PN',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN'
+                joinCondition => 'src.CASN = src2.CASN'
             );
 
             -- CA > Corrective Action >  Cause Corrective/Action > Task Plan > Corrective Action/Preventive Action Description
@@ -1512,7 +1516,7 @@ BEGIN
                 seqSuppNumColumn => 'CASN',
                 partAssetNumColumn => 'CA_PN',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN'
+                joinCondition => 'src.CASN = src2.CASN'
             );
 
             -- CA > Corrective Action >  Approval > Comments
@@ -1565,7 +1569,7 @@ BEGIN
                 seqSuppNumColumn => 'CASN',
                 partAssetNumColumn => 'CA_PN',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN' 
+                joinCondition => 'src.CASN = src2.CASN' 
             );
 
             -- CA > Corrective Action >  Closure > Effectiveness Comment
@@ -1604,7 +1608,7 @@ BEGIN
                 revisedByColumn => 'REVISED_BY', 
                 partAssetNumColumn => 'TOOL_NUM', 
                 joinTable => 'GT_REPAIR_EXT', 
-                joinColumn => 'REPAIR_SN', 
+                joinCondition => 'src.REPAIR_SN = src2.REPAIR_SN', 
                 useSrcTableForPartNum => 'Y', 
                 useJoinTableForRevInfo => 'Y'
             );
@@ -1732,7 +1736,7 @@ BEGIN
                 critTaskSerialColumn => 'CRIT_CODE', 
                 seqSuppNumColumn => 'GTSN', 
                 joinTable => 'GT_CAL_RECORD', 
-                joinColumn => 'GTSN'
+                joinCondition => 'src.GTSN = src2.GTSN'
             );
 
             -- GT > GT Process > Calibration Criteria > Result Remarks
@@ -1748,7 +1752,7 @@ BEGIN
                 critTaskSerialColumn => 'CRIT_CODE', 
                 seqSuppNumColumn => 'GTSN', 
                 joinTable => 'GT_CAL_RECORD', 
-                joinColumn => 'GTSN'
+                joinCondition => 'src.GTSN = src2.GTSN'
             );
 
             -- GT > GT Process > Calibration Results > Inspector's Remarks
@@ -1845,7 +1849,7 @@ BEGIN
                 partAssetNumColumn => 'PART_NUMBER', 
                 seqSuppNumColumn => 'INVENTORY_ITEM_NUMBER', 
                 joinTable => 'TCM_INVENTORY', 
-                joinColumn => 'TCM_INVENTORY_PK',
+                joinCondition => 'src.TCM_INVENTORY_PK = src2.TCM_INVENTORY_PK',
                 useJoinTableForSeqNum => 'Y'
             );
 
@@ -1861,7 +1865,7 @@ BEGIN
                 partAssetNumColumn => 'PART_NUMBER', 
                 seqSuppNumColumn => 'INVENTORY_ITEM_NUMBER', 
                 joinTable => 'TCM_TRANSACTION', 
-                joinColumn => 'TRANSACTION_SN'
+                joinCondition => 'src.TRANSACTION_SN = src2.TRANSACTION_SN'
             );
         END;
 		
