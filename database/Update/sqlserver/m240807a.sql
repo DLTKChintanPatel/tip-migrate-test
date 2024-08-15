@@ -1484,8 +1484,18 @@ BEGIN
         @dateRevisedColumn = 'REV_DATE', 
         @revisedByColumn = 'WHO_MODIFIED',
         @paramTypeCodeColumn = 'TYPE';
-    
-        
+
+    -- CA > Task Plan Template
+    EXECUTE backfillDmWhereUsed
+       @attachmentModule = 'G', 
+       @whereUsedModule = 'CA', 
+       @attachBarName = 'Corrective Action/Preventive Action', 
+       @sourceTable = 'CA_TASK_PLAN_TEMPLATE_LOWER', 
+       @attchmentGrpColumn = 'ATTACH_GRP_TASK_PLAN',  
+       @dateRevisedColumn = 'DATE_MODIFIED',
+       @revisedByColumn = 'WHO_MODIFIED',
+       @critTaskSerialColumn = 'CORRECT_CODE';
+      
     
     -- AM > AM Results > Results
     EXECUTE backfillDmWhereUsed

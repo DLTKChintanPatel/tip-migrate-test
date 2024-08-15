@@ -1565,6 +1565,18 @@ BEGIN
                 partAssetNumColumn => 'CA_PN' 
             );
 
+            -- CA > Task Plan Template
+            backfillDmWhereUsed(
+            attachmentModule => 'G', 
+            whereUsedModule => 'CA', 
+            attachBarName => 'Corrective Action/Preventive Action', 
+            sourceTable =>'CA_TASK_PLAN_TEMPLATE_LOWER', 
+            attchmentGrpColumn => 'ATTACH_GRP_TASK_PLAN',  
+            dateRevisedColumn => 'DATE_MODIFIED',
+            revisedByColumn =>'WHO_MODIFIED',
+            critTaskSerialColumn => 'CORRECT_CODE'
+            );
+
             -- AM > AM Results > Results
             backfillDmWhereUsed(
                 attachmentModule => 'AM', 
