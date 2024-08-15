@@ -21,7 +21,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     }),
   ],
   declarations: [AmTypeCATypeRelationComponent],
-  entryComponents: []
+  
 })
 class AmTypeCATypeRelationModule { }
 

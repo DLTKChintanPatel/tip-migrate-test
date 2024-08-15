@@ -53,7 +53,7 @@ import { NcTypeSetupUiConfigModule } from './ncTypeSetupUiConfig/ncTypeSetupUiCo
     NcTypeSetupUiConfigModule,
   ],
   declarations: [ NcTypeSetup ],
-  entryComponents: []
+  
 })
 class NcTypeSetupModule { }
 

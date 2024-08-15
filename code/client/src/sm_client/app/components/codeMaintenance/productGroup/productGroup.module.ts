@@ -19,7 +19,7 @@ import { ProductGroupQueryModule } from "../productGroup/productGroupQuery/produ
     ProductGroupQueryModule
   ],
   declarations: [ ProductGroup ],
-  entryComponents: []
+  
 })
 class ProductGroupModule { }
 
