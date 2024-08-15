@@ -34,82 +34,106 @@
 				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="30" height="30" uuid="19aff142-4498-4c92-85ea-f97faeacccae">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 				</reportElement>
-				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Line]]></text>
 			</staticText>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="65" y="0" width="50" height="30" uuid="b7ac2307-e63e-4c90-a285-1e8935092634">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 				</reportElement>
-				<textElement textAlignment="Right" verticalAlignment="Bottom"/>
+				<textElement textAlignment="Right" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Effectivity]]></text>
 			</staticText>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="300" y="0" width="30" height="30" uuid="dda49f1d-8a0b-455a-bd25-ffef83307e00">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 				</reportElement>
-				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[W/C Code]]></text>
 			</staticText>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="200" y="0" width="50" height="30" uuid="43b527fe-501d-4469-93e7-ba734d92dcaa">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 				</reportElement>
-				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Resp Dept]]></text>
 			</staticText>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="0" y="40" width="125" height="30" uuid="4585620e-7c27-4ba1-964d-f6a124c91da0"/>
-				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Resp For Implementation]]></text>
 			</staticText>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="65" y="80" width="60" height="30" uuid="e169f8b0-61f6-4712-8c68-9275fd218e4e">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 				</reportElement>
-				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Mfg/Purch]]></text>
 			</staticText>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="360" y="40" width="90" height="30" uuid="44dbbab9-a97f-431c-bc69-392829946a08">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Mfg/Purch Date]]></text>
 			</staticText>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="0" y="120" width="65" height="30" uuid="9323a7e7-c192-476f-9bb0-cb335b32c64a">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[QA Supervisor]]></text>
 			</staticText>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="350" y="80" width="100" height="30" uuid="dbbae8b0-56bf-483f-bd5e-0d097c4ddfed">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[QA Supervisor Date]]></text>
 			</staticText>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="450" y="120" width="40" height="30" uuid="03718aa1-356f-4330-b3b3-d0a354842448">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[CA Status]]></text>
 			</staticText>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="270" y="120" width="70" height="30" uuid="42be7e24-84a0-411c-a8c0-9b3e047f879c">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[CA number]]></text>
 			</staticText>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="140" y="120" width="60" height="30" uuid="763cb6d4-663a-4c8f-b872-2c7f6a33a5ab">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[CA Required]]></text>
 			</staticText>
 			<textField>
