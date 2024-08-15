@@ -178,7 +178,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     reassignmentSupplier: string;
     ncTabUrlMap: Map<string, string> = new Map();
     isCreateApprovalGroup: boolean;
-    auditTrailIndex: number;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
@@ -493,8 +492,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     assignAuditCustomDataToElement(dataFromDb: NcCustomData[], auditTrailIndex: number): Promise<void> {
         const allPromises: Promise<any>[] = [];
-        if (!listNullOrEmpty(dataFromDb && dataFromDb)) {
-            
+        if (!listNullOrEmpty(dataFromDb && dataFromDb)) {  
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let j = 0; j < this.auditCustomElementListByAuditIndex.get(auditTrailIndex).length; j++) {
                     if (dataFromDb[i].elementId == this.auditCustomElementListByAuditIndex.get(auditTrailIndex)[j].elementId) {
