@@ -241,18 +241,6 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     gridConfig.wordWrapEnabled = true;
     gridConfig.stateStoring = this.auditTrailGridHelpers[index].initGridStateStoring();
     gridConfig.toolbar = this.auditTrailGridHelpers[index].getToolBarConfig(gridConfig.columns);
-
-    let superOnContentReady = gridConfig.onContentReady;
-    gridConfig.onContentReady = (e) => {
-        $log.info( 'onContentReady' );
-        superOnContentReady(e);
-        let keys = e.component.getSelectedRowKeys();
-        if ( keys.length == 0) {
-            if (lodash.size(this.allAuditTrails[index].rowData) > 0) {
-              e.component.selectRowsByIndexes([0]);
-            }
-        }
-    };
     gridConfig.onSelectionChanged = (e) => {
       $log.info('onSelectionChanged', e);
       this.loadAuditGridMemoAttach(e, tableName);
