@@ -421,8 +421,9 @@ export function findDataGridByContainerName(dataGridList: QueryList<GridComponen
     return targetGridComponet;
 }
 
-let timerId;
 
+// https://supportcenter.devexpress.com/ticket/details/t921393/treelist-reorder-columns-using-drag-and-drop-does-scroll-the-grid-horizontally
+let timerId;
 function dragHandler(e) {
     let component = e.data.component;
     let header = component.element().querySelectorAll(".dx-datagrid-headers");
@@ -444,7 +445,7 @@ function dragHandler(e) {
   }
 
 function getBoundingRect(headerContent) {
-    var transparentCell = headerContent.parentNode;
+    let transparentCell = headerContent.parentNode;
     let boundingElement = transparentCell.length
       ? transparentCell[0]
       : headerContent;
