@@ -184,8 +184,8 @@ BEGIN
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-    DELETE FROM DM_WHERE_USED WHERE MODULE_CODE IN ('G', 'APQ', 'CM', 'DM', 'IP', 'NC', 'SN', 'CA', 
-        'RSK', 'FME', 'CH', 'TM', 'CA', 'GT', 'AC', 'TCM');
+    DELETE FROM DM_WHERE_USED WHERE MODULE_CODE IN ('G', 'APQ', 'CM', 'DM', 'IP', 'NC', 'SN', 
+        'RSK', 'FME', 'CH', 'TM', 'GT', 'AC', 'TCM');
 
     SET @ex = dbo.columnExists('DM_WHERE_USED', 'WHERE_USED_MODULE');
     IF @ex < 1

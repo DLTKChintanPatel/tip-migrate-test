@@ -180,7 +180,7 @@ BEGIN
 		
         BEGIN
             EXECUTE IMMEDIATE 'DELETE FROM DM_WHERE_USED WHERE MODULE_CODE IN (''G'', ''APQ'', ''CM'', ''DM'', ''IP'', ''NC'', ''SN'', ''CA'', 
-                ''RSK'', ''FME'', ''CH'', ''TM'', ''CA'', ''GT'', ''AC'', ''TCM'')';
+                ''RSK'', ''FME'', ''CH'', ''TM'', ''GT'', ''AC'', ''TCM'')';
             BEGIN
                 EXECUTE IMMEDIATE 'ALTER TABLE DM_WHERE_USED ADD WHERE_USED_MODULE VARCHAR2(10 CHAR)';
             EXCEPTION
