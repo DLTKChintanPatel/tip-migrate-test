@@ -9830,7 +9830,7 @@ public class NonconformanceService {
                 tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
                 "ncsn", request.getModuleSn());
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
-        if (ListUtils.isListNullOrEmpty(ncCaPopupList)) {
+        if (ListUtils.isListNullOrEmpty(ncCaPopupList) && !request.isFromReport()) {
             NcCaPopup ncCaPopup = new NcCaPopup();
             ncCaPopup.setNcLetter(request.getLetter());
             ncCaPopup.setBusinessUnit(request.getBusinessUnit());
