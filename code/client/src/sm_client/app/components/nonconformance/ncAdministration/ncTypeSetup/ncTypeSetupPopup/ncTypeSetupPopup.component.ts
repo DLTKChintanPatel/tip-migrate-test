@@ -12,6 +12,7 @@ import { GDllForms } from 'src/sm_client/app/common/dataservice/domain/gDllForms
 import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { POP_UP_5_WHY_TITLES, TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
+import { TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
 5
 @Component({
 	selector: 'nc-type-setup-popup',
@@ -29,6 +30,11 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
     @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
         this.popup5WhyComponent.componentSetter(element);
+    }
+
+    tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
+    @ViewChild(TipPopupComponent) set tipPopUpInit(element: TipPopupComponent) {
+        this.tipPopupComponent.componentSetter(element);
     }
 
     constructor(public ncTypeSetupPopupService: NcTypeSetupPopupService, ncTypeSetupDomain: NcTypeSetupDomain, 
@@ -161,6 +167,15 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                 }
                 this.fiveWhyPopUpTitle = POP_UP_5_WHY_TITLES.NC_5_WHY_POPUP_TITLE;
                 element.openPopup5Why(params);
+             });
+        } else {
+            this.tipPopupComponent.loadComponent().then((element) => {
+                let params = {
+                    popupId: typePopup,
+                    screenIsViewOnly: true,
+                    isPreview:  true,
+                }
+                element.openTipPopup(params);
              });
         }
     }

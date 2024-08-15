@@ -1,5 +1,5 @@
 
-import { Component, OnInit, Input, ChangeDetectorRef, AfterViewInit, ViewChildren, QueryList } from '@angular/core';
+import { Component, OnInit, Input, AfterViewInit, ViewChild, Output, EventEmitter } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -11,6 +11,8 @@ import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
 import lodash from 'lodash';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'tip-popup',
@@ -19,6 +21,7 @@ import lodash from 'lodash';
 export class TipPopupComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Input() moduleType: any;
+    @Output() onOkClicked = new EventEmitter<popupOkClickType>();
     angularDataService: AngularDataService;
     userData: any;
     name: string;
@@ -34,6 +37,13 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     isPreview: boolean;
     isRequired: boolean;
     dataEdited: boolean;
+
+    workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+    additionalParams: any;
+    moduleSn: any;
+    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
+        this.workCenterFindForm.componentSetter(element);
+    }
 
     constructor(public tipPopupService: TipPopupService, public tipSharedService: TipSharedService) {   
         this.angularDataService = tipSharedService.angularDataService;
@@ -52,7 +62,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             "auditTrail": false,
         };
         this.currentPopupData = {};
-        this.initialize();
+        this.buildPopupView();
     }
 
     ngAfterViewInit() {
@@ -72,6 +82,10 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 }
             });
         }
+
+        if (!this.isPreview) {
+            this.onOkClicked.emit({record: this.record, letter: this.letter});
+        }
     }
 
     prepareParamsForOkFunction() {
@@ -88,29 +102,36 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         return this.tipSharedService.messageDialogBoxService.show(this.lang[msg] ? this.lang[msg] : msg, MESSAGE_DIALOG_BOX.OK);
     }
 
-    getPopupData() {
-        let params: TipPopupRequestDTO = {
-            "popupId": this.popupId,
-            "businessUnit": this.record.businessUnit, 
-            "letter": this.letter,
-            "moduleName": this.moduleType,
-            "fromAuditTrail": false, 
-            "rStatus": "A"
-        };
-
-        this.tipPopupService.getTipPopupData(params).subscribe(data => {
-            if (data.message) {
-                this.showWarningMessage(data.message);
-            } else {
-                this.currentPopupData = data[this.currentPopupInfo.model] ? data[this.currentPopupInfo.model][0] : {};
-                this.updateViews();
-            }
-        });
+    getPopupData(): Promise<string> {
+        if (this.isPreview) {
+            return Promise.resolve('');
+        } else {
+            return new Promise((resovle) => {
+                let params: TipPopupRequestDTO = {
+                    "moduleSn": this.moduleSn,
+                    "popupId": this.popupId,
+                    "businessUnit": this.record.businessUnit, 
+                    "letter": this.letter,
+                    "moduleName": this.moduleType,
+                    "fromAuditTrail": false, 
+                    "rStatus": "A"
+                };
+                return this.tipPopupService.getTipPopupData(params).subscribe(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        this.currentPopupData = data[this.currentPopupInfo.model] ? data[this.currentPopupInfo.model][0] : {};
+                    }
+                    resovle('');
+                });
+            });
+        }
     }
 
     openTipPopup(params: {popupId: number, screenIsViewOnly: boolean, letter?: string,
-    record?: any, lineItem?: any, isPreview?: boolean, isRequired?: boolean}) {
+    record?: any, lineItem?: any, isPreview?: boolean, isRequired?: boolean, additionalParams?, moduleSn?: number}) {
         this.popupId = params.popupId;
+        this.moduleSn = params.moduleSn;
         this.screenIsViewOnly = params.screenIsViewOnly;
         this.letter = params.letter ? params.letter.charAt(0) : null;
         this.record = params.record;
@@ -118,11 +139,12 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.letterOrd = params.letter ? params.letter.charCodeAt(0) : 0;
         this.isPreview = params.isPreview;
         this.isRequired = params.isRequired;
+        this.additionalParams = params.additionalParams;
+        this.buildPopupView();
         this.currentPopupInfo = this.popupView.find((element) => element.popupId === this.popupId);
-        if (!this.isPreview) {
-            this.getPopupData();
-        }
-        
+        this.getPopupData().then(() => {
+            this.updateViews();
+        });
         setTimeout(() => {
             showModal('#tipPopupModal');
         }, 0);
@@ -154,7 +176,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
     }
 
-    initialize() {
+    buildPopupView() {
         this.popupView = [
             {
                 "popupId": 11,
@@ -183,12 +205,13 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "elementType":             "tippopupinput",
                         "displayLabelID":          "EFFECTIVITY",
                         "isVisible":               true,
-                        "isReadOnly":              false,
+                        "isReadOnly":              this.screenIsViewOnly,
                         "dataSource":              this.currentPopupData,
                         "dataSourceName":          "currentPopupData",
                         "bindValue":               "effectivity",
                         "isDrilldown":             true,
                         "ngChangeEvent":           this.dataModified.bind(this),
+                        "maxlength":               12,
                         "helpdoc_key":             "EFFECTIVITY",
                         "cssClass":             "col-sm-1 tip-pop-up-box-3 form-control",
                         "cssClassLabel":             "col-sm-3",
@@ -200,19 +223,13 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "displayLabelID":          "W_C_CODE",
                         "isVisible":               true,
                         "drawRedBorder":           false,
-                        "isReadOnly":              false,
+                        "isReadOnly":              this.screenIsViewOnly,
                         "dataSource":              this.currentPopupData,
                         "dataSourceName":          "currentPopupData",
                         "bindValue":               "wcCode",
                         "ngChangeEvent":           this.dataModified.bind(this),
-                        // "ngClickEvent":            this.openWorkCenterFindForm.bind(this),
-                        // "ngBlurEvent":             this.locationFactoryWorkCenterChanged.bind(this),
+                        "ngClickEvent":            this.openWorkCenterFindForm.bind(this),
                         "maxlength":               30,
-                        "isLockIconVisible":       true,
-                        "isRequiredIconVisible":   false,
-                        "isLookupIconVisible":     true,
-                        "isNullIconVisible":       true,
-                        "isValidationIconVisible": true,
                         "helpdoc_key":             "WORK_CENTER",
                         "cssClass":             "col-sm-6 form-control tip-pop-up-box-4",
                         "cssClassLabel":             "col-sm-3",
@@ -223,11 +240,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "elementType":             "tippopupinput",
                         "displayLabelID":          "RESP_DEPT",
                         "isVisible":               true,
-                        "isReadOnly":              false,
+                        "isReadOnly":              this.screenIsViewOnly,
                         "dataSource":              this.currentPopupData,
                         "dataSourceName":          "currentPopupData",
                         "bindValue":               "respDept",
-                        "isDrilldown":             true,
+                        "maxlength":               10,
                         "ngChangeEvent":           this.dataModified.bind(this),
                         "helpdoc_key":             "RESP_DEPT",
                         "cssClass":             "col-sm-6 form-control tip-pop-up-box-3",
@@ -239,11 +256,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "elementType":             "tippopupinput",
                         "displayLabelID":          "RESP_FOR_IMPL",
                         "isVisible":               true,
-                        "isReadOnly":              false,
+                        "isReadOnly":              this.screenIsViewOnly,
                         "dataSource":              this.currentPopupData,
                         "dataSourceName":          "currentPopupData",
                         "bindValue":               "respForImpl",
-                        "isDrilldown":             true,
+                        "maxlength":               30,
                         "ngChangeEvent":           this.dataModified.bind(this),
                         "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY",
                         "cssClass":             "col-sm-7 form-control tip-pop-up-box-4",
@@ -255,11 +272,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "elementType":             "tippopupinput",
                         "displayLabelID":          "MFG_PURCH",
                         "isVisible":               true,
-                        "isReadOnly":              false,
+                        "isReadOnly":              this.screenIsViewOnly,
                         "dataSource":              this.currentPopupData,
                         "dataSourceName":          "currentPopupData",
                         "bindValue":               "mfgPurch",
-                        "isDrilldown":             true,
+                        "maxlength":               8,
                         "ngChangeEvent":           this.dataModified.bind(this),
                         "helpdoc_key":             "MFG_PURCH",
                         "cssClass":             "col-sm-2 form-control",
@@ -272,18 +289,13 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "displayLabelID":          "MFG_PURCH_DATE",
                         "isVisible":               true,
                         "drawRedBorder":           false,
-                         "isReadOnly":              false,
+                         "isReadOnly":              this.screenIsViewOnly,
                         "dataSource":              this.currentPopupData,
                         "dataSourceName":          "currentPopupData",
                         "bindValue":               "mfgPurchDate",
                         "max":                     "9999-12-31",
                         "min":                     "1900-01-01",
                         "ngChangeEvent":           this.dataModified.bind(this),
-                        "isLockIconVisible":       true,
-                        "isRequiredIconVisible":   false,
-                        "isLookupIconVisible":     false,
-                        "isNullIconVisible":       false,
-                        "isValidationIconVisible": false,
                         "helpdoc_key":             "DATE_DUE",
                         "cssClass":             "col-sm-5 form-control",
                         "cssClassLabel":             "col-sm-3",
@@ -294,11 +306,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "elementType":             "tippopupinput",
                         "displayLabelID":          "QA_SUPERVISOR",
                         "isVisible":               true,
-                        "isReadOnly":              false,
+                        "isReadOnly":              this.screenIsViewOnly,
                         "dataSource":              this.currentPopupData,
                         "dataSourceName":          "currentPopupData",
                         "bindValue":               "qaSupvr",
-                        "isDrilldown":             true,
+                        "maxlength":               8,
                         "ngChangeEvent":           this.dataModified.bind(this),
                         "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY",
                         "cssClass":             "col-sm-2 tip-pop-up-box-3 form-control",
@@ -311,37 +323,31 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "displayLabelID":          "QA_SUPERVISOR_DATE",
                         "isVisible":               true,
                         "drawRedBorder":           false,
-                        "isReadOnly":              false,
+                        "isReadOnly":              this.screenIsViewOnly,
                         "dataSource":              this.currentPopupData,
                         "dataSourceName":          "currentPopupData",
                         "bindValue":               "qaSupvrDate",
                         "max":                     "9999-12-31",
                         "min":                     "1900-01-01",
                         "ngChangeEvent":           this.dataModified.bind(this),
-                        "isLockIconVisible":       true,
-                        "isRequiredIconVisible":   false,
-                        "isLookupIconVisible":     false,
-                        "isNullIconVisible":       false,
-                        "isValidationIconVisible": false,
                         "helpdoc_key":             "DATE_DUE",
                         "cssClass":             "col-sm-5 form-control",
                         "cssClassLabel":             "col-sm-3",
                         "cssClassParent":      "col-sm-12 tip-pop-up-parent-div form-inline",
                     },
                     {
-                        "id":                "ncCaCaReq",
-                        "elementType":       "tippopupcheckbox",
-                        "displayLabelID":    "CA_REQUIRED",
-                        "isVisible":         true,
-                        "isReadOnly":        false,
-                       "ngChangeEvent":           this.dataModified.bind(this),
-                        "dataSource":                  this.currentPopupData,
+                        "id":                    "ncCaCaReq",
+                        "elementType":           "tippopupcheckbox",
+                        "displayLabelID":        "CA_REQUIRED",
+                        "isVisible":              true,
+                        "isReadOnly":             this.screenIsViewOnly,
+                        "ngChangeEvent":          this.dataModified.bind(this),
+                        "dataSource":             this.currentPopupData,
                         "dataSourceName":          "currentPopupData",
-                        "bindValue":         "caReq",
-                        "helpdoc_key":       "TASK_PLAN_REQUIRED",
-                        // "cssClass":             "col-sm-1",
+                        "bindValue":               "caReq",
+                        "helpdoc_key":             "TASK_PLAN_REQUIRED",
                         "cssClassLabel":             "col-sm-10",
-                        "cssClassParent":      "col-sm-3 tip-pop-up-parent-div form-inline",
+                        "cssClassParent":           "col-sm-3 tip-pop-up-parent-div form-inline",
                     },
                     {
                         "id":                      "ncCaCanumber",
@@ -349,17 +355,12 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "displayLabelID":          "CANUMBER",
                         "isVisible":               true,
                         "drawRedBorder":           false,
-                        "isReadOnly":              false,
+                        "isReadOnly":              this.screenIsViewOnly,
                         "dataSource":              this.currentPopupData,
                         "dataSourceName":          "currentPopupData",
                         "bindValue":               "caNumber",
                         "ngChangeEvent":           this.dataModified.bind(this),
-                        "maxlength":               40,
-                        "isLockIconVisible":       false,
-                        "isRequiredIconVisible":   true,
-                        "isLookupIconVisible":     false,
-                        "isNullIconVisible":       false,
-                        "isValidationIconVisible": false,
+                        "maxlength":               10,
                         "helpdoc_key":             "CUSTOMER_NUM",
                         "cssClass":             "col-sm-7 form-control",
                         "cssClassLabel":             "col-sm-5",
@@ -370,18 +371,12 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         "elementType":             "tippopupinput",
                         "displayLabelID":          "CA_STATUS",
                         "isVisible":               true,
-                        "drawRedBorder":           false,
-                        "isReadOnly":              false,
+                        "isReadOnly":              this.screenIsViewOnly,
                         "dataSource":              this.currentPopupData,
                         "dataSourceName":          "currentPopupData",
                         "bindValue":               "caStatus",
                         "ngChangeEvent":           this.dataModified.bind(this),
-                        "maxlength":               40,
-                        "isLockIconVisible":       false,
-                        "isRequiredIconVisible":   true,
-                        "isLookupIconVisible":     false,
-                        "isNullIconVisible":       false,
-                        "isValidationIconVisible": false,
+                        "maxlength":               3,
                         "helpdoc_key":             "CA_STATUS",
                         "cssClass":             "col-sm-5 tip-pop-up-box-1 form-control",
                         "cssClassLabel":             "col-sm-7",
@@ -395,6 +390,18 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     dataModified() {
         this.dataEdited = true;
     }
+
+    openWorkCenterFindForm(): void {
+        this.workCenterFindForm.loadComponent().then(element => {
+            let locateCode = (this.moduleType == "NC" &&  lodash.get(this.additionalParams, "ncType.useLocationWorkCenterRel", null) == 'T') ? this.record.ncLocation : null;
+            element.showFindForm(false, locateCode);
+        });
+    }
+
+    workCenterFindFormGridClickOK(selectedRow: WorkCenterFindFormEvent): void {
+        this.currentPopupData.wcCode = selectedRow[0].workCenter;
+        this.dataModified();
+    }
 }
 
 interface TipPopupUiElement {
@@ -404,5 +411,10 @@ interface TipPopupUiElement {
     moduleType: string;
     auditTrail: boolean;
     data: TipQaUiElement[];
+}
+
+export type popupOkClickType  = {
+    record: any,
+    letter: string
 }
 

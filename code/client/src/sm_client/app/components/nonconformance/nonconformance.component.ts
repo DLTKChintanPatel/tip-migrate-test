@@ -69,7 +69,7 @@ import { copyLinkToClipboard } from '../../utils/clipboardUtils';
 import { ncIdentificationState } from './ncIdentification/ncIdentification.state';
 import { ClipboardLinkParamsType } from '../../utils/utilTypes';
 import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
-import { TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
+import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -3391,5 +3391,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             return;
         }
         this.checkClockOn();
+    }
+
+    ncPopuDataClickOk(data: popupOkClickType) : void {
+        this.domain.popupOkClickedData = data;
+        this.domain.dispatchEvent("POP_UP_DATA_OK_CLICKED");
     }
 }
