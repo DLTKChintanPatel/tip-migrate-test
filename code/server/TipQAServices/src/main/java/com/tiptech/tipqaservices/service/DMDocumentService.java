@@ -4058,7 +4058,7 @@ public class DMDocumentService {
 
             for (AttachmentResponseDTO att: currentDmAttachList) {
                 List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(att.getAtSn(), 0,
-                        dto.getModuleType(), att.getBusinessUnit(), session);
+                        dto.getModuleType(), dto.getBusinessUnit(), session);
                 DmWhereUsed dmWhereUsed = new DmWhereUsed();
                 if (!isNull(dmWhereUsedList) && !dmWhereUsedList.isEmpty()) {
                     dmWhereUsed = dmWhereUsedList.get(0);
