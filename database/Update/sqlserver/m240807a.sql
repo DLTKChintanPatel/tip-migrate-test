@@ -25,8 +25,8 @@ CREATE PROCEDURE backfillDmWhereUsed
     @attachBarName NVARCHAR(40),
     @sourceTable NVARCHAR(40),
     @attchmentGrpColumn NVARCHAR(40),
-    @dateRevisedColumn NVARCHAR(40),
-    @revisedByColumn NVARCHAR(40),
+    @dateRevisedColumn NVARCHAR(40) = NULL,
+    @revisedByColumn NVARCHAR(40)  = NULL,
     @partAssetNumColumn NVARCHAR(40) = NULL,
     @critTaskSerialColumn NVARCHAR(40) = NULL,
     @paramTypeCodeColumn NVARCHAR(40) = NULL,
@@ -39,18 +39,22 @@ CREATE PROCEDURE backfillDmWhereUsed
     @uniqueColumn NVARCHAR(40) = NULL,
     @joinTable NVARCHAR(40) = NULL,
     @joinColumn NVARCHAR(40) = NULL,
-    @appliesTo NVARCHAR(40) = NULL,
-    @useSrcTableForPartNum NVARCHAR(1) = 'N'
+    @whereCondition NVARCHAR(40) = NULL,
+    @useSrcTableForPartNum NVARCHAR(1) = 'N',
+    @useJoinTableForSeqNum NVARCHAR(1) = 'N',
+    @useJoinTableForRevInfo NVARCHAR(1) = 'N'
 AS
 BEGIN
     DECLARE @critTable NVARCHAR(40);
     DECLARE @grpTable NVARCHAR(40);
+    DECLARE @revTable NVARCHAR(40) = 'src';
     DECLARE @sqlStmt NVARCHAR(4000);
 
     SET NOCOUNT ON;
 
     SET @critTable = @attachmentModule + '_CRIT_ATTACH';
     SET @grpTable = @attachmentModule + '_GRP_TO_ATTACH';
+    IF @useJoinTableForRevInfo = 'Y' SET @revTable = 'src2';
 
     SET @sqlStmt = '
     MERGE DM_WHERE_USED AS target 
@@ -61,9 +65,15 @@ BEGIN
             grp.BUSINESS_UNIT, 
             crit.DMSN_BUSINESS_UNIT, 
             crit.DMSN, 
-            crit.STORE_DOC, 
-            src.' + @dateRevisedColumn + ' AS DATE_REVISED, 
-            src.' + @revisedByColumn + ' AS REVISED_BY, ' + 
+            crit.STORE_DOC, ' + 
+            CASE 
+                WHEN @dateRevisedColumn IS NULL THEN 'NULL' 
+                ELSE @revTable + '.' + @dateRevisedColumn 
+            END + ' AS DATE_REVISED, ' + 
+            CASE 
+                WHEN @revisedByColumn IS NULL THEN 'NULL' 
+                ELSE @revTable + '.' + @revisedByColumn 
+            END + ' AS REVISED_BY, ' + 
             CASE 
                 WHEN @partAssetNumColumn IS NULL THEN 'NULL' 
                 WHEN @joinTable IS NOT NULL AND @useSrcTableForPartNum = 'N' THEN 'src2.' + @partAssetNumColumn 
@@ -80,6 +90,7 @@ BEGIN
             END + ' AS PARAM_TYPE_CODE, ' + 
             CASE 
                 WHEN @seqSuppNumColumn IS NULL THEN 'NULL' 
+                WHEN @joinTable IS NOT NULL AND @useJoinTableForSeqNum = 'Y' THEN 'src2.' + @seqSuppNumColumn 
                 ELSE 'src.' + @seqSuppNumColumn 
             END + ' AS SEQ_SUPP_NUM, ' + 
             CASE 
@@ -96,7 +107,11 @@ BEGIN
             END + ' AS PLAN_REVISION, 
             ROW_NUMBER() OVER (
                 PARTITION BY grp.AT_SN, grp.BUSINESS_UNIT 
-                ORDER BY src.' + @dateRevisedColumn + ' DESC
+                ORDER BY ' + 
+                CASE 
+                    WHEN @dateRevisedColumn IS NULL THEN 'grp.AT_SN' 
+                    ELSE @revTable + '.' + @dateRevisedColumn + ' DESC' 
+                END + '
             ) AS ROW_NUM 
         FROM ' + @sourceTable + ' src ' + 
         CASE 
@@ -116,9 +131,8 @@ BEGIN
             AND crit.DMSN > 0 
         WHERE ' + 
         CASE 
-            WHEN @appliesTo IS NULL THEN '1 = 1 ' 
-            WHEN @joinTable IS NOT NULL THEN 'src2.' + @appliesTo + ' = ''T'' ' 
-            ELSE 'src.' + @appliesTo + ' = ''T'' ' 
+            WHEN @whereCondition IS NULL THEN '1 = 1 ' 
+            ELSE @whereCondition 
         END + 
         CASE 
             WHEN @revisionColumn IS NULL THEN '' 
@@ -170,7 +184,8 @@ BEGIN
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-    DELETE FROM DM_WHERE_USED WHERE MODULE_CODE IN ('G', 'APQ', 'CM', 'DM', 'IP', 'NC', 'SN', 'CA', 'RSK', 'FME', 'CH', 'TM');
+    DELETE FROM DM_WHERE_USED WHERE MODULE_CODE IN ('G', 'APQ', 'CM', 'DM', 'IP', 'NC', 'SN', 
+        'RSK', 'FME', 'CH', 'TM', 'GT', 'AC', 'TCM');
 
     SET @ex = dbo.columnExists('DM_WHERE_USED', 'WHERE_USED_MODULE');
     IF @ex < 1
@@ -277,7 +292,7 @@ BEGIN
         @dateRevisedColumn = 'DATE_MODIFIED', 
         @revisedByColumn = 'WHO_MODIFIED', 
         @critTaskSerialColumn = 'TASK_CODE', 
-        @appliesTo = 'APPLIES_TO_APQ';
+        @whereCondition = 'src.APPLIES_TO_APQ = ''T''';
 
     -- APQ > Task Plan Template > Task Instructions
     EXECUTE backfillDmWhereUsed 
@@ -291,7 +306,7 @@ BEGIN
         @critTaskSerialColumn = 'TASK_CODE', 
         @joinTable = 'G_TASK_PLAN_TEMPLATE_UPPER', 
         @joinColumn = 'TEMPLATE_ULSN', 
-        @appliesTo = 'APPLIES_TO_APQ';
+        @whereCondition = 'src2.APPLIES_TO_APQ = ''T''';
     
     -- CM > CM Type > Comments
     EXECUTE backfillDmWhereUsed 
@@ -404,7 +419,7 @@ BEGIN
         @dateRevisedColumn = 'DATE_MODIFIED', 
         @revisedByColumn = 'WHO_MODIFIED', 
         @critTaskSerialColumn = 'TASK_CODE', 
-        @appliesTo = 'APPLIES_TO_CM';
+        @whereCondition = 'src.APPLIES_TO_CM = ''T''';
 
     -- CM > Task Plan Template > Task Instructions
     EXECUTE backfillDmWhereUsed 
@@ -418,7 +433,7 @@ BEGIN
         @critTaskSerialColumn = 'TASK_CODE', 
         @joinTable = 'G_TASK_PLAN_TEMPLATE_UPPER', 
         @joinColumn = 'TEMPLATE_ULSN', 
-        @appliesTo = 'APPLIES_TO_CM';
+        @whereCondition = 'src2.APPLIES_TO_CM = ''T''';
     
     -- DM > DM Type > Comments
     EXECUTE backfillDmWhereUsed 
@@ -498,7 +513,7 @@ BEGIN
         @dateRevisedColumn = 'DATE_MODIFIED', 
         @revisedByColumn = 'WHO_MODIFIED', 
         @critTaskSerialColumn = 'TASK_CODE', 
-        @appliesTo = 'APPLIES_TO_DM';
+        @whereCondition = 'src.APPLIES_TO_DM = ''T''';
 
     -- DM > Task Plan Template > Task Instructions
     EXECUTE backfillDmWhereUsed 
@@ -512,7 +527,7 @@ BEGIN
         @critTaskSerialColumn = 'TASK_CODE', 
         @joinTable = 'G_TASK_PLAN_TEMPLATE_UPPER', 
         @joinColumn = 'TEMPLATE_ULSN', 
-        @appliesTo = 'APPLIES_TO_DM';
+        @whereCondition = 'src2.APPLIES_TO_DM = ''T''';
     
     -- IP > IP Type > Comments
     EXECUTE backfillDmWhereUsed 
@@ -1191,7 +1206,7 @@ BEGIN
         @dateRevisedColumn = 'DATE_REVISED', 
         @revisedByColumn = 'WHO_MODIFIED',
         @paramTypeCodeColumn = 'CH_TYPE';
-
+        
     -- TM > Class Scheduling > Class > Instructor Comments
     EXECUTE backfillDmWhereUsed
         @attachmentModule = 'TM', 
@@ -1225,7 +1240,6 @@ BEGIN
         @dateRevisedColumn = 'DATE_MODIFIED',
         @revisedByColumn = 'WHO_MODIFIED',
         @partAssetNumColumn = 'SKILL_LEVEL';
-    
 
     -- TM > Skill Level  > Comments
     EXECUTE backfillDmWhereUsed
@@ -1271,7 +1285,6 @@ BEGIN
         @revisedByColumn = 'REVISED_BY',
         @revisionColumn = 'TMSETUP_SN';
 
-
     -- TM > Class Scheduling > Class Scheduling
     EXECUTE backfillDmWhereUsed
        @attachmentModule = 'TM', 
@@ -1282,8 +1295,6 @@ BEGIN
        @dateRevisedColumn = 'DATE_MODIFIED',
        @revisedByColumn = 'WHO_MODIFIED',
        @seqSuppNumColumn = 'TRAINING_CLASS_SN';
-
-       
 
     -- CA > Corrective Action > Discrepancy > Discrepancy Description
     EXECUTE backfillDmWhereUsed
@@ -1298,7 +1309,6 @@ BEGIN
         @revisedByColumn = 'REVISED_BY',
         @joinTable = 'CORRECT', 
         @joinColumn = 'CASN';
-    
 
     -- CA > Corrective Action > Discrepancy > ERA Comments
     EXECUTE backfillDmWhereUsed
@@ -1313,7 +1323,6 @@ BEGIN
         @revisedByColumn = 'REVISED_BY',
         @joinTable = 'CORRECT', 
         @joinColumn = 'CASN';
-    
 
     -- CA > Corrective Action > Discrepancy > Containment Comments
     EXECUTE backfillDmWhereUsed
@@ -1328,7 +1337,6 @@ BEGIN
         @revisedByColumn = 'REVISED_BY',
         @joinTable = 'CORRECT', 
         @joinColumn = 'CASN';
-    
 
     -- CA > Corrective Action > Discrepancy > Risk Assessment Comments
     EXECUTE backfillDmWhereUsed
@@ -1343,7 +1351,6 @@ BEGIN
         @revisedByColumn = 'REVISED_BY',
         @joinTable = 'CORRECT', 
         @joinColumn = 'CASN';
-    
 
     -- CA > Corrective Action > Cause Corrective/Action > Root Cause Analysis  
     EXECUTE backfillDmWhereUsed
@@ -1358,7 +1365,6 @@ BEGIN
         @revisedByColumn = 'REVISED_BY',
         @joinTable = 'CORRECT', 
         @joinColumn = 'CASN';
-    
 
     -- CA > Corrective Action >  Cause Corrective/Action > Corrective Action Description 
     EXECUTE backfillDmWhereUsed
@@ -1373,7 +1379,6 @@ BEGIN
         @revisedByColumn = 'REVISED_BY',
         @joinTable = 'CORRECT', 
         @joinColumn = 'CASN';
-    
 
     -- CA > Corrective Action >  Cause Corrective/Action > Preventive Action Description
     EXECUTE backfillDmWhereUsed
@@ -1388,7 +1393,6 @@ BEGIN
         @revisedByColumn = 'REVISED_BY',
         @joinTable = 'CORRECT', 
         @joinColumn = 'CASN';
-    
 
     -- CA > Corrective Action >  Cause Corrective/Action > Task Plan > Follow Up Comments
     EXECUTE backfillDmWhereUsed
@@ -1404,7 +1408,6 @@ BEGIN
         @joinTable = 'CORRECT', 
         @joinColumn = 'CASN',
         @critTaskSerialColumn = 'CORRECT_CODE';
-    
 
     -- CA > Corrective Action >  Cause Corrective/Action > Task Plan > Corrective Action/Preventive Action Description
     EXECUTE backfillDmWhereUsed
@@ -1420,7 +1423,6 @@ BEGIN
         @partAssetNumColumn = 'CA_PN',
         @joinTable = 'CORRECT', 
         @joinColumn = 'CASN';
-    
 
     -- CA > Corrective Action >  Approval > Comments
     EXECUTE backfillDmWhereUsed
@@ -1459,7 +1461,6 @@ BEGIN
         @partAssetNumColumn = 'CA_PN',
         @joinTable = 'CORRECT', 
         @joinColumn = 'CASN';
-    
 
     -- CA > Corrective Action >  Closure > Effectiveness Comment
     EXECUTE backfillDmWhereUsed
@@ -1472,7 +1473,6 @@ BEGIN
         @revisedByColumn = 'WHO_MODIFIED',
         @seqSuppNumColumn = 'CASN',
         @partAssetNumColumn = 'CA_PN';
-    
 
     -- CA> CA Type > Comments
     EXECUTE backfillDmWhereUsed
@@ -1485,10 +1485,266 @@ BEGIN
         @revisedByColumn = 'WHO_MODIFIED',
         @paramTypeCodeColumn = 'TYPE';
     
-
+    -- GT > GT Type > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'GT', 
+        @whereUsedModule = 'GT', 
+        @attachBarName = 'Type Comments', 
+        @sourceTable = 'GT_TYPE', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'REV_DATE', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @paramTypeCodeColumn = 'GTYPE';
     
+    -- GT > Asset Repair > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'GT', 
+        @whereUsedModule = 'GT', 
+        @attachBarName = 'Asset Repair Comments', 
+        @sourceTable = 'GT_REPAIR', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_REVISED', 
+        @revisedByColumn = 'REVISED_BY', 
+        @partAssetNumColumn = 'TOOL_NUM', 
+        @joinTable = 'GT_REPAIR_EXT', 
+        @joinColumn = 'REPAIR_SN', 
+        @useSrcTableForPartNum = 'Y', 
+        @useJoinTableForRevInfo = 'Y';
     
+    -- GT > Consumable Item > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'GT', 
+        @whereUsedModule = 'GT', 
+        @attachBarName = 'Consumable Item Comments', 
+        @sourceTable = 'GT_CONSUMABLES', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'ITEM_NUMBER';
 
+    -- GT > Consumable Inventory > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'GT', 
+        @whereUsedModule = 'GT', 
+        @attachBarName = 'Consumable Inventory Comments', 
+        @sourceTable = 'GT_INVENTORY', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'ITEM_NUMBER';
+
+    -- GT > Default Calibration > DM Template Toolbar
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'IP', 
+        @whereUsedModule = 'GT', 
+        @attachBarName = 'DM Template Toolbar', 
+        @sourceTable = 'GT_CAL_CRITERIA', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP_TEMPLATE', 
+        @dateRevisedColumn = 'CRIT_DATE', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @critTaskSerialColumn = 'CRIT_CODE', 
+        @whereCondition = 'src.TOOL_NUM = ''DFLT''';
+
+    -- GT > Specific Calibration > Criteria Instructions
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'GT', 
+        @whereUsedModule = 'GT', 
+        @attachBarName = 'Criteria Instructions', 
+        @sourceTable = 'GT_CAL_CRITERIA', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'CRIT_DATE', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @critTaskSerialColumn = 'CRIT_CODE';
+
+    -- GT > Specific Calibration > DM Template Toolbar
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'GT', 
+        @whereUsedModule = 'GT', 
+        @attachBarName = 'DM Template Toolbar', 
+        @sourceTable = 'GT_CAL_CRITERIA', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP_TEMPLATE', 
+        @dateRevisedColumn = 'CRIT_DATE', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @critTaskSerialColumn = 'CRIT_CODE', 
+        @whereCondition = 'src.TOOL_NUM != ''DFLT''';
+
+    -- GT > Common Calibration > Criteria Instructions
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'GT', 
+        @whereUsedModule = 'GT', 
+        @attachBarName = 'Criteria Instructions', 
+        @sourceTable = 'GT_COMM_CRIT', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'CRIT_DATE', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @critTaskSerialColumn = 'CRIT_CODE';
+
+    -- GT > Common Calibration > DM Template Toolbar
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'GT', 
+        @whereUsedModule = 'GT', 
+        @attachBarName = 'DM Template Toolbar', 
+        @sourceTable = 'GT_COMM_CRIT', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP_TEMPLATE', 
+        @dateRevisedColumn = 'CRIT_DATE', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @critTaskSerialColumn = 'CRIT_CODE';
+
+    -- GT > GT Mater > Identification > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'GT', 
+        @whereUsedModule = 'GT', 
+        @attachBarName = 'Identification Comments', 
+        @sourceTable = 'GT_MASTER', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'TOOL_NUM';
+
+    -- GT > GT Mater > Asset Status > Asset Limitation Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'GT', 
+        @whereUsedModule = 'GT', 
+        @attachBarName = 'Asset Limitation Comments', 
+        @sourceTable = 'GT_MASTER', 
+        @attchmentGrpColumn = 'TOOL_LIMITATION_ATTACH_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'TOOL_NUM';
+
+    -- GT > GT Process > Calibration Criteria > Instructions
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'GT', 
+        @whereUsedModule = 'GT', 
+        @attachBarName = 'Inserted Criteria Instructions', 
+        @sourceTable = 'GT_CAL_RESULT', 
+        @attchmentGrpColumn = 'INST_ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'REVISION_DATE', 
+        @revisedByColumn = 'LOGIN_ID', 
+        @partAssetNumColumn = 'TOOL_NUM', 
+        @critTaskSerialColumn = 'CRIT_CODE', 
+        @seqSuppNumColumn = 'GTSN', 
+        @joinTable = 'GT_CAL_RECORD', 
+        @joinColumn = 'GTSN';
+
+    -- GT > GT Process > Calibration Criteria > Result Remarks
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'GT', 
+        @whereUsedModule = 'GT', 
+        @attachBarName = 'Result Remarks', 
+        @sourceTable = 'GT_CAL_RESULT', 
+        @attchmentGrpColumn = 'RESULT_ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'REVISION_DATE', 
+        @revisedByColumn = 'LOGIN_ID', 
+        @partAssetNumColumn = 'TOOL_NUM', 
+        @critTaskSerialColumn = 'CRIT_CODE', 
+        @seqSuppNumColumn = 'GTSN', 
+        @joinTable = 'GT_CAL_RECORD', 
+        @joinColumn = 'GTSN';
+
+    -- GT > GT Process > Calibration Results > Inspector's Remarks
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'GT', 
+        @whereUsedModule = 'GT', 
+        @attachBarName = 'Inspector''''s Remarks', 
+        @sourceTable = 'GT_CAL_RECORD', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'TOOL_NUM', 
+        @seqSuppNumColumn = 'GTSN';
+
+    -- AC > Message of the Day
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'G', 
+        @whereUsedModule = 'AC', 
+        @attachBarName = 'Message of the Day', 
+        @sourceTable = 'G_MOTD', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @seqSuppNumColumn = 'MOTD_TITLE';
+
+    -- -- TODO: G_SETUP table has no BUSINESS_UNIT column
+    -- -- AC > Global Product Parameters > Comments
+    -- EXECUTE backfillDmWhereUsed 
+    --     @attachmentModule = 'AC', 
+    --     @whereUsedModule = 'AC', 
+    --     @attachBarName = 'Global Comments', 
+    --     @sourceTable = 'G_SETUP', 
+    --     @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+    --     @dateRevisedColumn = 'REVISION_DATE', 
+    --     @revisedByColumn = 'REVISED_BY';
+
+    -- AC > Business Units > Home Screen Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'AC', 
+        @whereUsedModule = 'AC', 
+        @attachBarName = 'Home Screen Comments', 
+        @sourceTable = 'G_BUSINESS_UNIT', 
+        @attchmentGrpColumn = 'ATTACH_GRP_COMMENTS', 
+        @dateRevisedColumn = 'DATE_REVISED', 
+        @revisedByColumn = 'REVISED_BY';
+
+    -- AC > Export License
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'AC', 
+        @whereUsedModule = 'AC', 
+        @attachBarName = 'Export License', 
+        @sourceTable = 'AC_EXPORT_LICENSE', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @seqSuppNumColumn = 'EXPORT_LICENSE';
+
+    -- TCM > TCM Parameters > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'TCM', 
+        @whereUsedModule = 'TCM', 
+        @attachBarName = 'Parameters Comments', 
+        @sourceTable = 'TCM_SETUP', 
+        @attchmentGrpColumn = 'COMMENTS_ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'REVISION_DATE', 
+        @revisedByColumn = 'REVISED_BY';
+
+    -- TCM > Inventory Master > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'TCM', 
+        @whereUsedModule = 'TCM', 
+        @attachBarName = 'Inventory Master Comments', 
+        @sourceTable = 'TCM_INVENTORY', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_REVISED', 
+        @revisedByColumn = 'REVISED_BY', 
+        @partAssetNumColumn = 'PART_NUMBER', 
+        @seqSuppNumColumn = 'INVENTORY_ITEM_NUMBER';
+
+    -- TCM > Inventory Master > Requal/Mass Update > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'TCM', 
+        @whereUsedModule = 'TCM', 
+        @attachBarName = 'Requal/Mass Update Comments', 
+        @sourceTable = 'TCM_INVENTORY_REQUALIFICATION', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_OF_REQUALIFICATION', 
+        @revisedByColumn = 'REQUALIFIED_BY', 
+        @partAssetNumColumn = 'PART_NUMBER', 
+        @seqSuppNumColumn = 'INVENTORY_ITEM_NUMBER', 
+        @joinTable = 'TCM_INVENTORY', 
+        @joinColumn = 'TCM_INVENTORY_PK',
+        @useJoinTableForSeqNum = 'Y';
+
+    -- TCM > View Allocations > Change Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'TCM', 
+        @whereUsedModule = 'TCM', 
+        @attachBarName = 'Change Comments', 
+        @sourceTable = 'IM_MATERIAL_ALLOCATION', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'DATE_MODIFIED', 
+        @revisedByColumn = 'WHO_MODIFIED', 
+        @partAssetNumColumn = 'PART_NUMBER', 
+        @seqSuppNumColumn = 'INVENTORY_ITEM_NUMBER', 
+        @joinTable = 'TCM_TRANSACTION', 
+        @joinColumn = 'TRANSACTION_SN';
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

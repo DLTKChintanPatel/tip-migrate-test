@@ -18,8 +18,8 @@ CREATE OR REPLACE PROCEDURE backfillDmWhereUsed(
     attachBarName NVARCHAR2,
     sourceTable NVARCHAR2,
     attchmentGrpColumn NVARCHAR2,
-    dateRevisedColumn NVARCHAR2,
-    revisedByColumn NVARCHAR2,
+    dateRevisedColumn NVARCHAR2 DEFAULT NULL,
+    revisedByColumn NVARCHAR2 DEFAULT NULL,
     partAssetNumColumn NVARCHAR2 DEFAULT NULL,
     critTaskSerialColumn NVARCHAR2 DEFAULT NULL,
     paramTypeCodeValue NVARCHAR2 DEFAULT NULL,
@@ -32,15 +32,20 @@ CREATE OR REPLACE PROCEDURE backfillDmWhereUsed(
     uniqueColumn NVARCHAR2 DEFAULT NULL,
     joinTable NVARCHAR2 DEFAULT NULL,
     joinColumn NVARCHAR2 DEFAULT NULL,
-    appliesTo NVARCHAR2 DEFAULT NULL,
-    useSrcTableForPartNum NVARCHAR2 DEFAULT 'N'
+    whereCondition NVARCHAR2 DEFAULT NULL,
+    useSrcTableForPartNum NVARCHAR2 DEFAULT 'N',
+    useJoinTableForSeqNum NVARCHAR2 DEFAULT 'N',
+    useJoinTableForRevInfo NVARCHAR2 DEFAULT 'N'
 ) AS
     critTable NVARCHAR2(40);
     grpTable NVARCHAR2(40);
+    revTable NVARCHAR2(40) := 'src';
     sqlStmt CLOB;
 BEGIN
     critTable := attachmentModule || '_CRIT_ATTACH';
     grpTable := attachmentModule || '_GRP_TO_ATTACH';
+    IF useJoinTableForRevInfo = 'Y' THEN revTable := 'src2';
+    END IF;
 
     sqlStmt := '
     MERGE INTO DM_WHERE_USED target 
@@ -51,9 +56,15 @@ BEGIN
             grp.BUSINESS_UNIT, 
             crit.DMSN_BUSINESS_UNIT, 
             crit.DMSN, 
-            crit.STORE_DOC, 
-            src.' || dateRevisedColumn || ' AS DATE_REVISED, 
-            src.' || revisedByColumn || ' AS REVISED_BY, ' || 
+            crit.STORE_DOC, ' || 
+            CASE 
+                WHEN dateRevisedColumn IS NULL THEN 'NULL' 
+                ELSE revTable || '.' || dateRevisedColumn 
+            END || ' AS DATE_REVISED, ' || 
+            CASE 
+                WHEN revisedByColumn IS NULL THEN 'NULL' 
+                ELSE revTable || '.' || revisedByColumn 
+            END || ' AS REVISED_BY, ' || 
             CASE 
                 WHEN partAssetNumColumn IS NULL THEN 'NULL' 
                 WHEN joinTable IS NOT NULL AND useSrcTableForPartNum = 'N' THEN 'src2.' || partAssetNumColumn 
@@ -70,6 +81,7 @@ BEGIN
             END || ' AS PARAM_TYPE_CODE, ' || 
             CASE 
                 WHEN seqSuppNumColumn IS NULL THEN 'NULL' 
+                WHEN joinTable IS NOT NULL AND useJoinTableForSeqNum = 'Y' THEN 'src2.' || seqSuppNumColumn 
                 ELSE 'src.' || seqSuppNumColumn 
             END || ' AS SEQ_SUPP_NUM, ' || 
             CASE 
@@ -86,7 +98,11 @@ BEGIN
             END || ' AS PLAN_REVISION, 
             ROW_NUMBER() OVER (
                 PARTITION BY grp.AT_SN, grp.BUSINESS_UNIT 
-                ORDER BY src.' || dateRevisedColumn || ' DESC
+                ORDER BY ' || 
+                CASE 
+                    WHEN dateRevisedColumn IS NULL THEN 'grp.AT_SN' 
+                    ELSE revTable || '.' || dateRevisedColumn || ' DESC' 
+                END || '
             ) AS ROW_NUM 
         FROM ' || sourceTable || ' src ' || 
         CASE 
@@ -106,9 +122,8 @@ BEGIN
                 AND crit.DMSN > 0 
         WHERE ' || 
         CASE 
-            WHEN appliesTo IS NULL THEN '1 = 1 ' 
-            WHEN joinTable IS NOT NULL THEN 'src2.' || appliesTo || ' = ''T'' ' 
-            ELSE 'src.' || appliesTo || ' = ''T'' ' 
+            WHEN whereCondition IS NULL THEN '1 = 1 ' 
+            ELSE whereCondition 
         END || 
         CASE 
             WHEN revisionColumn IS NULL THEN '' 
@@ -164,7 +179,8 @@ BEGIN
 		-- ----------------------------------------------------------------------
 		
         BEGIN
-            EXECUTE IMMEDIATE 'DELETE FROM DM_WHERE_USED WHERE MODULE_CODE IN (''G'', ''APQ'', ''CM'', ''DM'', ''IP'', ''NC'', ''SN'', ''CA'', ''RSK'', ''FME'', ''CH'', ''TM'')';
+            EXECUTE IMMEDIATE 'DELETE FROM DM_WHERE_USED WHERE MODULE_CODE IN (''G'', ''APQ'', ''CM'', ''DM'', ''IP'', ''NC'', ''SN'', ''CA'', 
+                ''RSK'', ''FME'', ''CH'', ''TM'', ''GT'', ''AC'', ''TCM'')';
             BEGIN
                 EXECUTE IMMEDIATE 'ALTER TABLE DM_WHERE_USED ADD WHERE_USED_MODULE VARCHAR2(10 CHAR)';
             EXCEPTION
@@ -277,7 +293,7 @@ BEGIN
                 dateRevisedColumn => 'DATE_MODIFIED', 
                 revisedByColumn => 'WHO_MODIFIED', 
                 critTaskSerialColumn => 'TASK_CODE', 
-                appliesTo => 'APPLIES_TO_APQ');
+                whereCondition => 'src.APPLIES_TO_APQ = ''T''');
 
             -- APQ > Task Plan Template > Task Instructions
             backfillDmWhereUsed(
@@ -291,7 +307,7 @@ BEGIN
                 critTaskSerialColumn => 'TASK_CODE', 
                 joinTable => 'G_TASK_PLAN_TEMPLATE_UPPER', 
                 joinColumn => 'TEMPLATE_ULSN', 
-                appliesTo => 'APPLIES_TO_APQ');
+                whereCondition => 'src2.APPLIES_TO_APQ = ''T''');
             
             -- CM > CM Type > Comments
             backfillDmWhereUsed(
@@ -412,7 +428,7 @@ BEGIN
                 dateRevisedColumn => 'DATE_MODIFIED', 
                 revisedByColumn => 'WHO_MODIFIED', 
                 critTaskSerialColumn => 'TASK_CODE', 
-                appliesTo => 'APPLIES_TO_CM'
+                whereCondition => 'src.APPLIES_TO_CM = ''T'''
             );
 
             -- CM > Task Plan Template > Task Instructions
@@ -427,7 +443,7 @@ BEGIN
                 critTaskSerialColumn => 'TASK_CODE', 
                 joinTable => 'G_TASK_PLAN_TEMPLATE_UPPER', 
                 joinColumn => 'TEMPLATE_ULSN', 
-                appliesTo => 'APPLIES_TO_CM'
+                whereCondition => 'src2.APPLIES_TO_CM = ''T'''
             );
             
             -- DM > DM Type > Comments
@@ -514,7 +530,7 @@ BEGIN
                 dateRevisedColumn => 'DATE_MODIFIED', 
                 revisedByColumn => 'WHO_MODIFIED', 
                 critTaskSerialColumn => 'TASK_CODE', 
-                appliesTo => 'APPLIES_TO_DM'
+                whereCondition => 'src.APPLIES_TO_DM = ''T'''
             );
 
             -- DM > Task Plan Template > Task Instructions
@@ -529,7 +545,7 @@ BEGIN
                 critTaskSerialColumn => 'TASK_CODE', 
                 joinTable => 'G_TASK_PLAN_TEMPLATE_UPPER', 
                 joinColumn => 'TEMPLATE_ULSN', 
-                appliesTo => 'APPLIES_TO_DM'
+                whereCondition => 'src2.APPLIES_TO_DM = ''T'''
             );
 
             -- IP > IP Type > Comments
@@ -1564,12 +1580,291 @@ BEGIN
                 seqSuppNumColumn => 'CASN',
                 partAssetNumColumn => 'CA_PN', 
             );
+    
+            -- GT > GT Type > Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'GT', 
+                whereUsedModule => 'GT', 
+                attachBarName => 'Type Comments', 
+                sourceTable => 'GT_TYPE', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'REV_DATE', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                paramTypeCodeColumn => 'GTYPE'
+            );
+            
+            -- GT > Asset Repair > Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'GT', 
+                whereUsedModule => 'GT', 
+                attachBarName => 'Asset Repair Comments', 
+                sourceTable => 'GT_REPAIR', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'DATE_REVISED', 
+                revisedByColumn => 'REVISED_BY', 
+                partAssetNumColumn => 'TOOL_NUM', 
+                joinTable => 'GT_REPAIR_EXT', 
+                joinColumn => 'REPAIR_SN', 
+                useSrcTableForPartNum => 'Y', 
+                useJoinTableForRevInfo => 'Y'
+            );
 
+            -- GT > Consumable Item > Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'GT', 
+                whereUsedModule => 'GT', 
+                attachBarName => 'Consumable Item Comments', 
+                sourceTable => 'GT_CONSUMABLES', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'DATE_MODIFIED', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                partAssetNumColumn => 'ITEM_NUMBER'
+            );
 
+            -- GT > Consumable Inventory > Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'GT', 
+                whereUsedModule => 'GT', 
+                attachBarName => 'Consumable Inventory Comments', 
+                sourceTable => 'GT_INVENTORY', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'DATE_MODIFIED', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                partAssetNumColumn => 'ITEM_NUMBER'
+            );
 
-   
+            -- GT > Default Calibration > DM Template Toolbar
+            backfillDmWhereUsed(
+                attachmentModule => 'IP', 
+                whereUsedModule => 'GT', 
+                attachBarName => 'DM Template Toolbar', 
+                sourceTable => 'GT_CAL_CRITERIA', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP_TEMPLATE', 
+                dateRevisedColumn => 'CRIT_DATE', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                critTaskSerialColumn => 'CRIT_CODE', 
+                whereCondition => 'src.TOOL_NUM = ''DFLT'''
+            );
 
-		END;
+            -- GT > Specific Calibration > Criteria Instructions
+            backfillDmWhereUsed(
+                attachmentModule => 'GT', 
+                whereUsedModule => 'GT', 
+                attachBarName => 'Criteria Instructions', 
+                sourceTable => 'GT_CAL_CRITERIA', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'CRIT_DATE', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                critTaskSerialColumn => 'CRIT_CODE'
+            );
+
+            -- GT > Specific Calibration > DM Template Toolbar
+            backfillDmWhereUsed(
+                attachmentModule => 'GT', 
+                whereUsedModule => 'GT', 
+                attachBarName => 'DM Template Toolbar', 
+                sourceTable => 'GT_CAL_CRITERIA', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP_TEMPLATE', 
+                dateRevisedColumn => 'CRIT_DATE', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                critTaskSerialColumn => 'CRIT_CODE', 
+                whereCondition => 'src.TOOL_NUM != ''DFLT'''
+            );
+
+            -- GT > Common Calibration > Criteria Instructions
+            backfillDmWhereUsed(
+                attachmentModule => 'GT', 
+                whereUsedModule => 'GT', 
+                attachBarName => 'Criteria Instructions', 
+                sourceTable => 'GT_COMM_CRIT', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'CRIT_DATE', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                critTaskSerialColumn => 'CRIT_CODE'
+            );
+
+            -- GT > Common Calibration > DM Template Toolbar
+            backfillDmWhereUsed(
+                attachmentModule => 'GT', 
+                whereUsedModule => 'GT', 
+                attachBarName => 'DM Template Toolbar', 
+                sourceTable => 'GT_COMM_CRIT', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP_TEMPLATE', 
+                dateRevisedColumn => 'CRIT_DATE', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                critTaskSerialColumn => 'CRIT_CODE'
+            );
+
+            -- GT > GT Mater > Identification > Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'GT', 
+                whereUsedModule => 'GT', 
+                attachBarName => 'Identification Comments', 
+                sourceTable => 'GT_MASTER', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'DATE_MODIFIED', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                partAssetNumColumn => 'TOOL_NUM'
+            );
+
+            -- GT > GT Mater > Asset Status > Asset Limitation Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'GT', 
+                whereUsedModule => 'GT', 
+                attachBarName => 'Asset Limitation Comments', 
+                sourceTable => 'GT_MASTER', 
+                attchmentGrpColumn => 'TOOL_LIMITATION_ATTACH_GRP', 
+                dateRevisedColumn => 'DATE_MODIFIED', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                partAssetNumColumn => 'TOOL_NUM'
+            );
+
+            -- GT > GT Process > Calibration Criteria > Instructions
+            backfillDmWhereUsed(
+                attachmentModule => 'GT', 
+                whereUsedModule => 'GT', 
+                attachBarName => 'Inserted Criteria Instructions', 
+                sourceTable => 'GT_CAL_RESULT', 
+                attchmentGrpColumn => 'INST_ATTACHMENT_GRP', 
+                dateRevisedColumn => 'REVISION_DATE', 
+                revisedByColumn => 'LOGIN_ID', 
+                partAssetNumColumn => 'TOOL_NUM', 
+                critTaskSerialColumn => 'CRIT_CODE', 
+                seqSuppNumColumn => 'GTSN', 
+                joinTable => 'GT_CAL_RECORD', 
+                joinColumn => 'GTSN'
+            );
+
+            -- GT > GT Process > Calibration Criteria > Result Remarks
+            backfillDmWhereUsed(
+                attachmentModule => 'GT', 
+                whereUsedModule => 'GT', 
+                attachBarName => 'Result Remarks', 
+                sourceTable => 'GT_CAL_RESULT', 
+                attchmentGrpColumn => 'RESULT_ATTACHMENT_GRP', 
+                dateRevisedColumn => 'REVISION_DATE', 
+                revisedByColumn => 'LOGIN_ID', 
+                partAssetNumColumn => 'TOOL_NUM', 
+                critTaskSerialColumn => 'CRIT_CODE', 
+                seqSuppNumColumn => 'GTSN', 
+                joinTable => 'GT_CAL_RECORD', 
+                joinColumn => 'GTSN'
+            );
+
+            -- GT > GT Process > Calibration Results > Inspector's Remarks
+            backfillDmWhereUsed(
+                attachmentModule => 'GT', 
+                whereUsedModule => 'GT', 
+                attachBarName => 'Inspector''''s Remarks', 
+                sourceTable => 'GT_CAL_RECORD', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'DATE_MODIFIED', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                partAssetNumColumn => 'TOOL_NUM', 
+                seqSuppNumColumn => 'GTSN'
+            );
+
+            -- AC > Message of the Day
+            backfillDmWhereUsed(
+                attachmentModule => 'G', 
+                whereUsedModule => 'AC', 
+                attachBarName => 'Message of the Day', 
+                sourceTable => 'G_MOTD', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                seqSuppNumColumn => 'MOTD_TITLE'
+            );
+
+            -- TODO: G_SETUP table has no BUSINESS_UNIT column
+            -- AC > Global Product Parameters > Comments
+            -- backfillDmWhereUsed(
+            --     attachmentModule => 'AC', 
+            --     whereUsedModule => 'AC', 
+            --     attachBarName => 'Global Comments', 
+            --     sourceTable => 'G_SETUP', 
+            --     attchmentGrpColumn => 'ATTACHMENT_GRP', 
+            --     dateRevisedColumn => 'REVISION_DATE', 
+            --     revisedByColumn => 'REVISED_BY'
+            -- );
+
+            -- AC > Business Units > Home Screen Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'AC', 
+                whereUsedModule => 'AC', 
+                attachBarName => 'Home Screen Comments', 
+                sourceTable => 'G_BUSINESS_UNIT', 
+                attchmentGrpColumn => 'ATTACH_GRP_COMMENTS', 
+                dateRevisedColumn => 'DATE_REVISED', 
+                revisedByColumn => 'REVISED_BY'
+            );
+
+            -- AC > Export License
+            backfillDmWhereUsed(
+                attachmentModule => 'AC', 
+                whereUsedModule => 'AC', 
+                attachBarName => 'Export License', 
+                sourceTable => 'AC_EXPORT_LICENSE', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'DATE_MODIFIED', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                seqSuppNumColumn => 'EXPORT_LICENSE'
+            );
+
+            -- TCM > TCM Parameters > Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'TCM', 
+                whereUsedModule => 'TCM', 
+                attachBarName => 'Parameters Comments', 
+                sourceTable => 'TCM_SETUP', 
+                attchmentGrpColumn => 'COMMENTS_ATTACHMENT_GRP', 
+                dateRevisedColumn => 'REVISION_DATE', 
+                revisedByColumn => 'REVISED_BY'
+            );
+
+            -- TCM > Inventory Master > Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'TCM', 
+                whereUsedModule => 'TCM', 
+                attachBarName => 'Inventory Master Comments', 
+                sourceTable => 'TCM_INVENTORY', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'DATE_REVISED', 
+                revisedByColumn => 'REVISED_BY', 
+                partAssetNumColumn => 'PART_NUMBER', 
+                seqSuppNumColumn => 'INVENTORY_ITEM_NUMBER'
+            );
+
+            -- TCM > Inventory Master > Requal/Mass Update > Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'TCM', 
+                whereUsedModule => 'TCM', 
+                attachBarName => 'Requal/Mass Update Comments', 
+                sourceTable => 'TCM_INVENTORY_REQUALIFICATION', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'DATE_OF_REQUALIFICATION', 
+                revisedByColumn => 'REQUALIFIED_BY', 
+                partAssetNumColumn => 'PART_NUMBER', 
+                seqSuppNumColumn => 'INVENTORY_ITEM_NUMBER', 
+                joinTable => 'TCM_INVENTORY', 
+                joinColumn => 'TCM_INVENTORY_PK',
+                useJoinTableForSeqNum => 'Y'
+            );
+
+            -- TCM > View Allocations > Change Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'TCM', 
+                whereUsedModule => 'TCM', 
+                attachBarName => 'Change Comments', 
+                sourceTable => 'IM_MATERIAL_ALLOCATION', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'DATE_MODIFIED', 
+                revisedByColumn => 'WHO_MODIFIED', 
+                partAssetNumColumn => 'PART_NUMBER', 
+                seqSuppNumColumn => 'INVENTORY_ITEM_NUMBER', 
+                joinTable => 'TCM_TRANSACTION', 
+                joinColumn => 'TRANSACTION_SN'
+            );
+        END;
+		
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again
 		-- ----------------------------------------------------------------------
