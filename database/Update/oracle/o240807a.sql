@@ -152,7 +152,7 @@ BEGIN
                 OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION) 
         VALUES (source.AT_SN, source.ATTACHMENT_GRP, source.BUSINESS_UNIT, source.DMSN_BUSINESS_UNIT, 
                 ''' || attachmentModule || ''', ''' || whereUsedModule || ''', ''' || attachBarName || ''', 
-                source.DMSN, source.STORE_DOC, NVL(source.DATE_REVISED, SYSDATE), NVL(source.REVISED_BY, ''N/A''), 
+                source.DMSN, source.STORE_DOC, NVL(source.DATE_REVISED, SYSDATE), NVL(source.REVISED_BY, ''system''), 
                 source.PART_ASSET_NUM, source.CRIT_TASK_SERIAL, source.PARAM_TYPE_CODE, source.SEQ_SUPP_NUM, 
                 source.OPERATION_CODE, source.PLAN_NUMBER, source.PLAN_REVISION) 
         WHERE source.ROW_NUM = 1
