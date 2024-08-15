@@ -1562,7 +1562,7 @@ BEGIN
                 dateRevisedColumn => 'DATE_MODIFIED', 
                 revisedByColumn => 'WHO_MODIFIED',
                 seqSuppNumColumn => 'CASN',
-                partAssetNumColumn => 'CA_PN', 
+                partAssetNumColumn => 'CA_PN' 
             );
 
             -- AM > AM Results > Results
@@ -1635,7 +1635,7 @@ BEGIN
 
             );
 
-            --AM > Common Criteria > Criteria DM Template
+            --AM > Specific Criteria > Criteria DM Template
             backfillDmWhereUsed(
                 attachmentModule => 'AM', 
                 whereUsedModule => 'AM', 
