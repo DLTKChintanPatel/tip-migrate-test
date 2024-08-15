@@ -67,6 +67,17 @@ public class RiResultDAO extends BaseDAO {
 
     }
 
+    @Transactional
+    public RiSrcResult getRiSrcResult(String businessUnit, long risn, String critCode) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "srcsn", risn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        RiSrcResult riResultList = querySingle(session, RiSrcResult.class, conditions);
+        return riResultList;
+    }
+
     public List<RiNumResult> getRiNumResults(Session session, Long risn, String businessUnit, String critCode, Long critSn) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiNumResult> criteria = builder.createQuery(RiNumResult.class);
@@ -85,6 +96,26 @@ public class RiResultDAO extends BaseDAO {
         criteria.orderBy(builder.asc(root.get("piece")), builder.asc(root.get("serialNum")));
         List<RiNumResult> response = session.createQuery(criteria).getResultList();
         return response;
+    }
+
+    @Transactional
+    public List<RiNumResult> getRiNumResults(long risn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiNumResult> criteria = builder.createQuery(RiNumResult.class);
+        Root<RiNumResult> root = criteria.from(RiNumResult.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("risn"), risn));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<RiNumResult> list = session.createQuery(criteria).getResultList();
+
+        return list;
     }
     
     public RiNumResult getRiNumResultForImport ( RiNumResult request) {
