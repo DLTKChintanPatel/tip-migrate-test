@@ -1,6 +1,6 @@
 import { Component, Input, ViewChild, OnInit, TemplateRef, QueryList } from '@angular/core';
 import lodash from 'lodash';
-import { DxDataGridComponent, DxDraggableComponent } from 'devextreme-angular';
+import { DxDataGridComponent } from 'devextreme-angular';
 import { TipGridConfig } from './grid.types';
 import { GridHelper } from './gridHelper.util';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -10,7 +10,7 @@ import { Workbook } from 'exceljs';
 import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { TipDxListHelper } from '../abstracts/tip-dx-list-helper';
-import dxDataGrid, { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
+import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { off, on } from 'devextreme/events';
 
