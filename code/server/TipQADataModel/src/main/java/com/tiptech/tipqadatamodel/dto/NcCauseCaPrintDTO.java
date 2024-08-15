@@ -19,6 +19,8 @@ public class NcCauseCaPrintDTO {
     private String revision;
     private List<DataSegmentForReportDTO> dataSegmentList;
 
+    private List<NcCaPopupPrintReportDTO> ncCaPopupDataList;
+
     public String getLetter() {
         return letter;
     }
@@ -129,5 +131,13 @@ public class NcCauseCaPrintDTO {
 
     public void setDataSegmentList(List<DataSegmentForReportDTO> dataSegmentList) {
         this.dataSegmentList = dataSegmentList;
+    }
+
+    public List<NcCaPopupPrintReportDTO> getNcCaPopupDataList() {
+        return ncCaPopupDataList;
+    }
+
+    public void setNcCaPopupDataList(List<NcCaPopupPrintReportDTO> ncCaPopupDataList) {
+        this.ncCaPopupDataList = ncCaPopupDataList;
     }
 }
