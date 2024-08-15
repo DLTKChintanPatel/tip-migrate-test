@@ -1312,7 +1312,7 @@ BEGIN
         @dateRevisedColumn = 'REVISED_DATE', 
         @revisedByColumn = 'REVISED_BY',
         @joinTable = 'CORRECT', 
-        @joinColumn = 'CASN';
+        @joinCondition = 'src.CASN = src2.CASN';
 
     -- CA > Corrective Action > Discrepancy > ERA Comments
     EXECUTE backfillDmWhereUsed
@@ -1326,7 +1326,7 @@ BEGIN
         @dateRevisedColumn = 'REVISED_DATE', 
         @revisedByColumn = 'REVISED_BY',
         @joinTable = 'CORRECT', 
-        @joinColumn = 'CASN';
+        @joinCondition = 'src.CASN = src2.CASN';
 
     -- CA > Corrective Action > Discrepancy > Containment Comments
     EXECUTE backfillDmWhereUsed
@@ -1340,7 +1340,7 @@ BEGIN
         @dateRevisedColumn = 'REVISED_DATE', 
         @revisedByColumn = 'REVISED_BY',
         @joinTable = 'CORRECT', 
-        @joinColumn = 'CASN';
+        @joinCondition = 'src.CASN = src2.CASN';
 
     -- CA > Corrective Action > Discrepancy > Risk Assessment Comments
     EXECUTE backfillDmWhereUsed
@@ -1354,7 +1354,7 @@ BEGIN
         @dateRevisedColumn = 'REVISED_DATE', 
         @revisedByColumn = 'REVISED_BY',
         @joinTable = 'CORRECT', 
-        @joinColumn = 'CASN';
+        @joinCondition = 'src.CASN = src2.CASN';
 
     -- CA > Corrective Action > Cause Corrective/Action > Root Cause Analysis  
     EXECUTE backfillDmWhereUsed
@@ -1368,7 +1368,7 @@ BEGIN
         @dateRevisedColumn = 'REVISED_DATE', 
         @revisedByColumn = 'REVISED_BY',
         @joinTable = 'CORRECT', 
-        @joinColumn = 'CASN';
+        @joinCondition = 'src.CASN = src2.CASN';
 
     -- CA > Corrective Action >  Cause Corrective/Action > Corrective Action Description 
     EXECUTE backfillDmWhereUsed
@@ -1382,7 +1382,7 @@ BEGIN
         @dateRevisedColumn = 'REVISED_DATE', 
         @revisedByColumn = 'REVISED_BY',
         @joinTable = 'CORRECT', 
-        @joinColumn = 'CASN';
+        @joinCondition = 'src.CASN = src2.CASN';
 
     -- CA > Corrective Action >  Cause Corrective/Action > Preventive Action Description
     EXECUTE backfillDmWhereUsed
@@ -1396,7 +1396,7 @@ BEGIN
         @dateRevisedColumn = 'REVISED_DATE', 
         @revisedByColumn = 'REVISED_BY',
         @joinTable = 'CORRECT', 
-        @joinColumn = 'CASN';
+        @joinCondition = 'src.CASN = src2.CASN';
 
     -- CA > Corrective Action >  Cause Corrective/Action > Task Plan > Follow Up Comments
     EXECUTE backfillDmWhereUsed
@@ -1410,7 +1410,7 @@ BEGIN
         @seqSuppNumColumn = 'CASN',
         @partAssetNumColumn = 'CA_PN',
         @joinTable = 'CORRECT', 
-        @joinColumn = 'CASN',
+        @joinCondition = 'src.CASN = src2.CASN',
         @critTaskSerialColumn = 'CORRECT_CODE';
 
     -- CA > Corrective Action >  Cause Corrective/Action > Task Plan > Corrective Action/Preventive Action Description
@@ -1426,7 +1426,7 @@ BEGIN
         @seqSuppNumColumn = 'CASN',
         @partAssetNumColumn = 'CA_PN',
         @joinTable = 'CORRECT', 
-        @joinColumn = 'CASN';
+        @joinCondition = 'src.CASN = src2.CASN';
 
     -- CA > Corrective Action >  Approval > Comments
     EXECUTE backfillDmWhereUsed
@@ -1464,7 +1464,7 @@ BEGIN
         @seqSuppNumColumn = 'CASN',
         @partAssetNumColumn = 'CA_PN',
         @joinTable = 'CORRECT', 
-        @joinColumn = 'CASN';
+        @joinCondition = 'src.CASN = src2.CASN';
 
     -- CA > Corrective Action >  Closure > Effectiveness Comment
     EXECUTE backfillDmWhereUsed

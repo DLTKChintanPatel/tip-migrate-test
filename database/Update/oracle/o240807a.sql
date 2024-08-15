@@ -1394,7 +1394,7 @@ BEGIN
                 dateRevisedColumn => 'REVISED_DATE', 
                 revisedByColumn => 'REVISED_BY',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN'
+                joinCondition => 'src.CASN = src2.CASN'
             );
 
             -- CA > Corrective Action > Discrepancy > ERA Comments
@@ -1409,7 +1409,7 @@ BEGIN
                 dateRevisedColumn => 'REVISED_DATE', 
                 revisedByColumn => 'REVISED_BY',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN'
+                joinCondition => 'src.CASN = src2.CASN'
             );
 
             -- CA > Corrective Action > Discrepancy > Containment Comments
@@ -1424,7 +1424,7 @@ BEGIN
                 dateRevisedColumn => 'REVISED_DATE', 
                 revisedByColumn => 'REVISED_BY',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN'
+                joinCondition => 'src.CASN = src2.CASN'
             );
 
             -- CA > Corrective Action > Discrepancy > Risk Assessment Comments
@@ -1439,7 +1439,7 @@ BEGIN
                 dateRevisedColumn => 'REVISED_DATE', 
                 revisedByColumn => 'REVISED_BY',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN'
+                joinCondition => 'src.CASN = src2.CASN'
             );
 
             -- CA > Corrective Action > Cause Corrective/Action > Root Cause Analysis  
@@ -1454,7 +1454,7 @@ BEGIN
                 dateRevisedColumn => 'REVISED_DATE', 
                 revisedByColumn => 'REVISED_BY',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN'
+                joinCondition => 'src.CASN = src2.CASN'
             );
 
             -- CA > Corrective Action >  Cause Corrective/Action > Corrective Action Description 
@@ -1469,7 +1469,7 @@ BEGIN
                 dateRevisedColumn => 'REVISED_DATE', 
                 revisedByColumn => 'REVISED_BY',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN'
+                joinCondition => 'src.CASN = src2.CASN'
             );
 
             -- CA > Corrective Action >  Cause Corrective/Action > Preventive Action Description
@@ -1484,7 +1484,7 @@ BEGIN
                 dateRevisedColumn => 'REVISED_DATE', 
                 revisedByColumn => 'REVISED_BY',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN'
+                joinCondition => 'src.CASN = src2.CASN'
             );
 
             -- CA > Corrective Action >  Cause Corrective/Action > Task Plan > Follow Up Comments
@@ -1500,7 +1500,7 @@ BEGIN
                 seqSuppNumColumn => 'CASN',
                 partAssetNumColumn => 'CA_PN',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN'
+                joinCondition => 'src.CASN = src2.CASN'
             );
 
             -- CA > Corrective Action >  Cause Corrective/Action > Task Plan > Corrective Action/Preventive Action Description
@@ -1516,7 +1516,7 @@ BEGIN
                 seqSuppNumColumn => 'CASN',
                 partAssetNumColumn => 'CA_PN',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN'
+                joinCondition => 'src.CASN = src2.CASN'
             );
 
             -- CA > Corrective Action >  Approval > Comments
@@ -1569,7 +1569,7 @@ BEGIN
                 seqSuppNumColumn => 'CASN',
                 partAssetNumColumn => 'CA_PN',
                 joinTable => 'CORRECT', 
-                joinColumn => 'CASN' 
+                joinCondition => 'src.CASN = src2.CASN' 
             );
 
             -- CA > Corrective Action >  Closure > Effectiveness Comment
