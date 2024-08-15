@@ -986,8 +986,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 								this.warningMessage = this.vari[0][message];
 							}
 							this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-						} else {
-							
+						} else {							
 							this.caData.caClosure = data?.calineClsList;
 							this.caLineItem = this.getCALineItem(this.getLetterFromNumber(this.currentLetterScope.currentNumber));
 							this.domain.setIsCaCreating(false);
