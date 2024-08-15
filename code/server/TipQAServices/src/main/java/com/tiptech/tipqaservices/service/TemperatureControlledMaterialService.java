@@ -1454,7 +1454,7 @@ public class TemperatureControlledMaterialService {
 
         df = new SimpleDateFormat("MM/dd/yyyy hh:mm a");
         if(!isNull(bondingMaterialInfo.getHandlingLifeExpirationDate())) {
-            label.setHandlingLifeExpirationDate(df.format(bondingMaterialInfo.getHandlingLifeExpirationDate()));
+            label.setHandlingLifeExpirationDate(df.format(getTimeZoneConvertedDate(bondingMaterialInfo.getHandlingLifeExpirationDate())));
         } else{
             label.setHandlingLifeExpirationDate("-");
         }
