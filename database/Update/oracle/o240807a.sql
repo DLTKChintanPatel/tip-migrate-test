@@ -1333,9 +1333,9 @@ BEGIN
                 partAssetNumColumn => 'ITEM_NUMBER'
             );
 
-            -- GT > Default Criteria > DM Template Toolbar
+            -- GT > Default Calibration > DM Template Toolbar
             backfillDmWhereUsed(
-                attachmentModule => 'GT', 
+                attachmentModule => 'IP', 
                 whereUsedModule => 'GT', 
                 attachBarName => 'DM Template Toolbar', 
                 sourceTable => 'GT_CAL_CRITERIA', 
@@ -1346,7 +1346,7 @@ BEGIN
                 whereCondition => 'src.TOOL_NUM = ''DFLT'''
             );
 
-            -- GT > Specific Criteria > Criteria Instructions
+            -- GT > Specific Calibration > Criteria Instructions
             backfillDmWhereUsed(
                 attachmentModule => 'GT', 
                 whereUsedModule => 'GT', 
@@ -1358,7 +1358,7 @@ BEGIN
                 critTaskSerialColumn => 'CRIT_CODE'
             );
 
-            -- GT > Specific Criteria > DM Template Toolbar
+            -- GT > Specific Calibration > DM Template Toolbar
             backfillDmWhereUsed(
                 attachmentModule => 'GT', 
                 whereUsedModule => 'GT', 
@@ -1371,7 +1371,7 @@ BEGIN
                 whereCondition => 'src.TOOL_NUM != ''DFLT'''
             );
 
-            -- GT > Common Criteria > Criteria Instructions
+            -- GT > Common Calibration > Criteria Instructions
             backfillDmWhereUsed(
                 attachmentModule => 'GT', 
                 whereUsedModule => 'GT', 
@@ -1383,7 +1383,7 @@ BEGIN
                 critTaskSerialColumn => 'CRIT_CODE'
             );
 
-            -- GT > Common Criteria > DM Template Toolbar
+            -- GT > Common Calibration > DM Template Toolbar
             backfillDmWhereUsed(
                 attachmentModule => 'GT', 
                 whereUsedModule => 'GT', 
