@@ -113,8 +113,12 @@ BEGIN
         END || 
         'JOIN ' || grpTable || ' grp 
             ON grp.ATTACHMENT_GRP = src.' || attchmentGrpColumn || ' 
-                AND grp.BUSINESS_UNIT = src.BUSINESS_UNIT 
-                AND grp.R_STATUS = ''A'' 
+                AND ' || 
+                CASE 
+                    WHEN sourceTable = 'G_SETUP' THEN 'grp.BUSINESS_UNIT = ''???'' '
+                    ELSE 'grp.BUSINESS_UNIT = src.BUSINESS_UNIT '
+                END || 
+                'AND grp.R_STATUS = ''A'' 
         JOIN ' || critTable || ' crit 
             ON crit.AT_SN = grp.AT_SN 
                 AND crit.AT_REV = grp.AT_REV 
@@ -1777,17 +1781,16 @@ BEGIN
                 seqSuppNumColumn => 'MOTD_TITLE'
             );
 
-            -- TODO: G_SETUP table has no BUSINESS_UNIT column
             -- AC > Global Product Parameters > Comments
-            -- backfillDmWhereUsed(
-            --     attachmentModule => 'AC', 
-            --     whereUsedModule => 'AC', 
-            --     attachBarName => 'Global Comments', 
-            --     sourceTable => 'G_SETUP', 
-            --     attchmentGrpColumn => 'ATTACHMENT_GRP', 
-            --     dateRevisedColumn => 'REVISION_DATE', 
-            --     revisedByColumn => 'REVISED_BY'
-            -- );
+            backfillDmWhereUsed(
+                attachmentModule => 'AC', 
+                whereUsedModule => 'AC', 
+                attachBarName => 'Global Comments', 
+                sourceTable => 'G_SETUP', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'REVISION_DATE', 
+                revisedByColumn => 'REVISED_BY'
+            );
 
             -- AC > Business Units > Home Screen Comments
             backfillDmWhereUsed(

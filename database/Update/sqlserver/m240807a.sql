@@ -122,8 +122,12 @@ BEGIN
         END + 
         'JOIN ' + @grpTable + ' grp 
         ON grp.ATTACHMENT_GRP = src.' + @attchmentGrpColumn + ' 
-            AND grp.BUSINESS_UNIT = src.BUSINESS_UNIT 
-            AND grp.R_STATUS = ''A'' 
+            AND ' + 
+            CASE 
+                WHEN @sourceTable = 'G_SETUP' THEN 'grp.BUSINESS_UNIT = ''???'' '
+                ELSE 'grp.BUSINESS_UNIT = src.BUSINESS_UNIT '
+            END + 
+            'AND grp.R_STATUS = ''A'' 
         JOIN ' + @critTable + ' crit 
         ON crit.AT_SN = grp.AT_SN 
             AND crit.AT_REV = grp.AT_REV 
@@ -162,7 +166,12 @@ BEGIN
                 source.OPERATION_CODE, source.PLAN_NUMBER, source.PLAN_REVISION);
     ';
 
-    EXEC sp_executesql @sqlStmt;
+    BEGIN TRY
+        EXEC sp_executesql @sqlStmt;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH;
 END;
 GO
 
@@ -1666,16 +1675,15 @@ BEGIN
         @attchmentGrpColumn = 'ATTACHMENT_GRP', 
         @seqSuppNumColumn = 'MOTD_TITLE';
 
-    -- -- TODO: G_SETUP table has no BUSINESS_UNIT column
-    -- -- AC > Global Product Parameters > Comments
-    -- EXECUTE backfillDmWhereUsed 
-    --     @attachmentModule = 'AC', 
-    --     @whereUsedModule = 'AC', 
-    --     @attachBarName = 'Global Comments', 
-    --     @sourceTable = 'G_SETUP', 
-    --     @attchmentGrpColumn = 'ATTACHMENT_GRP', 
-    --     @dateRevisedColumn = 'REVISION_DATE', 
-    --     @revisedByColumn = 'REVISED_BY';
+    -- AC > Global Product Parameters > Comments
+    EXECUTE backfillDmWhereUsed 
+        @attachmentModule = 'AC', 
+        @whereUsedModule = 'AC', 
+        @attachBarName = 'Global Comments', 
+        @sourceTable = 'G_SETUP', 
+        @attchmentGrpColumn = 'ATTACHMENT_GRP', 
+        @dateRevisedColumn = 'REVISION_DATE', 
+        @revisedByColumn = 'REVISED_BY';
 
     -- AC > Business Units > Home Screen Comments
     EXECUTE backfillDmWhereUsed 
