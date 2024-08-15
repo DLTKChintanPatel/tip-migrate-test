@@ -1565,6 +1565,105 @@ BEGIN
                 partAssetNumColumn => 'CA_PN', 
             );
 
+            -- AM > AM Results > Results
+            backfillDmWhereUsed(
+                attachmentModule => 'AM', 
+                whereUsedModule => 'AM', 
+                attachBarName => 'Results', 
+                sourceTable => 'AM_RESULT', 
+                attchmentGrpColumn => 'RESULT_ATTACHMENT_GRP', 
+                critTaskSerialColumn =>'CRIT_CODE',
+                seqSuppNumColumn => 'AMSN', 
+                dateRevisedColumn => 'REVISION_DATE',
+                revisedByColumn => 'WHO_MODIFIED'
+            );
+
+            -- AM > AM Results > Auditor's Remarks
+            backfillDmWhereUsed(
+                attachmentModule => 'AM', 
+                whereUsedModule => 'AM', 
+                attachBarName => 'Auditor''''s Remarks', 
+                sourceTable => 'AM_RECORD', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                seqSuppNumColumn => 'AMSN', 
+                dateRevisedColumn => 'DATE_MODIFIED',
+                revisedByColumn => 'WHO_MODIFIED'
+            );
+            
+            -- AM > Specific Criteria > Criteria Instruction
+            backfillDmWhereUsed(
+                attachmentModule => 'AM', 
+                whereUsedModule => 'AM', 
+                attachBarName => 'Criteria Instructions', 
+                sourceTable => 'AM_CRITERIA', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'CRIT_DATE', 
+                revisedByColumn => 'WHO_MODIFIED',
+                critTaskSerialColumn =>'CRIT_CODE',
+                revisionColumn => 'CRIT_REV', 
+                uniqueColumn => 'CRIT_SN'
+
+            );
+            
+            --AM > Common Criteria > Criteria Instruction
+            backfillDmWhereUsed(
+                attachmentModule => 'AM', 
+                whereUsedModule => 'AM', 
+                attachBarName => 'Criteria Instructions', 
+                sourceTable => 'AM_COMM_CRIT', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'CRIT_DATE', 
+                revisedByColumn => 'WHO_MODIFIED',
+                critTaskSerialColumn =>'CRIT_CODE',
+                revisionColumn => 'CRIT_REV', 
+                uniqueColumn => 'CRIT_SN'
+
+            );
+
+            --AM > Common Criteria > Criteria DM Template
+            backfillDmWhereUsed(
+                attachmentModule => 'AM', 
+                whereUsedModule => 'AM', 
+                attachBarName => 'Criteria DM Template', 
+                sourceTable => 'AM_COMM_CRIT', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP_TEMPLATE', 
+                dateRevisedColumn => 'CRIT_DATE', 
+                revisedByColumn => 'WHO_MODIFIED',
+                critTaskSerialColumn =>'CRIT_CODE',
+                revisionColumn => 'CRIT_REV', 
+                uniqueColumn => 'CRIT_SN'
+
+            );
+
+            --AM > Common Criteria > Criteria DM Template
+            backfillDmWhereUsed(
+                attachmentModule => 'AM', 
+                whereUsedModule => 'AM', 
+                attachBarName => 'Criteria DM Template', 
+                sourceTable => 'AM_CRITERIA', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP_TEMPLATE', 
+                dateRevisedColumn => 'CRIT_DATE', 
+                revisedByColumn => 'WHO_MODIFIED',
+                critTaskSerialColumn =>'CRIT_CODE',
+                revisionColumn => 'CRIT_REV', 
+                uniqueColumn => 'CRIT_SN'
+
+            );
+
+            -- AM > AM Type > Comments
+            backfillDmWhereUsed(
+                attachmentModule => 'AM', 
+                whereUsedModule => 'AM', 
+                attachBarName => 'AM Type Comments', 
+                sourceTable => 'AM_TYPE', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'REV_DATE', 
+                revisedByColumn => 'WHO_MODIFIED',
+                paramTypeCodeColumn => 'AUDIT_TYPE_CODE',
+                revisionColumn => 'TYPE_REV', 
+                uniqueColumn => 'AUDIT_TYPE_CODE'
+            );
+
 
 
    
