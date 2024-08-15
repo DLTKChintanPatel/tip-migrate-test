@@ -27,6 +27,7 @@ public class AmTypeExt extends DomainBase {
         this.notiTempltAssigned = "Default AM Notification Template";
         this.notiTempltAudited = "Default AM Notification Template";
         this.notiTempltEscalation = "Default AM Notification Template";
+        this.useAmTypePassFailCodeRel = "F";
     }
 
     public long getAmTypePk() {
