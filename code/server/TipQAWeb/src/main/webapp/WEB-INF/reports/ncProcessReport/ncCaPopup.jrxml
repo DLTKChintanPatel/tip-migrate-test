@@ -21,7 +21,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="212" splitType="Stretch">
+		<band height="176" splitType="Stretch">
 			<textField>
 				<reportElement stretchType="ElementGroupHeight" x="120" y="0" width="75" height="30" uuid="9c56b66e-dbb6-4e5d-be22-6c0afa438a8b">
 					<printWhenExpression><![CDATA[new Boolean($F{effectivity} != null)]]></printWhenExpression>
