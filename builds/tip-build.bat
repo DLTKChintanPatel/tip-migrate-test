@@ -3,7 +3,7 @@ echo on
 Echo "TeamCity SQM Build version : " %DATE%
 cd TIP\code\client
 
-call npm install
+call npm install --force
 
 REM Make backups of files that need to change for production build. 
 copy /Y .\src\sm_client\login.html .\src\sm_client\login.bak.html
@@ -155,7 +155,8 @@ cd builds
 
 REM xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Help\Multimedia tipqa-help\helpDoc\WHP\Content\Resources\Multimedia /e /i /Y 
 xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Help\tipqa-help tipqa-help /e /i /Y 
-zip -r -p tipqa-help.zip tipqa-help
+REM zip -r -p tipqa-help.zip tipqa-help
+7z a tipqa-help.zip tipqa-help
 REM local Build change to 7z a 
 copy /B tipqa-help.zip build_root\tipqa-help.zip
 copy /B tipqa-help.zip product\tipqa-help.zip
@@ -164,7 +165,7 @@ del .\tipqa-help.zip
 xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Operations\thirdparty\tomcat\apache-tomcat.zip build_root\apache-tomcat.zip* /Y
 
 
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=product/ project.version="10.19.0"
+call builder-cli build TIPQA.xml windows-x64 --setvars project.outputDirectory=product/ project.version="10.19.0"
 
 del .\build_root\apache-tomcat.zip
 

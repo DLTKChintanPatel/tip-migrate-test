@@ -22,7 +22,7 @@ import { EndUsePartModelLoginIdRelationModule } from './endUsePartModelLoginIdRe
     EndUsePartModelLoginIdRelationModule
   ],
   declarations: [ EndUsePartModel ],
-  entryComponents: []
+  
 })
 class EndUsePartModelModule { }
 

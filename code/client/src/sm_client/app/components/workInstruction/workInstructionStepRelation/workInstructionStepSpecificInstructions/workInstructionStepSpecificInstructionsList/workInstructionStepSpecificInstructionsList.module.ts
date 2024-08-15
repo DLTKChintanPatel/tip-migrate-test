@@ -14,7 +14,7 @@ import { WorkInstructionSpecificInstructionsListState } from "./workInstructionS
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class WorkInstructionSpecificInstructionsListModule { }
 

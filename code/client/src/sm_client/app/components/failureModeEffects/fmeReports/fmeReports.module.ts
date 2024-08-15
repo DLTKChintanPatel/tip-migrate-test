@@ -16,7 +16,7 @@ import { FmeTrackingReportModule } from "./fmeTrackingReport/fmeTrackingReport.m
     })
   ],
   declarations: [ FmeReports ],
-  entryComponents: []
+  
 })
 class FmeReportsModule { }
 
