@@ -580,25 +580,6 @@ public class NonconformanceReportService {
             nc5WhyPopUpDataSource = new JRBeanCollectionDataSource(nc5WhyPopUpData);
         }
 
-        // Nc Ca Popup data
-//        JRBeanCollectionDataSource ncCaPopupDataSource = null;
-//        if(request.isIncludePopUpInformation() && "T".equals(ncType.getPrintCaPop())) {
-//            List<NcCaPopup> ncCaPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue()
-//            ,ncRecord.getNcsn(), true)).getNcCaPopupList();
-//            List<NcCaPopupPrintReportDTO> ncCaPopupPrintList = new ArrayList<>();
-//            String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
-//            for (NcCaPopup ncCaPopup : ncCaPopupList) {
-//                NcCaPopupPrintReportDTO ncCaPopupPrint = new NcCaPopupPrintReportDTO();
-//                BeanUtils.copyProperties(ncCaPopup, ncCaPopupPrint, new String[]{"qaSupvrDate", "mfgPurchDate"});
-//                ncCaPopupPrint.setMfgPurchDate(formatDateToString(dateUtils.convertToBuTimeZone(ncCaPopup.getMfgPurchDate(), buTimeZoneId)));
-//                ncCaPopupPrint.setQaSupvrDate(formatDateToString(dateUtils.convertToBuTimeZone(ncCaPopup.getQaSupvrDate(), buTimeZoneId)));
-//                ncCaPopupPrintList.add(ncCaPopupPrint);
-//            }
-//            if (!ListUtils.isListNullOrEmpty(ncCaPopupList)) {
-//                ncCaPopupDataSource = new JRBeanCollectionDataSource(ncCaPopupPrintList);
-//            }
-//        }
-
         JRBeanCollectionDataSource ncCreatePredispDataSource = new JRBeanCollectionDataSource(ncPredispData);
 
         //NC Disposition data
