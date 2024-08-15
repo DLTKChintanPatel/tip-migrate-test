@@ -269,7 +269,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
             this.domain.currentSupplier = this.domain.currentGridResults[this.domain.currentRecordIndex];
         }
     }
-   
+
     openReportModal(): void {
         this.processReport = {
             'reportOption':            reportOptionEnum.SELECTED_CUR_SM,
@@ -278,7 +278,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         };
         showModal("#processReport")
     }
-   
+
     downloadReport() {
         if(this.validateRequestData()) {
             let params: GVendorRequestDTO = this.prepParamsForReport();
@@ -302,7 +302,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         };
         params.vnumber = this.domain.currentSupplier.supplier;
         if (params.reportOption == reportOptionEnum.ALL_SM_IN_CQ) {
-          //TODO will be implemented in the next subtask
+           params.vnumberList = [...new Set(this.domain.supplierList.map(s => s.supplier))];
         } else {
             params.vnumberList = [];
             if (this.domain.currentSupplier.supplier) {
