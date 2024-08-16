@@ -31,6 +31,18 @@
     <property name="dateModified" type="timestamp">
       <column name="DATE_MODIFIED" length="8"/>
     </property>
+    <property name="sendEmailAtStatusWaiting" type="string">
+      <column name="SEND_EMAIL_AT_STATUS_WAITING" length="1" not-null="true" default="'F'"/>
+    </property>
+    <property name="activateParallelEmail" type="string">
+      <column name="ACTIVATE_PARALLEL_EMAIL" length="1" not-null="true" default="'F'"/>
+    </property>
+    <property name="mfgPlanNotiTemplt" type="string">
+      <column name="MFG_PLAN_NOTI_TEMPLT" length="100" default="'Default Mfg. Plan Template'"/>
+    </property>
+    <property name="workOrderNotiTemplt" type="string">
+      <column name="WORK_ORDER_NOTI_TEMPLT" length="100" default="'Default Work Order Template'"/>
+    </property>
   </class>
 
   <database-object>

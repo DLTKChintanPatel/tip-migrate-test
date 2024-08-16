@@ -34,7 +34,7 @@ public class NotificationTemplateController {
     public @ResponseBody GetNotificationTemplateResponseDTO getNotificationTemplates(@RequestBody GetNotificationTemplateRequestDTO request) {
         GetNotificationTemplateResponseDTO response = new GetNotificationTemplateResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"APQfrmApqType1080", "DMfrmDmType651", "CAfrmCaType416", "FMEfrmFmeType", "NCfrmNcType372", "RSKfrmRskType1124"};
+        String[] menuAccessMapValues = {"APQfrmApqType1080", "DMfrmDmType651", "CAfrmCaType416", "FMEfrmFmeType", "NCfrmNcType372", "RSKfrmRskType1124", "MDfrmPlanningApprovalType953"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {

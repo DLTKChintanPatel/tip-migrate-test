@@ -29,6 +29,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
     @Input() moduleType: string;
     @Output() onOkClicked= new EventEmitter<NotificationTemplateFindFormEvent>();
     multiSelect: boolean = false;
+    enableDelete: boolean = false;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
     userData: any;
@@ -108,6 +109,8 @@ export class NotificationTemplateFindFormComponent implements OnInit {
             this.readOnly = !this.userData.menuAccessMap["TCMfrmNotificationTemplate1010"] || this.userData.menuAccessMap["TCMfrmNotificationTemplate1010"].accessType !== 'E';
         } else if (this.moduleType == 'AM') {
             this.readOnly = !this.userData.menuAccessMap["AMfrmNotificationTemplate472"] || this.userData.menuAccessMap["AMfrmNotificationTemplate472"].accessType !== 'E';
+        } else if (this.moduleType == 'PLAN_APPR_TYPE_MFG' || this.moduleType == 'PLAN_APPR_TYPE_WO') {
+            this.readOnly = !this.userData.menuAccessMap["MDfrmPlanningApprovalType953"] || this.userData.menuAccessMap["MDfrmPlanningApprovalType953"].accessType !== 'E';
         } else {
             this.readOnly = false;
         }
@@ -766,6 +769,55 @@ export class NotificationTemplateFindFormComponent implements OnInit {
             ];
         }
 
+        if (moduleType == 'PLAN_APPR_TYPE_MFG') {
+            return [
+                { 'displayKey': 'Plan Number', 'displayValue': 'Plan Number' },
+                { 'displayKey': 'Plan Revision', 'displayValue': 'Plan Revision' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'Part Description', 'displayValue': 'Part Description' },
+                { 'displayKey': 'Part Revision', 'displayValue': 'Part Revision' },
+                { 'displayKey': 'Business Unit', 'displayValue': 'Business Unit' },
+                { 'displayKey': 'Responsible for Approval', 'displayValue': 'Responsible for Approval' },
+                { 'displayKey': 'Routing Number', 'displayValue': 'Routing Number' },
+                { 'displayKey': 'MRP Revision', 'displayValue': 'MRP Revision' },
+                { 'displayKey': 'Alternate', 'displayValue': 'Alternate' },
+                { 'displayKey': 'Change Comments', 'displayValue': 'Change Comments' },
+                { 'displayKey': 'Planning Approval Type', 'displayValue': 'Planning Approval Type' },
+                { 'displayKey': 'Planning Type', 'displayValue': 'Planning Type' },
+                { 'displayKey': 'Planner', 'displayValue': 'Planner' },
+                { 'displayKey': 'Part Group', 'displayValue': 'Part Group' },
+                { 'displayKey': 'Product Group', 'displayValue': 'Product Group' },
+                { 'displayKey': 'Commodity Code', 'displayValue': 'Commodity Code' },
+                { 'displayKey': 'End Use / Part Model', 'displayValue': 'End Use / Part Model' }
+            ];
+        }
+
+        if (moduleType == 'PLAN_APPR_TYPE_WO') {
+            return [
+                { 'displayKey': 'Work Order', 'displayValue': 'Work Order' },
+                { 'displayKey': 'Work Order Qty', 'displayValue': 'Work Order Qty' },
+                { 'displayKey': 'Change Event Number', 'displayValue': 'Change Event' },
+                { 'displayKey': 'Plan Number', 'displayValue': 'Plan Number' },
+                { 'displayKey': 'Plan Revision', 'displayValue': 'Plan Revision' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'Part Description', 'displayValue': 'Part Description' },
+                { 'displayKey': 'Part Revision', 'displayValue': 'Part Revision' },
+                { 'displayKey': 'Business Unit', 'displayValue': 'Business Unit' },
+                { 'displayKey': 'Responsible for Approval', 'displayValue': 'Responsible for Approval' },
+                { 'displayKey': 'Routing Number', 'displayValue': 'Routing Number' },
+                { 'displayKey': 'MRP Revision', 'displayValue': 'MRP Revision' },
+                { 'displayKey': 'Alternate', 'displayValue': 'Alternate' },
+                { 'displayKey': 'Change Comments', 'displayValue': 'Change Comments' },
+                { 'displayKey': 'Planning Approval Type', 'displayValue': 'Planning Approval Type' },
+                { 'displayKey': 'Planning Type', 'displayValue': 'Planning Type' },
+                { 'displayKey': 'Planner', 'displayValue': 'Planner' },
+                { 'displayKey': 'Part Group', 'displayValue': 'Part Group' },
+                { 'displayKey': 'Product Group', 'displayValue': 'Product Group' },
+                { 'displayKey': 'Commodity Code', 'displayValue': 'Commodity Code' },
+                { 'displayKey': 'End Use / Part Model', 'displayValue': 'End Use / Part Model' }
+            ];
+        }
+
         return [];
     }
 
@@ -850,8 +902,9 @@ export class NotificationTemplateFindFormComponent implements OnInit {
         ($(this.notificationTemplateFindForm.nativeElement) as any).modal('hide');
     }
 
-    showFindForm(multiSelect?: boolean) {
+    showFindForm(multiSelect?: boolean, enableDelete?: boolean) {
         this.multiSelect = multiSelect ? multiSelect : false;
+        this.enableDelete = enableDelete? enableDelete : false;
         if (this.moduleType) {
             this.activate();
             ($(this.notificationTemplateFindForm.nativeElement) as any).modal('show');
