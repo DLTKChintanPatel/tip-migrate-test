@@ -17,7 +17,7 @@ import { TmSkillsExpirationModule } from "./skillsExpiration/tmSkillsExpiration.
     TmSkillsExpirationModule,
   ],
   declarations: [ TmReports ],
-  entryComponents: []
+  
 })
 class TmReportsModule { }
 

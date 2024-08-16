@@ -15,7 +15,7 @@ import { cmTypeUiConfigCmIdentificationState } from "./uiConfigCmIdentification.
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class CmTypeUiConfigCmIdentificationModule { }
 

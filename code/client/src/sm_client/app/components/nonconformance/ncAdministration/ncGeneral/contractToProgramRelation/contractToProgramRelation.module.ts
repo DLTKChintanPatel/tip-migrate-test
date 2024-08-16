@@ -27,7 +27,7 @@ import { ContractToProgramRelationProgramCodeModule } from "./contractToProgramR
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ ContractToProgramRelation ],
-  entryComponents: []
+  
 })
 class ContractToProgramRelationModule { }
 
