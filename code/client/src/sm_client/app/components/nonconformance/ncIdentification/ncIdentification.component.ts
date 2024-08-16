@@ -642,19 +642,16 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        const dispPn = this.ncData.ncRecord.ncPn;
+                        const dispPnSn = this.ncData.ncRecord.ncLineDCompSerialNum;
+
                         this.ncData = data;
+                        this.populateNewChildNcRecord(dispPn, dispPnSn);
                         this.ncData.ncRecord = this.ncRecord;
                         this.domain.ncData = this.ncData;
                     }
                 });
-                this.populateInfoFromParentToChild(this.tipSharedService.angularDataService.nonconformSavedData.parentNcRecord);
-                this.ncRecord.ncsn = 0;
-                this.ncRecord.revision = 1;
-                this.ncRecord.ncStatus = 'NEW';
-                this.ncRecord.whoModified = this.userData.loginId;
-                this.ncRecord.ncnumber = this.ncType.typeCode + '-NEW';
-                this.ncRecord.ncType = this.ncType.typeCode;
-                this.ncRecord.modLinkTransactSn = 0;
+                
                 // if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineQty) {
                 //     this.ncRecord.ncLotQty = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLotQty;
                 //     this.ncRecord.ncQtyInsp = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncQtyInsp;
@@ -720,6 +717,19 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.loadTraceBySerialGridData();
         this.loadTraceByLotGrid();
        
+    }
+
+    populateNewChildNcRecord(dispPn: string, dispPnSn: string): void {
+        this.populateInfoFromParentToChild(this.tipSharedService.angularDataService.nonconformSavedData.parentNcRecord);
+        this.ncRecord.ncsn = 0;
+        this.ncRecord.revision = 1;
+        this.ncRecord.ncStatus = 'NEW';
+        this.ncRecord.whoModified = this.userData.loginId;
+        this.ncRecord.ncnumber = this.ncType.typeCode + '-NEW';
+        this.ncRecord.ncType = this.ncType.typeCode;
+        this.ncRecord.modLinkTransactSn = 0;
+        this.ncRecord.ncPn = dispPn;
+        this.ncRecord.ncLineDCompSerialNum = dispPnSn;
     }
 
     populateInfoFromParentToChild(parentNcRecord) {
@@ -5740,7 +5750,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncRecord.ncFactoryCode = selectedRow.factoryCode;
                 this.locationFactoryWorkCenterChanged();
             }
-            this.updateSiteCode();
+            if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0)) {
+                this.lookUpPO();
+            } else {
+                this.updateSiteCode();
+            }
             this.loadPartNumberDetails(this.ncRecord.ncPn);
             this.dataModified();
         } else {
@@ -5786,7 +5800,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         this.ncRecord.ncFactoryCode = receiverData.factoryCode;
                         this.locationFactoryWorkCenterChanged();
                     }
-                    this.updateSiteCode();
+                    if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0)) {
+                        this.lookUpPO();
+                    } else {
+                        this.updateSiteCode();
+                    }
                     this.loadPartNumberDetails(this.ncRecord.ncPn);
                 }
             } );

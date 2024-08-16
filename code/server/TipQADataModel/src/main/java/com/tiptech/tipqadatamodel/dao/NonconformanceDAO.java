@@ -6824,7 +6824,7 @@ public class NonconformanceDAO extends BaseDAO {
         nonconform.setNcPn( (String)item[5] );
         nonconform.setNcSummary( (String)item[6] );
         nonconform.setNcPo( (String)item[7] );
-        nonconform.setNcLn( (Long)item[8] );
+        nonconform.setNcLn( isNull(item[8]) ? null :  ((BigDecimal)item[8]).longValue() );
         nonconform.setReleaseNum( isNull(item[9]) ? null :  ((BigDecimal)item[9]).longValue() );
         nonconform.setDateCheckedOut( (Date)item[10] );
         nonconform.setCheckedOutBy( (String)item[11] );
@@ -6866,26 +6866,5 @@ public class NonconformanceDAO extends BaseDAO {
         nonconform.setSupplierName( (String)item[47] );
         nonconform.setNcPnDesc( (String)item[48] );
         return nonconform;
-    }
-
-    public List<String> getAllowEditKeyTaskData(String loginId, String businessUnit) {
-        StringBuilder sql = new StringBuilder(2048);
-
-        sql.append("select ALLOW_EDIT_KEY_TASK_DATA from NC_PWADMIN where BUSINESS_UNIT = :businessUnit and SECURITY_GROUP in ");
-        sql.append(" (select Distinct AC_ID_SECGRP_REL.SECURITY_GROUP from AC_ID_SECGRP_REL ");
-        sql.append("left join AC_MODULE_ACCESS on AC_ID_SECGRP_REL.SECURITY_GROUP = AC_MODULE_ACCESS.SECURITY_GROUP ");
-        sql.append(" and AC_ID_SECGRP_REL.BUSINESS_UNIT = AC_MODULE_ACCESS.BUSINESS_UNIT ");
-        sql.append(" where AC_ID_SECGRP_REL.LOGINID = :loginId and AC_ID_SECGRP_REL.BUSINESS_UNIT = :businessUnit ");
-        sql.append(" and AC_MODULE_ACCESS.ACCESS_TYPE = 'E' and AC_MODULE_ACCESS.MODULE_TYPE = 'NC' )");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        
-        query.setParameter("loginId", loginId);
-        query.setParameter("businessUnit", businessUnit);
-
-        List<String> allowEditKeyTaskDataList = query.list();
-
-        return allowEditKeyTaskDataList;
     }
 }
