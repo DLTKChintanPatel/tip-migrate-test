@@ -22,7 +22,7 @@ import {FormsModule} from "@angular/forms";
     SnProcessReportTypeBodyAndClosingModule
   ],
   declarations: [ SnProcessReportType ],
-  entryComponents: []
+  
 })
 class SnProcessReportTypeModule { }
 

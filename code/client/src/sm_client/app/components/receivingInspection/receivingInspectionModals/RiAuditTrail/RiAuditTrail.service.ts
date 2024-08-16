@@ -436,6 +436,12 @@ export class RiAuditTrailService {
             "dataField": 'hostOrganization',
             "caption":   lang['HOST_ORGANIZATION']
         },
+        {
+            "alignment": 'center',
+            "dataField": 'receiptNum',
+            "dataType":  'string',
+            "caption":   lang["RECEIPT_NUMBER"]
+        }
         ];
         return columns;
     }

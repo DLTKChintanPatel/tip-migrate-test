@@ -26,7 +26,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ CostWorkType ],
-  entryComponents: []
+  
 })
 class CostWorkTypeModule { }
 

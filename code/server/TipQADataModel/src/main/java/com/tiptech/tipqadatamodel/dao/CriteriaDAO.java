@@ -2759,7 +2759,7 @@ public class CriteriaDAO extends BaseDAO{
         CriteriaQuery<IpProcessToCritExt> criteria = builder.createQuery(IpProcessToCritExt.class);
         Root<IpProcessToCritExt> root = criteria.from(IpProcessToCritExt.class);
         List<Predicate> predicates = new ArrayList<>();
-        predicates.add(builder.equal(root.get("ipProcessToCritPk"), ipProcessToCritPk));
+        predicates.add(builder.equal(root.get("ipProcessToCritExtId").get("ipProcessToCritPk"), ipProcessToCritPk));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<IpProcessToCritExt> response = session.createQuery(criteria).getResultList();

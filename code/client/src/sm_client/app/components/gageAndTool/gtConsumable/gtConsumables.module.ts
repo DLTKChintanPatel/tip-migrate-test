@@ -13,7 +13,7 @@ import { ViewConsumableTransactionsModule } from "./viewConsumableTransactions/v
     ConsumableInventoryModule,
     ViewConsumableTransactionsModule,
   ],
-  entryComponents: []
+  
 })
 class GtConsumablesModule { }
 

@@ -10,7 +10,7 @@ import { RiSelectSI } from "./riSelectSI.component";
     GridModule
 ],
   declarations: [RiSelectSI],
-  entryComponents: [],
+  
   exports:[RiSelectSI]
 })
 export class RiSelectSIModule { }

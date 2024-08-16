@@ -22,7 +22,7 @@ import { tcSessionVariablesState } from "./tcSessionVariables.state";
       }),
   ],
   declarations: [ TcSessionVariables ],
-  entryComponents: []
+  
 })
 class TcSessionVariablesModule { }
 

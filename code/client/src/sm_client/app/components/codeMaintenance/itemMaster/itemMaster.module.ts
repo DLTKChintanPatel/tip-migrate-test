@@ -45,7 +45,7 @@ import {TipInfoDrilldownModule} from "../../common/tipInfoDrilldown/tipInfoDrill
         TipInfoDrilldownModule,
     ],
     declarations: [ItemMaster],
-    entryComponents: [],
+    
 })
 class ItemMasterModule {
 }
