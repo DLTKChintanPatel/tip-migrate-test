@@ -40,29 +40,6 @@ public class GSamplePlanDAO extends BaseDAO{
     private SessionFactory sessionFactory;
 
     @Transactional
-    public List<GSamplePlans> getSamplePlanList(String businessUnit, String module) {
-        Session session = sessionFactory.getCurrentSession();
-        return getSamplePlanList(session, businessUnit, module);
-    }
-
-    public List<GSamplePlans> getSamplePlanList(Session session, String businessUnit, String module) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        List<GroupQueryCondition> groupConditionList = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        if("IR".equals(module)) {
-            groupConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
-            groupConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "samplForIpTrace", "T"));
-            groupConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "samplForRiTrace", "T"));
-        } else if("IP".equals(module)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "samplForIpTrace", "T"));
-        } else if("RI".equals(module)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "samplForRiTrace", "T"));
-        }
-
-        return queryList(GSamplePlans.class, conditions, session, null, groupConditionList);
-    }
-
-    @Transactional
     public List<GSamplePlans> getSamplePlanList(List<String> businessUnitList, String module) {
         Session session = sessionFactory.getCurrentSession();
         return getSamplePlanList(session, businessUnitList, module);
