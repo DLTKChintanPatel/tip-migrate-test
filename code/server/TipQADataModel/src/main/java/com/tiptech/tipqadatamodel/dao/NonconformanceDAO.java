@@ -6824,7 +6824,7 @@ public class NonconformanceDAO extends BaseDAO {
         nonconform.setNcPn( (String)item[5] );
         nonconform.setNcSummary( (String)item[6] );
         nonconform.setNcPo( (String)item[7] );
-        nonconform.setNcLn( (Long)item[8] );
+        nonconform.setNcLn( isNull(item[8]) ? null :  ((BigDecimal)item[8]).longValue() );
         nonconform.setReleaseNum( isNull(item[9]) ? null :  ((BigDecimal)item[9]).longValue() );
         nonconform.setDateCheckedOut( (Date)item[10] );
         nonconform.setCheckedOutBy( (String)item[11] );
