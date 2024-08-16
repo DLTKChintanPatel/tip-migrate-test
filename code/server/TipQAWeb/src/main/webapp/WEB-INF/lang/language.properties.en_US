@@ -11902,3 +11902,7 @@ ALLOW_EDIT_OF_TASK_PLANNING_DISPOSITION_TASK_INSTRUCTIONS=Allow edit of Task Pla
 WORK_ORDER_TRACEABILITY_NOT_MATCHED_WITH_BASE_NC_TRACEABILITY=The selected work order's traceability does not match the base Nonconformance traceability therefore it can be not be added.
 RI_CRIT_EXIST = A duplicate active or inactive Criteria record with a matching header already exists in the database.
 NO_SUPERVISED_USER_BY_ID = There are no users currently supervised by login ID %1%
+SEND_EMAIL_WHEN_APPROVAL_INITIATED_AT_STATUS_WAITING=Send Email when Approval is initiated at a status of Waiting
+ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION=Activate Parallel Email Approval Notification
+MFG_PLAN_NOTIFICATION_TEMPLATE=Manufacturing Plan Notification Template
+WORK_ORDER_NOTIFICATION_TEMPLATE=Work Order Notification Template
