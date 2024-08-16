@@ -113,8 +113,12 @@ BEGIN
         END || 
         'JOIN ' || grpTable || ' grp 
             ON grp.ATTACHMENT_GRP = src.' || attchmentGrpColumn || ' 
-                AND grp.BUSINESS_UNIT = src.BUSINESS_UNIT 
-                AND grp.R_STATUS = ''A'' 
+                AND ' || 
+                CASE 
+                    WHEN sourceTable = 'G_SETUP' THEN 'grp.BUSINESS_UNIT = ''???'' '
+                    ELSE 'grp.BUSINESS_UNIT = src.BUSINESS_UNIT '
+                END || 
+                'AND grp.R_STATUS = ''A'' 
         JOIN ' || critTable || ' crit 
             ON crit.AT_SN = grp.AT_SN 
                 AND crit.AT_REV = grp.AT_REV 
@@ -148,7 +152,7 @@ BEGIN
                 OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION) 
         VALUES (source.AT_SN, source.ATTACHMENT_GRP, source.BUSINESS_UNIT, source.DMSN_BUSINESS_UNIT, 
                 ''' || attachmentModule || ''', ''' || whereUsedModule || ''', ''' || attachBarName || ''', 
-                source.DMSN, source.STORE_DOC, NVL(source.DATE_REVISED, SYSDATE), NVL(source.REVISED_BY, ''N/A''), 
+                source.DMSN, source.STORE_DOC, NVL(source.DATE_REVISED, SYSDATE), NVL(source.REVISED_BY, ''system''), 
                 source.PART_ASSET_NUM, source.CRIT_TASK_SERIAL, source.PARAM_TYPE_CODE, source.SEQ_SUPP_NUM, 
                 source.OPERATION_CODE, source.PLAN_NUMBER, source.PLAN_REVISION) 
         WHERE source.ROW_NUM = 1
@@ -1888,17 +1892,16 @@ BEGIN
                 seqSuppNumColumn => 'MOTD_TITLE'
             );
 
-            -- TODO: G_SETUP table has no BUSINESS_UNIT column
             -- AC > Global Product Parameters > Comments
-            -- backfillDmWhereUsed(
-            --     attachmentModule => 'AC', 
-            --     whereUsedModule => 'AC', 
-            --     attachBarName => 'Global Comments', 
-            --     sourceTable => 'G_SETUP', 
-            --     attchmentGrpColumn => 'ATTACHMENT_GRP', 
-            --     dateRevisedColumn => 'REVISION_DATE', 
-            --     revisedByColumn => 'REVISED_BY'
-            -- );
+            backfillDmWhereUsed(
+                attachmentModule => 'AC', 
+                whereUsedModule => 'AC', 
+                attachBarName => 'Global Comments', 
+                sourceTable => 'G_SETUP', 
+                attchmentGrpColumn => 'ATTACHMENT_GRP', 
+                dateRevisedColumn => 'REVISION_DATE', 
+                revisedByColumn => 'REVISED_BY'
+            );
 
             -- AC > Business Units > Home Screen Comments
             backfillDmWhereUsed(
