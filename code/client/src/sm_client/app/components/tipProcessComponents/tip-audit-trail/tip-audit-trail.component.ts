@@ -16,6 +16,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
   attachmentSettings?: TipAttachmentSettings;
   memoText?: string;
@@ -41,7 +42,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   auditTrailMemoAttach: AuditMemoAttach[][];
   auditTrailModule: string;
   currentResultRemarkMemoText: string;
-  auditCustomElementListByAuditIndex: Map<number, any> = new Map();
+  auditCustomElementListByAuditIndex: Map<number, TipQaUiElement[]> = new Map();
   userData: any;
   moduleAuditTablesMapper: any = {
     "NC": [ "NonconformHist", "NclineHist", "NclineDHist", "NclineCHist", "NclineClsHist" ]
@@ -113,8 +114,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       this.initAuditTrailMemoAttach();
       this.currentResultRemarkMemoText = "";
       this.editReversalCommentMemoText = "";
-      setTimeout(() => {
-      }, 0);
+      this.auditCustomElementListByAuditIndex.clear();
     });
   }
   closeAuditTrail() {
@@ -395,7 +395,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       } );
   }
 
-  showAuditDataSegment (auditCustomElementListByAuditIndex) {
+  showAuditDataSegment (auditCustomElementListByAuditIndex: Map<number, TipQaUiElement[]>) {
     this.auditCustomElementListByAuditIndex = auditCustomElementListByAuditIndex;
   }
   

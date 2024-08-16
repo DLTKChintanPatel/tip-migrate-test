@@ -134,7 +134,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 	reportTypeDisable: boolean = false;
 	processReport: ProcessReportType;
 	auditCustomElementListByScreenName: Map<string, TipQaUiElement[]> = new Map();
-    auditCustomElementListByAuditIndex: Map<number, any> = new Map();
+    auditCustomElementListByAuditIndex: Map<number, TipQaUiElement[]> = new Map();
     ncProcessReport: NcProcessReport;
     showSqlDisable: boolean;
     doExtendChecks: boolean;
@@ -2531,6 +2531,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     showNcAuditTrails(): void {
         this.auditCustomElementListByScreenName.clear();
+        this.auditCustomElementListByAuditIndex.clear();
         this.loadAuditCustomElements().then(() => {
             this.auditTrailComponent.loadComponent()
                 .then(element => {
