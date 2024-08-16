@@ -399,7 +399,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     this.auditCustomElementListByAuditIndex = auditCustomElementListByAuditIndex;
   }
   
-  getCustomElementList(index) {
+  getCustomElementList(index: number) {
     return this.auditCustomElementListByAuditIndex.get(index);
   }
 }
