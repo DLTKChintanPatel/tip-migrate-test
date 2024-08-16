@@ -281,7 +281,7 @@ export  class ReceivingInspectionCriteriaService {
                         cellElement.addClass('tip-red-background');
                     }
                 } else {
-                    container.addClass('tip-gray-background');
+                    cellElement.addClass('tip-gray-background');
                 }
                 
             }),
