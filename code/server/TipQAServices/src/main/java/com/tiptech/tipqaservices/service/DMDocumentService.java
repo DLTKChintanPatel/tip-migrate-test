@@ -4022,8 +4022,7 @@ public class DMDocumentService {
 
     public DmWhereUsedResponseDTO getDmWhereUsedList(DmDocumentManagementRequestDTO req) {
         DmWhereUsedResponseDTO response = new DmWhereUsedResponseDTO();
-        List<String> buList = businessUnitService.getChildOrParentChildBuList(req.getBusinessUnit());
-        List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(buList, req.getDmsn());
+        List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(req.getBusinessUnit(), req.getDmsn());
         response.setDmWhereUsedList(dmWhereUsedList);
         return response;
     }
@@ -4082,6 +4081,7 @@ public class DMDocumentService {
                 if(dmWhereUsed.getBusinessUnit().equals("???")) {
                     dmWhereUsed.setBusinessUnit(businessUnit);
                 }
+                dmWhereUsed.setOriginatingBusinessUnit(att.getDmsnBusinessUnit());
                 attachmentsDAO.saveOrUpdate(session, dmWhereUsed);
             }
         }
