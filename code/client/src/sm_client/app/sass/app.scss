@@ -4337,8 +4337,8 @@ input[type=checkbox], input[type=radio] {
 }
 
 @font-face {
-  font-family: 'Unifont';
-  src: url('../../fonts/unifont-15.1.01.otf') format('opentype');
+  font-family: 'SourceHanSans';
+  src: url('../../fonts/SourceHanSans-Regular.ttf') format('ttf');
 }
 
 //.form-group {
@@ -4862,11 +4862,11 @@ div.camera-modal > div.modal-dialog {
 }
 
 .dx-htmleditor-content {  
-  font-family: Unifont;  
+  font-family: SourceHanSans;  
 }
 
 .note-editable { 
-  font-family: 'Unifont' !important;
+  font-family: 'SourceHanSans' !important;
 }
 
 .customElementInputBox {
