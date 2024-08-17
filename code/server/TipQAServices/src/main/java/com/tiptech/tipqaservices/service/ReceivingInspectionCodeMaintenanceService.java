@@ -342,7 +342,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         response.setClassCodeList(gClassCodeDAO.getClassCodeList(businessUnitList));
         response.setDefectLocationList(defectLocationDAO.getDefectLocations("RI", businessUnitList));
         response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(userInfo.getBusinessUnit(),"",""));
-        response.setMethodList(gSamplePlanDAO.getSamplePlanList(userInfo.getBusinessUnit(), "RI"));
+        response.setMethodList(gSamplePlanDAO.getSamplePlanList(businessUnitList, "RI"));
         response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", "RI","T", businessUnitList));
         return response;
     }

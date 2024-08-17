@@ -28,8 +28,8 @@ public class DmWhereUsed extends DomainBase {
     private String critTaskSerial;
     private String paramTypeCode;
     private String attachBarName;
-
     private String seqSuppNum;
+    private String originatingBusinessUnit;
 
     public long getDmWhereUsedPk() {
         return dmWhereUsedPk;
@@ -165,5 +165,13 @@ public class DmWhereUsed extends DomainBase {
 
     public void setSeqSuppNum(String seqSuppNum) {
         this.seqSuppNum = seqSuppNum;
+    }
+
+    public String getOriginatingBusinessUnit() {
+        return originatingBusinessUnit;
+    }
+
+    public void setOriginatingBusinessUnit(String originatingBusinessUnit) {
+        this.originatingBusinessUnit = originatingBusinessUnit;
     }
 }
