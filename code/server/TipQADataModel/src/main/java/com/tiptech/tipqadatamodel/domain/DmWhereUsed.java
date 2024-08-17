@@ -27,6 +27,7 @@ public class DmWhereUsed extends DomainBase {
     private String paramTypeCode;
     private String attachBarName;
     private String seqSuppNum;
+    private String originatingBusinessUnit;
     private String whereUsedModule;
 
     public long getDmWhereUsedPk() {
@@ -163,6 +164,14 @@ public class DmWhereUsed extends DomainBase {
 
     public void setSeqSuppNum(String seqSuppNum) {
         this.seqSuppNum = seqSuppNum;
+    }
+
+    public String getOriginatingBusinessUnit() {
+        return originatingBusinessUnit;
+    }
+
+    public void setOriginatingBusinessUnit(String originatingBusinessUnit) {
+        this.originatingBusinessUnit = originatingBusinessUnit;
     }
 
     public String getWhereUsedModule() {

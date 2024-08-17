@@ -5371,7 +5371,7 @@ public class InspectionService {
         response.setClassCodeList(gClassCodeDAO.getClassCodeList(businessUnitList));
         response.setDefectLocationList(defectLocationDAO.getDefectLocations(appliesToModule, businessUnitList));
         response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(userInfo.getBusinessUnit(),"",""));
-        response.setMethodList(gSamplePlanDAO.getSamplePlanList(userInfo.getBusinessUnit(), appliesToModule));
+        response.setMethodList(gSamplePlanDAO.getSamplePlanList(businessUnitList, appliesToModule));
         response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", appliesToModule,"T", businessUnitList));
         response.setAutoInspectionList(gAutoLevelDAO.getAutoLevelsList(userInfo.getBusinessUnit()));
         return response;
@@ -6045,7 +6045,7 @@ public class InspectionService {
         response.setClassCodeList(gClassCodeDAO.getClassCodeList(businessUnitList));
         response.setDefectLocationList(defectLocationDAO.getDefectLocations("IP", businessUnitList));
         response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(userInfo.getBusinessUnit(),"",""));
-        response.setMethodList(gSamplePlanDAO.getSamplePlanList(userInfo.getBusinessUnit(), "IP"));
+        response.setMethodList(gSamplePlanDAO.getSamplePlanList(businessUnitList, "IP"));
         response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", "IP","T", businessUnitList));
         return response;
     }

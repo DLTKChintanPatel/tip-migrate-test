@@ -11892,3 +11892,5 @@ RI_CRIT_EXIST = A duplicate active or inactive Criteria record with a matching h
 ALLOW_EDIT_OF_TASK_PLANNING_DISPOSITION_TASK_INSTRUCTIONS=Allow edit of Task Planning Disposition Task Instructions
 NO_SUPERVISED_USER_BY_ID = There are no users currently supervised by login ID %1%
 PASS_FAIL_ATTRIBUTE=Attribute Pass/Fail
+FIND_PERSONNEL_ID_W_NO_LOGIN_ID_ASSOCIATION=Find Personnel IDs with No login ID Association
+ASSET_NUMBER_IS_DUE_FOR_CAL_AND_OR_PM=The Asset Number entered is due for Calibration and/or Preventive Maintenance.

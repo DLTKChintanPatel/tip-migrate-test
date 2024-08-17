@@ -97,6 +97,12 @@ export class DmWhereUsedService {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']
+            },
+            {
+				"id":        'dmWhereUsedGrid14',
+                "alignment": 'center',
+                "dataField": 'originatingBusinessUnit',
+                "caption":   lang['ORIGINATING_BUSINESS_UNIT']
             }
         ];
         return columns;

@@ -74,10 +74,14 @@
                 <comment>Name of the attachment bar on which attachment is added.</comment>
             </column>
         </property>
-
         <property name="seqSuppNum" type="string">
             <column length="30" name="SEQ_SUPP_NUM">
                 <comment>Module Sn or Supplier Number.</comment>
+            </column>
+        </property>
+        <property name="originatingBusinessUnit" type="string">
+            <column name="ORIGINATING_BUSINESS_UNIT" length="3">
+                <comment>DM record's Business Unit</comment>
             </column>
         </property>
         <property name="whereUsedModule" type="string">
