@@ -274,7 +274,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
         params.allowViewRecordsInpectedByOthers = (this.domain.riPwAdmin.allowViewEditInspections === 'T');
 
-        if (!(params.showTrace && params.showTrace == true) && this.addCol.showTraceQueryTab.val == true) {
+        if (!params.showTrace && this.addCol.showTraceQueryTab.val == true) {
             params.showTrace = true;
         }
 
