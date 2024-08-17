@@ -537,7 +537,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             //Need to check this.selectedRows == e.data because onEditingStart start called every row if boolean column exist in grid
-            if (this.gridInstance && (this.selectedRows == e.data)) {
+            if (this.gridInstance && (this.selectedRows.amResult.amResultPk == e.data.amResult.amResultPk)) {
                 let rowData = e.data;
                 this.hasRequiredSkill = true;
                 if (rowData.amResult.skillLevel) {
@@ -3199,6 +3199,11 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         }
     }
 
+    onScoreValueInput(e): void {
+        this.updatedScoreValue = e.component._parsedValue;
+        this.recChanged();
+    }
+
     setAuditReadOnlyWhenApproved() {
         this.gridCanEdit = false;
         this.auditorsRemarksAttachSettings.isViewOnly = true;
@@ -3238,15 +3243,5 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.setGridConfigForCriteriaGrid();
         this.loadCustomElements();
        
-    }
-
-    onScoreValueInput(e, options) {
-        this.updatedScoreValue = e.component._parsedValue;
-        this.recChanged();
-    }
-
-    onScoreValueChanged(e, options): void {
-        options.setValue(e.value);
-        this.updatedScoreValue = null;
     }
 }
