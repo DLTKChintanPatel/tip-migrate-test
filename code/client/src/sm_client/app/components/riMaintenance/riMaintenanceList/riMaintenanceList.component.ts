@@ -135,7 +135,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
             //TFS-2180483 As RI Maintenance is admin screen we don't want to filter RI records based on log in id 
             params.allowViewRecordsInpectedByOthers = true;
 
-            if (!(params.showTrace && params.showTrace == true) && this.addCol.showTraceQueryTab.val == true) {
+            if (!params.showTrace && this.addCol.showTraceQueryTab.val == true) {
                 params.showTrace = true;
             }
             
