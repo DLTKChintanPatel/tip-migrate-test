@@ -118,6 +118,10 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             "display": 'SHOW_TRACE',
             "val":     false
         };
+        this.addCol.showTraceQueryTab = {
+            "display": 'SHOW_TRACE',
+            "val":     false
+        };
 
         this.queryArg = {
             "queryType":    'RI',
@@ -269,6 +273,10 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         }
 
         params.allowViewRecordsInpectedByOthers = (this.domain.riPwAdmin.allowViewEditInspections === 'T');
+
+        if (!(params.showTrace && params.showTrace == true) && this.addCol.showTraceQueryTab.val == true) {
+            params.showTrace = true;
+        }
 
         this.savedQuery = lodash.cloneDeep(params);
         this.loadRIListGrid(params);
