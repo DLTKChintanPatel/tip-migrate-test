@@ -1478,6 +1478,7 @@ public class DashboardService {
         List<AcIdsBum> acIdsBums = accessControlDAO.getAcidsBum(logins);
         
         List<DashboardActionCountDTO> result = new ArrayList<>();
+        instantiateDtoForAllBuAndLogin(acIdsBums, result);
         
         if(logins != null && !logins.isEmpty()) {
             Map<String,Map<String,Integer>> mapMap;
@@ -1817,6 +1818,10 @@ public class DashboardService {
         
         response.setDashboardAssignedToCountList(result);
         return response;
+    }
+
+    private void instantiateDtoForAllBuAndLogin (List<AcIdsBum> acIdsBums, List<DashboardActionCountDTO> resList) {
+        acIdsBums.forEach(acIdsBum -> getDACDTO(acIdsBum.getBusinessUnit(), acIdsBum.getLoginid(), resList));
     }
 
     public DashboardTrendDataListResponseDTO getDashboardTrendData(DashboardCountRequestDTO request) {
