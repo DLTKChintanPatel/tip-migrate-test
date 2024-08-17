@@ -339,7 +339,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                             let font = span.style.fontFamily;
                             font = font ? font.replace("\"", "").replace("'", "") : null;
                             if (font) {
-                                span.style.fontFamily = "Unifont";
+                                span.style.fontFamily = "SourceHanSans";
                             }
                         });
                     }
