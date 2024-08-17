@@ -1248,6 +1248,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     /**Set screen in view only mode */
     setScreenViewOnly() {
         this.gridCanEdit = false;
+        this.setGridConfigForCriteriaGrid();
         this.domain.isAuditReadOnly = true;
         this.auditorsRemarksAttachSettings.isViewOnly = true;
         $("#2").attr('contenteditable', `${false}`);
