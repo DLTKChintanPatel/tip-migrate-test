@@ -7440,6 +7440,36 @@ public class InterfaceToTipQaDataService {
         return shouldSkip;
     }
 
+    private boolean validateLotQtyForSerializedOrTraceableReceiver(StgReceiver stgReceiver, List<StgSerialNum> stgSerialNums, InterfaceAgentLogDTO interfaceAgentLogDTO) {
+        Long receivedQuantity;
+        if("T".equals(stgReceiver.getIsSerialized())){
+            receivedQuantity = stgSerialNums.stream().mapToLong(s -> s.getQuantity().longValue()).sum();
+        } else if("T".equals(stgReceiver.getIsTraceableControlled())) {
+            receivedQuantity = stgSerialNums.stream()
+                    .filter(s -> !isNullorEmpty(s.getDateCode())
+                            || !isNullorEmpty(s.getLotCode())
+                            || !isNullorEmpty(s.getHeatCode())
+                            || !isNullorEmpty(s.getTraceCode())
+                            || !isNull(s.getShelfLifeExpire()))
+                    .mapToLong(s -> s.getQuantity().longValue()).sum();
+        } else {
+            return true;
+        }
+
+        if(receivedQuantity.equals(stgReceiver.getLotQty().longValue())){
+            return true;
+        } else {
+            agentLog.addNextAgentLog(
+                    interfaceAgentLogDTO.getAgentInfo(),
+                    interfaceAgentLogDTO.getLogId(),
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                    "Not all traceable records are available to process the parent, skipping receipt " + stgReceiver.getReceiverNum() + " this run.",
+                    interfaceAgentLogDTO.getLogs()
+            );
+            return false;
+        }
+    }
+
     private void updateTraceableTransactions(StgReceiver receiver, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
 
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
@@ -7453,6 +7483,10 @@ public class InterfaceToTipQaDataService {
         List<RiTransactDTO> oldList = receivingDAO.getOldRiTransactList(receiver.getReceiverNum(), businessUnits);
         List<StgSerialNum> stgSerialNums = stgSerialNumDAO.getSerialNumList(receiver.getReceiverNum(), businessUnit);
         String uniqueIdentifier = "";
+
+        if(!validateLotQtyForSerializedOrTraceableReceiver(receiver, stgSerialNums, interfaceAgentLogDTO)) {
+            return;
+        }
 
         for (StgSerialNum stgSerialNum : stgSerialNums) {
             uniqueIdentifier = "Serial Number - Reciever Num: " + stgSerialNum.getReceiverNum() + ", Serial Number: " + stgSerialNum;
