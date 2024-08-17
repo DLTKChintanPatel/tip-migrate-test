@@ -1282,6 +1282,27 @@ public class ReceivingInspectionService {
         dto.setSelectAs("RI_TRANSACT_SN");
         dto.setDisplayKey("RI_TRANSACT_SN");
         selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.CUSTOM1");
+        dto.setSelectAs("CUSTOM1");
+        dto.setDisplayKey("CUSTOM1_LABEL");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.CUSTOM2");
+        dto.setSelectAs("CUSTOM2");
+        dto.setDisplayKey("CUSTOM2_LABEL");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.CUSTOM3");
+        dto.setSelectAs("CUSTOM3");
+        dto.setDisplayKey("CUSTOM3_LABEL");
+        selects.add(i, dto);
     }
 
     private void addShowTraceJoins(QueryOptionsDTO qOptions) {
