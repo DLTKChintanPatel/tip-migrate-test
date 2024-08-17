@@ -262,7 +262,7 @@ export  class ReceivingInspectionCriteriaService {
             "alignment":    'center',
             "minWidth":     100,
             "dataField":    'attribute',
-            "caption":      lang['PASS_FAIL'],
+            "caption":      lang['PASS_FAIL_ATTRIBUTE'],
             "lookup": {
                 "dataSource": [
                     { "key": 'PASS', "value": 'PASS' },
@@ -280,6 +280,8 @@ export  class ReceivingInspectionCriteriaService {
                     } else if (options.data.attribute == 'FAIL') {
                         cellElement.addClass('tip-red-background');
                     }
+                } else {
+                    cellElement.addClass('tip-gray-background');
                 }
                 
             }),
