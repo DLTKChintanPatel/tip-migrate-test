@@ -1221,6 +1221,10 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         let field: QueryFieldType = id >= 0 ? this.getColumnById(opId) : this.getQuickColumnById(opId);
         let ogName: string = field.qOpGroupName;
         $log.info("ogName: " + ogName);
+
+        if (this.isTraceableElement(field.name)) {
+            lodash.set(this, "queryBuilderConfig.addCol.showTraceQueryTab.val", true);
+        }
         
         let opElement: TipQaUiElement = this.lookUpUIElementById.get(id + 1);
         opElement.dropdownselection = "op" + ogName;

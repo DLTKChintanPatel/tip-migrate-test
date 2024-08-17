@@ -20,7 +20,7 @@ import { getRestrictSupplierParamInfoObj, getVariMessage } from '../utils/tipUti
 import { firstValueFrom } from '../utils/observableUtils';
 import { LoadLayoutRequestDTO } from '../common/dataservice/dto/loadLayoutRequestDTO.model';
 import { SaveLayoutRequestDTO } from '../common/dataservice/dto/saveLayoutRequestDTO.model';
-import { SupplierRestrictionObj } from '../types/tipBasicTypes';
+import { SupplierRestrictionObj, TraceableElements } from '../types/tipBasicTypes';
 import { map } from 'rxjs/operators';
 import { InterfaceProfileRequestDTO } from '../common/dataservice/dto/interfaceProfileRequestDTO.model';
 import { InterfaceProfileListResponseDTO } from '../common/dataservice/dto/interfaceProfileListResponseDTO.model';
@@ -1988,6 +1988,15 @@ class BaseComponentController {
             topicSubscribers.push({topic, scope});
             notificationService.subscribe(topic, scope);
         }
+    }
+
+    isTraceableElement(element: string): boolean {
+        if (element == TraceableElements.SERIAL_NUMBER || element == TraceableElements.HEAT_CODE || element == TraceableElements.TRACE_CODE
+            || element == TraceableElements.LOT_CODE || element == TraceableElements.DATE_CODE) {
+            return true;
+        }
+
+        return false;
     }
 }
 

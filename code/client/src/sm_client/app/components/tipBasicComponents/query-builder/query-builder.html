@@ -176,6 +176,11 @@
                         <dx-check-box id='query-builderCheckbox8' [(value)]="queryBuilderConfig.addCol.activeNullOption.val" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
                         <label>{{lang[queryBuilderConfig.addCol.activeNullOption.label]}}</label>    
                     </div>
+                    <div style="display:inline-block" *ngIf="queryBuilderConfig?.addCol?.showTraceQueryTab?.display">
+                        <input id="cb2" type="checkbox" [(ngModel)]="queryBuilderConfig.addCol.showTraceQueryTab.val" 
+                            [disabled]="queryBuilderConfig?.addCol?.showLine && !queryBuilderConfig.addCol.showLine.val" />
+                        <label for="cb2">{{lang[queryBuilderConfig.addCol.showTraceQueryTab.display]}}</label>
+                    </div>
                 </div>
             </div>
             <!-- List of saved queries -->
