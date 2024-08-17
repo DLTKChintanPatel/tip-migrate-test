@@ -2425,14 +2425,12 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                                 "originatingWorkOrder": this.ncRecord.workOrder
                             };
                             this.ncData.ncRecord = newNcRecord;
-                            if (this.ncLineItem.dispPn) {
-                                this.ncData.ncPn = this.ncLineItem.dispPn;
-                                this.ncData.ncRecord.ncPn = this.ncLineItem.dispPn;
-                            }
-                            if (this.ncLineItem.dispPnSn) {
-                                this.ncData.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
-                                this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
-                            }
+
+                            this.ncData.ncPn = this.ncLineItem.dispPn;
+                            this.ncData.ncRecord.ncPn = this.ncLineItem.dispPn;
+                            this.ncData.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+                            this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+                            
                             this.loadPartNumberDetails(this.ncData.ncRecord).then(() => {
                                 this.domain.setNcData(this.ncData);
                                 this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
