@@ -59,6 +59,7 @@ import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/fin
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { isTraceableElement } from 'src/sm_client/app/utils/tipUtils';
 
 
 @Component({
@@ -1222,7 +1223,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         let ogName: string = field.qOpGroupName;
         $log.info("ogName: " + ogName);
 
-        if (this.isTraceableElement(field.name)) {
+        if (isTraceableElement(field.name)) {
             lodash.set(this, "queryBuilderConfig.addCol.showTraceQueryTab.val", true);
         }
         
