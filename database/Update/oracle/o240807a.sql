@@ -11,6 +11,8 @@
             - Backfill the DM_WHERE_USED table.
 */
 
+SET DEFINE OFF;
+
 -- Create the procedure to backfill the DM_WHERE_USED table
 CREATE OR REPLACE PROCEDURE backfillDmWhereUsed(
     attachmentModule NVARCHAR2,
