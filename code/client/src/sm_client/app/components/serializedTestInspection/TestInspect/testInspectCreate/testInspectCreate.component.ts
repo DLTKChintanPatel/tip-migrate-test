@@ -237,7 +237,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     ngOnInit(): void {
         super.onInit();
-        this.stateParams = this.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.shopDataDisabled = false;
         this.isOperationFail = false;
         this.inspectionQuantity = 0;
