@@ -124,6 +124,11 @@
             </div>
         </ng-container>
     </ng-container>
+    <dxo-load-panel
+        [text]="gridConfig.loadPanel.text"
+        [showIndicator]="gridConfig.loadPanel.showIndicator"
+        [showPane]="gridConfig.loadPanel.showPane">
+  </dxo-load-panel>
 </dx-data-grid>
 
 <div id="{{gridContainer}}recordNumInfo" class="recordNumInfoSelector" style="display:none" *ngIf="lang">
