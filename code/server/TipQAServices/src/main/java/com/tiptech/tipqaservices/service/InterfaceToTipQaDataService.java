@@ -11194,6 +11194,10 @@ stgSpecificCriteria.getSiteCode() : null,
     }
 
     private boolean validateLotQtyForSerializedOrTraceableReceiver(StgReceiver stgReceiver, String businessUnit) {
+        if(isNull(stgReceiver.getLotQty()) || stgReceiver.getLotQty().compareTo(BigDecimal.ZERO) == 0) {
+            return true;
+        }
+
         Long receivedQuantity;
         List<StgSerialNum> stgSerialNums;
 
