@@ -2592,6 +2592,10 @@ public class SupplierMasterService {
                 BeanUtils.copyProperties(request, requestDTO);
                 requestDTO.setVnumber(vendor.getVNumber());
                 ReportResponseDTO responsePdf = this.fillSupplierMasterReport(compiledReportFilePath, requestDTO);
+                if (gVendorList.size() == 1) {
+                    response = responsePdf;
+                    return response;
+                }
                 String insideFolderName = responsePdf.getFilename().replace(".pdf", "");
                 File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
                 if (insideFolder.mkdir()) {
