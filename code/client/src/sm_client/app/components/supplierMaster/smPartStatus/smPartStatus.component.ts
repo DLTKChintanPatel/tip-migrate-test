@@ -655,8 +655,9 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                         this.showMessageBox(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else if(!isNullOrUndefined(data.resultList) && data.resultList.length > 0){
                         this.dmDocumentGridData = data.resultList;
-                    }
-                    resolve();
+                        resolve();
+                    } 
+                    reject();
                 });
             } else {
                 reject();
