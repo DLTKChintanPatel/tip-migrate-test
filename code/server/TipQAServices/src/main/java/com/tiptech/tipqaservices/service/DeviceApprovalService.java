@@ -877,6 +877,7 @@ public class DeviceApprovalService {
         for(DeviceApprovalIpRecordDTO inspection : inspectionList) {
             sbMsg.setLength(0);
             foundException = false;
+            String inpectionCompletedDate = denull(formatDateTime(inspection.getDateCompleted()));
 
             if(!inspection.getMrpStatus().equalsIgnoreCase("A")) {
                 if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptIpdis()) || snSetup.getPvtDvaprSerialNoAcptIpdis().equals("T")) { //Check Serial if "Prevent Device Approval for Serial Number without Accept IP Disposition" is on, else do not
@@ -904,9 +905,9 @@ public class DeviceApprovalService {
                         .append("  Heat Code: ")
                         .append(denull(inspection.getHeatCode()))
                         .append("  Date Completed: ")
-                        .append(denull(formatDateTime(inspection.getDateCompleted())))
+                        .append(inpectionCompletedDate)
                         .append("  Completed By: ")
-                        .append(denull(inspection.getInspBy()));
+                        .append(isNullorEmpty(inpectionCompletedDate) ? "" : denull(inspection.getInspBy()));
                 resultList.add(sbMsg.toString());
             }
         }
