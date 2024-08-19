@@ -144,7 +144,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     ncCreationDone: boolean;
     operation: any;
     workOrder: any;
-    $stateParams: any;
+    stateParams: any;
     lastWorkOrder: any;
     lastPartNumber: any;
     validationWarningMessage: any;
@@ -237,6 +237,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     ngOnInit(): void {
         super.onInit();
+        this.stateParams = this.uiRouter.globals.params;
         this.shopDataDisabled = false;
         this.isOperationFail = false;
         this.inspectionQuantity = 0;
@@ -480,8 +481,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.updateDataGripdDefectCodeDropDown();
             this.tiBOMRefDesGridConfiguration = this.gettiBOMRefDesGridConfiguration();
             this.tiBOMPartRevGridConfiguration = this.gettiBOMPartRevGridConfiguration();
-            if (this.uiRouter.globals.current.name.includes("app.nonconformance") ||
-                this.uiRouter.globals.current.name.includes("app.testinspect.testinspectnccreate")) {
+            if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance") ||
+                this.tipSharedService.stateInfoService.getPreviousState().includes("app.testinspect.testinspectnccreate")) {
                 this.componentDetails = this.domain.currentTestInspection.componentDetails;
                 this.dataObject = this.domain.currentTestInspection.dataObject;
                 this.ncCreationDone = true;
@@ -489,9 +490,9 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 // this.isMultiple = this.domain.isMultiple;
                 this.workOrder = this.domain.workOrder;
 
-                if (!isNullOrUndefined(this.$stateParams.ncsn)
-                    && this.$stateParams.ncsn > 0) {
-                    this.dataObject.ncsn = this.$stateParams.ncsn;
+                if (!isNullOrUndefined(this.stateParams.ncsn)
+                    && this.stateParams.ncsn > 0) {
+                    this.dataObject.ncsn = this.stateParams.ncsn;
                     this.isAfterNcCreation = true;
                     this.doTestInspectComplete();
                 } else {
