@@ -1687,7 +1687,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
-                let warningMessage = this.vari[0].CANNOT_CLOSE_IP_AS_QTY_NC_IS_GREATER_THAN_ZERO;
+                let warningMessage = this.getVariMessage("CANNOT_CLOSE_IP_AS_QTY_NC_IS_GREATER_THAN_ZERO");
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
                 this.resetTraceableIpQuantitiesAndActionCode();
             }
