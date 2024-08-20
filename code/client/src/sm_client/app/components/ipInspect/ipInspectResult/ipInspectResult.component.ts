@@ -1167,12 +1167,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     AcceptAllTraceable () {
         $log.info( "AcceptAllTraceable" );
-        for ( var i = 0;i < this.ipInspectResultGridData.length;i++ ) {
-            if (this.ipInspectResultGridData[i].mrpStatus == "O") {
-                let qty = this.ipInspectResultGridData[i].quantity;
-                this.ipInspectResultGridData[i].mrpStatus = "A";
+        for(let ipInspectResult of this.ipInspectResultGridData) {
+            if (ipInspectResult.mrpStatus == "O") {
+                let qty = ipInspectResult.quantity;
+                ipInspectResult.mrpStatus = "A";
                 this.domain.inspectDetails.ipRec.qtyAccepted += qty;
-                this.acceptedIpTransactPkList.push(this.ipInspectResultGridData[i].ipTransactPk);
+                this.acceptedIpTransactPkList.push(ipInspectResult.ipTransactPk);
             }
         }
         this.calculateOpenQuantity();
