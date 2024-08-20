@@ -40,7 +40,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { IpTraceableHistoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipTraceableHistoryResponseDTO.model';
 import { MemoTextFindFormComponent, MemoTextFindFormResponse } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { Enums } from '../../common/enums-angular';
+import { Enums, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { INFO_DRILLDOWN_TYPE } from '../../common/enums-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -1684,6 +1684,10 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     let warningMessage = this.vari[0].ONE_OR_MORE_OPEN_NC_EXIST_IN_INSPECTION;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
+            } else {
+                let warningMessage = this.vari[0].CANNOT_CLOSE_IP_AS_QTY_NC_IS_GREATER_THAN_ZERO;
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
+                this.resetTraceableIpQuantitiesAndActionCode();
             }
         });
     }
