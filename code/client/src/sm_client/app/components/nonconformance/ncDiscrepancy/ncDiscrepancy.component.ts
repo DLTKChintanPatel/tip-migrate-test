@@ -1997,7 +1997,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         });
     }
 
-    saveData (cleanup: boolean = false, doValidateBOM: boolean = true, notUpdateViews: boolean = false): Promise<void> {
+    saveData (cleanup: boolean = false, doValidateBOM: boolean = true, notUpdateViews: boolean = false, shouldCheckAutoDisplay?: boolean): Promise<void> {
         let resolveFunc;
         let finalPromise = new Promise<void>(resolve => resolveFunc = resolve);
         if (this.ncRecord.ncsn > 0) {
@@ -2127,6 +2127,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                         this.addedNewLine = false;
                                         if (currentLine && !isNullOrEmpty(currentLine.disposition) && this.checkForTaskPlan) {
                                             return this.checkAddTaskTemplate().then(() => resolveFunc());
+                                        }
+                                        if (shouldCheckAutoDisplay) {
+                                            this.checkAutoDisplayPopup();
                                         }
                                         resolveFunc();
                                     });
@@ -3886,7 +3889,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             showModal("#popUp75Modal");
         } else if (popupVal === 84) {
             this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
+        } else {
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
         }
+    }
+
+    isPopupViewOnly(): boolean {
+        return this.isStatusViewOnly || (this.ncType.editPopupWoReverseWpd === 'F' && this.ncRecord.ncStatus != 'WPD');
     }
 
     initializePopup75AndLoadData(): void {
@@ -5792,5 +5801,21 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     isQuantityGreaterThanActualTraceableQty(editingRow: NcSerialDiscrepancy, newQuantity: number) {
         let traceableRow = this.ncData.serialMaster.find(item => item.transactSn == editingRow.ncTransactSn);
         return newQuantity > traceableRow.quantity;
+    }
+
+    popupDataOkclicked(): void {
+        if (this.ncType && this.ncType.frcCmpltPrePop == 'T') {
+            let updatedNcLine = this.ncData.nclines.find(ncLine => ncLine.ncLetter == this.domain.popupOkClickedData.letter);
+            updatedNcLine.isLetterUpdating = "T";
+            updatedNcLine.popupComplete = 'T';
+            this.saveData();
+        }
+    }
+
+    checkAutoDisplayPopup(): void {
+        let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyPrePop == 'T') ? true : false;
+        if (isAutoDisplayPopup) {
+            this.openNcPopup(this.ncType.typePrePopup,this.isPopupViewOnly(), this.domain.ncData.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
+        }
     }
 }
