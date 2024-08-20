@@ -3665,9 +3665,11 @@ public class InspectionService {
                 serialListRequestDTO.setReinspect(ipRecord.getReinspect());
                 serialListRequestDTO.setIsFromSFE(req.isFromSFE());
                 SerialMapDTO serialMapDTO = getWorkOrderSerialList(serialListRequestDTO);
-                for(Map.Entry<String, Boolean> entry : serialMapDTO.getSerialList().entrySet()) {
-                    if(entry.getValue()) {
-                        scrapSerialCount = scrapSerialCount.add(BigDecimal.ONE);
+                if(!isNull(serialMapDTO) && !serialMapDTO.getSerialList().isEmpty()) {
+                    for (Map.Entry<String, Boolean> entry : serialMapDTO.getSerialList().entrySet()) {
+                        if (entry.getValue()) {
+                            scrapSerialCount = scrapSerialCount.add(BigDecimal.ONE);
+                        }
                     }
                 }
             }
