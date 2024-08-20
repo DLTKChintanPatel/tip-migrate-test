@@ -2624,7 +2624,6 @@ public class SupplierMasterService {
                 }
             }
         }else {
-            //TODO
             throw new IOException("No write permission");
         }
         return response;
