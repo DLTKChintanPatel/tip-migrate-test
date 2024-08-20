@@ -186,11 +186,11 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_PROCESS", (assignTo) => {
-			if (assignTo.payload && typeof assignTo.payload === 'string') {
+			if (assignTo?.payload?.assignTo && typeof assignTo.payload.assignTo === 'string') {
 				console.log("child", assignTo.payload);
 				this.saveData(null, true).then(() => {
 					setTimeout(() => {
-						this.process(assignTo.payload);
+						this.process(assignTo.payload.assignTo);
 					}, 500);
 				});
 			} else {
