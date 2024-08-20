@@ -50,5 +50,5 @@ export interface StgReceiver extends StgMasterBase {
     partGroup?: string;
     purchasingUom?: string;
     isSerialized?: string;
-    isTraceControlled?: string;
+    isTraceableControlled?: string;
 }
