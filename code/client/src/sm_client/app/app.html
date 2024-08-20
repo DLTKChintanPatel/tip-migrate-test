@@ -11,12 +11,13 @@
     <div class="app">
         <dx-load-panel
             #loadPanel
-            shadingColor="rgba(0,0,0,0.4)"
+            [(shadingColor)]="angularDataService.shadingColor"
             [(visible)]="angularDataService.loadingVisible"
-            [showIndicator]="true"
-            [showPane]="true"
-            [shading]="true"
-            [hideOnOutsideClick]="false">
+            [(showIndicator)]="angularDataService.showIndicator"
+            [(showPane)]="angularDataService.showPane"
+            [(shading)]="angularDataService.shading"
+            [hideOnOutsideClick]="false"
+            [(message)]="angularDataService.messageOfLoad">
         </dx-load-panel>
     </div>
     <div class="page-header navbar navbar-fixed-top page-content-white" style="z-index:100;">
