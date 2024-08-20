@@ -3411,9 +3411,9 @@ public class DMDocumentDAO extends BaseDAO {
         return response;
     }
 
-    public List<DmWhereUsed> getDmWhereUsedList(List<String> buList, long dmsn) {
+    public List<DmWhereUsed> getDmWhereUsedList(String businessUnit, long dmsn) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "originatingBusinessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
         return queryList(DmWhereUsed.class, conditions);
     }
