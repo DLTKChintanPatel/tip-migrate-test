@@ -8,9 +8,9 @@
 	<parameter name="vQualEmail" class="java.lang.String"/>
 	<parameter name="vQualFirst" class="java.lang.String"/>
 	<parameter name="vQualLast" class="java.lang.String"/>
-	<parameter name="qltyPrfmTrgt" class="java.lang.String"/>
+	<parameter name="qltyPrfmTrgt" class="java.math.BigDecimal"/>
 	<parameter name="rStatus" class="java.lang.String"/>
-	<parameter name="dlvrPrfmTrgt" class="java.lang.String"/>
+	<parameter name="dlvrPrfmTrgt" class="java.math.BigDecimal"/>
 	<parameter name="letterGroup" class="java.lang.String"/>
 	<parameter name="SupplierStatus" class="java.lang.String"/>
 	<parameter name="VLastRec" class="java.util.Date"/>

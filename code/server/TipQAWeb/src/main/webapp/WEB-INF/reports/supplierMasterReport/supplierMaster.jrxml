@@ -26,9 +26,9 @@
 	<parameter name="vQualEmail" class="java.lang.String"/>
 	<parameter name="vQualFirst" class="java.lang.String"/>
 	<parameter name="vQualLast" class="java.lang.String"/>
-	<parameter name="qltyPrfmTrgt" class="java.lang.String"/>
+	<parameter name="qltyPrfmTrgt" class="java.math.BigDecimal"/>
 	<parameter name="rStatus" class="java.lang.String"/>
-	<parameter name="dlvrPrfmTrgt" class="java.lang.String"/>
+	<parameter name="dlvrPrfmTrgt" class="java.math.BigDecimal"/>
 	<parameter name="letterGroup" class="java.lang.String"/>
 	<parameter name="SupplierStatus" class="java.lang.String"/>
 	<parameter name="VLastRec" class="java.util.Date"/>
@@ -363,7 +363,9 @@
 		<band height="45">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport>
-				<reportElement x="5" y="4" width="545" height="38" uuid="800686ea-50c7-4eeb-a14e-343d52db3c82"/>
+				<reportElement x="5" y="4" width="545" height="38" uuid="800686ea-50c7-4eeb-a14e-343d52db3c82">
+					<printWhenExpression><![CDATA[$P{supplierRatingsListDataSource} != null]]></printWhenExpression>
+				</reportElement>
 				<subreportParameter name="bussCode">
 					<subreportParameterExpression><![CDATA[$P{bussCode}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -394,14 +396,14 @@
 				<textElement textAlignment="Right">
 					<font size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["$PAGE_NUMBER"]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
 				<reportElement x="502" y="13" width="52" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
 				<textElement textAlignment="Left">
 					<font size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["$PAGE_COUNT"]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
 				<reportElement x="0" y="13" width="166" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
