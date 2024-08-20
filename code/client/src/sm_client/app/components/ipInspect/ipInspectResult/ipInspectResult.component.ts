@@ -1563,10 +1563,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                                     this.modalNo = () => null;
                                     this.continueWithOpenUnlinkedNc();
                                 };
+                                this.modalNo = this.resetTraceableIpQuantitiesAndActionCode;
                                 showModal(this.warningMessageYesNo.nativeElement);
                             } else if (this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
                                 this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_NO_SERIAL.replace( "%1%", openNcnumberumberList );
                                 showModal(this.ipWarningMessageResult.nativeElement);
+                                this.resetTraceableIpQuantitiesAndActionCode();
                             } else {
                                 this.checkOpenNc();
                             }
@@ -1641,7 +1643,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                                 } else if (this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
                                     this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION.replace( "%1%", ncsnList ).replace( "%2%", serialList );
                                     showModal(this.ipWarningMessageResult.nativeElement);
-
+                                    this.resetTraceableIpQuantitiesAndActionCode();
                                 } else {
                                     this.inspectionCompletion();
                                 }
