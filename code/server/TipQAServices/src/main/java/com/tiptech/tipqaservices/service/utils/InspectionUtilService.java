@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 @Service(value = "InspectionUtilService")
@@ -126,7 +127,7 @@ public class InspectionUtilService {
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
                 woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrderOperationSteps.getStepQty() == null ? gWorkOrders.getOrderQty() : gWorkOrderOperationSteps.getStepQty(),
                         gWorkOrderOperationSteps, acceptedMrbQty, ncrQtyToReduce, donotExceedWoQty, isFromInterface);
-                if (isNull(woCloseVerificationMsg) || "".equals(woCloseVerificationMsg)) {
+                if (isNullorEmpty(woCloseVerificationMsg)) {
                     WoOperationStepCompletionQtyUpdateRequestDTO req = shopFloorService.getWoOperationStepCompletionReq(gWorkOrders, gWorkOrderOperationSteps);
                     shopFloorService.updateSnTransToSpecificInstructionRelation(req, true, null);
                 }
@@ -187,7 +188,7 @@ public class InspectionUtilService {
             }
             shopFloorService.sendSfeOpStepEmail(gWorkOrderOperationSteps, newStatus);
         }
-        if (isNull(woCloseVerificationMsg) || "".equals(woCloseVerificationMsg)) {
+        if (isNullorEmpty(woCloseVerificationMsg)) {
             workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
         }
         if("C".equals(gWorkOrderOperationSteps.getOperationStatus())) {
