@@ -3653,6 +3653,25 @@ public class InspectionService {
                 writeWoUpdates = true;
             }
 
+            BigDecimal scrapSerialCount = BigDecimal.ZERO;
+            if(isSerializedInspection) {
+                IPWorkOrderSerialListRequestDTO serialListRequestDTO = new IPWorkOrderSerialListRequestDTO();
+                serialListRequestDTO.setWorkOrder(ipRecord.getWorkOrder());
+                serialListRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
+                serialListRequestDTO.setPartNumber(ipRecord.getPartNumber());
+                serialListRequestDTO.setOperationCode(ipRecord.getOperationCode());
+                serialListRequestDTO.setStepOrder(ipRecord.getStepOrder());
+                serialListRequestDTO.setStepOrderSub(ipRecord.getStepOrderSub());
+                serialListRequestDTO.setReinspect(ipRecord.getReinspect());
+                serialListRequestDTO.setIsFromSFE(req.isFromSFE());
+                SerialMapDTO serialMapDTO = getWorkOrderSerialList(serialListRequestDTO);
+                for(Map.Entry<String, Boolean> entry : serialMapDTO.getSerialList().entrySet()) {
+                    if(entry.getValue()) {
+                        scrapSerialCount = scrapSerialCount.add(BigDecimal.ONE);
+                    }
+                }
+            }
+
             if ( writeWoUpdates && (!inspectionQtyToAddOrRemove.equals( BigDecimal.ZERO ) || !inspectionQtyToScrap.equals( BigDecimal.ZERO )
                     || !acceptedMrbQty.equals(BigDecimal.ZERO) || !ncrQtyToReduce.equals(BigDecimal.ZERO))) {
                 String wocvMsg = inspectionUtilService.updateWOAndWOOperationStepRecords(ipRecord.getWorkOrder(),
@@ -3669,7 +3688,8 @@ public class InspectionService {
                         acceptedMrbQty,
                         ncrQtyToReduce,
                         donotExceedWoQty,
-                        isFromInterface); //In Proficy's case, we are sending accepted quantity alone
+                        isFromInterface,
+                        scrapSerialCount); //In Proficy's case, we are sending accepted quantity alone
                 response.setWoCloseVerificationMsg(wocvMsg);
                 // Reverting the state of IP - if WOCV fails for an SFE Inspection Step
                 boolean isFromSFE = true;
