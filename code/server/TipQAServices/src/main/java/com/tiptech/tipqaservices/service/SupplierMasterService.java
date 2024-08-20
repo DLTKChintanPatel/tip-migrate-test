@@ -210,6 +210,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sourceforge.pmd.Report;
+import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -224,10 +226,15 @@ import org.springframework.stereotype.Service;
 
 import javax.servlet.ServletContext;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.math.BigDecimal;
+import java.nio.file.Files;
 import java.sql.Clob;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -236,6 +243,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.zip.ZipOutputStream;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -2555,13 +2563,72 @@ public class SupplierMasterService {
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"supplierMasterReport" + File.separator + "supplierMaster.jasper";
         if ("allSmInCq".equals(request.getReportOption())) {
-            //TODO will be implemented in the next subtask
+            response = this.fillJasperReportForAllSupplier(compiledReportFilePath, request);
         } else {
             response = this.fillSupplierMasterReport(compiledReportFilePath, request);
         }
         return response;
     }
-    
+
+    public ReportResponseDTO fillJasperReportForAllSupplier(String compiledReportFilePath, GVendorRequestDTO request) throws JRException, SQLException, IOException, IllegalAccessException {
+
+        ReportResponseDTO response = new ReportResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+
+        List<GVendor> gVendorList = gVendorDAO.getGVendorList(request.getVnumberList(), buList);
+
+        String webAppContextPath = context.getRealPath("");
+        String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"supplierMasterProcReport";
+        File parentFolder = new File(webAppContextPath + "WEB-INF"+File.separator+"reports");
+        String strDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
+        String zipFileName = "SupplierMasterReports";
+        String folderName = zipFileName+ "_" +strDate;
+        String actualfolderPath = reportTempFolder + File.separator + folderName;
+        File file = new File(actualfolderPath);
+
+        if(file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()){
+            for (GVendor  vendor : gVendorList ) {
+                GVendorRequestDTO requestDTO = new GVendorRequestDTO();
+                BeanUtils.copyProperties(request, requestDTO);
+                requestDTO.setVnumber(vendor.getVNumber());
+                ReportResponseDTO responsePdf = this.fillSupplierMasterReport(compiledReportFilePath, requestDTO);
+                if (gVendorList.size() == 1) {
+                    response = responsePdf;
+                    return response;
+                }
+                String insideFolderName = responsePdf.getFilename().replace(".pdf", "");
+                File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
+                if (insideFolder.mkdir()) {
+                    OutputStream pdfOutStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName
+                            + File.separator + responsePdf.getFilename());
+                    if(responsePdf.getAttachment() != null) {
+                        pdfOutStream.write(responsePdf.getAttachment());
+                    }
+                    pdfOutStream.close();
+                }
+            }
+
+            if(!gVendorList.isEmpty()){
+                ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath+".zip"));
+                reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+                reportZip.close();
+                File zipFile = new File(actualfolderPath+".zip");
+                byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                response.setAttachment(zipByteArr);
+                response.setFilename(zipFileName+".zip");
+                if (file.exists()) {
+                    FileUtils.forceDelete(file);
+                }
+                if (zipFile.exists()) {
+                    FileUtils.forceDelete(zipFile);
+                }
+            }
+        }else {
+            throw new IOException("No write permission");
+        }
+        return response;
+    }
+
    public ReportResponseDTO fillSupplierMasterReport(String compiledReportFilePath, GVendorRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
          
         ReportResponseDTO response = new ReportResponseDTO();
@@ -2704,7 +2771,7 @@ public class SupplierMasterService {
         } else {
             long start = System.currentTimeMillis();
             System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-            reportService.exportToPdf(reportList, response, "Supplier_Master_Report.pdf");
+            reportService.exportToPdf(reportList, response, request.getVnumber()+"_"+"Supplier_Master_Report.pdf");
         }
         return response;
     }
