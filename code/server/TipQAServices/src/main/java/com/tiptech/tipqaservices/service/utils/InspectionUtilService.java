@@ -126,8 +126,11 @@ public class InspectionUtilService {
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
                 woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrderOperationSteps.getStepQty() == null ? gWorkOrders.getOrderQty() : gWorkOrderOperationSteps.getStepQty(),
                         gWorkOrderOperationSteps, acceptedMrbQty, ncrQtyToReduce, donotExceedWoQty, isFromInterface);
-                WoOperationStepCompletionQtyUpdateRequestDTO req = shopFloorService.getWoOperationStepCompletionReq(gWorkOrders, gWorkOrderOperationSteps);
-                shopFloorService.updateSnTransToSpecificInstructionRelation(req, true, null);
+                if (isNull(woCloseVerificationMsg) || "".equals(woCloseVerificationMsg)) {
+                    WoOperationStepCompletionQtyUpdateRequestDTO req = shopFloorService.getWoOperationStepCompletionReq(gWorkOrders, gWorkOrderOperationSteps);
+                    shopFloorService.updateSnTransToSpecificInstructionRelation(req, true, null);
+                }
+
             }
         }
         return woCloseVerificationMsg;
@@ -184,7 +187,9 @@ public class InspectionUtilService {
             }
             shopFloorService.sendSfeOpStepEmail(gWorkOrderOperationSteps, newStatus);
         }
-        workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+        if (isNull(woCloseVerificationMsg) || "".equals(woCloseVerificationMsg)) {
+            workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+        }
         if("C".equals(gWorkOrderOperationSteps.getOperationStatus())) {
             UpdateWorkOrderOperationStepsRequestDTO parentCheckRequest = new UpdateWorkOrderOperationStepsRequestDTO();
             BeanUtils.copyProperties(parentCheckRequest, gWorkOrderOperationSteps);
