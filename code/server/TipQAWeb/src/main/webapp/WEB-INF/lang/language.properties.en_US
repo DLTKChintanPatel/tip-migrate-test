@@ -11908,3 +11908,4 @@ NO_SUPERVISED_USER_BY_ID = There are no users currently supervised by login ID %
 PASS_FAIL_ATTRIBUTE=Attribute Pass/Fail
 FIND_PERSONNEL_ID_W_NO_LOGIN_ID_ASSOCIATION=Find Personnel IDs with No login ID Association
 ASSET_NUMBER_IS_DUE_FOR_CAL_AND_OR_PM=The Asset Number entered is due for Calibration and/or Preventive Maintenance.
+CANNOT_CLOSE_IP_AS_QTY_NC_IS_GREATER_THAN_ZERO=The in-process inspection cannot be closed due to the following errors: Quantity nonconforming is greater than zero.
