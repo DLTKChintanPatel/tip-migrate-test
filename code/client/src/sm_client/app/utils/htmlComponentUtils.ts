@@ -285,7 +285,8 @@ export function divideHtmlStringIntoSegmentsBySpan (html: string) {
     let customElementSpanIds = [];
     let tempString: string = '';
     let spanStack: number[] = [];
-    
+    let isCustomElement : boolean = false;
+
     for (let idx = 0; idx < html.length; idx++) {
         if (html[idx] == '<' && (idx+1) < html.length) {      
             if (html[idx+1] == '/') {
@@ -295,20 +296,28 @@ export function divideHtmlStringIntoSegmentsBySpan (html: string) {
                     continue;
                 }
             } else if (checkForSpanTag(html,idx+1)) {
+                if(hasClassInTag(html, idx, "customElement")){
+                    isCustomElement = true;
+                }
                 spanStack.push(idx);
             }
         }
 
         if (spanStack.length === 0) {
             tempString += html[idx];
+            isCustomElement = false;
         } else {
-            if (spanStack.length === 1 && html[idx] == 'i' && checkForIdOfTag(html,idx)) {                 
-                customElementSpanIds.push(getIdFromHtmlTag(html, idx+4));
-            }
-
-            if (!isNullOrEmpty(tempString)) {
-                instructionStringsPartionedBySpan.push(tempString);
-                tempString = '';
+            if(isCustomElement){
+                if (spanStack.length === 1 && html[idx] == 'i' && checkForIdOfTag(html,idx)) {                 
+                    customElementSpanIds.push(getIdFromHtmlTag(html, idx+4));
+                }
+    
+                if (!isNullOrEmpty(tempString)) {
+                    instructionStringsPartionedBySpan.push(tempString);
+                    tempString = '';
+                }
+            }else{
+                tempString += html[idx];
             }
         } 
     }
@@ -354,4 +363,19 @@ function getIdFromHtmlTag(html: string, index: number): number {
     }
 
     return id;
+}
+
+function hasClassInTag(html: string, startIdx: number, className: string): boolean {
+    const endIndex = html.indexOf('>', startIdx);
+    if (endIndex === -1) {
+        return false;
+    }
+    const tagContent = html.substring(startIdx, endIndex + 1); 
+    const classAttrRegex = /\bclass\s*=\s*["']([^"']*)["']/;
+    const match = tagContent.match(classAttrRegex);
+    if (match && match[1]) {
+        const classes = match[1].split(/\s+/);   
+        return classes.includes(className);
+    }
+    return false;
 }
