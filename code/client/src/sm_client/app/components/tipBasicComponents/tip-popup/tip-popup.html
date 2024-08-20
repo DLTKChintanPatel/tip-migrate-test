@@ -6,7 +6,7 @@
                 <h5 class="modal-title text-center">{{lang[currentPopupInfo.popupTitle]}}</h5>
             </div>
             <div class="modal-body">
-                <div *ngFor="let element of currentPopupInfo.data">
+                <div *ngFor="let element of currentPopupInfo.elements">
                     <tip-popup-ui-elements [lang]="lang" [element]="element"></tip-popup-ui-elements>
                 </div>
             </div>
