@@ -49,7 +49,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font size="10" isBold="true"/>
+					<font fontName="Source Han Sans" size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 1. Part Number]]></text>
 			</staticText>
@@ -96,7 +96,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font fontName="Source Han Sans" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 2. Part Name]]></text>
 			</staticText>
@@ -109,7 +109,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font fontName="Source Han Sans" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 3. Serial Number]]></text>
 			</staticText>
@@ -154,7 +154,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font fontName="Source Han Sans" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 4. FAIR Identifier]]></text>
 			</staticText>
@@ -170,7 +170,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font isBold="true"/>
+					<font fontName="Source Han Sans" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Characteristic Accountability]]></text>
 			</staticText>
@@ -185,7 +185,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font isBold="true"/>
+					<font fontName="Source Han Sans" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Inspection / Test Results]]></text>
 			</staticText>

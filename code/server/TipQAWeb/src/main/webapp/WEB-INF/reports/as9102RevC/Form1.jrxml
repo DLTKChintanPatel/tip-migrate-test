@@ -849,9 +849,10 @@
 				<text><![CDATA[ 26. Comments]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="0" y="118" width="751" height="33" isPrintWhenDetailOverflows="true" uuid="bf2246cc-aa33-4b29-8f59-ef966fd2c218">
+				<reportElement stretchType="ElementGroupHeight" x="0" y="118" width="752" height="33" isPrintWhenDetailOverflows="true" uuid="bf2246cc-aa33-4b29-8f59-ef966fd2c218">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
