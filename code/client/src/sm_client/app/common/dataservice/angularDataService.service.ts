@@ -13521,4 +13521,8 @@ saveOrUpdateAccessControlModule(params) {
     findIpTypeList(params: FindFormIpTypeRequestDTO): Observable<InspectTypeListResponseDTO> {
         return this.doPut<InspectTypeListResponseDTO>('find/getIpTypeList', params).pipe(map(response => response.body));
     }
+
+    downloadSupplierMasterReportReport(params: GVendorRequestDTO) {
+        return this.doPut<NcKeyTaskDataResponseDTO>('supplierMasterReport', params);
+    }
 }
