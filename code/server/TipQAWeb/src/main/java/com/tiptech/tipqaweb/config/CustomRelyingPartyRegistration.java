@@ -39,7 +39,7 @@ public class CustomRelyingPartyRegistration  implements RelyingPartyRegistration
 
     private String keyStoreAlias = PropertyUtil.getSystemPropertiesValue("saml.keystore.alias.name");
 
-    private String registrationId = PropertyUtil.getSystemPropertiesValue("saml.registration.id");
+    private String registrationId = "tip";
 
 
     public CustomRelyingPartyRegistration(SamlEncryptedPasswordsKeyManager samlEncryptedPasswordsKeyManager)  {

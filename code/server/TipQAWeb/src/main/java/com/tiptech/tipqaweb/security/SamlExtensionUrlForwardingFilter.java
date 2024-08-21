@@ -33,7 +33,7 @@ import org.springframework.stereotype.Component;
 @Component(value = "SamlExtensionUrlForwardingFilter")
 public class SamlExtensionUrlForwardingFilter implements Filter {
 
-    private String registrationId = PropertyUtil.getSystemPropertiesValue("saml.registration.id");
+    private String registrationId = "tip";
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
