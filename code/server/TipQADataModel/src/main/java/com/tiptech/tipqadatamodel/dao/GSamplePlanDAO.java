@@ -110,10 +110,10 @@ public class GSamplePlanDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<GSamplePlans> getSamplePlanList(String businessUnit, String planCode, String planName, Long planOrder, String appliesToRi, String appliesToIp) {
+    public List<GSamplePlans> getSamplePlanList(List<String> businessUnitList, String planCode, String planName, Long planOrder, String appliesToRi, String appliesToIp) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(planOrder != null && planOrder != 0){
             conditions.add(new QueryCondition(ConditionType.EQ, "planOrder", planOrder));
         }

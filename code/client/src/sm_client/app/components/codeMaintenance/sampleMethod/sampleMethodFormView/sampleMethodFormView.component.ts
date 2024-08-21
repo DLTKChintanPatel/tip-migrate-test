@@ -83,7 +83,7 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
                 let message = data.message;
                 this.warningMessage = this.getVariMessage(message);
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                    $('#planCode').focus();
+                    this.doFocus("planCode");
                 });
             } else if (data.sampleMethod) {
                 data.sampleMethodRecord = data.sampleMethod;
@@ -121,6 +121,8 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
 
     recordChanged(record: any) {
         this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.readOnly = this.domain.isViewOnly()
+                        || (objectIsEmpty(record) && !this.domain.isNewRecord())
+                        || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && !this.domain.isNewRecord());
     }
 }
