@@ -84,10 +84,10 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font fontName="Source Han Sans" isBold="true"/>
 					<paragraph leftIndent="2" spacingBefore="2"/>
 				</textElement>
-				<text><![CDATA[ 8. Special Process Supplier Code]]></text>
+				<text><![CDATA[ 8. Supplier]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Transparent" x="492" y="0" width="112" height="45" backcolor="#C4E7FF" uuid="b792b9a1-b9d2-4f46-8489-ad583c9bf087">
@@ -106,10 +106,10 @@
 					<font isBold="true"/>
 					<paragraph leftIndent="2" spacingBefore="2"/>
 				</textElement>
-				<text><![CDATA[ 9. Customer Approval Verification (Yes/No/NA)]]></text>
+				<text><![CDATA[ 9. Customer Approval Verification]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="604" y="0" width="148" height="45" backcolor="#C4E7FF" uuid="c4044f50-798a-4942-ba1a-69c7297d9ee0">
+				<reportElement stretchType="ContainerHeight" mode="Transparent" x="604" y="0" width="148" height="45" backcolor="#C4E7FF" uuid="c4044f50-798a-4942-ba1a-69c7297d9ee0">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -122,7 +122,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font fontName="Source Han Sans" isBold="true"/>
 					<paragraph leftIndent="2" spacingBefore="2"/>
 				</textElement>
 				<text><![CDATA[ 10. Certificate of Conformance Number]]></text>

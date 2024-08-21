@@ -60,7 +60,7 @@
 			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport isUsingCache="false" runToBottom="true">
-				<reportElement stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="0" y="0" width="752" height="150" uuid="2ae7b391-2d1d-43bc-a240-bb8b73493af7">
+				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="752" height="150" isPrintWhenDetailOverflows="true" uuid="2ae7b391-2d1d-43bc-a240-bb8b73493af7">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<subreportParameter name="partNumber">
@@ -188,6 +188,11 @@
 				<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
 				<subreportExpression><![CDATA["Form2.jasper"]]></subreportExpression>
 			</subreport>
+			<break>
+				<reportElement x="0" y="-1" width="752" height="1" uuid="4067b3e6-59b7-447d-bc66-9bc816bf6c9a">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</break>
 		</band>
 		<band height="150" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
