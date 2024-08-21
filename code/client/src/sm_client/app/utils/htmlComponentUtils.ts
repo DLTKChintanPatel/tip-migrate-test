@@ -287,6 +287,7 @@ export function divideHtmlStringIntoSegmentsBySpan (html: string) {
     let spanStack: number[] = [];
     let isCustomElement : boolean = false;
 
+    // TODO Refactor this function to reduce its Cognitive Complexity
     for (let idx = 0; idx < html.length; idx++) {
         if (html[idx] == '<' && (idx+1) < html.length) {      
             if (html[idx+1] == '/') {
@@ -329,6 +330,7 @@ export function divideHtmlStringIntoSegmentsBySpan (html: string) {
     return {instructionStringsPartionedBySpan, customElementSpanIds};
 }
 
+// TODO Refactor this function to reduce its Cognitive Complexity
 function checkForSpanTag (html: string, index: number): boolean {
     if ((index+3) < html.length) {
         let targetString: string = "span";
@@ -342,6 +344,7 @@ function checkForSpanTag (html: string, index: number): boolean {
     return false;
 }
 
+// TODO Refactor this function to reduce its Cognitive Complexity
 function checkForIdOfTag (html: string, index: number): boolean {
     if ((index+2) < html.length) {
         let targetString: string = "id=";
