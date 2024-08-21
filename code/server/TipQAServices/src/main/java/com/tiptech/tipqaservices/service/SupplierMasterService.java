@@ -207,13 +207,9 @@ import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JRPrintElement;
-import net.sf.jasperreports.engine.JRPrintPage;
-import net.sf.jasperreports.engine.JRPrintText;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import net.sourceforge.pmd.Report;
 import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -2753,39 +2749,12 @@ public class SupplierMasterService {
             logger.info("Can not find any Supplier based on your inputs.");
             response.setMessage("SUPPLIER_MASTER_NOT_FOUND_TO_PRINT_REPORT");
         } else {
-            setJasperReportPageNumber(reportList);
+            reportService.setJasperReportPageNumber(reportList, "$PAGE_NUMBER", "$PAGE_COUNT");
             long start = System.currentTimeMillis();
             System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
             reportService.exportToPdfCustomFont(reportList, response, request.getVnumber()+"_"+"Supplier_Master_Report.pdf", "Source Han Sans");
         }
         return response;
-    }
-   
-    private void setJasperReportPageNumber(List<JasperPrint> jasperPrintList) {
-        int totPageNumber=0;
-        for (JasperPrint jp : jasperPrintList) {
-            totPageNumber += jp.getPages().size();
-        }
-        int currentPage = 1;
-        for (JasperPrint jp : jasperPrintList) {
-            List<JRPrintPage> pages = jp.getPages();
-            for (JRPrintPage jpp : pages) {
-                List<JRPrintElement> elements = jpp.getElements();
-                for (JRPrintElement jpe : elements) {
-                    if (jpe instanceof JRPrintText){
-                        JRPrintText jpt = (JRPrintText) jpe;
-                        if ("$PAGE_NUMBER".equals(jpt.getValue())){
-                            jpt.setText("Page " + currentPage + " of");
-                            continue;
-                        }
-                        if ("$PAGE_COUNT".equals(jpt.getValue())){
-                            jpt.setText(" " + totPageNumber);
-                        }
-                    }
-                }
-                currentPage++;
-            }
-        }
     }
    
    public VendorContactDTO getReportEmail(String supplier, String siteCode, String busUnit, String type) {
