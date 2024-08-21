@@ -28,6 +28,11 @@ export type WorkInstructionDomainEventTypes = 'OPERATION_CHANGED' |
 const TIC = new WeakMap();
 const AP = new WeakMap();
 
+export type PartitionedHtmlStringsAndSpanIds = {
+    instructionStringsPartionedBySpan: string[];
+    customElementSpanIds: number[];
+}
+
 @Injectable({
     providedIn: 'root',
 })

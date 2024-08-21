@@ -4,14 +4,14 @@ import { Component, OnDestroy, ElementRef, OnInit, ViewChild, Renderer2 } from "
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { WorkInstructionSpecificInstructionsDataService } from "./workInstructionSpecificInstructionsData.service";
-import { WorkInstructionDomain } from "../../workInstruction.domain";
+import { PartitionedHtmlStringsAndSpanIds, WorkInstructionDomain } from "../../workInstruction.domain";
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import angular from 'angular';
-import { addSingleCustomElementToEditor, getSummernoteEditorHtmlElement, hideModal, removeDataSegmentElementFromEditor, showModal } from '../../../../utils/htmlComponentUtils';
+import { addElementsToEditor, addSingleCustomElementToEditor, cleanInstructionEditor, divideHtmlStringIntoSegmentsBySpan, getSummernoteEditorHtmlElement, hideModal, removeDataSegmentElementFromEditor, showModal } from '../../../../utils/htmlComponentUtils';
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/GOperation.model";
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
@@ -87,7 +87,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     specificInstructionAuditListHelper: GridHelper;
     opCodeCustomDataCalcGridHelper: GridHelper;
     customDataCalcGridGenericName: string;
-    specificInstructionAuditTrailListGridConfig: any
+    specificInstructionAuditTrailListGridConfig: any;
+    partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds;
 
     @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
     @ViewChild('customDataCalcGridComponent') customDataCalcGridComponent: GridComponent;
@@ -349,7 +350,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     replaceFont(font) {
         font = font ? font.replace("\"", "").replace("'", "") : null;
         if (font) {
-            return "Unifont";
+            return "SourceHanSans";
         }
         return font;
     }
@@ -390,7 +391,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.specificAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
 
         this.setAttachmentGrps();
-        this.htmlElementTemp = this.domain.workInstructions.specificInstructionsHeaderText;
+        this.htmlElementTemp = "";
+        this.partitionedHtmlStringsAndSpanIds = divideHtmlStringIntoSegmentsBySpan(this.domain.workInstructions.specificInstructionsHeaderText);
         //set custom data
         if ((this.domain.workInstructions.specificInstructionsHeaderText && this.domain.workInstructions.specificInstructionsHeaderText != null) || this.domain.workInstructions.recordEdited) {
             if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
@@ -420,6 +422,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 }, 500);
             }
         } else {
+            cleanInstructionEditor(this.elementRef);
+
             setTimeout(() => {
                 $('.note-editable').attr('contenteditable', "false");
                 this.summernoteDisabled = true;
@@ -578,8 +582,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                         data.elements.forEach(item => this.setAssetRecordTypeElementLabel(item));
                         this.customDataCaptureView = data.elements;
                         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureView);
-                        this.buildCustomDataElements(false);
                     }
+                    this.buildCustomDataElements(false);
                 }
             });
         }
@@ -616,7 +620,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 customElements = this.customDataCaptureView.filter(element => element.elementId == fillElementId);
             }
             let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
-            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, fillElementId, true, this.angularDataService, this.renderer, this, "workInstructions");
+            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, fillElementId, true, this.angularDataService, this.renderer, this, "workInstructions", "#" + this.summernoteElementRef.nativeElement.id);
         }
         return html;
     }
@@ -636,12 +640,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             //preparing for paint all the segments freshly
             removeDataSegmentElementFromEditor(element.id, this.renderer);
         })
-        elementIdMap.forEach((value: string | number, key: string | number) => {
-            if(key != 0 ) {
-                let html = this.getDataSegmentHtml(isAuditTrail, value)
-                self.cancelDataModified(isAuditTrail);
-            }
-        })
+        let parentSummernoteEditorElement = cleanInstructionEditor(this.elementRef);
+
+        addElementsToEditor(parentSummernoteEditorElement, this.customDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions", this.partitionedHtmlStringsAndSpanIds.instructionStringsPartionedBySpan, this.partitionedHtmlStringsAndSpanIds.customElementSpanIds);
         self.cancelDataModified(isAuditTrail);
     }
 
@@ -1187,7 +1188,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
             }
             let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
-            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions");
+            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions", "#" + this.summernoteElementRef.nativeElement.id);
             this.domain.workInstructions.recordEdited = true;
             this.domain.workInstructions.textEdited = true;
         //     let htmlCode = '<br><span id="' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
