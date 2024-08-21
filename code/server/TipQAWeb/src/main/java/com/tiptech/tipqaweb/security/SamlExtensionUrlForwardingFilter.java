@@ -19,7 +19,6 @@ package com.tiptech.tipqaweb.security;
 import java.io.IOException;
 
 
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
