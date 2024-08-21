@@ -26,9 +26,9 @@
 	<parameter name="vQualEmail" class="java.lang.String"/>
 	<parameter name="vQualFirst" class="java.lang.String"/>
 	<parameter name="vQualLast" class="java.lang.String"/>
-	<parameter name="qltyPrfmTrgt" class="java.lang.String"/>
+	<parameter name="qltyPrfmTrgt" class="java.math.BigDecimal"/>
 	<parameter name="rStatus" class="java.lang.String"/>
-	<parameter name="dlvrPrfmTrgt" class="java.lang.String"/>
+	<parameter name="dlvrPrfmTrgt" class="java.math.BigDecimal"/>
 	<parameter name="letterGroup" class="java.lang.String"/>
 	<parameter name="SupplierStatus" class="java.lang.String"/>
 	<parameter name="VLastRec" class="java.util.Date"/>
@@ -61,14 +61,18 @@
 				<reportElement positionType="Float" mode="Transparent" x="0" y="0" width="555" height="21" isPrintWhenDetailOverflows="true" uuid="aa9b7b94-ae73-425c-8ea3-036c522f2f4e"/>
 			</frame>
 			<staticText>
-				<reportElement x="378" y="34" width="88" height="16" uuid="cb3adc23-87d2-4479-b73a-4fe0c2943965"/>
+				<reportElement x="371" y="34" width="95" height="16" uuid="cb3adc23-87d2-4479-b73a-4fe0c2943965">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right">
 					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[PO Year To Date:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="360" y="84" width="106" height="16" uuid="24d0d229-c1f9-416c-9ef6-d1632f5a6add"/>
+				<reportElement x="337" y="84" width="130" height="16" uuid="24d0d229-c1f9-416c-9ef6-d1632f5a6add">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right">
 					<font size="11" isBold="true"/>
 				</textElement>
@@ -82,7 +86,7 @@
 				<textFieldExpression><![CDATA[$P{pymntYrToDateAmt}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="118" y="82" width="100" height="16" uuid="dad54022-1e52-482c-8e19-6bb8b8471ac5"/>
+				<reportElement x="117" y="82" width="100" height="16" uuid="dad54022-1e52-482c-8e19-6bb8b8471ac5"/>
 				<textElement>
 					<font size="11"/>
 				</textElement>
@@ -103,7 +107,9 @@
 				<textFieldExpression><![CDATA[$P{VNumber}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="321" y="96" width="145" height="16" uuid="b66cf805-fb40-43b7-babf-edd79b6e9310"/>
+				<reportElement x="296" y="96" width="170" height="16" uuid="b66cf805-fb40-43b7-babf-edd79b6e9310">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right">
 					<font size="11" isBold="true"/>
 				</textElement>
@@ -119,19 +125,23 @@
 			<staticText>
 				<reportElement x="3" y="58" width="110" height="16" uuid="782fc202-0249-40a9-93a5-d2d174e4b29f"/>
 				<textElement textAlignment="Right">
-					<font size="11" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Applies to FRACAS:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="246" y="106" width="32" height="16" uuid="c4405ee6-3ca2-4724-b66b-0d868759bd60"/>
+				<reportElement x="207" y="112" width="30" height="16" uuid="c4405ee6-3ca2-4724-b66b-0d868759bd60">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement>
-					<font size="11"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{toolMfgOnly}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="360" y="70" width="106" height="16" uuid="24acbbc3-970e-4d8c-a127-2b76ff010a47"/>
+				<reportElement x="331" y="70" width="135" height="16" uuid="24acbbc3-970e-4d8c-a127-2b76ff010a47">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right">
 					<font size="11" isBold="true"/>
 				</textElement>
@@ -145,14 +155,18 @@
 				<text><![CDATA[Supplier Name:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="9" y="106" width="241" height="16" uuid="16c68c08-ce66-4a2f-ae42-772ce39355e6"/>
+				<reportElement x="7" y="112" width="220" height="16" uuid="16c68c08-ce66-4a2f-ae42-772ce39355e6">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement>
-					<font size="11" isBold="true"/>
+					<font size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Supplier Limited to Tool Manufacturing only:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="336" y="59" width="130" height="16" uuid="63ff2877-d792-418f-bf1a-dabf1268de3c"/>
+				<reportElement x="325" y="59" width="140" height="16" uuid="63ff2877-d792-418f-bf1a-dabf1268de3c">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right">
 					<font size="11" isBold="true"/>
 				</textElement>
@@ -180,7 +194,9 @@
 				<textFieldExpression><![CDATA[$P{appliesToFracas}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="33" y="70" width="81" height="16" uuid="cc50bccc-4e71-45e5-999e-5cdf035c7c31"/>
+				<reportElement x="23" y="70" width="90" height="16" uuid="cc50bccc-4e71-45e5-999e-5cdf035c7c31">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right">
 					<font size="11" isBold="true"/>
 				</textElement>
@@ -194,7 +210,7 @@
 				<textFieldExpression><![CDATA[$P{dateLastLogin}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="33" y="94" width="84" height="16" uuid="898b7640-fbbc-4b00-a0e1-d97957e05918"/>
+				<reportElement x="33" y="96" width="84" height="16" uuid="898b7640-fbbc-4b00-a0e1-d97957e05918"/>
 				<textElement textAlignment="Right">
 					<font size="11" isBold="true"/>
 				</textElement>
@@ -229,7 +245,9 @@
 				<text><![CDATA[Supplier:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="396" y="109" width="70" height="16" uuid="5fce9277-6e66-4b61-bb59-2fe952fff5b6"/>
+				<reportElement x="377" y="109" width="90" height="16" uuid="5fce9277-6e66-4b61-bb59-2fe952fff5b6">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right">
 					<font size="11" isBold="true"/>
 				</textElement>
@@ -254,10 +272,10 @@
 				<textElement textAlignment="Right">
 					<font size="11" isBold="true"/>
 				</textElement>
-				<text><![CDATA[SR Category]]></text>
+				<text><![CDATA[SR Category:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="118" y="93" width="100" height="16" uuid="d34a0972-75f4-4353-a18f-e00b7c8b5cd0"/>
+				<reportElement x="118" y="97" width="100" height="16" uuid="d34a0972-75f4-4353-a18f-e00b7c8b5cd0"/>
 				<textFieldExpression><![CDATA[$P{VType}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -266,7 +284,9 @@
 		<band height="40">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport overflowType="Stretch">
-				<reportElement positionType="Float" x="5" y="2" width="545" height="38" uuid="bb855765-fb2a-4ddf-97b6-2b339b3013cf"/>
+				<reportElement positionType="Float" x="5" y="2" width="545" height="38" uuid="bb855765-fb2a-4ddf-97b6-2b339b3013cf">
+					<printWhenExpression><![CDATA[$P{gVendorSitesDataSource} != null]]></printWhenExpression>
+				</reportElement>
 				<subreportParameter name="VNumber">
 					<subreportParameterExpression><![CDATA[$P{VNumber}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -307,7 +327,9 @@
 		<band height="40">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport>
-				<reportElement positionType="Float" x="5" y="2" width="545" height="38" uuid="5d8a4876-0bf4-4325-994f-bfbe5e8c4dac"/>
+				<reportElement positionType="Float" x="5" y="2" width="545" height="38" uuid="5d8a4876-0bf4-4325-994f-bfbe5e8c4dac">
+					<printWhenExpression><![CDATA[$P{gVendorSurveyDataSource} != null]]></printWhenExpression>
+				</reportElement>
 				<dataSourceExpression><![CDATA[$P{gVendorSurveyDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["SurveyResults.jasper"]]></subreportExpression>
 			</subreport>
@@ -315,7 +337,9 @@
 		<band height="45">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport>
-				<reportElement positionType="Float" x="5" y="2" width="545" height="41" uuid="5a330856-8321-4fb5-a381-9c38f2afdb36"/>
+				<reportElement positionType="Float" x="5" y="2" width="545" height="41" uuid="5a330856-8321-4fb5-a381-9c38f2afdb36">
+					<printWhenExpression><![CDATA[$P{vendorSitesDataSource} != null]]></printWhenExpression>
+				</reportElement>
 				<dataSourceExpression><![CDATA[$P{vendorSitesDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["OtherAddresses.jasper"]]></subreportExpression>
 			</subreport>
@@ -323,7 +347,9 @@
 		<band height="45">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport>
-				<reportElement positionType="Float" x="5" y="1" width="545" height="41" uuid="99d2160c-a628-40f5-a5b2-625c2861a5a0"/>
+				<reportElement positionType="Float" x="5" y="1" width="545" height="41" uuid="99d2160c-a628-40f5-a5b2-625c2861a5a0">
+					<printWhenExpression><![CDATA[$P{gVendorDataSource} != null]]></printWhenExpression>
+				</reportElement>
 				<dataSourceExpression><![CDATA[$P{gVendorDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["CurrentRatings.jasper"]]></subreportExpression>
 			</subreport>
@@ -331,7 +357,9 @@
 		<band height="40">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport>
-				<reportElement positionType="Float" x="5" y="1" width="545" height="38" uuid="a7072d5d-1fe8-41c2-89b9-07408b099da8"/>
+				<reportElement positionType="Float" x="5" y="1" width="545" height="38" uuid="a7072d5d-1fe8-41c2-89b9-07408b099da8">
+					<printWhenExpression><![CDATA[$P{capabilitiesDataSource} != null]]></printWhenExpression>
+				</reportElement>
 				<dataSourceExpression><![CDATA[$P{capabilitiesDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ProcessCapability.jasper"]]></subreportExpression>
 			</subreport>
@@ -339,7 +367,9 @@
 		<band height="45">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport>
-				<reportElement positionType="Float" x="5" y="3" width="545" height="40" uuid="84b9a804-6992-4d8e-b16d-7c6080f593e3"/>
+				<reportElement positionType="Float" x="5" y="3" width="545" height="40" uuid="84b9a804-6992-4d8e-b16d-7c6080f593e3">
+					<printWhenExpression><![CDATA[$P{statusUpdatesDataSource} != null]]></printWhenExpression>
+				</reportElement>
 				<dataSourceExpression><![CDATA[$P{statusUpdatesDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["StatusUpdates.jasper"]]></subreportExpression>
 			</subreport>
@@ -347,7 +377,9 @@
 		<band height="45">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport>
-				<reportElement positionType="Float" x="5" y="3" width="545" height="40" uuid="9a0724a5-810b-427d-8ff7-347b3a804c36"/>
+				<reportElement positionType="Float" x="5" y="3" width="545" height="40" uuid="9a0724a5-810b-427d-8ff7-347b3a804c36">
+					<printWhenExpression><![CDATA[$P{srPnCertListDataSource} != null]]></printWhenExpression>
+				</reportElement>
 				<dataSourceExpression><![CDATA[$P{srPnCertListDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["PNCertifications.jasper"]]></subreportExpression>
 			</subreport>
@@ -355,7 +387,9 @@
 		<band height="45">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport>
-				<reportElement positionType="Float" x="5" y="4" width="545" height="40" uuid="3ec4feb7-566a-46a6-8777-ff68593eaf12"/>
+				<reportElement positionType="Float" x="5" y="4" width="545" height="40" uuid="3ec4feb7-566a-46a6-8777-ff68593eaf12">
+					<printWhenExpression><![CDATA[$P{documentsListDataSource} != null]]></printWhenExpression>
+				</reportElement>
 				<dataSourceExpression><![CDATA[$P{documentsListDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["AssociatedDocuments.jasper"]]></subreportExpression>
 			</subreport>
@@ -363,7 +397,9 @@
 		<band height="45">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport>
-				<reportElement x="5" y="4" width="545" height="38" uuid="800686ea-50c7-4eeb-a14e-343d52db3c82"/>
+				<reportElement x="5" y="4" width="545" height="38" uuid="800686ea-50c7-4eeb-a14e-343d52db3c82">
+					<printWhenExpression><![CDATA[$P{supplierRatingsListDataSource} != null]]></printWhenExpression>
+				</reportElement>
 				<subreportParameter name="bussCode">
 					<subreportParameterExpression><![CDATA[$P{bussCode}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -394,14 +430,14 @@
 				<textElement textAlignment="Right">
 					<font size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["$PAGE_NUMBER"]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
 				<reportElement x="502" y="13" width="52" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
 				<textElement textAlignment="Left">
 					<font size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["$PAGE_COUNT"]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
 				<reportElement x="0" y="13" width="166" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>

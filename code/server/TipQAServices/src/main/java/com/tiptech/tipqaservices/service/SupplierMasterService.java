@@ -210,7 +210,6 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import net.sourceforge.pmd.Report;
 import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -2562,7 +2561,7 @@ public class SupplierMasterService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"supplierMasterReport" + File.separator + "supplierMaster.jasper";
-        if ("allSmInCq".equals(request.getReportOption())) {
+        if ("allSmInCq".equals(request.getReportOption()) && !request.isIncludeAllInOneReport()) {
             response = this.fillJasperReportForAllSupplier(compiledReportFilePath, request);
         } else {
             response = this.fillSupplierMasterReport(compiledReportFilePath, request);
@@ -2635,9 +2634,9 @@ public class SupplierMasterService {
         List<JasperPrint> reportList = new ArrayList();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
-        List<GVendor> gVendorList = gVendorDAO.getGVendorList(request.getVnumber(), buList);
+        List<GVendor> gVendorList = gVendorDAO.getGVendorList(request.getVnumberList(), buList);
 
-        for (GVendor  vendor : gVendorList ) {
+        for (GVendor vendor : gVendorList ) {
             List<GVendor> gVendorListData =  new ArrayList();
             gVendorListData.add(vendor);
             JRBeanCollectionDataSource gVendorDataSource = new JRBeanCollectionDataSource(gVendorListData,false);
@@ -2680,45 +2679,26 @@ public class SupplierMasterService {
                 List<GVendorSurvey> gVendorSurveyList = new ArrayList<>();
                 GVendorSurvey vendorSurvey = gVendorSurveyDAO.getSurveyRecord( vendor.getBusinessUnit(), vendor.getVNumber(), gVendorSitesList.get(0).getSiteCode() );
                 gVendorSurveyList.add(vendorSurvey);
-                //        if(gVendorSurveyList.isEmpty()){
-                //        gVendorSurveyList.add(new GVendorSurvey());
-                //        }
                 gVendorSurveyDataSource = new JRBeanCollectionDataSource(gVendorSurveyList,false);
 
                 // ProcessCapabilityDTO dataset
                 List<ProcessCapabilityDTO> capabilities = supplierProcessCapabilityDAO.getCapabilitiesBySupplier( vendor.getVNumber(), gVendorSitesList.get(0).getSiteCode(), vendor.getBusinessUnit(), buList );
-                //         if(capabilities.isEmpty()){
-                //        capabilities.add(new ProcessCapabilityDTO());
-                //         }
                 capabilitiesDataSource = new JRBeanCollectionDataSource(capabilities,false);
 
                 // statusUpdates dataSet
                 List<SupplierStatusDTO> statusUpdates = supplierStatusCodesDao.getStatusBySupplier( vendor.getVNumber(), gVendorSitesList.get(0).getSiteCode(), vendor.getBusinessUnit(), buList );
-                //          if(statusUpdates.isEmpty() || statusUpdates==null ){
-                //        statusUpdates.add(new SupplierStatusDTO());
-                //         }
                 statusUpdatesDataSource = new JRBeanCollectionDataSource(statusUpdates,false);
 
                 // PN Certifications dataSet
                 List<SrPnCert> srPnCertList = supplierPartCertificationsDAO.getPartCertifications(vendor.getVNumber(), gVendorSitesList.get(0).getSiteCode(), vendor.getBusinessUnit(), true);
-                //          if(srPnCertList.isEmpty() || srPnCertList==null ){
-                //        srPnCertList.add(new SrPnCert());
-                //         }
                 srPnCertListDataSource = new JRBeanCollectionDataSource(srPnCertList,false);
 
                 List<SupplierMasterAssocitedDocumentsForReportDTO> documentsList = supplierMasterDAO.getGDmVendorRelListForReport(vendor.getBusinessUnit(), vendor.getVNumber(), gVendorSitesList.get(0).getSiteCode(), userInfo.getLoginId());
-
-                //         if(documentsList.isEmpty() || documentsList==null ){
-                //        documentsList.add(new SupplierMasterAssocitedDocumentsForReportDTO());
-                //         }
                 documentsListDataSource = new JRBeanCollectionDataSource(documentsList,false);
 
                 if(request.isIncludeRatingHistory()) {
                     // Supplier Ratings dataSet
                     List<SRVendorRateQmDTO> supplierRatingList = supplierRatingDAO.getSupplierRatingForReport(vendor.getBusinessUnit(), vendor.getVNumber(), gVendorSitesList.get(0).getSiteCode());
-                    //        if(supplierRatingList.isEmpty() || supplierRatingList==null ){
-                    //        supplierRatingList.add(new SRVendorRateQmDTO());
-                    //         }
                     JRBeanCollectionDataSource supplierRatingsListDataSource = new JRBeanCollectionDataSource(supplierRatingList,false);
                     parameters.put("supplierRatingsListDataSource", supplierRatingsListDataSource);
                 }
@@ -2769,13 +2749,13 @@ public class SupplierMasterService {
             logger.info("Can not find any Supplier based on your inputs.");
             response.setMessage("SUPPLIER_MASTER_NOT_FOUND_TO_PRINT_REPORT");
         } else {
+            reportService.setJasperReportPageNumber(reportList, "$PAGE_NUMBER", "$PAGE_COUNT");
             long start = System.currentTimeMillis();
             System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-            reportService.exportToPdf(reportList, response, request.getVnumber()+"_"+"Supplier_Master_Report.pdf");
+            reportService.exportToPdfCustomFont(reportList, response, request.getVnumber()+"_"+"Supplier_Master_Report.pdf", "Source Han Sans");
         }
         return response;
     }
-   
    
    public VendorContactDTO getReportEmail(String supplier, String siteCode, String busUnit, String type) {
         SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode( userInfo.getBusinessUnit() );

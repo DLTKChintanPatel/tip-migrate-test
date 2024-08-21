@@ -60,7 +60,7 @@
 				<textFieldExpression><![CDATA["Site Code Billing"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="10" y="122" width="90" height="19" uuid="3f5089ef-59da-4a65-9ffa-9cc1968be48d"/>
+				<reportElement positionType="Float" x="10" y="124" width="90" height="19" uuid="3f5089ef-59da-4a65-9ffa-9cc1968be48d"/>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -134,7 +134,7 @@
 				<textFieldExpression><![CDATA[$F{entidDCageCode}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="103" y="122" width="29" height="19" uuid="35444a89-5ea1-4404-b680-64c299b1c966">
+				<reportElement positionType="Float" x="103" y="124" width="29" height="19" uuid="35444a89-5ea1-4404-b680-64c299b1c966">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -170,7 +170,9 @@
 				<textFieldExpression><![CDATA[$F{entidUnDuns}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="15" y="202" width="273" height="19" uuid="02027089-b6e2-4852-94df-f4aab7cc5c9e"/>
+				<reportElement positionType="Float" x="5" y="202" width="320" height="19" uuid="02027089-b6e2-4852-94df-f4aab7cc5c9e">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -428,7 +430,7 @@
 				<textFieldExpression><![CDATA["Issuing Agency Code / Enterprise Identifier"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="294" y="202" width="29" height="19" uuid="93458c00-c3e6-4696-a682-b8e5617a3676">
+				<reportElement positionType="Float" x="328" y="202" width="29" height="19" uuid="93458c00-c3e6-4696-a682-b8e5617a3676">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
