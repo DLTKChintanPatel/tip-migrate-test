@@ -23,7 +23,7 @@ public class SupplierMasterAssocitedDocumentsForReportDTO {
 
     public SupplierMasterAssocitedDocumentsForReportDTO(DmDocumentResultDTO dmResult) {
         this.dmsn = BigDecimal.valueOf(dmResult.getDmsn());
-        this.revision = Long.toString(dmResult.getRevision());
+        this.revision = dmResult.getDocRev();
         this.dmStaus = dmResult.getDmStatus();
         this.owner = dmResult.getOwner();
         this.document = dmResult.getDocTitle();

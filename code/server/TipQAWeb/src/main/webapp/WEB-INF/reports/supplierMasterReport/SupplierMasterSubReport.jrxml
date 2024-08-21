@@ -48,6 +48,10 @@
 	<field name="iacEanUcc9" class="java.lang.String"/>
 	<field name="phone" class="java.lang.String"/>
 	<field name="fax" class="java.lang.String"/>
+	<field name="codeUsedForUid" class="java.lang.String"/>
+	<field name="bypassFaiEngineering" class="java.lang.String"/>
+	<field name="bypassFaiManufacturing" class="java.lang.String"/>
+	<field name="bypassFaiRepair" class="java.lang.String"/>
 	<detail>
 		<band height="318" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -443,7 +447,7 @@
 				<textFieldExpression><![CDATA[$F{iacLhEhibcc}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="15" y="197" width="90" height="19" uuid="7e0e649f-9889-49d8-a357-fe33022ac4cd"/>
+				<reportElement positionType="Float" x="15" y="195" width="90" height="19" uuid="7e0e649f-9889-49d8-a357-fe33022ac4cd"/>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -628,7 +632,9 @@
 				<textFieldExpression><![CDATA["3 - EAN.UCC"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="20" y="268" width="273" height="19" uuid="f596f8df-2e5d-4d89-815f-19c31ade0bd0"/>
+				<reportElement positionType="Float" x="20" y="268" width="320" height="19" uuid="f596f8df-2e5d-4d89-815f-19c31ade0bd0">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -711,7 +717,9 @@
 				<textFieldExpression><![CDATA["8 - EAN.UCC"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="11" y="289" width="104" height="19" uuid="5a2e910f-2452-4991-be81-5eba15724af8"/>
+				<reportElement positionType="Float" x="11" y="289" width="130" height="19" uuid="5a2e910f-2452-4991-be81-5eba15724af8">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -725,7 +733,9 @@
 				<textFieldExpression><![CDATA["Bypass FAI Engineering"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="155" y="289" width="116" height="19" uuid="e32f07dc-4efd-4c72-b9fa-d0422c83366f"/>
+				<reportElement positionType="Float" x="177" y="289" width="140" height="19" uuid="e32f07dc-4efd-4c72-b9fa-d0422c83366f">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -739,7 +749,9 @@
 				<textFieldExpression><![CDATA["Bypass FAI Manufacturing"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="349" y="290" width="89" height="19" uuid="ff492136-d7ad-4b73-a0b0-8ab0f0b80649"/>
+				<reportElement positionType="Float" x="353" y="290" width="130" height="19" uuid="ff492136-d7ad-4b73-a0b0-8ab0f0b80649">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -1004,6 +1016,37 @@
 					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{rStatus}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="343" y="268" width="32" height="19" uuid="7446b064-8d71-4c26-9fa1-34867aef79fb">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{codeUsedForUid}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="143" y="289" width="20" height="19" uuid="26076a21-1881-425c-b1c4-89bffb33700e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{bypassFaiEngineering}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="320" y="290" width="20" height="19" uuid="f096c019-6ffb-4142-87c4-5840d2138f52">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{bypassFaiManufacturing}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="486" y="290" width="20" height="19" uuid="268795c2-ad36-4f89-9dff-f0141f26fd5a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{bypassFaiRepair}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

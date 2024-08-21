@@ -27,8 +27,10 @@
 			<rectangle>
 				<reportElement x="4" y="4" width="547" height="201" uuid="496437c7-7d63-44f5-b4f8-4afe42ab7f58"/>
 			</rectangle>
-			<textField>
-				<reportElement positionType="Float" x="33" y="32" width="90" height="19" uuid="d080e2b9-f3b8-4d0e-8137-8c482e3d49be"/>
+			<textField textAdjust="ScaleFont">
+				<reportElement positionType="Float" x="3" y="32" width="120" height="19" uuid="d080e2b9-f3b8-4d0e-8137-8c482e3d49be">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -107,7 +109,9 @@
 				<textFieldExpression><![CDATA["Survey By"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="32" y="127" width="91" height="19" uuid="2b020a3b-0cf9-47a1-8ce2-47348a6bd73b"/>
+				<reportElement positionType="Float" x="3" y="127" width="120" height="19" uuid="2b020a3b-0cf9-47a1-8ce2-47348a6bd73b">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -121,7 +125,7 @@
 				<textFieldExpression><![CDATA["Date Follow Up Due"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="125" y="32" width="90" height="19" uuid="55c1300e-84bd-496f-83da-0028ebbf98f3">
+				<reportElement positionType="Float" x="127" y="32" width="90" height="19" uuid="55c1300e-84bd-496f-83da-0028ebbf98f3">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -130,7 +134,7 @@
 				<textFieldExpression><![CDATA[$F{surveyLast}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="125" y="51" width="90" height="19" uuid="ec50a16b-9c93-49bb-afed-01f0e0ac423e">
+				<reportElement positionType="Float" x="127" y="51" width="90" height="19" uuid="ec50a16b-9c93-49bb-afed-01f0e0ac423e">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -139,7 +143,7 @@
 				<textFieldExpression><![CDATA[$F{surveyNext}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="125" y="66" width="90" height="19" uuid="7cbada20-4298-4f15-9d54-2858db8c3d36">
+				<reportElement positionType="Float" x="127" y="66" width="90" height="19" uuid="7cbada20-4298-4f15-9d54-2858db8c3d36">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -148,7 +152,7 @@
 				<textFieldExpression><![CDATA[$F{surveyType}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="125" y="88" width="90" height="19" uuid="6cfe53c6-01f0-4bba-b322-11b816f686f9">
+				<reportElement positionType="Float" x="127" y="88" width="90" height="19" uuid="6cfe53c6-01f0-4bba-b322-11b816f686f9">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -157,7 +161,7 @@
 				<textFieldExpression><![CDATA[$F{surveyReq}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="125" y="108" width="90" height="19" uuid="84325f86-e0de-47e3-9711-8454f7594b32">
+				<reportElement positionType="Float" x="127" y="108" width="90" height="19" uuid="84325f86-e0de-47e3-9711-8454f7594b32">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -166,7 +170,7 @@
 				<textFieldExpression><![CDATA[$F{surveyBy}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="125" y="127" width="90" height="19" uuid="ae55fd82-7938-4bc6-bc79-02ec421d9468">
+				<reportElement positionType="Float" x="127" y="127" width="90" height="19" uuid="ae55fd82-7938-4bc6-bc79-02ec421d9468">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -244,7 +248,9 @@
 				<textFieldExpression><![CDATA[$F{pcntPassed}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="19" y="167" width="104" height="19" uuid="6a091975-5d80-43ae-bfc0-64b17bf70c80"/>
+				<reportElement positionType="Float" x="3" y="167" width="120" height="19" uuid="6a091975-5d80-43ae-bfc0-64b17bf70c80">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -272,7 +278,9 @@
 				<textFieldExpression><![CDATA["Certified Supplier"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="4" y="147" width="119" height="19" uuid="0fdcaef7-9a2a-4953-98a0-0a59aa0374cb"/>
+				<reportElement positionType="Float" x="-17" y="147" width="140" height="19" uuid="0fdcaef7-9a2a-4953-98a0-0a59aa0374cb">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -281,12 +289,12 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="10" isBold="true"/>
+					<font size="9" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date Follow Up Completed"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="125" y="147" width="90" height="19" uuid="3235ab2e-305b-47e3-b176-2e6d4521f9e8">
+				<reportElement positionType="Float" x="127" y="147" width="90" height="19" uuid="3235ab2e-305b-47e3-b176-2e6d4521f9e8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -295,7 +303,7 @@
 				<textFieldExpression><![CDATA[$F{sfollowDone}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="125" y="167" width="90" height="19" uuid="3f6ad9bf-318a-49cd-bf12-06e0dda26b20">
+				<reportElement positionType="Float" x="127" y="167" width="90" height="19" uuid="3f6ad9bf-318a-49cd-bf12-06e0dda26b20">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -304,7 +312,7 @@
 				<textFieldExpression><![CDATA[$F{appClass}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="125" y="186" width="90" height="19" uuid="f937325c-b7be-4aa2-8e90-0b5236587ae0">
+				<reportElement positionType="Float" x="127" y="186" width="90" height="19" uuid="f937325c-b7be-4aa2-8e90-0b5236587ae0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">

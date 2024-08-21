@@ -2756,7 +2756,7 @@ public class SupplierMasterService {
             setJasperReportPageNumber(reportList);
             long start = System.currentTimeMillis();
             System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-            reportService.exportToPdf(reportList, response, request.getVnumber()+"_"+"Supplier_Master_Report.pdf");
+            reportService.exportToPdfCustomFont(reportList, response, request.getVnumber()+"_"+"Supplier_Master_Report.pdf", "Source Han Sans");
         }
         return response;
     }
