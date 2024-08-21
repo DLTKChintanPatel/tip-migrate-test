@@ -186,11 +186,14 @@ BEGIN
 		
         BEGIN
             EXECUTE IMMEDIATE 'DELETE FROM DM_WHERE_USED';
+            
             BEGIN
                 EXECUTE IMMEDIATE 'ALTER TABLE DM_WHERE_USED ADD WHERE_USED_MODULE VARCHAR2(10 CHAR)';
             EXCEPTION
                 WHEN column_exists THEN NULL;
             END;
+
+            Execute Immediate 'ALTER TRIGGER DM_WHERE_USED_TRG ENABLE';
 
             -- APQ > APQ Type > Comments
             backfillDmWhereUsed(
@@ -2186,6 +2189,8 @@ BEGIN
                 revisedByColumn => 'REVISED_BY', 
                 seqSuppNumColumn => 'SUPPLIER_NUMBER'
             );
+
+            Execute Immediate 'ALTER TRIGGER DM_WHERE_USED_TRG DISABLE';
         END;
 		
 		-- ----------------------------------------------------------------------
