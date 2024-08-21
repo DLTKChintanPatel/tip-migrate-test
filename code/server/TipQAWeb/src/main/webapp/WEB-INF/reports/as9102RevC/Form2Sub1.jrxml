@@ -29,7 +29,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font fontName="Source Han Sans" isBold="true"/>
 					<paragraph spacingBefore="2"/>
 				</textElement>
 				<text><![CDATA[ 5. Material or Process Name]]></text>
@@ -47,7 +47,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font fontName="Source Han Sans" isBold="true"/>
 					<paragraph spacingBefore="2"/>
 				</textElement>
 				<text><![CDATA[ 6. Specification Number]]></text>
@@ -65,7 +65,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font fontName="Source Han Sans" isBold="true"/>
 					<paragraph spacingBefore="2"/>
 				</textElement>
 				<text><![CDATA[ 7. Code]]></text>
@@ -103,7 +103,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font fontName="Source Han Sans" isBold="true"/>
 					<paragraph leftIndent="2" spacingBefore="2"/>
 				</textElement>
 				<text><![CDATA[ 9. Customer Approval Verification]]></text>
