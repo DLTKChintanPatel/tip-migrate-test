@@ -10,15 +10,33 @@ import { BaseSupplierRequestDTO } from "../../common/dataservice/dto/baseSupplie
 import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
 import { SupplierMasterAuditTrailComponent } from "./supplierMasterAuditTrail/supplierMasterAuditTrail.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
+import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
+import { GVendorRequestDTO } from "../../common/dataservice/dto/gVendorRequestDTO.model";
+
+type ProcessReportOption = {
+    reportOption?: string;
+    includeRatingHistory?: boolean;
+    includeAllInOneReport?: boolean;
+}
+
+enum reportOptionEnum {
+    SELECTED_CUR_SM = 'selectedCurSm',
+    ALL_SM_IN_CQ = 'allSmInCq',
+}
+
 @Component({
     selector: 'supplier-master',
     templateUrl: './supplierMaster.html'
 })
 export class SupplierMasterComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+
     auditTrailModal = new LazyLoadedChildHelper<SupplierMasterAuditTrailComponent>();
     @ViewChild(SupplierMasterAuditTrailComponent) set auditTrailModalInit(element: SupplierMasterAuditTrailComponent) {
         this.auditTrailModal.componentSetter(element);
     }
+    processReport: ProcessReportOption;
+
     constructor( public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public changeManagementService: SupplierMasterService) {
             super('suppliermaster', domain, tipSharedService, notificationService, changeManagementService);
@@ -250,5 +268,51 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
             this.domain.currentRecordIndex--;
             this.domain.currentSupplier = this.domain.currentGridResults[this.domain.currentRecordIndex];
         }
+    }
+
+    openReportModal(): void {
+        this.processReport = {
+            'reportOption':            reportOptionEnum.SELECTED_CUR_SM,
+            'includeRatingHistory':    false,
+            'includeAllInOneReport':   false
+        };
+        showModal("#processReport")
+    }
+
+    downloadReport() {
+        if(this.validateRequestData()) {
+            let params: GVendorRequestDTO = this.prepParamsForReport();
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'supplierMasterReport', fields: params});
+        }
+    }
+
+    validateRequestData(): boolean {
+        let isValid = true;
+        if (!this.domain.currentSupplier.supplier || !this.userData.businessUnit) {
+            $log.info("Select Supplier Master before continue.");
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    prepParamsForReport(): GVendorRequestDTO {
+        let params: GVendorRequestDTO = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        params.vnumber = this.domain.currentSupplier.supplier;
+        if (params.reportOption == reportOptionEnum.ALL_SM_IN_CQ) {
+            params.vnumberList = [...new Set(this.domain.supplierList.map(s => s.supplier))];
+        } else {
+            params.vnumberList = [];
+            if (this.domain.currentSupplier.supplier) {
+                params.vnumberList.push(this.domain.currentSupplier.supplier);
+            }
+        }
+        return params;
+    }
+
+    allowPrintReport(): boolean {
+       return this.domain.currentSupplier ? true : false;
     }
 }
