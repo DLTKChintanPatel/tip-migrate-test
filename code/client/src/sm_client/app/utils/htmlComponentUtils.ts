@@ -306,7 +306,7 @@ export function divideHtmlStringIntoSegmentsBySpan (html: string) {
             tempString += html[idx];
             isCustomElement = false;
         } else {
-            if(isCustomElement){
+            if(isCustomElement) {
                 if (spanStack.length === 1 && html[idx] == 'i' && checkForIdOfTag(html,idx)) {
                     customElementSpanIds.push(getIdFromHtmlTag(html, idx+4));
                 }
@@ -315,7 +315,7 @@ export function divideHtmlStringIntoSegmentsBySpan (html: string) {
                     instructionStringsPartionedBySpan.push(tempString);
                     tempString = '';
                 }
-            }else{
+            }else {
                 tempString += html[idx];
             }
         }
