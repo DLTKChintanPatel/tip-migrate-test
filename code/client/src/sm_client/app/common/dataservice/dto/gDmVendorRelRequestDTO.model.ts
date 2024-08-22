@@ -4,6 +4,6 @@ export interface GDmVendorRelRequestDTO {
     businessUnit?: string;
     dmsnBusinessUnit?: string;
     dmVendorRelList?: GDmVendorRel[];
-    ignoreDuplicate?: Boolean;
-    autoAssociateSuppliers?: Boolean;
+    ignoreDuplicate?: boolean;
+    autoAssociateSuppliers?: boolean;
 }

@@ -3483,8 +3483,7 @@ public class DMDocumentDAO extends BaseDAO {
         query.setParameter("siteCode", siteCode);
         query.setParameter("businessUnit", businessUnit);
 
-        List<Long> result = new ArrayList<>();
-        result = query.list();
+        List<Long> result = query.list();
         return result;
     }
 
@@ -3492,7 +3491,7 @@ public class DMDocumentDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder();
 
-        if(dmListToSkip.size() < 1) {
+        if(dmListToSkip.isEmpty()) {
             dmListToSkip.add(-1L);
         }
 
