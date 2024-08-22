@@ -171,7 +171,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     isAuditApproved(){
         if(!isNullOrUndefined(this.domain.amRecord) && !isNullOrUndefined(this.domain.amRecord.auditApproved) && this.domain.amRecord.auditApproved === 'T') {
             return true;
-          }else if(!isNullOrUndefined(this.params) && !isNullOrUndefined(this.params.auditApproved) && this.params.auditApproved === 'F'){
+          }else if(!isNullOrUndefined(this.domain.amRecord) && !isNullOrUndefined(this.domain.amRecord.auditApproved) && this.domain.amRecord.auditApproved === 'F'){
             return false;
           }
     }
