@@ -350,7 +350,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     replaceFont(font) {
         font = font ? font.replace("\"", "").replace("'", "") : null;
         if (font) {
-            return "SourceHanSans";
+            return "Open Sans";
         }
         return font;
     }
