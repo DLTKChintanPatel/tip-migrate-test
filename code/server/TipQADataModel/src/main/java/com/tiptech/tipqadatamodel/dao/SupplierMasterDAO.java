@@ -1398,8 +1398,8 @@ public class SupplierMasterDAO extends BaseDAO{
         query.setParameter("dmsn", dmsn);
         query.setParameter("partNumberList", partNumberList);
         List<Object[]> queryResponse = query.list();
-        List<SupplierPartNumberRelDTO> response = new ArrayList();
-        for(Object item[] : queryResponse){
+        List<SupplierPartNumberRelDTO> response = new ArrayList<>();
+        for(Object[] item : queryResponse){
             SupplierPartNumberRelDTO supplierPartNumberRelDTO = new SupplierPartNumberRelDTO();
 
             supplierPartNumberRelDTO.setSupplierNumber((String)item[0]);
