@@ -2960,6 +2960,13 @@ export class AngularDataService {
     caReturning: boolean;
     nonconformSavedData: any;
     specificInstructionScopeForRenderingDS: any;
+    shadingColor: string;
+    showIndicator: boolean;
+    showPane: boolean;
+    shading: boolean;
+    messageOfLoad: string;
+    lastApiCallTimeInMs: number;
+    LOADING_WHEEL_PAUSE_LATENCY: number = 3000;
 
     constructor(private http: HttpClient, private restService: RestService) {
         this.http = http;
@@ -2976,6 +2983,7 @@ export class AngularDataService {
             "parentNcRecord": {}
 
         };
+        this.setLoadPanelDefaultValues();
     }
 
     getBaseApiUrl() {
@@ -3189,12 +3197,35 @@ export class AngularDataService {
             let queryJson = this.preProcessPutRequest(queryData, hideLoadPanel);
 
             if (!customHeader) customHeader = new HttpHeaders();
-
             const putObservable = this.http.put<T>(url, queryJson, { observe: 'response', headers: customHeader });
             return this.processPutResponse(putObservable, hideLoadPanel, false, true, () => {
                 console.info('AngularDataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
             })
         });
+    }
+
+    startApiTimer(): void {
+        this.lastApiCallTimeInMs = this.lastApiCallTimeInMs ? this.lastApiCallTimeInMs : new Date().getTime();
+    }
+
+    endApiTimer(): void {
+        this.lastApiCallTimeInMs = 0;
+    }
+
+    hideLoadPaneVisibility(): void {
+        this.shadingColor="rgba(0,0,0,0.0)";
+        this.showIndicator=false;
+        this.showPane=false;
+        this.shading=true;
+        this.messageOfLoad="";
+    }
+
+    setLoadPanelDefaultValues(): void {
+        this.shadingColor="rgba(0,0,0,0.4)";
+        this.showIndicator=true;
+        this.showPane=true;
+        this.shading=true;
+        this.messageOfLoad="Loading..";
     }
 
     doPutBlob(api: any, queryData: any, hideLoadPanel: any = null, customHeader: any = null) {
@@ -3317,7 +3348,14 @@ export class AngularDataService {
     updateRequests(hideLoadPanel: boolean) {
         if (this.isUndefinedOrNull(hideLoadPanel) || hideLoadPanel == false) {
             this.xhr++;
+            if(!this.lastApiCallTimeInMs) {
+                this.hideLoadPaneVisibility();
+            }
+            this.startApiTimer();
             this.showLoadPanel();
+            setTimeout(()=> {
+                this.setLoadPanelDefaultValues()
+            }, this.LOADING_WHEEL_PAUSE_LATENCY);
         }
     }
 
@@ -3329,19 +3367,21 @@ export class AngularDataService {
             }
             if (this.xhr == 0) {
                 this.hideLoadPanel();
+                this.setLoadPanelDefaultValues();
+                this.endApiTimer();
             }
         }
     }
 
-    showLoadPanel() {
+    showLoadPanel(): void {
         this.loadingVisible = true;
     }
 
-    hideLoadPanel() {
+    hideLoadPanel(): void {
         this.loadingVisible = false;
     }
 
-    forceHideLoadingModal() {
+    forceHideLoadingModal(): void {
         this.xhr = 0;
         this.updateResponses(false);
     }
@@ -13480,5 +13520,9 @@ saveOrUpdateAccessControlModule(params) {
 
     findIpTypeList(params: FindFormIpTypeRequestDTO): Observable<InspectTypeListResponseDTO> {
         return this.doPut<InspectTypeListResponseDTO>('find/getIpTypeList', params).pipe(map(response => response.body));
+    }
+
+    downloadSupplierMasterReportReport(params: GVendorRequestDTO) {
+        return this.doPut<NcKeyTaskDataResponseDTO>('supplierMasterReport', params);
     }
 }

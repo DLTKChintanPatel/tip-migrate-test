@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, OnInit, TemplateRef, QueryList } from '@angular/core';
+import { Component, Input, ViewChild, OnInit, TemplateRef, QueryList, OnChanges } from '@angular/core';
 import lodash from 'lodash';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { TipGridConfig } from './grid.types';
@@ -22,7 +22,7 @@ export type TipGridDxTemplates = {
   selector: 'tip-grid',
   templateUrl: './grid.html'
 })
-export class GridComponent implements OnInit{
+export class GridComponent implements OnInit, OnChanges {
   @Input() results: DxDataGridComponent["dataSource"];
   @Input() gridConfig: TipGridConfig<any>;
   @Input() gridContainer: string;
@@ -31,6 +31,7 @@ export class GridComponent implements OnInit{
   @Input() gridHelper?: GridHelper;
   @Input() templates?: TipGridDxTemplates[]
   @ViewChild(DxDataGridComponent) dataGrid: DxDataGridComponent;
+  LOADING_WHEEL_PAUSE_LATENCY: number = 3000;
   
   constructor() {
     
@@ -38,7 +39,33 @@ export class GridComponent implements OnInit{
 
   ngOnInit(): void {
     if(!this.gridConfig) {
-        this.gridConfig = GridComponent.getGridDefaultConfig<any>('gridContainer')
+        this.gridConfig = GridComponent.getGridDefaultConfig<any>('gridContainer');
+        this.setLoadIndicatorAfterPause();
+    }
+  }
+
+  ngOnChanges(): void {
+    if(this.gridConfig) {
+        this.hideLoadIndicator();
+        this.setLoadIndicatorAfterPause();
+    }
+  }
+
+  setLoadIndicatorAfterPause(): void {
+    setTimeout( () => {
+        this.gridConfig.loadPanel = {
+            showIndicator: true,
+            showPane: true,
+            text: "Loading.."
+        }
+    }, this.LOADING_WHEEL_PAUSE_LATENCY);
+  }
+
+  hideLoadIndicator(): void {
+    this.gridConfig.loadPanel = {
+        showIndicator: false,
+        showPane: false,
+        text: ""
     }
   }
 
@@ -92,6 +119,11 @@ export class GridComponent implements OnInit{
             "scrollByContent": true,
             "scrollByThumb":   true
         },
+        "loadPanel": {
+            "showIndicator": false,
+            "showPane": false,
+            "text": ""
+          },
         "height":          500,
         "wordWrapEnabled": true,
         "cacheEnabled":    false,
