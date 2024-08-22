@@ -145,7 +145,7 @@
 
 <!--Custom element template html for specific instructions-->
 <div *ngIf="(screenName=='specificInstructions' || screenName=='workInstructions') && customElementList && customElementList.length > 0">
-    <span style="padding-top:12px">
+    <span style="padding-top:12px" class="specInstWithDataSegments">
         <span *ngFor="let element of customElementList">
             <span class="row">
                 <span class="col-md-1"></span>
