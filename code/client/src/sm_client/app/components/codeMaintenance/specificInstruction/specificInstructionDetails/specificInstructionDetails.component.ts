@@ -338,7 +338,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                             let font = span.style.fontFamily;
                             font = font ? font.replace("\"", "").replace("'", "") : null;
                             if (font) {
-                                span.style.fontFamily = "SourceHanSans";
+                                span.style.fontFamily = "Open Sans";
                             }
                         });
                     }
