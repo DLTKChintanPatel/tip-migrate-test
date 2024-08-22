@@ -171,18 +171,18 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     associateSupplierSiteCodeWithDM(): void {
         let selectedRows: SupplierPartNumberRelDTO[] = this.supplierPartNumberGrid.getGridInstance().getSelectedRowsData();
         let dataToSave = [];
-        for (let i = 0; i < selectedRows.length; i++) {
+        selectedRows.forEach((row) => {
             let gDmVendorRel: GDmVendorRel = {
                 "GDmVendorRelPk":   0,
                 "dmsn":             this.domain.dmData.dmRecord.dmsn,
-                "supplier":         selectedRows[i].supplierNumber,
-                "siteCode":         selectedRows[i].siteCode,
+                "supplier":         row.supplierNumber,
+                "siteCode":         row.siteCode,
                 "businessUnit":     this.userData.businessUnit,
                 "dmsnBusinessUnit": this.domain.dmData.dmRecord.businessUnit,
                 "notification":     'T'
             };
             dataToSave.push(gDmVendorRel);
-        }
+        });
         if (dataToSave.length > 0) {
             let params: GDmVendorRelRequestDTO = {
                 "dmsn":                     this.domain.dmData.dmRecord.dmsn,
