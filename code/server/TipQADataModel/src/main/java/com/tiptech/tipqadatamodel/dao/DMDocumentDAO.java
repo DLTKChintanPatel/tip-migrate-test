@@ -3483,8 +3483,7 @@ public class DMDocumentDAO extends BaseDAO {
         query.setParameter("siteCode", siteCode);
         query.setParameter("businessUnit", businessUnit);
 
-        List<Long> result = query.list();
-        return result;
+        return query.list();
     }
 
     public void removeSupplierSiteCodeAssociationFromDocument(List<Long> dmListToSkip, String supplier, String siteCode, String partNumber, String businessUnit) {
