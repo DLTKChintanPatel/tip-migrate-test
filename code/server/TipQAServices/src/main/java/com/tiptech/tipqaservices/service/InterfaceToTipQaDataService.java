@@ -6572,8 +6572,7 @@ public class InterfaceToTipQaDataService {
                     } else  if(EnumTypes.RECEIVER_TRANSACTION_TYPE.RETURN_TO_RECEIVING.getValue().equals(stgReceiver.getTransactionType())) {
                         processTransactionTypeReturnToReceiving(stgReceiver, agentInfo, logId, logs);
                     } else {// "RECEIVE" is default
-                        Boolean response = processTransactionTypeReceive(stgReceiver, receiversToAutomate, uniqueIdentifier, interfaceAgentLogDTO, receiverDatesCountMap);
-                        if (response) {
+                        if (processTransactionTypeReceive(stgReceiver, receiversToAutomate, uniqueIdentifier, interfaceAgentLogDTO, receiverDatesCountMap)) {
                             updateTraceableTransactions(stgReceiver, interfaceAgentLogDTO);
                             processSubAgentPoDistribution(stgReceiver, interfaceAgentLogDTO);
                             if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) ||
@@ -7453,7 +7452,6 @@ public class InterfaceToTipQaDataService {
     }
 
     private void updateTraceableTransactions(StgReceiver receiver, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
-
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
         String businessUnit = agentInfo.getBusinessUnit();
@@ -11192,13 +11190,46 @@ stgSpecificCriteria.getSiteCode() : null,
 
     private Boolean shouldProcessReceiverRecord(StgReceiver stgReceiver, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs,
                                                 Map<String, Integer> receiverDatesCountMap) throws Exception {
-        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue()) &&
-                (!receiverDatesCountMap.containsKey(stgReceiver.getReceiverNum())  || receiverDatesCountMap.get(stgReceiver.getReceiverNum()) == 0)) {
-            String logtrace = "could not be processed due to missing child records in STG_RECEIVER_DATES";
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                    "Receiver " + stgReceiver.getReceiverNum() + " " + logtrace , logs);
-            throw new AgentInfoException(logtrace);
+        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())) {
+            String logTrace = null;
+            if(!receiverDatesCountMap.containsKey(stgReceiver.getReceiverNum())  || receiverDatesCountMap.get(stgReceiver.getReceiverNum()) == 0) {
+                logTrace = "Receiver " + stgReceiver.getReceiverNum() + " could not be processed due to missing child records in STG_RECEIVER_DATES";
+            } else if(!validateLotQtyForSerializedOrTraceableReceiver(stgReceiver, agentInfo.getBusinessUnit())) {
+                logTrace = "Not all traceable records are available to process the parent, skipping receipt " + stgReceiver.getReceiverNum() + " this run";
+            }
 
+            if(!isNullorEmpty(logTrace)) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logTrace, logs);
+                throw new AgentInfoException(logTrace);
+            }
+        }
+        return true;
+    }
+
+    private boolean validateLotQtyForSerializedOrTraceableReceiver(StgReceiver stgReceiver, String businessUnit) {
+        if(isNull(stgReceiver.getLotQty()) || stgReceiver.getLotQty().compareTo(BigDecimal.ZERO) == 0) {
+            return true;
+        }
+
+        Long receivedQuantity;
+        List<StgSerialNum> stgSerialNums;
+
+        if("T".equals(stgReceiver.getIsSerialized()) || "T".equals(stgReceiver.getIsTraceableControlled())) {
+            stgSerialNums = stgSerialNumDAO.getSerialNumList(stgReceiver.getReceiverNum(), businessUnit);
+            if(isNull(stgSerialNums) || stgSerialNums.isEmpty()) {
+                return false;
+            } else if("T".equals(stgReceiver.getIsSerialized())) {
+                receivedQuantity = stgSerialNums.stream().mapToLong(s -> s.getQuantity().longValue()).sum();
+            } else {
+                receivedQuantity = stgSerialNums.stream()
+                        .filter(s -> !isNullorEmpty(s.getDateCode())
+                                || !isNullorEmpty(s.getLotCode())
+                                || !isNullorEmpty(s.getHeatCode())
+                                || !isNullorEmpty(s.getTraceCode())
+                                || !isNull(s.getShelfLifeExpire()))
+                        .mapToLong(s -> s.getQuantity().longValue()).sum();
+            }
+            return receivedQuantity.equals(stgReceiver.getLotQty().longValue());
         }
         return true;
     }
