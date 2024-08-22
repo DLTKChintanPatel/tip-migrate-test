@@ -615,7 +615,7 @@
                                 {{vari[0].DATA_COLLECTION}}
                             </a>
                         </li>
-                        <li id="operationNotesTab" role="presentation" class="shopDataTabLink tablinks active" [ngClass]="{'disabled': unsavedChangesInDataCollectionTab()}" (click)="openTabFunction($event, 'operationNotes', 'shopDataTabContent', 'shopDataTabLink')">
+                        <li id="operationNotesTab" role="presentation" class="shopDataTabLink tablinks" [ngClass]="{'disabled': unsavedChangesInDataCollectionTab()}" (click)="openTabFunction($event, 'operationNotes', 'shopDataTabContent', 'shopDataTabLink')">
                             <a id="mtffopnote" attr.title="{{vari[0].SFE_OPERATION_NOTES}}" class="inner_tab wrap-lablel " aria-controls="">
                                 {{vari[0].SFE_OPERATION_NOTES}}
                             </a>
@@ -708,7 +708,7 @@
                                 <div class = "row">
                                     <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
                                         <label class="ng-binding wrap-lablel"> <strong>{{vari[0].OPERATION_CODE}} </strong> </label>
-                                        <input id='shopFloorExecution13' type="text" [value]="domain.shopDataInfo.operationCode" class="form-control" capitalize = "true" readonly>
+                                        <input id='shopFloorExecution13' type="text" [(ngModel)]="domain.shopDataInfo.operationCode" class="form-control" capitalize = "true" readonly>
                                     </div>
                                 </div>
                             </div>
@@ -1352,11 +1352,11 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label for="serialPartNumber" >{{vari[0].PART_NUMBER}}</label>
-                            <input type="text" class="form-control " style="width: 250px" id="serialPartNumber" [value]="partNumber" readonly capitalize="true" name="serialPartNumber" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:17')">
+                            <input type="text" class="form-control " style="width: 250px" id="serialPartNumber" [(ngModel)]="partNumber" readonly capitalize="true" name="serialPartNumber" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:17')">
                         </div>
                         <div class="col-xs-6">
                             <label for="serialWorkOrder" >{{vari[0].WORK_ORDER}}</label>
-                            <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" [value]="woNumber" readonly capitalize="true" name="serialWorkOrder" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:18')">
+                            <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" [(ngModel)]="woNumber" readonly capitalize="true" name="serialWorkOrder" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:18')">
                         </div>
                     </div>
                     <div class="row" style="padding-top:10px">
@@ -1529,7 +1529,7 @@
         </div>
     </div>
 
-    <div class="modal" id="partialCompletionModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal" id="partialCompletionModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 1048;">
         <div class="modal-dialog" role="document" style="width: 80em">
             <div class="modal-content" *ngIf="domain.currentOperationInfo && domain.currentOperationInfo.woOperationStepRecord">
                 <div class="modal-header">
@@ -1817,11 +1817,11 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label for="serialPartNumber" >{{vari[0].PART_NUMBER}}</label>
-                            <input type="text" class="form-control " style="width: 250px" id="witnessSerialPartNumber" [value]="partNumber" readonly capitalize="true" name="witnessSerialPartNumber" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:24')">
+                            <input type="text" class="form-control " style="width: 250px" id="witnessSerialPartNumber" [(ngModel)]="partNumber" readonly capitalize="true" name="witnessSerialPartNumber" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:24')">
                         </div>
                         <div class="col-xs-6">
                             <label for="serialWorkOrder" >{{vari[0].WORK_ORDER}}</label>
-                            <input type="text" class="form-control " style="width: 250px" id="witnessSerialWorkOrder" [value]="woNumber" readonly capitalize="true" name="witnessSerialWorkOrder" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:25')">
+                            <input type="text" class="form-control " style="width: 250px" id="witnessSerialWorkOrder" [(ngModel)]="woNumber" readonly capitalize="true" name="witnessSerialWorkOrder" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:25')">
                         </div>
                     </div>
                     <div class="row" style="padding-top:10px">
@@ -2760,7 +2760,7 @@
                             <label>{{vari[0].CONTAINER_OPENED}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input id='shopFloorExecution60' type="checkbox" name="none" [(ngModel)]="tempInventoryItemData.containerOpened" [disabled]="true" tipTrueFalseValue trueValue="T" falseValue="F">
+                            <input id='shopFloorExecution60' class="form-control" type="checkbox" name="none" [(ngModel)]="tempInventoryItemData.containerOpened" [disabled]="true" tipTrueFalseValue trueValue="T" falseValue="F">
                         </div>
                     </div>
                 </div>
@@ -2902,7 +2902,7 @@
     </div>
 
     <!-- Complete Partial Batch Selection Prompt -->
-    <div class="modal3" id="sfeCompletePartialBatchSelctionPrompt" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal3" id="sfeCompletePartialBatchSelctionPrompt" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 1048;">
             <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:60%;">
                 <div class="modal-content" *ngIf="domain.currentOperationInfo && domain.currentOperationInfo.woOperationStepRecord && domain.currentSelectedBatch">
                     <div class = "modal-header">

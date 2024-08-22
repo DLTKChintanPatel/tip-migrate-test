@@ -524,7 +524,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         let gridConfig: TipGridConfig<SrCategoryDTO> = GridComponent.getGridDefaultConfig(this.categoryListGridContainer);  // Load default config from Grid Component
         gridConfig.columns = this.supplierCategoryService.getListGridColumns(this.vari[0]);
         gridConfig.editing = {
-            "mode":' row',
+            "mode":'row',
         };
         gridConfig.scrolling = {
             "mode":            "standard",

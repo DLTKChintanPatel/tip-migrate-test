@@ -484,7 +484,6 @@ export class TipDxListHelper {
                 visibleColumns[draggingIndex].visibleIndex = moveTo.visibleIndex;
                 let allOptions = gridInstance.option();
                 allOptions.customizeColumns( visibleColumns, true );
-                columnChooserView._updateList( true );
                 gridInstance.option("columns", visibleColumns);
                 gridInstance.endUpdate();
                 gridInstance.refresh();

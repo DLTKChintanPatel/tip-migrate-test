@@ -196,6 +196,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 method: "Text"
             }
         ];
+        this.searchOnAssetType = "assetNumber";
         this.domain.charDimProperties = {};
         this.customDataCalcGridData = [];
         this.editCustomDataRow = false;
@@ -409,9 +410,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             } else {
                 this.openAssetFamilyFindForm();
             }
-            hideModal('#assetTypeModal');
         } else {
-            showModal('#assetTypeModal');
+            showModal("#assetTypeModal");
         }
     }
 

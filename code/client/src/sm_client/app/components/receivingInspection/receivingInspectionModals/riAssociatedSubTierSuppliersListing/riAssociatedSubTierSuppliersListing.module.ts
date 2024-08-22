@@ -14,7 +14,7 @@ import { RiAssociatedSubTierSuppliersListing } from "./riAssociatedSubTierSuppli
     SupplierFindFormModule
 ],
   declarations: [RiAssociatedSubTierSuppliersListing],
-  entryComponents: [],
+  
   exports:[RiAssociatedSubTierSuppliersListing]
 })
 export class RIAssociatedSubTierSuppliersListingModule { }

@@ -134,7 +134,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 	reportTypeDisable: boolean = false;
 	processReport: ProcessReportType;
 	auditCustomElementListByScreenName: Map<string, TipQaUiElement[]> = new Map();
-	auditCustomElementListByAuditIndex: number;
+    auditCustomElementListByAuditIndex: Map<number, TipQaUiElement[]> = new Map();
     ncProcessReport: NcProcessReport;
     showSqlDisable: boolean;
     doExtendChecks: boolean;
@@ -401,8 +401,19 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             });
 
             this.auditCustomElementDataObj = {};
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.auditCustomElementListByAuditIndex[param.auditTrailIndex]);
-            this.assignAuditCustomDataToElement(customElementsData, param.auditTrailIndex);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.auditCustomElementListByAuditIndex.get(param.auditTrailIndex));
+            this.assignAuditCustomDataToElement(customElementsData, param.auditTrailIndex).then(() => {              
+                    this.updateAuditDataSegmentDatasource(param.auditTrailIndex);
+                    this.auditTrailComponent.loadComponent().then(element => {
+                        element.showAuditDataSegment(this.auditCustomElementListByAuditIndex);
+                    });      
+            });
+        });
+    }
+
+    updateAuditDataSegmentDatasource(index) {
+        this.auditCustomElementListByAuditIndex.get(index).forEach((values) => {
+                values.dataSource = this.auditCustomElementDataObj;
         });
     }
 
@@ -442,13 +453,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     loadAuditCustomElementsData(param: NcAuditTrailCustomDataParam): Promise<boolean> {
         let elementIdList = [];
-        if (this.auditCustomElementListByScreenName && this.auditCustomElementListByScreenName[param.screenName]) {
-            elementIdList = this.auditCustomElementListByScreenName[param.screenName].map(element => element.elementId);
-            this.auditCustomElementListByAuditIndex[param.auditTrailIndex] = lodash.cloneDeep(this.auditCustomElementListByScreenName[param.screenName]);
-        }
-
-        if (!listNullOrEmpty(this.auditCustomElementDataListByAuditIndex.get(param.auditTrailIndex))) {
-            return Promise.resolve(true);
+        if (this.auditCustomElementListByScreenName && this.auditCustomElementListByScreenName.get(param.screenName)) {
+            elementIdList = this.auditCustomElementListByScreenName.get(param.screenName).map(element => element.elementId);
+            this.auditCustomElementListByAuditIndex.set(param.auditTrailIndex, lodash.cloneDeep(this.auditCustomElementListByScreenName.get(param.screenName)));
         }
 
         if (param.selectedAuditRecord && param.selectedAuditRecord.ncsn && !listNullOrEmpty(elementIdList)) {
@@ -483,12 +490,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
     }
 
-    assignAuditCustomDataToElement(dataFromDb: NcCustomData[], auditTrailIndex: number): void {
-        if (!listNullOrEmpty(dataFromDb && dataFromDb)) {
+    assignAuditCustomDataToElement(dataFromDb: NcCustomData[], auditTrailIndex: number): Promise<void> {
+        const allPromises: Promise<any>[] = [];
+        if (!listNullOrEmpty(dataFromDb && dataFromDb)) {  
             for (let i = 0; i < dataFromDb.length; i++) {
-                for (let j = 0; j < this.auditCustomElementListByAuditIndex[auditTrailIndex].length; j++) {
-                    if (dataFromDb[i].elementId == this.auditCustomElementListByAuditIndex[auditTrailIndex][j].elementId) {
-                        switch (this.auditCustomElementListByAuditIndex[auditTrailIndex][j].elementType) {
+                for (let j = 0; j < this.auditCustomElementListByAuditIndex.get(auditTrailIndex).length; j++) {
+                    if (dataFromDb[i].elementId == this.auditCustomElementListByAuditIndex.get(auditTrailIndex)[j].elementId) {
+                        switch (this.auditCustomElementListByAuditIndex.get(auditTrailIndex)[j].elementType) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
@@ -499,16 +507,17 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if (dataFromDb[i].textMtsn) {
-                                    this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                    const promise = this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                         this.auditCustomElementDataObj[dataFromDb[i].elementId] = data.text;
                                     });
+                                    allPromises.push(promise);
                                 } else {
                                     this.auditCustomElementDataObj[dataFromDb[i].elementId] = "";
                                 }
-                                if (dataFromDb[i].attachmentGrp && this.auditCustomElementListByAuditIndex[auditTrailIndex][j].attachmentSettings) {
+                                if (dataFromDb[i].attachmentGrp && this.auditCustomElementListByAuditIndex.get(auditTrailIndex)[j].attachmentSettings) {
                                     this.copyAttachmentFromSourceModuleToDestModule("NC", dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
                                         "NC", this.userData.businessUnit).then(data => {
-                                        this.auditCustomElementListByAuditIndex[auditTrailIndex][j].attachmentSettings.attachmentGrp = data;
+                                        this.auditCustomElementListByAuditIndex.get(auditTrailIndex)[j].attachmentSettings.attachmentGrp = data;
                                     });
                                 }
                                 break;
@@ -532,6 +541,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 }
             }
         }
+        return Promise.all(allPromises).then(() => {});
     }
 
     getScreenNameByTableNameForAudit(tableName: string): string {
@@ -1385,7 +1395,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     isPurchasingDetailEnabled(): boolean {
-        return this.domain.selectedListRow && this.domain.selectedListRow.ncStatus && this.domain.getPwAdmin() && this.domain.getPwAdmin().allowViewPurchDetailsBtn == 'T';
+        return this.domain.selectedListRow && this.domain.selectedListRow.ncStatus && this.domain.getPwAdmin() && this.domain.getPwAdmin().allowViewPurchDetailsBtn == 'T' && !isNullOrUndefined(this.domain.getNcData().ncRecord?.ncRecNum) && !isNullOrEmpty(this.domain.getNcData().ncRecord?.ncRecNum);
     }
 
     reassignNcPrompt(): void {
@@ -2520,10 +2530,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     showNcAuditTrails(): void {
-        this.auditTrailComponent.loadComponent()
-            .then(element => {
-                element.showAuditTrail("NC", this.domain.headerInfo.ncsn, this.domain.headerInfo.businessUnit)
-            })
+        this.auditCustomElementListByScreenName.clear();
+        this.auditCustomElementListByAuditIndex.clear();
+        this.loadAuditCustomElements().then(() => {
+            this.auditTrailComponent.loadComponent()
+                .then(element => {
+                    element.showAuditTrail("NC", this.domain.headerInfo.ncsn, this.domain.headerInfo.businessUnit)
+            });
+        });    
     }
 
     canViewDiscrepancy(): boolean {

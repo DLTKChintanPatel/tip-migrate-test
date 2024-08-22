@@ -139,6 +139,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCheckoutPreventValidInfo;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
@@ -1015,6 +1016,8 @@ public class ValidationService {
             } else {
                 //Get tool record
                 GtMaster toolRecord = toolDAO.getToolNumber(req.getToolNum(), req.getBusinessUnit());
+                List<GtPreventMaintenance> toolRecordPreventMaintenances = gtPreventMaintenanceDAO.getGtPreventMaintenance(toolRecord.getBusinessUnit(), toolRecord.getToolNum(), 0);
+
                 if(!isNull(toolRecord)) {
                     response.setToolNumDesc(toolRecord.getToolNumDesc());
                     Date currentDBDate = dateUtils.getCurrentUTCDate();
@@ -1022,14 +1025,30 @@ public class ValidationService {
                     boolean done = false;
                     if(toolRecord.getCalDueDate() != null && toolRecord.getCalDueDate().before(currentDBDate)) {
                         if(gageValidate.equals(ValidationType.Lookup)) {
-                            message.append("The Asset Number entered is due for Calibration and/or Preventive Maintenance. ");
+                            message.append(PropertyUtil.getString("ASSET_NUMBER_IS_DUE_FOR_CAL_AND_OR_PM"));
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(true);
                         } else if(gageValidate.equals(ValidationType.Validation) || gageValidate.equals(ValidationType.NullAllow)) {
-                            message.append("The Asset Number entered is due for Calibration and/or Preventive Maintenance and cannot be used.");
+                            message.append("ASSET_NUMBER_IS_DUE_FOR_CAL_AND_OR_PM_CANNOT_BE_USED");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(false);
                             done = true;
+                        }
+                    }
+                    if(!done && !isNull(toolRecordPreventMaintenances)) {
+                        boolean hasOverDuePM = toolRecordPreventMaintenances.stream().anyMatch(x -> x.getPmDueDate() != null && x.getPmDueDate().before(currentDBDate));
+
+                        if(hasOverDuePM) {
+                            if(gageValidate.equals(ValidationType.Lookup)) {
+                                message.append(PropertyUtil.getString("ASSET_NUMBER_IS_DUE_FOR_CAL_AND_OR_PM"));
+                                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                                response.setAskToContinue(true);
+                            } else if(gageValidate.equals(ValidationType.Validation) || gageValidate.equals(ValidationType.NullAllow)) {
+                                message.append("ASSET_NUMBER_IS_DUE_FOR_CAL_AND_OR_PM_CANNOT_BE_USED");
+                                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                                response.setAskToContinue(false);
+                                done = true;
+                            }
                         }
                     }
                     if(!done && toolRecord.getGtStatusCode() != null) {

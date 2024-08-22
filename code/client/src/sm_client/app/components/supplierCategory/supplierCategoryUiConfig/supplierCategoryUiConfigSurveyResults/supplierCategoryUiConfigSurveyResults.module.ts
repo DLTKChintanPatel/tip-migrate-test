@@ -14,7 +14,7 @@ import { supplierCategoryUiConfigSurveyResultsState } from "./supplierCategoryUi
         ]
       }),
     ],
-    entryComponents: []
+    
   })
   class SupplierCategoryUiConfigSurveyResultsModule { }
   

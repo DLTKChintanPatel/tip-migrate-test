@@ -426,7 +426,7 @@ public class LookupController {
         FracasIdentifierListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"AMfrmAmType472", "AMfrmAMAudit384", "MDfrmFracasIdentifier953", "CHfrmChType506", "CHfrmChProcess502", "CAfrmCaType416",
-        "CAfrmCaProcess1", "DMtsEvaluation659", "NCfrmNcType372","NCfrmNcProcess65"};
+        "CAfrmCaProcess1", "DMtsEvaluation659", "NCfrmNcType372","NCfrmNcProcess65", "SFEfrmSfeWorkInstructions822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {

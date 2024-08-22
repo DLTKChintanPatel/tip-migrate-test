@@ -306,40 +306,36 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             e.component.selectRowsByIndexes([e.rowIndex]);
         };
 
-        gridConfig.onRowUpdating = ( e ) =>{
-            $log.info( 'onRowUpdating', e );
+        gridConfig.onRowUpdating = (e) => {
+            $log.info('onRowUpdating', e);
             this.isModified = true;
-            e.cancel = new Promise((resolve, reject) => {
-                if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
-                    let params: NcBaseDTO = {
-                        "loginId":      e.newData.assignTo,
-                        "businessUnit": this.userData.businessUnit
-                    };
-                    this.tipSharedService.angularDataService.validateAssignToData( params ).subscribe( data =>{
-                        if ( data.message ) {
-                            if ( data.message.includes( "INVALID" ) ) {
+            if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
+                let params: NcBaseDTO = {
+                    "loginId": e.newData.assignTo,
+                    "businessUnit": this.userData.businessUnit
+                };
+                e.cancel = firstValueFrom(this.tipSharedService.angularDataService.validateAssignToData(params))
+                    .then(data => {
+                        if (data.message) {
+                            if (data.message.includes("INVALID")) {
                                 e.component.cancelEditData();
                                 this.showMessageBox(data.message ? data.message : 'ENTER_VALID_LOGINID', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                    setTimeout(() => {
-                                        this.focusCellByTaskPlan("assignTo", e.key);
-                                        reject(this.getVariMessage(data.message ? data.message : 'ENTER_VALID_LOGINID'));
-                                    });
+                                    this.focusCellByTaskPlan("assignTo", e.key);
                                 });
+                                return Promise.resolve(true);
                             } else {
-                                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                    reject(this.getVariMessage(data.message));
-                                });
+                                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                return  Promise.resolve(true);
                             }
                         } else {
                             e.key.assignTo = e.newData.assignTo;
                             this.isModified = true;
-                            resolve();
+                            return Promise.resolve(false);
                         }
-                    } );
-                } else {
-                    resolve();
-                }
-            });
+                    }).catch(() => {
+                        return Promise.resolve(true);
+                    })
+            }
         };
         gridConfig.customizeColumns = (columns) => {
             // Do nothing on purpose; this is to override the default grid behavior which breaks bands.
