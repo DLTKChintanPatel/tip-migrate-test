@@ -2025,7 +2025,8 @@ public class TraceableConfigurationListService {
         boolean isUsingDeltekInterface = interfaceService.isMrpTypePresent(null, businessUnit, EnumTypes.MRP_TYPE.DELTEK);
         if (isUsingDeltekInterface && "F".equals(tcmAllocationStatus.getSuppressHostDeAllocation())) {
             inventory.setRemainingContainerQty(inventory.getRemainingContainerQty().subtract(issuedQuantity));
-            tcmInventoryDAO.saveOrUpdate(inventory);
+            inventory.setRevision(inventory.getRevision() + 1);
+            tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
         }
     }
 

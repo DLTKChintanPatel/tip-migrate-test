@@ -719,6 +719,10 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append(" ON dr.DMSN = d.DMSN\n");
         sql.append(" AND dr.BUSINESS_UNIT = d.BUSINESS_UNIT\n");
         sql.append(" AND dr.DOC_REV = d.DOC_REV\n");
+        if(useCase != null && useCase == EnumTypes.FIND_FORM_USE_CASE.CM_TYPE_SELECT) {
+            sql.append(" Left JOIN DM_TYPE_EXT \n");
+            sql.append(" ON DM_TYPE_EXT.DM_TYPE_PK = (select DM_TYPE.DM_TYPE_PK FROM DM_TYPE WHERE DM_TYPE.BUSINESS_UNIT IN :businessUnits AND DM_TYPE.DM_TYPE_CODE = d.DM_TYPE_CODE) \n");
+        }
         sql.append("WHERE  1 = 1 \n");
         if(useCase == null || useCase != EnumTypes.FIND_FORM_USE_CASE.CM_TYPE_SELECT) {
             //For cm type select use case, the find form should not restrict the qurey result to only released documents
@@ -867,6 +871,9 @@ public class AttachmentsDAO extends BaseDAO {
         }
         if (!isNullorEmpty(programCodeAllowDenySql)) {
             sql.append(programCodeAllowDenySql);
+        }
+        if(useCase != null && useCase == EnumTypes.FIND_FORM_USE_CASE.CM_TYPE_SELECT) {
+            sql.append(" AND DM_TYPE_EXT.REQUIRE_COMPLETE_CM = 'T' \n");
         }
         sql.append(" ORDER BY d.DMSN ASC \n");
 
