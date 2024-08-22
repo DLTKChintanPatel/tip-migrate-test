@@ -197,7 +197,9 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                     if ((data.message != "RECORD_UPDATE") && (data.message != "RECORD_SAVE") && (data.message != "DEFAULT_MESSAGE")) {
                         this.showWarningMessage(data.message);
                     } else {
-                        this.domain.dmData.suppliers = lodash.cloneDeep(data.suppliers);
+                        if(data.suppliers && data.suppliers.length > 0) {
+                            this.domain.dmData.suppliers = lodash.cloneDeep(data.suppliers);
+                        }
                     }
                 });
             } else {
