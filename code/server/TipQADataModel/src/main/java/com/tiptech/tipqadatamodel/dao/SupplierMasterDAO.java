@@ -1377,7 +1377,7 @@ public class SupplierMasterDAO extends BaseDAO{
         sql.append("INNER JOIN G_ITEM_MASTER ON S.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
         sql.append("     AND S.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT  \n");
         sql.append("INNER JOIN G_VENDOR G_VENDOR ON S.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER \n");
-        sql.append("     AND S.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT  \n");
+        sql.append("     AND S.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT AND G_VENDOR.R_STATUS = 'A' \n");
         sql.append("WHERE S.BUSINESS_UNIT = :businessUnit  \n");
         sql.append("     AND S.PART_NUMBER in ( :partNumberList )  \n");
         sql.append("     AND S.SUPPLIER_STATUS != 'D'  \n");
