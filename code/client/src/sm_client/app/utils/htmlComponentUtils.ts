@@ -144,8 +144,6 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
         let htmlCode = '<p>' + dsSpanElement.outerHTML + '</p><br>';
         $(parentSummernoteEditorElementId).summernote('pasteHTML', htmlCode);
 
-        // let breakLineForSpan = renderer.createElement('br');
-        // dsSpanElement.append(breakLineForSpan);
         // const tempHtml = renderer.createElement('p');
         // tempHtml.append(dsSpanElement);
 
