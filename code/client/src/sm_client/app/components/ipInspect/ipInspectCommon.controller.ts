@@ -1326,7 +1326,7 @@ export class IpInspectCommonController extends BaseComponentController {
         }
 
         if ( list.length ) {
-            let message =  this.vari[0].MISSING + ": " + list.join(', ');
+            let message = this.vari[0].PLEASE_ENTER_VALID_FIELDS_BEFORE_CONTINUING.replace( "%1%", list.join(', ') );
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
