@@ -320,7 +320,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 			container: this.ncTaskPlanGridContainer,
 			gridCanEdit: this.gridCanEdit,
 			columns: this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin, 
-                this.userData.loginId, this.ncRecord, this.keyTaskDataEditVal),
+                this.userData.loginId, this.ncRecord),
 			taskPlanGridDataName: "ncTaskPlanGridData",
 			taskPlanGridName: "ncTaskPlanGrid",
 			gridHelper: this.ncTaskPlanGridHelper,
