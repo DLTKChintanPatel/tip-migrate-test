@@ -343,6 +343,27 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         });
                     }
                 },
+                "onKeydown": (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        document.execCommand('insertHTML', false, '<br>');
+                        // Create a new <br> element
+                        // let br = document.createElement('br');
+
+                        // Get the current selection
+                        // let selection = window.getSelection();
+                        // let range = selection.getRangeAt(0);
+
+                        // Insert the <br> element at the caret position
+                        // range.insertNode(br);
+
+                        // Move the caret after the <br> element
+                        // range.setStartAfter(br);
+                        // range.setEndAfter(br);
+                        // selection.removeAllRanges();
+                        // selection.addRange(range);
+                    }
+                }
             },
             'popover': {
                 "image": [],
@@ -493,6 +514,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             $('#summernote').summernote('enable');
             this.summernoteDisabled = false;
             this.ngxSummerNote.nativeElement.innerHTML = this.specificInstructionRecord.specificInstruction;
+            cleanInstructionEditor(this.elementRef);
                
         }
     }
@@ -2460,9 +2482,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     setFocusAtCursorPosition() {
-        // $('#summernote').summernote('editor.saveRange');
-        // $('#summernote').summernote('editor.restoreRange');
-        // $('#summernote').summernote('editor.focus');
+        $('#summernote').summernote('editor.saveRange');
+        $('#summernote').summernote('editor.restoreRange');
+        $('#summernote').summernote('editor.focus');
     }
 
     enableSummerNoteFullScreenButton() {

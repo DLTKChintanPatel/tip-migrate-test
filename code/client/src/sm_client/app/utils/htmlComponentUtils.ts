@@ -140,11 +140,17 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
         renderer.setAttribute(dsSpanElement, "class", "customElement");
         renderer.setAttribute(dsSpanElement, "contenteditable", "false");
 
-        const tempHtml = renderer.createElement('p');
-        tempHtml.append(dsSpanElement);
+        // let htmlCode = dsSpanElement.outerHTML + '<br>&nbsp';
+        let htmlCode = '<p>' + dsSpanElement.outerHTML + '</p><br>';
+        $(parentSummernoteEditorElementId).summernote('pasteHTML', htmlCode);
 
-        const rng = $(parentSummernoteEditorElementId).summernote('editor.getLastRange');
-        (rng as any).insertNode(tempHtml);
+        // let breakLineForSpan = renderer.createElement('br');
+        // dsSpanElement.append(breakLineForSpan);
+        // const tempHtml = renderer.createElement('p');
+        // tempHtml.append(dsSpanElement);
+
+        // const rng = $(parentSummernoteEditorElementId).summernote('editor.getLastRange');
+        // (rng as any).insertNode(tempHtml);
     }
     // let htmlCode = '<br><span id="element' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
     // parentScope.specificInstructionRecord.specificInstruction = parentScope.specificInstructionRecord.specificInstruction + htmlCode;
