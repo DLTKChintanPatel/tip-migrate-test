@@ -18,7 +18,7 @@ import { DownloadModuleTypeSettingsModule } from "../../../../../downloadModuleT
         }),
     ],
     declarations: [FmeTypeListComponent],
-    entryComponents: []
+    
 })
 class FmeTypeListModule {};
 export { FmeTypeListModule };

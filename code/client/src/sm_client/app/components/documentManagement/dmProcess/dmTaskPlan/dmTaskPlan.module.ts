@@ -27,7 +27,7 @@ import { DmTaskCodeFindFormModule } from "../../../common/findFormAngular/dmTask
     }),
   ],
   declarations: [DmTaskPlanComponent],
-  entryComponents: []
+  
 })
 class DmTaskPlanModule { }
 

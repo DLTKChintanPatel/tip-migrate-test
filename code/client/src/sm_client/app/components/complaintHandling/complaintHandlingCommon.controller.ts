@@ -49,10 +49,7 @@ import { ChSerialProductDTO } from "../../common/dataservice/dto/chSerialProduct
 import { ReassignChRequestDTO } from "../../common/dataservice/dto/reassignChRequestDTO.model";
 import { ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { hideModal } from "../../utils/htmlComponentUtils";
-import { LinkedNcCreationLetterTypeForCh, LinkedNcCreationLineLetterType, LinkedNcCreationParams, LinkedNcEmittedEventsType } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
-import { Nonconform } from "../../common/dataservice/domain/nonconform.model";
-import { ChSerialEvaluationListResponseDTO } from "../../common/dataservice/dto/chSerialEvaluationListResponseDTO.model";
-import { ChEvaluationListDTO } from "../../common/dataservice/dto/chEvaluationListDTO.model";
+import { LinkedNcCreationParams } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 
 
 export type ExtendedChRecordType = ChIdentification & ChProductDTO & ChComplaintDTO;
@@ -351,7 +348,8 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0 &&
                 (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
                 this.domain.relatedChTypeAllowsEdit
-                && this.userData.businessUnitObj.buIsMasterBu == 'F') {
+                && this.userData.businessUnitObj.buIsMasterBu == 'F'
+                && !this.domain.isChUpdating) {
             result = true;
         }
         return result;
@@ -1379,10 +1377,10 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             "salesOrderLineNumber": "orgSalesOrderLineNumber",
             "workSupervisor":       "workSupervisor",
             "ncLotQty":             "chQtyCh",
-            "ncQtyNc":              "chQtyCh"
+            "ncQtyNc":              "lineQty"
         };
         // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
-        Promise.all(promiseList).then(function () {
+        Promise.all(promiseList).then( () => {
             let params: LinkedNcCreationParams = {
                 "parentRecord":            chRecord,     //Object from where you want to copy data to NC identification
                 "parentLines":             chEvaluations,       //Object(s) from where you want to copy data to NC Discrepancy
@@ -1398,79 +1396,14 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 "moduleRev":               self.domain.chData.chTypeObject.typeRev,
                 "moduleName":              "CH",
                 "moduleSn":                self.domain.chData.chRecord.chsn,
-                "screenNameforCustomData": "chIdentification"
+                "screenNameforCustomData": "chIdentification",
+                "ncType":                self.chTypeObject.ncType
             };
             self.domain.linkedNcCreationPrompt.loadComponent().then(linkedNcCreationPrompt => {
                 linkedNcCreationPrompt.openLinkedNcCreationPrompt(params);
             })
 
         });
-    }
-
-    createLinkedNcCallback(event: LinkedNcEmittedEventsType): Promise<void> {
-        let ncRecord: Nonconform = event.ncRecord;
-        let selectedLetters: LinkedNcCreationLetterTypeForCh[] = event.selectedLetters as LinkedNcCreationLetterTypeForCh[];
-        if (this.chRecord.chSerials == "T") {
-            // for(let j = 0; j < this.serialToCreateNc.length; j++) {
-            for (let i = 0; i < selectedLetters.length; i++) {
-                // if(this.serialToCreateNc[j].chLetter == selectedLetters[i].chLetter){
-                selectedLetters[i].ncsn = ncRecord.ncsn;
-                // }
-            }
-            // }
-            let params_C: ChSerialEvaluationListResponseDTO = {
-                "chSerialEvaluationList": selectedLetters
-            };
-            return firstValueFrom(this.complainthandlingservice.updateChSerialEvaluation(params_C))
-                .then(data2 => {
-                    if (data2.message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data2.message), MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.ncIdentificationStateRedirectionParams = {
-                            "ncsn": ncRecord.ncsn, 
-                            "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), 
-                            "ncCreatingFromCH": true,
-                            "fromModule" : "CH"
-                        }
-                        this.tipSharedService.uiRouter.stateService.go("app.nonconformance.ncidentification", this.ncIdentificationStateRedirectionParams);
-                    }
-                });
-        } else {
-            for (let j = 0; j < this.domain.chData.chEvaluation.length; j++) {
-                for (let i = 0; i < selectedLetters.length; i++) {
-                    if (this.domain.chData.chEvaluation[j].chLetter == selectedLetters[i].chLetter) {
-                        this.domain.chData.chEvaluation[j].ncsn = ncRecord.ncsn;
-                        this.domain.chData.chEvaluation[j].ncStatus = ncRecord.ncStatus;
-                    }
-                }
-            }
-            let chEvaluationList = lodash.cloneDeep(this.domain.chData.chEvaluation);
-            // for (let i = 0; i < chEvaluationList.length; i++) {
-            //     if (typeof chEvaluationList[i].dateActualReturn == "Date") {
-            //         chEvaluationList[i].dateActualReturn = this.dateToFrmtDate(chEvaluationList[i].dateActualReturn);
-            //     }
-            // }
-            let params_C: ChEvaluationListDTO = {
-                "chEvaluation": chEvaluationList,
-                "chsn":         this.domain.chData.chRecord.chsn,
-                "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId
-            };
-            return firstValueFrom(this.complainthandlingservice.saveChEvaluation(params_C))
-                .then(data2 => {
-                    if (data2.message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data2.message), MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.ncIdentificationStateRedirectionParams = {
-                            "ncsn": ncRecord.ncsn, 
-                            "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(),
-                            "ncCreatingFromCH": true, 
-                            "fromModule" : "CH"
-                        }
-                        this.tipSharedService.uiRouter.stateService.go("app.nonconformance.ncidentification", this.ncIdentificationStateRedirectionParams);
-                    }
-                });
-        }
     }
 
     getSerialsForNc(chLetter: string): Promise<void> {

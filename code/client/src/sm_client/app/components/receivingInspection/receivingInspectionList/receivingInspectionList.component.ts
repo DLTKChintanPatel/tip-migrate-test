@@ -122,6 +122,10 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             "display": 'SHOW_TRACE',
             "val":     false
         };
+        this.addCol.showTraceQueryTab = {
+            "display": 'SHOW_TRACE',
+            "val":     false
+        };
         // this.queryArg = {
         //     "queryType":    'RI',
         //     "accessName":   '',
@@ -277,6 +281,10 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
         params.allowViewRecordsInpectedByOthers = (this.domain.riPwAdmin.allowViewEditInspections === 'T');
 
+        if (!params.showTrace && this.addCol.showTraceQueryTab.val == true) {
+            params.showTrace = true;
+        }
+
         this.savedQuery = lodash.cloneDeep(params);
         this.loadRIListGrid(params);
     }
@@ -299,6 +307,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 self.pivotGridConfig = {};
                 self.loadPivotGrid = false;
                 self.domain.clear();
+                self.getPwAdmin();
                 self.domain.receivingInspectionListData = data.riRecords;
                 self.mapSource = new DataSource({
                     "store":    self.domain.receivingInspectionListData,

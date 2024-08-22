@@ -14,7 +14,7 @@ import { itemMasterUiConfigPartNumberState } from "./itemMasterUiConfigPartNumbe
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class ItemMasterUiConfigPartNumberModule { }
 

@@ -203,6 +203,10 @@ export class RskListComponent extends RiskManagementCommonController implements 
                 self.domain.allSelectedRskListRows = e.selectedRowsData;
                 self.domain.selectedRskListRow = e.selectedRowsData[0];
                 self.domain.currentRskRecordIndex = self.domain.currentGridResults.findIndex(row => row.rsksn == e.selectedRowsData[0].rsksn && row.businessUnit == e.selectedRowsData[0].businessUnit);
+                if(this.domain.headerInfo != null && self.domain.selectedRskListRow.rsksn != this.domain.headerInfo.rsksn) {
+                    self.setCurrentRecord(this.domain.currentGridResults[self.domain.currentRskRecordIndex]);
+                }
+            
             } else {
                 self.clearGridSelection();
             }

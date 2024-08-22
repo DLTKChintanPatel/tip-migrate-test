@@ -78,7 +78,7 @@
             <button id='nonconformanceButton22' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!workFlowActive()" (click)="openWorkflowModal()">{{vari[0].WORKFLOW}}</button>
             <button id='nonconformanceButton23' class="btn btn-sm btn-primary" type="button" name="button" (click)="openNcLetterModal()" >{{vari[0].LINE_LETTER_DETAILS}}</button>
             <button id='nonconformanceButton24' class="btn btn-sm btn-primary" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
-            <button id='nonconformanceButton25' class="btn btn-sm btn-primary" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isNcUpdating || !domain.relatedNcTypeAllowsEdit" *ngIf="canClickDone()">{{vari[0].DONE}}</button>
+            <button id='nonconformanceButton25' class="btn btn-sm btn-primary" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isNcCreating || domain.isNcUpdating || !domain.relatedNcTypeAllowsEdit" *ngIf="canClickDone()">{{vari[0].DONE}}</button>
         </div>
     </div>
 
@@ -1016,7 +1016,7 @@
     </div>
 </div>
 
-<tip-audit-trail [vari]="vari" (loadAuditDataSegment)="populateDataSegmentsForAudit($event)"></tip-audit-trail>
+<tip-audit-trail [vari]="vari" (loadAuditDataSegment)="populateDataSegmentsForAudit($event)" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
 
 <tip-download-file [vari]="vari"></tip-download-file>
 <tip-email-report [vari]="vari"></tip-email-report>
