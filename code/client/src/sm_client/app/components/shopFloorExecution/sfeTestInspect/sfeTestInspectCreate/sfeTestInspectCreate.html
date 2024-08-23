@@ -463,8 +463,8 @@
                 <div class="row" style="padding-top:10px">
                     <div class="col-sm-5">
                         <label>{{vari[0].UNASSIGNED}}</label>
-                        <select style="width:100%" id="unassignedSerial" size="15" multiple >
-                            <option  *ngFor="let options of domain.serialNumbers" value="{{options}}" [ngClass]="{ 'red-bg' : domain.scrapStatusBySerial[options] }" [disabled]="domain.scrapStatusBySerial[options]">{{options}}</option>
+                        <select style="width:100%" id="unassignedSerialForSfeTestInspect" size="15" multiple >
+                            <option *ngFor="let options of domain.serialNumbers" value="{{options}}" [ngClass]="{ 'red-bg' : domain.scrapStatusBySerial.get(options) }" [disabled]="isSerialNumberScrapped(options)">{{options}}</option>
                         </select>
                     </div>
                     <div class="col-sm-2 text-center" style="margin-top: 100px">
@@ -483,7 +483,7 @@
                     </div>
                     <div class="col-sm-5">
                         <label >{{vari[0].ASSIGNED}}</label>
-                        <select style="width:100%" id="assignedSerial" size="15" multiple>
+                        <select style="width:100%" id="assignedSerialForSfeTestInspect" size="15" multiple>
                             <option *ngFor="let options of domain.assignedSerialNumbers" value="{{options}}">{{options}}</option>
                         </select>
 
