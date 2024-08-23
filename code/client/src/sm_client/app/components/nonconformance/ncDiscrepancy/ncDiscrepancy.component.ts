@@ -80,7 +80,7 @@ import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassi
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { map } from "rxjs/operators";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_IDS } from "../../common/enums-angular";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { NcTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanDTO.model";
 
@@ -389,7 +389,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         });
 
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
-            this.saveData().catch(() => {
+            this.saveData(false,false,false,true).catch(() => {
             });
         });
 
@@ -411,6 +411,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "POP_UP_DATA_OK_CLICKED", () => {
+            this.popupDataOkclicked();
         });
 
         if (this.vari) {
@@ -1596,7 +1600,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.saveData().then(() => {
                 this.validateQty().then(() => {
                     this.isAutomaticProcessToClose().then(res => {
-                        this.processToNextNcStatus(res);
+                        this.checkPopupDataCompleted().then(() => {
+                            this.processToNextNcStatus(res);
+                        })
+
                     });
                 }, () => {
                 });
@@ -2378,7 +2385,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             "loginId":                    this.userData.loginId,
             "ncWhoResp":                  this.ncRecord.ncWhoResp,
             "userAcceptedAllWarnings":    this.acceptedWarning,
-            "autoClose":                  isAutoClose
+            "autoClose":                  isAutoClose,
+            "alreadyCheckedPopupData":    this.ncType.typePrePopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
         };
         this.ncDiscrepancyService.processToNextNcStatus(params)
             .subscribe(data =>{
@@ -3895,7 +3903,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     isPopupViewOnly(): boolean {
-        return this.isStatusViewOnly || (this.ncType.editPopupWoReverseWpd === 'F' && this.ncRecord.ncStatus != 'WPD');
+        return this.isStatusViewOnly || (this.ncType.editPopupWoReverseWpd === 'F' && (this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW' && this.ncRecord.ncStatus != 'SPR'));
     }
 
     initializePopup75AndLoadData(): void {
@@ -5804,7 +5812,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     popupDataOkclicked(): void {
-        if (this.ncType && this.ncType.frcCmpltPrePop == 'T') {
+        if (this.isPopupRequired()) {
             let updatedNcLine = this.ncData.nclines.find(ncLine => ncLine.ncLetter == this.domain.popupOkClickedData.letter);
             updatedNcLine.isLetterUpdating = "T";
             updatedNcLine.popupComplete = 'T';
@@ -5813,9 +5821,28 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     checkAutoDisplayPopup(): void {
-        let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyPrePop == 'T') ? true : false;
+        let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyPrePop == 'T' && (this.ncStatusPermitsAutoDisplay(this.domain.ncData.ncRecord.ncStatus))) ? true : false;
         if (isAutoDisplayPopup) {
             this.openNcPopup(this.ncType.typePrePopup,this.isPopupViewOnly(), this.domain.ncData.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
         }
+    }
+
+    ncStatusPermitsAutoDisplay(ncStatus: string) {
+        return ncStatus == 'NEW' || ncStatus == "WPD" || ncStatus == 'SPR';
+    }
+
+    isPopupRequired() {
+        return (this.ncType?.frcCmpltNewPop == 'T' && (this.ncRecord?.ncStatus == 'NEW' || this.ncRecord?.ncStatus == "SPR")) 
+        || (this.ncType?.frcCmpltPrePop == 'T' && this.ncRecord?.ncStatus == 'WPD');
+    }
+
+    checkPopupDataCompleted(): Promise<void> {
+        return new Promise((resolve,reject) => {
+            if ( !this.isPopupRequired() || this.isPopupComplete('T', this.ncData.nclines)) {
+                resolve();
+            } else {
+                reject();
+            }
+        });
     }
 }

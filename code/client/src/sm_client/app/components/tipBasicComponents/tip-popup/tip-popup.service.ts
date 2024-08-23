@@ -234,7 +234,7 @@ export class TipPopupService {
             {
                 "popupId": TIP_POPUP_IDS.NC_PREDISP_POPUP_2,
                 "popupTitle": "NC_PREDISP_POPUP_2",
-                "model": "ncPreDispPopup2List",
+                "model": "ncPopupList",
                 "moduleType": "NC",
                 "auditTrail": false,
                 "elements": [

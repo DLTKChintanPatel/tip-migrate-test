@@ -206,6 +206,10 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                         this.domain.originalNcType = lodash.cloneDeep(this.domain.ncType);
                         if ( !params.newNcType ) {
                             this.domain.ncTypeListGridData[this.domain.currentRecordIndex] = data.ncType;
+                            let rowIndex = this.domain.ncTypeGridResults.findIndex(rec => rec.typeCode == data.ncType.typeCode);
+                            if ( rowIndex > -1 ) {
+                                this.domain.ncTypeGridResults[rowIndex] = data.ncType;
+                            }
                         } else {
                             this.domain.ncTypeListGridData.push( data.ncType );
                             this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
