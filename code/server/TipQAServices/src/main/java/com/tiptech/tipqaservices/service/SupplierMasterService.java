@@ -3067,9 +3067,9 @@ public class SupplierMasterService {
             String siteCode = partStatusRecords.get(0).getSiteCode();
             if( checkIntegrateSmPartStatusDm(supplierNumber, businessUnit) ) {
                 List<Long> dmListToSkip = dmDocumentDAO.getDmToSkipRemovingSupplierSiteCodeAssociation(supplierNumber, siteCode, businessUnit);
-                for (PartStatusSaveRequestDTO record : partStatusRecords) {
-                    if (record.getSrPartNumberStatusPk() != 0) {
-                        dmDocumentDAO.removeSupplierSiteCodeAssociationFromDocument(dmListToSkip, record.getSupplierNumber(), record.getSiteCode(), record.getPartNumber(), record.getBusinessUnit());
+                for (PartStatusSaveRequestDTO partStatusRecord : partStatusRecords) {
+                    if (partStatusRecord.getSrPartNumberStatusPk() != 0) {
+                        dmDocumentDAO.removeSupplierSiteCodeAssociationFromDocument(dmListToSkip, partStatusRecord.getSupplierNumber(), partStatusRecord.getSiteCode(), partStatusRecord.getPartNumber(), partStatusRecord.getBusinessUnit());
                     }
                 }
             }

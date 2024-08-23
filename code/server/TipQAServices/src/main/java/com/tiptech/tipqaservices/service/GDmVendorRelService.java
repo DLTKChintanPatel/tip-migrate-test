@@ -144,10 +144,19 @@ public class GDmVendorRelService {
         return response;
     }
 
-    public BaseDTO saveGDmVendorRelFromSm(GDmVendorRelRequestFromSmDTO req) throws Exception, Throwable {
+    public BaseDTO saveGDmVendorRelFromSm(GDmVendorRelRequestFromSmDTO req) throws Throwable {
         BaseDTO response = new BaseDTO();
         GVendor vendor = gVendorDAO.getGVendor(req.getSupplier(), req.getBusinessUnit());
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         for (GDmVendorRel gDmVendorRelObj : req.getDmVendorRelList()) {
+            if (StringHelper.isNullorEmpty(gDmVendorRelObj.getSiteCode())) {
+                if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
+                    response.setMessage("SITE_CODE_IS_NOT_VALID");
+                    return response;
+                } else {
+                    gDmVendorRelObj.setSiteCode(userInfo.getDefaultSiteCode());
+                }
+            }
             gDmVendorRelObj.setWhoModified(userInfo.getLoginId());
             gDmVendorRelObj.setDateModified(dateUtils.getCurrentUTCDate());
             long latestRevision = gVendorDAO.getMaxSupplierRevision(vendor.getVNumber(), vendor.getBusinessUnit());
