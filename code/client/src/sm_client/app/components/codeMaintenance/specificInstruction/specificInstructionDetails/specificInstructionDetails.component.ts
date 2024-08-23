@@ -346,7 +346,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 "onKeydown": (e) => {
                     if (e.key === 'Enter') {
                         e.preventDefault();
-                        // document.execCommand('insertHTML', false, '<br>');
                         self.createNewLineAndMoveCursor();
                     }
                 }
