@@ -1,6 +1,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.NcCaPopup;
+import com.tiptech.tipqadatamodel.domain.NcPopup;
 
 import java.util.List;
 
@@ -9,6 +10,8 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     private String moduleType;
 
     private List<NcCaPopup> ncCaPopupList;
+
+    private List<NcPopup> ncPopupList;
 
     private long popupId;
 
@@ -34,5 +37,13 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     public void setPopupId(long popupId) {
         this.popupId = popupId;
+    }
+
+    public List<NcPopup> getNcPopupList() {
+        return ncPopupList;
+    }
+
+    public void setNcPopupList(List<NcPopup> ncPopupList) {
+        this.ncPopupList = ncPopupList;
     }
 }

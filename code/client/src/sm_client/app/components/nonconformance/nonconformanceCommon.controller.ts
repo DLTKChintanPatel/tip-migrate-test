@@ -2147,4 +2147,18 @@ export class NonconformanceCommonController extends BaseComponentController {
 
         return findIndex != -1? true : false;
     }
+
+    isPopupComplete(frcCmplt: string, ncLines): boolean {
+        if (frcCmplt == 'T') {
+            let incompleteLetters = ncLines.filter(ncLine => ncLine.popupComplete == 'F')
+            .map(ncLine => ncLine.ncLetter);
+            if (incompleteLetters && incompleteLetters.length > 0) {
+                this.warningMessage = this.getVariMessage("POP_UP_INCOMPLETE_PRIOR_PROCESS")
+                this.warningMessage = this.warningMessage.replace("%s%", incompleteLetters.toString());
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
+        } 
+        return true;
+    }
 }
