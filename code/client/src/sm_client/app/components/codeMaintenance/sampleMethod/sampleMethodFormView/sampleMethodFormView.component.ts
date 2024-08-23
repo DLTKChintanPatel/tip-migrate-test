@@ -123,6 +123,6 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
         this.record = record;
         this.readOnly = this.domain.isViewOnly()
                         || (objectIsEmpty(record) && !this.domain.isNewRecord())
-                        || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && !this.domain.isNewRecord());
+                        || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
     }
 }

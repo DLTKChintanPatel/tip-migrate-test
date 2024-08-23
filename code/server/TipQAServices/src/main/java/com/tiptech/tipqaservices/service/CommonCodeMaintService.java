@@ -7445,7 +7445,17 @@ public class CommonCodeMaintService {
 
     public SampleMethodListResponseDTO getFullSampleMethodList(SampleMethodListRequestDTO request) throws Exception {
         SampleMethodListResponseDTO response = new SampleMethodListResponseDTO();
-        List<GSamplePlans> samplePlans = gSamplePlanDAO.getFullSamplePlanList(request.getBusinessUnit(), request.getPlanCode(), request.getPlanName(), request.getPlanOrder(), request.getAppliesToRi(), request.getAppliesToIp());
+        List<String> buList;
+        if("T".equalsIgnoreCase(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
+            buList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+        List<GSamplePlans> samplePlans = gSamplePlanDAO.getFullSamplePlanList(
+                buList, request.getBusinessUnit(), request.getPlanCode(), request.getPlanName(),
+                request.getPlanOrder(), request.getAppliesToRi(), request.getAppliesToIp()
+        );
+
         List<GSamplePlansDTO> samplePlanDTO = new ArrayList<>();
         for (GSamplePlans tempLevel : samplePlans) {
             GSamplePlansDTO tempDTO = new GSamplePlansDTO();
