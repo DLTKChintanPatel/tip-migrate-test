@@ -124,6 +124,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     taskPlanTextChanged: boolean = false;
     resultTextChanged: boolean = false;
     taskPlanGridDataCopy: NcTaskPlanExtended[];
+    isSelectionChanged: boolean = false;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, 
@@ -381,6 +382,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             $log.info('onSelectionChanged', e);
 
             let promise: Promise<void>;
+            this.isSelectionChanged = true;
 
             if(e.selectedRowsData.length > 0) {
                 this.selectTask = true;
@@ -396,7 +398,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     }
                 }
             } 
-
             if(!promise) {
                 promise = Promise.resolve();
             }
@@ -430,6 +431,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.resultReadOnly = this.disableTextArea(false);
                 }, 0);
             });
+            this.isSelectionChanged = false;
         };
         gridConfig.onRowRemoved = (e) => {
             $log.info('onRowRemoved', e);
@@ -1021,15 +1023,17 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     sortTaskPlansBySequence(ncTaskPlans: NcTaskPlanExtended[]): void {
-        ncTaskPlans.sort((a, b) => {
-            if (a.taskSequence < b.taskSequence) {
-                return -1;
-            }
-            if (a.taskSequence > b.taskSequence) {
-                return 1;
-            }
-            return 0;
-        });
+        if(!this.isSelectionChanged) {
+            ncTaskPlans.sort((a, b) => {
+                if (a.taskSequence < b.taskSequence) {
+                    return -1;
+                }
+                if (a.taskSequence > b.taskSequence) {
+                    return 1;
+                }
+                return 0;
+            });
+        }
     }
 
     updateTaskPlanText(): void {
