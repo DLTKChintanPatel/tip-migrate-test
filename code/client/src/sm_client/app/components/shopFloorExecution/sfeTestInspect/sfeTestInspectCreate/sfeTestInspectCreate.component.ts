@@ -1039,7 +1039,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             "customPopupRevision": customPopupRevision,
             "itemMasterPartRev":   this.dataObject.gWorkOrders.partRevision,
             "operator":            this.dataObject.loginId,
-            "fromSFE":             true
+            "fromSFE":             true,
+            "controlMfg":          this.domain.currentOperationInfo.operation.controlMfg
         };
         let fullParams: TestInspectSaveRequestDTO = lodash.merge(params, extendParms);
         this.saveTestInspect(fullParams);

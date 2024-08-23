@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnCustomPopup;
@@ -23,6 +24,8 @@ import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
+import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.OperationCustomPopupDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
@@ -82,6 +85,9 @@ public class TestInspectSaveService {
     
     @Autowired
     CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
+    WorkOrderService workOrderService;
     
     public TestInspectSaveResponseDTO saveTestInspect(TestInspectSaveRequestDTO requestDTO) throws Exception{
 
@@ -207,6 +213,23 @@ public class TestInspectSaveService {
                                                         requestDTO.getStepOrder(), 
                                                         requestDTO.getStepOrderSub()));
 
+        BigDecimal scrapSerialCount = BigDecimal.ZERO;
+        GetGSerialAssignRecordsRequestDTO gSerialAssignRecordsRequestDTO = new GetGSerialAssignRecordsRequestDTO();
+        gSerialAssignRecordsRequestDTO.setWorkOrder(requestDTO.getWorkOrder());
+        gSerialAssignRecordsRequestDTO.setBusinessUnit(requestDTO.getBusinessUnit());
+        gSerialAssignRecordsRequestDTO.setOperation(requestDTO.getOperationCode());
+        gSerialAssignRecordsRequestDTO.setStepOrder(requestDTO.getStepOrder());
+        gSerialAssignRecordsRequestDTO.setSubStepOrder(requestDTO.getStepOrderSub());
+        gSerialAssignRecordsRequestDTO.setControlMfg(requestDTO.getControlMfg());
+        GetGSerialAssignRecordsResponseDTO gSerialAssignRecordsResponseDTO = workOrderService.getGSerialAssignRecords(gSerialAssignRecordsRequestDTO);
+        if(gSerialAssignRecordsResponseDTO.isSerializedWorkOrder() && !isNull(gSerialAssignRecordsResponseDTO.getgSerialAssignList()) && !gSerialAssignRecordsResponseDTO.getgSerialAssignList().isEmpty()) {
+            for (GSerialAssign serial : gSerialAssignRecordsResponseDTO.getgSerialAssignList()) {
+                if (serial.isIsScrapped()) {
+                    scrapSerialCount = scrapSerialCount.add(BigDecimal.ONE);
+                }
+            }
+        }
+
         String wocvMsg = inspectionUtilService.updateWOAndWOOperationStepRecords(
                 requestDTO.getWorkOrder(), 
                 requestDTO.getBusinessUnit(), 
@@ -218,7 +241,12 @@ public class TestInspectSaveService {
                 inspectionQtyToAddOrRemove,
                 BigDecimal.ZERO,    //No need to update scrap qty from T/I. Linked NC is responsible to update the scrap serial
                 requestDTO.getLoginId(),
-                currentDBDate);
+                currentDBDate,
+                BigDecimal.ZERO,
+                BigDecimal.ZERO,
+                false,
+                false,
+                scrapSerialCount);
         responseDTO.setWoCloseVerificationMsg(wocvMsg);
         if (requestDTO.isFromSFE() && StringHelper.isNullorEmpty(wocvMsg)) {
             List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = workOrderDAO.getOrderedGWorkOrderOperationSteps(requestDTO.getWorkOrder(),
