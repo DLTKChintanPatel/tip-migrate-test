@@ -142,12 +142,6 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
 
         let htmlCode = '<p>' + dsSpanElement.outerHTML + '</p><br>';
         $(parentSummernoteEditorElementId).summernote('pasteHTML', htmlCode);
-
-        // const tempHtml = renderer.createElement('p');
-        // tempHtml.append(dsSpanElement);
-
-        // const rng = $(parentSummernoteEditorElementId).summernote('editor.getLastRange');
-        // (rng as any).insertNode(tempHtml);
     }
     // let htmlCode = '<br><span id="element' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
     // parentScope.specificInstructionRecord.specificInstruction = parentScope.specificInstructionRecord.specificInstruction + htmlCode;
