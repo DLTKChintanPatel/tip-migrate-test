@@ -461,7 +461,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         if (saveHtml == null || saveHtml == "" || !lodash.isString(saveHtml)) {
             saveHtml = angular.copy(this.domain.workInstructions.specificInstructionsHeaderText);
         }
-        let elements: any = document.getElementsByClassName("customElement");
+        let elements: any = editorElement.getElementsByClassName("customElement");
         let redundantElementIds = [];
         for (let i = 0; i < elements.length; i++) {
             if (elements[i].id != 0) {

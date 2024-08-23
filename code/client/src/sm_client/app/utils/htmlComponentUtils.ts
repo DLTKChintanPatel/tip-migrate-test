@@ -2,7 +2,7 @@ import { ElementRef, Renderer2 } from "@angular/core";
 import { SfeTipQaUiElement } from "../components/shopFloorExecution/shopFloorExecution.types";
 import { AngularDataService } from "../common/dataservice/angularDataService.service";
 import lodash from 'lodash';
-import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from "./objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from "./objectUtils";
 
 export function makeModalResizableAndDraggable(selector: string | HTMLElement) {
     ($(selector as any).find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
@@ -213,9 +213,6 @@ export function addElementsToEditor(parentSummernoteEditorElement: any, customEl
                 renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
                     parentScope.deleteElement(event?.detail);
                 });
-    
-                // const breakLine = renderer.createElement("br");
-                // parentSummernoteEditorElement.appendChild(breakLine);
             }
 
             j++;
