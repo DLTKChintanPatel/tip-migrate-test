@@ -214,18 +214,20 @@ public class TestInspectSaveService {
                                                         requestDTO.getStepOrderSub()));
 
         BigDecimal scrapSerialCount = BigDecimal.ZERO;
-        GetGSerialAssignRecordsRequestDTO gSerialAssignRecordsRequestDTO = new GetGSerialAssignRecordsRequestDTO();
-        gSerialAssignRecordsRequestDTO.setWorkOrder(requestDTO.getWorkOrder());
-        gSerialAssignRecordsRequestDTO.setBusinessUnit(requestDTO.getBusinessUnit());
-        gSerialAssignRecordsRequestDTO.setOperation(requestDTO.getOperationCode());
-        gSerialAssignRecordsRequestDTO.setStepOrder(requestDTO.getStepOrder());
-        gSerialAssignRecordsRequestDTO.setSubStepOrder(requestDTO.getStepOrderSub());
-        gSerialAssignRecordsRequestDTO.setControlMfg(requestDTO.getControlMfg());
-        GetGSerialAssignRecordsResponseDTO gSerialAssignRecordsResponseDTO = workOrderService.getGSerialAssignRecords(gSerialAssignRecordsRequestDTO);
-        if(gSerialAssignRecordsResponseDTO.isSerializedWorkOrder() && !isNull(gSerialAssignRecordsResponseDTO.getgSerialAssignList()) && !gSerialAssignRecordsResponseDTO.getgSerialAssignList().isEmpty()) {
-            for (GSerialAssign serial : gSerialAssignRecordsResponseDTO.getgSerialAssignList()) {
-                if (serial.isIsScrapped()) {
-                    scrapSerialCount = scrapSerialCount.add(BigDecimal.ONE);
+        if(requestDTO.isFromSFE()) {
+            GetGSerialAssignRecordsRequestDTO gSerialAssignRecordsRequestDTO = new GetGSerialAssignRecordsRequestDTO();
+            gSerialAssignRecordsRequestDTO.setWorkOrder(requestDTO.getWorkOrder());
+            gSerialAssignRecordsRequestDTO.setBusinessUnit(requestDTO.getBusinessUnit());
+            gSerialAssignRecordsRequestDTO.setOperation(requestDTO.getOperationCode());
+            gSerialAssignRecordsRequestDTO.setStepOrder(requestDTO.getStepOrder());
+            gSerialAssignRecordsRequestDTO.setSubStepOrder(requestDTO.getStepOrderSub());
+            gSerialAssignRecordsRequestDTO.setControlMfg(requestDTO.getControlMfg());
+            GetGSerialAssignRecordsResponseDTO gSerialAssignRecordsResponseDTO = workOrderService.getGSerialAssignRecords(gSerialAssignRecordsRequestDTO);
+            if (gSerialAssignRecordsResponseDTO.isSerializedWorkOrder() && !isNull(gSerialAssignRecordsResponseDTO.getgSerialAssignList()) && !gSerialAssignRecordsResponseDTO.getgSerialAssignList().isEmpty()) {
+                for (GSerialAssign serial : gSerialAssignRecordsResponseDTO.getgSerialAssignList()) {
+                    if (serial.isIsScrapped()) {
+                        scrapSerialCount = scrapSerialCount.add(BigDecimal.ONE);
+                    }
                 }
             }
         }
