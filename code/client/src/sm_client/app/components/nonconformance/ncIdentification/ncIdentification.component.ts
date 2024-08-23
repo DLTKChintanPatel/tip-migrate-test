@@ -1239,7 +1239,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                                         this.getNcRecordInfoAfterDescrpCreation(data.ncnumber, data.ncsn);
                                     }
                                     
-                                    this.domain.dispatchEvent("UPDATE_STEP_NC_STATUS");
+                                    this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                                     this.domain.externalDomain.dispatchEvent('UPDATE_OP_STATUS');
                                 } else {
                                     if (this.stateParams.isCreateFromOtherMod) {
