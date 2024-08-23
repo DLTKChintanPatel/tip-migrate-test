@@ -689,7 +689,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             };
             this.smPartStatusService.saveSupplierDMRelRecord(params).subscribe(data => {
                 if (data.message != "RECORD_SAVE") {
-                    this.showWarningMessage(data.message);
+                    this.showMessageBox(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 }
             });
         }

@@ -5,8 +5,6 @@ import java.util.List;
 public class DmVendorRelValidationRequestDTO extends BaseRequestDTO {
     List<PartStatusSaveRequestDTO> partStatusRecords;
 
-    public DmVendorRelValidationRequestDTO() {}
-
     public List<PartStatusSaveRequestDTO> getPartStatusRecords() {
         return partStatusRecords;
     }
