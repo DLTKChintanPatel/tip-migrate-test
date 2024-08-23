@@ -326,7 +326,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 "onKeydown": (e) => {
                     if (e.key === 'Enter') {
                         e.preventDefault();
-                        // document.execCommand('insertHTML', false, '<br>');
                         self.createNewLineAndMoveCursor();
                     }
                 }
@@ -2198,9 +2197,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     setFocusAtCursorPosition() {
-        // $('#summernote').summernote('editor.saveRange');
-        // $('#summernote').summernote('editor.restoreRange');
-        // $('#summernote').summernote('editor.focus');
+        $('#summernote').summernote('editor.saveRange');
+        $('#summernote').summernote('editor.restoreRange');
+        $('#summernote').summernote('editor.focus');
     }
 
     setAttachmentGrps() {

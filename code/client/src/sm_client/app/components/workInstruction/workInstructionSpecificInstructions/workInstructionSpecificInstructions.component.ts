@@ -456,16 +456,14 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
 
     updateHtml5ToSave() {
         let saveHtml: any = "";
-        //saveHtml = $('#summernote').summernote('code');
-        let editorElement = getSummernoteEditorHtmlElement(this.elementRef);
-        saveHtml = editorElement.innerHTML;
-        // saveHtml = document.getElementById("summernote")?.innerHTML;
+        let editorElement = getSummernoteEditorHtmlElement(this.elementRef);        
+        saveHtml = this.getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement);
         if (saveHtml == null || saveHtml == "" || !lodash.isString(saveHtml)) {
             saveHtml = angular.copy(this.domain.workInstructions.specificInstructionsHeaderText);
         }
-        var elements: any = document.getElementsByClassName("customElement");
+        let elements: any = document.getElementsByClassName("customElement");
         let redundantElementIds = [];
-        for (var i = 0; i < elements.length; i++) {
+        for (let i = 0; i < elements.length; i++) {
             if (elements[i].id != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
                 if(removeSpanElementIfRedundant(saveHtml, elements[i].id, redundantElementIds, this.domain.customDataCaptureView)) {
@@ -762,5 +760,13 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         }
 
         return promiseList;
+    }
+    getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement) {
+        let editorElementCopy = $(editorElement).clone(true);
+        if ($(editorElementCopy).find('spec-inst-with-ds-element').length > 0) {
+            $(editorElementCopy).find('spec-inst-with-ds-element').remove();
+        }
+        $(editorElementCopy).removeClass('specInstWithDataSegments');
+        return editorElementCopy[0].innerHTML;
     }
 }
