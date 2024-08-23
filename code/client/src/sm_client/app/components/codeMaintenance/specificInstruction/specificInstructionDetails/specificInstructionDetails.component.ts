@@ -347,21 +347,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     if (e.key === 'Enter') {
                         e.preventDefault();
                         // document.execCommand('insertHTML', false, '<br>');
-                        // Create a new <br> element
-                        let br = document.createElement('br');
-
-                        // Get the current selection
-                        let selection = window.getSelection();
-                        let range = selection.getRangeAt(0);
-
-                        // Insert the <br> element at the caret position
-                        range.insertNode(br);
-
-                        // Move the caret after the <br> element
-                        range.setStartAfter(br);
-                        range.setEndAfter(br);
-                        selection.removeAllRanges();
-                        selection.addRange(range);
+                        self.createNewLineAndMoveCursor();
                     }
                 }
             },
@@ -374,6 +360,24 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             'height': 450
         };
         return config;
+    }
+
+    createNewLineAndMoveCursor() {
+        // Create a new <br> element
+        let br = document.createElement('br');
+
+        // Get the current selection
+        let selection = window.getSelection();
+        let range = selection.getRangeAt(0);
+
+        // Insert the <br> element at the caret position
+        range.insertNode(br);
+
+        // Move the caret after the <br> element
+        range.setStartAfter(br);
+        range.setEndAfter(br);
+        selection.removeAllRanges();
+        selection.addRange(range);
     }
 
 
@@ -2511,12 +2515,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement) {
-        let editorElementCopy = lodash.cloneDeep(editorElement);
+        let editorElementCopy = $(editorElement).clone(true);
         if ($(editorElementCopy).find('spec-inst-with-ds-element').length > 0) {
             $(editorElementCopy).find('spec-inst-with-ds-element').remove();
         }
         $(editorElementCopy).removeClass('specInstWithDataSegments');
-        return editorElementCopy.innerHTML;
+        return editorElementCopy[0].innerHTML;
     }
 
 }   

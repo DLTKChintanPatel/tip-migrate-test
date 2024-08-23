@@ -2,7 +2,7 @@ import { ElementRef, Renderer2 } from "@angular/core";
 import { SfeTipQaUiElement } from "../components/shopFloorExecution/shopFloorExecution.types";
 import { AngularDataService } from "../common/dataservice/angularDataService.service";
 import lodash from 'lodash';
-import { isNullOrEmpty } from "./objectUtils";
+import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from "./objectUtils";
 
 export function makeModalResizableAndDraggable(selector: string | HTMLElement) {
     ($(selector as any).find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
@@ -140,7 +140,6 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
         renderer.setAttribute(dsSpanElement, "class", "customElement");
         renderer.setAttribute(dsSpanElement, "contenteditable", "false");
 
-        // let htmlCode = dsSpanElement.outerHTML + '<br>&nbsp';
         let htmlCode = '<p>' + dsSpanElement.outerHTML + '</p><br>';
         $(parentSummernoteEditorElementId).summernote('pasteHTML', htmlCode);
 
@@ -191,31 +190,33 @@ export function addElementsToEditor(parentSummernoteEditorElement: any, customEl
         if (j < customElementSpanIds.length) {
             let element = customElements.filter(element => element.id == customElementSpanIds[j]);
 
-            let spanId: string = "" + element[0].id + "";
+            if (!objectIsEmpty(element)) {
+                let spanId: string = "" + element[0].id + "";
+    
+                let dsSpanElement = renderer.createElement('span');
+                renderer.setAttribute(dsSpanElement, "id", spanId);
+                renderer.setAttribute(dsSpanElement, "class", "customElement");
+                renderer.setAttribute(dsSpanElement, "contenteditable", "false");
+                
+                parentSummernoteEditorElement.appendChild(dsSpanElement);
             
-            let dsSpanElement = renderer.createElement('span');
-            renderer.setAttribute(dsSpanElement, "id", spanId);
-            renderer.setAttribute(dsSpanElement, "class", "customElement");
-            renderer.setAttribute(dsSpanElement, "contenteditable", "false");
-            
-            parentSummernoteEditorElement.appendChild(dsSpanElement);
-        
-           
-            let dsSpanElementInstance = document.getElementById(spanId);
-
-            const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
-            renderer.setAttribute(instWithDsElement, 'screen-name', screenName);
-            let cusArray = [];
-            cusArray.push(element[0]);
-            renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(cusArray));
-            renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
-            dsSpanElementInstance.appendChild(instWithDsElement);
-            renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
-                parentScope.deleteElement(event?.detail);
-            });
-
-            const breakLine = renderer.createElement("br");
-            parentSummernoteEditorElement.appendChild(breakLine);
+               
+                let dsSpanElementInstance = document.getElementById(spanId);
+    
+                const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
+                renderer.setAttribute(instWithDsElement, 'screen-name', screenName);
+                let cusArray = [];
+                cusArray.push(element[0]);
+                renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(cusArray));
+                renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
+                dsSpanElementInstance.appendChild(instWithDsElement);
+                renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
+                    parentScope.deleteElement(event?.detail);
+                });
+    
+                // const breakLine = renderer.createElement("br");
+                // parentSummernoteEditorElement.appendChild(breakLine);
+            }
 
             j++;
         }
