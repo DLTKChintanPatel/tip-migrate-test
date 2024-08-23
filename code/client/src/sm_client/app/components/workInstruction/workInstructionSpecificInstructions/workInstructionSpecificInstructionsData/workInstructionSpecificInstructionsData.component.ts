@@ -322,6 +322,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                             self.findSubSelectorAndSetFont(selector);
                         }
                     }
+                },
+                "onKeydown": (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        self.createNewLineAndMoveCursor();
+                    }
                 }
             },
             'height': 450,
@@ -333,6 +339,24 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             'disableDragAndDrop': true
         };
         return config;
+    }
+
+    createNewLineAndMoveCursor() {
+        // Create a new <br> element
+        let br = document.createElement('br');
+
+        // Get the current selection
+        let selection = window.getSelection();
+        let range = selection.getRangeAt(0);
+
+        // Insert the <br> element at the caret position
+        range.insertNode(br);
+
+        // Move the caret after the <br> element
+        range.setStartAfter(br);
+        range.setEndAfter(br);
+        selection.removeAllRanges();
+        selection.addRange(range);
     }
 
     findSubSelectorAndSetFont(selector) { /// simple DFS approach
@@ -2173,9 +2197,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     setFocusAtCursorPosition() {
-        // $('#summernote').summernote('editor.saveRange');
-        // $('#summernote').summernote('editor.restoreRange');
-        // $('#summernote').summernote('editor.focus');
+        $('#summernote').summernote('editor.saveRange');
+        $('#summernote').summernote('editor.restoreRange');
+        $('#summernote').summernote('editor.focus');
     }
 
     setAttachmentGrps() {
