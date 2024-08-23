@@ -1579,7 +1579,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     });
                     this.domain.scrapStatusBySerial = new Map(); 
                     for (let rec of data.gSerialAssignList) {
-                        this.domain.scrapStatusBySerial[rec.serialnum] = rec.isScrapped;
+                        // this.domain.scrapStatusBySerial[rec.serialnum] = rec.isScrapped;
+                        this.domain.scrapStatusBySerial.set(rec.serialnum, rec.isScrapped);
                         if (rec.isScrapped) {
                             this.hasDestroyedSerial = true;
                         }
@@ -1642,7 +1643,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (this.priorStepOrdersIncomplete()) {
             return;
         }
-        let selectedOpts: JQuery<HTMLOptionElement> = $('#unassignedSerial option:selected');
+        let selectedOpts: JQuery<HTMLOptionElement> = $('#unassignedSerialForSfeTestInspect option:selected');
         this.manageAssignedUnassignedSerials(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts);
     }
 
@@ -1650,23 +1651,23 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (this.priorStepOrdersIncomplete()) {
             return;
         }
-        let selectedOpts: JQuery<HTMLOptionElement> = $('#unassignedSerial option:enabled');
+        let selectedOpts: JQuery<HTMLOptionElement> = $('#unassignedSerialForSfeTestInspect option:enabled');
         this.manageAssignedUnassignedSerials(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts);
     }
 
     snCompletionLeft(): void {
-        let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerial option:selected');
+        let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerialForSfeTestInspect option:selected');
         this.manageAssignedUnassignedSerials(this.domain.assignedSerialNumbers, this.domain.serialNumbers, selectedOpts);
     }
 
     snCompletionLeftAll(): void {
-        let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerial option');
+        let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerialForSfeTestInspect option');
         this.manageAssignedUnassignedSerials(this.domain.assignedSerialNumbers, this.domain.serialNumbers, selectedOpts);
     }
 
     inputSerial(): void {
         let found: boolean = false;
-        let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerial option');
+        let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerialForSfeTestInspect option');
         for (var i = 0; i < selectedOpts.length; i++) {
             if (selectedOpts[i].value == $('#inputAssignedSerial').val()) {
                 this.manageAssignedUnassignedSerialsInput(this.domain.assignedSerialNumbers, this.domain.serialNumbers, selectedOpts[i]);
@@ -1674,7 +1675,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             }
         }
         if (found == false) {
-            selectedOpts = $('#unassignedSerial option');
+            selectedOpts = $('#unassignedSerialForSfeTestInspect option');
             // console.log($('#inputAssignedSerial').val());
             for (let i = 0; i < selectedOpts.length; i++) {
                 if (selectedOpts[i].value == $('#inputAssignedSerial').val()) {
@@ -2671,5 +2672,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.resultAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.dataObject.partNumber,
             null, "Test & Insp Result Comments", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.resultAttachmentComponent]);
+    }
+
+    isSerialNumberScrapped(options) {
+        return this.domain.scrapStatusBySerial.get(options) == true;
     }
 }
