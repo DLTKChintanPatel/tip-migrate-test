@@ -1576,7 +1576,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     });
                     this.domain.scrapStatusBySerial = new Map(); 
                     for (let rec of data.gSerialAssignList) {
-                        // this.domain.scrapStatusBySerial[rec.serialnum] = rec.isScrapped;
                         this.domain.scrapStatusBySerial.set(rec.serialnum, rec.isScrapped);
                         if (rec.isScrapped) {
                             this.hasDestroyedSerial = true;
