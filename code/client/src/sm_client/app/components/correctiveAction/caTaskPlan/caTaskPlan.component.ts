@@ -182,6 +182,16 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			"bindValue": "followupText",
 			"ngChangeEvent": this.updateFollowupText.bind(this)
 		};
+		this.subscribeToEventQueueService( this.domain, "CA_RECORD_CHANGED", () => {
+            if (this.isModified) {
+                this.saveTaskPlans().then( () => {
+                    this.isModified = false;
+					this.activate();
+                });
+            } else {
+				this.activate();
+            }
+        } );
 	}
 
 	ngOnDestroy(): void {
@@ -199,6 +209,11 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             });
         }
 
+		
+	}
+
+	activate() {
+		super.activate();
 		if (this.recordIsViewOnly == false &&
 			((this.caRecord.caStatus == 'CLS' || this.caRecord.caStatus == 'VD' || this.caRecord.caStatus == 'WA')
 				|| (this.caPwadmin.alwEditTaskPlanFlw === "F" && this.caRecord.caStatus === "WFL")
@@ -222,10 +237,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
         this.setEditorConfigForTaskPlan();
 		this.setEditorConfigForFollowUpText();
-	}
-
-	activate() {
-		super.activate();
+		
 		this.caData = this.domain.getCaData();
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
@@ -548,7 +560,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		}
 	}
 
-	saveTaskPlans(hideLoadPanel: boolean = false, cleanup: boolean = false, fromInsertTask: boolean = false): Promise<void> {
+	saveTaskPlans(hideLoadPanel: boolean = false, cleanup: boolean = false, fromInsertTask: boolean = false, isButtonClicked: boolean = false): Promise<void> {
 		// let deferred = this.$q.defer();
 		// deferred.resolve([]);
 		this.validFail = false;
@@ -609,11 +621,13 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 								this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 							} else {
 								if (data?.caTaskPlans) {
-									this.caTaskPlanGridData = data.caTaskPlans;
+									this.caTaskPlanGridData = data.caTaskPlans;								
 								} else {
 									this.caTaskPlanGridData = [];
 								}
-
+								if(isButtonClicked) {
+									this.sortTaskPlansBySequence(this.caTaskPlanGridData);
+								}
 								this.resetRevisionFlag();
 								this.updateDmWhereUsedList();
 								this.taskPlanGridDataCopy = lodash.cloneDeep(this.caTaskPlanGridData);
@@ -693,7 +707,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		if (this.validateRequiredFields()) {
 			let dataGrid = this.caTaskPlanGrid.getGridInstance();
 			dataGrid.saveEditData().then(() => {
-				this.saveTaskPlans();
+				this.saveTaskPlans(false, false, false, true);
 			});
 		}
 	}
