@@ -400,6 +400,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             } 
             if(!promise) {
                 promise = Promise.resolve();
+                this.isSelectionChanged = false;
             }
 
             promise.then(() => {
@@ -430,8 +431,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.instructionReadOnly = this.disableTextArea(true);
                     this.resultReadOnly = this.disableTextArea(false);
                 }, 0);
+                this.isSelectionChanged = false;
             });
-            this.isSelectionChanged = false;
         };
         gridConfig.onRowRemoved = (e) => {
             $log.info('onRowRemoved', e);
