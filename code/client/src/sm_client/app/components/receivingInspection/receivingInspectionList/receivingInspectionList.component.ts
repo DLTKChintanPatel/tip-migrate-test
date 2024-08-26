@@ -499,7 +499,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             "enabled":  false,
             "pageSize": 10
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 500;
 
         let superOnContentReady = gridConfig.onContentReady;
