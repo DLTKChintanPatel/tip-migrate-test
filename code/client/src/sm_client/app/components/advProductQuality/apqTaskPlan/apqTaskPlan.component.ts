@@ -110,7 +110,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     currentSelectedApqTaskPlanRow: ApqTaskPlanDTO = {};
     rowIndexForTaskCodeFindForm: any;
     taskPlanGridDataCopy: ApqTaskPlanDTO[];
-    isGridSelectionChanged: boolean = false;  
     zoomDataSource: any = {
         "taskDescText": ""
     };
@@ -327,7 +326,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             //On grid data update this event is getting fired with null selected data
-            this.isGridSelectionChanged = true;
             if ( e.selectedRowsData.length > 0 ) {
                 let currentRow = e.component.getRowIndexByKey( e.selectedRowsData[0] );
                 console.log("Selection Changed: ", currentRow, this.selectedApqTaskPlanRowIndex);
@@ -340,12 +338,10 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                                 console.log("selecting from selectionChanged", this.selectedApqTaskPlanRowIndex);
                                 e.component.selectRowsByIndexes([currentRow]);
                                 this.updateViews();
-                                this.isGridSelectionChanged = false;
                             });
                         } );
                     } else {
                         this.updateViews();
-                        this.isGridSelectionChanged = false;
                     }
                 }
             }
@@ -1362,9 +1358,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     prepareApqTaskPlanGridData() {
-        if (!this.isGridSelectionChanged) {
-            this.apqTaskPlanGridData = lodash.sortBy(this.apqTaskPlanGridData, 'taskSequence');
-        }
+        this.apqTaskPlanGridData = lodash.sortBy(this.apqTaskPlanGridData, 'taskSequence');
         this.apqTaskPlanGridData.forEach(row => {
             row.isTaskPlanTextRevised = "F";
             row.isResultTextRevised = "F";
