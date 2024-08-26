@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="NcPredispPopup2" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="959d062c-1395-4252-88a4-4affeceffb75">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncPredispPopup2" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="959d062c-1395-4252-88a4-4affeceffb75">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<queryString>
 		<![CDATA[]]>
@@ -63,40 +63,40 @@
 				<textFieldExpression><![CDATA[$F{bPZone}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="10" y="50" width="40" height="30" uuid="75c4649f-70e9-4ad3-8b78-95c3843844f1"/>
+				<reportElement x="10" y="50" width="70" height="30" uuid="75c4649f-70e9-4ad3-8b78-95c3843844f1"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Experimental]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="60" y="50" width="40" height="30" uuid="8b99f433-9afd-4d8c-9d3a-68c420ea62a0">
+				<reportElement x="80" y="50" width="40" height="30" uuid="8b99f433-9afd-4d8c-9d3a-68c420ea62a0">
 					<printWhenExpression><![CDATA[new Boolean($F{expire} != null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{expire}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="120" y="50" width="50" height="30" uuid="62e95e25-b451-43ae-b4b5-77bb18f0c921"/>
+				<reportElement x="130" y="50" width="50" height="30" uuid="62e95e25-b451-43ae-b4b5-77bb18f0c921"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[B/P Nbr]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="180" y="50" width="50" height="30" uuid="200820b1-5e08-457c-9f93-09e3448c4f81">
+				<reportElement x="180" y="50" width="240" height="30" uuid="200820b1-5e08-457c-9f93-09e3448c4f81">
 					<printWhenExpression><![CDATA[new Boolean($F{bPNmbr} != null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{bPNmbr}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="310" y="50" width="90" height="30" uuid="a6bec260-3b5e-455f-8434-1efba66ca56c"/>
+				<reportElement x="440" y="50" width="50" height="30" uuid="a6bec260-3b5e-455f-8434-1efba66ca56c"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[B/P Sht Nbr]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="410" y="50" width="120" height="30" uuid="ef7bd5c2-e3d6-4cac-80a2-c05058a9a614">
+				<reportElement x="500" y="50" width="50" height="30" uuid="ef7bd5c2-e3d6-4cac-80a2-c05058a9a614">
 					<printWhenExpression><![CDATA[new Boolean($F{bpShtNmbr} != null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{bpShtNmbr}]]></textFieldExpression>
@@ -115,27 +115,27 @@
 				<textFieldExpression><![CDATA[$F{inspOper}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="310" y="90" width="50" height="30" uuid="1b3a0519-b919-489b-a6b6-de7efffc6326"/>
+				<reportElement x="240" y="90" width="50" height="30" uuid="1b3a0519-b919-489b-a6b6-de7efffc6326"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Cost Plus]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="370" y="90" width="50" height="30" uuid="b928f8a7-1a50-4276-977f-b6e62b390d73">
+				<reportElement x="300" y="90" width="50" height="30" uuid="b928f8a7-1a50-4276-977f-b6e62b390d73">
 					<printWhenExpression><![CDATA[new Boolean($F{costPlus} != null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{costPlus}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="440" y="90" width="50" height="30" uuid="12066d13-0d32-4fc5-861b-faace1d51a9b"/>
+				<reportElement x="360" y="90" width="50" height="30" uuid="12066d13-0d32-4fc5-861b-faace1d51a9b"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Part Time]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="500" y="90" width="40" height="30" uuid="e323f748-0a31-4293-8698-921cdb947a9a">
+				<reportElement x="420" y="90" width="130" height="30" uuid="e323f748-0a31-4293-8698-921cdb947a9a">
 					<printWhenExpression><![CDATA[new Boolean($F{partTime} != null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{partTime}]]></textFieldExpression>
