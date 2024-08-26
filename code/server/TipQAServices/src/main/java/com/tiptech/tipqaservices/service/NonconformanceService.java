@@ -9853,7 +9853,17 @@ public class NonconformanceService {
                 tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
                 "ncsn", request.getModuleSn());
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
-        if (ListUtils.isListNullOrEmpty(ncPopupList) && !request.isFromReport()) {
+        String history = null;
+        if (!ListUtils.isListNullOrEmpty(ncPopupList)) {
+            for (NcPopup ncPopup : ncPopupList) {
+                if (isNullorEmpty(ncPopup.getHistory())) {
+                    if (isNullorEmpty(history)) {
+                        history = calculateNcPopupHistory(request.getModuleSn(), request.getBusinessUnit());
+                    }
+                    ncPopup.setHistory(history);
+                }
+            }
+        } else if (!request.isFromReport()) {
             NcPopup ncPopup = new NcPopup();
             ncPopup.setNcLetter(request.getLetter());
             ncPopup.setBusinessUnit(request.getBusinessUnit());
@@ -9863,10 +9873,20 @@ public class NonconformanceService {
             ncPopup.setSerialNmbr("F");
             ncPopup.setCostPlus("F");
             ncPopup.setInspComp("F");
+            ncPopup.setHistory(history);
             ncPopupList.add(ncPopup);
         }
         response.setNcPopupList(ncPopupList);
         return response;
+    }
+
+    private String calculateNcPopupHistory(long moduleSn, String businessUnit) {
+        Nonconform ncRecord = nonconformanceDAO.getNonconformance(moduleSn, businessUnit);
+        NcTypeExtDTO ncType = ncTypeDAO.getNcTypeExtDTO(ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
+        if (ncType.getHistoryDuration() > 0L) {
+            return nonconformanceDAO.getNcCountCreatedBeforeDate(ncType.getHistoryDuration(), moduleSn, businessUnit);
+        }
+        return "0";
     }
 
     public BaseDTO saveNcPopupData(TipPopupRequestResponseDTO request) {
