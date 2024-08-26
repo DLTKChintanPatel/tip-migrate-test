@@ -1374,6 +1374,10 @@ public class DMDocumentService {
             
             response.setDmDocument(saveDocument);
             if("OBS".equals(req.getDmStatus())) {
+                /*
+                As per requirement of ticket 1945640, Action History record for OBS status of DM record should be similar to Action History of VD status of NC record.
+                For VD status, NC Action History shows both Previous Status and After Status as 'VD'. That's why we also showed 'OBS' for both Previous and After stat in DM Action History.
+                */
                 agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), saveDocument.getDmStatus(),
                                saveDocument.getWhoResp(), saveDocument.getDeptNumber(), saveDocument.getDocRev(),
                                req.getComments(), userInfo.getLoginId(), saveDocument.getBusinessUnit());
