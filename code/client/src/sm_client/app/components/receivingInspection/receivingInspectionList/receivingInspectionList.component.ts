@@ -248,7 +248,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
         // 868 is the inspection status, 862 is inspection origin, the checkboxes cover both
-        if (params.conditions && (params.conditions.includes(':868,') || params.conditions.includes(':862,') || params.conditions.includes(':385,'))) {
+        if (params.conditions && (params.conditions.includes(':868,') || params.conditions.includes(':862,'))) {
             this.domain.queryCheckBoxData.waitingInspection = false;
             this.domain.queryCheckBoxData.startedInspection = false;
             this.domain.queryCheckBoxData.completedInspection = false;
@@ -264,6 +264,15 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             params.completedSourceInspection = this.domain.queryCheckBoxData.completedSourceInspection;
         }
         if (this.passedQuery) {
+            if(params.conditions.includes(':385,'))
+            {
+                this.domain.queryCheckBoxData.waitingInspection = false;
+                this.domain.queryCheckBoxData.startedInspection = false;
+                this.domain.queryCheckBoxData.completedInspection = false;
+                this.domain.queryCheckBoxData.waitingSourceInspection = false;
+                this.domain.queryCheckBoxData.startedSourceInspection = false;
+                this.domain.queryCheckBoxData.completedSourceInspection = false;
+            }
             params.waitingInspection = false;
             params.startedInspection = false;
             params.completedInspection = false;
