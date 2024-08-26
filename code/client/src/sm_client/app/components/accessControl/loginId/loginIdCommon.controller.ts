@@ -955,7 +955,8 @@ export class LoginIdCommonController extends BaseComponentController {
             this.loginIdService.validatePersonnelId(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)                } else {
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)                
+                } else {
                     this.personnelIdRecord = data.personnelMasterRecord;
                     this.updateLoginIdRecord();
                 }
@@ -964,15 +965,17 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     updateLoginIdRecord() {
-        this.domain.currentSelectedLoginIdDetail.firstname = this.personnelIdRecord.firstname ? this.personnelIdRecord.firstname : this.domain.currentSelectedLoginIdDetail.firstname;
-        this.domain.currentSelectedLoginIdDetail.lastname = this.personnelIdRecord.lastname ? this.personnelIdRecord.lastname : this.domain.currentSelectedLoginIdDetail.lastname;
-        this.domain.currentSelectedLoginIdDetail.firstInitial = this.personnelIdRecord.firstInitial ? this.personnelIdRecord.firstInitial : this.domain.currentSelectedLoginIdDetail.firstInitial;
-        this.domain.currentSelectedLoginIdDetail.phoneExtension = this.personnelIdRecord.phoneExtension ? this.personnelIdRecord.phoneExtension : this.domain.currentSelectedLoginIdDetail.phoneExtension;
-        this.domain.currentSelectedLoginIdDetail.phone = this.personnelIdRecord.phone ? this.personnelIdRecord.phone : this.domain.currentSelectedLoginIdDetail.phone;
-        this.domain.currentSelectedLoginIdDetail.email = this.personnelIdRecord.email ? this.personnelIdRecord.email : this.domain.currentSelectedLoginIdDetail.email;
-        this.domain.currentSelectedLoginIdDetail.inspStampId = this.personnelIdRecord.inspStampId ? this.personnelIdRecord.inspStampId : this.domain.currentSelectedLoginIdDetail.inspStampId;
-        this.domain.currentBusinessUnitDetail.deptNum = this.personnelIdRecord.deptNum ? this.personnelIdRecord.deptNum : this.domain.currentBusinessUnitDetail.deptNum;
-        this.domain.currentBusinessUnitDetail.workShift = this.personnelIdRecord.workShift ? this.personnelIdRecord.workShift : this.domain.currentBusinessUnitDetail.workShift;
+        if (this.domain.isCreatingNew) {
+            this.domain.currentSelectedLoginIdDetail.firstname = this.personnelIdRecord.firstname ? this.personnelIdRecord.firstname : this.domain.currentSelectedLoginIdDetail.firstname;
+            this.domain.currentSelectedLoginIdDetail.lastname = this.personnelIdRecord.lastname ? this.personnelIdRecord.lastname : this.domain.currentSelectedLoginIdDetail.lastname;
+            this.domain.currentSelectedLoginIdDetail.firstInitial = this.personnelIdRecord.firstInitial ? this.personnelIdRecord.firstInitial : this.domain.currentSelectedLoginIdDetail.firstInitial;
+            this.domain.currentSelectedLoginIdDetail.phoneExtension = this.personnelIdRecord.phoneExtension ? this.personnelIdRecord.phoneExtension : this.domain.currentSelectedLoginIdDetail.phoneExtension;
+            this.domain.currentSelectedLoginIdDetail.phone = this.personnelIdRecord.phone ? this.personnelIdRecord.phone : this.domain.currentSelectedLoginIdDetail.phone;
+            this.domain.currentSelectedLoginIdDetail.email = this.personnelIdRecord.email ? this.personnelIdRecord.email : this.domain.currentSelectedLoginIdDetail.email;
+            this.domain.currentSelectedLoginIdDetail.inspStampId = this.personnelIdRecord.inspStampId ? this.personnelIdRecord.inspStampId : this.domain.currentSelectedLoginIdDetail.inspStampId;
+            this.domain.currentBusinessUnitDetail.deptNum = this.personnelIdRecord.deptNum ? this.personnelIdRecord.deptNum : this.domain.currentBusinessUnitDetail.deptNum;
+            this.domain.currentBusinessUnitDetail.workShift = this.personnelIdRecord.workShift ? this.personnelIdRecord.workShift : this.domain.currentBusinessUnitDetail.workShift;
+        }
         this.isPersonnelIdRecordModified = true;
         this.createPersonnelRecord = false;
         this.domain.personnelIdLocked = true;
