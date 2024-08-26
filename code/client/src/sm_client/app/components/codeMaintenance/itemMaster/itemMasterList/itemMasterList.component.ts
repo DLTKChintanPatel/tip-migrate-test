@@ -226,7 +226,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             "visible": true
         };
         gridConfig.selection = {"mode": this.isViewingActiveRecordsList() ? 'multiple' : 'single'};
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
 
         
