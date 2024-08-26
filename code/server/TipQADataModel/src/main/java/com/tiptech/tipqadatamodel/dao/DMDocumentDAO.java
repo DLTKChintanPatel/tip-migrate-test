@@ -2202,9 +2202,14 @@ public class DMDocumentDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
-        List<DmAging> resList = queryList(DmAging.class, conditions, session);
+
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "actionDate"));
+
+        List<DmAging> resList = queryList(DmAging.class, conditions, orderConditions, session);
         if ( resList == null ) {
             resList = new ArrayList<>();
         }
