@@ -368,23 +368,22 @@
 				<textFieldExpression><![CDATA[$F{traceableItems}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="68">
+		<band height="64">
 			<printWhenExpression><![CDATA[new Boolean ($F{ncPredispPopup2List} != null)]]></printWhenExpression>
 			<subreport>
-				<reportElement x="0" y="30" width="546" height="22" uuid="d28b842d-2fc5-4d4e-bfee-f761518c9a01"/>
-				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["ncProcessReport/NcPredispPopup2.jasper"]]></subreportExpression>
+				<reportElement x="4" y="15" width="546" height="22" uuid="d28b842d-2fc5-4d4e-bfee-f761518c9a01"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncPredispPopup2List})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncPredispPopup2.jasper"]]></subreportExpression>
 			</subreport>
-			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="12" width="555" height="15" backcolor="#F0F0F0" uuid="5dd53ed9-d50b-4fcf-ad12-a272a4370e46">
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="4" y="0" width="539" height="15" backcolor="#CCCCCC" uuid="a792c8b3-53f6-46a1-b8cc-55560859bbfd">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{attachmentNames2} != null)]]></printWhenExpression>
 				</reportElement>
-				<textElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
-				<text><![CDATA[Nc Predisposition Popup(2)]]></text>
-			</staticText>
+				<textFieldExpression><![CDATA["Nc Predisposition Popup(2)"]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 </jasperReport>
