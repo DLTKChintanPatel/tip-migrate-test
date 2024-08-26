@@ -307,10 +307,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 [ 'view', [ 'fullscreen' ] ]
             ],
             'callbacks': {
-                // "onKeyup": function(e) {
-                //     console.log('Key is released:', e.keyCode);
-                // },
-                "onChange": function(contents, $editable) {
+                "onChange": (contents, $editable) => {
                     if (self.domain.workInstructions.recordEdited == false && self.canEditOrDeleteSpecificInstruction()
                         && self.domain.workInstructions.specificInstructionsHeaderText !== contents) {
                         self.updateSpecificInstructionText();
@@ -322,12 +319,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                             self.findSubSelectorAndSetFont(selector);
                         }
                     }
-                },
-                "onKeydown": (e) => {
-                    if (e.key === 'Enter') {
-                        e.preventDefault();
-                        self.createNewLineAndMoveCursor();
-                    }
+                    self.removeDuplicateCustomElement();
                 }
             },
             'height': 450,
@@ -428,6 +420,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                         this.summernoteDisabled = true;
                     } else {
                         $('.note-editable').attr('contenteditable', "true");
+                        $('#summernote').summernote('focus');
                         $('.note-editable').on('drop', (event) => {
                             event.preventDefault();
                         });
@@ -438,6 +431,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             } else {
                 setTimeout(() => {
                     $('.note-editable').attr('contenteditable', "true");
+                    $('#summernote').summernote('focus');
                     $('.note-editable').on('drop', (event) => {
                         event.preventDefault();
                     });
@@ -2237,6 +2231,24 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.specificAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.workInstructions.specificInstructionsHeader?.partNumber,
             null, "Instruction", this.domain.workInstructions.specificInstructions.specInstSn);
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+    }
+
+    removeDuplicateCustomElement() {
+        let editorElement = getSummernoteEditorHtmlElement(this.elementRef);
+        const idMap = new Map();
+        let allElements = editorElement.getElementsByClassName("customElement");
+        if (allElements.length > 0) {
+            for (let element of allElements) {
+                const id = element.id;
+                if (id) {
+                  if (idMap.has(id) && !this.isNullOrUndefined(element.parentNode)) {
+                    element.parentNode.removeChild(element);
+                  } else {
+                    idMap.set(id, element);
+                  }
+                }
+            }
+        }
     }
 }
 

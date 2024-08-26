@@ -163,9 +163,10 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
     renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
         parentScope.deleteElement(event?.detail);
     });
-
-    const breakLine = renderer.createElement("br");
-    parentSummernoteEditorElement.appendChild(breakLine);
+    
+    setTimeout(() => {
+        createNewLineAndMoveCursor();
+    }, 300);
 }
 
 export function addElementsToEditor(parentSummernoteEditorElement: any, customElements: SfeTipQaUiElement[], angularDataService: AngularDataService, renderer: Renderer2, parentScope: any,
@@ -191,8 +192,10 @@ export function addElementsToEditor(parentSummernoteEditorElement: any, customEl
                 renderer.setAttribute(dsSpanElement, "id", spanId);
                 renderer.setAttribute(dsSpanElement, "class", "customElement");
                 renderer.setAttribute(dsSpanElement, "contenteditable", "false");
-                
-                parentSummernoteEditorElement.appendChild(dsSpanElement);
+
+                let ptag = renderer.createElement('p');
+                ptag.appendChild(dsSpanElement);
+                parentSummernoteEditorElement.appendChild(ptag);
             
                
                 let dsSpanElementInstance = document.getElementById(spanId);
@@ -351,3 +354,37 @@ function getIdFromHtmlTag(html: string, index: number): number {
 
     return id;
 }
+
+function hasClassInTag(html: string, startIdx: number, className: string): boolean {
+    const endIndex = html.indexOf('>', startIdx);
+    if (endIndex === -1) {
+        return false;
+    }
+    const tagContent = html.substring(startIdx, endIndex + 1); 
+    const classAttrRegex = /\bclass\s*=\s*["']([^"']*)["']/;
+    const match = tagContent.match(classAttrRegex);
+    if (match && match[1]) {
+        const classes = match[1].split(/\s+/);   
+        return classes.includes(className);
+    }
+    return false;
+}
+
+function createNewLineAndMoveCursor() {
+    // Create a new <br> element
+    let br = document.createElement('br');
+
+    // Get the current selection
+    let selection = window.getSelection();
+    let range = selection.getRangeAt(0);
+
+    // Insert the <br> element at the caret position
+    range.insertNode(br);
+
+    // Move the caret after the <br> element
+    range.setStartAfter(br);
+    range.setEndAfter(br);
+    selection.removeAllRanges();
+    selection.addRange(range);
+}
+
