@@ -24,6 +24,7 @@ import { AuditSchedulingTypeRequestDTO } from '../../common/dataservice/dto/audi
 import { AmReverseAuditRequestDTO } from '../../common/dataservice/dto/amReverseAuditRequestDTO.model';
 import { AmTypeUpdateSaveRequestDTO } from '../../common/dataservice/dto/amTypeUpdateSaveRequestDTO.model';
 import { AmReportRequestDTO } from '../../common/dataservice/dto/amReportRequestDTO.model';
+import { isNullOrUndefined } from '@uirouter/core';
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -45,7 +46,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     amTypeListGridConfig: TipGridConfig<AmType>;
     amTypeListGridData: AmType[];
     processReport: ProcessReportOption;
-
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
@@ -168,6 +168,13 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             });
     }
 
+    isAuditApproved(){
+        if(!isNullOrUndefined(this.domain.amRecord) && !isNullOrUndefined(this.domain.amRecord.auditApproved) && this.domain.amRecord.auditApproved === 'T') {
+            return true;
+          }else if(!isNullOrUndefined(this.domain.amRecord) && !isNullOrUndefined(this.domain.amRecord.auditApproved) && this.domain.amRecord.auditApproved === 'F'){
+            return false;
+          }
+    }
     canCancelAudits() {
         return this.domain.recordChanged;
     }

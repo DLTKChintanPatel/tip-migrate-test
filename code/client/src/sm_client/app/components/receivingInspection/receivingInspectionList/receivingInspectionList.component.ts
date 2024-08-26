@@ -88,7 +88,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     ngOnInit(): void {
-
         if (this.tipSharedService.uiRouter.globals.params.data) {
             this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
             $log.info("passedQuery: ", this.passedQuery);
@@ -131,10 +130,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             "addCol":       this.addCol
         };
 
-        if (this.passedQuery) {
-            this.handleQuery(lodash.cloneDeep(this.passedQuery));
-        }
-
         this.subscribeToEventQueueService(this.domain, 'ADD_SI_RECORD', (arg) => {
             $log.info('SI record added');
             this.addListItem(arg);
@@ -166,6 +161,10 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
             this.setPivotGridConfig();
         }, 100);
+
+        if (this.passedQuery) {
+            this.handleQuery({"params": lodash.cloneDeep(this.passedQuery), "querySource": null});
+        }
     }
 
     ngOnDestroy(): void {
@@ -242,7 +241,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
         // 868 is the inspection status, 862 is inspection origin, the checkboxes cover both
-        if (params.conditions && (params.conditions.includes(':868,') || params.conditions.includes(':862,'))) {
+        if (params.conditions && (params.conditions.includes(':868,') || params.conditions.includes(':862,') || params.conditions.includes(':385,'))) {
             this.domain.queryCheckBoxData.waitingInspection = false;
             this.domain.queryCheckBoxData.startedInspection = false;
             this.domain.queryCheckBoxData.completedInspection = false;

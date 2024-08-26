@@ -343,6 +343,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         });
                     }
                 },
+                "onKeydown": (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        self.createNewLineAndMoveCursor();
+                    }
+                }
             },
             'popover': {
                 "image": [],
@@ -353,6 +359,24 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             'height': 450
         };
         return config;
+    }
+
+    createNewLineAndMoveCursor() {
+        // Create a new <br> element
+        let br = document.createElement('br');
+
+        // Get the current selection
+        let selection = window.getSelection();
+        let range = selection.getRangeAt(0);
+
+        // Insert the <br> element at the caret position
+        range.insertNode(br);
+
+        // Move the caret after the <br> element
+        range.setStartAfter(br);
+        range.setEndAfter(br);
+        selection.removeAllRanges();
+        selection.addRange(range);
     }
 
 
@@ -493,6 +517,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             $('#summernote').summernote('enable');
             this.summernoteDisabled = false;
             this.ngxSummerNote.nativeElement.innerHTML = this.specificInstructionRecord.specificInstruction;
+            cleanInstructionEditor(this.elementRef);
                
         }
     }
@@ -1083,10 +1108,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         //saveHtml = angular.copy(this.specificInstructionRecord.specificInstruction);
         // saveHtml = $('#summernote').summernote('code');
         let editorElement = getSummernoteEditorHtmlElement(this.elementRef);
-        // saveHtml = this.specificInstructionRecord.specificInstruction;
-        saveHtml = editorElement.innerHTML;
-        //saveHtml = document.getElementById("summernote")?.innerHTML;
-        var elements = document.getElementsByClassName("customElement");
+        saveHtml = this.getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement);
+        let elements = editorElement.getElementsByClassName("customElement");
         let redundantElementIds = [];
         for (var i = 0; i < elements.length; i++) {
             let id = this.getElementIdFromID(elements[i].id);
@@ -2460,9 +2483,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     setFocusAtCursorPosition() {
-        // $('#summernote').summernote('editor.saveRange');
-        // $('#summernote').summernote('editor.restoreRange');
-        // $('#summernote').summernote('editor.focus');
+        $('#summernote').summernote('editor.saveRange');
+        $('#summernote').summernote('editor.restoreRange');
+        $('#summernote').summernote('editor.focus');
     }
 
     enableSummerNoteFullScreenButton() {
@@ -2488,6 +2511,15 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.specificInstructionAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.specificInstructionRecord.partNumber,
             null, "Instruction", this.specificInstructionRecord.specInstSn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.specificInstructionAttachment]);
+    }
+
+    getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement) {
+        let editorElementCopy = $(editorElement).clone(true);
+        if ($(editorElementCopy).find('spec-inst-with-ds-element').length > 0) {
+            $(editorElementCopy).find('spec-inst-with-ds-element').remove();
+        }
+        $(editorElementCopy).removeClass('specInstWithDataSegments');
+        return editorElementCopy[0].innerHTML;
     }
 
 }   
