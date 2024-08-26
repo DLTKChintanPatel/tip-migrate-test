@@ -642,9 +642,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        const dispPn = this.ncData.ncRecord.ncPn;
-                        const dispPnSn = this.ncData.ncRecord.ncLineDCompSerialNum;
-
                         this.ncData = data;
                         this.populateNewChildNcRecord();
                         this.ncData.ncRecord = this.ncRecord;
