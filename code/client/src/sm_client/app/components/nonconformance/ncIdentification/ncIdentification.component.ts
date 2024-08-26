@@ -642,21 +642,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        const dispPn = this.ncData.ncRecord.ncPn;
-                        const dispPnSn = this.ncData.ncRecord.ncLineDCompSerialNum;
-
                         this.ncData = data;
-                        this.populateNewChildNcRecord(dispPn, dispPnSn);
+                        this.populateNewChildNcRecord();
                         this.ncData.ncRecord = this.ncRecord;
                         this.domain.ncData = this.ncData;
                     }
                 });
-                
-                // if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineQty) {
-                //     this.ncRecord.ncLotQty = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLotQty;
-                //     this.ncRecord.ncQtyInsp = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncQtyInsp;
-                //     this.ncRecord.ncQtyNc = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncQtyNc;
-                // }
                 super.setHeaderInfo(this.ncRecord);
                 this.domain.isNcCreating = true;
                 if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncRecord.ncLineDCompSerialNum) {
@@ -719,8 +710,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
        
     }
 
-    populateNewChildNcRecord(dispPn: string, dispPnSn: string): void {
-        this.populateInfoFromParentToChild(this.tipSharedService.angularDataService.nonconformSavedData.parentNcRecord);
+    populateNewChildNcRecord(): void {
         this.ncRecord.ncsn = 0;
         this.ncRecord.revision = 1;
         this.ncRecord.ncStatus = 'NEW';
@@ -728,18 +718,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.ncnumber = this.ncType.typeCode + '-NEW';
         this.ncRecord.ncType = this.ncType.typeCode;
         this.ncRecord.modLinkTransactSn = 0;
-        this.ncRecord.ncPn = dispPn;
-        this.ncRecord.ncLineDCompSerialNum = dispPnSn;
-        this.ncRecord.workOrder = null;
-    }
-
-    populateInfoFromParentToChild(parentNcRecord) {
-        this.NCDrawerView.forEach(row => this.ncRecord[row.bindValue] = parentNcRecord[row.bindValue]);
-        this.popupView.forEach(row => this.ncRecord[row.bindValue] = parentNcRecord[row.bindValue]);
-        this.criticalView.forEach(row => this.ncRecord[row.bindValue] = parentNcRecord[row.bindValue]);
-        this.quantityView.forEach(row => this.ncRecord[row.bindValue] = parentNcRecord[row.bindValue]);
-        this.partView.forEach(row => this.ncRecord[row.bindValue] = parentNcRecord[row.bindValue]);
-        this.standardView.forEach(row =>  this.ncRecord[row.bindValue] = parentNcRecord[row.bindValue]);
     }
 
     setHoldRelData(): void {
@@ -6091,6 +6069,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.ncContract = selectedRow[0].contract;
         if (selectedRow[0].project) {
             this.ncRecord.ncProject = selectedRow[0].project;
+            this.ncRecord.ncProjectDesc = selectedRow[0].projectDesc;
         }
         this.dataModified();
     }
