@@ -13,7 +13,7 @@ import { SpecificInstructionComponent } from '../specificInstruction.component';
 import { StateOrName, UIRouter } from '@uirouter/core';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { isNullOrEmpty } from '../../../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from '../../../../utils/objectUtils';
 import DevExpress from 'devextreme';
 import { addElementsToEditor, addSingleCustomElementToEditor, cleanInstructionEditor, divideHtmlStringIntoSegmentsBySpan, getSummernoteEditorHtmlElement, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal } from '../../../../utils/htmlComponentUtils';
 import { delay, map } from 'rxjs/operators';
@@ -327,7 +327,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 [ 'view', [ 'fullscreen' ] ]
             ],
             'callbacks': {
-                "onChange": function(contents, $editable) {
+                "onChange": (contents, $editable) => {
                     if (self.domain.isDataModified == false && !self.firstLoad) {
                         self.updateSpecificInstructionText();
                     }
@@ -342,12 +342,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                             }
                         });
                     }
-                },
-                "onKeydown": (e) => {
-                    if (e.key === 'Enter') {
-                        e.preventDefault();
-                        self.createNewLineAndMoveCursor();
-                    }
+                    self.removeDuplicateCustomElement();
                 }
             },
             'popover': {
@@ -515,6 +510,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 event.preventDefault();
             });
             $('#summernote').summernote('enable');
+            $('#summernote').summernote('focus');
             this.summernoteDisabled = false;
             this.ngxSummerNote.nativeElement.innerHTML = this.specificInstructionRecord.specificInstruction;
             cleanInstructionEditor(this.elementRef);
@@ -2522,6 +2518,23 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         return editorElementCopy[0].innerHTML;
     }
 
+    removeDuplicateCustomElement() {
+        let editorElement = getSummernoteEditorHtmlElement(this.elementRef);
+        const idMap = new Map();
+        let allElements = editorElement.getElementsByClassName("customElement");
+        if (allElements.length > 0) {
+            for (let element of allElements) {
+                const id = element.id;
+                if (id) {
+                  if (idMap.has(id) && !isNullOrUndefined(element.parentNode)) {
+                    element.parentNode.removeChild(element);
+                  } else {
+                    idMap.set(id, element);
+                  }
+                }
+            }
+        }
+    }
 }   
 
 
