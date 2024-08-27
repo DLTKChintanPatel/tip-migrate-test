@@ -126,7 +126,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             "bindValue":     "taskPlanText",
             "ngChangeEvent": this.updateTaskPlanText.bind(this)
         };
-
+        
         this.taskResultElement = {
             "id":            "taResult",
             "isReadOnly":    false,
@@ -314,7 +314,6 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-
             if (e.currentDeselectedRowKeys[0]) {
                 if (e.currentDeselectedRowKeys[0].isTaskResultTextRevised == "T" || e.currentDeselectedRowKeys[0].isTaskPlanTextRevised == "T") {
                     this.saveTaskPlans(true);
@@ -389,7 +388,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 } else {
                     // convert to Boolean from String
                     this.dmTaskPlanGridData = data.taskPlanData;
-                    this.resetRevisionFlag();
+                    this.prepareDmTaskPlanGridData(true);
                     this.taskPlanGridDataCopy = lodash.cloneDeep(this.dmTaskPlanGridData);
                     this.updateViews();
                 }
@@ -416,7 +415,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         }
         let dataGrid = this.dmTaskPlanGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
-            this.saveTaskPlans(false).then(() => {
+            this.saveTaskPlans(false, false, true).then(() => {
                 if (this.domain.dmData.dmRecord.dmStatus == 'REL') {
                     let request: DmRecordGetRequestDTO = {
                         "dmsn":         this.dmData.dmRecord.dmsn,
@@ -534,7 +533,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         }
     }
 
-    saveTaskPlans(hideLoadPanel: boolean = false, fromInsertTask: boolean = false): Promise<void> {
+    saveTaskPlans(hideLoadPanel: boolean = false, fromInsertTask: boolean = false, isSaveButtonClicked: boolean = false): Promise<void> {
         if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
             return Promise.resolve();
         }
@@ -565,7 +564,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 					}
 					this.dmTaskPlanGridData = data.gtaskPlans;
                     this.isRowUpdated = false;
-					this.resetRevisionFlag();
+					this.prepareDmTaskPlanGridData(isSaveButtonClicked);
                     this.updateDmWhereUsedList();
                     this.taskPlanGridDataCopy = lodash.cloneDeep(this.dmTaskPlanGridData);
 					this.updateViews();
@@ -611,7 +610,11 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         }
     }
 
-    resetRevisionFlag(): void {
+    prepareDmTaskPlanGridData(isSortGridData: boolean = false): void {
+        if (isSortGridData) {
+            this.dmTaskPlanGridData = lodash.sortBy(this.dmTaskPlanGridData, 'taskSequence');
+        }
+
         for (var i = 0; this.dmTaskPlanGridData && i < this.dmTaskPlanGridData.length; i++) {
             this.dmTaskPlanGridData[i].isTaskPlanTextRevised = 'F';
             this.dmTaskPlanGridData[i].isTaskResultTextRevised = 'F';
@@ -683,7 +686,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                                 this.reSeqDisable = true;
                             }
                             this.dmTaskPlanGridData = data.gtaskPlans;
-                            this.resetRevisionFlag();
+                            this.prepareDmTaskPlanGridData();
                             this.taskPlanGridDataCopy = lodash.cloneDeep(this.dmTaskPlanGridData);
                             this.updateViews();
                             this.fillMemoText();

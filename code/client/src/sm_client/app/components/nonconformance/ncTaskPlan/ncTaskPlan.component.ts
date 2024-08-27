@@ -124,7 +124,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     taskPlanTextChanged: boolean = false;
     resultTextChanged: boolean = false;
     taskPlanGridDataCopy: NcTaskPlanExtended[];
-    isSelectionChanged: boolean = false;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, 
@@ -234,7 +233,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
         this.ncTaskPlanGridConfig = this.getTaskPlanGridConfig();
         this.initAttachmentBars();
-        this.loadTaskPlanGrid();
+        this.loadTaskPlanGrid(true);
         this.applyEditCapabilities();
         if (this.ncRecord && this.ncRecord.ncsn > 0) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
@@ -382,7 +381,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             $log.info('onSelectionChanged', e);
 
             let promise: Promise<void>;
-            this.isSelectionChanged = true;
 
             if(e.selectedRowsData.length > 0) {
                 this.selectTask = true;
@@ -400,7 +398,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             } 
             if(!promise) {
                 promise = Promise.resolve();
-                this.isSelectionChanged = false;
             }
 
             promise.then(() => {
@@ -431,7 +428,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.instructionReadOnly = this.disableTextArea(true);
                     this.resultReadOnly = this.disableTextArea(false);
                 }, 0);
-                this.isSelectionChanged = false;
             });
         };
         gridConfig.onRowRemoved = (e) => {
@@ -590,7 +586,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         return gridConfig;
     }
 
-    loadTaskPlanGrid(): void {
+    loadTaskPlanGrid(isSortGridData: boolean = false): void {
         let ncLettersList: string[];
         let lineNumbers: number[];
         if (this.ncType.consolidateTaskPlan == 'T') {
@@ -631,7 +627,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     dataList.push(taskPlan)
                 }
                 // convert to Boolean from String
-                this.ncTaskPlanGridData = this.decideRowEditOrNot(dataList);
+                this.ncTaskPlanGridData = this.decideRowEditOrNot(dataList, isSortGridData);
                 this.skillLevels = result.skillLevels;
                 this.resetRevisionFlag();
                 this.taskPlanGridDataCopy = lodash.cloneDeep(this.ncTaskPlanGridData);
@@ -698,7 +694,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             this.performActionBasedOnSetup = true;
             let dataGrid = this.ncTaskPlanGrid.getGridInstance();
             dataGrid.saveEditData().then(() => {
-                this.saveTaskPlans(false, false, continueWithoutResultComment, continueWithoutAssignTo).then(() => {
+                this.saveTaskPlans(false, false, continueWithoutResultComment, continueWithoutAssignTo, false, false, true).then(() => {
                     if (this.validFail == false) {
                         if (this.ncRecord.ncStatus == 'CLS') {
                             let params = {
@@ -810,7 +806,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     saveTaskPlans (hideLoadPanel: boolean = false, cleanup: boolean = false, continueWithoutResultComment: boolean = false, 
-            continueWithoutAssignTo: boolean = false, skipDateActionDueValidation: boolean = false, fromInsertTask: boolean = false): Promise<void> {
+            continueWithoutAssignTo: boolean = false, skipDateActionDueValidation: boolean = false, fromInsertTask: boolean = false, isSaveButtonClicked: boolean = false): Promise<void> {
         let self = this;
         this.validFail = false;
        // let map = new Map<string, any[]>(); 
@@ -957,7 +953,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                             this.reSeqDisable = true;
                             super.setHeaderInfo(this.ncRecord);
                         }
-                        this.ncTaskPlanGridData = this.decideRowEditOrNot(data.ncTaskPlans);
+                        this.ncTaskPlanGridData = this.decideRowEditOrNot(data.ncTaskPlans, isSaveButtonClicked);
                         this.resetRevisionFlag();
                         this.updateDmWhereUsedList();
                         this.taskPlanGridDataCopy = lodash.cloneDeep(this.ncTaskPlanGridData);
@@ -973,9 +969,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         });
     }
 
-    decideRowEditOrNot(ncTaskPlans: NcTaskPlanExtended[]): NcTaskPlanExtended[] {
+    decideRowEditOrNot(ncTaskPlans: NcTaskPlanExtended[], isSortGridData: boolean = false): NcTaskPlanExtended[] {
         if (this.ncPwAdmin.allowTaskEditOutOfSeq == 'F' && ncTaskPlans) {
-            this.sortTaskPlansBySequence(ncTaskPlans);
+            this.sortTaskPlansBySequence(ncTaskPlans, isSortGridData);
             let priorTasksCompleted = true; //First task always will be editable
             for (let i = 0; i < ncTaskPlans.length; i++) {
                 //Pwadmin parameter will take precedence over preventPriorTaskEditSeq parameter of task code
@@ -995,7 +991,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 }
             }
         }else if (this.ncPwAdmin.allowTaskEditOutOfSeq == 'T' && ncTaskPlans) {
-            this.sortTaskPlansBySequence(ncTaskPlans);
+            this.sortTaskPlansBySequence(ncTaskPlans, isSortGridData);
             let priorTasksCompleted = true; 
 
             for (let i = 0; i < ncTaskPlans.length; i++) {
@@ -1023,8 +1019,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         return ncTaskPlans;
     }
 
-    sortTaskPlansBySequence(ncTaskPlans: NcTaskPlanExtended[]): void {
-        if(!this.isSelectionChanged) {
+    sortTaskPlansBySequence(ncTaskPlans: NcTaskPlanExtended[], isSortGridData: boolean = false): void {
+        if(isSortGridData) {
             ncTaskPlans.sort((a, b) => {
                 if (a.taskSequence < b.taskSequence) {
                     return -1;

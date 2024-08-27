@@ -109,8 +109,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     riskModalModified: boolean;
     currentSelectedApqTaskPlanRow: ApqTaskPlanDTO = {};
     rowIndexForTaskCodeFindForm: any;
-    taskPlanGridDataCopy: ApqTaskPlanDTO[];
-    isGridSelectionChanged: boolean = false;  
+    taskPlanGridDataCopy: ApqTaskPlanDTO[];  
     zoomDataSource: any = {
         "taskDescText": ""
     };
@@ -230,11 +229,11 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.getApqTaskCodeList();
         this.initAttachmentBars();
         if (loadGridData) {
-            this.loadApqTaskPlanGrid();
+            this.loadApqTaskPlanGrid(true);
         } else {
             this.apqTaskPlanGridData = this.domain.apqTaskPlanGridData;
             this.apqTaskPlanGridData = lodash.sortBy(this.domain.apqTaskPlanGridData, 'taskSequence');
-            this.prepareApqTaskPlanGridData();
+            this.prepareApqTaskPlanGridData(true);
         }
 
         if (this.apqRecord && this.apqRecord.apqsn > 0) {
@@ -327,7 +326,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             //On grid data update this event is getting fired with null selected data
-            this.isGridSelectionChanged = true;
             if ( e.selectedRowsData.length > 0 ) {
                 let currentRow = e.component.getRowIndexByKey( e.selectedRowsData[0] );
                 console.log("Selection Changed: ", currentRow, this.selectedApqTaskPlanRowIndex);
@@ -340,12 +338,10 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                                 console.log("selecting from selectionChanged", this.selectedApqTaskPlanRowIndex);
                                 e.component.selectRowsByIndexes([currentRow]);
                                 this.updateViews();
-                                this.isGridSelectionChanged = false;
                             });
                         } );
                     } else {
                         this.updateViews();
-                        this.isGridSelectionChanged = false;
                     }
                 }
             }
@@ -601,7 +597,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         });
     }
 
-    saveTaskPlans(fromInsertTask?: boolean) {
+    saveTaskPlans(fromInsertTask?: boolean, isSaveButtonClicked: boolean = false) {
         let errorMsg = "";
         let validationMsg = "";
         let failedRowData = null;
@@ -650,7 +646,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                         this.isModified = false;
                         this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
                         this.updateDmWhereUsedList();
-                        this.prepareApqTaskPlanGridData();
+                        this.prepareApqTaskPlanGridData(isSaveButtonClicked);
                         this.setCurrentSelectedTask(this.apqTaskPlanGridData);
                         return true;
                     }
@@ -884,7 +880,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     saveButtonClick() {
         let dataGrid = this.apqTaskCodeGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
-            this.saveTaskPlans();
+            this.saveTaskPlans(false, true);
         });
     }
 
@@ -1152,7 +1148,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         });
     }
 
-    loadApqTaskPlanGrid () {
+    loadApqTaskPlanGrid (sortGridData: boolean = false) {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "apqsn":        this.apqRecord.apqsn
@@ -1165,7 +1161,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 } else {
                     this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
                     this.domain.apqTaskPlanGridData = this.apqTaskPlanGridData;
-                    this.prepareApqTaskPlanGridData();
+                    this.prepareApqTaskPlanGridData(sortGridData);
                 }
             } );
     }
@@ -1361,8 +1357,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         return true;
     }
 
-    prepareApqTaskPlanGridData() {
-        if (!this.isGridSelectionChanged) {
+    prepareApqTaskPlanGridData(isSaveButtonClicked: boolean = false) {
+        if (isSaveButtonClicked) {
             this.apqTaskPlanGridData = lodash.sortBy(this.apqTaskPlanGridData, 'taskSequence');
         }
         this.apqTaskPlanGridData.forEach(row => {
