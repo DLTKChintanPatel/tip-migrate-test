@@ -2801,7 +2801,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "mode" : 'standard',
             "showScrollbar": 'always',
         }
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.keyExpr = 'stepSn';
 
         let superOnContentReady = gridConfig.onContentReady;

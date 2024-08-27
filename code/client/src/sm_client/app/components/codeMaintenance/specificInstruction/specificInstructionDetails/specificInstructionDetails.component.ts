@@ -13,7 +13,7 @@ import { SpecificInstructionComponent } from '../specificInstruction.component';
 import { StateOrName, UIRouter } from '@uirouter/core';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { isNullOrEmpty } from '../../../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from '../../../../utils/objectUtils';
 import DevExpress from 'devextreme';
 import { addElementsToEditor, addSingleCustomElementToEditor, cleanInstructionEditor, divideHtmlStringIntoSegmentsBySpan, getSummernoteEditorHtmlElement, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal } from '../../../../utils/htmlComponentUtils';
 import { delay, map } from 'rxjs/operators';
@@ -328,7 +328,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 [ 'view', [ 'fullscreen' ] ]
             ],
             'callbacks': {
-                "onChange": function(contents, $editable) {
+                "onChange": (contents, $editable) => {
                     if (self.domain.isDataModified == false && !self.firstLoad) {
                         self.updateSpecificInstructionText();
                     }
@@ -339,11 +339,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                             let font = span.style.fontFamily;
                             font = font ? font.replace("\"", "").replace("'", "") : null;
                             if (font) {
-                                span.style.fontFamily = "SourceHanSans";
+                                span.style.fontFamily = "Open Sans";
                             }
                         });
                     }
-                },
+                    self.removeDuplicateCustomElement();
+                }
             },
             'popover': {
                 "image": [],
@@ -354,6 +355,24 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             'height': 450
         };
         return config;
+    }
+
+    createNewLineAndMoveCursor() {
+        // Create a new <br> element
+        let br = document.createElement('br');
+
+        // Get the current selection
+        let selection = window.getSelection();
+        let range = selection.getRangeAt(0);
+
+        // Insert the <br> element at the caret position
+        range.insertNode(br);
+
+        // Move the caret after the <br> element
+        range.setStartAfter(br);
+        range.setEndAfter(br);
+        selection.removeAllRanges();
+        selection.addRange(range);
     }
 
 
@@ -492,8 +511,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 event.preventDefault();
             });
             $('#summernote').summernote('enable');
+            $('#summernote').summernote('focus');
             this.summernoteDisabled = false;
             this.ngxSummerNote.nativeElement.innerHTML = this.specificInstructionRecord.specificInstruction;
+            cleanInstructionEditor(this.elementRef);
                
         }
     }
@@ -1084,10 +1105,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         //saveHtml = angular.copy(this.specificInstructionRecord.specificInstruction);
         // saveHtml = $('#summernote').summernote('code');
         let editorElement = getSummernoteEditorHtmlElement(this.elementRef);
-        // saveHtml = this.specificInstructionRecord.specificInstruction;
-        saveHtml = editorElement.innerHTML;
-        //saveHtml = document.getElementById("summernote")?.innerHTML;
-        var elements = document.getElementsByClassName("customElement");
+        saveHtml = this.getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement);
+        let elements = editorElement.getElementsByClassName("customElement");
         let redundantElementIds = [];
         for (var i = 0; i < elements.length; i++) {
             let id = this.getElementIdFromID(elements[i].id);
@@ -2461,9 +2480,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     setFocusAtCursorPosition() {
-        // $('#summernote').summernote('editor.saveRange');
-        // $('#summernote').summernote('editor.restoreRange');
-        // $('#summernote').summernote('editor.focus');
+        $('#summernote').summernote('editor.saveRange');
+        $('#summernote').summernote('editor.restoreRange');
+        $('#summernote').summernote('editor.focus');
     }
 
     enableSummerNoteFullScreenButton() {
@@ -2491,6 +2510,32 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         TipAttachmentBarComponent.updateDmWhereUsedList([this.specificInstructionAttachment]);
     }
 
+    getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement) {
+        let editorElementCopy = $(editorElement).clone(true);
+        if ($(editorElementCopy).find('spec-inst-with-ds-element').length > 0) {
+            $(editorElementCopy).find('spec-inst-with-ds-element').remove();
+        }
+        $(editorElementCopy).removeClass('specInstWithDataSegments');
+        return editorElementCopy[0].innerHTML;
+    }
+
+    removeDuplicateCustomElement() {
+        let editorElement = getSummernoteEditorHtmlElement(this.elementRef);
+        const idMap = new Map();
+        let allElements = editorElement.getElementsByClassName("customElement");
+        if (allElements.length > 0) {
+            for (let element of allElements) {
+                const id = element.id;
+                if (id) {
+                  if (idMap.has(id) && !isNullOrUndefined(element.parentNode)) {
+                    element.parentNode.removeChild(element);
+                  } else {
+                    idMap.set(id, element);
+                  }
+                }
+            }
+        }
+    }
 }   
 
 

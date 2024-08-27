@@ -2980,10 +2980,7 @@ export class AngularDataService {
         this.nonconformSavedData = {
             "childNcCreating": false,
             "tempNcData":      {},
-            "previousState":   null,
-            "tempNcType":      null,
-            "parentNcRecord": {}
-
+            "previousState":   null
         };
         this.setLoadPanelDefaultValues();
     }
