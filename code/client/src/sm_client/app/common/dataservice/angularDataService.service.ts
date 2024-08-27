@@ -2917,6 +2917,8 @@ import { UserSettingsGenericRequestDTO } from './dto/userSettingsGenericRequestD
 import { CmProcessToNextStatusRequestDTO } from './dto/CmProcessToNextStatusRequestDTO.model';
 import { FindFormIpTypeRequestDTO } from './dto/findFormIpTypeRequestDTO.model';
 import { NcKeyTaskDataResponseDTO } from './dto/NcKeyTaskDataResponseDTO.model';
+import { DmVendorRelValidationRequestDTO } from './dto/dmVendorRelValidationRequestDTO.model';
+import { GDmVendorRelRequestFromSmDTO } from './dto/GDmVendorRelRequestFromSmDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -8774,6 +8776,10 @@ export class AngularDataService {
         return this.doPut<ResultDTO>("dm/saveOrUpdateGDmItemMasterRel", params);
     }
 
+    getSupplierPartNumberRelList(params: GDmItemMasterRequestDTO) {
+        return this.doPut<ResultDTO>("dm/getSupplierPartNumberRelList", params);
+    }
+
     deleteAssociatePartNumRecord(params: GDmItemMasterRel) {
         return this.doPut<ResultDTO>('dm/deleteGDmItemMasterRel', params);
     }
@@ -8788,6 +8794,10 @@ export class AngularDataService {
 
     updateSavedmAssociateRecord(params: GDmVendorRelRequestDTO) {
         return this.doPut<GDmVendorRelResponseDTO>("dm/saveOrUpdateGDmVendorRel", params);
+    }
+
+    saveDmAssociateRecordFromSm(params: GDmVendorRelRequestFromSmDTO) {
+        return this.doPut<GDmVendorRelResponseDTO>("dm/saveGDmVendorRelFromSm", params);
     }
 
     deleteAssociateSuplRecord(params: GDmVendorRel) {
@@ -13521,5 +13531,9 @@ saveOrUpdateAccessControlModule(params) {
 
     downloadSupplierMasterReportReport(params: GVendorRequestDTO) {
         return this.doPut<NcKeyTaskDataResponseDTO>('supplierMasterReport', params);
+    }
+
+    validateRelationWithDmAndSmUsingPn(params: DmVendorRelValidationRequestDTO) {
+        return this.doPut<DmDocumentListResultDTO>('sm/validateRelationWithDmAndSmUsingPn', params);
     }
 }
