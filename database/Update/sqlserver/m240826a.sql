@@ -21,6 +21,7 @@ DECLARE @BusinessUnit nvarchar(3)
 DECLARE @DocRev nvarchar(5)
 DECLARE @PrevActionDate DATETIME
 DECLARE @DmAgingPk int
+DECLARE @ObsRecordAlreadyExists int
 
 select  @filename = 'm240826a'
 
@@ -53,7 +54,11 @@ Begin
 			
 				SELECT TOP 1 @PreviousDmDocumentHistStatus = DM_STATUS FROM DM_DOCUMENT_HIST WHERE DM_DOCUMENT_HIST_PK < @DmDocumentHistPk AND DMSN = @Dmsn AND BUSINESS_UNIT = @BusinessUnit ORDER BY DM_DOCUMENT_HIST_PK DESC;
 				
-				IF @PreviousDmDocumentHistStatus != 'OBS'
+				SET @ObsRecordAlreadyExists = 0;
+				SELECT @ObsRecordAlreadyExists = COUNT(*) FROM DM_AGING WHERE DMSN = @Dmsn AND ACTION_DATE = @DateModified AND BUSINESS_UNIT = @BusinessUnit AND ACTION_BY = @WhoModified AND AFTER_RESP = @WhoResp 
+																			AND AFTER_STAT = 'OBS' AND DOC_REV = @DocRev;
+				
+				IF (@PreviousDmDocumentHistStatus != 'OBS' AND @ObsRecordAlreadyExists = 0)
 				BEGIN
 				
 					SELECT TOP 1 @PrevActionDate = ACTION_DATE FROM DM_AGING WHERE ACTION_DATE < @DateModified AND DMSN = @Dmsn AND BUSINESS_UNIT = @BusinessUnit ORDER BY ACTION_DATE DESC;
