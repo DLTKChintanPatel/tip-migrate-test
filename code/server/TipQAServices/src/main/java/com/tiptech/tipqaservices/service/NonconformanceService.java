@@ -9873,7 +9873,7 @@ public class NonconformanceService {
             ncPopup.setSerialNmbr("F");
             ncPopup.setCostPlus("F");
             ncPopup.setInspComp("F");
-            ncPopup.setHistory(history);
+            ncPopup.setHistory(calculateNcPopupHistory(request.getModuleSn(), request.getBusinessUnit()));
             ncPopupList.add(ncPopup);
         }
         response.setNcPopupList(ncPopupList);
@@ -9883,8 +9883,9 @@ public class NonconformanceService {
     private String calculateNcPopupHistory(long moduleSn, String businessUnit) {
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(moduleSn, businessUnit);
         NcTypeExtDTO ncType = ncTypeDAO.getNcTypeExtDTO(ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
-        if (ncType.getHistoryDuration() > 0L) {
-            return nonconformanceDAO.getNcCountCreatedBeforeDate(ncType.getHistoryDuration(), moduleSn, businessUnit);
+        if (ncType.getHistoryDuration() > 0L && !isNullorEmpty(ncRecord.getNcPn())) {
+            return nonconformanceDAO.getNcCountCreatedBeforeDate(ncType.getHistoryDuration(), ncRecord.getNcPn(), businessUnit,
+                    ncRecord.getNcsn());
         }
         return "0";
     }
