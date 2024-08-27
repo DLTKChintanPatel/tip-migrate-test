@@ -39,7 +39,7 @@ import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipZoomZoomImageComponent } from "../../common/tipZoomZoomImage/tipZoomZoomImage.component";
 import {  SpecInstComponent } from "../../tipCommonComponents/specInstComponent/specInstComponent.component";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: "sfe-instructions",
@@ -446,12 +446,15 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 }
                 if (element.elementType === 'attachmentbarWithTextarea') {
                     element.attachmentSettings = this.getAttachmentSettings(true);
-                    this.allAttachmentBarComponents.push(element.attachmentBarComponent);
-                    element.attachmentSaveEvent = () => {
+                    if (!isNullOrUndefined(element.attachmentBarComponent)) {
+                        this.allAttachmentBarComponents.push(element.attachmentBarComponent);
+                    }
+                    element.attachmentSaveEvent = (attachmentGrp) => {
                         this.customeElementDataInstUpdated();
                         if (!this.customElementInstData[element.id]) {
                             this.customElementInstData[element.id] = "";
                         }
+                        element.attachmentSettings.attachmentGrp = (attachmentGrp as any);
                     };
                 }
                 if (element.elementType === 'spcDataEntry') {
