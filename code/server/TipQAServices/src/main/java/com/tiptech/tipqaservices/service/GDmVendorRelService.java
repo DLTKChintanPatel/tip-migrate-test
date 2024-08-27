@@ -157,6 +157,10 @@ public class GDmVendorRelService {
                     gDmVendorRelObj.setSiteCode(userInfo.getDefaultSiteCode());
                 }
             }
+            GDmVendorRel gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel(gDmVendorRelObj.getDmsn(), gDmVendorRelObj.getSupplier(), gDmVendorRelObj.getSiteCode(), gDmVendorRelObj.getBusinessUnit());
+            if (gDmVendorRel != null) {
+                continue;
+            }
             gDmVendorRelObj.setWhoModified(userInfo.getLoginId());
             gDmVendorRelObj.setDateModified(dateUtils.getCurrentUTCDate());
             long latestRevision = gVendorDAO.getMaxSupplierRevision(vendor.getVNumber(), vendor.getBusinessUnit());
