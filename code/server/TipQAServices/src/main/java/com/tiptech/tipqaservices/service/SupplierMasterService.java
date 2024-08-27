@@ -2577,8 +2577,6 @@ public class SupplierMasterService {
         ReportResponseDTO response = new ReportResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
-        List<GVendor> gVendorList = gVendorDAO.getGVendorList(request.getVnumberList(), buList);
-
         String webAppContextPath = context.getRealPath("");
         String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"supplierMasterProcReport";
         File parentFolder = new File(webAppContextPath + "WEB-INF"+File.separator+"reports");
@@ -2589,12 +2587,16 @@ public class SupplierMasterService {
         File file = new File(actualfolderPath);
 
         if(file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()){
-            for (GVendor  vendor : gVendorList ) {
-                GVendorRequestDTO requestDTO = new GVendorRequestDTO();
-                BeanUtils.copyProperties(request, requestDTO);
-                requestDTO.setVnumber(vendor.getVNumber());
+            GVendorRequestDTO requestDTO = new GVendorRequestDTO();
+            BeanUtils.copyProperties(request, requestDTO);
+            List<String> vnumbers = request.getVnumberList();
+            for ( String vnumber : vnumbers ) {
+                requestDTO.setVnumber(vnumber);
+                List<String> vnumberList = new ArrayList<>();
+                vnumberList.add(vnumber);
+                requestDTO.setVnumberList(vnumberList);
                 ReportResponseDTO responsePdf = this.fillSupplierMasterReport(compiledReportFilePath, requestDTO);
-                if (gVendorList.size() == 1) {
+                if (vnumbers.size() == 1) {
                     response = responsePdf;
                     return response;
                 }
@@ -2610,7 +2612,7 @@ public class SupplierMasterService {
                 }
             }
 
-            if(!gVendorList.isEmpty()){
+            if(!vnumbers.isEmpty()){
                 ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath+".zip"));
                 reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
                 reportZip.close();
@@ -2625,7 +2627,7 @@ public class SupplierMasterService {
                     FileUtils.forceDelete(zipFile);
                 }
             }
-        }else {
+        } else {
             throw new IOException("No write permission");
         }
         return response;
@@ -2755,7 +2757,8 @@ public class SupplierMasterService {
             reportService.setJasperReportPageNumber(reportList, "$PAGE_NUMBER", "$PAGE_COUNT");
             long start = System.currentTimeMillis();
             System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-            reportService.exportToPdfCustomFont(reportList, response, request.getVnumber()+"_"+"Supplier_Master_Report.pdf", "Source Han Sans");
+            String outPutFileName = ( ("allSmInCq".equals(request.getReportOption()) && request.isIncludeAllInOneReport()) ? "" : request.getVnumber()+"_") + "Supplier_Master_Report.pdf";
+            reportService.exportToPdfCustomFont(reportList, response, outPutFileName, "Source Han Sans");
         }
         return response;
     }
