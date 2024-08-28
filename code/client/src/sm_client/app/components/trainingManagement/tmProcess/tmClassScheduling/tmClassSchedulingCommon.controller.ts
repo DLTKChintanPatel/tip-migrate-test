@@ -13,6 +13,7 @@ import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attac
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { TmSchedulingDTO } from 'src/sm_client/app/common/dataservice/dto/tmSchedulingDTO.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export class TmClassSchedulingCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
@@ -125,10 +126,10 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
                     if (data.message) {
                         this.handleValidationErrors(data.message, record);
                     } else {
-                        this.updateDmWhereUsedList();
                         let oldIndex: number = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                         this.domain.currentSelectedRecord = data.tmClassScheduleDTO[0];
                         this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                        this.updateDmWhereUsedList();
                         if (this.domain.newRecord == true) {
                             this.domain.originalGridData.push(data.tmClassScheduleDTO[0]);
                             this.domain.currentGridResults.push(data.tmClassScheduleDTO[0]);
@@ -271,9 +272,13 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
 
     updateDmWhereUsedList(): void {
         this.domain.classPurposeAttachment.settings.prevAttachGrp = this.prevClassPurposeAttachGrp;
+        this.domain.classPurposeAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, 
+        null, null, "Class Purpose", this.domain.currentSelectedRecord.trainingClassSn);
         let attachmentList = [this.domain.classPurposeAttachment];
         if (this.domain.canViewInstructorComment) {
             this.domain.instructorCommentsAttachment.settings.prevAttachGrp = this.prevInstructorAttachGrp;
+            this.domain.instructorCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, 
+                null, null, "Instructor Comments", this.domain.currentSelectedRecord.trainingClassSn);
             attachmentList.push(this.domain.instructorCommentsAttachment);
         }
         TipAttachmentBarComponent.updateDmWhereUsedList(attachmentList);

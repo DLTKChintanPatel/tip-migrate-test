@@ -2912,6 +2912,11 @@ import { Get5WhyPopupRequestDTO } from './dto/get5WhyPopupRequestDTO.model';
 import { Common5WhyPopupResponseListDTO } from './dto/common5WhyPopupResponseListDTO.model';
 import { DmWhereUsedResponseDTO } from './dto/dmWhereUsedResponseDTO.model';
 import { DmWhereUsedRequestDTO } from './dto/dmWhereUsedRequestDTO.model';
+import { DmWhereUsedChangeRequestDTO } from './dto/dmWhereUsedChangeRequestDTO.model';
+import { UserSettingsGenericRequestDTO } from './dto/userSettingsGenericRequestDTO.model';
+import { CmProcessToNextStatusRequestDTO } from './dto/CmProcessToNextStatusRequestDTO.model';
+import { FindFormIpTypeRequestDTO } from './dto/findFormIpTypeRequestDTO.model';
+import { NcKeyTaskDataResponseDTO } from './dto/NcKeyTaskDataResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -2945,7 +2950,7 @@ export class AngularDataService {
     API_BASE_URL: string;
     sessionTimeout: any;
     dateCalibration: number;
-    user: User; 
+    user: User;
     directoryHandle: any;
     savedFiles: any[] = [];
     editedFiles: any[] = [];
@@ -3094,7 +3099,7 @@ export class AngularDataService {
 
         this.updateRequests(hideLoadPanel);
         this.detectNewUserLogin();
-        
+
         return queryJson;
     }
 
@@ -3104,7 +3109,7 @@ export class AngularDataService {
                     if (preProcess) {
                         preProcess(response);
                     }
-                    // Commented out condition in TWJ-9581 as this was stopping accessing AC > Logged In Users 
+                    // Commented out condition in TWJ-9581 as this was stopping accessing AC > Logged In Users
                     // if (response?.url && !response.url.includes("/getLoggedInUsersList")) {
                     if (response?.url && !fromLastActivityTime) {
                         this.updateResponses(hideLoadPanel);
@@ -3233,7 +3238,7 @@ export class AngularDataService {
         }
 
         const headers = new HttpHeaders({
-            "Content-Type": ""  
+            "Content-Type": ""
         });
 
 
@@ -3376,7 +3381,7 @@ export class AngularDataService {
             let url = this.getBaseApiUrl() + "getCurrentDBDate";
             let params = {};
             let queryJson = JSON.stringify(params);
-            return this.http.put(url, queryJson).toPromise().then((data: any) => { 
+            return this.http.put(url, queryJson).toPromise().then((data: any) => {
                 this.dateCalibration = new Date(data.currentDate).getTime() - new Date().getTime();
                 return this.dateCalibration;
             });
@@ -3550,7 +3555,7 @@ export class AngularDataService {
             return this.doPut<void>('j_spring_security_logout', {});
         }
     }
-    
+
     deleteLoggedInUsers(loginId, businessUnit, sync?) {
         window.localStorage.removeItem('ssoapproverlogin');
         window.localStorage.removeItem('moduleSn');
@@ -4841,9 +4846,9 @@ export class AngularDataService {
         } else {
             return Promise.resolve({});
         }
-    }     
+    }
 
-    
+
     getGridLayoutConfigList(user, gridName: string, whereFrom?: string) {
         let params: GetGridLayoutRequestDTO = {
             "loginId":      user ? user.getLoginId() : null,
@@ -5223,7 +5228,7 @@ export class AngularDataService {
 
     getSupplierTypeList(params: CodeRequestDTO) {
         return this.doPut<SupplierTypeListingResponseDTO>('configuration/supplierType/list', params);
-    } 
+    }
 
     voidCorrectiveAction(params: CaVoidDTO) {
         return this.doPut<ResultDTO>('ca/voidCorrectiveAction', params);
@@ -9237,6 +9242,10 @@ export class AngularDataService {
         return this.doPut<ApprGroupsOverviewResponseDTO>("ac/getApprGrpRelationOverview", params);
     }
 
+    checkApprForceLoginId(params: ApprovalGroupRequestDTO) {
+        return this.doPut<ApprovalGroupResponseDTO>("ac/checkApprForceLoginId", params);
+    }
+
     inactivateOrActiveCustomer(params: CustomerMasterInactivateCustomerRequestDTO) {
         return this.doPut<BaseDTO>('cm/inactivateOrActiveCustomer', params);
     }
@@ -12268,7 +12277,7 @@ export class AngularDataService {
         return this.doPut<SnUpperLevelListRepsonseDTO>('tc/getTcCompletionApprovalRecords', params);
     }
 
-    
+
     massApproveTc(params: TcMassApproveRequestDTO) {
         return this.doPut<TcMassApproveCompleteResponseDTO>('tc/massApproveTc', params);
     }
@@ -12657,7 +12666,7 @@ export class AngularDataService {
     validatePartAndMfgPart(params: PartValidateRequestDTO, hideLoadPanel?: boolean) {
         return this.doPut<ResultAndMessage>('sm/validatePart', params, hideLoadPanel);
     }
-    
+
     saveSmAddress(params: SiteDetailsCreateOrUpdateRequestDTO) {
         return this.doPut<SiteDetailsCreateOrUpdateResponseDTO>('sm/createOrUpdateSiteDetails', params);
     }
@@ -12889,7 +12898,7 @@ export class AngularDataService {
     getGtCalibrationRecord(params: GtProcCalibPmResultsRequestDTO) {
         return this.doPut<GtProcCalibResultsResponseDTO>('gt/getGtCalibrationRecord', params);
     }
-    
+
     getGtCalResultList(params: GtCalResultRequestDTO) {
         return this.doPut<GtCalResultResponseDTO>('gt/getGtCalResultList', params);
     }
@@ -13332,7 +13341,7 @@ saveOrUpdateAccessControlModule(params) {
     workInstCancelEvent(params: any) {
         return this.doPut<any>('workInstCancelEvent', params);
     }
-    
+
     getWorkInstructionChangeEvents(params: any) {
         return this.doPut<any>('wo/workInstChangeEvents', params);
     }
@@ -13451,5 +13460,29 @@ saveOrUpdateAccessControlModule(params) {
 
     updateDmWhereUsedList(params: DmWhereUsedRequestDTO) {
         return this.doPut<BaseDTO>('dm/updateDmWhereUsedList', params);
+    }
+
+    applyDmWhereUsedChanges(params: DmWhereUsedChangeRequestDTO) {
+        return this.doPut<BaseDTO>('dm/applyDmWhereUsedChanges', params).pipe(map(response => response.body));
+    }
+
+    saveGenericUserSettings(params: UserSettingsGenericRequestDTO): Observable<UserSettingsResponseDTO> {
+        return this.doPut<UserSettingsResponseDTO>('web/setGUserSettings', params).pipe(map(response => response.body));
+    }
+
+    getGenericUserSettings(params: UserSettingsGenericRequestDTO): Observable<UserSettingsResponseDTO> {
+        return this.doPut<UserSettingsResponseDTO>('web/getGUserSettings', params).pipe(map(response => response.body));
+    }
+
+    getNextStatusAssignToCm(params: CmProcessToNextStatusRequestDTO) {
+        return this.doPut<ApprovalGroupResponseDTO>('cm/getNextStatusAssignTo', params);
+    }
+
+    findIpTypeList(params: FindFormIpTypeRequestDTO): Observable<InspectTypeListResponseDTO> {
+        return this.doPut<InspectTypeListResponseDTO>('find/getIpTypeList', params).pipe(map(response => response.body));
+    }
+
+    getNcKeyTaskEditValue(params: BaseRequestDTO) {
+        return this.doPut<NcKeyTaskDataResponseDTO>('Nonconformances/GetNcKeyTaskEditValue', params);
     }
 }

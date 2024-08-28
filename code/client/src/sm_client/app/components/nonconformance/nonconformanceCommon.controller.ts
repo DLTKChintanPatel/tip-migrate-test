@@ -22,7 +22,7 @@ import { Ncline } from '../../common/dataservice/domain/ncline.model';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from "../../utils/dateUtils";
 import { NcCustomDataSaveRequestDTO } from "../../common/dataservice/dto/ncCustomDataSaveRequestDTO.model";
 import { NcCustomElementDataDTO } from "../../common/dataservice/dto/ncCustomElementDataDTO.model";
-import { TipQaUiElement, TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { tfToBoolean } from "../../utils/tipUtils";
 import { TraceableElementDTO } from "../../common/dataservice/dto/traceableElementDTO.model";
 import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from "../../utils/objectUtils";
@@ -73,6 +73,7 @@ import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcReq
 import { map } from "rxjs/operators";
 import { LoginIdFindFormComponent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
+import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -232,7 +233,10 @@ export class NonconformanceCommonController extends BaseComponentController {
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     fiveWhyPopUpTitle: string;
     moduleName: string;
+    dmWhereUsedDataChanged: boolean;
     recordLockIsProcessing: boolean = false;
+    zoomMemoForm: TipZoomMemoFormComponent;
+    zoomElement: TipQaUiElement;
     
    
 
@@ -254,6 +258,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
         this.domain.isCustomDataLoading = false;
+        this.dmWhereUsedDataChanged = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess();
         this.domain.userHasViewAccessNcType = this.getUserHasViewAccess();
         this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit();
@@ -622,6 +627,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
         this.domain.isNcCreateInit = false;
+        this.dmWhereUsedDataChanged = false;
     }
 
     ncDataWasSaved() {
@@ -631,7 +637,12 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.ncTypeModified = false;
         if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
             this.unlockNc(this.domain.ncData.ncRecord.ncsn);
+            if (this.dmWhereUsedDataChanged) {
+                this.applyDmWhereUsedChanges(this.userData.businessUnit, "NC", this.domain.ncData.ncRecord.ncsn, 
+                this.domain.ncData.ncRecord.ncsn, this.domain.ncData.ncRecord.ncPn);
+            }
         }
+        this.dmWhereUsedDataChanged = false;
         if ( this.siState != 'app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate' ) { //Do not refresh data if coming from T/I
             if (this.domain.externalDomain) {
                 this.domain.externalDomain.refreshData = true;
@@ -1039,7 +1050,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         elementToView.dataSourceName = (isForAuditTrail == true) ? 'auditCustomElementDataObj' : 'customElementData';
         elementToView.dataSource = (isForAuditTrail == true) ? this.auditCustomElementDataObj : this.customElementData;
         elementToView.ngChangeEvent = this.dataModified.bind(this);
-        elementToView.zoomMemoEvent = this.zoomMemoEvent.bind(this);
+        elementToView.zoomMemoEvent = this.openZoomMemoFormForDataSegment.bind(this);
         elementToView.bindValue = element.elementId;
         elementToView.bindValue2 = element.elementId + 'ev2';
         elementToView.bindValue3 = element.elementId + 'ev3';
@@ -1060,6 +1071,16 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
 
 		return elementToView;
+    }
+
+    openZoomMemoFormForDataSegment: TipQaUiEvent = (e, element) => {
+        this.zoomElement = element;
+        this.zoomMemoForm.openZoomMemoForm(element);
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataModified();
     }
 
     zoomMemoEvent(e: Event, element: TipQaUiElement) {
@@ -2099,19 +2120,10 @@ export class NonconformanceCommonController extends BaseComponentController {
         });
     }
 
-    manageSubscriptionForNC(topic , scope) {
-        if (this.notificationService) {
-            let index = this.domain.topicSubscribersForNC.findIndex(item => item.topic === topic);
-            if (index != -1) {
-                this.notificationService.unsubscribe(this.domain.topicSubscribersForNC[index].topic, this.domain.topicSubscribersForNC[index].scope);
-                this.domain.topicSubscribersForNC.splice(index,1);
-            }
-            this.domain.topicSubscribersForNC.push({topic, scope});
-            this.notificationService.subscribe(topic, scope);
-        }
-    }
-
     validateNCLineCauseCode(causeCode: string, ncCauseCodes: GCauseCodesExtended[]): boolean {
+        if(!causeCode) {
+            return true; //pass cause code validation when cause code is not required.
+        }
         let findIndex: number = ncCauseCodes.findIndex(data => data.causeCode == causeCode && data.isItemDeleted != true);
 
         return findIndex != -1? true : false;

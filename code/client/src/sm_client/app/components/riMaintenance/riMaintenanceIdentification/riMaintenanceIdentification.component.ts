@@ -769,6 +769,25 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "helpdoc_key":             "PART_DESCRIPTION"
             },
             {
+                "id":                      "partRevision",
+                "elementType":             "input",
+                "displayLabelID":          "PART_REVISION",
+                "isVisible":               true,
+                "isReadOnly":              this.domain.isFieldsReadOnly, // || this.domain.riSetup.allowModPartRev == 'F',
+                "isRequired":              false,
+                "drawRedBorder":           this.domain.drawRedBorderRiIdent['partRevision'],
+                "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
+                "maxlength":               20,
+                "bindValue":               "partRevision",
+                "ngChangeEvent":      this.valueChanged.bind(this),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PART_REVISION"
+            },
+            {
                 "id":                      "partIsOnHold",
                 "elementType":             "uicheckbox",
                 "displayLabelID":          "ON_HOLD",
@@ -1665,25 +1684,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "helpdoc_key":             "HOST_ORDER_NUMBER"
-            },
-            {
-                "id":                      "partRevision",
-                "elementType":             "input",
-                "displayLabelID":          "PART_REVISION",
-                "isVisible":               true,
-                "isReadOnly":              this.domain.isFieldsReadOnly, // || this.domain.riSetup.allowModPartRev == 'F',
-                "isRequired":              false,
-                "drawRedBorder":           this.domain.drawRedBorderRiIdent['partRevision'],
-                "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
-                "maxlength":               20,
-                "bindValue":               "partRevision",
-                "ngChangeEvent":      this.valueChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "helpdoc_key":             "PART_REVISION"
             },
             {
                 "id":                      "currentOperation",

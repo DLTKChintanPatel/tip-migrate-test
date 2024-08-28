@@ -84,6 +84,7 @@ export class DmProcessCommonController extends BaseComponentController {
     assignToTemp: string;
     loginIdContainer: string;
     screenIsViewOnly: boolean;
+    isRecordLockProcessing: boolean = false;
 
     constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, 
             public dmProcessService: DmProcessService) {
@@ -403,9 +404,7 @@ export class DmProcessCommonController extends BaseComponentController {
         this.domain.dmData.dmRecord.docTitle = this.lookUpUIElementById.get("docTitle").dataSource["docTitle"];
         this.domain.dmData.dmRecord.detailTaskPlanReq = this.lookUpUIElementById.get("detailTaskPlanReq").dataSource["detailTaskPlanReq"];
         //Lock the record
-        if (this.domain.lockedDmsn != this.domain.dmData.dmRecord.dmsn) {
-            this.lockDm(this.domain.dmData.dmRecord.dmsn);
-        }
+        this.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
     }
 
     getAttachmentSettings(isFieldsReadOnly: boolean = false): TipAttachmentSettings  {
@@ -826,7 +825,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
                 this.notificationService.unsubscribe("DM" + record.dmsn + this.userData.businessUnit, this);
             }
-            this.notificationService.subscribe("DM" + record.dmsn + this.userData.businessUnit, this);
+            this.manageSubscription("DM" + record.dmsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
         }
     }
 
@@ -1132,7 +1131,7 @@ export class DmProcessCommonController extends BaseComponentController {
                     }
                 } else {
                     if (this.notificationService) {
-                        this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                        this.manageSubscription("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                     }
                 }
             }
@@ -1141,6 +1140,18 @@ export class DmProcessCommonController extends BaseComponentController {
 
     showMessageBox(msg: string, modalMode: string): Promise<string> {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), modalMode);
+    }
+
+    lockDmRecord(dmsn: number): Promise<RecordLockStatusDTO> {
+        if(this.domain.lockedDmsn != dmsn && !this.isRecordLockProcessing) {
+            this.isRecordLockProcessing = true;
+            return this.lockDm(dmsn).then((result)=>{
+                this.isRecordLockProcessing = false;
+                return result;
+            })
+        } else {
+            return Promise.resolve(null);
+        }
     }
 }
 

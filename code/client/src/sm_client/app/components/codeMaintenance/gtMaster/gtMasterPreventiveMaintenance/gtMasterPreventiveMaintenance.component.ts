@@ -151,7 +151,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
                                     }
                                 } else {
                                     if (this.notificationService) {
-                                        this.notificationService.subscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
+                                        this.manageSubscription("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                                     }
                                 }
                             }
@@ -160,7 +160,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
 
                     if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
                         if (this.notificationService) {
-                            this.notificationService.subscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
+                            this.manageSubscription("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                         }
                     }
                     this.preventiveMaintenanceGridCompopnent.getGridInstance().refresh();
@@ -643,7 +643,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
     dataModified () {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             this.preventiveMaintenanceDataEdited = true;
-            super.lockGtMaster(this.domain.currentSelectedRecord.toolNum);
+            this.lockGtMasterRecord(this.domain.currentSelectedRecord.toolNum);
         }
     }
 

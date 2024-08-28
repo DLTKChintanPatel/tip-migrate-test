@@ -33,6 +33,11 @@ export type FmeHeaderProcessInfo = {
     businessUnit?: string
 }
 
+export type subscriptionType = {
+    topic?: string,
+    scope?: any
+}
+
 export type FailureModeEffectsDomainEventType = "FME_RECORD_CREATE" |"FME_RECORD_SAVE" | "FME_RECORD_CHANGED" |
     "MAKE_SCREEN_VIEW_ONLY" | "HANDLE_PROCESS_VALIDATION_ERRORS" | "PROCESS_TO_NEXT_STATUS" |
     "VALIDATE_REQUIRED_CUSTOM_FIELDS" | "CUSTOM_FIELDS_VALIDATION_SUCCESS" | "FME_RECORD_CHANGED";
@@ -82,7 +87,7 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
     currentTab: string;
     processEnabled: boolean;
     userHasEditAccess: boolean;
-    subscribedRecords: number[];
+    subscribedRecords: subscriptionType[];
     allAttachmentBarSettings: TipAttachmentSettings[];
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     editAfterNavigation: boolean;

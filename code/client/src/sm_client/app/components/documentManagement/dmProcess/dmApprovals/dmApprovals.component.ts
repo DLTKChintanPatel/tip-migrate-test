@@ -25,6 +25,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBa
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export type changeApprType = {
     from?: string;
@@ -124,7 +125,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                     }
                 } else {
                     if (this.notificationService) {
-                        this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                        this.manageSubscription("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                     }
                 }
             }
@@ -817,6 +818,8 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     updateDmWhereUsedList(): void {
         this.approvalCommentsModalAttachmentComponent.settings.prevAttachGrp = this.previousMemoAttachement;
         this.approvalCommentsModalAttachmentComponent.settings.attachmentGrp = this.domain.dmData.dmRecord.attachGrpAppr;
+        this.approvalCommentsModalAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+            null, "Approval Comments", this.domain.dmData.dmRecord.dmsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.approvalCommentsModalAttachmentComponent]);
     }
 }

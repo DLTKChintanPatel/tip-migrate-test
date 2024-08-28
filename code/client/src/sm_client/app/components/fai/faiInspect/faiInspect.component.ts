@@ -26,6 +26,8 @@ import { FaiDTO } from './../../../common/dataservice/dto/faiDTO.model';
 import { TipAttachmentBarSaveAttachmentGrpEvent } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CleanUpEvents, StateTransitionInfo } from './../../baseComponent.controller';
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { DmWhereUsedRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model";
 
 @Component({
     selector: 'fai-inspect',
@@ -50,6 +52,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
 
     standardTextFindForm = new LazyLoadedChildHelper<StandardTextFindFormComponent>();
+    dmWhereUsedValueChanged: boolean;
     @ViewChild(StandardTextFindFormComponent) set standardTextFindFormInit(element: StandardTextFindFormComponent) {
         this.standardTextFindForm.componentSetter(element);
     }
@@ -258,7 +261,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                 "dataSource":        this.domain.currentRecord,
                 "bindValue":         "partNumber",
                 "ngClickEvent":      this.openPartFind.bind(this),
-                "ngChangeEvent":     this.valChanged.bind(this),
+                "ngChangeEvent":     this.partNumberChanged.bind(this),
                 "ngBlurEvent":       this.partBlurred.bind(this),
                 "helpdoc_key":       "PART_NUMBER"
             },
@@ -807,6 +810,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         this.getFaiScope();
         this.domain.currentModified = false;
         this.domain.isNewRecord = false;
+        this.dmWhereUsedValueChanged = false;
         this.faiScopeAttachSettings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
         this.loadUiLayout();
     }
@@ -814,7 +818,6 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     saveFaiScopeAttachments ( attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent ) {
         $log.info( "saveFaiScopeAttachments: ", attachmentGrp );
         this.domain.currentRecord.faiScopeAttachGrp = attachmentGrp;
-        this.faiScopeAttachSettings.attachmentGrp = attachmentGrp;
         this.domain.currentRecord.isFaiAttachmentRevised = 'T';
         this.valChanged();
     }
@@ -1148,7 +1151,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
     partNumberFindFormGridClickOK (selectedRows: PartNumberFindFormEvent) {
         if ( this.domain.currentRecord.partNumber != selectedRows[0].partNumber ) {
-            this.valChanged();
+            this.partNumberChanged();
         }
         this.domain.currentRecord.partNumber = selectedRows[0].partNumber;
         if (!this.userViewOnly && !this.turnOffPartRev && !this.domain.userViewOnly) {
@@ -1246,7 +1249,41 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
 
     updateDmWhereUsedList(): void {
-        this.faiScopeAttachSettings.prevAttachGrp = this.prevFaiScopeAttachGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        let faiScopeAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "faiScope");
+
+        if(this.dmWhereUsedValueChanged && faiScopeAttach) {
+            let req: DmWhereUsedRequestDTO = {
+                dmWhereUsedDTOList: [{
+                    prevAttachGrp: faiScopeAttach.settings.attachmentGrp,
+                    attachmentGrp: this.domain.currentRecord.faiScopeAttachGrp,
+                    moduleType:    faiScopeAttach.settings.moduleType,
+                    businessUnit:  faiScopeAttach.settings.businessUnit,
+                    paramTypeCode: null,
+                    partAssetNum: this.domain.currentRecord.partNumber,
+                    critTaskSerial: null,
+                    attachBarName: "Scope of First Article Inspection",
+                    seqSuppNum: this.domain.currentRecord.ipsn? this.domain.currentRecord.ipsn.toString(): null,
+                    whereUsedModule: "IP" 
+                }]
+            }
+            this.faiInspectService.updateDmWhereUsedList(req).subscribe(data => {
+                if(data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+            this.dmWhereUsedValueChanged = false;
+        }
+
+        if(faiScopeAttach) {
+            faiScopeAttach.settings.prevAttachGrp = faiScopeAttach.settings.attachmentGrp;
+            faiScopeAttach.settings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
+            faiScopeAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentRecord.partNumber, null, "Scope of First Article Inspection", this.domain.currentRecord.ipsn);
+            TipAttachmentBarComponent.updateDmWhereUsedList([ faiScopeAttach ]);
+        }
+    }
+
+    partNumberChanged(): void {
+        this.dmWhereUsedValueChanged = true;
+        this.valChanged();
     }
 }

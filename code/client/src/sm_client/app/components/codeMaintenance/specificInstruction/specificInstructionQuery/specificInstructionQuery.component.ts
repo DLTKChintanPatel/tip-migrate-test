@@ -172,7 +172,8 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
             "rStatus":       this.domain.specificInstructionQuery.activeRecords == true ? "A" : (this.domain.specificInstructionQuery.activeRecords == false ? "I" : this.domain.specificInstructionQuery.activeRecords),
             "businessUnit":  this.userData.businessUnit,
             "planNumber":    this.domain.specificInstructionQuery.planNumber,
-            "queryLbu":      this.domain.usingChildren
+            "queryLbu":      this.domain.usingChildren,
+            "specInstSn":    this.domain.specificInstructionQuery.specInstSn
         };
 
         this.specificInstructionQueryService.getSpecificInstructionQueryResult(params).subscribe(data => {

@@ -25,7 +25,11 @@
                         min="1900-01-01"
                         max="9999-12-31"
                         showMessageInModal="true"
-                        [readOnly]="readOnly" (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:6')"></tip-date-field>
+                        [readOnly]="readOnly"
+                        [elementId]="'apqEscalationNextEscDateFormViewElementId'"
+                        [inputId]="'apqEscalationNextEscDateFormViewInputId'"
+                        (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:6')"
+                    ></tip-date-field>
                 </div>
             </div>
             <div class="row">

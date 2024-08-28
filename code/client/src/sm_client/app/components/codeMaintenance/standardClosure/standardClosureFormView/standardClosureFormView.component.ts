@@ -16,6 +16,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import lodash from 'lodash';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { GStandardClosure } from 'src/sm_client/app/common/dataservice/domain/gStandardClosure.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'standard-closure-form-view',
@@ -276,6 +277,10 @@ export class StandardClosureFormView extends BaseComponentController implements 
         this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
         this.toolbarAttachmentBar.settings.prevAttachGrp = this.toolbarAttachmentBar.settings.attachmentGrp;
         this.toolbarAttachmentBar.settings.attachmentGrp = this.record.attachmentGrpTemplate;
+        this.commentsAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.record.shortDesc, null, 
+            null, "Closure Comments", null);
+        this.toolbarAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.record.shortDesc, null, 
+            null, "DM Template Toolbar", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar, this.toolbarAttachmentBar]);
     }
 }
