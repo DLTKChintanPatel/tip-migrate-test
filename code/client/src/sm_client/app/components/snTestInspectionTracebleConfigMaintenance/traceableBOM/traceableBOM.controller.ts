@@ -24,6 +24,7 @@ export class TraceableBOMCommonController extends BaseComponentController {
     ulHistoryMemoText: string;
     dataLoading: boolean;
     isScreenReadOnly: boolean;
+    placeholderLowerPk: number = -1;
     
     constructor(name: string, traceableBomService: TraceableBOMService, domain: TraceableBOMDomain, tipSharedService: TipSharedService) {
         super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);

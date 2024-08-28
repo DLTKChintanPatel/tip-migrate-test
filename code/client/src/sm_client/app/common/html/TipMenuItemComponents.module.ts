@@ -15,6 +15,7 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { NgMultiSelectDropDownModule } from "ng-multiselect-dropdown";
 import { GridModule } from "../../components/tipBasicComponents/grid/grid.module";
+import { EnabledModulesComponent } from "./admin/userpref/enabledModules.component";
 
 @NgModule({
     imports: [
@@ -35,7 +36,8 @@ import { GridModule } from "../../components/tipBasicComponents/grid/grid.module
         NewUserDetectAndLogoutComponent,
         WarningMessageComponent,
         LicenseVerificationComponent,
-        ClockONOFFhandlerComponent
+        ClockONOFFhandlerComponent,
+        EnabledModulesComponent
     ],
     exports: [
         ChangeLanguageComponent,
@@ -48,7 +50,8 @@ import { GridModule } from "../../components/tipBasicComponents/grid/grid.module
         NewUserDetectAndLogoutComponent,
         WarningMessageComponent,
         LicenseVerificationComponent,
-        ClockONOFFhandlerComponent
+        ClockONOFFhandlerComponent,
+        EnabledModulesComponent
     ]
 })
 class TipMenuItemComponentsModule { }

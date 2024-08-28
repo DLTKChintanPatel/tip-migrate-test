@@ -16,6 +16,7 @@ import { copyProperties, isNullOrEmpty, isObjectNullOrEmpty } from "src/sm_clien
 import { CmTypeDomain } from "./cmType.domain";
 import { CmTypeService } from "./cmType.svc";
 import { CmTypeCommonController } from "./cmTypeCommon.controller";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'cm-type',
@@ -353,6 +354,8 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         this.domain.allAttachmentBars.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.type, null,
+                null, "Type Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBars);
     }

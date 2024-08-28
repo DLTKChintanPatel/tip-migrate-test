@@ -10,6 +10,7 @@ import {GlobalProductParametersCommentService} from "./globalProductParametersCo
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
 import {MemoRequestDTO} from "../../../../../../common/dataservice/dto/memoRequestDTO.model";
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'GPP-comments',
@@ -127,6 +128,7 @@ export class GlobalProductParametersCommentComponent extends GlobalProductParame
     updateDmWhereUsedList(): void {
         this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
         this.commentsAttachmentBar.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        this.commentsAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null ,"Global Comments", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
     }
 }

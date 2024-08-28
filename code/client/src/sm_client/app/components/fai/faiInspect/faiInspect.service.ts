@@ -4,6 +4,9 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { map } from "rxjs/operators";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
+import { DmWhereUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model';
+import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
+import { Observable } from 'rxjs';
 
 @Injectable({
     providedIn: 'root'
@@ -32,4 +35,8 @@ export class FaiInspectService {
     getCurrentDBTime() {
         return this.angularDataService.getCurrentDBTime();
     }
+
+    updateDmWhereUsedList(params: DmWhereUsedRequestDTO): Observable<BaseDTO> {
+        return this.angularDataService.updateDmWhereUsedList(params).pipe(map(response => response.body));
+       }
 }

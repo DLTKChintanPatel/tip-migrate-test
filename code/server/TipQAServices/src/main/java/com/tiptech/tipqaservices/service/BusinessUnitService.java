@@ -963,9 +963,16 @@ public class BusinessUnitService {
 
     private void insertDefaultDefectCode(GBusinessUnit businessUnitObj, Session session) throws SQLException {
         String businessUnit = businessUnitObj.getBusinessUnit();
+        if(isChildBusinessUnit(businessUnitObj)) {
+            return;
+        }
         businessUnitHelperDao.insertDefaultDefectCode(session, businessUnit);
     }
-    
+
+    private boolean isChildBusinessUnit(GBusinessUnit businessUnitObj) {
+        return ("F".equals(businessUnitObj.getBuIsMasterBu()) && !businessUnitObj.getBusinessUnit().equals(businessUnitObj.getParentBu()));
+    }
+
     private void handleTmModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException {
         String businessUnit = businessUnitObj.getBusinessUnit();
         businessUnitHelperDao.insertDefaultTmSetup(session, businessUnit, userInfo.getLoginId());

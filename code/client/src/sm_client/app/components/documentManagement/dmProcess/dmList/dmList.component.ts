@@ -93,6 +93,8 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         this.subscribeToEventQueueService(this.domain, 'SELECTED_ROW_CHANGED',  () => {
             this.changeSelectedRow();
         });
+
+        super.recordLockCheck();
     }
 
     ngOnDestroy(): void {

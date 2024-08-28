@@ -48,8 +48,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
             this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         });
 
-        //super.recordLockCheck();
-		
+        super.recordLockCheck();
 	}
 
 	ngOnDestroy(): void {

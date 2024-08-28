@@ -59,6 +59,12 @@
                 <input id='specificInstructionQuery8' type="text" validateNumber max="999999999" min="0" class="form-control" [(ngModel)]="domain.specificInstructionQuery.routeNumber" name="routeNumber"
                 (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', 'bf0b0fc15f147737db0decf1bbb203274e4d37b9b269a0e24df9330781d20a9d:8')" />
             </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SEQUENCE_NUMBER}}">{{vari[0].SEQUENCE_NUMBER}}</label>
+                <input id='specificInstructionQuery9' type="text" validate-number makeValidFloatingPointData [integerLen]="9" [floatLen]="0" 
+                    class="form-control" [(ngModel)]="domain.specificInstructionQuery.specInstSn" name="specInstSn"
+                    (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', 'bf0b0fc15f147737db0decf1bbb203274e4d37b9b269a0e24df9330781d20a9d:10')" >
+            </div>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">

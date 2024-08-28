@@ -11,6 +11,8 @@ import { RiAssetUsageListSaveRequestDTO } from 'src/sm_client/app/common/dataser
 import { RiCriteriaMultiReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaMultiReqToolListRequestDTO.model';
 import { RiResultToolUsageHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riResultToolUsageHistRequestDTO.model';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { Observable } from 'rxjs';
+import { CurrentDateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/currentDateResponseDTO.model';
 
 @Injectable({
   providedIn: 'root'
@@ -256,4 +258,7 @@ export class CritAssetUsageEntryService {
           } ];
       return columns;
   }
+    getCurrentDBTime(): Observable<CurrentDateResponseDTO> {
+        return this.angularDataService.getCurrentDBTime();
+    }
 }

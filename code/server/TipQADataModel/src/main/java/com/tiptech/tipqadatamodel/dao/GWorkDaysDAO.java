@@ -209,6 +209,7 @@ public class GWorkDaysDAO extends BaseDAO{
         if(to != null) {
             sql.append("AND CALENDAR_DATE < :to \n");
         }
+        sql.append(" ORDER BY CALENDAR_DATE ASC \n");
 
         logger.debug(sql.toString());
 

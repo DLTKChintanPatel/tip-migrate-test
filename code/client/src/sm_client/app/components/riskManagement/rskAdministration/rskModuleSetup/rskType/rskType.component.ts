@@ -12,6 +12,7 @@ import { RskTypeDomain } from "./rskType.domain";
 import { RskTypeService } from "./rskType.svc";
 import { RskTypeCommonController } from "./rskTypeCommon.controller";
 import { RskTypeDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskTypeDeleteRequestDTO.model";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'rsk-type',
@@ -301,6 +302,8 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
         this.domain.allAttachmentBars.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.type, null,
+                null, "Type Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBars);
     }

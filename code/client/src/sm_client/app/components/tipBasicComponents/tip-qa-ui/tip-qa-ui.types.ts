@@ -174,6 +174,7 @@ export type TipQaUiElement = {
     startSessionEvent?: TipQaUiEvent;
     viewPastResultsEvent?: TipQaUiEvent;
     attachmentSaveEvent?: TipQaUiEvent;
+    ngMouseDownEvent?: TipQaUiEvent;
     startDateFieldChangeEvent?: TipQaUiDateChangeEvent;
     stopDateFieldChangeEvent?: TipQaUiDateChangeEvent;
     isCustomElement?: boolean;

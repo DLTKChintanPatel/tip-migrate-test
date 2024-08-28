@@ -350,9 +350,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         if ( this.chRecord.chsn ) {
             this.domain.isChUpdating = true;
             //Lock the record
-            if (this.domain.lockedChsn != this.chRecord.chsn) {
-                super.lockCh(this.chRecord.chsn);
-            }
+            super.lockChRecord(this.chRecord.chsn);
         }
     }
 
@@ -1620,6 +1618,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                     attachmentGrp: savedLine.attachGrpCause ?? 0,
                     moduleType:    causeAttachment.settings.moduleType,
                     businessUnit:  causeAttachment.settings.businessUnit,
+                    seqSuppNum:    savedLine.chsn?.toString(),
+                    attachBarName: "Cause Description"
                 });
             }
             if (correctiveAttachment && (!prevLine || savedLine.attachGrpCorr != prevLine.attachGrpCorr)) {
@@ -1628,6 +1628,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                     attachmentGrp: savedLine.attachGrpCorr ?? 0,
                     moduleType:    correctiveAttachment.settings.moduleType,
                     businessUnit:  correctiveAttachment.settings.businessUnit,
+                    seqSuppNum:    savedLine.chsn?.toString(),
+                    attachBarName: "Corrective Action Description"
                 });
             }
             if (preventiveAttachment && (!prevLine || savedLine.attachGrpPrev != prevLine.attachGrpPrev)) {
@@ -1636,6 +1638,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                     attachmentGrp: savedLine.attachGrpPrev ?? 0,
                     moduleType:    preventiveAttachment.settings.moduleType,
                     businessUnit:  preventiveAttachment.settings.businessUnit,
+                    seqSuppNum:    savedLine.chsn?.toString(),
+                    attachBarName: "Preventive Action Description"
                 });
             }
         };

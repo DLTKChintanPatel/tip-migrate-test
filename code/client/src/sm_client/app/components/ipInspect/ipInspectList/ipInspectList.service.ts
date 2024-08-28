@@ -31,8 +31,8 @@ export class ipInspectListService {
             {
                 "alignment": "center",
                 "dataField": 'dateInsp',
-                "dataType":  "datetime",
-                "format":    'MM/dd/yyyy HH:mm',
+                "dataType":  "date",
+                "format":    'MM/dd/yyyy hh:mm a',
                 "caption":   lang.DATE_INSPECTION_STARTED
             },
             {
