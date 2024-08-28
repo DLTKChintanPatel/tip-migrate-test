@@ -13,6 +13,7 @@ import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.co
 import { BusinessUnitSetupDetailsService } from "./businessUnitSetupDetails.service";
 import $log from 'hlog';
 import { DomSanitizer } from "@angular/platform-browser";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 var inputElem = null;
@@ -287,6 +288,8 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
     updateDmWhereUsedList(): void {
         this.homeScreenAttachmentmentComponent.settings.prevAttachGrp = this.homeScreenAttachmentmentComponent.settings.attachmentGrp;
         this.homeScreenAttachmentmentComponent.settings.attachmentGrp = this.domain.currentBuRecord.attachGrpComments;
+        this.homeScreenAttachmentmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null,
+            "Home Screen Comments", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.homeScreenAttachmentmentComponent]);
     }
 

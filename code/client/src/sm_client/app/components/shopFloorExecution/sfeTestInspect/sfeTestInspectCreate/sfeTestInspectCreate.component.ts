@@ -43,6 +43,7 @@ import { NcWorkflowHoldStatusRequestDTO } from 'src/sm_client/app/common/dataser
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -317,7 +318,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.inspectionViewOnly = true;
         }
 
-        if ((this.domain.currentOperationInfo.woOperationStepRecord.stepQty == 1 && this.priorStepOrdersIncomplete()) || this.domain.sfeViewOnly || !this.doesUserHaveSkill()) {
+        if (this.priorStepOrdersIncomplete() || this.domain.sfeViewOnly || !this.doesUserHaveSkill()) {
             this.inspectionViewOnly = true;
         }
 
@@ -2664,6 +2665,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     updateDmWhereUsedList(): void {
         this.resultAttachmentComponent.settings.prevAttachGrp = this.resultAttachmentComponent.settings.attachmentGrp;
         this.resultAttachmentComponent.settings.attachmentGrp = this.dataObject.resultAttachmentGrp;
+        this.resultAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.dataObject.partNumber,
+            null, "Test & Insp Result Comments", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.resultAttachmentComponent]);
     }
 }

@@ -69,6 +69,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignSiRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignSiResponseDTO;
@@ -110,6 +112,7 @@ import org.springframework.util.StringUtils;
 
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -240,6 +243,9 @@ public class SourceInspectionService {
 
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
     
     private void specialHandlingJoins(QueryOptionsDTO qOptions) {
 //        List<String> joins = qOptions.getJoins();
@@ -1074,6 +1080,7 @@ public class SourceInspectionService {
                 if(!"H".equals(riResult.getCritType())){
                     //TIPQA doesn't save hidden criteria in RI_SRC_RESULT
                     riResultDAO.saveRiResult(riResult);
+                    insertRecordOnDmWhere(siRecord, riResult.getCritCode(), riResult.getInstAttachmentGrp());
                 }
 
                 if (("S".equals(riResult.getCritType()) || "H".equals(riResult.getCritType())) && (!"N".equals(dto.getPeriodType()))) {
@@ -2150,6 +2157,24 @@ public class SourceInspectionService {
         SiPwAdminResponseDTO response = new SiPwAdminResponseDTO();
         response.setRiPwAdmin(riPwadmin);
         return response;
+    }
+
+    private void insertRecordOnDmWhere(RiRecord siRecord, String critCode, long currAttGrp) throws SQLException {
+
+        DmWhereUsedRequestDTO dmWhereUsedRequestDTO = new DmWhereUsedRequestDTO();
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO();
+        dmWhereUsedDTO.setModuleType("RI");
+        dmWhereUsedDTO.setBusinessUnit(siRecord.getBusinessUnit());
+        dmWhereUsedDTO.setAttachmentGrp(currAttGrp);
+        dmWhereUsedDTO.setPrevAttachGrp(0L);
+        dmWhereUsedDTO.setAttachBarName("Inserted Criteria Instructions");
+        dmWhereUsedDTO.setSeqSuppNum(String.valueOf(siRecord.getRisn()));
+        dmWhereUsedDTO.setPartAssetNum(siRecord.getPartNumber());
+        dmWhereUsedDTO.setCritTaskSerial(critCode);
+        dmWhereUsedDTOList.add(dmWhereUsedDTO);
+        dmWhereUsedRequestDTO.setDmWhereUsedDTOList(dmWhereUsedDTOList);
+        dmDocumentService.updateDmWhereUsedList(dmWhereUsedRequestDTO);
     }
 
 }

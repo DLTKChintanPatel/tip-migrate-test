@@ -69,4 +69,5 @@ export interface SiteDetailsCreateOrUpdateRequestDTO {
     isReportsUpdating?: string;
     isOnlySite?: string;
     srCategory?: string;
+    vname2?: string;
 }

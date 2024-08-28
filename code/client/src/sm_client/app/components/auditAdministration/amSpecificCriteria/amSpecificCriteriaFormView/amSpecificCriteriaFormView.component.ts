@@ -24,6 +24,7 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { AmSpecificCriteriaCommonController } from '../amSpecificCriteriaCommon.controller';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'am-specific-criteria-form-view',
@@ -460,6 +461,10 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
     }
 
     updateDmWhereUsedList(): void {
+        this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
+            this.domain.record.critCode, "Criteria Instructions", null);
+        this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
+            this.domain.record.critCode, "Criteria DM Template", null);
         let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
         dmAttachmentBarComponents.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;

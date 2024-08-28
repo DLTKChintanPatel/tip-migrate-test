@@ -53,6 +53,9 @@ goto :EOF
 set clientHash=%~1
 echo "Build Date: $date $time scm hash: $clientHash"
 
+IF EXIST ..\server\TipQAWeb\src\main\webapp\views\main.* (
+    del ..\server\TipQAWeb\src\main\webapp\views\main.* 
+)
 
 REM Copy artifacts to java project and build. 
 xcopy /Y/S dist\tipiframe "..\server\TipQAWeb\src\main\webapp\views\"

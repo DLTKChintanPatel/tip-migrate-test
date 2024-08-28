@@ -492,7 +492,12 @@ export class SnParamsTraceableConfigReportService {
                 "alignment": 'center',
                 "dataField": 'llWorkOrder',
                 "caption":   lang["LOWER_LEVEL_WORK_ORDER"]
-            }
+            },
+            {   
+                "alignment": 'center',
+                "dataField": 'buildComment',
+                "caption":   lang['BUILD_COMMENT']
+            },
         ];
         return columns;
     }

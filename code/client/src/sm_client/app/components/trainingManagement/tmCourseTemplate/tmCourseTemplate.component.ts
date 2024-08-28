@@ -11,6 +11,7 @@ import { TmCourseTemplates } from 'src/sm_client/app/common/dataservice/domain/t
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TmCourseTemplateSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmCourseTemplateSaveUpdateRequestDTO.model';
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'tm-course-template',
@@ -252,6 +253,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
         this.domain.allAttachmentBarComponent.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null, "Course Purpose", this.domain.currentSelectedRecord.courseId);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponent);
     }
