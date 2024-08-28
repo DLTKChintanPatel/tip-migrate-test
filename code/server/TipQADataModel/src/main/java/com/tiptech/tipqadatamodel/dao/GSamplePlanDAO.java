@@ -40,15 +40,15 @@ public class GSamplePlanDAO extends BaseDAO{
     private SessionFactory sessionFactory;
 
     @Transactional
-    public List<GSamplePlans> getSamplePlanList(String businessUnit, String module) {
+    public List<GSamplePlans> getSamplePlanList(List<String> businessUnitList, String module) {
         Session session = sessionFactory.getCurrentSession();
-        return getSamplePlanList(session, businessUnit, module);
+        return getSamplePlanList(session, businessUnitList, module);
     }
 
-    public List<GSamplePlans> getSamplePlanList(Session session, String businessUnit, String module) {
+    public List<GSamplePlans> getSamplePlanList(Session session, List<String> businessUnitList, String module) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<GroupQueryCondition> groupConditionList = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if("IR".equals(module)) {
             groupConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
             groupConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "samplForIpTrace", "T"));
@@ -110,10 +110,10 @@ public class GSamplePlanDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<GSamplePlans> getSamplePlanList(String businessUnit, String planCode, String planName, Long planOrder, String appliesToRi, String appliesToIp) {
+    public List<GSamplePlans> getSamplePlanList(List<String> businessUnitList, String planCode, String planName, Long planOrder, String appliesToRi, String appliesToIp) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(planOrder != null && planOrder != 0){
             conditions.add(new QueryCondition(ConditionType.EQ, "planOrder", planOrder));
         }
@@ -144,7 +144,7 @@ public class GSamplePlanDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<GSamplePlans> getFullSamplePlanList(String businessUnit, String planCode, String planName, Long planOrder, String appliesToRi, String appliesToIp) {
+    public List<GSamplePlans> getFullSamplePlanList(List<String> buList, String businessUnit, String planCode, String planName, Long planOrder, String appliesToRi, String appliesToIp) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder();
         sql.append("(SELECT PLAN_CODE,\n");
@@ -156,7 +156,7 @@ public class GSamplePlanDAO extends BaseDAO{
         sql.append("       TIP_DEFAULT,\n");
         sql.append("       G_SAMPLE_PLANS_PK\n");
         sql.append("  FROM G_SAMPLE_PLANS\n");
-        sql.append(" WHERE (TIP_DEFAULT = 'F') AND (BUSINESS_UNIT = :businessUnit)\n");
+        sql.append(" WHERE (TIP_DEFAULT = 'F') AND (BUSINESS_UNIT IN (:buList))\n");
         if(planOrder != null && planOrder != 0){
             sql.append("   AND PLAN_ORDER = :planOrder\n");
         }
@@ -218,7 +218,8 @@ public class GSamplePlanDAO extends BaseDAO{
         }
         sql.append(") ORDER BY PLAN_ORDER\n");
         NativeQuery query = session.createNativeQuery(sql.toString());
-        
+
+        query.setParameter("buList", buList);
         query.setParameter("businessUnit", businessUnit);
         if(planOrder != null && planOrder != 0){
             query.setParameter("planOrder", planOrder);

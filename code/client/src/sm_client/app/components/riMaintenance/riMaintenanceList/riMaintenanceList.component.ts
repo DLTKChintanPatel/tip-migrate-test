@@ -62,6 +62,14 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
             "display": 'ACTIVE',
             "val":     true
         };
+        this.addCol.showTrace = {
+            "display": 'SHOW_TRACE',
+            "val":     false
+        };
+        this.addCol.showTraceQueryTab = {
+            "display": 'SHOW_TRACE',
+            "val":     false
+        };
         this.queryArg = {
             "queryType":    'RI',
             "accessName":   '',
@@ -124,6 +132,13 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
                     params.skippable = "F";
                 }
             }
+            //TFS-2180483 As RI Maintenance is admin screen we don't want to filter RI records based on log in id 
+            params.allowViewRecordsInpectedByOthers = true;
+
+            if (!params.showTrace && this.addCol.showTraceQueryTab.val == true) {
+                params.showTrace = true;
+            }
+            
             this.savedQuery = lodash.cloneDeep(params);
             this.loadRIListGrid(params, $event.querySource);
         }
@@ -151,6 +166,9 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
                 this.domain.riMaintenanceListData = data.riRecords;
                 this.domain.currentRiMaintenanceGridResults = lodash.cloneDeep(this.domain.riMaintenanceListData);
                 this.domain.createMapSource();
+                if ( this.domain.riMaintenanceListData && this.domain.riMaintenanceListData.length > 0 ) {
+                    this.buildAdditionalGridColumns();
+                }
             }
         });
     }
@@ -176,7 +194,6 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
             "enabled":  false,
             "pageSize": 10
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 500;
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -268,6 +285,15 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
 
     clearQuery(): void {
         this.savedQuery = null;
+    }
+
+    buildAdditionalGridColumns() {
+        let dataGrid = this.dataGrid.getGridInstance();
+        let columns = this.riMaintenanceListService.getListGridColumns(this.vari[0]);
+
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.riMaintenanceListData, columns, [ 'RI_TRANSACT_SN' ]);
+        additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
+        return additionalColumns;
     }
 
 }

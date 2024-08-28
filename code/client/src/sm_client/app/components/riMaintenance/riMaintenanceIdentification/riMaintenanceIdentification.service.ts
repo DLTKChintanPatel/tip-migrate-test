@@ -12,6 +12,7 @@ import { RITransactListRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
+import { PartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model";
 @Injectable({
     providedIn: 'root',
   })
@@ -40,6 +41,10 @@ export class ReceivingInspectionIdentificationService {
 
     getLocationFactoryRelList(params: LocationCodeListRequestDTO) {
         return this.angularDataService.getLocationFactoryRelList(params).pipe(map(response => response.body));
+    }
+    
+    validatePO(params: PartNumberRequestDTO) {
+        return this.angularDataService.validatePO(params).pipe(map(result => result.body));
     }
 
     getListGridColumns(lang:  Map<string, string>) {

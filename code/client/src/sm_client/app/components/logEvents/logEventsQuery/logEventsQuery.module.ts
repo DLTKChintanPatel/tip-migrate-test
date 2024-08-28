@@ -29,7 +29,7 @@ import { logEventsQueryState } from "./logEventsQuery.state";
         
     ],
     declarations: [LogEventsQuery],
-    entryComponents: []
+    
 })
 
 class LogEventsQueryModule { }

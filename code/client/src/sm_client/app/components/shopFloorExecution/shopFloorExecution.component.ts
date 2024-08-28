@@ -2097,7 +2097,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     initiateShopData(groupManagementInfo?: OperationStepBatchDTO): void {
         this.domain.shopDataOpenedFromGroupManagement = !objectIsEmpty(groupManagementInfo);
         showModal("#shopDataModal");
-        document.getElementById("operationNotesTab").click()
+        document.getElementById("operationNotesTab").click();
         this.domain.shopDataInfo = {};
         if (groupManagementInfo) {
             this.domain.shopDataInfo.stepOrder = groupManagementInfo.stepOrder;
@@ -2342,7 +2342,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
             }
         }
-        this.elementMap = {} as  Map<TipQaUiElementId, SfeTipQaUiElement>;
+        this.elementMap = new Map<number, SfeTipQaUiElement>();
         this.pieceLevelDataCaptureView.forEach((element) => {
             this.elementMap.set(element.elementId, element);
         });
@@ -2798,10 +2798,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             return window.innerHeight / 1.35;
         };
         gridConfig.scrolling = {
-            "mode" : 'none',
+            "mode" : 'standard',
             "showScrollbar": 'always',
         }
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.keyExpr = 'stepSn';
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -3154,7 +3153,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.messageDialogBoxService.show(warnMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     if (this.domain.workOrderSerializable) {
-                        let serialNumbers = lodash.get(this, 'domain.serialNumbers', []);
+                        let serialNumbers: any[] = lodash.get(this, 'domain.serialNumbers', []);
                         if (!serialNumbers || !serialNumbers.length) {
                             serialNumbers = lodash.get(this, 'domain.notCompletedSerials', []);
                         }
@@ -7128,7 +7127,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.currentLowerLevelTransactionType = this.lowerLevelTransactionTypeList.find(row => {
                     return row.allocStatus === this.lowerLevelTransactionType;
                 });
-                if (!this.isValidInventoryStatusForPositiveTransactionType()) {
+                if (this.currentLowerRecord.traceByInventoryItemNumber == 'T' && 
+                    !this.isValidInventoryStatusForPositiveTransactionType()) {
                     return;
                 }
                 let remainingContainerQty = (this.tempInventoryGridData as TCMInventoryListFindFormRecordDTO).remainingContainerQty;
@@ -11124,10 +11124,22 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     completeAllClicked(): void {
         if (this.domain.isMultipleOperationStepSelected) {
             this.domain.completingMultipleSteps = true;
-            this.completeMultipleSteps();
+            this.completeMultipleSteps().then(() => {
+                this.selectNextOperationStepOnCompleteAll();
+            });
         } else {
             this.completions(true);
         }
+    }
+
+    selectNextOperationStepOnCompleteAll() {
+        let indexNext = this.domain.originalOperationGridData.indexOf(this.multiSelectedStepsForOperations[this.multiSelectedStepsForOperations.length - 1]) + 1;
+        let dataGrid = this.domain.sfeOperationsDataGrid.getGridInstance();
+        dataGrid.deselectAll();
+        if(indexNext >= 0 && indexNext < this.domain.originalOperationGridData.length - 1) { 
+            dataGrid.selectRowsByIndexes([indexNext]);
+        }
+        this.multiSelectedStepsForOperations = [];
     }
 
     async completeMultipleSteps(): Promise<void> {

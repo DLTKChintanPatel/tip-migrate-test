@@ -5,6 +5,8 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SampleMethodListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListRequestDTO.model';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { Observable } from 'rxjs';
+import { SampleMethodListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListResponseDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -16,7 +18,7 @@ export class SampleMethodListService {
       this.angularDataService = angularDataService;
     }
 
-    getSampleMethodListForCodeMaintenance(params: SampleMethodListRequestDTO) {
+    getSampleMethodListForCodeMaintenance(params: SampleMethodListRequestDTO): Observable<SampleMethodListResponseDTO> {
       return this.angularDataService.getSampleMethodListForCodeMaintenance(params).pipe(
         map(response => response.body)
       );

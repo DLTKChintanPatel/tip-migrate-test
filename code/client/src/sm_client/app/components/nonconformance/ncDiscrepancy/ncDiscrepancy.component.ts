@@ -2176,7 +2176,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.ncType = data.ncType;
                         this.domain.setNcType(this.ncType);
                         this.domain.ncTypeObject = this.ncType;
-                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcType = this.ncType;
                         this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = this.ncData;
                         this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
                         this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
@@ -2291,7 +2290,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             if (pass) {
                 this.domain.setNcType(ncType);
                 this.domain.ncTypeObject = ncType;
-                this.tipSharedService.angularDataService.nonconformSavedData.tempNcType = this.ncType;
                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = this.ncData;
                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
@@ -3915,7 +3913,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         gridConfig.columns = this.getPopup75SerialNumGridColumns(this.vari[0]);
         gridConfig.height = 250;
         gridConfig.scrolling = {
-            "mode": 'infinte'
+            "mode": 'infinite'
         };
         gridConfig.showBorders = true;
 
@@ -5489,7 +5487,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "taskPlanText":            selectedRows[i].ncTaskCodeText,
                 "taskPlanType":            selectedRows[i].taskPlanType,
                 "isEditable":              true,
-                "preventPriorTaskEditSeq": selectedRows[i].preventPriorTaskEditSeq
+                "preventPriorTaskEditSeq": selectedRows[i].preventPriorTaskEditSeq,
+                "isInspectionCompleteViewOnly": false,
+                "isTaskCompleteViewOnly": false
             };
             this.ncTaskPlanGridData.push(taskObject);
         }

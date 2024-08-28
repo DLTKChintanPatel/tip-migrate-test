@@ -32,7 +32,7 @@ public class IpProcessToCritExt extends DomainBase{
     }
 
     public Long getIpProcessToCritPk() {
-        return ipProcessToCritPk;
+        return this.ipProcessToCritPk;
     }
 
     public void setIpProcessToCritPk(Long ipProcessToCritPk) {

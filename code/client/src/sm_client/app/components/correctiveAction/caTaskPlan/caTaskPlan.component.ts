@@ -211,8 +211,13 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			}else{
 				this.canCompleteReopen = false;
 			}
-			this.canAddFollowupComments = false;
-			this.followUpAttachSettings.isViewOnly = true;
+			if(this.caRecord.caStatus === "WFL"){
+				this.canAddFollowupComments = true;
+				this.followUpAttachSettings.isViewOnly = false;
+			}else{
+				this.canAddFollowupComments = false;
+				this.followUpAttachSettings.isViewOnly = true;
+			}
 		}
 
         this.setEditorConfigForTaskPlan();
@@ -469,16 +474,16 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 							e.component.cancelEditData();
 							this.warningMessage = this.vari[0][data.message] || this.vari[0].ENTER_VALID_LOGINID;
 							this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-							return Promise.reject();
+							return Promise.resolve(true);
 						}
 					} else {
 						e.key.assignTo = e.newData.assignTo;
 						this.isModified = true;
-						return Promise.resolve();
+						return Promise.resolve(false);
 					}
-				});
+				}).catch(() => Promise.resolve(true));
 			} else {
-				e.cancel = Promise.resolve();
+				e.cancel = Promise.resolve(false);
 			}
 		};
 		gridConfig.stateStoring = this.caTaskPlanGridHelper.initGridStateStoring()

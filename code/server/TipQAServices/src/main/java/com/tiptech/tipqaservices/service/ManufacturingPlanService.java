@@ -1,6 +1,8 @@
 // LINT_TAG A67DB3623134C1547F34D17B4E3694A050F8E585E42F3490AB19F888AFB75AE
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -51,6 +53,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.GdProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.GdProjectToLogin;
 import com.tiptech.tipqadatamodel.domain.OperationStepForFilter;
+import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -58,6 +61,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.DataSegmentTypeReportDTO;
 import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteOperationStepsDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
@@ -117,6 +121,8 @@ import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.LoadLayoutRequestDTO;
+import com.tiptech.tipqaservices.dto.LoadLayoutResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanListRequestDTO;
@@ -143,6 +149,9 @@ import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.SnSpecInstructionsReportDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataForAllBatchesResponseDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRequestDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
@@ -311,6 +320,9 @@ public class ManufacturingPlanService {
     
     @Autowired
     private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
+    @Autowired
+    private UiLayoutService uiLayoutService;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -4010,12 +4022,103 @@ public class ManufacturingPlanService {
                 }
                 convertOperationStepDataForMFGReport(routeOpStepData);
             }
-            routeData.setRoutingStep(new JRBeanCollectionDataSource(routeOpStepData));
+
+            if(isRoutingListData == false){
+                List<GOperation> operationList =  operationDAO.getOperationListForMfg(request.getPlanNumber(), request.getPlanRevision(), Collections.singletonList(request.getBusinessUnit()));
+                for(GRouteOperationStepsDetailsDTO routeOperationStepsDetailsDTO : routeOpStepData){
+                    GOperation operation = getOperation(operationList, routeOperationStepsDetailsDTO.getOperationCode(), request.getPlanNumber(), request.getPlanRevision());
+                    
+                    List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOS =
+                            getShopDataByOperation(operation.getOperationCode(),
+                                    operation.getGOperationPk(),
+                                    operation.getRevision(),
+                                    operation.getBusinessUnit());
+
+                    routeOperationStepsDetailsDTO.setDataSegmentTypeReportDTOList(dataSegmentTypeReportDTOS);
+
+                }
+            }
+
+            routeData.setRoutingStep(routeOpStepData);
             fillManufacturingPlanGenericApprovalData(routeData, request, routeCode, attachmentList);
             routeData.setDateModified(dateUtils.convertToBuTimeZone(routeData.getDateModified(), userInfo.getTimeZoneInfo().getTimeZone()));
             routeDataSource = reportService.convertSingleObjectToJRBeanCollection(routeData);
         }
         return routeDataSource;
+    }
+
+    private GOperation getOperation(List<GOperation> operationList, String operationCode, long planNumber, long planRevision) {
+        return operationList.stream()
+                .filter(op -> op.getOperationCode().equals(operationCode) &&
+                        op.getRevision() == planRevision &&
+                        op.getPlanNumber() == planNumber)
+                .findFirst()
+                .orElseGet(() -> operationList.stream()
+                        .filter(opFallback -> opFallback.getOperationCode().equals(operationCode) &&
+                                opFallback.getCommonOperation().equals("T"))
+                        .findFirst()
+                        .orElse(null));
+    }
+
+    private List<DataSegmentTypeReportDTO> getShopDataByOperation(String operationCode, long operationPk, long operationRevision, String businessUnit) throws Exception {
+        CustomElementGetRequestDTO customElementGetRequest = new CustomElementGetRequestDTO(operationPk,
+                operationRevision, businessUnit, "SN", "shopData");
+        CustomElementGetResponseDTO customElementList = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);
+        LoadLayoutRequestDTO layoutRequest = new LoadLayoutRequestDTO(userInfo.getLoginId(), "operationCustomDataCapture",
+                operationCode, operationRevision, businessUnit);
+        LoadLayoutResponseDTO layout = uiLayoutService.loadUILayout(layoutRequest);
+        String layoutObject = !isNull(layout) ? layout.getLayoutObject() : "";
+
+        CustomElementDTO timeLapseElement = workOrderSerive.elementInCustomElementList(customElementList.getElements(), "timeLapseEvent");
+
+
+        TimeLapseOperationDataForAllBatchesResponseDTO timeLapseDataList = null;
+        if (!isNull(timeLapseElement)) {
+            TimeLapseOperationDataRequestDTO timeLapseDataRequest = new TimeLapseOperationDataRequestDTO(operationPk,
+                    timeLapseElement.getGUiElementsPk(), null, operationRevision,
+                    null, "shopData", businessUnit);
+            timeLapseDataList = shopFloorService.getTimeLapseOperationDataForAllBatches(timeLapseDataRequest, false);
+        }
+
+        List<DataSegmentTypeReportDTO> dataSegmentTypesList = getShopDataSegmentsForReport(customElementList, timeLapseDataList,
+                operationPk, layoutObject);
+        return dataSegmentTypesList;
+    }
+
+    private List<DataSegmentTypeReportDTO> getShopDataSegmentsForReport(CustomElementGetResponseDTO customElementList,
+                                                                        TimeLapseOperationDataForAllBatchesResponseDTO timeLapseDataList,
+                                                                        long operationPkForTimeLapse, String layoutObj){
+        List<DataSegmentTypeReportDTO> dataSegmentTypesList = new ArrayList<>();
+        if (!isNull(customElementList.getElements()) && !customElementList.getElements().isEmpty() && !isNullorEmpty(layoutObj)) {
+            ObjectMapper mapper = new ObjectMapper();
+            try {
+                JsonNode layoutJson = mapper.readTree(layoutObj);
+                JsonNode uiElementList = !isNull(layoutJson)  ? layoutJson.get("customDataCaptureView") : null;
+                if (!isNull(uiElementList)) {
+                    for (int i = 0; i < uiElementList.size(); i++) {
+                        JsonNode uiElement = uiElementList.get(i);
+                        CustomElementDTO customElement = customElementList.getElements().stream()
+                                .filter(elem -> elem.getElementId() == uiElement.get("id").asLong()).findFirst().orElse(null);
+                        if (!isNull(customElement) && !"P".equals(customElement.getDataCaptureLevel())) {
+                            SnCustomData customData = null;
+                            TimeLapseOperationDataResponseDTO timeLapseOperationData = null;
+                            if ("timeLapseEvent".equals(customElement.getElementType()) && !isNull(timeLapseDataList)
+                                    && !isNull(timeLapseDataList.getTimeLapseOperationDataList()) && !timeLapseDataList.getTimeLapseOperationDataList().isEmpty()) {
+                            }
+                            dataSegmentTypesList.add(reportService.getFormattedCustomDataForReport(customElement, operationPkForTimeLapse,
+                                    "shopData", customData, null, null, timeLapseOperationData, null));
+                        }
+
+                    }
+                }
+            } catch (Exception ex) {
+                logger.error(ex.getMessage(), ex);
+            }
+        }
+
+        return dataSegmentTypesList;
+
+
     }
     
     private void fillManufacturingPlanGenericApprovalData(ManufacturingPlanReportApprovalDTO approvalData, GetManufacturingPlanReportRequestDTO request,
@@ -4226,9 +4329,21 @@ public class ManufacturingPlanService {
         }
 
         if (!isNull(operationCodeData) && operationCodeData.size() > 0) {
+
+            List<GOperation> operationList =  operationDAO.getOperationListForMfg(request.getPlanNumber(), request.getPlanRevision(), Collections.singletonList(request.getBusinessUnit()));
+
             for (MfgOperationCodeForReportDTO operationCode: operationCodeData) {
                 operationCode.setDateModified(dateUtils.convertToBuTimeZone(operationCode.getDateModified(), buTimeZoneInfo));
                 operationCode.convertOperationMethodKeyToValue();
+
+                GOperation operation = getOperation(operationList, operationCode.getOperationCode(), request.getPlanNumber(), request.getPlanRevision());
+
+                List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOS =
+                        getShopDataByOperation(operation.getOperationCode(),
+                                operation.getGOperationPk(),
+                                operation.getRevision(),
+                                operation.getBusinessUnit());
+                operationCode.setDataSegmentTypeReportDTOList(dataSegmentTypeReportDTOS);
             }
             response = new JRBeanCollectionDataSource(operationCodeData);
         }
