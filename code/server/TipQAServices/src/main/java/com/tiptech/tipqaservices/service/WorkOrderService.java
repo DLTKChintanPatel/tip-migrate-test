@@ -1416,6 +1416,8 @@ public class WorkOrderService {
         workOrder.setWhoModifiedRouting(userInfo.getLoginId());
         workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         workOrderDAO.saveGWorkOrders(workOrder);
+        long workOrderMtsn = memoService.saveMemo("G", userInfo.getBusinessUnit(), req.getText(), workOrder.getWorkOrderNoteMtsn());
+        workOrderDAO.updateWorkOrderMtsn(req.getWorkOrder(), workOrderMtsn, req.getBusinessUnit());
         WorkOrderNotesRequestDTO ret = new WorkOrderNotesRequestDTO();
         ret.setWorkOrder(req.getWorkOrder());
         ret.setBusinessUnit(req.getBusinessUnit());
