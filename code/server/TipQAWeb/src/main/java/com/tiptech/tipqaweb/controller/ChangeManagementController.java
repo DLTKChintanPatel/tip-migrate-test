@@ -2,20 +2,23 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
-import com.tiptech.tipqadatamodel.dto.CmListEscalationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CmListForEscResponseDTO;
-import com.tiptech.tipqadatamodel.dto.CmTrackingReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CmTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmListEscalationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmListForEscResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CmReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmTrackingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CmReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCmEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.CmActionHistoryListRequestDTO;
@@ -37,11 +40,12 @@ import com.tiptech.tipqaservices.dto.CmEngChngReqRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmEngChngReqRelSaveDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CmEngChngReqRelSaveDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CmListResponseDTO;
-import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.CmProcessReportDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CmProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmProcessReportUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.CmProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.CmReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
@@ -64,14 +68,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpSession;
 import java.util.Map;
-import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 
 @RestController(value = "ChangeManagementController")
 public class ChangeManagementController {
@@ -433,6 +435,27 @@ public class ChangeManagementController {
         } catch (Exception e) {
             response = new CmCreateOrUpdateResponseDTO();
             System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getNextStatusAssignTo", method = RequestMethod.PUT)
+    public @ResponseBody ApprovalGroupResponseDTO getNextStatusAssignTo(@RequestBody CmProcessToNextStatusRequestDTO req) {
+        ApprovalGroupResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = changeManagementService.getNextStatusAssignTo(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
+            response = new ApprovalGroupResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

@@ -1,5 +1,5 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from '../../../../../../../app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
@@ -7,7 +7,6 @@ import { DefectToFactoryRelationFactoryCodeService } from './defectToFactoryRela
 import { DefectToFactoryRelationDomain } from '../defectToFactoryRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import BaseComponentController from '../../../../../baseComponent.controller';
 import $log from 'hlog';
 import { objectIsEmpty } from '../../../../../../../app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../../../../../app/components/common/enums-angular';
@@ -15,9 +14,8 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DefectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectListRequestDTO.model';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { getGridInstance, GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import lodash from 'lodash';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { DefectToFactoryRelationCommonController } from '../defectToFactoryRelationCommon.controller';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { NcGeneralDefectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralDefectDataDTO.model';
@@ -51,7 +49,6 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
     newRec: number;
     multiSelectFactoryFindForm: boolean;
     LocationGridkey: NcGeneralDefectDataDTO;
-    gridDataCopyBeforeInserting: NcGeneralDefectDataDTO[];
     oldRecord: NcGeneralDefectDataDTO;
     selectedRelationCopy: NcGeneralDefectDataDTO;
     multiSelectProgramFindForm: boolean;
@@ -72,7 +69,6 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
     ngOnInit(): void {
         super.onInit();
         this.defectToFactoryRelationGridData = [];
-        this.gridDataCopyBeforeInserting = [];
         this.oldRecord = {};
 
         if (this.domain.defectFactoryData && this.domain.defectFactoryData.length > 0
@@ -319,22 +315,26 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             var index = this.defectToFactoryRelationGridData.indexOf(e.data);
-            if (this.domain.recordEdited == true && index != this.selectedRelationIndex) {
-                e.cancel = true;
+            if (this.domain.recordEdited == true) {
+                if(index != this.selectedRelationIndex){
+                    e.cancel = true;
+                }
+            } else {
+                this.oldRecord.gfctryDfctRelPk = e.data.gfctryDfctRelPk;
+                this.selectedRelationCopy = lodash.cloneDeep(this.selectedRelation);
             }
-            this.oldRecord.gfctryDfctRelPk = e.data.gfctryDfctRelPk;
-            this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.defectToFactoryRelationGridData);
-            this.selectedRelationCopy = lodash.cloneDeep(this.selectedRelation);
         };
 
         return gridConfig;
     }
 
     //Find Form Start
-    openGridFactoryFindForm(index) {
+    openGridFactoryFindForm(index?: number) {
+        if(this.domain.recordEdited == true && index != this.selectedRelationIndex){
+            return;
+        }
         let datagrid = this.dataGrid.getGridInstance();
         this.LocationGridkey = datagrid.getKeyByRowIndex(index);
-        this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.defectToFactoryRelationGridData);
         this.oldRecord = this.LocationGridkey;
 
         let moduleType = "NC";
@@ -371,8 +371,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
             "gFctryDfctRel": [],
             "defectCode":    null
         };
-
-        let exists = this.checkDuplicateFactoryCodeExists(data,params);
+        let exists = this.checkEmptyFactoryCodeExists(data, params);
 
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
@@ -389,6 +388,9 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
                     } else {
                         this.warningMessage = result.message;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                        if(this.multiSelectFactoryFindForm){
+                            this.clearFlags();
+                        }
                     }
                 } else {
                     this.clearFlags();
@@ -398,48 +400,29 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
             });
         }
     }
-    checkDuplicateFactoryCodeExists(data: NcGeneralDefectDataDTO,params: NcGeneralDefectDataDTO) {
-        let exists : boolean = false;
+    checkEmptyFactoryCodeExists(data: NcGeneralDefectDataDTO, params: NcGeneralDefectDataDTO) {
         for (var i = 0; i < data.length; i++) {
             if (data[i].factoryCode) {
-                exists = false;
-                for (var j = 0; j < this.defectToFactoryRelationGridData.length; j++) {
-                    exists = false;
-
-                    if (!this.multiSelectFactoryFindForm && this.gridDataCopyBeforeInserting[j].factoryCode && (this.gridDataCopyBeforeInserting[j].factoryCode == data[i].factoryCode)) {
-                        exists = true;
-                        break;
-                    } else if (this.multiSelectFactoryFindForm && this.defectToFactoryRelationGridData[j].factoryCode == data[i].factoryCode) {
-                        exists = true;
-                        break;
-                    }
-                }
-                if (!exists) {
-                    var DefectFactoryRel = {
-                        "gfctryDfctRelPk":  data[i].gfctryDfctRelPk ? data[i].gfctryDfctRelPk : 0,
-                        "defectCode":       this.domain.currentSelectedRecord.defectCode,
-                        "factoryCode":      data[i].factoryCode,
-                        "whoModified":      this.userData.loginId,
-                        "dateModified":     null,
-                        "businessUnit":     this.userData.businessUnit,
-                        "origBusinessUnit": data[i].businessUnit,
-                    };
-                    params.gFctryDfctRel.push(DefectFactoryRel);
-                    params.oldRecordKey = this.oldRecord.gfctryDfctRelPk ? this.oldRecord.gfctryDfctRelPk : 0;
-                } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_DEFECT_TO_FACTORY_REL_EXIST;
-                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                    this.multiSelectFactoryFindForm = false;
-                    break;
-                }
+                let defectFactoryRel = {
+                    "gfctryDfctRelPk":  data[i].gfctryDfctRelPk ? data[i].gfctryDfctRelPk : 0,
+                    "defectCode":       this.domain.currentSelectedRecord.defectCode,
+                    "factoryCode":      data[i].factoryCode,
+                    "whoModified":      this.userData.loginId,
+                    "dateModified":     null,
+                    "businessUnit":     this.userData.businessUnit,
+                    "origBusinessUnit": data[i].businessUnit,
+                };
+                params.gFctryDfctRel.push(defectFactoryRel);
+                params.oldRecordKey = this.oldRecord.gfctryDfctRelPk ? this.oldRecord.gfctryDfctRelPk : 0;
                 params.defectCode = this.domain.currentSelectedRecord.defectCode;
             } else {
-                exists = true;
                 this.warningMessage = this.vari[0].ENTER_VALID_FACTORY_CODE;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                return true;
             }
         }
-        return exists;
+
+        return false;
     }
     
     clearFlags() {

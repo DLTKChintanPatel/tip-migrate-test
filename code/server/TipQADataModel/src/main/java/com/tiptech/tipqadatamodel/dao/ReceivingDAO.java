@@ -3812,8 +3812,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("	   GT_CAL_RECORD.GTSN \n");
         sql.append("FROM RI_RESULT_TOOL_USAGE \n");
         sql.append("LEFT JOIN AC_IDS ON ( \n");
-        sql.append("	RI_RESULT_TOOL_USAGE.LOGINID = AC_IDS.LOGINID AND \n");
-        sql.append("	RI_RESULT_TOOL_USAGE.BUSINESS_UNIT = AC_IDS.DFLT_BUSINESS_UNIT) \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.LOGINID = AC_IDS.LOGINID) \n");
         sql.append("LEFT JOIN GT_MASTER ON ( \n");
         sql.append("	RI_RESULT_TOOL_USAGE.TOOL_NUM = GT_MASTER.TOOL_NUM AND \n");
         sql.append("	RI_RESULT_TOOL_USAGE.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT) \n");

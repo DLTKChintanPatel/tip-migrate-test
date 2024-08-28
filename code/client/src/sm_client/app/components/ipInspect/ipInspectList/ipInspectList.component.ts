@@ -246,7 +246,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                     !this.domain.alreadyWarnedForClockOn &&
                     (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfeipinspect")) &&
                     this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
-
+                    doLogout = false;
                     this.domain.tipSfeClockComponent.loadComponent().then(element => {
                         element.runClockOn(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
                             this.domain.alreadyWarnedForClockOn = true;

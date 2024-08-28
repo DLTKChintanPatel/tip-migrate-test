@@ -13,8 +13,6 @@ public class QSavedQueryAcIdRel extends DomainBase {
     private long qSavedQueryAcIdRelPk;
     private long qSavedQueryId;
     private String loginid;
-    @JsonProperty("rStatus")
-    private String rStatus;
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
@@ -43,14 +41,6 @@ public class QSavedQueryAcIdRel extends DomainBase {
 
     public void setLoginid(String loginid) {
         this.loginid = loginid;
-    }
-
-    public String getrStatus() {
-        return rStatus;
-    }
-
-    public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
     }
 
     public String getWhoModified() {

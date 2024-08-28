@@ -43,6 +43,7 @@ import { StateTransitionInfo } from '../../../baseComponent.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { CharManagementFormView } from '../../../charManagement/charManagementFormView/charManagementFormView.component';
 import { WorkInstructionDomain } from '../../../workInstruction/workInstruction.domain';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'specific-criteria-form-view',
@@ -195,6 +196,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 method: "Text"
             }
         ];
+        this.searchOnAssetType = "assetNumber";
         this.domain.charDimProperties = {};
         this.customDataCalcGridData = [];
         this.editCustomDataRow = false;
@@ -408,9 +410,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             } else {
                 this.openAssetFamilyFindForm();
             }
-            hideModal('#assetTypeModal');
         } else {
-            showModal('#assetTypeModal');
+            showModal("#assetTypeModal");
         }
     }
 
@@ -1625,7 +1626,9 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
         });
         this.instructionAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrp;
+        this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.domain.record.critCode, "Criteria Instructions", null);
         this.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;
+        this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.domain.record.critCode, "DM Template Toolbar", null);
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

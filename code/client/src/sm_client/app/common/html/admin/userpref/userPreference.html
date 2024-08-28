@@ -2,7 +2,7 @@
 <!--User Preference Modal-->
 <div class="modal" id="userPref" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top:165px;">
-        <div class="modal-content" style="width:450px;">
+        <div class="modal-content" style="width:500px;">
             <div class="modal-header text-center">
                 <h5 class="modal-title " attr.title="{{scope?.vari?.[0]?.USER_PREFERENCE}}">
                     <div class="fixed-length" style="width: 420px;">{{scope?.vari?.[0]?.USER_PREFERENCE}}</div>
@@ -10,11 +10,14 @@
             </div>
             <div class="modal-body">
                 <div class="row">
-                    <div class="col-sm-6">
+                    <div class="col-sm-4">
                         <button id='userPreferenceButton1' type="button" class="btn" data-dismiss="modal" (click)="scope.enableLanguage()">{{scope?.vari?.[0]?.ENABLE_LANGUAGE}}</button>
                     </div>
-                    <div class="col-sm-6">
+                    <div class="col-sm-4">
                         <button id='userPreferenceButton2' type="button" class="btn" data-dismiss="modal" (click)="scope.changeLANG()">{{scope?.vari?.[0]?.CHANGE_LANGUAGE}}</button>
+                    </div>
+                    <div class="col-sm-4">
+                        <button id='enabledModulesButton' type="button" class="btn" data-dismiss="modal" (click)="scope.showEnabledModulesModal()">{{scope?.vari?.[0]?.ENABLED_MODULES}}</button>
                     </div>
                 </div>
                 <div class="row">

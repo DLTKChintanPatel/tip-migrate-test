@@ -48,9 +48,8 @@ export class GenericNotificationTemplateService {
                 { 'displayKey': 'CORRECT.WHO_MODIFIED', 'displayValue': 'Revised By' },
                 { 'displayKey': 'WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Revised By Details' },
                 { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' },
-                { 'displayKey': 'CORRECT.DATE_RESPONSE_DUE', 'displayValue': 'Date Response Due' },
-                { 'displayKey': 'CA_TASK_PLAN.DATE_EXTENDED', 'displayValue': 'Date Extended' },
-                { 'displayKey': 'CA_TASK_PLAN.DATE_ACTION_DUE', 'displayValue': 'Date Action Due' },
+                { 'displayKey': 'CORRECT.CA_DATE_REQ', 'displayValue': 'Date Response Due' },
+                { 'displayKey': 'CORRECT.CA_EXTENSION', 'displayValue': 'Date Extended' },
                 { 'displayKey': 'CORRECT.CUSTOMER_NUMBER', 'displayValue': 'Customer Number' },
                 { 'displayKey': 'CORRECT.CUSTOMER_CANUMBER', 'displayValue': 'Customer CA Number' },
                 { 'displayKey': 'CORRECT.CA_CONTRACT', 'displayValue': 'Contract' },
@@ -64,7 +63,9 @@ export class GenericNotificationTemplateService {
                 { 'displayKey': 'CA/PA Description', 'displayValue': 'Corrective Action / Preventive Action Description' },
                 { 'displayKey': 'Task Sequence', 'displayValue': 'Task Sequence' },
                 { 'displayKey': 'Task Assigned To', 'displayValue': 'Task Assigned To' },
-                { 'displayKey': 'Task Assigned to Details', 'displayValue': 'Task Assigned to Details' }
+                { 'displayKey': 'Task Assigned to Details', 'displayValue': 'Task Assigned to Details' },
+                { 'displayKey': 'CA_TASK_PLAN.DATE_EXTENDED', 'displayValue': 'Task Date Extended' },
+                { 'displayKey': 'CA_TASK_PLAN.DATE_ACTION_DUE', 'displayValue': 'Task Date Action Due' },
             ];
         }
         if (moduleType == 'NC') {

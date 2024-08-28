@@ -92,7 +92,6 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         super.onInit();
         this.subscribeToEventQueueService(this.domain, "APQ_RECORD_CHANGED", () => {
             this.changeSelectedRow(false);
-            this.subscribeForRecordLockNotification();
         });
         
         if (this.tipSharedService.uiRouter.globals.params.data) {

@@ -71,7 +71,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (this.notificationService) {
-                        this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                        this.manageSubscription("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                     }
                 }
             }

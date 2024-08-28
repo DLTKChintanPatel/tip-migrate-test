@@ -20,6 +20,8 @@ import { ReassignApqRequestDTO } from "../../common/dataservice/dto/reassignApqR
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
+import { Observable } from "rxjs";
+import { ApqCreateOrUpdateResponseDTO } from "../../common/dataservice/dto/apqCreateOrUpdateResponseDTO.model";
 @Injectable({
     providedIn: "root"
 })
@@ -93,7 +95,7 @@ export class AdvProductQualityService {
         return this.angularDataService.getApqTypeHist(params).pipe(map(result => result.body));
     }
 
-    saveOrUpdateApqRecord(params: ApqCreateOrUpdateRequestDTO) {
+    saveOrUpdateApqRecord(params: ApqCreateOrUpdateRequestDTO): Observable<ApqCreateOrUpdateResponseDTO> {
         return this.angularDataService.saveOrUpdateApqRecord(params).pipe(map(result => result.body));
     }
 

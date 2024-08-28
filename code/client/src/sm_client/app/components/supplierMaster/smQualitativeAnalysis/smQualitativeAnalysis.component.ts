@@ -11,7 +11,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { AdditionalDmWhereUsedData, TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { SrQICRanksAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksAuditRequestDTO.model';
 import { SrQICRanksSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksSaveRequestDTO.model';
@@ -21,6 +21,7 @@ import { SrQicRanks } from 'src/sm_client/app/common/dataservice/domain/srQicRan
 import { SrQicRanksAudit } from 'src/sm_client/app/common/dataservice/domain/srQicRanksAudit.model';
 import { SrQICRanksResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksResponseDTO.model';
 import dxDataGrid, { CellClickEvent, ContentReadyEvent, RowClickEvent, RowUpdatedEvent, RowUpdatingEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'sm-qualitative-analysis',
@@ -470,15 +471,24 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
 
     updateDmWhereUsedList(): void {
         this.commentAttachment.settings.prevAttachGrp = this.commentAttachment.settings.attachmentGrp;
+        this.commentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null, "Qualitative Comments", this.domain.currentSupplier.supplier);
         this.commentAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.smQAGridData ) {
             let prevRow = this.originalSmQAGridData?.find(row => row.qicCode == savedRow.qicCode);
+            let additionalDmWhereUsedData: AdditionalDmWhereUsedData = {
+                paramTypeCode: null,
+                partAssetNum: null,
+                critTaskSerial: null,
+                attachBarName: "Qualitative Comments",
+                seqSuppNum: this.domain.currentSupplier.supplier
+            }
             if (!prevRow || savedRow.attachmentGrp != prevRow.attachmentGrp) {
                 this.commentAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.attachmentGrp : 0,
                     attachmentGrp: savedRow.attachmentGrp,
                     moduleType:    this.commentAttachment.settings.moduleType,
                     businessUnit:  this.commentAttachment.settings.businessUnit,
+                    ...additionalDmWhereUsedData,
                 });
             }
         }

@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.as9102form1DTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1064,15 +1065,19 @@ public class ItemDAO extends BaseDAO {
     public List<GWorkOrdersPickList> getPickListValues( Session session, String workOrder, String llPartNumber, String llComponentBomConfigID, List<String> businessUnits) {
         logger.debug("workOrder: " + workOrder);
         List<QueryCondition> conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupConditionsList = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         conditions.add(new QueryCondition(ConditionType.EQ, "component", llPartNumber));
         if(!isNullorEmpty(llComponentBomConfigID)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "llComponentBomConfigId", llComponentBomConfigID));
+            GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+            groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "hostMrpType", EnumTypes.MRP_TYPE.DELTEK.getValue()));
+            groupQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "llComponentBomConfigId", llComponentBomConfigID));
+            groupConditionsList.add(groupQueryCondition);
         }
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        List<GWorkOrdersPickList> gWorkOrdersPickListList = queryList(GWorkOrdersPickList.class, conditions, session);
+        List<GWorkOrdersPickList> gWorkOrdersPickListList = queryList(GWorkOrdersPickList.class, conditions, session, null, groupConditionsList);
         return gWorkOrdersPickListList;
     }
 

@@ -156,7 +156,6 @@ export class TipAttachmentBarService {
       filename = `file:///${filename}`;
     }
     textArea.value = filename;
-    textArea.focus();
     textArea.select();
     document.execCommand("copy");
     document.body.removeChild(textArea);

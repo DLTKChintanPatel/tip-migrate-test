@@ -887,7 +887,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         this.chTypeObject = (this.domain.chData && this.domain.chData.chTypeObject) ? this.domain.chData.chTypeObject : this.chTypeObject;
         let chsn: number = lodash.get(this, "chRecord.chsn", null);
         if (chsn) {
-            this.lockCh(this.chRecord.chsn).then(data => {
+            this.lockChRecord(this.chRecord.chsn).then(data => {
                 if (this.chRecord.chsn == this.domain.lockedChsn && !this.domain.lockedByOther) {
                     let supplierRestObj = null;
                     if (this.userData.restrictSupplier) {
@@ -1807,7 +1807,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     caCreateClick(): void {
         if (this.chRecord && this.chRecord.chsn) {
-            this.lockCh(this.chRecord.chsn).then(data => {
+            this.lockChRecord(this.chRecord.chsn).then(data => {
                 if (!this.domain.lockedByOther) {
                     this.domain.dispatchEvent("CREATE_LINKED_CA");
                 }
@@ -1819,7 +1819,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     ncCreateClick(): void {
         if (this.chRecord && this.chRecord.chsn) {
-            this.lockCh(this.chRecord.chsn).then(data => {
+            this.lockChRecord(this.chRecord.chsn).then(data => {
                 if (!this.domain.lockedByOther) {
                     this.domain.dispatchEvent("CREATE_LINKED_NC");
                 }
@@ -1827,8 +1827,8 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         }
     }
 
-    cancelCreationUnlock(self: any): void {
-        self.unlockCh(self.domain.lockedChsn, false);
+    cancelCreationUnlock(): void {
+        this.unlockCh(this.domain.lockedChsn, false);
     }
 
     canClickDone(): boolean {
