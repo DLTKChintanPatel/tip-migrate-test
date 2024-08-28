@@ -26,16 +26,16 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	set @ex = dbo.columnExists('G_PLANNING_APPROVAL_TYPE', 'SEND_EMAIL_AT_STATUS_WAITING');
+	set @ex = dbo.columnExists('G_MOTD_EXT', 'APPLIES_TO_CM');
 	if @ex < 1
 	begin
-		ALTER TABLE G_PLANNING_APPROVAL_TYPE ADD SEND_EMAIL_AT_STATUS_WAITING NVARCHAR(1) NOT NULL DEFAULT 'F';
+		ALTER TABLE G_MOTD_EXT ADD APPLIES_TO_CM NVARCHAR(1) NOT NULL DEFAULT 'F' WITH VALUES;
 	end;
 	
-	set @ex = dbo.columnExists('G_PLANNING_APPROVAL_TYPE', 'ACTIVATE_PARALLEL_EMAIL');
+	set @ex = dbo.columnExists('G_CATEGORY', 'APPLIES_TO_CM');
 	if @ex < 1
 	begin
-		ALTER TABLE G_PLANNING_APPROVAL_TYPE ADD ACTIVATE_PARALLEL_EMAIL NVARCHAR(1) NOT NULL DEFAULT 'F';
+		ALTER TABLE G_CATEGORY ADD APPLIES_TO_CM NVARCHAR(1) NOT NULL DEFAULT 'F' WITH VALUES;
 	end;
 
 	-- ----------------------------------------------------------------------
