@@ -423,7 +423,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         }
     }
 
-    saveTaskPlans(fromInsertTask?: boolean): Promise<boolean> {
+    saveTaskPlans(fromInsertTask?: boolean, isSaveButtonClick?: boolean): Promise<boolean> {
         let errorMsg: string = "";
         let failedRowData = null;
         this.cmTaskPlanGridData.forEach(row => {
@@ -475,7 +475,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                         this.isModified = false;
                         this.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [];
                         this.updateDmWhereUsedList();
-                        this.prepareCmTaskPlanGridData();
+                        this.prepareCmTaskPlanGridData(isSaveButtonClick);
                         if(data.message){
                             let infoMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                             this.showMessageBox(infoMessage, MESSAGE_DIALOG_BOX.OK);
@@ -697,7 +697,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     saveButtonClick(): void {
         let dataGrid = this.cmTaskPlanGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
-            this.saveTaskPlans();
+            this.saveTaskPlans(false,true);
         });
     }
 
@@ -958,7 +958,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             } else {
                 this.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [];
                 this.domain.cmTaskPlanGridData = this.cmTaskPlanGridData;
-                this.prepareCmTaskPlanGridData();
+                this.prepareCmTaskPlanGridData(true);
             }
         });
     }
@@ -1100,8 +1100,11 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         return this.cmTaskPlanGridData.findIndex(taskPlan => taskPlan.taskCode == taskCode && taskPlan.taskSequence == taskSequence) != -1;
     }
 
-    prepareCmTaskPlanGridData(): void {
-        this.cmTaskPlanGridData = lodash.sortBy(this.cmTaskPlanGridData, 'taskSequence');
+    prepareCmTaskPlanGridData(isSaveButtonClick?: boolean): void {
+        if(isSaveButtonClick) {
+            this.cmTaskPlanGridData = lodash.sortBy(this.cmTaskPlanGridData, 'taskSequence');
+        } 
+
         this.cmTaskPlanGridData.forEach(row => {
             row.isTaskPlanTextRevised = "F";
             row.isResultTextRevised = "F";
