@@ -339,7 +339,7 @@ export class WOOpStepRelService {
                 "alignment":    'center',
                 "dataField":    'dateModifiedStep',
                 "allowEditing": false,
-                "dataType":     'date',
+                "dataType":     'datetime',
                 "caption":      lang.DATE_REVISED,
                 "cssClass":     'readonly'
             },

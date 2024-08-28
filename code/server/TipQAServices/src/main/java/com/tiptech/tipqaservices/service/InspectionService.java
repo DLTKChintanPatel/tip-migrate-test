@@ -7572,6 +7572,8 @@ public class InspectionService {
                         }
                         gWorkOrders.setRouteRev(gWorkOrders.getRouteRev() + 1);
                         gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision()+1L);
+                        gWorkOrders.setWhoModifiedRouting(userInfo.getLoginId());
+                        gWorkOrders.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
                         workOrderDAO.saveGWorkOrders(gWorkOrders);
                     }
                     gWorkOrderOperationSteps.setDateModifiedStep(curDate);

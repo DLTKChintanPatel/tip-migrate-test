@@ -795,6 +795,8 @@ public class WorkOrderService {
         }
         BeanUtils.copyProperties(request.getWorkOrderRecord(), workOrder);
         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
+        workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+        workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         workOrderDAO.saveGWorkOrders(workOrder);
         response.setWorkOrder(workOrder);
         return response;
@@ -950,7 +952,7 @@ public class WorkOrderService {
         Set<String> newInstructionSnAndBu = new HashSet<>();
         now = DateUtils.truncate(now);
         workOrderNew.setWhoModifiedRouting(userInfo.getLoginId());
-        workOrderNew.setDateModifiedRouting(now);
+        workOrderNew.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         workOrderNew.setWorkOrderRevision(workOrderNew.getWorkOrderRevision()+1L);
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(workOrderNew.getWorkOrder(), businessUnits);
         if(request.isIsNew()) {
@@ -1349,11 +1351,8 @@ public class WorkOrderService {
         workOrder.setRouteRev(workOrder.getRouteRev() + 1);
         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
 
-        String buTimeZoneId = userInfo.getTimeZoneInfo().getTimeZone();
-        Date now = dateUtils.convertToBuTimeZone(dateUtils.getCurrentUTCDate(), buTimeZoneId);
-        now = DateUtils.truncate(now);
         workOrder.setWhoModifiedRouting(userInfo.getLoginId());
-        workOrder.setDateModifiedRouting(now);
+        workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
 
         dashboardService.decreaseCallBoardCount(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
         workOrderDAO.saveGWorkOrders(workOrder);
@@ -1414,8 +1413,8 @@ public class WorkOrderService {
         }
         workOrder.setRouteRev(workOrder.getRouteRev() + 1);
         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
-        long workOrderMtsn = memoService.saveMemo("G", userInfo.getBusinessUnit(), req.getText(), workOrder.getWorkOrderNoteMtsn());
-        workOrder.setWorkOrderNoteMtsn(workOrderMtsn);
+        workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+        workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         workOrderDAO.saveGWorkOrders(workOrder);
         WorkOrderNotesRequestDTO ret = new WorkOrderNotesRequestDTO();
         ret.setWorkOrder(req.getWorkOrder());
