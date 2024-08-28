@@ -37,6 +37,8 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { GtCustomData } from 'src/sm_client/app/common/dataservice/domain/gtCustomData.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { RecordLockStatusDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model';
 
 export class GtMasterCommonController extends BaseComponentController  {
     gtType: GtType;
@@ -58,6 +60,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     GTDrawerView: TipQaUiElement[] = [];
     creationDisabled: boolean;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    recordLockIsProcessing: boolean = false;
 
     constructor(public name: string, 
         public gtMasterService: GtMasterService,
@@ -381,7 +384,19 @@ export class GtMasterCommonController extends BaseComponentController  {
         }
     }
 
-    lockGtMaster(toolNum: string) {
+    lockGtMasterRecord(toolNum: string): Promise<RecordLockStatusDTO> {
+        if (!this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            return this.lockGtMaster(toolNum).then((result)=>{
+                this.recordLockIsProcessing = false;
+                return result;
+            });
+        } else {
+            return Promise.resolve(null);
+        }
+    }
+
+    lockGtMaster(toolNum: string): Promise<RecordLockStatusDTO> {
         if (toolNum) {
             if (this.domain.lockedToolNum != toolNum || this.domain.lockedByOther) {
                 let params: RecordLockingRequestDTO = {
@@ -389,7 +404,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                     "lockValue":    toolNum,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.gtMasterService.lockGtMaster(params).subscribe( result => {
+                return firstValueFrom(this.gtMasterService.lockGtMaster(params)).then( result => {
                     if ( result && result.lockStatus && result.lockStatus.lockedBy == this.userData.loginId) {
                         this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.lockStatus);
                         if (result.lockStatus.lockedInOtherSession === 'T') {
@@ -399,6 +414,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                                 } else {
                                     this.updateLockStatus(0, true);
                                 }
+                                return result.lockStatus;
                             });
                         } else {
                             this.updateLockStatus(toolNum, false);
@@ -406,6 +422,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                     } else {
                         this.updateLockStatus(0, true);
                     }
+                    return result.lockStatus;
                 });
             }
         }
@@ -1264,11 +1281,15 @@ export class GtMasterCommonController extends BaseComponentController  {
         if (this.domain.commentAttachment) {
             this.domain.commentAttachment.settings.prevAttachGrp = this.domain.commentAttachment.settings.attachmentGrp;
             this.domain.commentAttachment.settings.attachmentGrp = this.domain.gtMaster.attachmentGrp;
+            this.domain.commentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtMaster.toolNum,
+                null, "Identification Comments", null);
             dmAttachmentBarComponents.push(this.domain.commentAttachment);
         }
         if (this.domain.toolLimitationAttachment) {
             this.domain.toolLimitationAttachment.settings.prevAttachGrp = this.domain.toolLimitationAttachment.settings.attachmentGrp;
             this.domain.toolLimitationAttachment.settings.attachmentGrp = this.domain.gtMaster.toolLimitationAttachGrp;
+            this.domain.toolLimitationAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtMaster.toolNum,
+                null, "Asset Limitation Comments", null);
             dmAttachmentBarComponents.push(this.domain.toolLimitationAttachment);
         }
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);

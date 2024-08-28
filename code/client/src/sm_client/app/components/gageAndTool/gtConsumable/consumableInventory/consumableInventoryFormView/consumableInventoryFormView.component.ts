@@ -21,6 +21,7 @@ import { dateToFrmtDate } from '../../../../../utils/dateUtils'
 import { ConsumableItemFindFormComponent } from '../../../../common/findFormAngular/consumableItemFindForm/consumableItemFindForm.component';
 import { GtConsumables } from 'src/sm_client/app/common/dataservice/domain/gtConsumables.model';
 import { GtConsumablesListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtConsumablesListRequestDTO.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'consumable-inventory-form-view',
@@ -343,6 +344,8 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     updateDmWhereUsedList(): void {
         this.consumableAttachmentsComponent.settings.prevAttachGrp = this.consumableAttachmentsComponent.settings.attachmentGrp;
         this.consumableAttachmentsComponent.settings.attachmentGrp = this.record.attachmentGrp;
+        this.consumableAttachmentsComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.record.itemNumber,
+            null, "Consumable Inventory Comments", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.consumableAttachmentsComponent]);
     }
 }

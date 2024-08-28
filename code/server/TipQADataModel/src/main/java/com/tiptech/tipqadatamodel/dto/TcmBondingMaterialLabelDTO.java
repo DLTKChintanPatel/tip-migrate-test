@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.UnixDateDeserializer;
 import lombok.Getter;
 import lombok.Setter;
@@ -66,6 +67,7 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
     private Date handlingLifeExpirationDate;
     private Date storageLifeExpirationDate;
     private BigDecimal  remainingHandlingLifeMinutes;
+    private String shelfLifeCalcDateTypeDisplayValue;
 
     public TcmBondingMaterialLabelDTO() {
     }
@@ -113,5 +115,6 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
         this.handlingLifeExpirationDate = (Date) element[i++];
         this.remainingHandlingLifeMinutes = (BigDecimal) element[i++];
         this.storageLifeExpirationDate = (Date) element[i++];
+        this.shelfLifeCalcDateTypeDisplayValue = EnumTypes.SHELF_LIFE_CALC_DATE_TYPE.getDisplayValue((String) element[i++]);
     }
 }

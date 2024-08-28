@@ -110,6 +110,12 @@ export class SpecificInstructionListService {
                 "alignment": 'center',
                 "dataField": 'planRevision',
                 "caption":   lang["PLAN_REVISION"]
+            },
+            {
+				"id":	     'specificInstructionListGrid16',
+                "alignment": 'center',
+                "dataField": 'specInstSn',
+                "caption":   lang["SEQUENCE_NUMBER"]
             }
         ];
         return columns;

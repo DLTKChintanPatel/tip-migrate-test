@@ -26,6 +26,16 @@ public class GDmCustomerRel extends DomainBase {
 
     private String notification;
 
+    private long dmsn;
+
+    public long getDmsn() {
+        return dmsn;
+    }
+
+    public void setDmsn(long dmsn) {
+        this.dmsn = dmsn;
+    }
+
     public String getCustomer() {
         return customer;
     }

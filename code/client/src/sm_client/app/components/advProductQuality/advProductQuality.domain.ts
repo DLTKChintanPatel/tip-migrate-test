@@ -54,6 +54,11 @@ export interface ExtendedApqRecord extends Omit<ApqRecord, ApqDateTypeKeys>, Apq
     'nextEscDate'?: Date | string;
 }
 
+export type RecordSubscriptions = {
+    topicSn?: number,
+    scope?: any
+}
+
 @Injectable({
     providedIn: "root"
 })
@@ -79,7 +84,7 @@ export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,a
     currentTab: string;
     processEnabled: boolean;
     userHasEditAccess: boolean;
-    subscribedRecords: number[];
+    subscribedRecords: RecordSubscriptions[];
     showTaskPlanningDetail: boolean;
     apqTaskPlanGridData: ApqTaskPlan[];
     allAttachmentBarSettings: any[];

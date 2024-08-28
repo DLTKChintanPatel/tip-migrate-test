@@ -14,6 +14,7 @@ import { RISetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rISe
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { DownloadModuleTypeSettingsComponent } from '../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'ri-parameters',
@@ -243,6 +244,11 @@ export class RiParameters extends RiParametersCommonController implements OnInit
         this.domain.allAttachmentBar.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.attachmentGrp = this.domain.currentSelectedRevision.attachmentGrp;
+            // Currently, domain.allAttachmentBar is implemented to only contain the Comments tab Attachment Bar.
+            // Therefore, we are incorporating DM Where Used within the loop. However, if we decide to add any other Attachment Bar to domain.allAttachmentBar in the future,
+            // we must handle this with caution. This is because the current usage of DM Where Used is specifically designed for the Comments tab Attachment Bar.
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData("RI Parameters", null, null,
+             "Parameter Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBar);
     }

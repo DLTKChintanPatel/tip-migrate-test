@@ -737,6 +737,20 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "USE_FOR_REPORTS"
             },
+            {
+                "id":               "vName2",
+                "elementType":      "mixedcaseinput",
+                "displayLabelID":   "V_NAME_2",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSource":       this.smRecord,
+                "bindValue":        "vname2",
+                "maxlength":        80,
+                "ngChangeEvent":    this.dataModified.bind(this),
+                "helpdoc_key":      "V_NAME_2"
+            }
 
         ];
         if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
@@ -1131,6 +1145,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.smRecord.entidDCageCode = '';
         this.smRecord.entidLdDoDaac = '';
         this.smRecord.entidUnDuns = '';
+        this.smRecord.vname2 = '';
     }
 
     setDefaultValues(): void {

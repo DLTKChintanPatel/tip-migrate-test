@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolUseDAO;
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ModelNumberDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
@@ -206,6 +207,7 @@ import com.tiptech.tipqaservices.dto.FindFormDmTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormInspectionSkillLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormIpCommonCriteriaResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormIpTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormLoginIdResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormModelNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormNCResponseDTO;
@@ -231,6 +233,7 @@ import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.InspectTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
@@ -479,6 +482,9 @@ public class LookupService {
 
     @Autowired
     private WorkOrderService workOrderService;
+
+    @Autowired
+    private InspectionDAO inspectionDAO;
 
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
@@ -1535,6 +1541,12 @@ public class LookupService {
         FindFormSurveyApprovalListResponseDTO response = new FindFormSurveyApprovalListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setSurveyApprovalList(gApprovalClassDAO.getSurveyApprovalClasses(businessUnitList, "A", request.getAppClass(), request.getAppDescription()));
+        return response;
+    }
+
+    public InspectTypeListResponseDTO getIpTypeList(FindFormIpTypeRequestDTO request) {
+        InspectTypeListResponseDTO response = new InspectTypeListResponseDTO();
+        response.setTypes(inspectionDAO.getIpTypeList(request.getTypeCode(), request.getTypeDesc(), request.getBusinessUnit()));
         return response;
     }
 }

@@ -10,7 +10,7 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMainte
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX, MODULE_NAME } from '../../../common/enums-angular';
 import { DOMAIN_EVENT_TYPES } from '../../../../components/common/enums-angular';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { SaveOrUpdateDmTaskCodeRequestDTO } from '../../../../common/dataservice/dto/saveOrUpdateDmTaskCodeReqeustDTO.model';
@@ -21,6 +21,7 @@ import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attac
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import lodash from 'lodash';
 import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'md-task-code-form-view',
@@ -115,6 +116,13 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
         if (!this.record.taskCode) {
             let warningMessage = this.vari[0].PLEASE_ENTER_A_TASK_CODE_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_TASK_CODE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_TASK_CODE_BEFORE_CONTINUING';
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        let numberOfCheckedModule = (this.record.appliesToAPQ == "T" ? 1 : 0) + 
+                                    (this.record.appliesToCM == "T" ? 1 : 0) + 
+                                    (this.record.appliesToDM == "T" ? 1 : 0);
+        if (numberOfCheckedModule != 1) {
+            this.showMessageBox("PLEASE_SELECT_ONE_AND_ONLY_ONE_MODULE", MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;
@@ -321,6 +329,10 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     updateDmWhereUsedList(): void {
         this.taskAttachmentsComponent.settings.prevAttachGrp = this.taskAttachmentsComponent.settings.attachmentGrp;
         this.taskAttachmentsComponent.settings.attachmentGrp = this.record.attachGrpTaskPlan;
+        this.taskAttachmentsComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+            this.record.taskCode, "Task Instructions", null);
+        this.taskAttachmentsComponent.settings.whereUsedModule = this.record.appliesToAPQ === "T" ? MODULE_NAME.APQ : 
+                                                                 this.record.appliesToCM === "T" ? MODULE_NAME.CM : MODULE_NAME.DM;
         TipAttachmentBarComponent.updateDmWhereUsedList([this.taskAttachmentsComponent]);
     }
 }

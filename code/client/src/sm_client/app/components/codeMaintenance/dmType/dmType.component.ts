@@ -7,7 +7,7 @@ import { DmTypeDomain, ExtendedDmType } from "./dmType.domain";
 import { DmTypeService } from "./dmType.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
+import { getAdditionalDmWhereUsedData, getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
 import { DmTypeHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeHistoryRequestDTO.model";
@@ -417,6 +417,8 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         this.domain.allAttachmentBarComponent.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.attachmentGrp = this.domain.dmType.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.dmType.dmTypeCode, null,
+                null, "Type Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponent);
     }

@@ -61,14 +61,21 @@ public class StgItemMasterDAO extends BaseDAO{
         return queryList(StgItemMaster.class, conditions);
     }
 
-    public Boolean saveItemMaster(StgItemMaster itemMaster, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
+    public Boolean saveItemMaster(StgItemMaster itemMaster, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
+        return saveItemMaster(itemMaster, isNewRecord, logId, agentInfo, logs, false);
+    }
+
+    public Boolean saveItemMaster(StgItemMaster itemMaster, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs, boolean isValidated) throws Exception {
         Boolean response = false;
         Transaction tx = null;
 
 
         Session session = sessionFactory.openSession();
         try {
-            validateItemMaster(itemMaster, logId, agentInfo, logs);
+            if(!isValidated) {
+                validateItemMaster(itemMaster, logId, agentInfo, logs);
+            }
+
             if (itemMaster.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
@@ -76,7 +83,7 @@ public class StgItemMasterDAO extends BaseDAO{
                 if (isNewRecord) {
                     session.save(itemMaster);
                 }
-                else{
+                else {
                     session.update(itemMaster);
                 }
 
@@ -85,7 +92,17 @@ public class StgItemMasterDAO extends BaseDAO{
                         "Saved itemMaster: " + itemMaster.getPartNumber() + "; Warehouse: " + itemMaster.getWarehouse() , logs);
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Record Detail: " + itemMaster , logs);
+            } else if (!isNewRecord) {
+                itemMaster.setrStatus("E");
+
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
+
+                session.update(itemMaster);
+
+                tx.commit();
             }
+
             response = true;
         }
         catch (Exception e) {
@@ -109,7 +126,7 @@ public class StgItemMasterDAO extends BaseDAO{
         propertiesToSkip.add("hostOrganization");
         return propertiesToSkip;
     }
-    private void validateItemMaster(StgItemMaster itemMaster, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
+    public void validateItemMaster(StgItemMaster itemMaster, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(itemMaster, logId, agentInfo, currentTime, logs, getPropertiesToSkip(), null);
         itemMaster.validateAllStringColumns(validationDto);

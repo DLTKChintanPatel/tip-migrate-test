@@ -47,6 +47,7 @@ import { TipCritRecMeasurementPopUpComponent } from '../../common/critRecMeasure
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 import { FocusedCellChangingEvent } from 'devextreme/ui/data_grid';
 import { SaveInspectionRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveInspectionRowRequestDTO.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 var inputElem = null;
 
 @Component({
@@ -263,13 +264,18 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 let  saveDefer = this.saveMultiRow( rows ,null);
                 saveDefer.then( () => {
                     this.loadInspectionData();
+                    this.changeSelectedRow();
+                    this.getData();               
                 });
             }, reason => {
                 $log.info("validateCriteria reason: ", reason);
                 if (reason) {
                     this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
+            }).finally(()=>{
+                this.changeSelectedRow();
             });
+
         });
 
 
@@ -515,6 +521,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.ipOperationToCommRelGridDataSource.applyFilterAndSortingChanges(e.component,{
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             });
+            e.component.selectRowsByIndexes([this.domain.selectedRowIndex]);
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -774,6 +781,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             this.checkSkillValidation(params);
                         }
                     }
+                    e.component.selectRows([ e.row.data ], false);
                 };
             }
         };
@@ -1160,8 +1168,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         plist.push(p);
         p = this.requireTextValidation( this.ipType, rows );
         plist.push(p);
-        // p = this.requirePassFailValidation( this, rows );
-        // plist.push(p);
+        p = this.requirePassFailValidation( this, rows );
+        plist.push(p);
         // p = this.measurementsValidation( this, rows );
         // plist.push(p);
         p = this.duplicateSnCheckValidation( this );
@@ -1484,6 +1492,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.image = this.sanitizer.bypassSecurityTrustUrl(objectURL);
         }
         this.tryAutoExpandInstructions();
+        this.changeSelectedRow();
     }
 
     openInsertCriteria () {
@@ -1965,7 +1974,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         } );
     }
 
-    saveMultiRow ( rowData, gridAdd ) {
+     saveMultiRow ( rowData, gridAdd ) : Promise<void> {
         return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             $log.info( 'saveMultiRow' );
 
@@ -2038,11 +2047,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             if (findingPopulatedWithoutAction) {
                 let message = this.vari[0].PLEASE_ENTER_ACTION;
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return Promise.reject();
             } else {
-                return this.ipInspectInspectService.ipInspectionSave( saveInspectionRowRequestDTO ).subscribe( result =>{
+                return firstValueFrom( this.ipInspectInspectService.ipInspectionSave( saveInspectionRowRequestDTO )).then( result =>{
                     if (result.message) {
                         let warningMessage = this.getVariMessage(result.message);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return Promise.reject();
                     } else {
                         this.updateDmWhereUsedList();
                         saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
@@ -2107,8 +2118,9 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             this.resetSaveChecks();
                             this.isInAutoAcceptMode = false;
                         }
+                        return Promise.resolve();
                     }
-                } );
+                });
             }
         });
     }
@@ -3573,18 +3585,32 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     updateDmWhereUsedList(): void {
         this.instructionEditAttachment.settings.prevAttachGrp = this.instructionEditAttachment.settings.attachmentGrp;
         this.instructionEditAttachment.settings.attachmentGrp = this.insertCriteriaObj.attachmentGrp;
+        this.instructionEditAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow.partNumber,
+            this.domain.selectedCriteria.critCode, "Inserted Criteria Instructions", this.domain.ipSelectRow.ipsn);
         this.resultsCommentsAttachment.settings.prevAttachGrp = this.resultsCommentsAttachment.settings.attachmentGrp;
         this.resultsCommentsAttachment.settings.dmWhereUsedDTOList = [];
+        this.resultsCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow.partNumber,
+            this.domain.selectedCriteria.critCode, "DM Template Toolbar", this.domain.ipSelectRow.ipsn);
         for (let savedRow of this.domain.ipInspectInspectionGridData) {
             let prevRow = this.ipInspectInspectionGridDataCopy?.find(row => row.ipNumResultPk == savedRow.ipNumResultPk);
+            let tmpDmWhereUsedDTO = {
+                moduleType:     this.resultsCommentsAttachment.settings.moduleType,
+                businessUnit:   this.resultsCommentsAttachment.settings.businessUnit,
+                partAssetNum:   this.domain.ipSelectRow.partNumber,
+                critTaskSerial: savedRow.critCode,
+                seqSuppNum:     this.domain.ipSelectRow.ipsn.toString(), 
+                attachBarName:  "Result Remarks",
+            }
             if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
                 this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
                     attachmentGrp: savedRow.resultAttachmentGrp,
                     moduleType:    this.resultsCommentsAttachment.settings.moduleType,
                     businessUnit:  this.resultsCommentsAttachment.settings.businessUnit,
+                    ...tmpDmWhereUsedDTO
                 });
             }
+            // Add dto for Skill Override attchments
             if (!prevRow || savedRow.overrideAttachmentGrp != prevRow.overrideAttachmentGrp) {
                 this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: 0,
