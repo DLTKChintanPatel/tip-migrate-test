@@ -1458,7 +1458,7 @@ public class WorkOrderService {
         GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
         if(!isNull(workOrderObj)) {
             logger.debug("TWJ-8149: Started fetching Operation Steps.");
-            WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
+            WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, req.getRouteRev());
             logger.debug("TWJ-8149: Ended fetching Operation Steps.");
             logger.debug("TWJ-8149: List of operation steps below:");
             for(WoOpStepResultDTO opStep: WoOpStepRelList) {
