@@ -374,6 +374,21 @@ export class IpInspectCommonController extends BaseComponentController {
             if ( this.myType.dfltNewInspType && !this.newRec.iptype) {
                 this.newRec.iptype = this.myType.dfltNewInspType;
             }
+
+            // Part Group 
+            if (luobj.get("partGroup")) {
+                item = luobj.get("partGroup");
+                item.isRequired = false;
+                item.isVisible = true;
+                if(this.myType.partgroupValidate === 'V' ){
+                    item.isRequired = true;
+                }
+                if(this.myType.partgroupValidate === 'D' ){
+                    item.isVisible = true;
+                }
+            }
+
+
         }
 
         if ( this.domain.locus === 'SFE' ) {
@@ -2312,6 +2327,19 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":      "salesOrderLineNumber",
                 "maxlength":      10
             },
+            {
+                "id":                "partGroup",
+                "elementType":       "searchableinput",
+                "displayLabelID":    "PART_GROUP",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSource":    this.newRec,
+                "bindValue":         "partGroup",
+                "ngClickEvent":  this.openPartGroupFind.bind(this),
+
+            },
         ];
         this.adminDrawerView = [
             {
@@ -2362,19 +2390,6 @@ export class IpInspectCommonController extends BaseComponentController {
                 "dataSource":    this.newRec,
                 "bindValue":         "commRefNum",
                 "ngClickEvent":  this.openCommodityFind.bind(this),
-
-            },
-            {
-                "id":                "partGroup",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "PART_GROUP",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":    this.newRec,
-                "bindValue":         "partGroup",
-                "ngClickEvent":  this.openPartGroupFind.bind(this),
 
             },
             {
