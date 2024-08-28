@@ -8,7 +8,7 @@ import { InventoryMasterCommonController } from "./inventoryMasterCommon.control
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -115,6 +115,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         this.setChangeStatusAttachmentConfig();
         this.getEditorConfigInvMasMemo();
         this.getEditorConfigChangeStatusMemo();
+        this.auditTrailComponent.loadComponent();
     }
 
     prepareWarningMessageList() {
@@ -185,7 +186,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 "storageLifeExpirationDate":this.selectedInventoryData[inventoryItem].storageLifeExpirationDate? moment(this.selectedInventoryData[inventoryItem].storageLifeExpirationDate).format("MM/DD/YYYY").toString() : '', 
                 "remainingHandlingLifeMinutes":this.selectedInventoryData[inventoryItem].remainingHandlingLifeMinutes ? this.selectedInventoryData[inventoryItem].remainingHandlingLifeMinutes : '',
                 "remainingContainerQty":this.selectedInventoryData[inventoryItem].remainingContainerQty ? this.selectedInventoryData[inventoryItem].remainingContainerQty : '',
-                "handlingLifeMinutes":this.selectedInventoryData[inventoryItem].handlingLifeMinutes ? this.selectedInventoryData[inventoryItem].handlingLifeMinutes : ''
+                "handlingLifeMinutes":this.selectedInventoryData[inventoryItem].handlingLifeMinutes ? this.selectedInventoryData[inventoryItem].handlingLifeMinutes : '', 
+                "shelfLifeCalcDateType": this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType ? this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType : ''
                // "dateOfReceiptCompletion": this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion ? moment(this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion).format("MM/DD/YYYY").toString() : ''
             };
             inventoryList.push(params);
@@ -479,12 +481,21 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     openRequalificationPrompt() {
+        this.resetRequalificationData();
+        showModal('#requalification');
+    }
+
+    resetRequalificationData(): void { 
+        this.domain.newLifeLimitExpDate = "";
+        this.domain.newShelfLifeWipExpirationDate = undefined;
+        this.domain.newRemainingRoomMinutes = undefined;
+        this.domain.newShelfLifeExpirationDate = undefined;
         this.domain.requalificationAttachmentGrp = 0;
         this.requalificationAttachSettings.attachmentGrp = 0;
         this.requalificationCommentText = '';
+        this.domain.authorizingDocument = "";
         this.domain.requalifiedBy = this.userData.loginId;
         this.domain.dateOfRequalification = new Date();
-        showModal('#requalification');
     }
 
     getRequalificationMemoText(commentMtsn: number) {
@@ -1130,5 +1141,13 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     onTemplateRecordValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
         options.setValue(e.value ? e.value.toUpperCase() : '');
+    }
+
+    dateToFrmtDateDetailed(date: string) {
+        return dateToFrmtDateDetailed(date);
+    }
+
+    dateToFrmtDate(date: string) {
+        return dateToFrmtDate(date);
     }
 }

@@ -19,7 +19,7 @@ import { makeModalResizableAndDraggable } from '../../../../utils/htmlComponentU
 
 export class AssetTypeStockRoomSelectComponent implements OnInit {
     @Input() lang: any;
-    @Output() onOkClicked = new EventEmitter<{ gtStockRoom: any, gtStockRoomList: AcGtAccess[] }>();
+    @Output() onOkClicked = new EventEmitter<{ gtStockRoom: any, gtStockRoomList: AcGtAccess[], noSelect: boolean }>();
     @ViewChild(FindFormComponent) findFormComponent: FindFormComponent;
     @ViewChild('assetTypeStockRoomSelect', { static: false }) assetTypeStockRoomSelect: ElementRef;
     @ViewChild(FindFormGridComponent) findFormGridComponent: FindFormGridComponent;
@@ -126,10 +126,10 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
                 this.gridInfo.gridData = gtStockRoomList;
                 if (this.gridInfo?.gridData?.length == 0) {
                     ($(this.assetTypeStockRoomSelect.nativeElement) as any).modal('hide');
-                    this.onOkClicked.emit({ gtStockRoom: null, gtStockRoomList: this.gridInfo.gridData });
+                    this.onOkClicked.emit({ gtStockRoom: null, gtStockRoomList: this.gridInfo.gridData, noSelect: noSelect });
                 } else if (this.gridInfo?.gridData?.length == 1) {
                     ($(this.assetTypeStockRoomSelect.nativeElement) as any).modal('hide');
-                    this.onOkClicked.emit({ gtStockRoom: this.gridInfo.gridData[0], gtStockRoomList: this.gridInfo.gridData });
+                    this.onOkClicked.emit({ gtStockRoom: this.gridInfo.gridData[0], gtStockRoomList: this.gridInfo.gridData, noSelect: noSelect });
                 } else if (!noSelect) {
                     setTimeout(() => {
                         let dataGrid = this.findFormGridComponent.getGridInstance();
@@ -148,7 +148,7 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
 
                         if (this.selectedRow == null && this.gridInfo.gridData) {
                             this.selectedRow = this.gridInfo.gridData[0];
-                            this.onOkClicked.emit({ gtStockRoom: this.selectedRow, gtStockRoomList: this.gridInfo.gridData });
+                            this.onOkClicked.emit({ gtStockRoom: this.selectedRow, gtStockRoomList: this.gridInfo.gridData, noSelect: noSelect });
                         }
                         dataGrid.selectRows(this.selectedRow, false);
                         this.isOKDisabled = false;
@@ -157,12 +157,12 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
                     if (this.userData.gtData && this.gridInfo.gridData) {
                         for (let gtStockRoom of this.gridInfo.gridData) {
                             if (gtStockRoom.gtype == this.userData.gtData.gtype && gtStockRoom.stockRoom == this.userData.gtData.stockRoom) {
-                                this.onOkClicked.emit({ gtStockRoom: gtStockRoom, gtStockRoomList: this.gridInfo.gridData });
+                                this.onOkClicked.emit({ gtStockRoom: gtStockRoom, gtStockRoomList: this.gridInfo.gridData, noSelect: noSelect });
                                 return;
                             }
                         }
                     }
-                    this.onOkClicked.emit({ gtStockRoom: null, gtStockRoomList: this.gridInfo.gridData });
+                    this.onOkClicked.emit({ gtStockRoom: null, gtStockRoomList: this.gridInfo.gridData, noSelect: noSelect });
                 }
             }
         });
@@ -172,7 +172,7 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
         if (this.gridInfo.gridData) {
             let dataGrid = this.findFormGridComponent.getGridInstance();
             let selectedRow = await dataGrid.getSelectedRowsData() ? dataGrid.getSelectedRowsData()[0] : null;
-            this.onOkClicked.emit({ gtStockRoom: selectedRow, gtStockRoomList: this.gridInfo.gridData });
+            this.onOkClicked.emit({ gtStockRoom: selectedRow, gtStockRoomList: this.gridInfo.gridData, noSelect: false });
         }
         this.findFormComponent.hideFindForm();
     }

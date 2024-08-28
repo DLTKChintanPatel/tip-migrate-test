@@ -18,7 +18,18 @@ public class GDmVendorRelResponseDTO extends BaseDTO {
     @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date dateRevised;
     private String revisedBy;
+
+    public java.util.List<com.tiptech.tipqadatamodel.domain.DmNotifications> getDmNotifications() {
+        return dmNotifications;
+    }
+
+    public void setDmNotifications(java.util.List<com.tiptech.tipqadatamodel.domain.DmNotifications> dmNotifications) {
+        this.dmNotifications = dmNotifications;
+    }
+
     private GDmVendorRel dmVendorRel;
+
+    private java.util.List<com.tiptech.tipqadatamodel.domain.DmNotifications> dmNotifications;
 
     public GDmVendorRel getDmVendorRel() {
         return dmVendorRel;

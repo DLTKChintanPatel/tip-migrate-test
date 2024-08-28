@@ -185,7 +185,26 @@ export  class ReceivingInspectionCriteriaService {
             "dataType":     'string',
             "caption":      lang['VARIABLE_ACTUAL'],
             "allowEditing": allowEdit,
-            "cellTemplate": "variableActualViewTemplate",
+            "cellTemplate": ( ( container, options ) => {
+                container = $(container);
+                if(options.data.measure != null && options.data.minDecimalPrecision != null) {
+                    container[0].innerText = Number(options.data.measure).toFixed(options.data.minDecimalPrecision);
+                } else {
+                    container[0].innerText = options.data.measure;
+                }
+                if(options.data.measurementType == 'A') {
+                    container.prop('readonly', true);
+                }
+                if(options.data.measure !== null && options.data.measure !== undefined && !options.data.isMeasurementFailed) {
+                    container.addClass('tip-green-background')
+                } else if (options.data.measure !== null && options.data.measure !== undefined  && options.data.isMeasurementFailed) {
+                    container.addClass('tip-red-background');
+                }
+                if(options.data.measurementType == "V" && options.data.toleranceType == "P" && (options.data.charDimProperties != null && options.data.charDimProperties != '')) {
+                var inspect = $('<i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openRecordMeasurementPopUp(options.rowIndex)"></i>');
+                container.append(inspect);
+                }
+            }), 
         },
         {
             "alignment":    'center',
@@ -254,12 +273,15 @@ export  class ReceivingInspectionCriteriaService {
             },
             "cellTemplate": ( ( container, options ) => {
                 container = $(container);
-                container[0].innerText = options.data.attribute;
-                if (options.data.attribute == 'PASS') {
-                    container.addClass('tip-green-background');
-                } else if (options.data.attribute == 'FAIL') {
-                    container.addClass('tip-red-background');
+                if(options.data.measurementType !== 'V'){
+                    container[0].innerText = options.data.attribute;
+                    if (options.data.attribute == 'PASS') {
+                        container.addClass('tip-green-background');
+                    } else if (options.data.attribute == 'FAIL') {
+                        container.addClass('tip-red-background');
+                    }
                 }
+                
             }),
             "allowEditing": allowEdit
         },
@@ -409,6 +431,14 @@ export  class ReceivingInspectionCriteriaService {
             "caption":      lang['NC_NUMBER'],
             "allowEditing": false,
             "cssClass":     'readonly',
+            "cellTemplate": (cellElement, options) => {
+                const container = $(cellElement);
+                if (options?.data?.childNcsn && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
+                    container[0].innerText = options.data.childNcsn;
+                } else {
+                    container[0].innerText = '';
+                }
+            }
         },
         {
             "alignment":    'center',
@@ -417,6 +447,14 @@ export  class ReceivingInspectionCriteriaService {
             "caption":      lang['NC_STATUS'],
             "allowEditing": false,
             "cssClass":     'readonly',
+            "cellTemplate": (cellElement, options) => {
+                const container = $(cellElement);
+                if (options?.data?.ncStatus && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
+                    container[0].innerText = options.data.ncStatus;
+                } else {
+                    container[0].innerText = '';
+                }
+            }
         },
         {
             "alignment":    'center',
@@ -521,6 +559,21 @@ export  class ReceivingInspectionCriteriaService {
                 }
             }),
             "cssClass": 'readonly',
+        },
+        {
+            "alignment":    "center",
+            "dataField":    'standardDeviation',
+            "caption":      lang["STANDARD_DEVIATION"],
+            "allowEditing": false,
+            "cellTemplate": (cellElement, options) => {
+                const container = $(cellElement);
+                if (options.data && options.data.measurementType == 'V' ) {
+                    container[0].innerText = options.data.standardDeviation;
+                } else {
+                    container[0].innerText = '';
+                }
+            },
+            "cssClass":     'readonly',
         },
         {
             "alignment":    'center',

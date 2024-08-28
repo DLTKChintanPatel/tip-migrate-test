@@ -13,6 +13,7 @@ import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attac
 import { removeHeadAndBodyTagsFromHTML } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { TmSkillLevelSaveUpdateDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/tmSkillLevelSaveUpdateDeleteRequestDTO.model";
 import { GInspSkillLevel } from "src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 export interface DeleteOrReactivateEventPayload {
     isReactivating?: boolean;
@@ -295,11 +296,16 @@ export class TmSkillLevelCommonController extends BaseComponentController {
             dmAttachmentBarComponents.push(this.domain.commentTextAttachComponent);
             this.domain.commentTextAttachComponent.settings.prevAttachGrp = this.domain.commentTextAttachComponent.settings.attachmentGrp;
             this.domain.commentTextAttachComponent.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+            this.domain.commentTextAttachComponent.settings.whereUsedModule = "TM";
+            this.domain.commentTextAttachComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null,
+                this.domain.currentSelectedRecord.skillLevel, null, "Skill Level Comments", null);
         }
         if (this.domain.trainingCommentAttachmentComponet) {
             dmAttachmentBarComponents.push(this.domain.trainingCommentAttachmentComponet);
             this.domain.trainingCommentAttachmentComponet.settings.prevAttachGrp = this.domain.trainingCommentAttachmentComponet.settings.attachmentGrp;
             this.domain.trainingCommentAttachmentComponet.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp2;
+            this.domain.trainingCommentAttachmentComponet.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null,
+                this.domain.currentSelectedRecord.skillLevel, null, "Skill Level Training Comments", null);
         }
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }

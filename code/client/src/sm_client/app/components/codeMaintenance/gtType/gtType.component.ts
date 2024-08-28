@@ -16,6 +16,7 @@ import { StateTransitionInfo } from "../../baseComponent.controller";
 import { GtToolFamilyRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyRequestDTO.model";
 import { GtTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtTypeRequestDTO.model";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'gt-type',
@@ -169,8 +170,8 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
                         this.domain.deleteDisable = false;
                         this.domain.saveDataDisable = true;
                         this.domain.gtType.isNew = false;
-                        this.domain.dispatchEvent('SAVE_CONFIGURATION');
                         this.updateDmWhereUsedList();
+                        this.domain.dispatchEvent('SAVE_CONFIGURATION');
                     }
                 }
             });
@@ -329,6 +330,8 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
         this.domain.allAttachmentBarComponent.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.attachmentGrp = this.domain.gtType.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.gtType.gtype, null,
+                null, "Type Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponent);
     }

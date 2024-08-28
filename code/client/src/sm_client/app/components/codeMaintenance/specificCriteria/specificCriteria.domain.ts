@@ -63,9 +63,12 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     constructor () {
         super();
         this.buIndependent = false;
-        this.menuAccessKey = 'IPfrmIpCriteria121';
+        if(this.fromWorkInstruction){
+            this.menuAccessKey = 'SFEfrmSfeWorkInstructions822';
+        }else{
+            this.menuAccessKey = 'IPfrmIpCriteria121';
+        }
         this.customTabSettings = this.getTabSettings();
-        
         this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.specificcriteria", this.customTabSettings);
         this.clear();
     }

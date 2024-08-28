@@ -361,7 +361,9 @@ public class CorrectiveActionController {
     CaTypesResponseDTO getCATypesToGenerateCAFromAM(@RequestBody BaseRequestDTO req) {
         CaTypesResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"SPCfrmSpcPastResults302"};
+        String[] menuAccessMapValues = {"SPCfrmSpcPastResults302", "CMfrmCmProcess1130", "CHfrmChProcess502","CHtsProduct503",
+                                        "CHtsComplaint503", "CHtsEvaluation503", "CHtsCause503", "CHtsApprovals503", "CHtsClosure503",
+                                         "FMEfrmFmeProcess", "NCfrmNcProcess65", "RSKfrmRskProcess1114"};
 
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {

@@ -3251,11 +3251,10 @@ The installer found Java at = ${javaw_executable}</text>
     <enableDebugger>1</enableDebugger>
     <enableRollback>1</enableRollback>
     <enableTimestamp>1</enableTimestamp>
-    <height>550</height>
+    <height>450</height>
     <productDisplayIcon>build_root/icon/TIPQA.ico</productDisplayIcon>
     <requireInstallationByRootUser>1</requireInstallationByRootUser>
     <saveRelativePaths>1</saveRelativePaths>
-    <style>custom</style>
     <vendor>TIP Technologies, Inc.</vendor>
     <width>550</width>
     <windows64bitMode>1</windows64bitMode>

@@ -50,7 +50,7 @@
                 <!-- <button id='nonconformanceButton9' class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button> -->
                 <button id='nonconformanceButton10' class="btn" title="Save" [disabled]="!saveOrCancelData()" (click)="saveData()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='nonconformanceButton11' class="btn" title="Cancel" [disabled]="!saveOrCancelData()" (mousedown)="cancelChanges()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button id='nonconformanceButton12' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showNcAuditTrails()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
+                <button id='nonconformanceButton12' class="btn" title="{{vari[0].AUDIT_TRAIL}}" (click)="showNcAuditTrails()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
                 <button id='nonconformanceButton13' class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
             <br><br>
@@ -78,7 +78,7 @@
             <button id='nonconformanceButton22' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!workFlowActive()" (click)="openWorkflowModal()">{{vari[0].WORKFLOW}}</button>
             <button id='nonconformanceButton23' class="btn btn-sm btn-primary" type="button" name="button" (click)="openNcLetterModal()" >{{vari[0].LINE_LETTER_DETAILS}}</button>
             <button id='nonconformanceButton24' class="btn btn-sm btn-primary" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
-            <button id='nonconformanceButton25' class="btn btn-sm btn-primary" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isNcUpdating || !domain.relatedNcTypeAllowsEdit" *ngIf="canClickDone()">{{vari[0].DONE}}</button>
+            <button id='nonconformanceButton25' class="btn btn-sm btn-primary" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isNcCreating || domain.isNcUpdating || !domain.relatedNcTypeAllowsEdit" *ngIf="canClickDone()">{{vari[0].DONE}}</button>
         </div>
     </div>
 
@@ -991,28 +991,30 @@
 </div>
 
 <!-- Prior operation incomplete warning modal -->
-
-<div class="modal3" id="ncWarningMessWithGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
+<div class="modal2" #incompleteOpModal id="incompleteOpModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-                <label><u>{{vari[0].INCOMPLETE_OPERATIONS}}</u></label>
+            <div class="modal-body">
+                {{priorOpNotCompletedMsg}}
+                <br><br>
+                <label ><u>{{vari[0].INCOMPLETE_OPERATIONS}}</u></label>
+                <br>
                 <div class="row">
                     <div class="col-sm-12">
-                        <!-- the grid does not have any property specified while migrating, that's why kept as it is -->
-                        <tip-grid #incompOpGridContainer></tip-grid>
+                        <tip-sfe-incomplete-operation
+                            [lang]="vari[0]"
+                            [gridId]="incompleteOpCodeGridId"
+                            [gridData]="failedOpCodeList">
+                        </tip-sfe-incomplete-operation>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='nonconformanceButton63' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='nonconformanceButton63' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
 </div>
-
-
 
 <tip-audit-trail [vari]="vari" (loadAuditDataSegment)="populateDataSegmentsForAudit($event)"></tip-audit-trail>
 

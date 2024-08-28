@@ -60,6 +60,7 @@ export type LinkedNcCreationParams = {
     screenNameforCustomData?: string;
     moduleName?: string;
     currentModule?: string;
+    inspOrigin?: string;
 }
 
 
@@ -89,6 +90,7 @@ export type LinkedNcRecordCreateDataInfo = {
     selectLinesNotSerialNumbers: boolean;
     selectedFailedCriteria: RICriteriaRecordDTO[];
     transactionList: RiTransactDTO[];
+    inspOrigin: string;
 };
 
 export type AttachmentSettingsType = {
@@ -162,6 +164,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     moduleSn: number;
     screenNameforCustomData: string;
     moduleName: string;
+    inspOrigin: string;
 
     selectedLetters: SerialListType & LinkedNcCreationLineLetterType[];
     ncLineList: Ncline[];
@@ -245,6 +248,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         this.moduleSn = params.moduleSn;
         this.screenNameforCustomData = params.screenNameforCustomData;
         this.moduleName = params.moduleName;
+        this.inspOrigin = params.inspOrigin;
     }
 
     isNullOrEmpty(field) : boolean {
@@ -281,13 +285,17 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 this.initNC();
             } else {
                 this.warningMessage = this.lang.LINKED_NC_ALREADY_EXIST;
-                this.showWarningMessage(this.warningMessage);
+                this.showWarningMessage(this.warningMessage).then(() => {
+                    this.cancelBeforeCreate();
+                });
             }
         } else if (this.serialList && this.serialList.length > 0) {
             for (let serial of this.serialList) {
                 if (serial[this.ncDataField]) {
                     this.warningMessage = this.lang.LINKED_NC_ALREADY_EXIST;
-                    this.showWarningMessage(this.warningMessage);
+                    this.showWarningMessage(this.warningMessage).then(() => {
+                        this.cancelBeforeCreate();
+                    });
                     return;
                 }
             }
@@ -296,7 +304,9 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         } else {
             if (this.defaultLine[this.ncDataField]) {
                 this.warningMessage = this.lang.LINKED_NC_ALREADY_EXIST;
-                this.showWarningMessage(this.warningMessage);
+                this.showWarningMessage(this.warningMessage).then(() => {
+                    this.cancelBeforeCreate();
+                });
             } else {
                 let selectedLetter = [];
                 selectedLetter.push(this.defaultLine);
@@ -571,7 +581,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                             "ncModelNumber":        this.parentRecord[this.propertyMap.get("ncModelNumber")] ? this.parentRecord[this.propertyMap.get("ncModelNumber")] : '',
                             "ncProject":            this.parentRecord[this.propertyMap.get("ncProject")] ? this.parentRecord[this.propertyMap.get("ncProject")] : '',
                             "ncPo":                 this.parentRecord[this.propertyMap.get("ncPo")] ? this.parentRecord[this.propertyMap.get("ncPo")] : '',
-                            "ncQtyNc":              this.parentRecord[this.propertyMap.get("ncQtyNc")] ? this.parentRecord[this.propertyMap.get("ncQtyNc")] : 1,
+                            "ncQtyNc":              this.allowLetterSelect ? this.selectedLetters.length : this.parentRecord[this.propertyMap.get("ncQtyNc")] ? this.parentRecord[this.propertyMap.get("ncQtyNc")] : 1,
                             "ncLotQty":             this.parentRecord[this.propertyMap.get("ncLotQty")] ? this.parentRecord[this.propertyMap.get("ncLotQty")] : 1,
                             "ncQtyInsp":            this.parentRecord[this.propertyMap.get("ncQtyInsp")] ? this.parentRecord[this.propertyMap.get("ncQtyInsp")] : 1,
                             "ncLn":                 this.parentRecord[this.propertyMap.get("ncLn")] ? this.parentRecord[this.propertyMap.get("ncLn")] : 0, //PO Line Number
@@ -693,7 +703,8 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             "selectLinesNotSerialNumbers": this.selectLinesNotSerialNumbers,
             "selectedFailedCriteria":      this.selectedFailedCriteria,
             "parentRecord":                this.parentRecord,
-            "transactionList":             this.transactionList
+            "transactionList":             this.transactionList,
+            "inspOrigin":                  this.inspOrigin
         };
 
         if (this.parentModule == 'RI') {
@@ -721,6 +732,14 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             setTimeout(() => {
                 this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "SN", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
             }, 0);
+        } else  if (this.parentModule == 'CH') {
+            this.goToState('app.nonconformance.ncidentification', { 
+                ncType: ncType, 
+                stateToReturn: this.currentStateName, 
+                fromModule: "CH", 
+                ncDataInfo: ncDataInfo, 
+                isCreateFromOtherMod: true  
+            });
         } else {
             //TODO - Need to handle other module similar to RI
             this.angularDataService.saveNcIdentification(ncRecordParams).pipe(map(response => response.body)).subscribe(data => {

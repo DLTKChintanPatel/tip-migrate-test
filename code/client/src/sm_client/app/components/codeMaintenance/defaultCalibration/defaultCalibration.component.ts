@@ -10,6 +10,7 @@ import { DefaultCalibrationCommonController } from './defaultCalibrationCommon.c
 import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
 import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCalCriteria.model';
 import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'default-calibration',
@@ -314,8 +315,11 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
     }
 
     updateDmWhereUsedList(): void {
-        this.dmTemplateAttachmentBar.settings.prevAttachGrp = this.dmTemplateAttachmentBar.settings.attachmentGrp;
-        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrpTemplate;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.dmTemplateAttachmentBar]);
+        this.domain.dmTemplateAttachmentBar.settings.prevAttachGrp = this.domain.dmTemplateAttachmentBar.settings.attachmentGrp;
+        this.domain.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrpTemplate;
+        this.domain.dmTemplateAttachmentBar.settings.whereUsedModule = "GT";
+        this.domain.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.modifiedCritRecord.critCode,
+            null, "DM Template Toolbar", null);
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.dmTemplateAttachmentBar]);
     }
 }
