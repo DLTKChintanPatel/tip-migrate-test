@@ -36,6 +36,7 @@ import { NgxSummernoteDirective } from 'ngx-summernote';
 import { SfeTipQaUiElement } from '../../../shopFloorExecution/shopFloorExecution.types';
 import { ncTypeSetupDefectCodeRelationState } from '../../../nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.state';
 import { SpecificInstructionListService } from '../specificInstructionList/specificInstructionList.service';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'specific-instruction-details',
@@ -122,8 +123,16 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindFormComponent.componentSetter(element)
     }
-    @ViewChild(AssetFamilyFindFormComponent) assetFamilyFindFormComponent: AssetFamilyFindFormComponent;
-    @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
+
+    assetFamilyFindFormComponent = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
+    @ViewChild(AssetFamilyFindFormComponent) set assetFamilyFindFormInit(element: AssetFamilyFindFormComponent) {
+        this.assetFamilyFindFormComponent.componentSetter(element)
+    }
+
+    assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
+    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
+        this.assetNumberFindFormComponent.componentSetter(element);
+    }
     @ViewChild('timeLapseEventListGridComponent') timeLapseEventListGridComponent: GridComponent;
     @ViewChild('recordAssetGroupsGridComponent') recordAssetGroupsGridComponent: GridComponent;
     @ViewChild('summernoteElementRef') summernoteElementRef:ElementRef;
@@ -299,6 +308,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     performPostNavigationOperationOnMfgPlan(self: any) {
+        self.domain.reloadOpSteps = true;
         self.getOperationStepsOfRoutingUnderMFGPlan();
     }
 
@@ -857,7 +867,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             "attachmentGrp":           0,
             "viewingDoc":              false,
             "excludeDocRev":           true,
-            "requirePagesForPdfFiles": true
+            "requirePagesForPdfFiles": true,
+            "additionalDmWhereUsedData": {},
         };
         this.auditTrailVisibleAttachmentSettings = {
             "isViewOnly":          true,
@@ -1016,6 +1027,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.saveUpdateElementsRelation(elementSpecs);
                         this.updateSpecificInstructionGridData ();
                         this.domain.currentSelectedSpecificInstructionRecord = this.specificInstructionRecord;
+                        this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.findIndex(item => item.snSpecInstructionsPk === this.specificInstructionRecord.snSpecInstructionsPk);
                         this.originalSpecificInstruction = lodash.cloneDeep( this.specificInstructionRecord );
                         //this.loadSpecificInstrucion();
                         this.checkForEditable();
@@ -1379,19 +1391,20 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     buildCustomDataElements(isAuditTrail) {
         let self = this;
-        let fillElements = this.getFillElements(isAuditTrail);
+        let fillElements = Array.from(this.getFillElements(isAuditTrail));
+        
         let elementIdMap: Map<string | number, string | number> = new Map<string | number , string | number>();
-        for (var n = 0; n < fillElements.length; n++) {
-            let elemId = this.getElementIdFromID(fillElements[n].id);
+        fillElements.forEach((element: any) => {
+            let elemId = this.getElementIdFromID(element.id);
             if(!lodash.isEmpty(elementIdMap.get(elemId))) {
                 //preparing for paint all the segments freshly
-                removeDataSegmentElementFromEditor(fillElements[n].id, this.renderer);
-                continue;
+                removeDataSegmentElementFromEditor(element.id, this.renderer);
+                return;
             }
-            elementIdMap.set(elemId, fillElements[n].id);
+            elementIdMap.set(elemId, element.id);
             //preparing for paint all the segments freshly
-            removeDataSegmentElementFromEditor(fillElements[n].id, this.renderer);
-        }
+            removeDataSegmentElementFromEditor(element.id, this.renderer);
+        })
         elementIdMap.forEach((value: string | number, key: string | number) => {
             if(key != 0 ) {
                 let html = this.getDataSegmentHtml(isAuditTrail, value)
@@ -1490,7 +1503,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     openAssetFamilyFindForm () {
         //marker
-        this.assetFamilyFindFormComponent.showFindForm();
+      //  this.assetFamilyFindFormComponent.showFindForm();
+        this.assetFamilyFindFormComponent.loadComponent().then(component=>{
+            component.showFindForm();
+        });
     }
 
     assetFamilyFindFormGridClickOK(selectedRows) {
@@ -1502,7 +1518,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     openAssetNumberFindForm() {
         //angular.element( '#assetNumberQuery' ).modal( 'show' );
-        this.assetNumberFindFormComponent.showFindForm();
+       // this.assetNumberFindFormComponent.showFindForm();
+        this.assetNumberFindFormComponent.loadComponent().then(component => {
+            component.showFindForm();
+        });
     }
 
     assetNumberFindFormGridClickOK(rows) {
@@ -1751,6 +1770,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         ];
         this.customDataCalcGridData = {};
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
+        this.selectOperationStepBasedOnSelectedInstructionRecord();
     }
 
     getCustomDataCalcGridConfig(self) {
@@ -2461,6 +2481,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.specificInstructionAttachment.settings.planNumber = this.specificInstructionRecord.planNumber;
         this.specificInstructionAttachment.settings.planRevision = this.specificInstructionRecord.planRevision;
         this.specificInstructionAttachment.settings.operationCode = this.specificInstructionRecord.operationCode;
+        this.specificInstructionAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.specificInstructionRecord.partNumber,
+            null, "Instruction", this.specificInstructionRecord.specInstSn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.specificInstructionAttachment]);
     }
 

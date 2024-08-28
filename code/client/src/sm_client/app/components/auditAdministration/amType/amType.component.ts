@@ -11,6 +11,7 @@ import { AmTypeUpdateSaveRequestDTO } from './../../../common/dataservice/dto/am
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { AmType } from './../../../common/dataservice/domain/amType.model';
 import { StateTransitionInfo, CleanUpEvents } from './../../baseComponent.controller';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'am-type',
@@ -363,6 +364,8 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         this.domain.allAttachmentBarComponents.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.auditTypeCode
+                , null, null, "AM Type Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }

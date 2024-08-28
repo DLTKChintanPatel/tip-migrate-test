@@ -24,6 +24,7 @@ import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { RskTypeDomain } from '../rskAdministration/rskModuleSetup/rskType/rskType.domain';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 interface RskClosureApqRecord extends ExtendedRskRecord {
     closureComment?: string,
@@ -512,7 +513,11 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.domain.allAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.rskRecord.rskPn,
+                null, "Closure Comments", this.rskRecord.rsksn);
+        });
         this.getAllAttachments();
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }

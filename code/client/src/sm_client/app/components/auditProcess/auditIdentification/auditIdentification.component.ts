@@ -66,6 +66,8 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { map } from 'rxjs/operators';
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
 import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { AmRecordAndDescriptionDTO } from 'src/sm_client/app/common/dataservice/dto/amRecordAndDescriptionDTO.model';
 
 type SetParamsType = {
     supplier?: string,
@@ -1505,7 +1507,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.markRecordChanged();
             //Lock the record
             if (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn && this.domain.lockedSn != this.auditIdentificationData.amRecord.amsn) {
-                super.lockAudit(this.auditIdentificationData.amRecord.amsn);
+                super.lockAuditRecord(this.auditIdentificationData.amRecord.amsn);
             }
         }
     }
@@ -1881,7 +1883,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 if (data.message) {
                     this.handleValidationErrors(data.message);
                 } else {
-                    this.updateDmWhereUsedList();
+                    this.updateDmWhereUsedList(data.auditIdentificationData.amRecord);
                     if (this.auditIdentificationData.amRecord.amsn) {
                         this.auditIdentificationData = data.auditIdentificationData;
                         this.domain.amRecord = this.auditIdentificationData.amRecord;
@@ -2458,7 +2460,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_BEFORE_REASSIGN"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        this.lockAudit(this.amRecord.amsn).then(data => {
+        this.lockAuditRecord(this.amRecord.amsn).then(data => {
             if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
                 this.reassignmentSupplier = this.amRecord.supplier;
                 this.reassignmentSiteCode = this.amRecord.siteCode;
@@ -2636,7 +2638,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (isPreview) {
             showModal('#setAuditParams');
         } else {
-            this.lockAudit(this.domain.selectedListRow.amsn).then(data => {
+            this.lockAuditRecord(this.domain.selectedListRow.amsn).then(data => {
                 if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
                     showModal('#setAuditParams');
                 } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
@@ -2903,7 +2905,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             }
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
-                let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
+                let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));                
                 this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
                 this.criticalView = this.criticalView.filter(function (el) {
@@ -3148,9 +3150,14 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.viewInfoDrilldown(value, caption, type);
     }
 
-    updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
-        this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+    updateDmWhereUsedList(amRecord: AmRecordAndDescriptionDTO): void {
+        let objCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "objCommentText");
+        if (objCommentAttach) {
+            objCommentAttach.settings.prevAttachGrp = objCommentAttach.settings.attachmentGrp;
+            objCommentAttach.settings.attachmentGrp = amRecord.attachmentGrp2;
+            objCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+                null, "Audit Objective", amRecord.amsn);
+            TipAttachmentBarComponent.updateDmWhereUsedList([objCommentAttach]);
+        }
     }
 }

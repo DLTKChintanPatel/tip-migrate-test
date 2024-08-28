@@ -5,6 +5,7 @@ import com.tiptech.convertriresult.main.ConvertRiResult;
 import com.tiptech.dbupdaterapplication.entities.CommandLineParameter;
 import com.tiptech.dbupdaterapplication.entities.NotificationMessages;
 
+import com.tiptech.migratesrattachment.MigrateSrAttachmentUtil;
 import com.tiptech.tipqadatamodel.util.TipCryptoUtil;
 import com.tiptech.tmpersonnelmaster.TmPersonnelMasterUtil;
 import com.tiptech.updateamtypeuiconfig.ConvertAmTypeUiconfigResult;
@@ -179,6 +180,7 @@ public class DatabaseConnection {
 
         TmPersonnelMasterUtil tmPersonnelMasterUtil = new TmPersonnelMasterUtil();
         UpdateDelayMin delayMin = new UpdateDelayMin();
+        MigrateSrAttachmentUtil migrateSrAttachmentUtil = new MigrateSrAttachmentUtil();
         for(File file : listOfFiles) {
             if (file.isFile()) {
                 if ((file.getName().contains("211119a") && "Update".equals(directoryName))) {
@@ -190,6 +192,36 @@ public class DatabaseConnection {
                     isProcessCompletedWithError = true;
                     continue;
                 }
+
+                if (file.getName().contains("o240328b") && "Update".equals(directoryName)
+                        && duplicatePersonnelIdExistsInTMPersonnel(connectionSettings,tmPersonnelMasterUtil)) {
+                    Log.appendLog(tmPersonnelMasterUtil.getCaseSensitiveDuplicatePersonnelIdWarningMessage(file.getName()));
+                    isProcessCompletedWithError = true;
+                    continue;
+                }
+
+                if (file.getName().contains("240619b") && "Update".equals(directoryName)) {
+                    String getOmittedFileName;
+                    getOmittedFileName = file.getName().substring(0, file.getName().length() - 4);
+                    if (isFileAlreadyExecuted(getOmittedFileName, connectionSettings)) {
+                        continue;
+                    }
+
+                    if ("oracle".equalsIgnoreCase(databaseType)) {
+                        getOmittedFileName = "o200327b";
+                    } else {
+                        getOmittedFileName = "m200327b";
+                    }
+
+                    if (isFileAlreadyExecuted(getOmittedFileName, connectionSettings)) {
+                        if (!isSrAttachmentMigrated(connectionSettings, migrateSrAttachmentUtil)) {
+                            transferAttachmentsAfterMigration(connectionSettings, migrateSrAttachmentUtil);
+                        }
+                    } else {
+                        executeSRAttachmentMigration(connectionSettings, migrateSrAttachmentUtil);
+                    }
+                }
+
                 runSQLFile(connectionSettings, serverName, file);
                 counter ++;
                 swingWorker.publish(counter);
@@ -633,6 +665,17 @@ public class DatabaseConnection {
         }
     }
 
+    public static boolean duplicatePersonnelIdExistsInTMPersonnel(ConnectionSettings connectionSettings, TmPersonnelMasterUtil tmPersonnelMasterUtil) throws Exception {
+        try {
+            boolean duplicateExists = tmPersonnelMasterUtil.duplicatePersonnelIdExistsInTmPersonnel(connectionSettings);
+            return duplicateExists;
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
+            e.printStackTrace();
+            throw e;
+        }
+    }
+
     public static ConnectionSettings getConnectionSettingsFromConnectionFile() throws IOException, ClassNotFoundException {
         String appDataFolder = Utils.getAppdataDirectory();
         String fileName ;
@@ -695,4 +738,37 @@ public class DatabaseConnection {
         }
         return connectionUrl;
     }
+
+    public static boolean isSrAttachmentMigrated(ConnectionSettings connectionSettings, MigrateSrAttachmentUtil migrateSrAttachmentUtil) throws Exception {
+        try {
+            boolean isMigrated = migrateSrAttachmentUtil.isSrAttachmentMigrated(connectionSettings);
+            return isMigrated;
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
+            e.printStackTrace();
+            throw e;
+        }
+    }
+
+    public static void executeSRAttachmentMigration(ConnectionSettings connectionSettings, MigrateSrAttachmentUtil migrateSrAttachmentUtil) throws Exception {
+        try {
+            migrateSrAttachmentUtil.executeSRAttachmentMigration(connectionSettings);
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
+            e.printStackTrace();
+            throw e;
+        }
+    }
+
+    public static void transferAttachmentsAfterMigration(ConnectionSettings connectionSettings, MigrateSrAttachmentUtil migrateSrAttachmentUtil) throws Exception {
+        try {
+            //function call
+            migrateSrAttachmentUtil.transferAttachmentsAfterMigration(connectionSettings);
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
+            e.printStackTrace();
+            throw e;
+        }
+    }
+
 }

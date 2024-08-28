@@ -538,21 +538,25 @@ public class TipQALicenseInfo {
     }
 
     @JsonIgnore
-    public boolean isUserCountExceeded() {
-        return (userCount >= qaLicense.modSeats) && (!userAlreadyLoggedIn);
+    public boolean isUserCountExceeded(String moduleId) {
+        if("SFE".equals(moduleId)) {
+            return (userCount >= qaLicense.sfeSeats) && (!userAlreadyLoggedIn);
+        } else {
+            return (userCount >= qaLicense.modSeats) && (!userAlreadyLoggedIn);
+        }
     }
     
     @JsonIgnore
-    public int getOverageDelayInSeconds() {
+    public int getOverageDelayInSeconds(long modSeats) {
         //modSeats is actually an integer but hibernate is setting as long in the class
-        int overage = Integer.max((this.userCount - (int)qaLicense.modSeats), 0) + 1;  //doesn't count current user, so +1 // sanity check to ensure it's not a negative
-        int buffer10p = (int)Math.round(qaLicense.modSeats * 1.1);  //10% buffer, how far you can go over with just a 3sec per delay, the rest are a 1 min per delay
+        int overage = Integer.max((this.userCount - (int)modSeats), 0) + 1;  //doesn't count current user, so +1 // sanity check to ensure it's not a negative
+        int buffer10p = (int)Math.round(modSeats * 1.1);  //10% buffer, how far you can go over with just a 3sec per delay, the rest are a 1 min per delay
         if (this.userCount <= buffer10p) {
             return (overage * 3);
         }
         else {
-            return ((overage - (int)qaLicense.modSeats) * 3)  //the number of users over in the 10% range get a 3 sec delay
-                    + ((overage - (overage - (int)qaLicense.modSeats)) * 60);  //the rest get a 1 min delay.
+            return ((overage - (int)modSeats) * 3)  //the number of users over in the 10% range get a 3 sec delay
+                    + ((overage - (overage - (int)modSeats)) * 60);  //the rest get a 1 min delay.
         }
     }
 

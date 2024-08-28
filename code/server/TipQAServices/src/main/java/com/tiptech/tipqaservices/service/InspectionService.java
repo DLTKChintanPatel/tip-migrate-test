@@ -165,6 +165,8 @@ import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeSubsetDTO;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedRequestDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
 import com.tiptech.tipqaservices.dto.GProcessCodeByOperationRequestDTO;
@@ -509,6 +511,12 @@ public class InspectionService {
     @Autowired
     private WorkOrderService workOrderService;
 
+    @Autowired
+    private DMDocumentService dmDocumentService;
+
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
+
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
 
@@ -703,7 +711,37 @@ public class InspectionService {
         }
         response.setStepQty(stepQty);
 
+        calculateStandardDeviationForIP(response.getSpecificCriteriaDTOList());
+
         return response;
+    }
+
+    public void calculateStandardDeviationForIP(List<InspectionCriteriaDTO> criteriaRecords) {
+        Map<String , List<InspectionCriteriaDTO>> criteriaRecordMap = new HashMap<>();
+        for(InspectionCriteriaDTO record : criteriaRecords){
+            if( !isNullorEmpty(record.getMeasurementType()) && record.getMeasurementType().equals("V")){
+                String criteriaCode = record.getCritCode();
+                if(!criteriaRecordMap.containsKey(criteriaCode)){
+                    criteriaRecordMap.put(criteriaCode, new ArrayList<>());
+                }
+                criteriaRecordMap.get(criteriaCode).add(record);
+            }
+        }
+
+        for(Map.Entry<String, List<InspectionCriteriaDTO>> entry : criteriaRecordMap.entrySet()){
+            List<InspectionCriteriaDTO> separateList = entry.getValue();
+            long countValidRecords = separateList.stream().filter( record -> record.getMeasure() != null).count();
+            if(countValidRecords == (long)separateList.size()){
+                List<BigDecimal> measureValues  = new ArrayList<>();
+                for(InspectionCriteriaDTO record: separateList){
+                    measureValues.add(new BigDecimal(record.getMeasure().toString()));
+                }
+                BigDecimal standardDeviation = commonCodeMaintService.calculateStdDeviation(measureValues);
+                for(InspectionCriteriaDTO record: separateList){
+                    record.setStddev(standardDeviation);
+                }
+            }
+        }
     }
 
     public List<SerialDTO> getIpTransectList(String bu, Long ipsn, String workOrder) {
@@ -1018,30 +1056,31 @@ public class InspectionService {
         if(req.isAutoCreateIp()) {
             //Only applicable for auto creation of IP from external system
             //Need to open existing IP if there is one already
-            if(req.getSerialList() != null && !req.getSerialList().isEmpty()) { //NOPMD
-                List<IpRecord> ipRecordList = inspectionDAO.getIpRecord(req.getIpRec().getWorkOrder(), req.getIpRec().getBusinessUnit(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder());
-                if (!ipRecordList.isEmpty()) {
-                    Map<Long, IpRecord> ipByIpsn = new HashMap<>();
-                    List<Long> ipRecordsSn = new ArrayList<>();
-                    for (IpRecord ip : ipRecordList) {
-                        ipRecordsSn.add(ip.getIpsn());
-                        ipByIpsn.put(ip.getIpsn(), ip);
-                    }
-                    List<String> buList = new ArrayList<>();
-                    buList.add(req.getIpRec().getBusinessUnit());
-                    List<IpTransact> ipTransacts = inspectionDAO.getIpTransactionData(buList, ipRecordsSn);
-                    if(!ipTransacts.isEmpty()) {
-                        for (IpTransact ipTransact : ipTransacts) {
-                            for (SerialDTO serial : req.getSerialList()) {
-                                if(ipTransact.getSerialNum().equals(serial.getSerialNum()) && ipByIpsn.get(ipTransact.getIpsn()) != null) {
-                                    IPInspectRecord ipRecResp = new IPInspectRecord();
-                                    BeanUtils.copyProperties(ipRecResp, ipByIpsn.get(ipTransact.getIpsn()));
-                                    response.setIpRec(ipRecResp);
-                                    response.setAutoCreateIp(req.isAutoCreateIp());
-                                    response.setMessage("EXISTING_IP_AVAILABLE_TO_OPEN");
-                                    return response;
-                                }
-                            }
+            List<IpRecord> ipRecordList = inspectionDAO.getIpRecord(req.getIpRec().getWorkOrder(), req.getIpRec().getBusinessUnit(),
+                    req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder(), req.getIpRec().getStepOrderSub());
+            if (!ipRecordList.isEmpty()) {
+                Map<Long, IpRecord> ipByIpsn = new HashMap<>();
+                List<Long> ipRecordsSn = new ArrayList<>();
+                for (IpRecord ip : ipRecordList) {
+                    ipRecordsSn.add(ip.getIpsn());
+                    ipByIpsn.put(ip.getIpsn(), ip);
+                }
+                List<String> buList = new ArrayList<>();
+                buList.add(req.getIpRec().getBusinessUnit());
+                List<IpTransact> ipTransacts = inspectionDAO.getIpTransactionData(buList, ipRecordsSn);
+                if(!ipTransacts.isEmpty()) {
+                    for (IpTransact ipTransact : ipTransacts) {
+                        boolean serialAlreadyAllocated = true;
+                        if (req.getSerialList() != null && !req.getSerialList().isEmpty()) {
+                            serialAlreadyAllocated = req.getSerialList().stream().anyMatch(serial -> serial.getSerialNum().equals(ipTransact.getSerialNum()));
+                        }
+                        if (serialAlreadyAllocated && ipByIpsn.get(ipTransact.getIpsn()) != null) {
+                            IPInspectRecord ipRecResp = new IPInspectRecord();
+                            BeanUtils.copyProperties(ipRecResp, ipByIpsn.get(ipTransact.getIpsn()));
+                            response.setIpRec(ipRecResp);
+                            response.setAutoCreateIp(req.isAutoCreateIp());
+                            response.setMessage("EXISTING_IP_AVAILABLE_TO_OPEN");
+                            return response;
                         }
                     }
                 }
@@ -1732,6 +1771,8 @@ public class InspectionService {
             if ( !"H".equals( ipResult.getCritType() ) ) {
                 //TIPQA doesn't save hidden criteria in IP_RESULT
                 inspectionDAO.saveIpResult( ipResult );
+                insertRecordOnDmWhere(ipRecord, ipResult.getCritCode(), ipResult.getInstAttachmentGrp());
+
             }
             if ( ( "S".equals( ipResult.getCritType() ) || "H".equals( ipResult.getCritType() ) ) && ( !"N".equals( dto.getPeriodType() ) ) ) {
                 Map criteriaMap = getInitialCriteria( ipResult.getCritSn(), ipResult.getBusinessUnit(), ipResult.getCritRev(), ipSetup.getReqCritApproval() );
@@ -1968,6 +2009,7 @@ public class InspectionService {
                 if ( !"H".equals( ipResult.getCritType() ) ) {
                     //TIPQA doesn't save hidden criteria in IP_RESULT
                     inspectionDAO.saveIpResult( ipResult );
+                    insertRecordOnDmWhere(ipRecord, dto.getCritCode(), dto.getAttachmentGrp());
                 }
                 if ( ( "S".equals( ipResult.getCritType() ) || "H".equals( ipResult.getCritType() ) ) && ( !"N".equals( dto.getPeriodType() ) ) ) {
                     Map criteriaMap = getInitialCriteria( ipResult.getCritSn(), ipResult.getBusinessUnit(), ipResult.getCritRev(), inspectionResponseDTO.getIpSetup().getReqCritApproval() );
@@ -3795,6 +3837,7 @@ public class InspectionService {
                     }
                 }
                 inspectionDAO.saveIpResult( ipResult );
+                insertRecordOnDmWhere(ipRecord, ipResult.getCritCode(), ipResult.getInstAttachmentGrp());
                 copyProperties(ipResult, inspectionSaveCritDTO);
                 inspectionSaveCritDTO.setPk(ipResult.getIpResultPk());
 
@@ -4104,6 +4147,7 @@ public class InspectionService {
         InspectionSaveCritDTO inspectionSaveCritDTO = req.getInspectionSaveCritDTO();
         Session session = sessionFactory.getCurrentSession();
         IpResult ipResult = inspectionDAO.getIpResultByPk(session, inspectionSaveCritDTO.getPk());
+        IpRecord ipRecord = inspectionDAO.getIpRecord(ipResult.getBusinessUnit(), ipResult.getIpsn());
         if(ipResult == null || !"X".equals(ipResult.getCritType())) {
             response.setMessage("NOT_BLANK_CRITERIA");
             return response;
@@ -4121,6 +4165,7 @@ public class InspectionService {
             ipResult.setBlankInstMtsn(mtsn);
             update = true;
         }
+
         if(req.getInstAttachmentGrp() != ipResult.getInstAttachmentGrp()) {
             ipResult.setInstAttachmentGrp(req.getInstAttachmentGrp());
             update = true;
@@ -4390,6 +4435,8 @@ public class InspectionService {
 
         inspectionDAO.saveIpResult( session, ipResult );
 
+        insertRecordOnDmWhere(ipRec, ipResult.getCritCode(), ipResult.getInstAttachmentGrp());
+
         List<String> serials = new ArrayList();
         if ( "T".equalsIgnoreCase( ipType.getRequireSerialMeasurements() ) && ( req.getSerialNumbers().size() == 1
                 || ( ( req.getSerialNumbers().size() > 1 ) && ( ipRec.getLotQty().compareTo( sampleSize ) == 0 ) ))) {
@@ -4423,6 +4470,7 @@ public class InspectionService {
         }
 
         InspectionSaveCritDTO inspectionSaveCritDTO = insertCommonCriteriaRequestDTO.getIpCrit();
+        IpRecord ipRecord = inspectionDAO.getIpRecord(inspectionSaveCritDTO.getBusinessUnit(), insertCommonCriteriaRequestDTO.getIpsn());
         Date currentDBDate = dateUtils.getCurrentUTCDate();
 
         IpResult ipResult = new IpResult();
@@ -4440,6 +4488,7 @@ public class InspectionService {
         inspectionSaveCritDTO.setInternalCritType( ipResult.getIntCritType() );
 
         inspectionDAO.saveIpResult( ipResult );
+
 
         //Loop based on number of samples.
         /*  “Piece” will start out a 001 and increment, 002, 003, 004, etc. as needed. If the inspection only has
@@ -8570,5 +8619,24 @@ public class InspectionService {
     private boolean ipHasStepInfo(IPInspectRecord ipRecord) {
         return !isNull(ipRecord.getWorkOrder()) && !isNull(ipRecord.getOperationCode()) && !isNull(ipRecord.getStepOrder())
                 && !isNull(ipRecord.getStepOrderSub());
+    }
+
+
+    private void insertRecordOnDmWhere(IpRecord ipRecord, String critCode, long currAttGrp) throws SQLException {
+
+        DmWhereUsedRequestDTO dmWhereUsedRequestDTO = new DmWhereUsedRequestDTO();
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO();
+        dmWhereUsedDTO.setModuleType("IP");
+        dmWhereUsedDTO.setBusinessUnit(ipRecord.getBusinessUnit());
+        dmWhereUsedDTO.setAttachmentGrp(currAttGrp);
+        dmWhereUsedDTO.setPrevAttachGrp(0L);
+        dmWhereUsedDTO.setAttachBarName("Inserted Criteria Instructions");
+        dmWhereUsedDTO.setSeqSuppNum(String.valueOf(ipRecord.getIpsn()));
+        dmWhereUsedDTO.setPartAssetNum(ipRecord.getPartNumber());
+        dmWhereUsedDTO.setCritTaskSerial(critCode);
+        dmWhereUsedDTOList.add(dmWhereUsedDTO);
+        dmWhereUsedRequestDTO.setDmWhereUsedDTOList(dmWhereUsedDTOList);
+        dmDocumentService.updateDmWhereUsedList(dmWhereUsedRequestDTO);
     }
 }

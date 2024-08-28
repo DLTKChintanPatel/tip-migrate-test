@@ -34,8 +34,10 @@
                                                 max="9999-12-31"
                                                 [showMessageInModal]="true"
                                                 [(value)]="record.dateEvaluateFrom"
-                                                [elementTitle]="vari[0].FROM">
-                                            </tip-date-field>
+                                                [elementTitle]="vari[0].FROM"
+                                                [elementId]="'mtbfReportingDateEvaluationPeriodFromElementId'"
+                                                [inputId]="'mtbfReportingDateEvaluationPeriodFromInputId'"
+                                            ></tip-date-field>
                                         </div>
                                         <div class="col-md-6">
                                             <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
@@ -46,8 +48,10 @@
                                                 max="9999-12-31"
                                                 [showMessageInModal]="true"
                                                 [(value)]="record.dateEvaluateTo"
-                                                [elementTitle]="vari[0].TO">
-                                            </tip-date-field>
+                                                [elementTitle]="vari[0].TO"
+                                                [elementId]="'mtbfReportingDateEvaluationPeriodToElementId'"
+                                                [inputId]="'mtbfReportingDateEvaluationPeriodToInputId'"
+                                            ></tip-date-field>
                                         </div>
                                     </div>
                                 </fieldset>

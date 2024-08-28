@@ -1058,22 +1058,24 @@ public class QueryDAO extends BaseDAO {
     public List<QSavedQuerySecGrpRel> getActiveQSavedQuerySecGrpRelList(long id) throws Exception {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "qSavedQueryId", id));
-        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         return queryList(QSavedQuerySecGrpRel.class, conditions);
     }
-    public int deavtivateAllSecGrp(long id) {
+
+
+    public int deleteAllSecGrp(long id){
         Session session = sessionFactory.getCurrentSession();
-        return deavtivateAllSecGrp(session, id);
+        return deleteAllSecGrp(session, id);
     }
-    public int deavtivateAllSecGrp(Session session, long id) {
-        StringBuilder sql = new StringBuilder( 2048 );
-        sql.append( "UPDATE Q_SAVED_QUERY_SEC_GRP_REL \n" );
-        sql.append( "SET R_STATUS = 'I' \n" );
-        sql.append( "WHERE Q_SAVED_QUERY_ID = :id \n" );
+
+    public int deleteAllSecGrp(Session session, long id) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("DELETE FROM Q_SAVED_QUERY_SEC_GRP_REL ");
+        sql.append("WHERE Q_SAVED_QUERY_ID = :id ");
+
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("id", id);
-        int changeCnt = query.executeUpdate();
-        return changeCnt;
+        int deleteCount = query.executeUpdate();
+        return deleteCount;
     }
 
     public List<QSavedQuery> getPrivateAndPublicQueries(String login, String qType, List<Long> secGroupIdList,
@@ -1092,9 +1094,9 @@ public class QueryDAO extends BaseDAO {
         }
         sb.append(" WHERE a.Q_TYPE = :qType \n");
         sb.append(" AND ((a.BUSINESS_UNIT = :businessUnit) OR (a.BUSINESS_UNIT IS NULL)) \n");
-        sb.append(" AND ((a.SAVE_PUBLIC = 'T' AND b.R_STATUS = 'A' AND b.AC_SECURITY_GROUP_PK IN :secGroupIdList )\n OR");
+        sb.append(" AND ((a.SAVE_PUBLIC = 'T'  AND b.AC_SECURITY_GROUP_PK IN :secGroupIdList )\n OR");
         if (qType.startsWith("SFE_")) {
-            sb.append(" (c.R_STATUS = 'A' AND c.LOGINID = :login) \n OR");
+            sb.append(" (c.LOGINID = :login) \n OR");
         }
         sb.append(" a.OWNER_ID = :login)");
 
@@ -1448,7 +1450,6 @@ public class QueryDAO extends BaseDAO {
         sb.append(" LEFT JOIN AC_IDS AC_IDS ON \n");
         sb.append("     AC_IDS.LOGINID = AC_ID_REL.LOGINID AND AC_IDS.DFLT_BUSINESS_UNIT = AC_ID_REL.BUSINESS_UNIT \n");
         sb.append(" WHERE AC_ID_REL.Q_SAVED_QUERY_ID = :id \n");
-        sb.append(" AND AC_ID_REL.R_STATUS = 'A' \n");
 
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("id", id);
@@ -1459,22 +1460,24 @@ public class QueryDAO extends BaseDAO {
         return response;
     }
 
-    public int deactivateAllAcIdRel(long id) {
+
+    public int deleteAllAcIdRel(long id){
         Session session = sessionFactory.getCurrentSession();
-        return deactivateAllAcIdRel(session, id);
+        return deleteAllAcIdRel(session, id);
     }
 
-    public int deactivateAllAcIdRel(Session session, long id) {
-        StringBuilder sql = new StringBuilder( 2048 );
-        sql.append( "UPDATE Q_SAVED_QUERY_AC_ID_REL \n" );
-        sql.append( "SET R_STATUS = 'I' \n" );
-        sql.append( "WHERE Q_SAVED_QUERY_ID = :id \n" );
+    public int deleteAllAcIdRel(Session session, long id) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("DELETE FROM Q_SAVED_QUERY_AC_ID_REL ");
+        sql.append("WHERE Q_SAVED_QUERY_ID = :id ");
+
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("id", id);
-        int changeCnt = query.executeUpdate();
-        logger.info("Deactivating Query to Ac Id Relation for query ID: " + id);
-        return changeCnt;
+        int deleteCount = query.executeUpdate();
+        logger.info("Deleted Query to Ac Id Relation for query ID: " + id);
+        return deleteCount;
     }
+
     public List<String> getSpecialFieldsByModule(String module) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder( 2048 );
