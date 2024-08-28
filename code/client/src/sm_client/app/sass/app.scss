@@ -613,6 +613,10 @@ input[type="button"].btn-block {
   opacity: 0.5;
   filter: alpha(opacity=50); }
 
+.modal-backdrop.show {
+  opacity: 0.5;
+  filter: alpha(opacity=50); }
+
 .modal-header {
   padding: 15px;
   border-bottom: 1px solid #e5e5e5;
@@ -4332,11 +4336,6 @@ input[type=checkbox], input[type=radio] {
   font-style: normal;
 }
 
-@font-face {
-  font-family: 'Unifont';
-  src: url('../../fonts/unifont-15.1.01.otf') format('opentype');
-}
-
 //.form-group {
 //  position: relative;
 //  display: flex;
@@ -4858,11 +4857,11 @@ div.camera-modal > div.modal-dialog {
 }
 
 .dx-htmleditor-content {  
-  font-family: Unifont;  
+  font-family: 'Open Sans';  
 }
 
 .note-editable { 
-  font-family: 'Unifont' !important;
+  font-family: 'Open Sans' !important;
 }
 
 .customElementInputBox {
@@ -5315,4 +5314,16 @@ input:checked + .slider-enabled:before {
 .tip-red-border {
   border: 1px solid $tipweb-red-clr;
   border-radius: 3px;
+}
+
+ngx-dropzone-label {
+  &.custom-dropzone-label {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      color: #000000;
+      font-size: 16px;
+      font-weight: bold;
+      overflow-x: auto;
+  }
 }

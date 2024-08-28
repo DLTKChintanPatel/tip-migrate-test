@@ -243,5 +243,9 @@
 
 
 <!-- PersonnelId Find Form -->
-<tip-personnel-id-find-form [lang]="vari[0]" *ngIf="personnelIdFindForm.componentLoaded" (onOkClicked)="personnelIdFindFormGridClickOK($event)"></tip-personnel-id-find-form>
+<tip-personnel-id-find-form
+    [lang]="vari[0]" [title]="vari[0].FIND_PERSONNEL_ID_W_NO_LOGIN_ID_ASSOCIATION"
+    *ngIf="personnelIdFindForm.componentLoaded"
+    (onOkClicked)="personnelIdFindFormGridClickOK($event)"
+></tip-personnel-id-find-form>
 

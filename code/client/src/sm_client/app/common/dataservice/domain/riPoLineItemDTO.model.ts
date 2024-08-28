@@ -9,4 +9,5 @@ export class RiPoLineItemDTO {
     commodity?: string;
     partGroup?: string;
     siteCode?: string;
+    partRevision?: string;
 }

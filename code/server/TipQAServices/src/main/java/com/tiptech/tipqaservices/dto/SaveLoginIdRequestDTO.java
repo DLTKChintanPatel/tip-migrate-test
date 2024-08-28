@@ -5,11 +5,12 @@ import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CurrentBusinessUnitDTO;
 import java.util.List;
 
 
-public class SaveLoginIdRequestDTO {
+public class SaveLoginIdRequestDTO extends BaseRequestDTO {
     private String loginid;
     private AcIdsDTO acIds;
     private List<GCountryCode> addedCountryCodeList;

@@ -24,7 +24,7 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
     }),
   ],
   declarations: [ NcTypeSetupComments ],
-  entryComponents: []
+  
 })
 class NcTypeSetupCommentsModule { }
 

@@ -66,8 +66,7 @@ export function setHtmlConfigToComponent(component: DxHtmlEditorComponent, edito
             component.instance.option(key, editorConfig[key]);
         }
     }
-    // component.instance.format("toolbar.font", "'Liberation Sans', Arial");
-    component.instance.format("toolbar.font", "Unifont");
+    component.instance.format("toolbar.font", "Open Sans");
     component.instance.repaint();
 }
 
@@ -84,7 +83,7 @@ export function removeHeadAndBodyTagsFromHTML ( memoText: string ): string {
 
 /*
 function argument: quillInstance
-This function converts font of pasted html to Unifont.
+This function converts font of pasted html to Open Sans.
 Basically, it overrides the font attribute of pasted html.
 */
 export function removeFontOnPasteFromHtml(quillInstane: any){
@@ -92,7 +91,7 @@ export function removeFontOnPasteFromHtml(quillInstane: any){
         delta.ops = delta.ops.map(op => {
             let updated_op = lodash.cloneDeep(op);
             if (updated_op.attributes !== undefined && updated_op.attributes !== null) {
-                updated_op.attributes.font = 'Unifont';
+                updated_op.attributes.font = 'Open Sans';
             }
             return updated_op;
         })

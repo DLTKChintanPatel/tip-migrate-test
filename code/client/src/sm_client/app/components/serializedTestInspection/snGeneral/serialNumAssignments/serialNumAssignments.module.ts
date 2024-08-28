@@ -30,7 +30,7 @@ import { DxHtmlEditorModule } from "devextreme-angular";
     DxHtmlEditorModule
   ],
   declarations: [ SerialNumAssignments ],
-  entryComponents: []
+  
 })
 class SerialNumAssignmentsModule { }
 

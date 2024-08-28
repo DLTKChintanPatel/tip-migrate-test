@@ -28,7 +28,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ AssetRepair ],
-  entryComponents: []
+  
 })
 class AssetRepairModule { }
 

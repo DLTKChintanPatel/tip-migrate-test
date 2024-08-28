@@ -33,7 +33,7 @@ import { ProgramFindFormModule } from "../../../common/findFormAngular/programFi
 
 ],
   declarations: [RIInitiation],
-  entryComponents: [],
+  
   exports:[RIInitiation]
 })
 export class RIInitiationModule { }

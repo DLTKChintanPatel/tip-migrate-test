@@ -14,7 +14,7 @@ import { supplierCategoryUiConfigCurrentRatingState } from "./supplierCategoryUi
         ]
       }),
     ],
-    entryComponents: []
+    
   })
   class SupplierCategoryUiConfigCurrentRatingModule { }
   

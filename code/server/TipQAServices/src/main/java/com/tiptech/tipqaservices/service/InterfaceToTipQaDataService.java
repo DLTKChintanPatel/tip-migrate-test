@@ -4559,6 +4559,7 @@ public class InterfaceToTipQaDataService {
                     }
 
                     GWorkOrders baseWorkOrder = workOrderDAO.getGWorkOrder(transTmp.getWorkOrder(), transTmp.getBusinessUnit());
+                    GWorkOrderType baseWorkOrderType = workOrderDAO.getWorkOrderType(baseWorkOrder.getWorkOrderType(), buList);
                     partRev = !isNull(baseWorkOrder) && !isNullorEmpty(baseWorkOrder.getPartRevision()) ? baseWorkOrder.getPartRevision() : snSetup.getSubstPartRev();
 
                     if(!isNullorEmpty(transTmp.getLotCode())
@@ -4571,7 +4572,7 @@ public class InterfaceToTipQaDataService {
                     }
 
                     lotQty = BigDecimal.ONE;
-                    if ("T".equals(transTmp.getCreateConfiguration())) {
+                    if ("T".equals(transTmp.getCreateConfiguration())  && (isNull(baseWorkOrderType) || !"T".equals(baseWorkOrderType.getSuppressAutoCreateTc()))) {
                         Boolean hasCreatedTraceableConfig = false;
                         Map<String, Object> woInfo = stgWorkOrderDAO.getWoInfoForWoProcessSn(businessUnit,
                                 transTmp.getWorkOrder(), transTmp.getSerialnum(), transTmp.getPartNumber(), partRev);
@@ -4594,11 +4595,11 @@ public class InterfaceToTipQaDataService {
                                         "DOES_CONFIG_EXIST")).intValue() : 0;
                             }
                             if (configExist > 0) {
+                                SnUpperLevel duplicateConfig = itemDAO.getSnUpperLevel(transTmp.getBusinessUnit(),transTmp.getPartNumber(), transTmp.getSerialnum(), true);
                                 agentLog.addNextAgentLog(agentInfo, logId,
                                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format(
-                                                "This serial number <%s> is already part of either an active or " +
-                                                 "inactive Configuration",
-                                                transTmp.getSerialnum()), logs);
+                                                "Duplicate Traceable Configuration exist for Part Number %s, Work Order %s, for Serial Number %s",
+                                                duplicateConfig.getUlPartNumber(),duplicateConfig.getWorkOrder(),duplicateConfig.getUlSerialNumber()), logs);
                                 response = changeStgSerialAssignRStatus(transTmp, logId, agentInfo, logs, false);
                                 continue;
                             }
@@ -6571,8 +6572,7 @@ public class InterfaceToTipQaDataService {
                     } else  if(EnumTypes.RECEIVER_TRANSACTION_TYPE.RETURN_TO_RECEIVING.getValue().equals(stgReceiver.getTransactionType())) {
                         processTransactionTypeReturnToReceiving(stgReceiver, agentInfo, logId, logs);
                     } else {// "RECEIVE" is default
-                        Boolean response = processTransactionTypeReceive(stgReceiver, receiversToAutomate, uniqueIdentifier, interfaceAgentLogDTO, receiverDatesCountMap);
-                        if (response) {
+                        if (processTransactionTypeReceive(stgReceiver, receiversToAutomate, uniqueIdentifier, interfaceAgentLogDTO, receiverDatesCountMap)) {
                             updateTraceableTransactions(stgReceiver, interfaceAgentLogDTO);
                             processSubAgentPoDistribution(stgReceiver, interfaceAgentLogDTO);
                             if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) ||
@@ -6599,6 +6599,15 @@ public class InterfaceToTipQaDataService {
         } finally {
             completeAgentLogForAgent("Receiver", agentRecordProcessCount, interfaceAgentLogDTO);
             processReceiverAutomation(receiversToAutomate, agentInfo, logId);
+        }
+    }
+
+    private void updateReceiptNumInRiRecordFromStgReceiver(StgReceiver stgReceiver, RiRecord riRecord, String mrpType){
+        if(!isNullorEmpty(stgReceiver.getReceiptNum())
+                && (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpType)
+                || EnumTypes.MRP_TYPE.ORACLE.getValue().equals(mrpType))
+        ){
+            riRecord.setReceiptNum(stgReceiver.getReceiptNum());
         }
     }
 
@@ -6786,6 +6795,7 @@ public class InterfaceToTipQaDataService {
                     }
                     riRecord.setLotQty(riLotQty == null ? null : riLotQty.add(lotToAdd));
                     riRecord.setQtyOpen(riRecord.getLotQty());
+                    this.updateReceiptNumInRiRecordFromStgReceiver(stgReceiver, riRecord, agentInfo.getMrpType());
                     receivingDAO.saveRiRecord(riRecord);
                 }
                 tx.commit();
@@ -6837,6 +6847,7 @@ public class InterfaceToTipQaDataService {
             for (RiRecord riRecord : riRecords) {
                 if(riRecordsByReceiverNum.get(riRecord.getReceiverNum()) == null || (riRecordsByReceiverNum.get(riRecord.getReceiverNum()) != null && "W".equals(riRecordsByReceiverNum.get(riRecord.getReceiverNum()).getInspStatus()))) {
                     riRecord.setHostOrderNumber(stgReceiver.getHostOrderNumber());
+                    this.updateReceiptNumInRiRecordFromStgReceiver(stgReceiver, riRecord, agentInfo.getMrpType());
                     session.update(riRecord);
                 }
             }
@@ -7325,6 +7336,7 @@ public class InterfaceToTipQaDataService {
                 }
 
                 try {
+                    this.updateReceiptNumInRiRecordFromStgReceiver(stgReceiver, riRecord, agentInfo.getMrpType());
                     receivingDAO.saveRiRecord(riRecord);
                     populateReceiverCustomData(stgReceiver, riRecord, newRecord, agentInfo);
                 } catch (Exception e) {
@@ -7440,7 +7452,6 @@ public class InterfaceToTipQaDataService {
     }
 
     private void updateTraceableTransactions(StgReceiver receiver, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
-
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
         String businessUnit = agentInfo.getBusinessUnit();
@@ -10480,13 +10491,14 @@ stgSpecificCriteria.getSiteCode() : null,
     }
 
     GtMaster populateGtMasterRecord(StgGageMaster stgGageMaster, GtMaster gtMaster, String loginid,
-                                    Date now, AgentInfoDTO agentInfo) throws Exception {
+                                    Date now, AgentInfoDTO agentInfo, long logId) throws Exception {
         Set<String> names = new HashSet<>();
         names.add("gtMasterPk");
         names.add("toolNum");
         names.add("businessUnit");
         String[] propertiesToIgnore = names.toArray(new String[0]);
-        copyProperties(stgGageMaster, gtMaster, propertiesToIgnore);
+        applyOverwriteSettings(logId, agentInfo, stgGageMaster, gtMaster, false,
+                new HashMap<>(), propertiesToIgnore);
         timeZoneConvertService.convertTimeZoneForGtMaster(gtMaster, getInterfaceTimeZoneId(agentInfo));
         if("D".equals(stgGageMaster.getTransType())) {
             gtMaster.setRStatus("I");
@@ -10508,12 +10520,12 @@ stgSpecificCriteria.getSiteCode() : null,
         return gtMaster;
     }
 
-    GtMaster setGtMasterObject(StgGageMaster stgGageMaster, GtMaster gtMaster, AgentInfoDTO agentInfo) throws Exception {
+    GtMaster setGtMasterObject(StgGageMaster stgGageMaster, GtMaster gtMaster, AgentInfoDTO agentInfo, long logId) throws Exception {
         Long gtMasterPk = gtMaster.getGtMasterPk();
         String loginid = EnumTypes.LOG_MESSAGE.SYSTEM.getValue();
         Date now = dateUtils.getCurrentUTCDate();
         if (gtMasterPk != null && gtMasterPk > 0) {
-            gtMaster = populateGtMasterRecord(stgGageMaster, gtMaster, loginid, now, agentInfo);
+            gtMaster = populateGtMasterRecord(stgGageMaster, gtMaster, loginid, now, agentInfo, logId);
         } else {
             gtMaster = new GtMaster();
             gtMaster = populateNewGtMasterRecord(stgGageMaster, gtMaster, loginid, now, agentInfo);
@@ -10640,14 +10652,14 @@ stgSpecificCriteria.getSiteCode() : null,
         }
     }
 
-    private GtMaster saveGtMaster(StgGageMaster stgGageMaster, AgentInfoDTO agentInfo) throws Exception {
+    private GtMaster saveGtMaster(StgGageMaster stgGageMaster, AgentInfoDTO agentInfo, long logId) throws Exception {
         GtMaster gtMaster = gtMasterDAO.getGtMaster(agentInfo.getBusinessUnit(), stgGageMaster.getToolNum());
         if (gtMaster == null) {
             gtMaster = new GtMaster();
 
         }
         populateOtherRelatedTablesOfGtMaster(stgGageMaster);
-        gtMaster = setGtMasterObject(stgGageMaster, gtMaster, agentInfo);
+        gtMaster = setGtMasterObject(stgGageMaster, gtMaster, agentInfo, logId);
 
         return gtMaster;
     }
@@ -10663,7 +10675,7 @@ stgSpecificCriteria.getSiteCode() : null,
                         logs, logId);
                 return;
             }
-            saveGtMaster(stgGtMaster, agentInfo);
+            saveGtMaster(stgGtMaster, agentInfo, logId);
         } catch (Exception e) {
             errorMessage = processErrorInAgentOperation(e.getMessage(), e, "processStgGageItem", agentInfo, logs,
                     logId);
@@ -11178,13 +11190,46 @@ stgSpecificCriteria.getSiteCode() : null,
 
     private Boolean shouldProcessReceiverRecord(StgReceiver stgReceiver, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs,
                                                 Map<String, Integer> receiverDatesCountMap) throws Exception {
-        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue()) &&
-                (!receiverDatesCountMap.containsKey(stgReceiver.getReceiverNum())  || receiverDatesCountMap.get(stgReceiver.getReceiverNum()) == 0)) {
-            String logtrace = "could not be processed due to missing child records in STG_RECEIVER_DATES";
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                    "Receiver " + stgReceiver.getReceiverNum() + " " + logtrace , logs);
-            throw new AgentInfoException(logtrace);
+        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())) {
+            String logTrace = null;
+            if(!receiverDatesCountMap.containsKey(stgReceiver.getReceiverNum())  || receiverDatesCountMap.get(stgReceiver.getReceiverNum()) == 0) {
+                logTrace = "Receiver " + stgReceiver.getReceiverNum() + " could not be processed due to missing child records in STG_RECEIVER_DATES";
+            } else if(!validateLotQtyForSerializedOrTraceableReceiver(stgReceiver, agentInfo.getBusinessUnit())) {
+                logTrace = "Not all traceable records are available to process the parent, skipping receipt " + stgReceiver.getReceiverNum() + " this run";
+            }
 
+            if(!isNullorEmpty(logTrace)) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logTrace, logs);
+                throw new AgentInfoException(logTrace);
+            }
+        }
+        return true;
+    }
+
+    private boolean validateLotQtyForSerializedOrTraceableReceiver(StgReceiver stgReceiver, String businessUnit) {
+        if(isNull(stgReceiver.getLotQty()) || stgReceiver.getLotQty().compareTo(BigDecimal.ZERO) == 0) {
+            return true;
+        }
+
+        Long receivedQuantity;
+        List<StgSerialNum> stgSerialNums;
+
+        if("T".equals(stgReceiver.getIsSerialized()) || "T".equals(stgReceiver.getIsTraceableControlled())) {
+            stgSerialNums = stgSerialNumDAO.getSerialNumList(stgReceiver.getReceiverNum(), businessUnit);
+            if(isNull(stgSerialNums) || stgSerialNums.isEmpty()) {
+                return false;
+            } else if("T".equals(stgReceiver.getIsSerialized())) {
+                receivedQuantity = stgSerialNums.stream().mapToLong(s -> s.getQuantity().longValue()).sum();
+            } else {
+                receivedQuantity = stgSerialNums.stream()
+                        .filter(s -> !isNullorEmpty(s.getDateCode())
+                                || !isNullorEmpty(s.getLotCode())
+                                || !isNullorEmpty(s.getHeatCode())
+                                || !isNullorEmpty(s.getTraceCode())
+                                || !isNull(s.getShelfLifeExpire()))
+                        .mapToLong(s -> s.getQuantity().longValue()).sum();
+            }
+            return receivedQuantity.equals(stgReceiver.getLotQty().longValue());
         }
         return true;
     }
