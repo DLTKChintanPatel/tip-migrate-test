@@ -282,6 +282,36 @@
                 <comment>Route number of the work order. Will be used to match plan.</comment>
             </column>
         </property>
+        <property name="changeEventParentWorkOrder" type="string">
+            <column length="50" name="CHANGE_EVENT_PARENT_WORK_ORDER">
+                <comment>A parent Work Order whose changes will be updated to current Work Order after change event approval.</comment>
+            </column>
+        </property>
+        <property name="bldInvtAbbrv" type="string">
+            <column name="BLD_INVT_ABBRV" length="20">
+                <comment>This will be populated from interface. Added to incorporate TIPQA_WORK_ORDER_V view</comment>
+            </column>
+        </property>
+        <property name="bldProjAbbvr" type="string">
+            <column name="BLD_PROJ_ABBRV" length="6">
+                <comment>This will be populated from interface. Added to incorporate TIPQA_WORK_ORDER_V view</comment>
+            </column>
+        </property>
+        <property name="sasyInvtAbbrv" type="string">
+            <column name="SASY_INVT_ABBRV" length="20">
+                <comment>This will be populated from interface. Added to incorporate TIPQA_WORK_ORDER_V view</comment>
+            </column>
+        </property>
+        <property name="rmInvtAbbrv" type="string">
+            <column name="RM_INVT_ABBRV" length="20">
+                <comment>This will be populated from interface. Added to incorporate TIPQA_WORK_ORDER_V view</comment>
+            </column>
+        </property>
+        <property name="csInvtAbbrv" type="string">
+            <column name="CS_INVT_ABBRV" length="20">
+                <comment>This will be populated from interface. Added to incorporate TIPQA_WORK_ORDER_V view</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
