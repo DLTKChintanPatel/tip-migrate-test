@@ -20,13 +20,24 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
 import { WoOpStepResultTextDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import NonconformanceService from "../../../nonconformance/nonconformance.service";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
+import { TipAuditTrailComponent } from "../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 
+export type StepOrderStepOrderSubPair = {
+    stepOrder?: number,
+    stepOrderSub?: number
+}
+
+export type WoOpStepRelAuditParam = {
+    workOrder?: string,
+    businessUnit?: string,
+    stepOrderParam?: StepOrderStepOrderSubPair[]
+}
 
 @Component({
     selector: 'work-order-operation-step',
@@ -99,6 +110,11 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.operationFindForm.componentSetter(element);
     }
 
+    auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
+    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
+        this.auditTrailComponent.componentSetter(element);
+    }
+    
     constructor(public woOpStepRelService: WOOpStepRelService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService,
                 public nonconformanceService: NonconformanceService) {
         super("woOpStepRel", domain, tipSharedService);
@@ -1062,5 +1078,35 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         return true;
     }
 
-    
+    showWoOpStepRelAuditTrailWarningModal(): void {
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].SHOW_HISTORY_FOR_SELECTED_ROW, MESSAGE_DIALOG_BOX.YESNOCANCEL).then(response => {
+            if(response == MESSAGE_DIALOG_BOX.YES) {
+                this.loadWoOpStepRelAuditTrailData(true);
+            } else if(response == MESSAGE_DIALOG_BOX.NO) {
+                this.loadWoOpStepRelAuditTrailData(false);
+            } else {
+                return;
+            }
+        });
+    }
+
+    loadWoOpStepRelAuditTrailData(onlySelectedRecord: boolean): void {
+        let stepParams: StepOrderStepOrderSubPair[] = [];
+        this.opStepListGridData.forEach(step => {
+            if(!onlySelectedRecord || (onlySelectedRecord && this.selectedStep.stepOrder == step.stepOrder && this.selectedStep.stepOrderSub == step.stepOrderSub)) {
+                let tempStepParams: StepOrderStepOrderSubPair = {};
+                tempStepParams.stepOrder = step.stepOrder;
+                tempStepParams.stepOrderSub = step.stepOrderSub;
+                stepParams.push(tempStepParams);
+            }
+        });
+        let params: WoOpStepRelAuditParam = {
+            "workOrder":    this.domain.selectedListRow.workOrder,
+            "businessUnit": this.userData.businessUnit,
+            "stepOrderParam":   stepParams
+        }
+        this.auditTrailComponent.loadComponent().then(element => {
+            element.showAuditTrail("WO_OP", JSON.stringify(params), this.domain.selectedListRow.businessUnit);
+        });
+    }
 }
