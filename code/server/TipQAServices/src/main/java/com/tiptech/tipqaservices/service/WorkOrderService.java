@@ -1398,6 +1398,7 @@ public class WorkOrderService {
         memoReq.setBusinessUnit(userInfo.getBusinessUnit());
         response.setText(memoService.getMemoText(memoReq, req.getBusinessUnit()).getText());
         response.setAttachmentGrp(workOrder.getAttachmentGrp());
+        response.setNotesMtsn(workOrder.getWorkOrderNoteMtsn());
 
         return response;
     }
@@ -1413,9 +1414,9 @@ public class WorkOrderService {
         }
         workOrder.setRouteRev(workOrder.getRouteRev() + 1);
         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
-        workOrderDAO.saveGWorkOrders(workOrder);
         long workOrderMtsn = memoService.saveMemo("G", userInfo.getBusinessUnit(), req.getText(), workOrder.getWorkOrderNoteMtsn());
-        workOrderDAO.updateWorkOrderMtsn(req.getWorkOrder(), workOrderMtsn, req.getBusinessUnit());
+        workOrder.setWorkOrderNoteMtsn(workOrderMtsn);
+        workOrderDAO.saveGWorkOrders(workOrder);
         WorkOrderNotesRequestDTO ret = new WorkOrderNotesRequestDTO();
         ret.setWorkOrder(req.getWorkOrder());
         ret.setBusinessUnit(req.getBusinessUnit());

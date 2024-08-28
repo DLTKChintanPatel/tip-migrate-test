@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.FmeAppr;
 import com.tiptech.tipqadatamodel.domain.FmeRecordHist;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlanHist;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtStdUsedHist;
@@ -79,6 +80,8 @@ import org.springframework.stereotype.Service;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -266,6 +269,12 @@ public class AuditTrailService {
         tcmInventoryHistTables.put(TcmInventoryRequalification.class, "tcmInventoryPk");
         addMemoAttach(TcmInventoryRequalification.class.getSimpleName(), "REQUALIFICATION_COMMENTS", "commentMtsn", "attachmentGrp");
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.TCM.toString(), tcmInventoryHistTables);
+
+        //Work Order Audit Trail config
+        Map workOrderHistTables = new LinkedHashMap();
+        workOrderHistTables.put(GWorkOrdersAudit.class, "workOrder");
+        addMemoAttach(GWorkOrdersAudit.class.getSimpleName(), "WORK_ORDER_NOTES", "workOrderNoteMtsn", "attachmentGrp");
+        auditTrailTableByModule.put("G", workOrderHistTables);
     }
     
     private Map<String, List<String>> buildCompositeKeyMap(String compositeKeyFieldName, List<String> compositKeyFieldList) {
@@ -352,6 +361,19 @@ public class AuditTrailService {
                 //Other way of doing the same is to do join with main table of the module
                 long moduleSn = Long.parseLong(moduleParam);
                 criteria.put(auditTrailTables.get(classType), "SRC"+String.valueOf(moduleSn));
+            }else if(auditTrailTables.get(classType).equals("workOrder")) {
+                criteria.put(auditTrailTables.get(classType), moduleParam);
+                List<String> removedColumns = Arrays.asList(
+                        "workOrderNoteMtsn",
+                        "RStatus",
+                        "attachmentGrp",
+                        "approvalMtsn",
+                        "attachGrpAppr"
+                );
+                columnNames = columnNames.stream().
+                        filter(columnName -> ((!removedColumns.contains(columnName.getDataField())))).
+                        collect(Collectors.toList());
+                auditTrailRecord.setColumnNames(columnNames);
             }else{
                 //For rest cases
                 long moduleSn = Long.parseLong(moduleParam);
@@ -360,6 +382,13 @@ public class AuditTrailService {
 
             List<Object> rowData = auditTrailDao.getAuditTrail(classType, criteria, businessUnit,
                     auditTrailTableCompositeKey.get(classType.getSimpleName()));
+            if(auditTrailTables.get(classType).equals("workOrder")){
+                Collections.sort(rowData, new Comparator<Object>() {
+                    public int compare(final Object object1, final Object object2) {
+                        return ((GWorkOrdersAudit)object1).getDateModifiedRouting().after(((GWorkOrdersAudit)object2).getDateModifiedRouting()) ? -1 : 1;
+                    }}
+                );
+            }
             auditTrailRecord.setRowData(rowData);
             //5
             auditTrailRecord.setMemoAttachments(getAllMemoAttach(classType.getSimpleName()));
