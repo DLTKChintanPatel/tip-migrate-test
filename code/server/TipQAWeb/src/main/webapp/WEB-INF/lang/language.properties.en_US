@@ -11918,3 +11918,4 @@ FIND_DM_RECORDS_TO_ASSOCIATE_TO_THE_SUPPLIER=Find DM Records to Associate to the
 DOCUMENT_LIST=Document List
 SUPPLIER_SITE_CODE_NAME = Supplier Site Code
 FIND_SUPPIERS_TO_ASSOCIATE_TO_THE_DM_RECORD = Find Suppliers to Associate to the DM Records
+PLEASE_ENTER_VALID_FIELDS_BEFORE_CONTINUING=Please enter valid %1% before continuing
