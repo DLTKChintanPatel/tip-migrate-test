@@ -11925,4 +11925,4 @@ NEXT_REVISION=Next Revision
 CURRENT_REVISION=Current Revision
 SHOW_HISTORY_FOR_SELECTED_ROW=Show History for only the selected row?
 STEP_ORDER_STEP_ORDER_SUB_AUDIT_TRAIL=Step Order / Sub-Step Order Audit Trail
-G_WORK_ORDERS_AUDIT_TRAIL=Work Order Audit Trail
+GWORKORDERSAUDIT=Work Order Audit Trail
