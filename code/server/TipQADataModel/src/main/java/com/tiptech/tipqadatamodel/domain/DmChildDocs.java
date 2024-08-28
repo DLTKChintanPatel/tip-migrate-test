@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -57,6 +58,20 @@ public class DmChildDocs  extends DomainBase {
        this.reasonModified = reasonModified;
        this.childUseGroup = childUseGroup;
        this.ownedByParent = ownedByParent;
+    }
+
+    public DmChildDocs(Object[] objects) {
+        this.dmChildDocsPk = (objects[0] != null) ? ((BigDecimal)objects[0]).longValue() : 0;
+        this.dmsn = (objects[1] != null) ? ((BigDecimal)objects[1]).longValue() : 0;
+        this.childDmsn = (objects[2] != null) ? ((BigDecimal)objects[2]).longValue() : 0;
+        this.docRev = (String) objects[3];
+        this.childDocRev = (String) objects[4];
+        this.businessUnit = (String) objects[5];
+        this.dateModified = (Date) objects[6];
+        this.whoModified = (String) objects[7];
+        this.reasonModified = (String) objects[8];
+        this.childUseGroup = (objects[9] != null) ? ((BigDecimal)objects[9]).longValue() : 0;
+        this.ownedByParent = (String) objects[10];
     }
    
     public long getDmChildDocsPk() {

@@ -118,8 +118,8 @@ export class SupplierCategoryService {
                     "type": 'required'
                 } ],
                 "editorOptions": {
-                    "min": 0.99,
-                    "max": 9.99
+                    "min": 0.01,
+                    "max": 99.99
                 }
             }
         ];
@@ -153,8 +153,8 @@ export class SupplierCategoryService {
                 } ],
                 "caption":       lang['NC_SCALE_FACTOR'], //'Scale Factor'
                 "editorOptions": {
-                    "min": 0.99,
-                    "max": 9.99
+                    "min": 0.01,
+                    "max": 99.99
                 }
             }
         ];
@@ -191,8 +191,8 @@ export class SupplierCategoryService {
                     "type": 'required'
                 } ],
                 "editorOptions": {
-                    "min": 0.99,
-                    "max": 9.99
+                    "min": 0.01,
+                    "max": 99.99
                 }
             }
         ];

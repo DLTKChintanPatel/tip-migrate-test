@@ -41,6 +41,7 @@ import { TipZoomZoomImageModule } from "../common/tipZoomZoomImage/tipZoomZoomIm
 import { TipSfeMultiOpClockModule } from "../common/tipSfeMultiOpClock/tipSfeMultiOpClock.module";
 import { WorkCenterFindFormModule } from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { ProjectFindFormModule } from "../common/findFormAngular/projectFindForm/projectFindForm.module";
+import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
@@ -83,6 +84,7 @@ import { ProjectFindFormModule } from "../common/findFormAngular/projectFindForm
         TipSfeMultiOpClockModule,
         WorkCenterFindFormModule,
         ProjectFindFormModule,
+        TipAttributeDirectivesModule,
         UIRouterModule.forChild({
             states: [
                 shopFloorExecutionState

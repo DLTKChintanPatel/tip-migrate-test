@@ -127,7 +127,9 @@
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_OF_OPERATION}}" >{{vari[0].DATE_OF_OPERATION}}</label>
                         <tip-date-field  
-                            className="form-control" 
+                            className="form-control"
+                            [elementId]="'traceableElementTransactionsFormViewDateOfOperationElementId'"
+                            [inputId]="'traceableElementTransactionsFormViewDateOfOperationInputId'"
                             type="date" 
                             min="1900-01-01"
                             max="9999-12-31"
@@ -135,8 +137,7 @@
                             [readOnly]="isSfeReadOnly || isTraceElemTransactionsViewOnly()"
                             (onValueChanged)="domain.recordIsEdited()"
                             (onFocusIn)="helpModalListener(vari[0].DATE_OF_OPERATION, 'Date_of_Operation', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:19')"
-                        >
-                        </tip-date-field>
+                        ></tip-date-field>
                     </div>
                 </div>
                 <div class="row" >

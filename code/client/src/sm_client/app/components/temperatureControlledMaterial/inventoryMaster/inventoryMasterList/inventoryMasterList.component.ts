@@ -698,6 +698,9 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                         prevAttachGrp: prevRow.attachmentGrp ?? 0,
                         moduleType:    this.inventoryMassUpdateAttachementComponent.settings.moduleType,
                         businessUnit:  this.inventoryMassUpdateAttachementComponent.settings.businessUnit,
+                        seqSuppNum:    prevRow.inventoryItemNumber,
+                        partAssetNum:  prevRow.partNumber,
+                        attachBarName: "Requal/Mass Update Comments"
                     });
                 }
             }

@@ -52,6 +52,7 @@ import { CorrectiveActionRequestDTO } from "src/sm_client/app/common/dataservice
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { CaLinkedDocumentUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/caLinkedDocumentUpdateRequestDTO.model";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty } from "../../../utils/objectUtils";
 
 export type ChEvaluationDateTypes = "dateActualReturn";
 
@@ -153,6 +154,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
 
     correctiveActionFindFormComponent = new LazyLoadedChildHelper<CorrectiveActionFindFormComponent>();
+    
     @ViewChild(CorrectiveActionFindFormComponent) set correctiveActionFindFormInit(element: CorrectiveActionFindFormComponent) {
         this.correctiveActionFindFormComponent.componentSetter(element);
     }
@@ -506,9 +508,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         if ( this.chRecord.chsn ) {
             this.domain.isChUpdating = true;
             //Lock the record
-            if (this.domain.lockedChsn != this.chRecord.chsn) {
-                super.lockCh(this.chRecord.chsn);
-            }
+            super.lockChRecord(this.chRecord.chsn);
         }
     }
 
@@ -1227,7 +1227,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         })
     }
 
-    saveData ( cleanup?: boolean ) {
+    saveData ( cleanup?: boolean , currentNumber? : number) {
         let self = this;
 
         if ( this.chRecord.chsn && this.chData.chEvaluation.length > 0 ) {
@@ -1251,7 +1251,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 this.updateMemosTextForLetter();
                 return firstValueFrom(this.chEvaluationService.saveChEvaluation( params ))
                     .then( data => {
-                        $log.info( 'Received: ', data );
+                        console.log( 'Received: ', data );
                         let message = data.message;
                         if ( message ) {
                             this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
@@ -1276,8 +1276,22 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                             if ( !self.processClick ) {
                                 self.checkFromState();
                             }
-                            if (this.chEvaluation.complaintValid == "T" && this.isNullOrEmpty(this.chEvaluation.ncsn) && this.chTypeObject.reqNcIfValid == "T" && this.chTypeObject.usingNcTrace == "T") {
-                                self.createNc(self.currentNumber);
+                            let ncsnRecord:any = {};
+                            let chEvaluationTemp:any = {};
+                            if(!isNullOrUndefined(currentNumber) && currentNumber >= 0){
+                                chEvaluationTemp = this.getChEvaluation(currentNumber);
+                            }else if(isNullOrUndefined(currentNumber)){
+                                chEvaluationTemp = this.chEvaluation;
+                            }
+                            if(this.serialAssignGridData.length > 0){
+                                ncsnRecord = this.serialAssignGridData.find(obj => obj.chLetter == chEvaluationTemp.chLetter);
+                            }
+                            if (chEvaluationTemp.complaintValid == "T" && !isNullOrUndefined(ncsnRecord) && isNullOrEmpty(ncsnRecord.ncsn) && this.chTypeObject.reqNcIfValid == "T" && this.chTypeObject.usingNcTrace == "T" ) {
+                                if(!isNullOrUndefined(currentNumber) && currentNumber >= 0){
+                                    self.createNc(currentNumber);
+                                }else{
+                                    self.createNc(self.currentNumber);
+                                }   
                             }
                             this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
                         }
@@ -1552,7 +1566,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         }
     }
 
-    setActiveRecord ( index: number ): void {
+    setActiveRecord ( index: number, previousIndex?: number ): void {
         this.currentNumber = index;
         this.userClickedOkayForChDescWarning = [];
 
@@ -1565,7 +1579,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         } else {
             // this.saveDataWhenNavigateLatters().then(data => {
             //this.validateChEvaluationData( () => {
-            this.saveData().then( () => {
+            this.saveData(false, previousIndex).then( () => {
                 this.chEvaluation = this.getChEvaluation( index );
                 this.loadCustomElementsData(this.chEvaluation.chLetter);
                 // this.checkModifyChEvaluation();    //TODO - Need to implement
@@ -1581,9 +1595,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         if ( this.currentNumber <= 0 ) {
             return;
         }
-
         let index = this.currentNumber - 1;
-        this.setActiveRecord( index );
+        this.setActiveRecord( index, this.currentNumber );
     }
 
     clickNext (): void {
@@ -1592,7 +1605,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             return;
         }
         let index = this.currentNumber + 1;
-        this.setActiveRecord( index );
+        this.setActiveRecord( index, this.currentNumber );
     }
 
     clickFirst (): void {
@@ -1600,8 +1613,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         if ( this.currentNumber <= 0 ) {
             return;
         }
-
-        this.setActiveRecord( 0 );
+        this.setActiveRecord( 0 , this.currentNumber);
     }
 
     clickLast (): void {
@@ -1609,9 +1621,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         if ( this.currentNumber < 0 || this.currentNumber == 701 || this.currentNumber == this.getNumberFromLetter( this.letterHighest ) ) {
             return;
         }
-
         let index = this.getNumberFromLetter( this.letterHighest );
-        this.setActiveRecord( index );
+        this.setActiveRecord( index , this.currentNumber);  
     }
 
     allowPrev(): boolean {
@@ -2422,6 +2433,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                         attachmentGrp: savedLine.attachmentGrp ?? 0,
                         moduleType:    commentAttachment.settings.moduleType,
                         businessUnit:  commentAttachment.settings.businessUnit,
+                        seqSuppNum:    savedLine.chsn?.toString(),
+                        attachBarName: "Evaluation Comments"
                     });
                 }
             };

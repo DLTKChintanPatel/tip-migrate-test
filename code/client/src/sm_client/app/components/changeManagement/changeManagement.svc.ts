@@ -18,6 +18,9 @@ import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/s
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 import { Observable } from "rxjs";
 import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
+import { CmCreateOrUpdateResponseDTO } from "../../common/dataservice/dto/cmCreateOrUpdateResponseDTO.model";
+import { CmProcessToNextStatusRequestDTO } from "../../common/dataservice/dto/CmProcessToNextStatusRequestDTO.model";
+import { ApprovalGroupRequestDTO } from "../../common/dataservice/dto/approvalGroupRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -97,7 +100,7 @@ export class ChangeManagementService {
         return this.angularDataService.deleteCm(params).pipe(map(result => result.body));
     }
 
-    saveOrUpdateCmRecord(params: CmCreateOrUpdateRequestDTO) {
+    saveOrUpdateCmRecord(params: CmCreateOrUpdateRequestDTO): Observable<CmCreateOrUpdateResponseDTO> {
         return this.angularDataService.saveOrUpdateCmRecord(params).pipe(map(result => result.body));
     }
 
@@ -132,5 +135,63 @@ s
     updateRecordLockWithNewSession(request: RecordLockingRequestDTO) {
         return this.angularDataService.updateRecordLockWithNewSession(request).pipe(map(result => result.body));
     }
+
+    getNextStatusAssignTo(request: CmProcessToNextStatusRequestDTO) {
+        return this.angularDataService.getNextStatusAssignToCm(request).pipe(map(response => response.body));
+    }
+
+    checkApprForceLoginId(request: ApprovalGroupRequestDTO) {
+        return this.angularDataService.checkApprForceLoginId(request).pipe(map(response => response.body));
+    }
+
+    getLoginIdGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "dataType":  'string',
+                "caption":   lang["APPROVAL_GROUP"],
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "dataType":  'string',
+                "caption":   lang["LOGIN_ID"],
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "dataType":  'string',
+                "caption":   lang["FIRST_NAME"],
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "dataType":  'string',
+                "caption":   lang["LAST_NAME"],
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "dataType":  'string',
+                "caption":   lang["BUSINESS_UNIT"],
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'string',
+                "caption":   lang["DATE_MODIFIED"],
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "dataType":  'string',
+                "caption":   lang["WHO_MODIFIED"],
+            }
+
+        ];
+        return columns;
+    }
+
 }
 

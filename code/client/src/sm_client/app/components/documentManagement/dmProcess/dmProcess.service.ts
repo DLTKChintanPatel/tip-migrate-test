@@ -25,6 +25,7 @@ import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { Observable } from "rxjs";
 import { ValidationAssignToDataResponseDTO } from "src/sm_client/app/common/dataservice/dto/validationAssignToDataResponseDTO.model";
 import { DmDocumentNextStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentNextStatusResponseDTO.model";
+import { DmDcoumentManagementResponseDTO } from "src/sm_client/app/common/dataservice/dto/dmDcoumentManagementResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -41,7 +42,7 @@ export class DmProcessService {
         return this.angularDataService.getDmTypeDocumentList(request).pipe(map(result => result.body));
     }
 
-    saveOrUpdateDmDocument(request: DmDocumentManagementRequestDTO) {
+    saveOrUpdateDmDocument(request: DmDocumentManagementRequestDTO): Observable<DmDcoumentManagementResponseDTO> {
         return this.angularDataService.saveOrUpdateDmDocument(request).pipe(map(result => result.body));
     }
 

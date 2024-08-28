@@ -47,33 +47,12 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
         this.gridContainer = 'gridContainer';
         this.purchaseReceiptsGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PURCHASE_RECEIPT_GENERIC_NAME;
         let self = this;
-        this.purchasingDetailService.getPurchasingDetailReceipts(this.purchasingDetailService.origPoLine).subscribe((data) => {
-            let message = data.message;
-            if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
-                } else {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                }
-                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-               
-            }else{
-                this.purchasingDetailService.currentPOLine.receipts = data.receipts;
-                this.receiptsList = data.receipts;
-                
-            }
-        });
-
-
+        this.getRecieptData();
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
             self.vari = self.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, 'PO_RECORD_CHANGED', () => {
-            this.receiptsList = this.purchasingDetailService.currentPOLine.receipts;
-            let dataGrid = this.dataGrid.getGridInstance();
-            if (dataGrid) {
-                dataGrid.refresh();
-            }
+            this.getRecieptData();
         });
     }
 
@@ -106,5 +85,24 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    getRecieptData(){
+        this.purchasingDetailService.getPurchasingDetailReceipts(this.purchasingDetailService.origPoLine).subscribe((data) => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                }
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+               
+            }else{
+                this.purchasingDetailService.currentPOLine.receipts = data.receipts;
+                this.receiptsList = data.receipts;
+                
+            }
+        });
     }
 }

@@ -28,6 +28,7 @@ import { GetDefaultCritRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { RiUpdateDefaultCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riUpdateDefaultCritRequestDTO.model';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'ri-default-criteria',
@@ -962,7 +963,11 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
         });
         this.instAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrp;
-        this.dmTemplateToolBar.settings.attachmentGrp = this.domain.critRecord.attachmentGrpTemplate;
+        this.dmTemplateToolBar.settings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
+        this.instAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+            this.critRecord.critCode, "Criteria Instructions", null);
+        this.dmTemplateToolBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+            this.critRecord.critCode, "DM Template Toolbar", null);
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

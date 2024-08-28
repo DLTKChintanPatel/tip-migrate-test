@@ -18,6 +18,7 @@ type NameValue = {
 export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
   @Input() vari: any;
   @Input() attachments: ExtendedTipAttachment[]
+  @Input() uniqueId: string;
   @Output() onOpen = new EventEmitter<any>()
   @Output() downloadAttachment = new EventEmitter<ExtendedTipAttachment>()
 

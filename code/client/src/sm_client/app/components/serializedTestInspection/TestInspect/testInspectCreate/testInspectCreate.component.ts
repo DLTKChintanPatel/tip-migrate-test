@@ -60,6 +60,7 @@ import { NcTypeSetupHistoryModule } from "../../../nonconformance/ncAdministrati
 import { GDefectCodes } from "src/sm_client/app/common/dataservice/domain/gDefectCodes.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'test-inspect-create',
@@ -2987,6 +2988,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     updateDmWhereUsedList(): void {
         this.resultAttachmentComponent.settings.prevAttachGrp = this.resultAttachmentComponent.settings.attachmentGrp;
         this.resultAttachmentComponent.settings.attachmentGrp = this.dataObject.resultAttachmentGrp;
+        this.resultAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.dataObject.partNumber,
+            null, "Test & Insp Result Comments", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.resultAttachmentComponent]);
     }
 

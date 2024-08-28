@@ -2632,7 +2632,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.append(" FAX, ");
         sql.append(" WWW, ");
         sql.append(" PURCHASING_SITE_FLAG, ");
-        sql.append(" END_DATE_ACTIVE FROM ");
+        sql.append(" END_DATE_ACTIVE, ");
+        sql.append(" V_NAME_2 FROM ");
         sql.append(viewName);
         sql.append(" WHERE ( UPPER(ORG_ID) IN :operatingUnits OR  UPPER(ORG_ID) is NULL ) ");
         sql.append(" AND (LAST_UPDATE_DATE > :lastRan ) ");
@@ -2714,6 +2715,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     vendorSites.setPhone((String) queryResult[16]);
                     vendorSites.setFax((String) queryResult[17]);
                     vendorSites.setWww((String) queryResult[18]);
+                    vendorSites.setVName2((String) queryResult[21]);
                     vendorSites.setUseForReports("F");
                     vendorSites.setHostSiteId(vendorSiteId.toString());
 
@@ -4093,7 +4095,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
 
                     if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
-                        Boolean viewVersionMatchDeletionView = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, deletionViewName);
+                        Boolean viewVersionMatchDeletionView = isViewVersionMatch(sessionFactoryORA, deletionViewName, lastRan, agentInfo, manifestViewVersion);
                         if (!viewVersionMatchDeletionView) {
                             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing agent Warning: " + deletionViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
                         }
@@ -6026,7 +6028,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     private void logExceptionForAgent(Exception ex, String functionName, InterfaceAgentLogDTO logDTO) throws Exception {
         String stackTrace =  AgentUtil.getStackTraceMessage(ex);
         String errorMessage = functionName + " Exception: " + ex.getMessage();
-        agentLog.addNextAgentLog(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logDTO.getLogs(), stackTrace);
+        if (stackTrace != null && stackTrace.contains("ORA-01652")) {
+            errorMessage = functionName + " Error: " +
+                    "The operation cannot be completed due to insufficient space in the TEMP tablespace. " +
+                    "This may happen when the system performs large data processing or sorting operations.                            " +
+                    "Please contact the database administrator (DBA) for assistance.";
+            agentLog.addNextAgentLogSplittingLogTrace(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage, logDTO.getLogs());
+        } else {
+            agentLog.addNextAgentLog(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logDTO.getLogs(), stackTrace);
+        }
         handleAgentNotifications(errorMessage, null, logDTO.getAgentNotifications(), false);
         logger.error(errorMessage, ex);
     }

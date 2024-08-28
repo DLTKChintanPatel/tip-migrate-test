@@ -1066,6 +1066,46 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
+    public SpecificInstructionQueryResponseDTO getSpecificInstructionList ( SFEInstructionDataRequestDTO request, List<String> businessUnits ) {
+        SpecificInstructionQueryResponseDTO response = new SpecificInstructionQueryResponseDTO();
+
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnSpecInstructions> criteria = builder.createQuery(SnSpecInstructions.class);
+        Root<SnSpecInstructions> root = criteria.from(SnSpecInstructions.class);
+
+        List<Predicate> predicates = buildPredicatesForSpecInstQuery(builder, root, request, businessUnits);
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<SnSpecInstructions> snSpecInstructionsList = session.createQuery(criteria).getResultList();
+
+        List<SnSpecInstructions> specificInstructions = new ArrayList<SnSpecInstructions>();
+        Map<String, List<SnSpecInstructions>> specInstsByBusinessUnit = snSpecInstructionsList.stream().collect( Collectors.groupingBy( SnSpecInstructions::getBusinessUnit ) );
+
+        for ( Map.Entry snSpec : specInstsByBusinessUnit.entrySet() ) {
+            List<SnSpecInstructions> snSpecList = (List<SnSpecInstructions>) snSpec.getValue();
+            Map<Long, List<SnSpecInstructions>> specInstsBySn = snSpecList.stream().collect( Collectors.groupingBy( SnSpecInstructions::getSpecInstSn ) );
+            for ( Map.Entry sn : specInstsBySn.entrySet() ) {
+                List<SnSpecInstructions> snSpecBySnList = (List<SnSpecInstructions>) sn.getValue();
+                Optional<SnSpecInstructions> snSpecInst = snSpecBySnList.stream().collect( Collectors.maxBy( Comparator.comparing( SnSpecInstructions::getSpecInstRev ) ) );
+
+                if ( snSpecInst.isPresent() ) {
+                    specificInstructions.add( snSpecInst.get() );
+                }
+            }
+        }
+
+        List<SnSpecInstructions> tempResponse = specificInstructions;
+        specificInstructions = new ArrayList<>();
+        for ( SnSpecInstructions item : tempResponse ) {
+            if ( item.getRStatus().equals( request.getrStatus() ) ) {
+                specificInstructions.add( item );
+            }
+        }
+
+        response.setSpecificInstructionList(specificInstructions);
+        return response;
+    }
+
     private void updateCriteriaForSpecificInstructions(List<QueryCondition> conditions,
                                                        List<GroupQueryCondition> groupQueryConditionList,
                                                        SFEInstructionDataRequestDTO req, List<String> businessUnits,

@@ -18,6 +18,7 @@ import { DefectLocationFindFormComponent } from "../../common/findFormAngular/de
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import BaseComponentController from "../../baseComponent.controller";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 
 @Component({
@@ -901,7 +902,9 @@ export default class IpDefaultCriteria extends BaseComponentController implement
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
         });
         this.instructionAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrp;
+        this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.critRecord.critCode, "Criteria Instructions", null);
         this.dmTemplateAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
+        this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.critRecord.critCode, "DM Template Toolbar", null);
         this.visibleAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrpViewable;
         TipAttachmentBarComponent.updateDmWhereUsedList(this.ipDefaultCriteriaDomain.allAttachmentBarComponents);
     }

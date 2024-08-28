@@ -24,6 +24,7 @@ import { GItemMaster } from '../../common/dataservice/domain/gItemMaster.model';
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
+import { firstValueFrom } from '../../utils/observableUtils';
 
 
 @Component({
@@ -511,11 +512,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.angularDataService.getWorkinstructionListForWorkOrder( params ).pipe(map(res => res.body))
             .subscribe( data => {
                 $log.info( 'workInstruction: ', data );
-                if ( data.data.message ) {
+                if ( data.message ) {
                     this.warningMessage = data.data.message;
                     showModal( '#generalWorkInstructionWarningModal' );
                 } else {
-                    this.domain.workInstructions.specificInstructionList = data.data.specInstructionList;
+                    this.domain.workInstructions.specificInstructionList = data.specInstructionList;
                 }
             } );
     }
@@ -579,15 +580,48 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         this.handleUpdatedWorkOrders(data.approvedWorkOrders);
                         lodash.merge(this.domain.workInstructions.selectedWo, data.workOrder);
                         this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
-                        this.getWoStepRelation(this.domain.workInstructions.selectedWo);
+                        this.getWoStepRelation(this.domain.workInstructions.selectedWo, true);
                         this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
                         this.setHeader();
                         this.domain.screenIsViewOnly = false;
-                        this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.uiRouter.globals.current.name, {}, { "reload": this.tipSharedService.uiRouter.globals.current.name });
+                        if(this.domain.workInstructions.specificInstructionsIndex !== null){
+                            this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex];
+                            this.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(this.domain.workInstructions.specificInstructions);
+                        }
+                        this.getInstructionText().then(()=>{
+                            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.uiRouter.globals.current.name, {}, { "reload": this.tipSharedService.uiRouter.globals.current.name });
+                        });
                     }
                 });
             }
         });
+    }
+
+    getInstructionText() {
+        if (this.domain.workInstructions.specificInstructions && this.domain.workInstructions.specificInstructions.specInstMtsn) {
+            let memoTextReqDto = {
+                "moduleType":   "SN",
+                "rStatus":      "A",
+                "mtsn":         this.domain.workInstructions.specificInstructions.specInstMtsn,
+                "businessUnit": this.domain.workInstructions.specificInstructions.businessUnit
+            };
+
+            if (memoTextReqDto.mtsn && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+                return firstValueFrom(this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body))).then(data => {
+                        if (data && !this.isNullOrEmpty(data.memoHtml)) {
+                            this.domain.workInstructions.recordEdited = false;
+                            data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
+                            this.domain.workInstructions.specificInstructionsText = data.memoHtml;
+                            this.domain.workInstructions.specificInstructionsHeaderText = lodash.cloneDeep(this.domain.workInstructions.specificInstructionsText);
+                        }
+                    });
+            } else {
+                this.domain.workInstructions.recordEdited = false;
+                this.domain.workInstructions.specificInstructionsText = "";
+                this.domain.workInstructions.specificInstructionsHeaderText = "";
+                return Promise.resolve();
+            }
+        }
     }
 
     initChangeEvent() {
@@ -604,7 +638,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 } else {
                     this.domain.workInstructions.selectedWo = data.workOrder;
                     this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
-                    this.getWoStepRelation(this.domain.workInstructions.selectedWo);
+                    this.getWoStepRelation(this.domain.workInstructions.selectedWo, true);
                     this.setHeader();
                     this.domain.screenIsViewOnly = false;
                     if (this.tipSharedService.uiRouter.globals.current.name.includes("workorderstepspecificinstructionsdata")) {

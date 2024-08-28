@@ -187,7 +187,7 @@
                     <button class="btn btn-md btn-sm btn-primary" style="width:98px" (click)="createTimeStamp()" [disabled]="recordIsViewOnly || inspectionViewOnly">
                         {{vari[0].TIMESTAMP}}</button>
                     <button class="btn btn-md btn-sm btn-primary" [disabled]="domain.shopDataDisabled || inspectionViewOnly" (click)="shopData()">{{vari[0].RECORD_TOOLS}}</button>
-                    <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" [hidden]="hideDateCodeEntry" [disabled]="!isSerialized" data-target="#dateCodeEntry" (click)="openDateCodeEntry()">{{vari[0].DATE_LOT_HEAT_CODE_ENTRY}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" [hidden]="hideDateCodeEntry" [disabled]="!isSerialized || inspectionViewOnly" data-target="#dateCodeEntry" (click)="openDateCodeEntry()">{{vari[0].DATE_LOT_HEAT_CODE_ENTRY}}</button>
                 </div>
             </div>
             <!-- Custom Popup -->
@@ -372,7 +372,7 @@
             <div class="row margin-btn-rows">
                 <div class="col-sm-12">
                     <label for="txtToolNumber">{{vari[0].TOOL_NUMBER}}</label>
-                    <input type="text" class="" style="width: 400px" id="txtToolNumber" [(ngModel)]="toolNumEntry.toolNum" [disabled]="toolNumEntry.toolBeingValidated || recordIsViewOnly" capitalize="true" name="txtToolNumber" autocomplete="off">
+                    <input type="text" class="form-control" style="width: 400px" id="txtToolNumber" [(ngModel)]="toolNumEntry.toolNum" [disabled]="toolNumEntry.toolBeingValidated || recordIsViewOnly" capitalize="true" name="txtToolNumber" autocomplete="off">
                     <button type="button" class="btn btn-sm btn-primary" (click)="addTool()" [disabled]="recordIsViewOnly || domain.sfeViewOnly">Add</button>
                 </div>
             </div>
@@ -521,7 +521,7 @@
                 <div class="row">
                     <div class="col-sm-7">
                         <label for="txtPartNumber">{{vari[0].COMPONENT_PART_NUMBER}}:</label>
-                        <input type="text" class="" id="txtPartNumber" [(ngModel)]="BOMPartNumber" readonly capitalize="true" name="txtPartNumber" name="txtPartNumber" autocomplete="off">
+                        <input type="text" class="form-control" id="txtPartNumber" [(ngModel)]="BOMPartNumber" readonly capitalize="true" name="txtPartNumber" name="txtPartNumber" autocomplete="off">
                     </div>
                     <div class="col-sm-5">
                         <button type="button" class="btn input-sm" id="cancel" [ngClass]="{true: 'btn-primary', false: 'btn-default'}" (click)="clickCancelBOMRef()">
@@ -584,7 +584,7 @@
                 <div class="row">
                     <div class="col-sm-7">
                         <label for="”txtulPartRev">{{vari[0].UPPER_LEVEL_PART_REVISION}}:</label>
-                        <input type="text" class="" id="”txtulPartRev" maxlength = "20" [(ngModel)]="BOMulPartRev" readonly capitalize="true" name="”txtulPartRev" autocomplete="off">
+                        <input type="text" class="form-control" id="”txtulPartRev" maxlength = "20" [(ngModel)]="BOMulPartRev" readonly capitalize="true" name="”txtulPartRev" autocomplete="off">
                     </div>
                     <div class="col-sm-5">
                         <button type="button" class="btn input-sm" id="cancel" [ngClass]="{true: 'btn-primary', false: 'btn-default'}" (click)="clickCancelBOMRevision()">
