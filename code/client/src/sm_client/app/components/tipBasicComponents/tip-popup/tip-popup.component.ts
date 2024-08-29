@@ -38,6 +38,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     isRequired: boolean;
     dataEdited: boolean;
 
+
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     additionalParams: any;
     moduleSn: any;
@@ -140,6 +141,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.isPreview = params.isPreview;
         this.isRequired = params.isRequired;
         this.additionalParams = params.additionalParams;
+        
         this.buildPopupView();
         this.currentPopupInfo = this.popupView.find((element) => element.popupId === this.popupId);
         this.getPopupData().then(() => {
@@ -147,6 +149,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         });
         setTimeout(() => {
             showModal('#tipPopupModal');
+            if (this.additionalParams && this.additionalParams.modalWidth) {
+                document.getElementById("tipPopupModalDialog").style.width = this.additionalParams.modalWidth;
+            } else {
+                document.getElementById("tipPopupModalDialog").style.width = "1000px";
+            }
         }, 0);
     }
 

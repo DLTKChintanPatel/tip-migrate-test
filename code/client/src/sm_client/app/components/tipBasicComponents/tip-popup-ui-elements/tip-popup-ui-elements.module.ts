@@ -7,6 +7,7 @@ import { TipQaUiLabelModule } from "../tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label
 import { TipDateFieldModule } from "../tip-date-field/tip-date-field.module";
 import { BrowserModule } from "@angular/platform-browser";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipQaUiDropDownModule } from "../tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.module";
 
 @NgModule({
     imports: [
@@ -17,6 +18,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         TipQaUiLabelModule,
         TipDateFieldModule,
         TipAttributeDirectivesModule,
+        TipQaUiDropDownModule,
     ],
     declarations: [ TipPopupUiElements ],
     exports: [
