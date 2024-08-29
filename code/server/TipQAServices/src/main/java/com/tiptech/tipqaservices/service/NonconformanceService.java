@@ -9847,4 +9847,51 @@ public class NonconformanceService {
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcCaPopupList());
         return new BaseDTO();
     }
+
+    public TipPopupRequestResponseDTO getNcPopupData(TipPopupRequestDTO request) {
+        List<NcPopup> ncPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcPopup.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        String history = null;
+        if (!ListUtils.isListNullOrEmpty(ncPopupList)) {
+            for (NcPopup ncPopup : ncPopupList) {
+                if (isNullorEmpty(ncPopup.getHistory())) {
+                    if (isNullorEmpty(history)) {
+                        history = calculateNcPopupHistory(request.getModuleSn(), request.getBusinessUnit());
+                    }
+                    ncPopup.setHistory(history);
+                }
+            }
+        } else if (!request.isFromReport()) {
+            NcPopup ncPopup = new NcPopup();
+            ncPopup.setNcLetter(request.getLetter());
+            ncPopup.setBusinessUnit(request.getBusinessUnit());
+            ncPopup.setRStatus("A");
+            ncPopup.setNcsn(request.getModuleSn());
+            ncPopup.setUnitNmbr("F");
+            ncPopup.setSerialNmbr("F");
+            ncPopup.setCostPlus("F");
+            ncPopup.setInspComp("F");
+            ncPopup.setHistory(calculateNcPopupHistory(request.getModuleSn(), request.getBusinessUnit()));
+            ncPopupList.add(ncPopup);
+        }
+        response.setNcPopupList(ncPopupList);
+        return response;
+    }
+
+    private String calculateNcPopupHistory(long moduleSn, String businessUnit) {
+        Nonconform ncRecord = nonconformanceDAO.getNonconformance(moduleSn, businessUnit);
+        NcTypeExtDTO ncType = ncTypeDAO.getNcTypeExtDTO(ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
+        if (ncType.getHistoryDuration() > 0L && !isNullorEmpty(ncRecord.getNcPn())) {
+            return nonconformanceDAO.getNcCountCreatedBeforeDate(ncType.getHistoryDuration(), ncRecord.getNcPn(), businessUnit,
+                    ncRecord.getNcsn());
+        }
+        return "0";
+    }
+
+    public BaseDTO saveNcPopupData(TipPopupRequestResponseDTO request) {
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcPopupList());
+        return new BaseDTO();
+    }
 }

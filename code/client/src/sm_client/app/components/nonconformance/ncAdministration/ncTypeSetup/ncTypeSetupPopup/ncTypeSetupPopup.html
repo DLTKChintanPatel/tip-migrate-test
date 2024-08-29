@@ -13,26 +13,35 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <label>{{ vari[0].PREDISPOSITION }}</label>
+            <label>{{ vari[0].CREATE_PREDISPOSITION }}</label>
         </div>
         <div class="col-md-3">
             <select id='ncTypeSetupPopupDropdown1' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typePrePopup"(ngModelChange)="popupModified()"
-            (focus)="helpModalListener(vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" >
+            (focus)="helpModalListener(vari[0].CREATE_PREDISPOSITION, 'CREATE_PREDISPOSITION', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" >
             <option *ngFor="let option of popupListforWPD" [ngValue]="option.dllFormSn">{{option.formDesc}}</option>
             </select>
         </div>
         <div class="col-md-2">
             <button id='ncPopUpButton1' class="btn btn-primary btn-md" type="button" name="button"
-                *ngIf="domain.ncType.typePrePopup"
+                [disabled]="!domain.ncType.typePrePopup"
                 (click)="clickPreviewPopUp(domain.ncType.typePrePopup, domain.ncType.frcCmpltPrePop)">{{vari[0].PREVIEW}}</button>
+            
         </div>
-        <div class="col-md-2">
-            <input id='ncTypeSetupPopup1' type="checkbox" [(ngModel)]="domain.ncType.frcCmpltPrePop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typePrePopup == 0" (ngModelChange)="dataModified()"
-            (focus)="helpModalListener(vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" (focus)="helpModalListener(vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
+        <div class="col-md-2" style="position: relative; right: 15px">
+            <div class="col-md-12">
+                <input id='ncTypeSetupPopup11' type="checkbox" [(ngModel)]="domain.ncType.frcCmpltNewPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typePrePopup == 0" (ngModelChange)="dataModified()"
+                (focus)="helpModalListener(vari[0].CREATE_PREDISPOSITION, 'CREATE_PREDISPOSITION', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" (focus)="helpModalListener(vari[0].CREATE_PREDISPOSITION, 'CREATE_PREDISPOSITION', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
+                <label>{{ vari[0].CREATE }}</label>     
+            </div> 
+            <div class="col-md-12">
+                <input id='ncTypeSetupPopup1' type="checkbox" [(ngModel)]="domain.ncType.frcCmpltPrePop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typePrePopup == 0" (ngModelChange)="dataModified()"
+                (focus)="helpModalListener(vari[0].CREATE_PREDISPOSITION, 'CREATE_PREDISPOSITION', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" (focus)="helpModalListener(vari[0].CREATE_PREDISPOSITION, 'CREATE_PREDISPOSITION', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
+                <label>{{ vari[0].PREDISPOSITION }}</label>
+            </div>
         </div>
         <div class="col-md-2">
             <input id='ncTypeSetupPopup2' type="checkbox" [(ngModel)]="domain.ncType.frcDsplyPrePop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typePrePopup == 0" (ngModelChange)="dataModified()"
-            (focus)="helpModalListener(vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
+            (focus)="helpModalListener(vari[0].CREATE_PREDISPOSITION, 'CREATE_PREDISPOSITION', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
         </div>
         <div class="col-md-1">
             <input id='ncTypeSetupPopup7' type="checkbox" [(ngModel)]="domain.ncType.printPrePop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typePrePopup == 0" (ngModelChange)="dataModified()">
@@ -50,7 +59,7 @@
         </div>
         <div class="col-md-2">
             <button id='ncPopUpButton2' class="btn btn-primary btn-md" type="button" name="button"
-                *ngIf="domain.ncType.typeDisPopup"
+                [disabled]="!domain.ncType.typeDisPopup"
                 (click)="clickPreviewPopUp(domain.ncType.typeDisPopup, domain.ncType.frcCmpltDisPop)">{{vari[0].PREVIEW}}</button>
         </div>
         <div class="col-md-2">
@@ -76,7 +85,7 @@
         </div>
         <div class="col-md-2">
             <button id='ncPopUpButton4' class="btn btn-primary btn-md" type="button" name="button"
-                *ngIf="domain.ncType.typeCaPopup"
+                [disabled]="!domain.ncType.typeCaPopup"
                 (click)="clickPreviewPopUp(domain.ncType.typeCaPopup, domain.ncType.frcCmpltCaPop)">{{vari[0].PREVIEW}}</button>
         </div>
         <div class="col-md-2">
@@ -101,7 +110,7 @@
         </div>
         <div class="col-md-2">
             <button id='ncPopUpButton4' class="btn btn-primary btn-md" type="button" name="button"
-                *ngIf="domain.ncType.typeClsPopup"
+                [disabled]="!domain.ncType.typeClsPopup"
                 (click)="clickPreviewPopUp(domain.ncType.typeClsPopup, domain.ncType.frcCmpltClsPop)">{{vari[0].PREVIEW}}</button>
         </div>
         <div class="col-md-2">
@@ -115,6 +124,17 @@
         <div class="col-md-1">
             <input id='ncTypeSetupPopup10' type="checkbox" [(ngModel)]="domain.ncType.printClsPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeClsPopup == 0" (ngModelChange)="dataModified()">
         </div>
+    </div>
+    <div class="col-md-6 form-inline" style="float:right;text-align:right">
+        <div>
+            <label class="col-sm-7">{{ vari[0].NUMBER_OF_MONTHS_USED_IN_HISTORY }}</label>
+        </div>
+        <div>
+            <input id="ncTypeSetupPopup12" class="form-control col-sm-5" type="text" validate-number maxlength="9" min="0" 
+                max="999999999" [(ngModel)]="domain.ncType.historyDuration"
+                (ngModelChange)="dataModified()"/>
+        </div>
+    
     </div>
 </div>
 
