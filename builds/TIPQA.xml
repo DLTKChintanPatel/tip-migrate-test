@@ -4445,36 +4445,10 @@ No will abort this installation process.</text>
         <parameterGroup>
             <name>doNotUseLocalSystem</name>
             <title>Configure Windows Service</title>
-            <explanation>Note: Valid Service Account is Required</explanation>
+            <explanation>Note: Valid Service Account is Required. In case of Domain Account add your Account Name as: DomainName\AccountName or AccountName@Domain.com. In case of Local Account only provide Account Name</explanation>
             <value>1</value>
             <default></default>
             <parameterList>
-                <choiceParameter>
-                    <name>accountType</name>
-                    <title>Choose Account Type</title>
-                    <description></description>
-                    <explanation>Select your Service Account Type</explanation>
-                    <value></value>
-                    <default></default>
-                    <allowEmptyValue>0</allowEmptyValue>
-                    <displayType>radiobuttons</displayType>
-                    <ordering>default</ordering>
-                    <width>20</width>
-                    <optionList>
-                        <option>
-                            <description></description>
-                            <image></image>
-                            <text>Domain Account</text>
-                            <value>domain</value>
-                        </option>
-                        <option>
-                            <description></description>
-                            <image></image>
-                            <text>Local Account</text>
-                            <value>local</value>
-                        </option>
-                    </optionList>
-                </choiceParameter>
                 <stringParameter>
                     <name>serviceUsername</name>
                     <description>Service Account Username</description>
@@ -4504,33 +4478,17 @@ No will abort this installation process.</text>
                 </compareValues>
             </ruleList>
             <validationActionList>
-                <if>
-                    <actionList>
-                        <runProgram>
-                            <customErrorMessage>The Service Username or Password was incorrect. Please enter again. </customErrorMessage>
-                            <program>net</program>
-                            <programArguments>use \\${domainName} /user:${serviceUsername} "${servicePassword.password}"</programArguments>
-                            <runAs>administrator</runAs>
-                            <wrapInScript>1</wrapInScript>
-                        </runProgram>
-                    </actionList>
-                    <conditionRuleList>
-                        <compareText>
-                            <logic>equals</logic>
-                            <text>domain</text>
-                            <value>${accountType}</value>
-                        </compareText>
-                    </conditionRuleList>
-                    <elseActionList>
-                        <runProgram>
-                            <customErrorMessage>The Service Username or Password was incorrect. Please enter again. </customErrorMessage>
-                            <program>net</program>
-                            <programArguments>use \\${computerName} /user:${serviceUsername} "${servicePassword.password}"</programArguments>
-                            <runAs>administrator</runAs>
-                            <wrapInScript>1</wrapInScript>
-                        </runProgram>
-                    </elseActionList>
-                </if>
+                <throwError>
+                    <text>Unknown Error</text>
+                    <ruleList>
+                        <userTest>
+                            <logic>valid_password</logic>
+                            <negate>1</negate>
+                            <password>${servicePassword}</password>
+                            <username>${serviceUsername}</username>
+                        </userTest>
+                    </ruleList>
+                </throwError>
             </validationActionList>
         </parameterGroup>
         <booleanParameter>
