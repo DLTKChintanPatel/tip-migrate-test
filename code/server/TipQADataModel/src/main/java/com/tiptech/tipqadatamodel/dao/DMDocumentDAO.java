@@ -25,7 +25,8 @@ import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.domain.DmWhereUsed;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
-import com.tiptech.tipqadatamodel.domain.GProgramCodeRel;
+import com.tiptech.tipqadatamodel.domain.GDmItemMasterRel;
+import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -3439,5 +3440,81 @@ public class DMDocumentDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "moduleType", req.getModuleType()));
         conditions.add(new QueryCondition(ConditionType.EQ, "seqSuppNum", req.getPrevSeqSuppNum()));
         return queryList(DmWhereUsed.class, conditions, session);
+    }
+
+    public List<GDmItemMasterRel> getDmItemMasterRelByPn(String partNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        return queryList(GDmItemMasterRel.class, conditions, session);
+    }
+
+    public List<GDmVendorRel> getDmVendorRelByPn(Long dmsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        return queryList(GDmVendorRel.class, conditions, session);
+    }
+
+    public List<Long> getDmToSkipRemovingSupplierSiteCodeAssociation(String supplier, String siteCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder();
+
+        sql.append("WITH FilteredParts AS (\n");
+        sql.append("    SELECT DISTINCT PART_NUMBER \n");
+        sql.append("    FROM SR_PART_NUMBER_STATUS\n");
+        sql.append("    WHERE SUPPLIER_NUMBER = :supplier\n");
+        sql.append("    AND SITE_CODE = :siteCode\n");
+        sql.append("    AND BUSINESS_UNIT = :businessUnit\n");
+        sql.append("    AND SUPPLIER_STATUS <> 'D'\n");
+        sql.append(")\n");
+        sql.append("SELECT DISTINCT vr.DMSN\n");
+        sql.append("FROM G_DM_VENDOR_REL vr\n");
+        sql.append("INNER JOIN G_DM_ITEM_MASTER_REL mr ON vr.DMSN = mr.DMSN AND vr.BUSINESS_UNIT = mr.BUSINESS_UNIT\n");
+        sql.append("WHERE mr.PART_NUMBER IN (SELECT PART_NUMBER FROM FilteredParts)\n");
+        sql.append("AND vr.SUPPLIER = :supplier\n");
+        sql.append("AND vr.SITE_CODE = :siteCode\n");
+        sql.append("AND vr.BUSINESS_UNIT = :businessUnit\n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("supplier", supplier);
+        query.setParameter("siteCode", siteCode);
+        query.setParameter("businessUnit", businessUnit);
+
+        return query.list();
+    }
+
+    public void removeSupplierSiteCodeAssociationFromDocument(List<Long> dmListToSkip, String supplier, String siteCode, String partNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder();
+
+        if(dmListToSkip.isEmpty()) {
+            dmListToSkip.add(-1L);
+        }
+
+        sql.append("DELETE FROM G_Dm_Vendor_Rel\n");
+        sql.append("WHERE G_DM_VENDOR_REL_PK IN (\n");
+        sql.append("    SELECT vr.G_DM_VENDOR_REL_PK\n");
+        sql.append("    FROM G_Dm_Vendor_Rel vr\n");
+        sql.append("    INNER JOIN G_DM_ITEM_MASTER_REL mr on vr.DMSN = mr.DMSN and vr.BUSINESS_UNIT = mr.BUSINESS_UNIT\n");
+        sql.append("    INNER JOIN DM_DOCUMENT dd ON vr.DMSN = dd.DMSN AND vr.DMSN_BUSINESS_UNIT = dd.BUSINESS_UNIT\n");
+        sql.append("    WHERE vr.DMSN NOT IN (:dmListToSkip)\n");
+        sql.append("    AND mr.PART_NUMBER = :partNumber\n");
+        sql.append("    AND vr.SUPPLIER = :supplier\n");
+        sql.append("    AND vr.SITE_CODE = :siteCode\n");
+        sql.append("    AND vr.BUSINESS_UNIT = :businessUnit\n");
+        sql.append("    AND (dd.DM_STATUS <> 'VD' AND dd.DM_STATUS <> 'OBS')\n");
+        sql.append(")\n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("dmListToSkip", dmListToSkip);
+        query.setParameter("supplier", supplier);
+        query.setParameter("siteCode", siteCode);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("businessUnit", businessUnit);
+
+        query.executeUpdate();
     }
 }

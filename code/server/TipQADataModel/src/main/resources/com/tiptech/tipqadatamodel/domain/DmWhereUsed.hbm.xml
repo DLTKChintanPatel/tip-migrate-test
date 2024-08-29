@@ -27,7 +27,9 @@
             </column>
         </property>
         <property name="moduleType" type="string">
-            <column length="10" name="MODULE_CODE" not-null="true"/>
+            <column length="10" name="MODULE_CODE" not-null="true">
+                <comment>Module Code of the related attachment bar, found in the TipAttachmentSettings.</comment>
+            </column>
         </property>
         <property name="dateRevised" type="timestamp">
             <column length="7" name="DATE_REVISED" not-null="true"/>
@@ -80,6 +82,11 @@
         <property name="originatingBusinessUnit" type="string">
             <column name="ORIGINATING_BUSINESS_UNIT" length="3">
                 <comment>DM record's Business Unit</comment>
+            </column>
+        </property>
+        <property name="whereUsedModule" type="string">
+            <column length="10" name="WHERE_USED_MODULE">
+                <comment>The original module where the attachment bar is located.</comment>
             </column>
         </property>
     </class>
