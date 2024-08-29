@@ -59,10 +59,10 @@
             <button id='auditProcessButton17' class="btn btn-primary btn-md" type="button" name="button" (click)="clickInitiate()">{{vari[0].INITIATE}}</button>
         </div>
         <div class="div-display-inline" [hidden]="!viewReassignButton()">
-            <button id='auditProcessButton18' class="btn btn-primary btn-md" type="button" name="button" (click)="clickReassign()">{{vari[0].REASSIGN}}</button>
+            <button id='auditProcessButton18' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isAuditApproved()" (click)="clickReassign()">{{vari[0].REASSIGN}}</button>
         </div>
         <div class="div-display-inline" [hidden]="!viewReverseButton()">
-                <button id='auditProcessButton19' class="btn btn-primary btn-md" type="button" name="button" (click)="clickReverse()">{{vari[0].REVERSE}}</button>
+                <button id='auditProcessButton19' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isAuditApproved()" (click)="clickReverse()">{{vari[0].REVERSE}}</button>
         </div>
         <div class="div-display-inline" [hidden]="!viewGenerateCAButton()">
             <button id='auditProcessButton20' class="btn btn-primary btn-md" type="button" name="button" (click)="clickGenerateCA()">{{vari[0].GENERATE_CA}}</button>

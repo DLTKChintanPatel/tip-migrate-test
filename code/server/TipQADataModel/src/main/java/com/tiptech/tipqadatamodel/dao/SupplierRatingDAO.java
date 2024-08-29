@@ -496,10 +496,10 @@ public class SupplierRatingDAO {
         return queryResult;
     }
 
-     public List<SRVendorRateQmDTO> getSupplierRatingForReport(String businessUnit, String supplierNumber) {
+     public List<SRVendorRateQmDTO> getSupplierRatingForReport(String businessUnit, String supplierNumber, String siteCode) {
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("select " +
+        sql.append("SELECT " +
                 "R.V_NUMBER,\n" +
                 "R.R_YR,\n" +
                 "R.R_MNT,\n" +
@@ -549,14 +549,27 @@ public class SupplierRatingDAO {
                 "R.SR_CATEGORY,\n" +
                 "R.SR_CATEGORY_REV,\n" +
                 "R.SITE_CODE,\n" +
-                "R.SR_VENDOR_RATE_PK" +
-                " ,nc_overall_lots,nc_overall_pieces,nc_overall_final,ca_task_plan_late_action,po_qty_ordered,po_qty_received\n"
-                + " po_qty_outstanding,po_qty_early,po_qty_late,po_percent_outstanding,po_percent_early,po_percent_late,po_delivery "
-                + " from  SR_VENDOR_RATE R LEFT JOIN SR_VENDOR_RATE_QM qm ON (R.V_NUMBER = qm.V_NUMBER)\n"
-                + "  AND (R.BUSINESS_UNIT = qm.BUSINESS_UNIT) and (R.SITE_CODE=qm.SITE_CODE) and (R.R_MNT =qm.R_MNT) and (R.R_YR=qm.R_YR),"
-                + " G_VENDOR V where R.V_NUMBER = V.V_NUMBER and R.BUSINESS_UNIT = V.BUSINESS_UNIT and R.R_YR = V.RATEYEAR\n"
-                + " and R.R_MNT = V.RATEMONTH and R.ACTIVITY = V.ACTIVITY   and R.V_NUMBER = :SUPPLIER and R.BUSINESS_UNIT =:BUSINESS_UNIT and R.SITE_CODE = (select SITE_CODE from G_VENDOR_SITES\n"
-                + "  where V_NUMBER = :SUPPLIER and BUSINESS_UNIT = :BUSINESS_UNIT  and USE_FOR_REPORTS = 'T' )");
+                "R.SR_VENDOR_RATE_PK," +
+                "NC_OVERALL_LOTS," +
+                "NC_OVERALL_PIECES," +
+                "NC_OVERALL_FINAL," +
+                "CA_TASK_PLAN_LATE_ACTION," +
+                "PO_QTY_ORDERED," +
+                "PO_QTY_RECEIVED,\n" +
+                "PO_QTY_OUTSTANDING,\n" +
+                "PO_QTY_EARLY,\n" +
+                "PO_QTY_LATE,\n" +
+                "PO_PERCENT_OUTSTANDING,\n" +
+                "PO_PERCENT_EARLY,\n" +
+                "PO_PERCENT_LATE,\n" +
+                "PO_DELIVERY\n" +
+                "FROM SR_VENDOR_RATE R\n" +
+                "LEFT OUTER JOIN SR_VENDOR_RATE_ACTIVITY VRA ON (VRA.RATE_FK = SR_VENDOR_RATE_PK) \n" +
+                "       AND (VRA.RATING_TYPE = 'S') \n" +
+                "LEFT OUTER JOIN SR_VENDOR_RATE_QM VRM ON (VRM.RATE_FK = SR_VENDOR_RATE_PK) \n" +
+                "       AND (VRM.RATING_TYPE = 'S') \n" +
+                "WHERE (R.BUSINESS_UNIT = :BUSINESS_UNIT) AND (R.V_NUMBER = :SUPPLIER) AND (R.SITE_CODE = :SITE_CODE) \n" +
+                "ORDER BY R.R_YR DESC, R.R_MNT DESC");
 
         List<SRVendorRateQmDTO> result = new ArrayList<>();
 
@@ -566,6 +579,8 @@ public class SupplierRatingDAO {
         query.setParameter("SUPPLIER", supplierNumber);
 
         query.setParameter("BUSINESS_UNIT", businessUnit);
+
+        query.setParameter("SITE_CODE", siteCode);
 
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {

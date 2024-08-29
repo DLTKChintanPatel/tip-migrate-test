@@ -3475,7 +3475,7 @@ public class AuditService {
            } else {
                amResult.setInstAttachmentGrp(0L);
            }
-
+           amResult.setProcessCode(specificCrit.getProcessCode());
            amResult.setAttachmentGrpTemplate(specificCrit.getAttachmentGrpTemplate());
            response.add(amResult);
        }

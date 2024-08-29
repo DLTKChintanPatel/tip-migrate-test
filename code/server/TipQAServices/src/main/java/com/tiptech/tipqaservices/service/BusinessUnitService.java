@@ -767,7 +767,10 @@ public class BusinessUnitService {
     }
     
     private void handleSamplingDefaultData(GBusinessUnit businessUnit, Session session) throws SQLException,Exception{
-        this.handleSamplePlanDefaultData(businessUnit, session);
+        if(businessUnit.getBusinessUnit().equalsIgnoreCase(businessUnit.getParentBu())) {
+            // since we are now allowing MBU data to flow down to CBU, do not create the default records for CBU
+            this.handleSamplePlanDefaultData(businessUnit, session);
+        }
         businessUnitHelperDao.insertDefaultSampleLevels(session, businessUnit.getBusinessUnit());
         businessUnitHelperDao.insertDefaultStandardDeviation(session, businessUnit.getBusinessUnit());
         businessUnitHelperDao.insertDefault1916AQLSample(session, businessUnit.getBusinessUnit());
