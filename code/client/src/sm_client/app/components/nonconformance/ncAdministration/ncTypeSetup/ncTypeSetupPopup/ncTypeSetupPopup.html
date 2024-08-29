@@ -23,7 +23,7 @@
         </div>
         <div class="col-md-2">
             <button id='ncPopUpButton1' class="btn btn-primary btn-md" type="button" name="button"
-                *ngIf="domain.ncType.typePrePopup"
+                [disabled]="!domain.ncType.typePrePopup"
                 (click)="clickPreviewPopUp(domain.ncType.typePrePopup, domain.ncType.frcCmpltPrePop)">{{vari[0].PREVIEW}}</button>
             
         </div>
@@ -59,7 +59,7 @@
         </div>
         <div class="col-md-2">
             <button id='ncPopUpButton2' class="btn btn-primary btn-md" type="button" name="button"
-                *ngIf="domain.ncType.typeDisPopup"
+                [disabled]="!domain.ncType.typeDisPopup"
                 (click)="clickPreviewPopUp(domain.ncType.typeDisPopup, domain.ncType.frcCmpltDisPop)">{{vari[0].PREVIEW}}</button>
         </div>
         <div class="col-md-2">
@@ -85,7 +85,7 @@
         </div>
         <div class="col-md-2">
             <button id='ncPopUpButton4' class="btn btn-primary btn-md" type="button" name="button"
-                *ngIf="domain.ncType.typeCaPopup"
+                [disabled]="!domain.ncType.typeCaPopup"
                 (click)="clickPreviewPopUp(domain.ncType.typeCaPopup, domain.ncType.frcCmpltCaPop)">{{vari[0].PREVIEW}}</button>
         </div>
         <div class="col-md-2">
@@ -110,7 +110,7 @@
         </div>
         <div class="col-md-2">
             <button id='ncPopUpButton4' class="btn btn-primary btn-md" type="button" name="button"
-                *ngIf="domain.ncType.typeClsPopup"
+                [disabled]="!domain.ncType.typeClsPopup"
                 (click)="clickPreviewPopUp(domain.ncType.typeClsPopup, domain.ncType.frcCmpltClsPop)">{{vari[0].PREVIEW}}</button>
         </div>
         <div class="col-md-2">
