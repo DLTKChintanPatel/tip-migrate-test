@@ -147,6 +147,7 @@ export type TipQaUiElement = {
     businessUnit?: string;
     defaultValue?: any;
     defaultValue2?: any;
+    iconPosition?: string;
     selectList?: QueryChoiceDTO[];
     ngClickEvent?: TipQaUiEvent;
     ngEnterEvent?: TipQaUiEvent;

@@ -35,8 +35,8 @@
 				[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" 
 				name="{{element.id}}" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" [attr.list]="element.id+'MRUList'"/>
 			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent($event, element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" ><i class="glyphicon glyphicon-info-sign"></i></span>
-			<span class="col-sm-1 tip-pop-up-icon-position-1" (click)="!element.isReadOnly && element.ngClickEvent && element.ngClickEvent && element.ngClickEvent && element.ngClickEvent($event, element)" 
-				(mousedown)="!element.isReadOnly && element.ngMouseDownEvent && element.ngMouseDownEvent($event, element)"
+			<span class="col-sm-1 {{element.iconPosition}}" (click)="!element.isReadOnly && element.ngClickEvent && element.ngClickEvent && element.ngClickEvent && element.ngClickEvent($event, element)" 	
+			(mousedown)="!element.isReadOnly && element.ngMouseDownEvent && element.ngMouseDownEvent($event, element)"
 				*ngIf="element.showSearch === undefined || element.showSearch === null || element.showSearch" 
 				style="pointer-events: auto;cursor:pointer;">
 				<i class="fa fa-ellipsis-v"></i></span>
@@ -126,6 +126,23 @@
 			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
 			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" [disabled]="element.isReadOnly"/>
+	</div>
+</div>
+
+<div *ngIf="element.elementType == 'tippopupdropdown'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}">
+	<div class="{{element.cssClassLabel}}">
+		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+	</div>
+	<div>
+		<select id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]" class="{{element.cssClass}}" 
+		[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
+		(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
+		[disabled]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"  
+		(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
+			<option *ngFor="let temp of getDropDownList()" [value]="checkifFieldIsNullOrUndefined(temp.id) ? temp: temp.id"  [hidden]="temp.isItemDeleted">
+				{{checkifFieldIsNullOrUndefined(temp.name) ? temp: temp.name}}
+			</option>
+	</select>
 	</div>
 </div>
 
