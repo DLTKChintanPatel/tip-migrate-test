@@ -1313,15 +1313,6 @@ public class NonconformanceReportService {
                 if(shouldIncludeNcPredispPopup2) {
                     List<NcPopup> ncPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue()
                             ,ncRecord.getNcsn(), ncLine.getNcLetter(), true)).getNcPopupList();
-                    List<NcCaPopupPrintReportDTO> ncCaPopupPrintList = new ArrayList<>();
-//                for (NcCaPopup ncCaPopup : ncCaPopupList) {
-//                    NcCaPopupPrintReportDTO ncCaPopupPrint = new NcCaPopupPrintReportDTO();
-//                    BeanUtils.copyProperties(ncCaPopup, ncCaPopupPrint, new String[]{"qaSupvrDate", "mfgPurchDate"});
-//                    ncCaPopupPrint.setMfgPurchDate(formatDateToString(dateUtils.convertToBuTimeZone(ncCaPopup.getMfgPurchDate(), buTimeZoneId)));
-//                    ncCaPopupPrint.setQaSupvrDate(formatDateToString(dateUtils.convertToBuTimeZone(ncCaPopup.getQaSupvrDate(), buTimeZoneId)));
-//                    ncCaPopupPrintList.add(ncCaPopupPrint);
-//                    letter.setNcCaPopupDataList(ncCaPopupPrintList);
-//                }
                     letter.setNcPredispPopup2List(ncPopupList);
                 }
             }
