@@ -3734,12 +3734,12 @@ public class ManufacturingPlanService {
         if (processToWaiting && "T".equals(planningApprovalType.getActivateParallelEmail())) {
             for (GPlanAppr appr: gPlanApprovalList) {
                 if (appr.getTransactionCompleted() == null) {
-                    notificationTemplateService.writeEmailRecordForWorkOrder(gWorkOrders, manufacturingPlanDTO, planningApprovalType.getMfgPlanNotiTemplt(), appr.getApprovedBy(), true);
+                    notificationTemplateService.writeEmailRecordForWorkOrder(gWorkOrders, manufacturingPlanDTO, planningApprovalType.getWorkOrderNotiTemplt(), appr.getApprovedBy(), true);
                 }
             }
         } else if("F".equals(planningApprovalType.getActivateParallelEmail())){
             String apprGrp = getNextOpenApprovalGroup(gPlanApprovalList);
-            notificationTemplateService.writeEmailRecordForWorkOrder(gWorkOrders, manufacturingPlanDTO, planningApprovalType.getMfgPlanNotiTemplt(), apprGrp, true);
+            notificationTemplateService.writeEmailRecordForWorkOrder(gWorkOrders, manufacturingPlanDTO, planningApprovalType.getWorkOrderNotiTemplt(), apprGrp, true);
         }
     }
 

@@ -769,7 +769,7 @@ public class NotificationTemplateService {
                 emailOptions = agentInfo.getAgentOptions().tEmailOptions;
             }
             GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
-                    templateDescription, "PLAN_APPR_TYPE_MFG", businessUnitList);
+                    templateDescription, "PLAN_APPR_TYPE_WO", businessUnitList);
             GNotificationTemplate notificationTemplate = new GNotificationTemplate();
             if (notificationTemplateDb != null) {
                 BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
@@ -778,7 +778,7 @@ public class NotificationTemplateService {
                 notificationTemplate.setContent("");
                 notificationTemplate.setContentText("");
                 notificationTemplate.setFromEmail("SMTP_USERNAME");
-                notificationTemplate.setModuleType("PLAN_APPR_TYPE_MFG");
+                notificationTemplate.setModuleType("PLAN_APPR_TYPE_WO");
                 notificationTemplate.setSubject("TIPQA Alert");
                 notificationTemplate.setDescription("Template Not Found");
             }
