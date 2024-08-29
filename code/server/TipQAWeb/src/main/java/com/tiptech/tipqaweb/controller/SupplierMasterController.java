@@ -114,7 +114,7 @@ import com.tiptech.tipqaservices.service.SupplierPartCertificationsService;
 import com.tiptech.tipqaservices.service.SupplierSiteMigrationService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -133,7 +133,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;

@@ -18,19 +18,13 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.*;
+import jakarta.persistence.criteria.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -109,7 +103,7 @@ public class ToolDAO extends BaseDAO {
     public List<GtMaster> getTestStationTools(String testStation, String businessUnit, String toolType, String stockRoom) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder();
-        sql.append("SELECT * \n");
+        sql.append("SELECT GT_MASTER.* \n");
         sql.append("FROM GT_MASTER \n");
         sql.append("WHERE TOOL_NUM IN (SELECT SUB_TOOL_NUM FROM GT_TST_STATION WHERE BUSINESS_UNIT = :bu AND TOOL_NUM = :testStation) \n");
         sql.append("AND BUSINESS_UNIT = :bu \n");

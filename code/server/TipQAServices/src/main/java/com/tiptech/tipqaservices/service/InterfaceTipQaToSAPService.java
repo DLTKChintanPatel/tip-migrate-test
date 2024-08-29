@@ -641,7 +641,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 responseStatus = "C";
             }
         } catch (HttpStatusCodeException ex) {
-            HttpStatus statusCode = ex.getStatusCode();
+            HttpStatus statusCode = (HttpStatus) ex.getStatusCode();
             if (isConnectionErrorStatusCode(statusCode)) {
                 responseStatus = "N";
                 errorMessage = EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg();
