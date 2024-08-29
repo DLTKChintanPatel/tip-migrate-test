@@ -86,7 +86,7 @@ public class AgentStatusDAO {
             return true;
         } else {
             sb = new StringBuilder(200);
-            sb.append(" SELECT * \n" +
+            sb.append(" SELECT G_AGENT_SERVERS.* \n" +
                     "FROM G_AGENT_SERVERS\n" +
                     "WHERE UPPER(AGENT_SERVER) = :agentServer AND AGENT_SERVERS_PK =\n" +
                     "  (SELECT AGENT_SERVERS_PK\n" +
