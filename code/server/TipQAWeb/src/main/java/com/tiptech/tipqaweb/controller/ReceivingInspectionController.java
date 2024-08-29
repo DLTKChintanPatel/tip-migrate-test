@@ -1970,5 +1970,26 @@ public class ReceivingInspectionController {
         }
         return response;
     }
+
+    @RequestMapping(value = "ri/validateInitialization", method = RequestMethod.PUT)
+    public BaseDTO validateInitialization(@RequestBody RICriteriaRequestDTO req) {
+        BaseDTO response = new BaseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
+        try {
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = receivingInspectionService.validateInitialization(req);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception ex) {
+            String message = StringUtils.isNotBlank(ex.getMessage()) ? ex.getMessage() : ex.getClass().getName();
+            logger.error(message, ex);
+            response.setMessage(message);
+        }
+        return response;
+    }
 }
 
