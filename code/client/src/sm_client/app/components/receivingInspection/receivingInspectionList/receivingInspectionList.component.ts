@@ -564,6 +564,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 if (gridDoubleClick(e)) {
                     this.doubleClicked = true;
                     this.domain.modifiedRiIdentRec = {};
+                    this.domain.modifiedRiIdentRec.riRecord = {};
                     this.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
                 } else {
                     this.domain.currentSelectedRI = e.data ?? {};
