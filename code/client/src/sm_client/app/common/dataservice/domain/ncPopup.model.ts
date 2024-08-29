@@ -23,7 +23,7 @@ export interface NcPopup extends DomainBase {
     partTime?: string;
     serialNmbr?: string;
     unitNmbr?: string;
-    RStatus?: string;
+    rStatus?: string;
     expire?: string;
     refDoc?: string;
     custom1?: string;
