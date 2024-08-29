@@ -7,7 +7,7 @@
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import java.sql.Clob;
 import java.util.ArrayList;
@@ -231,7 +231,7 @@ public final class StringHelper {
     }
     
     public static String toInitialCaps(String aValue) {
-        return org.apache.commons.lang.WordUtils.capitalizeFully(aValue);
+        return org.apache.commons.lang3.text.WordUtils.capitalizeFully(aValue);
     }
     
     public static String formatAppliesTo(String aModule) {

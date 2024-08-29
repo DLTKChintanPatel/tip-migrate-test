@@ -21,25 +21,21 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerInProcessInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerTransactionSequencesDTO;
 import com.tiptech.tipqadatamodel.util.*;
-import org.apache.commons.lang.StringUtils;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.util.Strings;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.text.DateFormat;
@@ -151,7 +147,7 @@ public class WorkOrderDAO extends BaseDAO {
 
     public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(Session session, String workOrder, String businessUnit, Long routeRev, boolean ignoreAltOperationFilter) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("select * from G_WORK_ORDER_OPERATION_STEPS op ");
+        sql.append("select op.* from G_WORK_ORDER_OPERATION_STEPS op ");
         sql.append("where STEP_SN in (select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos");
         sql.append(" where (WORK_ORDER = :WORK_ORDER)");
         if (!ignoreAltOperationFilter) {
@@ -175,7 +171,7 @@ public class WorkOrderDAO extends BaseDAO {
 
     public List<GWorkOrderOperationSteps> getOldGWorkOrderOperationSteps(Session session, String workOrder, String businessUnit, long changeEventNum) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("select * from G_WORK_ORDER_OPERATION_STEPS op ");
+        sql.append("select op.* from G_WORK_ORDER_OPERATION_STEPS op ");
         sql.append("where STEP_SN in (select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos");
         sql.append(" where (WORK_ORDER = :WORK_ORDER)");
         sql.append(" and ((ALT_OPERATION IS NULL) or (ALT_OPERATION in ('N', '')))");
@@ -199,7 +195,7 @@ public class WorkOrderDAO extends BaseDAO {
 
     public List<GWoOpStepSerialRel> getWoOpStepSerialRelList(Long minStepSn, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("select * from G_WO_OP_STEP_SERIAL_REL ");
+        sql.append("select G_WO_OP_STEP_SERIAL_REL.* from G_WO_OP_STEP_SERIAL_REL ");
         sql.append("where OP_MIN_STEP_SN =:minStepSn ");
         sql.append(" and BUSINESS_UNIT = :businessUnit ");
 
@@ -216,7 +212,7 @@ public class WorkOrderDAO extends BaseDAO {
     public List<GWorkOrderOperationSteps> getGWorkOrderOperationStepsAtChange(Session session, String workOrder, String businessUnit, long changeEventNum) {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("select * from G_WORK_ORDER_OPERATION_STEPS op ");
+        sql.append("select op.* from G_WORK_ORDER_OPERATION_STEPS op ");
         sql.append("where WORK_ORDER = :WORK_ORDER \n");
         sql.append("and ((ALT_OPERATION IS NULL) or (ALT_OPERATION in ('N', ''))) \n");
         sql.append("and BUSINESS_UNIT = :BUSINESS_UNIT \n");
@@ -235,7 +231,7 @@ public class WorkOrderDAO extends BaseDAO {
     public List<GWorkOrderOperationSteps> getGWorkOrderOperationStepsPerChange(String workOrder, String businessUnit, long changeEventNum) {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("select * from G_WORK_ORDER_OPERATION_STEPS op ");
+        sql.append("select op.* from G_WORK_ORDER_OPERATION_STEPS op ");
         sql.append("where STEP_SN in (select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos");
         sql.append(" where (WORK_ORDER = :WORK_ORDER)");
         sql.append(" and ((ALT_OPERATION IS NULL) or (ALT_OPERATION in ('N', '')))");
@@ -276,7 +272,7 @@ public class WorkOrderDAO extends BaseDAO {
     public List<GWorkOrderOperationSteps> getHandheldWOOperationAndStepOrderSub(String workOrder, String businessUnit, long stepOrder) {
         StringBuilder sql = new StringBuilder(2048);
         //sql.append("select WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, ROUTE_REV ");
-        sql.append("select * ");
+        sql.append("select W.* ");
         sql.append("from G_WORK_ORDER_OPERATION_STEPS W ");
         sql.append("where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT  and STEP_ORDER = :stepOrder ");
         sql.append(" and R_STATUS = :R_STATUS and ROUTE_REV = ");
@@ -719,7 +715,7 @@ public class WorkOrderDAO extends BaseDAO {
     public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(String workOrder, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         //sql.append("select WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, ROUTE_REV ");
-        sql.append("select * ");
+        sql.append("select W.* ");
         sql.append("from G_WORK_ORDER_OPERATION_STEPS W ");
         sql.append("where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT ");
         sql.append(" and R_STATUS = :R_STATUS and ROUTE_REV = ");
@@ -2735,7 +2731,7 @@ public class WorkOrderDAO extends BaseDAO {
 
         StringBuilder sb = new StringBuilder(2048);
 
-        sb.append("SELECT * ");
+        sb.append("SELECT SN_TRANS_CURR.* ");
         sb.append("FROM SN_TRANS_CURR \n ");
         sb.append(" WHERE WORK_ORDER = :workOrder \n ");
         sb.append(" AND BUSINESS_UNIT = :businessUnit \n ");
@@ -2770,7 +2766,7 @@ public class WorkOrderDAO extends BaseDAO {
 
         StringBuilder sb = new StringBuilder(2048);
 
-        sb.append("SELECT * ");
+        sb.append("SELECT SN_BOM_LOWER.* ");
         sb.append("FROM SN_BOM_LOWER \n ");
         sb.append(" WHERE     (BUSINESS_UNIT = :businessUnit) \n ");
         sb.append(" AND LL_ULSN IN \n ");
@@ -3744,7 +3740,7 @@ public class WorkOrderDAO extends BaseDAO {
 
     public List<GWorkOrderOperationSteps> getGWorkOrderOperationStepsByWorkOrderStepOrder(String workOrder, Long stepOrder, String businessUnit, Long routeRev) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("select * from G_WORK_ORDER_OPERATION_STEPS op ");
+        sql.append("select op.* from G_WORK_ORDER_OPERATION_STEPS op ");
         sql.append("where STEP_SN in (select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos");
         sql.append(" where (WORK_ORDER = :WORK_ORDER)");
         sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
@@ -3768,7 +3764,7 @@ public class WorkOrderDAO extends BaseDAO {
     public List<GWorkOrderOperationSteps> getGWorkOrderOperationStepsWithoutAlternateCheck(String workOrder, String businessUnit, Long routeRev) {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("select * from G_WORK_ORDER_OPERATION_STEPS op ");
+        sql.append("select op.* from G_WORK_ORDER_OPERATION_STEPS op ");
         sql.append("where STEP_SN in (select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos");
         sql.append(" where (WORK_ORDER = :WORK_ORDER)");
         sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
@@ -3790,7 +3786,7 @@ public class WorkOrderDAO extends BaseDAO {
     public GWorkOrderOperationSteps getLatestWorkOrderOperationStepBySnsnAndBu(long snsn, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         
-        sql.append("SELECT * \n");
+        sql.append("SELECT gwoos4.* \n");
         sql.append("FROM G_WORK_ORDER_OPERATION_STEPS gwoos4 \n");
         sql.append("WHERE gwoos4.BUSINESS_UNIT = :businessUnit \n");
         sql.append("AND gwoos4.STEP_SN = ( \n");
@@ -3999,7 +3995,7 @@ public class WorkOrderDAO extends BaseDAO {
 
     public List<GWorkOrderOperationSteps> getGWorkOrderOperationStepsAtChangeEventNum(Session session, String workOrder, String businessUnit, long changeEventNum) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * \n");
+        sql.append(" SELECT x.* \n");
         sql.append(" FROM \n");
         sql.append(" 	G_WORK_ORDER_OPERATION_STEPS x \n");
         sql.append(" WHERE \n");
