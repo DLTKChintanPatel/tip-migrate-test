@@ -11944,3 +11944,4 @@ NC_BAR_CODE=NC Bar-Code
 RESP_QC=Responsible QC
 OPTIONAL_1=Optional 1
 OPTIONAL_2=Optional 2
+AT_LEAST_ONE_FEILD_REQ_FOR_POPUP= ~ = At least one field required for pop up to be complete
