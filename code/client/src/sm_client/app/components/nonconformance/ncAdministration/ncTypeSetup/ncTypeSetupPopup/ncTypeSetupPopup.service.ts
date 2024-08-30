@@ -22,7 +22,8 @@ export class NcTypeSetupPopupService {
         TIP_POPUP_IDS.NC_COST_POPUP,
         TIP_POPUP_IDS.TRCABLE_SUBCOM_INFO_POPUP,
         TIP_POPUP_IDS.NC_5_WHY_POPUP,
-        TIP_POPUP_IDS.NC_PREDISP_POPUP_2
+        TIP_POPUP_IDS.NC_PREDISP_POPUP_2, 
+        TIP_POPUP_IDS.NC_PREDISP_POPUP_1,
       ]
     }
 }
