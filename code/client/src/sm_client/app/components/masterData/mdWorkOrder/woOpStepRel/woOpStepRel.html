@@ -27,13 +27,13 @@
                 <button id='woOpStepRelButton2' class="btn btn-md btn-primary" [disabled]="opRecordedEdited == true || isApplied == true || domain.active == false || domain.screenIsViewOnly == true || viewOnly" (click)="applyRequest()">{{vari[0].APPLY}}</button>
 				<button id='woOpStepRelButton3' class="btn" attr.title="{{vari[0].NEW}}" 
                     [disabled]="domain.selectedListRow.planNumber != 0 || opRecordedEdited == true
-                        || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnly || viewOnly || this.auditTrailRouteRev != this.domain.selectedListRow.routeRev" 
+                        || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnly || viewOnly || auditTrailRouteRev != domain.selectedListRow.routeRev" 
                     (click)="addStepRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button id='woOpStepRelButton4' class="btn" attr.title="{{vari[0].DELETE}}" 
                     [disabled]="domain.selectedListRow.planNumber != 0 || opRecordedEdited == true || !selectedStep 
-                        || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnly || viewOnly || this.auditTrailRouteRev != this.domain.selectedListRow.routeRev"
+                        || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnly || viewOnly || auditTrailRouteRev != domain.selectedListRow.routeRev"
                     (click)="deleteStepRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
@@ -45,7 +45,7 @@
                     (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button id='woOpStepRelButton12' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showWoOpStepRelAuditTrailWarningModal()" [disabled]="this.opStepListGridData.length == 0">
+                <button id='woOpStepRelButton12' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showWoOpStepRelAuditTrailWarningModal()" [disabled]="opStepListGridData.length == 0">
                     <i class="fa fa-history"></i>
                 </button>
             </div>
