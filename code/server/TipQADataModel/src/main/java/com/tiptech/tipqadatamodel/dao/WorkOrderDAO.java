@@ -2798,7 +2798,7 @@ public class WorkOrderDAO extends BaseDAO {
     }
     
     
-    public List<WoOpStepResultDTO> getWoOpStepRel(String workOrder, String businessUnit, List<String> businessUnitList,Long routeRev) {
+    public List<Object> getWoOpStepRel(String workOrder, String businessUnit, Long stepOrder, Long stepOrderSub) {
 
         StringBuilder sb = new StringBuilder(2048);
       
@@ -2825,41 +2825,43 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDER_OPERATION_STEPS.G_WORK_ORDER_OPER_STEPS_PK, G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION, \n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER, G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION, \n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS, G_WORK_ORDER_OPERATION_STEPS.CHANGE_EVENT_NUM, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.ALTERNATE_GRP, \n");
         sb.append("G_OPERATION_HIST.OPERATION_DESC, G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE, \n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK, \n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATOR, \n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.TOTAL_RUN_HOURS, \n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.MFG_PCT_COMPLETE, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_QTY ");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_QTY, \n");
+        sb.append("G_OPERATION_EXT.REQ_SFE_WITNESS, \n");
+        sb.append("G_OPERATION_EXT.ALLOW_GROUP_OP_COMPLETION ");
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append("LEFT JOIN G_WORK_ORDERS ");
         sb.append("ON G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
         sb.append("LEFT JOIN G_OPERATION_HIST ");
         sb.append("ON G_OPERATION_HIST.G_OPERATION_HIST_PK = G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK \n");
-        sb.append("WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n ");
-        sb.append("   (SELECT MAX (STEP_SN) \n ");
-        sb.append("    FROM G_WORK_ORDER_OPERATION_STEPS \n ");
-        sb.append("    WHERE     WORK_ORDER = :workOrder \n ");
-        sb.append("    AND BUSINESS_UNIT = :businessUnit \n ");
-        sb.append("    AND ROUTE_REV <= :routeRev \n ");
-        sb.append("    GROUP BY GROUP_ID) \n ");
+        sb.append(" LEFT JOIN G_OPERATION_EXT ON G_OPERATION_EXT.G_OPERATION_PK = G_OPERATION_HIST.G_OPERATION_PK \n ");
+        sb.append(" AND G_OPERATION_EXT.BUSINESS_UNIT = G_OPERATION_HIST.BUSINESS_UNIT \n ");
+        sb.append(" AND G_OPERATION_EXT.REVISION = G_OPERATION_HIST.REVISION \n ");
+        sb.append("WHERE (G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = :workOrder) \n ");
+        sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder) \n ");
+        sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = :stepOrderSub) \n ");
         sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n ");
         sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
-        sb.append(" ORDER BY STEP_ORDER, STEP_ORDER_SUB ");
-        
+        sb.append(" ORDER BY STEP_ORDER, STEP_ORDER_SUB, ROUTE_REV DESC ");
+
        String sql = sb.toString();
 
         logger.debug(sql);
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
-        query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
-        query.setParameter("routeRev", routeRev);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
         List<Object[]> queryResult = query.list();
 
-        List<WoOpStepResultDTO> resultList = new ArrayList<>();
+        List<Object> resultList = new ArrayList<>();
         for (Object[] element : queryResult) {
             WoOpStepResultDTO record = new WoOpStepResultDTO(element, false);
             resultList.add(record);
