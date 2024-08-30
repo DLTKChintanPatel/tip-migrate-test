@@ -104,6 +104,11 @@
         java.lang.Class class$(java.lang.String, boolean);
     }
 
+    -keep class jakarta.servlet.** { *; }
+
+    -dontwarn jakarta.servlet.**
+    -dontwarn com.tiptech.tipqaweb.security.MyResponseWrapper
+    -dontwarn com.tiptech.tipqaweb.security.RequestFilter
     -dontwarn jakarta.ws.rs.Consumes
     -dontwarn jakarta.ws.rs.Produces
     -dontwarn jakarta.ws.rs.core.MediaType
