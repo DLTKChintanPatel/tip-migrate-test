@@ -1736,14 +1736,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         if (this.ncPwAdmin.allowMarkInspectComplete == 'F' && this.ncPwAdmin.allowRemoveTaskComplete == 'F') {
             return true;
         } else if (this.ncPwAdmin.allowMarkInspectComplete == 'T' && this.ncPwAdmin.allowRemoveTaskComplete == 'T') {
-            if ((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) || !selectedRow.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
+            if (this.ncPwAdmin.allowCompleteBesidesAssign == 'T' || (this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) || !selectedRow.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
                 return false;
             } else if (!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) && selectedRow.assignTo) {
                 return true;
             }
         } else if (this.ncPwAdmin.allowMarkInspectComplete == 'T' && this.ncPwAdmin.allowRemoveTaskComplete == 'F') {
             if (selectedRow.inspectComplete == false || selectedRow.inspectComplete == 'F') {
-                if ((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) || !selectedRow.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
+                if (this.ncPwAdmin.allowCompleteBesidesAssign == 'T' || (this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) || !selectedRow.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
                     return false;
                 } else if (!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) && selectedRow.assignTo) {
                     return true;
@@ -1753,7 +1753,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
         } else if (this.ncPwAdmin.allowMarkInspectComplete == 'F' && this.ncPwAdmin.allowRemoveTaskComplete == 'T') {
             if (selectedRow.inspectComplete == true || selectedRow.inspectComplete == 'T') {
-                if ((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) == this.userData.loginId || !selectedRow.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
+                if (this.ncPwAdmin.allowCompleteBesidesAssign == 'T' || (this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) == this.userData.loginId || !selectedRow.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
                     return false;
                 } else if (!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) && selectedRow.assignTo) {
                     return true;
@@ -1771,14 +1771,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         if (this.ncPwAdmin.allowMarkTaskComplete == 'F' && this.ncPwAdmin.allowRemoveTaskComplete == 'F') {
             return true;
         } else if (this.ncPwAdmin.allowMarkTaskComplete == 'T' && this.ncPwAdmin.allowRemoveTaskComplete == 'T') {
-            if ((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) || !selectedRow.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
+            if (this.ncPwAdmin.allowCompleteBesidesAssign == 'T' || (this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) || !selectedRow.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
                 return false;
             } else if (!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) && selectedRow.assignTo) {
                 return true;
             }
         } else if (this.ncPwAdmin.allowMarkTaskComplete == 'T' && this.ncPwAdmin.allowRemoveTaskComplete == 'F') {
             if (selectedRow.taskComplete == false || selectedRow.taskComplete == 'F') {
-                if ((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) || !selectedRow.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
+                if (this.ncPwAdmin.allowCompleteBesidesAssign == 'T' || (this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) || !selectedRow.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
                     return false;
                 } else if (!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) && selectedRow.assignTo) {
                     return true;
@@ -1788,7 +1788,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
         } else if (this.ncPwAdmin.allowMarkTaskComplete == 'F' && this.ncPwAdmin.allowRemoveTaskComplete == 'T') {
             if (selectedRow.taskComplete == true || selectedRow.taskComplete == 'T') {
-                if ((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) || !selectedRow.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
+                if (this.ncPwAdmin.allowCompleteBesidesAssign == 'T' || (this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) || !selectedRow.assignTo)) || this.ncType.restrictTaskComplete == 'F') {
                     return false;
                 } else if (!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, selectedRow.assignTo, this.enums.MODULE_NAME.NC) && selectedRow.assignTo) {
                     return true;
