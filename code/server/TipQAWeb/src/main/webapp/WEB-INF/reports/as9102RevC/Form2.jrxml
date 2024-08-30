@@ -163,7 +163,7 @@
 				<textFieldExpression><![CDATA[$P{sn}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="40" splitType="Stretch">
+		<band height="30" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport isUsingCache="false" runToBottom="false">
 				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="752" height="30" uuid="4740d0a1-4917-4bf1-a02a-dc87975df454">
@@ -183,7 +183,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -207,7 +207,7 @@
 				<textElement verticalAlignment="Middle">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[ 12. Acceptance Report number, if applicable]]></text>
+				<text><![CDATA[ 12. Acceptance Report Number]]></text>
 			</staticText>
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="74" width="752" height="48" uuid="a27e28ed-67e6-4734-9bd3-d97709b193df">

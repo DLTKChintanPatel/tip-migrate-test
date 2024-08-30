@@ -76,7 +76,7 @@
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[ 18. FAIR Number]]></text>
+				<text><![CDATA[ 18. FAIR Identifier]]></text>
 			</staticText>
 		</band>
 	</columnHeader>
