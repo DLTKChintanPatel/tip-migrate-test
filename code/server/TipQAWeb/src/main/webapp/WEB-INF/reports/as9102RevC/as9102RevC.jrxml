@@ -61,7 +61,7 @@
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport isUsingCache="false" runToBottom="true">
 				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="752" height="150" isPrintWhenDetailOverflows="true" uuid="2ae7b391-2d1d-43bc-a240-bb8b73493af7">
-					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<subreportParameter name="partNumber">
 					<subreportParameterExpression><![CDATA[$P{partNumber}]]></subreportParameterExpression>
@@ -148,7 +148,7 @@
 				<subreportExpression><![CDATA["Form1.jasper"]]></subreportExpression>
 			</subreport>
 			<break>
-				<reportElement x="0" y="150" width="752" height="1" uuid="cd08e8a8-83b0-4bcc-b6cd-5963f8cb9192">
+				<reportElement x="0" y="149" width="752" height="1" isPrintWhenDetailOverflows="true" uuid="cd08e8a8-83b0-4bcc-b6cd-5963f8cb9192">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -196,7 +196,7 @@
 				<subreportExpression><![CDATA["Form2.jasper"]]></subreportExpression>
 			</subreport>
 			<break>
-				<reportElement x="0" y="150" width="752" height="1" uuid="4feaf2bb-b415-4b37-a242-5f1db96037bc">
+				<reportElement x="0" y="149" width="752" height="1" uuid="4feaf2bb-b415-4b37-a242-5f1db96037bc">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
