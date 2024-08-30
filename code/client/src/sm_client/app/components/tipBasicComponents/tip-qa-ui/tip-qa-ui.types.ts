@@ -10,6 +10,9 @@ export type TipQaUiElementId = number | string;
 
 export type TipQaUiElement = {
     cssClassParent?: string,
+    cssStyleParent?: any;
+    cssStyle?: any;
+    cssStyleLabel?: any;
     isDataModified?: boolean;
     dataCaptureLevel?: string;
     customGrid?: any;
