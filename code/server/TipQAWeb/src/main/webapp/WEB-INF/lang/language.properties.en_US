@@ -11945,10 +11945,3 @@ RESP_QC=Responsible QC
 OPTIONAL_1=Optional 1
 OPTIONAL_2=Optional 2
 AT_LEAST_ONE_FEILD_REQ_FOR_POPUP= ~ = At least one field required for pop up to be complete
-PHASE_NMBR=Phase Nbr
-STA=Sta
-W_L=W/L
-MFG_OPERATION=Mfg Operation
-B_L=B/L
-CHD=Chd
-SUFR=Surf
