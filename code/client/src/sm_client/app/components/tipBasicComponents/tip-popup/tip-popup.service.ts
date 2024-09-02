@@ -943,7 +943,7 @@ export class TipPopupService {
     getNcWdPopup3View(self: TipPopupComponent): any {
         return {
             "popupId": 21,
-            "popupTitle": "NC_DIS_POPUP",
+            "popupTitle": "NC_DIS_POPUP_3",
             "model": "ncDisPopupList",
             "moduleType": "NC",
             "auditTrail": false,
@@ -993,7 +993,7 @@ export class TipPopupService {
                 {
                     "id":                   "ncWd3WoReq",
                     "elementType":          "tippopupcheckbox",
-                    "displayLabelID":       "W_O_REQ",
+                    "displayLabelID":       "W_O_REQUIRED",
                     "isVisible":            true,
                     "isReadOnly":           self.screenIsViewOnly,
                     "dataSource":           self.currentPopupData,
@@ -1029,7 +1029,7 @@ export class TipPopupService {
                         {
                             "id":                   "ncWd3Code",
                             "elementType":          "tippopupinput",
-                            "displayLabelID":       "CA_6M_POPUP_CODE",
+                            "displayLabelID":       "CODE",
                             "isVisible":            true,
                             "isReadOnly":           self.screenIsViewOnly,
                             "dataSource":           self.currentPopupData,
