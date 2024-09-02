@@ -113,6 +113,9 @@
     -dontwarn com.tiptech.tipqaservices.service.TipQaCommodityAgent
     -dontwarn com.tiptech.tipqaservices.service.impl.AzureDeltekRestServiceImpl
     -dontwarn com.tiptech.tipqaservices.service.impl.OktaDeltekRestServiceImpl
+    -dontwarn jakarta.servlet.**
+    -dontwarn com.tiptech.tipqaweb.security.MyResponseWrapper
+    -dontwarn com.tiptech.tipqaweb.security.RequestFilter
 
 </proguard>
 
