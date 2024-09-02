@@ -836,7 +836,7 @@ export class TipPopupService {
                         "elementType":          "tippopupgroupbox",
                         "isVisible":            true,
                         "cssClassParent":       "col-sm-9 tip-pop-up-parent-div form-inline",
-                        "cssStyleParent":       {'margin-left': '15vh'}
+                        "cssStyleParent":       {'margin-left': '15vh'},
                         "displayGrouBoxTitle":  "C_O_Q",
                         "subElements": [
                             {
