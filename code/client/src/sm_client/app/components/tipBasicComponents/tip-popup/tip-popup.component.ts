@@ -42,6 +42,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     additionalParams: any;
     moduleSn: any;
+    dropDownStaticValues: any[];
     @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
         this.workCenterFindForm.componentSetter(element);
     }
@@ -122,11 +123,36 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         this.showWarningMessage(data.message);
                     } else {
                         this.currentPopupData = data[this.currentPopupInfo.model] ? data[this.currentPopupInfo.model][0] : {};
+                        this.populateDropDownValues();
                     }
                     resovle('');
                 });
             });
         }
+    }
+
+    populateDropDownValues() {
+        this.populateStaticDropDownValues();
+        this.currentPopupInfo.elements.forEach(element => {
+            if (element.elementType.includes('dropdown')) {
+                if (element.codeTypeSn) {
+                    this.currentPopupData[element.dropdownselection + ""] = lodash.get(this.additionalParams,"popupCodeSetupData.gDllCodes",[])
+                .filter(code => code.codetypeSn == element.codeTypeSn).map(code => code.codeId);
+                } else {
+                    this.currentPopupData[element.dropdownselection + ""] = this.dropDownStaticValues
+                    .find(code => code.codeList == element.dropdownselection + "").values;
+                }
+            }
+        });
+    }
+
+    populateStaticDropDownValues() {
+        this.dropDownStaticValues = [
+            {
+                "codeList": "majMinList",
+                "values": ["Maj", "Min"],
+            },
+        ]
     }
 
     openTipPopup(params: {popupId: number, screenIsViewOnly: boolean, letter?: string,
@@ -200,6 +226,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     workCenterFindFormGridClickOK(selectedRow: WorkCenterFindFormEvent): void {
         this.currentPopupData.wcCode = selectedRow[0].workCenter;
+        if ('workCenter' in this.currentPopupData) {
+            this.currentPopupData.workCenter = selectedRow[0].workCenter;
+        } else if ('wcCode' in this.currentPopupData) {
+            this.currentPopupData.wcCode = selectedRow[0].workCenter;
+        }
         this.dataModified();
     }
 }

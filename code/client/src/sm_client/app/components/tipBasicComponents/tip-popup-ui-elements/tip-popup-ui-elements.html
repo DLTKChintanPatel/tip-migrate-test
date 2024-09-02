@@ -134,6 +134,7 @@
 <div *ngIf="element.elementType == 'tippopupdropdown'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
 		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		<span [hidden]="!element.isRequired" class="required">*</span>
 	</div>
 	<div>
 		<select id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]" class="{{element.cssClass}}" [ngStyle]="element.cssStyle"
