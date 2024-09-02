@@ -39,7 +39,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.mail.SendFailedException;
+import jakarta.mail.SendFailedException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;

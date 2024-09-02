@@ -845,8 +845,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             "enabled": true
         };
 
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
-
         gridConfig.height = function() {
             return window.innerHeight / 1.35;
         };
