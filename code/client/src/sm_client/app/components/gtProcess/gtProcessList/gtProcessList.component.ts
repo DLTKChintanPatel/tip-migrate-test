@@ -329,7 +329,6 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         gridConfig.paging /* TODO: insted of paginate */ = {
             "enabled": false,
         }
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

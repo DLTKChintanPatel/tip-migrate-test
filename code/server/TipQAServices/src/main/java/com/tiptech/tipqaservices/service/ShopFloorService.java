@@ -315,7 +315,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -1644,6 +1644,8 @@ public class ShopFloorService {
                 }
                 workOrder.setRouteRev(workOrder.getRouteRev() + 1);
                 workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
+                workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+                workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
                 workOrderDAO.saveGWorkOrders(workOrder);
                 response.setPlanApprovalStatus("NEW");
             }
@@ -3490,7 +3492,7 @@ public class ShopFloorService {
                     GSerialAssign gSerialAssign = snProcDAO.getGSerialAssignRecord(serialAssignment.getSerialNum(), serialAssignment.getPartNumber(), request.getBusinessUnit());
                     if (!isNull(gSerialAssign)) {
                         if ("T".equals(updateUid) && !partNumber.equals(gSerialAssign.getPartNumber())
-                                && org.apache.commons.lang.StringUtils.isNotEmpty(gSerialAssign.getRawUid())) {
+                                && org.apache.commons.lang3.StringUtils.isNotEmpty(gSerialAssign.getRawUid())) {
                             UidDTO uDto = new UidDTO();
                             uDto.setStoredUid(gSerialAssign.getStoredUid());
                             uDto.setRawUid(gSerialAssign.getRawUid());

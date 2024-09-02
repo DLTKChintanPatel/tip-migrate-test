@@ -54,11 +54,11 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-import javax.persistence.criteria.Subquery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Subquery;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -155,7 +155,7 @@ public class CriteriaDAO extends BaseDAO{
      public List<RiCommCrit> getCriteriaByPGForReceivingInspection(String partGroup, List<String> businessUnits, String criteriaCert){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT RI_COMM_CRIT.* \n");
         sql.append("FROM RI_COMM_CRIT \n");
         sql.append("WHERE \n");
         sql.append("    CRIT_CODE IN ( \n");
@@ -187,7 +187,7 @@ public class CriteriaDAO extends BaseDAO{
     public List<AmCommCrit> getCriteriaByPgrpForAudit(String partGroup, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT AM_COMM_CRIT.* \n");
         sql.append("FROM AM_COMM_CRIT \n");
         sql.append("WHERE \n");
         sql.append("    CRIT_CODE IN ( \n");
@@ -211,7 +211,7 @@ public class CriteriaDAO extends BaseDAO{
     public List<AmCommCrit> getCriteriaByCommodityForAudit(String commRefNum, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT AM_COMM_CRIT.* \n");
         sql.append("FROM AM_COMM_CRIT \n");
         sql.append("WHERE \n");
         sql.append("    CRIT_CODE IN ( \n");
@@ -235,7 +235,7 @@ public class CriteriaDAO extends BaseDAO{
     public List<AmCommCrit> getCriteriaByProcessForAudit(String processCode, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT AM_COMM_CRIT.* \n");
         sql.append("FROM AM_COMM_CRIT \n");
         sql.append("WHERE \n");
         sql.append("    CRIT_CODE IN ( \n");
@@ -259,7 +259,7 @@ public class CriteriaDAO extends BaseDAO{
     public List<AmCommCrit> getCriteriaByAuditTypeForAudit(String auditTypeCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT AM_COMM_CRIT.* \n");
         sql.append("FROM AM_COMM_CRIT \n");
         sql.append("WHERE \n");
         sql.append("    CRIT_CODE IN ( \n");
@@ -283,7 +283,7 @@ public class CriteriaDAO extends BaseDAO{
     public List<RiCommCrit> getCriteriaByClause (List clauseCodesList, List<String> businessUnits, String criteriaCert){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT RI_COMM_CRIT.* \n");
         sql.append("FROM RI_COMM_CRIT \n");
         sql.append("WHERE \n");
         sql.append("    CRIT_CODE IN ( \n");
@@ -319,7 +319,7 @@ public class CriteriaDAO extends BaseDAO{
     public List<RiCommCrit> getCriteriaByComm(String commRefNum, List<String> businessUnits, String criteriaCert){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT RI_COMM_CRIT.* \n");
         sql.append("FROM RI_COMM_CRIT \n");
         sql.append("WHERE \n");
         sql.append("    CRIT_CODE IN ( \n");
@@ -359,7 +359,7 @@ public class CriteriaDAO extends BaseDAO{
         }
         if (supplier != null || partNumber != null || poNumber != null || partRevision != null) {
             StringBuilder sql = new StringBuilder(512);
-            sql.append(" SELECT * \n");
+            sql.append(" SELECT RI_CRITERIA.* \n");
             sql.append(" FROM RI_CRITERIA \n");
             sql.append(" WHERE \n");
 
@@ -414,7 +414,7 @@ public class CriteriaDAO extends BaseDAO{
 
             //Get current session and create query:
             Session session = sessionFactory.getCurrentSession();
-            NativeQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             query.addEntity(RiCriteria.class);
             //Add parameters in:
             query.setParameterList("businessUnits", businessUnits);
@@ -544,7 +544,7 @@ public class CriteriaDAO extends BaseDAO{
        Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT RI_CRITERIA.* \n");
         sql.append("FROM RI_CRITERIA \n");
         sql.append("WHERE \n");
         sql.append("    BUSINESS_UNIT = :businessUnit \n");
@@ -1145,7 +1145,7 @@ public class CriteriaDAO extends BaseDAO{
         sb.append(" AND crit.R_STATUS = 'A' \n");
         sb.append(" ORDER BY crit.CRIT_CODE ASC \n");
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("businessUnitList", businessUnits);
 
         if(!isNullorEmpty(critCode)){
@@ -1247,7 +1247,7 @@ public class CriteriaDAO extends BaseDAO{
            }
         }
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("businessUnitList", businessUnits);
         if(!isNullorEmpty(RStatus)){
             query.setParameter("RStatus", RStatus);
@@ -1459,7 +1459,7 @@ public class CriteriaDAO extends BaseDAO{
         }
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         if (!isNullorEmpty(operationCode)) {
             query.setParameter("operationCode", operationCode);
         }
@@ -1520,7 +1520,7 @@ public class CriteriaDAO extends BaseDAO{
         sb.append("AND IP_OPERATION_TO_CRIT.BUSINESS_UNIT in (:businessUnits) \n");
         sb.append("AND (IP_OPERATION_TO_CRIT_EXT.R_STATUS IS NULL OR IP_OPERATION_TO_CRIT_EXT.R_STATUS = 'A')");
 
-        NativeQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("operationCode", operationCode);
         query.setParameter("criteriaCode", criteriaCode);
         query.setParameter("businessUnits", businessUnits);
@@ -1671,7 +1671,7 @@ public class CriteriaDAO extends BaseDAO{
 
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         if (!isNullorEmpty(partGroup)) {
             query.setParameter("partGroup", partGroup);
         }
@@ -1734,7 +1734,7 @@ public class CriteriaDAO extends BaseDAO{
         sb.append("AND IP_PGRP_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n");
         sb.append("AND (IP_PGRP_TO_CRIT_EXT.R_STATUS IS NULL OR IP_PGRP_TO_CRIT_EXT.R_STATUS = 'A') \n");
 
-        NativeQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("partGroup", partGroup);
         query.setParameter("criteriaCode", criteriaCode);
         query.setParameter("businessUnitList", businessUnitList);
@@ -1904,7 +1904,7 @@ public class CriteriaDAO extends BaseDAO{
         }
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         if (!isNullorEmpty(commRefNum)) {
             query.setParameter("commRefNum", commRefNum);
         }
@@ -1967,7 +1967,7 @@ public class CriteriaDAO extends BaseDAO{
         sb.append("AND IP_COMM_TO_CRIT.BUSINESS_UNIT in (:businessUnits) \n");
         sb.append("AND (IP_COMM_TO_CRIT_EXT.R_STATUS IS NULL OR IP_COMM_TO_CRIT_EXT.R_STATUS = 'A')");
 
-        NativeQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("commRefNum", commRefNum);
         query.setParameter("criteriaCode", criteriaCode);
         query.setParameterList("businessUnits", businessUnits);
@@ -2139,7 +2139,7 @@ public class CriteriaDAO extends BaseDAO{
         }
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         if (!isNullorEmpty(processCode)) {
             query.setParameter("processCode", processCode);
         }
@@ -2200,7 +2200,7 @@ public class CriteriaDAO extends BaseDAO{
         sb.append("AND IP_PROCESS_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n");
         sb.append("AND (IP_PROCESS_TO_CRIT_EXT.R_STATUS IS NULL OR IP_PROCESS_TO_CRIT_EXT.R_STATUS = 'A') \n");
 
-        NativeQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("processCode", processCode);
         query.setParameter("criteriaCode", criteriaCode);
         query.setParameter("businessUnitList", businessUnitList);
@@ -2466,7 +2466,7 @@ public class CriteriaDAO extends BaseDAO{
         }
         sql.append(" AND IP_RESULT.CRIT_CODE  = :critCode ");
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnit", businessUnits);
         query.setParameter("critCode", critCode);
         query.setParameter("ipsn", ipsn);
@@ -2759,7 +2759,7 @@ public class CriteriaDAO extends BaseDAO{
         CriteriaQuery<IpProcessToCritExt> criteria = builder.createQuery(IpProcessToCritExt.class);
         Root<IpProcessToCritExt> root = criteria.from(IpProcessToCritExt.class);
         List<Predicate> predicates = new ArrayList<>();
-        predicates.add(builder.equal(root.get("ipProcessToCritPk"), ipProcessToCritPk));
+        predicates.add(builder.equal(root.get("ipProcessToCritExtId").get("ipProcessToCritPk"), ipProcessToCritPk));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<IpProcessToCritExt> response = session.createQuery(criteria).getResultList();

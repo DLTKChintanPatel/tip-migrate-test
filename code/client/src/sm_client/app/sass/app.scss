@@ -4336,11 +4336,6 @@ input[type=checkbox], input[type=radio] {
   font-style: normal;
 }
 
-@font-face {
-  font-family: 'Unifont';
-  src: url('../../fonts/unifont-15.1.01.otf') format('opentype');
-}
-
 //.form-group {
 //  position: relative;
 //  display: flex;
@@ -4862,11 +4857,11 @@ div.camera-modal > div.modal-dialog {
 }
 
 .dx-htmleditor-content {  
-  font-family: Unifont;  
+  font-family: 'Open Sans';  
 }
 
 .note-editable { 
-  font-family: 'Unifont' !important;
+  font-family: 'Open Sans' !important;
 }
 
 .customElementInputBox {

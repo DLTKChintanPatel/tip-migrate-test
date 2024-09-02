@@ -42,5 +42,13 @@ export function isNullOrUndefinedOrOnlySpaces(field: string) {
 // ncsn: "532"
 // state: "app.nonconformance.ncidentification"
 export function getJsonObjFromUrl(url: string) {
-    return JSON.parse('{"' + decodeURI(url.replace(/&/g, "\",\"").replace(/=/g,"\":\"")) + '"}');
+    const params = new URLSearchParams(url);
+    // Initialize an empty object to store the parsed data
+    const parsedObject: any = {};
+    params.forEach((value, key) => {
+        const decodedValue = decodeURIComponent(value);
+            parsedObject[key] = decodedValue;
+    })
+    console.log(parsedObject);
+    return parsedObject;
 }
