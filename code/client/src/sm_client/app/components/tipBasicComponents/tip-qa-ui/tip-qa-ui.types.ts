@@ -10,6 +10,9 @@ export type TipQaUiElementId = number | string;
 
 export type TipQaUiElement = {
     cssClassParent?: string,
+    cssStyleParent?: any;
+    cssStyle?: any;
+    cssStyleLabel?: any;
     isDataModified?: boolean;
     dataCaptureLevel?: string;
     customGrid?: any;
@@ -147,6 +150,7 @@ export type TipQaUiElement = {
     businessUnit?: string;
     defaultValue?: any;
     defaultValue2?: any;
+    iconPosition?: string;
     selectList?: QueryChoiceDTO[];
     ngClickEvent?: TipQaUiEvent;
     ngEnterEvent?: TipQaUiEvent;
