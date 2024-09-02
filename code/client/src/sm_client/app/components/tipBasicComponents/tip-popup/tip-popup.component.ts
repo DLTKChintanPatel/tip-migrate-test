@@ -4,7 +4,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPopupService } from './tip-popup.service';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX} from '../../common/enums-angular';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
@@ -37,6 +37,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     isPreview: boolean;
     isRequired: boolean;
     dataEdited: boolean;
+
 
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     additionalParams: any;
@@ -140,6 +141,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.isPreview = params.isPreview;
         this.isRequired = params.isRequired;
         this.additionalParams = params.additionalParams;
+        
         this.buildPopupView();
         this.currentPopupInfo = this.popupView.find((element) => element.popupId === this.popupId);
         this.getPopupData().then(() => {
@@ -147,6 +149,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         });
         setTimeout(() => {
             showModal('#tipPopupModal');
+            if (this.additionalParams && this.additionalParams.modalWidth) {
+                document.getElementById("tipPopupModalDialog").style.width = this.additionalParams.modalWidth;
+            } else {
+                document.getElementById("tipPopupModalDialog").style.width = "1000px";
+            }
         }, 0);
     }
 

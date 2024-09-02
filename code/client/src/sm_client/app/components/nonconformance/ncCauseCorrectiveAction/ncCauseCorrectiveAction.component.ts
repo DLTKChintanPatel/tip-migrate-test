@@ -894,24 +894,11 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.saveData().then(() => {
             let promise1 = this.loadCustomElementsDataForValidation(this.ncDomainData.nclinesCaCo);
             Promise.all([ promise1 ]).then(() => {
-                if (this.isPopupComplete() && this.validateNcLinesCaCo()) {
+                if (this.isPopupComplete(this.ncType.frcCmpltCaPop, this.ncDomainData.nclinesCaCo) && this.validateNcLinesCaCo()) {
                     this.processToNextNcStatus();
                 }
             });
         });
-    }
-    isPopupComplete(): boolean {
-        if (this.ncType.frcCmpltCaPop == 'T') {
-            let incompleteLetters = this.ncDomainData.nclinesCaCo.filter(ncLine => ncLine.popupComplete == 'F')
-            .map(ncLine => ncLine.ncLetter);
-            if (incompleteLetters && incompleteLetters.length > 0) {
-                this.warningMessage = this.getVariMessage("POP_UP_INCOMPLETE_PRIOR_PROCESS")
-                this.warningMessage = this.warningMessage.replace("%s%", incompleteLetters.toString());
-                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
-            }
-        } 
-        return true;
     }
 
     doFocus(): void {
