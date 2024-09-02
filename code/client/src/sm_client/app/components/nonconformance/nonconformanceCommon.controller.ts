@@ -71,8 +71,6 @@ import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDT
 import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcRequestDTO.model';
 import { map } from "rxjs/operators";
-import { LoginIdFindFormComponent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
@@ -2122,7 +2120,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         });
     }
 
-    openNcPopup(popupId: number, isScreenViewOnly: boolean, ncRecord: ExtendedNonconform, isRequired: boolean, letter: string) : Promise<string> {
+    openNcPopup(popupId: number, isScreenViewOnly: boolean, ncRecord: ExtendedNonconform, isRequired: boolean, letter: string, additionalParams?: any) : Promise<string> {
         return new Promise((resolve, reject) => {
             this.domain.tipPopupComponent.loadComponent().then((element) => {
                 let params = {
@@ -2131,8 +2129,10 @@ export class NonconformanceCommonController extends BaseComponentController {
                     moduleSn : ncRecord.ncsn,
                     letter : letter,
                     record : ncRecord,
-                    isRequired : isRequired
+                    isRequired : isRequired,
+                    additionalParams: additionalParams ? additionalParams : {}
                 };
+                params.additionalParams.popupCodeSetupData = this.domain.popupCodeSetupData;
                 element.openTipPopup(params);
                 resolve('');
              });

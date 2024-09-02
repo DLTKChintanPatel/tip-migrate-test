@@ -3898,7 +3898,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         } else if (popupVal === 84) {
             this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
+            let additionalParams = null;
+            if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
+                additionalParams = {"modalWidth": "1300px"};
+            }
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter, additionalParams);
         }
     }
 

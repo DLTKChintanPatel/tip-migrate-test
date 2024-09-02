@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
 import { TipPopupComponent, TipPopupUiElement } from './tip-popup.component';
-import { TIP_POPUP_IDS } from '../../common/enums-angular';
+import { TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from '../../common/enums-angular';
 
 @Injectable({
   providedIn: 'root',
@@ -451,7 +451,7 @@ export class TipPopupService {
             {
                 "popupId": TIP_POPUP_IDS.NC_PREDISP_POPUP_7,
                 "popupTitle": "NC_PREDISP_POPUP_7",
-                "model": "ncGenPop8",
+                "model": "ncPredispPopup7List",
                 "moduleType": "NC",
                 "auditTrail": false,
                 "elements": [
@@ -475,7 +475,7 @@ export class TipPopupService {
                         "elementType":          "tippopupdropdown",
                         "displayLabelID":       "INSPECTION_TYPE",
                         "isVisible":            true,
-                        "dropdownselection":    "amTypeList",
+                        "dropdownselection":    "inspectionTypeList",
                         "isReadOnly":           self.screenIsViewOnly,
                         "isRequired":           true,
                         "dataSource":           self.currentPopupData,
@@ -489,6 +489,7 @@ export class TipPopupService {
                         "cssClass":             "col-sm-6 tip-pop-up-box-2 form-control",
                         "cssClassLabel":        "col-sm-6",
                         "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+                        "codeTypeSn":           TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_INSP_TYPE
                     },
                     {
                         "id":                   "ncPredispPopup7WorkCenter",
@@ -514,7 +515,7 @@ export class TipPopupService {
                         "elementType":          "tippopupdropdown",
                         "displayLabelID":       "ESCAPE_TYPE",
                         "isVisible":            true,
-                        "dropdownselection":    "amTypeList",
+                        "dropdownselection":    "escapeTypeList",
                         "isReadOnly":           self.screenIsViewOnly,
                         "isRequired":           true,
                         "dataSource":           self.currentPopupData,
@@ -528,6 +529,7 @@ export class TipPopupService {
                         "cssClass":             "col-sm-3 tip-pop-up-box-1 form-control",
                         "cssClassLabel":        "col-sm-6",
                         "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+                        "codeTypeSn":           TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_ESCP_TYPE
                     },
                     {
                         "id":                   "ncPredispPopup7ShiftResp",
@@ -633,7 +635,7 @@ export class TipPopupService {
                         "elementType":          "tippopupdropdown",
                         "displayLabelID":       "OBSERVATION_OR_FINDING",
                         "isVisible":            true,
-                        "dropdownselection":    "amTypeList",
+                        "dropdownselection":    "observationCodeList",
                         "isReadOnly":           self.screenIsViewOnly,
                         "dataSource":           self.currentPopupData,
                         "dataSourceName":       "currentPopupData",
@@ -646,14 +648,15 @@ export class TipPopupService {
                         "cssClass":             "col-sm-7 tip-pop-up-box-2 form-control",
                         "cssClassLabel":        "col-sm-4",
                         "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
-                        "cssStyleParent":       {'left': 'calc(10% - 197px)'}
+                        "cssStyleParent":       {'left': 'calc(10% - 197px)'},
+                        "codeTypeSn":           TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_OBSV_FIND
                     },
                     {
                         "id":                   "ncPredispPopup7MajMin",
                         "elementType":          "tippopupdropdown",
                         "displayLabelID":       "MAJOR_MINOR",
                         "isVisible":            true,
-                        "dropdownselection":    "amTypeList",
+                        "dropdownselection":    "majMinList",
                         "isReadOnly":           self.screenIsViewOnly,
                         "dataSource":           self.currentPopupData,
                         "dataSourceName":       "currentPopupData",
@@ -744,7 +747,7 @@ export class TipPopupService {
                         "cssStyle":             {'font-weight': '700', 'margin-top': '25px'}
                     },
                 ]
-        },
+            },
         ];
         return popupView;
     }

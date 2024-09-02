@@ -250,7 +250,8 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
 
     populateListOfPopupForms(): void {
         this.listOfPopupForms = [];
-        let filteredPopupFormData = this.gDllFormsData.filter(popupForms => popupForms.dllFormSn == 78 || popupForms.dllFormSn == 81);
+        let popupIds = this.popupCodeSetupService.getAvailablePopupIds(); 
+        let filteredPopupFormData = this.gDllFormsData.filter(popupForms => popupIds.includes(popupForms.dllFormSn));
         filteredPopupFormData.forEach(item => {
             this.listOfPopupForms.push(item);
         });
