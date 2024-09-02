@@ -13,7 +13,7 @@ import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyP
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
 import { TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
-5
+import {TIP_POPUP_IDS} from "src/sm_client/app/components/common/enums-angular";
 @Component({
 	selector: 'nc-type-setup-popup',
 	templateUrl: './ncTypeSetupPopup.html'
@@ -171,10 +171,13 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
              });
         } else {
             this.tipPopupComponent.loadComponent().then((element) => {
-                let params = {
+                let params : any = {
                     popupId: typePopup,
                     screenIsViewOnly: true,
                     isPreview:  true,
+                }
+                if (typePopup == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
+                    params.additionalParams = {"modalWidth": "1300px"};
                 }
                 element.openTipPopup(params);
              });
