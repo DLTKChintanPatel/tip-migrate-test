@@ -11,9 +11,9 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { GDllForms } from 'src/sm_client/app/common/dataservice/domain/gDllForms.model';
 import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { POP_UP_5_WHY_TITLES, TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
+import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
 import { TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
-5
+import {TIP_POPUP_IDS} from "src/sm_client/app/components/common/enums-angular";
 @Component({
 	selector: 'nc-type-setup-popup',
 	templateUrl: './ncTypeSetupPopup.html'
@@ -85,7 +85,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         let params = {
             "businessUnit": this.domain.ncType.businessUnit,
             "module":       "NC",
-            "dllFormSnList":    [TIP_POPUP_IDS.NC_CA_POPUP,TIP_POPUP_IDS.NC_COST_POPUP,TIP_POPUP_IDS.TRCABLE_SUBCOM_INFO_POPUP,TIP_POPUP_IDS.NC_5_WHY_POPUP]
+            "dllFormSnList": this.ncTypeSetupPopupService.getNcPopupIds()
         };
         this.ncTypeSetupPopupService.getPopupListData(params).subscribe(data =>{
             if (data.message) {
@@ -110,6 +110,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     popupModified() {
         if (this.domain.ncType && this.domain.ncType.typePrePopup == 0) {
             this.domain.ncType.frcCmpltPrePop = "F";
+            this.domain.ncType.frcCmpltNewPop = "F";
             this.domain.ncType.frcDsplyPrePop = "F";
             this.domain.ncType.printPrePop = "F";
         }
@@ -170,10 +171,13 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
              });
         } else {
             this.tipPopupComponent.loadComponent().then((element) => {
-                let params = {
+                let params : any = {
                     popupId: typePopup,
                     screenIsViewOnly: true,
                     isPreview:  true,
+                }
+                if (typePopup == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
+                    params.additionalParams = {"modalWidth": "1300px"};
                 }
                 element.openTipPopup(params);
              });
