@@ -638,50 +638,57 @@ public class TcmInventoryDAO extends BaseDAO{
 
         TCMInventoryPartResponseDTO result = new TCMInventoryPartResponseDTO();
 
-        Object item[] = queryResponse.get(0);
+        if (queryResponse != null && !queryResponse.isEmpty()) {
+            Object item[] = queryResponse.get(0);
 
-        result.setPartDesc((String) item[0]);
-        result.setPartBuyer((String) item[1]);
-        result.setPartPlanner((String) item[2]);
-        if(item[3] != null) {
-            result.setShelfLife(((BigDecimal) item[3]).longValue());
-        };
-        result.setMsdsNumber((String) item[4]);
-//        result.setSupplierName((String) item[5]);
-        if(item[5] != null) {
-            result.setShelfLifeWarningDays(((BigDecimal) item[5]).longValue());
-        };
-        if(item[6] != null) {
-            result.setRoomLifeMinutes(((BigDecimal) item[6]).longValue());
-        };
-        if(item[7] != null) {
-            result.setRoomLifeWarningMinutes(((BigDecimal) item[7]).longValue());
-        };
-        if(item[8] != null) {
-            result.setRequalificationLimit(((BigDecimal) item[8]).longValue());
-        };
+            result.setPartDesc((String) item[0]);
+            result.setPartBuyer((String) item[1]);
+            result.setPartPlanner((String) item[2]);
+            if (item[3] != null) {
+                result.setShelfLife(((BigDecimal) item[3]).longValue());
+            }
+            ;
+            result.setMsdsNumber((String) item[4]);
+            if (item[5] != null) {
+                result.setShelfLifeWarningDays(((BigDecimal) item[5]).longValue());
+            }
+            ;
+            if (item[6] != null) {
+                result.setRoomLifeMinutes(((BigDecimal) item[6]).longValue());
+            }
+            ;
+            if (item[7] != null) {
+                result.setRoomLifeWarningMinutes(((BigDecimal) item[7]).longValue());
+            }
+            ;
+            if (item[8] != null) {
+                result.setRequalificationLimit(((BigDecimal) item[8]).longValue());
+            }
+            ;
 
-        if (!isNull(item[9])) {
-            result.setMslLevel((String) item[9]);
+            if (!isNull(item[9])) {
+                result.setMslLevel((String) item[9]);
+            }
+            result.setRequireManufactureDate((String) item[10]);
+            if (item[11] != null) {
+                result.setShelfLifeDaysWip(((BigDecimal) item[11]).longValue());
+            }
+            if (item[12] != null) {
+                result.setCoolerLifeMinutes(((BigDecimal) item[12]).longValue());
+            }
+            ;
+            if (item[13] != null) {
+                result.setCoolerLifeWarningMinutes(((BigDecimal) item[13]).longValue());
+            }
+            if (item[14] != null) {
+                result.setLifeLimitDays(((BigDecimal) item[14]).longValue());
+            }
+            result.setItemMasterUom((String) item[15]);
+            result.setShelfLifeCalcDateType((String) item[16]);
+            result.setStorageLifeDays(item[17] != null ? ((BigDecimal) item[17]).longValue() : 0L);
+            result.setHandlingLifeMinutes(item[18] != null ? ((BigDecimal) item[18]).longValue() : 0L);
+            result.setHandlingLifeWarningMinutes(item[19] != null ? ((BigDecimal) item[19]).longValue() : 0L);
         }
-        result.setRequireManufactureDate((String) item[10]);
-        if(item[11] != null) {
-            result.setShelfLifeDaysWip(((BigDecimal) item[11]).longValue());
-        }
-        if(item[12] != null) {
-            result.setCoolerLifeMinutes(((BigDecimal) item[12]).longValue());
-        };
-        if(item[13] != null) {
-            result.setCoolerLifeWarningMinutes(((BigDecimal) item[13]).longValue());
-        }
-        if(item[14] != null) {
-            result.setLifeLimitDays(((BigDecimal) item[14]).longValue());
-        }
-        result.setItemMasterUom((String) item[15]);
-        result.setShelfLifeCalcDateType((String)item[16]);
-        result.setStorageLifeDays(item[17] != null ? ((BigDecimal) item[17]).longValue() : 0L);
-        result.setHandlingLifeMinutes(item[18] != null ? ((BigDecimal) item[18]).longValue() : 0L);
-        result.setHandlingLifeWarningMinutes(item[19] != null ? ((BigDecimal) item[19]).longValue() : 0L);
         return result;
     }
 
