@@ -11945,6 +11945,17 @@ RESP_QC=Responsible QC
 OPTIONAL_1=Optional 1
 OPTIONAL_2=Optional 2
 AT_LEAST_ONE_FEILD_REQ_FOR_POPUP= ~ = At least one field required for pop up to be complete
+NC_WD_POPUP2=Pop Up ID 20: NC DISPOSITION POPUP (2)
+SKETCH_REQUIRED=Sketch Required
+W_O_REQUIRED=W/O Required
+SPEC_NUMBER=Spec Number
+C_O_Q=C. O. Q.
+CODE=Code
+PARA_NUMBER=Para Number
+W_O_NUMBER=W/O Number
+DES_CHG_REQ=Des. Chg. Req.
+MAJOR_MINOR=Major / Minor
+NC_DIS_POPUP_3=Pop Up ID 21: NC DISPOSITION POPUP (3)
 PHASE_NMBR=Phase Nbr
 STA=Sta
 W_L=W/L
@@ -11953,3 +11964,4 @@ B_L=B/L
 CHD=Chd
 SURF=Surf
 NC_PREDISP_POPUP_3=Pop Up ID 14: NC PREDISPOSITION POPUP (3)
+
