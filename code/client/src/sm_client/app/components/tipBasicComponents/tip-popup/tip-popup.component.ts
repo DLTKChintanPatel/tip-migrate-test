@@ -132,27 +132,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     populateDropDownValues() {
-        this.populateStaticDropDownValues();
         this.currentPopupInfo.elements.forEach(element => {
-            if (element.elementType.includes('dropdown')) {
-                if (element.codeTypeSn) {
-                    this.currentPopupData[element.dropdownselection + ""] = lodash.get(this.additionalParams,"popupCodeSetupData.gDllCodes",[])
-                .filter(code => code.codetypeSn == element.codeTypeSn).map(code => code.codeId);
-                } else {
-                    this.currentPopupData[element.dropdownselection + ""] = this.dropDownStaticValues
-                    .find(code => code.codeList == element.dropdownselection + "").values;
-                }
+            if (element.elementType.toLowerCase().includes('dropdown')) {
+                this.currentPopupData[element.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+element.dropdownselection,[]);
             }
         });
-    }
-
-    populateStaticDropDownValues() {
-        this.dropDownStaticValues = [
-            {
-                "codeList": "majMinList",
-                "values": ["Maj", "Min"],
-            },
-        ]
     }
 
     openTipPopup(params: {popupId: number, screenIsViewOnly: boolean, letter?: string,
@@ -173,14 +157,16 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.getPopupData().then(() => {
             this.updateViews();
         });
-        setTimeout(() => {
-            showModal('#tipPopupModal');
-            if (this.additionalParams && this.additionalParams.modalWidth) {
-                document.getElementById("tipPopupModalDialog").style.width = this.additionalParams.modalWidth;
-            } else {
-                document.getElementById("tipPopupModalDialog").style.width = "1000px";
-            }
-        }, 0);
+        this.tipPopupService.validatePopupData(this).then(() => {
+            setTimeout(() => {
+                showModal('#tipPopupModal');
+                if (this.additionalParams && this.additionalParams.modalWidth) {
+                    document.getElementById("tipPopupModalDialog").style.width = this.additionalParams.modalWidth;
+                } else {
+                    document.getElementById("tipPopupModalDialog").style.width = "1000px";
+                }
+            }, 0);
+        })
     }
 
     clickPopupCancelFunction() {

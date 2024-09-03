@@ -11,7 +11,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { GDllForms } from 'src/sm_client/app/common/dataservice/domain/gDllForms.model';
 import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
+import { POP_UP_5_WHY_TITLES, TIP_POPUP_CODE_TYPES } from "src/sm_client/app/components/common/enums-angular";
 import { TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
 import {TIP_POPUP_IDS} from "src/sm_client/app/components/common/enums-angular";
 @Component({
@@ -176,11 +176,26 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                     screenIsViewOnly: true,
                     isPreview:  true,
                 }
+                let additionalParams = null;
                 if (typePopup == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
-                    params.additionalParams = {"modalWidth": "1300px"};
+                    additionalParams = {"modalWidth": "1300px"};
+                    this.populateDropDownDataForNcPredisp7(additionalParams);
                 }
+                params.additionalParams = additionalParams;
                 element.openTipPopup(params);
              });
         }
+    }
+
+    populateDropDownDataForNcPredisp7(additionalParams: any) {
+        additionalParams.dropDownData = {
+            "majMinList": ["Maj", "Min"],
+            "observationCodeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_OBSV_FIND && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+            "escapeTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_ESCP_TYPE && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+            "inspectionTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_INSP_TYPE && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+        };
     }
 }

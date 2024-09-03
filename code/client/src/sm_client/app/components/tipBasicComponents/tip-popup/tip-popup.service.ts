@@ -5,7 +5,9 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
 import { TipPopupComponent, TipPopupUiElement } from './tip-popup.component';
-import { TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX, TIP_POPUP_IDS } from '../../common/enums-angular';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import lodash from 'lodash';
 
 @Injectable({
   providedIn: 'root',
@@ -472,10 +474,12 @@ export class TipPopupService {
                     },
                     {
                         "id":                   "ncPredispPopup7InspType",
-                        "elementType":          "tippopupdropdown",
+                        "elementType":          "tippopupDropdownWithDescription",
                         "displayLabelID":       "INSPECTION_TYPE",
                         "isVisible":            true,
                         "dropdownselection":    "inspectionTypeList",
+                        "codePropertyName":        "codeId",
+                        "descriptionPropertyName": "codeDesc",
                         "isReadOnly":           self.screenIsViewOnly,
                         "isRequired":           true,
                         "dataSource":           self.currentPopupData,
@@ -484,12 +488,11 @@ export class TipPopupService {
                         "bindValue":            "inspectionType",
                         "isDrilldown":          true,
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "maxlength":            12,
+                        "maxlength":            4,
                         // "helpdoc_key":       "",
-                        "cssClass":             "col-sm-6 tip-pop-up-box-2 form-control",
+                        "cssClass":             "col-sm-6 form-control",
                         "cssClassLabel":        "col-sm-6",
                         "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
-                        "codeTypeSn":           TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_INSP_TYPE
                     },
                     {
                         "id":                   "ncPredispPopup7WorkCenter",
@@ -512,10 +515,12 @@ export class TipPopupService {
                     },
                     {
                         "id":                   "ncPredispPopup7EscapeType",
-                        "elementType":          "tippopupdropdown",
+                        "elementType":          "tippopupDropdownWithDescription",
                         "displayLabelID":       "ESCAPE_TYPE",
                         "isVisible":            true,
                         "dropdownselection":    "escapeTypeList",
+                        "codePropertyName":        "codeId",
+                        "descriptionPropertyName": "codeDesc",
                         "isReadOnly":           self.screenIsViewOnly,
                         "isRequired":           true,
                         "dataSource":           self.currentPopupData,
@@ -524,12 +529,11 @@ export class TipPopupService {
                         "bindValue":            "escapeType",
                         "isDrilldown":          true,
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "maxlength":            12,
+                        "maxlength":            3,
                         // "helpdoc_key":       "",
-                        "cssClass":             "col-sm-3 tip-pop-up-box-1 form-control",
+                        "cssClass":             "col-sm-3 form-control",
                         "cssClassLabel":        "col-sm-6",
                         "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
-                        "codeTypeSn":           TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_ESCP_TYPE
                     },
                     {
                         "id":                   "ncPredispPopup7ShiftResp",
@@ -541,7 +545,7 @@ export class TipPopupService {
                         "dataSourceName":       "currentPopupData",
                         "isRequired":           true,
                         "bindValue":            "shopResp",
-                        "maxlength":            10,
+                        "maxlength":            1,
                         "ngChangeEvent":        self.dataModified.bind(self),
                         // "helpdoc_key":       "",
                         "cssClass":             "col-sm-6 form-control tip-pop-up-box-1",
@@ -557,7 +561,7 @@ export class TipPopupService {
                         "dataSource":           self.currentPopupData,
                         "dataSourceName":       "currentPopupData",
                         "bindValue":            "respForDefect",
-                        "maxlength":            30,
+                        "maxlength":            6,
                         "ngChangeEvent":        self.dataModified.bind(self),
                         // "helpdoc_key":       "",
                         "cssClass":             "col-sm-4 form-control tip-pop-up-box-2",
@@ -575,7 +579,7 @@ export class TipPopupService {
                         "bindValue":            "effectivity",
                         "isDrilldown":          true,
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "maxlength":            12,
+                        "maxlength":            6,
                         // "helpdoc_key":       "",
                         "cssClass":             "col-sm-3 tip-pop-up-box-2 form-control",
                         "cssClassLabel":        "col-sm-4",
@@ -590,7 +594,7 @@ export class TipPopupService {
                         "dataSource":           self.currentPopupData,
                         "dataSourceName":       "currentPopupData",
                         "bindValue":            "respForEscape",
-                        "maxlength":            30,
+                        "maxlength":            6,
                         "ngChangeEvent":        self.dataModified.bind(self),
                         // "helpdoc_key":       "",
                         "cssClass":             "col-sm-5 form-control tip-pop-up-box-2",
@@ -606,7 +610,7 @@ export class TipPopupService {
                         "dataSource":           self.currentPopupData,
                         "dataSourceName":       "currentPopupData",
                         "bindValue":            "pickupNbr",
-                        "maxlength":            30,
+                        "maxlength":            7,
                         "ngChangeEvent":        self.dataModified.bind(self),
                         // "helpdoc_key":       "",
                         "cssClass":             "col-sm-7 form-control tip-pop-up-box-3",
@@ -615,7 +619,7 @@ export class TipPopupService {
                     },
                     {
                         "id":                   "ncPredispPopup7ProductionOrder",
-                        "elementType":          "tippopupnumber",
+                        "elementType":          "tippopupinput",
                         "displayLabelID":       "PRODUCTION_ORDER",
                         "isVisible":            true,
                         "isReadOnly":           self.screenIsViewOnly,
@@ -623,7 +627,7 @@ export class TipPopupService {
                         "isRequired":           true,
                         "dataSourceName":       "currentPopupData",
                         "bindValue":            "productionOrder",
-                        "maxlength":            10,
+                        "maxlength":            20,
                         "ngChangeEvent":        self.dataModified.bind(self),
                         // "helpdoc_key":       "",
                         "cssClass":             "col-sm-7 form-control tip-pop-up-box-3",
@@ -632,8 +636,10 @@ export class TipPopupService {
                     },
                     {
                         "id":                   "ncPredispPopup7ObserFinding",
-                        "elementType":          "tippopupdropdown",
-                        "displayLabelID":       "OBSERVATION_OR_FINDING",
+                        "elementType":          "tippopupDropdownWithDescription",
+                        "displayLabelID":       "OBSERVATION_OR_FINDING_REQ",
+                        "codePropertyName":        "codeId",
+                        "descriptionPropertyName": "codeDesc",
                         "isVisible":            true,
                         "dropdownselection":    "observationCodeList",
                         "isReadOnly":           self.screenIsViewOnly,
@@ -643,13 +649,12 @@ export class TipPopupService {
                         "bindValue":            "observationCode",
                         "isDrilldown":          true,
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "maxlength":            12,
+                        "maxlength":            5,
                         // "helpdoc_key":       "",
-                        "cssClass":             "col-sm-7 tip-pop-up-box-2 form-control",
+                        "cssClass":             "col-sm-7 form-control",
                         "cssClassLabel":        "col-sm-4",
                         "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
                         "cssStyleParent":       {'left': 'calc(10% - 197px)'},
-                        "codeTypeSn":           TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_OBSV_FIND
                     },
                     {
                         "id":                   "ncPredispPopup7MajMin",
@@ -664,7 +669,7 @@ export class TipPopupService {
                         "bindValue":            "comOrMil",
                         "isDrilldown":          true,
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "maxlength":            12,
+                        "maxlength":            3,
                         // "helpdoc_key":       "",
                         "cssClass":             "col-sm-6 tip-pop-up-box-2 form-control",
                         "cssClassLabel":        "col-sm-6",
@@ -680,12 +685,14 @@ export class TipPopupService {
                         "dataSourceName":       "currentPopupData",
                         "isRequired":           true,
                         "bindValue":            "ncBarCode",
-                        "maxlength":            10,
+                        "maxlength":            5,
                         "ngChangeEvent":        self.dataModified.bind(self),
                         // "helpdoc_key":       "",
                         "cssClass":             "col-sm-7 form-control tip-pop-up-box-2",
                         "cssClassLabel":        "col-sm-4",
                         "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline",
+                        "integerLen":              5,
+                        "floatLen":                0
                     },
                     {
                         "id":                   "ncPredispPopup7RespQc",
@@ -696,12 +703,14 @@ export class TipPopupService {
                         "dataSource":           self.currentPopupData,
                         "dataSourceName":       "currentPopupData",
                         "bindValue":            "responsibleQc",
-                        "maxlength":            10,
+                        "maxlength":            6,
                         "ngChangeEvent":        self.dataModified.bind(self),
                         // "helpdoc_key":       "",
                         "cssClass":             "col-sm-7 form-control tip-pop-up-box-2",
                         "cssClassLabel":        "col-sm-5",
                         "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+                        "integerLen":              6,
+                        "floatLen":                0
                     },
                     {
                         "id":                   "ncPredispPopup7Optional1",
@@ -712,7 +721,7 @@ export class TipPopupService {
                         "dataSource":           self.currentPopupData,
                         "dataSourceName":       "currentPopupData",
                         "bindValue":            "optional1",
-                        "maxlength":            30,
+                        "maxlength":            20,
                         "ngChangeEvent":        self.dataModified.bind(self),
                         // "helpdoc_key":       "",
                         "cssClass":             "col-sm-7 form-control tip-pop-up-box-4",
@@ -729,7 +738,7 @@ export class TipPopupService {
                         "dataSource":           self.currentPopupData,
                         "dataSourceName":       "currentPopupData",
                         "bindValue":            "optional2",
-                        "maxlength":            30,
+                        "maxlength":            20,
                         "ngChangeEvent":        self.dataModified.bind(self),
                         // "helpdoc_key":       "",
                         "cssClass":             "col-sm-7 form-control tip-pop-up-box-4",
@@ -750,6 +759,33 @@ export class TipPopupService {
             },
         ];
         return popupView;
+    }
+
+    validatePopupData(self) : Promise<string> {
+        return new Promise((resolve,reject) => {
+            let emptyCodeListName = "";
+            if (self.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
+                if (lodash.size(lodash.get(self.additionalParams,"dropDownData.observationCodeList", [])) == 0) {
+                    emptyCodeListName += self.lang['OBSERVATION_OR_FINDING'];
+                }
+                if (lodash.size(lodash.get(self.additionalParams,"dropDownData.escapeTypeList", [])) == 0) {
+                    emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['ESCAPE_TYPE'];
+                }
+                if (lodash.size(lodash.get(self.additionalParams,"dropDownData.inspectionTypeList", [])) == 0) {
+                    emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['INSPECTION_TYPE'];
+                }
+                if (!isNullOrEmpty(emptyCodeListName)) {
+                    let warningMessage = self.lang['NO_CODE_DEFINED_FOR_POPUP'].replace("%s%", emptyCodeListName);
+                    self.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                        resolve('');
+                    });
+                } else {
+                    resolve('');
+                }
+            } else {
+                resolve('');
+            }
+        });
     }
 }
 
