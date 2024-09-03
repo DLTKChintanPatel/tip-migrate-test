@@ -32,8 +32,8 @@ public class NcCreatePreDispPrintDTO {
     private String parentDocumentModule;
     private String parentDocumentSN;
     private List<DataSegmentForReportDTO> dataSegmentList;
-
-    private List<NcPopup> ncPredispPopup2List;
+    private List<NcPopup> ncPredispPopupList;
+    private Long typePrePopupId;
     private boolean showCauseCode;
     private boolean showPreDisp;
 
@@ -261,11 +261,19 @@ public class NcCreatePreDispPrintDTO {
         this.showPreDisp = showPreDisp;
     }
 
-    public List<NcPopup> getNcPredispPopup2List() {
-        return ncPredispPopup2List;
+    public List<NcPopup> getNcPredispPopupList() {
+        return ncPredispPopupList;
     }
 
-    public void setNcPredispPopup2List(List<NcPopup> ncPredispPopup2List) {
-        this.ncPredispPopup2List = ncPredispPopup2List;
+    public void setNcPredispPopupList(List<NcPopup> ncPredispPopupList) {
+        this.ncPredispPopupList = ncPredispPopupList;
+    }
+
+    public Long getTypePrePopupId() {
+        return typePrePopupId;
+    }
+
+    public void setTypePrePopupId(Long typePopupId) {
+        this.typePrePopupId = typePopupId;
     }
 }
