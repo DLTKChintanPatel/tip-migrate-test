@@ -10,6 +10,8 @@ public class TipPopupRequestDTO extends BaseRequestDTO {
 
     private boolean fromReport;
 
+    private long lineNumber;
+
     public TipPopupRequestDTO() {
     }
 
@@ -66,5 +68,13 @@ public class TipPopupRequestDTO extends BaseRequestDTO {
 
     public void setFromReport(boolean fromReport) {
         this.fromReport = fromReport;
+    }
+
+    public long getLineNumber() {
+        return lineNumber;
+    }
+
+    public void setLineNumber(long lineNumber) {
+        this.lineNumber = lineNumber;
     }
 }
