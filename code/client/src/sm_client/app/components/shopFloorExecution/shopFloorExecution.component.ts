@@ -8,7 +8,7 @@ import $log from 'hlog';
 import { hideModal, openTabFunction, showModal } from '../../utils/htmlComponentUtils';
 import { TipQaUiElement, TipQaUiElementId } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import lodash, { first } from 'lodash';
+import lodash from 'lodash';
 import { generateRecordLockInfoMessage, createRecordLockSubscriptionTopic, RecordLockInfo } from "../../utils/recordLockUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -5079,7 +5079,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (e.data.softwareVersion) {
                 e.data.softwareVersion = e.data.softwareVersion ? e.data.softwareVersion.toUpperCase() : null;
             }
-            //e.data.allowEditRevDiffInConfig TODO: set Default Value
         };
         gridConfig.onEditorPrepared = (e) => {
             this.tcDetailService.onEditorPrepared(e);
