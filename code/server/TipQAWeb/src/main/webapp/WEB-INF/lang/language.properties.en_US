@@ -11945,3 +11945,12 @@ RESP_QC=Responsible QC
 OPTIONAL_1=Optional 1
 OPTIONAL_2=Optional 2
 AT_LEAST_ONE_FEILD_REQ_FOR_POPUP= ~ = At least one field required for pop up to be complete
+CUSTOMER_WAIVER_REQUIRED = Customer Waiver Required
+MAJOR_MINOR_4 = Major/Minor
+WORK_ORDER_REQUIRED = Work Order Required
+WO_NUM = WO Number
+PURCHASE_ORDER_REQUIRED =  Purchanse Order Required
+CODE = Code
+HOURS = Hours
+NC_DISPOSITION_POPUP_4 = Pop Up ID 22: NC DISPOSITION POPUP (4)
+COST_OF_QUALITY_ANALYSIS =  Cost Of Quality Analysis
