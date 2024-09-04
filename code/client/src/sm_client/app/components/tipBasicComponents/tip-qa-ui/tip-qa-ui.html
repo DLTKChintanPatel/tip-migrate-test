@@ -925,7 +925,8 @@
 				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
 				(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
 				(onContentReady)="htmlEditorOnContentReady($event)"
-				name="{{element.bindValue}}" [readOnly]="element.isReadOnly" [(value)]="element.dataSource[element.bindValue]" 
+				name="{{element.bindValue}}" [readOnly]="element.isReadOnly" [(value)]="element.dataSource[element.bindValue]"
+				[stylingMode]="(element.isReadOnly && element.stylingMode) ? element.stylingMode : 'outlined'"
 			></dx-html-editor>
 		</div>
 	</div>

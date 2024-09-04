@@ -1778,6 +1778,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   SUPPLIER_MASTER_AUDIT_TRAIL_UPPER_LIST_GENERIC_NAME = 'smAuditTrailUpperListGenericName',
   SUPPLIER_MASTER_AUDIT_TRAIL_LOWER_LIST_GRID_CONTAINER = 'smAuditTrailLowerListGridContainer',
   SUPPLIER_MASTER_AUDIT_TRAIL_LOWER_LIST_GENERIC_NAME = 'smAuditTrailLowerListGenericName',
+  SUPPLIER_MASTER_PART_STATUS_DM_DOCUMENT_MODAL_GRID_CONTAINER = 'smPartStatusDmDocumentModalGridContainer',
+  SUPPLIER_MASTER_PART_STATUS_DM_DOCUMENT_MODAL_GENERIC_NAME = 'smPartStatusDmDocumentModalGenericName',
 
   // Popup 78 - Supplier Recovery
   POP_UP_78_SUPPLIER_RECOVERY_CONTAINER = "caSupplierRecoveryContainer",
@@ -2807,6 +2809,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   //IP Type Find Form
   IP_TYPE_FIND_FORM_GRID_CONTAINER = "ipTypeFindFormGridContainer",
+  
+  //DM > Evaluation
+  DM_EVALUATION_SUPPLIER_PART_NUMBER_GRID_CONTAINER = "supplierPartNumberGridContainer",
 }
 
 export enum FIND_FORM_USE_CASES {

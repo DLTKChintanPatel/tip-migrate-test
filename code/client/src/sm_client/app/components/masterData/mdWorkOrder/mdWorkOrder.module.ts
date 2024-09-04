@@ -14,6 +14,7 @@ import { WOPriorityModule } from "./woPriority/woPriority.module";
 import { WOQueryModule } from "./woQuery/woQuery.module";
 import { WorkOrderModule } from "./workOrder/workOrder.module";
 import { WOSerialNumbersModule } from "./woSerialNumbers/woSerialNumbers.module";
+import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 
 @NgModule({
     imports: [
@@ -29,6 +30,7 @@ import { WOSerialNumbersModule } from "./woSerialNumbers/woSerialNumbers.module"
         WOSerialNumbersModule,
         WONotesModule,
         WOOpStepRelModule,
+        TipAuditTrailModule,
         UIRouterModule.forChild({
             states: [
                 mdWorkOrderState

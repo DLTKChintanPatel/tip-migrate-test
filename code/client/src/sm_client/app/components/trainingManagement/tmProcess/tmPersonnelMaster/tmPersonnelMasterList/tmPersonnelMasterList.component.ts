@@ -123,7 +123,6 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
             "enabled":  false,
             "pageSize": 10
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             e.component.beginUpdate();
