@@ -57,7 +57,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	disableBtn: { New: boolean; Delete: boolean; Accept: boolean; Cancel: boolean; };
 	templateFindFormDataField: string;
 	alreadySelectedTemplateDescription: string;
-	notificationTemplateType: String;
+	notificationTemplateType: string;
 
 	@ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
 	originalGridData: GPlanApprTypeApprGrp[];
@@ -757,7 +757,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			|| (this.formMode != this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW && (this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE || this.currentRecordIndex == index)));
 	}
 
-	openNotificationTemplateFindForm(dataField?: string, templateType?: String): void {
+	openNotificationTemplateFindForm(dataField?: string, templateType?: string): void {
         this.templateFindFormDataField = dataField;
 		this.notificationTemplateType = templateType;
 		this.alreadySelectedTemplateDescription = this.record[this.templateFindFormDataField];

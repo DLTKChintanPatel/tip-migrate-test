@@ -3664,7 +3664,7 @@ public class ManufacturingPlanService {
         return response;
     }
 
-    private void writeEmailRecordForMfgPlan(long planNumber, String businessUnit, Boolean processToWaiting) throws Exception {
+    private void writeEmailRecordForMfgPlan(long planNumber, String businessUnit, boolean processToWaiting) throws Exception {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
         ManufacturingPlanDTO manufacturingPlanDTO
                 = manufacturingPlanDAO.getLatestManufacturingPlan(
@@ -3703,7 +3703,7 @@ public class ManufacturingPlanService {
         }
     }
 
-    private void writeEmailRecordForWorkOrder(String workOrder, String businessUnit, Boolean processToWaiting) throws Exception {
+    private void writeEmailRecordForWorkOrder(String workOrder, String businessUnit, boolean processToWaiting) throws Exception {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
 
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(workOrder, businessUnitList);
@@ -3756,7 +3756,7 @@ public class ManufacturingPlanService {
 
     private String getNextOpenApprovalGroup(HashMap<String, Boolean> transactionCompletionMap){
         for (Map.Entry<String, Boolean> apprGrpSet : transactionCompletionMap.entrySet()) {
-            if (!apprGrpSet.getValue()) {
+            if (Boolean.FALSE.equals(apprGrpSet.getValue())) {
                 return apprGrpSet.getKey();
             }
         }
