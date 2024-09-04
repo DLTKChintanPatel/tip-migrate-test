@@ -282,7 +282,7 @@
 				<text><![CDATA[B/P Nbr]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="220" y="140" width="60" height="30" uuid="14c9fe52-616f-47dd-9033-df89a795492d">
+				<reportElement x="220" y="140" width="160" height="30" uuid="14c9fe52-616f-47dd-9033-df89a795492d">
 					<printWhenExpression><![CDATA[new Boolean($F{expire} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
@@ -346,7 +346,7 @@
 				<text><![CDATA[Sta]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="430" y="0" width="40" height="30" uuid="87298b3d-74a7-4dfe-bd41-e7dff2bc2928">
+				<reportElement x="430" y="0" width="120" height="30" uuid="87298b3d-74a7-4dfe-bd41-e7dff2bc2928">
 					<printWhenExpression><![CDATA[new Boolean($F{bPZone} != null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{sta}]]></textFieldExpression>
