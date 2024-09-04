@@ -120,18 +120,20 @@ export function openTabFunction(evt, idName, specificTab?, specificTabLinks?) {
     }
 }
 
-export function removeDataSegmentElementFromEditor(id: string | number, renderer: Renderer2) {
-    let htmlElem = document.getElementById(id as string);
+export function removeDataSegmentElementFromEditor(id: string | number, renderer: Renderer2, tinyMceEditorElem?: any) {
+    //let htmlElem = document.getElementById(id as string);
+    let htmlElem = tinyMceEditorElem.getDoc().getElementById(id as string);
     while(htmlElem) {
         // let htmlElem = this.elementRef.nativeElement.querySelector('#element'+elem.id);
         renderer.removeChild(htmlElem.parentNode, htmlElem);
         htmlElem.remove();
-        htmlElem = document.getElementById(id as string);
+        //htmlElem = document.getElementById(id as string);
+        htmlElem = tinyMceEditorElem.getDoc().getElementById(id as string);
     }
 }
 
 export function addSingleCustomElementToEditor(parentSummernoteEditorElement: any, customElements: SfeTipQaUiElement[], elementId: string | number, newSegment: boolean, angularDataService: AngularDataService, renderer: Renderer2, parentScope: any,
-    screenName: string, parentSummernoteEditorElementId: string) {
+    screenName: string, parentSummernoteEditorElementId: string, tinyMceEditorElem?: any) {
     angularDataService.setSpecificInstructionScopeForRenderingDs(parentScope);
     let spanId: string = "" + elementId + "";
     if(newSegment) {
@@ -141,7 +143,11 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
         renderer.setAttribute(dsSpanElement, "contenteditable", "false");
 
         let htmlCode = '<p>' + dsSpanElement.outerHTML + '</p><br>';
-        $(parentSummernoteEditorElementId).summernote('pasteHTML', htmlCode);
+        //$(parentSummernoteEditorElementId).summernote('pasteHTML', htmlCode);
+
+        //if (tinyMceEditorElem != null) {
+            tinyMceEditorElem.execCommand('mceInsertContent', false, htmlCode);
+        //}
     }
     // let htmlCode = '<br><span id="element' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
     // parentScope.specificInstructionRecord.specificInstruction = parentScope.specificInstructionRecord.specificInstruction + htmlCode;
@@ -152,7 +158,8 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
     // const appendedChild = parent.appendChild(child);
     
     // let dsSpanElementInstance = parentScope.elementRef.nativeElement.querySelector("#"+spanId);
-    let dsSpanElementInstance = document.getElementById(spanId);
+    //let dsSpanElementInstance = document.getElementById(spanId);
+    let dsSpanElementInstance = tinyMceEditorElem.getDoc().getElementById(spanId);
     // renderer.setAttribute(childElement, 'input', JSON.stringify(parentScope.inputObj));
     // dsSpanElementInstance.appendChild(childElement);
     const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
@@ -170,16 +177,21 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
 }
 
 export function addElementsToEditor(parentSummernoteEditorElement: any, customElements: SfeTipQaUiElement[], angularDataService: AngularDataService, renderer: Renderer2, parentScope: any,
-    screenName: string, dividedHtmlStrings: string[], customElementSpanIds: number[]) {
+    screenName: string, dividedHtmlStrings: string[], customElementSpanIds: number[], tinyMceEditorElem?: any) {
     angularDataService.setSpecificInstructionScopeForRenderingDs(parentScope);
     let j=0;
-    
+    //let tinyMCEElem = tinyMceEditorElem.getBody().getElementsByClassName('mce-content-body');
     for (let i=0; i < dividedHtmlStrings.length; i++) {
         const tempDiv = renderer.createElement('div');
         renderer.setProperty(tempDiv, 'innerHTML', dividedHtmlStrings[i]);
         while (tempDiv.childNodes.length != 0) {
             const htmlnode = tempDiv.childNodes[0];
-            parentSummernoteEditorElement.appendChild(htmlnode);
+            //parentSummernoteEditorElement.appendChild(htmlnode);
+            //tinyMceEditorElem.appendChild(htmlnode);
+            // let htmlnodeStr = htmlnode.outerHTML;
+            // tinyMceEditorElem.execCommand('mceInsertContent', false, htmlnodeStr);
+            //renderer.appendChild(tinyMCEElem, htmlnode);
+            tinyMceEditorElem.dom.add(tinyMceEditorElem.getBody(), htmlnode);
         }
 
         if (j < customElementSpanIds.length) {
@@ -195,10 +207,15 @@ export function addElementsToEditor(parentSummernoteEditorElement: any, customEl
 
                 let ptag = renderer.createElement('p');
                 ptag.appendChild(dsSpanElement);
-                parentSummernoteEditorElement.appendChild(ptag);
-            
+                //parentSummernoteEditorElement.appendChild(ptag);
+                // let ptagStr = ptag.outerHTML;
+                // tinyMceEditorElem.execCommand('mceInsertContent', false, ptagStr);
+                //tinyMceEditorElem.appendChild(ptag);
+                //renderer.appendChild(tinyMCEElem, ptag);
+                tinyMceEditorElem.dom.add(tinyMceEditorElem.getBody(), ptag);
                
-                let dsSpanElementInstance = document.getElementById(spanId);
+                //let dsSpanElementInstance = document.getElementById(spanId);
+                let dsSpanElementInstance = tinyMceEditorElem.getDoc().getElementById(spanId);
     
                 const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
                 renderer.setAttribute(instWithDsElement, 'screen-name', screenName);
@@ -216,13 +233,23 @@ export function addElementsToEditor(parentSummernoteEditorElement: any, customEl
         }
 
         const breakLine = renderer.createElement("br");
-        parentSummernoteEditorElement.appendChild(breakLine);
+        //renderer.appendChild(tinyMCEElem, breakLine);
+        //parentSummernoteEditorElement.appendChild(breakLine);
+        // let breakLineStr = breakLine.outerHTML;
+        // tinyMceEditorElem.execCommand('mceInsertContent', false, breakLineStr);
+        //tinyMceEditorElem.appendChild(breakLine);
+        tinyMceEditorElem.dom.add(tinyMceEditorElem.getBody(), breakLine);
     }
 }
 
 export function getSummernoteEditorHtmlElement(elementRef: ElementRef): any {
     let parentSummernoteHtmlEditor = elementRef.nativeElement.querySelector('.note-editable');
     return parentSummernoteHtmlEditor;
+}
+
+export function getTinyMCEEditorHtmlElement(tinyMceEditorElem: any): any {
+    let parentTinyMCEHtmlEditor = tinyMceEditorElem.getBody();
+    return parentTinyMCEHtmlEditor;
 }
 
 export function removeSpanElementIfRedundant(htmlContent: string, id: string | number, alreadyMarkedRedundantIds: any[], customDataCaptureView: SfeTipQaUiElement[]): boolean {
@@ -258,9 +285,17 @@ export function cleanInstructionEditor(elementRef: ElementRef) {
         parentSummernoteEditorElement = $('.note-editable')[0];
     }
 
-    parentSummernoteEditorElement.innerHTML = '';
+    //parentSummernoteEditorElement.innerHTML = '';
 
     return parentSummernoteEditorElement;
+}
+
+export function cleanTinyMCEEditor(tinymceEditor: any) {
+    if (tinymceEditor && tinymceEditor.editor) {
+        // Access the TinyMCE editor instance and clear its content
+        const editorInstance = tinymceEditor.editor;
+        editorInstance.setContent('');
+    }
 }
 
 /*

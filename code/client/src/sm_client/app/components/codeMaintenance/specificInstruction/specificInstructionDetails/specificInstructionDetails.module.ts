@@ -17,6 +17,7 @@ import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/
 import { NgxSummernoteModule } from 'ngx-summernote';
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { SpecInstWithDataSegmentsModule } from "../../../tipCommonComponents/specInstWithDataSegments/specInstWithDataSegments.module";
+import { EditorModule, TINYMCE_SCRIPT_SRC } from '@tinymce/tinymce-angular'
 
 @NgModule({
     imports: [
@@ -34,6 +35,7 @@ import { SpecInstWithDataSegmentsModule } from "../../../tipCommonComponents/spe
       TipQaUiModule,
       NgxSummernoteModule,
       SpecInstWithDataSegmentsModule,
+      EditorModule,
       UIRouterModule.forChild({
         states: [
             specificInstructionDetailsState

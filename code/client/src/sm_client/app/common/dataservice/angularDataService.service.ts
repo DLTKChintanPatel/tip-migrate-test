@@ -1163,7 +1163,6 @@ import { GetNcTypeToDefectCodeListResponseDTO } from './dto/getNcTypeToDefectCod
 import { CreateUpdateDeleteNcTypeToDefectCodeRequestDTO } from './dto/createUpdateDeleteNcTypeToDefectCodeRequestDTO.model';
 import { GetNcTypeToDispCodeListResponseDTO } from './dto/getNcTypeToDispCodeListResponseDTO.model';
 import { CreateUpdateDeleteNcTypeToDispCodeRequestDTO } from './dto/createUpdateDeleteNcTypeToDispCodeRequestDTO.model';
-import { ObserveOnOperator } from 'rxjs/internal/operators/observeOn';
 import { NonconformanceCleanupRequestDTO } from './dto/nonconformanceCleanupRequestDTO.model';
 import { MassReassignCommNcCaRequestDTO } from './dto/massReassignCommNcCaRequestDTO.model';
 import { MassReassCommNcCaReesponseDTO } from './dto/massReassCommNcCaReesponseDTO.model';
