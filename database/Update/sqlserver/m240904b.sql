@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 08/15/2024
+       date: 09/04/2024
    versions: 10.19
       issue: 2062796
        desc: Insert Planning Approval Type Default Notification Templates for Existing Business Units in G_NOTIFICATION_TEMPLATE.
@@ -10,11 +10,8 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-DECLARE @cnt int
-DECLARE @buCursor CURSOR;
-DECLARE @businessUnit NVARCHAR(12);
 
-select @filename = 'm240816z'
+select @filename = 'm240904b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19';
 if @res = 1
