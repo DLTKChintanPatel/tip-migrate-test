@@ -1142,7 +1142,7 @@ export class TipPopupService {
                     "dataSourceName": "currentPopupData",
                     "bindValue": "sta",
                     "ngChangeEvent": self.dataModified.bind(self),
-                    "maxlength": 7,
+                    "maxlength": 10,
                     // "helpdoc_key":             "STA",
                     "cssClass": "col-sm-5 form-control",
                     "cssClassLabel": "col-sm-5",
@@ -1199,7 +1199,6 @@ export class TipPopupService {
                     "cssClassLabel": "col-sm-5",
                     "cssClassParent": "col-sm-7 tip-pop-up-parent-div form-inline",
                 },
-
                 {
                     "id": "ncPredispPopup1BL",
                     "elementType": "tippopupinput",
@@ -1216,9 +1215,8 @@ export class TipPopupService {
                     "cssClassLabel": "col-sm-5",
                     "cssClassParent": "col-sm-5 tip-pop-up-parent-div form-inline",
                 },
-
                 {
-                    "id": "ncPredispPopup2InspectionOp",
+                    "id": "ncPredispPopup1InspectionOp",
                     "elementType": "tippopupinput",
                     "displayLabelID": "INSPECTION_OPERATION",
                     "isVisible": true,
@@ -1233,7 +1231,6 @@ export class TipPopupService {
                     "cssClassLabel": "col-sm-5",
                     "cssClassParent": "col-sm-7 tip-pop-up-parent-div form-inline",
                 },
-
                 {
                     "id": "ncPredispPopup1Chd",
                     "elementType": "tippopupinput",
@@ -1250,9 +1247,8 @@ export class TipPopupService {
                     "cssClassLabel": "col-sm-5",
                     "cssClassParent": "col-sm-5 tip-pop-up-parent-div form-inline",
                 },
-
                 {
-                    "id": "ncPredispPopup2history",
+                    "id": "ncPredispPopup1history",
                     "elementType": "tippopupinput",
                     "displayLabelID": "HISTORY",
                     "isVisible": true,
@@ -1267,7 +1263,6 @@ export class TipPopupService {
                     "cssClassLabel": "col-sm-5",
                     "cssClassParent": "col-sm-7 tip-pop-up-parent-div form-inline",
                 },
-
                 {
                     "id": "ncPredispPopup1Surf",
                     "elementType": "tippopupinput",
@@ -1284,7 +1279,6 @@ export class TipPopupService {
                     "cssClassLabel": "col-sm-5",
                     "cssClassParent": "col-sm-5 tip-pop-up-parent-div form-inline",
                 },
-
                 {
                     "id": "ncPredispPopup1RFactor",
                     "elementType": "tippopupinput",
@@ -1301,7 +1295,6 @@ export class TipPopupService {
                     "cssClassLabel": "col-sm-5",
                     "cssClassParent": "col-sm-7 tip-pop-up-parent-div form-inline",
                 },
-
                 {
                     "id": "ncPredispPopup1CostPlus",
                     "elementType": "tippopupcheckbox",
@@ -1317,9 +1310,8 @@ export class TipPopupService {
                     "cssClassLabel": "col-sm-5",
                     "cssClassParent": "col-sm-5 tip-pop-up-parent-div form-inline",
                 },
-
                 {
-                    "id": "ncPredispPopup2BPNmbr",
+                    "id": "ncPredispPopup1BPNmbr",
                     "elementType": "tippopupinput",
                     "displayLabelID": "B_P_NMBR",
                     "isVisible": true,
@@ -1334,9 +1326,8 @@ export class TipPopupService {
                     "cssClassLabel": "col-sm-5",
                     "cssClassParent": "col-sm-7 tip-pop-up-parent-div form-inline",
                 },
-
                 {
-                    "id": "ncPredispPopup2PartTime",
+                    "id": "ncPredispPopup1PartTime",
                     "elementType": "tippopupinput",
                     "displayLabelID": "PART_TIME",
                     "isVisible": true,
@@ -1351,9 +1342,8 @@ export class TipPopupService {
                     "cssClassLabel": "col-sm-5",
                     "cssClassParent": "col-sm-5 tip-pop-up-parent-div form-inline",
                 },
-
                 {
-                    "id":                      "ncPredispPopup2BPRev",
+                    "id":                      "ncPredispPopup1BPRev",
                     "elementType":             "tippopupinput",
                     "displayLabelID":          "B_P_REV",
                     "isVisible":               true,
@@ -1368,9 +1358,8 @@ export class TipPopupService {
                     "cssClassLabel":           "col-sm-5",
                     "cssClassParent":          "col-sm-7 tip-pop-up-parent-div form-inline",
                 },
-
                 {
-                    "id": "ncPredispPopup2TrackingNumber",
+                    "id": "ncPredispPopup1TrackingNumber",
                     "elementType": "tippopupcheckbox",
                     "displayLabelID": "TRACKING_NUMBER",
                     "isVisible": true,
@@ -1385,7 +1374,7 @@ export class TipPopupService {
                     "cssClassParent": "col-sm-5 tip-pop-up-parent-div form-inline",
                 },
                 {
-                    "id": "ncPredispPopup2BPShtNbr",
+                    "id": "ncPredispPopup1BPShtNbr",
                     "elementType": "tippopupinput",
                     "displayLabelID": "BP_SHT_NMBR",
                     "isVisible": true,
