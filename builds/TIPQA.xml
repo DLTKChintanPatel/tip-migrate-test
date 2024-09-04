@@ -4445,7 +4445,7 @@ No will abort this installation process.</text>
         <parameterGroup>
             <name>doNotUseLocalSystem</name>
             <title>Configure Windows Service</title>
-            <explanation>Note: Valid Service Account is Required. In case of Domain Account add your Account Name as: DomainName\AccountName or AccountName@Domain.com. In case of Local Account only provide Account Name</explanation>
+            <explanation>Note: Valid Service Account is Required. In case of Domain Account add your Account Name as: DomainName\AccountName or AccountName@Domain.com. In case of Local Account add your Account Name as: ComputerName\AccountName</explanation>
             <value>1</value>
             <default></default>
             <parameterList>
@@ -4479,7 +4479,7 @@ No will abort this installation process.</text>
             </ruleList>
             <validationActionList>
                 <throwError>
-                    <text>Unknown Error</text>
+                    <text>Incorrect Username or Password</text>
                     <ruleList>
                         <userTest>
                             <logic>valid_password</logic>
