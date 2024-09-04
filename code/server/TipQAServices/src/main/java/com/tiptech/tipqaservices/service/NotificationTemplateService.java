@@ -738,16 +738,11 @@ public class NotificationTemplateService {
             primaryLogins.remove(userLogin);
             ccLogins.remove(userLogin);
 
-//            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
-//                primaryLogins.addAll(ccLogins);
-//                ccLogins.removeAll(ccLogins);
-//            }
-
             if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
                 primaryLogins.add(userLogin);
             }
 
-            result = sendMfgPlanEmail(session, notificationTemplate, templateDescription, false, manufacturingPlanDTO, emailOptions,
+            result = sendMfgPlanEmail(notificationTemplate, templateDescription, false, manufacturingPlanDTO, emailOptions,
                      primaryLogins, ccLogins, emailByLogin, nameByLogin, toId);
 
         }
@@ -803,23 +798,18 @@ public class NotificationTemplateService {
             primaryLogins.remove(userLogin);
             ccLogins.remove(userLogin);
 
-//            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
-//                primaryLogins.addAll(ccLogins);
-//                ccLogins.removeAll(ccLogins);
-//            }
-
             if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
                 primaryLogins.add(userLogin);
             }
 
-            result = sendWorkOrderEmail(session, notificationTemplate, templateDescription, false, workOrder, manufacturingPlanDTO,
+            result = sendWorkOrderEmail(notificationTemplate, templateDescription, false, workOrder, manufacturingPlanDTO,
                     emailOptions, primaryLogins, ccLogins, emailByLogin, nameByLogin, toId);
 
         }
         return result;
     }
 
-    private boolean sendWorkOrderEmail(Session session, GNotificationTemplate notificationTemplate,
+    private boolean sendWorkOrderEmail(GNotificationTemplate notificationTemplate,
                                      String templateDescription, boolean escalation, GWorkOrders workOrder, ManufacturingPlanDTO manufacturingPlanDTO,
                                      TEmailOptions emailOptions, Set<String> primaryLogins, Set<String> ccLogins, Map<String,
             String> emailByLogin, Map<String, String> nameByLogin, String respApprGrp) throws Exception {
@@ -858,7 +848,7 @@ public class NotificationTemplateService {
 
 
 
-    private boolean sendMfgPlanEmail(Session session, GNotificationTemplate notificationTemplate,
+    private boolean sendMfgPlanEmail(GNotificationTemplate notificationTemplate,
                                 String templateDescription, boolean escalation, ManufacturingPlanDTO manufacturingPlanDTO,
                                 TEmailOptions emailOptions, Set<String> primaryLogins, Set<String> ccLogins, Map<String,
                                 String> emailByLogin, Map<String, String> nameByLogin, String respApprGrp) throws Exception {
