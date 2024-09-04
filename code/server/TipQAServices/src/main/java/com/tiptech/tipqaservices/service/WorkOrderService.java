@@ -213,7 +213,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -795,6 +795,8 @@ public class WorkOrderService {
         }
         BeanUtils.copyProperties(request.getWorkOrderRecord(), workOrder);
         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
+        workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+        workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         workOrderDAO.saveGWorkOrders(workOrder);
         response.setWorkOrder(workOrder);
         return response;
@@ -950,7 +952,7 @@ public class WorkOrderService {
         Set<String> newInstructionSnAndBu = new HashSet<>();
         now = DateUtils.truncate(now);
         workOrderNew.setWhoModifiedRouting(userInfo.getLoginId());
-        workOrderNew.setDateModifiedRouting(now);
+        workOrderNew.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         workOrderNew.setWorkOrderRevision(workOrderNew.getWorkOrderRevision()+1L);
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(workOrderNew.getWorkOrder(), businessUnits);
         if(request.isIsNew()) {
@@ -1349,11 +1351,8 @@ public class WorkOrderService {
         workOrder.setRouteRev(workOrder.getRouteRev() + 1);
         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
 
-        String buTimeZoneId = userInfo.getTimeZoneInfo().getTimeZone();
-        Date now = dateUtils.convertToBuTimeZone(dateUtils.getCurrentUTCDate(), buTimeZoneId);
-        now = DateUtils.truncate(now);
         workOrder.setWhoModifiedRouting(userInfo.getLoginId());
-        workOrder.setDateModifiedRouting(now);
+        workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
 
         dashboardService.decreaseCallBoardCount(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
         workOrderDAO.saveGWorkOrders(workOrder);
@@ -1398,6 +1397,7 @@ public class WorkOrderService {
         memoReq.setBusinessUnit(userInfo.getBusinessUnit());
         response.setText(memoService.getMemoText(memoReq, req.getBusinessUnit()).getText());
         response.setAttachmentGrp(workOrder.getAttachmentGrp());
+        response.setNotesMtsn(workOrder.getWorkOrderNoteMtsn());
 
         return response;
     }
@@ -1413,9 +1413,11 @@ public class WorkOrderService {
         }
         workOrder.setRouteRev(workOrder.getRouteRev() + 1);
         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
-        workOrderDAO.saveGWorkOrders(workOrder);
+        workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+        workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         long workOrderMtsn = memoService.saveMemo("G", userInfo.getBusinessUnit(), req.getText(), workOrder.getWorkOrderNoteMtsn());
-        workOrderDAO.updateWorkOrderMtsn(req.getWorkOrder(), workOrderMtsn, req.getBusinessUnit());
+        workOrder.setWorkOrderNoteMtsn(workOrderMtsn);
+        workOrderDAO.saveGWorkOrders(workOrder);
         WorkOrderNotesRequestDTO ret = new WorkOrderNotesRequestDTO();
         ret.setWorkOrder(req.getWorkOrder());
         ret.setBusinessUnit(req.getBusinessUnit());
@@ -1457,7 +1459,7 @@ public class WorkOrderService {
         GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
         if(!isNull(workOrderObj)) {
             logger.debug("TWJ-8149: Started fetching Operation Steps.");
-            WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
+            WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, req.getRouteRev());
             logger.debug("TWJ-8149: Ended fetching Operation Steps.");
             logger.debug("TWJ-8149: List of operation steps below:");
             for(WoOpStepResultDTO opStep: WoOpStepRelList) {
@@ -1498,7 +1500,7 @@ public class WorkOrderService {
                 memoReq.setMtsn(step.getStepOrderMtsn());
                 memoReq.setrStatus("A");
                 memoReq.setBusinessUnit(userInfo.getBusinessUnit());
-                step.setText(memoService.getMemoText(memoReq, step.getBusinessUnit()).getText());
+                step.setText(memoService.getMemoTextAudit(memoReq, step.getBusinessUnit()).getText());
             }
             WoOpStepRelTextList.add(step);
         }

@@ -76,10 +76,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -955,7 +955,7 @@ public class ShopFloorDAO extends BaseDAO {
         Root<SnSpecInstructionsExt> rootExt = criteriaExt.from(SnSpecInstructionsExt.class);
         List<Predicate> predicatesExt= new ArrayList<>();
         if (businessUnits != null && !businessUnits.isEmpty()) {
-            predicatesExt.add(builder.in(root.get("businessUnit")).value(businessUnits));
+            predicatesExt.add(builder.in(rootExt.get("businessUnit")).value(businessUnits));
         }
         criteriaExt.select(rootExt).where(builder.and(predicatesExt.toArray(new Predicate[predicatesExt.size()])));
         List<SnSpecInstructionsExt> snSpecInstructionsExtList = session.createQuery(criteriaExt).getResultList();
@@ -3307,17 +3307,19 @@ public class ShopFloorDAO extends BaseDAO {
         logger.error("TWJ-8760: Starting  getBatchRecordsBySnsn Quantity Count ");
 
         CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<Long> criteria = builder.createQuery(Long.class);
+        CriteriaQuery<BigDecimal> criteria = builder.createQuery(BigDecimal.class);
         Root<SfeBatchRecords> root = criteria.from(SfeBatchRecords.class);
 
         final List<Predicate> predicates = new ArrayList<>(2);
         predicates.add(builder.equal(root.get("snsn"), snsn));
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
 
-        criteria.select(builder.sumAsLong(root.get("quantity")))
+        criteria.select(builder.sum(root.get("quantity")))
                 .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
-        Long result = session.createQuery(criteria).getSingleResult();
+        BigDecimal sumResult = session.createQuery(criteria).getSingleResult();
+
+        Long result = sumResult == null ? null : sumResult.longValue();
         if(result == null) {
             result = 0L;
         }

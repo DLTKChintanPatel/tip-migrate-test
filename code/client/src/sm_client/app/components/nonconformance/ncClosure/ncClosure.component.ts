@@ -438,7 +438,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "NC_DESC",
-                "width":                   "col-xs-12 col-sm-6 col-md-6"
+                "width":                   "col-xs-12 col-sm-6 col-md-6 col-lg-6",
+                "stylingMode":             "filled"
             }
         ];
         this.popupView = [

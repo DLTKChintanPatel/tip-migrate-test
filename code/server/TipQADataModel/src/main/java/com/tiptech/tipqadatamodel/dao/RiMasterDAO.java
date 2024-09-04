@@ -25,7 +25,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.*;
+import jakarta.persistence.criteria.*;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -690,7 +690,7 @@ public class RiMasterDAO extends BaseDAO {
     @Transactional
     public RiMaster getRiMasterRecord(String partNumber, String supplier, String partRevision, String siteCode, String manufacturer, String partFamily, String businessUnit){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * \n");
+        sql.append(" SELECT RI_MASTER.* \n");
         sql.append( " FROM RI_MASTER WHERE 1 = 1 AND \n" );
         if(!isNullorEmpty(partNumber)){
             sql.append(" ((PART_NUMBER = :partNumber) or ");

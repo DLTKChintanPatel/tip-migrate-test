@@ -198,6 +198,8 @@ export class AuditResultService {
                 "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
                 "alignment": 'center',
                 "dataField": 'amResult.score',
+                "editCellTemplate": 'scoreEditTemplate',
+                "cellTemplate": 'scoreViewTemplate',
                 "caption":   lang.SCORE
             },
             {

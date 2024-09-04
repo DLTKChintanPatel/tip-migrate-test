@@ -2157,7 +2157,7 @@ saml.keystore.alias.password = ${aliasPassword}
 		factory="com.tiptech.tipqadatamodel.util.EncryptedDataSourceFactory"
 		type="javax.sql.DataSource"
 		driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver"
-		url="jdbc:${dbType}://${dbServer}${instanceName}${mssqlPort};databaseName=${dbName}"
+		url="jdbc:${dbType}://${dbServer}${instanceName}${mssqlPort};databaseName=${dbName};encrypt=false;"
 		username="${dbUsername}"
 		password="${dbPassword}"
 		maxTotal="500"

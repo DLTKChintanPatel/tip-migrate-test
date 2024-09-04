@@ -55,10 +55,10 @@
                             <div class="panel-body">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
-                                            <button id='auditIdentificationButton2' class="btn btn-default" (click)="openFindFormForPartGroup()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
+                                            <button id='auditIdentificationButton2' class="btn btn-default" (click)="openFindFormForPartGroup()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly || params?.auditApproved === 'T'">
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
-                                            <button id='auditIdentificationButton3' class="btn btn-default" (click)="deletePartGroup()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
+                                            <button id='auditIdentificationButton3' class="btn btn-default" (click)="deletePartGroup()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly || params?.auditApproved === 'T'">
                                                 <span class="glyphicon glyphicon-minus"></span>
                                             </button>
                                     </div>
@@ -92,10 +92,10 @@
                             <div class="panel-body">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
-                                            <button id='auditIdentificationButton4' class="btn btn-default" (click)="openFindFormForProcessCode()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
+                                            <button id='auditIdentificationButton4' class="btn btn-default" (click)="openFindFormForProcessCode()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly || params?.auditApproved === 'T'">
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
-                                            <button id='auditIdentificationButton5' class="btn btn-default" (click)="deleteProcessCode()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
+                                            <button id='auditIdentificationButton5' class="btn btn-default" (click)="deleteProcessCode()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly || params?.auditApproved === 'T'">
                                                 <span class="glyphicon glyphicon-minus"></span>
                                             </button>
                                     </div>
@@ -129,10 +129,10 @@
                             <div class="panel-body">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
-                                            <button id='auditIdentificationButton6' class="btn btn-default" (click)="insertCommodityCode()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
+                                            <button id='auditIdentificationButton6' class="btn btn-default" (click)="insertCommodityCode()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly || params?.auditApproved === 'T'">
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
-                                            <button id='auditIdentificationButton7' class="btn btn-default" (click)="deleteCommodityCode()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
+                                            <button id='auditIdentificationButton7' class="btn btn-default" (click)="deleteCommodityCode()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly || params?.auditApproved === 'T'">
                                                 <span class="glyphicon glyphicon-minus"></span>
                                             </button>
                                     </div>
@@ -166,10 +166,10 @@
                             <div class="panel-body">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
-                                            <button id='auditIdentificationButton8' class="btn btn-default" (click)="insertPartNumber()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
+                                            <button id='auditIdentificationButton8' class="btn btn-default" (click)="insertPartNumber()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly || params?.auditApproved === 'T'">
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
-                                            <button id='auditIdentificationButton9' class="btn btn-default" (click)="deletePartNumber()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
+                                            <button id='auditIdentificationButton9' class="btn btn-default" (click)="deletePartNumber()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly || params?.auditApproved === 'T'">
                                                 <span class="glyphicon glyphicon-minus"></span>
                                             </button>
                                     </div>
