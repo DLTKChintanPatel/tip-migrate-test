@@ -26,7 +26,6 @@ import { RIInitiationService } from './RIInitiation.service';
 import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
 import { RISerialNumber } from '../RISerialNumber/RISerialNumber.component';
 import { RiTraceableElementSelect } from '../riTraceableElementSelect/riTraceableElementSelect.component';
-import { connectableObservableDescriptor } from 'rxjs/internal/observable/ConnectableObservable';
 import { map } from 'rxjs/operators';
 import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../../common/findFormAngular/programFindForm/programFindForm.component';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';

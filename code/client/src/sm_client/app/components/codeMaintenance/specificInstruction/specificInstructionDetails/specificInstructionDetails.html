@@ -86,12 +86,12 @@
         <div class="col-md-12 col-sm-12">
             <button id='specificInstructionDetailsButton2' class="btn btn-md btn-primary" [disabled]="domain.screenIsViewOnly || domain.isSpecficInstructionAddToPlan || specificInstructionRecord.businessUnit != userData.businessUnit" (click)="addDataSegment()">{{vari[0].ADD_SEGMENT}}</button>
             <!-- <summernote class="form-control input-md summernote" id="summernote" height="450" style="margin-bottom: 0px;"  [(ngModel)]="specificInstructionRecord.specificInstruction" name="specificInstruction"></summernote>  -->
-            <div #ngxSummerNote id="summernote"
+            <!-- <div #ngxSummerNote id="summernote"
                 [ngxSummernote]="summernoteOptions"
                 [ngxSummernoteDisabled]="domain.screenIsViewOnly || domain.isSpecficInstructionAddToPlan || specificInstructionRecord.businessUnit != userData.businessUnit"
                 [ngxSummernoteView]="specificInstructionRecord.specificInstruction"
                 [(summernoteModel)]="specificInstructionRecord.specificInstruction"
-            ></div>
+            ></div> -->
             <!-- [(summernoteModel)]="specificInstructionRecord.specificInstruction" -->
             <!-- <div id="summernote" #summernoteElementRef 
                     [innerHTML] = "htmlElementTemp"
@@ -100,6 +100,10 @@
                     [ngxSummernoteDisabled]="summernoteDisabled"
             >
             </div> -->
+            <editor #tinyMceEditor apiKey='oklggx5pyrd9y5d8i62epif3035tfpldnamztaypc6le770x'
+            [init]="tinyMceConfig"
+            [(ngModel)]="specificInstructionRecord.specificInstruction"
+            />
             <tip-attachment-bar #specificInstructionAttachment
                     [vari]="vari"
                     [(settings)]="specificInstructionAttachmentSettings"
@@ -111,6 +115,13 @@
         <div class="col-sm-12" style="height:24px;">
             <attachmentbar class="dropdown" settings="specificInstructionAttachmentSettings" save-parent="saveSpecificInstructionVisibleAttachment(attachmentGrp)" ></attachmentbar> -->
     </div>
+    <!-- <div class="row">
+        <div class="col-md-12 col-sm-12">
+            <editor #tinyMceEditor apiKey='oklggx5pyrd9y5d8i62epif3035tfpldnamztaypc6le770x'
+            [init]="init"
+            />
+        </div>
+    </div> -->
 </div>
 
 <!-- Warning Modal -->
