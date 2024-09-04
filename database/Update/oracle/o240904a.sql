@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2024
     mods by: Enosis
-       date: 08/15/2024
+       date: 09/04/2024
    versions: 10.19
       issue: 2062796
        desc: Add columns SEND_EMAIL_AT_STATUS_WAITING and ACTIVATE_PARALLEL_EMAIL to G_PLANNING_APPROVAL_TYPE table.
@@ -15,7 +15,7 @@ filename varchar(10);
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'm240815z';
+  filename := 'm240904a';
   res := update_begin_step(filename, '10.19');
   if res = 1 then
 Begin

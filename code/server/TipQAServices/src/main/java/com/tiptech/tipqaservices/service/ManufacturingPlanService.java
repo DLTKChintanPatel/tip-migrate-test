@@ -188,6 +188,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -3678,7 +3679,7 @@ public class ManufacturingPlanService {
         if ("F".equals(planningApprovalType.getSendEmailAtStatusWaiting())) {
             return;
         }
-        List<GPlanAppr> gPlanApprovalList = manufacturingPlanDAO.getGPlanApprovalList("PLAN HEADER",
+        List<GPlanAppr> gPlanApprovalList = manufacturingPlanDAO.getGPlanApprovalList("",
                 manufacturingPlanDTO.getPlanNumber(),
                 manufacturingPlanDTO.getPlanRevision(),
                 businessUnitList,
@@ -3690,14 +3691,14 @@ public class ManufacturingPlanService {
             return;
         }
 
+        HashMap<String, Boolean> transactionCompletionMap = getApprGrpTransactionMap(gPlanApprovalList);
+
         if (processToWaiting && "T".equals(planningApprovalType.getActivateParallelEmail())) {
-            for (GPlanAppr appr: gPlanApprovalList) {
-                if (appr.getTransactionCompleted() == null) {
-                    notificationTemplateService.writeEmailRecordForMfgPlan(manufacturingPlanDTO, planningApprovalType.getMfgPlanNotiTemplt(), appr.getApprovedBy(), true);
-                }
+            for (Map.Entry<String, Boolean> apprGrpSet : transactionCompletionMap.entrySet()) {
+                notificationTemplateService.writeEmailRecordForMfgPlan(manufacturingPlanDTO, planningApprovalType.getMfgPlanNotiTemplt(), apprGrpSet.getKey(), true);
             }
         } else if("F".equals(planningApprovalType.getActivateParallelEmail())){
-            String apprGrp = getNextOpenApprovalGroup(gPlanApprovalList);
+            String apprGrp = getNextOpenApprovalGroup(transactionCompletionMap);
             notificationTemplateService.writeEmailRecordForMfgPlan(manufacturingPlanDTO, planningApprovalType.getMfgPlanNotiTemplt(), apprGrp, true);
         }
     }
@@ -3730,24 +3731,33 @@ public class ManufacturingPlanService {
         if (gPlanApprovalList.isEmpty()) {
             return;
         }
-
+        HashMap<String, Boolean> transactionCompletionMap = getApprGrpTransactionMap(gPlanApprovalList);
         if (processToWaiting && "T".equals(planningApprovalType.getActivateParallelEmail())) {
-            for (GPlanAppr appr: gPlanApprovalList) {
-                if (appr.getTransactionCompleted() == null) {
-                    notificationTemplateService.writeEmailRecordForWorkOrder(gWorkOrders, manufacturingPlanDTO, planningApprovalType.getWorkOrderNotiTemplt(), appr.getApprovedBy(), true);
-                }
+            for (Map.Entry<String, Boolean> apprGrpSet : transactionCompletionMap.entrySet()) {
+                notificationTemplateService.writeEmailRecordForWorkOrder(gWorkOrders, manufacturingPlanDTO, planningApprovalType.getWorkOrderNotiTemplt(), apprGrpSet.getKey(), true);
             }
         } else if("F".equals(planningApprovalType.getActivateParallelEmail())){
-            String apprGrp = getNextOpenApprovalGroup(gPlanApprovalList);
+            String apprGrp = getNextOpenApprovalGroup(transactionCompletionMap);
             notificationTemplateService.writeEmailRecordForWorkOrder(gWorkOrders, manufacturingPlanDTO, planningApprovalType.getWorkOrderNotiTemplt(), apprGrp, true);
         }
     }
 
 
-    private String getNextOpenApprovalGroup(List<GPlanAppr> gPlanApprovalList){
+    private HashMap<String, Boolean> getApprGrpTransactionMap(List<GPlanAppr> gPlanApprovalList) {
+        HashMap<String, Boolean> transactionCompletionMap = new LinkedHashMap<>();
         for (GPlanAppr appr: gPlanApprovalList) {
-            if (appr.getTransactionCompleted() == null) {
-                return appr.getApprovedBy();
+            boolean isTransactionCompleted = transactionCompletionMap.getOrDefault(appr.getApprovedBy(), false);
+            if (!isTransactionCompleted) {
+                transactionCompletionMap.put(appr.getApprovedBy(), appr.getTransactionCompleted() != null);
+            }
+        }
+        return transactionCompletionMap;
+    }
+
+    private String getNextOpenApprovalGroup(HashMap<String, Boolean> transactionCompletionMap){
+        for (Map.Entry<String, Boolean> apprGrpSet : transactionCompletionMap.entrySet()) {
+            if (!apprGrpSet.getValue()) {
+                return apprGrpSet.getKey();
             }
         }
         return "";
