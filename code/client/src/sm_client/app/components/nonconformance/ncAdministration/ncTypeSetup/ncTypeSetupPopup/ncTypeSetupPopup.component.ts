@@ -175,6 +175,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                     popupId: typePopup,
                     screenIsViewOnly: true,
                     isPreview:  true,
+                    isRequired: (isRequired === 'T') ? true : false,
                 }
                 let additionalParams = null;
                 if (typePopup == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {

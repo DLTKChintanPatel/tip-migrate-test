@@ -13,6 +13,7 @@ import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
 import lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'tip-popup',
@@ -85,9 +86,19 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             });
         }
 
-        if (!this.screenIsViewOnly) {
+        if (!this.screenIsViewOnly && this.allRequiredFieldsPopulatedForPopup()) {
             this.onOkClicked.emit({record: this.record, letter: this.letter});
         }
+    }
+
+    allRequiredFieldsPopulatedForPopup() : boolean {
+        let requiredFieldsPopulated = true;
+        this.currentPopupInfo.elements.forEach(element => {
+            if (element.isRequired && isNullOrEmpty(this.currentPopupData[element.bindValue])) {
+                requiredFieldsPopulated = false;
+            }
+        });
+        return requiredFieldsPopulated;
     }
 
     prepareParamsForOkFunction() {

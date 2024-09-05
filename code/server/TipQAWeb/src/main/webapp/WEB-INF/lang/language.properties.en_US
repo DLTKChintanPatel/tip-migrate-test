@@ -11947,3 +11947,4 @@ OPTIONAL_1=Optional 1
 OPTIONAL_2=Optional 2
 AT_LEAST_ONE_FEILD_REQ_FOR_POPUP= ~ = At least one field required for pop up to be complete
 NO_CODE_DEFINED_FOR_POPUP=No %s% Codes have been defined for this Pop Up. Please contact your administrator so that the required fields can be established in the Pop Up Codes maintenance table
+REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP=Not all required Red Bordered fields have been populated for this Pop Up. Please enter required value before continuing to process for NC Letter: %s%
