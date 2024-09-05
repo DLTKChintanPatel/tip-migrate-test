@@ -107,13 +107,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         return this.tipSharedService.messageDialogBoxService.show(this.lang[msg] ? this.lang[msg] : msg, MESSAGE_DIALOG_BOX.OK);
     }
 
-    getManorMinorList() {
-        let mList = [];
-        mList.push("Major");
-        mList.push("Minor");
-        return mList;
-    }
-
     getPopupData(): Promise<string> {
         if (this.isPreview) {
             return Promise.resolve('');
@@ -134,14 +127,20 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         this.showWarningMessage(data.message);
                     } else {
                         this.currentPopupData = data[this.currentPopupInfo.model] ? data[this.currentPopupInfo.model][0] : {};
-                        if (this.popupId == 22) {
-                            this.currentPopupData.majorMinorList = this.getManorMinorList();
-                        }
+                        this.populateDropDownValues();
                     }
                     resovle('');
                 });
             });
         }
+    }
+
+    populateDropDownValues() {
+        this.currentPopupInfo.elements.forEach(element => {
+            if (element.elementType.toLowerCase().includes('dropdown')) {
+                this.currentPopupData[element.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+element.dropdownselection,[]);
+            }
+        });
     }
 
     openTipPopup(params: {popupId: number, screenIsViewOnly: boolean, letter?: string,
@@ -157,6 +156,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.isRequired = params.isRequired;
         this.additionalParams = params.additionalParams;
         this.lineNumber = params.lineNumber;
+        this.additionalParams = params.additionalParams;
         
         this.buildPopupView();
         this.currentPopupInfo = this.popupView.find((element) => element.popupId === this.popupId);
