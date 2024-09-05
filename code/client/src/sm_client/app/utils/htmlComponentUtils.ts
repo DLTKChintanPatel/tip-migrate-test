@@ -69,7 +69,7 @@ export function removeClassFromElement(element: any, className: string) {
 
 /**
  * Remove tabIndex property from all the modal that has negative tabIndex. One must call the returned function when the effect is no longer needed.
- * 
+ *
  * @returns function to restore all the modals negative tabIndex from which tabIndex was removed
  */
 export function removeNegativeTabIndexFromExistingModals() {
@@ -156,7 +156,7 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
     // const child = renderer.createElement('div');
     // renderer.setProperty(child, 'innerHTML', htmlCode);
     // const appendedChild = parent.appendChild(child);
-    
+
     // let dsSpanElementInstance = parentScope.elementRef.nativeElement.querySelector("#"+spanId);
     //let dsSpanElementInstance = document.getElementById(spanId);
     let dsSpanElementInstance = tinyMceEditorElem.getDoc().getElementById(spanId);
@@ -170,7 +170,7 @@ export function addSingleCustomElementToEditor(parentSummernoteEditorElement: an
     renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
         parentScope.deleteElement(event?.detail);
     });
-    
+
     setTimeout(() => {
         createNewLineAndMoveCursor();
     }, 300);
@@ -199,7 +199,7 @@ export function addElementsToEditor(parentSummernoteEditorElement: any, customEl
 
             if (!objectIsEmpty(element)) {
                 let spanId: string = "" + element[0].id + "";
-    
+
                 let dsSpanElement = renderer.createElement('span');
                 renderer.setAttribute(dsSpanElement, "id", spanId);
                 renderer.setAttribute(dsSpanElement, "class", "customElement");
@@ -213,10 +213,10 @@ export function addElementsToEditor(parentSummernoteEditorElement: any, customEl
                 //tinyMceEditorElem.appendChild(ptag);
                 //renderer.appendChild(tinyMCEElem, ptag);
                 tinyMceEditorElem.dom.add(tinyMceEditorElem.getBody(), ptag);
-               
+
                 //let dsSpanElementInstance = document.getElementById(spanId);
                 let dsSpanElementInstance = tinyMceEditorElem.getDoc().getElementById(spanId);
-    
+
                 const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
                 renderer.setAttribute(instWithDsElement, 'screen-name', screenName);
                 let cusArray = [];
@@ -280,7 +280,7 @@ export function cleanInstructionEditor(elementRef: ElementRef) {
     let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(elementRef);
 
     // When the component loads for the first time, the elementRef property doesn't contain the reference to the summerNote element.
-    // In these types of cases we would use the jQuery and directly access the 'note-editable' class of the summerNote Element.  
+    // In these types of cases we would use the jQuery and directly access the 'note-editable' class of the summerNote Element.
     if(!parentSummernoteEditorElement) {
         parentSummernoteEditorElement = $('.note-editable')[0];
     }
@@ -299,7 +299,7 @@ export function cleanTinyMCEEditor(tinymceEditor: any) {
 }
 
 /*
-    The purpose of this method is to divide a html string into multiple segments based on the '<span>' element. 
+    The purpose of this method is to divide a html string into multiple segments based on the '<span>' element.
     For example, we have a html string like following:
 
     "<p>te</p><span id="1"></span><p>s</p><span id="2"><span id="3"></span></span><p>t</p>"
@@ -319,9 +319,10 @@ export function divideHtmlStringIntoSegmentsBySpan (html: string) {
     let customElementSpanIds = [];
     let tempString: string = '';
     let spanStack: number[] = [];
-    
+    let isCustomElement : boolean = false;
+
     for (let idx = 0; idx < html.length; idx++) {
-        if (html[idx] == '<' && (idx+1) < html.length) {      
+        if (html[idx] == '<' && (idx+1) < html.length) {
             if (html[idx+1] == '/') {
                 if ((idx+2) < html.length && checkForSpanTag(html,idx+2)) {
                     spanStack.pop();
@@ -329,22 +330,30 @@ export function divideHtmlStringIntoSegmentsBySpan (html: string) {
                     continue;
                 }
             } else if (checkForSpanTag(html,idx+1)) {
+                if(hasClassInTag(html, idx, "customElement")){
+                    isCustomElement = true;
+                }
                 spanStack.push(idx);
             }
         }
 
         if (spanStack.length === 0) {
             tempString += html[idx];
+            isCustomElement = false;
         } else {
-            if (spanStack.length === 1 && html[idx] == 'i' && checkForIdOfTag(html,idx)) {                 
-                customElementSpanIds.push(getIdFromHtmlTag(html, idx+4));
-            }
+            if(isCustomElement) {
+                if (spanStack.length === 1 && html[idx] == 'i' && checkForIdOfTag(html,idx)) {
+                    customElementSpanIds.push(getIdFromHtmlTag(html, idx+4));
+                }
 
-            if (!isNullOrEmpty(tempString)) {
-                instructionStringsPartionedBySpan.push(tempString);
-                tempString = '';
+                if (!isNullOrEmpty(tempString)) {
+                    instructionStringsPartionedBySpan.push(tempString);
+                    tempString = '';
+                }
+            }else {
+                tempString += html[idx];
             }
-        } 
+        }
     }
 
     if (!isNullOrEmpty(tempString)) {
@@ -395,11 +404,11 @@ function hasClassInTag(html: string, startIdx: number, className: string): boole
     if (endIndex === -1) {
         return false;
     }
-    const tagContent = html.substring(startIdx, endIndex + 1); 
+    const tagContent = html.substring(startIdx, endIndex + 1);
     const classAttrRegex = /\bclass\s*=\s*["']([^"']*)["']/;
     const match = tagContent.match(classAttrRegex);
     if (match && match[1]) {
-        const classes = match[1].split(/\s+/);   
+        const classes = match[1].split(/\s+/);
         return classes.includes(className);
     }
     return false;

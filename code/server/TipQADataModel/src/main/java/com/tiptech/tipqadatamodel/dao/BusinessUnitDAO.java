@@ -22,11 +22,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-import javax.persistence.criteria.Subquery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Subquery;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -453,7 +453,7 @@ public class BusinessUnitDAO extends BaseDAO {
     @Transactional
     public List<GBusinessUnit> getAllBusinessUnitList() {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT *\n" +
+        sql.append("SELECT BU.*\n" +
                     "  FROM G_BUSINESS_UNIT BU\n" +
                     " WHERE     (BUSINESS_UNIT_REV =\n" +
                     "                (SELECT MAX (BUSINESS_UNIT_REV)\n" +
@@ -476,7 +476,7 @@ public class BusinessUnitDAO extends BaseDAO {
     public boolean updateBusinessUnit(Session session, GBusinessUnit businessUnitObj, String lData, GBusinessUnit businessUnitObjOld) throws Exception {
         if(!isNullorEmpty(lData)){
             byte[] logoArr = Base64.decodeBase64(lData);
-            Blob blob = org.hibernate.Hibernate.getLobCreator(session).createBlob(logoArr);
+            Blob blob = session.getLobHelper().createBlob(logoArr);
             businessUnitObj.setReportHeaderImage(blob);
         }
         businessUnitObj.setGBusinessUnitPk(0);
@@ -689,7 +689,7 @@ public class BusinessUnitDAO extends BaseDAO {
     @Transactional
     public List<GBusinessUnit> getAllBusinessUnitList(List<String> buList) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT *\n" +
+        sql.append("SELECT BU.*\n" +
                 "  FROM G_BUSINESS_UNIT BU\n" +
                 " WHERE     (BUSINESS_UNIT_REV =\n" +
                 "                (SELECT MAX (BUSINESS_UNIT_REV)\n" +
