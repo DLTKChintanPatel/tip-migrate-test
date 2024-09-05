@@ -14,6 +14,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
 import { TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
 import {TIP_POPUP_IDS} from "src/sm_client/app/components/common/enums-angular";
+import { GDllFormsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsResponseDTO.model';
 @Component({
 	selector: 'nc-type-setup-popup',
 	templateUrl: './ncTypeSetupPopup.html'
@@ -100,7 +101,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         });
     }
 
-    populatePopupLists(data) {
+    populatePopupLists(data: GDllFormsResponseDTO) {
         this.popupListforWPD = data.gDllFormsList.filter((rec) => rec.appliesToWpd === 'T' || rec.dllFormSn == 0);
         this.popupListforCA = data.gDllFormsList.filter((rec) => rec.appliesToWca === 'T' || rec.dllFormSn == 0);
         this.popupListforWD = data.gDllFormsList.filter((rec) => rec.appliesToWd === 'T' || rec.dllFormSn == 0);
