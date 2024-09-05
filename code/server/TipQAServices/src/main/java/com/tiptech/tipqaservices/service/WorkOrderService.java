@@ -1096,7 +1096,7 @@ public class WorkOrderService {
                         }
                         op.setRouteRev(workOrderNew.getRouteRev());
                         op.setWhoModifiedStep(userInfo.getLoginId());
-                        op.setDateModifiedStep(now);
+                        op.setDateModifiedStep(dateUtils.getCurrentUTCDate());
                         if(null != op.getAltOperation() && "Y".equals(op.getAltOperation())){
                             op.setOperationStatus("A");
                         }else if(isNullorEmpty(op.getOperationStatus())) {
