@@ -6459,12 +6459,21 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     popupDataOkclicked(): void {
-        if (this.ncType && this.ncType.frcCmpltDisPop == 'T') {
-            let updatedNcLine = this.ncData.nclinesD.find(ncLine => ncLine.ncLetter == this.domain.popupOkClickedData.letter);
+        if (this.isPopupRequired()) {
+            let updatedNcLine = this.ncData.nclinesD.find(
+                (ncLine) => (
+                    ncLine.ncLetter == this.domain.popupOkClickedData.letter
+                    && ncLine.lineNumber == this.ncLineItem.lineNumber
+                )
+            );
             updatedNcLine.isLetterUpdating = "T";
             updatedNcLine.popupComplete = 'T';
             this.saveData();
         }
+    }
+
+    isPopupRequired() {
+        return (this.ncType?.frcCmpltDisPop == 'T');
     }
 
     getAllAttachments() {

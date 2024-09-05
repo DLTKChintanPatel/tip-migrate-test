@@ -1555,15 +1555,12 @@ public class NonconformanceReportService {
 
              if(includePopup && "T".equals(ncType.getPrintDisPop())) {
                  List<NcDisPopup> ncDisPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
-                         ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true)).getNcDisPopupList();
+                         ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncLineD.getLineNumber())).getNcDisPopupList();
                  List<NcDisPopupPrintReportDTO> ncDisPopupPrintList = new ArrayList<>();
                  for (NcDisPopup ncDisPopup : ncDisPopupList) {
                      NcDisPopupPrintReportDTO ncDisPopupPrint = new NcDisPopupPrintReportDTO();
                      ncDisPopup.setLetterAndLine(letter.getLetter());
-                     ncDisPopup.setLine(letter.getLetter());
-                    // ncDisPopup.setPopupId(ncType.getTypeDisPopup() + 1);
                      BeanUtils.copyProperties(ncDisPopup, ncDisPopupPrint);
-
                      ncDisPopupPrintList.add(ncDisPopupPrint);
                      letter.setNcDisPopupDataList(ncDisPopupPrintList);
                  }

@@ -16,9 +16,6 @@
 	<field name="hours" class="java.math.BigDecimal"/>
 	<field name="cost" class="java.math.BigDecimal"/>
 	<field name="RFactor" class="java.lang.String"/>
-	<field name="popupId" class="java.lang.Long"/>
-	<field name="line" class="java.lang.String"/>
-	<field name="ncLetter" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -32,7 +29,6 @@
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{desChgReq}]]></textFieldExpression>
-				<patternExpression><![CDATA[$F{desChgReq}]]></patternExpression>
 			</textField>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="0" y="37" width="30" height="20" uuid="19aff142-4498-4c92-85ea-f97faeacccae">
@@ -45,7 +41,7 @@
 				<text><![CDATA[Line]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="138" y="37" width="136" height="20" uuid="b7ac2307-e63e-4c90-a285-1e8935092634">
+				<reportElement stretchType="ElementGroupHeight" x="128" y="37" width="136" height="20" uuid="b7ac2307-e63e-4c90-a285-1e8935092634">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -55,7 +51,7 @@
 				<text><![CDATA[Customer Waiver Required]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="348" y="34" width="101" height="20" uuid="b8cb240f-313a-4086-a15d-aaeaf06b3a20">
+				<reportElement stretchType="ElementGroupHeight" x="338" y="34" width="101" height="20" uuid="b8cb240f-313a-4086-a15d-aaeaf06b3a20">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -73,7 +69,6 @@
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{majorMinor}]]></textFieldExpression>
-				<patternExpression><![CDATA[$F{desChgReq}]]></patternExpression>
 			</textField>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="0" y="3" width="560" height="30" uuid="bc6df6a2-114a-4c4d-9476-da638bb6dac6">
@@ -96,13 +91,12 @@
 				<text><![CDATA[Work Order Required]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight">
-				<reportElement stretchType="ElementGroupHeight" x="235" y="77" width="75" height="20" uuid="fce9b096-f91d-4935-bfc7-4db513f95b17">
+				<reportElement stretchType="ElementGroupHeight" x="245" y="77" width="75" height="20" uuid="fce9b096-f91d-4935-bfc7-4db513f95b17">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{desChgReq} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{WOReq}]]></textFieldExpression>
-				<patternExpression><![CDATA[$F{desChgReq}]]></patternExpression>
 			</textField>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="80" y="99" width="150" height="20" uuid="f963b492-a8bc-4599-90dc-477cce895254">
@@ -116,13 +110,12 @@
 				<text><![CDATA[Purchase Order Required]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="235" y="99" width="75" height="20" uuid="4a5653de-9455-4072-9a60-4f4511f253db">
+				<reportElement stretchType="ElementGroupHeight" x="245" y="99" width="75" height="20" uuid="4a5653de-9455-4072-9a60-4f4511f253db">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{desChgReq} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{sketchReq}]]></textFieldExpression>
-				<patternExpression><![CDATA[$F{desChgReq}]]></patternExpression>
 			</textField>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="80" y="120" width="150" height="20" uuid="07168850-dbba-4d17-9d32-d451bc9746c3">
@@ -136,7 +129,7 @@
 				<text><![CDATA[Cost Of Quality Analysis]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="311" y="179" width="136" height="20" uuid="334119a3-2cde-4a80-9efb-41349f4b8fca">
+				<reportElement stretchType="ElementGroupHeight" x="301" y="179" width="136" height="20" uuid="334119a3-2cde-4a80-9efb-41349f4b8fca">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -145,7 +138,7 @@
 				</textElement>
 				<text><![CDATA[PO Number]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement stretchType="ElementGroupHeight" x="452" y="179" width="102" height="20" uuid="a89f02f0-7194-4320-bcfe-fda2888ba6ee">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -156,7 +149,7 @@
 				<patternExpression><![CDATA[$F{desChgReq}]]></patternExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="311" y="201" width="136" height="20" uuid="ce4250ff-2209-4791-ba72-db41a20c5402">
+				<reportElement stretchType="ElementGroupHeight" x="301" y="201" width="136" height="20" uuid="ce4250ff-2209-4791-ba72-db41a20c5402">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -188,7 +181,7 @@
 				<text><![CDATA[]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="74" y="230" width="62" height="30" uuid="d21fce63-af7c-4cc0-a2ce-c75bd5aeba17">
+				<reportElement stretchType="ElementGroupHeight" x="64" y="230" width="62" height="30" uuid="d21fce63-af7c-4cc0-a2ce-c75bd5aeba17">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
@@ -202,18 +195,16 @@
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{code}]]></textFieldExpression>
-				<patternExpression><![CDATA[$F{desChgReq}]]></patternExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="288" y="231" width="77" height="30" uuid="0bbc9ae2-1f4d-4a80-b565-3cafbbe8b0b2">
+				<reportElement stretchType="ElementGroupHeight" x="295" y="231" width="77" height="30" uuid="0bbc9ae2-1f4d-4a80-b565-3cafbbe8b0b2">
 					<printWhenExpression><![CDATA[new Boolean($F{desChgReq} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{hours}]]></textFieldExpression>
-				<patternExpression><![CDATA[$F{desChgReq}]]></patternExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="223" y="231" width="62" height="30" uuid="1305b9fc-6a21-43fe-9f7c-36a8d9ddab9a">
+				<reportElement stretchType="ElementGroupHeight" x="220" y="231" width="62" height="30" uuid="1305b9fc-6a21-43fe-9f7c-36a8d9ddab9a">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
@@ -222,15 +213,14 @@
 				<text><![CDATA[Hours]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="434" y="230" width="77" height="30" uuid="33cafaa0-4a12-4246-8b2d-208929694610">
+				<reportElement stretchType="ElementGroupHeight" x="445" y="230" width="77" height="30" uuid="33cafaa0-4a12-4246-8b2d-208929694610">
 					<printWhenExpression><![CDATA[new Boolean($F{desChgReq} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{cost}]]></textFieldExpression>
-				<patternExpression><![CDATA[$F{desChgReq}]]></patternExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="369" y="230" width="62" height="30" uuid="b09030cb-94b5-4ad2-a4e6-ebf27bac899c">
+				<reportElement stretchType="ElementGroupHeight" x="371" y="231" width="62" height="30" uuid="b09030cb-94b5-4ad2-a4e6-ebf27bac899c">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
@@ -239,7 +229,7 @@
 				<text><![CDATA[Cost]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="348" y="55" width="101" height="20" uuid="b6839d67-b809-48b0-9313-b46065cd5a05">
+				<reportElement stretchType="ElementGroupHeight" x="338" y="55" width="101" height="20" uuid="b6839d67-b809-48b0-9313-b46065cd5a05">
 					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -256,7 +246,6 @@
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{WONumber}]]></textFieldExpression>
-				<patternExpression><![CDATA[$F{desChgReq}]]></patternExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement stretchType="ElementGroupHeight" x="41" y="37" width="50" height="20" uuid="ba16c3d8-270a-43e2-8f32-f5f9d38e6b7e">
@@ -264,8 +253,7 @@
 					<printWhenExpression><![CDATA[new Boolean($F{desChgReq} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{line}]]></textFieldExpression>
-				<patternExpression><![CDATA[$F{desChgReq}]]></patternExpression>
+				<textFieldExpression><![CDATA[$F{letterAndLine}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
