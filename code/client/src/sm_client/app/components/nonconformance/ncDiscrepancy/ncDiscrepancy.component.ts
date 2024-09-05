@@ -3903,7 +3903,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 additionalParams = {"modalWidth": "1350px"};
                 this.populateDropDownDataForNcPredisp7(additionalParams);
             }
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter, additionalParams);
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, additionalParams);
         }
     }
 
@@ -5840,7 +5840,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     checkAutoDisplayPopup(): void {
         let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyPrePop == 'T' && (this.ncStatusPermitsAutoDisplay(this.domain.ncData.ncRecord.ncStatus))) ? true : false;
         if (isAutoDisplayPopup) {
-           // this.openNcPopup(this.ncType.typePrePopup,this.isPopupViewOnly(), this.domain.ncData.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
            this.openPopup(this.ncType.typePrePopup);
         }
     }
@@ -5856,7 +5855,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     checkPopupDataCompleted(): Promise<void> {
         return new Promise((resolve,reject) => {
-            if ( !this.isPopupRequired() || this.isPopupComplete('T', this.ncData.nclines)) {
+            if ( !this.isPopupRequired() || this.isPopupComplete('T', this.ncData.nclines, this.ncType.typePrePopup == TIP_POPUP_IDS.NC_PREDISP_POPUP_7 ? this.getVariMessage('REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP') : null)) {
                 resolve();
             } else {
                 reject();
