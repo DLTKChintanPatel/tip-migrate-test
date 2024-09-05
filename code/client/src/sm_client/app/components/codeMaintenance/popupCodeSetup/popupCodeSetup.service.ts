@@ -4,6 +4,8 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { BaseDTO } from "src/sm_client/app/common/dataservice/dto/baseDTO.model";
 import { PopupSetupDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupDataSaveRequestDTO.model";
 import { TipTreeListColumn } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
+import { Observable } from "rxjs";
+import { PopupSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -15,7 +17,7 @@ export class PopupCodeSetupService {
         this.angularDataService = angularDataService;
     }
 
-    getPopupCodeSetupData(params: BaseDTO) {
+    getPopupCodeSetupData(params: BaseDTO): Observable<PopupSetupResponseDTO> {
         return this.angularDataService.getPopupCodeSetupData(params).pipe(map(response => response.body));
     }
 

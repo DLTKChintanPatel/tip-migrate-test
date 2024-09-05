@@ -1,8 +1,11 @@
 // LINT_TAG FD4E992A19B797076C28ABCA4B0E45BF4AD91DAAA6F4A5F8C973AB58A79DA00
 'use strict';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { GDllFormsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsRequestDTO.model';
+import { GDllFormsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsResponseDTO.model';
 import {TIP_POPUP_IDS} from "src/sm_client/app/components/common/enums-angular";
 
 @Injectable({
@@ -13,7 +16,7 @@ export class NcTypeSetupPopupService {
     constructor(public angularDataService: AngularDataService) {
     }
 
-    getPopupListData(params) {
+    getPopupListData(params: GDllFormsRequestDTO): Observable<GDllFormsResponseDTO> {
       return this.angularDataService.getPopupListData(params).pipe(map(response => response.body));
     }
 
@@ -25,7 +28,8 @@ export class NcTypeSetupPopupService {
         TIP_POPUP_IDS.NC_PREDISP_POPUP_2,
         TIP_POPUP_IDS.NC_PREDISP_POPUP_7,
         TIP_POPUP_IDS.NC_WD_POPUP_2,
-        TIP_POPUP_IDS.NC_DISP_POPUP_3
+        TIP_POPUP_IDS.NC_DISP_POPUP_3,
+        TIP_POPUP_IDS.NC_CONCLUSION_POPUP,
       ]
     }
 }

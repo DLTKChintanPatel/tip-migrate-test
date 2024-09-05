@@ -159,7 +159,8 @@
 		</div>
 		<div class="{{element.cssClass}}" [ngStyle]="element.cssStyle">
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-			<dx-html-editor id='tip-qa-uiHTMLEditor4' name="{{element.bindValue}}"  [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" height="83px" valueType="html" 
+			<dx-html-editor id='tip-qa-uiHTMLEditor4' name="{{element.bindValue}}" height="120px" valueType="html"
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
 				(click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
 				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
 				(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
@@ -167,7 +168,6 @@
 				[readOnly]="element.isReadOnly" [(value)]="element.dataSource[element.bindValue]" 
 			></dx-html-editor>	
 		</div>
-	 
 	</div>
 </div>
 
@@ -186,5 +186,29 @@
 			(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
 			{{lang[element.displayLabelID] || element.label}}
 		</button>
+	</div>
+</div>
+
+<div *ngIf="element.elementType == 'tippopupinputwithdropdown'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
+		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+	</div>
+	<div class="{{element.cssClass}}" [ngStyle]="element.cssStyle" style="text-align: left;">
+		<input id="{{element.id}}Text" type="text" class="m-0 p-0 form-control" readonly
+			[ngModel]="element.dataSource[element.bindValue]"
+			[style.width]="'30%'"
+		/>
+		<select id="{{element.id}}Dropdown" class="m-0 p-0 form-control"
+			[disabled]="element.isReadOnly"
+			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
+			[style.width]="'65%'"
+			[(ngModel)]="element.dataSource[element.bindValue]"
+			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)"
+			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"
+			(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
+			<option *ngFor="let temp of getDropDownList()" [value]="checkifFieldIsNullOrUndefined(temp.id) ? temp: temp.id" [hidden]="temp.isItemDeleted">
+				{{checkifFieldIsNullOrUndefined(temp.name) ? temp: temp.name}}
+			</option>
+		</select>
 	</div>
 </div>
