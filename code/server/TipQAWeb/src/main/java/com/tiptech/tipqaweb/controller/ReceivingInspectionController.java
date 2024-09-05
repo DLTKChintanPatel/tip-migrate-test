@@ -119,7 +119,7 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.RiToolUsageService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaweb.service.PushNotificationService;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -133,7 +133,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;

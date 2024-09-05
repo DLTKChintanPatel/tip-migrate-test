@@ -8,8 +8,8 @@ package com.tiptech.tipqaservices.service;
 
 import java.net.InetAddress;
 import static java.util.Objects.isNull;
-import javax.xml.ws.Endpoint;
-import org.springframework.util.SocketUtils;
+import jakarta.xml.ws.Endpoint;
+import org.springframework.test.util.TestSocketUtils;
 
 /**
  *
@@ -23,7 +23,7 @@ public class TipQaSAPAgentDemo {
         if (isNull(sapAgent)) {
             try {
                 String wsName = InetAddress.getLocalHost().getHostName();
-                int availablePort = SocketUtils.findAvailableTcpPort();  //9999
+                int availablePort = TestSocketUtils.findAvailableTcpPort();  //9999
                 System.out.println("serverNameWS: " + wsName + "; availablePort: " + availablePort);
                 sapAgent = new TipQaCommodityAgentDemo();
                 Endpoint.publish("http://" + wsName + ":" + availablePort + "/TipQaCommodity", sapAgent);

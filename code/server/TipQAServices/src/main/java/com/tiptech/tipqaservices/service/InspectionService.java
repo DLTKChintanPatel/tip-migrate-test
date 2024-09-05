@@ -277,7 +277,7 @@ import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.awt.image.BufferedImage;
@@ -7594,6 +7594,8 @@ public class InspectionService {
                         }
                         gWorkOrders.setRouteRev(gWorkOrders.getRouteRev() + 1);
                         gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision()+1L);
+                        gWorkOrders.setWhoModifiedRouting(userInfo.getLoginId());
+                        gWorkOrders.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
                         workOrderDAO.saveGWorkOrders(gWorkOrders);
                     }
                     gWorkOrderOperationSteps.setDateModifiedStep(curDate);
