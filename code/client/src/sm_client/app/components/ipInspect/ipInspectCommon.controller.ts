@@ -2887,7 +2887,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
 
-    async getPartNumberData() {
+    async getPartNumberData(isInitiating?: boolean) {
         if (this.newRec.partNumber && this.domain.locus != "SFE") {
             let params = {
                 "partNumber":   this.newRec.partNumber,
@@ -2903,7 +2903,10 @@ export class IpInspectCommonController extends BaseComponentController {
                 if (this.newRec) {
                     this.setItemMasterRelatedFieldsInCreateIpModal(this.domain.part);
                     //Needs to be checked on part number changed and op changed.
-                    await this.faiCheckAdjust();
+                    if(!isInitiating) {
+                        await this.faiCheckAdjust();
+                    }
+                    
                 }
             }
         }

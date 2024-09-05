@@ -936,7 +936,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.iptypeChange();
         this.newRec.eventScope = "ipCreateModal";
         if (this.newRec.partNumber) {
-           await this.getPartNumberData();
+            await this.getPartNumberData(isInitiating);
         }
     }
 
