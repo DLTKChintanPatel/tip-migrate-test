@@ -105,7 +105,7 @@
         <div class="col-md-3">
             <select id='ncTypeSetupPopupDropdown3' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typeClsPopup" (ngModelChange)="popupModified()"
             (focus)="helpModalListener(vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" >
-                <option *ngFor="let option of popupListforWD" [ngValue]="option.dllFormSn">{{option.formDesc}}</option>
+                <option *ngFor="let option of popupListforCLS" [ngValue]="option.dllFormSn">{{option.formDesc}}</option>
             </select>
         </div>
         <div class="col-md-2">

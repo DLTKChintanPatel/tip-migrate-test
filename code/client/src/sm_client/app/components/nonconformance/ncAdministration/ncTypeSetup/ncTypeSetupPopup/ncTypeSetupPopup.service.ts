@@ -24,7 +24,9 @@ export class NcTypeSetupPopupService {
         TIP_POPUP_IDS.NC_5_WHY_POPUP,
         TIP_POPUP_IDS.NC_PREDISP_POPUP_2,
         TIP_POPUP_IDS.NC_PREDISP_POPUP_7,
-        TIP_POPUP_IDS.NC_DIS_POPUP_4
+        TIP_POPUP_IDS.NC_DIS_POPUP_4,
+        TIP_POPUP_IDS.NC_WD_POPUP_2,
+        TIP_POPUP_IDS.NC_DISP_POPUP_3
       ]
     }
 }
