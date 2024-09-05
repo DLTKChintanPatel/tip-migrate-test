@@ -13,6 +13,7 @@ import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
 import lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'tip-popup',
@@ -37,6 +38,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     isPreview: boolean;
     isRequired: boolean;
     dataEdited: boolean;
+    lineNumber: number = 0;
 
 
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
@@ -96,6 +98,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         };
         let params = lodash.cloneDeep(this.currentPopupData);
         popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, this.currentPopupInfo.elements)];
+        let popupElements = this.extractSubElements(this.currentPopupInfo.elements);
+        popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, popupElements)];
         return popupParams;
     }
 
@@ -115,13 +119,15 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                     "letter": this.letter,
                     "moduleName": this.moduleType,
                     "fromAuditTrail": false, 
-                    "rStatus": "A"
+                    "rStatus": "A",
+                    "lineNumber": this.lineNumber
                 };
                 return this.tipPopupService.getTipPopupData(params).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
                         this.currentPopupData = data[this.currentPopupInfo.model] ? data[this.currentPopupInfo.model][0] : {};
+                        this.populateDropDownValues();
                     }
                     resovle('');
                 });
@@ -129,8 +135,16 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         }
     }
 
+    populateDropDownValues() {
+        this.currentPopupInfo.elements.forEach(element => {
+            if (element.elementType.toLowerCase().includes('dropdown')) {
+                this.currentPopupData[element.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+element.dropdownselection,[]);
+            }
+        });
+    }
+
     openTipPopup(params: {popupId: number, screenIsViewOnly: boolean, letter?: string,
-    record?: any, lineItem?: any, isPreview?: boolean, isRequired?: boolean, additionalParams?, moduleSn?: number}) {
+    record?: any, lineItem?: any, isPreview?: boolean, isRequired?: boolean, additionalParams?, moduleSn?: number, lineNumber?: number}) {
         this.popupId = params.popupId;
         this.moduleSn = params.moduleSn;
         this.screenIsViewOnly = params.screenIsViewOnly;
@@ -140,6 +154,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.letterOrd = params.letter ? params.letter.charCodeAt(0) : 0;
         this.isPreview = params.isPreview;
         this.isRequired = params.isRequired;
+        this.additionalParams = params.additionalParams;
+        this.lineNumber = params.lineNumber;
         this.additionalParams = params.additionalParams;
         
         this.buildPopupView();
@@ -174,12 +190,14 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     updateViews(): void {
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.currentPopupInfo.elements);
+        let popupElements = this.extractSubElements(this.currentPopupInfo.elements);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(popupElements);
         this.updateUiElementDataSource();
     }
 
     updateUiElementDataSource(): void {
-        let combinedArrayOfAllSection = [this.currentPopupInfo.elements];
+        let popupElements = this.extractSubElements(this.currentPopupInfo.elements);
+        let combinedArrayOfAllSection = [popupElements];
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
     }
 
@@ -202,6 +220,18 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.currentPopupData.wcCode = selectedRow[0].workCenter;
         this.dataModified();
     }
+
+    extractSubElements(elements: TipQaUiElement[]) {
+        let updatedElements = [];
+        elements.forEach((element) => {
+            if(!isNullOrEmpty(element.subElements)) {
+                updatedElements.push(...element.subElements);
+            } else {
+                updatedElements.push(element);
+            }
+        });
+        return updatedElements;
+    }
 }
 
 export type TipPopupUiElement = {
@@ -211,6 +241,7 @@ export type TipPopupUiElement = {
     moduleType: string;
     auditTrail: boolean;
     elements: TipQaUiElement[];
+    subElements?: TipQaUiElement[];
 }
 
 export type popupOkClickType = {

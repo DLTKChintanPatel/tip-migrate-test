@@ -3,6 +3,8 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -39,6 +41,12 @@ public class NcDisPopup  extends DomainBase {
      private String engOrder;
      private String RFactor;
      private String businessUnit;
+
+    //Non db field
+    private String letterAndLine;
+
+
+
 
     public NcDisPopup() {
     }
@@ -276,8 +284,9 @@ public class NcDisPopup  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    public String getLetterAndLine() { return letterAndLine; }
 
-
+    public void setLetterAndLine(String letterAndLine) { this.letterAndLine = letterAndLine; }
 
 }
 
