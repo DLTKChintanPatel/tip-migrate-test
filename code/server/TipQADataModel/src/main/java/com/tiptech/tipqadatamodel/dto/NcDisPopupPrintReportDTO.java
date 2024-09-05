@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.util.Date;
 
 public class NcDisPopupPrintReportDTO {
-    private long ncDisPopupPk;
     private long ncsn;
     private String ncLetter;
     private long lineNumber;
@@ -31,21 +30,13 @@ public class NcDisPopupPrintReportDTO {
     private String engOrder;
     private String RFactor;
     private String businessUnit;
-    private Long popupId;
+
 
     //Non db field
     private String letterAndLine;
 
-    private String line;
 
 
-
-
-    public long getNcDisPopupPk() { return this.ncDisPopupPk; }
-
-    public void setNcDisPopupPk(long ncDisPopupPk) {
-        this.ncDisPopupPk = ncDisPopupPk;
-    }
     public long getNcsn() {
         return this.ncsn;
     }
@@ -232,20 +223,4 @@ public class NcDisPopupPrintReportDTO {
     public String getLetterAndLine() { return letterAndLine; }
 
     public void setLetterAndLine(String letterAndLine) { this.letterAndLine = letterAndLine; }
-
-    public Long getPopupId() {
-        return popupId;
-    }
-
-    public void setPopupId(Long popupId) {
-        this.popupId = popupId;
-    }
-
-    public String getLine() {
-        return line;
-    }
-
-    public void setLine(String line) {
-        this.line = line;
-    }
 }

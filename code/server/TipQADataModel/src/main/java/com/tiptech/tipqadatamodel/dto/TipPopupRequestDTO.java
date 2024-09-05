@@ -10,7 +10,7 @@ public class TipPopupRequestDTO extends BaseRequestDTO {
 
     private boolean fromReport;
 
-    private long lineNumber;
+    private Long lineNumber;
 
     public TipPopupRequestDTO() {
     }
@@ -20,6 +20,14 @@ public class TipPopupRequestDTO extends BaseRequestDTO {
         this.moduleSn = moduleSn;
         this.letter = letter;
         this.fromReport = fromReport;
+    }
+
+    public TipPopupRequestDTO(long popupId, long moduleSn, String letter, Boolean fromReport, Long lineNumber) {
+        this.popupId = popupId;
+        this.moduleSn = moduleSn;
+        this.letter = letter;
+        this.fromReport = fromReport;
+        this.lineNumber = lineNumber;
     }
 
     public String getLetter() {
@@ -70,11 +78,11 @@ public class TipPopupRequestDTO extends BaseRequestDTO {
         this.fromReport = fromReport;
     }
 
-    public long getLineNumber() {
+    public Long getLineNumber() {
         return lineNumber;
     }
 
-    public void setLineNumber(long lineNumber) {
+    public void setLineNumber(Long lineNumber) {
         this.lineNumber = lineNumber;
     }
 }

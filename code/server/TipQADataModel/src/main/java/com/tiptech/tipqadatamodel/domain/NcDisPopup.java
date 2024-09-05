@@ -44,9 +44,7 @@ public class NcDisPopup  extends DomainBase {
 
     //Non db field
     private String letterAndLine;
-    private Long popupId;
 
-    private  String line;
 
 
 
@@ -290,21 +288,6 @@ public class NcDisPopup  extends DomainBase {
 
     public void setLetterAndLine(String letterAndLine) { this.letterAndLine = letterAndLine; }
 
-    public Long getPopupId() {
-        return popupId;
-    }
-
-    public void setPopupId(Long popupId) {
-        this.popupId = popupId;
-    }
-
-    public String getLine() {
-        return line;
-    }
-
-    public void setLine(String line) {
-        this.line = line;
-    }
 }
 
 

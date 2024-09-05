@@ -38,11 +38,13 @@ public class TipPopupMapUtilService {
         return tipPopupDataSaveFunctionMap;
     }
 
-    public Map<String, String> getCommonNcPopupDataFetchMap(TipPopupRequestDTO request) {
-
-        Map<String, String> commonNcPopupDataFetchMap = new HashMap<>();
+    public Map<String, Object> getCommonNcPopupDataFetchMap(TipPopupRequestDTO request) {
+        Map<String, Object> commonNcPopupDataFetchMap = new HashMap<>();
         commonNcPopupDataFetchMap.put("ncLetter", request.getLetter());
         commonNcPopupDataFetchMap.put("businessUnit", request.getBusinessUnit());
+        if (request.getLineNumber() != null) {
+            commonNcPopupDataFetchMap.put("lineNumber", request.getLineNumber());
+        }
         // Add more NC popup data fetch map entries as needed.
         return commonNcPopupDataFetchMap;
     }

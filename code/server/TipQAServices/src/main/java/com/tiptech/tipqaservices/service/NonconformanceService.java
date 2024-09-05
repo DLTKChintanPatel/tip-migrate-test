@@ -9909,6 +9909,7 @@ public class NonconformanceService {
             ncDisPopup.setWOReq("F");
             ncDisPopup.setToolOrderReq("F");
             ncDisPopup.setSketchReq("F");
+            ncDisPopup.setDesChgReq("F");
             ncDisPopup.setLineNumber(request.getLineNumber());
             ncDisPopup.setLetterAndLine(request.getLetter() + request.getLineNumber());
             ncDisPopupList.add(ncDisPopup);
