@@ -537,7 +537,7 @@ export class TipPopupService {
                     },
                     {
                         "id":                   "ncPredispPopup7ShiftResp",
-                        "elementType":          "tippopupnumber",
+                        "elementType":          "tippopupinput",
                         "displayLabelID":       "SHIFT_RESP",
                         "isVisible":            true,
                         "isReadOnly":           self.screenIsViewOnly,
