@@ -173,6 +173,23 @@
 	</div>
 </div>
 
+<div *ngIf="element.elementType == 'tippopupgroupbox'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+	<fieldset class="scheduler-border">
+		<legend class="scheduler-border" attr.title="{{lang[element.displayGrouBoxTitle]}}">{{lang[element.displayGrouBoxTitle]}}</legend>
+		<div *ngFor="let subElement of element.subElements">
+			<tip-popup-ui-elements [lang]="lang" [element]="subElement"></tip-popup-ui-elements>
+		</div>
+	</fieldset>			
+</div>
+
+<div *ngIf="element.elementType == 'tippopupbutton'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}">
+	<div class="row form-inline">
+		<button id="{{element.id}}" type="button" class="{{element.cssClass}}" [disabled]="element.isDisabled" 
+			(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
+			{{lang[element.displayLabelID] || element.label}}
+		</button>
+	</div>
+</div>
 <div *ngIf="element.elementType == 'tippopupDropdownWithDescription'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
 		<tip-qa-ui-label [element]="element" [lang]="lang" parent-selector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
