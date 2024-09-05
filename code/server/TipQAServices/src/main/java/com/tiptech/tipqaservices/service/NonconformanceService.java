@@ -9895,7 +9895,7 @@ public class NonconformanceService {
         return new BaseDTO();
     }
 
- public TipPopupRequestResponseDTO getNcDisPopup4Data(TipPopupRequestDTO request){
+ public TipPopupRequestResponseDTO getNcDisPopupData(TipPopupRequestDTO request){
         List<NcDisPopup> ncDisPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcDisPopup.class,
                 tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
                 "ncsn", request.getModuleSn());
@@ -9922,7 +9922,7 @@ public class NonconformanceService {
         return response;
     }
 
-    public BaseDTO saveNcDisPopup4Data(TipPopupRequestResponseDTO request) {
+    public BaseDTO saveNcDisPopupData(TipPopupRequestResponseDTO request) {
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcDisPopupList());
         return new BaseDTO();
     }

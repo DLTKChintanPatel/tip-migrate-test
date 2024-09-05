@@ -796,7 +796,7 @@ export class TipPopupService {
                     {
                         "id":                   "majorMinor",
                         "elementType":          "tippopupdropdown",
-                        "displayLabelID":       "MAJOR_MINOR_4",
+                        "displayLabelID":       "MAJOR_MINOR",
                         "isVisible":            true,
                         "dropdownselection":    "majorMinorList",
                         "isReadOnly":           self.screenIsViewOnly,
