@@ -11,7 +11,6 @@ import javax.crypto.NoSuchPaddingException;
 import java.io.UnsupportedEncodingException;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
-import org.apache.tomcat.util.net.jsse.JSSEImplementation;
 
 public class CustomOpenSSLImplementation extends OpenSSLImplementation {
 
