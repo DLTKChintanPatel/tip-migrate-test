@@ -41,6 +41,7 @@
 	<field name="showCauseCode" class="java.lang.Boolean"/>
 	<field name="showPreDisp" class="java.lang.Boolean"/>
 	<field name="ncPredispPopup2List" class="java.util.List"/>
+	<field name="ncPredispPopup7List" class="java.util.List"/>
 	<group name="ReportContents"/>
 	<background>
 		<band splitType="Stretch"/>
@@ -384,6 +385,23 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Nc Predisposition Popup(2)"]]></textFieldExpression>
 			</textField>
+		</band>
+		<band height="63">
+			<printWhenExpression><![CDATA[new Boolean ($F{ncPredispPopup7List} != null)]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="4" y="0" width="539" height="15" backcolor="#CCCCCC" uuid="91969bd9-8c93-4bc7-8d83-8165e7d51a5a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Nc Predisposition Popup(7)"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="2" y="15" width="542" height="22" uuid="cee041d8-731a-4ad8-b7a1-b9460adec94b"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncPredispPopup7List})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncPredispPopup7.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 	</detail>
 </jasperReport>
