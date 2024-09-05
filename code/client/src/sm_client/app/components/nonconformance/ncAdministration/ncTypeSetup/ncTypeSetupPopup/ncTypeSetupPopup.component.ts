@@ -11,9 +11,9 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { GDllForms } from 'src/sm_client/app/common/dataservice/domain/gDllForms.model';
 import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { POP_UP_5_WHY_TITLES, TIP_POPUP_CODE_TYPES } from "src/sm_client/app/components/common/enums-angular";
+import { POP_UP_5_WHY_TITLES, TIP_POPUP_CODE_TYPES,TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
 import { TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
-import {TIP_POPUP_IDS} from "src/sm_client/app/components/common/enums-angular";
+
 @Component({
 	selector: 'nc-type-setup-popup',
 	templateUrl: './ncTypeSetupPopup.html'
