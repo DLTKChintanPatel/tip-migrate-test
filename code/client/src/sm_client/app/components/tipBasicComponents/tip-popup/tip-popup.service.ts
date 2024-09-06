@@ -6,6 +6,8 @@ import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tip
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
 import { TipPopupComponent, TipPopupUiElement } from './tip-popup.component';
 import { TIP_POPUP_IDS } from '../../common/enums-angular';
+import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
+import lodash from 'lodash';
 
 @Injectable({
   providedIn: 'root',
@@ -1366,6 +1368,7 @@ export class TipPopupService {
                 },
             ]         
         }
+    }
 
   getNcConcessionProdPopupCodeCatResp(self: TipPopupComponent): TipQaUiElement[] {
         let labels1 = [
