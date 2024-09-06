@@ -330,6 +330,7 @@ public class InterfaceService {
                 foundDriver = true;
             } else if (dbConnUrl.toLowerCase().contains("sqlserver")) {
                 Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
+                dbConnUrl = dbConnUrl + ";encrypt=false;";
                 foundDriver = true;
             } else if (dbConnUrl.toLowerCase().contains("ddhybrid")) {
                 Class.forName("com.ddtek.jdbc.ddhybrid.DDHybridDriver");
