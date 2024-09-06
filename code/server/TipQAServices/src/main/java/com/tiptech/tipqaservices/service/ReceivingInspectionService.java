@@ -2205,6 +2205,18 @@ public class ReceivingInspectionService {
         return !isTraceable && isSourceInsp;
     }
 
+    @Transactional
+    public BaseDTO validateInitialization(RICriteriaRequestDTO req) throws Exception {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+        RiSetup riSetup = riSetupDAO.getSiConfig(session, req.getBusinessUnit());
+        RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
+        GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
+        response.setMessage(validateInitialization(session, riSetup, riRecord, req, itemMaster, false));
+        return response;
+    }
+
     private String validateInitialization(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req, GItemMaster itemMaster, boolean isFromInterface) throws Exception {
         ResultAndMessage resultPair;
         Map<String, String[]> fails = new HashMap();
@@ -2722,15 +2734,6 @@ public class ReceivingInspectionService {
             }
 
             if(req.isInitialize()) {
-                //validate the values passed in
-                if(!"S".equals(riRecord.getInspOrigin()) && !isFromInterface) {
-                    String message = validateInitialization(session, riSetup, riRecord, req, itemMaster, isFromInterface);
-                    if (StringUtils.isNotEmpty(message)) {
-                        response.setMessage(message);
-                        return response;
-                    }
-                }
-
                 //validate the serial numbers passed in
                 if (!"T".equals(req.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn())) {
                     List<String> serialNumbers = getSerialList(req.getSerialList());
@@ -4246,10 +4249,8 @@ public class ReceivingInspectionService {
 
         if((!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiProgram())) && !isFromRiMaint) {
             validationType = ValidationType.fromString(riSetup.getProgramValidate());
-            if(!(ValidationType.Lookup.equals(validationType) && isNullorEmpty(rec.getProgramCode()))){
-                resultPair = validationService.validateProgram(session, rec.getProgramCode(), businessUnit, validationType, "F", null, riSetup.getUseProjectToProgram(), rec.getWdsProject());
-                addThisFailure(fails, resultPair, validationType, "programCode", warningsAccepted);
-            }
+            resultPair = validationService.validateProgram(session, rec.getProgramCode(), businessUnit, validationType, "F", null, riSetup.getUseProjectToProgram(), rec.getWdsProject());
+            addThisFailure(fails, resultPair, validationType, "programCode", warningsAccepted);
         }
 
         if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiProj())) {
@@ -4412,7 +4413,7 @@ public class ReceivingInspectionService {
 
         String message = "";
         if (!dto.isValidationNotRequired()) {
-            Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, dto.getUserAcceptedWarnings(), false, false, true);
+            Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, dto.getUserAcceptedWarnings(), false, false, dto.isFromRiMaint());
             if(fails.size() > 0) {
                 String tempMessage = new ObjectMapper().writeValueAsString(fails);
                 message = tempMessage.trim();
