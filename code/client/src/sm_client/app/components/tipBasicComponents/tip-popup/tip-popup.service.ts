@@ -7,6 +7,8 @@ import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice
 import { TipPopupComponent, TipPopupUiElement } from './tip-popup.component';
 import { TIP_POPUP_IDS } from '../../common/enums-angular';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
+import { Observable } from 'rxjs';
+import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -14,12 +16,12 @@ import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 export class TipPopupService {
     constructor(private angularDataService: AngularDataService) {}
 
-    getTipPopupData(params: TipPopupRequestDTO) {
+    getTipPopupData(params: TipPopupRequestDTO): Observable<TipPopupRequestResponseDTO> {
         return this.angularDataService.getTipPopupData(params).pipe(
             map(response => response.body));
     }
 
-    saveTipPopupData(params: TipPopupRequestResponseDTO) {
+    saveTipPopupData(params: TipPopupRequestResponseDTO): Observable<BaseDTO> {
         return this.angularDataService.saveTipPopupData(params).pipe(
             map(response => response.body));
     }
@@ -1299,7 +1301,7 @@ export class TipPopupService {
                     "isReadOnly":           true,
                     "dataSource":           self.currentPopupData,
                     "dataSourceName":       "currentPopupData",
-                    "bindValue":            "ncLetter",
+                    "bindValue":            "revision",
                     "ngChangeEvent":        self.dataModified.bind(self),
                     "cssClass":             "col-sm-4 tip-pop-up-box-1 form-control",
                     "cssClassLabel":        "col-sm-4",
@@ -1313,7 +1315,7 @@ export class TipPopupService {
                     "isReadOnly":           true,
                     "dataSource":           self.currentPopupData,
                     "dataSourceName":       "currentPopupData",
-                    "bindValue":            "ncLetter",
+                    "bindValue":            "lineNumber",
                     "ngChangeEvent":        self.dataModified.bind(self),
                     "cssClass":             "col-sm-4 tip-pop-up-box-1 form-control",
                     "cssClassLabel":        "col-sm-4",
@@ -1327,7 +1329,7 @@ export class TipPopupService {
                     "isReadOnly":           true,
                     "dataSource":           self.currentPopupData,
                     "dataSourceName":       "currentPopupData",
-                    "bindValue":            "dateRevised",
+                    "bindValue":            "dateModified",
                     "ngChangeEvent":        self.dataModified.bind(self),
                     "cssClass":             "col-sm-6 tip-pop-up-box-2 form-control",
                     "cssClassLabel":        "col-sm-4",
@@ -1341,7 +1343,7 @@ export class TipPopupService {
                     "isReadOnly":           true,
                     "dataSource":           self.currentPopupData,
                     "dataSourceName":       "currentPopupData",
-                    "bindValue":            "ncLetter",
+                    "bindValue":            "whoModified",
                     "cssClass":             "col-sm-6 tip-pop-up-box-2 form-control",
                     "cssClassLabel":        "col-sm-4",
                     "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
@@ -1354,7 +1356,7 @@ export class TipPopupService {
                     "isReadOnly":           self.screenIsViewOnly,
                     "dataSource":           self.currentPopupData,
                     "dataSourceName":       "currentPopupData",
-                    "bindValue":            "ncLetter",
+                    "bindValue":            "methodCode",
                     "cssClass":             "col-sm-8",
                     "cssClassLabel":        "col-sm-4",
                     "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
@@ -1367,7 +1369,7 @@ export class TipPopupService {
                     "isReadOnly":           self.screenIsViewOnly,
                     "dataSource":           self.currentPopupData,
                     "dataSourceName":       "currentPopupData",
-                    "bindValue":            "ncLetter",
+                    "bindValue":            "resultCode",
                     "cssClass":             "col-sm-8",
                     "cssClassLabel":        "col-sm-4",
                     "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
@@ -1380,7 +1382,7 @@ export class TipPopupService {
                     "isReadOnly":           self.screenIsViewOnly,
                     "dataSource":           self.currentPopupData,
                     "dataSourceName":       "currentPopupData",
-                    "bindValue":            "ncLetter",
+                    "bindValue":            "conclusionCode",
                     "cssClass":             "col-sm-8",
                     "cssClassLabel":        "col-sm-4",
                     "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
@@ -1393,7 +1395,7 @@ export class TipPopupService {
                     "isReadOnly":           self.screenIsViewOnly,
                     "dataSource":           self.currentPopupData,
                     "dataSourceName":       "currentPopupData",
-                    "bindValue":            "ncLetter",
+                    "bindValue":            "remedialActionCode",
                     "cssClass":             "col-sm-8",
                     "cssClassLabel":        "col-sm-4",
                     "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
@@ -1406,7 +1408,7 @@ export class TipPopupService {
                     "isReadOnly":           self.screenIsViewOnly,
                     "dataSource":           self.currentPopupData,
                     "dataSourceName":       "currentPopupData",
-                    "bindValue":            "ncLetter",
+                    "bindValue":            "commentsText",
                     "ngChangeEvent":        self.dataModified.bind(self),
                     "cssClass":             "col-sm-10",
                     "cssClassLabel":        "col-sm-2",
