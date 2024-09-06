@@ -829,7 +829,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                     hideModal(this.sfeClockMultiModal.nativeElement);
                     this.handleRefreshMultiClockState();
                     if (this.resolveFunc) {
-                        const userId = clockInDataList[0].loginid;
+                        const userId = clockInDataList.length > 0 ? clockInDataList[0].loginid : this.userId;
                         let val = {
                             "userId":    userId,
                             "message":   null,
