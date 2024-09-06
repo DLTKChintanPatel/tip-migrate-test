@@ -2077,11 +2077,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.showSaveCancelChangesWarningMessage();
             return;
         }
-        let failedOpCodeList = priorStepOrdersIncomplete(this.domain.currentOperationInfo.woOperationStepRecord, this.domain.originalOperationGridData);
-        if (this.isCurrentOperationPreventIfPriorComplete() && failedOpCodeList != null) {
-            this.domain.warningMessage = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
-            this.domain.sfeIncompleteOpGridData = failedOpCodeList;
-            showModal("#sfeWarningMessWithGrid");
+        if (this.shouldPreventCurrentOperationToComplete()) {
             return;
         }
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
@@ -8148,11 +8144,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     checkTraceability(): void {
-        let failedOpCodeList = priorStepOrdersIncomplete(this.domain.currentOperationInfo.woOperationStepRecord, this.domain.originalOperationGridData);
-        if (this.isCurrentOperationPreventIfPriorComplete() && failedOpCodeList != null) {
-            this.domain.warningMessage = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
-            this.domain.sfeIncompleteOpGridData = failedOpCodeList;
-            showModal("#sfeWarningMessWithGrid");
+        if (this.shouldPreventCurrentOperationToComplete()) {
             return;
         }
         if (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.gBusinessUnitExt &&
@@ -13006,7 +12998,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return isValid;
     }
 
-    isCurrentOperationPreventIfPriorComplete(): boolean {
-        return this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" ? true : false;
+    shouldPreventCurrentOperationToComplete(): boolean {
+        let failedOpCodeList = priorStepOrdersIncomplete(this.domain.currentOperationInfo.woOperationStepRecord, this.domain.originalOperationGridData);
+        if (this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
+            this.domain.warningMessage = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
+            this.domain.sfeIncompleteOpGridData = failedOpCodeList;
+            showModal("#sfeWarningMessWithGrid");
+            return true;
+        }
+        return false;
     }
 }
