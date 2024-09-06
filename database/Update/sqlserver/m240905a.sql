@@ -11,7 +11,6 @@
 DECLARE @filename varchar(10);
 DECLARE @res int
 DECLARE @ex int
-DECLARE @ex2 int
 
 SELECT @filename = 'm240905a';
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19';
@@ -49,7 +48,7 @@ BEGIN
 			TOOL_ORDER_REQ NVARCHAR(1) NOT NULL,
 			R_STATUS NVARCHAR(1) NOT NULL,
 			CODE NVARCHAR(2),
-            HOURS NUMERIC(10),
+            HOURS NUMERIC(10, 2),
             COST NUMERIC(15, 4),
             MTSN NUMERIC(10, 0),
             ATTACHMENT_PATH NVARCHAR(255),
