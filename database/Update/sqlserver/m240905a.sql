@@ -66,11 +66,9 @@ BEGIN
 	SET @ex = dbo.indexExists('NC_DIS_POPUP', 'NC_DIS_POPUP001');
 	IF @ex < 1
 	BEGIN
-	    CREATE  INDEX NC_DIS_POPUP001 ON NC_DIS_POPUP (NCSN, NC_LETTER, LINE_NUMBER, BUSINESS_UNIT);
+	    CREATE UNIQUE INDEX NC_DIS_POPUP001 ON NC_DIS_POPUP (NCSN, NC_LETTER, LINE_NUMBER, BUSINESS_UNIT);
 	END;
-	
-	
-	
+		
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
