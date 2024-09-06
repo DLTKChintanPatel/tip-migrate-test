@@ -3224,7 +3224,11 @@ public class NonconformanceService {
         String newNcRev = StringHelper.IncRevLetter(fetched.getNcRev());
         fetched.setNcStatus(newNcStatus);
         fetched.setNcRev(newNcRev);
-        fetched.setPartExtendedCost(fetched.getNcQtyNc().multiply(fetched.getNcPnCost()));
+        BigDecimal partExtendedCost = BigDecimal.ZERO;
+        if (fetched.getNcPnCost() != null && fetched.getNcQtyNc() != null) {
+            partExtendedCost = fetched.getNcPnCost().multiply(fetched.getNcQtyNc());
+        }
+        fetched.setPartExtendedCost(partExtendedCost);
         String whoResp = null;
 
 

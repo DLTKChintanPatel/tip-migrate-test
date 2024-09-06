@@ -78,33 +78,37 @@ export class CaTaskPlanService {
             {
                 "alignment": 'center',
                 "dataField": 'correctOrPrevent',
-                "caption":   lang["CORRECT_OR_PREVENT"]
+                "caption":   lang["CORRECT_OR_PREVENT"],
+                "allowEditing": ((caRecord.caStatus === 'WFL' && caPwAdmin.alwEditTaskPlanFlw === 'T') || (caRecord.caStatus === 'WCA')) ? true : false
             },
             {
                 "alignment":    'center',
                 "dataField":    'assignTo',
                 "caption":      lang["ASSIGNED_TO"],
                 "cellTemplate": "assignToViewTemplate",
-                "editCellTemplate": "assignToEditTemplate"
+                "editCellTemplate": "assignToEditTemplate",
+                "allowEditing": ((caRecord.caStatus === 'WFL' && caPwAdmin.alwEditTaskPlanFlw === 'T') || (caRecord.caStatus === 'WCA')) ? true : false
             },
             {
                 "alignment":    'center',
                 "dataField":    'daysRequired',
                 "caption":      lang["DAYS_REQUIRED"],
-                "cssClass":     caData?.caTypes?.calcWflDueWithDefFlwDays === 'F' ? '' : 'readonly',
-                "allowEditing": caData?.caTypes?.calcWflDueWithDefFlwDays === 'F' ? true : false
+                "cssClass":     caData?.caTypes?.calcWflDueWithDefFlwDays === 'F' && ((caRecord.caStatus === 'WFL' && caPwAdmin.alwEditTaskPlanFlw === 'T') || (caRecord.caStatus === 'WCA')) ? '' : 'readonly',
+                "allowEditing": caData?.caTypes?.calcWflDueWithDefFlwDays === 'F' && ((caRecord.caStatus === 'WFL' && caPwAdmin.alwEditTaskPlanFlw === 'T') || (caRecord.caStatus === 'WCA')) ? true : false
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateActionDue',
                 "caption":   lang["DATE_ACTION_DUE"],
-                "dataType":  "date"
+                "dataType":  "date",
+                "allowEditing": ((caRecord.caStatus === 'WFL' && caPwAdmin.alwEditTaskPlanFlw === 'T') || (caRecord.caStatus === 'WCA')) ? true : false
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateExtended',
                 "caption":   lang["DATE_EXTENDED"],
-                "dataType":  "date"
+                "dataType":  "date",
+                "allowEditing": ((caRecord.caStatus === 'WFL' && caPwAdmin.alwEditTaskPlanFlw === 'T') || (caRecord.caStatus === 'WCA')) ? true : false
             },
             {
                 "alignment":    'center',

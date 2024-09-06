@@ -8,6 +8,7 @@
         <property name="hibernate.globally_quoted_identifiers">true</property>
         <property name="hibernate.enable_lazy_load_no_trans">true</property>
         <property name="hibernate.connection.isolation">1</property>
+        <property name="hibernate.id.db_structure_naming_strategy">legacy</property>
         <!--<property name="hibernate.current_session_context_class">org.hibernate.context.internal.ThreadLocalSessionContext</property>-->
         <!--<property name="hibernate.default_schema"></property> -->
         <!-- enable second level cache and query cache -->

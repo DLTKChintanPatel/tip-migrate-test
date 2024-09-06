@@ -1,9 +1,14 @@
 // LINT_TAG 1F160106738270247F07ACC33AB50FFCB19BA97265FDA33C2C494395EE225FC7
 package com.tiptech.tipqaservices.service;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
 import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResultHist;
 import com.tiptech.tipqadatamodel.domain.ApqRecordHist;
@@ -36,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.FmeAppr;
 import com.tiptech.tipqadatamodel.domain.FmeRecordHist;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlanHist;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtStdUsedHist;
@@ -61,6 +67,7 @@ import com.tiptech.tipqadatamodel.domain.RskTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AuditTrailColumnDTO;
 import com.tiptech.tipqaservices.dto.AuditTrailMemoAttachDTO;
@@ -73,7 +80,10 @@ import org.springframework.stereotype.Service;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -93,6 +103,10 @@ public class AuditTrailService {
 
     @Autowired
     private CmTypeDAO cmTypeDAO;
+
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
+
 
     private Map<String, Map<Class, String>> auditTrailTableByModule = new HashMap<>();
     private Map<String, ArrayList<AuditTrailMemoAttachDTO>> auditTrailMemoAttachByTable = new HashMap<>();
@@ -255,6 +269,12 @@ public class AuditTrailService {
         tcmInventoryHistTables.put(TcmInventoryRequalification.class, "tcmInventoryPk");
         addMemoAttach(TcmInventoryRequalification.class.getSimpleName(), "REQUALIFICATION_COMMENTS", "commentMtsn", "attachmentGrp");
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.TCM.toString(), tcmInventoryHistTables);
+
+        //Work Order Audit Trail config
+        Map workOrderHistTables = new LinkedHashMap();
+        workOrderHistTables.put(GWorkOrdersAudit.class, "workOrder");
+        addMemoAttach(GWorkOrdersAudit.class.getSimpleName(), "WORK_ORDER_NOTES", "workOrderNoteMtsn", "attachmentGrp");
+        auditTrailTableByModule.put("G", workOrderHistTables);
     }
     
     private Map<String, List<String>> buildCompositeKeyMap(String compositeKeyFieldName, List<String> compositKeyFieldList) {
@@ -293,6 +313,19 @@ public class AuditTrailService {
             return getCmAuditTrailRecords(moduleParam, businessUnit);
         }
 
+        if("WO_OP".equals(moduleName)) {
+            List<Pair<Long, Long>> steps = new ArrayList<>();
+            JsonParser jsonParser = new JsonParser();
+            JsonObject jsonObject = jsonParser.parse(moduleParam).getAsJsonObject();
+            JsonArray jsonArray = jsonObject.getAsJsonArray("stepOrderParam");
+            Iterator<JsonElement> iterator = jsonArray.iterator();
+            while(iterator.hasNext()) {
+                JsonObject stepObject = (JsonObject) iterator.next();
+                steps.add(new Pair<>(Long.parseLong(stepObject.get("stepOrder").getAsString()), Long.parseLong(stepObject.get("stepOrderSub").getAsString())));
+            }
+            return getWoOpStepRelAuditTrailRecords(jsonObject.get("workOrder").getAsString(), jsonObject.get("businessUnit").getAsString(), steps);
+        }
+
         Map<Class,String> auditTrailTables = auditTrailTableByModule.get(moduleName);
 
         if(StringHelper.isNullorEmpty(moduleParam) || auditTrailTables == null || auditTrailTables.isEmpty() || StringHelper.isNullorEmpty(businessUnit)){
@@ -328,6 +361,19 @@ public class AuditTrailService {
                 //Other way of doing the same is to do join with main table of the module
                 long moduleSn = Long.parseLong(moduleParam);
                 criteria.put(auditTrailTables.get(classType), "SRC"+String.valueOf(moduleSn));
+            }else if(auditTrailTables.get(classType).equals("workOrder")) {
+                criteria.put(auditTrailTables.get(classType), moduleParam);
+                List<String> removedColumns = Arrays.asList(
+                        "workOrderNoteMtsn",
+                        "RStatus",
+                        "attachmentGrp",
+                        "approvalMtsn",
+                        "attachGrpAppr"
+                );
+                columnNames = columnNames.stream().
+                        filter(columnName -> ((!removedColumns.contains(columnName.getDataField())))).
+                        collect(Collectors.toList());
+                auditTrailRecord.setColumnNames(columnNames);
             }else{
                 //For rest cases
                 long moduleSn = Long.parseLong(moduleParam);
@@ -336,6 +382,13 @@ public class AuditTrailService {
 
             List<Object> rowData = auditTrailDao.getAuditTrail(classType, criteria, businessUnit,
                     auditTrailTableCompositeKey.get(classType.getSimpleName()));
+            if(auditTrailTables.get(classType).equals("workOrder")){
+                Collections.sort(rowData, new Comparator<Object>() {
+                    public int compare(final Object object1, final Object object2) {
+                        return ((GWorkOrdersAudit)object1).getDateModifiedRouting().after(((GWorkOrdersAudit)object2).getDateModifiedRouting()) ? -1 : 1;
+                    }}
+                );
+            }
             auditTrailRecord.setRowData(rowData);
             //5
             auditTrailRecord.setMemoAttachments(getAllMemoAttach(classType.getSimpleName()));
@@ -368,6 +421,94 @@ public class AuditTrailService {
             tempList = new ArrayList();
         }
         return tempList;        
+    }
+
+    public AuditTrailResponseDTO getWoOpStepRelAuditTrailRecords(String workOrder, String businessUnit, List<Pair<Long, Long>> steps) throws Exception {
+        AuditTrailResponseDTO response = new AuditTrailResponseDTO();
+        List<AuditTrailRecordDTO> records = new ArrayList<>();
+        Map<String, List<AuditTrailColumnDTO>> woOpStepRelAuditTrailClumns = getWoOpStepRelAuditTrailColumns();
+        List<Object> woOpStepRelRecordHist = null;
+        AuditTrailRecordDTO auditTrailRecord = new AuditTrailRecordDTO();
+        auditTrailRecord.setTableName("STEP_ORDER_STEP_ORDER_SUB_AUDIT_TRAIL");
+        auditTrailRecord.setColumnNames(woOpStepRelAuditTrailClumns.get("STEP_ORDER_STEP_ORDER_SUB_AUDIT_TRAIL"));
+        if(woOpStepRelRecordHist == null) {
+            woOpStepRelRecordHist = getWoOpStepRelAuditTrailRowData(workOrder, businessUnit, steps);
+        }
+        auditTrailRecord.setRowData(woOpStepRelRecordHist);
+
+        auditTrailRecord.setMemoAttachments(getWoOpStepRelAuditTrailMemoAttachment());
+        records.add(auditTrailRecord);
+        response.setAuditTrailRecords(records);
+        return response;
+    }
+
+    private Map<String, List<AuditTrailColumnDTO>> getWoOpStepRelAuditTrailColumns() {
+        Map<String, List<AuditTrailColumnDTO>> columnResponse = new HashMap<>();
+        List<Field> allFields;
+        List<String> allColumns = Arrays.asList(
+                "stepOrder",
+                "stepOrderDesc",
+                "stepOrderSub",
+                "operationCode",
+                "operationDesc",
+                "operationStatus",
+                "launchExternalType",
+                "qtyAccepted",
+                "qtyScrap",
+                "qtyNcr",
+                "qtyMfg",
+                "opControlInspection",
+                "opControlManufacturing",
+                "opControlOsp",
+                "deptCode",
+                "workCenter",
+                "reworkStep",
+                "reworkType",
+                "operationHours",
+                "altOperation",
+                "priorityOverrideType",
+                "processCode",
+                "toolNum",
+                "skillLevel",
+                "preventIfPriorIncomplete",
+                "opcodeRevision",
+                "fromHost",
+                "hostMrpType",
+                "hostOrganization",
+                "hostLastImportDate",
+                "businessUnit",
+                "whoModifiedStep",
+                "dateModifiedStep",
+                "alternateGrp",
+                "operator",
+                "goperationHistPk",
+                "totalRunHours",
+                "mfgPercentageCmplt",
+                "stepQty",
+                "routeRev"
+        );
+        List<AuditTrailColumnDTO> columnDtos = allColumns.stream().map(columnName -> {
+                    AuditTrailColumnDTO auditTrailColumn = new AuditTrailColumnDTO();
+                    auditTrailColumn.setDataField(columnName);
+                    return auditTrailColumn;
+                }).collect(Collectors.toList());
+        columnResponse.put("STEP_ORDER_STEP_ORDER_SUB_AUDIT_TRAIL", columnDtos);
+        return columnResponse;
+    }
+
+    private List<Object> getWoOpStepRelAuditTrailRowData(String workOrder, String businessUnit, List<Pair<Long, Long>> steps) throws Exception {
+        List<Object> rowData = new ArrayList<>();
+        for(Pair step : steps) {
+            rowData.addAll(workOrderDAO.getWoOpStepRel(workOrder, businessUnit, (long) step.getLeft(), (long) step.getRight()));
+        }
+        return rowData;
+    }
+
+    private List<AuditTrailMemoAttachDTO> getWoOpStepRelAuditTrailMemoAttachment() {
+        List<AuditTrailMemoAttachDTO> memoAttachDTO = new ArrayList<>();
+        memoAttachDTO.add(new AuditTrailMemoAttachDTO("STEP_ORDER_NOTES", "stepOrderMtsn", "stepOrderAttachmentGrp"));
+        return memoAttachDTO;
+
     }
 
     public AuditTrailResponseDTO getApqAuditTrailRecords(String apqsn, String businessUnit) throws Exception {

@@ -109,7 +109,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     disOkRemoveSerialBtn: boolean;
     chPn: string;
     chSerialProductList: ChSerialProductDTO[];
-    chSerialMasterList: TraceSerialGridRecod[];
     disSerial: boolean;
     serialPattern: string;
     startSerialNum: string;
@@ -367,6 +366,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                             this.initUISortingOptions();
                             this.loadChIdentificationData();
                         }
+
+                        this.getSerialCreate(false);
                     }
                 });
         } else {
@@ -400,6 +401,10 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 if (this.isSfeLinkedSerializedCh()) {
                     this.handleLinkedSerializedAssignment();
                 }
+            } 
+            
+            if(this.chsn) {
+                this.getSerialCreate(false);
             }
         }
     }
@@ -975,7 +980,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.loadTraceBySerialGrid();
     }
 
-    getSerialCreate(): void {
+    getSerialCreate(shouldOpenSerialModal: boolean = true): void {
         let params: ChSerialProductDTO = {
             "chsn":         this.chRecord.chsn,
             "businessUnit": this.chRecord.businessUnit,
@@ -986,13 +991,17 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.chSerialProductList = data.chSerialProductList;
-                this.chSerialMasterList =  data.chSerialMasterList;
+                this.serialMasterList =  data.chSerialMasterList;
+                this.traceBySerialGridData = [];
 
-                for (let i = 0; i < this.chSerialMasterList.length; i++) {
-                    this.chSerialMasterList[i].serialNumber = this.chSerialMasterList[i].sn;
-                }
-                this.traceBySerialGridData =  this.chSerialMasterList;
-                this.createSerial();
+                for (let i = 0; i < this.serialMasterList.length; i++) {
+                    let serial: TraceSerialGridRecod = {...this.serialMasterList[i], serialNumber: this.serialMasterList[i].sn};
+                    this.traceBySerialGridData.push(serial);
+                }               
+                
+                if(shouldOpenSerialModal) {
+                    this.createSerial();
+                }                
             }
         });
     }

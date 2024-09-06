@@ -211,8 +211,13 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			}else{
 				this.canCompleteReopen = false;
 			}
-			this.canAddFollowupComments = false;
-			this.followUpAttachSettings.isViewOnly = true;
+			if(this.caRecord.caStatus === "WFL"){
+				this.canAddFollowupComments = true;
+				this.followUpAttachSettings.isViewOnly = false;
+			}else{
+				this.canAddFollowupComments = false;
+				this.followUpAttachSettings.isViewOnly = true;
+			}
 		}
 
         this.setEditorConfigForTaskPlan();

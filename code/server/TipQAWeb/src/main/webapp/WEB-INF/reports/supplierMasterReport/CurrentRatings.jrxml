@@ -40,10 +40,10 @@
 				<text><![CDATA[Current Ratings]]></text>
 			</staticText>
 			<rectangle>
-				<reportElement x="7" y="40" width="145" height="145" uuid="3c7b2777-3e3c-4b37-abc4-6a441972d441"/>
+				<reportElement x="3" y="40" width="145" height="145" uuid="3c7b2777-3e3c-4b37-abc4-6a441972d441"/>
 			</rectangle>
 			<rectangle>
-				<reportElement x="377" y="41" width="174" height="144" uuid="428f5641-ae55-4d34-9158-1a6ab127fe1e"/>
+				<reportElement x="370" y="41" width="174" height="144" uuid="428f5641-ae55-4d34-9158-1a6ab127fe1e"/>
 			</rectangle>
 			<staticText>
 				<reportElement x="21" y="47" width="109" height="24" uuid="ed7c6daf-4d10-4820-acd8-4096f51e2ced"/>
@@ -108,7 +108,9 @@
 				<text><![CDATA[Month]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="382" y="83" width="79" height="20" uuid="8fd34fe2-dc82-4863-bd84-dc6e6b93e2cf"/>
+				<reportElement x="371" y="85" width="90" height="20" uuid="8fd34fe2-dc82-4863-bd84-dc6e6b93e2cf">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right">
 					<font size="11" isBold="true"/>
 				</textElement>
@@ -143,7 +145,7 @@
 				<text><![CDATA[Other Rating]]></text>
 			</staticText>
 			<rectangle>
-				<reportElement x="157" y="40" width="215" height="145" uuid="560ff866-f4da-4c50-9fb2-3d5c5a957e79"/>
+				<reportElement x="151" y="40" width="215" height="145" uuid="560ff866-f4da-4c50-9fb2-3d5c5a957e79"/>
 			</rectangle>
 			<staticText>
 				<reportElement x="218" y="47" width="100" height="20" uuid="88f07f76-1392-4232-9eb2-a7bab46eb726"/>
@@ -267,7 +269,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VOtherRate}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="264" y="90" width="31" height="17" uuid="1e60b4ed-7722-49be-8b7c-165b0cf0d175">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -276,7 +278,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VOverall}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="307" y="90" width="31" height="17" uuid="425bea47-599b-4b35-9149-82197534d806">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -285,7 +287,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VQuality}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="264" y="112" width="31" height="17" uuid="9ab32dae-f66a-4047-8e27-2ff866c283ea">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -294,7 +296,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VOverall3}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="307" y="112" width="31" height="17" uuid="b82ee7ec-a5a4-419f-8322-0fe3100762c2">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -303,7 +305,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VQuality3}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="264" y="134" width="31" height="17" uuid="5eb698d7-f6f3-4d6d-a07d-af8ec7cc753c">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -312,7 +314,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VOverall6}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="307" y="134" width="31" height="17" uuid="662fa1be-30ed-46c0-bd51-4bada2cae178">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -321,7 +323,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VQuality6}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="264" y="155" width="31" height="17" uuid="1aeb8090-f4e0-4c82-b720-b114b10088f8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -330,7 +332,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VOverall12}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="307" y="155" width="31" height="17" uuid="fb3fc8f0-5710-4db5-8f07-c45378dd1451">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -339,7 +341,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VQuality12}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="472" y="73" width="31" height="17" uuid="e1bdd873-d6c4-4036-901d-4d4c29e3c814">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -374,6 +376,15 @@
 					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{activity}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="472" y="88" width="31" height="17" uuid="b4e0d290-79ba-4478-8e92-74a01398129d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{VPercentGoal}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
