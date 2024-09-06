@@ -112,6 +112,7 @@ import { LoadLayoutResponseDTO } from "../../common/dataservice/dto/loadLayoutRe
 import { BatchInformationForWorkOrdersRequestDTO } from "../../common/dataservice/dto/batchInformationForWorkOrdersRequestDTO.model";
 import { TCMAllocationStatusReasonCode } from "../../common/dataservice/domain/tcmAllocationStatusReasonCode.model";
 import { isNull } from "@uirouter/core";
+import { priorStepOrdersIncomplete } from "../../utils/priorStepOrdersIncompleteUtils";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 export class ShopFloorExecutionCommonController extends BaseComponentController {
@@ -7840,6 +7841,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     performClockOn(): void {
+        if (this.shouldPreventCurrentOperationToComplete()) {
+            return;
+        }
         this.doExtendChecks = true;
         this.selectCurrentOperation();
         this.checkForTimeLapseWarning().then(() => {
@@ -9271,5 +9275,16 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     isSfeViewOnlyInMenuItemAccess() {
         return this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType != 'E';
+    }
+
+    shouldPreventCurrentOperationToComplete(): boolean {
+        let failedOpCodeList = priorStepOrdersIncomplete(this.domain.currentOperationInfo.woOperationStepRecord, this.domain.originalOperationGridData);
+        if (this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
+            this.domain.warningMessage = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
+            this.domain.sfeIncompleteOpGridData = failedOpCodeList;
+            showModal("#sfeWarningMessWithGrid");
+            return true;
+        }
+        return false;
     }
 }
