@@ -321,7 +321,7 @@ public class InterfaceService {
         return interfaceDAO.getInterfaceProfileBu(businessUnit);
     }
     
-    public static Connection getDbConnection(String dbConnUrl, String schemaName, String schemaPassword) throws Exception {
+    public static Connection getDbConnection(String dbType, String dbConnUrl, String schemaName, String schemaPassword) throws Exception {
         Connection conn = null;
         Boolean foundDriver = false;
         try {
@@ -330,7 +330,6 @@ public class InterfaceService {
                 foundDriver = true;
             } else if (dbConnUrl.toLowerCase().contains("sqlserver")) {
                 Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
-                dbConnUrl = dbConnUrl + ";encrypt=false;";
                 foundDriver = true;
             } else if (dbConnUrl.toLowerCase().contains("ddhybrid")) {
                 Class.forName("com.ddtek.jdbc.ddhybrid.DDHybridDriver");
@@ -342,6 +341,9 @@ public class InterfaceService {
                 logger.error("Unsupported database. DB Connection Url : " + dbConnUrl);
             }
             if (foundDriver) {
+                if(dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
+                    dbConnUrl = dbConnUrl + ";encrypt=false;";
+                }
                 conn = DriverManager.getConnection(dbConnUrl, schemaName, schemaPassword);
             }
         }
@@ -361,7 +363,7 @@ public class InterfaceService {
         BaseDTO response = new BaseDTO();
         Connection connection = null;
         try {
-            connection = getDbConnection(request.getDbConnUrl(), request.getSchemaName(), request.getSchemaPassword());
+            connection = getDbConnection(request.getDbType(), request.getDbConnUrl(), request.getSchemaName(), request.getSchemaPassword());
             if (connection.isValid(0)) {
                 response.setMessage("Connection Success!");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
