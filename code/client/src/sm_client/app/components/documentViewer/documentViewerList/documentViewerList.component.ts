@@ -15,7 +15,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/
 import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { frmtDateToDate } from '../../../utils/dateUtils';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { DocumentFamilyViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/documentFamilyViewRequestDTO.model';
 import { DocumentFamilyTreeView } from "src/sm_client/app/common/dataservice/dto/documentFamilyTreeView.model";
@@ -150,10 +150,10 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
                 } else if ((this.domain.currentSelectedRecord.dmStatus == "OBS") && (this.dmType.alwViewObsDoc == "P")) {
                     this.warningMessage =  this.vari[0].DM_OBS_DOCUMENT_DOWNLOAD_OK;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                } else if ((this.domain.currentSelectedRecord.docReviewDate < dateToFrmtDate(currDate)) && (this.dmType.alwViewExpReviewDateDoc == "M")) {
+                } else if (this.domain.currentSelectedRecord.docReviewDate && (frmtDateToDate(this.domain.currentSelectedRecord.docReviewDate).getTime() < currDate.getTime()) && (this.dmType.alwViewExpReviewDateDoc == "M")) {
                     this.warningMessage = this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_YES_NO;
                     this.showDownloadWarning();
-                } else if ((this.domain.currentSelectedRecord.docReviewDate < dateToFrmtDate(currDate)) && (this.dmType.alwViewExpReviewDateDoc == "P")) {
+                } else if (this.domain.currentSelectedRecord.docReviewDate && (frmtDateToDate(this.domain.currentSelectedRecord.docReviewDate).getTime() < currDate.getTime()) && (this.dmType.alwViewExpReviewDateDoc == "P")) {
                     this.warningMessage =  this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_OK;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else if ((this.domain.currentSelectedRecord.dmStatus == "REL")) {
