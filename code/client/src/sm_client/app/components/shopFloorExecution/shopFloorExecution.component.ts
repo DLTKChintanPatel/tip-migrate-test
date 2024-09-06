@@ -130,7 +130,7 @@ import { UpperLowerPartRevResponseDTO } from '../../common/dataservice/dto/upper
 import { UpperLowerPartRevRequestDTO } from '../../common/dataservice/dto/upperLowerPartRevRequestDTO.model';
 import { SnBomUpper } from '../../common/dataservice/domain/snBomUpper.model';
 import { TraceableCustomData } from '../../common/dataservice/domain/traceableCustomData.model';
-import { getToFixedOrIntegerValue } from '../../utils/tipUtils';
+import { getAdditionalDmWhereUsedData, getToFixedOrIntegerValue } from '../../utils/tipUtils';
 import { InfoDrilldownRequestDTO } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { SFEWitnessTransRequestDTO } from '../../common/dataservice/dto/sFEWitnessTransRequestDTO.model';
 import { SFEWitnessTransSaveRequestDTO } from '../../common/dataservice/dto/sFEWitnessTransSaveRequestDTO.model';
@@ -12923,20 +12923,28 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.operationNoteAttachmentComponent.settings.attachmentGrp = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp;
         this.operationNoteAttachmentComponent.settings.planNumber = this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString();
         this.operationNoteAttachmentComponent.settings.planRevision = this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString();
-        this.operationNoteAttachmentComponent.settings.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+        this.operationNoteAttachmentComponent.settings.operationCode = this.getOpStepKey(this.domain.currentOperationInfo.woOperationStepRecord);
+        this.operationNoteAttachmentComponent.settings.whereUsedModule = "WO";
+        this.operationNoteAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
+            null, "Operation Notes", this.domain.selectedWorkOrderData.workOrder);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.operationNoteAttachmentComponent]);
     }
 
     updateDmWhereUsedListFromActionItemsTab(): void {
         this.actionItemAttachmentComponent.settings.prevAttachGrp = this.actionItemAttachmentComponent.settings.attachmentGrp;
         this.actionItemAttachmentComponent.settings.attachmentGrp = this.selectedActionItem.actionItemAttachmentGrp;
-        this.actionItemAttachmentComponent.settings.operationCode = this.selectedActionItem.operationCode;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.actionItemAttachmentComponent]);
+        this.actionItemAttachmentComponent.settings.operationCode = this.getOpStepKey(this.selectedActionItem);
+        this.actionItemAttachmentComponent.settings.whereUsedModule = "WO";
+        this.actionItemAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
+            this.selectedActionItem.actionItemNumber, "Action Item", this.domain.selectedWorkOrderData.workOrder);
 
         this.resolutionAttachmentComponent.settings.prevAttachGrp = this.resolutionAttachmentComponent.settings.attachmentGrp;
         this.resolutionAttachmentComponent.settings.attachmentGrp = this.selectedActionItem.resolutionAttachmentGrp;
-        this.resolutionAttachmentComponent.settings.operationCode = this.selectedActionItem.operationCode;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.resolutionAttachmentComponent]);
+        this.resolutionAttachmentComponent.settings.operationCode = this.getOpStepKey(this.selectedActionItem);
+        this.resolutionAttachmentComponent.settings.whereUsedModule = "WO";
+        this.resolutionAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
+            this.selectedActionItem.actionItemNumber, "Resolution", this.domain.selectedWorkOrderData.workOrder);
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.actionItemAttachmentComponent, this.resolutionAttachmentComponent]);
     }
 
     updateDmWhereUsedListFromGroupNotesModal(row: OperationStepBatchDTO): void {
@@ -12997,5 +13005,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
         }
         return isValid;
+    }
+
+    getOpStepKey(opStep: ShopFloorWorkOrderStep): string {
+        return opStep.operationCode + " " + opStep.stepOrder + " " + opStep.stepOrderSub;
     }
 }
