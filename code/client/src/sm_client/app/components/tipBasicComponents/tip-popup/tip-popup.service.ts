@@ -750,7 +750,7 @@ export class TipPopupService {
             {
                 "popupId": TIP_POPUP_IDS.NC_CONC_PROD_PERMIT_POPUP,
                 "popupTitle": "NC_CONC_PROD_PERMIT_POPUP",
-                "model": "ncGenPop8",
+                "model": "ncClsPopupList",
                 "moduleType": "NC",
                 "auditTrail": false,
                 "elements": [
@@ -812,10 +812,10 @@ export class TipPopupService {
                     {
                         "id":                   "ncConcProdPermitPopupReviewButton",
                         "elementType":          "tippopupbutton",
-                        "label":                self.lang["REVIEW"],
+                        "label":                self.lang["REVIEWED"],
                         "isVisible":            true,
                         "ngClickEvent":         self.ncConcessionProdPopupReviewButtonClicked.bind(self),
-                        // "helpdoc_key":       "",
+                        "isDisabled":           self.record.ncStatus != 'WCL' ? true : false,
                         "cssClassParent":       "col-sm-2",
                         "cssClass":             "btn btn-primary btn-md",
                         "cssStyleParent":       {'margin-bottom': '20px'}

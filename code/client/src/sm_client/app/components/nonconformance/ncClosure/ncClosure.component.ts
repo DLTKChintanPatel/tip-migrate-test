@@ -195,7 +195,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
-            this.saveData();
+            this.saveData(false, true);
         });
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
@@ -205,6 +205,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
             // sending true so that locked record does not get unlocked
             this.setScreenViewOnly(true);
+        });
+
+        this.subscribeToEventQueueService(this.domain, "POP_UP_DATA_OK_CLICKED", () => {
+            this.popupDataOkclicked();
         });
 
         if (this.stateParams.reverse) {
@@ -728,7 +732,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         })
     }
 
-    saveData(cleanup: boolean = false): Promise<void> {
+    saveData(cleanup: boolean = false, shouldCheckAutoDisplay?: boolean): Promise<void> {
         let promise = (!cleanup) ? this.saveConfigFromNcClosure() : Promise.resolve();
         return promise.then(() => {
             let ncLineList = lodash.cloneDeep(this.ncData.nclinesCls);
@@ -786,6 +790,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                                     this.openPopup67();
                                 }
                             }
+                            if (shouldCheckAutoDisplay) {
+                                this.checkAutoDisplayPopup();
+                            }
                             setTimeout(() => {
                                 this.dataLoading = false;
                             }, 250);
@@ -795,6 +802,14 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 });
             }
         });
+    }
+
+    
+    checkAutoDisplayPopup(): void {
+        let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyClsPop == 'T') ? true : false;
+        if (isAutoDisplayPopup) {
+            this.openNcPopup(this.ncType.typeClsPopup,this.isPopupViewOnly(), this.domain.ncData.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
+        }
     }
 
     isPhysicalQtyGreaterThanNcQty(): boolean {
@@ -2093,6 +2108,21 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.openPopup67();
         } else if (popupVal === 84) {
             this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
+        } else {
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
+        }
+    }
+
+    isPopupViewOnly(): boolean {
+        return this.isStatusViewOnly || this.ncRecord.ncStatus != 'WCL';
+    }
+
+    popupDataOkclicked(): void {
+        if (this.ncType && this.ncType.frcCmpltClsPop == 'T') {
+            let updatedNcLine = this.ncData.nclinesCls.find(ncLine => ncLine.ncLetter == this.domain.popupOkClickedData.letter);
+            updatedNcLine.isLetterUpdating = "T";
+            updatedNcLine.popupComplete = 'T';
+            this.saveData();
         }
     }
 }
