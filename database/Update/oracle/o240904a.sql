@@ -15,7 +15,7 @@ filename varchar(10);
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'm240904a';
+  filename := 'o240904a';
   res := update_begin_step(filename, '10.19');
   if res = 1 then
 Begin
