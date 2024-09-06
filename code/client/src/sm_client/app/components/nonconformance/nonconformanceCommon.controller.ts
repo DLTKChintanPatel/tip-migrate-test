@@ -25,7 +25,7 @@ import { NcCustomElementDataDTO } from "../../common/dataservice/dto/ncCustomEle
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { tfToBoolean } from "../../utils/tipUtils";
 import { TraceableElementDTO } from "../../common/dataservice/dto/traceableElementDTO.model";
-import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from "../../utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from "../../utils/objectUtils";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { NcTypeExtDTO } from "../../common/dataservice/dto/ncTypeExtDTO.model";
 import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
@@ -2122,7 +2122,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         });
     }
 
-    openNcPopup(popupId: number, isScreenViewOnly: boolean, ncRecord: ExtendedNonconform, isRequired: boolean, letter: string) : Promise<string> {
+    openNcPopup(popupId: number, isScreenViewOnly: boolean, ncRecord: ExtendedNonconform, isRequired: boolean, letter: string, lineNumber: number = 0, additionalParams?: any) : Promise<string> {
         return new Promise((resolve, reject) => {
             this.domain.tipPopupComponent.loadComponent().then((element) => {
                 let params = {
@@ -2131,7 +2131,9 @@ export class NonconformanceCommonController extends BaseComponentController {
                     moduleSn : ncRecord.ncsn,
                     letter : letter,
                     record : ncRecord,
-                    isRequired : isRequired
+                    isRequired : isRequired,
+                    lineNumber: lineNumber,
+                    additionalParams: additionalParams ? additionalParams : {}	
                 };
                 element.openTipPopup(params);
                 resolve('');
@@ -2150,11 +2152,17 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     isPopupComplete(frcCmplt: string, ncLines): boolean {
         if (frcCmplt == 'T') {
-            let incompleteLetters = ncLines.filter(ncLine => ncLine.popupComplete == 'F')
-            .map(ncLine => ncLine.ncLetter);
-            if (incompleteLetters && incompleteLetters.length > 0) {
+            let incompleteLetterAndLineList = ncLines.filter(ncLine => ncLine.popupComplete == 'F')
+                .map((ncLine) => {
+                   if(!isNullOrUndefined(ncLine.letterAndLine) && ncLine.letterAndLine != '') {
+                        return ncLine.letterAndLine;
+                   } else {
+                        return ncLine.ncLetter;
+                   }
+                });
+            if (incompleteLetterAndLineList && incompleteLetterAndLineList.length > 0) {
                 this.warningMessage = this.getVariMessage("POP_UP_INCOMPLETE_PRIOR_PROCESS")
-                this.warningMessage = this.warningMessage.replace("%s%", incompleteLetters.toString());
+                this.warningMessage = this.warningMessage.replace("%s%", incompleteLetterAndLineList.toString());
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             }
