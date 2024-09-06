@@ -67,7 +67,7 @@ BEGIN
 		END;
 		
 		BEGIN
-			EXECUTE IMMEDIATE 'CREATE  INDEX NC_DIS_POPUP001 
+			EXECUTE IMMEDIATE 'CREATE UNIQUE INDEX NC_DIS_POPUP001 
 				ON NC_DIS_POPUP (NCSN, NC_LETTER, LINE_NUMBER, BUSINESS_UNIT)';
 			EXCEPTION
 				WHEN object_exists THEN NULL;
@@ -90,7 +90,6 @@ BEGIN
 			EXCEPTION
 				WHEN object_exists THEN NULL;
 		END;
-
 
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again
