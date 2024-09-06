@@ -13,6 +13,7 @@ import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
 import lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
     selector: 'tip-popup',
@@ -200,6 +201,12 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     workCenterFindFormGridClickOK(selectedRow: WorkCenterFindFormEvent): void {
         this.currentPopupData.wcCode = selectedRow[0].workCenter;
+        this.dataModified();
+    }
+
+    ncConcessionProdPopupReviewButtonClicked() {
+        this.currentPopupData.insp = this.userData.loginId;
+        this.currentPopupData.inspDate = dateToFrmtDate(new Date());
         this.dataModified();
     }
 }
