@@ -32,16 +32,24 @@
       <column name="DATE_MODIFIED" length="8"/>
     </property>
     <property name="sendEmailAtStatusWaiting" type="string">
-      <column name="SEND_EMAIL_AT_STATUS_WAITING" length="1" not-null="true" default="'F'"/>
+      <column name="SEND_EMAIL_AT_STATUS_WAITING" length="1" not-null="true" default="'F'">
+        <comment>Activate Single Row Email Approval Notification if (T)rue</comment>
+      </column>
     </property>
     <property name="activateParallelEmail" type="string">
-      <column name="ACTIVATE_PARALLEL_EMAIL" length="1" not-null="true" default="'F'"/>
+      <column name="ACTIVATE_PARALLEL_EMAIL" length="1" not-null="true" default="'F'">
+        <comment>Activate Parallel Email Approval Notification if (T)rue</comment>
+      </column>
     </property>
     <property name="mfgPlanNotiTemplt" type="string">
-      <column name="MFG_PLAN_NOTI_TEMPLT" length="100" default="'Default Mfg. Plan Template'"/>
+      <column name="MFG_PLAN_NOTI_TEMPLT" length="100" default="'Default Mfg. Plan Template'">
+        <comment>Notification email template to be used for Mfg. Plan Notification</comment>
+      </column>
     </property>
     <property name="workOrderNotiTemplt" type="string">
-      <column name="WORK_ORDER_NOTI_TEMPLT" length="100" default="'Default Work Order Template'"/>
+      <column name="WORK_ORDER_NOTI_TEMPLT" length="100" default="'Default Work Order Template'">
+        <comment>Notification email template to be used for Work Order Notification</comment>
+      </column>
     </property>
   </class>
 

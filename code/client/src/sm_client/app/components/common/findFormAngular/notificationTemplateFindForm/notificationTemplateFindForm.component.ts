@@ -29,7 +29,6 @@ export class NotificationTemplateFindFormComponent implements OnInit {
     @Input() moduleType: string;
     @Output() onOkClicked= new EventEmitter<NotificationTemplateFindFormEvent>();
     multiSelect: boolean = false;
-    enableDelete: boolean = false;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
     userData: any;
@@ -902,9 +901,8 @@ export class NotificationTemplateFindFormComponent implements OnInit {
         ($(this.notificationTemplateFindForm.nativeElement) as any).modal('hide');
     }
 
-    showFindForm(multiSelect?: boolean, enableDelete?: boolean) {
+    showFindForm(multiSelect?: boolean) {
         this.multiSelect = multiSelect ? multiSelect : false;
-        this.enableDelete = enableDelete? enableDelete : false;
         if (this.moduleType) {
             this.activate();
             ($(this.notificationTemplateFindForm.nativeElement) as any).modal('show');
