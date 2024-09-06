@@ -40,7 +40,9 @@ export class SpecificInstructionCommonController extends BaseComponentController
         this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
         this.operationStepsGridContainer = "specInstSplitScreenOpStepGridContainer";
         this.operationStepsGridGenericName = "specInstSplitScreenOpStepGridGenericName";
-        this.operationStepsGridConfig = this.getOperationStepsGridConfig();  
+        if(this.isFromMfgPlan) {
+            this.operationStepsGridConfig = this.getOperationStepsGridConfig();  
+        }
     }
 
     onInit(): void{

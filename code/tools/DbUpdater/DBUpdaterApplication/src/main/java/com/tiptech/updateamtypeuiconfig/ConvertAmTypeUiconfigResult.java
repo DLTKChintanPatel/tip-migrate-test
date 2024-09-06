@@ -13,6 +13,9 @@ import com.tiptech.tipqadatamodel.util.TipUtils;
 
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.boot.MetadataSources;
+import org.hibernate.boot.registry.StandardServiceRegistry;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
 
 import org.hibernate.query.NativeQuery;
@@ -48,7 +51,7 @@ public class ConvertAmTypeUiconfigResult {
                     String layoutString = replaceIdWithStringValue(clobString,
                             "auditResult".equals(gUiLayout.getScreenName())
                                     ? numericToStringIdForAuditResult : numericToStringIdForAuditIdentification);
-                    Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(layoutString);
+                    Clob clob = session.getLobHelper().createClob(layoutString);
                     gUiLayout.setLayout(clob);
                     session.saveOrUpdate(gUiLayout);
 
@@ -186,13 +189,14 @@ public class ConvertAmTypeUiconfigResult {
         prop.setProperty("hibernate.connection.url", connectionUrl);
         prop.setProperty("hibernate.connection.username", connectionSettings.getUserName());
         prop.setProperty("hibernate.connection.password", connectionSettings.getPassword());
-        System.setProperty("com.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize", "true");
-        Configuration config = new Configuration();
-        config.addResource("hibernate.cfg.xml");
-        config.addProperties(prop);
-        config = config.configure();
-        config.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_SERIALIZABLE));
-        SessionFactory sessionFactoryHost = config.buildSessionFactory();
+
+        prop.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_SERIALIZABLE));
+
+        StandardServiceRegistry registry = new StandardServiceRegistryBuilder()
+                .configure("hibernate.cfg.xml").applySettings(prop) // configures settings from hibernate.cfg.xml
+                .build();
+        SessionFactory sessionFactoryHost = new MetadataSources( registry ).buildMetadata().buildSessionFactory();
+
         return sessionFactoryHost;
     }
 

@@ -58,7 +58,7 @@ import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.beanutils.BeanUtils;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -70,10 +70,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.text.SimpleDateFormat;
@@ -1684,6 +1684,8 @@ public class ReceivingDAO extends BaseDAO {
                 sql.append("\n");
             }
         }
+
+        sql.append(" ORDER BY RI_RECORD.RI_RECORD_PK \n");
 
         logger.debug("queryRiList: " + sql.toString());
 
@@ -3547,7 +3549,7 @@ public class ReceivingDAO extends BaseDAO {
     @Transactional
     public RiNumCustDataCalcHist saveRiNumCustomDataCalcHist(RiNumCustDataCalcHist riNumCustDataCalcHist, String customDataCalc) {
         Session session = sessionFactory.getCurrentSession();
-        Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(customDataCalc);
+        Clob clob = session.getLobHelper().createClob(customDataCalc);
         riNumCustDataCalcHist.setCustomDataCalc(clob);
         boolean success = saveOrUpdate(riNumCustDataCalcHist);
         if(success) {
@@ -3994,7 +3996,7 @@ public class ReceivingDAO extends BaseDAO {
 
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("select * from RI_PWADMIN where BUSINESS_UNIT = :BUSINESS_UNIT and SECURITY_GROUP in ");
+        sql.append("select RI_PWADMIN.* from RI_PWADMIN where BUSINESS_UNIT = :BUSINESS_UNIT and SECURITY_GROUP in ");
         sql.append(" (select SECURITY_GROUP from AC_ID_SECGRP_REL where LOGINID = :LOGINID and BUSINESS_UNIT = :BUSINESS_UNIT)");
 
         Session session = sessionFactory.getCurrentSession();
@@ -4353,7 +4355,7 @@ public class ReceivingDAO extends BaseDAO {
     public List<RiSetup> getLatestRiSetupList(List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM RI_SETUP A" );
         sb.append( " WHERE A.RISETUP_SN = " );
         sb.append( " (SELECT MAX(B.RISETUP_SN) " );

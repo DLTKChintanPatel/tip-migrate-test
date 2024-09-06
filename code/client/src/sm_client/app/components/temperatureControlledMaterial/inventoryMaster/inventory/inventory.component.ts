@@ -774,7 +774,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         }
 
         if (typeof record.dateOfInventory) {
-            record.dateOfInventory = dateToFrmtLocalDateTime(record.dateOfInventory);
+            record.dateOfInventory = dateToFrmtDateDetailed(record.dateOfInventory);
         }
 
         if (typeof record.dateRevised === 'string') {

@@ -320,6 +320,19 @@ export class IpInspectIdentService {
                 "bindValue":      "salesOrderLineNumber",
                 "maxlength":      "10"
             },
+            {
+                "id":                "partGroup",
+                "elementType":       "searchableinput",
+                "displayLabelID":    "PART_GROUP",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "partGroup",
+                "ngClickEventName":  "openPartGroupFind",
+                "ngChangeEventName": "valChanged",
+            }
         ];
         return criticalView;
     }
@@ -375,19 +388,6 @@ export class IpInspectIdentService {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "commRefNum",
                 "ngClickEventName":  "openCommodityFind",
-                "ngChangeEventName": "valChanged",
-            },
-            {
-                "id":                "partGroup",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "PART_GROUP",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
-                "bindValue":         "partGroup",
-                "ngClickEventName":  "openPartGroupFind",
                 "ngChangeEventName": "valChanged",
             },
             {

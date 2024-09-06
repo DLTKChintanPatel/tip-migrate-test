@@ -89,10 +89,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
@@ -293,7 +293,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 default://Do nothing.
             }
             Session session = sessionFactory.getCurrentSession();
-            NativeQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             query.addEntity(Correct.class);
             //Set up the sql bindings:
             query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
@@ -334,7 +334,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 
         if(req.getBusinessUnit() != null) {
             StringBuilder sql = new StringBuilder(512);
-            sql.append("SELECT * ");
+            sql.append("SELECT CORRECT.* ");
             sql.append("FROM CORRECT CORRECT ");
             sql.append("WHERE CORRECT.BUSINESS_UNIT = :businessUnit ");
             if(req.getNcTypeToLimitTo() != null) {
@@ -398,7 +398,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("ORDER BY CORRECT.CASN, CORRECT.CANUMBER \n");
 
             Session session = sessionFactory.getCurrentSession();
-            NativeQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             
             query.setParameter("businessUnit", req.getBusinessUnit());
             if(req.getNcTypeToLimitTo() != null) {
@@ -481,7 +481,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("ORDER BY CORRECT.CASN \n");
 
             Session session = sessionFactory.getCurrentSession();
-            NativeQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             
             query.setParameter("businessUnit", req.getBusinessUnit());
             if(req.getNcTypeToLimitTo() != null) {
@@ -521,7 +521,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             if (req.getCaNumber() != null) {
                 sql = new StringBuilder(512);
                 sql.append("SELECT CASN FROM CORRECT WHERE CANUMBER = :caNumber");
-                query = session.createSQLQuery(sql.toString());
+                query = session.createNativeQuery(sql.toString());
                 query.setParameter("caNumber", req.getCaNumber());
                 List<Object> queryResponse = query.list();
                 if (queryResponse.size() > 0) {
@@ -538,7 +538,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             if(req.getOldCaNumber() != null) {
                 sql = new StringBuilder(512);
                 sql.append("SELECT CASN FROM CORRECT WHERE CANUMBER = :oldCaNumber");
-                query = session.createSQLQuery(sql.toString());
+                query = session.createNativeQuery(sql.toString());
                 query.setParameter("oldCaNumber", req.getOldCaNumber());
                 List<Object> queryResponse = query.list();
                 if (queryResponse.size() > 0) {
@@ -559,7 +559,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append("AND MOD_LINK_FROM = :modLinkFrom ");
                 sql.append("AND MOD_LINK_SN = :modLinkSn ");
                 sql.append("AND BUSINESS_UNIT = :businessUnit");
-                query = session.createSQLQuery(sql.toString());
+                query = session.createNativeQuery(sql.toString());
                 query.setParameter("caSn", caSn);
                 query.setParameter("modLinkFrom", req.getModLinkFrom());
                 query.setParameter("modLinkSn", req.getModLinkSn());
@@ -573,7 +573,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append("AND MOD_LINK_FROM = :modLinkFrom ");
                 sql.append("AND MOD_LINK_SN = :modLinkSn ");
                 sql.append("AND BUSINESS_UNIT = :businessUnit");
-                query = session.createSQLQuery(sql.toString());
+                query = session.createNativeQuery(sql.toString());
                 query.setParameter("oldCaSn", oldCaSn);
                 query.setParameter("modLinkFrom", req.getModLinkFrom());
                 query.setParameter("modLinkSn", req.getModLinkSn());
@@ -586,7 +586,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append("INSERT INTO CA_LINKED_DOCUMENTS ");
                 sql.append("(CASN, MOD_LINK_FROM, MOD_LINK_SN, MOD_LINK_NUM, ISMASTER, BUSINESS_UNIT) ");
                 sql.append("VALUES (:caSn, :modLinkFrom, :modLinkSn, :modLinkNum, :isMaster, :businessUnit)");
-                query = session.createSQLQuery(sql.toString());
+                query = session.createNativeQuery(sql.toString());
                 query.setParameter("caSn", caSn);
                 query.setParameter("modLinkFrom", req.getModLinkFrom());
                 query.setParameter("modLinkSn", req.getModLinkSn());
@@ -2938,7 +2938,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM CA_TASK_PLAN_TEMPLATE_LOWER \n"
                 + "WHERE CA_TASK_PLAN_TEMPLATE_LOW_PK = :CA_TASK_PLAN_TEMPLATE_LOW_PK");
-        NativeQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("CA_TASK_PLAN_TEMPLATE_LOW_PK", caTaskPlanTemplateLowPk);
         query.executeUpdate();
         return true;
@@ -2972,7 +2972,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM CA_TASK_PLAN_TEMPLATE_UPPER \n"
                 + "WHERE CA_TASK_PLAN_TEMPLATE_UPP_PK = :CA_TASK_PLAN_TEMPLATE_UPP_PK");
-        NativeQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("CA_TASK_PLAN_TEMPLATE_UPP_PK", caTaskPlanTemplateUppPk);
         query.executeUpdate();
         return true;
@@ -2992,7 +2992,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         if (!isNullorEmpty(businessUnit)) {
             sb.append(" AND BUSINESS_UNIT = :businessUnit");
         }
-        NativeQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("TEMPLATE_ULSN", templateUlsn);
         if (!isNullorEmpty(businessUnit)) {
             query.setParameter("businessUnit", businessUnit);
@@ -4475,7 +4475,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     public List<GItemMaster> getCaAssociatedPartsForReport(long casn, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * FROM G_ITEM_MASTER gim  \n");
+        sql.append(" SELECT gim.* FROM G_ITEM_MASTER gim  \n");
         sql.append(" WHERE gim.PART_NUMBER IN ( \n");
         sql.append(" 	SELECT cap.PART_NUMBER FROM CA_ASSOCIATED_PARTS cap \n");
         sql.append(" 	WHERE cap.CASN = :casn AND cap.BUSINESS_UNIT = :businessUnit) \n");
@@ -4577,7 +4577,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         sql.append(
-                " SELECT * FROM CORRECT  " +
+                " SELECT CORRECT.* FROM CORRECT  " +
                         " WHERE CASN = :casn  AND BUSINESS_UNIT = :businessUnit "
         );
         sql.append(projectAccessCondition);

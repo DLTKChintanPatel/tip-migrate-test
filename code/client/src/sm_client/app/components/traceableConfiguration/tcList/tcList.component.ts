@@ -528,7 +528,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcCompletionApprovalGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.tcListService.getTcCompletionApprovalGridColumns(this.vari[0], this);
         gridConfig.columnAutoWidth = true;
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {

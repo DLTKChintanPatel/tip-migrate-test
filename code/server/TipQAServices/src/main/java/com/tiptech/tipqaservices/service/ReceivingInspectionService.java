@@ -328,13 +328,14 @@ import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 
 import javax.imageio.ImageIO;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-import javax.servlet.ServletContext;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.servlet.ServletContext;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -1282,6 +1283,27 @@ public class ReceivingInspectionService {
         dto.setDbField("RI_TRANSACT.RI_TRANSACT_SN");
         dto.setSelectAs("RI_TRANSACT_SN");
         dto.setDisplayKey("RI_TRANSACT_SN");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.CUSTOM1");
+        dto.setSelectAs("CUSTOM1");
+        dto.setDisplayKey("CUSTOM1_LABEL");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.CUSTOM2");
+        dto.setSelectAs("CUSTOM2");
+        dto.setDisplayKey("CUSTOM2_LABEL");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.CUSTOM3");
+        dto.setSelectAs("CUSTOM3");
+        dto.setDisplayKey("CUSTOM3_LABEL");
         selects.add(i, dto);
     }
 
@@ -3091,7 +3113,7 @@ public class ReceivingInspectionService {
                 critReq.setPartGroup(itemMaster.getPartGroup());
                 critReq.setCommodity(itemMaster.getCommRefNum());
                 String parentBu = isNullorEmpty(gBusinessUnit.getParentBu())? businessUnit : gBusinessUnit.getParentBu();
-                res = receivingDAO.getInspectionPlanForDefaultCriteria(session, buList, parentBu, riSetup.getIgnorePartRev(), critReq);
+                res.addAll(receivingDAO.getInspectionPlanForDefaultCriteria(session, buList, parentBu, riSetup.getIgnorePartRev(), critReq));
             } else {
                 StringBuilder sb = new StringBuilder(184);
                 if(StringUtils.isNotEmpty(riSetup.getNoCritCmnt1())) {
@@ -5010,7 +5032,7 @@ public class ReceivingInspectionService {
             setRiSetupRequired(riSetup);
         }
         response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(session, req.getBusinessUnit(), "", ""));
-        response.setMethodList(gSamplePlanDAO.getSamplePlanList(session, req.getBusinessUnit(), "RI"));
+        response.setMethodList(gSamplePlanDAO.getSamplePlanList(session, buList, "RI"));
         response.setOperationStati(gOperationStatusDAO.getOperationStatusList(session, buList, "RI"));
         response.setAutoInspectionList(gAutoLevelDAO.getAutoLevelsList(userInfo.getBusinessUnit()));
         return response;

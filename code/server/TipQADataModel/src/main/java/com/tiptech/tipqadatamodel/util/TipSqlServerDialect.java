@@ -7,44 +7,50 @@
 package com.tiptech.tipqadatamodel.util;
 
 import java.sql.Types;
-import org.hibernate.dialect.SQLServer2012Dialect;
-import org.hibernate.type.StringNVarcharType;
+import org.hibernate.dialect.DatabaseVersion;
+import org.hibernate.dialect.SQLServerDialect;
+import org.hibernate.type.descriptor.jdbc.JdbcType;
+import org.hibernate.type.descriptor.jdbc.spi.JdbcTypeRegistry;
+
 
 /**
  *
  * @author lgh
  */
 
-public class TipSqlServerDialect extends SQLServer2012Dialect {
-    
-    private static final int NVARCHAR_MAX_LENGTH = 4000; // from SQLServer2008Dialect
-    
+public class TipSqlServerDialect extends SQLServerDialect {
+
     public TipSqlServerDialect() {
-        super();
-        
-        registerHibernateType(Types.NVARCHAR, StringNVarcharType.INSTANCE.getName());
-        registerColumnType(Types.BLOB, "varbinary(MAX)");
-        registerColumnType(Types.CLOB, "nvarchar(MAX)");
-        registerColumnType(Types.INTEGER, "numeric($p,$s)");
-        registerColumnType(Types.SMALLINT, "numeric($p,$s)");
-        registerColumnType(Types.TINYINT, "numeric($p,$s)");
-        registerColumnType(Types.BIGINT, "numeric($p,$s)");
-        registerColumnType(Types.DECIMAL, "numeric($p,$s)");
-        registerColumnType(Types.DOUBLE, "numeric($p,$s)");
-        registerColumnType(Types.NUMERIC, "numeric($p,$s)");
-        registerColumnType(Types.BOOLEAN, "numeric($p,$s)");
-        registerColumnType(Types.REAL, "numeric($p,$s)");
-        registerColumnType(Types.CHAR, "nvarchar($l)");
-        registerColumnType(Types.LONGNVARCHAR, "ntext");
-        registerColumnType(Types.LONGVARCHAR, "ntext");
-        registerColumnType(Types.NCHAR, "nvarchar($l)");
-        registerColumnType(Types.NVARCHAR, "nvarchar(MAX)");
-        registerColumnType(Types.NVARCHAR, NVARCHAR_MAX_LENGTH, "nvarchar($l)");
-        registerColumnType(Types.VARCHAR, "nvarchar(MAX)");
-        registerColumnType(Types.VARCHAR, NVARCHAR_MAX_LENGTH, "nvarchar($l)");
-        registerColumnType(Types.VARCHAR, 1, "nvarchar($l)");
-        registerColumnType(Types.VARCHAR, 255, "nvarchar($l)");
-        registerColumnType(Types.TIMESTAMP, "datetime");
-        registerColumnType(Types.TIME, "datetime");
+        super(DatabaseVersion.make(15));
     }
+
+    @Override
+    public JdbcType resolveSqlTypeDescriptor(String columnTypeName,
+                                             int jdbcTypeCode,
+                                             int precision,
+                                             int scale,
+                                             JdbcTypeRegistry jdbcTypeRegistry) {
+
+
+        CustomNVarCharJdbcType customNVarcharJdbctype = new CustomNVarCharJdbcType();
+
+        switch ( jdbcTypeCode ) {
+
+            case Types.CHAR:
+            case Types.NCHAR:
+            case Types.NVARCHAR:
+            case Types.VARCHAR:
+                jdbcTypeRegistry.addDescriptor(customNVarcharJdbctype);   // converting character to string
+                break;                                                    // https://discourse.hibernate.org/t/how-to-get-value-as-string-object-instead-of-character-object/8512/3
+        }
+
+        return super.resolveSqlTypeDescriptor(
+                columnTypeName,
+                jdbcTypeCode,
+                precision,
+                scale,
+                jdbcTypeRegistry
+        );
+    }
+
 }

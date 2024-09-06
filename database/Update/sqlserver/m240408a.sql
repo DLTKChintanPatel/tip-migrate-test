@@ -11,6 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
+DECLARE @Command nvarchar(1000);
 select @filename = 'm240408a'
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18.1';
 if @res = 1
@@ -28,14 +29,16 @@ Begin
   set @ex = dbo.columnExists('Q_SAVED_QUERY_SEC_GRP_REL', 'R_STATUS');
   if @ex > 0
 	  begin
-      DELETE FROM Q_SAVED_QUERY_SEC_GRP_REL WHERE R_STATUS = 'I';
+	  select @Command = 'DELETE FROM Q_SAVED_QUERY_SEC_GRP_REL WHERE R_STATUS = ''I''';
+      EXEC sp_executesql @Command;
       ALTER TABLE Q_SAVED_QUERY_SEC_GRP_REL DROP COLUMN R_STATUS;
 	  end;
 
   set @ex = dbo.columnExists('Q_SAVED_QUERY_AC_ID_REL', 'R_STATUS');
   if @ex > 0
 	  begin
-      DELETE FROM Q_SAVED_QUERY_AC_ID_REL WHERE R_STATUS = 'I';
+      select @Command = 'DELETE FROM Q_SAVED_QUERY_AC_ID_REL WHERE R_STATUS = ''I''';
+	  EXEC sp_executesql @Command;
       ALTER TABLE Q_SAVED_QUERY_AC_ID_REL DROP COLUMN R_STATUS;
 	  end;
 
