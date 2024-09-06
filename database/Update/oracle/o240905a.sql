@@ -12,10 +12,6 @@ DECLARE
 	filename varchar(10);
 	res NUMBER;
 	object_exists EXCEPTION;
-	table_not_exists EXCEPTION;
-	column_not_exists EXCEPTION;
-	PRAGMA EXCEPTION_INIT(column_not_exists, -904);
-	PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 	PRAGMA EXCEPTION_INIT(object_exists, -955);
 	
 BEGIN
@@ -54,7 +50,7 @@ BEGIN
 				TOOL_ORDER_REQ VARCHAR2(1) NOT NULL,
 				R_STATUS VARCHAR2(1) NOT NULL,
 				CODE VARCHAR2(2),
-				HOURS NUMBER(10),
+				HOURS NUMBER(10, 2),
 				COST NUMBER(15, 4),
 				MTSN NUMBER(10, 0),
 				ATTACHMENT_PATH VARCHAR2(255),
