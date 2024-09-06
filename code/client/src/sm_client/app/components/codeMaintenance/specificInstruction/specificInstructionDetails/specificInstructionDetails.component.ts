@@ -324,9 +324,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.domain.createNewRecord = false;
             this.createNewSpecificInstruction();
         } else {
-            setTimeout(() => {
-                this.initializeVariables();
-            }, 3000);
+            this.initializeVariables();
         }
     }
 
@@ -985,11 +983,14 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
                         this.firstLoad = true;
                         cleanInstructionEditor(this.elementRef);
-                        cleanTinyMCEEditor(this.tinyMceEditor);
                         this.specificInstructionRecord.specificInstruction = '';
                         this.partitionedHtmlStringsAndSpanIds = divideHtmlStringIntoSegmentsBySpan(data.memoHtml);
                         this.domain.cancelDataModified(this);
-                        return this.loadElements(instruction);
+                        setTimeout(() => {
+                            cleanTinyMCEEditor(this.tinyMceEditor);
+                            this.loadElements(instruction);
+                        }, 1000);
+                        return;
                     } );
             } else {
                 cleanInstructionEditor(this.elementRef);
@@ -1114,7 +1115,17 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 elts.forEach(element => {
                     let elementSpecData:any = {};
                     elementSpecData.elementId = elementId;
-                    elementSpecData.isRequired = element.isRequired ? "T" : "F";
+                    let containerElement = this.tinyMceEditor.editor.dom.get(elementId.toString());
+                    if (containerElement) {
+                        const firstCheckbox = containerElement.querySelector('input[type="checkbox"]')  as HTMLInputElement;
+                        if (firstCheckbox) {
+                            elementSpecData.isRequired = firstCheckbox.checked ? "T" : "F";
+                        } else {
+                            elementSpecData.isRequired = element.isRequired ? "T" : "F";
+                        }
+                    } else {
+                        elementSpecData.isRequired = element.isRequired ? "T" : "F";
+                    }
                     if (element.elementType == "recordAsset" && this.segmentRecord.assetInputType != "undefined" &&  element.assetInputType != "undefined") {
                         elementSpecData.recordAssetGroupsGrid = element.recordAssetGroupsGrid;
                         elementSpecData.recordAssetGroupsGrid.forEach(item => {
@@ -2611,31 +2622,51 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             }
         }
     }
-
+//apiKey='oklggx5pyrd9y5d8i62epif3035tfpldnamztaypc6le770x'
     configureTinyMce() {
         let editorConfig = {
+            license_key: 'gpl',
+            base_url: 'assets/tinymce', // Root for resources
+            suffix: '.min',
             content_css: [
                 'assets/global/css/bootstrap.css',
                 'assets/global/css/devExTheme.css'
             ],
             menubar: false,
             plugins: [
-                'advlist', 'autolink', 'link', 'image', 'lists', 'charmap', 'preview', 'anchor', 'pagebreak',
+                'advlist', 'autolink', 'link', 'image', 'lists', 'checklist', 'charmap', 'preview', 'anchor', 'pagebreak',
                 'searchreplace', 'wordcount', 'visualblocks', 'visualchars', 'code', 'fullscreen', 'insertdatetime',
                 'media', 'table', 'emoticons', 'help'
               ],
             toolbar: 'undo redo | styles | bold italic | underline strikethrough subscript superscript | fontsize | alignleft aligncenter alignright alignjustify | ' +
-                'bullist numlist outdent indent | link image | print preview media fullscreen | ' +
+                'bullist numlist checklist outdent indent | link image | print preview media fullscreen | ' +
                 'forecolor backcolor emoticons | help',
             setup: (editor) => {
                 editor.on('init', () => {
-                    setTimeout(() => {
-                        this.setCursorToStart();
-                    })
+                    
                 });
                 editor.on('change', () => {
                     this.updateSpecificInstructionText();
                 });
+                editor.on('click', function(e) {
+                    if (e.target.type === 'checkbox') {
+                        //clearTimeout(300);
+                        setTimeout(() => {
+                            // let elem = editor.dom.get(e.target.id);
+                            // editor.dom.setAttrib(elem, 'checked', 'checked');
+                            const checkboxElement = e.target;
+                            console.log('Clicked element:', checkboxElement);
+
+                            checkboxElement.checked = !checkboxElement.checked;
+                            checkboxElement.dispatchEvent(new Event('change')); 
+                        }, 300)
+
+                        // this.debounce(() => {
+                        //     let elem = editor.dom.get(e.target.id);
+                        //     editor.dom.setAttrib(elem, 'checked', 'checked');
+                        // }, 300);
+                    }
+                  });
             },
             content_style: 'body { padding: 10px; }'
             //[data-mce-bogus] { display: none !important; }
@@ -2643,23 +2674,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         return editorConfig;
     }
 
-    setCursorToStart() {
-        const editor = this.tinyMceEditor.editor;
-      
-        if (editor) {
-          editor.focus();
-          const content = editor.getContent();
-          
-          // Check if content is defined before performing operations
-          if (content !== undefined && content !== null) {
-            // Safe to perform operations on content
-            console.log('Editor content:', content);
-          } else {
-            console.error('Editor content is not available.');
-          }
-        } else {
-          console.error('TinyMCE editor is not available.');
-        }
+    debounce(func: Function, wait: number) {
+        let timeout: any;
+        return function(...args: any[]) {
+          clearTimeout(timeout);
+          timeout = setTimeout(() => func.apply(this, args), wait);
+        };
     }
 }   
 
