@@ -3,17 +3,17 @@ package com.tiptech.tipqadatamodel.dto;
 import com.tiptech.tipqadatamodel.domain.NcCaPopup;
 import com.tiptech.tipqadatamodel.domain.NcPopup;
 import com.tiptech.tipqadatamodel.domain.NcDisPopup;
+import com.tiptech.tipqadatamodel.domain.NcConclusionPopup;
 
 import java.util.List;
 
 public class TipPopupRequestResponseDTO extends BaseDTO {
 
     private String moduleType;
-
     private List<NcCaPopup> ncCaPopupList;
     private List<NcDisPopup> ncDisPopupList;
-
     private List<NcPopup> ncPopupList;
+    private List<NcConclusionPopup> ncConclusionPopupList;
 
     private long popupId;
 
@@ -55,5 +55,13 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     public void setNcDisPopupList(List<NcDisPopup> ncDisPopupList) {
         this.ncDisPopupList = ncDisPopupList;
+    }
+
+    public List<NcConclusionPopup> getNcConclusionPopupList() {
+        return ncConclusionPopupList;
+    }
+
+    public void setNcConclusionPopupList(List<NcConclusionPopup> ncConclusionPopupList) {
+        this.ncConclusionPopupList = ncConclusionPopupList;
     }
 }
