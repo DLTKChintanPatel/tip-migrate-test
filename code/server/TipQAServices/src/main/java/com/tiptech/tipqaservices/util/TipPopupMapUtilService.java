@@ -42,7 +42,7 @@ public class TipPopupMapUtilService {
         Map<String, Object> commonNcPopupDataFetchMap = new HashMap<>();
         commonNcPopupDataFetchMap.put("ncLetter", request.getLetter());
         commonNcPopupDataFetchMap.put("businessUnit", request.getBusinessUnit());
-        if (request.getLineNumber() != null) {
+        if (request.getLineNumber() != null  && request.getLineNumber() > 0) {
             commonNcPopupDataFetchMap.put("lineNumber", request.getLineNumber());
         }
         // Add more NC popup data fetch map entries as needed.
@@ -56,7 +56,7 @@ public class TipPopupMapUtilService {
         String[] menuAccessKeyListForNcPopup = {"NCtsCreatePreNew349","NCtsCreatePreSupRvw349","NCtsCreatePrePredis349", "NCfrmNcProcess65"};
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), menuAccessKeyListForNcCaPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue(), menuAccessKeyListForNcPopup);
-        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_4.getValue(), menuAccessKeyListForNcPopup);
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_4.getValue(), menuAccessKeyListForNcDisPopup);
         return tipPopupMenuAccessKeyListMap;
         // Add more NC popup menu Access keys as needed.
     }
