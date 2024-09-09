@@ -1314,7 +1314,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               10,
+                "integerLen":              10,
+                "floatLen":                0,
                 "helpdoc_key":             "VALUE"
             },
             {

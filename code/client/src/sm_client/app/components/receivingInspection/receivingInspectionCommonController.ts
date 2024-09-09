@@ -802,10 +802,10 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
         return false;
     }
 
-    checkGoingToStateToSaveModifiedData (goingToState: string) {
+    checkLeavingStateToSaveModifiedData (leavingState: string) {
         let tabs = [ "receivinginspectionidentification", "receivinginspectioncriteria", "nontraceableresult", "traceableresult" ];
         for( let i = 0 ; i < tabs.length; i++ ) {
-            if(goingToState.includes(tabs[i])) {
+            if(leavingState.includes(tabs[i])) {
                 return this.domain.recordIsEdited;;
             }
         }
@@ -969,7 +969,8 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.checkGoingToStateToSaveModifiedData(transitionInfo.goingToState)) {
+                $log.info("leavingState=", transitionInfo.leavingState);
+                if (this.checkLeavingStateToSaveModifiedData(transitionInfo.leavingState)) {
                     doLogout = false;
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();
