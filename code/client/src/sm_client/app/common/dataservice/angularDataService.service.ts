@@ -13535,4 +13535,8 @@ saveOrUpdateAccessControlModule(params) {
     validateRelationWithDmAndSmUsingPn(params: DmVendorRelValidationRequestDTO) {
         return this.doPut<DmDocumentListResultDTO>('sm/validateRelationWithDmAndSmUsingPn', params);
     }
+
+    validateRiInitialization(params: RICriteriaRequestDTO) {
+        return this.doPut<BaseDTO>('ri/validateInitialization', params);
+    }
 }
