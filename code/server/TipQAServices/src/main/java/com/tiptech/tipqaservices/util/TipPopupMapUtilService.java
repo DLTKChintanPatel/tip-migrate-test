@@ -24,6 +24,7 @@ public class TipPopupMapUtilService {
         Map<Long, Function<TipPopupRequestDTO, TipPopupRequestResponseDTO>> tipPopupDataFetchFunctionMap = new HashMap<>();
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), nonconformanceService::getNcCaPopupData);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue(), nonconformanceService::getNcPopupData);
+        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_4.getValue(), nonconformanceService::getNcDisPopupData);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_3.getValue(), nonconformanceService::getNcPopupData);
         // Add more Tip popup data fetch function map entries as needed.
         return tipPopupDataFetchFunctionMap;
@@ -33,16 +34,19 @@ public class TipPopupMapUtilService {
         Map<Long, Function<TipPopupRequestResponseDTO, BaseDTO>> tipPopupDataSaveFunctionMap = new HashMap<>();
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), nonconformanceService::saveNcCaPopupData);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue(), nonconformanceService::saveNcPopupData);
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_4.getValue(), nonconformanceService::saveNcDisPopupData);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_3.getValue(), nonconformanceService::saveNcPopupData);
         // Add more Tip popup data save function map entries as needed.
         return tipPopupDataSaveFunctionMap;
     }
 
-    public Map<String, String> getCommonNcPopupDataFetchMap(TipPopupRequestDTO request) {
-
-        Map<String, String> commonNcPopupDataFetchMap = new HashMap<>();
+    public Map<String, Object> getCommonNcPopupDataFetchMap(TipPopupRequestDTO request) {
+        Map<String, Object> commonNcPopupDataFetchMap = new HashMap<>();
         commonNcPopupDataFetchMap.put("ncLetter", request.getLetter());
         commonNcPopupDataFetchMap.put("businessUnit", request.getBusinessUnit());
+        if (request.getLineNumber() != null  && request.getLineNumber() > 0) {
+            commonNcPopupDataFetchMap.put("lineNumber", request.getLineNumber());
+        }
         // Add more NC popup data fetch map entries as needed.
         return commonNcPopupDataFetchMap;
     }
@@ -50,9 +54,11 @@ public class TipPopupMapUtilService {
     public Map<Long, String[]> getTipPopupMenuAccessKeyList() {
         Map<Long, String[]> tipPopupMenuAccessKeyListMap = new HashMap<>();
         String[] menuAccessKeyListForNcCaPopup = {"NCtsCauseCorrect349", "NCfrmNcProcess65"};
+        String[] menuAccessKeyListForNcDisPopup = {"NCtsDisposition349", "NCfrmNcProcess65"};
         String[] menuAccessKeyListForNcPopup = {"NCtsCreatePreNew349","NCtsCreatePreSupRvw349","NCtsCreatePrePredis349", "NCfrmNcProcess65"};
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), menuAccessKeyListForNcCaPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue(), menuAccessKeyListForNcPopup);
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_4.getValue(), menuAccessKeyListForNcDisPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_3.getValue(), menuAccessKeyListForNcPopup);
         return tipPopupMenuAccessKeyListMap;
         // Add more NC popup menu Access keys as needed.
