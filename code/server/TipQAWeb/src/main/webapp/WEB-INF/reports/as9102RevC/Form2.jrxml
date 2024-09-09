@@ -269,6 +269,12 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{f2Comments}]]></textFieldExpression>
 			</textField>
+			<break>
+				<reportElement x="0" y="123" width="752" height="1" uuid="e9f0ca3e-01c2-4106-b592-a6d10837066f">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</break>
 		</band>
 	</summary>
 </jasperReport>
