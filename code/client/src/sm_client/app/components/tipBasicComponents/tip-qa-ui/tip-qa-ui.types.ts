@@ -205,6 +205,7 @@ export type TipQaUiElement = {
     isPrintIconVisible?: boolean;
     showSeconds?: boolean;
     displayGrouBoxTitle?: string;
+    tabTitleList?: string[];
 }
 
 export type TipQaDropDownSelectOptions = {

@@ -4,7 +4,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPopupService } from './tip-popup.service';
-import { MESSAGE_DIALOG_BOX} from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
@@ -38,6 +38,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     isRequired: boolean;
     dataEdited: boolean;
     lineNumber: number = 0;
+    activeTabTitle: HTMLElement;
 
 
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
@@ -161,6 +162,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         });
         setTimeout(() => {
             showModal('#tipPopupModal');
+            if(this.currentPopupInfo.isMultipleTab) {
+                this.makeTitleActive(0);
+            }
             if (this.additionalParams && this.additionalParams.modalWidth) {
                 document.getElementById("tipPopupModalDialog").style.width = this.additionalParams.modalWidth;
             } else {
@@ -170,7 +174,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     clickPopupCancelFunction() {
-        
+        this.activeTabTitle.classList.remove('active');
     }
 
     clickAudit() {
@@ -224,6 +228,20 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         });
         return updatedElements;
     }
+
+    navigateToTab(newActiveTabIndex: number): void {
+        this.currentPopupInfo = this.tipPopupService.getPopupView(this, newActiveTabIndex);
+        this.activeTabTitle.classList.remove('active');
+        setTimeout(() => {
+            this.makeTitleActive(newActiveTabIndex);
+        }, 0)
+    }
+
+    makeTitleActive(newActiveTabIndex: number): void {
+        let tabTitleId: string = "tabTitle" + newActiveTabIndex;
+        this.activeTabTitle = document.getElementById(tabTitleId);
+		this.activeTabTitle.classList.add('active');
+    }
 }
 
 export type TipPopupUiElement = {
@@ -234,7 +252,9 @@ export type TipPopupUiElement = {
     auditTrail: boolean;
     elements: TipQaUiElement[];
     subElements?: TipQaUiElement[];
-    prepareElements?(self: TipPopupComponent): void;
+    prepareElements?(self: TipPopupComponent, taIndex?: number): void;
+    tabTitleList?: string[];
+    isMultipleTab?: boolean;
 }
 
 export type popupOkClickType = {
