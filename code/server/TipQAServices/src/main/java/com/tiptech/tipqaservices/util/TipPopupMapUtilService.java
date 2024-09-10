@@ -44,7 +44,7 @@ public class TipPopupMapUtilService {
         Map<String, Object> commonNcPopupDataFetchMap = new HashMap<>();
         commonNcPopupDataFetchMap.put("ncLetter", request.getLetter());
         commonNcPopupDataFetchMap.put("businessUnit", request.getBusinessUnit());
-        if (request.getLineNumber() != null) {
+        if (request.getLineNumber() != null  && request.getLineNumber() > 0) {
             commonNcPopupDataFetchMap.put("lineNumber", request.getLineNumber());
         }
         // Add more NC popup data fetch map entries as needed.
