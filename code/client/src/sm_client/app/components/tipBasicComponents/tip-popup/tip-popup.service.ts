@@ -750,6 +750,7 @@ export class TipPopupService {
         popupView.push(this.getNcDisPopup4View(self))
         popupView.push(this.getNcWdPopup2View(self));
         popupView.push(this.getNcWdPopup3View(self));
+        popupView.push(this.getNcPurchasingPopup1View(self));
         return popupView;
     }
 
@@ -1279,6 +1280,178 @@ export class TipPopupService {
                     ]
                 },
             ]         
+        }
+    }
+
+    getNcPurchasingPopup1View(self: TipPopupComponent): any {
+        return {
+            "popupId": 23,
+            "popupTitle": "NC_PURCHASING_POPUP_1",
+            "model": "ncWdPopup2List",
+            "moduleType": "NC",
+            "auditTrail": false,
+            "elements": [
+
+                
+                
+                {
+                    "id":                   "ncWd3NcDispLine",
+                    "elementType":          "tippopupinput",
+                    "displayLabelID":       "LINE",
+                    "isVisible":            true,
+                    "isReadOnly":           true,
+                    "dataSource":           self.currentPopupData,
+                    "dataSourceName":       "currentPopupData",
+                    "bindValue":            "ncLetter",
+                    "ngChangeEvent":        self.dataModified.bind(self),
+                    "cssClass":             "col-sm-1 form-control",
+                    "cssClassLabel":        "form-label text-left",
+                    "cssClassParent":       "col-sm-1 tip-pop-up-parent-div form-inline",
+                    "cssStyle":             { 'width' : '100%' },
+                },
+
+                {
+                    "id":                   "ncWd3NcDispLine",
+                    "elementType":          "tippopupinput",
+                    "displayLabelID":       "LINE",
+                    "isVisible":            true,
+                    "isReadOnly":           true,
+                    "dataSource":           self.currentPopupData,
+                    "dataSourceName":       "currentPopupData",
+                    "bindValue":            "ncLetter",
+                    "ngChangeEvent":        self.dataModified.bind(self),
+                    "cssClass":             "col-sm-1 form-control",
+                    "cssClassLabel":        "form-label text-left",
+                    "cssClassParent":       "col-sm-1 tip-pop-up-parent-div form-inline",
+                    "cssStyle":             { 'width' : '100%' },
+                },
+
+                {
+                    "id":                   "ncWd3NcDispLine",
+                    "elementType":          "tippopupinput",
+                    "displayLabelID":       "LINE",
+                    "isVisible":            true,
+                    "isReadOnly":           true,
+                    "dataSource":           self.currentPopupData,
+                    "dataSourceName":       "currentPopupData",
+                    "bindValue":            "ncLetter",
+                    "ngChangeEvent":        self.dataModified.bind(self),
+                    "cssClass":             "col-sm-3 form-control",
+                    "cssClassLabel":        "form-label text-left",
+                    "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
+                    "cssStyle":             { 'width' : '100%' },
+                },
+
+                {
+                    "id":                   "ncWd3NcDispLine",
+                    "elementType":          "tippopupinput",
+                    "displayLabelID":       "LINE",
+                    "isVisible":            true,
+                    "isReadOnly":           true,
+                    "dataSource":           self.currentPopupData,
+                    "dataSourceName":       "currentPopupData",
+                    "bindValue":            "ncLetter",
+                    "ngChangeEvent":        self.dataModified.bind(self),
+                    "cssClass":             "col-sm-2  form-control",
+                    "cssClassLabel":        "form-label text-left",
+                    "cssClassParent":       "col-sm-2 tip-pop-up-parent-div form-inline",
+                    "cssStyle":             { 'width' : '100%' },
+                },
+
+                {
+                    "id":                   "ncWd3NcDispLine",
+                    "elementType":          "tippopupinput",
+                    "displayLabelID":       "LINE",
+                    "isVisible":            true,
+                    "isReadOnly":           true,
+                    "dataSource":           self.currentPopupData,
+                    "dataSourceName":       "currentPopupData",
+                    "bindValue":            "ncLetter",
+                    "ngChangeEvent":        self.dataModified.bind(self),
+                    "cssClass":             "col-sm-1 form-control",
+                    "cssClassLabel":        "form-label text-left",
+                    "cssClassParent":       "col-sm-2 tip-pop-up-parent-div form-inline",
+                    "cssStyle":             { 'width' : '100%' },
+                },
+
+                {
+                    "id":                   "ncWd3NcDispLine",
+                    "elementType":          "tippopupinput",
+                    "displayLabelID":       "LINE",
+                    "isVisible":            true,
+                    "isReadOnly":           true,
+                    "dataSource":           self.currentPopupData,
+                    "dataSourceName":       "currentPopupData",
+                    "bindValue":            "ncLetter",
+                    "ngChangeEvent":        self.dataModified.bind(self),
+                    "cssClass":             "col-sm-2 form-control",
+                    "cssClassLabel":        "form-label text-left",
+                    "cssClassParent":       "col-sm-2 tip-pop-up-parent-div form-inline",
+                    "cssStyle":             { 'width' : '100%' },
+                },
+                //  
+                {
+                    "id":                   "ncWd3NcDispLine",
+                    "elementType":          "tippopupinput",
+                    //"displayLabelID":       "LINE",
+                    "isVisible":            true,
+                    "isReadOnly":           true,
+                    "dataSource":           self.currentPopupData,
+                    "dataSourceName":       "currentPopupData",
+                    "bindValue":            "ncLetter",
+                    "ngChangeEvent":        self.dataModified.bind(self),
+                    "cssClass":             "col-md-3 form-control",
+                    //"cssClassLabel":        "form-label text-left",
+                    "cssClassParent":       "col-md-3 offset-md-3 tip-pop-up-parent-div form-inline",
+                    "cssStyle":             { 'width' : '100%' },
+                    "cssStyleParent":       {'margin-left': '16.67%', 'margin-right': '50%'},
+                },
+                {
+                    "id":                   "ncWd3NcDispLine",
+                    "elementType":          "tippopupinput",
+                    "displayLabelID":       "LINE",
+                    "isVisible":            true,
+                    "isReadOnly":           true,
+                    "dataSource":           self.currentPopupData,
+                    "dataSourceName":       "currentPopupData",
+                    "bindValue":            "ncLetter",
+                    "ngChangeEvent":        self.dataModified.bind(self),
+                    "cssClass":             "col-sm-2 form-control",
+                    "cssClassLabel":        "form-label text-left",
+                    "cssClassParent":       "col-sm-2 tip-pop-up-parent-div form-inline",
+                    "cssStyle":             { 'width' : '100%' },
+                },
+                {
+                    "id":                   "ncWd3NcDispLine",
+                    "elementType":          "tippopupinput",
+                    "displayLabelID":       "LINE",
+                    "isVisible":            true,
+                    "isReadOnly":           true,
+                    "dataSource":           self.currentPopupData,
+                    "dataSourceName":       "currentPopupData",
+                    "bindValue":            "ncLetter",
+                    "ngChangeEvent":        self.dataModified.bind(self),
+                    "cssClass":             "col-sm-3 form-control",
+                    "cssClassLabel":        "form-label text-left",
+                    "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
+                    "cssStyle":             { 'width' : '100%' },
+                },
+                {
+                    "id":                   "ncWd3NcDispLine",
+                    "elementType":          "tippopupinput",
+                    "displayLabelID":       "LINE",
+                    "isVisible":            true,
+                    "isReadOnly":           true,
+                    "dataSource":           self.currentPopupData,
+                    "dataSourceName":       "currentPopupData",
+                    "bindValue":            "ncLetter",
+                    "ngChangeEvent":        self.dataModified.bind(self),
+                    "cssClass":             "col-sm-2 form-control",
+                    "cssClassLabel":        "form-label text-left",
+                    "cssClassParent":       "col-sm-2 tip-pop-up-parent-div form-inline",
+                    "cssStyle":             { 'width' : '100%' },
+                },
+            ]
         }
     }
        
