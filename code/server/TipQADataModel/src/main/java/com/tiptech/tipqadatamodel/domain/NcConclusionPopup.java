@@ -18,14 +18,14 @@ public class NcConclusionPopup extends DomainBase {
     private long ncsn;
     private String businessUnit;
     private String ncLetter;
-    private Long lineNumber;
-    private Long ncLetterOrd;
+    private long lineNumber;
+    private long ncLetterOrd;
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
-    private Long commentsMtsn;
-    private Long attachmentGrp;
+    private long commentsMtsn;
+    private long attachmentGrp;
     private long revision;
     private String methodCode;
     private String resultCode;
