@@ -37,6 +37,7 @@ public class GHostTransDisp  extends DomainBase {
      private String paymentDisp;
      private Long ncsn;
      private Long gHostTransPk;//Added in issue 31046.
+     @JsonIgnore
      private GHostTrans gHostTrans;
      private Date dateModified;//Added in issue 31427/31018
      private String heatCode;//Added in issue 31427/31018
