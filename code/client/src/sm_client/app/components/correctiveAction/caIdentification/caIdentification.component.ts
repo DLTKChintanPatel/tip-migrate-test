@@ -435,7 +435,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 								this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
 								this.initUISortingOptions();
 								this.loadCAIdentificationData();
-								this.showCaLinkedDocuments();
+								//this.showCaLinkedDocuments();
 							}
 						}
 					}
@@ -458,7 +458,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 			this.initUISortingOptions();
 			this.loadCAIdentificationData();
-			this.showCaLinkedDocuments();
+			//this.showCaLinkedDocuments();
 		}
 	}
 
@@ -769,6 +769,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	updateViews() {
 		$log.info('updateViews');
+		this.showCaLinkedDocuments();
 		super.formatDatesUX(this.caRecord);
 		this.populateCodes(this.lookUpUIElementById != null && Object.keys(this.lookUpUIElementById).length > 0);
 		if (this.caRecord) {
