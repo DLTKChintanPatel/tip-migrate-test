@@ -1993,7 +1993,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     checkAutoDisplayPopup(): void {
         let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyDisPop == 'T') ? true : false;
         if (isAutoDisplayPopup) {
-            this.openNcPopup(this.ncType.typeDisPopup,this.isPopupViewOnly(), this.domain.ncData.ncRecord, (this.ncType.frcDsplyDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+            this.openNcPopup(this.ncType.typeDisPopup,this.isPopupViewOnly(), this.domain.ncData.ncRecord, (this.ncType.frcDsplyDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, null);
         }
     }
 
