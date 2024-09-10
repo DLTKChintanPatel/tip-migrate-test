@@ -54,6 +54,7 @@ import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcCaPopup;
 import com.tiptech.tipqadatamodel.domain.NcCostPopup;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
+import com.tiptech.tipqadatamodel.domain.NcDisPopup;
 import com.tiptech.tipqadatamodel.domain.NcHoldRel;
 import com.tiptech.tipqadatamodel.domain.NcPopup;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
@@ -83,6 +84,7 @@ import com.tiptech.tipqadatamodel.dto.NcCaPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcCauseCaPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcDisPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcHistoryReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
@@ -107,6 +109,7 @@ import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WhyPopUpDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
+import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ListUtils;
@@ -199,6 +202,9 @@ public class NonconformanceReportService {
     
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
+
+    @Autowired
+    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
     
     @Autowired
     DateUtils dateUtils;
@@ -1555,6 +1561,21 @@ public class NonconformanceReportService {
                  letter.setDataSegmentList(dataSegmentList);
              }
              }
+
+             if(includePopup && "T".equals(ncType.getPrintDisPop())) {
+                 List<NcDisPopup> ncDisPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
+                         ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncLineD.getLineNumber())).getNcDisPopupList();
+                 List<NcDisPopupPrintReportDTO> ncDisPopupPrintList = new ArrayList<>();
+                 for (NcDisPopup ncDisPopup : ncDisPopupList) {
+                     NcDisPopupPrintReportDTO ncDisPopupPrint = new NcDisPopupPrintReportDTO();
+                     ncDisPopup.setLetterAndLine(letter.getLetter());
+                     BeanUtils.copyProperties(ncDisPopup, ncDisPopupPrint);
+                     ncDisPopupPrintList.add(ncDisPopupPrint);
+                     letter.setNcDisPopupDataList(ncDisPopupPrintList);
+                 }
+                 letter.setPopupId(ncType.getTypeDisPopup());
+             }
+
 
              if(includePopup && ((ncType.getTypeDisPopup() != null && ncType.getTypeDisPopup() == 67) || (ncType.getTypeClsPopup() != null && ncType.getTypeClsPopup() == 67))) {
                  NcCostPopup ncCostPopupData = ncTracePopupDAO.getNcCostPopupData(ncLineD.getNcsn(), ncLineD.getNcLetter(), ncLineD.getLineNumber(), ncLineD.getBusinessUnit());
