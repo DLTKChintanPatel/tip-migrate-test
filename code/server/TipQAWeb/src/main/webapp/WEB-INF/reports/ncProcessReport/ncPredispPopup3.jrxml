@@ -71,14 +71,14 @@
 				<textFieldExpression><![CDATA[$F{expire}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="158" y="50" width="50" height="20" uuid="62e95e25-b451-43ae-b4b5-77bb18f0c921"/>
+				<reportElement x="158" y="50" width="52" height="20" uuid="62e95e25-b451-43ae-b4b5-77bb18f0c921"/>
 				<textElement textAlignment="Right" verticalAlignment="Top">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Phase Nbr]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="208" y="50" width="80" height="20" uuid="200820b1-5e08-457c-9f93-09e3448c4f81">
+				<reportElement x="220" y="50" width="80" height="20" uuid="200820b1-5e08-457c-9f93-09e3448c4f81">
 					<printWhenExpression><![CDATA[new Boolean($F{phaseNmbr} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Top"/>
@@ -211,14 +211,14 @@
 				<textFieldExpression><![CDATA[$F{bPRev}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="180" y="130" width="52" height="20" uuid="856de9c2-c6f9-438e-8622-06c7951633e5"/>
+				<reportElement x="180" y="130" width="50" height="20" uuid="856de9c2-c6f9-438e-8622-06c7951633e5"/>
 				<textElement textAlignment="Right" verticalAlignment="Top">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[B/P Zone]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="232" y="130" width="60" height="20" uuid="0439fb76-e6d2-4f94-ba2b-a9d871f16333">
+				<reportElement x="240" y="130" width="58" height="20" uuid="0439fb76-e6d2-4f94-ba2b-a9d871f16333">
 					<printWhenExpression><![CDATA[new Boolean($F{bPZone} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Top"/>
