@@ -52,6 +52,7 @@ import com.tiptech.tipqadatamodel.domain.NcActivityLog;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcCaPopup;
+import com.tiptech.tipqadatamodel.domain.NcClsPopup;
 import com.tiptech.tipqadatamodel.domain.NcCostPopup;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
 import com.tiptech.tipqadatamodel.domain.NcDisPopup;
@@ -82,6 +83,7 @@ import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcAgingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCaPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcCauseCaPrintDTO;
+import com.tiptech.tipqadatamodel.dto.NcConProdPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcDisPopupPrintReportDTO;
@@ -128,15 +130,10 @@ import com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.util.CSVField;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
-import net.sf.jasperreports.engine.DefaultJasperReportsContext;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JRPropertiesUtil;
-import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.JasperReport;
-import net.sf.jasperreports.engine.JasperReportsContext;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.tuple.Triple;
@@ -637,7 +634,8 @@ public class NonconformanceReportService {
         
         //NC Closure Data        
         ArrayList<NcClosureReportDTO> ncClosureData = new ArrayList<>();
-        fillNcClosureDataFromUI(ncClosureData, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWcl()), attachmentList, ncType.getNcTypePk(),  request.isCustomerReportable());
+        fillNcClosureDataFromUI(ncClosureData, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWcl()), attachmentList, ncType.getNcTypePk(),  request.isCustomerReportable(),
+                request.isIncludePopUpInformation() && "T".equals(ncType.getPrintClsPop()));
          // OT - 39335 - Commented code 
 //        if(("F".equals(ncProcessReport.getShowClosure()) && "F".equals(ncProcessReport.getShowBlankWcl())) || approvalRows.isEmpty()) {
 //            ncProcessReport.setShowClosure("F");
@@ -1622,7 +1620,8 @@ public class NonconformanceReportService {
         return map;
     }
     
-    private void fillNcClosureDataFromUI(ArrayList<NcClosureReportDTO> closureData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData, List<Long> attachmentList, long ncTypePk, boolean customerReportable) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+    private void fillNcClosureDataFromUI(ArrayList<NcClosureReportDTO> closureData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData, List<Long> attachmentList, long ncTypePk,
+                                         boolean customerReportable, boolean shouldIncludeNcClsReport) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
@@ -1703,6 +1702,25 @@ public class NonconformanceReportService {
                  letter.setDataSegmentList(dataSegmentList);
              }
              }
+
+             if (shouldIncludeNcClsReport) {
+                 List<NcClsPopup> ncClsPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CONC_PROD_PERMIT_POPUP.getValue()
+                         ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true)).getNcClsPopupList();
+                 List<NcConProdPopupPrintReportDTO> ncConProdPopupPrintReportList = new ArrayList<>();
+                 for (NcClsPopup ncClsPopup : ncClsPopupList) {
+                     NcConProdPopupPrintReportDTO ncConProdPopupPrint = new NcConProdPopupPrintReportDTO();
+                     ncConProdPopupPrint.setInsp(ncClsPopup.getInsp());
+                     ncConProdPopupPrint.setInspDate(formatDateToString(dateUtils.convertToBuTimeZone(ncClsPopup.getInspDate(), buTimeZoneId)));
+                     ncConProdPopupPrint.setLineNumber(closureLetter);
+                     ncConProdPopupPrintReportList.add(ncConProdPopupPrint);
+                 }
+                 if(ListUtils.isListNullOrEmpty(ncConProdPopupPrintReportList)) {
+                     ncConProdPopupPrintReportList.add(new NcConProdPopupPrintReportDTO());
+                 }
+                 letter.setNcConProdPopupDataList(ncConProdPopupPrintReportList);
+                 letter.setPopupId(EnumTypes.TIP_POPUPS_TYPES.NC_CONC_PROD_PERMIT_POPUP.getValue());
+             }
+
             closureData.add(letter);
         }
         if(printIfNoData && closureData.isEmpty()) {
