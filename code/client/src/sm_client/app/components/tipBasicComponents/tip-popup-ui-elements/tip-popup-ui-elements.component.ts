@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, ViewChild} from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../grid/grid.component';
@@ -14,6 +14,7 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 export class TipPopupUiElements implements AfterViewInit {
     @Input() element: TipQaUiElement;
     @Input() lang: any;
+    @Output() navigateTab = new EventEmitter<any>();
     name: string;
     vari: Array<Map<string, string>>
     
@@ -47,5 +48,9 @@ export class TipPopupUiElements implements AfterViewInit {
 
     checkifFieldIsNullOrUndefined(field: Object) {
         return isNullOrUndefined(field);
+    }
+
+    navigateToTab(tabIndex: number) {
+        this.navigateTab.emit(tabIndex);
     }
 }

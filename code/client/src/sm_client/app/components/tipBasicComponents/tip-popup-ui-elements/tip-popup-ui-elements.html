@@ -188,3 +188,13 @@
 		</button>
 	</div>
 </div>
+
+<div *ngIf="element.elementType == 'tippopuptabbuttongroup'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+	<ul class="nav nav-tabs" role="tablist">
+		<li id="tabTitle{{i}}" class="nav-item" [attr.title]="lang[tabTitle]" *ngFor="let tabTitle of element.tabTitleList; let i = index" role="presentation" [ngStyle]="element.cssStyle" (click)="navigateToTab(i)">
+			<a [attr.title]="lang[tabTitle]" class="nav-link" (click)="navigateToTab(i)">
+				{{lang[tabTitle]}}
+			</a>
+		</li>
+	</ul>
+</div>

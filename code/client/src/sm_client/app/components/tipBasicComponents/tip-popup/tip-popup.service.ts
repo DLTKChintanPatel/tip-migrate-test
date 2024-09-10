@@ -11,6 +11,9 @@ import { ncPredispPopup7 } from './popup-list/ncPredispPopup7';
 import { ncDisPopup3 } from './popup-list/ncDisPopup3';
 import { ncDispopup4 } from './popup-list/ncDispopup4';
 import { ncWdPopup2 } from './popup-list/ncWdPopup2';
+import { ncPredispPopup3 } from './popup-list/ncPredispPopup3';
+import { caGenPopup2 } from './popup-list/caGenPopup2';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Injectable({
   providedIn: 'root',
@@ -19,7 +22,7 @@ export class TipPopupService {
     popupViewList: TipPopupUiElement[];
 
     constructor(private angularDataService: AngularDataService) {
-        this.popupViewList = [ncCaPopup, ncPredispPopup2, ncPredispPopup7, ncDisPopup3, ncDispopup4, ncWdPopup2];
+        this.popupViewList = [ncCaPopup, ncPredispPopup2, ncPredispPopup7, ncDisPopup3, ncDispopup4, ncWdPopup2, ncPredispPopup3, caGenPopup2];
     }
 
     getTipPopupData(params: TipPopupRequestDTO) {
@@ -32,9 +35,13 @@ export class TipPopupService {
             map(response => response.body));
     }
 
-    getPopupView(self: TipPopupComponent) {
+    getPopupView(self: TipPopupComponent, tabIndex?: number) {
         const popupView = this.popupViewList.find((element) => element.popupId === self.popupId);
-        popupView.prepareElements(self);
+        if(isNullOrUndefined(tabIndex)) {
+            popupView.prepareElements(self);
+        } else {
+            popupView.prepareElements(self, tabIndex);
+        }
         return popupView;
     }
        
