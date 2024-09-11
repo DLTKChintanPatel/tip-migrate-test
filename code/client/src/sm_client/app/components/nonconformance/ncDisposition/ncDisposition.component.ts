@@ -3842,9 +3842,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     }
                 }
             }
-            let canEditThisStatus = (this.ncRecord.ncStatus == "WD" || this.canEditWithoutReverse);
+            this.canEditThisStatus = (this.ncRecord.ncStatus == "WD" || this.canEditWithoutReverse) && this.screenPerm;
             if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
-                this.setScreenViewOnly(canEditThisStatus);
+                this.setScreenViewOnly(this.canEditThisStatus);
             } else {
                 this.setIsStatusViewOnly(false);
             }
