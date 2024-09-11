@@ -3434,7 +3434,7 @@ public class WorkOrderService {
             if(!instruction.getBusinessUnit().equals(workOrder.getBusinessUnit())) {
                 specInstructionService.changeBusinessUnitOfSpecificInstruction(instruction, workOrder.getBusinessUnit());
             }
-            specInstructionService.copyAttachmentsAndUpdateDmWhereUsed(instruction, true);
+            specInstructionService.copyAttachmentsAndUpdateDmWhereUsed(instruction, instruction.getBusinessUnit().equals(workOrder.getBusinessUnit()));
             instructionsList.add(instruction);
 
             if (dataSegments.size() > 0) {
