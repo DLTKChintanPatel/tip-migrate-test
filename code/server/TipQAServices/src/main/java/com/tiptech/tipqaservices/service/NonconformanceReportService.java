@@ -1332,8 +1332,12 @@ public class NonconformanceReportService {
     private void addPopupDataToNcLetter(NcCreatePreDispPrintDTO letter, TipPopupRequestResponseDTO popupData, long popupId) {
         if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue()) {
             letter.setNcPredispPopup2List(popupData.getNcPopupList());
-        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_1.getValue()) {
+        } 
+        else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_1.getValue()) {
             letter.setNcPredispPopup1List(popupData.getNcPopupList());
+        }
+        else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_4.getValue()) {
+            letter.setNcPredispPopup4List(popupData.getNcPopupList());
         }
     }
     
@@ -1350,7 +1354,7 @@ public class NonconformanceReportService {
             if(selectedLetters != null && !selectedLetters.contains(ncLineC.getNcLetter())) {
                 continue;
             }
-             if(customerReportable) {
+            if(customerReportable) {
                  List<NclineD> dispList = nonconformanceDAO.getNclineDReportable(ncLineC.getNcsn(), ncLineC.getBusinessUnit(), ncLineC.getNcLetter(), "T");
                  if(dispList.size() < 1) {
                      continue;
