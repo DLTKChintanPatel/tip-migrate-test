@@ -116,6 +116,7 @@ public final class HostConnectionUtils {
                 driverClass = "com.ddtek.jdbc.ddhybrid.DDHybridDriver";
                 connectionUrl = addUserNamePasswordToConnectionUrl(connectionUrl, userName, password);
             }
+            connectionUrl = connectionUrl + ";encrypt=false";
         }
         prop.setProperty("hibernate.dialect", dialect);
         prop.setProperty("hibernate.connection.driver_class", driverClass);

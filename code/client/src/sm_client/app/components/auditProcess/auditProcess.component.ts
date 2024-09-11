@@ -28,6 +28,7 @@ import { copyLinkToClipboard } from '../../utils/clipboardUtils';
 import { auditIdentificationState } from './auditIdentification/auditIdentification.state';
 import { AuditListResultDTO } from '../../common/dataservice/dto/auditListResultDTO.model';
 import { ClipboardLinkParamsType } from '../../utils/utilTypes';
+import { isNullOrUndefined } from '@uirouter/core';
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -49,7 +50,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     amTypeListGridConfig: TipGridConfig<AmType>;
     amTypeListGridData: AmType[];
     processReport: ProcessReportOption;
-
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
@@ -172,6 +172,13 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             });
     }
 
+    isAuditApproved(){
+        if(!isNullOrUndefined(this.domain.amRecord) && !isNullOrUndefined(this.domain.amRecord.auditApproved) && this.domain.amRecord.auditApproved === 'T') {
+            return true;
+          }else if(!isNullOrUndefined(this.domain.amRecord) && !isNullOrUndefined(this.domain.amRecord.auditApproved) && this.domain.amRecord.auditApproved === 'F'){
+            return false;
+          }
+    }
     canCancelAudits() {
         return this.domain.recordChanged;
     }
