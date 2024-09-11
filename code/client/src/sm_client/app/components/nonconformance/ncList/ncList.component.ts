@@ -394,7 +394,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
             "enabled":  false,
             "pageSize": 8
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.selection = {
             "mode": 'multiple'

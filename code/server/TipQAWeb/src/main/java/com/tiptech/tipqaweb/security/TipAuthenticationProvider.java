@@ -12,9 +12,10 @@ import com.tiptech.tipqaservices.service.UserService;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -28,7 +29,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
 @Component(value = "TipAuthenticationProvider")
-public class TipAuthenticationProvider implements AuthenticationProvider { 
+public class TipAuthenticationProvider implements AuthenticationProvider {
     
     @Autowired
     private UserService userService;
