@@ -2566,13 +2566,14 @@ public class BusinessUnitHelperDAO extends BaseDAO{
                 "DATE_MODIFIED, APPLIES_TO_IDN, APPLIES_TO_DIS, APPLIES_TO_WCA, APPLIES_TO_WPD, APPLIES_TO_WD, APPLIES_TO_WCL, \n" +
                 "APPLIES_TO_PUR, APPLIES_TO_FLW, BUSINESS_UNIT, APPLIES_TO_EVAL, APPLIES_TO_COMP, ALLOW_NESTED_CODES ) \n" +
                 "SELECT DLL_FORM_SN, DLL_TYPE, DLL_NAME, MODULE, FORM_TYPE, FORM_ID, FORM_DESC, R_STATUS, WHO_MODIFIED, \n" +
-                "DATE_MODIFIED, APPLIES_TO_IDN, APPLIES_TO_DIS, APPLIES_TO_WCA, APPLIES_TO_WPD, APPLIES_TO_WD, APPLIES_TO_WCL, \n" +
+                ":DATE_MODIFIED, APPLIES_TO_IDN, APPLIES_TO_DIS, APPLIES_TO_WCA, APPLIES_TO_WPD, APPLIES_TO_WD, APPLIES_TO_WCL, \n" +
                 "APPLIES_TO_PUR, APPLIES_TO_FLW, :TO_BU, APPLIES_TO_EVAL, APPLIES_TO_COMP, ALLOW_NESTED_CODES FROM G_DLL_FORMS \n" +
                 "WHERE BUSINESS_UNIT = :FROM_BU");
 
         query = session.createNativeQuery(sb.toString());
         query.setParameter("TO_BU", toBusinessUnit);
         query.setParameter("FROM_BU", fromBusinessUnit);
+        query.setParameter("DATE_MODIFIED", dateUtils.getCurrentUTCDate());
         query.executeUpdate();
     }
 
