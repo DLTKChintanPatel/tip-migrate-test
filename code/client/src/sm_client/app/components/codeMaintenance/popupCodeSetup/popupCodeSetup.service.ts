@@ -43,7 +43,11 @@ export class PopupCodeSetupService {
                 "alignment":    'center',
                 "dataField":    'default',
                 "caption":      lang["DEFAULT"],
-                "allowEditing": false
+                "allowEditing": false,
+                "calculateCellValue": ((data) =>  {
+                    let cellvalue = (data.isDefault == 'T') ? "Yes" : "No";
+                    return cellvalue;
+                }),
             },
             {
                 "alignment":    'center',

@@ -197,4 +197,15 @@ public class GDllCodesDAO extends BaseDAO {
         }
         return isSuccess;
     }
+
+    public List<GDllCodes> getDefaultGDllCodesByCodeTypeSn(List codeTypeSnList, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "codetypeSn", codeTypeSnList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "isDefault","T"));
+        List<GDllCodes> snPwadminList = queryList(GDllCodes.class, conditions, session);
+        return snPwadminList;
+    }
 }
