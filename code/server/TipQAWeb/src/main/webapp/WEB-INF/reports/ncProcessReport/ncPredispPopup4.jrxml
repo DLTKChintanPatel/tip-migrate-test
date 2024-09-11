@@ -86,8 +86,8 @@
 				<text><![CDATA[Date Code/Tracking Number]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="193" y="10" width="270" height="18" uuid="f72a039a-834b-48b8-8303-0727645e7b86">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<reportElement x="170" y="10" width="293" height="18" uuid="f72a039a-834b-48b8-8303-0727645e7b86">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineColor="#FFFFFF"/>
@@ -109,56 +109,56 @@
 				</textElement>
 				<text><![CDATA[Reference Document]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="98" y="-8" width="50" height="18" uuid="a15bf241-533f-45f8-b4d9-0298d59bed0f">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{ncLetter}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="98" y="10" width="50" height="18" uuid="ce78df05-e357-4aab-9330-540589649636">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{serialNmbr}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="98" y="46" width="50" height="18" uuid="794a4ba2-baff-4239-91c2-c7c0f246d273">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{expire}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="98" y="28" width="50" height="18" uuid="d08b005f-0484-4560-8104-bbb9045439a1">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{workCenter}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="473" y="10" width="50" height="18" uuid="60b1d8b2-0c09-432c-b567-a34cf3203089">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{costPlus}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="473" y="46" width="50" height="18" uuid="c78b7f04-e988-4ba1-95a6-2dcb4094c2f4">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{inspComp}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="473" y="28" width="70" height="18" uuid="e2ff52b6-c782-4e5e-bae6-1b95bb547d6b">
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{refDoc}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="473" y="-8" width="50" height="18" uuid="03027e99-af6b-417e-a11d-9f15cb02294e">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
