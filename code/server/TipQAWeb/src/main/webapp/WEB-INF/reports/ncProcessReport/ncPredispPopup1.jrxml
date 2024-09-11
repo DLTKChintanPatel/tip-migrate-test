@@ -73,15 +73,6 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{expire}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="830" y="140" width="48" height="30" uuid="b70ac256-f32f-4ed2-81c9-813544b7864d">
-					<printWhenExpression><![CDATA[new Boolean($F{rFactor} != null)]]></printWhenExpression>
-				</reportElement>
-				<textElement>
-					<font size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{rFactor}]]></textFieldExpression>
-			</textField>
 			<staticText>
 				<reportElement x="140" y="50" width="70" height="30" uuid="55f6b606-f576-4a6a-a433-172a4206a77c"/>
 				<textElement textAlignment="Right">
@@ -99,14 +90,14 @@
 				<textFieldExpression><![CDATA[$F{rFactor}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="280" y="50" width="40" height="30" uuid="de8ee6f7-ec7c-4358-8345-f0ea3536df34"/>
+				<reportElement x="280" y="50" width="30" height="30" uuid="de8ee6f7-ec7c-4358-8345-f0ea3536df34"/>
 				<textElement textAlignment="Right">
 					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[W/L]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="330" y="50" width="60" height="30" uuid="e45e50ca-4a90-422a-bdfd-0c93ea6cb1e5">
+				<reportElement x="320" y="50" width="70" height="30" uuid="e45e50ca-4a90-422a-bdfd-0c93ea6cb1e5">
 					<printWhenExpression><![CDATA[new Boolean($F{expire} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
@@ -163,14 +154,14 @@
 				<textFieldExpression><![CDATA[$F{bPRev}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="280" y="80" width="40" height="30" uuid="503b6636-5142-4122-b4ec-1346e1848c06"/>
+				<reportElement x="280" y="80" width="30" height="30" uuid="503b6636-5142-4122-b4ec-1346e1848c06"/>
 				<textElement textAlignment="Right">
 					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[B/L]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="330" y="80" width="60" height="30" uuid="30d3d93b-8396-4a14-a67d-6edd65613947">
+				<reportElement x="320" y="80" width="70" height="30" uuid="30d3d93b-8396-4a14-a67d-6edd65613947">
 					<printWhenExpression><![CDATA[new Boolean($F{expire} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
@@ -227,14 +218,14 @@
 				<textFieldExpression><![CDATA[$F{bpShtNmbr}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="280" y="110" width="40" height="30" uuid="0dc25bce-b16a-40a2-99e4-c7d1721f932e"/>
+				<reportElement x="280" y="110" width="30" height="30" uuid="0dc25bce-b16a-40a2-99e4-c7d1721f932e"/>
 				<textElement textAlignment="Right">
 					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Chd]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="330" y="110" width="60" height="30" uuid="4ad9ad93-799e-43c9-9526-00d1c7d1a297">
+				<reportElement x="320" y="110" width="70" height="30" uuid="4ad9ad93-799e-43c9-9526-00d1c7d1a297">
 					<printWhenExpression><![CDATA[new Boolean($F{expire} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
