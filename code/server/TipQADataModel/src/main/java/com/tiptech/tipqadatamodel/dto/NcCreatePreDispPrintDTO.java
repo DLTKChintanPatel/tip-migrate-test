@@ -35,6 +35,7 @@ public class NcCreatePreDispPrintDTO {
 
     private List<NcPopup> ncPredispPopup2List;
     private List<NcPopup> ncPredispPopup4List;
+    private List<NcPopup> ncPredispPopup1List;
     private boolean showCauseCode;
     private boolean showPreDisp;
 
@@ -276,5 +277,13 @@ public class NcCreatePreDispPrintDTO {
 
     public void setNcPredispPopup4List(List<NcPopup> ncPredispPopup4List) {
         this.ncPredispPopup4List = ncPredispPopup4List;
+    }
+
+    public List<NcPopup> getNcPredispPopup1List() {
+        return ncPredispPopup1List;
+    }
+
+    public void setNcPredispPopup1List(List<NcPopup> ncPredispPopup1List) {
+        this.ncPredispPopup1List = ncPredispPopup1List;
     }
 }
