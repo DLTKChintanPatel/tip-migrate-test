@@ -30,7 +30,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     currentPopupInfo: TipPopupUiElement;
     screenIsViewOnly: boolean = false;
     popupId: number;
-    popupView: TipPopupUiElement[];
     record: any;
     lineItem: any;
     letter: string;
@@ -65,7 +64,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             "auditTrail": false,
         };
         this.currentPopupData = {};
-        this.buildPopupView();
     }
 
     ngAfterViewInit() {
@@ -157,9 +155,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.additionalParams = params.additionalParams;
         this.lineNumber = params.lineNumber;
         this.additionalParams = params.additionalParams;
-        
-        this.buildPopupView();
-        this.currentPopupInfo = this.popupView.find((element) => element.popupId === this.popupId);
+        this.currentPopupInfo = this.tipPopupService.getPopupView(this);
         this.getPopupData().then(() => {
             this.updateViews();
         });
@@ -201,10 +197,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
     }
 
-    buildPopupView() {
-        this.popupView = this.tipPopupService.getPopupView(this);
-    }
-
     dataModified() {
         this.dataEdited = true;
     }
@@ -242,6 +234,7 @@ export type TipPopupUiElement = {
     auditTrail: boolean;
     elements: TipQaUiElement[];
     subElements?: TipQaUiElement[];
+    prepareElements?(self: TipPopupComponent): void;
 }
 
 export type popupOkClickType = {
