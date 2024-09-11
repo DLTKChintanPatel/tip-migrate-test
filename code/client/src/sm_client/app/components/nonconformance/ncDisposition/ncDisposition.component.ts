@@ -81,6 +81,7 @@ import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassi
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_IDS } from "../../common/enums-angular";
+import { PopupAdditionalParamsType } from '../nonconformanceCommon.controller';
 
 interface NcSerialDisposition extends NcSerialMaster {
     serialNumber?: string;
@@ -6450,7 +6451,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         } else if (popupVal === 84) {
             this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
-            let additionalParams = {};
+            let additionalParams: PopupAdditionalParamsType = {};
             if (popupVal == TIP_POPUP_IDS.NC_DIS_POPUP_4) {
                 this.populateDropDownDataForNcDisPopup4(additionalParams);
             }
@@ -6458,7 +6459,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         }
     }
 
-    populateDropDownDataForNcDisPopup4(additionalParams: any) {
+    populateDropDownDataForNcDisPopup4(additionalParams: PopupAdditionalParamsType) {
         additionalParams.dropDownData = {
             "majorMinorList": ["Major", "Minor"]
         };

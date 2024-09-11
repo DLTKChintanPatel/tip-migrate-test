@@ -83,6 +83,7 @@ import { map } from "rxjs/operators";
 import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../../common/enums-angular";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { NcTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanDTO.model";
+import { PopupAdditionalParamsType } from '../nonconformanceCommon.controller';
 
 
 interface NcSerialDiscrepancy extends NcSerialMaster {
@@ -3898,7 +3899,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         } else if (popupVal === 84) {
             this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
-            let additionalParams = null;
+            let additionalParams: PopupAdditionalParamsType = null;
             if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
                 additionalParams = {"modalWidth": "1350px"};
                 this.populateDropDownDataForNcPredisp7(additionalParams);
@@ -3907,7 +3908,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         }
     }
 
-    populateDropDownDataForNcPredisp7(additionalParams: any) {
+    populateDropDownDataForNcPredisp7(additionalParams: PopupAdditionalParamsType) {
         additionalParams.dropDownData = {
             "majMinList": ["Maj", "Min"],
             "observationCodeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_OBSV_FIND && code.rstatus == 'A').map((code) => {

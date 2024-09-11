@@ -8536,6 +8536,7 @@ public class CommonCodeMaintService {
             }
         } else if (request.getIsDeleting()) {
             gDllCodeRecord.setRStatus("I");
+            gDllCodeRecord.setIsDefault("F");
             gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);
             if ("T".equals(request.getAllowNestedCodes())) {
                 List<Long> pkNumberList = new ArrayList<>();
@@ -8547,10 +8548,15 @@ public class CommonCodeMaintService {
                 reactivateNestedPopupCodes(gDllCodeRecord);
             } else {
                 gDllCodeRecord.setRStatus("A");
+                gDllCodeRecord.setIsDefault("F");
                 gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);
             }
         } else {
-            gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);
+            if (request.getPreviousDefaultGDllCodeRecord() != null) {
+                codeMaintenanceUtilDAO.saveOrUpdateObjects(Arrays.asList(gDllCodeRecord,request.getPreviousDefaultGDllCodeRecord()));
+            } else {
+                gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);
+            }
         }
 
         List<GDllCodes> gDllCodes = gDllCodesDAO.getFullGDllCodeList(gDllCodeRecord.getBusinessUnit());
@@ -8578,6 +8584,7 @@ public class CommonCodeMaintService {
 
     private Boolean reactivateNestedPopupCodes(GDllCodes gDllCodeRecord) throws Throwable {
         gDllCodeRecord.setRStatus("A");
+        gDllCodeRecord.setIsDefault("F");
         gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);
         GDllCodes parentRecord = gDllCodesDAO.getParentGDllCodeRecord(gDllCodeRecord.getParentPk(), gDllCodeRecord.getBusinessUnit());
         if (parentRecord != null) {

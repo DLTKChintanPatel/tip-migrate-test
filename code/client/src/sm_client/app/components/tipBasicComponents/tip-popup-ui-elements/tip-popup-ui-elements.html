@@ -123,7 +123,7 @@
 		<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 		<input id="{{element.id}}" type="text" class="{{element.cssClass}}" [ngStyle]="element.cssStyle" validate-number maxlength="{{element.maxlength}}" min="{{element.numMinValue}}" 
 			max="{{element.numMaxValue}}" [(ngModel)]="element.dataSource[element.bindValue]" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
-			[integerLen]="element.integerLen" [floatLen]="element.floatLen" 
+			makeValidFloatingPointData [integerLen]="element.integerLen" [floatLen]="element.floatLen" 
 			(keydown)="$event.keyCode == 69 ? false : true"  
 			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired,  'tip-red-background': element.drawRedBackGround}" 
 			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
@@ -202,7 +202,7 @@
 			[disabled]="element.isReadOnly"
 			(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
 			<option *ngFor="let temp of getDropDownList()" [value]="temp[element.codePropertyName]" [hidden]="temp.isItemDeleted">
-				{{((temp[element.codePropertyName] ? temp[element.codePropertyName] + ' - ' : '') + (temp[element.descriptionPropertyName] ? temp[element.descriptionPropertyName] : ''))}}
+				{{((temp[element.codePropertyName] ? temp[element.codePropertyName] : '') + (temp[element.descriptionPropertyName] ?  ' - ' + temp[element.descriptionPropertyName] : ''))}}
 			</option>
 		</select>
 	</div>
