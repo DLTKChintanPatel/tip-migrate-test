@@ -131,7 +131,7 @@
 				<textFieldExpression><![CDATA[$F{expire}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="98" y="28" width="50" height="18" uuid="d08b005f-0484-4560-8104-bbb9045439a1">
+				<reportElement x="98" y="28" width="202" height="18" uuid="d08b005f-0484-4560-8104-bbb9045439a1">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
