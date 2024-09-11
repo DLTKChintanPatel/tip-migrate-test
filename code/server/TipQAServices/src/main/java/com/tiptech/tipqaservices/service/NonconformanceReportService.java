@@ -1312,7 +1312,7 @@ public class NonconformanceReportService {
             }
             if (shouldLoadCustomElement(customElementResponse)) {
                 customElementResponse = customDataCaptureService.getCustomElementsWithoutDrawerElements(customElementResponse, "ncDiscrepancy", "NCDrawerView", ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
-                if (shouldLoadCustomElement(customElementResponse)) {
+                if(shouldLoadCustomElement(customElementResponse)) {
                     dataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
                             "ncDiscrepancy", ncLine.getNcLetter(), 0, ncRecord.getBusinessUnit(), attachmentList);
                     letter.setDataSegmentList(dataSegmentList);
