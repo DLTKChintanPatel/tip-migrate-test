@@ -11,6 +11,7 @@ import { ncPredispPopup7 } from './popup-list/ncPredispPopup7';
 import { ncDisPopup3 } from './popup-list/ncDisPopup3';
 import { ncDispopup4 } from './popup-list/ncDispopup4';
 import { ncWdPopup2 } from './popup-list/ncWdPopup2';
+import { ncPredispPopup1 } from './popup-list/ncPredispPopup1';
 
 @Injectable({
   providedIn: 'root',
@@ -19,7 +20,7 @@ export class TipPopupService {
     popupViewList: TipPopupUiElement[];
 
     constructor(private angularDataService: AngularDataService) {
-        this.popupViewList = [ncCaPopup, ncPredispPopup2, ncPredispPopup7, ncDisPopup3, ncDispopup4, ncWdPopup2];
+        this.popupViewList = [ncCaPopup, ncPredispPopup2, ncPredispPopup7, ncDisPopup3, ncDispopup4, ncWdPopup2, ncPredispPopup1];
     }
 
     getTipPopupData(params: TipPopupRequestDTO) {
@@ -37,6 +38,6 @@ export class TipPopupService {
         popupView.prepareElements(self);
         return popupView;
     }
-       
+    
 }
 
