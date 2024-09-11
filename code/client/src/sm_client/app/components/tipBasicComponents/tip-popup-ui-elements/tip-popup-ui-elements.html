@@ -112,23 +112,24 @@
 </div>
 
 <div *ngIf="element.elementType == 'tippopupnumber'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
-	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
-		<label  (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
-			(mouseout)="element.labelMuseLeaveEvent && element.labelMouseLeaveEvent($event, element)">
-			{{lang[element.displayLabelID] || element.label}}
-		</label>
-		<span [hidden]="!element.isRequired" class="required">*</span>
-	</div>
-	<div>
-		<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-		<input id="{{element.id}}" type="text" class="{{element.cssClass}}" [ngStyle]="element.cssStyle" validate-number maxlength="{{element.maxlength}}" min="{{element.numMinValue}}" 
-			max="{{element.numMaxValue}}" [(ngModel)]="element.dataSource[element.bindValue]" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
-			(keydown)="$event.keyCode == 69 ? false : true"  
-			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired,  'tip-red-background': element.drawRedBackGround}" 
-			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
-			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
-			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" [disabled]="element.isReadOnly"/>
-	</div>
+    <div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
+        <label  (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
+            (mouseout)="element.labelMuseLeaveEvent && element.labelMouseLeaveEvent($event, element)">
+            {{lang[element.displayLabelID] || element.label}}
+        </label>
+        <span [hidden]="!element.isRequired" class="required">*</span>
+    </div>
+    <div>
+        <validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+        <input id="{{element.id}}" type="text" class="{{element.cssClass}}" [ngStyle]="element.cssStyle" validate-number maxlength="{{element.maxlength}}" min="{{element.numMinValue}}" 
+            max="{{element.numMaxValue}}" [(ngModel)]="element.dataSource[element.bindValue]" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
+            makeValidFloatingPointData [integerLen]="element.integerLen" [floatLen]="element.floatLen" 
+            (keydown)="$event.keyCode == 69 ? false : true"  
+            [ngClass]="{'required-field': element.drawRedBorder || element.isRequired,  'tip-red-background': element.drawRedBackGround}" 
+            (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
+            (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
+            (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" [disabled]="element.isReadOnly"/>
+    </div>
 </div>
 
 <div *ngIf="element.elementType == 'tippopupdropdown'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
