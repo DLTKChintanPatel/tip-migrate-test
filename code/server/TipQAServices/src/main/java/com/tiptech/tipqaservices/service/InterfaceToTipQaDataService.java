@@ -80,13 +80,16 @@ import com.tiptech.tipqaservices.service.utils.AgentInfoException;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.collections.map.HashedMap;
-import org.apache.commons.lang.SerializationUtils;
+import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.metadata.ClassMetadata;
+import org.hibernate.metamodel.model.domain.spi.JpaMetamodelImplementor;
+import org.hibernate.metamodel.spi.MetamodelImplementor;
 import org.hibernate.persister.entity.AbstractEntityPersister;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.Type;
@@ -2053,8 +2056,10 @@ public class InterfaceToTipQaDataService {
 //    }
 
     public List<String> getHibernatePropertyList(Object obj, List<String> objectProperties) {
-        AbstractEntityPersister abstractEntityPersister = (AbstractEntityPersister) sessionFactory.getClassMetadata(
-                obj.getClass());
+        MetamodelImplementor metamodel = (MetamodelImplementor) sessionFactory.getMetamodel();
+        AbstractEntityPersister abstractEntityPersister = ((AbstractEntityPersister) metamodel.entityPersister(obj.getClass()));
+//        AbstractEntityPersister abstractEntityPersister = (AbstractEntityPersister) sessionFactory.getClassMetadata(
+//                obj.getClass());
         String[] propertyNames = abstractEntityPersister.getPropertyNames();
         List<String> propertyNameList = new ArrayList<>();
         Collections.addAll(propertyNameList, propertyNames);
@@ -2074,14 +2079,15 @@ public class InterfaceToTipQaDataService {
     public Map<String, String> getDbColToClassProp(Object obj, List<String> objectProperties) {
         Map<String, String> result = new HashMap<>();
         List<String> propertyNameList = getHibernatePropertyList(obj, objectProperties);
+        MetamodelImplementor metamodel = (MetamodelImplementor) sessionFactory.getMetamodel();
+        AbstractEntityPersister aep = ((AbstractEntityPersister) metamodel.entityPersister(obj.getClass()));
 
         try {
             String dbField;
             for (String prop : objectProperties) {
                 try {
                     if (propertyNameList.contains(prop)) {
-                        dbField = ((AbstractEntityPersister) sessionFactory.getClassMetadata(
-                                obj.getClass())).getPropertyColumnNames(prop)[0];
+                        dbField = aep.getPropertyColumnNames(prop)[0];
                         result.put(dbField, prop);
 
                         String colReplace = dbField.replace("\"",
@@ -6572,8 +6578,7 @@ public class InterfaceToTipQaDataService {
                     } else  if(EnumTypes.RECEIVER_TRANSACTION_TYPE.RETURN_TO_RECEIVING.getValue().equals(stgReceiver.getTransactionType())) {
                         processTransactionTypeReturnToReceiving(stgReceiver, agentInfo, logId, logs);
                     } else {// "RECEIVE" is default
-                        Boolean response = processTransactionTypeReceive(stgReceiver, receiversToAutomate, uniqueIdentifier, interfaceAgentLogDTO, receiverDatesCountMap);
-                        if (response) {
+                        if (processTransactionTypeReceive(stgReceiver, receiversToAutomate, uniqueIdentifier, interfaceAgentLogDTO, receiverDatesCountMap)) {
                             updateTraceableTransactions(stgReceiver, interfaceAgentLogDTO);
                             processSubAgentPoDistribution(stgReceiver, interfaceAgentLogDTO);
                             if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) ||
@@ -7453,7 +7458,6 @@ public class InterfaceToTipQaDataService {
     }
 
     private void updateTraceableTransactions(StgReceiver receiver, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
-
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
         String businessUnit = agentInfo.getBusinessUnit();
@@ -11192,13 +11196,46 @@ stgSpecificCriteria.getSiteCode() : null,
 
     private Boolean shouldProcessReceiverRecord(StgReceiver stgReceiver, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs,
                                                 Map<String, Integer> receiverDatesCountMap) throws Exception {
-        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue()) &&
-                (!receiverDatesCountMap.containsKey(stgReceiver.getReceiverNum())  || receiverDatesCountMap.get(stgReceiver.getReceiverNum()) == 0)) {
-            String logtrace = "could not be processed due to missing child records in STG_RECEIVER_DATES";
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                    "Receiver " + stgReceiver.getReceiverNum() + " " + logtrace , logs);
-            throw new AgentInfoException(logtrace);
+        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())) {
+            String logTrace = null;
+            if(!receiverDatesCountMap.containsKey(stgReceiver.getReceiverNum())  || receiverDatesCountMap.get(stgReceiver.getReceiverNum()) == 0) {
+                logTrace = "Receiver " + stgReceiver.getReceiverNum() + " could not be processed due to missing child records in STG_RECEIVER_DATES";
+            } else if(!validateLotQtyForSerializedOrTraceableReceiver(stgReceiver, agentInfo.getBusinessUnit())) {
+                logTrace = "Not all traceable records are available to process the parent, skipping receipt " + stgReceiver.getReceiverNum() + " this run";
+            }
 
+            if(!isNullorEmpty(logTrace)) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logTrace, logs);
+                throw new AgentInfoException(logTrace);
+            }
+        }
+        return true;
+    }
+
+    private boolean validateLotQtyForSerializedOrTraceableReceiver(StgReceiver stgReceiver, String businessUnit) {
+        if(isNull(stgReceiver.getLotQty()) || stgReceiver.getLotQty().compareTo(BigDecimal.ZERO) == 0) {
+            return true;
+        }
+
+        Long receivedQuantity;
+        List<StgSerialNum> stgSerialNums;
+
+        if("T".equals(stgReceiver.getIsSerialized()) || "T".equals(stgReceiver.getIsTraceableControlled())) {
+            stgSerialNums = stgSerialNumDAO.getSerialNumList(stgReceiver.getReceiverNum(), businessUnit);
+            if(isNull(stgSerialNums) || stgSerialNums.isEmpty()) {
+                return false;
+            } else if("T".equals(stgReceiver.getIsSerialized())) {
+                receivedQuantity = stgSerialNums.stream().mapToLong(s -> s.getQuantity().longValue()).sum();
+            } else {
+                receivedQuantity = stgSerialNums.stream()
+                        .filter(s -> !isNullorEmpty(s.getDateCode())
+                                || !isNullorEmpty(s.getLotCode())
+                                || !isNullorEmpty(s.getHeatCode())
+                                || !isNullorEmpty(s.getTraceCode())
+                                || !isNull(s.getShelfLifeExpire()))
+                        .mapToLong(s -> s.getQuantity().longValue()).sum();
+            }
+            return receivedQuantity.equals(stgReceiver.getLotQty().longValue());
         }
         return true;
     }

@@ -23,6 +23,7 @@ export const ncDisPopup3: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
                 "cssClassLabel":        "col-sm-1",
                 "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "maxlength":            2,
             },
             {
                 "id":                   "ncWd3SpecNumber",
@@ -37,6 +38,7 @@ export const ncDisPopup3: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-2 form-control",
                 "cssClassLabel":        "col-sm-5",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+                "maxlength":            16,
             },
             {
                 "id":                   "ncWd3ParaNumber",
@@ -51,6 +53,7 @@ export const ncDisPopup3: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-2 form-control",
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+                "maxlength":            11,
             },
             {
                 "id":                   "ncWd3WoReq",
@@ -60,7 +63,7 @@ export const ncDisPopup3: TipPopupUiElement = {
                 "isReadOnly":           self.screenIsViewOnly,
                 "dataSource":           self.currentPopupData,
                 "dataSourceName":       "currentPopupData",
-                "bindValue":            "WOReq",
+                "bindValue":            "woreq",
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-1",
                 "cssClassLabel":        "col-sm-8",
@@ -74,12 +77,13 @@ export const ncDisPopup3: TipPopupUiElement = {
                 "isReadOnly":           self.screenIsViewOnly,
                 "dataSource":           self.currentPopupData,
                 "dataSourceName":       "currentPopupData",
-                "bindValue":            "WONumber",
+                "bindValue":            "wonumber",
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-1 tip-pop-up-box-3 form-control",
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
-                "cssStyleParent":       {'margin-left': '16.5%'}
+                "cssStyleParent":       {'margin-left': '16.5%'},
+                "maxlength":            20,
             },
             {
                 "id":                   "ncWd3CoqGroupBox",
@@ -101,6 +105,7 @@ export const ncDisPopup3: TipPopupUiElement = {
                         "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
                         "cssClassLabel":        "col-sm-4",
                         "cssClassParent":       "col-sm-4",
+                        "maxlength":            2,
                     },
                     {
                         "id":                   "ncWd3Hours",
@@ -115,6 +120,8 @@ export const ncDisPopup3: TipPopupUiElement = {
                         "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
                         "cssClassLabel":        "col-sm-4",
                         "cssClassParent":       "col-sm-4",
+                        "integerLen":           8,
+                        "floatLen":             2,
                     },
                     {
                         "id":                   "ncWd3Cost",
@@ -129,6 +136,8 @@ export const ncDisPopup3: TipPopupUiElement = {
                         "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
                         "cssClassLabel":        "col-sm-4",
                         "cssClassParent":       "col-sm-4",
+                        "integerLen":           11,
+                        "floatLen":             4,
                     },
                 ]
             },
