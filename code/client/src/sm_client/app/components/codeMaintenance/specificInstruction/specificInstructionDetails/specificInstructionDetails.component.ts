@@ -115,26 +115,10 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     opCodeCustomDataCalcGridLoaded: boolean;
 	summernoteOptions: any;
     tinyMceConfig: any;
-    init: EditorComponent['init'] = {
-        content_css: [
-            'assets/global/css/bootstrap.css',
-            'assets/global/css/devExTheme.css',
-            'assets/global/css/app.css'
-        ],
-        plugins: 'lists link image table code help wordcount',
-        setup: (editor) => {
-            editor.on('init', () => {
-              editor.getDoc().addEventListener('click', (event) => {
-                if ((event.target as HTMLElement).tagName === 'INPUT' && (event.target as HTMLInputElement).type === 'checkbox') {
-                  (event.target as HTMLInputElement).checked = !(event.target as HTMLInputElement).checked;
-                }
-              });
-            });
-        },
-        content_style: 'input[type=checkbox] { cursor: pointer; }'
-    };
     elementRef: ElementRef;
     partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds;
+    tinyMceDisabled: boolean;
+    tinyMceLoaded: boolean;
     @ViewChild('visibleAttachement') visibleAttachement: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAttachment') specificInstructionAttachment: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
@@ -203,21 +187,11 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.summernoteOptions = this.getSummerNoteConfig();
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.tinyMceConfig = this.configureTinyMce();
+        this.tinyMceLoaded = false;
 
         if (this.displaySpecInstHeader == null) {
             this.displaySpecInstHeader = true;
         }
-
-        // if (this.isInMfgPlanSpecificInstruction()) {
-        //     if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
-        //         this.domain.clearDomain();
-        //     } else {
-        //         this.domain.goToFormViewWithSingleInst = false;
-        //     }
-        // } else if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.codemaintenance.specificinstruction")) {
-        //     this.domain.clearDomain();
-        //     this.displaySpecInstHeader = false;
-        // }
 
        
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
@@ -310,9 +284,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             type: "input",
             lable: "text field",
         }
-        // this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
-        //     this.saveData();
-        // });
         this.initializeCustomVariable();
     }
 
@@ -431,7 +402,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.saveData();
     }
 
-    createNewSpecificInstruction ( isForCopyHeader?, initialValues? ) {
+    async createNewSpecificInstruction ( isForCopyHeader?, initialValues? ) {
+        await this.checkIfTinyMceLoaded();
         if (this.isInMfgPlanSpecificInstruction()) {
             this.displaySpecInstHeader = true;
         }
@@ -534,15 +506,17 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             // this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable ;
            // this.specificInstructionRecord.recordChanged = "F";
             
-            $('.note-editable').attr('contenteditable', "true");
-            $('.note-editable').on('drop', (event) => {
-                event.preventDefault();
-            });
-            $('#summernote').summernote('enable');
-            $('#summernote').summernote('focus');
-            this.summernoteDisabled = false;
+            // $('.note-editable').attr('contenteditable', "true");
+            // $('.note-editable').on('drop', (event) => {
+            //     event.preventDefault();
+            // });
+            //$('#summernote').summernote('enable');
+            //$('#summernote').summernote('focus');
+            //this.summernoteDisabled = false;
             //this.ngxSummerNote.nativeElement.innerHTML = this.specificInstructionRecord.specificInstruction;
-            cleanInstructionEditor(this.elementRef);
+            //cleanInstructionEditor(this.elementRef);
+            this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
+            this.tinyMceEditor.editor.nodeChanged();
             cleanTinyMCEEditor(this.tinyMceEditor);
                
         }
@@ -583,7 +557,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
     }
 
-    initializeVariables () {
+    async initializeVariables () {
         this.initAttachmentBars();
         this.domain.saveDataDisable = true;
         this.domain.createNewDisable = !this.canCreateSpecificInstruction();
@@ -601,6 +575,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.specificInstructionAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrp ? this.specificInstructionRecord.attachmentGrp : 0;
         this.specificInstructionAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit ? this.specificInstructionRecord.businessUnit : null;
         this.originalRStatus = !this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) ? this.domain.currentSelectedSpecificInstructionRecord.RStatus : 'A';
+        await this.checkIfTinyMceLoaded();
         this.checkForEditable();
         this.loadSpecificInstrucion();
     }
@@ -610,6 +585,20 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             specificInstruction: ""
         };
     }
+
+    checkIfTinyMceLoaded(): Promise<boolean> {
+        return new Promise((resolve) => {
+            const check = () => {
+                if (this.tinyMceLoaded) {
+                    resolve(true);
+                } else {
+                    setTimeout(check, 100); // Adjust the interval as needed
+                }
+            };
+            check();
+        });
+    }
+
 
     checkForEditable () {
         this.domain.screenIsViewOnly = false;
@@ -647,21 +636,24 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
         this.visibleAttachmentSettings.isViewOnly = this.domain.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit);
         this.specificInstructionAttachmentSettings.isViewOnly = this.domain.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || this.specificInstructionRecord.businessUnit != this.userData.businessUnit;
-       
-            if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
-                $('.note-editable').attr('contenteditable', "false");
-                this.summernoteDisabled = true;
-                $('#summernote').summernote('disable');
-                this.enableSummerNoteFullScreenButton();
-            } else {
-                $('.note-editable').attr('contenteditable', "true");
-                $('.note-editable').on('drop', (event) => {
-                    event.preventDefault();
-                });
-                $('#summernote').summernote('enable');
-                this.summernoteDisabled = false;
-            }
-            this.domain.isDataModified = false;
+        if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
+            // $('.note-editable').attr('contenteditable', "false");
+            // this.summernoteDisabled = true;
+            // $('#summernote').summernote('disable');
+            // this.enableSummerNoteFullScreenButton();
+            this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
+            this.tinyMceEditor.editor.nodeChanged();
+        } else {
+            // $('.note-editable').attr('contenteditable', "true");
+            // $('.note-editable').on('drop', (event) => {
+            //     event.preventDefault();
+            // });
+            // $('#summernote').summernote('enable');
+            // this.summernoteDisabled = false;
+            this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
+            this.tinyMceEditor.editor.nodeChanged();
+        }
+        this.domain.isDataModified = false;
        
     }
 
@@ -982,36 +974,35 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.isSpecificInstructionCommentUpdated = false;
                         data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
                         this.firstLoad = true;
-                        cleanInstructionEditor(this.elementRef);
+                        //cleanInstructionEditor(this.elementRef);
                         this.specificInstructionRecord.specificInstruction = '';
                         this.partitionedHtmlStringsAndSpanIds = divideHtmlStringIntoSegmentsBySpan(data.memoHtml);
                         this.domain.cancelDataModified(this);
-                        setTimeout(() => {
-                            cleanTinyMCEEditor(this.tinyMceEditor);
-                            this.loadElements(instruction);
-                        }, 1000);
-                        return;
+                        cleanTinyMCEEditor(this.tinyMceEditor);
+                        return this.loadElements(instruction);
                     } );
             } else {
-                cleanInstructionEditor(this.elementRef);
+                //cleanInstructionEditor(this.elementRef);
                 cleanTinyMCEEditor(this.tinyMceEditor);
                 this.specificInstructionRecord.specificInstruction = '';
                 this.domain.cancelDataModified(this);
             }
-            
             if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
-                $('.note-editable').attr('contenteditable', "false");
-                    this.summernoteDisabled = true;
-                    $('#summernote').summernote('disable');
-                this.enableSummerNoteFullScreenButton();
+                // $('.note-editable').attr('contenteditable', "false");
+                //     this.summernoteDisabled = true;
+                //     $('#summernote').summernote('disable');
+                // this.enableSummerNoteFullScreenButton();
+                this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
+                this.tinyMceEditor.editor.nodeChanged();
             } else {
-                $('.note-editable').attr('contenteditable', "true");
-                $('.note-editable').on('drop', (event) => {
-                    event.preventDefault();
-                });
-                $('#summernote').summernote('enable');
-                this.summernoteDisabled = false;
-               
+                // $('.note-editable').attr('contenteditable', "true");
+                // $('.note-editable').on('drop', (event) => {
+                //     event.preventDefault();
+                // });
+                // $('#summernote').summernote('enable');
+                // this.summernoteDisabled = false;
+                this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
+                this.tinyMceEditor.editor.nodeChanged();
             }
             this.domain.isDataModified = false;
         
@@ -1435,9 +1426,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     getFillElements(isAuditTrail) {
         let fillElements:any = [];
         if (!isAuditTrail) {
-            if (document.getElementsByClassName("form-control input-md summernote")[0]) {
-                document.getElementsByClassName("form-control input-md summernote")[0].innerHTML = "";
-            }
+            // if (document.getElementsByClassName("form-control input-md summernote")[0]) {
+            //     document.getElementsByClassName("form-control input-md summernote")[0].innerHTML = "";
+            // }
             fillElements = document.getElementsByClassName("customElement");
         } else {
             let auditTrialModalInstructionDiv = document.getElementById("auditTrialDataSegment");
@@ -1696,7 +1687,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             return;
         }
         let self = this;
-        this.setFocusAtCursorPosition();
+        //this.setFocusAtCursorPosition();
         let newElementToAdd = lodash.cloneDeep( row[0] );
         if (newElementToAdd.elementType === 'recordAsset') {
             this.processRecordAssetGroupInfo(newElementToAdd);
@@ -2309,7 +2300,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         });
                         valueChangedSuper(args);
                         //enable summernote?
-                        $('#summernote').summernote('insertText', '');
+                        //$('#summernote').summernote('insertText', '');
                     };
                 }
             }
@@ -2527,8 +2518,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             //If the added segment being cleared by backspace instead of clicking the x button at the top
             //then the segment will be removed from spec inst text but will still be in the data capture array
             //therefore checking only in the array will not be enough, need to double check in spec inst text also
-            let elemIdStr = '<span id="' + duplicateElement.elementId + '"';
-            if (!this.specificInstructionRecord.specificInstruction.includes(elemIdStr)) {
+            if (!this.checkForDuplicateCustomElement(duplicateElement.elementId.toString())) {
                 this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(duplicateElement), 1);
                 duplicateElement = null;
             }
@@ -2564,16 +2554,16 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             });
     }
 
-    setFocusAtCursorPosition() {
-        $('#summernote').summernote('editor.saveRange');
-        $('#summernote').summernote('editor.restoreRange');
-        $('#summernote').summernote('editor.focus');
-    }
+    // setFocusAtCursorPosition() {
+    //     $('#summernote').summernote('editor.saveRange');
+    //     $('#summernote').summernote('editor.restoreRange');
+    //     $('#summernote').summernote('editor.focus');
+    // }
 
-    enableSummerNoteFullScreenButton() {
-        $('.btn-fullscreen').attr('disabled', "false");
-        $('.btn-fullscreen').removeClass('disabled');
-    }
+    // enableSummerNoteFullScreenButton() {
+    //     $('.btn-fullscreen').attr('disabled', "false");
+    //     $('.btn-fullscreen').removeClass('disabled');
+    // }
 
     canEditOrDeleteSpecificInstruction(){
         if(this.domain.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || this.specificInstructionRecord.businessUnit != this.userData.businessUnit)
@@ -2622,6 +2612,20 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             }
         }
     }
+
+    checkForDuplicateCustomElement(elementId) {
+        let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor.editor)
+        const idMap = new Map();
+        let allElements = editorElement.getElementsByClassName("customElement");
+        if (allElements.length > 0) {
+            for (let element of allElements) {
+                if (element.id == elementId) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 //apiKey='oklggx5pyrd9y5d8i62epif3035tfpldnamztaypc6le770x'
     configureTinyMce() {
         let editorConfig = {
@@ -2634,52 +2638,40 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             ],
             menubar: false,
             plugins: [
-                'advlist', 'autolink', 'link', 'image', 'lists', 'checklist', 'charmap', 'preview', 'anchor', 'pagebreak',
-                'searchreplace', 'wordcount', 'visualblocks', 'visualchars', 'code', 'fullscreen', 'insertdatetime',
-                'media', 'table', 'emoticons', 'help'
+                'advlist', 'autolink', 'link', 'image', 'lists', 
+                'searchreplace', 'fullscreen', 'media'
               ],
-            toolbar: 'undo redo | styles | bold italic | underline strikethrough subscript superscript | fontsize | alignleft aligncenter alignright alignjustify | ' +
-                'bullist numlist checklist outdent indent | link image | print preview media fullscreen | ' +
-                'forecolor backcolor emoticons | help',
+            toolbar: 'styles | bold italic underline strikethrough subscript superscript | fontsize | forecolor | alignleft aligncenter alignright alignjustify | ' +
+                'bullist numlist outdent indent | link image media fullscreen',
             setup: (editor) => {
-                editor.on('init', () => {
-                    
-                });
                 editor.on('change', () => {
                     this.updateSpecificInstructionText();
+                    this.removeDuplicateCustomElement();
                 });
                 editor.on('click', function(e) {
                     if (e.target.type === 'checkbox') {
-                        //clearTimeout(300);
                         setTimeout(() => {
-                            // let elem = editor.dom.get(e.target.id);
-                            // editor.dom.setAttrib(elem, 'checked', 'checked');
                             const checkboxElement = e.target;
                             console.log('Clicked element:', checkboxElement);
 
                             checkboxElement.checked = !checkboxElement.checked;
                             checkboxElement.dispatchEvent(new Event('change')); 
                         }, 300)
-
-                        // this.debounce(() => {
-                        //     let elem = editor.dom.get(e.target.id);
-                        //     editor.dom.setAttrib(elem, 'checked', 'checked');
-                        // }, 300);
                     }
-                  });
+                });
+                // editor.on('focus', (editor) => {
+                //     console.log('Editor focused!');
+                //     if (editor.getContent() === '') {
+                //         editor.setContent(''); // This ensures no <p> tag is added
+                //     }
+                // });
+            },
+            init_instance_callback: (editor) => {
+                this.tinyMceLoaded = true;
             },
             content_style: 'body { padding: 10px; }'
-            //[data-mce-bogus] { display: none !important; }
         };
         return editorConfig;
-    }
-
-    debounce(func: Function, wait: number) {
-        let timeout: any;
-        return function(...args: any[]) {
-          clearTimeout(timeout);
-          timeout = setTimeout(() => func.apply(this, args), wait);
-        };
     }
 }   
 
