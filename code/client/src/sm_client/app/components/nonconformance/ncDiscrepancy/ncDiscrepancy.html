@@ -48,7 +48,7 @@
                             [disabled]="isStatusViewOnly || !taskPlanEnable || isFromNcUIConfig || !domain.relatedNcTypeAllowsEdit || !domain.userHasEditAccess">{{vari[0].TASK_PLANNING}}</button>
                         <button id='ncDiscrepancyButton12' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openPopup(ncType.typePrePopup)"
                             [ngClass]="{'required-button': isPopupRequired()}"
-                            [disabled]="!ncType?.typePrePopup || isFromNcUIConfig || (isPopup75ModalReadOnly && ncType?.typePrePopup === 75) || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit || !ncLineItem || !ncLineItem?.ncLetter">{{vari[0].POP_UP_DETAILS}}</button>
+                            [disabled]="isPopupDetailsDisabled()">{{vari[0].POP_UP_DETAILS}}</button>
                             <button id='ncDiscrepancyButton13' class="btn btn-primary btn-md" [disabled] = "!domain.userHasEditAccess || !domain.relatedNcTypeAllowsEdit" type="button" name="button" (click)="openWcaComments()" *ngIf="!isStatusViewOnly && ncPwAdmin?.allowEarlyEditWclComments == 'T' &&(ncRecord?.ncStatus =='NEW' || ncRecord?.ncStatus =='SPR' ) ">{{vari[0].PRE_FILL_WCA_COMMENTS}}</button>
                     </div>
                 </div>
