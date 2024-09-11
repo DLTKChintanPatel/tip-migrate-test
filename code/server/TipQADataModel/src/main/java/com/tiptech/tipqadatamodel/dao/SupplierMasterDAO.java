@@ -1382,7 +1382,8 @@ public class SupplierMasterDAO extends BaseDAO{
         sql.append("     AND S.SR_PART_NUMBER_STATUS_PK NOT IN ( \n");
         sql.append("SELECT SR_PART_NUMBER_STATUS_PK \n");
         sql.append("FROM ( \n");
-        sql.append("SELECT * FROM SR_PART_NUMBER_STATUS S1 \n");
+        sql.append("SELECT S1.SR_PART_NUMBER_STATUS_PK, S1.SUPPLIER_NUMBER, S1.SITE_CODE, S1.BUSINESS_UNIT \n");
+        sql.append("FROM SR_PART_NUMBER_STATUS S1 \n");
         sql.append("INNER JOIN SR_VALID_STATUS SVS ON SVS.SUPPLIER_STATUS = S.SUPPLIER_STATUS \n");
         sql.append("AND SVS.BUSINESS_UNIT = S.BUSINESS_UNIT \n");
         sql.append("WHERE S1.BUSINESS_UNIT = :businessUnit  \n");
