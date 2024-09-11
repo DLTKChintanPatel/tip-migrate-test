@@ -1,6 +1,8 @@
 // LINT_TAG B7FA0970C18855A172D42252294E4F252AAD1671F0049ACBA26FCFC849CF312
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.NcPopup;
+
 import java.util.List;
 
 public class NcCreatePreDispPrintDTO {
@@ -30,6 +32,10 @@ public class NcCreatePreDispPrintDTO {
     private String parentDocumentModule;
     private String parentDocumentSN;
     private List<DataSegmentForReportDTO> dataSegmentList;
+
+    private List<NcPopup> ncPredispPopup2List;
+    private List<NcPopup> ncPredispPopup4List;
+    private List<NcPopup> ncPredispPopup1List;
     private boolean showCauseCode;
     private boolean showPreDisp;
 
@@ -255,5 +261,29 @@ public class NcCreatePreDispPrintDTO {
 
     public void setShowPreDisp(boolean showPreDisp) {
         this.showPreDisp = showPreDisp;
+    }
+
+    public List<NcPopup> getNcPredispPopup2List() {
+        return ncPredispPopup2List;
+    }
+
+    public void setNcPredispPopup2List(List<NcPopup> ncPredispPopup2List) {
+        this.ncPredispPopup2List = ncPredispPopup2List;
+    }
+
+    public List<NcPopup> getNcPredispPopup4List() {
+        return ncPredispPopup4List;
+    }
+
+    public void setNcPredispPopup4List(List<NcPopup> ncPredispPopup4List) {
+        this.ncPredispPopup4List = ncPredispPopup4List;
+    }
+
+    public List<NcPopup> getNcPredispPopup1List() {
+        return ncPredispPopup1List;
+    }
+
+    public void setNcPredispPopup1List(List<NcPopup> ncPredispPopup1List) {
+        this.ncPredispPopup1List = ncPredispPopup1List;
     }
 }
