@@ -528,7 +528,8 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         const params: DbConnectionRequestDTO = {
             "dbConnUrl":      this.queryData.dbConnUrl,
             "schemaName":     this.queryData.schemaName,
-            "schemaPassword": this.queryData.schemaPassword
+            "schemaPassword": this.queryData.schemaPassword,
+            "dbType":         this.queryData.interfaceDbType
         };
 
         this.businessUnitGeneralInterfaceService.testDbConnection(params).subscribe(data => {

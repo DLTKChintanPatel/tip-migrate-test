@@ -20,13 +20,13 @@ public class SupplierMasterAssocitedDocumentsForReportDTO {
      
       public SupplierMasterAssocitedDocumentsForReportDTO() {
     }
-      
-     public SupplierMasterAssocitedDocumentsForReportDTO(Object[] element) {
-        this.dmsn = (BigDecimal) element[0];
-        this.revision = (String) element[1];
-        this.dmStaus = (String) element[2];
-        this.owner = (String) element[3];
-        this.document = (String) element[4];
+
+    public SupplierMasterAssocitedDocumentsForReportDTO(DmDocumentResultDTO dmResult) {
+        this.dmsn = BigDecimal.valueOf(dmResult.getDmsn());
+        this.revision = dmResult.getDocRev();
+        this.dmStaus = dmResult.getDmStatus();
+        this.owner = dmResult.getOwner();
+        this.document = dmResult.getDocTitle();
     }
 
     public BigDecimal getDmsn() {

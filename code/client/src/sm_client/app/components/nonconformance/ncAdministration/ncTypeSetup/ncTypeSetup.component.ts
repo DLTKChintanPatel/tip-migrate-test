@@ -17,6 +17,7 @@ import { LocalizationService } from 'src/sm_client/app/common/localizationServic
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
+
 @Component({
 	selector: 'nc-type-setup',
     templateUrl: './ncTypeSetup.html'
@@ -214,6 +215,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                             this.domain.ncTypeListGridData.push( data.ncType );
                             this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
                         }
+                        this.updateNcTypeGridData(params.newNcType);
                         this.domain.createNewDisable = false;
                         this.domain.deleteDisable = false;
                         this.domain.saveDataDisable = true;
@@ -223,6 +225,27 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             });
         });
     }
+
+    updateNcTypeGridData( newNcType ) {
+		if ( !newNcType  ) {
+			if (this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 0) {
+				let rowIndex = this.domain.ncTypeListGridData.findIndex(item => item.ncTypePk == this.domain.ncType.ncTypePk );
+				if (rowIndex != -1) {
+					this.domain.ncTypeListGridData[rowIndex] = this.domain.ncType;
+				}
+			}
+			if (this.domain.ncTypeGridResults && this.domain.ncTypeGridResults.length > 0) {
+				let rowIndex = this.domain.ncTypeGridResults.findIndex(item => item.ncTypePk == this.domain.ncType.ncTypePk);
+				if (rowIndex != -1) {
+					this.domain.ncTypeGridResults[rowIndex] = this.domain.ncType;
+				}
+			}
+		} else {
+			this.domain.ncTypeListGridData.push(this.domain.ncType);
+			this.domain.ncTypeGridResults.push(this.domain.ncType);
+            this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
+		}
+	}
 
     cancelData() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {

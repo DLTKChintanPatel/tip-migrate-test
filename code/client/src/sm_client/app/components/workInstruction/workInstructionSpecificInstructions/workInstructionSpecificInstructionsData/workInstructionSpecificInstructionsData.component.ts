@@ -307,10 +307,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 [ 'view', [ 'fullscreen' ] ]
             ],
             'callbacks': {
-                // "onKeyup": function(e) {
-                //     console.log('Key is released:', e.keyCode);
-                // },
-                "onChange": function(contents, $editable) {
+                "onChange": (contents, $editable) => {
                     if (self.domain.workInstructions.recordEdited == false && self.canEditOrDeleteSpecificInstruction()
                         && self.domain.workInstructions.specificInstructionsHeaderText !== contents) {
                         self.updateSpecificInstructionText();
@@ -322,6 +319,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                             self.findSubSelectorAndSetFont(selector);
                         }
                     }
+                    self.removeDuplicateCustomElement();
                 }
             },
             'height': 450,
@@ -333,6 +331,24 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             'disableDragAndDrop': true
         };
         return config;
+    }
+
+    createNewLineAndMoveCursor() {
+        // Create a new <br> element
+        let br = document.createElement('br');
+
+        // Get the current selection
+        let selection = window.getSelection();
+        let range = selection.getRangeAt(0);
+
+        // Insert the <br> element at the caret position
+        range.insertNode(br);
+
+        // Move the caret after the <br> element
+        range.setStartAfter(br);
+        range.setEndAfter(br);
+        selection.removeAllRanges();
+        selection.addRange(range);
     }
 
     findSubSelectorAndSetFont(selector) { /// simple DFS approach
@@ -350,7 +366,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     replaceFont(font) {
         font = font ? font.replace("\"", "").replace("'", "") : null;
         if (font) {
-            return "Unifont";
+            return "Open Sans";
         }
         return font;
     }
@@ -404,6 +420,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                         this.summernoteDisabled = true;
                     } else {
                         $('.note-editable').attr('contenteditable', "true");
+                        $('#summernote').summernote('focus');
                         $('.note-editable').on('drop', (event) => {
                             event.preventDefault();
                         });
@@ -414,6 +431,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             } else {
                 setTimeout(() => {
                     $('.note-editable').attr('contenteditable', "true");
+                    $('#summernote').summernote('focus');
                     $('.note-editable').on('drop', (event) => {
                         event.preventDefault();
                     });
@@ -2173,9 +2191,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     setFocusAtCursorPosition() {
-        // $('#summernote').summernote('editor.saveRange');
-        // $('#summernote').summernote('editor.restoreRange');
-        // $('#summernote').summernote('editor.focus');
+        $('#summernote').summernote('editor.saveRange');
+        $('#summernote').summernote('editor.restoreRange');
+        $('#summernote').summernote('editor.focus');
     }
 
     setAttachmentGrps() {
@@ -2213,6 +2231,24 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.specificAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.workInstructions.specificInstructionsHeader?.partNumber,
             null, "Instruction", this.domain.workInstructions.specificInstructions.specInstSn);
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+    }
+
+    removeDuplicateCustomElement() {
+        let editorElement = getSummernoteEditorHtmlElement(this.elementRef);
+        const idMap = new Map();
+        let allElements = editorElement.getElementsByClassName("customElement");
+        if (allElements.length > 0) {
+            for (let element of allElements) {
+                const id = element.id;
+                if (id) {
+                  if (idMap.has(id) && !this.isNullOrUndefined(element.parentNode)) {
+                    element.parentNode.removeChild(element);
+                  } else {
+                    idMap.set(id, element);
+                  }
+                }
+            }
+        }
     }
 }
 

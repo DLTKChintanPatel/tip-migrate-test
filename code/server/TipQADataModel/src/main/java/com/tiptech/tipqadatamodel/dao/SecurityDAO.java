@@ -47,16 +47,17 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.query.Query;
+import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.NoResultException;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-import javax.persistence.criteria.Subquery;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Subquery;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -381,7 +382,7 @@ public class SecurityDAO extends BaseDAO {
         for (Object o : menuAccessList) {
             Object j[] = (Object[]) o;
             MenuItemDTO menuItemDTO = new MenuItemDTO();
-            menuItemDTO.setAccessType((String) j[0]);
+            menuItemDTO.setAccessType(String.valueOf(j[0]));
             menuItemDTO.setMenuItem((String) j[1]);
             menuItemDTO.setModuleType((String) j[2]);
             BigDecimal bd = ((BigDecimal) j[3]);
@@ -1256,7 +1257,7 @@ public class SecurityDAO extends BaseDAO {
         for (Object[] o : queryResponse) {
             GridConfigAccessDTO gridConfigAccess = new GridConfigAccessDTO();
             gridConfigAccess.setSecurityGroup((String) o[0]);
-            gridConfigAccess.setAlllowMaintainPublicGrid(((String) o[1]).equals("T") ? true : false);
+            gridConfigAccess.setAlllowMaintainPublicGrid(( String.valueOf(o[1])).equals("T") ? true : false);
             response.add(gridConfigAccess);
         }
         return response;
