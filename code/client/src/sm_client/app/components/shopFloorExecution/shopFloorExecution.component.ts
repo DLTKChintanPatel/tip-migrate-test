@@ -2801,7 +2801,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "mode" : 'standard',
             "showScrollbar": 'always',
         }
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.keyExpr = 'stepSn';
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -7128,7 +7127,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.currentLowerLevelTransactionType = this.lowerLevelTransactionTypeList.find(row => {
                     return row.allocStatus === this.lowerLevelTransactionType;
                 });
-                if (!this.isValidInventoryStatusForPositiveTransactionType()) {
+                if (this.currentLowerRecord.traceByInventoryItemNumber == 'T' && 
+                    !this.isValidInventoryStatusForPositiveTransactionType()) {
                     return;
                 }
                 let remainingContainerQty = (this.tempInventoryGridData as TCMInventoryListFindFormRecordDTO).remainingContainerQty;

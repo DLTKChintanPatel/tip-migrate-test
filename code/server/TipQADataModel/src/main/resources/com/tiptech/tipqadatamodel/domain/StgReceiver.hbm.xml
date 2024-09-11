@@ -189,6 +189,16 @@
         <property name="purchasingUom" type="string">
             <column length="4" name="PURCHASING_UOM"/>
         </property>
+        <property name="isSerialized" type="string">
+            <column name="IS_SERIALIZED" length="1">
+                <comment>Denotes if the StgReceiver record is serialized or not</comment>
+            </column>
+        </property>
+        <property name="isTraceableControlled" type="string">
+            <column name="IS_TRACEABLE_CONTROLLED" length="1">
+                <comment>Denotes if the StgReceiver record is traced (by Lot Code, Trace Code, Heat Code, Date Code, Shelf Life) or not</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

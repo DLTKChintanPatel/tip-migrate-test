@@ -100,7 +100,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Repository;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.Clob;

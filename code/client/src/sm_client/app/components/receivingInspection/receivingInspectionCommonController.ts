@@ -954,10 +954,10 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
     doFocus(focusId?: string) {
         this.domain.focusId = focusId? focusId: this.domain.focusId;
         if (this.domain.focusId) { //set focus for validation.
-            let self = this;
             setTimeout(() => {
-                $('#' + this.domain.focusId ).focus();
+                $('#' + this.domain.focusId + this.domain.suffixFocusId).trigger('focus');
                 this.domain.focusId = "";
+                this.domain.suffixFocusId = "";
             }, 300);
         }
     }
@@ -1668,7 +1668,6 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
                         this.warningClickOk();
                         //this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
                     }
-                    this.unlockRecord(this.domain.currentSelectedRI.risn);
                 });
             } else {
                 // If there are Warnings, user must accept them to continue
@@ -1714,6 +1713,7 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
                     this.showNextWarningMessage();
                 } else {
                     this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
+                    this.doFocus();
                 }
             });
         } else {

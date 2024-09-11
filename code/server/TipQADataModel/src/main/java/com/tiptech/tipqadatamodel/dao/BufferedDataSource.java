@@ -2,7 +2,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import java.io.*;
-import javax.activation.*;
+import jakarta.activation.*;
 
 public class BufferedDataSource implements DataSource {
 

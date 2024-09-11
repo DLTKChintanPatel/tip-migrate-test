@@ -539,7 +539,6 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     showEnabledModulesModal() {
-        this.userEnabledModulesCopy = lodash.cloneDeep(this.userEnabledModulesOrig);
         showModal("#enabledModulesModal");
     }
 

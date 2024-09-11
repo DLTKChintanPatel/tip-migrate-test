@@ -3,7 +3,6 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.mchange.v1.util.ArrayUtils;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -144,7 +143,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -1124,7 +1123,8 @@ public class ChangeManagementService {
                 EnumTypes.CM_RECORD_STATUS.WCL,
                 EnumTypes.CM_RECORD_STATUS.CLS
         };
-        int indexOfCurrentStatus = ArrayUtils.indexOf(statusArray, currentCmStatus);
+        int indexOfCurrentStatus =  Arrays.asList(statusArray).indexOf(currentCmStatus);
+
         if(indexOfCurrentStatus < statusArray.length - 1) {
             nextStatus = statusArray[indexOfCurrentStatus + 1];
         }
@@ -1328,8 +1328,7 @@ public class ChangeManagementService {
     public CmTaskPlanListResponseDTO saveCmTaskPlans(CmTaskPlanSaveRequestDTO req) throws Exception {
         CmTaskPlanListResponseDTO response = new CmTaskPlanListResponseDTO();
         CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(req.getCmsn(), req.getRecordBusinessUnit());
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CmTypeHist cmType = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
         CmType cmTypeWithoutRevision = cmTypeDAO.getCmType(cmRecord.getCmType(), businessUnitList);
         List<CmTaskPlanDTO> cmTaskPlans = req.getCmTaskPlans();
