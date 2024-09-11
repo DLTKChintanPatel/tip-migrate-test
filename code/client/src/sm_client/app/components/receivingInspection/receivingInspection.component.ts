@@ -387,7 +387,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 
                 this.domain.riAssociatedSubTierSuppliersGridData = [];
                 this.riSelectSIModalHasClosed = false;
-                this.findFormLoaded.riinitiationmodal = true;
                 this.domain.initiationRecordsSavedLocally = true;
                 this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
                 
@@ -1581,7 +1580,9 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     hideRiInitiationModal() {
         this.domain.initiationRecordsSavedLocally = false;
-        //angular.element('#riinitiationmodal').modal('hide');
+        this.domain.riInitiationModal.loadComponent().then((element)=> {
+            element.hideModal();
+        });
     }
     openReportModal() {
         this.processReport = {
