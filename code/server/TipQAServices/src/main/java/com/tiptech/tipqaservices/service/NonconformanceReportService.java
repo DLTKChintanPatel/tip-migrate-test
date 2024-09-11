@@ -1315,13 +1315,16 @@ public class NonconformanceReportService {
                 dataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
                         "ncDiscrepancy", ncLine.getNcLetter(), 0, ncRecord.getBusinessUnit(), attachmentList);
                 letter.setDataSegmentList(dataSegmentList);
-            }
-                if(shouldIncludeNcPredispPopup) {
-                    List<NcPopup> ncPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePrePopup()
-                            ,ncRecord.getNcsn(), ncLine.getNcLetter(), true)).getNcPopupList();
-                    letter.setNcPredispPopupList(ncPopupList);
-                    letter.setTypePrePopupId(ncType.getTypePrePopup());
                 }
+            }
+            if(shouldIncludeNcPredispPopup) {
+                List<NcPopup> ncPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePrePopup()
+                        ,ncRecord.getNcsn(), ncLine.getNcLetter(), true)).getNcPopupList();
+                if(ncPopupList.size() == 0) {
+                    ncPopupList.add(new NcPopup());
+                }
+                letter.setNcPredispPopupList(ncPopupList);
+                letter.setTypePrePopupId(ncType.getTypePrePopup());
             }
             createPreDispData.add(letter);
         }
