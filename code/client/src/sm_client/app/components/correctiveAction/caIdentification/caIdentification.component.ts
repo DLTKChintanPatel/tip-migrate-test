@@ -360,7 +360,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
 			this.initUISortingOptions();
 			this.loadCAIdentificationData();
-			this.showCaLinkedDocuments();
 		});
 
 		this.subscribeToEventQueueService(this.caTypeDomain, "CUSTOM_DATE_TIME_MODIFIED", () => {
@@ -441,7 +440,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 								this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
 								this.initUISortingOptions();
 								this.loadCAIdentificationData();
-								this.showCaLinkedDocuments();
 							}
 						}
 					}
@@ -461,10 +459,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			if (this.caData && this.caData.caResults && this.caData.caResults.canumber.includes("NEW")) {
 				this.caData.message = null;
 			}
-
 			this.initUISortingOptions();
 			this.loadCAIdentificationData();
-			this.showCaLinkedDocuments();
 		}
 	}
 
@@ -775,6 +771,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	updateViews() {
 		$log.info('updateViews');
+		this.showCaLinkedDocuments();
 		super.formatDatesUX(this.caRecord);
 		this.populateCodes(this.lookUpUIElementById != null && Object.keys(this.lookUpUIElementById).length > 0);
 		if (this.caRecord) {
