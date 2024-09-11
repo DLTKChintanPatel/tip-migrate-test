@@ -67,47 +67,7 @@ import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.Common5WhyPopupResponseDTO;
-import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
-import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
-import com.tiptech.tipqadatamodel.dto.Get5WhyPopupRequestDTO;
-import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
-import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
-import com.tiptech.tipqadatamodel.dto.LayoutViewDTO;
-import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
-import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.NcAgingRequestDTO;
-import com.tiptech.tipqadatamodel.dto.NcCaPopupPrintReportDTO;
-import com.tiptech.tipqadatamodel.dto.NcCauseCaPrintDTO;
-import com.tiptech.tipqadatamodel.dto.NcCreatePreDispPrintDTO;
-import com.tiptech.tipqadatamodel.dto.NcCreatePreDispReportDTO;
-import com.tiptech.tipqadatamodel.dto.NcDisPopupPrintReportDTO;
-import com.tiptech.tipqadatamodel.dto.NcHistoryReportPrintDTO;
-import com.tiptech.tipqadatamodel.dto.NcHistoryReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
-import com.tiptech.tipqadatamodel.dto.NcListingReportPrintDTO;
-import com.tiptech.tipqadatamodel.dto.NcListingReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
-import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
-import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
-import com.tiptech.tipqadatamodel.dto.NcProcessreportHeaderContentDTO;
-import com.tiptech.tipqadatamodel.dto.NcReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.NcSupplierInformationDTO;
-import com.tiptech.tipqadatamodel.dto.NcTaskPlanReportDTO;
-import com.tiptech.tipqadatamodel.dto.NcToCaRelDataSourceDTO;
-import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.NcToChRelationDTO;
-import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
-import com.tiptech.tipqadatamodel.dto.NcagingGroupDTO;
-import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
-import com.tiptech.tipqadatamodel.dto.SubassyComponentPartInfoDTO;
-import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WhyPopUpDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -1164,7 +1124,7 @@ public class NonconformanceReportService {
     }
     
     private void fillCreatePreDispDataFromUI(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean suppressAssy, List <Long> attachmentList, long ncTypePk, boolean customerReportable, NcType ncType
-    ,boolean shouldIncludeNcPredispPopup2) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+    ,boolean shouldIncludePopup) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<Ncline> nclines = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
@@ -1311,38 +1271,28 @@ public class NonconformanceReportService {
             }
             if (shouldLoadCustomElement(customElementResponse)) {
                 customElementResponse = customDataCaptureService.getCustomElementsWithoutDrawerElements(customElementResponse, "ncDiscrepancy", "NCDrawerView", ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
-                if(shouldLoadCustomElement(customElementResponse)) {
-                dataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
-                        "ncDiscrepancy", ncLine.getNcLetter(), 0, ncRecord.getBusinessUnit(), attachmentList);
-                letter.setDataSegmentList(dataSegmentList);
-            }
-                /*
-                if(shouldIncludeNcPredispPopup2) {
-                    List<NcPopup> ncPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue()
-                            ,ncRecord.getNcsn(), ncLine.getNcLetter(), true)).getNcPopupList();
-                    letter.setNcPredispPopup2List(ncPopupList);
-
-                    List<NcPopup> ncPopupList1 = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_1.getValue()
-                            ,ncRecord.getNcsn(), ncLine.getNcLetter(), true)).getNcPopupList();
-
-                    letter.setNcPredispPopup1List(ncPopupList1);
-
-                }*/
+                if (shouldLoadCustomElement(customElementResponse)) {
+                    dataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
+                            "ncDiscrepancy", ncLine.getNcLetter(), 0, ncRecord.getBusinessUnit(), attachmentList);
+                    letter.setDataSegmentList(dataSegmentList);
+                }
             }
 
-            if(shouldIncludeNcPredispPopup2) {
-                List<NcPopup> ncPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue()
-                        ,ncRecord.getNcsn(), ncLine.getNcLetter(), true)).getNcPopupList();
-                letter.setNcPredispPopup2List(ncPopupList);
-
-                List<NcPopup> ncPopupList1 = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_1.getValue()
-                        ,ncRecord.getNcsn(), ncLine.getNcLetter(), true)).getNcPopupList();
-
-                letter.setNcPredispPopup1List(ncPopupList1);
-
+            if(shouldIncludePopup) {
+                TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePrePopup()
+                        ,ncRecord.getNcsn(), ncLine.getNcLetter(), true));
+                addPopupDataToNcLetter(letter, popupData, ncType.getTypePrePopup());
             }
 
             createPreDispData.add(letter);
+        }
+    }
+
+    private void addPopupDataToNcLetter(NcCreatePreDispPrintDTO letter, TipPopupRequestResponseDTO popupData, long popupId) {
+        if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue()) {
+            letter.setNcPredispPopup2List(popupData.getNcPopupList());
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_1.getValue()) {
+            letter.setNcPredispPopup1List(popupData.getNcPopupList());
         }
     }
     
