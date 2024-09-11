@@ -1449,6 +1449,7 @@ public class ManufacturingPlanService {
                             instruction.setWhoModified(userInfo.getLoginId());
                             instruction.setDateModified(dateUtils.getCurrentUTCDate());
                             instruction.setRecordChanged("F");
+                            specInstructionService.copyAttachmentsAndUpdateDmWhereUsed(instruction, true);
                             instructionList.add(instruction);
                         }
                     }
@@ -1492,6 +1493,7 @@ public class ManufacturingPlanService {
                                 instruction.setRecordChanged("F");
                                 instruction.setWhoModified(userInfo.getLoginId());
                                 instruction.setDateModified(dateUtils.getCurrentUTCDate());
+                                specInstructionService.copyAttachmentsAndUpdateDmWhereUsed(instruction, true);
                                 instructionList.add(instruction);
                             }
                         }
@@ -4891,6 +4893,7 @@ public class ManufacturingPlanService {
             if(!instruction.getBusinessUnit().equals(toPlan.getBusinessUnit())) {
                 specInstructionService.changeBusinessUnitOfSpecificInstruction(instruction, toPlan.getBusinessUnit());
             }
+            specInstructionService.copyAttachmentsAndUpdateDmWhereUsed(instruction, instruction.getBusinessUnit().equals(toPlan.getBusinessUnit()));
             instructionsList.add(instruction);
         }
         return false;
