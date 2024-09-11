@@ -34,6 +34,7 @@ public class NcCreatePreDispPrintDTO {
     private List<DataSegmentForReportDTO> dataSegmentList;
 
     private List<NcPopup> ncPredispPopup2List;
+    private List<NcPopup> ncPredispPopup1List;
     private boolean showCauseCode;
     private boolean showPreDisp;
 
@@ -267,5 +268,13 @@ public class NcCreatePreDispPrintDTO {
 
     public void setNcPredispPopup2List(List<NcPopup> ncPredispPopup2List) {
         this.ncPredispPopup2List = ncPredispPopup2List;
+    }
+
+    public List<NcPopup> getNcPredispPopup1List() {
+        return ncPredispPopup1List;
+    }
+
+    public void setNcPredispPopup1List(List<NcPopup> ncPredispPopup1List) {
+        this.ncPredispPopup1List = ncPredispPopup1List;
     }
 }

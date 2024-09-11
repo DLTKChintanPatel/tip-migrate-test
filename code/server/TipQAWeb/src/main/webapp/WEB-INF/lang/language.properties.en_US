@@ -11963,3 +11963,12 @@ W_O_NUMBER=W/O Number
 DES_CHG_REQ=Des. Chg. Req.
 MAJOR_MINOR=Major / Minor
 NC_DIS_POPUP_3=Pop Up ID 21: NC DISPOSITION POPUP (3)
+
+NC_PREDISP_POPUP_1=NC Pop Up ID 12 - Nc Predisposition Popup(1)
+STA=Sta
+PHASE_NMBR=Phase Nbr
+W_L=W/L
+MFG_OPERATION=Mfg Operation
+B_L=B/L
+CHD=Chd
+SURF=Surf
