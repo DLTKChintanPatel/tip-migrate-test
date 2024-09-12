@@ -3828,7 +3828,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.canEditWithoutReverse = false;
             this.canEditThisStatus = false;
             if (userCanEdit) {
-                this.canEditThisStatus = (this.ncRecord.ncStatus == "WD" || (this.ncPwAdmin.alwEditWoRev === 'T' && this.ncType.editPopupWoReverseWd === 'T' && !this.objectIsNullOrEmpty(this.ncLineItem)));
+                this.canEditThisStatus = (this.ncRecord.ncStatus == "WD");
                 if (!this.canEditThisStatus) {
                     switch (this.ncRecord.ncStatus) {
                         case "VD":
@@ -3842,9 +3842,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     }
                 }
             }
-            this.canEditThisStatus = (this.ncRecord.ncStatus == "WD" || this.canEditWithoutReverse) && this.screenPerm;
+            let canEditThisStatus = (this.ncRecord.ncStatus == "WD" || this.canEditWithoutReverse);
             if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
-                this.setScreenViewOnly(this.canEditThisStatus);
+                this.setScreenViewOnly(canEditThisStatus);
             } else {
                 this.setIsStatusViewOnly(false);
             }
@@ -6465,7 +6465,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     isPopupViewOnly() {
-        return this.isStatusViewOnly || (this.ncPwAdmin.alwEditWoRev === 'F' && this.ncType.editPopupWoReverseWd === 'F' && this.ncRecord.ncStatus != 'WD');
+        return this.isStatusViewOnly 
+                || this.objectIsNullOrEmpty(this.ncLineItem)
+                || (this.ncRecord.ncStatus != 'WD' && this.ncRecord.ncStatus != 'CLS' && this.ncRecord.ncStatus != 'VD' && (this.ncPwAdmin.alwEditWoRev === 'F' || this.ncType.editPopupWoReverseWd === 'F'))
+                || (this.ncRecord.ncStatus === 'CLS' && (this.ncPwAdmin.alwEditWoRevCls === 'F' || this.ncType.editPopupWoReverseWd === 'F'))
+                || !this.screenPerm;
     }
 
     popupDataOkclicked(): void {
