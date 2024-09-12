@@ -2169,4 +2169,26 @@ export class NonconformanceCommonController extends BaseComponentController {
         } 
         return true;
     }
+
+    populateDropdownDataForNcConclusionPop(additionalParams: any): void {
+        // dummy data. added for test purpose. will be removed later.
+        additionalParams.dropDownData = {
+            "methodCodeList": [{
+                "name": "method",
+                "description": "method description"
+            }],
+            "resultCodeList": [{
+                "name": "result",
+                "description": "result description"
+            }],
+            "conclusionCodeList": [{
+                "name": "conclu",
+                "description": "conclusion description"
+            }],
+            "remedialActionCodeList": [{
+                "name": "remedi",
+                "description": " remedial action description"
+            }],
+        };
+    }
 }

@@ -9964,16 +9964,21 @@ public class NonconformanceService {
 
     public BaseDTO saveNcConclusionPopupData(TipPopupRequestResponseDTO request) {
         List<NcConclusionPopup> ncConclusionPopupList = request.getNcConclusionPopupList();
-        long revision;
-
         for(NcConclusionPopup ncConclusionPopup: ncConclusionPopupList) {
             NcConclusionPopupHist ncConclusionPopupHist = new NcConclusionPopupHist();
+            long revision;
+            ncConclusionPopup.setLineNumber(0);
+            ncConclusionPopup.setAttachmentGrp(0);
+            revision = isNull(ncConclusionPopup.getRevision()) ? 1 : ncConclusionPopup.getRevision()+1;
+            ncConclusionPopup.setRevision(revision);
+            ncConclusionPopup.setDateModified(dateUtils.getCurrentUTCDate());
+            if(ncConclusionPopup.getIsCommentsRevised().equalsIgnoreCase("T")){
+                ncConclusionPopup.setCommentsMtsn(memoService.saveMemo(request.getModuleType(), ncConclusionPopup.getBusinessUnit(), ncConclusionPopup.getCommentsText(), 0L));
+            }
+            codeMaintenanceUtilDAO.saveOrUpdate(ncConclusionPopup);
             copyProperties(ncConclusionPopup, ncConclusionPopupHist);
             codeMaintenanceUtilDAO.saveOrUpdate(ncConclusionPopupHist);
-            revision = ncConclusionPopup.getRevision() + 1;
-            ncConclusionPopup.setRevision(revision);
         }
-        codeMaintenanceUtilDAO.saveOrUpdateObjects(ncConclusionPopupList);
         return new BaseDTO();
     }
 }
