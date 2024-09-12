@@ -33,6 +33,7 @@ import { NcActionHistoryModule } from "./ncActionHistory/ncActionHistory.module"
 import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
 import { Popup5WhyModule } from "../5WhyPopup/5WhyPopup.module";
 import { TipSfeIncompleteOperationModule } from "../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
+import { TipPopupModule } from "../tipBasicComponents/tip-popup/tip-popup.module";
 
 @NgModule({
     imports: [
@@ -67,6 +68,7 @@ import { TipSfeIncompleteOperationModule } from "../common/tipSfeIncompleteOpera
         NcWorkFlowHoldStatusPromptModule,
         Popup5WhyModule,
         TipSfeIncompleteOperationModule,
+        TipPopupModule,
         UIRouterModule.forChild({
             states: [
                 nonconformanceState

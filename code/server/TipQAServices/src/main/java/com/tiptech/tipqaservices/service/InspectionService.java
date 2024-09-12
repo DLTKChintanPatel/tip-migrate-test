@@ -5620,6 +5620,9 @@ public class InspectionService {
             } else {
                 ipCriteria.setWhoModified(userInfo.getLoginId());
             }
+
+            ipCriteria.setAql(utilService.setDefaultAqlIfNull(ipCriteria.getPlanCode(), ipCriteria.getAql(), ipSetup.getAqlDflt()));
+
             if(request.isIsCreating()){
                 if (ipCriteria.getOperationCode() == null) {
                     ipCriteria.setOperationCode("");    //Not nullable column and legacy also supports the same by populating an empty string
@@ -5956,6 +5959,8 @@ public class InspectionService {
             ipCommonCriteria.setCritDate(now);
             ipCommonCriteria.setWhoModified(userInfo.getLoginId());
 
+            ipCommonCriteria.setAql(utilService.setDefaultAqlIfNull(ipCommonCriteria.getPlanCode(), ipCommonCriteria.getAql(), ipSetup.getAqlDflt()));
+
 //            if (request.isIsCreating()) {
 //                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList());
 //            } else if(request.isIsUpdating()){
@@ -6094,6 +6099,10 @@ public class InspectionService {
         criteria.setCritDate(utilDAO.getCurrentUTCDate());
         criteria.setWhoModified(userInfo.getLoginId());
         criteria.setCritRev(criteria.getCritRev() + 1);
+
+        IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
+
+        criteria.setAql(utilService.setDefaultAqlIfNull(criteria.getPlanCode(), criteria.getAql(), ipSetup.getAqlDflt()));
 
         inspectionDAO.saveIpCriteria(session, criteria);
 

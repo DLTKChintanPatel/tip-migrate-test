@@ -2918,6 +2918,8 @@ import { FindFormIpTypeRequestDTO } from './dto/findFormIpTypeRequestDTO.model';
 import { NcKeyTaskDataResponseDTO } from './dto/NcKeyTaskDataResponseDTO.model';
 import { DmVendorRelValidationRequestDTO } from './dto/dmVendorRelValidationRequestDTO.model';
 import { GDmVendorRelRequestFromSmDTO } from './dto/GDmVendorRelRequestFromSmDTO.model';
+import { TipPopupRequestResponseDTO } from './dto/tipPopupRequestResponseDTO.model';
+import { TipPopupRequestDTO } from './dto/tipPopupRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13538,5 +13540,13 @@ saveOrUpdateAccessControlModule(params) {
 
     validateRiInitialization(params: RICriteriaRequestDTO) {
         return this.doPut<BaseDTO>('ri/validateInitialization', params);
+    }
+
+    saveTipPopupData(params: TipPopupRequestResponseDTO) {
+        return this.doPut<BaseDTO>('saveTipPopupData', params);
+    }
+
+    getTipPopupData(params: TipPopupRequestDTO) {
+        return this.doPut<TipPopupRequestResponseDTO>('getTipPopupData', params);
     }
 }

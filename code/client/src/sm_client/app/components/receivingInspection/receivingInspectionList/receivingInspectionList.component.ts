@@ -28,7 +28,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     templateUrl: './receivingInspectionList.html',
@@ -869,9 +869,23 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         let dataGrid = this.dataGrid.getGridInstance();
         let columns = this.receivingInspectionListService.getListGridColumns(this.vari[0]);
 
+        this.updateCustomColumnNames();
+
         let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.receivingInspectionListData, columns, [ 'RI_TRANSACT_SN' ]);
         additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
+    }
+
+    updateCustomColumnNames(): void {
+        this.domain.receivingInspectionListData[0].additionalFields.forEach(field => {
+            if(field.name == 'CUSTOM1' && this.domain.riSetup && !isNullOrEmptyString(this.domain.riSetup.custom1Label)) {
+                field.displayName = this.domain.riSetup.custom1Label;
+            } else if(field.name == 'CUSTOM2' && this.domain.riSetup && !isNullOrEmptyString(this.domain.riSetup.custom2Label)) {
+                field.displayName = this.domain.riSetup.custom2Label;
+            } else if(field.name == 'CUSTOM3' && this.domain.riSetup && !isNullOrEmptyString(this.domain.riSetup.custom3Label)) {
+                field.displayName = this.domain.riSetup.custom3Label;
+            }
+        })
     }
 
     isSourceInspActive() {

@@ -3463,12 +3463,14 @@ public class DMDocumentDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder();
 
         sql.append("WITH FilteredParts AS (\n");
-        sql.append("    SELECT DISTINCT PART_NUMBER \n");
-        sql.append("    FROM SR_PART_NUMBER_STATUS\n");
+        sql.append("    SELECT DISTINCT pns.PART_NUMBER\n");
+        sql.append("    FROM SR_PART_NUMBER_STATUS pns\n");
+        sql.append("    INNER JOIN SR_VALID_STATUS vs ON vs.SUPPLIER_STATUS = pns.SUPPLIER_STATUS\n");
+        sql.append("        AND vs.BUSINESS_UNIt = pns.BUSINESS_UNIT\n");
         sql.append("    WHERE SUPPLIER_NUMBER = :supplier\n");
-        sql.append("    AND SITE_CODE = :siteCode\n");
-        sql.append("    AND BUSINESS_UNIT = :businessUnit\n");
-        sql.append("    AND SUPPLIER_STATUS <> 'D'\n");
+        sql.append("    AND pns.SITE_CODE = :siteCode\n");
+        sql.append("    AND pns.BUSINESS_UNIT = :businessUnit\n");
+        sql.append("    AND vs.STATUS_CODE <> 'D'\n");
         sql.append(")\n");
         sql.append("SELECT DISTINCT vr.DMSN\n");
         sql.append("FROM G_DM_VENDOR_REL vr\n");
