@@ -327,13 +327,14 @@ import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 
 import javax.imageio.ImageIO;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-import javax.servlet.ServletContext;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.servlet.ServletContext;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -1282,6 +1283,27 @@ public class ReceivingInspectionService {
         dto.setSelectAs("RI_TRANSACT_SN");
         dto.setDisplayKey("RI_TRANSACT_SN");
         selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.CUSTOM1");
+        dto.setSelectAs("CUSTOM1");
+        dto.setDisplayKey("CUSTOM1_LABEL");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.CUSTOM2");
+        dto.setSelectAs("CUSTOM2");
+        dto.setDisplayKey("CUSTOM2_LABEL");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.CUSTOM3");
+        dto.setSelectAs("CUSTOM3");
+        dto.setDisplayKey("CUSTOM3_LABEL");
+        selects.add(i, dto);
     }
 
     private void addShowTraceJoins(QueryOptionsDTO qOptions) {
@@ -2182,6 +2204,18 @@ public class ReceivingInspectionService {
         return !isTraceable && isSourceInsp;
     }
 
+    @Transactional
+    public BaseDTO validateInitialization(RICriteriaRequestDTO req) throws Exception {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+        RiSetup riSetup = riSetupDAO.getSiConfig(session, req.getBusinessUnit());
+        RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
+        GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
+        response.setMessage(validateInitialization(session, riSetup, riRecord, req, itemMaster, false));
+        return response;
+    }
+
     private String validateInitialization(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req, GItemMaster itemMaster, boolean isFromInterface) throws Exception {
         ResultAndMessage resultPair;
         Map<String, String[]> fails = new HashMap();
@@ -2699,15 +2733,6 @@ public class ReceivingInspectionService {
             }
 
             if(req.isInitialize()) {
-                //validate the values passed in
-                if(!"S".equals(riRecord.getInspOrigin()) && !isFromInterface) {
-                    String message = validateInitialization(session, riSetup, riRecord, req, itemMaster, isFromInterface);
-                    if (StringUtils.isNotEmpty(message)) {
-                        response.setMessage(message);
-                        return response;
-                    }
-                }
-
                 //validate the serial numbers passed in
                 if (!"T".equals(req.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn())) {
                     List<String> serialNumbers = getSerialList(req.getSerialList());
@@ -3090,7 +3115,7 @@ public class ReceivingInspectionService {
                 critReq.setPartGroup(itemMaster.getPartGroup());
                 critReq.setCommodity(itemMaster.getCommRefNum());
                 String parentBu = isNullorEmpty(gBusinessUnit.getParentBu())? businessUnit : gBusinessUnit.getParentBu();
-                res = receivingDAO.getInspectionPlanForDefaultCriteria(session, buList, parentBu, riSetup.getIgnorePartRev(), critReq);
+                res.addAll(receivingDAO.getInspectionPlanForDefaultCriteria(session, buList, parentBu, riSetup.getIgnorePartRev(), critReq));
             } else {
                 StringBuilder sb = new StringBuilder(184);
                 if(StringUtils.isNotEmpty(riSetup.getNoCritCmnt1())) {
@@ -4223,10 +4248,8 @@ public class ReceivingInspectionService {
 
         if((!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiProgram())) && !isFromRiMaint) {
             validationType = ValidationType.fromString(riSetup.getProgramValidate());
-            if(!(ValidationType.Lookup.equals(validationType) && isNullorEmpty(rec.getProgramCode()))){
-                resultPair = validationService.validateProgram(session, rec.getProgramCode(), businessUnit, validationType, "F", null, riSetup.getUseProjectToProgram(), rec.getWdsProject());
-                addThisFailure(fails, resultPair, validationType, "programCode", warningsAccepted);
-            }
+            resultPair = validationService.validateProgram(session, rec.getProgramCode(), businessUnit, validationType, "F", null, riSetup.getUseProjectToProgram(), rec.getWdsProject());
+            addThisFailure(fails, resultPair, validationType, "programCode", warningsAccepted);
         }
 
         if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiProj())) {
@@ -4389,7 +4412,7 @@ public class ReceivingInspectionService {
 
         String message = "";
         if (!dto.isValidationNotRequired()) {
-            Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, dto.getUserAcceptedWarnings(), false, false, true);
+            Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, dto.getUserAcceptedWarnings(), false, false, dto.isFromRiMaint());
             if(fails.size() > 0) {
                 String tempMessage = new ObjectMapper().writeValueAsString(fails);
                 message = tempMessage.trim();

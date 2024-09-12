@@ -235,7 +235,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -2023,7 +2023,8 @@ public class TraceableConfigurationListService {
         boolean isUsingDeltekInterface = interfaceService.isMrpTypePresent(null, businessUnit, EnumTypes.MRP_TYPE.DELTEK);
         if (isUsingDeltekInterface && "F".equals(tcmAllocationStatus.getSuppressHostDeAllocation())) {
             inventory.setRemainingContainerQty(inventory.getRemainingContainerQty().subtract(issuedQuantity));
-            tcmInventoryDAO.saveOrUpdate(inventory);
+            inventory.setRevision(inventory.getRevision() + 1);
+            tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
         }
     }
 
