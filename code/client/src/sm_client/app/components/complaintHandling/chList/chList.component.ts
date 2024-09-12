@@ -342,7 +342,6 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             "enabled":  false,
             "pageSize": 10
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         //gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.selection = {

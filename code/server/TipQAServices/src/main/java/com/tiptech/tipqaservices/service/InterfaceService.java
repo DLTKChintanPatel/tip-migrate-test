@@ -321,7 +321,7 @@ public class InterfaceService {
         return interfaceDAO.getInterfaceProfileBu(businessUnit);
     }
     
-    public static Connection getDbConnection(String dbConnUrl, String schemaName, String schemaPassword) throws Exception {
+    public static Connection getDbConnection(String dbType, String dbConnUrl, String schemaName, String schemaPassword) throws Exception {
         Connection conn = null;
         Boolean foundDriver = false;
         try {
@@ -341,6 +341,9 @@ public class InterfaceService {
                 logger.error("Unsupported database. DB Connection Url : " + dbConnUrl);
             }
             if (foundDriver) {
+                if(dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
+                    dbConnUrl = dbConnUrl + ";encrypt=false;";
+                }
                 conn = DriverManager.getConnection(dbConnUrl, schemaName, schemaPassword);
             }
         }
@@ -360,7 +363,7 @@ public class InterfaceService {
         BaseDTO response = new BaseDTO();
         Connection connection = null;
         try {
-            connection = getDbConnection(request.getDbConnUrl(), request.getSchemaName(), request.getSchemaPassword());
+            connection = getDbConnection(request.getDbType(), request.getDbConnUrl(), request.getSchemaName(), request.getSchemaPassword());
             if (connection.isValid(0)) {
                 response.setMessage("Connection Success!");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -387,9 +390,9 @@ public class InterfaceService {
         String errorMesage = null;
         try {
             ResponseEntity<String> restResponse = restService.get(request.getTestUrl());
-            statusCode = restResponse.getStatusCode();
+            statusCode = (HttpStatus) restResponse.getStatusCode();
         } catch (HttpStatusCodeException ex) {
-            statusCode = ex.getStatusCode();
+            statusCode = (HttpStatus)ex.getStatusCode();
         } catch (Exception e) {
             errorMesage = e.getMessage();
         }
@@ -429,10 +432,10 @@ public class InterfaceService {
                 ObjectMapper objectMapper = new ObjectMapper();
                 ObjectNode emptyJsonRequest = objectMapper.createObjectNode();
                 ResponseEntity<String> restResponse = restService.post("/", emptyJsonRequest.toString());
-                statusCode = restResponse.getStatusCode();
+                statusCode = (HttpStatus) restResponse.getStatusCode();
                 responseJson = objectMapper.readTree(restResponse.getBody());
             } catch (HttpStatusCodeException ex) {
-                statusCode = ex.getStatusCode();
+                statusCode = (HttpStatus) ex.getStatusCode();
             } catch (JsonParseException ex) {
                 //If we come here than it means authentication is successful but request is not valid and it is ok
             } catch (IOException ex) {

@@ -152,7 +152,6 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         gridConfig.paging = {
             "pageSize": this.pageSize
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
