@@ -25,7 +25,7 @@ import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMe
 import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { AuditIdentificationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationResponseDTO.model';
 import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
@@ -51,7 +51,6 @@ import { AmApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/a
 import { AuditResultAddRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditResultAddRequestDTO.model';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
-import { ReassignAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/reassignAuditRequestDTO.model';
 import { SavedCriteriaListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/savedCriteriaListRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model';
@@ -175,6 +174,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     clickNo: Function;
     clickYes: Function;
     pfCodeToStatus: Map<string, string>;
+    updatedScoreValue: number;
 
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -268,6 +268,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.selRowKey = {};
         this.selRowData = {};
+        this.updatedScoreValue = null;
 
         this.subscribeToEventQueueService(this.domain, 'AM_RECORD_SAVE', () => {
             this.saveAudit();
@@ -536,7 +537,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             //Need to check this.selectedRows == e.data because onEditingStart start called every row if boolean column exist in grid
-            if (this.gridInstance && (this.selectedRows == e.data)) {
+            if (this.gridInstance && (!isNullOrUndefined(this.selectedRows) && this.selectedRows.amResult.amResultPk == e.data.amResult.amResultPk)) {
                 let rowData = e.data;
                 this.hasRequiredSkill = true;
                 if (rowData.amResult.skillLevel) {
@@ -3196,6 +3197,11 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             this.selRowData.amResult.critCode, "Results", this.domain.amRecord.amsn);
             TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
         }
+    }
+
+    onScoreValueInput(e): void {
+        this.updatedScoreValue = e.component._parsedValue;
+        this.recChanged();
     }
 
     setAuditReadOnlyWhenApproved() {

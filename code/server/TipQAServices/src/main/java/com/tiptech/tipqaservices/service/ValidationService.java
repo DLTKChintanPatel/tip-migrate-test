@@ -616,7 +616,7 @@ public class ValidationService {
     public ResultAndMessage validateFactory(Session session, String aFactory, String aBusinessUnit, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aFactory, aValidationType)) {
+        if(commonValidate(aFactory, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(session, aBusinessUnit);
@@ -661,7 +661,7 @@ public class ValidationService {
     public ResultAndMessage validateLocation(Session session, String aLocation, String aBusinessUnit, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName, String useContractToLocation, String contract) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aLocation, aValidationType)) {
+        if(commonValidate(aLocation, aValidationType)) {
             resultPair.isSuccessful = true;
         } else if(StringUtils.isEmpty(aLocation)) {
             resultPair.isSuccessful = false;
@@ -698,7 +698,7 @@ public class ValidationService {
     public ResultAndMessage validateProgram(Session session, String aProgram, String aBusinessUnit, ValidationType aValidationType, String useContractToProgram, String contract, String useProjectToProgram, String project) throws SQLException {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(aProgram, aValidationType)) {
+        if(commonValidate(aProgram, aValidationType)) {
             resultPair.isSuccessful = true;
         } else if(StringUtils.isEmpty(aProgram)) {
             resultPair.isSuccessful = false;
@@ -1380,7 +1380,7 @@ public class ValidationService {
     public ResultAndMessage validateManufacturer(Session session, String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GManufacturer aRecord;

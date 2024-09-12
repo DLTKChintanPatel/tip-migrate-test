@@ -22,8 +22,6 @@ import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
 import com.tiptech.tipqadatamodel.dto.TimeZoneListDTO;
 import com.tiptech.tipqadatamodel.util.*;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -38,6 +36,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Method;
+import java.math.BigDecimal;
 import java.net.InetAddress;
 import java.net.URL;
 import java.sql.SQLException;
@@ -636,5 +635,16 @@ public class UtilService {
                 return o1.compareTo(o2);
             }
         }
+    }
+
+    public BigDecimal setDefaultAqlIfNull(String planCode, BigDecimal aql, BigDecimal aqlDflt) {
+        if (!"%".equals(planCode) && !"F".equals(planCode) && isNull(aql)) {
+            if (!isNull(aqlDflt)) {
+                return aqlDflt;
+            } else {
+                return BigDecimal.valueOf(0);
+            }
+        }
+        return aql;
     }
 }
