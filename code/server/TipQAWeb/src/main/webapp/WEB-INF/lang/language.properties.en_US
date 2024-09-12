@@ -11996,4 +11996,23 @@ CHD=Chd
 SURF=Surf
 NO_CODE_DEFINED_FOR_POPUP=No %s% Codes have been defined for this Pop Up. Please contact your administrator so that the required fields can be established in the Pop Up Codes maintenance table
 REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP=Not all required Red Bordered fields have been populated for this Pop Up. Please enter required value before continuing to process for NC Letter: %s%
+NC_GENERIC_POPUP_1=NC Pop Up ID 24: Nc Generic Popup(1)
+TEST_PROC_NO=Test Procedure No.
+PARAGRAPH=Paragraph
+ETM=Etm
+REF_DESC=Ref Desc
+DAR_NO=Dar No
+TEST_TECH_STAMP=Test Tech Stamp
+DATE_CODE_OUT=Date Code Out
+DATE_CODE_IN=Date Code In
+SERIAL_NO_IN=Serial No. In
+SERIAL_NO_OUT=Serial No. Out
+OPER_STAMP=Ooperator Stamp
+QUAL_STAMP=Quality Stamp
+PROCEDURE_FAIL=Procedure Fail
+SYMPTOM_CORRECTED=Symptom Corrected
+NEXT_TFR_NO_S=Next TFR No.(s)
+TECH_TEST_STAMP=Tech Test Stamp
+CONF_COAT_RTV_REQ=Conformal Coat and RTV Required
+
 
