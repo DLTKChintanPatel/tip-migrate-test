@@ -130,7 +130,6 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
             "enabled":  false,
             "pageSize": 8
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.selection.mode = this.selectMode;
         gridConfig.selection.showCheckBoxesMode = "none";
         gridConfig.selection.allowSelectAll = false;

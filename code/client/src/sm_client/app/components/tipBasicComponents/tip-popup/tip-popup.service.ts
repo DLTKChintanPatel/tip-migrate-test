@@ -16,15 +16,29 @@ import { ncWdPopup2 } from './popup-list/ncWdPopup2';
 import { ncConclusionPopup } from './popup-list/ncConclusionPopup';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
+import { ncPredispPopup4 } from './popup-list/ncPredispPopup4';
+import { ncPredispPopup1 } from './popup-list/ncPredispPopup1';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TipPopupService {
-    popupViewList: TipPopupUiElement[];
+    popupViewList: TipPopupUiElement[] = [];
 
     constructor(private angularDataService: AngularDataService) {
-        this.popupViewList = [ncCaPopup, ncPredispPopup2, ncPredispPopup7, ncDisPopup3, ncDispopup4, ncWdPopup2, ncConclusionPopup];
+        this.preparePopupViewList();
+    }
+
+    preparePopupViewList(): void {
+        this.popupViewList.push(ncCaPopup);
+        this.popupViewList.push(ncPredispPopup2);
+        this.popupViewList.push(ncPredispPopup7);
+        this.popupViewList.push(ncDisPopup3);
+        this.popupViewList.push(ncDispopup4);
+        this.popupViewList.push(ncWdPopup2);
+        this.popupViewList.push(ncPredispPopup1);
+        this.popupViewList.push(ncPredispPopup4);
+        this.popupViewList.push(ncConclusionPopup);
     }
 
     getTipPopupData(params: TipPopupRequestDTO): Observable<TipPopupRequestResponseDTO> {
