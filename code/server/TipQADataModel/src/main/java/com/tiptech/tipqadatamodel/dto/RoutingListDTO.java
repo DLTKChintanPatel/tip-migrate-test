@@ -57,9 +57,9 @@ public class RoutingListDTO {
      private String partRevision;
     
      public RoutingListDTO(Object[] queryResult) {
-         
-         this.workCenter = (String)queryResult[0];
-        this.workCenterDesc = (String)queryResult[1];
+
+         this.workCenter = queryResult[0].toString();
+        this.workCenterDesc = queryResult[1].toString(); // TODO: Remove Work Center and Work Center Desc from the query result array.
         this.routeCode = (String)queryResult[2];
         this.routeDesc = (String)queryResult[3];
         if(queryResult[4] != null){

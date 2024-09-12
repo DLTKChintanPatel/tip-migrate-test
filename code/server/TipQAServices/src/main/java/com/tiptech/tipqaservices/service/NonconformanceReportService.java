@@ -51,9 +51,12 @@ import com.tiptech.tipqadatamodel.domain.NCLabel;
 import com.tiptech.tipqadatamodel.domain.NcActivityLog;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
+import com.tiptech.tipqadatamodel.domain.NcCaPopup;
 import com.tiptech.tipqadatamodel.domain.NcCostPopup;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
+import com.tiptech.tipqadatamodel.domain.NcDisPopup;
 import com.tiptech.tipqadatamodel.domain.NcHoldRel;
+import com.tiptech.tipqadatamodel.domain.NcPopup;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
@@ -77,9 +80,11 @@ import com.tiptech.tipqadatamodel.dto.LayoutViewDTO;
 import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcAgingRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcCaPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcCauseCaPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcDisPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcHistoryReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
@@ -99,10 +104,15 @@ import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.NcagingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.SubassyComponentPartInfoDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WhyPopUpDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
+import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
@@ -192,6 +202,9 @@ public class NonconformanceReportService {
     
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
+
+    @Autowired
+    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
     
     @Autowired
     DateUtils dateUtils;
@@ -550,7 +563,8 @@ public class NonconformanceReportService {
 
         //NC Create/Predisp data
         ArrayList<NcCreatePreDispPrintDTO> ncPredispData = new ArrayList<>();
-        fillCreatePreDispDataFromUI(ncPredispData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList, ncType.getNcTypePk(), reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable(), ncType);
+        fillCreatePreDispDataFromUI(ncPredispData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList, ncType.getNcTypePk(), reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable(), ncType,
+                request.isIncludePopUpInformation() && "T".equals(ncType.getPrintPrePop()));
          // OT - 39335 - Commented code 
 //        if(ncPredispData.isEmpty()) {
 //            ncProcessReport.setShowCreatePre("F");
@@ -594,7 +608,8 @@ public class NonconformanceReportService {
 
         //NC Cause/Corrective action data
         ArrayList<NcCauseCaPrintDTO> ncCauseCa = new ArrayList<>();
-        fillNcCauseCaFromUI(session, ncCauseCa, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWca()), attachmentList, ncType.getNcTypePk(),  reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable());
+        fillNcCauseCaFromUI(session, ncCauseCa, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWca()), attachmentList, ncType.getNcTypePk(),  reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable()
+        ,request.isIncludePopUpInformation() && "T".equals(ncType.getPrintCaPop()));
          // OT - 39335 - Commented code 
 //        if(("F".equals(ncProcessReport.getShowCauseCa()) && "F".equals(ncProcessReport.getShowBlankWca())) || ncCauseCa.isEmpty()) {
 //            ncProcessReport.setShowCauseCa("F");
@@ -693,6 +708,7 @@ public class NonconformanceReportService {
         parameters.put("ncTaskPlanDataSource", ncTaskPlanDataSource);
 
         parameters.put("nc5WhyPopUpDataSource", nc5WhyPopUpDataSource);
+//        parameters.put("ncCaPopupDataSource", ncCaPopupDataSource);
 
         AcIdsBum acIdsBum = accessConterolDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), request.getBusinessUnit());
         String showPartCostAcIdsBum = acIdsBum != null ?  acIdsBum.getPrintPartCost() : "F";
@@ -1148,7 +1164,8 @@ public class NonconformanceReportService {
         return !isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && customElementResponse.getElements().size() > 0;
     }
     
-    private void fillCreatePreDispDataFromUI(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean suppressAssy, List <Long> attachmentList, long ncTypePk, boolean customerReportable, NcType ncType) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+    private void fillCreatePreDispDataFromUI(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean suppressAssy, List <Long> attachmentList, long ncTypePk, boolean customerReportable, NcType ncType
+    ,boolean shouldIncludePopup) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<Ncline> nclines = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
@@ -1200,7 +1217,7 @@ public class NonconformanceReportService {
             letter.setDefectLocation(formatObjectToString(ncLine.getDefectLocation()));
             // After speaking with Jim modlink is not correct for these fields - RJS 
 //            letter.setParentDocumentModule(ncLine.getModLinkFrom()); 
-//            letter.setParentDocumentSN(ncLine.getModLinkSn().toString()); 
+//            letter.setParentDocumentSN(ncLine.getModLinkSn().toString());
             
             if(printSubAssy) {
                 SubassyComponentPartInfoDTO subAssyInfo = new SubassyComponentPartInfoDTO();
@@ -1296,16 +1313,36 @@ public class NonconformanceReportService {
             if (shouldLoadCustomElement(customElementResponse)) {
                 customElementResponse = customDataCaptureService.getCustomElementsWithoutDrawerElements(customElementResponse, "ncDiscrepancy", "NCDrawerView", ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
                 if(shouldLoadCustomElement(customElementResponse)) {
-                dataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
-                        "ncDiscrepancy", ncLine.getNcLetter(), 0, ncRecord.getBusinessUnit(), attachmentList);
-                letter.setDataSegmentList(dataSegmentList);
+                    dataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
+                            "ncDiscrepancy", ncLine.getNcLetter(), 0, ncRecord.getBusinessUnit(), attachmentList);
+                    letter.setDataSegmentList(dataSegmentList);
+                }
             }
+
+            if(shouldIncludePopup) {
+                TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePrePopup()
+                        ,ncRecord.getNcsn(), ncLine.getNcLetter(), true));
+                addPopupDataToNcLetter(letter, popupData, ncType.getTypePrePopup());
             }
+
             createPreDispData.add(letter);
         }
     }
+
+    private void addPopupDataToNcLetter(NcCreatePreDispPrintDTO letter, TipPopupRequestResponseDTO popupData, long popupId) {
+        if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue()) {
+            letter.setNcPredispPopup2List(popupData.getNcPopupList());
+        } 
+        else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_1.getValue()) {
+            letter.setNcPredispPopup1List(popupData.getNcPopupList());
+        }
+        else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_4.getValue()) {
+            letter.setNcPredispPopup4List(popupData.getNcPopupList());
+        }
+    }
     
-     private void fillNcCauseCaFromUI(Session session, ArrayList<NcCauseCaPrintDTO> createPreDispData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData, List <Long> attachmentList, long ncTypePk, boolean customerReportable) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+     private void fillNcCauseCaFromUI(Session session, ArrayList<NcCauseCaPrintDTO> createPreDispData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData, List <Long> attachmentList, long ncTypePk, boolean customerReportable,
+                                      boolean shouldIncludeNcCaReport) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineC> nclinesCaCo = nonconformanceDAO.getNclinesCaCo(session, ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, ncRecord.getBusinessUnit());
          CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
@@ -1317,7 +1354,7 @@ public class NonconformanceReportService {
             if(selectedLetters != null && !selectedLetters.contains(ncLineC.getNcLetter())) {
                 continue;
             }
-             if(customerReportable) {
+            if(customerReportable) {
                  List<NclineD> dispList = nonconformanceDAO.getNclineDReportable(ncLineC.getNcsn(), ncLineC.getBusinessUnit(), ncLineC.getNcLetter(), "T");
                  if(dispList.size() < 1) {
                      continue;
@@ -1339,6 +1376,19 @@ public class NonconformanceReportService {
                      memoService.getMemoText(session, new MemoRequestDTO("NC", "A", isNull(ncLineC.getCorrectMtsn()) ? 0 : ncLineC.getCorrectMtsn()), ncLineC.getBusinessUnit(), false).getText());
              letter.setDescriptionText1(utilService.removeImageTagFromHtml(descriptionText1));
              letter.setDescriptionText2(utilService.removeImageTagFromHtml(descriptionText2));
+             if(shouldIncludeNcCaReport) {
+                 List<NcCaPopup> ncCaPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue()
+                         ,ncRecord.getNcsn(), ncLineC.getNcLetter(), true)).getNcCaPopupList();
+                 List<NcCaPopupPrintReportDTO> ncCaPopupPrintList = new ArrayList<>();
+                 for (NcCaPopup ncCaPopup : ncCaPopupList) {
+                     NcCaPopupPrintReportDTO ncCaPopupPrint = new NcCaPopupPrintReportDTO();
+                     BeanUtils.copyProperties(ncCaPopup, ncCaPopupPrint, new String[]{"qaSupvrDate", "mfgPurchDate"});
+                     ncCaPopupPrint.setMfgPurchDate(formatDateToString(dateUtils.convertToBuTimeZone(ncCaPopup.getMfgPurchDate(), buTimeZoneId)));
+                     ncCaPopupPrint.setQaSupvrDate(formatDateToString(dateUtils.convertToBuTimeZone(ncCaPopup.getQaSupvrDate(), buTimeZoneId)));
+                     ncCaPopupPrintList.add(ncCaPopupPrint);
+                     letter.setNcCaPopupDataList(ncCaPopupPrintList);
+                 }
+             }
              // attachments
              if (!isNull(ncLineC.getAttachGrpCause()) && (ncLineC.getAttachGrpCause() > 0)) {
                  letter.setAttachmentNames1(reportService.getAttachmentFileNameList(session, ncLineC.getAttachGrpCause(), ncLineC.getBusinessUnit(), "A", "NC"));
@@ -1517,6 +1567,21 @@ public class NonconformanceReportService {
                  letter.setDataSegmentList(dataSegmentList);
              }
              }
+
+             if(includePopup && "T".equals(ncType.getPrintDisPop())) {
+                 List<NcDisPopup> ncDisPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
+                         ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncLineD.getLineNumber())).getNcDisPopupList();
+                 List<NcDisPopupPrintReportDTO> ncDisPopupPrintList = new ArrayList<>();
+                 for (NcDisPopup ncDisPopup : ncDisPopupList) {
+                     NcDisPopupPrintReportDTO ncDisPopupPrint = new NcDisPopupPrintReportDTO();
+                     ncDisPopup.setLetterAndLine(letter.getLetter());
+                     BeanUtils.copyProperties(ncDisPopup, ncDisPopupPrint);
+                     ncDisPopupPrintList.add(ncDisPopupPrint);
+                     letter.setNcDisPopupDataList(ncDisPopupPrintList);
+                 }
+                 letter.setPopupId(ncType.getTypeDisPopup());
+             }
+
 
              if(includePopup && ((ncType.getTypeDisPopup() != null && ncType.getTypeDisPopup() == 67) || (ncType.getTypeClsPopup() != null && ncType.getTypeClsPopup() == 67))) {
                  NcCostPopup ncCostPopupData = ncTracePopupDAO.getNcCostPopupData(ncLineD.getNcsn(), ncLineD.getNcLetter(), ncLineD.getLineNumber(), ncLineD.getBusinessUnit());

@@ -495,6 +495,8 @@ export default class AppComponent extends BaseComponentController implements OnI
             if (data?.message) {
                 this.warningMessage = data.message;
                 showModal("#warningMess");
+            } else {
+                this.userEnabledModulesOrig = lodash.cloneDeep(this.userEnabledModulesCopy);
             }
         });
     }
@@ -522,7 +524,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         if(ldata){
             this.userEnabledModulesOrig = JSON.parse(ldata);
         } else {
-            this.userEnabledModulesOrig = this.userData.clientModuleList as GSetupModule[];
+            this.userEnabledModulesOrig = lodash.cloneDeep(this.userData.clientModuleList as GSetupModule[]);
         }
         this.checkAndUpdateEnabledModulesData();
         this.userEnabledModulesOrig.sort((a, b) => a.name.localeCompare(b.name));
@@ -539,6 +541,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     showEnabledModulesModal() {
+        this.userEnabledModulesCopy = lodash.cloneDeep(this.userEnabledModulesOrig);
         showModal("#enabledModulesModal");
     }
 

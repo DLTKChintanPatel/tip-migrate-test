@@ -12,7 +12,8 @@ import { GDllForms } from 'src/sm_client/app/common/dataservice/domain/gDllForms
 import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
-5
+import { TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
+import {TIP_POPUP_IDS} from "src/sm_client/app/components/common/enums-angular";
 @Component({
 	selector: 'nc-type-setup-popup',
 	templateUrl: './ncTypeSetupPopup.html'
@@ -31,6 +32,11 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         this.popup5WhyComponent.componentSetter(element);
     }
 
+    tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
+    @ViewChild(TipPopupComponent) set tipPopUpInit(element: TipPopupComponent) {
+        this.tipPopupComponent.componentSetter(element);
+    }
+
     constructor(public ncTypeSetupPopupService: NcTypeSetupPopupService, ncTypeSetupDomain: NcTypeSetupDomain, 
         ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
         super("ncTypeSetupPopup", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
@@ -45,9 +51,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         this.popupListforWD = [];
         this.popupListforCA = [];
         this.popupListforCLS = [];
-        this.getPopupListForWPD();
-        this.getPopupListForWD();
-        this.get5WhyPopupList();
+        this.getPopupListForNc();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
@@ -77,82 +81,53 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         }
     }
 
-    getPopupListForWPD() {
+    getPopupListForNc() {
         let params = {
             "businessUnit": this.domain.ncType.businessUnit,
             "module":       "NC",
-            "dllFormSn":    75
+            "dllFormSnList": this.ncTypeSetupPopupService.getNcPopupIds()
         };
         this.ncTypeSetupPopupService.getPopupListData(params).subscribe(data =>{
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.popupListforWPD = data.gDllFormsList || [];
-                this.popupListforWPD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
+                if (data.gDllFormsList) {
+                    data.gDllFormsList.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
+                    this.populatePopupLists(data);
+                }
             }
         });
     }
 
-    get5WhyPopupList() {
-        let params = {
-            "businessUnit": this.domain.ncType.businessUnit,
-            "module":       "NC",
-            "dllFormSn":    84
-        };
-        this.ncTypeSetupPopupService.getPopupListData(params).subscribe(data =>{
-            if (data.message) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                let popup5WhyData = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.dllFormSn === 84)) : [];
-                this.popupListforWPD = this.popupListforWPD.concat(popup5WhyData);
-                this.popupListforWPD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-                this.popupListforCA = this.popupListforCA.concat(data.gDllFormsList ? data.gDllFormsList : []);
-                this.popupListforCA.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-                this.popupListforWD = this.popupListforWD.concat(popup5WhyData);
-                this.popupListforWD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-                this.popupListforCLS = this.popupListforCLS.concat(popup5WhyData);
-                this.popupListforCLS.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-            }
-        });
-    }
-
-    getPopupListForWD() {
-        let params = {
-            "businessUnit": this.domain.ncType.businessUnit,
-            "module":       "NC",
-            "dllFormSn":    67
-        };
-        this.ncTypeSetupPopupService.getPopupListData(params).subscribe(data =>{
-            if (data.message) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.popupListforWD = data.gDllFormsList || [];
-                this.popupListforWD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-                this.popupListforCLS = data.gDllFormsList || [];
-                this.popupListforCLS.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-            }
-        });
+    populatePopupLists(data) {
+        this.popupListforWPD = data.gDllFormsList.filter((rec) => rec.appliesToWpd === 'T' || rec.dllFormSn == 0);
+        this.popupListforCA = data.gDllFormsList.filter((rec) => rec.appliesToWca === 'T' || rec.dllFormSn == 0);
+        this.popupListforWD = data.gDllFormsList.filter((rec) => rec.appliesToDis === 'T' || rec.dllFormSn == 0 || rec.appliesToWd === 'T');
+        this.popupListforCLS = data.gDllFormsList.filter((rec) => rec.appliesToWcl === 'T' || rec.dllFormSn == 0);
     }
 
     popupModified() {
         if (this.domain.ncType && this.domain.ncType.typePrePopup == 0) {
             this.domain.ncType.frcCmpltPrePop = "F";
+            this.domain.ncType.frcCmpltNewPop = "F";
             this.domain.ncType.frcDsplyPrePop = "F";
+            this.domain.ncType.printPrePop = "F";
         }
         if (this.domain.ncType && this.domain.ncType.typeDisPopup == 0) {
             this.domain.ncType.frcCmpltDisPop = "F";
             this.domain.ncType.frcDsplyDisPop = "F";
+            this.domain.ncType.printDisPop = "F";
         }
         if (this.domain.ncType && this.domain.ncType.typeCaPopup == 0) {
             this.domain.ncType.frcCmpltCaPop = "F";
             this.domain.ncType.frcDsplyCaPop = "F";
+            this.domain.ncType.printCaPop = "F";
         }
         if (this.domain.ncType && this.domain.ncType.typeClsPopup == 0) {
             this.domain.ncType.frcCmpltClsPop = "F";
             this.domain.ncType.frcDsplyClsPop = "F";
+            this.domain.ncType.printClsPop = "F";
         }
         this.dataModified();
     }
@@ -193,6 +168,18 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                 }
                 this.fiveWhyPopUpTitle = POP_UP_5_WHY_TITLES.NC_5_WHY_POPUP_TITLE;
                 element.openPopup5Why(params);
+             });
+        } else {
+            this.tipPopupComponent.loadComponent().then((element) => {
+                let params : any = {
+                    popupId: typePopup,
+                    screenIsViewOnly: true,
+                    isPreview:  true,
+                }
+                if (typePopup == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
+                    params.additionalParams = {"modalWidth": "1300px"};
+                }
+                element.openTipPopup(params);
              });
         }
     }
