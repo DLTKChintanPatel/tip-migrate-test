@@ -56,7 +56,7 @@ Begin
 				
 				SET @ObsRecordAlreadyExists = 0;
 				SELECT @ObsRecordAlreadyExists = COUNT(*) FROM DM_AGING WHERE DMSN = @Dmsn AND ACTION_DATE = @DateModified AND BUSINESS_UNIT = @BusinessUnit AND ACTION_BY = @WhoModified AND AFTER_RESP = @WhoResp 
-																			AND AFTER_STAT = 'OBS' AND DOC_REV = @DocRev;
+																			AND BEFORE_STAT = @PreviousDmDocumentHistStatus AND AFTER_STAT = 'OBS' AND DOC_REV = @DocRev;
 				
 				IF (@PreviousDmDocumentHistStatus != 'OBS' AND @ObsRecordAlreadyExists = 0)
 				BEGIN
@@ -65,9 +65,10 @@ Begin
 					
 				
 				  	INSERT INTO DM_AGING (ACTION_BY, ACTION_DATE, AFTER_DEPT, AFTER_RESP, AFTER_STAT, AGING_MTSN, ATTACHMENT_GRP, BEFORE_STAT, BUSINESS_UNIT, DELAY_MIN, DMSN, DOC_REV, PREV_ACTION_DATE)
-								VALUES (@WhoModified, @DateModified, @DeptNumber, @WhoResp, 'OBS', 0, NULL, 'OBS', @BusinessUnit, DATEDIFF(MINUTE, @PrevActionDate, @DateModified), @Dmsn, @DocRev, @PrevActionDate);
+								VALUES (@WhoModified, @DateModified, @DeptNumber, @WhoResp, 'OBS', 0, NULL, @PreviousDmDocumentHistStatus, @BusinessUnit, DATEDIFF(MINUTE, @PrevActionDate, @DateModified), @Dmsn, @DocRev, @PrevActionDate);
 					
 					
+					SET @DmAgingPk = NULL;
 					SELECT TOP 1 @DmAgingPk = DM_AGING_PK FROM DM_AGING WHERE ACTION_DATE > @DateModified AND DMSN = @Dmsn AND BUSINESS_UNIT = @BusinessUnit ORDER BY ACTION_DATE ASC;
 										
 					IF @DmAgingPk IS NOT NULL
