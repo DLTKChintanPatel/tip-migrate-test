@@ -125,7 +125,7 @@ public class SupplierPerformanceRIQualityDAO {
         sql.append("ORDER BY R.RECEIVER_NUM, R.SITE_CODE, R.PART_NUMBER, R.DATE_REC, R.DATE_COMPLETED ");
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameterList("CHILD_BU_LIST", childBusinessUnitList);
         query.setParameterList("BU_MBU_LIST", businessUnitMBUList);

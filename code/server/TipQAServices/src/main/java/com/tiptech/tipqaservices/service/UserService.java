@@ -97,9 +97,8 @@ import java.util.stream.Collectors;
 
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
 import static java.util.Objects.isNull;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import com.tiptech.tipqadatamodel.util.AESUtil;
-
 
 @Service(value = "UserService")
 @Scope("singleton")
