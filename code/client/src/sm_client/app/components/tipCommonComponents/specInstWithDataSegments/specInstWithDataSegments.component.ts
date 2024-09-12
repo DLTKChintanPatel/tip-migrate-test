@@ -32,8 +32,8 @@ export class SpecInstWithDataSegmentsComponent extends BaseComponentController i
     }
 
     ngOnInit() {
-        $log.info("spec inst with data segments, customElementList: " + this.customElementList);
-        this.changeDetectorRef.detectChanges();
+        //$log.info("spec inst with data segments, customElementList: " + this.customElementList);
+       // this.changeDetectorRef.detectChanges();
     }
 
     ngAfterViewInit(): void {

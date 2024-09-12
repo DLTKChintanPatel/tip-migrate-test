@@ -13,6 +13,7 @@ import { TipOperationUpdateFormModule } from "../../../common/tipOperationUpdate
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { NgxSummernoteModule } from 'ngx-summernote';
 import { DxTextBoxModule } from "devextreme-angular";
+import { EditorModule } from '@tinymce/tinymce-angular'
 
 @NgModule({
     imports: [
@@ -27,6 +28,7 @@ import { DxTextBoxModule } from "devextreme-angular";
         GridModule,
         DxTextBoxModule,
         NgxSummernoteModule,
+        EditorModule,
         UIRouterModule.forChild({
             states: [
                 workInstructionSpecificInstructionDataState

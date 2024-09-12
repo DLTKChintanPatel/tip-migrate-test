@@ -11,7 +11,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import lodash from 'lodash';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import angular from 'angular';
-import { addElementsToEditor, addSingleCustomElementToEditor, cleanInstructionEditor, divideHtmlStringIntoSegmentsBySpan, getSummernoteEditorHtmlElement, hideModal, removeDataSegmentElementFromEditor, showModal } from '../../../../utils/htmlComponentUtils';
+import { addElementsToEditor, addSingleCustomElementToEditor, cleanInstructionEditor, divideHtmlStringIntoSegmentsBySpan, getSummernoteEditorHtmlElement, hideModal, removeDataSegmentElementFromEditor, showModal, cleanTinyMCEEditor, getTinyMCEEditorHtmlElement } from '../../../../utils/htmlComponentUtils';
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/GOperation.model";
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
@@ -27,7 +27,7 @@ import { map } from "rxjs/operators";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
-
+import { EditorComponent } from '@tinymce/tinymce-angular';
 
 @Component({
     selector: 'work-instruction-specific-instruction-data',
@@ -89,6 +89,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     customDataCalcGridGenericName: string;
     specificInstructionAuditTrailListGridConfig: any;
     partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds;
+    tinyMceDisabled: boolean;
+    tinyMceLoaded: boolean;
+    tinyMceConfig: any;
 
     @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
     @ViewChild('customDataCalcGridComponent') customDataCalcGridComponent: GridComponent;
@@ -101,6 +104,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     @ViewChild('summernoteElementRef') summernoteElementRef:ElementRef;
     @ViewChild("specificAttachment") specificAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild('tinyMceEditor') tinyMceEditor: EditorComponent;
 
     constructor ( workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, uiRouter : UIRouter, tipSharedService: TipSharedService,
         private renderer : Renderer2, private elementRef: ElementRef) {
@@ -115,6 +119,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         //this.$compile = $compile;
         this.customDataCaptureView = [];
         this.summerNoteConfig = this.getSummerNoteConfig();
+        this.tinyMceConfig = this.configureTinyMce();
+        this.tinyMceLoaded = false;
 
         this.customElementData = {};
         this.buildElementsList = {};
@@ -402,7 +408,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.domain.workInstructions.textEdited = true;
     }
 
-    setSpecificInstructionData() {
+    async setSpecificInstructionData() {
+        await this.checkIfTinyMceLoaded();
         this.visibleAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
         this.specificAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
 
@@ -416,35 +423,43 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 let self = this;
                 setTimeout(() => {
                     if (!this.checkEditOrDeleteSpecificInstruction(self)) {
-                        $('.note-editable').attr('contenteditable', "false");
-                        this.summernoteDisabled = true;
+                        // $('.note-editable').attr('contenteditable', "false");
+                        // this.summernoteDisabled = true;
+                        this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
+                        this.tinyMceEditor.editor.nodeChanged();
                     } else {
-                        $('.note-editable').attr('contenteditable', "true");
-                        $('#summernote').summernote('focus');
-                        $('.note-editable').on('drop', (event) => {
-                            event.preventDefault();
-                        });
-                        this.summernoteDisabled = false;
+                        // $('.note-editable').attr('contenteditable', "true");
+                        // $('#summernote').summernote('focus');
+                        // $('.note-editable').on('drop', (event) => {
+                        //     event.preventDefault();
+                        // });
+                        // this.summernoteDisabled = false;
+                        this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
+                        this.tinyMceEditor.editor.nodeChanged();
                     }
                     this.domain.workInstructions.recordEdited = false;
                 }, 500);
             } else {
                 setTimeout(() => {
-                    $('.note-editable').attr('contenteditable', "true");
-                    $('#summernote').summernote('focus');
-                    $('.note-editable').on('drop', (event) => {
-                        event.preventDefault();
-                    });
-                    this.summernoteDisabled = false;
+                    // $('.note-editable').attr('contenteditable', "true");
+                    // $('#summernote').summernote('focus');
+                    // $('.note-editable').on('drop', (event) => {
+                    //     event.preventDefault();
+                    // });
+                    // this.summernoteDisabled = false;
+                    this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
+                    this.tinyMceEditor.editor.nodeChanged();
                     this.setCustomDataCaptureView();
                 }, 500);
             }
         } else {
-            cleanInstructionEditor(this.elementRef);
-
+            //cleanInstructionEditor(this.elementRef);
+            cleanTinyMCEEditor(this.tinyMceEditor);
             setTimeout(() => {
-                $('.note-editable').attr('contenteditable', "false");
-                this.summernoteDisabled = true;
+                // $('.note-editable').attr('contenteditable', "false");
+                // this.summernoteDisabled = true;
+                this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
+                this.tinyMceEditor.editor.nodeChanged();
             }, 500);
         }
     }
@@ -610,9 +625,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     getFillElements(isAuditTrail) {
         let fillElements: any = [];
         if (!isAuditTrail) {
-            if (document.getElementsByClassName("form-control input-md summernote")[0]) {
-                document.getElementsByClassName("form-control input-md summernote")[0].innerHTML = "";
-            }
+            // if (document.getElementsByClassName("form-control input-md summernote")[0]) {
+            //     document.getElementsByClassName("form-control input-md summernote")[0].innerHTML = "";
+            // }
             fillElements = document.getElementsByClassName("customElement");
         } else {
             let auditTrialModalInstructionDiv = document.getElementById("auditTrialDataSegment");
@@ -638,7 +653,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 customElements = this.customDataCaptureView.filter(element => element.elementId == fillElementId);
             }
             let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
-            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, fillElementId, true, this.angularDataService, this.renderer, this, "workInstructions", "#" + this.summernoteElementRef.nativeElement.id);
+            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, fillElementId, true, this.angularDataService, this.renderer, this, "workInstructions", "#" + this.summernoteElementRef.nativeElement.id, this.tinyMceEditor.editor);
         }
         return html;
     }
@@ -659,8 +674,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             removeDataSegmentElementFromEditor(element.id, this.renderer);
         })
         let parentSummernoteEditorElement = cleanInstructionEditor(this.elementRef);
-
-        addElementsToEditor(parentSummernoteEditorElement, this.customDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions", this.partitionedHtmlStringsAndSpanIds.instructionStringsPartionedBySpan, this.partitionedHtmlStringsAndSpanIds.customElementSpanIds);
+        cleanTinyMCEEditor(this.tinyMceEditor);
+        addElementsToEditor(parentSummernoteEditorElement, this.customDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions", this.partitionedHtmlStringsAndSpanIds.instructionStringsPartionedBySpan, this.partitionedHtmlStringsAndSpanIds.customElementSpanIds, this.tinyMceEditor.editor);
         self.cancelDataModified(isAuditTrail);
     }
 
@@ -1115,7 +1130,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             return;
         }
         let self = this;
-        this.setFocusAtCursorPosition();
+        //this.setFocusAtCursorPosition();
         let newElementToAdd = angular.copy( row[0] );
         if (newElementToAdd.elementType === 'recordAsset') {
             this.processRecordAssetGroupInfo(newElementToAdd);
@@ -1206,7 +1221,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
             }
             let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
-            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions", "#" + this.summernoteElementRef.nativeElement.id);
+            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions", "#" + this.summernoteElementRef.nativeElement.id, this.tinyMceEditor.editor);
             this.domain.workInstructions.recordEdited = true;
             this.domain.workInstructions.textEdited = true;
         //     let htmlCode = '<br><span id="' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
@@ -1993,8 +2008,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             //If the added segment being cleared by backspace instead of clicking the x button at the top
             //then the segment will be removed from spec inst text but will still be in the data capture array
             //therefore checking only in the array will not be enough, need to double check in spec inst text also
-            let elemIdStr = '<span id="' + duplicateElement.elementId + '"';
-            if (!this.domain.workInstructions.specificInstructionsHeaderText.includes(elemIdStr)) {
+            if (!this.checkForDuplicateCustomElement(duplicateElement.elementId.toString())) {
                 this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(duplicateElement), 1);
                 duplicateElement = null;
             }
@@ -2190,11 +2204,11 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             });
     }
 
-    setFocusAtCursorPosition() {
-        $('#summernote').summernote('editor.saveRange');
-        $('#summernote').summernote('editor.restoreRange');
-        $('#summernote').summernote('editor.focus');
-    }
+    // setFocusAtCursorPosition() {
+    //     $('#summernote').summernote('editor.saveRange');
+    //     $('#summernote').summernote('editor.restoreRange');
+    //     $('#summernote').summernote('editor.focus');
+    // }
 
     setAttachmentGrps() {
         if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk == 0 &&
@@ -2234,7 +2248,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     removeDuplicateCustomElement() {
-        let editorElement = getSummernoteEditorHtmlElement(this.elementRef);
+        //let editorElement = getSummernoteEditorHtmlElement(this.elementRef);
+        let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor.editor)
         const idMap = new Map();
         let allElements = editorElement.getElementsByClassName("customElement");
         if (allElements.length > 0) {
@@ -2249,6 +2264,82 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 }
             }
         }
+    }
+
+    checkForDuplicateCustomElement(elementId) {
+        let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor.editor)
+        const idMap = new Map();
+        let allElements = editorElement.getElementsByClassName("customElement");
+        if (allElements.length > 0) {
+            for (let element of allElements) {
+                if (element.id == elementId) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    checkIfTinyMceLoaded(): Promise<boolean> {
+        return new Promise((resolve) => {
+            const check = () => {
+                if (this.tinyMceLoaded) {
+                    resolve(true);
+                } else {
+                    setTimeout(check, 100); // Adjust the interval as needed
+                }
+            };
+            check();
+        });
+    }
+
+    configureTinyMce() {
+        let editorConfig = {
+            license_key: 'gpl',
+            base_url: 'assets/tinymce', // Root for resources
+            suffix: '.min',
+            content_css: [
+                'assets/global/css/tinymceCustom.css',
+                'assets/global/css/bootstrap.css',
+                'assets/global/css/devExTheme.css'
+            ],
+            menubar: false,
+            plugins: [
+                'advlist', 'autolink', 'link', 'image', 'lists', 
+                'searchreplace', 'fullscreen', 'media'
+              ],
+            toolbar: 'styles | bold italic underline strikethrough subscript superscript | fontsize | forecolor | alignleft aligncenter alignright alignjustify | ' +
+                'bullist numlist outdent indent | link image media fullscreen',
+            readonly: 1,
+            setup: (editor) => {
+                editor.on('change', () => {
+                    this.updateSpecificInstructionText();
+                    this.removeDuplicateCustomElement();
+                });
+                editor.on('click', function(e) {
+                    if (e.target.type === 'checkbox') {
+                        setTimeout(() => {
+                            const checkboxElement = e.target;
+                            console.log('Clicked element:', checkboxElement);
+
+                            checkboxElement.checked = !checkboxElement.checked;
+                            checkboxElement.dispatchEvent(new Event('change')); 
+                        }, 300)
+                    }
+                });
+                // editor.on('focus', (editor) => {
+                //     console.log('Editor focused!');
+                //     if (editor.getContent() === '') {
+                //         editor.setContent(''); // This ensures no <p> tag is added
+                //     }
+                // });
+            },
+            init_instance_callback: (editor) => {
+                this.tinyMceLoaded = true;
+            },
+            content_style: 'body { padding: 10px; font-family: "Open Sans", sans-serif;}'
+        };
+        return editorConfig;
     }
 }
 
