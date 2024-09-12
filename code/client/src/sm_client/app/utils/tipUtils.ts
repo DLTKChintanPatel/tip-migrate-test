@@ -1,5 +1,5 @@
 import dxDataGrid from "devextreme/ui/data_grid";
-import { BasicDropdownElement, TipTriStateCheckbox } from "../types/tipBasicTypes";
+import { BasicDropdownElement, TipTriStateCheckbox, TraceableElements } from "../types/tipBasicTypes";
 import {isNullOrEmpty} from "./objectUtils";
 import { AdditionalDmWhereUsedData } from "../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiElement } from "../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
@@ -189,6 +189,16 @@ export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum
         seqSuppNum: seqSuppNum ? seqSuppNum.toString() : null
     };
     return additionalDmWhereUsedData;
+}
+
+
+export function isTraceableElement(element: string): boolean {
+    if (element == TraceableElements.SERIAL_NUMBER || element == TraceableElements.HEAT_CODE || element == TraceableElements.TRACE_CODE
+        || element == TraceableElements.LOT_CODE || element == TraceableElements.DATE_CODE) {
+        return true;
+    }
+
+    return false;
 }
 
 export function convertDateBeforeSavingToDb(params, elementList: TipQaUiElement[]) {

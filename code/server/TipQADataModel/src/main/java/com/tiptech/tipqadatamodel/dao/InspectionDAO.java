@@ -71,18 +71,12 @@ import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Property;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.*;
+import jakarta.persistence.criteria.*;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.text.SimpleDateFormat;
@@ -809,7 +803,7 @@ public class InspectionDAO extends BaseDAO {
             String useDefectLocRel,
             List<String> processCodeList ) {
         StringBuilder sb = new StringBuilder( 1024 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT G_DEFECT_CODES.* " );
         sb.append( " FROM G_DEFECT_CODES  " );
         sb.append( " WHERE BUSINESS_UNIT IN ( :BUSINESS_UNITS )  " );
         sb.append( " AND APPLIES_TO_IP = 'T'  " );
@@ -851,7 +845,7 @@ public class InspectionDAO extends BaseDAO {
 
     public List<GDefectCodes> getSiDefectCodeList ( List<String> businessUnits ) {
         StringBuilder sb = new StringBuilder( 1024 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT G_DEFECT_CODES.* " );
         sb.append( " FROM G_DEFECT_CODES " );
         sb.append( " WHERE BUSINESS_UNIT IN :BUSINESS_UNITS " );
         sb.append( " AND APPLIES_TO_IP = 'T' " );
@@ -1531,7 +1525,7 @@ public class InspectionDAO extends BaseDAO {
 
     public IpSetup getIpSetup ( Session session, String businessUnit ) {
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM IP_SETUP A" );
         sb.append( " WHERE A.IPSETUP_SN = " );
         sb.append( " (SELECT MAX(B.IPSETUP_SN) " );
@@ -1625,7 +1619,7 @@ public class InspectionDAO extends BaseDAO {
 
     public IpType retrieveLatestIpTypeRevision ( String typeCode, String businessUnit ) throws Exception {
         StringBuilder sql = new StringBuilder( 256 );
-        sql.append( " select * " );
+        sql.append( " select A.* " );
         sql.append( " from IP_TYPE A" );
         sql.append( " where TYPE_REV = (select max(TYPE_REV) " );
         sql.append( "                     from IP_TYPE B" );
@@ -1910,7 +1904,7 @@ public class InspectionDAO extends BaseDAO {
 
         StringBuilder sb = new StringBuilder( 1024 );
 
-        sb.append( " SELECT * FROM " );
+        sb.append( " SELECT c.* FROM " );
         sb.append( tableName + " c " );
         switch ( criteriaType ) {
             case "C":
@@ -3178,8 +3172,10 @@ public class InspectionDAO extends BaseDAO {
             }
         }
 
-        logger.debug("queryIpList: " + sql.toString());
+        sql.append(" ORDER BY IP_RECORD.IP_RECORD_PK \n");
 
+        logger.debug("queryIpList: " + sql.toString());
+        
         NativeQuery query = session.createNativeQuery(sql.toString());
         if(limit > 0L) {
             query.setMaxResults(limit);
@@ -3584,7 +3580,7 @@ public class InspectionDAO extends BaseDAO {
 
     public IpNumCustDataCalcHist saveIpNumCustDataCalcHist(IpNumCustDataCalcHist ipNumCustDataCalcHist, String customDataCalc) {
         Session session = sessionFactory.getCurrentSession();
-        Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(customDataCalc);
+        Clob clob = session.getLobHelper().createClob(customDataCalc);
         ipNumCustDataCalcHist.setCustomDataCalc(clob);
         boolean success = saveOrUpdate(ipNumCustDataCalcHist);
         if(success) {
@@ -4192,7 +4188,7 @@ public class InspectionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
 
-        sql.append(" SELECT * \n");
+        sql.append(" SELECT iptc.* \n");
         sql.append(" FROM \n");
         sql.append("    IP_PGRP_TO_CRIT iptc \n");
         sql.append(" LEFT JOIN IP_PGRP_TO_CRIT_EXT iptce ON \n");

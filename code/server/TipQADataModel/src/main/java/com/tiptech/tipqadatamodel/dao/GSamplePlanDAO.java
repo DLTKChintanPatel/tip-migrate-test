@@ -9,19 +9,17 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GSamplePlans;
 import com.tiptech.tipqadatamodel.domain.GSamplePlansExt;
 import org.apache.commons.lang3.StringUtils;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -110,10 +108,10 @@ public class GSamplePlanDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<GSamplePlans> getSamplePlanList(String businessUnit, String planCode, String planName, Long planOrder, String appliesToRi, String appliesToIp) {
+    public List<GSamplePlans> getSamplePlanList(List<String> businessUnitList, String planCode, String planName, Long planOrder, String appliesToRi, String appliesToIp) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(planOrder != null && planOrder != 0){
             conditions.add(new QueryCondition(ConditionType.EQ, "planOrder", planOrder));
         }
@@ -144,7 +142,7 @@ public class GSamplePlanDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<GSamplePlans> getFullSamplePlanList(String businessUnit, String planCode, String planName, Long planOrder, String appliesToRi, String appliesToIp) {
+    public List<GSamplePlans> getFullSamplePlanList(List<String> buList, String businessUnit, String planCode, String planName, Long planOrder, String appliesToRi, String appliesToIp) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder();
         sql.append("(SELECT PLAN_CODE,\n");
@@ -156,7 +154,7 @@ public class GSamplePlanDAO extends BaseDAO{
         sql.append("       TIP_DEFAULT,\n");
         sql.append("       G_SAMPLE_PLANS_PK\n");
         sql.append("  FROM G_SAMPLE_PLANS\n");
-        sql.append(" WHERE (TIP_DEFAULT = 'F') AND (BUSINESS_UNIT = :businessUnit)\n");
+        sql.append(" WHERE (TIP_DEFAULT = 'F') AND (BUSINESS_UNIT IN (:buList))\n");
         if(planOrder != null && planOrder != 0){
             sql.append("   AND PLAN_ORDER = :planOrder\n");
         }
@@ -218,7 +216,8 @@ public class GSamplePlanDAO extends BaseDAO{
         }
         sql.append(") ORDER BY PLAN_ORDER\n");
         NativeQuery query = session.createNativeQuery(sql.toString());
-        
+
+        query.setParameter("buList", buList);
         query.setParameter("businessUnit", businessUnit);
         if(planOrder != null && planOrder != 0){
             query.setParameter("planOrder", planOrder);

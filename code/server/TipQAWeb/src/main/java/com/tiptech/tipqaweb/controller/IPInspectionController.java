@@ -130,10 +130,10 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.http.HttpServletRequest;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
@@ -721,7 +721,7 @@ public class IPInspectionController {
         } catch (Throwable e) {
             response = new IpResultToolUsageHistResponseDTO();
             logger.error(e.getMessage(), e);
-            String message = org.apache.commons.lang.StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            String message = org.apache.commons.lang3.StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
             response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
