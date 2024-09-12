@@ -14,6 +14,8 @@ import { ncDisPopup3 } from './popup-list/ncDisPopup3';
 import { ncDispopup4 } from './popup-list/ncDispopup4';
 import { ncWdPopup2 } from './popup-list/ncWdPopup2';
 import { ncConclusionPopup } from './popup-list/ncConclusionPopup';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -40,6 +42,9 @@ export class TipPopupService {
         popupView.prepareElements(self);
         return popupView;
     }
-       
+
+    getMemoText(request: MemoRequestDTO): Observable<MemoResponseDTO> {
+        return this.angularDataService.getMemo(request).pipe(map(result => result.body));
+    }  
 }
 
