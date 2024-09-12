@@ -12,7 +12,7 @@ public class NcGenericPop8 extends DomainBase {
     private String elctrclElctrcl;
     private String escapeType;
     private String inspectionType;
-    private long ncBarCode;
+    private Long ncBarCode;
     private String observationCode;
     private String pickupNbr;
     private String optional1;
@@ -20,7 +20,7 @@ public class NcGenericPop8 extends DomainBase {
     private String productionOrder;
     private String respForDefect;
     private String respForEscape;
-    private long responsibleQc;
+    private Long responsibleQc;
     private String reworkReq;
     private String shopResp;
 
@@ -112,12 +112,20 @@ public class NcGenericPop8 extends DomainBase {
         this.inspectionType = inspectionType;
     }
 
-    public long getNcBarCode() {
+    public Long getNcBarCode() {
         return ncBarCode;
     }
 
-    public void setNcBarCode(long ncBarCode) {
+    public void setNcBarCode(Long ncBarCode) {
         this.ncBarCode = ncBarCode;
+    }
+
+    public Long getResponsibleQc() {
+        return responsibleQc;
+    }
+
+    public void setResponsibleQc(Long responsibleQc) {
+        this.responsibleQc = responsibleQc;
     }
 
     public String getObservationCode() {
@@ -176,13 +184,6 @@ public class NcGenericPop8 extends DomainBase {
         this.respForEscape = respForEscape;
     }
 
-    public long getResponsibleQc() {
-        return responsibleQc;
-    }
-
-    public void setResponsibleQc(long responsibleQc) {
-        this.responsibleQc = responsibleQc;
-    }
 
     public String getReworkReq() {
         return reworkReq;

@@ -135,6 +135,7 @@
 <div *ngIf="element.elementType == 'tippopupdropdown'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
 		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		<span [hidden]="!element.isRequired" class="required">*</span>
 	</div>
 	<div>
 		<select id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]" class="{{element.cssClass}}" [ngStyle]="element.cssStyle"
@@ -187,5 +188,22 @@
 			(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
 			{{lang[element.displayLabelID] || element.label}}
 		</button>
+	</div>
+</div>
+<div *ngIf="element.elementType == 'tippopupDropdownWithDescription'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
+		<tip-qa-ui-label [element]="element" [lang]="lang" parent-selector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		<span [hidden]="!element.isRequired" class="required">*</span>
+	</div>
+	<div>
+		<select id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="{{element.cssClass}}" [ngStyle]="element.cssStyle"
+			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
+			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+			[disabled]="element.isReadOnly"
+			(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
+			<option *ngFor="let temp of getDropDownList()" [value]="temp[element.codePropertyName]" [hidden]="temp.isItemDeleted">
+				{{((temp[element.codePropertyName] ? temp[element.codePropertyName] : '') + (temp[element.descriptionPropertyName] ?  ' - ' + temp[element.descriptionPropertyName] : ''))}}
+			</option>
+		</select>
 	</div>
 </div>
