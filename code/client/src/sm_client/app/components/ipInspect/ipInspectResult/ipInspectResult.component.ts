@@ -40,7 +40,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { IpTraceableHistoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipTraceableHistoryResponseDTO.model';
 import { MemoTextFindFormComponent, MemoTextFindFormResponse } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { Enums } from '../../common/enums-angular';
+import { Enums, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { INFO_DRILLDOWN_TYPE } from '../../common/enums-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -278,6 +278,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     traceHistoryMemoText: string;
     moduleTypeForStandardRemark: string;
     inspectorRemarkFirstLoad: boolean;
+    acceptedIpTransactPkList: number[];
     memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
     @ViewChild(MemoTextFindFormComponent) set memoTextFindFormInit(element: MemoTextFindFormComponent) {
         this.memoTextFindForm.componentSetter(element);
@@ -370,6 +371,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.faiPartTypes = [ { "id": 'D', "name": this.vari[0].DETAIL }, { "id": 'A', "name": this.vari[0].ASSEMBLY } ];
         this.faiFaiTypes = [ { "id": 'P', "name": this.vari[0].PARTIAL }, { "id": 'F', "name": this.vari[0].FULL } ];
         this.saveFai = false;
+        this.acceptedIpTransactPkList = [];
 
         this.subscribeToEventQueueService(this.domain, 'IP_RECORD_CHANGED', () => {
             this.unlockIP( false );
@@ -1165,11 +1167,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     AcceptAllTraceable () {
         $log.info( "AcceptAllTraceable" );
-        for ( var i = 0;i < this.ipInspectResultGridData.length;i++ ) {
-            if (this.ipInspectResultGridData[i].mrpStatus == "O") {
-                let qty = this.ipInspectResultGridData[i].quantity;
-                this.ipInspectResultGridData[i].mrpStatus = "A";
+        for(let ipInspectResult of this.ipInspectResultGridData) {
+            if (ipInspectResult.mrpStatus == "O") {
+                let qty = ipInspectResult.quantity;
+                ipInspectResult.mrpStatus = "A";
                 this.domain.inspectDetails.ipRec.qtyAccepted += qty;
+                this.acceptedIpTransactPkList.push(ipInspectResult.ipTransactPk);
             }
         }
         this.calculateOpenQuantity();
@@ -1560,10 +1563,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                                     this.modalNo = () => null;
                                     this.continueWithOpenUnlinkedNc();
                                 };
+                                this.modalNo = this.resetTraceableIpQuantitiesAndActionCode;
                                 showModal(this.warningMessageYesNo.nativeElement);
                             } else if (this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
                                 this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_NO_SERIAL.replace( "%1%", openNcnumberumberList );
                                 showModal(this.ipWarningMessageResult.nativeElement);
+                                this.resetTraceableIpQuantitiesAndActionCode();
                             } else {
                                 this.checkOpenNc();
                             }
@@ -1633,11 +1638,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                                         this.modalNo = () => null;
                                         this.continueWithOpenNc();
                                     };
+                                    this.modalNo = this.resetTraceableIpQuantitiesAndActionCode;
                                     showModal(this.warningMessageYesNo.nativeElement);
                                 } else if (this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
                                     this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION.replace( "%1%", ncsnList ).replace( "%2%", serialList );
                                     showModal(this.ipWarningMessageResult.nativeElement);
-
+                                    this.resetTraceableIpQuantitiesAndActionCode();
                                 } else {
                                     this.inspectionCompletion();
                                 }
@@ -1680,6 +1686,10 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     let warningMessage = this.vari[0].ONE_OR_MORE_OPEN_NC_EXIST_IN_INSPECTION;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
+            } else {
+                let warningMessage = this.getVariMessage("CANNOT_CLOSE_IP_AS_QTY_NC_IS_GREATER_THAN_ZERO");
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
+                this.resetTraceableIpQuantitiesAndActionCode();
             }
         });
     }
@@ -4205,5 +4215,17 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         dmAttachmentBarComponent.settings.attachmentGrp = this.inspectionData.ipRec.attachmentGrp;
         dmAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow.partNumber, null, "Inspector Remarks", this.domain.ipSelectRow.ipsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
+    }
+
+    resetTraceableIpQuantitiesAndActionCode(): void {
+        let currentOpenQuantity: number = 0;
+        this.ipInspectResultGridData.forEach(item => {
+            if(this.acceptedIpTransactPkList.includes(item.ipTransactPk)) {
+                item.mrpStatus = 'O';
+                currentOpenQuantity = currentOpenQuantity + item.quantity;
+                this.domain.inspectDetails.ipRec.qtyAccepted -= item.quantity;
+            }
+        });
+        this.calculateOpenQuantity();
     }
 }

@@ -65,7 +65,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         try{
             if(!isNullorEmpty(lData)){
                 //Blob blob = new javax.sql.rowset.serial.SerialBlob(lData);
-                Blob blob = org.hibernate.Hibernate.getLobCreator(session).createBlob(lData.getBytes(Charset.forName("UTF-8")));
+                Blob blob = session.getLobHelper().createBlob(lData.getBytes(Charset.forName("UTF-8")));
                 businessUnitObj.setReportHeaderImage(blob);
             }
             if(businessUnitObj.getNcTransType() == null || businessUnitObj.getNcTransType().isEmpty()) {
@@ -2276,7 +2276,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
     
     private GAgents getAgentSettings(Session session, String businessUnit, String serviceType, String interfaceType, String agentType){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * FROM G_AGENTS WHERE BUSINESS_UNIT = :businessUnit AND SERVICE_TYPE = :serviceType \n" +
+        sql.append(" SELECT G_AGENTS.* FROM G_AGENTS WHERE BUSINESS_UNIT = :businessUnit AND SERVICE_TYPE = :serviceType \n" +
                     "AND INTERFACE_TYPE = :interfaceType and AGENT_TYPE = :agentType");          
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
@@ -2290,7 +2290,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
     
     private GAgentServers getAgentServer(Session session, String serverName){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * FROM G_AGENT_SERVERS WHERE AGENT_SERVER = :serverName ");          
+        sql.append(" SELECT G_AGENT_SERVERS.* FROM G_AGENT_SERVERS WHERE AGENT_SERVER = :serverName ");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("serverName", serverName);
         query.addEntity(GAgentServers.class);

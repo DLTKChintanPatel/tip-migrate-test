@@ -277,7 +277,7 @@ import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.awt.image.BufferedImage;
@@ -3653,6 +3653,27 @@ public class InspectionService {
                 writeWoUpdates = true;
             }
 
+            BigDecimal scrapSerialCount = BigDecimal.ZERO;
+            if(isSerializedInspection) {
+                IPWorkOrderSerialListRequestDTO serialListRequestDTO = new IPWorkOrderSerialListRequestDTO();
+                serialListRequestDTO.setWorkOrder(ipRecord.getWorkOrder());
+                serialListRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
+                serialListRequestDTO.setPartNumber(ipRecord.getPartNumber());
+                serialListRequestDTO.setOperationCode(ipRecord.getOperationCode());
+                serialListRequestDTO.setStepOrder(ipRecord.getStepOrder());
+                serialListRequestDTO.setStepOrderSub(ipRecord.getStepOrderSub());
+                serialListRequestDTO.setReinspect(ipRecord.getReinspect());
+                serialListRequestDTO.setIsFromSFE(req.isFromSFE());
+                SerialMapDTO serialMapDTO = getWorkOrderSerialList(serialListRequestDTO);
+                if(!isNull(serialMapDTO) && !serialMapDTO.getSerialList().isEmpty()) {
+                    for (Map.Entry<String, Boolean> entry : serialMapDTO.getSerialList().entrySet()) {
+                        if (entry.getValue()) {
+                            scrapSerialCount = scrapSerialCount.add(BigDecimal.ONE);
+                        }
+                    }
+                }
+            }
+
             if ( writeWoUpdates && (!inspectionQtyToAddOrRemove.equals( BigDecimal.ZERO ) || !inspectionQtyToScrap.equals( BigDecimal.ZERO )
                     || !acceptedMrbQty.equals(BigDecimal.ZERO) || !ncrQtyToReduce.equals(BigDecimal.ZERO))) {
                 String wocvMsg = inspectionUtilService.updateWOAndWOOperationStepRecords(ipRecord.getWorkOrder(),
@@ -3669,7 +3690,8 @@ public class InspectionService {
                         acceptedMrbQty,
                         ncrQtyToReduce,
                         donotExceedWoQty,
-                        isFromInterface); //In Proficy's case, we are sending accepted quantity alone
+                        isFromInterface,
+                        scrapSerialCount); //In Proficy's case, we are sending accepted quantity alone
                 response.setWoCloseVerificationMsg(wocvMsg);
                 // Reverting the state of IP - if WOCV fails for an SFE Inspection Step
                 boolean isFromSFE = true;
@@ -5598,6 +5620,9 @@ public class InspectionService {
             } else {
                 ipCriteria.setWhoModified(userInfo.getLoginId());
             }
+
+            ipCriteria.setAql(utilService.setDefaultAqlIfNull(ipCriteria.getPlanCode(), ipCriteria.getAql(), ipSetup.getAqlDflt()));
+
             if(request.isIsCreating()){
                 if (ipCriteria.getOperationCode() == null) {
                     ipCriteria.setOperationCode("");    //Not nullable column and legacy also supports the same by populating an empty string
@@ -5934,6 +5959,8 @@ public class InspectionService {
             ipCommonCriteria.setCritDate(now);
             ipCommonCriteria.setWhoModified(userInfo.getLoginId());
 
+            ipCommonCriteria.setAql(utilService.setDefaultAqlIfNull(ipCommonCriteria.getPlanCode(), ipCommonCriteria.getAql(), ipSetup.getAqlDflt()));
+
 //            if (request.isIsCreating()) {
 //                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList());
 //            } else if(request.isIsUpdating()){
@@ -6072,6 +6099,10 @@ public class InspectionService {
         criteria.setCritDate(utilDAO.getCurrentUTCDate());
         criteria.setWhoModified(userInfo.getLoginId());
         criteria.setCritRev(criteria.getCritRev() + 1);
+
+        IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
+
+        criteria.setAql(utilService.setDefaultAqlIfNull(criteria.getPlanCode(), criteria.getAql(), ipSetup.getAqlDflt()));
 
         inspectionDAO.saveIpCriteria(session, criteria);
 
@@ -7572,6 +7603,8 @@ public class InspectionService {
                         }
                         gWorkOrders.setRouteRev(gWorkOrders.getRouteRev() + 1);
                         gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision()+1L);
+                        gWorkOrders.setWhoModifiedRouting(userInfo.getLoginId());
+                        gWorkOrders.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
                         workOrderDAO.saveGWorkOrders(gWorkOrders);
                     }
                     gWorkOrderOperationSteps.setDateModifiedStep(curDate);
