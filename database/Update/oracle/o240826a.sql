@@ -55,7 +55,7 @@ BEGIN
 		   
 		    ObsRecordAlreadyExists := 0;
 			SELECT COUNT(*) INTO ObsRecordAlreadyExists FROM DM_AGING WHERE DMSN = DmsnHIST AND ACTION_DATE = DateModified AND BUSINESS_UNIT = BusinessUnit AND ACTION_BY = WhoModified AND AFTER_RESP = WhoResp 
-																			AND AFTER_STAT = 'OBS' AND DOC_REV = DocRev;
+																			AND BEFORE_STAT = PreviousDmDocumentHistStatus AND AFTER_STAT = 'OBS' AND DOC_REV = DocRev;
 				
 				IF (PreviousDmDocumentHistStatus != 'OBS' AND ObsRecordAlreadyExists = 0) THEN
 				
@@ -63,7 +63,7 @@ BEGIN
 					
 					
 				  	INSERT INTO DM_AGING (ACTION_BY, ACTION_DATE, AFTER_DEPT, AFTER_RESP, AFTER_STAT, AGING_MTSN, ATTACHMENT_GRP, BEFORE_STAT, BUSINESS_UNIT, DELAY_MIN, DMSN, DOC_REV, PREV_ACTION_DATE)
-								VALUES (WhoModified, DateModified, DeptNumber, WhoResp, 'OBS', 0, NULL, 'OBS', BusinessUnit, ((DateModified - PrevActionDate) * 24 * 60), DmsnHIST, DocRev, PrevActionDate);
+								VALUES (WhoModified, DateModified, DeptNumber, WhoResp, 'OBS', 0, NULL, PreviousDmDocumentHistStatus, BusinessUnit, ((DateModified - PrevActionDate) * 24 * 60), DmsnHIST, DocRev, PrevActionDate);
 					
 					
 					RowExists := 0;
