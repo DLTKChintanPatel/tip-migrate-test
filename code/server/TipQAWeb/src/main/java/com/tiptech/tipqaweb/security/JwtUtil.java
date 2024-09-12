@@ -13,6 +13,7 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.SignatureException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Component;
@@ -32,7 +33,7 @@ public class JwtUtil {
     public JwtUser parseToken(String token) {
         try {
             Claims body = Jwts.parser()
-                    .setSigningKey(PropertyUtil.getSystemPropertiesValue("JWT_SECRET"))
+                    .setSigningKey(PropertyUtil.getSystemPropertiesValue("JWT_SECRET")).build()
                     .parseClaimsJws(token)
                     .getBody();
 
@@ -58,15 +59,18 @@ public class JwtUtil {
      * @return the JWT token
      */
     public String generateToken(JwtUser u) {
-        Claims claims = Jwts.claims().setSubject(u.getLoginId());
+          Claims claims =  Jwts.claims().subject(u.getLoginId()).build();
 //        claims.setExpiration(new Date());
 //        claims.put("userId", u.getId() + "");
 //        claims.put("role", u.getRole());
 
-        return Jwts.builder()
+        String jwt = Jwts.builder()
                 .setClaims(claims)
                 .setExpiration(u.getExpirationDate())
                 .signWith(SignatureAlgorithm.HS256, PropertyUtil.getSystemPropertiesValue("JWT_SECRET"))
                 .compact();
+
+
+        return jwt;
     }
 }

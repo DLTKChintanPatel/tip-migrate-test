@@ -784,6 +784,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
         this.disableSupplierField = false;
         this.supplier = supplier[0].supplierNumber;
+        this.updateSiteCode();
     }
 
     poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent) {
