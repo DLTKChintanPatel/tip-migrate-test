@@ -37,7 +37,7 @@ import { SfeTipQaUiElement } from '../../../shopFloorExecution/shopFloorExecutio
 import { ncTypeSetupDefectCodeRelationState } from '../../../nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.state';
 import { SpecificInstructionListService } from '../specificInstructionList/specificInstructionList.service';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { EditorComponent, TINYMCE_SCRIPT_SRC } from '@tinymce/tinymce-angular';
+import { EditorComponent } from '@tinymce/tinymce-angular';
 
 @Component({
 	selector: 'specific-instruction-details',
@@ -119,6 +119,8 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds;
     tinyMceDisabled: boolean;
     tinyMceLoaded: boolean;
+    tinyMceContent: string;
+    tinyMceContentEdited: boolean;
     @ViewChild('visibleAttachement') visibleAttachement: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAttachment') specificInstructionAttachment: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
@@ -150,7 +152,6 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     @ViewChild(NgxSummernoteDirective, {read: ViewContainerRef}) summerNoteRef: ViewContainerRef;
     @ViewChild(NgxSummernoteDirective, { static: false }) summernote: NgxSummernoteDirective;
     @ViewChild('tinyMceEditor') tinyMceEditor: EditorComponent;
-    @ViewChild('tinyMceEditor', { static: false }) tinyMceEditorRef: ElementRef;
 
 
     // @ViewChild('visibleAttachment') visibleAttachmentComponent: TipAttachmentBarComponent;
@@ -188,6 +189,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.tinyMceConfig = this.configureTinyMce();
         this.tinyMceLoaded = false;
+        this.tinyMceContent = '';
+        this.tinyMceContentEdited = false;
 
         if (this.displaySpecInstHeader == null) {
             this.displaySpecInstHeader = true;
@@ -520,6 +523,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             cleanTinyMCEEditor(this.tinyMceEditor);
                
         }
+        this.tinyMceContentEdited = false;
+        this.tinyMceContent = this.tinyMceEditor.editor.getContent();
     }
 
     cancelChanges () {
@@ -532,6 +537,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         if (this.isInMfgPlanSpecificInstruction()) {
             this.displaySpecInstHeader = false;
         }
+        this.tinyMceContentEdited = false;
+        this.tinyMceContent = this.tinyMceEditor.editor.getContent();
     }
 
     toggleSpecInstHeader() {
@@ -578,6 +585,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         await this.checkIfTinyMceLoaded();
         this.checkForEditable();
         this.loadSpecificInstrucion();
+        this.tinyMceContentEdited = false;
+        this.tinyMceContent = this.tinyMceEditor.editor.getContent();
     }
 
     getDefaultEmptySpecificInstructionRecord() {
@@ -1085,6 +1094,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.isSpecificInstructionCommentUpdated = false;
                         this.domain.cancelDataModified(this);
                         this.updateDmWhereUsedList();
+                        this.tinyMceContentEdited = false;
+                        this.tinyMceContent = this.tinyMceEditor.editor.getContent();
                     }
                 } );
             }
@@ -1490,17 +1501,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         let parentSummernoteEditorElement = cleanInstructionEditor(this.elementRef);
         cleanTinyMCEEditor(this.tinyMceEditor);
-        let tinyMceEditorElem;
-        if (this.tinyMceEditor && this.tinyMceEditor.editor) {
-            tinyMceEditorElem = this.tinyMceEditor.editor;
-            //tinyMceEditorElem.setContent('<span>some</span>');
-            //tinyMceEditorElem.focus(); // Focus on the editor
-           // tinyMceEditorElem.selection.setCursorLocation(0, 0); // Set cursor to start
-        } else {
-            tinyMceEditorElem = null;
-        }
-        //this.tinyMceEditorRef.nativeElement.value = '';
-        addElementsToEditor(parentSummernoteEditorElement, this.customDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions", this.partitionedHtmlStringsAndSpanIds.instructionStringsPartionedBySpan, this.partitionedHtmlStringsAndSpanIds.customElementSpanIds, tinyMceEditorElem);
+        addElementsToEditor(parentSummernoteEditorElement, this.customDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions", this.partitionedHtmlStringsAndSpanIds.instructionStringsPartionedBySpan, this.partitionedHtmlStringsAndSpanIds.customElementSpanIds, this.tinyMceEditor.editor);
         
         this.domain.cancelDataModified(this);
     }
@@ -1787,14 +1788,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
             }
             let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
-            let tinyMceEditorElem;
-            if (this.tinyMceEditor && this.tinyMceEditor.editor) {
-                tinyMceEditorElem = this.tinyMceEditor.editor;
-                //tinyMceEditorElem.execCommand('mceInsertContent', false, '<span id="611" class="customElement" contenteditable="false"></span>');
-            } else {
-                tinyMceEditorElem = null;
-            }
-            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "specificInstructions", "#", tinyMceEditorElem);
+            addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "specificInstructions", "#", this.tinyMceEditor.editor);
             this.isSpecificInstructionCommentUpdated = true;
         } else {
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
@@ -2596,7 +2590,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     removeDuplicateCustomElement() {
         //let editorElement = getSummernoteEditorHtmlElement(this.elementRef);
-        let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor.editor)
+        let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor.editor);
         const idMap = new Map();
         let allElements = editorElement.getElementsByClassName("customElement");
         if (allElements.length > 0) {
@@ -2633,6 +2627,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             base_url: 'assets/tinymce', // Root for resources
             suffix: '.min',
             content_css: [
+                'assets/global/css/tinymceCustom.css',
                 'assets/global/css/bootstrap.css',
                 'assets/global/css/devExTheme.css'
             ],
@@ -2643,33 +2638,43 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
               ],
             toolbar: 'styles | bold italic underline strikethrough subscript superscript | fontsize | forecolor | alignleft aligncenter alignright alignjustify | ' +
                 'bullist numlist outdent indent | link image media fullscreen',
+            auto_focus: false,
             setup: (editor) => {
-                editor.on('change', () => {
-                    this.updateSpecificInstructionText();
-                    this.removeDuplicateCustomElement();
+                editor.on('change', (event) => {
+                    if (this.tinyMceContentEdited) {
+                        this.removeDuplicateCustomElement();
+                    } else {
+                        let editorContent = this.tinyMceEditor.editor.getContent();
+                        if (this.tinyMceContent != editorContent) {
+                            this.updateSpecificInstructionText();
+                            this.removeDuplicateCustomElement();
+                            this.tinyMceContentEdited = true;
+                        }
+                    }
                 });
-                editor.on('click', function(e) {
-                    if (e.target.type === 'checkbox') {
+                editor.on('click', (event) => {
+                    if (event.target.type === 'checkbox') {
                         setTimeout(() => {
-                            const checkboxElement = e.target;
+                            const checkboxElement = event.target;
                             console.log('Clicked element:', checkboxElement);
 
                             checkboxElement.checked = !checkboxElement.checked;
-                            checkboxElement.dispatchEvent(new Event('change')); 
-                        }, 300)
+                            checkboxElement.dispatchEvent(new Event('change'));
+                        }, 300);
+                        this.updateSpecificInstructionText();
                     }
                 });
-                // editor.on('focus', (editor) => {
-                //     console.log('Editor focused!');
-                //     if (editor.getContent() === '') {
-                //         editor.setContent(''); // This ensures no <p> tag is added
-                //     }
-                // });
+                editor.on('focus', (editor) => {
+                    console.log('Editor focused!');
+                    // if (editor.getContent() === '') {
+                    //     editor.setContent(''); // This ensures no <p> tag is added
+                    // }
+                });
             },
             init_instance_callback: (editor) => {
                 this.tinyMceLoaded = true;
             },
-            content_style: 'body { padding: 10px; }'
+            content_style: 'body { padding: 10px; font-family: "Open Sans", sans-serif;}'
         };
         return editorConfig;
     }
