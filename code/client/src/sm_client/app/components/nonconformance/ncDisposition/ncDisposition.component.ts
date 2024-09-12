@@ -339,6 +339,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     splittedWarningMsgs: string[];
     prevClsAttachGrp: number;
     ncLineItemCauseCodesList: GCauseCodesExtended[];
+    isNcNewLineAdded: boolean; 
     
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -3065,7 +3066,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.userClickedOkayForNcInvestWarning = [];
         if (!isNullOrEmpty(this.ncData.nclinesD) && index != this.currentLetterScope.currentNumber && index >= 0 && index < this.ncData.nclinesD.length) {
             // No need to hit the server if we can't edit the data
-            if (this.isStatusViewOnly) {
+            if (this.isStatusViewOnly || this.isNcNewLineAdded) {
                 this.ncLineItem = this.getNCLineDisposition(index);
                 this.populateCodes();
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
@@ -3075,6 +3076,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.getAllocatedBasedOnLetter();
                 this.getChildNc();
                 this.updateViews();
+                this.isNcNewLineAdded = false;
             } else {
                 this.saveData(false, true, autoDisplayPopup).then(() => {
                     this.ncLineItem = this.getNCLineDisposition(index);
@@ -3114,6 +3116,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     clickAdd(): void {
         $log.info('clickAdd');
+        this.isNcNewLineAdded = true;
         if (this.letterList.length > 1) {
             showModal('#letterSelect');
         } else {
