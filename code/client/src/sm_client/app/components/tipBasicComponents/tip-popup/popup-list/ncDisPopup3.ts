@@ -18,7 +18,7 @@ export const ncDisPopup3: TipPopupUiElement = {
                 "isReadOnly":           true,
                 "dataSource":           self.currentPopupData,
                 "dataSourceName":       "currentPopupData",
-                "bindValue":            "ncLetter",
+                "bindValue":            "letterAndLine",
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
                 "cssClassLabel":        "col-sm-1",
