@@ -16,6 +16,7 @@ import { ncPredispPopup1 } from './popup-list/ncPredispPopup1';
 import { MESSAGE_DIALOG_BOX, TIP_POPUP_IDS } from '../../common/enums-angular';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import lodash from 'lodash';
+import { ncDisPopup1 } from './popup-list/ncDisPopup1';
 
 @Injectable({
   providedIn: 'root',
@@ -24,7 +25,16 @@ export class TipPopupService {
     popupViewList: TipPopupUiElement[];
 
     constructor(private angularDataService: AngularDataService) {
-        this.popupViewList = [ncCaPopup, ncPredispPopup2, ncPredispPopup7, ncDisPopup3, ncDispopup4, ncWdPopup2, ncPredispPopup1, ncPredispPopup4];
+        this.popupViewList = [];
+        this.popupViewList.push(ncCaPopup);
+        this.popupViewList.push(ncPredispPopup2);
+        this.popupViewList.push(ncPredispPopup7);
+        this.popupViewList.push(ncDisPopup3);
+        this.popupViewList.push(ncDispopup4);
+        this.popupViewList.push(ncWdPopup2);
+        this.popupViewList.push(ncPredispPopup1);
+        this.popupViewList.push(ncPredispPopup4);
+        this.popupViewList.push(ncDisPopup1);
     }
 
     getTipPopupData(params: TipPopupRequestDTO) {
