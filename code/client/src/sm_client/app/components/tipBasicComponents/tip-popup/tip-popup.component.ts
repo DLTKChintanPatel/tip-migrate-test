@@ -106,7 +106,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             moduleType: this.moduleType,
         };
         let params = lodash.cloneDeep(this.currentPopupData);
-        popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, this.currentPopupInfo.elements)];
         let popupElements = this.extractSubElements(this.currentPopupInfo.elements);
         popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, popupElements)];
         return popupParams;
@@ -153,13 +152,12 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     openTipPopup(params: {popupId: number, screenIsViewOnly: boolean, letter?: string,
-    record?: any, lineItem?: any, isPreview?: boolean, isRequired?: boolean, additionalParams?, moduleSn?: number, lineNumber?: number}) {
+    record?: any, isPreview?: boolean, isRequired?: boolean, additionalParams?, moduleSn?: number, lineNumber?: number}) {
         this.popupId = params.popupId;
         this.moduleSn = params.moduleSn;
         this.screenIsViewOnly = params.screenIsViewOnly;
         this.letter = params.letter ? params.letter.charAt(0) : null;
         this.record = params.record;
-        this.lineItem = params.lineItem;
         this.letterOrd = params.letter ? params.letter.charCodeAt(0) : 0;
         this.isPreview = params.isPreview;
         this.isRequired = params.isRequired;
