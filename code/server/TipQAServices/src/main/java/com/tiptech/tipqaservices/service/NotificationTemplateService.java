@@ -318,6 +318,8 @@ public class NotificationTemplateService {
     public GEmailMsgWeb createEmailMsgWeb(GNotificationTemplate template, String recipient, String rtype,
                                           String primaryLogins, String ccLogins, String email1, String email2,
                                           String cc1, String cc2, Date today, boolean escalation) {
+        template.setContentText(replaceNonBreakingSpaces(template.getContentText()));
+
         GEmailMsgWeb emailMsg = new GEmailMsgWeb();
         if(recipient.length() > 30) {
             recipient = recipient.substring(0, 27) + "...";
@@ -351,6 +353,8 @@ public class NotificationTemplateService {
 
     public GEmailMsgWeb createEmailMsgWeb(GNotificationTemplate template, AcIds toUser, List<String> emailAddresses,
                                           Date today, boolean escalation) {
+        template.setContentText(replaceNonBreakingSpaces(template.getContentText()));
+
         GEmailMsgWeb emailMsg = new GEmailMsgWeb();
         emailMsg.setRecipientCode(toUser.getLoginid());
         emailMsg.setRecipientType("U");
@@ -6305,5 +6309,10 @@ public class NotificationTemplateService {
             emailMsg.setFromEmail(template.getFromEmail());
         }
         emailMsgWebDAO.insertEmailMsgWebRecord(emailMsg);
+    }
+
+    public String replaceNonBreakingSpaces(String contentText) {
+        contentText = contentText.replaceAll("\u00A0", " ");
+        return contentText;
     }
 }
