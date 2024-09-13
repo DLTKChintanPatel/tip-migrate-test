@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Hibernate;
+import org.hibernate.engine.jdbc.ClobProxy;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.query.Query;
 import org.hibernate.Session;
@@ -26,9 +27,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -164,8 +165,7 @@ public class GDashboardChartDAO extends BaseDAO {
         dataMap.put("yAxisField", request.getyAxisColumn());
         try {
             dashboardChart.setChart(
-                    Hibernate.getLobCreator(session)
-                            .createClob(new ObjectMapper().writeValueAsString(dataMap)));
+                    ClobProxy.generateProxy(new ObjectMapper().writeValueAsString(dataMap)));
         } catch (Exception e) {
             LOGGER.error("Eror creating chart clob", e);
         }

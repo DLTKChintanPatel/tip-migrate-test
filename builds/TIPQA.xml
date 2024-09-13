@@ -2157,7 +2157,7 @@ saml.keystore.alias.password = ${aliasPassword}
 		factory="com.tiptech.tipqadatamodel.util.EncryptedDataSourceFactory"
 		type="javax.sql.DataSource"
 		driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver"
-		url="jdbc:${dbType}://${dbServer}${instanceName}${mssqlPort};databaseName=${dbName}"
+		url="jdbc:${dbType}://${dbServer}${instanceName}${mssqlPort};databaseName=${dbName};encrypt=false;"
 		username="${dbUsername}"
 		password="${dbPassword}"
 		maxTotal="500"
@@ -2350,8 +2350,8 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             <substitutionList>
                 <substitution>
                     <pattern>port="8080" protocol="HTTP/1.1"</pattern>
-                    <value>port="${sslPort}" protocol="com.tiptech.cryptoutility.CustomHttp11NioProtocol" maxThreads="150" SSLEnabled="true" scheme="https" secure="true" clientAuth="false" sslProtocol="TLS" keystoreFile="${sslKeyStorePath}" keystoreType="${keystoreType}" keystorePass="${keyStorePassword}" 
-					sslEnabledProtocols="TLSv1.2" ciphers="TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_256_GCM_SHA384, TLS_AES_256_GCM_SHA384, TLS_AES_128_GCM_SHA256"</value>
+                    <value>port="${sslPort}" protocol="org.apache.coyote.http11.Http11NioProtocol" sslImplementationName="com.tiptech.cryptoutility.CustomOpenSSLImplementation" maxThreads="150" scheme="https" secure="true" clientAuth="false" SSLEnabled="true"
+					sslEnabledProtocols="TLSv1.2"</value>
                 </substitution>
                 <substitution>
                     <pattern>connectionTimeout="20000"</pattern>
@@ -2360,6 +2360,14 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 <substitution>
                     <pattern>redirectPort="8443"</pattern>
                     <value></value>
+                </substitution>
+                   <substitution>
+                    <pattern>&lt;SSLHostConfig/&gt;</pattern>
+                    <value>&lt;SSLHostConfig  ciphers="TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_256_GCM_SHA384, TLS_AES_256_GCM_SHA384, TLS_AES_128_GCM_SHA256" sslProtocol="TLS" &gt; &lt;Certificate
+                        certificateKeystoreFile="${sslKeyStorePath}"
+                        certificateKeystorePassword="${keyStorePassword}"
+                        certificateKeystoreType="${keystoreType}"
+                 /&gt;&lt;/SSLHostConfig&gt; </value>
                 </substitution>
             </substitutionList>
         </substitute>
@@ -2712,10 +2720,6 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                                 </compareValues>
                             </ruleList>
                             <substitutionList>
-                                <substitution>
-                                    <pattern>org.apache.coyote.http11.Http11NioProtocol</pattern>
-                                    <value>com.tiptech.cryptoutility.CustomHttp11NioProtocol</value>
-                                </substitution>
                                 <substitution>
                                     <pattern>keystorePass="[^"]+"</pattern>
                                     <value>keystorePass="${keyStorePassword}"</value>

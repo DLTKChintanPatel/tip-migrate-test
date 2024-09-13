@@ -7,13 +7,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GUiLayout;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
+import org.hibernate.engine.jdbc.ClobProxy;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -88,7 +83,7 @@ public class UiLayoutDAO extends BaseDAO{
             // rjw: saving as hibernate, we need to convert to clob
 //                Clob clob = new SerialClob(layoutObject.toCharArray());
 //                gUILayout.setLayout(clob);
-            Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(layoutObject);
+            Clob clob = ClobProxy.generateProxy(layoutObject);
 
             gUILayout.setLayout(clob);
             session.save(gUILayout);
@@ -123,7 +118,7 @@ public class UiLayoutDAO extends BaseDAO{
 
     public List<GUiLayout> getUILayoutList(String typeCode, Long typeRev, List<String> screenNames, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * \n");
+        sql.append(" SELECT a.* \n");
         sql.append(" FROM \n");
         sql.append(" 	G_UI_LAYOUT a \n");
         sql.append(" WHERE \n");

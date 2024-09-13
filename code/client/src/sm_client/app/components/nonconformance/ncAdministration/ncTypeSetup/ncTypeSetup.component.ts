@@ -16,6 +16,9 @@ import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attac
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+
 
 @Component({
 	selector: 'nc-type-setup',
@@ -48,6 +51,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
         this.domain.allAttachmentBars = [];
         this.domain.accessType = this.userData.menuAccessMap?.NCfrmNcType372?.accessType;
         this.getNcProcessReportTypeList();
+        this.loadPopupCodeSetupData();
     }
 
     ngOnDestroy(): void {
@@ -214,6 +218,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                             this.domain.ncTypeListGridData.push( data.ncType );
                             this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
                         }
+                        this.updateNcTypeGridData(params.newNcType);
                         this.domain.createNewDisable = false;
                         this.domain.deleteDisable = false;
                         this.domain.saveDataDisable = true;
@@ -223,6 +228,27 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             });
         });
     }
+
+    updateNcTypeGridData( newNcType ) {
+		if ( !newNcType  ) {
+			if (this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 0) {
+				let rowIndex = this.domain.ncTypeListGridData.findIndex(item => item.ncTypePk == this.domain.ncType.ncTypePk );
+				if (rowIndex != -1) {
+					this.domain.ncTypeListGridData[rowIndex] = this.domain.ncType;
+				}
+			}
+			if (this.domain.ncTypeGridResults && this.domain.ncTypeGridResults.length > 0) {
+				let rowIndex = this.domain.ncTypeGridResults.findIndex(item => item.ncTypePk == this.domain.ncType.ncTypePk);
+				if (rowIndex != -1) {
+					this.domain.ncTypeGridResults[rowIndex] = this.domain.ncType;
+				}
+			}
+		} else {
+			this.domain.ncTypeListGridData.push(this.domain.ncType);
+			this.domain.ncTypeGridResults.push(this.domain.ncType);
+            this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
+		}
+	}
 
     cancelData() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
@@ -396,5 +422,20 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                 null, null, "Type Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBars);
+    }
+
+    loadPopupCodeSetupData(): void {
+        let params: BaseRequestDTO = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.ncTypeSetupService.getPopupCodeSetupData(params)
+            .subscribe(data => {
+                $log.info('popupCodeSetupData: ', data);
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.popupCodeSetupData = data;
+                }
+            });
     }
 }

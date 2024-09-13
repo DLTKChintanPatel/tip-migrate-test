@@ -44,11 +44,11 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-import javax.persistence.criteria.Subquery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Subquery;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.ArrayList;
@@ -1055,7 +1055,7 @@ public class CustomElementDAO extends BaseDAO {
 
     public boolean createCustomElement(Session session, GUiElements uiEelement, String attributes) {
         if(attributes != null){
-            Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(attributes);
+            Clob clob = session.getLobHelper().createClob(attributes);
             uiEelement.setAttributes(clob);
         }
         Boolean success = false;
@@ -1455,7 +1455,7 @@ public class CustomElementDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT * FROM OPERATION_TIME_LAPSE_DATA A");
+        sb.append(" SELECT A.* FROM OPERATION_TIME_LAPSE_DATA A");
         sb.append(" INNER JOIN ");
         sb.append(" (SELECT MAX(OP_CODE_REVISION) AS OP_CODE_REVISION");
         sb.append(" FROM OPERATION_TIME_LAPSE_DATA");
@@ -1492,7 +1492,7 @@ public class CustomElementDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT * FROM OPERATION_TIME_LAPSE_DATA A");
+        sb.append(" SELECT A.* FROM OPERATION_TIME_LAPSE_DATA A");
         sb.append(" INNER JOIN ");
         sb.append(" (SELECT MAX(X.OP_CODE_REVISION) AS OP_CODE_REVISION");
         sb.append(" FROM OPERATION_TIME_LAPSE_DATA X");
@@ -1527,7 +1527,7 @@ public class CustomElementDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT *\n");
+        sb.append(" SELECT A.*\n");
         sb.append(" FROM OPERATION_TIME_LAPSE_DATA A\n");
         sb.append(" WHERE A.MODULE_PK  in (:modulePkList)\n");
         sb.append(" AND A.OP_CODE_REVISION  = (\n");
@@ -1547,7 +1547,7 @@ public class CustomElementDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT * FROM G_UI_ELEMENTS A");
+        sb.append(" SELECT A.* FROM G_UI_ELEMENTS A");
         sb.append(" LEFT JOIN G_UI_RECORDS_TO_ELEMENTS B");
         sb.append(" on A.ELEMENT_ID = B.G_UI_ELEMENTS_PK");
         sb.append(" and A.REVISION = B.G_UI_ELEMENTS_REVISION");
@@ -1599,7 +1599,7 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public SnCustDataCalcHist saveSnCustDataCalcHist(Session session, SnCustDataCalcHist snCustData, String customDataCalc) {
-        Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(customDataCalc);
+        Clob clob = session.getLobHelper().createClob(customDataCalc);
         snCustData.setCustomDataCalc(clob);
         boolean success = saveObject(snCustData);
         if(success) {
@@ -1612,7 +1612,7 @@ public class CustomElementDAO extends BaseDAO {
     public void saveOrUpdateGUiElement(GUiElements uiElement, String attributes) {
         Session session = sessionFactory.openSession();
         if(attributes != null) {
-            Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(attributes);
+            Clob clob = session.getLobHelper().createClob(attributes);
             uiElement.setAttributes(clob);
         }
         try {
@@ -2281,7 +2281,7 @@ public class CustomElementDAO extends BaseDAO {
         sql.append(" where SNSN = :snsn ");
         sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT ");
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("snsn", snsn);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         Number result = (Number) query.uniqueResult();
