@@ -64,6 +64,7 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     public void setNcConclusionPopupList(List<NcConclusionPopup> ncConclusionPopupList) {
         this.ncConclusionPopupList = ncConclusionPopupList;
+    }
 
     public List<NcGenericPop8> getNcPredispPopup7List() {
         return ncPredispPopup7List;

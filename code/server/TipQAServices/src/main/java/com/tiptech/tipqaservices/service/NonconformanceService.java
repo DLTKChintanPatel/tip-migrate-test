@@ -9980,7 +9980,8 @@ public class NonconformanceService {
             revision = isNull(ncConclusionPopup.getRevision()) ? 1 : ncConclusionPopup.getRevision()+1;
             ncConclusionPopup.setRevision(revision);
             ncConclusionPopup.setDateModified(dateUtils.getCurrentUTCDate());
-            if(ncConclusionPopup.getIsCommentsRevised().equalsIgnoreCase("T")){
+            ncConclusionPopup.setWhoModified(userInfo.getLoginId());
+            if(!isNullorEmpty(ncConclusionPopup.getIsCommentsRevised()) && ncConclusionPopup.getIsCommentsRevised().equalsIgnoreCase("T")){
                 ncConclusionPopup.setCommentsMtsn(memoService.saveMemo(request.getModuleType(), ncConclusionPopup.getBusinessUnit(), ncConclusionPopup.getCommentsText(), 0L));
             }
             codeMaintenanceUtilDAO.saveOrUpdate(ncConclusionPopup);

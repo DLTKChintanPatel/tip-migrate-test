@@ -199,7 +199,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.isRequired = params.isRequired;
         this.additionalParams = params.additionalParams;
         this.lineNumber = params.lineNumber;
-        this.additionalParams = params.additionalParams;
         this.currentPopupInfo = this.tipPopupService.getPopupView(this);
         this.dataEdited = false;
         this.getPopupData().then(() => {

@@ -64,31 +64,59 @@ export class TipPopupService {
         return this.angularDataService.getMemo(request).pipe(map(result => result.body));
     }
 
-    validatePopupData(self) : Promise<string> {
+    validatePopupData(self: TipPopupComponent) : Promise<string> {
         return new Promise((resolve,reject) => {
             let emptyCodeListName = "";
             if (self.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
-                if (lodash.size(lodash.get(self.additionalParams,"dropDownData.observationCodeList", [])) == 0) {
-                    emptyCodeListName += self.lang['OBSERVATION_OR_FINDING'];
-                }
-                if (lodash.size(lodash.get(self.additionalParams,"dropDownData.escapeTypeList", [])) == 0) {
-                    emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['ESCAPE_TYPE'];
-                }
-                if (lodash.size(lodash.get(self.additionalParams,"dropDownData.inspectionTypeList", [])) == 0) {
-                    emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['INSPECTION_TYPE'];
-                }
-                if (!isNullOrEmpty(emptyCodeListName)) {
-                    let warningMessage = self.lang['NO_CODE_DEFINED_FOR_POPUP'].replace("%s%", emptyCodeListName);
-                    self.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                        resolve('');
-                    });
-                } else {
+                emptyCodeListName = this.validateNcPredispPopup7Data(self);
+            } else if (self.popupId == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
+                emptyCodeListName = this.validateNcConclusionPopupData(self);
+            } else {
+                resolve('');
+            }
+
+            if (!isNullOrEmpty(emptyCodeListName)) {
+                let warningMessage = self.lang['NO_CODE_DEFINED_FOR_POPUP'].replace("%s%", emptyCodeListName);
+                self.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                     resolve('');
-                }
+                });
             } else {
                 resolve('');
             }
         });
+    }
+
+    validateNcPredispPopup7Data(self: TipPopupComponent): string {
+        let emptyCodeListName = "";
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.observationCodeList", [])) == 0) {
+            emptyCodeListName += self.lang['OBSERVATION_OR_FINDING'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.escapeTypeList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['ESCAPE_TYPE'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.inspectionTypeList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['INSPECTION_TYPE'];
+        }
+
+        return emptyCodeListName;
+    }
+
+    validateNcConclusionPopupData(self: TipPopupComponent): string {
+        let emptyCodeListName = "";
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.methodCodeList", [])) == 0) {
+            emptyCodeListName += self.lang['METHOD_CODE'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.resultCodeList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['RESULT_CODE'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.conclusionCodeList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['CONCLUSION_CODE'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.remedialActionCodeList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['REMEDIAL_ACTION_CODE'];
+        }
+
+        return emptyCodeListName;
     }
        
 }

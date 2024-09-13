@@ -73,6 +73,7 @@ import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcReq
 import { map } from "rxjs/operators";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { PopupSetupResponseDTO } from "../../common/dataservice/dto/popupSetupResponseDTO.model";
+import { TIP_POPUP_CODE_TYPES } from "../common/enums-angular";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -2180,25 +2181,20 @@ export class NonconformanceCommonController extends BaseComponentController {
         return true;
     }
 
-    populateDropdownDataForNcConclusionPop(additionalParams: any): void {
-        // dummy data. added for test purpose. will be removed later.
+    populateDropdownDataForNcConclusionPop(additionalParams: PopupAdditionalParamsType): void {
         additionalParams.dropDownData = {
-            "methodCodeList": [{
-                "name": "method",
-                "description": "method description"
-            }],
-            "resultCodeList": [{
-                "name": "result",
-                "description": "result description"
-            }],
-            "conclusionCodeList": [{
-                "name": "conclu",
-                "description": "conclusion description"
-            }],
-            "remedialActionCodeList": [{
-                "name": "remedi",
-                "description": " remedial action description"
-            }],
+            "methodCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_METHOD_CODE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "resultCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_RESULT_CODE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "conclusionCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_CONCLUSION_CODE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "remedialActionCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
         };
     }
 }
