@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { NcLineItem, NonconformanceCommonController, PopupAdditionalParamsType } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
@@ -2095,11 +2095,17 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         } else if (popupVal === 84) {
             this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
         }else{
-            this.openNcPopup(popupVal,false, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
+            let additionalParams: PopupAdditionalParamsType = null;
+            this.openNcPopup(popupVal, false, this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, null, additionalParams);
         }
     }
 
     isPopupViewOnly(): boolean {
         return this.isStatusViewOnly || (this.ncType.editPopupWoReverseWpd === 'F' && (this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW' && this.ncRecord.ncStatus != 'SPR'));
+    }
+
+    isPopupRequired() {
+        return (this.ncType?.frcCmpltNewPop == 'T' && (this.ncRecord?.ncStatus == 'NEW' || this.ncRecord?.ncStatus == "SPR")) 
+        || (this.ncType?.frcCmpltPrePop == 'T' && this.ncRecord?.ncStatus == 'WPD');
     }
 }

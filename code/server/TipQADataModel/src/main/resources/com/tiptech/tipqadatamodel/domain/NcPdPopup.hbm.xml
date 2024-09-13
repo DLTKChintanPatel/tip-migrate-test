@@ -94,7 +94,7 @@
             </column>
         </property>
 
-        <property name="ncsn" type="big_decimal">
+        <property name="ncsn" type="long">
             <column name="NCSN" precision="10" scale="0" not-null="true">
                 <comment>NCSN</comment>
             </column>

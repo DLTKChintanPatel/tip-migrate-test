@@ -9986,7 +9986,15 @@ public class NonconformanceService {
                 tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
                 "ncsn", request.getModuleSn());
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
-        // add logic for null for empty list and !request.isFromReport()
+        if(ListUtils.isListNullOrEmpty(ncPdPopupList) && !request.isFromReport()){
+            NcPdPopup ncPdPopup = new NcPdPopup();
+            ncPdPopup.setNcLetter(request.getLetter());
+            ncPdPopup.setLineNumber( 1L );
+            ncPdPopup.setBusinessUnit(request.getBusinessUnit());
+            ncPdPopup.setRStatus("A");
+            ncPdPopup.setNcsn(request.getModuleSn());
+            ncPdPopupList.add(ncPdPopup);
+        }
         response.setNcPdPopupList(ncPdPopupList);
         return response;
     }

@@ -39,7 +39,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-2 form-control",
                 "cssClassLabel":        "form-label text-left",
-                "cssClassParent":       "col-sm-1 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-2 tip-pop-up-parent-div form-inline",
                 "cssStyle":             { 'width' : '100%' },
             },
 
