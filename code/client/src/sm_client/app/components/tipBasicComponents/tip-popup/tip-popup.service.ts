@@ -21,6 +21,7 @@ import { ncPredispPopup1 } from './popup-list/ncPredispPopup1';
 import { MESSAGE_DIALOG_BOX, TIP_POPUP_IDS } from '../../common/enums-angular';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import lodash from 'lodash';
+import { ncDisPopup1 } from './popup-list/ncDisPopup1';
 
 @Injectable({
   providedIn: 'root',
@@ -42,6 +43,7 @@ export class TipPopupService {
         this.popupViewList.push(ncPredispPopup1);
         this.popupViewList.push(ncPredispPopup4);
         this.popupViewList.push(ncConclusionPopup);
+        this.popupViewList.push(ncDisPopup1);
     }
 
     getTipPopupData(params: TipPopupRequestDTO): Observable<TipPopupRequestResponseDTO> {
