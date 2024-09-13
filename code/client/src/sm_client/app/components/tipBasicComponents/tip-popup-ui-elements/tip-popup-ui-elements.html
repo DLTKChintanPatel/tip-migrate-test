@@ -189,3 +189,39 @@
 		</button>
 	</div>
 </div>
+
+<div *ngIf="element.elementType == 'tippopupradiogroupbox'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+	<fieldset class="scheduler-border">
+		<legend class="scheduler-border" attr.title="{{lang[element.displayRadioGroupTitle]}}">{{lang[element.displayRadioGroupTitle]}}</legend>
+		<div style="justify-content: center;">
+			<div class="{{element.cssClass}}" [ngStyle]="element.cssStyle" *ngFor="let option of element.radioGroupOptions; let i = index">
+				<input id='tip-qa-ui3-{{i}}' type="radio" name="{{element.id}}" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" [(ngModel)]="element.dataSource[element.bindValue]" 
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [value]="option.displayKey || option" 
+				[disabled]="element.isReadOnly" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
+				{{option.displayValue || option}}
+			</div>
+		</div>
+	</fieldset>			
+</div>
+ 
+<div *ngIf="element.elementType == 'tippopupgroup'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+	<div class="scheduler-border">
+		<div *ngFor="let subElement of element.subElements">
+			<tip-popup-ui-elements [lang]="lang" [element]="subElement"></tip-popup-ui-elements>
+		</div>
+	</div>			
+</div>
+
+<div *ngIf="element.elementType == 'tippopuptextareaForText'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+	<div class="row">
+		<div class="{{element.cssClass}}">
+			<textarea id="{{element.id}}" name="{{element.bindValue}}" maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" 
+				(click)="element.ngClickEvent && element.ngClickEvent($event, element)" class="form-control" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"   
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [readonly]="element.isReadOnly" 
+				[ngStyle]="element.cssStyle"
+				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)">
+			</textarea>
+		</div>
+	</div>
+</div>

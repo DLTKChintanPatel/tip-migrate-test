@@ -2,11 +2,13 @@ import { BaseDTO } from '../dto/baseDTO.model';
 import { NcCaPopup } from '../domain/ncCaPopup.model';
 import { NcPopup } from '../domain/ncPopup.model';
 import { NcDisPopup } from '../domain/ncDisPopup.model';
+import { NcMarineLocationPopup } from '../domain/ncMarineLocationPopup.model';
 
 export interface TipPopupRequestResponseDTO extends BaseDTO {
     moduleType?: string;
     ncCaPopupList?: NcCaPopup[];
     ncDisPopupList?: NcDisPopup[];
     ncPopupList?: NcPopup[];
+    ncMarineLocationPopupList?: NcMarineLocationPopup[];
     popupId?: number;
 }
