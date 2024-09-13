@@ -6454,6 +6454,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             if (popupVal == TIP_POPUP_IDS.NC_DIS_POPUP_4) {
                 this.populateDropDownDataForNcDisPopup4(additionalParams);
             }
+            if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
+                additionalParams = {"modalWidth": "1500px"};
+            }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, additionalParams);
         }
     }
