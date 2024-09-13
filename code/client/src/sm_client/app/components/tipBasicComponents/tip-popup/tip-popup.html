@@ -31,4 +31,33 @@
         </div>
     </div>
 </div>
+
+<div class="modal" id="tipPopupAuditModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div id="tipPopupModalDialog" class="modal-dialog" role="document" style="margin-top: 90px !important;width:1000px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{lang[currentPopupInfo.popupAuditTitle]}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <!-- grid -->
+                </div>
+                <div class="row">
+                    <div *ngFor="let element of currentPopupInfo.elements">
+                        <tip-popup-ui-elements [lang]="lang" [element]="element"></tip-popup-ui-elements>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="text-center">
+                    <button id='popupModalButton3' type="button" class="btn btn-primary" attr.title="{{lang.OK}}" data-dismiss="modal">
+                        {{lang.OK}}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 <tip-work-center-find-form [lang]="lang" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
