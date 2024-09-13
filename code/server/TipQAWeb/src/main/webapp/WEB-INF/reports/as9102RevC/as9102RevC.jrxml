@@ -28,6 +28,7 @@
 	<parameter name="completedByDate" class="java.lang.String"/>
 	<parameter name="reviewedBy" class="java.lang.String"/>
 	<parameter name="reviewedByName" class="java.lang.String"/>
+	<parameter name="f1Comments" class="java.lang.String"/>
 	<parameter name="reviewedByDate" class="java.lang.String"/>
 	<parameter name="form1Source" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="f2Comments" class="java.lang.String"/>
@@ -44,23 +45,23 @@
 	<title>
 		<band height="23" splitType="Stretch">
 			<staticText>
-				<reportElement mode="Opaque" x="121" y="1" width="510" height="20" backcolor="#FCFAA4" uuid="daaa2dc7-4848-4d6b-8539-5a441ebcc20f">
+				<reportElement mode="Transparent" x="121" y="1" width="510" height="20" backcolor="#FCFAA4" uuid="daaa2dc7-4848-4d6b-8539-5a441ebcc20f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="14" isBold="true"/>
 				</textElement>
-				<text><![CDATA[SAE AS9102 Revision B]]></text>
+				<text><![CDATA[SAE AS9102 Revision C]]></text>
 			</staticText>
 		</band>
 	</title>
 	<detail>
 		<band height="150" splitType="Stretch">
 			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 			<subreport isUsingCache="false" runToBottom="true">
-				<reportElement stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="0" y="0" width="752" height="150" uuid="2ae7b391-2d1d-43bc-a240-bb8b73493af7">
-					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="752" height="150" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" uuid="2ae7b391-2d1d-43bc-a240-bb8b73493af7">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<subreportParameter name="partNumber">
 					<subreportParameterExpression><![CDATA[$P{partNumber}]]></subreportParameterExpression>
@@ -137,17 +138,26 @@
 				<subreportParameter name="reviewedByDate">
 					<subreportParameterExpression><![CDATA[$P{reviewedByDate}]]></subreportParameterExpression>
 				</subreportParameter>
+				<subreportParameter name="f1Comments">
+					<subreportParameterExpression><![CDATA[$P{f1Comments}]]></subreportParameterExpression>
+				</subreportParameter>
 				<subreportParameter name="form1Source">
 					<subreportParameterExpression><![CDATA[$P{form1Source}]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
 				<subreportExpression><![CDATA["Form1.jasper"]]></subreportExpression>
 			</subreport>
+			<break>
+				<reportElement x="0" y="149" width="752" height="1" isPrintWhenDetailOverflows="true" uuid="2176b354-06cf-49d4-ba70-5cfe8e688680">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</break>
 		</band>
 		<band height="150" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport isUsingCache="false" runToBottom="true">
-				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="752" height="150" uuid="ef8a3c6b-5f41-4804-b055-e629583982f9"/>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="752" height="150" isPrintWhenDetailOverflows="true" uuid="ef8a3c6b-5f41-4804-b055-e629583982f9"/>
 				<subreportParameter name="partNumber">
 					<subreportParameterExpression><![CDATA[$P{partNumber}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -184,11 +194,17 @@
 				<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
 				<subreportExpression><![CDATA["Form2.jasper"]]></subreportExpression>
 			</subreport>
+			<break>
+				<reportElement x="0" y="149" width="752" height="1" uuid="1d12d153-3260-4049-8551-249def15a28c">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</break>
 		</band>
 		<band height="150" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport isUsingCache="false" runToBottom="true">
-				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="752" height="150" uuid="42f7e027-49e6-4583-a51f-ea999c1ae7bc"/>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="752" height="150" isPrintWhenDetailOverflows="true" uuid="42f7e027-49e6-4583-a51f-ea999c1ae7bc"/>
 				<subreportParameter name="partNumber">
 					<subreportParameterExpression><![CDATA[$P{partNumber}]]></subreportParameterExpression>
 				</subreportParameter>

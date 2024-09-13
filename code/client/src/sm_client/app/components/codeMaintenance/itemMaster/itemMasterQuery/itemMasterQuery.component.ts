@@ -65,6 +65,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     isFromUIConfig: boolean;
     cureTypeArray: cureType[];
     mslLevelArray: TipQaDropDownSelectOptions[] = this.getMslLevelObjectArray();
+    partTypeArray: TipQaDropDownSelectOptions[] = this.getPartTypeObjectArray();
     handlingEnter: boolean;
     itemMasterdata: GetItemMasterQueryResponseDTO;
 
@@ -416,6 +417,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         this.domain.queryData.availableForMtbfReporting = undefined;
         this.domain.queryData.usingChildren = false;
         this.domain.queryData.segmentName = null;
+        this.domain.queryData.partType = "";
     }
 
     handleEnterKey(): void {
@@ -1336,6 +1338,24 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false
+            },
+            {
+                "id": "partType",
+                "elementType": "dropdown",
+                "displayLabelID": "AS9102_PART_TYPE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.queryData,
+                "bindValue": "partType",
+                "dropdownselection": this.partTypeArray,
+                "ngEnterEvent": this.handleEnterKey.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "MOISTURE_SENSITIVITY_LVL"
             },
         ];
         this.durationView = [{
