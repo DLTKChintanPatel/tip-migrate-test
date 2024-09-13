@@ -43,6 +43,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     additionalParams: any;
     moduleSn: any;
+    dropDownStaticValues: any[];
     @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
         this.workCenterFindForm.componentSetter(element);
     }
@@ -84,9 +85,19 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             });
         }
 
-        if (!this.screenIsViewOnly) {
+        if (!this.screenIsViewOnly && this.allRequiredFieldsPopulatedForPopup()) {
             this.onOkClicked.emit({record: this.record, letter: this.letter});
         }
+    }
+
+    allRequiredFieldsPopulatedForPopup() : boolean {
+        let requiredFieldsPopulated = true;
+        this.currentPopupInfo.elements.forEach(element => {
+            if (element.isRequired && isNullOrEmpty(this.currentPopupData[element.bindValue])) {
+                requiredFieldsPopulated = false;
+            }
+        });
+        return requiredFieldsPopulated;
     }
 
     prepareParamsForOkFunction() {
@@ -159,14 +170,16 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.getPopupData().then(() => {
             this.updateViews();
         });
-        setTimeout(() => {
-            showModal('#tipPopupModal');
-            if (this.additionalParams && this.additionalParams.modalWidth) {
-                document.getElementById("tipPopupModalDialog").style.width = this.additionalParams.modalWidth;
-            } else {
-                document.getElementById("tipPopupModalDialog").style.width = "1000px";
-            }
-        }, 0);
+        this.tipPopupService.validatePopupData(this).then(() => {
+            setTimeout(() => {
+                showModal('#tipPopupModal');
+                if (this.additionalParams && this.additionalParams.modalWidth) {
+                    document.getElementById("tipPopupModalDialog").style.width = this.additionalParams.modalWidth;
+                } else {
+                    document.getElementById("tipPopupModalDialog").style.width = "1000px";
+                }
+            }, 0);
+        })
     }
 
     clickPopupCancelFunction() {
@@ -210,6 +223,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     workCenterFindFormGridClickOK(selectedRow: WorkCenterFindFormEvent): void {
         this.currentPopupData.wcCode = selectedRow[0].workCenter;
+        if ('workCenter' in this.currentPopupData) {
+            this.currentPopupData.workCenter = selectedRow[0].workCenter;
+        } else if ('wcCode' in this.currentPopupData) {
+            this.currentPopupData.wcCode = selectedRow[0].workCenter;
+        }
         this.dataModified();
     }
 
