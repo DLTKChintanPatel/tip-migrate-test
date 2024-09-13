@@ -6445,17 +6445,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
             let additionalParams: PopupAdditionalParamsType = {};
-            if (popupVal == TIP_POPUP_IDS.NC_DIS_POPUP_4) {
-                this.populateDropDownDataForNcDisPopup4(additionalParams);
-            }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, additionalParams);
         }
-    }
-
-    populateDropDownDataForNcDisPopup4(additionalParams: PopupAdditionalParamsType) {
-        additionalParams.dropDownData = {
-            "majorMinorList": ["Major", "Minor"]
-        };
     }
 
     isPopupViewOnly() {
