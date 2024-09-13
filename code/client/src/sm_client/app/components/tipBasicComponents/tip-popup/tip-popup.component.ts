@@ -221,15 +221,15 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     clickAudit() {
-        let params: any = {
-            "businessUnit":  this.record?.businessUnit, 
-            "letter": this.letter,
-            "moduleName": this.moduleType,
-            "isPreview" : this.isPreview,
-        };
-        // this.auditTrailModal.loadComponent().then((element) => {
-        //     element.showAuditTrail(params);
-        // });
+        // let params: any = {
+        //     "businessUnit":  this.record?.businessUnit, 
+        //     "letter": this.letter,
+        //     "moduleName": this.moduleType,
+        //     "isPreview" : this.isPreview,
+        // };
+        setTimeout(() => {
+            showModal('#tipPopupAuditModal');
+        }, 0);
     }
 
     updateViews(): void {
@@ -281,6 +281,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 export type TipPopupUiElement = {
     popupId: number;
     popupTitle: string;
+    popupAuditTitle?: string;
     model: string;
     moduleType: string;
     auditTrail: boolean;
