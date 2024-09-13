@@ -15,7 +15,6 @@ import { ncPredispPopup4 } from './popup-list/ncPredispPopup4';
 import { ncPredispPopup1 } from './popup-list/ncPredispPopup1';
 import { ncPredispPopup3 } from './popup-list/ncPredispPopup3';
 import { caGenPopup2 } from './popup-list/caGenPopup2';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Injectable({
   providedIn: 'root',
@@ -37,13 +36,9 @@ export class TipPopupService {
             map(response => response.body));
     }
 
-    getPopupView(self: TipPopupComponent, tabIndex?: number) {
+    getPopupView(self: TipPopupComponent) {
         const popupView = this.popupViewList.find((element) => element.popupId === self.popupId);
-        if(isNullOrUndefined(tabIndex)) {
-            popupView.prepareElements(self);
-        } else {
-            popupView.prepareElements(self, tabIndex);
-        }
+        popupView.prepareElements(self);
         return popupView;
     }
     

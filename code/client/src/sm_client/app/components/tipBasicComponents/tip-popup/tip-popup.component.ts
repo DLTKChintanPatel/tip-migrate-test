@@ -39,6 +39,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     dataEdited: boolean;
     lineNumber: number = 0;
     activeTabTitle: HTMLElement;
+    tabTitlePrefix: string = 'tabTitle';
+    activeClassName: string = 'active';
 
 
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
@@ -230,17 +232,16 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     navigateToTab(newActiveTabIndex: number): void {
-        this.currentPopupInfo = this.tipPopupService.getPopupView(this, newActiveTabIndex);
-        this.activeTabTitle.classList.remove('active');
+        this.currentPopupInfo = this.tipPopupService.getPopupView(this);
+        this.activeTabTitle.classList.remove(this.activeClassName);
         setTimeout(() => {
             this.makeTitleActive(newActiveTabIndex);
         }, 0)
     }
 
     makeTitleActive(newActiveTabIndex: number): void {
-        let tabTitleId: string = "tabTitle" + newActiveTabIndex;
-        this.activeTabTitle = document.getElementById(tabTitleId);
-		this.activeTabTitle.classList.add('active');
+        this.activeTabTitle = document.getElementById(this.tabTitlePrefix + newActiveTabIndex);
+		this.activeTabTitle.classList.add(this.activeClassName);
     }
 }
 
@@ -253,7 +254,6 @@ export type TipPopupUiElement = {
     elements: TipQaUiElement[];
     subElements?: TipQaUiElement[];
     prepareElements?(self: TipPopupComponent, taIndex?: number): void;
-    tabTitleList?: string[];
     isMultipleTab?: boolean;
 }
 
