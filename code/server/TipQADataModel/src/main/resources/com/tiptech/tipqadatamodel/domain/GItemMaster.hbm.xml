@@ -386,6 +386,11 @@
     <property name="dfltLocationAccept" type="string">
       <column length="60" name="DFLT_LOCATION_ACCEPT"/>
     </property>
+    <property name="partType" type="string">
+      <column length="20" name="PART_TYPE">
+        <comment>AS9102 Rev C part type</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

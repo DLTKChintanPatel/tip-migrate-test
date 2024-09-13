@@ -4043,7 +4043,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("fr.RI_FIRST_ARTICLE_ID, \n");
         sql.append("fr.REVISION, \n");   // 25
         sql.append("fr.ORIGINATING_BUSINESS_UNIT, \n");
-        sql.append("rec.WORK_ORDER \n");
+        sql.append("rec.WORK_ORDER, \n");
+        sql.append("fr.FAI_SCOPE_MTSN \n");
         sql.append("from ri_first_article fr \n");
         sql.append("inner join ri_record rec on rec.risn = fr.risn and rec.BUSINESS_UNIT = fr.ORIGINATING_BUSINESS_UNIT \n");
         sql.append("left join g_item_master prt on prt.part_number = fr.part_number and prt.BUSINESS_UNIT in ( :buList ) \n");
@@ -4194,6 +4195,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setName(item[23].toString() + item[24].toString() + "-" + item[25].toString());
                 dto.setOriginatingBusinessUnit((String) item[26]);
                 dto.setWorkOrder((String) item[27]);
+                dto.setFaiScopeMtsn(item[28] != null? ( (BigDecimal) item[28] ).longValueExact(): 0l);
                 resultList.add(dto);
             }
         }
