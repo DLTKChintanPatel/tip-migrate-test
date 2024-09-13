@@ -111,6 +111,35 @@
 	</div>
 </div>
 
+<div *ngIf="element.elementType == 'tippopupdatetime'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+	<div >
+		<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel"> 
+			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		</div>
+		
+		<div>
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<tip-date-field 
+				inputId="{{element.id}}"
+				type="datetime"
+				className="{{element.cssClass}}" 
+				max="{{element.max || '2999-12-31'}}"
+				min="{{element.min ||'1753-01-01'}}"
+				[(value)]="element.dataSource[element.bindValue]"
+				[ngStyle]="element.cssStyle"
+				(click)="element.ngClickEvent && element.ngClickEvent($event, element)"
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
+				(onValueChanged)="element.ngChangeEvent && element.ngChangeEvent($event, element)"
+				[readOnly]="element.isReadOnly"
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"
+				(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
+				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
+				showMessageInModal="true">
+			</tip-date-field>
+		</div>
+	</div>
+</div>
+
 <div *ngIf="element.elementType == 'tippopupnumber'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
     <div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
         <label  (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
