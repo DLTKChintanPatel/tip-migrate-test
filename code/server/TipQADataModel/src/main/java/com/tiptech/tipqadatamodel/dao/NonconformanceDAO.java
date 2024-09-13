@@ -6891,4 +6891,19 @@ public class NonconformanceDAO extends BaseDAO {
         nonconform.setNcPnDesc( (String)item[48] );
         return nonconform;
     }
+
+    public String getNcCountCreatedBeforeDate(Long months, String ncPn, String businessUnit, Long ncsn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncPn", ncPn));
+        conditions.add(new QueryCondition(ConditionType.NE, "ncsn", ncsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.NOT_IN, "ncStatus", "VD"));
+
+        Date currentDate = dateUtils.getCurrentUTCDate();
+        Date startDateOfMonth = DateUtils.getFirstDateOfMonth(DateUtils.getYearFromDate(currentDate),
+                DateUtils.getMonthFromDate(currentDate));
+        Date filterDate = DateUtils.addOrSubtractMonths(startDateOfMonth, -Math.toIntExact(months));
+        conditions.add(new QueryCondition(ConditionType.GT, "ncDateCreat", filterDate));
+        return String.valueOf(queryList(Nonconform.class, conditions).size());
+    }
 }

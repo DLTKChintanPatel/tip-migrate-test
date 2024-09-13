@@ -13,6 +13,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import static java.util.Objects.isNull;
+
 @Repository(value = "CodeMaintenanceUtilDAO")
 @Transactional
 public class CodeMaintenanceUtilDAO extends BaseDAO {
@@ -133,5 +135,24 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
         List<T> response = popUpList;
 
         return response;
+    }
+
+    public <T> List<T> getTipPopupData(Class<T> domain, Map<String, Object> propertyPair,
+                                       String snFieldName, long moduleSn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, snFieldName, moduleSn));
+        for (Map.Entry<String, Object> propertyValue : propertyPair.entrySet()) {
+            Object value = propertyValue.getValue();
+            if (value != null) {
+                if (value instanceof Number) {
+                    conditions.add(new QueryCondition(ConditionType.EQ, (String) propertyValue.getKey(), (Number) value));
+                } else if (value instanceof String) {
+                    conditions.add(new QueryCondition(ConditionType.EQ, (String) propertyValue.getKey(), (String) value));
+                } else {
+                    throw new IllegalArgumentException("Unsupported property value type: " + value.getClass());
+                }
+            }
+        }
+        return queryList(domain, conditions);
     }
 }

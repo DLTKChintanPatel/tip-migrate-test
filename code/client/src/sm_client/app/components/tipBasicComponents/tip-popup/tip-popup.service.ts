@@ -1,0 +1,44 @@
+'use strict';
+import { map } from 'rxjs/operators';
+import { Injectable } from '@angular/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
+import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
+import { TipPopupComponent, TipPopupUiElement } from './tip-popup.component';
+import { ncCaPopup } from './popup-list/ncCaPopup';
+import { ncPredispPopup2 } from './popup-list/ncPredispPopup2';
+import { ncPredispPopup7 } from './popup-list/ncPredispPopup7';
+import { ncDisPopup3 } from './popup-list/ncDisPopup3';
+import { ncDispopup4 } from './popup-list/ncDispopup4';
+import { ncWdPopup2 } from './popup-list/ncWdPopup2';
+import { ncPredispPopup4 } from './popup-list/ncPredispPopup4';
+import { ncPredispPopup1 } from './popup-list/ncPredispPopup1';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class TipPopupService {
+    popupViewList: TipPopupUiElement[];
+
+    constructor(private angularDataService: AngularDataService) {
+        this.popupViewList = [ncCaPopup, ncPredispPopup2, ncPredispPopup7, ncDisPopup3, ncDispopup4, ncWdPopup2, ncPredispPopup1, ncPredispPopup4];
+    }
+
+    getTipPopupData(params: TipPopupRequestDTO) {
+        return this.angularDataService.getTipPopupData(params).pipe(
+            map(response => response.body));
+    }
+
+    saveTipPopupData(params: TipPopupRequestResponseDTO) {
+        return this.angularDataService.saveTipPopupData(params).pipe(
+            map(response => response.body));
+    }
+
+    getPopupView(self: TipPopupComponent) {
+        const popupView = this.popupViewList.find((element) => element.popupId === self.popupId);
+        popupView.prepareElements(self);
+        return popupView;
+    }
+    
+}
+

@@ -3,6 +3,7 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import {TIP_POPUP_IDS} from "src/sm_client/app/components/common/enums-angular";
 
 @Injectable({
   providedIn: 'root',
@@ -14,5 +15,20 @@ export class NcTypeSetupPopupService {
 
     getPopupListData(params) {
       return this.angularDataService.getPopupListData(params).pipe(map(response => response.body));
+    }
+
+    getNcPopupIds() {
+      return  [TIP_POPUP_IDS.NC_CA_POPUP,
+        TIP_POPUP_IDS.NC_COST_POPUP,
+        TIP_POPUP_IDS.TRCABLE_SUBCOM_INFO_POPUP,
+        TIP_POPUP_IDS.NC_5_WHY_POPUP,
+        TIP_POPUP_IDS.NC_PREDISP_POPUP_2,
+        TIP_POPUP_IDS.NC_PREDISP_POPUP_7,
+        TIP_POPUP_IDS.NC_DIS_POPUP_4,
+        TIP_POPUP_IDS.NC_WD_POPUP_2,
+        TIP_POPUP_IDS.NC_DISP_POPUP_3,
+        TIP_POPUP_IDS.NC_PREDISP_POPUP_4,
+        TIP_POPUP_IDS.NC_PREDISP_POPUP_1,
+      ]
     }
 }

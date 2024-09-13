@@ -76,6 +76,7 @@ import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.GDmItemMasterRel;
+import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.dto.DmVendorRelValidationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
@@ -3029,6 +3030,10 @@ public class SupplierMasterService {
         boolean shouldAddThisDmDocument;
 
         for(PartStatusSaveRequestDTO partStatusRecord: request.getPartStatusRecords()){
+            SrValidStatus srValidStatus = supplierStatusCodesDao.getSupplierStatusCode(partStatusRecord.getSupplierStatus(), partStatusRecord.getBusinessUnit());
+            if("D".equals(srValidStatus.getStatusCode())) {
+                continue;
+            }
             dmItemMasterRelByPnList = dmDocumentDAO.getDmItemMasterRelByPn(partStatusRecord.getPartNumber(), partStatusRecord.getBusinessUnit());
             for(GDmItemMasterRel dmItemMasterRel: dmItemMasterRelByPnList) {
                 dmVendorRelations = dmDocumentDAO.getDmVendorRelByPn(dmItemMasterRel.getDmsn(), dmItemMasterRel.getBusinessUnit());
