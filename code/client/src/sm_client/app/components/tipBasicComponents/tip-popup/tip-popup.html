@@ -7,7 +7,7 @@
             </div>
             <div class="modal-body">
                 <div *ngFor="let element of currentPopupInfo.elements">
-                    <tip-popup-ui-elements [lang]="lang" [element]="element" (navigateTab)="navigateToTab($event)"></tip-popup-ui-elements>
+                    <tip-popup-ui-elements [lang]="lang" [element]="element"></tip-popup-ui-elements>
                 </div>
             </div>
             <div class="modal-footer">
