@@ -25,7 +25,7 @@ export class TipPopupService {
     popupViewList: TipPopupUiElement[];
 
     constructor(private angularDataService: AngularDataService) {
-        this.popupViewList = [ncCaPopup, ncPredispPopup2, ncPredispPopup7, ncDisPopup3, ncDispopup4, ncWdPopup2, ncPredispPopup1, ncPredispPopup4];
+        this.popupViewList = [ncCaPopup, ncPredispPopup2, ncPredispPopup7, ncDisPopup3, ncDispopup4, ncWdPopup2, ncPredispPopup1, ncPredispPopup4, ncPurchasingPopup1];
     }
 
     getTipPopupData(params: TipPopupRequestDTO) {
