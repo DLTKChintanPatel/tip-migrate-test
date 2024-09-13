@@ -533,6 +533,7 @@ export class LoginIdCommonController extends BaseComponentController {
                     this.domain.personnelIdLocked = true;
                     this.domain.preserveLoginIdAssociationGridData = lodash.cloneDeep(this.domain.loginIdAssociationGridData);
                     this.updateDmWhereUsedList();
+                    this.triggerDisablePersonnelId();
                 }
             });
         }
@@ -975,8 +976,6 @@ export class LoginIdCommonController extends BaseComponentController {
         this.domain.currentBusinessUnitDetail.workShift = this.personnelIdRecord.workShift ? this.personnelIdRecord.workShift : this.domain.currentBusinessUnitDetail.workShift;
         this.isPersonnelIdRecordModified = true;
         this.createPersonnelRecord = false;
-        this.domain.personnelIdLocked = true;
-        this.triggerDisablePersonnelId();
     }
 
     

@@ -41,6 +41,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { RICriteriaRecordDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRecordDTO.model';
+import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
 
 // For handling the common functionality
 @Component({
@@ -108,6 +109,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     zoomElement: ZoomElementDataType;
     acceptingRiTransactPkList: number[];
     changedNonTraceableOpenQuantity: number;
+    linkedNCExist: boolean;
     
     zoomMemo = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
     riNcHistory = new LazyLoadedChildHelper<RiNcHistory>();
@@ -1078,17 +1080,49 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 this.doFocus('faiType');
             });
         }
-        if ((this.riFirstArticle.faiType == "P") && (!this.riFirstArticle.reason || this.riFirstArticle.reason == "")) {
+        if ((!this.riFirstArticle.reason || this.riFirstArticle.reason == "")) {
             isValid = false;
-            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REASON_FOR_PARTIAL_FAI_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REASON_FOR_FULL_PARTIAL_FAI_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
                 this.doFocus('faiPartialReason');
             });
         }
         return isValid;
     }
 
-    saveRiResult(fai?, approvalToggle?) {
+    getLinkedNCCount (): Promise<void> {
+        let params: GetTotalNcQtyForLinkedNCRequestDTO = {
+            "modLinkFrom":  "RI",
+            "modLinkSN":    this.domain.currentSelectedRI.risn,
+            "businessUnit": this.domain.currentSelectedRI.businessUnit
+        };
+        return firstValueFrom(this.receivingInspectionService.getLinkedNCCount( params )).then(data => {
+            if ( data.message ) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if( data.linkedNcCount > 0 ){
+                    this.linkedNCExist = true;
+                    this.messageDialogBoxService.show(this.vari[0].FAI_NC_ASSOCIATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+                        this.doFocus('faiComplete');
+                    });
+                }
+            }
+        });
+    }
+
+    async saveRiResult(fai?, approvalToggle?): Promise<void> {
         if (fai && !this.validateFai()) {
+            return;
+        }
+
+        this.linkedNCExist = false;
+        if ( this.riFirstArticle.faiComplete == 'T' ) {
+            if ( this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn ) {
+                await this.getLinkedNCCount().then(() => {});
+            }
+        }
+
+        if (this.linkedNCExist) {
             return;
         }
 

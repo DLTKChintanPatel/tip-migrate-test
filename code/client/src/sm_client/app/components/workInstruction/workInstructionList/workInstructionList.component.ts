@@ -425,21 +425,6 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             },
             {
                 "alignment": 'center',
-                "dataField": 'ncnumber',
-                "caption":   lang.NC_NUMBER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'ncsn',
-                "caption":   lang.NCSN
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'ncLetter',
-                "caption":   lang.NC_LETTER
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'lineNumber',
                 "caption":   lang.LINE_NUMBER
             },
