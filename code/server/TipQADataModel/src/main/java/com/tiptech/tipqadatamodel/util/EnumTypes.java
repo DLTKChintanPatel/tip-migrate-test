@@ -1373,7 +1373,7 @@ public final class EnumTypes {
 	    NC_DISP_POPUP_1 (16),
 	    NC_DISP_POPUP_3(21),
         NC_DIS_POPUP_4 (22),
-	    NC_PEDISP_POPUP_7(36);
+	    NC_PREDISP_POPUP_7(36);
 
         private final long value;
         private TIP_POPUPS_TYPES(long value) {
