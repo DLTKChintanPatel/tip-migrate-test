@@ -652,7 +652,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                                         this.updateDmWhereUsedList([data.inventory]);
                                         this.handleLastSavedInventory(data);
                                         this.domain.partNumberOnly = this.isPartNumberOnly();
-                                        this.claerAndHideAdjustModelData();
+                                        this.clearAndHideAdjustModelData();
                                     } else if (data.inventoryList && data.inventoryList.length > 1) {
                                         this.updateDmWhereUsedList(data.inventoryList);
                                         this.inventoryList = lodash.cloneDeep(data.inventoryList);
@@ -667,7 +667,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                                         this.domain.numberOfCopies = 1;
                                         this.handleLastSavedInventory(data);
                                         this.domain.partNumberOnly = this.isPartNumberOnly();
-                                        this.claerAndHideAdjustModelData();
+                                        this.clearAndHideAdjustModelData();
                                     }
                                 });
                             }
@@ -1691,13 +1691,12 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                     this.doFocus("reasonForAdjustmentTextId");
                 });
         } else {
-           
             this.updateRemQtyFromAdjustModal = true;
             this.saveData();
         }
     }
 
-    claerAndHideAdjustModelData() {
+    clearAndHideAdjustModelData() {
         this.clearAdjustmentModalData();
         this.updateRemQtyFromAdjustModal = false;
         hideModal("#adjustmentModal");
