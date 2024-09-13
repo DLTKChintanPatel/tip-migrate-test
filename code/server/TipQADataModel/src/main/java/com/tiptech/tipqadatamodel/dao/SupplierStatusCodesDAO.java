@@ -118,10 +118,10 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         return supplierStatusCodes;
     }
 
-    public SrValidStatus getSupplierStatusCode(String statusCode, String businessUnit){
+    public SrValidStatus getSupplierStatusCode(String supplierStatus, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "supplierStatus", statusCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierStatus", supplierStatus));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         SrValidStatus supplierStatusCode = querySingle(session, SrValidStatus.class, conditions);
         return supplierStatusCode;

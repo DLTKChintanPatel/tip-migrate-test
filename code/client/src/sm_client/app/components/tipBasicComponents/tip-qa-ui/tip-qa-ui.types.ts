@@ -10,6 +10,10 @@ export type TipQaUiDateChangeEvent = (event?: Event, element?: TipQaUiElement, f
 export type TipQaUiElementId = number | string;
 
 export type TipQaUiElement = {
+    cssClassParent?: string,
+    cssStyleParent?: any;
+    cssStyle?: any;
+    cssStyleLabel?: any;
     isDataModified?: boolean;
     dataCaptureLevel?: string;
     customGrid?: any;
@@ -82,6 +86,7 @@ export type TipQaUiElement = {
     inputBindValue?: string;
     optionValues?: string;
     cssClass?: string;
+    cssClassLabel?: string;
     helpdoc_key?: string;
     validationType?: string;
     codePropertyName?: string;
@@ -147,6 +152,7 @@ export type TipQaUiElement = {
     businessUnit?: string;
     defaultValue?: any;
     defaultValue2?: any;
+    iconPosition?: string;
     selectList?: QueryChoiceDTO[];
     ngClickEvent?: TipQaUiEvent;
     ngEnterEvent?: TipQaUiEvent;
@@ -201,6 +207,7 @@ export type TipQaUiElement = {
     isPrintIconVisible?: boolean;
     showSeconds?: boolean;
     title?: string;
+    displayGrouBoxTitle?: string;
 }
 
 export type TipQaDropDownSelectOptions = {
