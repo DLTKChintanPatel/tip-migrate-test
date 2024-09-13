@@ -80,9 +80,10 @@ import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassi
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { map } from "rxjs/operators";
-import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_IDS } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../../common/enums-angular";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { NcTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanDTO.model";
+import { PopupAdditionalParamsType } from '../nonconformanceCommon.controller';
 
 
 interface NcSerialDiscrepancy extends NcSerialMaster {
@@ -3896,8 +3897,25 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         } else if (popupVal === 84) {
             this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
+            let additionalParams: PopupAdditionalParamsType = null;
+            if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
+                additionalParams = {"modalWidth": "1350px"};
+                this.populateDropDownDataForNcPredisp7(additionalParams);
+            }
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, null, additionalParams);
         }
+    }
+
+    populateDropDownDataForNcPredisp7(additionalParams: PopupAdditionalParamsType) {
+        additionalParams.dropDownData = {
+            "majMinList": ["Maj", "Min"],
+            "observationCodeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_OBSV_FIND && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+            "escapeTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_ESCP_TYPE && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+            "inspectionTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_INSP_TYPE && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+        };
     }
 
     isPopupViewOnly(): boolean {
@@ -5821,7 +5839,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     checkAutoDisplayPopup(): void {
         let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyPrePop == 'T' && (this.ncStatusPermitsAutoDisplay(this.domain.ncData.ncRecord.ncStatus))) ? true : false;
         if (isAutoDisplayPopup) {
-            this.openNcPopup(this.ncType.typePrePopup,this.isPopupViewOnly(), this.domain.ncData.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
+           this.openPopup(this.ncType.typePrePopup);
         }
     }
 
@@ -5836,7 +5854,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     checkPopupDataCompleted(): Promise<void> {
         return new Promise((resolve,reject) => {
-            if ( !this.isPopupRequired() || this.isPopupComplete('T', this.ncData.nclines)) {
+            if ( !this.isPopupRequired() || this.isPopupComplete('T', this.ncData.nclines, this.ncType.typePrePopup == TIP_POPUP_IDS.NC_PREDISP_POPUP_7 ? this.getVariMessage('REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP') : null)) {
                 resolve();
             } else {
                 reject();
