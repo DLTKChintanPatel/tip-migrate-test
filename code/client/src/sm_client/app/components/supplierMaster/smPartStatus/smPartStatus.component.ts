@@ -644,8 +644,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     validateRelationWithDmAndSmUsingPn(): Promise<void> {
         return new Promise<void>((resolve, reject) => {
-            this.massUpdateRecords = this.massUpdateRecords.filter(item => item.supplierStatus != 'D');
-
             if(!isNullOrUndefined(this.massUpdateRecords) && this.massUpdateRecords.length > 0) {
                 let params: DmVendorRelValidationRequestDTO = {
                     "partStatusRecords": this.massUpdateRecords
@@ -674,7 +672,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                     "GDmVendorRelPk":   0,
                     "dmsn":             dmDocument.dmsn,
                     "supplier":         this.domain.currentSupplier.supplier,
-                    "siteCode":         this.domain.currentSupplier.siteCode,
+                    "siteCode":         this.domain.currentSiteCode,
                     "businessUnit":     this.userData.businessUnit,
                     "dmsnBusinessUnit": dmDocument.businessUnit,
                     "notification":     'T'
@@ -683,7 +681,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             });
             let params: GDmVendorRelRequestFromSmDTO = {
                 "supplier": this.domain.currentSupplier.supplier,
-                "siteCode": this.domain.currentSupplier.siteCode,
+                "siteCode": this.domain.currentSiteCode,
                 "dmVendorRelList": dataToSave,
                 "businessUnit": this.userData.businessUnit
             };
