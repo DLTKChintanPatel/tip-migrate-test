@@ -9923,10 +9923,10 @@ public class NonconformanceService {
             ncDisPopup.setLetterAndLine(request.getLetter() + request.getLineNumber());
             ncDisPopupList.add(ncDisPopup);
         }
-     ncDisPopupList.stream().map(item ->{
-                 item.setLetterAndLine(item.getNcLetter() + item.getLineNumber());
-                  return item;
-             }).collect(Collectors.toList());
+        ncDisPopupList.stream().map(item -> {
+            item.setLetterAndLine(item.getNcLetter() + item.getLineNumber());
+            return item;
+        }).collect(Collectors.toList());
         response.setNcDisPopupList(ncDisPopupList);
         return response;
     }
