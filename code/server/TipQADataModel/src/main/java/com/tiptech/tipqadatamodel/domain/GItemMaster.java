@@ -127,6 +127,7 @@ public class GItemMaster  extends DomainBase {
     private String manufacturingPlanRequired;
     private String intervalControlledItem;
     private String availableForMtbfReporting;
+    private String partType;
 
     public GItemMaster() {
         super();
@@ -855,6 +856,14 @@ public class GItemMaster  extends DomainBase {
 
     public void setManufacturingPlanRequired(String manufacturingPlanRequired) {
         this.manufacturingPlanRequired = manufacturingPlanRequired;
+    }
+
+    public String getPartType() {
+        return partType;
+    }
+
+    public void setPartType(String partType) {
+        this.partType = partType;
     }
 
     @Override

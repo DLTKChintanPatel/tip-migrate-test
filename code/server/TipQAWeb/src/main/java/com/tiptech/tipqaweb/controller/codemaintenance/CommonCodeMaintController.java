@@ -6141,7 +6141,6 @@ public class CommonCodeMaintController {
             } else {
                 throw new IllegalStateException("Module not supported");
             }
-            response = commonCodeMaintService.getTipPopupData(request);
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = commonCodeMaintService.getTipPopupData(request);
             } else{

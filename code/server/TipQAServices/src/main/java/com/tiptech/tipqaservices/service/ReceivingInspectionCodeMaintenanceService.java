@@ -1133,12 +1133,6 @@ public class ReceivingInspectionCodeMaintenanceService {
                 && "T".equals(req.getFaiComplete())
                 && req.getDateCompleted() == null) {
             req.setDateCompleted(utilDAO.getCurrentUTCDate());
-            req.setCompletedBy(userInfo.getLoginId());
-        }
-
-        if(!isNullorEmpty(req.getFaiComplete()) && "F".equals(req.getFaiComplete())) {
-            req.setDateCompleted(null);
-            req.setCompletedBy(null);
         }
 
         copyProperties( req, rec );

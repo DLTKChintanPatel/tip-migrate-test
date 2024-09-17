@@ -188,6 +188,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -323,6 +324,9 @@ public class ManufacturingPlanService {
 
     @Autowired
     private UiLayoutService uiLayoutService;
+
+    @Autowired
+    private NotificationTemplateService notificationTemplateService;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -2295,9 +2299,16 @@ public class ManufacturingPlanService {
         List<Object> saveObjectList = new ArrayList<>();
         List<GPlanAppr> items = new ArrayList<>();
         Map<String, String> mfgChangeRecordAlreadyListed = new HashMap<>();
+        boolean isTransactionCompleted = false;
+        String planItemType="";
         for (GPlanAppr approval : approvalList) {
             approval.setPlanNumber(req.getPlanNumber());
             approval.setPlanRevision(req.getPlanRevision());
+            if("PLAN HEADER".equals(approval.getPlanItem())) {
+                planItemType = "PLAN HEADER";
+            } else if("WORK ORDER".equals(approval.getPlanItem())) {
+                planItemType = "WORK ORDER";
+            }
             switch (req.getPlanApprovalStatus()) {
                 case "ACC":
 // Stating changes
@@ -2341,12 +2352,14 @@ public class ManufacturingPlanService {
                     approval.setTransactionCompleted(dateUtils.getCurrentUTCDate());
                     approval.setPlanApprovalStatus(req.getPlanApprovalStatus());
                     saveObjectList.add(approval);
+                    isTransactionCompleted = true;
                     break;
                 case "N/A":
                     approval.setTransactedBy(userInfo.getLoginId());
                     approval.setTransactionCompleted(dateUtils.getCurrentUTCDate());
                     approval.setPlanApprovalStatus(req.getPlanApprovalStatus());
                     saveObjectList.add(approval);
+                    isTransactionCompleted = true;
                     break;
                 case "REJ":
                     GPlanAppr newApproval = new GPlanAppr();
@@ -2358,6 +2371,7 @@ public class ManufacturingPlanService {
                     newApproval.setgPlanApprPk(0);
                     newApproval.setPlanApprovalStatus(null);
                     saveObjectList.add(newApproval);
+                    isTransactionCompleted = true;
                     break;
                 default:
                     List<GPlanAppr> existedList = manufacturingPlanDAO.getGPlanApprovalList(
@@ -2475,6 +2489,12 @@ public class ManufacturingPlanService {
                 response.setStepsChangedUnderLatestChangeEvent(updatedParentOpSteps);
                 List<GWorkOrders> updatedChildWorkOrders = processChildWorkOrdersToApproved(parentWorkOrder);
                 response.setUpdatedChildWorkOrders(updatedChildWorkOrders);
+            }
+            //send email notification to the plan approval groups
+            if("PLAN HEADER".equals(planItemType) && isTransactionCompleted) {
+                writeEmailRecordForMfgPlan(req.getPlanNumber(), req.getBusinessUnit(), false);
+            } else if("WORK ORDER".equals(planItemType) && isTransactionCompleted) {
+                writeEmailRecordForWorkOrder(req.getWorkOrder(), req.getBusinessUnit(), false);
             }
         }
         return response;
@@ -3009,21 +3029,23 @@ public class ManufacturingPlanService {
             }
         }
         
-         List<GPlanAppr> newApprovalList = manufacturingPlanDAO.getGPlanApprovalList(request.getPlanItem(), 
+        List<GPlanAppr> newApprovalList = manufacturingPlanDAO.getGPlanApprovalList(request.getPlanItem(),
                         request.getPlanNumber(), 
                         request.getPlanRevision(),
                         businessUnitList,
                         false,
                         request.getItemValue(),
                         request.getSpecInstSn());
-                CreateUpdatePlanApprovalRequestDTO sortReqDto = new CreateUpdatePlanApprovalRequestDTO();
-                sortReqDto.setApprovalList(newApprovalList);
-                if(!"workInstruction".equals(request.getScreenName()) ) {
-                    sortPlanApprovals(sortReqDto);
-                } else {
-                    manufacturingPlanDAO.saveOrUpdateObjects(newApprovalList);
-                }
-
+        CreateUpdatePlanApprovalRequestDTO sortReqDto = new CreateUpdatePlanApprovalRequestDTO();
+        sortReqDto.setApprovalList(newApprovalList);
+        if(!"workInstruction".equals(request.getScreenName()) ) {
+            sortPlanApprovals(sortReqDto);
+        } else {
+            manufacturingPlanDAO.saveOrUpdateObjects(newApprovalList);
+        }
+        if("WORK ORDER".equals(request.getPlanItem())) {
+            writeEmailRecordForWorkOrder(request.itemValue, request.getBusinessUnit(), true);
+        }
         return response;
     }
 
@@ -3636,8 +3658,109 @@ public class ManufacturingPlanService {
                         request.getSpecInstSn());
         CreateUpdatePlanApprovalRequestDTO sortReqDto = new CreateUpdatePlanApprovalRequestDTO();
         sortReqDto.setApprovalList(newApprovalList);
-        sortPlanApprovals(sortReqDto); 
+        sortPlanApprovals(sortReqDto);
+        //send email notification to the plan approval groups
+        writeEmailRecordForMfgPlan(request.planNumber, request.getBusinessUnit(), true);
         return response;
+    }
+
+    private void writeEmailRecordForMfgPlan(long planNumber, String businessUnit, boolean processToWaiting) throws Exception {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        ManufacturingPlanDTO manufacturingPlanDTO
+                = manufacturingPlanDAO.getLatestManufacturingPlan(
+                planNumber,
+                businessUnit,
+                businessUnitList);
+        if (!"WAITING".equals(manufacturingPlanDTO.getPlanApprovalStatus())) {
+            return;
+        }
+        GPlanningApprovalType planningApprovalType =
+                gPlanningApprovalTypeDAO.getGPlanningApprovalType(manufacturingPlanDTO.getPlanningApprovalType(), businessUnitList);
+        if ("F".equals(planningApprovalType.getSendEmailAtStatusWaiting())) {
+            return;
+        }
+        List<GPlanAppr> gPlanApprovalList = manufacturingPlanDAO.getGPlanApprovalList("",
+                manufacturingPlanDTO.getPlanNumber(),
+                manufacturingPlanDTO.getPlanRevision(),
+                businessUnitList,
+                false,
+                manufacturingPlanDTO.getPartNumber(),
+                0l);
+
+        if (gPlanApprovalList.isEmpty()) {
+            return;
+        }
+
+        HashMap<String, Boolean> transactionCompletionMap = getApprGrpTransactionMap(gPlanApprovalList);
+
+        if (processToWaiting && "T".equals(planningApprovalType.getActivateParallelEmail())) {
+            for (Map.Entry<String, Boolean> apprGrpSet : transactionCompletionMap.entrySet()) {
+                notificationTemplateService.writeEmailRecordForMfgPlan(manufacturingPlanDTO, planningApprovalType.getMfgPlanNotiTemplt(), apprGrpSet.getKey(), true);
+            }
+        } else if("F".equals(planningApprovalType.getActivateParallelEmail())){
+            String apprGrp = getNextOpenApprovalGroup(transactionCompletionMap);
+            notificationTemplateService.writeEmailRecordForMfgPlan(manufacturingPlanDTO, planningApprovalType.getMfgPlanNotiTemplt(), apprGrp, true);
+        }
+    }
+
+    private void writeEmailRecordForWorkOrder(String workOrder, String businessUnit, boolean processToWaiting) throws Exception {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+
+        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(workOrder, businessUnitList);
+        if (!"WAITING".equals(gWorkOrders.getPlanApprovalStatus())) {
+            return;
+        }
+        GPlanningApprovalType planningApprovalType =
+                gPlanningApprovalTypeDAO.getGPlanningApprovalType(gWorkOrders.getPlanningApprovalType(), businessUnitList);
+        if ("F".equals(planningApprovalType.getSendEmailAtStatusWaiting())) {
+            return;
+        }
+        ManufacturingPlanDTO manufacturingPlanDTO
+                = manufacturingPlanDAO.getLatestManufacturingPlan(
+                gWorkOrders.getPlanNumber(),
+                businessUnit,
+                businessUnitList);
+        List<GPlanAppr> gPlanApprovalList = manufacturingPlanDAO.getGPlanApprovalList("WORK ORDER",
+                gWorkOrders.getPlanNumber(),
+                gWorkOrders.getPlanRevision(),
+                businessUnitList,
+                false,
+                gWorkOrders.getWorkOrder(),
+                0l);
+
+        if (gPlanApprovalList.isEmpty()) {
+            return;
+        }
+        HashMap<String, Boolean> transactionCompletionMap = getApprGrpTransactionMap(gPlanApprovalList);
+        if (processToWaiting && "T".equals(planningApprovalType.getActivateParallelEmail())) {
+            for (Map.Entry<String, Boolean> apprGrpSet : transactionCompletionMap.entrySet()) {
+                notificationTemplateService.writeEmailRecordForWorkOrder(gWorkOrders, manufacturingPlanDTO, planningApprovalType.getWorkOrderNotiTemplt(), apprGrpSet.getKey(), true);
+            }
+        } else if("F".equals(planningApprovalType.getActivateParallelEmail())){
+            String apprGrp = getNextOpenApprovalGroup(transactionCompletionMap);
+            notificationTemplateService.writeEmailRecordForWorkOrder(gWorkOrders, manufacturingPlanDTO, planningApprovalType.getWorkOrderNotiTemplt(), apprGrp, true);
+        }
+    }
+
+
+    private HashMap<String, Boolean> getApprGrpTransactionMap(List<GPlanAppr> gPlanApprovalList) {
+        HashMap<String, Boolean> transactionCompletionMap = new LinkedHashMap<>();
+        for (GPlanAppr appr: gPlanApprovalList) {
+            boolean isTransactionCompleted = transactionCompletionMap.getOrDefault(appr.getApprovedBy(), false);
+            if (!isTransactionCompleted) {
+                transactionCompletionMap.put(appr.getApprovedBy(), appr.getTransactionCompleted() != null);
+            }
+        }
+        return transactionCompletionMap;
+    }
+
+    private String getNextOpenApprovalGroup(HashMap<String, Boolean> transactionCompletionMap){
+        for (Map.Entry<String, Boolean> apprGrpSet : transactionCompletionMap.entrySet()) {
+            if (Boolean.FALSE.equals(apprGrpSet.getValue())) {
+                return apprGrpSet.getKey();
+            }
+        }
+        return "";
     }
     
     private String validateManufacturingPlanForAssociatedCompletedCm(GManufacturingPlan mfgPlan, List<String> buList) {

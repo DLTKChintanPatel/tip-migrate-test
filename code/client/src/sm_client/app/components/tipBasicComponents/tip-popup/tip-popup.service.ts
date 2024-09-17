@@ -5,17 +5,23 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
 import { TipPopupComponent, TipPopupUiElement } from './tip-popup.component';
+import { Observable } from 'rxjs';
+import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
 import { ncCaPopup } from './popup-list/ncCaPopup';
 import { ncPredispPopup2 } from './popup-list/ncPredispPopup2';
 import { ncPredispPopup7 } from './popup-list/ncPredispPopup7';
 import { ncDisPopup3 } from './popup-list/ncDisPopup3';
 import { ncDispopup4 } from './popup-list/ncDispopup4';
-import { ncWdPopup2 } from './popup-list/ncWdPopup2';
+import { ncDisPopup2 } from './popup-list/ncDisPopup2';
+import { ncConclusionPopup } from './popup-list/ncConclusionPopup';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
 import { ncPredispPopup4 } from './popup-list/ncPredispPopup4';
 import { ncPredispPopup1 } from './popup-list/ncPredispPopup1';
 import { MESSAGE_DIALOG_BOX, TIP_POPUP_IDS } from '../../common/enums-angular';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import lodash from 'lodash';
+import { ncDisPopup1 } from './popup-list/ncDisPopup1';
 import { ncPredispPopup3 } from './popup-list/ncPredispPopup3';
 import { caGenPopup2 } from './popup-list/caGenPopup2';
 
@@ -23,18 +29,33 @@ import { caGenPopup2 } from './popup-list/caGenPopup2';
   providedIn: 'root',
 })
 export class TipPopupService {
-    popupViewList: TipPopupUiElement[];
+    popupViewList: TipPopupUiElement[] = [];
 
     constructor(private angularDataService: AngularDataService) {
-        this.popupViewList = [ncCaPopup, ncPredispPopup2, ncPredispPopup7, ncDisPopup3, ncDispopup4, ncWdPopup2, ncPredispPopup1, ncPredispPopup4, ncPredispPopup3, caGenPopup2];
+        this.preparePopupViewList();
     }
 
-    getTipPopupData(params: TipPopupRequestDTO) {
+    preparePopupViewList(): void {
+        this.popupViewList.push(ncCaPopup);
+        this.popupViewList.push(ncPredispPopup2);
+        this.popupViewList.push(ncPredispPopup7);
+        this.popupViewList.push(ncDisPopup3);
+        this.popupViewList.push(ncDispopup4);
+        this.popupViewList.push(ncDisPopup2);
+        this.popupViewList.push(ncPredispPopup1);
+        this.popupViewList.push(ncPredispPopup4);
+        this.popupViewList.push(ncConclusionPopup);
+        this.popupViewList.push(ncDisPopup1);
+	this.popupViewList.push(ncPredispPopup3);
+	this.popupViewList.push(caGenPopup2);
+    }
+
+    getTipPopupData(params: TipPopupRequestDTO): Observable<TipPopupRequestResponseDTO> {
         return this.angularDataService.getTipPopupData(params).pipe(
             map(response => response.body));
     }
 
-    saveTipPopupData(params: TipPopupRequestResponseDTO) {
+    saveTipPopupData(params: TipPopupRequestResponseDTO): Observable<BaseDTO> {
         return this.angularDataService.saveTipPopupData(params).pipe(
             map(response => response.body));
     }
@@ -45,31 +66,63 @@ export class TipPopupService {
         return popupView;
     }
 
-    validatePopupData(self) : Promise<string> {
+    getMemoText(request: MemoRequestDTO): Observable<MemoResponseDTO> {
+        return this.angularDataService.getMemo(request).pipe(map(result => result.body));
+    }
+
+    validatePopupData(self: TipPopupComponent) : Promise<string> {
         return new Promise((resolve,reject) => {
             let emptyCodeListName = "";
             if (self.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
-                if (lodash.size(lodash.get(self.additionalParams,"dropDownData.observationCodeList", [])) == 0) {
-                    emptyCodeListName += self.lang['OBSERVATION_OR_FINDING'];
-                }
-                if (lodash.size(lodash.get(self.additionalParams,"dropDownData.escapeTypeList", [])) == 0) {
-                    emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['ESCAPE_TYPE'];
-                }
-                if (lodash.size(lodash.get(self.additionalParams,"dropDownData.inspectionTypeList", [])) == 0) {
-                    emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['INSPECTION_TYPE'];
-                }
-                if (!isNullOrEmpty(emptyCodeListName)) {
-                    let warningMessage = self.lang['NO_CODE_DEFINED_FOR_POPUP'].replace("%s%", emptyCodeListName);
-                    self.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                        resolve('');
-                    });
-                } else {
+                emptyCodeListName = this.validateNcPredispPopup7Data(self);
+            } else if (self.popupId == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
+                emptyCodeListName = this.validateNcConclusionPopupData(self);
+            } else {
+                resolve('');
+            }
+
+            if (!isNullOrEmpty(emptyCodeListName)) {
+                let warningMessage = self.lang['NO_CODE_DEFINED_FOR_POPUP'].replace("%s%", emptyCodeListName);
+                self.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                     resolve('');
-                }
+                });
             } else {
                 resolve('');
             }
         });
+    }
+
+    validateNcPredispPopup7Data(self: TipPopupComponent): string {
+        let emptyCodeListName = "";
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.observationCodeList", [])) == 0) {
+            emptyCodeListName += self.lang['OBSERVATION_OR_FINDING'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.escapeTypeList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['ESCAPE_TYPE'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.inspectionTypeList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['INSPECTION_TYPE'];
+        }
+
+        return emptyCodeListName;
+    }
+
+    validateNcConclusionPopupData(self: TipPopupComponent): string {
+        let emptyCodeListName = "";
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.methodCodeList", [])) == 0) {
+            emptyCodeListName += self.lang['METHOD_CODE'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.resultCodeList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['RESULT_CODE'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.conclusionCodeList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['CONCLUSION_CODE'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.remedialActionCodeList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['REMEDIAL_ACTION_CODE'];
+        }
+
+        return emptyCodeListName;
     }
        
 }

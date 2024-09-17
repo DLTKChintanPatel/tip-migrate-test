@@ -139,7 +139,14 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
 
     public <T> List<T> getTipPopupData(Class<T> domain, Map<String, Object> propertyPair,
                                        String snFieldName, long moduleSn) {
+        return this.getTipPopupData(domain, propertyPair, snFieldName, moduleSn, null);
+    }
+
+    public <T> List<T> getTipPopupData(Class<T> domain, Map<String, Object> propertyPair,
+                                       String snFieldName, long moduleSn, Map<String, OrderType>orderByPair) {
         List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+
         conditions.add(new QueryCondition(ConditionType.EQ, snFieldName, moduleSn));
         for (Map.Entry<String, Object> propertyValue : propertyPair.entrySet()) {
             Object value = propertyValue.getValue();
@@ -153,6 +160,17 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
                 }
             }
         }
-        return queryList(domain, conditions);
+
+        if(orderByPair != null) {
+            for (Map.Entry<String, OrderType> order: orderByPair.entrySet()) {
+                orderConditions.add(new OrderCondition(order.getValue(), order.getKey()));
+            }
+        }
+
+        if(ListUtils.isListNullOrEmpty(orderConditions)) {
+            return queryList(domain, conditions);
+        } else {
+            return queryList(domain, conditions, orderConditions);
+        }
     }
 }
