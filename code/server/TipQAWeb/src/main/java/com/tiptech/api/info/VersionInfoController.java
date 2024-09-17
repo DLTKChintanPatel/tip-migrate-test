@@ -5,7 +5,7 @@ package com.tiptech.api.info;
 import com.tiptech.tipqadatamodel.dto.VersionInfoResponse;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.service.VersionInfoService;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

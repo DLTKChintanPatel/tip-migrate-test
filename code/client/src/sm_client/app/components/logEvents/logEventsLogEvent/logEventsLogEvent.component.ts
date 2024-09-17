@@ -49,7 +49,10 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
     ngOnInit(): void {
         super.onInit();
         this.domain.originalLogEventGridData = [];
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
+            if( event && event.payload) {
+                this.domain.currentSelectedRecord = event.payload;
+            }
             this.loadLogEvents();
         });
         this.subscribeToEventQueueService(this.domain, "RELOAD_EVENT_HISTORY", () => {

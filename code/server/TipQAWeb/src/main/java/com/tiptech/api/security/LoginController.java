@@ -18,9 +18,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import static java.util.Objects.isNull;
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,9 +29,13 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.context.SecurityContextHolderStrategy;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.web.bind.annotation.*;
 
 @RestController(value="LoginControllerAPI")
@@ -46,10 +51,14 @@ public class LoginController {
 
     @Autowired
     private SerialNumberRangeService serialNumberRangeService;
-    
-       
+
+    private SecurityContextRepository securityContextRepository =
+            new HttpSessionSecurityContextRepository();
+
+    final SecurityContextHolderStrategy securityContextHolderStrategy = SecurityContextHolder.getContextHolderStrategy();
+
     @RequestMapping(value = "/api/login", method = RequestMethod.PUT)
-    public UserLoginResponseDTO tipqaLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) throws Exception, Throwable {
+    public UserLoginResponseDTO tipqaLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request, HttpServletResponse resp) throws Exception, Throwable {
         UserLoginResponseDTO response = new UserLoginResponseDTO();
         try {
             UserLoginRequestDTO login = new UserLoginRequestDTO();
@@ -72,14 +81,18 @@ public class LoginController {
                 final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, password, response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
-                SecurityContextHolder.getContext().setAuthentication(auth);
+//                SecurityContextHolder.getContext().setAuthentication(auth);
+                SecurityContext context = securityContextHolderStrategy.createEmptyContext();
+                context.setAuthentication(auth);
+                securityContextHolderStrategy.setContext(context);
+                securityContextRepository.saveContext(SecurityContextHolder.getContext(), request, resp);
                 setSessionTimeout(response, request);
             } else { 
-                SecurityContextHolder.getContext().setAuthentication(null);
+//                SecurityContextHolder.getContext().setAuthentication(null);
             }
         } catch (UsernameNotFoundException e) {
             System.out.println(userLoginRequestDTO.toString());
-            SecurityContextHolder.getContext().setAuthentication(null);
+//            SecurityContextHolder.getContext().setAuthentication(null);
             logger.info("Failure in autoLogin", e);
             return response;
         }
