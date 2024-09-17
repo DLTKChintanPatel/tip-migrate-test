@@ -125,6 +125,50 @@
             <input id='ncTypeSetupPopup10' type="checkbox" [(ngModel)]="domain.ncType.printClsPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typeClsPopup == 0" (ngModelChange)="dataModified()">
         </div>
     </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-2">
+            <label>{{ vari[0].PURCHASING_CLOSURE }}</label>
+        </div>
+        <div class="col-md-3">
+            <select id='ncTypeSetupPopupDropdown3' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typePurchPopup" (ngModelChange)="popupModified()"
+            (focus)="helpModalListener(vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" >
+                <option *ngFor="let option of popupListforPur" [ngValue]="option.dllFormSn">{{option.formDesc}}</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button id='ncPopUpButton4' class="btn btn-primary btn-md" type="button" name="button"
+                [disabled]="!domain.ncType.typePurchPopup"
+                (click)="clickPreviewPopUp(domain.ncType.typePurchPopup, domain.ncType.frcCmpltClsPop)">{{vari[0].PREVIEW}}</button>
+        </div>
+        <div class="col-md-2">
+        </div>
+        <div class="col-md-2">
+        </div>
+        <div class="col-md-1">
+            <input id='ncTypeSetupPopup10' type="checkbox" [(ngModel)]="domain.ncType.printPurPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || domain.ncType.typePurchPopup == 0" (ngModelChange)="dataModified()">
+        </div>
+    </div>
+
+    <div class="col-md-4" style="float:left;">
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border" attr.title="{{vari[0].VIEW_PURCHASING_POP_UP_IN}}">{{vari[0].VIEW_PURCHASING_POP_UP_IN}}</legend>
+            <div class="col-md-12">
+                <input id='' type="radio" [(ngModel)]="domain.ncType.purchPopupScreen" (change)="popupModified()" value="C"/>
+                <label>Closure Form</label>
+            </div>
+
+            <div class="col-md-12">
+                <input id='' type="radio" [(ngModel)]="domain.ncType.purchPopupScreen" (change)="popupModified()" value="D"/>
+                <label>Disposition Form</label>
+            </div>
+
+            <div class="col-md-12">
+                <input id='' type="radio" [(ngModel)]="domain.ncType.purchPopupScreen" (change)="popupModified()" value="B"/>
+                <label>Both</label>
+            </div>
+        </fieldset>
+    </div>    
+
     <div class="col-md-6 form-inline" style="float:right;text-align:right">
         <div>
             <label class="col-sm-7">{{ vari[0].NUMBER_OF_MONTHS_USED_IN_HISTORY }}</label>

@@ -11996,8 +11996,6 @@ CHD=Chd
 SURF=Surf
 NO_CODE_DEFINED_FOR_POPUP=No %s% Codes have been defined for this Pop Up. Please contact your administrator so that the required fields can be established in the Pop Up Codes maintenance table
 REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP=Not all required Red Bordered fields have been populated for this Pop Up. Please enter required value before continuing to process for NC Letter: %s%
-
-
 NC_PURCHASING_POPUP_1= Nc Purchasing Popup(1)
 ITEM_QTY=Item Qty
 DISPOSITION_CODE=Disposition Code
@@ -12006,3 +12004,5 @@ CREDIT_PO=Credit P.O.
 BUYERS_MEMO=Buyers Memo
 BUYERS_AUTH=Buyers Auth
 RETURN_#=Return #
+PURCHASING_CLOSURE=Purchasing Closure
+VIEW_PURCHASING_POP_UP_IN=View Purchasing Pop Up In
