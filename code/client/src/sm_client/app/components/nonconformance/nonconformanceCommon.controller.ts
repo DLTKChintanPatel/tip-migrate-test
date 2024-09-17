@@ -71,11 +71,17 @@ import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDT
 import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcRequestDTO.model';
 import { map } from "rxjs/operators";
-import { LoginIdFindFormComponent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { PopupSetupResponseDTO } from "../../common/dataservice/dto/popupSetupResponseDTO.model";
+import { TIP_POPUP_CODE_TYPES } from "../common/enums-angular";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
+
+export type PopupAdditionalParamsType = {
+    popupCodeSetupData?: PopupSetupResponseDTO;
+    modalWidth?: string;
+    dropDownData?: any;
+}
 
 export type NcLineItem = Ncline & NclineD & NclineC & NclineCls & {
     causeCodeList?: GCauseCodes[];
@@ -2122,7 +2128,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         });
     }
 
-    openNcPopup(popupId: number, isScreenViewOnly: boolean, ncRecord: ExtendedNonconform, isRequired: boolean, letter: string, lineNumber: number = 0, additionalParams?: any) : Promise<string> {
+    openNcPopup(popupId: number, isScreenViewOnly: boolean, ncRecord: ExtendedNonconform, isRequired: boolean, letter: string, lineNumber: number = 0, additionalParams: PopupAdditionalParamsType) : Promise<string> {
         return new Promise((resolve, reject) => {
             this.domain.tipPopupComponent.loadComponent().then((element) => {
                 let params = {
@@ -2135,6 +2141,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                     lineNumber: lineNumber,
                     additionalParams: additionalParams ? additionalParams : {}	
                 };
+                params.additionalParams.popupCodeSetupData = this.domain.popupCodeSetupData;
                 element.openTipPopup(params);
                 resolve('');
              });
@@ -2150,7 +2157,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         return findIndex != -1? true : false;
     }
 
-    isPopupComplete(frcCmplt: string, ncLines): boolean {
+    isPopupComplete(frcCmplt: string, ncLines, warningMessage?: string): boolean {
         if (frcCmplt == 'T') {
             let incompleteLetterAndLineList = ncLines.filter(ncLine => ncLine.popupComplete == 'F')
                 .map((ncLine) => {
@@ -2161,12 +2168,33 @@ export class NonconformanceCommonController extends BaseComponentController {
                    }
                 });
             if (incompleteLetterAndLineList && incompleteLetterAndLineList.length > 0) {
-                this.warningMessage = this.getVariMessage("POP_UP_INCOMPLETE_PRIOR_PROCESS")
+                if (!isNullOrEmpty(warningMessage)) {
+                    this.warningMessage = warningMessage;
+                } else {
+                    this.warningMessage = this.getVariMessage("POP_UP_INCOMPLETE_PRIOR_PROCESS");
+                }
                 this.warningMessage = this.warningMessage.replace("%s%", incompleteLetterAndLineList.toString());
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             }
         } 
         return true;
+    }
+
+    populateDropdownDataForNcConclusionPop(additionalParams: PopupAdditionalParamsType): void {
+        additionalParams.dropDownData = {
+            "methodCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_METHOD_CODE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "resultCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_RESULT_CODE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "conclusionCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_CONCLUSION_CODE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "remedialActionCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+        };
     }
 }

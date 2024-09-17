@@ -81,6 +81,7 @@ import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassi
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_IDS } from "../../common/enums-angular";
+import { PopupAdditionalParamsType } from '../nonconformanceCommon.controller';
 
 interface NcSerialDisposition extends NcSerialMaster {
     serialNumber?: string;
@@ -417,7 +418,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
             if (!this.useDispositionManager) {
-                this.saveData(false, false, false, true).catch(() => {
+                this.saveData(false, true, false, true).catch(() => {
                 });
             } else {
                 this.saveDataForDispositionManager();
@@ -1994,7 +1995,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     checkAutoDisplayPopup(): void {
         let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyDisPop == 'T') ? true : false;
         if (isAutoDisplayPopup) {
-            this.openNcPopup(this.ncType.typeDisPopup,this.isPopupViewOnly(), this.domain.ncData.ncRecord, (this.ncType.frcDsplyDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+            this.openPopup(this.ncType.typeDisPopup);
         }
     }
 
@@ -2982,7 +2983,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "ncWhoResp":                  newWhoResp,
                 "userAcceptedAllWarnings":    this.acceptedWarning,
                 "alreadyCheckedPopupData":    this.ncType.typeCaPopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
-
             };
             this.ncDispositionService.processToNextNcStatus(params).subscribe(data => {
                 let message = data.message;
@@ -3821,7 +3821,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.canEditWithoutReverse = false;
             this.canEditThisStatus = false;
             if (userCanEdit) {
-                this.canEditThisStatus = (this.ncRecord.ncStatus == "WD" || (this.ncPwAdmin.alwEditWoRev === 'T' && this.ncType.editPopupWoReverseWd === 'T' && !this.objectIsNullOrEmpty(this.ncLineItem)));
+                this.canEditThisStatus = (this.ncRecord.ncStatus == "WD");
                 if (!this.canEditThisStatus) {
                     switch (this.ncRecord.ncStatus) {
                         case "VD":
@@ -6437,28 +6437,29 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         }
     }
 
-    openPopup(popupVal): void {
+    openPopup(popupVal: number): void {
         if (popupVal === 67) {
             this.openPopup67();
         } else if (popupVal === 84) {
             this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
-            let additionalParams = {};
-            if (popupVal == TIP_POPUP_IDS.NC_DIS_POPUP_4) {
-                this.populateDropDownDataForNcDisPopup4(additionalParams);
+            let lineNumber = this.ncLineItem.lineNumber;
+            let additionalParams: PopupAdditionalParamsType = {};
+            if(popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
+                this.populateDropdownDataForNcConclusionPop(additionalParams);
+                additionalParams.modalWidth = "1150px";
+                lineNumber = null;
             }
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, additionalParams);
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
     }
 
-    populateDropDownDataForNcDisPopup4(additionalParams: any) {
-        additionalParams.dropDownData = {
-            "majorMinorList": ["Major", "Minor"]
-        };
-    }
-
     isPopupViewOnly() {
-        return this.isStatusViewOnly || (this.ncPwAdmin.alwEditWoRev === 'F' && this.ncType.editPopupWoReverseWd === 'F' && this.ncRecord.ncStatus != 'WD');
+        return this.isStatusViewOnly 
+                || this.objectIsNullOrEmpty(this.ncLineItem)
+                || (this.ncRecord.ncStatus != 'WD' && this.ncRecord.ncStatus != 'CLS' && this.ncRecord.ncStatus != 'VD' && (this.ncPwAdmin.alwEditWoRev === 'F' || this.ncType.editPopupWoReverseWd === 'F'))
+                || (this.ncRecord.ncStatus === 'CLS' && (this.ncPwAdmin.alwEditWoRevCls === 'F' || this.ncType.editPopupWoReverseWd === 'F'))
+                || !this.screenPerm;
     }
 
     popupDataOkclicked(): void {
