@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
+import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
@@ -9922,16 +9923,71 @@ public class NonconformanceService {
             ncDisPopup.setLetterAndLine(request.getLetter() + request.getLineNumber());
             ncDisPopupList.add(ncDisPopup);
         }
-     ncDisPopupList.stream().map(item ->{
-                 item.setLetterAndLine(item.getNcLetter() + item.getLineNumber());
-                  return item;
-             }).collect(Collectors.toList());
+        ncDisPopupList.stream().map(item -> {
+            item.setLetterAndLine(item.getNcLetter() + item.getLineNumber());
+            return item;
+        }).collect(Collectors.toList());
         response.setNcDisPopupList(ncDisPopupList);
         return response;
     }
 
     public BaseDTO saveNcDisPopupData(TipPopupRequestResponseDTO request) {
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcDisPopupList());
+        return new BaseDTO();
+    }
+
+    public TipPopupRequestResponseDTO getNcConclusionPopupData(TipPopupRequestDTO request) {
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if(request.getFromAuditTrail()) {
+            List<NcConclusionPopupHist> ncConclusionPopupHistList = codeMaintenanceUtilDAO.getTipPopupData(
+                    NcConclusionPopupHist.class,
+                    tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                    "ncsn",
+                    request.getModuleSn(),
+                    Map.of("revision", BaseDAO.OrderType.ORDER_BY_DESC)
+            );
+            if(!ListUtils.isListNullOrEmpty(ncConclusionPopupHistList)){
+                List<NcConclusionPopup> ncConclusionPopupList = new ArrayList<>();
+                for(NcConclusionPopupHist ncConclusionPopupHist: ncConclusionPopupHistList){
+                    NcConclusionPopup ncConclusionPopup = new NcConclusionPopup();
+                    copyProperties(ncConclusionPopupHist, ncConclusionPopup);
+                    ncConclusionPopupList.add(ncConclusionPopup);
+                }
+                response.setNcConclusionPopupList(ncConclusionPopupList);
+            }
+        } else {
+            List<NcConclusionPopup> ncConclusionPopupList = codeMaintenanceUtilDAO.getTipPopupData(
+                    NcConclusionPopup.class,
+                    tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                    "ncsn",
+                    request.getModuleSn()
+            );
+            if(!ListUtils.isListNullOrEmpty(ncConclusionPopupList)){
+                response.setNcConclusionPopupList(ncConclusionPopupList);
+            }
+        }
+
+        return response;
+    }
+
+    public BaseDTO saveNcConclusionPopupData(TipPopupRequestResponseDTO request) {
+        List<NcConclusionPopup> ncConclusionPopupList = request.getNcConclusionPopupList();
+        for(NcConclusionPopup ncConclusionPopup: ncConclusionPopupList) {
+            NcConclusionPopupHist ncConclusionPopupHist = new NcConclusionPopupHist();
+            long revision;
+            ncConclusionPopup.setLineNumber(0);
+            ncConclusionPopup.setAttachmentGrp(0);
+            revision = isNull(ncConclusionPopup.getRevision()) ? 1 : ncConclusionPopup.getRevision()+1;
+            ncConclusionPopup.setRevision(revision);
+            ncConclusionPopup.setDateModified(dateUtils.getCurrentUTCDate());
+            ncConclusionPopup.setWhoModified(userInfo.getLoginId());
+            if(!isNullorEmpty(ncConclusionPopup.getIsCommentsRevised()) && ncConclusionPopup.getIsCommentsRevised().equalsIgnoreCase("T")){
+                ncConclusionPopup.setCommentsMtsn(memoService.saveMemo(request.getModuleType(), ncConclusionPopup.getBusinessUnit(), ncConclusionPopup.getCommentsText(), 0L));
+            }
+            codeMaintenanceUtilDAO.saveOrUpdate(ncConclusionPopup);
+            copyProperties(ncConclusionPopup, ncConclusionPopupHist);
+            codeMaintenanceUtilDAO.saveOrUpdate(ncConclusionPopupHist);
+        }
         return new BaseDTO();
     }
 

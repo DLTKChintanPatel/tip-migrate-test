@@ -1406,7 +1406,7 @@ public class NonconformanceDAO extends BaseDAO {
         Root<NcSerialCreate> root = criteria.from(NcSerialCreate.class);
         List<Predicate> predicates = new ArrayList<>();
 
-        Subquery<String> subquery = criteria.subquery(String.class);
+        Subquery<Long> subquery = criteria.subquery(Long.class);
         Root<NcSerialDisp> subRoot = subquery.from(NcSerialDisp.class);
         List<Predicate> subPredicates = new ArrayList<>();
         subPredicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
