@@ -12009,10 +12009,12 @@ SERIAL_NO_IN=Serial No. In
 SERIAL_NO_OUT=Serial No. Out
 OPER_STAMP=Ooperator Stamp
 QUAL_STAMP=Quality Stamp
-PROCEDURE_FAIL=Procedure Fail
+CANNOT_VERIFY_FAILURE=Cannot Verify Failure
 SYMPTOM_CORRECTED=Symptom Corrected
 NEXT_TFR_NO_S=Next TFR No.(s)
 TECH_TEST_STAMP=Tech Test Stamp
 CONF_COAT_RTV_REQ=Conformal Coat and RTV Required
+MANUFACTURER_OF_PART_REMOVED=Manufacturer of Part Removed
+SYMPTOM_VERIFIED_NOT_UUT_IS=Symptom Verified - Not UUT Is
 
 
