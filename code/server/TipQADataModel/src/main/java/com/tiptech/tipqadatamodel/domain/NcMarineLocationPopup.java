@@ -1,8 +1,13 @@
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
-public class NcMarineLocationPopup extends DomainBase{
+public class NcMarineLocationPopup extends DomainBase {
     private long ncLocationPopupPk;
     private long ncsn;
     private String ncLetter;
@@ -27,8 +32,9 @@ public class NcMarineLocationPopup extends DomainBase{
     private Long locationCommentMtsn;
     private String module;
     private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
-
 
     public long getNcLocationPopupPk() {
         return ncLocationPopupPk;
