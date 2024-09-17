@@ -13,6 +13,7 @@ import { ncDispopup4 } from './popup-list/ncDispopup4';
 import { ncWdPopup2 } from './popup-list/ncWdPopup2';
 import { ncPredispPopup4 } from './popup-list/ncPredispPopup4';
 import { ncPredispPopup1 } from './popup-list/ncPredispPopup1';
+import { ncGenPopup1 } from './popup-list/ncGenPopup1';
 import { MESSAGE_DIALOG_BOX, TIP_POPUP_IDS } from '../../common/enums-angular';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import lodash from 'lodash';
@@ -24,7 +25,7 @@ export class TipPopupService {
     popupViewList: TipPopupUiElement[];
 
     constructor(private angularDataService: AngularDataService) {
-        this.popupViewList = [ncCaPopup, ncPredispPopup2, ncPredispPopup7, ncDisPopup3, ncDispopup4, ncWdPopup2, ncPredispPopup1, ncPredispPopup4];
+        this.popupViewList = [ncCaPopup, ncPredispPopup2, ncPredispPopup7, ncDisPopup3, ncDispopup4, ncWdPopup2, ncPredispPopup1, ncPredispPopup4, ncGenPopup1];
     }
 
     getTipPopupData(params: TipPopupRequestDTO) {
