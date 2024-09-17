@@ -12,7 +12,7 @@ import { ncPredispPopup2 } from './popup-list/ncPredispPopup2';
 import { ncPredispPopup7 } from './popup-list/ncPredispPopup7';
 import { ncDisPopup3 } from './popup-list/ncDisPopup3';
 import { ncDispopup4 } from './popup-list/ncDispopup4';
-import { ncWdPopup2 } from './popup-list/ncWdPopup2';
+import { ncDisPopup2 } from './popup-list/ncDisPopup2';
 import { ncConclusionPopup } from './popup-list/ncConclusionPopup';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
@@ -39,7 +39,7 @@ export class TipPopupService {
         this.popupViewList.push(ncPredispPopup7);
         this.popupViewList.push(ncDisPopup3);
         this.popupViewList.push(ncDispopup4);
-        this.popupViewList.push(ncWdPopup2);
+        this.popupViewList.push(ncDisPopup2);
         this.popupViewList.push(ncPredispPopup1);
         this.popupViewList.push(ncPredispPopup4);
         this.popupViewList.push(ncConclusionPopup);
