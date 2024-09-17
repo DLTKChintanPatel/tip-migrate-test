@@ -207,6 +207,7 @@ export type TipQaUiElement = {
     canPrint?: boolean;
     isPrintIconVisible?: boolean;
     showSeconds?: boolean;
+    title?: string;
     displayGrouBoxTitle?: string;
 }
 

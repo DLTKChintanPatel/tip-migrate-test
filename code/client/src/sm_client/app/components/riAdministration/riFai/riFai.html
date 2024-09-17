@@ -34,7 +34,9 @@
             <button id='riFaiButton9' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="!canViewAudits()" (click)="showAuditTrail()">
                 <i class="fa fa-history"></i>
             </button>
-
+            <button id='faiButton10' class="btn" attr.title="{{vari[0].DOWNLOAD}}" (click)="runReport()" [hidden]="!isFaiIdentPopulated()">
+                <i class="glyphicon glyphicon-download-alt noMargin"></i>
+            </button>
         </div>
     </h4>
 </div>
@@ -158,3 +160,4 @@
 <tip-info-drill-down [lang]="vari[0]"
     *ngIf="infoDrillDown.componentLoaded">
 </tip-info-drill-down>
+<tip-download-file [vari]="vari[0]"></tip-download-file>
