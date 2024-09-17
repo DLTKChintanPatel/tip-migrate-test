@@ -6,6 +6,7 @@ import ar.com.fdvs.dj.domain.Style;
 import ar.com.fdvs.dj.domain.builders.ColumnBuilder;
 import ar.com.fdvs.dj.domain.builders.DynamicReportBuilder;
 import ar.com.fdvs.dj.domain.constants.Border;
+import ar.com.fdvs.dj.domain.constants.Font;
 import ar.com.fdvs.dj.domain.constants.HorizontalTextAlign;
 import ar.com.fdvs.dj.domain.constants.VerticalTextAlign;
 import ar.com.fdvs.dj.domain.entities.columns.AbstractColumn;
@@ -59,14 +60,16 @@ public class DynamicReportService {
             rowStyle.setBorderRight(Border.THIN());
             rowStyle.setVerticalTextAlign(VerticalTextAlign.MIDDLE);
             rowStyle.setHorizontalTextAlign(HorizontalTextAlign.CENTER);
+            rowStyle.setFont(new Font(10, "SansSerif", false, false, false)); // Defining font for each column
 
             for (String column : columnName) {
                 AbstractColumn columnBuilder = ColumnBuilder.getNew()
                         .setColumnProperty(column, String.class.getName())
                         .setTitle(column)
-                        .setWidth(100)
+                        .setWidth(650 / numberOfColumn)
                         .setStyle(rowStyle)
                         .setHeaderStyle(rowStyle)
+                        .setMarkup("html")
                         .build();
                 reportBuilder.addColumn(columnBuilder)
                         .setPrintColumnNames(false); // Do not print dummy column names in the report
@@ -75,11 +78,12 @@ public class DynamicReportService {
             DynamicReport dynamicReport = reportBuilder.build();
             List<Map<String, String>> rowDataList = new ArrayList<>();
 
-            for (int rowId = 0; rowId < rows.size(); rowId++) {
-                Elements columns = rows.get(rowId).select("th, td");
+            for (Element row : rows) {
+                Elements columns = row.select("th, td");
                 Map<String, String> colDataForEachRow = new HashMap<>();
                 for (int colId = 0; colId < columns.size(); colId++) {
-                    colDataForEachRow.put(columnName.get(colId), columns.get(colId).text().replace("\"", "\""));
+                    String cellText = columns.get(colId).html();
+                    colDataForEachRow.put(columnName.get(colId), cellText);
                 }
                 rowDataList.add(colDataForEachRow);
             }
