@@ -606,7 +606,6 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         if (this.updateRemQtyFromAdjustModal) {
             params.inventory.remainingContainerQty = this.newRemainingContainerQty;
             params.reasonForAdjustmentText = this.reasonForAdjustmentText;
-            this.clearAdjustmentModalData();
         }
 
         this.queryCurrentReceiverNumber(receiverData => {
@@ -653,6 +652,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                                         this.updateDmWhereUsedList([data.inventory]);
                                         this.handleLastSavedInventory(data);
                                         this.domain.partNumberOnly = this.isPartNumberOnly();
+                                        this.clearAndHideAdjustModalData();
                                     } else if (data.inventoryList && data.inventoryList.length > 1) {
                                         this.updateDmWhereUsedList(data.inventoryList);
                                         this.inventoryList = lodash.cloneDeep(data.inventoryList);
@@ -667,6 +667,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                                         this.domain.numberOfCopies = 1;
                                         this.handleLastSavedInventory(data);
                                         this.domain.partNumberOnly = this.isPartNumberOnly();
+                                        this.clearAndHideAdjustModalData();
                                     }
                                 });
                             }
@@ -1690,10 +1691,15 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                     this.doFocus("reasonForAdjustmentTextId");
                 });
         } else {
-            hideModal("#adjustmentModal");
             this.updateRemQtyFromAdjustModal = true;
             this.saveData();
         }
+    }
+
+    clearAndHideAdjustModalData() {
+        this.clearAdjustmentModalData();
+        this.updateRemQtyFromAdjustModal = false;
+        hideModal("#adjustmentModal");
     }
 
     clearAdjustmentModalData() {
