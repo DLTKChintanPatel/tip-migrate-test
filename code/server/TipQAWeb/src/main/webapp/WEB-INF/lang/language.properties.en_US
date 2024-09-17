@@ -11997,9 +11997,10 @@ MFG_OPERATION=Mfg Operation
 B_L=B/L
 CHD=Chd
 SURF=Surf
-NO_CODE_DEFINED_FOR_POPUP=No %s% Codes have been defined for this Pop Up. Please contact your administrator so that the required fields can be established in the Pop Up Codes maintenance table
+NO_CODE_DEFINED_FOR_POPUP=No %s% Codes have been defined for this Pop Up.\n\nPlease contact your administrator so that the required fields can be established in the Pop Up Codes maintenance table.
 REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP=Not all required Red Bordered fields have been populated for this Pop Up. Please enter required value before continuing to process for NC Letter: %s%
 NC_DIS_POPUP_1=NC Pop Up ID 16 - Nc Disposition Popup(1)
 W_O_NUMBER=W/O Number
 ENG_ORDER=E.O.\#
-
+NO_CODE_POPULATED_FOR_POPUP_FOR_LETTER=No %1% Codes have been populated for this Pop Up for NC Letter: %2%. Please enter a value before continuing to process.
+NC_CONCLUSION_POPUP_HISTORY=NC Conclusion Popup History

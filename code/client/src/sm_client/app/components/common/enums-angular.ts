@@ -2812,6 +2812,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   
   //DM > Evaluation
   DM_EVALUATION_SUPPLIER_PART_NUMBER_GRID_CONTAINER = "supplierPartNumberGridContainer",
+
+  // Popup Audit Trail Grid
+  POPUP_AUDIT_TRAIL_GRID_CONTAINER = "popupAuditTrailGridContainer",
+  POPUP_AUDIT_TRAIL_GRID_GENERIC_NAME = "popupAuditTrailGridGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {
