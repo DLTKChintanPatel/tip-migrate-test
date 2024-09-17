@@ -24,7 +24,6 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-3",
                 "cssClassParent":       "col-sm-9 tip-pop-up-parent-div form-inline",
                 "cssStyleParent":       {'margin-left': '14px', 'margin-right': '-70px'},
-                "maxlength":            2,
             },
             {
                 "id":                   "ncGen2DisplayAttachmentsLabel",
@@ -47,7 +46,6 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-width-180px form-control",
                 "cssClassLabel":        "col-sm-6",
                 "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
-                "maxlength":            2,
             },
             {
                 "id":                   "ncGen2DiscoveryOper",
@@ -62,7 +60,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-2 form-control",
                 "cssClassLabel":        "col-sm-6",
                 "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
-                "maxlength":            16,
+                "maxlength":            10,
             },
             {
                 "id":                   "ncGen2DrawingAttachments1",
@@ -75,7 +73,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-1 tip-pop-up-box-width-235px form-control",
                 "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
-                "maxlength":            11,
+                "maxlength":            15,
             },
             {
                 "id":                   "ncGen2PartNumber",
@@ -92,7 +90,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "cssClassParent":       "col-sm-9 tip-pop-up-parent-div form-inline",
                 "cssStyleLabel":        {'margin-left': '10px'},
                 "cssStyle":             {'margin-left': '3px'},
-                "maxlength":            11,
+                "maxlength":            50,
             },
             {
                 "id":                   "ncGen2DrawingAttachments2",
@@ -106,7 +104,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-width-235px form-control",
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
-                "maxlength":            11,
+                "maxlength":            15,
             },
             {
                 "id":                   "ncGen2DrawingNumber",
@@ -121,7 +119,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-width-180px form-control",
                 "cssClassLabel":        "col-sm-6",
                 "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
-                "maxlength":            11,
+                "maxlength":            30,
             },
             {
                 "id":                   "ncGen2DrawingRevision",
@@ -136,7 +134,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-2 form-control",
                 "cssClassLabel":        "col-sm-6",
                 "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
-                "maxlength":            11,
+                "maxlength":            10,
             },
             {
                 "id":                   "ncGen2DrawingAttachments3",
@@ -150,7 +148,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-width-235px form-control",
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
-                "maxlength":            11,
+                "maxlength":            15,
             },
             {
                 "id":                   "ncGen2DwgShtNumber",
@@ -165,7 +163,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-2 form-control",
                 "cssClassLabel":        "col-sm-6",
                 "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
-                "maxlength":            11,
+                "maxlength":            4,
             },
             {
                 "id":                   "ncGen2DwgZoneLocation",
@@ -181,7 +179,8 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-6",
                 "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
                 "cssStyleTipQaUiLabel": {'display': 'block', 'width': '125px', 'margin-left': '-8px'},
-                "maxlength":            11,
+                "abcd":                 2,
+                "maxlength":            4,
             },
             {
                 "id":                   "ncGen2DrawingAttachments4",
@@ -195,7 +194,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-width-235px form-control",
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
-                "maxlength":            11,
+                "maxlength":            15,
             },
             {
                 "id":                   "ncGen2ResponsibleGroupBox",
@@ -217,7 +216,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                         "cssClass":             "col-sm-1 tip-pop-up-box-width-620px form-control",
                         "cssClassLabel":        "col-sm-2",
                         "cssClassParent":       "col-sm-12",
-                        "maxlength":            2,
+                        "maxlength":            60,
                     },
                     {
                         "id":                   "ncGen2Factory",
@@ -233,7 +232,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                         "cssClassLabel":        "col-sm-2",
                         "cssClassParent":       "col-sm-12",
                         "cssStyleParent":       {'margin-top': '10px'},
-                        "maxlength":            2,
+                        "maxlength":            10,
                     },
                     {
                         "id":                   "ncGen2WorkCenter",
@@ -249,7 +248,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                         "cssClassLabel":        "col-sm-2",
                         "cssClassParent":       "col-sm-12",
                         "cssStyleParent":       {'margin-top': '10px'},
-                        "maxlength":            2,
+                        "maxlength":            30,
                     },
                 ]
             },
@@ -268,7 +267,6 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
                 "cssStyleLabel":        {'text-align': 'left'},
                 "cssStyle":             {'width': '100%'},
-                "maxlength":            11,
             },
             {
                 "id":                   "ncGen2extentofDiscrepancy",
@@ -285,7 +283,6 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
                 "cssStyleLabel":        {'text-align': 'left'},
                 "cssStyle":             {'width': '100%'},
-                "maxlength":            11,
             },
         ];
     }
