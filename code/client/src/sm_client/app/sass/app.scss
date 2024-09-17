@@ -557,6 +557,11 @@ input[type="button"].btn-block {
   margin-bottom: 10px !important;
 }
 
+.tip-pop-up-parent-div-bottom-space {
+  text-align: right;
+  margin-bottom: 50px !important;
+}
+
 .tip-pop-up-box-1 {
   width: 80px !important;
 }
@@ -571,6 +576,26 @@ input[type="button"].btn-block {
 
 .tip-pop-up-box-4 {
   width: 400px !important;
+}
+
+.tip-pop-up-box-width-235px {
+  width: 235px !important;
+}
+
+.tip-pop-up-box-width-620px {
+  width: 620px !important;
+}
+
+.tip-pop-up-box-width-484px {
+  width: 484px !important;
+}
+
+.tip-pop-up-box-width-180px {
+  width: 180px !important;
+}
+
+.tip-pop-up-box-md {
+  width: 240px !important;
 }
 
 .tip-pop-up-box-5 {
@@ -5350,6 +5375,26 @@ input:checked + .slider-enabled:before {
 .tip-red-border {
   border: 1px solid $tipweb-red-clr;
   border-radius: 3px;
+}
+
+.mt-1 {
+  margin-top: 20px !important;
+}
+
+.ml-0 {
+  margin-left: 0 !important;
+}
+
+.ml-neg-1 {
+  margin-left: -17px;
+}
+
+.ml-5 {
+  margin-left: 120px !important;
+}
+
+.pl-0 {
+  padding-left: 0 !important;
 }
 
 ngx-dropzone-label {

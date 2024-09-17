@@ -4,6 +4,10 @@ package com.tiptech.tipqadatamodel.domain;
 
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -27,6 +31,8 @@ public class NcDisPopup  extends DomainBase {
      private String specNumber;
      private String paraNumber;
      private String partsByMrb;
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date TDate;
      private String toolOrderReq;
      private String RStatus;
@@ -36,22 +42,19 @@ public class NcDisPopup  extends DomainBase {
      private Long mtsn;
      private String attachmentPath;
      private String whoModified;
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private Long ncLetterOrd;
      private String engOrder;
      private String RFactor;
      private String businessUnit;
-
-    //Non db field
-    private String letterAndLine;
-
-
-
+    // Non-DB field
+     private String letterAndLine;
 
     public NcDisPopup() {
     }
 
-	
     public NcDisPopup(long ncDisPopupPk, long ncsn, String ncLetter, long lineNumber, String sketchReq, String desChgReq, String WOReq, String toolOrderReq, String RStatus, String businessUnit) {
         this.ncDisPopupPk = ncDisPopupPk;
         this.ncsn = ncsn;
