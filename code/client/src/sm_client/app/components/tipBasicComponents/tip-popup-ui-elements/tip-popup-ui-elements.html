@@ -8,8 +8,8 @@
 
 <div *ngIf="element.elementType == 'tippopupinput'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	
-		<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
-			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
+		<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel" *ngIf="element.displayLabelID">
+			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label" [ngStyle]="element.cssStyleTipQaUiLabel"></tip-qa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
 		</div>
 			
 		<div>
@@ -111,6 +111,35 @@
 	</div>
 </div>
 
+<div *ngIf="element.elementType == 'tippopupdatetime'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+	<div >
+		<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel"> 
+			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		</div>
+		
+		<div>
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<tip-date-field 
+				inputId="{{element.id}}"
+				type="datetime"
+				className="{{element.cssClass}}" 
+				max="{{element.max || '2999-12-31'}}"
+				min="{{element.min ||'1753-01-01'}}"
+				[(value)]="element.dataSource[element.bindValue]"
+				[ngStyle]="element.cssStyle"
+				(click)="element.ngClickEvent && element.ngClickEvent($event, element)"
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
+				(onValueChanged)="element.ngChangeEvent && element.ngChangeEvent($event, element)"
+				[readOnly]="element.isReadOnly"
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"
+				(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
+				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
+				showMessageInModal="true">
+			</tip-date-field>
+		</div>
+	</div>
+</div>
+
 <div *ngIf="element.elementType == 'tippopupnumber'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
     <div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
         <label  (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
@@ -159,17 +188,18 @@
 		</label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		</div>
-		<div class="{{element.cssClass}}" [ngStyle]="element.cssStyle">
+		<div class="{{element.cssClass}} text-left" [ngStyle]="element.cssStyle">
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-			<dx-html-editor id='tip-qa-uiHTMLEditor4' name="{{element.bindValue}}"  [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" height="83px" valueType="html" 
+			<dx-html-editor id='tip-qa-uiHTMLEditor4' name="{{element.bindValue}}" height="120px" valueType="html"
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
+				[readOnly]="element.isReadOnly"
+				[(value)]="element.dataSource[element.bindValue]" 
 				(click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
 				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
 				(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
 				(onContentReady)="htmlEditorOnContentReady($event)"
-				[readOnly]="element.isReadOnly" [(value)]="element.dataSource[element.bindValue]" 
 			></dx-html-editor>	
 		</div>
-	 
 	</div>
 </div>
 
@@ -190,6 +220,40 @@
 		</button>
 	</div>
 </div>
+
+
+<!--
+	* this element will show data as follows:
+	* input element will show the name property
+	* select element will show value as "name - description"
+	* each dropdown value should at least have the name and description property,
+	* and optionally the id property
+-->
+<div *ngIf="element.elementType == 'tippopupinputwithdropdown'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
+		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+	</div>
+	<div class="{{element.cssClass}}" [ngStyle]="element.cssStyle" style="text-align: left;">
+		<input id="{{element.id}}Text" type="text" class="form-control" readonly
+			[ngModel]="element.dataSource[element.bindValue]"
+			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)"
+			[style.width]="'30%'"
+		/>
+		<select id="{{element.id}}Dropdown" class="form-control"
+			[disabled]="element.isReadOnly"
+			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
+			[style.width]="'65%'"
+			[(ngModel)]="element.dataSource[element.bindValue]"
+			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)"
+			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"
+			(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
+			<option *ngFor="let dropdownObj of getDropDownList()" [value]="dropdownObj.id ?? dropdownObj.name" [hidden]="dropdownObj.isItemDeleted">
+				{{dropdownObj.name + " - " + dropdownObj.description}}
+			</option>
+		</select>
+	</div>
+</div>
+
 <div *ngIf="element.elementType == 'tippopupDropdownWithDescription'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
 		<tip-qa-ui-label [element]="element" [lang]="lang" parent-selector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>

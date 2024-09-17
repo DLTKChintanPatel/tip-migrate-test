@@ -197,7 +197,7 @@ export const ncPredispPopup2: TipPopupUiElement = {
                 "ngChangeEvent":            self.dataModified.bind(self),
                 "dataSource":               self.currentPopupData,
                 "dataSourceName":           "currentPopupData",
-                "bindValue":                "serialNmbr",
+                "bindValue":                "unitNmbr",
                 // "helpdoc_key":              "TRACKING_NUMBER",
                 "cssClass":                "col-sm-1",
                 "cssClassLabel":            "col-sm-6",

@@ -157,6 +157,7 @@ public class ItemMasterDTO {
     private boolean inspRequiredBoolean;
     private boolean riPlanningRequiredBoolean;
     private String itemTypeFullName;
+    private String partType;
 
 
     public String getIntervalControlledItem() {
@@ -1160,5 +1161,13 @@ public class ItemMasterDTO {
 
     public void setHandlingLifeWarningMinutes(Long handlingLifeWarningMinutes) {
         this.handlingLifeWarningMinutes = handlingLifeWarningMinutes;
+    }
+
+    public String getPartType() {
+        return partType;
+    }
+
+    public void setPartType(String partType) {
+        this.partType = partType;
     }
 }
