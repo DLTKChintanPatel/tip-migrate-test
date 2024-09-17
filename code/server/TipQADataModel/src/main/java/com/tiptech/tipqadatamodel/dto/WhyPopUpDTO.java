@@ -6,7 +6,6 @@ import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
-import java.util.List;
 
 public class WhyPopUpDTO {
     private String letter;
@@ -22,12 +21,6 @@ public class WhyPopUpDTO {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
-    private List<MemoTextForReportDTO> whyMemoText1;
-    private List<MemoTextForReportDTO> whyMemoText2;
-    private List<MemoTextForReportDTO> whyMemoText3;
-    private List<MemoTextForReportDTO> whyMemoText4;
-    private List<MemoTextForReportDTO> whyMemoText5;
-    private List<MemoTextForReportDTO> rootMemoCauseText;
 
 
     public Long getRevision() {
@@ -110,53 +103,5 @@ public class WhyPopUpDTO {
 
     public void setLetter(String letter) {
         this.letter = letter;
-    }
-
-    public List<MemoTextForReportDTO> getWhyMemoText1() {
-        return whyMemoText1;
-    }
-
-    public void setWhyMemoText1(List<MemoTextForReportDTO> whyMemoText1) {
-        this.whyMemoText1 = whyMemoText1;
-    }
-
-    public List<MemoTextForReportDTO> getWhyMemoText2() {
-        return whyMemoText2;
-    }
-
-    public void setWhyMemoText2(List<MemoTextForReportDTO> whyMemoText2) {
-        this.whyMemoText2 = whyMemoText2;
-    }
-
-    public List<MemoTextForReportDTO> getWhyMemoText3() {
-        return whyMemoText3;
-    }
-
-    public void setWhyMemoText3(List<MemoTextForReportDTO> whyMemoText3) {
-        this.whyMemoText3 = whyMemoText3;
-    }
-
-    public List<MemoTextForReportDTO> getWhyMemoText4() {
-        return whyMemoText4;
-    }
-
-    public void setWhyMemoText4(List<MemoTextForReportDTO> whyMemoText4) {
-        this.whyMemoText4 = whyMemoText4;
-    }
-
-    public List<MemoTextForReportDTO> getWhyMemoText5() {
-        return whyMemoText5;
-    }
-
-    public void setWhyMemoText5(List<MemoTextForReportDTO> whyMemoText5) {
-        this.whyMemoText5 = whyMemoText5;
-    }
-
-    public List<MemoTextForReportDTO> getRootMemoCauseText() {
-        return rootMemoCauseText;
-    }
-
-    public void setRootMemoCauseText(List<MemoTextForReportDTO> rootMemoCauseText) {
-        this.rootMemoCauseText = rootMemoCauseText;
     }
 }
