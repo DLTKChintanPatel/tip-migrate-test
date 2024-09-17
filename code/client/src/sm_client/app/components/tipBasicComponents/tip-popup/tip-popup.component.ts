@@ -4,7 +4,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPopupService } from './tip-popup.service';
-import { MESSAGE_DIALOG_BOX} from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX, TIP_POPUP_IDS} from '../../common/enums-angular';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
@@ -14,6 +14,7 @@ import lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
 @Component({
     selector: 'tip-popup',
@@ -106,7 +107,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             moduleType: this.moduleType,
         };
         let params = lodash.cloneDeep(this.currentPopupData);
-        popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, this.currentPopupInfo.elements)];
         let popupElements = this.extractSubElements(this.currentPopupInfo.elements);
         popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, popupElements)];
         return popupParams;
@@ -120,7 +120,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         if (this.isPreview) {
             return Promise.resolve('');
         } else {
-            return new Promise((resovle) => {
+            return new Promise((resolve) => {
                 let params: TipPopupRequestDTO = {
                     "moduleSn": this.moduleSn,
                     "popupId": this.popupId,
@@ -137,8 +137,16 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                     } else {
                         this.currentPopupData = data[this.currentPopupInfo.model] ? data[this.currentPopupInfo.model][0] : {};
                         this.populateDropDownValues();
+                        if(this.popupId === TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
+                            this.currentPopupData.ncsn = this.moduleSn;
+                            this.currentPopupData.ncLetter = this.letter;
+                            this.currentPopupData.businessUnit = this.record.businessUnit;
+                            this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn").then(() => {
+                                resolve('');
+                            });
+                        }
                     }
-                    resovle('');
+                    resolve('');
                 });
             });
         }
@@ -152,21 +160,45 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         });
     }
 
+    fetchTextFromMtsn(moduleType: string, textField: string, mtsnField: string): Promise<void> {
+        let memoTextRequaetObj: MemoRequestDTO = {
+            "moduleType":   moduleType,
+            "rStatus":      "A",
+            "mtsn":         this.currentPopupData[mtsnField],
+            "businessUnit": this.userData.businessUnit
+        };
+        if (memoTextRequaetObj.mtsn != null && memoTextRequaetObj.mtsn != 0) {
+            return new Promise((resolve) => {
+                this.tipPopupService.getMemoText(memoTextRequaetObj).subscribe(data => {
+                    this.currentPopupData[textField] = data.text;
+                    resolve();
+                });
+            });
+        } else {
+            this.currentPopupData[textField] = "";
+            return Promise.resolve();
+        }
+    }
+
+    textAreaFieldEdited(modifyCheckFlagProperty: string) {
+        this.currentPopupData[modifyCheckFlagProperty] = "T";
+        this.dataModified();
+    }
+
     openTipPopup(params: {popupId: number, screenIsViewOnly: boolean, letter?: string,
-    record?: any, lineItem?: any, isPreview?: boolean, isRequired?: boolean, additionalParams?, moduleSn?: number, lineNumber?: number}) {
+    record?: any, isPreview?: boolean, isRequired?: boolean, additionalParams?, moduleSn?: number, lineNumber?: number}) {
         this.popupId = params.popupId;
         this.moduleSn = params.moduleSn;
         this.screenIsViewOnly = params.screenIsViewOnly;
         this.letter = params.letter ? params.letter.charAt(0) : null;
         this.record = params.record;
-        this.lineItem = params.lineItem;
         this.letterOrd = params.letter ? params.letter.charCodeAt(0) : 0;
         this.isPreview = params.isPreview;
         this.isRequired = params.isRequired;
         this.additionalParams = params.additionalParams;
         this.lineNumber = params.lineNumber;
-        this.additionalParams = params.additionalParams;
         this.currentPopupInfo = this.tipPopupService.getPopupView(this);
+        this.dataEdited = false;
         this.getPopupData().then(() => {
             this.updateViews();
         });
@@ -183,7 +215,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     clickPopupCancelFunction() {
-        
+        this.dataEdited = false;
     }
 
     clickAudit() {
