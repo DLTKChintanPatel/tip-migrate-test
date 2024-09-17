@@ -350,7 +350,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.screenPerm = this.userData.menuAccessMap.NCtsDisposition349 && this.userData.menuAccessMap.NCtsDisposition349.accessType == 'E';
         this.isFromNcUIConfig = false;
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.textLoadedSet = new Set();
         this.investTextLoadedSet = new Set();
 
@@ -1842,9 +1842,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.displayErrorMessage(this.warningMessage);
                 } else {
                     if (!listNullOrEmpty(data.contactList)) {
-                        this.defaultContacts[0] = data.contactList[0];
+                        this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.defaultContacts[1] = data.contactList[1];
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }

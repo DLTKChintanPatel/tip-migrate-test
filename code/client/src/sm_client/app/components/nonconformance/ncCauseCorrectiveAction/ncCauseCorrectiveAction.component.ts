@@ -99,7 +99,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.screenPerm =  this.userData.menuAccessMap.NCtsCauseCorrect349 && this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'E';
         this.ncLineItem = {};
         this.isFromNcUIConfig = false;
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.domain.updateNcType = this.updateNcType.bind(this);
 	}
@@ -1359,9 +1359,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.contactList.length > 0) {
-                        this.defaultContacts[0] = data.contactList[0];
+                        this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.defaultContacts[1] = data.contactList[1];
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }
