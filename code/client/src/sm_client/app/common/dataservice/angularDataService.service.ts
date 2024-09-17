@@ -2917,6 +2917,9 @@ import { UserSettingsGenericRequestDTO } from './dto/userSettingsGenericRequestD
 import { CmProcessToNextStatusRequestDTO } from './dto/CmProcessToNextStatusRequestDTO.model';
 import { FindFormIpTypeRequestDTO } from './dto/findFormIpTypeRequestDTO.model';
 import { NcKeyTaskDataResponseDTO } from './dto/NcKeyTaskDataResponseDTO.model';
+import { IpFaiReportRequestDTO } from './dto/ipFaiReportRequestDTO.model';
+import { RiFaiReportRequestDTO } from './dto/riFaiReportRequestDTO.model';
+import { GetLinkedNCCountResponseDTO } from './dto/getLinkedNCCountResponseDTO.model';
 import { DmVendorRelValidationRequestDTO } from './dto/dmVendorRelValidationRequestDTO.model';
 import { GDmVendorRelRequestFromSmDTO } from './dto/GDmVendorRelRequestFromSmDTO.model';
 import { TipPopupRequestResponseDTO } from './dto/tipPopupRequestResponseDTO.model';
@@ -13529,6 +13532,18 @@ saveOrUpdateAccessControlModule(params) {
 
     findIpTypeList(params: FindFormIpTypeRequestDTO): Observable<InspectTypeListResponseDTO> {
         return this.doPut<InspectTypeListResponseDTO>('find/getIpTypeList', params).pipe(map(response => response.body));
+    }
+
+    evaluateFAIRecords(params: IpFaiReportRequestDTO) {
+        return this.doPut<IpRecordResponseDTO>('ip/getFAIRecordsEvaluation', params);
+    }
+
+    evaluateRIFAIRecords(params: RiFaiReportRequestDTO) {
+        return this.doPut<IpRecordResponseDTO>('ri/getFAIRecordsEvaluation', params);
+    }
+
+    getLinkedNCCount(params: GetTotalNcQtyForLinkedNCRequestDTO) {
+        return this.doPut<GetLinkedNCCountResponseDTO>('nc/getLinkedNCCount', params);
     }
 
     downloadSupplierMasterReportReport(params: GVendorRequestDTO) {

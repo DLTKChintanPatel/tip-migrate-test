@@ -458,14 +458,14 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     }
                 }
             }
-            if (this.userData && this.userData.showPartCost === "T") {
-                e.component.columnOption("ncPnCost", "visible", true);
-                e.component.columnOption("partExtendedCost", "visible", true);
-            } else {
+            if (this.userData && this.userData.showPartCost !== "T") {
                 e.component.columnOption("ncPnCost", "visible", false);
                 e.component.columnOption("partExtendedCost", "visible", false);
-            }
+                e.component.columnOption('ncPnCost', 'showInColumnChooser', false);
+                e.component.columnOption('partExtendedCost', 'showInColumnChooser', false);
+            } 
             e.component.endUpdate();
+
             storeState(e.component, this.domain.setGridSetting.bind(this.domain));
             $log.info(`ncList onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
