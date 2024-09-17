@@ -354,12 +354,48 @@
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[new Boolean($F{popupId} != null && $F{popupId}.intValue() == 22)]]></printWhenExpression>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="0" width="555" height="17" uuid="af0a58ef-1a35-42d8-a0d9-9aaaea9bbbf3">
+				<reportElement positionType="Float" x="0" y="0" width="550" height="17" uuid="af0a58ef-1a35-42d8-a0d9-9aaaea9bbbf3">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncDisPopupDataList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncDisPopup4.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="25">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[new Boolean($F{popupId} != null && $F{popupId}.intValue() == 21)]]></printWhenExpression>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="0" width="550" height="17" uuid="472996dd-8ef1-464f-aee5-c7f883bbc18b">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncDisPopupDataList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncDispPopup3.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="25">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[new Boolean($F{popupId} != null && $F{popupId}.intValue() == 16)]]></printWhenExpression>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="0" width="550" height="17" uuid="d4bcd8c3-eefc-4636-aaed-7f12daf570a9">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncDisPopupDataList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncDisPopup1.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="25">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[new Boolean($F{popupId} != null && $F{popupId}.intValue() == 20)]]></printWhenExpression>
+			<subreport>
+				<reportElement positionType="Float" x="1" y="0" width="550" height="17" uuid="5975b6f0-4244-43e7-96ff-1b306f897543">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncDisPopupDataList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncDisPopup2.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="235">

@@ -39,6 +39,7 @@ public class RIIdentificationRecordDTO extends BaseDTO {
     private Date calculatedShelfLifeExpirationDate;
     private boolean validationNotRequired = false;
     private String editClosedComment;
+    private boolean fromRiMaint;
 
     public String getEditClosedComment() {
         return editClosedComment;
@@ -243,6 +244,14 @@ public class RIIdentificationRecordDTO extends BaseDTO {
 
     public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
         this.traceByInventoryItemNumber = traceByInventoryItemNumber;
+    }
+
+    public boolean isFromRiMaint() {
+        return fromRiMaint;
+    }
+
+    public void setFromRiMaint(boolean fromRiMaint) {
+        this.fromRiMaint = fromRiMaint;
     }
 
     @Override

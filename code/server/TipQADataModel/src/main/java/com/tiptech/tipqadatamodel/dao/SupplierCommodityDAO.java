@@ -7,10 +7,8 @@ import com.tiptech.tipqadatamodel.dto.SupplierCommodityResponseDTO;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -40,7 +38,7 @@ public class SupplierCommodityDAO extends BaseDAO {
         sql.append("ORDER BY COMM_REF_NUM ");
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         if (aSupplierPortalRequest.getMasterBusinessUnit() != null) {
             query.setParameter("MBU", aSupplierPortalRequest.getMasterBusinessUnit());
