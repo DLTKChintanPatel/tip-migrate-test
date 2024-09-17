@@ -4118,13 +4118,21 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     validateSerialNumForNC(mrbSerials, uniqueCriteriaList, instructionsList) {
         let failedSerials = [];
-        mrbSerials.forEach(serial => {
-            // TWJ-4901 issue is one or the other serial numbers when trace by is lot could be null or blank string
-            let index = this.selectedCriteria.findIndex(row => ((row.serialNumber === serial.serialNum) || ((row.serialNumber == null || row.serialNumber == "") && (serial.serialNum == null || serial.serialNum == ""))));
-            if (index < 0) {
-                failedSerials.push(serial.serialNum);
-            }
-        });
+        let checkCriteriaForSerialNumbers = [];
+        if(this.inspectionData.ipTypeObj.requireSerialMeasurements === "T") {
+            checkCriteriaForSerialNumbers = this.selectedCriteria.filter(criteria => {
+                return criteria.measurementType === "V";
+            })
+        }
+        if(checkCriteriaForSerialNumbers.length > 0) {
+            mrbSerials.forEach(serial => {
+                // TWJ-4901 issue is one or the other serial numbers when trace by is lot could be null or blank string
+                let index = this.selectedCriteria.findIndex(row => ((row.serialNumber === serial.serialNum) || ((row.serialNumber == null || row.serialNumber == "") && (serial.serialNum == null || serial.serialNum == ""))));
+                if (index < 0) {
+                    failedSerials.push(serial.serialNum);
+                }
+            });
+        }
         if (failedSerials.length > 0) {
             let warningMessage = this.getVariMessage('ONE_OR_MORE_SERIAL_NUMBERS_NOT_ASSOCIATED_TO_FAILED_CRITERIA_CODE');
             warningMessage += "\n";
