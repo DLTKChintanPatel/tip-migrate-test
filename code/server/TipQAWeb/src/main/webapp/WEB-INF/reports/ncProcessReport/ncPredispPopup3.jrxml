@@ -29,7 +29,9 @@
 	<detail>
 		<band height="248" splitType="Stretch">
 			<staticText>
-				<reportElement x="0" y="30" width="110" height="20" uuid="dc9f3f61-2e60-4c6c-89ae-5d000ea485be"/>
+				<reportElement x="5" y="30" width="105" height="20" uuid="dc9f3f61-2e60-4c6c-89ae-5d000ea485be">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Top">
 					<font isBold="true"/>
 				</textElement>
@@ -127,7 +129,9 @@
 				<textFieldExpression><![CDATA[$F{bL}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="0" y="90" width="110" height="20" uuid="2d02e675-7d7d-4b66-8d00-04d3c29bb7c9"/>
+				<reportElement x="5" y="90" width="105" height="20" uuid="2d02e675-7d7d-4b66-8d00-04d3c29bb7c9">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Top">
 					<font isBold="true"/>
 				</textElement>
@@ -155,14 +159,14 @@
 				<textFieldExpression><![CDATA[$F{chd}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="448" y="90" width="32" height="20" uuid="df04d4e6-8395-4009-9b62-897809b99e01"/>
+				<reportElement x="458" y="90" width="32" height="20" uuid="df04d4e6-8395-4009-9b62-897809b99e01"/>
 				<textElement textAlignment="Right" verticalAlignment="Top">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Surf]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="490" y="90" width="42" height="20" uuid="25191e44-376b-4a2e-acb4-4fbc0b3aa50d">
+				<reportElement x="496" y="90" width="42" height="20" uuid="25191e44-376b-4a2e-acb4-4fbc0b3aa50d">
 					<printWhenExpression><![CDATA[new Boolean($F{surf} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Top"/>
@@ -211,14 +215,17 @@
 				<textFieldExpression><![CDATA[$F{bPRev}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="180" y="130" width="50" height="20" uuid="856de9c2-c6f9-438e-8622-06c7951633e5"/>
+				<reportElement x="190" y="130" width="45" height="20" uuid="856de9c2-c6f9-438e-8622-06c7951633e5">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Top">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[B/P Zone]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="240" y="130" width="58" height="20" uuid="0439fb76-e6d2-4f94-ba2b-a9d871f16333">
+				<reportElement x="240" y="130" width="50" height="20" uuid="0439fb76-e6d2-4f94-ba2b-a9d871f16333">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{bPZone} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Top"/>
@@ -239,7 +246,7 @@
 				<textFieldExpression><![CDATA[$F{partTime}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="0" y="150" width="110" height="20" uuid="c5276562-b30c-4395-8740-8567088eed64"/>
+				<reportElement x="50" y="150" width="60" height="20" uuid="c5276562-b30c-4395-8740-8567088eed64"/>
 				<textElement textAlignment="Right" verticalAlignment="Top">
 					<font isBold="true"/>
 				</textElement>
@@ -267,14 +274,16 @@
 				<textFieldExpression><![CDATA[$F{serialNmbr}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="410" y="150" width="70" height="20" uuid="0194595e-df5e-4579-a09a-564f3332a6eb"/>
+				<reportElement x="420" y="150" width="70" height="20" uuid="0194595e-df5e-4579-a09a-564f3332a6eb">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Top">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Insp Complete]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="490" y="150" width="30" height="20" uuid="c403dc82-2610-4580-bd7e-b4d61eb656b4">
+				<reportElement x="496" y="150" width="30" height="20" uuid="c403dc82-2610-4580-bd7e-b4d61eb656b4">
 					<printWhenExpression><![CDATA[new Boolean($F{inspComp} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Top"/>
