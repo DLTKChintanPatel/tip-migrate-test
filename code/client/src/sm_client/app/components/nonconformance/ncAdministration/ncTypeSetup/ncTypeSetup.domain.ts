@@ -13,6 +13,7 @@ import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCod
 import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
 import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
 
 export type NcTypeDomainEventTypes = 
     'RECORD_CHANGED' |
@@ -44,6 +45,7 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
     gridSettings: any;
     dataGrid: any;
     ncTypeGridDataSource: TipGridDataSource<any>;
+    popupCodeSetupData: PopupSetupResponseDTO;
 
     screenIsViewOnly: boolean;
     createNewDisable: boolean;
