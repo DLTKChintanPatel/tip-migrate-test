@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { NcLineItem, NonconformanceCommonController, PopupAdditionalParamsType } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
@@ -45,6 +45,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { TIP_POPUP_IDS } from "../../common/enums-angular";
 
 interface NcSerialClosure extends NcSerialMaster {
     serialNumber?: string;
@@ -195,7 +196,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
-            this.saveData();
+            this.saveData(false, true);
         });
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
@@ -729,7 +730,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         })
     }
 
-    saveData(cleanup: boolean = false): Promise<void> {
+    saveData(cleanup: boolean = false, shouldCheckAutoDisplay?: boolean): Promise<void> {
         let promise = (!cleanup) ? this.saveConfigFromNcClosure() : Promise.resolve();
         return promise.then(() => {
             let ncLineList = lodash.cloneDeep(this.ncData.nclinesCls);
@@ -790,12 +791,26 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                             setTimeout(() => {
                                 this.dataLoading = false;
                             }, 250);
+                            if(shouldCheckAutoDisplay){
+                                this.checkAutoDisplayPopup();
+                            }
                             return this.updateViews().then(() => {});
                         });
                     }
                 });
             }
         });
+    }
+
+    checkAutoDisplayPopup(): void {
+        let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyClsPop == 'T' && (this.ncStatusPermitsAutoDisplay(this.domain.ncData.ncRecord.ncStatus))) ? true : false;
+        if (isAutoDisplayPopup) {
+           this.openPopup(this.ncType.typeClsPopup);
+        }
+    }
+
+    ncStatusPermitsAutoDisplay(ncStatus: string) {
+        return ncStatus == 'WCL';
     }
 
     isPhysicalQtyGreaterThanNcQty(): boolean {
@@ -2094,6 +2109,27 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.openPopup67();
         } else if (popupVal === 84) {
             this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
+        }else {
+            let additionalParams: PopupAdditionalParamsType = null;
+            /*
+            if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
+                additionalParams = {"modalWidth": "1350px"};
+                this.populateDropDownDataForNcPredisp7(additionalParams);
+            }
+            */
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, null, additionalParams);
         }
     }
+
+    isPopupViewOnly(): boolean {
+        return this.ncRecord.ncStatus != 'WCL'  
+        || this.objectIsNullOrEmpty(this.ncLineItem)
+        || this.isStatusViewOnly ;    
+    }
+
+    isPopupRequired(){
+        return (this.ncType?.frcCmpltClsPop == 'T');
+    }
+
+
 }
