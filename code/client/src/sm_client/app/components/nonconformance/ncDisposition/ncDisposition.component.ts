@@ -6450,7 +6450,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 additionalParams.modalWidth = "1150px";
                 lineNumber = null;
             } else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
-                additionalParams.modalWidth = "1150px";
+                additionalParams.modalWidth = "1200px";
             }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
