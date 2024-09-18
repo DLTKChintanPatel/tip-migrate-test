@@ -16,7 +16,7 @@ import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_cl
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { TipGridColumn, TipGridConfig } from '../grid/grid.types';
 import { GridComponent } from '../grid/grid.component';
-import { RowClickEvent } from 'devextreme/ui/data_grid';
+import { ContentReadyEvent, RowClickEvent } from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'tip-popup',
@@ -172,12 +172,14 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     fetchTextFromMtsn(moduleType: string, textField: string, mtsnField: string, fromAuditTrail: boolean = false): Promise<void> {
+        let mtsn = fromAuditTrail ? this.currentPopupHistData[mtsnField] : this.currentPopupData[mtsnField];
         let memoTextRequestObj: MemoRequestDTO = {
             "moduleType":   moduleType,
             "rStatus":      "A",
-            "mtsn":         this.currentPopupData[mtsnField],
+            "mtsn":         mtsn,
             "businessUnit": this.userData.businessUnit
         };
+
         if (memoTextRequestObj.mtsn != null && memoTextRequestObj.mtsn != 0) {
             return new Promise((resolve) => {
                 this.tipPopupService.getMemoText(memoTextRequestObj).subscribe(data => {
@@ -258,11 +260,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     clickAudit() {
-        this.currentPopupHistInfo = this.tipPopupService.getPopupView(this, true);
         this.getPopupData(true).then(() => {
             let currentAuditRecord = this.currentPopupHistDataList.length > 0 ? this.currentPopupHistDataList[0] : {};
             return this.auditRecordChanged(currentAuditRecord);
         }).then(() => {
+            this.currentPopupHistInfo = this.tipPopupService.getPopupView(this, true);
             this.updateViews(true);
             this.auditGridContainer = GRID_CONTAINERS_GENERIC_NAMES.POPUP_AUDIT_TRAIL_GRID_CONTAINER;
 		    this.auditGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.POPUP_AUDIT_TRAIL_GRID_GENERIC_NAME;
@@ -283,7 +285,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         let elements = fromAuditTrail ? this.currentPopupHistInfo.elements : this.currentPopupInfo.elements;
         let popupElements = this.extractSubElements(elements);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(popupElements);
-        this.updateUiElementDataSource();
+        this.updateUiElementDataSource(fromAuditTrail);
     }
 
     updateUiElementDataSource(fromAuditTrail: boolean = false): void {
@@ -337,15 +339,13 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         };
 
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
+        gridConfig.onContentReady = (e: ContentReadyEvent) => {
             e.component.beginUpdate();
-            superOnContentReady( e );
-            let keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes([0]);
-            }
+            superOnContentReady(e);
+            e.component.selectRowsByIndexes([0]);
             e.component.endUpdate();
         };
+
         gridConfig.onRowClick = (e: RowClickEvent) => {
             if(!isNullOrUndefined(e.data)) {
                 self.auditRecordChanged(e.data).then(() => {
@@ -359,11 +359,25 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     auditRecordChanged(record: any): Promise<void> {
         this.currentPopupHistData = record;
+        this.copyCommonDataFromOrigToHist();
         if(this.popupId === TIP_POPUP_IDS.NC_CONCLUSION_POPUP && !isObjectNullOrEmpty(this.currentPopupHistData)) {
             return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", true);
         } else {
             return Promise.resolve();
         }
+    }
+
+    /**
+     * * This method copies the following properties from original record to history record:
+     * * dropdownselection
+     * * These properties are required for the Audit Trail to show additional data.
+     */
+    copyCommonDataFromOrigToHist() {
+        this.currentPopupInfo.elements.forEach(element => {
+            if (element.elementType.toLowerCase().includes('dropdown')) {
+                this.currentPopupHistData[element.dropdownselection + ""] = lodash.cloneDeep(this.currentPopupData[element.dropdownselection + ""]);
+            }
+        });
     }
 }
 
