@@ -15,7 +15,7 @@ import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/t
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
 import NonconformanceDomain from "../nonconformance.domain";
 import NonconformanceService from "../nonconformance.service";
-import { ExtendedNonconformanceDTO, ExtendedStringCodes, GCaCodeExtended, GCauseCodesExtended, NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { ExtendedNonconformanceDTO, ExtendedStringCodes, GCaCodeExtended, GCauseCodesExtended, NcLineItem, NonconformanceCommonController, PopupAdditionalParamsType } from "../nonconformanceCommon.controller";
 import { NcCauseCorrectiveActionService } from "./ncCauseCorrectiveAction.service";
 import $log from 'hlog';
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -100,7 +100,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.screenPerm =  this.userData.menuAccessMap.NCtsCauseCorrect349 && this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'E';
         this.ncLineItem = {};
         this.isFromNcUIConfig = false;
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.domain.updateNcType = this.updateNcType.bind(this);
 	}
@@ -630,7 +630,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     checkAutoDisplayPopup(): void {
         let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyCaPop == 'T') ? true : false;
         if (isAutoDisplayPopup) {
-            this.openNcPopup(this.ncType.typeCaPopup,this.isPopupViewOnly(), this.domain.ncData.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter, null, null);
+            this.openPopup(this.ncType.typeCaPopup);
         }
     }
     checkFromState(): void {
@@ -1420,9 +1420,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.contactList.length > 0) {
-                        this.defaultContacts[0] = data.contactList[0];
+                        this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.defaultContacts[1] = data.contactList[1];
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }
@@ -1652,13 +1652,17 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.showNextSplittedWarningMessage();
     }
 
-    openPopup(popupVal): void {
+    openPopup(popupVal: number): void {
         if (popupVal === 84) {
             this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter, null, null);
+            let additionalParams: PopupAdditionalParamsType = {};
+            if(popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
+                this.populateDropdownDataForNcConclusionPop(additionalParams);
+                additionalParams.modalWidth = "1150px";
+            }
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter, null, additionalParams);
         }
-        
     }
 
     isPopupViewOnly(): boolean {
