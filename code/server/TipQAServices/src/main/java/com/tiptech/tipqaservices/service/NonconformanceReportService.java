@@ -176,6 +176,7 @@ import java.util.GregorianCalendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
 
@@ -1576,8 +1577,8 @@ public class NonconformanceReportService {
                  letter.setDataSegmentList(dataSegmentList);
              }
              }
-
-             if(includePopup && "T".equals(ncType.getPrintDisPop())) {
+             Set<Long> validDisPopupId = Set.of(16L, 20L, 21L, 22L);
+             if (includePopup && "T".equals(ncType.getPrintDisPop()) && ncType.getTypeDisPopup() != null && validDisPopupId.contains(ncType.getTypeDisPopup())) {
                  List<NcDisPopup> ncDisPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
                          ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncLineD.getLineNumber())).getNcDisPopupList();
                  List<NcDisPopupPrintReportDTO> ncDisPopupPrintList = new ArrayList<>();
