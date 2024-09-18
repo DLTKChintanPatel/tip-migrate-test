@@ -9952,7 +9952,7 @@ public class NonconformanceService {
                     tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
                     "ncsn",
                     request.getModuleSn(),
-                    Map.of("revision", BaseDAO.OrderType.ORDER_BY_DESC)
+                    Map.of("revision", BaseDAO.OrderType.ORDER_BY_ASC)
             );
             if(!ListUtils.isListNullOrEmpty(ncConclusionPopupHistList)){
                 List<NcConclusionPopup> ncConclusionPopupList = new ArrayList<>();

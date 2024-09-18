@@ -58,9 +58,9 @@ export class TipPopupService {
             map(response => response.body));
     }
 
-    getPopupView(self: TipPopupComponent) {
-        const popupView = this.popupViewList.find((element) => element.popupId === self.popupId);
-        popupView.prepareElements(self);
+    getPopupView(self: TipPopupComponent, fromAuditTrail: boolean = false) {
+        const popupView = lodash.cloneDeep(this.popupViewList.find((element) => element.popupId === self.popupId));
+        popupView.prepareElements(self, fromAuditTrail);
         return popupView;
     }
 
