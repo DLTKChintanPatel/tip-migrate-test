@@ -111,7 +111,11 @@ export class FaiListService {
             {
                 alignment: "center",
                 dataField: 'ipsn',
-                caption:   lang['FAI_IDENTIFIER']
+                caption:   lang['FAI_IDENTIFIER'],
+                headerCellTemplate: (headerElement, headerInfo) => {
+                    $(headerElement).text(headerInfo.column.caption); // Set the column header text
+                    $(headerElement).attr('title', lang['INSPECTION_SEQUENCE_NUMBER']); // Set the tooltip
+                }
             },
             {
                 alignment: "center",
