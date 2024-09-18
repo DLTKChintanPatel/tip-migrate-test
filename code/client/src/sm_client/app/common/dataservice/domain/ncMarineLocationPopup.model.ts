@@ -25,4 +25,6 @@ export interface NcMarineLocationPopup extends DomainBase {
     module?: string;
     whoModified?: string;
     dateModified?: Date;
+    isCommentsRevised?: string;
+    commentsText?: string;
 }

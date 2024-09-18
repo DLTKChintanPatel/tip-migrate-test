@@ -9941,25 +9941,38 @@ public class NonconformanceService {
                 tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
                 "ncsn", request.getModuleSn());
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
-        if (ListUtils.isListNullOrEmpty(ncMarineLocationPopupList) && !request.isFromReport()) {
+        if (ListUtils.isListNullOrEmpty(ncMarineLocationPopupList)) {
             NcMarineLocationPopup ncMarineLocationPopup = new NcMarineLocationPopup();
             ncMarineLocationPopup.setNcLetter(request.getLetter());
             ncMarineLocationPopup.setBusinessUnit(request.getBusinessUnit());
             ncMarineLocationPopup.setNcsn(request.getModuleSn());
-            ncMarineLocationPopup.setLineNumber(request.getLineNumber());
-           //ncMarineLocationPopup.setAftForwardFrame("N/A");
-            //ncMarineLocationPopup.setLetterAndLine(request.getLetter() + request.getLineNumber());
+            ncMarineLocationPopup.setLineNumber(request.getLineNumber() != null ? request.getLineNumber() : 0);
+            ncMarineLocationPopup.setAftForwardFrame("N");
+            ncMarineLocationPopup.setPortCentStarbFrame("N");
+            ncMarineLocationPopup.setAboveBelowDeckLevel("N");
+            ncMarineLocationPopup.setWhoModified(userInfo.getLoginId());
+            ncMarineLocationPopup.setDateModified(dateUtils.getCurrentUTCDate());
             ncMarineLocationPopupList.add(ncMarineLocationPopup);
         }
-//        ncMarineLocationPopup.stream().map(item ->{
-//            item.setLetterAndLine(item.getNcLetter() + item.getLineNumber());
-//            return item;
-//        }).collect(Collectors.toList());
+        pupulateMarineLocationComment(ncMarineLocationPopupList);
         response.setNcMarineLocationPopupList(ncMarineLocationPopupList);
         return response;
     }
+    public void pupulateMarineLocationComment( List<NcMarineLocationPopup> ncMarineLocationPopupList) {
+        for (NcMarineLocationPopup ncMarineLocationPopup :ncMarineLocationPopupList) {
+            if (ncMarineLocationPopup.getLocationCommentMtsn() != null && ncMarineLocationPopup.getLocationCommentMtsn() > 0) {
+                MemoRequestDTO memoRequestDTO = new MemoRequestDTO("NC", "A", ncMarineLocationPopup.getLocationCommentMtsn(), ncMarineLocationPopup.getBusinessUnit());
+                ncMarineLocationPopup.setCommentsText(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoService.getMemoText(memoRequestDTO, ncMarineLocationPopup.getBusinessUnit()).getText()));
+            }
+        }
+    }
 
     public BaseDTO saveNcMarineLocationPopupData(TipPopupRequestResponseDTO request) {
+        List<NcMarineLocationPopup> ncMarineLocationPopupList = new ArrayList<>();
+        ncMarineLocationPopupList = request.getNcMarineLocationPopupList();
+        for (NcMarineLocationPopup ncMarineLocationPopup: ncMarineLocationPopupList) {
+            ncMarineLocationPopup.setLocationCommentMtsn((memoService.saveMemo(request.getModuleType(), ncMarineLocationPopup.getBusinessUnit(), ncMarineLocationPopup.getCommentsText(), 0L)));
+        }
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcMarineLocationPopupList());
         return new BaseDTO();
     }
