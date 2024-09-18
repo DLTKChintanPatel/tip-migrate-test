@@ -13,7 +13,7 @@ import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
 import lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
 @Component({
@@ -42,6 +42,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     activeTabTitle: HTMLElement;
     tabTitlePrefix: string = 'tabTitle';
     activeClassName: string = 'active';
+    activeTabIndex: number = 0;
 
 
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
@@ -88,7 +89,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 }
             });
         }
-
+        this.currentPopupData = {};
         if (!this.screenIsViewOnly && this.allRequiredFieldsPopulatedForPopup()) {
             this.onOkClicked.emit({record: this.record, letter: this.letter});
         }
@@ -110,7 +111,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             moduleType: this.moduleType,
         };
         let params = lodash.cloneDeep(this.currentPopupData);
-        let popupElements = this.extractSubElements(this.currentPopupInfo.elements);
+        let popupElements: TipQaUiElement[] = this.extractSubElements(this.currentPopupInfo.elements);
         popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, popupElements)];
         return popupParams;
     }
@@ -209,7 +210,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             setTimeout(() => {
                 showModal('#tipPopupModal');
             	if(this.currentPopupInfo.isMultipleTab) {
-                    this.makeTitleActive(0);
+                    this.navigateToTab(0);
             	}
                 if (this.additionalParams && this.additionalParams.modalWidth) {
                     document.getElementById("tipPopupModalDialog").style.width = this.additionalParams.modalWidth;
@@ -274,7 +275,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         let updatedElements = [];
         elements.forEach((element) => {
             if(!isNullOrEmpty(element.subElements)) {
-                updatedElements.push(...element.subElements);
+                if(element.elementType === 'tippopuptabgroup') {
+                    updatedElements.push(...this.extractSubElements(element.subElements));
+                } else {
+                    updatedElements.push(...element.subElements);
+                }
             } else {
                 updatedElements.push(element);
             }
@@ -283,11 +288,23 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     navigateToTab(newActiveTabIndex: number): void {
-        this.currentPopupInfo = this.tipPopupService.getPopupView(this);
-        this.activeTabTitle.classList.remove(this.activeClassName);
-        setTimeout(() => {
-            this.makeTitleActive(newActiveTabIndex);
-        }, 0)
+        if(!isNullOrUndefined(this.activeTabTitle)) {
+            this.activeTabTitle.classList.remove(this.activeClassName);
+        }
+        this.makeTabActive(newActiveTabIndex);
+    }
+
+    makeTabActive(newActiveTabIndex: number): void {
+        this.currentPopupInfo.elements.forEach((element) => {
+            if(element.elementType == "tippopuptabgroup") {
+                if(this.activeTabIndex >= 0) {
+                    element.subElements[this.activeTabIndex].isTabActive = false;
+                }
+                element.subElements[newActiveTabIndex].isTabActive = true;
+                this.activeTabIndex = newActiveTabIndex;
+            }
+        });
+        this.makeTitleActive(newActiveTabIndex);
     }
 
     makeTitleActive(newActiveTabIndex: number): void {
