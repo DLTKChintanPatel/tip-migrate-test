@@ -188,7 +188,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                     additionalParams.modalWidth = "1150px";
                 }
                 if (typePopup == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
-                    additionalParams = {"modalWidth": "1150px"};
+                    additionalParams = {"modalWidth": "1200px"};
                 }
                 params.additionalParams = additionalParams;
                 element.openTipPopup(params);

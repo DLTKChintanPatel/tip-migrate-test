@@ -12075,4 +12075,7 @@ TECH_TEST_STAMP=Tech Test Stamp
 CONF_COAT_RTV_REQ=Conformal Coat and RTV Required
 MANUFACTURER_OF_PART_REMOVED=Manufacturer of Part Removed
 SYMPTOM_VERIFIED_NOT_UUT_IS=Symptom Verified - Not UUT Is
+TEST_DATA=Test Data
+REMOVAL_DATA=Removal Data
+FAILURE_DATA=Failure Data
 

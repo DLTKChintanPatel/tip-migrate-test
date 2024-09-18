@@ -427,7 +427,7 @@ export type TipPopupUiElement = {
     auditTrail: boolean;
     elements: TipQaUiElement[];
     subElements?: TipQaUiElement[];
-    prepareElements?(self: TipPopupComponent): void;
+    prepareElements?(self: TipPopupComponent, fromAuditTrail: boolean): void;
     getAuditGridColumns?(lang: Map<string, string>): Array<TipGridColumn>;
     isMultipleTab?: boolean;
 }
