@@ -1227,6 +1227,9 @@ public class CommonCodeMaintService {
     @Autowired
     private MemosDAO memosDAO;
 
+    @Autowired
+    private AssetManagementService assetManagementService;
+
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
         GtPwadminResponseDTO response = new GtPwadminResponseDTO();
@@ -6345,6 +6348,10 @@ public class CommonCodeMaintService {
             gtPreventMaintenanceDAO.deleteGtPreventMaintenance(req.getBusinessUnit(), req.getToolNum(), req.getPmType(), req.getGtPmSn());
         } else { //Means new or Update to existing record
             copyProperties(req, newgtPreventMaintenance);
+            List<String> outTransactions = Arrays.asList(new String[]{"OE", "OC", "OS"});
+            if (outTransactions.contains(gtMaster.getGtStatusCode())) {
+                updateEscalationFieldsOfPm(gtMaster, newgtPreventMaintenance);
+            }
             gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(newgtPreventMaintenance, req.isIsNew());
         }
 
@@ -6375,10 +6382,16 @@ public class CommonCodeMaintService {
         List<GtMaster> getGtListForEscList = gtMasterDAO.getGtListForEscalation(req);
         List<GtMasterResponseDTO> gtMasterlist = new ArrayList<GtMasterResponseDTO>();
         for (GtMaster gtmast : getGtListForEscList) {
-            GtMasterResponseDTO response = new GtMasterResponseDTO();
-            copyProperties(gtmast, response);
-            gtMasterlist.add(response);
-
+            GtPreventMaintenanceRequestDTO pmReq = new GtPreventMaintenanceRequestDTO(gtmast.getToolNum(), gtmast.getBusinessUnit());
+            GtPreventMaintenanceResponseListDTO preventMaintenanceResponse = getGtPreventMaintenance(pmReq);
+            if (!preventMaintenanceResponse.getGtPreventMaintenanceList().isEmpty()) {
+                List<GtMasterResponseDTO> responseDTOS = populateResponseWithPreventMaintenance(preventMaintenanceResponse, gtmast);
+                gtMasterlist.addAll(responseDTOS);
+            } else {
+                GtMasterResponseDTO response = new GtMasterResponseDTO();
+                copyProperties(gtmast, response);
+                gtMasterlist.add(response);
+            }
         }
         responseList.setGtMasterResponseList(gtMasterlist);
         return responseList;
@@ -9495,5 +9508,26 @@ public class CommonCodeMaintService {
             sum = sum.add(value);
         }
         return sum.divide(new BigDecimal(values.size()), 6, RoundingMode.HALF_UP);
+    }
+
+    public List<GtMasterResponseDTO> populateResponseWithPreventMaintenance(GtPreventMaintenanceResponseListDTO preventMaintenanceResponse, GtMaster gtmast) {
+        List<GtMasterResponseDTO> response = new ArrayList<>();
+        List<GtPreventMaintenanceResponseDTO> pmRecordList = preventMaintenanceResponse.getGtPreventMaintenanceList();
+        for (GtPreventMaintenanceResponseDTO pmRecord: pmRecordList) {
+            GtMasterResponseDTO masterDTO = new GtMasterResponseDTO();
+            copyProperties(gtmast, masterDTO);
+            masterDTO.setPmType(pmRecord.getPmType());
+            masterDTO.setEscPmDate(pmRecord.getEscPmDate());
+            masterDTO.setEscPmLoginid(pmRecord.getEscPmLoginid());
+            response.add(masterDTO);
+        }
+        return response;
+    }
+
+    public void updateEscalationFieldsOfPm(GtMaster gtMaster, GtPreventMaintenance pmRecord) {
+        List<String> buList = businessUnitService.getBusinessUnitList(gtMaster.getBusinessUnit());
+        GtType gtType = gtTypeDAO.getGtType(gtMaster.getGtype(), gtMaster.getBusinessUnit(), buList);
+        pmRecord.setEscPmDate(assetManagementService.getEscPmDate(pmRecord.getBusinessUnit(), pmRecord, gtType));
+        pmRecord.setEscPmLoginid(null);
     }
 }
