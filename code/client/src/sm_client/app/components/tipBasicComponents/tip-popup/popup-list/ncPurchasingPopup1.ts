@@ -125,7 +125,7 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 //"cssClassLabel":        "form-label text-left",
                 "cssClassParent":       "col-md-3 offset-md-3 tip-pop-up-parent-div form-inline",
                 "cssStyle":             { 'width' : '100%' },
-                "cssStyleParent":       {'margin-left': '25%', 'margin-right': '50%', 'margin-top' : '-2%'},
+                "cssStyleParent":       {'margin-left': '25%', 'margin-right': '50%', 'margin-top' : '0.5%'},
             },
             {
                 "id":                   "ncPdPopup1BuyersMemo",
@@ -189,14 +189,15 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "maxlength":             27,
                 // "helpdoc_key":             "B_L",
                 "cssClass": "col-sm-7 form-control",
-                "cssClassLabel": "col-sm-3",
+                "cssClassLabel": "col-sm-2",
                 "cssClassParent": "col-sm-7 tip-pop-up-parent-div form-inline",
+                "cssStyle":             { 'width' : '70%' },
             },
             
             {
                 "id": "ncPdPopup1Supplier2",
                 "elementType": "tippopupinput",
-                "displayLabelID": "SUPPLIER",
+                "displayLabelID": "ADDRESS",
                 "isVisible": true,
                 "isReadOnly": self.screenIsViewOnly,
                 "dataSource": self.currentPopupData,
@@ -205,9 +206,9 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "ngChangeEvent": self.dataModified.bind(self),
                 "maxlength":             27,
                 // "helpdoc_key":             "B_L",
-                "cssClass": "col-sm-6 form-control",
-                "cssClassLabel": "col-sm-3",
-                "cssClassParent": "col-sm-6 tip-pop-up-parent-div form-inline",
+                "cssClass": "col-sm-7 form-control",
+                "cssClassLabel": "col-sm-2",
+                "cssClassParent": "col-sm-7 tip-pop-up-parent-div form-inline",
             },
 
             {
@@ -217,15 +218,15 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "isVisible": true,
                 "isReadOnly": self.screenIsViewOnly,
                 // "helpdoc_key":             "B_L",
-                "cssClass": "col-sm-1 form-control",
+                "cssClass": "col-sm-5 form-control",
                 "cssClassLabel": "col-sm-6",
-                "cssClassParent": "col-sm-6 tip-pop-up-parent-div form-inline",
+                "cssClassParent": "col-sm-5 tip-pop-up-parent-div form-inline",
             },
 
             {
                 "id": "ncPdPopup1Supplier3",
                 "elementType": "tippopupinput",
-                "displayLabelID": "SUPPLIER",
+                //"displayLabelID": "SUPPLIER",
                 "isVisible": true,
                 "isReadOnly": self.screenIsViewOnly,
                 "dataSource": self.currentPopupData,
@@ -234,9 +235,10 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "ngChangeEvent": self.dataModified.bind(self),
                 "maxlength":             27,
                 // "helpdoc_key":             "B_L",
-                "cssClass": "col-sm-6 form-control",
+                "cssClass": "col-sm-7 form-control",
                 "cssClassLabel": "col-sm-3",
-                "cssClassParent": "col-sm-6 tip-pop-up-parent-div form-inline",
+                "cssClassParent": "col-sm-7 tip-pop-up-parent-div form-inline",
+                "cssStyle":             { 'margin-left' : '16.5%' },
             },
 
             {
@@ -251,15 +253,15 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "ngChangeEvent": self.dataModified.bind(self),
                 "maxlength":             23,
                 // "helpdoc_key":             "B_L",
-                "cssClass": "col-sm-6 form-control",
+                "cssClass": "col-sm-5 form-control",
                 "cssClassLabel": "col-sm-3",
-                "cssClassParent": "col-sm-6 tip-pop-up-parent-div form-inline",
+                "cssClassParent": "col-sm-5 tip-pop-up-parent-div form-inline",
             },
 
             {
                 "id": "ncPdPopup1Supplier4",
                 "elementType": "tippopupinput",
-                "displayLabelID": "SUPPLIER",
+                //"displayLabelID": "SUPPLIER",
                 "isVisible": true,
                 "isReadOnly": self.screenIsViewOnly,
                 "dataSource": self.currentPopupData,
@@ -268,9 +270,10 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "ngChangeEvent": self.dataModified.bind(self),
                 "maxlength":             27,
                 // "helpdoc_key":             "B_L",
-                "cssClass": "col-sm-6 form-control",
+                "cssClass": "col-sm-7 form-control",
                 "cssClassLabel": "col-sm-3",
-                "cssClassParent": "col-sm-6 tip-pop-up-parent-div form-inline",
+                "cssClassParent": "col-sm-7 tip-pop-up-parent-div form-inline",
+                "cssStyle":             { 'margin-left' : '16.5%' },
             },
 
             {
@@ -285,9 +288,9 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "ngChangeEvent": self.dataModified.bind(self),
                 "maxlength":             23,
                 // "helpdoc_key":             "B_L",
-                "cssClass": "col-sm-6 form-control",
+                "cssClass": "col-sm-5 form-control",
                 "cssClassLabel": "col-sm-3",
-                "cssClassParent": "col-sm-6 tip-pop-up-parent-div form-inline",
+                "cssClassParent": "col-sm-5 tip-pop-up-parent-div form-inline",
             },
 
             
