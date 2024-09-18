@@ -2891,6 +2891,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     defectConfirmNo() {
         if(!this.isMultiple) {
             this.dataObject.selectedDefectCode = this.preDefCode;
+            this.defectCode = this.preDefCode.defectCode;
         } else {
             this.addNewDefCode = false;
             this.copyNewDefCode = false;
