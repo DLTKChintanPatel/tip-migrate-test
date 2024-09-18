@@ -5,6 +5,8 @@ import { GridComponent } from '../grid/grid.component';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { TipQaDropDownSelectOptions, TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { EventInfo } from 'devextreme/events';
+import dxHtmlEditor from 'devextreme/ui/html_editor';
 
 @Component({
   selector: 'tip-popup-ui-elements',
@@ -47,5 +49,15 @@ export class TipPopupUiElements implements AfterViewInit {
 
     checkifFieldIsNullOrUndefined(field: Object) {
         return isNullOrUndefined(field);
+    }
+
+    htmlEditorOnContentReady(e: EventInfo<dxHtmlEditor>) {
+        let instance = e.component;
+        let quillInstane = instance.getQuillInstance();
+        quillInstane.on('text-change', (delta, oldDelta, source) => {
+            if (source == 'user') {
+                this.element.ngChangeEvent && this.element.ngChangeEvent(new Event("text-change"), this.element)
+            }
+        });
     }
 }

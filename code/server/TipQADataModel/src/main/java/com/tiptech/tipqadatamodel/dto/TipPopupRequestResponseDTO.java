@@ -5,23 +5,22 @@ import com.tiptech.tipqadatamodel.domain.NcGenericPop8;
 import com.tiptech.tipqadatamodel.domain.NcPdPopup;
 import com.tiptech.tipqadatamodel.domain.NcPopup;
 import com.tiptech.tipqadatamodel.domain.NcDisPopup;
+import com.tiptech.tipqadatamodel.domain.NcConclusionPopup;
 
 import java.util.List;
 
 public class TipPopupRequestResponseDTO extends BaseDTO {
 
     private String moduleType;
-
+    private long popupId;
     private List<NcCaPopup> ncCaPopupList;
     private List<NcDisPopup> ncDisPopupList;
-
     private List<NcPopup> ncPopupList;
-
+    private List<NcConclusionPopup> ncConclusionPopupList;
     private List<NcGenericPop8> ncPredispPopup7List;
 
     private List<NcPdPopup> ncPdPopupList;
 
-    private long popupId;
 
     public List<NcCaPopup> getNcCaPopupList() {
         return ncCaPopupList;
@@ -62,6 +61,15 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     public void setNcDisPopupList(List<NcDisPopup> ncDisPopupList) {
         this.ncDisPopupList = ncDisPopupList;
     }
+
+    public List<NcConclusionPopup> getNcConclusionPopupList() {
+        return ncConclusionPopupList;
+    }
+
+    public void setNcConclusionPopupList(List<NcConclusionPopup> ncConclusionPopupList) {
+        this.ncConclusionPopupList = ncConclusionPopupList;
+    }
+
     public List<NcGenericPop8> getNcPredispPopup7List() {
         return ncPredispPopup7List;
     }

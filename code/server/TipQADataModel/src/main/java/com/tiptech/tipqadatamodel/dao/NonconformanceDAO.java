@@ -1406,7 +1406,7 @@ public class NonconformanceDAO extends BaseDAO {
         Root<NcSerialCreate> root = criteria.from(NcSerialCreate.class);
         List<Predicate> predicates = new ArrayList<>();
 
-        Subquery<String> subquery = criteria.subquery(String.class);
+        Subquery<Long> subquery = criteria.subquery(Long.class);
         Root<NcSerialDisp> subRoot = subquery.from(NcSerialDisp.class);
         List<Predicate> subPredicates = new ArrayList<>();
         subPredicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
@@ -1509,7 +1509,7 @@ public class NonconformanceDAO extends BaseDAO {
         CriteriaQuery<NcSerialDisp> criteria = builder.createQuery(NcSerialDisp.class);
         Root<NcSerialDisp> root = criteria.from(NcSerialDisp.class);
         List<Predicate> predicates = new ArrayList<>();
-        Subquery<String> subquery = criteria.subquery(String.class);
+        Subquery<Long> subquery = criteria.subquery(Long.class);
         Root<NcSerialCls> subRoot = subquery.from(NcSerialCls.class);
         List<Predicate> subPredicates = new ArrayList<>();
         subPredicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
@@ -3546,6 +3546,27 @@ public class NonconformanceDAO extends BaseDAO {
 
         return sumOfNcQty;
 
+    }
+
+    public Long getTotalLinkedNC(String businessUnit, String moduleLinkFrom, Long moduleLinkSN) {
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = null;
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT \n"
+                + " count(*) \n"
+                + " FROM NONCONFORM\n"
+                + " WHERE NONCONFORM.BUSINESS_UNIT = :businessUnit \n"
+                + " AND NONCONFORM.MOD_LINK_SN = :moduleLinkSN \n"
+                + " AND NONCONFORM.MOD_LINK_FROM = :moduleLinkFrom \n"
+                + " AND NONCONFORM.NC_STATUS <> 'VD' ");
+
+        query = session.createNativeQuery(sql.toString());
+        query.setParameter("moduleLinkSN", moduleLinkSN);
+        query.setParameter("moduleLinkFrom", moduleLinkFrom);
+        query.setParameter("businessUnit", businessUnit);
+
+        Long openLinkedNcQty = ((Number) query.uniqueResult()).longValue();
+        return openLinkedNcQty;
     }
 
     

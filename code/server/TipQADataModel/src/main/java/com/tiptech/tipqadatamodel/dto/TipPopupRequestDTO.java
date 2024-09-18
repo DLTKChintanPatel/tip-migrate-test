@@ -7,9 +7,7 @@ public class TipPopupRequestDTO extends BaseRequestDTO {
     private long moduleSn;
     private String moduleName;
     private Boolean fromAuditTrail;
-
     private boolean fromReport;
-
     private Long lineNumber;
 
     public TipPopupRequestDTO() {
