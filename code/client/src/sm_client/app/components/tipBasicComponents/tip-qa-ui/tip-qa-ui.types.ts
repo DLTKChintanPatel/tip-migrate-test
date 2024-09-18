@@ -137,6 +137,7 @@ export type TipQaUiElement = {
     gridConfig?: TipGridConfig<any>;
     spcDataEntryListContainer?: string;
     spcDataEntryGenericName?: string;
+    height?: string;
     width?: string;
     spcDataEntryListConfig?: TipGridConfig<any>;
     spcDataEntryList?: any[];
