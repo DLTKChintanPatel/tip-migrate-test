@@ -281,7 +281,7 @@
 		</li>
 	</ul>
 	<div *ngFor="let tabElement of element.subElements; let i = index">
-		<div *ngIf="isTabActive(i)">
+		<div *ngIf="tabElement.isTabActive">
 			<div *ngFor="let subElement of tabElement.subElements">
 				<tip-popup-ui-elements [lang]="lang" [element]="subElement"></tip-popup-ui-elements>
 			</div>

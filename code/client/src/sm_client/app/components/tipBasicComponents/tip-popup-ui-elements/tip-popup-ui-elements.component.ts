@@ -60,9 +60,4 @@ export class TipPopupUiElements implements AfterViewInit {
             }
         });
     }
-
-    isTabActive(tabIndex: number): boolean {
-        let tabTitle: HTMLElement = document.getElementById('tabTitle'+tabIndex);
-		return tabTitle.classList.contains('active');
-    }
 }
