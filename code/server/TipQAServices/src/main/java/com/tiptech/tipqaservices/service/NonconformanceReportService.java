@@ -1577,8 +1577,7 @@ public class NonconformanceReportService {
                  letter.setDataSegmentList(dataSegmentList);
              }
              }
-             Set<Long> validDisPopupId = Set.of(16L, 20L, 21L, 22L);
-             if (includePopup && "T".equals(ncType.getPrintDisPop()) && ncType.getTypeDisPopup() != null && validDisPopupId.contains(ncType.getTypeDisPopup())) {
+             if (includePopup && "T".equals(ncType.getPrintDisPop()) && ncType.getTypeDisPopup() != null && validateDisPopupId(ncType.getTypeDisPopup())) {
                  List<NcDisPopup> ncDisPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
                          ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncLineD.getLineNumber())).getNcDisPopupList();
                  List<NcDisPopupPrintReportDTO> ncDisPopupPrintList = new ArrayList<>();
@@ -1631,6 +1630,11 @@ public class NonconformanceReportService {
             }
             dispositionData.add(letter);
         }
+    }
+
+    public boolean validateDisPopupId(Long popupId) {
+        return popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_1.getValue() || popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_2.getValue() ||
+                popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_3.getValue() || popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_4.getValue();
     }
 
     HashMap<String, Boolean> isFieldInDrawerView(String screenName, NcType ncType, String businessUnit, List<String> fields) {
