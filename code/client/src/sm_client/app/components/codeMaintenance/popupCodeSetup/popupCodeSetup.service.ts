@@ -4,6 +4,8 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { BaseDTO } from "src/sm_client/app/common/dataservice/dto/baseDTO.model";
 import { PopupSetupDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupDataSaveRequestDTO.model";
 import { TipTreeListColumn } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
+import { Observable } from "rxjs";
+import { PopupSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model";
 import { TIP_POPUP_IDS } from "../../common/enums-angular";
 
 @Injectable({
@@ -17,7 +19,7 @@ export class PopupCodeSetupService {
         this.angularDataService = angularDataService;
     }
 
-    getPopupCodeSetupData(params: BaseDTO) {
+    getPopupCodeSetupData(params: BaseDTO): Observable<PopupSetupResponseDTO> {
         return this.angularDataService.getPopupCodeSetupData(params).pipe(map(response => response.body));
     }
 
@@ -75,7 +77,8 @@ export class PopupCodeSetupService {
         return [
             TIP_POPUP_IDS.CA_6M_POPUP,
             TIP_POPUP_IDS.SUPP_RECOVERY_POPUP,
-            TIP_POPUP_IDS.NC_PREDISP_POPUP_7
+            TIP_POPUP_IDS.NC_PREDISP_POPUP_7,
+            TIP_POPUP_IDS.NC_CONCLUSION_POPUP
         ]
     }
 }

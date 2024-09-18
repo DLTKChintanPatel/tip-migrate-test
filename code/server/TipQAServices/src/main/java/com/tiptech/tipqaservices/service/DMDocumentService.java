@@ -1374,7 +1374,7 @@ public class DMDocumentService {
             
             response.setDmDocument(saveDocument);
             if("OBS".equals(req.getDmStatus())) {
-                agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), saveDocument.getDmStatus(),
+                agingService.saveAgingInfo("DM", saveDocument.getDmsn(), dmDocument.getDmStatus(), saveDocument.getDmStatus(),
                                saveDocument.getWhoResp(), saveDocument.getDeptNumber(), saveDocument.getDocRev(),
                                req.getComments(), userInfo.getLoginId(), saveDocument.getBusinessUnit());
             }
