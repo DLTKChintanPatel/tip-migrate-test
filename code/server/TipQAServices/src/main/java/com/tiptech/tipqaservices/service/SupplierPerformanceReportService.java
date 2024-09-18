@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.SrVendorLetterQm;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.domain.SrLetterDistribution;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.PoDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.RatingFilterDTO;
 import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionRequestDTO;
@@ -43,6 +44,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierPerformanceReportDTO;
@@ -135,7 +137,10 @@ public class SupplierPerformanceReportService {
     @Autowired
     AccessControlDAO accessControlDAO;
 
-    public JasperPrint fillJasperReport(String compiledReportFilePath, SupplierLetterDistributionRequestDTO req, SrVendorLetter reportSetup, SrVendorLetterQm letterSetupQm, SupplierSearchDTO supplierInfo,SupplierPerformanceReportDTO reportDto, boolean bySiteCode, List<String> businessUnits) throws IOException{
+    @Autowired
+    private UtilService utilService;
+
+    public JasperPrint fillJasperReport(String compiledReportFilePath, SupplierLetterDistributionRequestDTO req, SrVendorLetter reportSetup, SrVendorLetterQm letterSetupQm, SupplierSearchDTO supplierInfo,SupplierPerformanceReportDTO reportDto, boolean bySiteCode, List<String> businessUnits) throws Exception {
 
         //Prepare data for getting rating data from db
         int startYear = Integer.parseInt(req.getYear());
@@ -324,12 +329,12 @@ public class SupplierPerformanceReportService {
         parameters.put("subjectLine", reportDto.getSubjectLine());
         parameters.put("salutation", reportDto.getSalutation());
         parameters.put("reportTitle", reportDto.getReportTitle());
-        parameters.put("introduction", reportDto.getIntroduction());
-        parameters.put("closingComment", reportDto.getClosingComment());
+        parameters.put("introduction", fillMemoTextForSupplierLetterReport(reportDto.getIntroduction()));
+        parameters.put("closingComment", fillMemoTextForSupplierLetterReport(reportDto.getClosingComment()));
         parameters.put("complimentaryclose", (reportDto.getComplimentaryclose() != null ? reportDto.getComplimentaryclose() : ""));
         parameters.put("author", reportDto.getAuthor());
         parameters.put("authorTitle", reportDto.getAuthorTitle());
-        parameters.put("trendsText", reportDto.getTrendsText());
+        parameters.put("trendsText", fillMemoTextForSupplierLetterReport(reportDto.getTrendsText()));
         parameters.put("deliveryPerformaceChartLabel", reportDto.getQualityPerformanceChartlabel());
         parameters.put("receiverDueDateLabel", reportDto.getReceiverDueDateLabel());
         parameters.put("poDueDateLabel", reportDto.getPoDueDateLabel());
@@ -394,6 +399,16 @@ public class SupplierPerformanceReportService {
             e.printStackTrace();
         }
         return jasperPrint;
+    }
+
+    private JRBeanCollectionDataSource fillMemoTextForSupplierLetterReport(String memoText) throws Exception {
+        JRBeanCollectionDataSource response = null;
+        String filteredMemoText = StringHelper.filterMemoTextForPdf(memoText);
+        List<MemoTextForReportDTO> memoTextForReportDtoData = utilService.getMemoTextForReportDTO(filteredMemoText);
+        if(!memoTextForReportDtoData.isEmpty()){
+            response = new JRBeanCollectionDataSource(memoTextForReportDtoData);
+        }
+        return response;
     }
 
     public BaseDTO prepareLetterToSend(SupplierLetterDistributionRequestDTO request) throws JRException, IOException, Exception{
