@@ -95,7 +95,7 @@ public final class HostConnectionUtils {
         return response;
     }
 
-    public static SessionFactory getSessionFactoryForConfiguration(String dbType, String connectionUrl, String userName, String password) {
+    public static SessionFactory getSessionFactoryForConfiguration(String dbType, String connectionUrl, String userName, String password) throws Exception {
         Properties prop = new Properties();
         String dialect = null;
         String driverClass = null;

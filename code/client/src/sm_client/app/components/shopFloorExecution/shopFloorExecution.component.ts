@@ -5046,6 +5046,22 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         e.row.data.isModified = true;
                         this.traceabilityEdited = true;
                     }
+                } else if (e.dataField == 'llDesignRevision') {
+                    e.editorElement.classList.add("uppercase");
+                    e.editorOptions.onValueChanged = (args) => {
+                        let value = args.value ? args.value.toUpperCase() : '';
+                        e.row.data.llDesignRevision = value;
+                        e.row.data.isModified = true;
+                        this.traceabilityEdited = true;
+                    };
+                } else if (e.dataField == 'llPartRevision') {
+                    e.editorElement.classList.add("uppercase");
+                    e.editorOptions.onValueChanged = (args) => {
+                        let value = args.value ? args.value.toUpperCase() : '';
+                        e.row.data.llPartRevision = value;
+                        e.row.data.isModified = true;
+                        this.traceabilityEdited = true;
+                    };
                 } else {
                     e.editorOptions.onValueChanged = (args) => {
                         if (!isNullOrUndefined(e.dataField)) {
@@ -5078,6 +5094,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
             if (e.data.softwareVersion) {
                 e.data.softwareVersion = e.data.softwareVersion ? e.data.softwareVersion.toUpperCase() : null;
+            }
+            if(e.data.llDesignRevision) {
+                e.data.llDesignRevision = e.data.llDesignRevision ? e.data.llDesignRevision.toUpperCase() : null;
+            }
+            if(e.data.llPartRevision) {
+                e.data.llPartRevision = e.data.llPartRevision ? e.data.llPartRevision.toUpperCase() : null;
             }
         };
         gridConfig.onEditorPrepared = (e) => {

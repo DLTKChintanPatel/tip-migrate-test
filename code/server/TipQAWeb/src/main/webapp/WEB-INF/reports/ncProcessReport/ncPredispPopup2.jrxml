@@ -16,7 +16,7 @@
 	<field name="partTime" class="java.lang.String"/>
 	<field name="history" class="java.lang.String"/>
 	<field name="rFactor" class="java.lang.String"/>
-	<field name="serialNmbr" class="java.lang.String"/>
+	<field name="unitNmbr" class="java.lang.String"/>
 	<field name="inspComp" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
@@ -162,9 +162,9 @@
 			</staticText>
 			<textField>
 				<reportElement x="370" y="140" width="50" height="30" uuid="d1e7be57-7cc3-4d97-90af-65d37144b56e">
-					<printWhenExpression><![CDATA[new Boolean($F{serialNmbr} != null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{unitNmbr} != null)]]></printWhenExpression>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{serialNmbr}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{unitNmbr}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="440" y="140" width="50" height="30" uuid="3bde0c3b-7c4d-46cd-8ce4-e68d5820faf6"/>

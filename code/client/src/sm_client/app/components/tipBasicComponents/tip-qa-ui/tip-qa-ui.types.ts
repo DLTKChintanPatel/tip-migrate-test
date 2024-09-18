@@ -14,6 +14,7 @@ export type TipQaUiElement = {
     cssStyleParent?: any;
     cssStyle?: any;
     cssStyleLabel?: any;
+    cssStyleTipQaUiLabel?: any;
     isDataModified?: boolean;
     dataCaptureLevel?: string;
     customGrid?: any;
@@ -208,6 +209,7 @@ export type TipQaUiElement = {
     canPrint?: boolean;
     isPrintIconVisible?: boolean;
     showSeconds?: boolean;
+    title?: string;
     displayGrouBoxTitle?: string;
 }
 

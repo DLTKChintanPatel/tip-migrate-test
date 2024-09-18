@@ -143,4 +143,36 @@ export class ItemMasterCommonController extends BaseComponentController {
         ];
     }
 
+    getPartTypeObjectArray(): any {
+        return [
+            {   
+                id: '',
+                name: '',
+                toString: function() {
+                    return '';
+                  }
+            },
+            {
+                id: 'DETAIL PART',
+                name: 'DETAIL PART'
+            },
+            {
+                id: 'SUB-ASSEMBLY',
+                name: 'SUB-ASSEMBLY'
+            },
+            {
+                id: 'SOFTWARE',
+                name: 'SOFTWARE'
+            },
+            {
+                id: 'STD CATALOG',
+                name: 'STD CATALOG'
+            },
+            {
+                id: 'COTS',
+                name: 'COTS'
+            },
+        ];
+    }
+
 }
