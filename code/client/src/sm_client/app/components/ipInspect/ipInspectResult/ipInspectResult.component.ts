@@ -4127,7 +4127,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         if(checkCriteriaForSerialNumbers.length > 0) {
             mrbSerials.forEach(serial => {
                 // TWJ-4901 issue is one or the other serial numbers when trace by is lot could be null or blank string
-                let index = this.selectedCriteria.findIndex(row => ((row.serialNumber === serial.serialNum) || ((row.serialNumber == null || row.serialNumber == "") && (serial.serialNum == null || serial.serialNum == ""))));
+                let index = checkCriteriaForSerialNumbers.findIndex(row => ((row.serialNumber === serial.serialNum) || ((row.serialNumber == null || row.serialNumber == "") && (serial.serialNum == null || serial.serialNum == ""))));
                 if (index < 0) {
                     failedSerials.push(serial.serialNum);
                 }
