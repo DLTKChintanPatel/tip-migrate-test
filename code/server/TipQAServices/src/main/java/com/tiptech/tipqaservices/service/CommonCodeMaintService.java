@@ -6348,6 +6348,10 @@ public class CommonCodeMaintService {
             gtPreventMaintenanceDAO.deleteGtPreventMaintenance(req.getBusinessUnit(), req.getToolNum(), req.getPmType(), req.getGtPmSn());
         } else { //Means new or Update to existing record
             copyProperties(req, newgtPreventMaintenance);
+            List<String> outTransactions = Arrays.asList(new String[]{"OE", "OC", "OS"});
+            if (outTransactions.contains(gtMaster.getGtStatusCode())) {
+                updateEscalationFieldsOfPm(gtMaster, newgtPreventMaintenance);
+            }
             gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(newgtPreventMaintenance, req.isIsNew());
         }
 
@@ -9518,5 +9522,12 @@ public class CommonCodeMaintService {
             response.add(masterDTO);
         }
         return response;
+    }
+
+    public void updateEscalationFieldsOfPm(GtMaster gtMaster, GtPreventMaintenance pmRecord) {
+        List<String> buList = businessUnitService.getBusinessUnitList(gtMaster.getBusinessUnit());
+        GtType gtType = gtTypeDAO.getGtType(gtMaster.getGtype(), gtMaster.getBusinessUnit(), buList);
+        pmRecord.setEscPmDate(assetManagementService.getEscPmDate(pmRecord.getBusinessUnit(), pmRecord, gtType));
+        pmRecord.setEscPmLoginid(null);
     }
 }
