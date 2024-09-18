@@ -36,6 +36,10 @@ public class NcMarineLocationPopup extends DomainBase {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
 
+    //non-DB field
+    private String commentsText;
+    private String isCommentsRevised;
+
     public long getNcLocationPopupPk() {
         return ncLocationPopupPk;
     }
@@ -234,5 +238,21 @@ public class NcMarineLocationPopup extends DomainBase {
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    public String getCommentsText() {
+        return commentsText;
+    }
+
+    public void setCommentsText(String commentsText) {
+        this.commentsText = commentsText;
+    }
+
+    public String getIsCommentsRevised() {
+        return isCommentsRevised;
+    }
+
+    public void setIsCommentsRevised(String isCommentsRevised) {
+        this.isCommentsRevised = isCommentsRevised;
     }
 }

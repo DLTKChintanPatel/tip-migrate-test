@@ -56,6 +56,7 @@ import com.tiptech.tipqadatamodel.domain.NcCostPopup;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
 import com.tiptech.tipqadatamodel.domain.NcDisPopup;
 import com.tiptech.tipqadatamodel.domain.NcHoldRel;
+import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.NcPopup;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
@@ -298,6 +299,9 @@ public class NonconformanceReportService {
 
     @Autowired
     private CommonCodeMaintService commonCodeMaintService;
+
+    @Autowired
+    private NonconformanceService nonconformanceService;
     
     @Transactional
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
@@ -1576,11 +1580,15 @@ public class NonconformanceReportService {
                  letter.setDataSegmentList(dataSegmentList);
              }
              }
+             boolean reportShouldPrint = includePopup && "T".equals(ncType.getPrintDisPop());
 
-             if(includePopup && "T".equals(ncType.getPrintDisPop())) {
+             if(reportShouldPrint) {
                  List<NcDisPopup> ncDisPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
                          ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncLineD.getLineNumber())).getNcDisPopupList();
                  List<NcDisPopupPrintReportDTO> ncDisPopupPrintList = new ArrayList<>();
+                 if (ncDisPopupList == null) {
+                     ncDisPopupList = new ArrayList<>();
+                 }
                  for (NcDisPopup ncDisPopup : ncDisPopupList) {
                      NcDisPopupPrintReportDTO ncDisPopupPrint = new NcDisPopupPrintReportDTO();
                      ncDisPopup.setLetterAndLine(letter.getLetter());
@@ -1589,6 +1597,10 @@ public class NonconformanceReportService {
                      letter.setNcDisPopupDataList(ncDisPopupPrintList);
                  }
                  letter.setPopupId(ncType.getTypeDisPopup());
+             }
+
+             if (reportShouldPrint && ncType.getTypeClsPopup() != null && ncType.getTypeDisPopup() == 64) {
+                    populateMarineLocationPopupReportData(ncType.getTypeDisPopup(), ncRecord.getNcsn(), ncLineD.getLineNumber(), ncLineD.getNcLetter(), letter);
              }
 
 
@@ -1630,6 +1642,14 @@ public class NonconformanceReportService {
             }
             dispositionData.add(letter);
         }
+    }
+
+    public void populateMarineLocationPopupReportData(Long popupId, Long ncsn, long lineNumber, String ncLetter, NcDispositionReportDTO letter) {
+        List<NcMarineLocationPopup> ncMarineLocationPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(popupId
+                , ncsn, ncLetter, true, lineNumber)).getNcMarineLocationPopupList();
+        nonconformanceService.pupulateMarineLocationComment(ncMarineLocationPopupList);
+        letter.setNcMarineLocationPopupList(ncMarineLocationPopupList);
+        letter.setPopupId(popupId);
     }
 
     HashMap<String, Boolean> isFieldInDrawerView(String screenName, NcType ncType, String businessUnit, List<String> fields) {
