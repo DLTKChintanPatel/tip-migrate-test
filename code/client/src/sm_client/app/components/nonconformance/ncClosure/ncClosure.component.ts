@@ -45,6 +45,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { TIP_POPUP_IDS } from "../../common/enums-angular";
 
 interface NcSerialClosure extends NcSerialMaster {
     serialNumber?: string;
@@ -63,14 +64,14 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     @ViewChild('standardClosureGrid') standardClosureGrid: GridComponent;
     @ViewChild('traceGrid') traceGrid: GridComponent;
     @ViewChild('assignGrid') assignGrid: GridComponent;
-    
+
     @ViewChild("standardClosureAttachment") standardClosureAttachment: TipAttachmentBarComponent;
     @ViewChild("standardClosureComments") standardClosureComments: DxHtmlEditorComponent;
-    
+
 	clsAttachSettings: TipAttachmentSettings;
 	standardClosureAttachSettings: TipAttachmentSettings;
     ncDescAttachmentSettings: TipAttachmentSettings;
-    
+
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     isScreenViewOnly: boolean;
@@ -137,7 +138,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         public nonconformanceService: NonconformanceService,
         private ncClosureService: NcClosureService) {
 		super('ncClosure', domain, tipSharedService, notificationService, nonconformanceService);
-		
+
         this.ncLineItem = {};
         this.ncLineItem.isTaskPlanEnable = false;
         this.isFromNcUIConfig = false;
@@ -151,22 +152,22 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     ngOnInit(): void {
         super.onInit();
-        
+
 		this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.siState = this.domain.getSiStateData();
         this.currentNumber = this.stateParams.currentNumber;
         this.validationMessageFromTaskPlan = this.stateParams.validationMessage;
-        
+
         if (this.stateName.includes('nctypesetupuiconfig')) {
             this.isFromNcUIConfig = true;
             this.domain.clear();
             this.domain.setNcType(this.ncTypeSetupDomain.ncType);
             this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
         }
-        
+
         this.setIsStatusViewOnly(false);
-        
+
 
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
@@ -176,16 +177,16 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             //Called from UI config tab of NC Type Setup
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
         });
-        
+
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
             $log.info("CANCEL_DATA");
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
         });
-		
+
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_PROCESS", () => {
             this.process();
         });
-		
+
 		this.subscribeToEventQueueService(this.domain, "NC_MODIFY_KEY_DATA_UPDATED", () => {
             this.getAllocatedBasedOnLetter();
         });
@@ -193,9 +194,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
             this.saveConfiguration();
         });
-		
+
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
-            this.saveData();
+            this.saveData(false, true);
         });
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
@@ -389,7 +390,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
     }
 
-    setEmptyDataSourceIfNullAndDefaultValues(generalView: TipQaUiElement[], standardView: TipQaUiElement[], 
+    setEmptyDataSourceIfNullAndDefaultValues(generalView: TipQaUiElement[], standardView: TipQaUiElement[],
 			NCDrawerView: TipQaUiElement[], popupView: TipQaUiElement[]): void {
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(generalView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(standardView);
@@ -487,7 +488,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             {
                 "id":             "ndate",
                 "elementType":    "datetime",
-                "showSeconds":    true,                
+                "showSeconds":    true,
                 "displayLabelID": "DATE_REVISED",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -729,7 +730,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         })
     }
 
-    saveData(cleanup: boolean = false): Promise<void> {
+    saveData(cleanup: boolean = false, shouldCheckAutoDisplay?: boolean): Promise<void> {
         let promise = (!cleanup) ? this.saveConfigFromNcClosure() : Promise.resolve();
         return promise.then(() => {
             let ncLineList = lodash.cloneDeep(this.ncData.nclinesCls);
@@ -790,12 +791,26 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                             setTimeout(() => {
                                 this.dataLoading = false;
                             }, 250);
+                            if(shouldCheckAutoDisplay){
+                                this.checkAutoDisplayPopup();
+                            }
                             return this.updateViews().then(() => {});
                         });
                     }
                 });
             }
         });
+    }
+
+    checkAutoDisplayPopup(): void {
+        let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyClsPop == 'T' && (this.ncStatusPermitsAutoDisplay(this.domain.ncData.ncRecord.ncStatus))) ? true : false;
+        if (isAutoDisplayPopup) {
+           this.openPopup(this.ncType.typeClsPopup);
+        }
+    }
+
+    ncStatusPermitsAutoDisplay(ncStatus: string) {
+        return ncStatus == 'WCL';
     }
 
     isPhysicalQtyGreaterThanNcQty(): boolean {
@@ -876,7 +891,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" || data.message == "OPERATION_COMPLETED") {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } 
+                    }
                     this.domain.failedLinkedRecMessage = "";
                     if (this.IsJsonString(data.message)) {
                         // Need to handle IP Messages as well like this. For that need to make server side change whe we have nothing to do
@@ -1786,7 +1801,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.contWithoutSave();
-                                    } 
+                                    }
                                 });
                             return false;
                         }
@@ -2051,7 +2066,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             }
         });
 	}
-    
+
     clickSplittedWarningYes(): void {
         this.splittedWarningMsgs.splice(0, 1);
         this.showNextSplittedWarningMessage();
@@ -2070,7 +2085,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         businessUnit:   clsAttachment.settings.businessUnit,
                         partAssetNum:   this.domain.ncData.ncPn,
                         critTaskSerial: null,
-                        seqSuppNum:     this.ncRecord.ncsn.toString(), 
+                        seqSuppNum:     this.ncRecord.ncsn.toString(),
                         attachBarName:  "Closure Comments",
                     };
                     clsAttachment.settings.dmWhereUsedDTOList.push({
@@ -2094,18 +2109,27 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.openPopup67();
         } else if (popupVal === 84) {
             this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
-        }else{
+        }else {
             let additionalParams: PopupAdditionalParamsType = null;
-            this.openNcPopup(popupVal, false, this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, null, additionalParams);
+            /*
+            if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
+                additionalParams = {"modalWidth": "1350px"};
+                this.populateDropDownDataForNcPredisp7(additionalParams);
+            }
+            */
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, null, additionalParams);
         }
     }
 
     isPopupViewOnly(): boolean {
-        return this.isStatusViewOnly || (this.ncType.editPopupWoReverseWpd === 'F' && (this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW' && this.ncRecord.ncStatus != 'SPR'));
+        return this.ncRecord.ncStatus != 'WCL'
+        || this.objectIsNullOrEmpty(this.ncLineItem)
+        || this.isStatusViewOnly ;
     }
 
-    isPopupRequired() {
-        return (this.ncType?.frcCmpltNewPop == 'T' && (this.ncRecord?.ncStatus == 'NEW' || this.ncRecord?.ncStatus == "SPR")) 
-        || (this.ncType?.frcCmpltPrePop == 'T' && this.ncRecord?.ncStatus == 'WPD');
+    isPopupRequired(){
+        return (this.ncType?.frcCmpltClsPop == 'T');
     }
+
+
 }
