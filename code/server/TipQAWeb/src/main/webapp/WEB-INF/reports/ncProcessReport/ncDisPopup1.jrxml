@@ -137,18 +137,21 @@
 				<textFieldExpression><![CDATA[$F{majorMinor}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="370" y="25" width="84" height="30" uuid="614b1cdb-4073-40c3-996b-9527c68b998d"/>
+				<reportElement x="370" y="25" width="71" height="30" uuid="614b1cdb-4073-40c3-996b-9527c68b998d">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Des. Chg. Req.]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="454" y="25" width="60" height="30" uuid="8dda8b5e-a22f-462e-bfda-83558add7174"/>
+				<reportElement x="447" y="25" width="60" height="30" uuid="8dda8b5e-a22f-462e-bfda-83558add7174"/>
 				<textFieldExpression><![CDATA[$F{desChgReq}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Opaque" x="10" y="1" width="540" height="20" backcolor="#CCCCCC" uuid="63e1dc16-224e-4c79-ad2f-05fb351d59c8"/>
+				<reportElement mode="Opaque" x="10" y="1" width="480" height="20" backcolor="#CCCCCC" uuid="63e1dc16-224e-4c79-ad2f-05fb351d59c8"/>
 				<textElement verticalAlignment="Middle"/>
 				<text><![CDATA[Nc Disposition Popup(1)]]></text>
 			</staticText>

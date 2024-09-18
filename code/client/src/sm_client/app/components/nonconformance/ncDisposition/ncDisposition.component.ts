@@ -6445,21 +6445,13 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         } else {
             let lineNumber = this.ncLineItem.lineNumber;
             let additionalParams: PopupAdditionalParamsType = {};
-            if (popupVal == TIP_POPUP_IDS.NC_DIS_POPUP_4) {
-                this.populateDropDownDataForNcDisPopup4(additionalParams);
-            } else if(popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
+            if(popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 this.populateDropdownDataForNcConclusionPop(additionalParams);
                 additionalParams.modalWidth = "1150px";
                 lineNumber = null;
             }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
-    }
-
-    populateDropDownDataForNcDisPopup4(additionalParams: PopupAdditionalParamsType) {
-        additionalParams.dropDownData = {
-            "majorMinorList": ["Major", "Minor"]
-        };
     }
 
     isPopupViewOnly() {
