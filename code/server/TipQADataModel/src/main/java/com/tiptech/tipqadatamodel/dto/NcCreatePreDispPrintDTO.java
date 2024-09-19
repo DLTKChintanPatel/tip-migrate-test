@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.NcGenericPop8;
+import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.NcPopup;
 
 import java.util.List;
@@ -37,6 +38,8 @@ public class NcCreatePreDispPrintDTO {
     private List<NcPopup> ncPredispPopup4List;
     private List<NcPopup> ncPredispPopup1List;
     private List<NcGenericPop8> ncPredispPopup7List;
+    private List<NcMarineLocationPopup> ncMarineLocationPopupList;
+    private Long popupId;
     private boolean showCauseCode;
     private boolean showPreDisp;
 
@@ -294,6 +297,22 @@ public class NcCreatePreDispPrintDTO {
 
     public void setNcPredispPopup7List(List<NcGenericPop8> ncPredispPopup7List) {
         this.ncPredispPopup7List = ncPredispPopup7List;
+    }
+
+    public List<NcMarineLocationPopup> getNcMarineLocationPopupList() {
+        return ncMarineLocationPopupList;
+    }
+
+    public void setNcMarineLocationPopupList(List<NcMarineLocationPopup> ncMarineLocationPopupList) {
+        this.ncMarineLocationPopupList = ncMarineLocationPopupList;
+    }
+
+    public Long getPopupId() {
+        return popupId;
+    }
+
+    public void setPopupId(Long popupId) {
+        this.popupId = popupId;
     }
 }
 
