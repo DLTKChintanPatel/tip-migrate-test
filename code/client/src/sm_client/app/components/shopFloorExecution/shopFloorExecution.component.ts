@@ -12988,6 +12988,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     updateDmWhereUsedListFromActionItemsTab(): void {
         this.actionItemAttachmentComponent.settings.prevAttachGrp = this.actionItemAttachmentComponent.settings.attachmentGrp;
         this.actionItemAttachmentComponent.settings.attachmentGrp = this.selectedActionItem.actionItemAttachmentGrp;
+        this.actionItemAttachmentComponent.settings.planNumber = this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString();
+        this.actionItemAttachmentComponent.settings.planRevision = this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString();
         this.actionItemAttachmentComponent.settings.operationCode = this.getOpStepKey(this.selectedActionItem);
         this.actionItemAttachmentComponent.settings.whereUsedModule = "WO";
         this.actionItemAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
@@ -12995,6 +12997,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
         this.resolutionAttachmentComponent.settings.prevAttachGrp = this.resolutionAttachmentComponent.settings.attachmentGrp;
         this.resolutionAttachmentComponent.settings.attachmentGrp = this.selectedActionItem.resolutionAttachmentGrp;
+        this.resolutionAttachmentComponent.settings.planNumber = this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString();
+        this.resolutionAttachmentComponent.settings.planRevision = this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString();
         this.resolutionAttachmentComponent.settings.operationCode = this.getOpStepKey(this.selectedActionItem);
         this.resolutionAttachmentComponent.settings.whereUsedModule = "WO";
         this.resolutionAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
