@@ -3,6 +3,7 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { RiFaiReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiReportRequestDTO.model';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 
 
@@ -20,6 +21,10 @@ export class RiFaiReportService {
     return this.angularDataService.getSupplierName(params).pipe(
       map(response => response.body)
     );
+  }
+
+  evaluateRIFAIRecords(params: RiFaiReportRequestDTO) {
+    return this.angularDataService.evaluateRIFAIRecords(params);
   }
 
 }
