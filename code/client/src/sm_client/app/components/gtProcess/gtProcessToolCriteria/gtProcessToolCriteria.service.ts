@@ -180,7 +180,7 @@ export class GtProcessToolCriteriaService {
                     container = $(container);
                     if (options.data.measure != null && options.data.minimumDecimalPrecision != null) {
                         container.append(`${Number(options.data.measure).toFixed(options.data.minimumDecimalPrecision)} `);
-                    } else if (options.data.measure) {
+                    } else if (options.data.measure || options.data.measure === 0) {
                         container.append(`${options.data.measure}`);
                     } else {
                         container.append(`${""} `);
