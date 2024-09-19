@@ -594,7 +594,7 @@ public class NonconformanceReportService {
 
         //NC Disposition data
         ArrayList<NcDispositionReportDTO> ncDispositionData = new ArrayList<>();
-        fillDispositionDataFromUI(ncDispositionData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getShowBlankWd()), "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList, ncType.getNcTypePk(), reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable(), request.isIncludePopUpInformation(), ncType);
+        fillDispositionDataFromUI(ncDispositionData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getShowBlankWd()), "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList, ncType.getNcTypePk(), reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable(), request.isIncludePopUpInformation(), ncType, request.isShowPurchInsteadOfDispPopup());
         JRBeanCollectionDataSource ncDispositionDataSource = null;
 
         // OT - 39335 - Commented code
@@ -1432,7 +1432,7 @@ public class NonconformanceReportService {
        }
      }
      
-     private void fillDispositionDataFromUI(ArrayList<NcDispositionReportDTO> dispositionData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean printIfNoData, boolean suppressAssy, List<Long> attachmentList, long ncTypePk, boolean customerReportable, boolean includePopup, NcType ncType) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+     private void fillDispositionDataFromUI(ArrayList<NcDispositionReportDTO> dispositionData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean printIfNoData, boolean suppressAssy, List<Long> attachmentList, long ncTypePk, boolean customerReportable, boolean includePopup, NcType ncType, boolean showPurchInsteadOfDispPopup) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
          CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
@@ -1578,6 +1578,19 @@ public class NonconformanceReportService {
              }
              }
 
+             if(showPurchInsteadOfDispPopup){
+                 if (includePopup && "T".equals(ncType.getPrintPurPop())) {
+                     if (ncType.getTypePurchPopup() != null && ncType.getTypePurchPopup() == 23) {
+                         setPurch1Popupreport(ncRecord.getNcsn(),
+                                 ncLineD.getNcLetter(),
+                                 ncLineD.getLineNumber(),
+                                 ncType.getTypePurchPopup(),
+                                 letter
+                         );
+                     }
+                 }
+             }
+
              if(includePopup && "T".equals(ncType.getPrintDisPop())) {
                  List<NcDisPopup> ncDisPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
                          ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncLineD.getLineNumber())).getNcDisPopupList();
@@ -1631,6 +1644,12 @@ public class NonconformanceReportService {
             }
             dispositionData.add(letter);
         }
+    }
+
+    void setPurch1Popupreport(long ncsn, String ncLetter, long lineNumber, Long popUpid, NcDispositionReportDTO letter) {
+        List<NcPdPopup> ncDisPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(popUpid
+                , ncsn, ncLetter, true, lineNumber)).getNcPdPopupList();
+        letter.setNcPdPopupList(ncDisPopupList);
     }
 
     HashMap<String, Boolean> isFieldInDrawerView(String screenName, NcType ncType, String businessUnit, List<String> fields) {
