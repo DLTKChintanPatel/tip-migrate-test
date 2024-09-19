@@ -1,6 +1,8 @@
 // LINT_TAG B147D7FF0552DB17FF3274CA1152943BB454AB2E4CB990ABCA870C56D2233C5
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
+
 import java.util.List;
 
 public class NcCauseCaPrintDTO {
@@ -17,6 +19,8 @@ public class NcCauseCaPrintDTO {
     private String caCode;
     private String caCodeDesc;
     private String revision;
+    private List<NcMarineLocationPopup> ncMarineLocationPopupList;
+    private Long popupId;
     private List<DataSegmentForReportDTO> dataSegmentList;
 
     private List<NcCaPopupPrintReportDTO> ncCaPopupDataList;
@@ -139,5 +143,21 @@ public class NcCauseCaPrintDTO {
 
     public void setNcCaPopupDataList(List<NcCaPopupPrintReportDTO> ncCaPopupDataList) {
         this.ncCaPopupDataList = ncCaPopupDataList;
+    }
+
+    public List<NcMarineLocationPopup> getNcMarineLocationPopupList() {
+        return ncMarineLocationPopupList;
+    }
+
+    public void setNcMarineLocationPopupList(List<NcMarineLocationPopup> ncMarineLocationPopupList) {
+        this.ncMarineLocationPopupList = ncMarineLocationPopupList;
+    }
+
+    public Long getPopupId() {
+        return popupId;
+    }
+
+    public void setPopupId(Long popupId) {
+        this.popupId = popupId;
     }
 }

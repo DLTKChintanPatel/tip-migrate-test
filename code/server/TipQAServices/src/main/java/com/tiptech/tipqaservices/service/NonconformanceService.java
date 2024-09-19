@@ -9954,7 +9954,7 @@ public class NonconformanceService {
             ncMarineLocationPopup.setNcLetter(request.getLetter());
             ncMarineLocationPopup.setBusinessUnit(request.getBusinessUnit());
             ncMarineLocationPopup.setNcsn(request.getModuleSn());
-            ncMarineLocationPopup.setLineNumber(request.getLineNumber() != null ? request.getLineNumber() : 0);
+            ncMarineLocationPopup.setLineNumber(request.getLineNumber() != null ? request.getLineNumber() : 1);
             ncMarineLocationPopup.setAftForwardFrame("N");
             ncMarineLocationPopup.setPortCentStarbFrame("N");
             ncMarineLocationPopup.setAboveBelowDeckLevel("N");
