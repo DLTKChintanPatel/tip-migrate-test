@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncCaPopup" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="8af6b811-b5db-4f31-b2de-116ac558e0ed">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="ncLetter" class="java.lang.String"/>
+	<field name="whoModified" class="java.lang.String"/>
+	<field name="dateModified" class="java.lang.String"/>
+	<field name="revision" class="java.lang.Long"/>
+	<field name="methodCode" class="java.lang.String"/>
+	<field name="resultCode" class="java.lang.String"/>
+	<field name="conclusionCode" class="java.lang.String"/>
+	<field name="remedialActionCode" class="java.lang.String"/>
+	<field name="commentsText" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="150" splitType="Stretch">
+			<staticText>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="30" height="30" uuid="19aff142-4498-4c92-85ea-f97faeacccae">
+					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Line]]></text>
+			</staticText>
+			<textField>
+				<reportElement stretchType="ElementGroupHeight" x="40" y="0" width="23" height="30" uuid="3ed7e8bb-c633-4120-8a57-8eec07beb883">
+					<printWhenExpression><![CDATA[new Boolean ($F{ncLetter} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{ncLetter}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{ncLetter}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement stretchType="ElementGroupHeight" x="80" y="0" width="50" height="30" uuid="9f070ff0-232b-4b43-87e3-dff49307876f">
+					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Revision]]></text>
+			</staticText>
+			<textField>
+				<reportElement stretchType="ElementGroupHeight" x="140" y="0" width="23" height="30" uuid="f254df4b-7912-4153-9f3d-15559a8a8b3b">
+					<printWhenExpression><![CDATA[new Boolean ($F{revision} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{revision}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{revision}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement stretchType="ElementGroupHeight" x="180" y="0" width="70" height="30" uuid="39eff42e-ec41-463e-b359-5f91e0f37403">
+					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Revised]]></text>
+			</staticText>
+			<textField>
+				<reportElement stretchType="ElementGroupHeight" x="260" y="0" width="150" height="30" uuid="58dfb629-87a5-4dd3-b177-df9560b6c39f">
+					<printWhenExpression><![CDATA[new Boolean ($F{dateModified} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{dateModified}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{dateModified}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement stretchType="ElementGroupHeight" x="430" y="0" width="60" height="30" uuid="eb1430b1-9f07-4a06-9c79-c914865b8957">
+					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Revised By]]></text>
+			</staticText>
+			<textField>
+				<reportElement stretchType="ElementGroupHeight" x="500" y="0" width="55" height="30" uuid="bed538e6-1d9f-4ca7-965a-47855c11ace8">
+					<printWhenExpression><![CDATA[new Boolean ($F{whoModified} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{whoModified}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{whoModified}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="30" width="120" height="30" uuid="9fb6b686-b9a8-4de1-b628-0c6e38efc8c7">
+					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Method Code]]></text>
+			</staticText>
+			<textField>
+				<reportElement stretchType="ElementGroupHeight" x="130" y="30" width="130" height="30" uuid="1bb6186b-c256-4821-ba7f-d42f2929105f">
+					<printWhenExpression><![CDATA[new Boolean ($F{methodCode} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{methodCode}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{methodCode}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="60" width="120" height="30" uuid="8ab6849d-10e2-4520-a0d9-09d1cf288b78">
+					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Conclusion Code]]></text>
+			</staticText>
+			<textField>
+				<reportElement stretchType="ElementGroupHeight" x="130" y="60" width="130" height="30" uuid="985a9a78-2707-4fe1-b5cb-1ae32b9b1970">
+					<printWhenExpression><![CDATA[new Boolean ($F{conclusionCode} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{conclusionCode}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{conclusionCode}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement stretchType="ElementGroupHeight" x="280" y="30" width="130" height="30" uuid="738423d5-ad30-4441-ba89-f63b217fcf79">
+					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Result Code]]></text>
+			</staticText>
+			<textField>
+				<reportElement stretchType="ElementGroupHeight" x="420" y="30" width="134" height="30" uuid="88e3e2cc-4525-439b-9cf9-0847ce85b40b">
+					<printWhenExpression><![CDATA[new Boolean ($F{resultCode} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{resultCode}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{resultCode}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement stretchType="ElementGroupHeight" x="280" y="60" width="130" height="30" uuid="c5c5c288-57c2-4902-b1ad-4c2d85a03b53">
+					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Remedial Action Code]]></text>
+			</staticText>
+			<textField>
+				<reportElement stretchType="ElementGroupHeight" x="420" y="60" width="134" height="30" uuid="9f680ea5-afdc-413a-a17b-bdd38a784513">
+					<printWhenExpression><![CDATA[new Boolean ($F{remedialActionCode} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{remedialActionCode}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{remedialActionCode}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="10" y="100" width="545" height="18" backcolor="#C4C4C4" uuid="5581b4dc-f3d7-4538-a423-b856c08946b5">
+					<printWhenExpression><![CDATA[new Boolean($F{commentsText}!= null)]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[Comments]]></text>
+			</staticText>
+			<textField>
+				<reportElement stretchType="ElementGroupHeight" x="10" y="118" width="544" height="32" uuid="12072fa9-b1e7-4d21-8be6-e9bb9ba1d3ba">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<printWhenExpression><![CDATA[new Boolean ($F{commentsText}  != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top"/>
+				<textFieldExpression><![CDATA[$F{commentsText}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{commentsText}]]></patternExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>
