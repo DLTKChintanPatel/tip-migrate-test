@@ -233,6 +233,11 @@
         <comment>True/False field. Option to add an extra footer to each page of report. Default is False.</comment>
       </column>
     </property>
+    <property name="defaultPopupCheckbox" type="string">
+      <column length="1" name="DEFAULT_POPUP_CHECKBOX" not-null="true">
+        <comment>True/False field. Option to make the Include Popup checkbox True / False by default when downloading report from Process tab(s). Default is False.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
