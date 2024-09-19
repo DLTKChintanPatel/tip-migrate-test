@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dto.NcPopup75ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTracePopupDetailInfoDTO;
 import com.tiptech.tipqadatamodel.dto.Popup75InfoObjDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GDllFormsRequestDTO;
 import com.tiptech.tipqaservices.dto.GDllFormsResponseDTO;
@@ -38,6 +39,7 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -80,7 +82,7 @@ public class NcPopupService {
         Popup75InfoObjDTO popup75info =  new Popup75InfoObjDTO();
         List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
-        GDllForms gDllForms = gDllFormsDAO.getGDllFromsRecord(75, request.getBusinessUnit(), "NC");
+        GDllForms gDllForms = gDllFormsDAO.getGDllFromsRecord(Collections.singletonList(75L), request.getBusinessUnit(), "NC").get(0);
         NcTracePopupHeader ncTracePopupHeader = ncTracePopupDAO.getNcTracePopupHeader(request.getNcsn(), request.getBusinessUnit());
         if(isNull(ncTracePopupHeader)){
             ncTracePopupHeader = new NcTracePopupHeader();
@@ -134,7 +136,7 @@ public class NcPopupService {
 
     public NcCostPopupResponseDTO getNcPopup67Data(NcCostPopupRequestDTO request) throws SQLException{
         NcCostPopupResponseDTO response = new NcCostPopupResponseDTO();
-        GDllForms gDllForms = gDllFormsDAO.getGDllFromsRecord(67, request.getBusinessUnit(), "NC");
+        GDllForms gDllForms = gDllFormsDAO.getGDllFromsRecord(Collections.singletonList(67L), request.getBusinessUnit(), "NC").get(0);
         NcCostPopup ncCostPopupData = ncTracePopupDAO.getNcCostPopupData(request.getNcsn(),request.getNcLetter(), request.getLineNumber(), request.getBusinessUnit());
         if(isNull(ncCostPopupData)){
             NclineD ncLineD = nonconformanceDAO.getNclineD(request.getNcsn(), request.getBusinessUnit(), request.getNcLetter(), request.getLineNumber());
@@ -180,10 +182,10 @@ public class NcPopupService {
         defaultRec.setDllFormSn(0);
         defaultRec.setFormId(0);
         defaultRec.setGDllFormsPk(0);
-        GDllForms record75 = gDllFormsDAO.getGDllFromsRecord(request.getDllFormSn(), request.getBusinessUnit(), request.getModule());
+        List<GDllForms> recordList = gDllFormsDAO.getGDllFromsRecord(request.getDllFormSnList(), request.getBusinessUnit(), request.getModule());
         gDllForms.add(defaultRec);
-        if (!isNull(record75)) {
-            gDllForms.add(record75);
+        if (!ListUtils.isListNullOrEmpty(recordList)) {
+            gDllForms.addAll(recordList);
         }
         response.setgDllFormsList(gDllForms);
         return response;

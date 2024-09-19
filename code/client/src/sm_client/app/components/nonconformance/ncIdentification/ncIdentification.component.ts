@@ -649,21 +649,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        const dispPn = this.ncData.ncRecord.ncPn;
-                        const dispPnSn = this.ncData.ncRecord.ncLineDCompSerialNum;
-
                         this.ncData = data;
-                        this.populateNewChildNcRecord(dispPn, dispPnSn);
+                        this.populateNewChildNcRecord();
                         this.ncData.ncRecord = this.ncRecord;
                         this.domain.ncData = this.ncData;
                     }
                 });
-                
-                // if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineQty) {
-                //     this.ncRecord.ncLotQty = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLotQty;
-                //     this.ncRecord.ncQtyInsp = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncQtyInsp;
-                //     this.ncRecord.ncQtyNc = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncQtyNc;
-                // }
                 super.setHeaderInfo(this.ncRecord);
                 this.domain.isNcCreating = true;
                 if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncRecord.ncLineDCompSerialNum) {
@@ -726,8 +717,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
        
     }
 
-    populateNewChildNcRecord(dispPn: string, dispPnSn: string): void {
-        this.populateInfoFromParentToChild(this.tipSharedService.angularDataService.nonconformSavedData.parentNcRecord);
+    populateNewChildNcRecord(): void {
         this.ncRecord.ncsn = 0;
         this.ncRecord.revision = 1;
         this.ncRecord.ncStatus = 'NEW';
@@ -735,18 +725,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.ncnumber = this.ncType.typeCode + '-NEW';
         this.ncRecord.ncType = this.ncType.typeCode;
         this.ncRecord.modLinkTransactSn = 0;
-        this.ncRecord.ncPn = dispPn;
-        this.ncRecord.ncLineDCompSerialNum = dispPnSn;
-        this.ncRecord.workOrder = null;
-    }
-
-    populateInfoFromParentToChild(parentNcRecord) {
-        this.NCDrawerView.forEach(row => this.ncRecord[row.bindValue] = parentNcRecord[row.bindValue]);
-        this.popupView.forEach(row => this.ncRecord[row.bindValue] = parentNcRecord[row.bindValue]);
-        this.criticalView.forEach(row => this.ncRecord[row.bindValue] = parentNcRecord[row.bindValue]);
-        this.quantityView.forEach(row => this.ncRecord[row.bindValue] = parentNcRecord[row.bindValue]);
-        this.partView.forEach(row => this.ncRecord[row.bindValue] = parentNcRecord[row.bindValue]);
-        this.standardView.forEach(row =>  this.ncRecord[row.bindValue] = parentNcRecord[row.bindValue]);
     }
 
     setHoldRelData(): void {
@@ -1358,9 +1336,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (!listNullOrEmpty(data.contactList)) {
-                        this.defaultContacts[0] = data.contactList[0];
+                        this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.defaultContacts[1] = data.contactList[1];
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }
@@ -2789,7 +2767,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.setElementState("ncEndItemSn", this.ncType.lockNcEndItemSn, this.ncType.enditemSnValidate, this.ncType.forceEndItemSn);
         this.setElementState("ncFactoryCode", "F", this.ncType.factryCdValidate, "F", this.checkEditableAccess(this.ncType.editFactoryWoReverse, allStatusList));
         this.setElementState("ncLocation", this.ncType.lockLocationFld, this.ncType.locationValidate, "F", this.checkEditableAccess(this.ncType.editLocationCodeWoReverse, allStatusList));
-        this.setElementState("ncLotQty", lotQtyReadonly, "O", lotQtyReadonly == 'T' ? 'F' : 'T');
+        this.setElementState("ncLotQty", "F", "O", 'T');
         this.setElementState("ncPartCriticality", this.ncType.lockPartCriticality, this.ncType.partCriticalityValidate, "F");
         this.setElementState("ncPriority", this.ncType.lockPriorityFld, this.ncType.priorityValidate, "F", this.checkEditableAccess(this.ncType.editNcPriorityWoReverse, []));
         this.setElementState("ncProgramcode", this.ncType.lockProgramFld, this.ncType.programValidate, "F", this.checkEditableAccess(this.ncType.editProgramCodeWoReverse, allStatusList));
@@ -3704,9 +3682,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "id":                      "ncLotQty",
             "elementType":             "number",
             "displayLabelID":          "LOT_QTY",
+            "isRequired":              true,
             "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":             false,
+            "drawRedBorder":           true,
+            "isReadOnly":              false,
             "dataSource":              this.ncRecord,
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncLotQty",
@@ -6129,6 +6108,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.ncContract = selectedRow[0].contract;
         if (selectedRow[0].project) {
             this.ncRecord.ncProject = selectedRow[0].project;
+            this.ncRecord.ncProjectDesc = selectedRow[0].projectDesc;
         }
         this.dataModified();
     }

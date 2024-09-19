@@ -185,7 +185,7 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.beanutils.BeanUtils;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
@@ -199,7 +199,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.Blob;
@@ -1374,7 +1374,7 @@ public class DMDocumentService {
             
             response.setDmDocument(saveDocument);
             if("OBS".equals(req.getDmStatus())) {
-                agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), saveDocument.getDmStatus(),
+                agingService.saveAgingInfo("DM", saveDocument.getDmsn(), dmDocument.getDmStatus(), saveDocument.getDmStatus(),
                                saveDocument.getWhoResp(), saveDocument.getDeptNumber(), saveDocument.getDocRev(),
                                req.getComments(), userInfo.getLoginId(), saveDocument.getBusinessUnit());
             }
@@ -4036,6 +4036,9 @@ public class DMDocumentService {
     public BaseDTO updateDmWhereUsedList(DmWhereUsedRequestDTO req, Session session) throws SQLException {
         BaseDTO response = new BaseDTO();
         for (DmWhereUsedDTO dto: req.getDmWhereUsedDTOList()) {
+            if (isNullorEmpty(dto.getWhereUsedModule())) {
+                dto.setWhereUsedModule(dto.getModuleType());
+            }
             List<AttachmentResponseDTO> currentDmAttachList;
             if (dto.getAttachmentGrp() > 0) {
                 AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO(dto.getModuleType(), "A",

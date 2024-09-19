@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierPartNumberRelDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSiteDataMigrationDTO;
 import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -30,20 +31,19 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.engine.jdbc.ClobProxy;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.sql.SQLException;
@@ -923,8 +923,10 @@ public class SupplierMasterDAO extends BaseDAO{
                 gUserSettings.setSpecificName(SPECIFIC_NAME);
                 gUserSettings.setSData(queryName);
                 gUserSettings.setVersion(VERSION);
-                Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(queryDetails);
-                
+                //TODO: Test
+                Clob clob = ClobProxy.generateProxy(queryDetails);
+//                Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(queryDetails);
+
                 gUserSettings.setLData(clob);
                 session.save(gUserSettings);
                 return gUserSettings;
@@ -1354,6 +1356,72 @@ public class SupplierMasterDAO extends BaseDAO{
             result.add(dto);
         }
         return result;
+    }
+
+
+    public List<SupplierPartNumberRelDTO> getSupplierPartNumberRelList(String businessUnit, List<String> partNumberList, Long dmsn){
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT S.SUPPLIER_NUMBER, \n");             // 0
+        sql.append("       S.PART_NUMBER, \n");                 // 1
+        sql.append("       S.SUPPLIER_STATUS, \n");             // 2
+        sql.append("       S.SITE_CODE, \n");                   // 3
+        sql.append("       S.HOST_ORGANIZATION, \n");           // 4
+        sql.append("       S.BUSINESS_UNIT, \n");               // 5
+        sql.append("       S.SR_PART_NUMBER_STATUS_PK, \n");    // 6
+        sql.append("       G_ITEM_MASTER.PART_DESC, \n");       // 7
+        sql.append("       G_VENDOR.V_NAME \n");     // 8
+        sql.append("FROM SR_PART_NUMBER_STATUS S \n");
+        sql.append("INNER JOIN G_ITEM_MASTER ON S.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
+        sql.append("     AND S.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT  \n");
+        sql.append("INNER JOIN G_VENDOR G_VENDOR ON S.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER \n");
+        sql.append("     AND S.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT AND G_VENDOR.R_STATUS = 'A' \n");
+        sql.append("INNER JOIN SR_VALID_STATUS SVS ON SVS.SUPPLIER_STATUS = S.SUPPLIER_STATUS \n");
+        sql.append("     AND SVS.BUSINESS_UNIT = S.BUSINESS_UNIT \n");
+        sql.append("WHERE S.BUSINESS_UNIT = :businessUnit  \n");
+        sql.append("     AND S.PART_NUMBER in ( :partNumberList )  \n");
+        sql.append("     AND SVS.STATUS_CODE != 'D'  \n");
+        sql.append("     AND S.SR_PART_NUMBER_STATUS_PK NOT IN ( \n");
+        sql.append("SELECT SR_PART_NUMBER_STATUS_PK \n");
+        sql.append("FROM ( \n");
+        sql.append("SELECT S1.SR_PART_NUMBER_STATUS_PK, S1.SUPPLIER_NUMBER, S1.SITE_CODE, S1.BUSINESS_UNIT \n");
+        sql.append("FROM SR_PART_NUMBER_STATUS S1 \n");
+        sql.append("INNER JOIN SR_VALID_STATUS SVS1 ON SVS1.SUPPLIER_STATUS = S1.SUPPLIER_STATUS \n");
+        sql.append("     AND SVS1.BUSINESS_UNIT = S1.BUSINESS_UNIT \n");
+        sql.append("WHERE S1.BUSINESS_UNIT = :businessUnit  \n");
+        sql.append("     AND S1.PART_NUMBER in ( :partNumberList )  \n");
+        sql.append("     AND SVS1.STATUS_CODE != 'D'  \n");
+        sql.append(" ) S2 \n");
+        sql.append("INNER JOIN G_DM_VENDOR_REL G_DM_VENDOR_REL ON S2.SUPPLIER_NUMBER = G_DM_VENDOR_REL.SUPPLIER \n");
+        sql.append("     AND S2.SITE_CODE = G_DM_VENDOR_REL.SITE_CODE  \n");
+        sql.append("     AND G_DM_VENDOR_REL.DMSN = :dmsn  \n");
+        sql.append("     AND S2.BUSINESS_UNIT = G_DM_VENDOR_REL.BUSINESS_UNIT  \n");
+        sql.append("  ) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("dmsn", dmsn);
+        query.setParameter("partNumberList", partNumberList);
+        List<Object[]> queryResponse = query.list();
+        List<SupplierPartNumberRelDTO> response = new ArrayList<>();
+        for(Object[] item : queryResponse){
+            SupplierPartNumberRelDTO supplierPartNumberRelDTO = new SupplierPartNumberRelDTO();
+
+            supplierPartNumberRelDTO.setSupplierNumber((String)item[0]);
+            supplierPartNumberRelDTO.setPartNumber((String)item[1]);
+            supplierPartNumberRelDTO.setSupplierStatus((String)item[2]);
+            supplierPartNumberRelDTO.setSiteCode((String)item[3]);
+            supplierPartNumberRelDTO.setHostOrganization((String)item[4]);
+            supplierPartNumberRelDTO.setBusinessUnit((String)item[5]);
+            supplierPartNumberRelDTO.setSrPartNumberStatusPk(((BigDecimal)item[6]).longValueExact());
+            supplierPartNumberRelDTO.setPartDesc((String)item[7]);
+            supplierPartNumberRelDTO.setSupplierName((String)item[8]);
+            
+            response.add(supplierPartNumberRelDTO);
+        }
+
+        return response;
     }
     
 }

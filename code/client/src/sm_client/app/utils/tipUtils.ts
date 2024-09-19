@@ -2,6 +2,8 @@ import dxDataGrid from "devextreme/ui/data_grid";
 import { BasicDropdownElement, TipTriStateCheckbox, TraceableElements } from "../types/tipBasicTypes";
 import {isNullOrEmpty} from "./objectUtils";
 import { AdditionalDmWhereUsedData } from "../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipQaUiElement } from "../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { dateToFrmtDate } from "./dateUtils";
 
 export function getVariMessage(vari, keyFori18nTranslation) {
     /** Trim the key first and then
@@ -177,12 +179,12 @@ export function storeState(dataGrid: dxDataGrid, setter: (state: any) => void) {
     setter(dataGrid.state());
 }
 
-export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum: string, critTaskSerial: string, 
+export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum: string, critTaskSerial: string | number, 
     attachBarName: string, seqSuppNum: string | number) : AdditionalDmWhereUsedData {
     let additionalDmWhereUsedData : AdditionalDmWhereUsedData = {
         paramTypeCode: paramTypeCode,
         partAssetNum: partAssetNum,
-        critTaskSerial: critTaskSerial,
+        critTaskSerial: critTaskSerial?.toString(),
         attachBarName: attachBarName,
         seqSuppNum: seqSuppNum ? seqSuppNum.toString() : null
     };
@@ -198,3 +200,13 @@ export function isTraceableElement(element: string): boolean {
 
     return false;
 }
+
+export function convertDateBeforeSavingToDb(params, elementList: TipQaUiElement[]) {
+    elementList.forEach(element => {
+        if (element.elementType.startsWith("tipdate") || element.elementType.startsWith("tippopupdate")) {
+            params[element.bindValue] = dateToFrmtDate(params[element.bindValue]);
+        }
+    });
+    return params;
+}
+

@@ -28,7 +28,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     templateUrl: './receivingInspectionList.html',
@@ -248,7 +248,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
         // 868 is the inspection status, 862 is inspection origin, the checkboxes cover both
-        if (params.conditions && (params.conditions.includes(':868,') || params.conditions.includes(':862,') || params.conditions.includes(':385,'))) {
+        if (params.conditions && (params.conditions.includes(':868,') || params.conditions.includes(':862,'))) {
             this.domain.queryCheckBoxData.waitingInspection = false;
             this.domain.queryCheckBoxData.startedInspection = false;
             this.domain.queryCheckBoxData.completedInspection = false;
@@ -264,6 +264,15 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             params.completedSourceInspection = this.domain.queryCheckBoxData.completedSourceInspection;
         }
         if (this.passedQuery) {
+            if(params.conditions.includes(':385,'))
+            {
+                this.domain.queryCheckBoxData.waitingInspection = false;
+                this.domain.queryCheckBoxData.startedInspection = false;
+                this.domain.queryCheckBoxData.completedInspection = false;
+                this.domain.queryCheckBoxData.waitingSourceInspection = false;
+                this.domain.queryCheckBoxData.startedSourceInspection = false;
+                this.domain.queryCheckBoxData.completedSourceInspection = false;
+            }
             params.waitingInspection = false;
             params.startedInspection = false;
             params.completedInspection = false;
@@ -490,7 +499,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             "enabled":  false,
             "pageSize": 10
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 500;
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -861,9 +869,23 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         let dataGrid = this.dataGrid.getGridInstance();
         let columns = this.receivingInspectionListService.getListGridColumns(this.vari[0]);
 
+        this.updateCustomColumnNames();
+
         let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.receivingInspectionListData, columns, [ 'RI_TRANSACT_SN' ]);
         additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
+    }
+
+    updateCustomColumnNames(): void {
+        this.domain.receivingInspectionListData[0].additionalFields.forEach(field => {
+            if(field.name == 'CUSTOM1' && this.domain.riSetup && !isNullOrEmptyString(this.domain.riSetup.custom1Label)) {
+                field.displayName = this.domain.riSetup.custom1Label;
+            } else if(field.name == 'CUSTOM2' && this.domain.riSetup && !isNullOrEmptyString(this.domain.riSetup.custom2Label)) {
+                field.displayName = this.domain.riSetup.custom2Label;
+            } else if(field.name == 'CUSTOM3' && this.domain.riSetup && !isNullOrEmptyString(this.domain.riSetup.custom3Label)) {
+                field.displayName = this.domain.riSetup.custom3Label;
+            }
+        })
     }
 
     isSourceInspActive() {

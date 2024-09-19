@@ -2917,6 +2917,13 @@ import { UserSettingsGenericRequestDTO } from './dto/userSettingsGenericRequestD
 import { CmProcessToNextStatusRequestDTO } from './dto/CmProcessToNextStatusRequestDTO.model';
 import { FindFormIpTypeRequestDTO } from './dto/findFormIpTypeRequestDTO.model';
 import { NcKeyTaskDataResponseDTO } from './dto/NcKeyTaskDataResponseDTO.model';
+import { IpFaiReportRequestDTO } from './dto/ipFaiReportRequestDTO.model';
+import { RiFaiReportRequestDTO } from './dto/riFaiReportRequestDTO.model';
+import { GetLinkedNCCountResponseDTO } from './dto/getLinkedNCCountResponseDTO.model';
+import { DmVendorRelValidationRequestDTO } from './dto/dmVendorRelValidationRequestDTO.model';
+import { GDmVendorRelRequestFromSmDTO } from './dto/GDmVendorRelRequestFromSmDTO.model';
+import { TipPopupRequestResponseDTO } from './dto/tipPopupRequestResponseDTO.model';
+import { TipPopupRequestDTO } from './dto/tipPopupRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -2978,10 +2985,7 @@ export class AngularDataService {
         this.nonconformSavedData = {
             "childNcCreating": false,
             "tempNcData":      {},
-            "previousState":   null,
-            "tempNcType":      null,
-            "parentNcRecord": {}
-
+            "previousState":   null
         };
         this.setLoadPanelDefaultValues();
     }
@@ -8777,6 +8781,10 @@ export class AngularDataService {
         return this.doPut<ResultDTO>("dm/saveOrUpdateGDmItemMasterRel", params);
     }
 
+    getSupplierPartNumberRelList(params: GDmItemMasterRequestDTO) {
+        return this.doPut<ResultDTO>("dm/getSupplierPartNumberRelList", params);
+    }
+
     deleteAssociatePartNumRecord(params: GDmItemMasterRel) {
         return this.doPut<ResultDTO>('dm/deleteGDmItemMasterRel', params);
     }
@@ -8791,6 +8799,10 @@ export class AngularDataService {
 
     updateSavedmAssociateRecord(params: GDmVendorRelRequestDTO) {
         return this.doPut<GDmVendorRelResponseDTO>("dm/saveOrUpdateGDmVendorRel", params);
+    }
+
+    saveDmAssociateRecordFromSm(params: GDmVendorRelRequestFromSmDTO) {
+        return this.doPut<GDmVendorRelResponseDTO>("dm/saveGDmVendorRelFromSm", params);
     }
 
     deleteAssociateSuplRecord(params: GDmVendorRel) {
@@ -13522,7 +13534,35 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<InspectTypeListResponseDTO>('find/getIpTypeList', params).pipe(map(response => response.body));
     }
 
+    evaluateFAIRecords(params: IpFaiReportRequestDTO) {
+        return this.doPut<IpRecordResponseDTO>('ip/getFAIRecordsEvaluation', params);
+    }
+
+    evaluateRIFAIRecords(params: RiFaiReportRequestDTO) {
+        return this.doPut<IpRecordResponseDTO>('ri/getFAIRecordsEvaluation', params);
+    }
+
+    getLinkedNCCount(params: GetTotalNcQtyForLinkedNCRequestDTO) {
+        return this.doPut<GetLinkedNCCountResponseDTO>('nc/getLinkedNCCount', params);
+    }
+
     downloadSupplierMasterReportReport(params: GVendorRequestDTO) {
         return this.doPut<NcKeyTaskDataResponseDTO>('supplierMasterReport', params);
+    }
+
+    validateRelationWithDmAndSmUsingPn(params: DmVendorRelValidationRequestDTO) {
+        return this.doPut<DmDocumentListResultDTO>('sm/validateRelationWithDmAndSmUsingPn', params);
+    }
+
+    validateRiInitialization(params: RICriteriaRequestDTO) {
+        return this.doPut<BaseDTO>('ri/validateInitialization', params);
+    }
+
+    saveTipPopupData(params: TipPopupRequestResponseDTO) {
+        return this.doPut<BaseDTO>('saveTipPopupData', params);
+    }
+
+    getTipPopupData(params: TipPopupRequestDTO) {
+        return this.doPut<TipPopupRequestResponseDTO>('getTipPopupData', params);
     }
 }

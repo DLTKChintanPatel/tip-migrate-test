@@ -12,6 +12,7 @@ import { exportDataGrid } from 'devextreme/excel_exporter';
 import { TipDxListHelper } from '../abstracts/tip-dx-list-helper';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { off, on } from 'devextreme/events';
 
 export type TipGridDxTemplates = {
     templateName: string,
@@ -171,6 +172,12 @@ export class GridComponent implements OnInit, OnChanges {
                     $(item).closest('td').css('background-color', '#FFFFFF');   //tipweb-normal-clr
                     $(item).closest('td').css('color', '#3178B9');
                 }
+            });
+            
+            let headers = e.element.querySelectorAll(".dx-header-row > td");
+            headers.forEach((element) => {
+              off(element, "dxdrag", dragHandler);
+              on(element, "dxdrag", { component: e.component }, dragHandler);
             });
             gridInstance.beginUpdate();
             let visibleColumns = gridInstance.getVisibleColumns();
@@ -445,3 +452,70 @@ export function findDataGridByContainerName(dataGridList: QueryList<GridComponen
     }
     return targetGridComponet;
 }
+
+
+// https://supportcenter.devexpress.com/ticket/details/t921393/treelist-reorder-columns-using-drag-and-drop-does-scroll-the-grid-horizontally
+let timerId;
+function dragHandler(e) {
+    let component = e.data.component;
+    let header = component.element().querySelectorAll(".dx-datagrid-headers");
+    let headerContent = header[0].querySelectorAll(
+      ".dx-datagrid-content:not(.dx-datagrid-content-fixed)"
+    )[0];
+
+    let headerContentWidth = parseFloat(
+      getComputedStyle(headerContent, null).width.replace("px", "")
+    );
+
+    let boundingClientRect = getBoundingRect(headerContent);
+    clearInterval(timerId);
+    if (e.pageX > boundingClientRect.right) {
+      scrollTo(component, headerContentWidth);
+    } else if (e.pageX < boundingClientRect.left) {
+      scrollTo(component, 0);
+    }
+  }
+
+function getBoundingRect(headerContent) {
+    let transparentCell = headerContent.parentNode;
+    let boundingElement = transparentCell.length
+      ? transparentCell[0]
+      : headerContent;
+
+    return boundingElement.getBoundingClientRect();
+  }
+
+function scrollTo(component, diff) {
+      let scrollable = component.getScrollable(),
+      scrollLeft = scrollable.scrollLeft(),
+      scrollWidth = scrollable.scrollWidth(),
+      separator = component
+        .element()
+        .querySelectorAll(".dx-datagrid-columns-separator")[0],
+      step = diff === 0 ? -10 : 10;
+    if (separator !== undefined)
+      separator.classList.add("dx-datagrid-columns-separator-transparent");
+
+    timerId = setInterval(() => {
+      let elems = document.getElementsByClassName("dx-datagrid-drag-header")[0];
+
+      if (
+        scrollWidth - scrollLeft === diff ||
+        getComputedStyle(elems).visibility === "hidden"
+      ) {
+        clearInterval(timerId);
+      } else {
+        scrollLeft += step;
+
+        let dragOptions = component.getView("draggingHeaderView")._dragOptions;
+
+        if (dragOptions) {
+          dragOptions.pointsByTarget = null;
+        }
+
+        component.getController("draggingHeader").hideSeparators();
+
+        scrollable.scrollTo({ left: scrollLeft });
+      }
+    });
+  }
