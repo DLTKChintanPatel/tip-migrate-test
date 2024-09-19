@@ -15,10 +15,14 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../..
 import { TipTreeListComponent } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListColumn, TipTreeListConfig } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
 import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
+import { TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
+import { GDllFormsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsResponseDTO.model';
+import { GDllFormsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsRequestDTO.model';
+import { GDllForms } from 'src/sm_client/app/common/dataservice/domain/gDllForms.model';
 
 
 @Component({
@@ -36,10 +40,10 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
 	caSupplierRecoveryGridConfig: TipGridConfig<any>;
     ca6mPopUpGridConfig: TipTreeListConfig<any>
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
-    identPopUps: popUpType[];
-    dispPopUps: popUpType[];
-    caCoPopUps: popUpType[];
-    flwPopUps: popUpType[];
+    identPopUps: GDllForms[];
+    dispPopUps: GDllForms[];
+    caCoPopUps: GDllForms[];
+    flwPopUps: GDllForms[];
     vari: any;
     remarksAttachmentSettings: TipAttachmentSettings;
     fiveWhyPopUpTitle: string;
@@ -50,6 +54,10 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
         this.popup5WhyComponent.componentSetter(element);
     }
+    tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
+    @ViewChild(TipPopupComponent) set tipPopUpInit(element: TipPopupComponent) {
+        this.tipPopupComponent.componentSetter(element);
+    }
 
     constructor(caTypeCaPopUpService: CaTypeCaPopUpService, 
         caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
@@ -57,60 +65,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
         this.caTypeCaPopUpService = caTypeCaPopUpService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = caTypeDomain;
-        this.initAttachmentBars();
-        this.identPopUps = [
-            {
-                "value": 0,
-                "label": ""
-            }
-        ];
-        this.dispPopUps = [
-            {
-                "value": 0,
-                "label": ""
-            },
-            {
-                "value": 81,
-                "label": this.vari[0].CA_6M_POPUP
-            },
-            {
-                "value": 78,
-                "label": this.vari[0].SUPPLIER_RECOVERY_POPUP
-            },
-            {
-                "value": 82,
-                "label": this.vari[0].FIVE_WHY_POPUP
-            },
-        ];
-        this.caCoPopUps = [
-            {
-                "value": 0,
-                "label": ""
-            },
-            {
-                "value": 81,
-                "label": this.vari[0].CA_6M_POPUP
-            },
-            {
-                "value": 78,
-                "label": this.vari[0].SUPPLIER_RECOVERY_POPUP
-            },
-            {
-                "value": 82,
-                "label": this.vari[0].FIVE_WHY_POPUP
-            },
-        ];
-        this.flwPopUps = [
-            {
-                "value": 0,
-                "label": ""
-            },
-            {
-                "value": 81,
-                "label": this.vari[0].CA_6M_POPUP
-            }
-        ];
-        
+        this.initAttachmentBars();        
     }
     
     ngOnInit(): void {
@@ -119,6 +74,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
         this.caSupplierRecoveryContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.POP_UP_78_SUPPLIER_RECOVERY_CONTAINER;
         this.caSupplierRecoveryGridConfig = this.getCaSupplierRecoveryPopUpGridConfig();
         this.ca6mPopUpGridConfig = this.getCa6mPopUpGridConfig();
+        this.getPopupListForCa();
     }
 
     ngOnDestroy(): void {
@@ -175,6 +131,15 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
                     }
                     this.fiveWhyPopUpTitle = POP_UP_5_WHY_TITLES.CA_5_WHY_POPUP_TITLE;
                     element.openPopup5Why(params);
+                 });
+            } else {
+                this.tipPopupComponent.loadComponent().then((element) => {
+                    let params : any = {
+                        popupId:            typePopup,
+                        screenIsViewOnly:   true,
+                        isPreview:          true,
+                    }
+                    element.openTipPopup(params);
                  });
             }
         }
@@ -362,6 +327,32 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
             this.domain.currentSelectedRecord.frcDsplyFlwPop = "F";
         }
         this.dataModified();
+    }
+
+    getPopupListForCa() {
+        let params: GDllFormsRequestDTO = {
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "module":       "CA",
+            "dllFormSnList": this.caTypeCaPopUpService.getCaPopupIds()
+        };
+        this.caTypeCaPopUpService.getPopupListData(params).subscribe(data =>{
+            if (data.message) {
+                let warningMessage = data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.gDllFormsList) {
+                    data.gDllFormsList.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
+                    this.populatePopupLists(data);
+                }
+            }
+        });
+    }
+
+    populatePopupLists(data: GDllFormsResponseDTO) {
+        this.identPopUps = data.gDllFormsList.filter((rec) => rec.appliesToIdn === 'T' || rec.dllFormSn == 0);
+        this.dispPopUps = data.gDllFormsList.filter((rec) => rec.appliesToDis === 'T' || rec.dllFormSn == 0);
+        this.caCoPopUps = data.gDllFormsList.filter((rec) => rec.appliesToWca === 'T' || rec.dllFormSn == 0);
+        this.flwPopUps = data.gDllFormsList.filter((rec) => rec.appliesToFlw === 'T' || rec.dllFormSn == 0);
     }
 
 }

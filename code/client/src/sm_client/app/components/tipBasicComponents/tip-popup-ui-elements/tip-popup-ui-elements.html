@@ -296,3 +296,20 @@
 		</select>
 	</div>
 </div>
+
+<div *ngIf="element.elementType == 'tippopuptabgroup'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+	<ul class="nav nav-tabs" role="tablist">
+		<li *ngFor="let tabElement of element.subElements; let i = index" id="tabTitle{{i}}" class="nav-item" [attr.title]="lang[tabElement.tabTitle]" role="presentation" [ngStyle]="element.cssStyle">
+			<a [attr.title]="lang[tabTitle]" class="nav-link" (click)="tabElement.ngClickEvent && tabElement.ngClickEvent($event)">
+				{{lang[tabElement.tabTitle]}}
+			</a>
+		</li>
+	</ul>
+	<div *ngFor="let tabElement of element.subElements; let i = index">
+		<div *ngIf="tabElement.isTabActive">
+			<div *ngFor="let subElement of tabElement.subElements">
+				<tip-popup-ui-elements [lang]="lang" [element]="subElement"></tip-popup-ui-elements>
+			</div>
+		</div>
+	</div>
+</div>
