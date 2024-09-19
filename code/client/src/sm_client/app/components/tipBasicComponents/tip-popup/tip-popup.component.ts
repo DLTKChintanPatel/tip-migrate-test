@@ -105,7 +105,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 }
             });
         }
-        this.currentPopupData = {};
         if (!this.screenIsViewOnly && this.allRequiredFieldsPopulatedForPopup()) {
             this.onOkClicked.emit({record: this.record, letter: this.letter});
         }
