@@ -1127,9 +1127,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             let selectedRowIndex = this.ncTaskPlanGridData.indexOf(selectedRows[dataIndex]);
             this.ncTaskPlanGridData.splice(selectedRowIndex, 1);
         }
-        for (let i = 0; i < this.ncTaskPlanGridData.length; i++) {
-            this.ncTaskPlanGridData[i].taskSequence = i + 1;
-        }
         this.saveTaskPlans(true);
     }
 
