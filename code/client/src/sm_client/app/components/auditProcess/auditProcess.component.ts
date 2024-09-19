@@ -29,6 +29,9 @@ import { auditIdentificationState } from './auditIdentification/auditIdentificat
 import { AuditListResultDTO } from '../../common/dataservice/dto/auditListResultDTO.model';
 import { ClipboardLinkParamsType } from '../../utils/utilTypes';
 import { isNullOrUndefined } from '@uirouter/core';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
+import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
+import { AuditListComponent } from './auditList/auditList.component';
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -50,6 +53,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     amTypeListGridConfig: TipGridConfig<AmType>;
     amTypeListGridData: AmType[];
     processReport: ProcessReportOption;
+  
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
@@ -62,6 +66,8 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.auditTrailComponent.componentSetter(element);
     }
+    
+    @ViewChild(AuditListComponent, { static: false }) auditListComponent: AuditListComponent;
     
     constructor(public auditProcessService: AuditProcessService, 
             public domain: AuditProcessDomain, 
@@ -110,7 +116,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         super.activate();
     }
-
+        
     ngOnDestroy(): void {
         super.onDestroy();
     }
@@ -130,6 +136,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
             let params = this.domain.getAmPwadmin();
             let selectedRow = this.domain.getSelectedListRow();
+           // console.log("Selected Row==>>", selectedRow);
             if (selectedRow && selectedRow.businessUnit == this.userData.businessUnit) {
                 if (!this.isAmSchedulingDisabled && this.domain.getSelectedListRow()) {
                     if (params.alwDelStatWa == "T" && selectedRow.auditStatus == "W") {
@@ -157,7 +164,8 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             "businessUnit": selectedRow.businessUnit,
             "queryType":    query.queryType,
             "conditions":   query.conditions,
-            "loginID":      this.userData.loginId
+            "loginID":      this.userData.loginId,
+            "loadOptions":  this.domain.loadOptions
         };
 
         this.auditProcessService.deleteAudit(params)
@@ -224,20 +232,24 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     allowPrev() {
         if (this.domain.recordChanged) {
             return false;
+        }else{
+            return true;
         }
-        let result = (this.domain.currentAuditRecordIndex > 0 ? true : false);
-        return result;
+        // let result = (this.domain.currentAuditRecordIndex > 0 ? true : false);
+        // return result;
     }
 
     allowNext() {
         if (this.domain.recordChanged) {
             return false;
+        }else{
+            return true;
         }
-        let result = false;
-        if ( this.domain.currentGridResults ) {
-            result = (this.domain.currentAuditRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
-        }
-        return result;
+        // let result = false;
+        // if ( this.domain.currentGridResults ) {
+        //     result = (this.domain.currentAuditRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+        // }
+        // return result;
     }
 
     saveChanges() {
@@ -446,22 +458,54 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     //navigation
-    prevRecord() {
+    async prevRecord() {
+      //  let dataGrid = this.auditListGridComponent.getGridInstance();
+        const dataGrid =  this.auditListComponent.getAuditListGridInstance();
+        const currentPageIndex = dataGrid.pageIndex();  // Get current page index
+        const pageSize = dataGrid.pageSize(); 
+       
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentAuditRecordIndex > 0) {
             this.unlockAudit();
-            this.domain.currentAuditRecordIndex--;
+            if (this.domain.currentAuditRecordIndex === 0) {
+                // Move to the previous page
+                await dataGrid.pageIndex(currentPageIndex - 1);  // Load the previous page
+                // Select the last record on the previous page
+                dataGrid.selectRowsByIndexes([pageSize - 1]);  // Select last row of the previous page
+            } else {
+                // Select the previous row in the same page
+                dataGrid.selectRowsByIndexes([this.domain.currentAuditRecordIndex--]);
+            }
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
             this.domain.dispatchEvent('AM_RECORD_CHANGED');
         }
     }
 
-    nextRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentAuditRecordIndex < this.domain.currentGridResults.length - 1) {
+    async nextRecord() {
+        let dataGrid = this.auditListComponent.getAuditListGridInstance();
+        console.log("dataGrid from nextRecord", dataGrid);
+        const currentPageIndex = this.domain.currentPageIndex;  // Get current page index
+        const pageSize = this.domain.pageSize; 
+        console.log("currentPageIndex", currentPageIndex);
+        console.log("pageSize", pageSize);
+       // if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentAuditRecordIndex < this.domain.currentGridResults.length - 1) {
             this.unlockAudit();
-            this.domain.currentAuditRecordIndex++;
+           // this.domain.currentAuditRecordIndex++;
+           console.log("currentAuditRecordIndex ===>", this.domain.currentAuditRecordIndex);
+            if(this.domain.currentAuditRecordIndex === pageSize - 1) {
+            // Move to the next page
+            await dataGrid.pageIndex(currentPageIndex + 1);  // Load the next page
+            // Select the first record on the next page
+            this.domain.currentAuditRecordIndex = 0;
+            dataGrid.selectRowsByIndexes([this.domain.currentAuditRecordIndex]);  // Select first row of the next page
+            } else {
+                // Select the next row in the same page
+                dataGrid.selectRowsByIndexes([this.domain.currentAuditRecordIndex++]);
+                console.log("currentAuditRecordIndex after incrementing ===>", this.domain.currentAuditRecordIndex);
+            }
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
+            console.log("currentAuditRecordIndex right before dispatch ===>", this.domain.currentAuditRecordIndex);
             this.domain.dispatchEvent('AM_RECORD_CHANGED');
-        }
+    //    }
     }
 
     firstRecord() {
@@ -787,4 +831,20 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         };
         copyLinkToClipboard(params);
     }
+
+    goToFirstRecord() {
+        this.auditProcessService.navigateToFirstRecord();
+      }
+    
+      goToPreviousRecord() {
+        this.auditProcessService.navigateToPreviousRecord();
+      }
+    
+      goToNextRecord() {
+        this.auditProcessService.navigateToNextRecord();
+      }
+    
+      goToLastRecord() {
+        this.auditProcessService.navigateToLastRecord();
+      }
 }

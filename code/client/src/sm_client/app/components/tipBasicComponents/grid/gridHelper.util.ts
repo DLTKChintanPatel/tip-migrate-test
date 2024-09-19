@@ -220,7 +220,7 @@ export class GridHelper extends TipDxListHelper{
         // expanding the date/datetime columns temporarily so that excel do not show them as ### after exporting
         const columns = e.component.getVisibleColumns();
         columns.forEach((column)=>{
-            if(column.dataType.includes("date")){
+            if(column?.dataType?.includes("date")){
                 column.width = 200;
             }
         });

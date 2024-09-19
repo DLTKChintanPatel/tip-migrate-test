@@ -105,6 +105,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     setRecord(record) {
+        console.log("Here is the record from setRecord", record);
         this.setHeaderInfo(record);
         this.domain.setSelectedListRow(record);
         this.domain.setAuditIdentificationParams(record);

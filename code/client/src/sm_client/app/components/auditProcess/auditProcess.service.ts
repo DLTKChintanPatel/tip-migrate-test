@@ -18,7 +18,7 @@ import { SaveAuditRequestDTO } from "../../common/dataservice/dto/saveAuditReque
 import { LocationCodeRequestDTO } from "../../common/dataservice/dto/locationCodeRequestDTO.model";
 import { FactoryCodeListRequestDTO } from "../../common/dataservice/dto/factoryCodeListRequestDTO.model";
 import { RecordLockingResponseDTO } from "../../common/dataservice/dto/recordLockingResponseDTO.model";
-import { Observable } from "rxjs";
+import { Observable, Subject } from "rxjs";
 import { HttpResponse } from "@angular/common/http";
 import { AuditSaveResponseDTO } from "../../common/dataservice/dto/auditSaveResponseDTO.model";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
@@ -28,6 +28,8 @@ import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 })
 export class AuditProcessService {
     constructor(private angularDataService: AngularDataService) {}
+
+    private navigateSubject = new Subject<{ action: string }>();
 
     deleteAudit(params: AmDeleteScheduledAuditRequestDTO) {
         return this.angularDataService.deleteAudit(params).pipe(
@@ -167,5 +169,24 @@ export class AuditProcessService {
         ];
         return columns;
     }
+
+    navigate$ = this.navigateSubject.asObservable();
+
+  // Method to trigger navigation for each action
+  navigateToFirstRecord() {
+    this.navigateSubject.next({ action: 'first' });
+  }
+
+  navigateToPreviousRecord() {
+    this.navigateSubject.next({ action: 'previous' });
+  }
+
+  navigateToNextRecord() {
+    this.navigateSubject.next({ action: 'next' });
+  }
+
+  navigateToLastRecord() {
+    this.navigateSubject.next({ action: 'last' });
+  }
 
 }

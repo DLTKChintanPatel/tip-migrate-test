@@ -13,10 +13,10 @@
     <div class="white-bk">
         <div class="row">
             <div class='col-xs-12'>
-                <tip-grid 
+                <tip-grid #auditListGrid
                     [gridContainer]="gridContainer" 
                     [gridConfig]="gridConfig" 
-                    [results]="domain.auditListGridData"
+                    [results]="customStore"
                     [stateGenericName]="auditListGenericName"
                     [gridHelper]="auditListGridHelper"
                     [lang]="vari[0]">
