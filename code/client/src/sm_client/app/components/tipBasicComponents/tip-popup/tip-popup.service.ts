@@ -46,6 +46,7 @@ export class TipPopupService {
         this.popupViewList.push(ncPredispPopup4);
         this.popupViewList.push(ncConclusionPopup);
         this.popupViewList.push(ncDisPopup1);
+        this.popupViewList.push(ncMarineLocationPopup64);
     }
 
     getTipPopupData(params: TipPopupRequestDTO): Observable<TipPopupRequestResponseDTO> {

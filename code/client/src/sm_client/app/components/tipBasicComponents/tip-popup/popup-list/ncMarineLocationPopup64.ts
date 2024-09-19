@@ -6,7 +6,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 
 export const ncMarineLocationPopup64: TipPopupUiElement = {
     "popupId":      TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64,
-    "popupTitle":   "NC_MARINE_LOCATION_POPUP_64",
+    "popupTitle":   "NC_MARINE_LOCATION_POPUP",
     "model":        "ncMarineLocationPopupList",
     "moduleType":   "NC",
     "auditTrail":   false,
@@ -31,9 +31,9 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                                                 "bindValue":            "ncLetter",
                                                 "ngChangeEvent":        self.dataModified.bind(self),
                                                 "maxlength":            10,
-                                                "cssClass":             "col-sm-6 tip-pop-up-box-1 no-padding  form-control",
-                                                "cssClassLabel":        "col-sm-2 no-padding ",
-                                                "cssClassParent":       "col-sm-2 no-padding  form-inline"
+                                                "cssClass":             "col-sm-6 tip-pop-up-box-1   form-control",
+                                                "cssClassLabel":        "col-sm-3 no-padding",
+                                                "cssClassParent":       "col-sm-2   form-inline"
                                             
                                             },
                                             {
@@ -49,9 +49,9 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                                                 "max":                  "9999-12-31",
                                                 "min":                  "1900-01-01",
                                                 "ngChangeEvent":        self.dataModified.bind(self),
-                                                "cssClass":             "col-sm-6 no-padding  form-control",
+                                                "cssClass":             "col-sm-6   form-control",
                                                 "cssClassLabel":        "col-sm-4 no-padding",
-                                                "cssClassParent":       "col-sm-3 no-padding form-inline",
+                                                "cssClassParent":       "col-sm-3  form-inline",
                                             },
                                             {
                                                 "id":                   "ncLine",
@@ -65,12 +65,12 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                                                 "bindValue":            "whoModified",
                                                 "ngChangeEvent":        self.dataModified.bind(self),
                                                 "maxlength":            10,
-                                                "cssClass":             "col-sm-8 tip-pop-up-box-2  no-padding form-control",
+                                                "cssClass":             "col-sm-8 tip-pop-up-box-2   form-control",
                                                 "cssClassLabel":        "col-sm-3 no-padding",
-                                                "cssClassParent":       "col-sm-4 no-padding form-inline"
+                                                "cssClassParent":       "col-sm-4  form-inline"
                                             },
                                         ],
-                "cssStyleParent":       {'border-bottom': '2px solid rgb(229, 229, 229)', 'padding': '10px', 'margin-top': '2px'},
+                "cssStyleParent":       {'border': '2px solid rgb(229, 229, 229)', 'padding': '10px', 'margin-top': '2px'},
                 "cssClassParent":       "col-sm-12  form-inline"
             },
             {
@@ -90,9 +90,9 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                                                 "bindValue":            "frameDimension",
                                                 "ngModelChange":        self.dataModified.bind(self),
                                                 "maxlength":            10,
-                                                "cssClass":             "col-sm-6 tip-pop-up-box-3 no-padding  form-control",
-                                                "cssClassLabel":        "col-sm-2 no-padding ",
-                                                "cssClassParent":       "col-sm-4  no-padding  form-inline"
+                                                "cssClass":             "col-sm-6 tip-pop-up-box-3   form-control",
+                                                "cssClassLabel":        "col-sm-2  no-padding",
+                                                "cssClassParent":       "col-sm-4    form-inline"
                                             },
                                             {
                                                 "id":                   "aftForwardFrame",
@@ -123,8 +123,8 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                                                                                 "displayKey": 'N'
                                                                             },
                                                                         ],
-                                                "cssClassParent":       "col-sm-3 no-padding  form-inline",
-                                                "cssClass":             "col-sm-4 no-padding  form-control",
+                                                "cssClassParent":       "col-sm-3   form-inline",
+                                                "cssClass":             "col-sm-4   form-control",
                                                 "cssStyle":             {'border': 'none', 'box-shadow':'none', 'margin': '4px', 'padding': '4px'}
                                             
                                             },
@@ -140,13 +140,13 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                                                 "bindValue":            "frameNumber",
                                                 "ngChangeEvent":        self.dataModified.bind(self),
                                                 "maxlength":            10,
-                                                "cssClass":             "col-sm-6 tip-pop-up-box-3 no-padding  form-control",
-                                                "cssClassLabel":        "col-sm-2",
-                                                "cssClassParent":       "col-sm-4  no-padding  form-inline",
+                                                "cssClass":             "col-sm-6 tip-pop-up-box-3   form-control",
+                                                "cssClassLabel":        "col-sm-2 no-padding",
+                                                "cssClassParent":       "col-sm-4    form-inline",
                                                 "cssStyleLabel":        {'padding-left':'15px'}
                                             },
                                         ],
-                "cssStyleParent":       {'border-top': '2px solid rgb(229, 229, 229)','border-bottom': '2px solid rgb(229, 229, 229)', 'padding-top': '25px', 'padding-bottom': '25px', 'margin-top': '2px'},
+                "cssStyleParent":       {'border': '2px solid rgb(229, 229, 229)', 'padding-top': '25px', 'padding-bottom': '25px', 'margin-top': '2px'},
                 "cssClassParent":       "col-sm-12  form-inline"
             },
             {
@@ -166,9 +166,9 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                                                 "bindValue":            "longitudinal",
                                                 "ngChangeEvent":        self.dataModified.bind(self),
                                                 "maxlength":            10,
-                                                "cssClass":             "col-sm-6 tip-pop-up-box-3 no-padding   form-control",
-                                                "cssClassLabel":        "col-sm-3 no-padding ",
-                                                "cssClassParent":       "col-sm-4 no-padding form-inline"
+                                                "cssClass":             "col-sm-6 tip-pop-up-box-3    form-control",
+                                                "cssClassLabel":        "col-sm-3  no-padding",
+                                                "cssClassParent":       "col-sm-4  no-padding form-inline"
                                             },
                                             {
                                                 "id":                   "ncLine",
@@ -182,9 +182,9 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                                                 "bindValue":            "longitudinalDimension",
                                                 "ngChangeEvent":        self.dataModified.bind(self),
                                                 "maxlength":            10,
-                                                "cssClass":             "col-sm-6 tip-pop-up-box-3 no-padding form-control",
+                                                "cssClass":             "col-sm-6 tip-pop-up-box-3  form-control",
                                                 "cssClassLabel":        "col-sm-2 no-padding",
-                                                "cssClassParent":       "col-sm-4 no-padding form-inline"
+                                                "cssClassParent":       "col-sm-4  no-padding form-inline"
                                             },
                                             {
                                                 "id":                   "portCentStarbFrame",
@@ -215,14 +215,14 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                                                                                 "displayKey": 'N'
                                                                             },
                                                                         ],
-                                                "cssClassParent":       "col-sm-3 no-padding form-inline",
-                                                "cssClass":             "col-sm-4 no-padding form-control",
+                                                "cssClassParent":       "col-sm-4  no-padding form-inline",
+                                                "cssClass":             "col-sm-4  form-control",
                                                 "cssStyle":             {'border': 'none', 'box-shadow':'none', 'margin': '5px', 'padding': '5px'}
                                             
                                             },
                                         ],
-                "cssStyleParent":       {'border-top': '2px solid rgb(229, 229, 229)','border-bottom': '2px solid rgb(229, 229, 229)', 'padding-top': '25px', 'padding-bottom': '25px', 'margin-top': '2px'},
-                "cssClassParent":       "col-sm-12  form-inline"
+                "cssStyleParent":       {'border': '2px solid rgb(229, 229, 229)', 'padding-top': '25px', 'padding-bottom': '25px', 'margin-top': '2px'},
+                "cssClassParent":       "col-sm-12  form-inline "
             },
             {
                 "id":                   "ncLine2",
@@ -241,9 +241,9 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                                                 "bindValue":            "deckDimension",
                                                 "ngChangeEvent":        self.dataModified.bind(self),
                                                 "maxlength":            10,
-                                                "cssClass":             "col-sm-6 tip-pop-up-box-3 no-padding  form-control",
+                                                "cssClass":             "col-sm-6 tip-pop-up-box-3   form-control",
                                                 "cssClassLabel":        "col-sm-2 no-padding ",
-                                                "cssClassParent":       "col-sm-4  no-padding  form-inline"
+                                                "cssClassParent":       "col-sm-4    form-inline"
                                             },
                                             {
                                                 "id":                   "aboveBelowDeckLevel",
@@ -270,8 +270,8 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                                                                                 "displayKey": 'N'
                                                                             },
                                                                         ],
-                                                "cssClassParent":       "col-sm-3 no-padding  form-inline",
-                                                "cssClass":             "col-sm-4 no-padding  form-control",
+                                                "cssClassParent":       "col-sm-3   form-inline",
+                                                "cssClass":             "col-sm-4   form-control",
                                                 "cssStyle":             {'border': 'none', 'box-shadow':'none', 'margin': '4px', 'padding': '4px'}
                                             
                                             },
@@ -287,14 +287,14 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                                                 "bindValue":            "deckLevel",
                                                 "ngChangeEvent":        self.dataModified.bind(self),
                                                 "maxlength":            10,
-                                                "cssClass":             "col-sm-6 tip-pop-up-box-3 no-padding  form-control",
-                                                "cssClassLabel":        "col-sm-2",
-                                                "cssClassParent":       "col-sm-4  no-padding  form-inline",
+                                                "cssClass":             "col-sm-6 tip-pop-up-box-3   form-control",
+                                                "cssClassLabel":        "col-sm-2 no-padding",
+                                                "cssClassParent":       "col-sm-4    form-inline",
                                                 "cssStyleLabel":        {'padding-left':'15px'}
                                             },
                                         ],
-                "cssStyleParent":       {'border-top': '2px solid rgb(229, 229, 229)','border-bottom': '2px solid rgb(229, 229, 229)', 'padding-top': '25px', 'padding-bottom': '25px', 'margin-top': '1px'},
-                "cssClassParent":       "col-sm-12  form-inline"
+                "cssStyleParent":       {'border': '2px solid rgb(229, 229, 229)', 'padding-top': '25px', 'padding-bottom': '25px', 'margin-top': '1px'},
+                "cssClassParent":       "col-sm-12  form-inline "
             },
             {
                 "id":                   "ncCodeOfQualityAnalysis",
@@ -314,10 +314,10 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                                                 "bindValue":            "compartment1",
                                                 "ngChangeEvent":        self.dataModified.bind(self),
                                                 "maxlength":            10,
-                                                "cssClass":             "col-sm-7 tip-pop-up-box-4 no-padding   form-control",
-                                                "cssClassLabel":        "col-sm-2 no-padding ",
-                                                "cssClassParent":       "col-sm-6  no-padding  form-inline",
-                                                "cssStyleParent":       {'padding-left': '50px'}
+                                                "cssClass":             "col-sm-7 tip-pop-up-box-4    form-control",
+                                                "cssClassLabel":        "col-sm-2  no-padding",
+                                                "cssClassParent":       "col-sm-5 no-padding form-inline",
+                                                "cssStyleParent":       {'padding-right': '0px','margin-left':'90px'}
                                             },
                                             {
                                                 "id":                   "ncLine",
@@ -331,10 +331,9 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                                                 "bindValue":            "compartment4",
                                                 "ngChangeEvent":        self.dataModified.bind(self),
                                                 "maxlength":            10,
-                                                "cssClass":             "col-sm-7 tip-pop-up-box-4 no-padding   form-control",
-                                                "cssClassLabel":        "col-sm-2 no-padding ",
-                                                "cssClassParent":       "col-sm-6  no-padding form-inline",
-                                                "cssStyleParent":       {'padding-left': '50px'}
+                                                "cssClass":             "col-sm-7 tip-pop-up-box-4    form-control",
+                                                "cssClassLabel":        "col-sm-2  no-padding",
+                                                "cssClassParent":       "col-sm-5 no-padding   form-inline",
                                             },
                                             {
                                                 "id":                   "ncLine",
@@ -348,10 +347,10 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                                                 "bindValue":            "compartment2",
                                                 "ngChangeEvent":        self.dataModified.bind(self),
                                                 "maxlength":            10,
-                                                "cssClass":             "col-sm-7 tip-pop-up-box-4  no-padding  form-control",
-                                                "cssClassLabel":        "col-sm-2 no-padding ",
-                                                "cssClassParent":       "col-sm-6  no-padding form-inline",
-                                                "cssStyleParent":       {'padding-left': '50px'}
+                                                "cssClass":             "col-sm-7 tip-pop-up-box-4    form-control",
+                                                "cssClassLabel":        "col-sm-2  no-padding",
+                                                "cssClassParent":       "col-sm-5 no-padding form-inline",
+                                                "cssStyleParent":       {'padding-right': '0px','margin-left':'90px'}
                                             },
                                             {
                                                 "id":                   "ncLine",
@@ -365,10 +364,9 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                                                 "bindValue":            "compartment5",
                                                 "ngChangeEvent":        self.dataModified.bind(self),
                                                 "maxlength":            10,
-                                                "cssClass":             "col-sm-7 tip-pop-up-box-4 no-padding   form-control",
-                                                "cssClassLabel":        "col-sm-2 no-padding",
-                                                "cssClassParent":       "col-sm-6 no-padding   form-inline",
-                                                "cssStyleParent":       {'padding-left': '50px'}
+                                                "cssClass":             "col-sm-7 tip-pop-up-box-4    form-control",
+                                                "cssClassLabel":        "col-sm-2  no-padding",
+                                                "cssClassParent":       "col-sm-5 no-padding   form-inline",
                                             },
                                             {
                                                 "id":                   "ncLine",
@@ -382,10 +380,10 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                                                 "bindValue":            "compartment3",
                                                 "ngChangeEvent":        self.dataModified.bind(self),
                                                 "maxlength":            10,
-                                                "cssClass":             "col-sm-7 tip-pop-up-box-4 no-padding form-control",
-                                                "cssClassLabel":        "col-sm-2 no-padding",
-                                                "cssClassParent":       "col-sm-6 no-padding form-inline",
-                                                "cssStyleParent":       {'padding-left': '50px'}
+                                                "cssClass":             "col-sm-7 tip-pop-up-box-4    form-control",
+                                                "cssClassLabel":        "col-sm-2  no-padding",
+                                                "cssClassParent":       "col-sm-5 no-padding form-inline",
+                                                "cssStyleParent":       {'padding-right': '0px','margin-left':'90px'}
                                             },
                                             {
                                                 "id":                   "ncLine",
@@ -399,13 +397,12 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                                                 "bindValue":            "compartment6",
                                                 "ngChangeEvent":        self.dataModified.bind(self),
                                                 "maxlength":            10,
-                                                "cssClass":             "col-sm-7 tip-pop-up-box-4 no-padding  form-control",
-                                                "cssClassLabel":        "col-sm-2 no-padding ",
-                                                "cssClassParent":       "col-sm-6  no-padding  form-inline",
-                                                "cssStyleParent":       {'padding-left': '50px'}
+                                                "cssClass":             "col-sm-7 tip-pop-up-box-4    form-control",
+                                                "cssClassLabel":        "col-sm-2  no-padding",
+                                                "cssClassParent":       "col-sm-5 no-padding   form-inline",
                                             },
                                         ],
-                "cssClassParent":       "col-sm-12 form-inline",
+                "cssClassParent":       "col-sm-12 no-padding form-inline",
             },
             {
                 "id":                   "ncCodeOfQualityAnalysis",
@@ -419,20 +416,21 @@ export const ncMarineLocationPopup64: TipPopupUiElement = {
                 "subElements":          [
                     {
                         "id":                   "ncLine",
-                        "elementType":          "tippopuptextareaForText",
+                        "elementType":          "tippopuptextarea",
                         "isVisible":            true,
                         "drawRedBorder":        false,
                         "isReadOnly":           self.screenIsViewOnly,
                         "dataSource":           self.currentPopupData,
                         "dataSourceName":       "currentPopupData",
-                        "bindValue":            "letterAndLine",
-                        "ngChangeEvent":        self.dataModified.bind(self),
+                        "bindValue":            "commentsText",
+                        "ngChangeEvent":        self.textAreaFieldEdited.bind(self, "isCommentsRevised"),
+                        "height":               "250px",
                         "maxlength":            10,
-                        "cssClass":             "col-sm-12 no-padding form-inline",
+                        "cssClass":             "col-sm-12  no-padding form-inline",
                         "cssStyle":             {'width':'99.2%','height':'250px','overflow-y': 'auto'}
                     }
                 ],
-                "cssClassParent":       "col-sm-12 form-inline"
+                "cssClassParent":       "col-sm-12 no-padding form-inline"
             },
             
         ]
