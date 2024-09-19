@@ -1779,7 +1779,8 @@ public class NonconformanceReportService {
                      letter.setDataSegmentList(dataSegmentList);
                  }
              }
-             if (isIncludePopUpInformation && "T".equals(ncType.getPrintClsPop()) && ncType.getTypeClsPopup() != null && ncType.getTypeClsPopup() == 64) {
+             if (isIncludePopUpInformation && "T".equals(ncType.getPrintClsPop()) && ncType.getTypeClsPopup() != null
+                           && ncType.getTypeClsPopup() == 64) {
                  letter.setNcMarineLocationPopupList(populateMarineLocationPopupReportData(ncType.getTypeDisPopup(),
                          ncRecord.getNcsn(), nclineCls.getLineNumber(), nclineCls.getNcLetter()));
                  letter.setPopupId(ncType.getTypeDisPopup());

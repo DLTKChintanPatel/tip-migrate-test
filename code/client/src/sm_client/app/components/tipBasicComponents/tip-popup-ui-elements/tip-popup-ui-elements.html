@@ -181,7 +181,7 @@
 
 <div *ngIf="element.elementType == 'tippopuptextarea'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div [ngClass]="{'elem-span': element.updateElement }" >
-		<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
+		<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel" *ngIf="element.displayLabelID != null">
 			<label  (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
 			(mouseout)="element.labelMouseLeaveEvent && element.labelMouseLeaveEvent($event, element)">
 			{{lang[element.displayLabelID] || element.label}}
@@ -245,19 +245,6 @@
 	</div>			
 </div>
 
-<div *ngIf="element.elementType == 'tippopuptextareaForText'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
-	<div class="row">
-		<div class="{{element.cssClass}}">
-			<textarea id="{{element.id}}" name="{{element.bindValue}}" maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" 
-				(click)="element.ngClickEvent && element.ngClickEvent($event, element)" class="form-control" 
-				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"   
-				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [readonly]="element.isReadOnly" 
-				[ngStyle]="element.cssStyle"
-				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)">
-			</textarea>
-		</div>
-	</div>
-</div>
 
 
 <!--
