@@ -53,6 +53,7 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
                     if (result.gsetupSn) {
                         this.domain.currentSelectedRecord = result;
                     }
+                    this.domain.currentSelectedRecord.clientModuleList.sort((a, b) => a.name.localeCompare(b.name));
                     this.domain.currentSelectedRecordOriginal = lodash.cloneDeep(this.domain.currentSelectedRecord);
                 }
             });

@@ -39,8 +39,7 @@
                         <button id='ncDispositionButton11' class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()"  [hidden]="ncLineItem?.detailTaskPlanReq == 'F'" [disabled]="!taskPlanEnable || !domain.relatedNcTypeAllowsEdit">{{vari[0].TASK_PLANNING}}</button>
                         <button id='ncDispositionButton12' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(ncType.typeDisPopup)"
                             [ngClass]="{'required-button': ncType.frcCmpltDisPop == 'T'}"
-                            [hidden]="ncType?.typeDisPopup == 0"
-                            [disabled]="!domain.userHasEditAccess || isFromNcUIConfig || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit || !ncLineItem || !ncLineItem?.ncLetter || !canEditThisStatus">{{vari[0].POP_UP_DETAILS}}</button>
+                            [disabled]="!ncType?.typeDisPopup || isFromNcUIConfig || !domain.relatedNcTypeAllowsEdit || !ncLineItem || !ncLineItem?.ncLetter">{{vari[0].POP_UP_DETAILS}}</button>
                         <button id='ncDispositionButton13' class="btn btn-primary btn-md" type="button" name="button" (click)="openClosureComments()" [disabled]="!isPrefillComment || !domain.relatedNcTypeAllowsEdit" *ngIf="((!isStatusViewOnly && ncRecord?.ncStatus =='WD') || (domain.userHasEditAccess && ncRecord?.ncStatus =='WA') || (domain.userHasEditAccess && isMoveWcaToCls() && ncRecord?.ncStatus =='WCA')) && ncPwAdmin?.allowEarlyEditWclComments == 'T'">{{vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
                     </div>
                 </div>
@@ -84,8 +83,8 @@
                             [options]="sortableOptionsSubAssyView"
                             *ngIf="isFromNcUIConfig || (subAssyView && subAssyView.length > 0)">
                             <div *ngFor="let element of subAssyView"
-                                class="tip-ui-sortable-item"
-                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                                class="tip-ui-sortable-item {{element.width}}"
+                                [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}" >
                                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
@@ -113,8 +112,12 @@
                         [options]="sortableOptionsStandardView"
                         *ngIf="isFromNcUIConfig || (standardView && standardView.length > 0)">
                         <div *ngFor="let element of standardView"
-                            class="tip-ui-sortable-item  {{element.width}}"
-                            [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-12 col-md-12': element.isVisible && element.width == null && element.id !== 'dispDescription'}">
+                            class="tip-ui-sortable-item"
+                            [ngClass]="{
+                                'form-group': element.isVisible,
+                                'col-xs-6 col-sm-6 col-md-6': element.isVisible && element.elementType !== 'attachmentbarWithTextarea',
+                                'col-xs-12 col-sm-12 col-md-12': element.isVisible && element.elementType === 'attachmentbarWithTextarea'
+                            }">
                             <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
@@ -126,8 +129,12 @@
                         [options]="sortableOptionsChildView"
                         *ngIf="isFromNcUIConfig || (childView && childView.length > 0)">
                         <div *ngFor="let element of childView"
-                        class="tip-ui-sortable-item  {{element.width}}"
-                        [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-6 col-md-6': element.isVisible && element.width == null}">
+                        class="tip-ui-sortable-item"
+                        [ngClass]="{
+                            'form-group': element.isVisible,
+                            'col-xs-6 col-sm-6 col-md-6': element.isVisible && element.elementType !== 'attachmentbarWithTextarea',
+                            'col-xs-12 col-sm-12 col-md-12': element.isVisible && element.elementType === 'attachmentbarWithTextarea'
+                        }">
                             <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
@@ -141,8 +148,8 @@
                 [options]="sortableOptionsPopupView"
                 *ngIf="isFromNcUIConfig || (popupView && popupView.length > 0)">
                 <div *ngFor="let element of popupView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                    class="tip-ui-sortable-item {{element.width}}"
+                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>

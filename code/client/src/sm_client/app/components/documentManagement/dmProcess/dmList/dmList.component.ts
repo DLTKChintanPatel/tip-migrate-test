@@ -157,7 +157,6 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             "enabled":  false,
             "pageSize": 5
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 500;
 
         gridConfig.columnAutoWidth = true;

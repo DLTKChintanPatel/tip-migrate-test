@@ -8,7 +8,7 @@ import com.tiptech.tipqadatamodel.dto.SRVendorRateQmDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMonthlyResultRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -311,6 +311,8 @@ public class SupplierRatingDAO {
             sql.append("  ) ");
         }
 
+        sql.append(" ORDER BY V.V_NUMBER \n");
+
         logger.log(Level.DEBUG, sql.toString());
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -475,7 +477,7 @@ public class SupplierRatingDAO {
     public SrVendorLetter getChartPeriods(List<String> businessUnits) {
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("select * from SR_VENDOR_LETTER ");
+        sql.append("select SR_VENDOR_LETTER.* from SR_VENDOR_LETTER ");
         sql.append(" where CONFIG_NAME = ");
         sql.append(" (select CONFIG_NAME from SR_VENDOR_LETTER ");
         sql.append(" where (BUSINESS_UNIT = :BUSINESS_UNIT) and (USE_AS_PORTAL_DEFAULT = 'T'))");

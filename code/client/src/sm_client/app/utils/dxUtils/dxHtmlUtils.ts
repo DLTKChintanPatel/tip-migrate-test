@@ -66,7 +66,6 @@ export function setHtmlConfigToComponent(component: DxHtmlEditorComponent, edito
             component.instance.option(key, editorConfig[key]);
         }
     }
-    component.instance.format("toolbar.font", "Open Sans");
     component.instance.repaint();
 }
 

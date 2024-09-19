@@ -552,6 +552,36 @@ input[type="button"].btn-block {
   overflow-y:scroll;
   outline: 0; }
 
+.tip-pop-up-parent-div {
+  text-align: right;
+  margin-bottom: 10px !important;
+}
+
+.tip-pop-up-parent-div-bottom-space {
+  text-align: right;
+  margin-bottom: 50px !important;
+}
+
+.tip-pop-up-box-1 {
+  width: 80px !important;
+}
+
+.tip-pop-up-box-2 {
+  width: 120px !important;
+}
+
+.tip-pop-up-box-3 {
+  width: 300px !important;
+}
+
+.tip-pop-up-box-4 {
+  width: 400px !important;
+}
+
+.tip-pop-up-box-md {
+  width: 240px !important;
+}
+
 .modal.fade .modal-dialog {
   -webkit-transform: translate(0, -25%);
   -ms-transform: translate(0, -25%);
@@ -4698,6 +4728,16 @@ span.left-menu-icon {
 
 // }
 
+.tip-pop-up-icon-position-1 {
+  left: calc(10% - 170px) !important;
+  line-height: 31px;
+}
+
+.tip-pop-up-icon-position-2 {
+  left: calc(10% - 130px) !important;
+  line-height: 31px;
+}
+
 .icon-position-1 {
     left: calc(100% - 46px) !important;
     line-height: 34px;
@@ -5314,6 +5354,26 @@ input:checked + .slider-enabled:before {
 .tip-red-border {
   border: 1px solid $tipweb-red-clr;
   border-radius: 3px;
+}
+
+.mt-1 {
+  margin-top: 20px !important;
+}
+
+.ml-0 {
+  margin-left: 0 !important;
+}
+
+.ml-neg-1 {
+  margin-left: -17px;
+}
+
+.ml-5 {
+  margin-left: 120px !important;
+}
+
+.pl-0 {
+  padding-left: 0 !important;
 }
 
 ngx-dropzone-label {

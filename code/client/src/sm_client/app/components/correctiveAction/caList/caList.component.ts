@@ -259,7 +259,6 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             "enabled": false,
             "pageSize": 8
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         // gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
