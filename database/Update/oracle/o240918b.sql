@@ -12,10 +12,6 @@ DECLARE
 	filename varchar(10);
 	res NUMBER;
 	object_exists EXCEPTION;
-	table_not_exists EXCEPTION;
-	column_not_exists EXCEPTION;
-	PRAGMA EXCEPTION_INIT(column_not_exists, -904);
-	PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 	PRAGMA EXCEPTION_INIT(object_exists, -955);
 	
 BEGIN

@@ -12,7 +12,7 @@ DECLARE @filename varchar(10);
 DECLARE @res int;
 DECLARE @ex int;
 
-SELECT @filename = 'm240918a-wip';
+SELECT @filename = 'm240918a';
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19';
 IF @res = 1
 BEGIN
@@ -88,7 +88,7 @@ BEGIN
                     OPTIONAL1 NVARCHAR(20),
                     OPTIONAL2 NVARCHAR(20),
                     WORK_CENTER_RESP NVARCHAR(30),
-                    EMAIL_SENT NVARCHAR(1),
+                    EMAIL_SENT NVARCHAR(1) NOT NULL,
                     WHO_MODIFIED NVARCHAR(8),
                     DATE_MODIFIED DATETIME,
                     REVISION NUMERIC(10,0) NOT NULL,
@@ -136,7 +136,7 @@ BEGIN
                     OPTIONAL1 NVARCHAR(20),
                     OPTIONAL2 NVARCHAR(20),
                     WORK_CENTER_RESP NVARCHAR(30),
-                    EMAIL_SENT NVARCHAR(1),
+                    EMAIL_SENT NVARCHAR(1) NOT NULL,
                     WHO_MODIFIED NVARCHAR(8),
                     DATE_MODIFIED DATETIME,
                     REVISION NUMERIC(10,0) NOT NULL,
@@ -162,7 +162,7 @@ BEGIN
         SET @ex = dbo.indexExists('NC_GENERIC_POP13_HIST', 'NCGENERICPOP13HIST001');
         IF @ex < 1
             BEGIN
-                CREATE UNIQUE INDEX NCGENERICPOP13HIST001 ON NC_GENERIC_POP13_HIST (NCSN, NC_LETTER, BUSINESS_UNIT);
+                CREATE UNIQUE INDEX NCGENERICPOP13HIST001 ON NC_GENERIC_POP13_HIST (NCSN, NC_LETTER, REVISION, BUSINESS_UNIT);
             END;
     END;
 	
@@ -231,7 +231,7 @@ BEGIN
         SET @ex = dbo.indexExists('NC_CONCLUSION_POPUP_HIST', 'NC_CONCLUSION_POPUP_HIST001');
         IF @ex < 1
             BEGIN
-                CREATE UNIQUE INDEX NC_CONCLUSION_POPUP_HIST001 ON NC_CONCLUSION_POPUP_HIST (NCSN, NC_LETTER, LINE_NUMBER, BUSINESS_UNIT);
+                CREATE UNIQUE INDEX NC_CONCLUSION_POPUP_HIST001 ON NC_CONCLUSION_POPUP_HIST (NCSN, NC_LETTER, LINE_NUMBER, REVISION, BUSINESS_UNIT);
             END;
     END;
 

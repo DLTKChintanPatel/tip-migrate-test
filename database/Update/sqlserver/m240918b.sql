@@ -11,7 +11,6 @@
 DECLARE @filename varchar(10);
 DECLARE @res int
 DECLARE @ex int
-DECLARE @ex2 int
 
 SELECT @filename = 'm240918b';
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19';

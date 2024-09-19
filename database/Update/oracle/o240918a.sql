@@ -107,7 +107,7 @@ BEGIN
                         OPTIONAL1 VARCHAR2(20),
                         OPTIONAL2 VARCHAR2(20),
                         WORK_CENTER_RESP VARCHAR2(30),
-                        EMAIL_SENT VARCHAR2(1),
+                        EMAIL_SENT VARCHAR2(1) NOT NULL,
                         WHO_MODIFIED VARCHAR2(8),
                         DATE_MODIFIED DATE,
                         REVISION NUMERIC(10,0) NOT NULL,
@@ -172,7 +172,7 @@ BEGIN
                         OPTIONAL1 VARCHAR2(20),
                         OPTIONAL2 VARCHAR2(20),
                         WORK_CENTER_RESP VARCHAR2(30),
-                        EMAIL_SENT VARCHAR2(1),
+                        EMAIL_SENT VARCHAR2(1) NOT NULL,
                         WHO_MODIFIED VARCHAR2(8),
                         DATE_MODIFIED DATE,
                         REVISION NUMERIC(10,0) NOT NULL,
@@ -197,7 +197,7 @@ BEGIN
                 END;
                 
                 BEGIN
-                    EXECUTE IMMEDIATE 'CREATE UNIQUE INDEX NCGENERICPOP13001 ON NC_GENERIC_POP13_HIST (NCSN, NC_LETTER, BUSINESS_UNIT)';
+                    EXECUTE IMMEDIATE 'CREATE UNIQUE INDEX NCGENERICPOP13HIST001 ON NC_GENERIC_POP13_HIST (NCSN, NC_LETTER, REVISION, BUSINESS_UNIT)';
                     EXCEPTION
                         WHEN object_exists THEN NULL;
                 END;
@@ -300,7 +300,7 @@ BEGIN
                 END;
                 
                 BEGIN
-                    EXECUTE IMMEDIATE 'CREATE UNIQUE INDEX NC_CONCLUSION_POPUP_HIST001 ON NC_CONCLUSION_POPUP_HIST (NCSN, NC_LETTER, LINE_NUMBER, BUSINESS_UNIT)';
+                    EXECUTE IMMEDIATE 'CREATE UNIQUE INDEX NC_CONCLUSION_POPUP_HIST001 ON NC_CONCLUSION_POPUP_HIST (NCSN, NC_LETTER, LINE_NUMBER, REVISION, BUSINESS_UNIT)';
                     EXCEPTION
                         WHEN object_exists THEN NULL;
                 END;
