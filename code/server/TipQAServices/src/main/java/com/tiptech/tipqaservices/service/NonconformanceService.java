@@ -9970,12 +9970,52 @@ public class NonconformanceService {
                     "ncsn",
                     request.getModuleSn()
             );
-            if(!ListUtils.isListNullOrEmpty(ncConclusionPopupList)){
-                response.setNcConclusionPopupList(ncConclusionPopupList);
+            if(ListUtils.isListNullOrEmpty(ncConclusionPopupList)){
+                if(request.isFromReport()) {
+                    return response;
+                }
+                NcConclusionPopup ncConclusionPopup = new NcConclusionPopup();
+                ncConclusionPopup.setNcsn(request.getModuleSn());
+                ncConclusionPopup.setNcLetter(request.getLetter());
+                ncConclusionPopup.setBusinessUnit(request.getBusinessUnit());
+                this.populateDefaultCodesForNcConclusionPopup(ncConclusionPopup);
+                // we are not using the following properties, but they are required in DB
+                ncConclusionPopup.setLineNumber(0);
+                ncConclusionPopup.setAttachmentGrp(0);
+                ncConclusionPopupList = List.of(ncConclusionPopup);
             }
+            response.setNcConclusionPopupList(ncConclusionPopupList);
         }
 
         return response;
+    }
+
+    private void populateDefaultCodesForNcConclusionPopup(NcConclusionPopup ncConclusionPopup) {
+        List<Long> codeTypeSnList = Arrays.asList(
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_METHOD_CODE.getValue(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_RESULT_CODE.getValue(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_CONCLUSION_CODE.getValue(),
+                EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE.getValue()
+        );
+        List<GDllCodes> gDllCodesForNcConclusion = gDllCodesDao.getDefaultGDllCodesByCodeTypeSn(codeTypeSnList, userInfo.getBusinessUnit());
+
+        for(Long codeTypeSn: codeTypeSnList) {
+            String dllCode = gDllCodesForNcConclusion.stream()
+                    .filter(gDllCode -> codeTypeSn.equals(gDllCode.getCodetypeSn()))
+                    .map(GDllCodes::getCodeId)
+                    .findAny().orElse(null);
+            if(!isNullorEmpty(dllCode)) {
+                if (codeTypeSn.equals(EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_METHOD_CODE.getValue())) {
+                    ncConclusionPopup.setMethodCode(dllCode);
+                } else if (codeTypeSn.equals(EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_RESULT_CODE.getValue())) {
+                    ncConclusionPopup.setResultCode(dllCode);
+                } else if (codeTypeSn.equals(EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_CONCLUSION_CODE.getValue())) {
+                    ncConclusionPopup.setConclusionCode(dllCode);
+                } else if (codeTypeSn.equals(EnumTypes.G_DLL_CODE_TYPE_SN.NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE.getValue())) {
+                    ncConclusionPopup.setRemedialActionCode(dllCode);
+                }
+            }
+        }
     }
 
     public BaseDTO saveNcConclusionPopupData(TipPopupRequestResponseDTO request) {
@@ -9983,8 +10023,6 @@ public class NonconformanceService {
         for(NcConclusionPopup ncConclusionPopup: ncConclusionPopupList) {
             NcConclusionPopupHist ncConclusionPopupHist = new NcConclusionPopupHist();
             long revision;
-            ncConclusionPopup.setLineNumber(0);
-            ncConclusionPopup.setAttachmentGrp(0);
             revision = isNull(ncConclusionPopup.getRevision()) ? 1 : ncConclusionPopup.getRevision()+1;
             ncConclusionPopup.setRevision(revision);
             ncConclusionPopup.setDateModified(dateUtils.getCurrentUTCDate());

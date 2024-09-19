@@ -1391,7 +1391,11 @@ public final class EnumTypes {
     public enum G_DLL_CODE_TYPE_SN {
         NC_PREDISP_ESCAPE_TYPE (10L),
         NC_PREDISP_INSP_TYPE(9L),
-        NC_PREDISP_OBSER_CODE(15L);
+        NC_PREDISP_OBSER_CODE(15L),
+        NC_CONCLUSION_POPUP_METHOD_CODE(16L),
+        NC_CONCLUSION_POPUP_RESULT_CODE(17L),
+        NC_CONCLUSION_POPUP_CONCLUSION_CODE(18L),
+        NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE(19L);
 
         private final long value;
         private G_DLL_CODE_TYPE_SN(long value) {

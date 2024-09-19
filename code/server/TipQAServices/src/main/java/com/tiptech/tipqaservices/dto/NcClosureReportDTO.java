@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcConclusionPopupReportDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
@@ -29,6 +30,7 @@ public class NcClosureReportDTO {
     private String traceableItemsAlloc;
     private String revisedBy;
     private List<DataSegmentForReportDTO> dataSegmentList;
+    private List<NcConclusionPopupReportDTO> ncConclusionPopupList;
 
     public String getRevisedBy() {
         return revisedBy;
@@ -108,5 +110,13 @@ public class NcClosureReportDTO {
 
     public void setDataSegmentList(List<DataSegmentForReportDTO> dataSegmentList) {
         this.dataSegmentList = dataSegmentList;
+    }
+
+    public List<NcConclusionPopupReportDTO> getNcConclusionPopupList() {
+        return ncConclusionPopupList;
+    }
+
+    public void setNcConclusionPopupList(List<NcConclusionPopupReportDTO> ncConclusionPopupList) {
+        this.ncConclusionPopupList = ncConclusionPopupList;
     }
 }
