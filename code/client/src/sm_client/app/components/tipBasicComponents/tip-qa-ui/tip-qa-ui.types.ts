@@ -14,6 +14,7 @@ export type TipQaUiElement = {
     cssStyleParent?: any;
     cssStyle?: any;
     cssStyleLabel?: any;
+    cssStyleTipQaUiLabel?: any;
     isDataModified?: boolean;
     dataCaptureLevel?: string;
     customGrid?: any;
@@ -136,6 +137,7 @@ export type TipQaUiElement = {
     gridConfig?: TipGridConfig<any>;
     spcDataEntryListContainer?: string;
     spcDataEntryGenericName?: string;
+    height?: string;
     width?: string;
     spcDataEntryListConfig?: TipGridConfig<any>;
     spcDataEntryList?: any[];
@@ -209,6 +211,8 @@ export type TipQaUiElement = {
     showSeconds?: boolean;
     title?: string;
     displayGrouBoxTitle?: string;
+    tabTitle?: string;
+    isTabActive?: boolean;
 }
 
 export type TipQaDropDownSelectOptions = {
