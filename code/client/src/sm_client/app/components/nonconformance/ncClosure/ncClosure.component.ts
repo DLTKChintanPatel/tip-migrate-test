@@ -45,7 +45,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import { TIP_POPUP_IDS } from "../../common/enums-angular";
+
 
 interface NcSerialClosure extends NcSerialMaster {
     serialNumber?: string;
@@ -803,15 +803,13 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     checkAutoDisplayPopup(): void {
-        let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyClsPop == 'T' && (this.ncStatusPermitsAutoDisplay(this.domain.ncData.ncRecord.ncStatus))) ? true : false;
+        let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyClsPop == 'T' && this.domain.ncData.ncStatus == 'WCL') ? true : false;
         if (isAutoDisplayPopup) {
            this.openPopup(this.ncType.typeClsPopup);
         }
     }
 
-    ncStatusPermitsAutoDisplay(ncStatus: string) {
-        return ncStatus == 'WCL';
-    }
+
 
     isPhysicalQtyGreaterThanNcQty(): boolean {
         let physicalQty = 0;
@@ -2111,13 +2109,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
         }else {
             let additionalParams: PopupAdditionalParamsType = null;
-            /*
-            if (popupVal == TIP_POPUP_IDS.NC_PREDISP_POPUP_7) {
-                additionalParams = {"modalWidth": "1350px"};
-                this.populateDropDownDataForNcPredisp7(additionalParams);
-            }
-            */
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, null, additionalParams);
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, null, additionalParams);
         }
     }
 
@@ -2126,10 +2118,5 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         || this.objectIsNullOrEmpty(this.ncLineItem)
         || this.isStatusViewOnly ;    
     }
-
-    isPopupRequired(){
-        return (this.ncType?.frcCmpltClsPop == 'T');
-    }
-
 
 }
