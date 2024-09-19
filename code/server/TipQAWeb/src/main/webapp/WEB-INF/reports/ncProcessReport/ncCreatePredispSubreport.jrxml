@@ -449,6 +449,7 @@
 			</subreport>
 		</band>
 		<band height="200">
+			<printWhenExpression><![CDATA[new Boolean ($F{ncPredispPopup3List} != null)]]></printWhenExpression>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="4" y="0" width="539" height="15" backcolor="#CCCCCC" uuid="a809739c-19b6-498a-be06-397dae0b3231">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
