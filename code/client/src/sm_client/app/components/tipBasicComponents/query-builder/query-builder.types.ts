@@ -87,6 +87,13 @@ export interface QueryBuilderSecurityGroupType extends LoginIdSecurityGroupDTO {
 
 export interface QueryBuilderQueryType extends QueryRequestDTO {
     previewQuery?: boolean;
+    skipRows?: number;
+    takeRows?: number;
+    requireTotalCount?: boolean;
+    loadOptions? : Map<string, string> | { [key: string]: string };
+    sortValue? : string;
+    filterValue? : string;
+    exportingData? : boolean;
 }
 
 export interface OperationSourceType {

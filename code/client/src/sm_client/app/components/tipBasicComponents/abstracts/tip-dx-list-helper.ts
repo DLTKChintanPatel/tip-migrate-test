@@ -141,6 +141,7 @@ export class TipDxListHelper {
                     "onClick": () => {
                         if(!(this.instance instanceof dxPivotGrid)) {
                             this.instance.clearFilter();
+                            this.instance.clearSorting();
                             this.flashSelectedGridConfig();
                         }
                     }
