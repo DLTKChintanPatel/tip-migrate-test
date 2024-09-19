@@ -746,7 +746,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.processReport.ncLabelVersion = this.labelType == "v2" ? 2 : 1;
         let params: NcReportRequestDTO = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit
+            'businessUnit': this.userData.businessUnit,
+            'showPurchInsteadOfDispPopup' : this.domain.showPurchInsteadOfDispPopup,
         };
         if (this.processReport.reportOption == "selectedCurNc") {
             params.ncsnList = [];
