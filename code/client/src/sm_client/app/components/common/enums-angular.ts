@@ -2812,6 +2812,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   
   //DM > Evaluation
   DM_EVALUATION_SUPPLIER_PART_NUMBER_GRID_CONTAINER = "supplierPartNumberGridContainer",
+
+  // Popup Audit Trail Grid
+  POPUP_AUDIT_TRAIL_GRID_CONTAINER = "popupAuditTrailGridContainer",
+  POPUP_AUDIT_TRAIL_GRID_GENERIC_NAME = "popupAuditTrailGridGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {
@@ -3098,6 +3102,10 @@ export enum TIP_POPUP_IDS {
   NC_PREDISP_POPUP_4 = 15,
   NC_CONCLUSION_POPUP = 46,
   NC_DISP_POPUP_1 = 16,
+  NC_PREDISP_POPUP_3 = 14,
+  CA_GENERIC_POPUP_2 = 35,
+  SUPPLIER_RECOVERY_POPUP = 78,
+  FIVE_WHY_POPUP = 82,
 }
 
 export enum TIP_POPUP_CODE_TYPES {

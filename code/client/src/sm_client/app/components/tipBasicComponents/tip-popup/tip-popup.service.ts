@@ -22,6 +22,8 @@ import { MESSAGE_DIALOG_BOX, TIP_POPUP_IDS } from '../../common/enums-angular';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import lodash from 'lodash';
 import { ncDisPopup1 } from './popup-list/ncDisPopup1';
+import { ncPredispPopup3 } from './popup-list/ncPredispPopup3';
+import { caGenPopup2 } from './popup-list/caGenPopup2';
 
 @Injectable({
   providedIn: 'root',
@@ -44,6 +46,8 @@ export class TipPopupService {
         this.popupViewList.push(ncPredispPopup4);
         this.popupViewList.push(ncConclusionPopup);
         this.popupViewList.push(ncDisPopup1);
+	this.popupViewList.push(ncPredispPopup3);
+	this.popupViewList.push(caGenPopup2);
     }
 
     getTipPopupData(params: TipPopupRequestDTO): Observable<TipPopupRequestResponseDTO> {
@@ -56,9 +60,9 @@ export class TipPopupService {
             map(response => response.body));
     }
 
-    getPopupView(self: TipPopupComponent) {
-        const popupView = this.popupViewList.find((element) => element.popupId === self.popupId);
-        popupView.prepareElements(self);
+    getPopupView(self: TipPopupComponent, fromAuditTrail: boolean = false) {
+        const popupView = lodash.cloneDeep(this.popupViewList.find((element) => element.popupId === self.popupId));
+        popupView.prepareElements(self, fromAuditTrail);
         return popupView;
     }
 
