@@ -12,7 +12,7 @@ import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
 import lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty  } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { TipGridColumn, TipGridConfig } from '../grid/grid.types';
 import { GridComponent } from '../grid/grid.component';
@@ -44,6 +44,10 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     isRequired: boolean;
     dataEdited: boolean;
     lineNumber: number = 0;
+    activeTabTitle: HTMLElement;
+    tabTitlePrefix: string = 'tabTitle';
+    activeClassName: string = 'active';
+    activeTabIndex: number = 0;
 
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     additionalParams: any;
@@ -101,7 +105,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 }
             });
         }
-
         if (!this.screenIsViewOnly && this.allRequiredFieldsPopulatedForPopup()) {
             this.onOkClicked.emit({record: this.record, letter: this.letter});
         }
@@ -123,7 +126,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             moduleType: this.moduleType,
         };
         let params = lodash.cloneDeep(this.currentPopupData);
-        let popupElements = this.extractSubElements(this.currentPopupInfo.elements);
+        let popupElements: TipQaUiElement[] = this.extractSubElements(this.currentPopupInfo.elements);
         popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, popupElements)];
         return popupParams;
     }
@@ -246,6 +249,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.tipPopupService.validatePopupData(this).then(() => {
             setTimeout(() => {
                 showModal('#tipPopupModal');
+            	if(this.currentPopupInfo.isMultipleTab) {
+                    this.navigateToTab(0);
+            	}
                 if (this.additionalParams && this.additionalParams.modalWidth) {
                     document.getElementById("tipPopupModalDialog").style.width = this.additionalParams.modalWidth;
                 } else {
@@ -257,6 +263,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     clickPopupCancelFunction() {
         this.dataEdited = false;
+        this.activeTabTitle.classList.remove('active');
     }
 
     clickAudit() {
@@ -320,7 +327,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         let updatedElements = [];
         elements.forEach((element) => {
             if(!isNullOrEmpty(element.subElements)) {
-                updatedElements.push(...element.subElements);
+                if(element.elementType === 'tippopuptabgroup') {
+                    updatedElements.push(...this.extractSubElements(element.subElements));
+                } else {
+                    updatedElements.push(...element.subElements);
+                }
             } else {
                 updatedElements.push(element);
             }
@@ -379,6 +390,31 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             }
         });
     }
+
+    navigateToTab(newActiveTabIndex: number): void {
+        if(!isNullOrUndefined(this.activeTabTitle)) {
+            this.activeTabTitle.classList.remove(this.activeClassName);
+        }
+        this.makeTabActive(newActiveTabIndex);
+    }
+
+    makeTabActive(newActiveTabIndex: number): void {
+        this.currentPopupInfo.elements.forEach((element) => {
+            if(element.elementType == "tippopuptabgroup") {
+                if(this.activeTabIndex >= 0) {
+                    element.subElements[this.activeTabIndex].isTabActive = false;
+                }
+                element.subElements[newActiveTabIndex].isTabActive = true;
+                this.activeTabIndex = newActiveTabIndex;
+            }
+        });
+        this.makeTitleActive(newActiveTabIndex);
+    }
+
+    makeTitleActive(newActiveTabIndex: number): void {
+        this.activeTabTitle = document.getElementById(this.tabTitlePrefix + newActiveTabIndex);
+	    this.activeTabTitle.classList.add(this.activeClassName);
+    }
 }
 
 export type TipPopupUiElement = {
@@ -390,9 +426,9 @@ export type TipPopupUiElement = {
     auditTrail: boolean;
     elements: TipQaUiElement[];
     subElements?: TipQaUiElement[];
-
     prepareElements?(self: TipPopupComponent, fromAuditTrail?: boolean): void;
     getAuditGridColumns?(lang: Map<string, string>): Array<TipGridColumn>;
+    isMultipleTab?: boolean;
 }
 
 export type popupOkClickType = {
