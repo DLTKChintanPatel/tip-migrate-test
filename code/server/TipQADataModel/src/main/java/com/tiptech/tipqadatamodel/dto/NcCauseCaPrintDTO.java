@@ -18,8 +18,8 @@ public class NcCauseCaPrintDTO {
     private String caCodeDesc;
     private String revision;
     private List<DataSegmentForReportDTO> dataSegmentList;
-
     private List<NcCaPopupPrintReportDTO> ncCaPopupDataList;
+    private List<NcConclusionPopupReportDTO> ncConclusionPopupList;
 
     public String getLetter() {
         return letter;
@@ -139,5 +139,13 @@ public class NcCauseCaPrintDTO {
 
     public void setNcCaPopupDataList(List<NcCaPopupPrintReportDTO> ncCaPopupDataList) {
         this.ncCaPopupDataList = ncCaPopupDataList;
+    }
+
+    public List<NcConclusionPopupReportDTO> getNcConclusionPopupList() {
+        return ncConclusionPopupList;
+    }
+
+    public void setNcConclusionPopupList(List<NcConclusionPopupReportDTO> ncConclusionPopupList) {
+        this.ncConclusionPopupList = ncConclusionPopupList;
     }
 }
