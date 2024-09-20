@@ -3,6 +3,11 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -16,6 +21,8 @@ public class NcGenericPop6  extends DomainBase {
      private String ncLetter;
      private long lineNumber;
      private String discoveryOp;
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateDiscovered;
      private String departmentResp;
      private String partNumber;
@@ -33,6 +40,8 @@ public class NcGenericPop6  extends DomainBase {
      private String businessUnit;
      private String locationResp;
      private String workCenterResp;
+     private String charasticText;
+     private String extentText;
 
     public NcGenericPop6() {
     }
@@ -225,9 +234,21 @@ public class NcGenericPop6  extends DomainBase {
         this.workCenterResp = workCenterResp;
     }
 
+    public String getCharasticText() {
+        return charasticText;
+    }
 
+    public void setCharasticText(String charasticText) {
+        this.charasticText = charasticText;
+    }
 
+    public String getExtentText() {
+        return extentText;
+    }
 
+    public void setExtentText(String extentText) {
+        this.extentText = extentText;
+    }
 }
 
 
