@@ -22,7 +22,7 @@ import { GTaskCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gT
 import { GTaskCode } from "src/sm_client/app/common/dataservice/domain/gTaskCode.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { ColumnEditCellTemplateData, RowDraggingReorderEvent, SelectionChangedEvent } from "devextreme/ui/data_grid";
+import { ColumnEditCellTemplateData, SelectionChangedEvent } from "devextreme/ui/data_grid";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { GTaskPlanTemplateDTO } from "src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateDTO.model";
 import { GTaskPLanTemplateListRequestDTO } from "src/sm_client/app/common/dataservice/dto/gTaskPLanTemplateListRequestDTO.model";
@@ -43,7 +43,8 @@ import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { ValueChangedEvent as NumberBoxValueChangedEvent } from "devextreme/ui/number_box";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-import { isNullOrUndefined } from "../../../utils/objectUtils";
+import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
+import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
 
 @Component({
     templateUrl: "./apqTaskPlan.html",
@@ -108,7 +109,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     riskModalModified: boolean;
     currentSelectedApqTaskPlanRow: ApqTaskPlanDTO = {};
     rowIndexForTaskCodeFindForm: any;
-    taskPlanGridDataCopy: ApqTaskPlanDTO[];
+    taskPlanGridDataCopy: ApqTaskPlanDTO[];  
     zoomDataSource: any = {
         "taskDescText": ""
     };
@@ -228,11 +229,11 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.getApqTaskCodeList();
         this.initAttachmentBars();
         if (loadGridData) {
-            this.loadApqTaskPlanGrid();
+            this.loadApqTaskPlanGrid(true);
         } else {
             this.apqTaskPlanGridData = this.domain.apqTaskPlanGridData;
             this.apqTaskPlanGridData = lodash.sortBy(this.domain.apqTaskPlanGridData, 'taskSequence');
-            this.prepareApqTaskPlanGridData();
+            this.prepareApqTaskPlanGridData(true);
         }
 
         if (this.apqRecord && this.apqRecord.apqsn > 0) {
@@ -245,22 +246,22 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     getApqTaskPlanGridConfig () {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.apqTaskCodeGridContainer);
-        gridConfig.columns = this.apqTaskPlanService.getApqTaskPlanGridColumns( this.vari[0], this.domain.apqData.apqType);
-        gridConfig.editing = {
-            "mode": 'cell',
-            "allowUpdating": this.gridCanEdit
-        };
-        gridConfig.selection = {
-            "mode": "multiple"
-        };
+        const params: TaskPlanUtilParamsType<ApqTaskPlanComponent> = {
+			parentComponent: this,
+			module: "APQ",
+			container: this.apqTaskCodeGridContainer,
+			gridCanEdit: this.gridCanEdit,
+			columns: this.apqTaskPlanService.getApqTaskPlanGridColumns(this.vari[0], this.domain.apqData.apqType),
+			taskPlanGridDataName: "apqTaskPlanGridData",
+			taskPlanGridName: "apqTaskPlanGrid",
+			gridHelper: this.apqTaskPlanGridHelper,
+		}
+		//Load default config for Task Plan Grid Component
+		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<ApqTaskPlanComponent, ApqTaskPlanDTO>(params);
+        
         gridConfig.sorting =  {
             "mode": 'none'
         };
-        // gridConfig.scrolling = {
-        //     "mode":            "virtual"
-        // },
-        gridConfig.height = 400;
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -290,11 +291,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             }
         };
 
-        gridConfig.rowDragging = {
-            allowReordering: this.gridCanEdit,
-            onReorder: this.onReorderTask.bind(this),
-            showDragIcons: false
-        };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
             let currentRow = e.component.getRowIndexByKey( e.key );
@@ -452,10 +448,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 }
             })
         };
-
-        gridConfig.stateStoring = this.apqTaskPlanGridHelper.initGridStateStoring()
-        gridConfig.toolbar = this.apqTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.hoverStateEnabled = true;
+        
         return gridConfig;
     }
 
@@ -552,24 +545,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.saveTaskPlans();
     }
 
-    clickResequence() {
-        this.showMessageBox('YOU_ARE_ABOUT_TO_RESEQUENCE_TASK_PLAN_DO_YOU_WISH_TO_CONTINUE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(resp => {
-            if (resp == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.resequence();
-            }
-        });
-    }
-
-    resequence() {
-        let unSortedList = lodash.cloneDeep(this.apqTaskPlanGridData);
-        let sortedList = lodash.sortBy(unSortedList, 'taskSequence');
-        for (let i = 0; i < sortedList.length; i++) {
-            sortedList[i].taskSequence = i + 1;
-        }
-        this.apqTaskPlanGridData = lodash.cloneDeep(sortedList);
-        this.saveTaskPlans();
-    }
-
     isOkToCompleteTask(row: ApqTaskPlanDTO) {
         if ( !this.loginIdApprGrpValidity() ) {
             this.showMessageBox('CURRENT_TASK_PLAN_ROW_IS_NOT_ALLOWED_ASSIGNEE_IS_NOT_PROPER', this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -622,7 +597,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         });
     }
 
-    saveTaskPlans(fromInsertTask?: boolean) {
+    saveTaskPlans(fromInsertTask?: boolean, isSaveButtonClicked: boolean = false) {
         let errorMsg = "";
         let validationMsg = "";
         let failedRowData = null;
@@ -671,7 +646,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                         this.isModified = false;
                         this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
                         this.updateDmWhereUsedList();
-                        this.prepareApqTaskPlanGridData();
+                        this.prepareApqTaskPlanGridData(isSaveButtonClicked);
                         this.setCurrentSelectedTask(this.apqTaskPlanGridData);
                         return true;
                     }
@@ -905,7 +880,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     saveButtonClick() {
         let dataGrid = this.apqTaskCodeGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
-            this.saveTaskPlans();
+            this.saveTaskPlans(false, true);
         });
     }
 
@@ -951,16 +926,10 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         let dataGrid = this.apqTaskCodeGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         hideModal('#ApqTaskCodeModal');
-        let lastSequence = this.findLastSequenceNumber();
+        let lastSequence = Math.max(this.findLastSequenceNumber(), 1);
         let row = this.getSelectedRow();
         if (row) {
             lastSequence = row.taskSequence;
-            let offset = selectedRows.length;
-            for (let dataIndex = 0; dataIndex < this.apqTaskPlanGridData.length; dataIndex++) {
-                if (this.apqTaskPlanGridData[dataIndex].taskSequence > lastSequence) {
-                    this.apqTaskPlanGridData[dataIndex].taskSequence += offset;
-                }
-            }
         }
         let selectedRowsCopy = lodash.cloneDeep(selectedRows);
         this.cloneAttachments(selectedRowsCopy, lastSequence);
@@ -978,6 +947,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         ];
 
         for (let i = 0; i < selectedRows.length; i++) {
+            // Use the task sequence from the task plan template when lastSequence is 0
+            let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
             let taskObject: ApqTaskPlanDTO = {
                 "apqsn":                 this.apqRecord.apqsn,
                 "businessUnit":          this.userData.businessUnit,
@@ -985,7 +956,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 "taskDesc":              selectedRows[i].taskDesc,
                 "whoModified":           this.userData.loginId,
                 "isHeader":              selectedRows[i].header,
-                "taskSequence":          ++lastSequence,
+                "taskSequence":          taskSequence,
                 "taskPlanMtsn":          selectedRows[i].taskPlanMtsn,
                 "attachGrpTaskPlan":     selectedRows[i].attachGrpTaskPlan,
                 "isTaskPlanTextRevised": isNullOrEmpty(selectedRows[i].taskPlanMtsn) ? "F" : "T",
@@ -1137,21 +1108,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
             this.lockApq(this.apqRecord.apqsn);
         }
-        let lastSequence = this.findLastSequenceNumber();
-        let row = this.getSelectedRow();
-        if (row) {
-            lastSequence = row.taskSequence;
-            let offset = this.taskPlanTemplateLower.length;
-            for (let dataIndex = 0; dataIndex < this.apqTaskPlanGridData.length; dataIndex++) {
-                if (this.apqTaskPlanGridData[dataIndex].taskSequence > lastSequence) {
-                    this.apqTaskPlanGridData[dataIndex].taskSequence += offset;
-                }
-            }
-        }
+        let lastSequence = 0;
         let selectedRowsCopy = lodash.cloneDeep(this.taskPlanTemplateLower);
-        selectedRowsCopy.sort((a, b)=>{
-            return a.taskSequence - b.taskSequence;
-        });
         this.cloneAttachments(selectedRowsCopy, lastSequence);
     }
 
@@ -1190,41 +1148,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         });
     }
 
-    onReorderTask(e: RowDraggingReorderEvent) {
-        const visibleRows = e.component.getVisibleRows();
-        const targetIndex = this.apqTaskPlanGridData.indexOf(visibleRows[e.toIndex].data);
-        const draggingIndex = this.apqTaskPlanGridData.indexOf(e.itemData);
-        const draggingRowKey = this.apqTaskPlanGridData[draggingIndex];
-        const targetRowKey = this.apqTaskPlanGridData[targetIndex];
-        if (this.draggingAllowed(draggingIndex, targetIndex)) {
-            let draggingSequence = draggingRowKey.taskSequence;
-            let targetSequence = targetRowKey.taskSequence;
-            let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
-            let moveTo = lodash.cloneDeep( targetRowKey );
-            this.apqTaskPlanGridData.forEach(row => {
-                if (row.taskSequence > Math.min(targetSequence, draggingSequence) && row.taskSequence < Math.max(targetSequence, draggingSequence)) {
-                    row.taskSequence += draggingDirection;
-                }
-            });
-            this.apqTaskPlanGridData[targetIndex].taskSequence += draggingDirection;
-            this.apqTaskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
-            this.apqTaskPlanGridData.splice(draggingIndex, 1);
-            this.apqTaskPlanGridData.splice(targetIndex, 0, draggingRowKey);
-            this.apqTaskPlanGrid.getGridInstance().refresh();
-            this.apqTaskPlanGrid.getGridInstance().repaint();
-        }
-    }
-
-    draggingAllowed(draggingIndex, targetIndex) {
-        for (let index = Math.min(draggingIndex, targetIndex); index <= Math.max(draggingIndex, targetIndex); index += 1) {
-            if (this.apqTaskPlanGridData[index] && this.apqTaskPlanGridData[index].isHeader === "T") {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    loadApqTaskPlanGrid () {
+    loadApqTaskPlanGrid (sortGridData: boolean = false) {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "apqsn":        this.apqRecord.apqsn
@@ -1237,7 +1161,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 } else {
                     this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
                     this.domain.apqTaskPlanGridData = this.apqTaskPlanGridData;
-                    this.prepareApqTaskPlanGridData();
+                    this.prepareApqTaskPlanGridData(sortGridData);
                 }
             } );
     }
@@ -1433,8 +1357,10 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         return true;
     }
 
-    prepareApqTaskPlanGridData() {
-        this.apqTaskPlanGridData = lodash.sortBy(this.apqTaskPlanGridData, 'taskSequence');
+    prepareApqTaskPlanGridData(isSaveButtonClicked: boolean = false) {
+        if (isSaveButtonClicked) {
+            this.apqTaskPlanGridData = lodash.sortBy(this.apqTaskPlanGridData, 'taskSequence');
+        }
         this.apqTaskPlanGridData.forEach(row => {
             row.isTaskPlanTextRevised = "F";
             row.isResultTextRevised = "F";
