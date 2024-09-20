@@ -179,6 +179,7 @@ import java.util.GregorianCalendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
 
@@ -1692,6 +1693,11 @@ public class NonconformanceReportService {
                 ncMarineLocationPopup.setCommentsText(utilService.removeImageTagFromHtml(commentText));
             }
         }
+    }
+
+    public boolean validateDisPopupId(Long popupId) {
+        return popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_1.getValue() || popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_2.getValue() ||
+                popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_3.getValue() || popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_4.getValue();
     }
 
     HashMap<String, Boolean> isFieldInDrawerView(String screenName, NcType ncType, String businessUnit, List<String> fields) {

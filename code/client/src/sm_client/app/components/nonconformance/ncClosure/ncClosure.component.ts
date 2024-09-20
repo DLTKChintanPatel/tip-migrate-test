@@ -144,7 +144,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.ncLineItem.isTaskPlanEnable = false;
         this.isFromNcUIConfig = false;
         this.screenPerm = this.userData.menuAccessMap.NCtsClosure349 && this.userData.menuAccessMap.NCtsClosure349.accessType == 'E';
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.ncData = {};
 		this.ncRecord = {};
         this.ncType = {};
@@ -1291,9 +1291,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (!listNullOrEmpty(data.contactList)) {
-                        this.defaultContacts[0] = data.contactList[0];
+                        this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.defaultContacts[1] = data.contactList[1];
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }

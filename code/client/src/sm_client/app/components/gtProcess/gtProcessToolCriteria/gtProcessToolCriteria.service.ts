@@ -181,7 +181,7 @@ export class GtProcessToolCriteriaService {
                     let cellElement = $(container);
                     if (options.data.measure != null && options.data.minimumDecimalPrecision != null) {
                         cellElement.append(`${Number(options.data.measure).toFixed(options.data.minimumDecimalPrecision)} `);
-                    } else if (options.data.measure) {
+                    } else if (options.data.measure || options.data.measure === 0) {
                         cellElement.append(`${options.data.measure}`);
                     } else {
                         cellElement.append(`${""} `);
