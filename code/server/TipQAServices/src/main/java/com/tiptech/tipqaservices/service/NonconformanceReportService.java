@@ -1588,6 +1588,11 @@ public class NonconformanceReportService {
                      ncDisPopupPrintList.add(ncDisPopupPrint);
                      letter.setNcDisPopupDataList(ncDisPopupPrintList);
                  }
+                 if (ncDisPopupList != null && ncDisPopupList.size() == 0) {
+                     NcDisPopupPrintReportDTO ncDisPopupPrint = new NcDisPopupPrintReportDTO();
+                     ncDisPopupPrintList.add(ncDisPopupPrint);
+                     letter.setNcDisPopupDataList(ncDisPopupPrintList);
+                 }
                  letter.setPopupId(ncType.getTypeDisPopup());
              }
 
