@@ -1666,7 +1666,11 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     isPopupViewOnly(): boolean {
-        return this.isStatusViewOnly || (this.ncType.editPopupWoReverseWca === 'F' && this.ncRecord.ncStatus != 'WCA');
+        return this.isStatusViewOnly 
+                || this.objectIsNullOrEmpty(this.ncLineItem)
+                || (this.ncRecord.ncStatus != 'WCA' && this.ncRecord.ncStatus != 'CLS' && this.ncRecord.ncStatus != 'VD' && (this.ncPwAdmin.alwEditWoRev === 'F' || this.ncType.editPopupWoReverseWd === 'F'))
+                || (this.ncRecord.ncStatus === 'CLS' && (this.ncPwAdmin.alwEditWoRevCls === 'F' || this.ncType.editPopupWoReverseWd === 'F'))
+                || !this.screenPerm;
     }
 
 	getAllAttachments() {
