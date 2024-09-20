@@ -895,7 +895,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.saveData().then(() => {
             let promise1 = this.loadCustomElementsDataForValidation(this.ncDomainData.nclinesCaCo);
             Promise.all([ promise1 ]).then(() => {
-                if (this.isPopupComplete(this.ncType.frcCmpltCaPop, this.ncDomainData.nclinesCaCo) && this.validateNcLinesCaCo()) {
+                if (this.isPopupComplete(this.ncType.frcCmpltCaPop, this.ncDomainData.nclinesCaCo, null, this.ncType.typeCaPopup) && this.validateNcLinesCaCo()) {
                     this.processToNextNcStatus();
                 }
             });
@@ -1659,7 +1659,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             let additionalParams: PopupAdditionalParamsType = {};
             if(popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 this.populateDropdownDataForNcConclusionPop(additionalParams);
-                additionalParams.modalWidth = "1150px";
             }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter, null, additionalParams);
         }

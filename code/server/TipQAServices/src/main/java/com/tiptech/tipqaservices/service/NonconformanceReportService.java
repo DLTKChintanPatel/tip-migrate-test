@@ -3165,7 +3165,7 @@ public class NonconformanceReportService {
                     popupReportDTO.setCommentsText(utilService.removeImageTagFromHtml(commentsText));
 
                     Date dateModified = dateUtils.convertToBuTimeZone(popupRecord.getDateModified(), timeZoneConvertService.getBusinessUnitTimeZoneID());
-                    popupReportDTO.setDateModified(formatDateToString(dateModified));
+                    popupReportDTO.setDateModified(new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(dateModified));
 
                     ncConclusionPopupList.add(popupReportDTO);
                 }

@@ -12,7 +12,7 @@ import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
 import lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty  } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, isObjectNullOrEmpty  } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { TipGridColumn, TipGridConfig } from '../grid/grid.types';
 import { GridComponent } from '../grid/grid.component';
@@ -213,6 +213,15 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         if(this.isPreview) {
             return Promise.resolve();
         } else if(this.popupId === TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
+            if(this.currentPopupData["revision"] === 0 && (
+                !isNullOrUndefinedOrOnlySpaces(this.currentPopupData["methodCode"])
+                || !isNullOrUndefinedOrOnlySpaces(this.currentPopupData["resultCode"])
+                || !isNullOrUndefinedOrOnlySpaces(this.currentPopupData["conclusionCode"])
+                || !isNullOrUndefinedOrOnlySpaces(this.currentPopupData["remedialActionCode"])
+            )) {
+                // if user has set some default data, want to save that without changing anything.
+                this.dataModified();
+            }
             return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", false);
         } else {
             return Promise.resolve();

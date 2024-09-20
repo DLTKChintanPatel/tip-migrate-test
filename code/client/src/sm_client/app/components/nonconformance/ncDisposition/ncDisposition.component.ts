@@ -1575,7 +1575,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     process(): void {
-        if(!this.isPopupComplete(this.ncType.frcCmpltDisPop, this.ncDomainData.nclinesD)) {
+        if(!this.isPopupComplete(this.ncType.frcCmpltDisPop, this.ncDomainData.nclinesD, null, this.ncType.typeDisPopup)) {
             return;
         }
         if (!this.useDispositionManager) {
@@ -6447,7 +6447,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let additionalParams: PopupAdditionalParamsType = {};
             if(popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 this.populateDropdownDataForNcConclusionPop(additionalParams);
-                additionalParams.modalWidth = "1150px";
                 lineNumber = null;
             }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
