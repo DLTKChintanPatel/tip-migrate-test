@@ -232,6 +232,7 @@
       <column length="1" name="ADD_PAGE_FOOTER" not-null="true">
         <comment>True/False field. Option to add an extra footer to each page of report. Default is False.</comment>
       </column>
+    </property>
   </class>
 
   <database-object>
