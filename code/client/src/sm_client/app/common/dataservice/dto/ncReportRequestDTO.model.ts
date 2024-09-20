@@ -16,4 +16,5 @@ export interface NcReportRequestDTO {
     onlySelectedLines?: boolean;
     customerReportable?: boolean;
     showPurchInsteadOfDispPopup?: boolean;
+    showPurchInsteadOfClsPopup?: boolean;
 }

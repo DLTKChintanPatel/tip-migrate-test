@@ -639,7 +639,7 @@ public class NonconformanceReportService {
         
         //NC Closure Data        
         ArrayList<NcClosureReportDTO> ncClosureData = new ArrayList<>();
-        fillNcClosureDataFromUI(ncClosureData, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWcl()), attachmentList, ncType,  request.isCustomerReportable(), request.isIncludePopUpInformation() && "T".equals(ncType.getPrintClsPop()));
+        fillNcClosureDataFromUI(ncClosureData, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWcl()), attachmentList, ncType,  request.isCustomerReportable(), request.isIncludePopUpInformation() && "T".equals(ncType.getPrintClsPop()), request.isShowPurchInsteadOfClsPopup() );
          // OT - 39335 - Commented code 
 //        if(("F".equals(ncProcessReport.getShowClosure()) && "F".equals(ncProcessReport.getShowBlankWcl())) || approvalRows.isEmpty()) {
 //            ncProcessReport.setShowClosure("F");
@@ -1591,7 +1591,7 @@ public class NonconformanceReportService {
                  }
              }
 
-             if(includePopup && "T".equals(ncType.getPrintDisPop())) {
+             if( showPurchInsteadOfDispPopup == false && includePopup && "T".equals(ncType.getPrintDisPop())) {
                  List<NcDisPopup> ncDisPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
                          ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncLineD.getLineNumber())).getNcDisPopupList();
                  List<NcDisPopupPrintReportDTO> ncDisPopupPrintList = new ArrayList<>();
@@ -1606,7 +1606,7 @@ public class NonconformanceReportService {
              }
 
 
-             if(includePopup && ((ncType.getTypeDisPopup() != null && ncType.getTypeDisPopup() == 67) || (ncType.getTypeClsPopup() != null && ncType.getTypeClsPopup() == 67))) {
+             if(showPurchInsteadOfDispPopup == false && ((ncType.getTypeDisPopup() != null && ncType.getTypeDisPopup() == 67) || (ncType.getTypeClsPopup() != null && ncType.getTypeClsPopup() == 67))) {
                  NcCostPopup ncCostPopupData = ncTracePopupDAO.getNcCostPopupData(ncLineD.getNcsn(), ncLineD.getNcLetter(), ncLineD.getLineNumber(), ncLineD.getBusinessUnit());
                  if (ncCostPopupData != null) {
                      //Set NC Cost Popup data
@@ -1666,7 +1666,7 @@ public class NonconformanceReportService {
         return map;
     }
     
-    private void fillNcClosureDataFromUI(ArrayList<NcClosureReportDTO> closureData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData, List<Long> attachmentList, NcType ncType, boolean customerReportable, boolean includePopupInformation) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+    private void fillNcClosureDataFromUI(ArrayList<NcClosureReportDTO> closureData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData, List<Long> attachmentList, NcType ncType, boolean customerReportable, boolean includePopupInformation, boolean showPurchInsteadOfClsPopup) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
@@ -1748,7 +1748,7 @@ public class NonconformanceReportService {
              }
              }
 
-             if(includePopupInformation && (ncType.getTypeDisPopup() != null && ncType.getTypeClsPopup() == 23)){
+             if( showPurchInsteadOfClsPopup && includePopupInformation && (ncType.getTypeDisPopup() != null && ncType.getTypeClsPopup() == 23)){
                  List<NcPdPopup> ncPdPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeClsPopup()
                          ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true, nclineCls.getLineNumber())).getNcPdPopupList();
 

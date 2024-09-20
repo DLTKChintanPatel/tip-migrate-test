@@ -140,6 +140,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     stepOrderOkClick: Function;
     topicSubscribers: any[] = [];
     showPurchInsteadOfDispPopup : boolean = false;
+    showPurchInsteadOfClsPopup : boolean = false;
     displayLabelID: {
         "supplier":     string;
         "siteCode":     string;

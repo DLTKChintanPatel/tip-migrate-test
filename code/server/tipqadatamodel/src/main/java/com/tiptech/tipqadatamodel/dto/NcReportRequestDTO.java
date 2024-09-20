@@ -23,6 +23,8 @@ public class NcReportRequestDTO {
     private boolean customerReportable;
 
     private boolean showPurchInsteadOfDispPopup;
+
+    private boolean showPurchInsteadOfClsPopup;
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
@@ -157,6 +159,14 @@ public class NcReportRequestDTO {
 
     public void setShowPurchInsteadOfDispPopup(boolean showPurchInsteadOfDispPopup) {
         this.showPurchInsteadOfDispPopup = showPurchInsteadOfDispPopup;
+    }
+
+    public boolean isShowPurchInsteadOfClsPopup() {
+        return showPurchInsteadOfClsPopup;
+    }
+
+    public void setShowPurchInsteadOfClsPopup(boolean showPurchInsteadOfClsPopup) {
+        this.showPurchInsteadOfClsPopup = showPurchInsteadOfClsPopup;
     }
 
     public boolean validate() throws Exception {
