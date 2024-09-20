@@ -56,7 +56,6 @@ public class CaProcessReportFullDTO  {
     private boolean pageHeaderTextUpdated;
     private String pageFooterText;
     private boolean pageFooterTextUpdated;
-    private String defaultPopupCheckbox;
    
     public long getCaProcessReportPk() {
         return this.caProcessReportPk;
@@ -436,14 +435,6 @@ public class CaProcessReportFullDTO  {
 
     public void setPageFooterTextUpddated(boolean pageFooterTextUpdated) {
         this.pageFooterTextUpdated = pageFooterTextUpdated;
-    }
-
-    public String getDefaultPopupCheckbox() {
-        return defaultPopupCheckbox;
-    }
-
-    public void setDefaultPopupCheckbox(String defaultPopupCheckbox) {
-        this.defaultPopupCheckbox = defaultPopupCheckbox;
     }
 }
 
