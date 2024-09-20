@@ -24,7 +24,14 @@ public class TipPopupMapUtilService {
         Map<Long, Function<TipPopupRequestDTO, TipPopupRequestResponseDTO>> tipPopupDataFetchFunctionMap = new HashMap<>();
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), nonconformanceService::getNcCaPopupData);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue(), nonconformanceService::getNcPopupData);
+        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_3.getValue(), nonconformanceService::getNcDisPopupData);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_4.getValue(), nonconformanceService::getNcDisPopupData);
+        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_4.getValue(), nonconformanceService::getNcPopupData);
+        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_1.getValue(), nonconformanceService::getNcPopupData);
+        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_7.getValue(), nonconformanceService::getNcPresipPopup7Data);
+        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue(), nonconformanceService::getNcConclusionPopupData);
+        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_1.getValue(), nonconformanceService::getNcDisPopupData);
+        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_2.getValue(), nonconformanceService::getNcDisPopupData);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CONC_PROD_PERMIT_POPUP.getValue(), nonconformanceService::getNcClsPopupData);
         // Add more Tip popup data fetch function map entries as needed.
         return tipPopupDataFetchFunctionMap;
@@ -34,7 +41,14 @@ public class TipPopupMapUtilService {
         Map<Long, Function<TipPopupRequestResponseDTO, BaseDTO>> tipPopupDataSaveFunctionMap = new HashMap<>();
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), nonconformanceService::saveNcCaPopupData);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue(), nonconformanceService::saveNcPopupData);
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_3.getValue(), nonconformanceService::saveNcDisPopupData);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_4.getValue(), nonconformanceService::saveNcDisPopupData);
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_4.getValue(), nonconformanceService::saveNcPopupData);
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_1.getValue(), nonconformanceService::saveNcPopupData);
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_7.getValue(), nonconformanceService::saveNcPresipPopup7Data);
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue(), nonconformanceService::saveNcConclusionPopupData);
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_1.getValue(), nonconformanceService::saveNcDisPopupData);
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_2.getValue(), nonconformanceService::saveNcDisPopupData);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CONC_PROD_PERMIT_POPUP.getValue(), nonconformanceService::saveNcClsPopupData);
         // Add more Tip popup data save function map entries as needed.
         return tipPopupDataSaveFunctionMap;
@@ -54,12 +68,22 @@ public class TipPopupMapUtilService {
     public Map<Long, String[]> getTipPopupMenuAccessKeyList() {
         Map<Long, String[]> tipPopupMenuAccessKeyListMap = new HashMap<>();
         String[] menuAccessKeyListForNcCaPopup = {"NCtsCauseCorrect349", "NCfrmNcProcess65"};
+        String[] menuAccessKeyListForNcPopup = {"NCtsCreatePreNew349","NCtsCreatePreSupRvw349","NCtsCreatePrePredis349", "NCfrmNcProcess65"};
         String[] menuAccessKeyListForNcDisPopup = {"NCtsDisposition349", "NCfrmNcProcess65"};
+        String[] menuAccessKeyListForNcConclusionPopup = {"NCfrmNcProcess65", "NCtsCauseCorrect349", "NCtsDisposition349", "NCtsClosure349"};
+
         String[] menuAccessKeyListForNcPopup = {"NCtsCreatePreNew349","NCtsCreatePreSupRvw349","NCtsCreatePrePredis349", "NCfrmNcProcess65"};
         String[] menuAccessKeyListForNcClsPopup = {"NCfrmNcProcess65", "NCtsClosure349"};
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), menuAccessKeyListForNcCaPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue(), menuAccessKeyListForNcPopup);
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_3.getValue(), menuAccessKeyListForNcPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_4.getValue(), menuAccessKeyListForNcDisPopup);
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_7.getValue(), menuAccessKeyListForNcPopup);
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_4.getValue(), menuAccessKeyListForNcPopup);
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_1.getValue(), menuAccessKeyListForNcPopup);
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue(), menuAccessKeyListForNcConclusionPopup);
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_1.getValue(), menuAccessKeyListForNcDisPopup);
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_2.getValue(), menuAccessKeyListForNcDisPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CONC_PROD_PERMIT_POPUP.getValue(), menuAccessKeyListForNcClsPopup);
         return tipPopupMenuAccessKeyListMap;
         // Add more NC popup menu Access keys as needed.

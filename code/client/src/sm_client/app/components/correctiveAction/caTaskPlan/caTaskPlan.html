@@ -73,10 +73,10 @@
         </div>
         <div class="fixed-footer-button">
            <div class="div-display-inline">
-                <button id='caTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="!gridCanEdit || screenReadOnly" (click)="saveButtonClick()">{{vari[0].SAVE}}</button>
+                <button id='caTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenReadOnly || (caRecord.caStatus != 'WCA' && caRecord.caStatus != 'WFL')" (click)="saveButtonClick()">{{vari[0].SAVE}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='caTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" [disabled]="!gridCanEdit || screenReadOnly" (click)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
+                <button id='caTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenReadOnly || (caRecord.caStatus != 'WCA' && caRecord.caStatus != 'WFL')" (click)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='caTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button" (click)="closeAndNavBack()">{{vari[0].CLOSE}}</button>
@@ -89,9 +89,6 @@
             </div>
             <div class="div-display-inline">
                 <button id='caTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="caPwadmin.allowTaskPlanSequence === 'F' || !gridCanEdit || screenReadOnly" (click)="deleteTasks()">{{vari[0].DELETE_TASKS}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button id='caTaskPlanButton6' class="btn btn-primary btn-md" type="button" name="button"  [disabled]="caPwadmin.allowTaskPlanSequence === 'F' || !gridCanEdit || screenReadOnly" (click)="resequence()">{{vari[0].RESEQUENCE_PLAN}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='caTaskPlanButton7' class="btn btn-primary btn-md" type="button" name="button" (click)="clickComplete()" [disabled]="!canCompleteReopen || screenReadOnly">Complete/Reopen</button>

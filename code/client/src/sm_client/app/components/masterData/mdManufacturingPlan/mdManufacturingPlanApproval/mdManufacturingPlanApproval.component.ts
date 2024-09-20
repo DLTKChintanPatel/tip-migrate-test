@@ -351,6 +351,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
 
     changeAuthority() {
         this.activate();
+        this.loadGAApprovalsGrid();
     }
 
     generateOpCodeNotInRoutingMessage(responseMessage, opCodesList) {

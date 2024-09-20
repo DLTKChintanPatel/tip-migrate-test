@@ -1,5 +1,5 @@
 import dxDataGrid from "devextreme/ui/data_grid";
-import { BasicDropdownElement, TipTriStateCheckbox } from "../types/tipBasicTypes";
+import { BasicDropdownElement, TipTriStateCheckbox, TraceableElements } from "../types/tipBasicTypes";
 import {isNullOrEmpty} from "./objectUtils";
 import { AdditionalDmWhereUsedData } from "../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiElement } from "../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
@@ -179,16 +179,26 @@ export function storeState(dataGrid: dxDataGrid, setter: (state: any) => void) {
     setter(dataGrid.state());
 }
 
-export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum: string, critTaskSerial: string, 
+export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum: string, critTaskSerial: string | number, 
     attachBarName: string, seqSuppNum: string | number) : AdditionalDmWhereUsedData {
     let additionalDmWhereUsedData : AdditionalDmWhereUsedData = {
         paramTypeCode: paramTypeCode,
         partAssetNum: partAssetNum,
-        critTaskSerial: critTaskSerial,
+        critTaskSerial: critTaskSerial?.toString(),
         attachBarName: attachBarName,
         seqSuppNum: seqSuppNum ? seqSuppNum.toString() : null
     };
     return additionalDmWhereUsedData;
+}
+
+
+export function isTraceableElement(element: string): boolean {
+    if (element == TraceableElements.SERIAL_NUMBER || element == TraceableElements.HEAT_CODE || element == TraceableElements.TRACE_CODE
+        || element == TraceableElements.LOT_CODE || element == TraceableElements.DATE_CODE) {
+        return true;
+    }
+
+    return false;
 }
 
 export function convertDateBeforeSavingToDb(params, elementList: TipQaUiElement[]) {

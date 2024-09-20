@@ -73,6 +73,7 @@ import com.tiptech.tipqadatamodel.dto.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmVendorRelValidationRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.BaseSupplierChildHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierHistoryListResponseDTO;
@@ -113,7 +114,7 @@ import com.tiptech.tipqaservices.service.SupplierPartCertificationsService;
 import com.tiptech.tipqaservices.service.SupplierSiteMigrationService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -132,7 +133,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
@@ -1849,6 +1850,26 @@ public class SupplierMasterController {
             }
         } catch (Exception e) {
             response = new VendorContactDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sm/validateRelationWithDmAndSmUsingPn", method = RequestMethod.PUT)
+    public DmDocumentListResultDTO validateRelationWithDmAndSmUsingPn(@RequestBody DmVendorRelValidationRequestDTO req) {
+        DmDocumentListResultDTO response = new DmDocumentListResultDTO();
+        List<DmDocumentResultDTO> resultList;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSupplier3"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                resultList = supplierMasterService.validateRelationWithDmAndSmUsingPn(req);
+                response.setResultList(resultList);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

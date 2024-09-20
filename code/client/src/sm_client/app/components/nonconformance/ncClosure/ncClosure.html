@@ -26,7 +26,7 @@
                         <button id='ncClosureButton8' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(ncType.typeClsPopup)"
                             [ngClass]="{'required-button': ncType?.frcCmpltClsPop == 'T'}"
                             [hidden]="ncType.typeClsPopup == 0"
-                            [disabled]="!ncLineItem || !ncLineItem?.ncLetter || !domain.userHasEditAccess || isFromNcUIConfig || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit || ncRecord?.ncStatus == 'CLS' || isStatusViewOnly">{{vari[0].POP_UP_DETAILS}}</button>
+                            [disabled]="!ncType?.typeClsPopup || !ncLineItem || !ncLineItem?.ncLetter || !domain.userHasEditAccess || isFromNcUIConfig || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit || ncRecord?.ncStatus == 'CLS' || isStatusViewOnly">{{vari[0].POP_UP_DETAILS}}</button>
                     </div>
                 </div>
             </div>
@@ -51,8 +51,8 @@
                 <br/>
                 <br/>
                 <div *ngFor="let element of generalView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                    class="tip-ui-sortable-item {{element.width}}"
+                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
@@ -63,7 +63,7 @@
                 [(list)]="standardView"
                 [options]="sortableOptionsStandardView"
                 *ngIf="isFromNcUIConfig || (standardView && standardView.length > 0)">
-                <div class="form-group col-xs-12 col-sm-6 col-md-6" [hidden]="isNcNonTraceable">
+                <div class="form-group col-xs-12 col-sm-6 col-md-6 col-lg-6" [hidden]="isNcNonTraceable">
                     <tip-grid 
                         #serialAssignGrid
                         [gridContainer]="serialAssignGridContainer"
@@ -73,8 +73,11 @@
                     ></tip-grid>
                 </div>
                 <div *ngFor="let element of standardView"
-                    class="tip-ui-sortable-item  {{element.width}}"
-                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-6 col-lg-6': element.isVisible && element.width == null}">
+                    class="tip-ui-sortable-item {{element.width}}"
+                    [ngClass]="{
+                        'form-group': element.isVisible,
+                        'col-xs-12 col-sm-6 col-md-6 col-lg-6': element.isVisible && (element.width == null || element.id === 'ncDesc')
+                    }">
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
@@ -86,8 +89,8 @@
                 [options]="sortableOptionsPopupView"
                 *ngIf="isFromNcUIConfig || (popupView && popupView.length > 0)">
                 <div *ngFor="let element of popupView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                    class="tip-ui-sortable-item {{element.width}}"
+                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}" >
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
