@@ -4409,12 +4409,14 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.tcDetailService.createIndependentTcRecord(params).subscribe(data =>{
             if (data.message) {
                 if (data.message == 'TRACEABLE_CONFIGURATION_REACTIVATE_CONFIRM') {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(choice => {
                         if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.newTcRecord.reactivating = true;
                             this.createIndependentTc();
-                        } 
-
+                        } else if(choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            this.newTcRecord.createConfigurationWithLatestBOM = true;
+                            this.createIndependentTc();
+                        }
                     });
                 } else {
                     this.newTcRecord.traceBomPartRev = data.ulPartRev ? data.ulPartRev : this.domain.snSetup.substPartRev;
