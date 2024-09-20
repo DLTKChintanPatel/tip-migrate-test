@@ -39,6 +39,8 @@ public class NcGenericPop6  extends DomainBase {
      private String businessUnit;
      private String locationResp;
      private String workCenterResp;
+
+    //non-DB field
      private String charasticText;
      private String extentText;
 

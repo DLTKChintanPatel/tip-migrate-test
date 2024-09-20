@@ -23,6 +23,8 @@ export interface NcGenericPop6 extends DomainBase {
     locationResp?: string;
     workCenterResp?: string;
     letterAndLine?: string;
+    
+    //non-DB field
     charasticText?: string
     extentText?: string;
 }
