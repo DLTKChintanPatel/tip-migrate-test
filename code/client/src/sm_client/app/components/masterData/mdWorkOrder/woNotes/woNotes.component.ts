@@ -9,6 +9,7 @@ import { WorkOrderNotesRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'work-order-notes',
@@ -186,6 +187,9 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
     updateDmWhereUsedList(): void {
         this.workOrderAttachmentComponent.settings.prevAttachGrp = this.prevAttachmentGrp;
         this.workOrderAttachmentComponent.settings.attachmentGrp = this.workOrderAttachSettings.attachmentGrp;
+        this.workOrderAttachmentComponent.settings.whereUsedModule = "WO";
+        this.workOrderAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedListRow.partNumber,
+            null, "WO Notes", this.domain.selectedListRow.workOrder);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.workOrderAttachmentComponent]);
     }
 

@@ -12,7 +12,7 @@ import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
 import lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty  } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { TipGridColumn, TipGridConfig } from '../grid/grid.types';
 import { GridComponent } from '../grid/grid.component';
@@ -105,7 +105,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 }
             });
         }
-        this.currentPopupData = {};
         if (!this.screenIsViewOnly && this.allRequiredFieldsPopulatedForPopup()) {
             this.onOkClicked.emit({record: this.record, letter: this.letter});
         }
@@ -414,7 +413,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     makeTitleActive(newActiveTabIndex: number): void {
         this.activeTabTitle = document.getElementById(this.tabTitlePrefix + newActiveTabIndex);
-		this.activeTabTitle.classList.add(this.activeClassName);
+	    this.activeTabTitle.classList.add(this.activeClassName);
     }
 }
 
@@ -427,7 +426,7 @@ export type TipPopupUiElement = {
     auditTrail: boolean;
     elements: TipQaUiElement[];
     subElements?: TipQaUiElement[];
-    prepareElements?(self: TipPopupComponent, fromAuditTrail: boolean): void;
+    prepareElements?(self: TipPopupComponent, fromAuditTrail?: boolean): void;
     getAuditGridColumns?(lang: Map<string, string>): Array<TipGridColumn>;
     isMultipleTab?: boolean;
 }
