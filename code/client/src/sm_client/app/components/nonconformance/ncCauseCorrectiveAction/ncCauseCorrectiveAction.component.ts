@@ -1666,11 +1666,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     isPopupViewOnly(): boolean {
-        return this.isStatusViewOnly 
-                || this.objectIsNullOrEmpty(this.ncLineItem)
-                || (this.ncRecord.ncStatus != 'WCA' && this.ncRecord.ncStatus != 'CLS' && this.ncRecord.ncStatus != 'VD' && (this.ncPwAdmin.alwEditWoRev === 'F' || this.ncType.editPopupWoReverseWd === 'F'))
-                || (this.ncRecord.ncStatus === 'CLS' && (this.ncPwAdmin.alwEditWoRevCls === 'F' || this.ncType.editPopupWoReverseWd === 'F'))
-                || !this.screenPerm;
+        return this.isStatusViewOnly || (this.ncType.editPopupWoReverseWca === 'F' && this.ncRecord.ncStatus != 'WCA') || !this.screenPerm;
     }
 
 	getAllAttachments() {
@@ -1703,5 +1699,13 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             updatedNcLine.popupComplete = 'T';
             this.saveData();
         }
+    }
+
+    isPopupDetailsDisabled(): boolean {
+        return !this.ncType?.typeDisPopup 
+                || this.isFromNcUIConfig 
+                || !this.domain.relatedNcTypeAllowsEdit 
+                || !this.ncLineItem 
+                || !this.ncLineItem?.ncLetter;
     }
 }
