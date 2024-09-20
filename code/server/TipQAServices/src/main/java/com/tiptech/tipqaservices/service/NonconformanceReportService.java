@@ -1667,7 +1667,7 @@ public class NonconformanceReportService {
             ncMarineLocationPopup.setAboveBelowDeckLevelValForReport(propertyMap.get(ncMarineLocationPopup.getAboveBelowDeckLevel()));
             ncMarineLocationPopup.setPortCentStarbFrameValForReport(propertyMap.get(ncMarineLocationPopup.getPortCentStarbFrame()));
         }
-        nonconformanceService.pupulateMarineLocationComment(ncMarineLocationPopupList);
+        pupulateMarineLocationCommentForReport(ncMarineLocationPopupList);
         return ncMarineLocationPopupList;
     }
     public HashMap<String, String> buildPropertyMap() {
@@ -1682,6 +1682,16 @@ public class NonconformanceReportService {
         valueMap.put("F", "Fwd");
         valueMap.put("N", "N/A");
         return valueMap;
+    }
+
+    public void pupulateMarineLocationCommentForReport( List<NcMarineLocationPopup> ncMarineLocationPopupList) {
+        for (NcMarineLocationPopup ncMarineLocationPopup :ncMarineLocationPopupList) {
+            if (ncMarineLocationPopup.getLocationCommentMtsn() != null && ncMarineLocationPopup.getLocationCommentMtsn() > 0) {
+                MemoRequestDTO memoRequestDTO = new MemoRequestDTO("NC", "A", ncMarineLocationPopup.getLocationCommentMtsn(), ncMarineLocationPopup.getBusinessUnit());
+                String commentText = StringHelper.filterMemoTextForPdf(memoService.getMemoText(memoRequestDTO, ncMarineLocationPopup.getBusinessUnit()).getText());
+                ncMarineLocationPopup.setCommentsText(utilService.removeImageTagFromHtml(commentText));
+            }
+        }
     }
 
     HashMap<String, Boolean> isFieldInDrawerView(String screenName, NcType ncType, String businessUnit, List<String> fields) {

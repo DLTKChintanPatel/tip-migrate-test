@@ -9970,7 +9970,7 @@ public class NonconformanceService {
         for (NcMarineLocationPopup ncMarineLocationPopup :ncMarineLocationPopupList) {
             if (ncMarineLocationPopup.getLocationCommentMtsn() != null && ncMarineLocationPopup.getLocationCommentMtsn() > 0) {
                 MemoRequestDTO memoRequestDTO = new MemoRequestDTO("NC", "A", ncMarineLocationPopup.getLocationCommentMtsn(), ncMarineLocationPopup.getBusinessUnit());
-                ncMarineLocationPopup.setCommentsText(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoService.getMemoText(memoRequestDTO, ncMarineLocationPopup.getBusinessUnit()).getText()));
+                ncMarineLocationPopup.setCommentsText(memoService.getMemoText(memoRequestDTO, ncMarineLocationPopup.getBusinessUnit()).getText());
             }
         }
     }
