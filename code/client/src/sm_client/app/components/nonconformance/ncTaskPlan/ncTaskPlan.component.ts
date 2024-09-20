@@ -18,7 +18,7 @@ import lodash, { List } from 'lodash';
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import config from "devextreme/core/config";
-import { ColumnEditCellTemplateData, RowDraggingReorderEvent } from "devextreme/ui/data_grid";
+import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
@@ -31,10 +31,11 @@ import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMe
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { NcTaskCode } from "src/sm_client/app/common/dataservice/domain/ncTaskCode.model";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/number_box";
+import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
+import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
 
 @Component({
     selector: 'nc-task-plan',
@@ -232,7 +233,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
         this.ncTaskPlanGridConfig = this.getTaskPlanGridConfig();
         this.initAttachmentBars();
-        this.loadTaskPlanGrid();
+        this.loadTaskPlanGrid(true);
         this.applyEditCapabilities();
         if (this.ncRecord && this.ncRecord.ncsn > 0) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
@@ -313,18 +314,20 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     getTaskPlanGridConfig(): TipGridConfig<NcTaskPlanExtended> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.ncTaskPlanGridContainer);
-        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin, this.userData.loginId, this.ncRecord);
-        gridConfig.editing = {
-            "mode": 'cell',
-            "allowUpdating": this.gridCanEdit
-        };
-        gridConfig.selection = {
-            "mode": "multiple"
-        };
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.height = 400;
+        const params: TaskPlanUtilParamsType<NcTaskPlanComponent> = {
+			parentComponent: this,
+			module: "NC",
+			container: this.ncTaskPlanGridContainer,
+			gridCanEdit: this.gridCanEdit,
+			columns: this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin, 
+                this.userData.loginId, this.ncRecord),
+			taskPlanGridDataName: "ncTaskPlanGridData",
+			taskPlanGridName: "ncTaskPlanGrid",
+			gridHelper: this.ncTaskPlanGridHelper,
+		}
+		//Load default config for Task Plan Grid Component
+		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<NcTaskPlanComponent, NcTaskPlanExtended>(params);
+
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
@@ -374,12 +377,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 }
             }
         };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                e.component.selectRows(e.key, true);
-            }
-        };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
 
@@ -399,7 +396,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     }
                 }
             } 
-
             if(!promise) {
                 promise = Promise.resolve();
             }
@@ -587,41 +583,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
         };
         
-        gridConfig.stateStoring = this.ncTaskPlanGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.ncTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.hoverStateEnabled = true;
-        gridConfig.rowDragging = {
-            allowReordering: this.gridCanEdit,
-            onReorder: this.onReorderTask.bind(this),
-            showDragIcons: false
-        };
         return gridConfig;
     }
 
-    onReorderTask(e: RowDraggingReorderEvent): void {
-        const visibleRows = e.component.getVisibleRows();
-        const targetIndex = this.ncTaskPlanGridData.indexOf(visibleRows[e.toIndex].data);
-        const draggingIndex = this.ncTaskPlanGridData.indexOf(e.itemData);
-        const draggingRowKey = this.ncTaskPlanGridData[draggingIndex];
-        const targetRowKey = this.ncTaskPlanGridData[targetIndex];
-        let draggingSequence = draggingRowKey.taskSequence;
-        let targetSequence = targetRowKey.taskSequence;
-        let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
-        let moveTo = lodash.cloneDeep( targetRowKey );
-        this.ncTaskPlanGridData.forEach(row => {
-            if (row.taskSequence > Math.min(targetSequence, draggingSequence) && row.taskSequence < Math.max(targetSequence, draggingSequence)) {
-                row.taskSequence += draggingDirection;
-            }
-        });
-        this.ncTaskPlanGridData[targetIndex].taskSequence += draggingDirection;
-        this.ncTaskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
-        this.ncTaskPlanGridData.splice(draggingIndex, 1);
-        this.ncTaskPlanGridData.splice(targetIndex, 0, draggingRowKey);
-        this.ncTaskPlanGrid.getGridInstance().refresh();
-        this.ncTaskPlanGrid.getGridInstance().repaint();
-    }
-
-    loadTaskPlanGrid(): void {
+    loadTaskPlanGrid(isSortGridData: boolean = false): void {
         let ncLettersList: string[];
         let lineNumbers: number[];
         if (this.ncType.consolidateTaskPlan == 'T') {
@@ -662,7 +627,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     dataList.push(taskPlan)
                 }
                 // convert to Boolean from String
-                this.ncTaskPlanGridData = this.decideRowEditOrNot(dataList);
+                this.ncTaskPlanGridData = this.decideRowEditOrNot(dataList, isSortGridData);
                 this.skillLevels = result.skillLevels;
                 this.resetRevisionFlag();
                 this.taskPlanGridDataCopy = lodash.cloneDeep(this.ncTaskPlanGridData);
@@ -729,7 +694,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             this.performActionBasedOnSetup = true;
             let dataGrid = this.ncTaskPlanGrid.getGridInstance();
             dataGrid.saveEditData().then(() => {
-                this.saveTaskPlans(false, false, continueWithoutResultComment, continueWithoutAssignTo).then(() => {
+                this.saveTaskPlans(false, false, continueWithoutResultComment, continueWithoutAssignTo, false, false, true).then(() => {
                     if (this.validFail == false) {
                         if (this.ncRecord.ncStatus == 'CLS') {
                             let params = {
@@ -841,7 +806,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     saveTaskPlans (hideLoadPanel: boolean = false, cleanup: boolean = false, continueWithoutResultComment: boolean = false, 
-            continueWithoutAssignTo: boolean = false, skipDateActionDueValidation: boolean = false, fromInsertTask: boolean = false): Promise<void> {
+            continueWithoutAssignTo: boolean = false, skipDateActionDueValidation: boolean = false, fromInsertTask: boolean = false, isSaveButtonClicked: boolean = false): Promise<void> {
         let self = this;
         this.validFail = false;
        // let map = new Map<string, any[]>(); 
@@ -988,7 +953,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                             this.reSeqDisable = true;
                             super.setHeaderInfo(this.ncRecord);
                         }
-                        this.ncTaskPlanGridData = this.decideRowEditOrNot(data.ncTaskPlans);
+                        this.ncTaskPlanGridData = this.decideRowEditOrNot(data.ncTaskPlans, isSaveButtonClicked);
                         this.resetRevisionFlag();
                         this.updateDmWhereUsedList();
                         this.taskPlanGridDataCopy = lodash.cloneDeep(this.ncTaskPlanGridData);
@@ -1004,9 +969,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         });
     }
 
-    decideRowEditOrNot(ncTaskPlans: NcTaskPlanExtended[]): NcTaskPlanExtended[] {
+    decideRowEditOrNot(ncTaskPlans: NcTaskPlanExtended[], isSortGridData: boolean = false): NcTaskPlanExtended[] {
         if (this.ncPwAdmin.allowTaskEditOutOfSeq == 'F' && ncTaskPlans) {
-            this.sortTaskPlansBySequence(ncTaskPlans);
+            this.sortTaskPlansBySequence(ncTaskPlans, isSortGridData);
             let priorTasksCompleted = true; //First task always will be editable
             for (let i = 0; i < ncTaskPlans.length; i++) {
                 //Pwadmin parameter will take precedence over preventPriorTaskEditSeq parameter of task code
@@ -1026,7 +991,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 }
             }
         }else if (this.ncPwAdmin.allowTaskEditOutOfSeq == 'T' && ncTaskPlans) {
-            this.sortTaskPlansBySequence(ncTaskPlans);
+            this.sortTaskPlansBySequence(ncTaskPlans, isSortGridData);
             let priorTasksCompleted = true; 
 
             for (let i = 0; i < ncTaskPlans.length; i++) {
@@ -1054,28 +1019,18 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         return ncTaskPlans;
     }
 
-    sortTaskPlansBySequence(ncTaskPlans: NcTaskPlanExtended[]): void {
-        ncTaskPlans.sort((a, b) => {
-            if (a.taskSequence < b.taskSequence) {
-                return -1;
-            }
-            if (a.taskSequence > b.taskSequence) {
-                return 1;
-            }
-            return 0;
-        });
-    }
-
-    reSequence(): void {
-        this.saveTaskPlans().then(() =>{
-            let sortedList = lodash.cloneDeep(this.ncTaskPlanGridData);
-            this.sortTaskPlansBySequence(sortedList);
-            for (var i = 0; i < sortedList.length; i++) {
-                sortedList[i].taskSequence = i + 1;
-            }
-            this.ncTaskPlanGridData = lodash.cloneDeep(sortedList);
-            this.saveTaskPlans();
-        });
+    sortTaskPlansBySequence(ncTaskPlans: NcTaskPlanExtended[], isSortGridData: boolean = false): void {
+        if(isSortGridData) {
+            ncTaskPlans.sort((a, b) => {
+                if (a.taskSequence < b.taskSequence) {
+                    return -1;
+                }
+                if (a.taskSequence > b.taskSequence) {
+                    return 1;
+                }
+                return 0;
+            });
+        }
     }
 
     updateTaskPlanText(): void {
@@ -1172,9 +1127,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             let selectedRowIndex = this.ncTaskPlanGridData.indexOf(selectedRows[dataIndex]);
             this.ncTaskPlanGridData.splice(selectedRowIndex, 1);
         }
-        for (let i = 0; i < this.ncTaskPlanGridData.length; i++) {
-            this.ncTaskPlanGridData[i].taskSequence = i + 1;
-        }
         this.saveTaskPlans(true);
     }
 
@@ -1185,16 +1137,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
         let dataGrid = this.ncTaskCodesGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
-        let lastSequence = this.findLastSequenceNumber();
+        let lastSequence = Math.max(this.findLastSequenceNumber(), 1);
         let row = this.getSelectedRow();
         if (row) {
             lastSequence = row.taskSequence;
-            let offset = selectedRows.length;
-            for (let dataIndex = 0; dataIndex < this.ncTaskPlanGridData.length; dataIndex++) {
-                if ((this.ncTaskPlanGridData[dataIndex].taskSequence > lastSequence)) {
-                    this.ncTaskPlanGridData[dataIndex].taskSequence += offset;
-                }
-            }
         }
         let selectedRowsCopy = lodash.cloneDeep(selectedRows);
         this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
@@ -1206,7 +1152,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             super.lockNc(this.ncRecord.ncsn);
         }
         hideModal('#taskPlanTemplateSelect');
-        let lastSequence = this.findLastSequenceNumber();
+        let lastSequence = 0;
         let selectedRowsCopy = lodash.cloneDeep(this.taskPlanTemplateLower);
         this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
     }
@@ -1217,6 +1163,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
 
         for (var i = 0; i < selectedRows.length; i++) {
+            // Use the task sequence from the task plan template when lastSequence is 0
+            let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
             let taskObject = {
                 "index":                   0,
                 "assignTo":                selectedRows[i].assignTo ? selectedRows[i].assignTo : null,
@@ -1253,7 +1201,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 "taskDesc":                selectedRows[i].taskDesc,
                 "taskId":                  1,
                 "taskPlanMtsn":            0,
-                "taskSequence":            ++lastSequence,
+                "taskSequence":            taskSequence,
                 "tpsn":                    0,
                 "whoModified":             this.userData.loginId,
                 "resultsText":             '',

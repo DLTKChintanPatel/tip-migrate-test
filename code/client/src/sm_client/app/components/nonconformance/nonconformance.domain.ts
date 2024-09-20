@@ -29,6 +29,8 @@ import { ShopFloorOperationInfo, ShopFloorWorkOrderItem } from '../shopFloorExec
 import lodash from 'lodash';
 import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
 import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
+import { PopupSetupResponseDTO } from '../../common/dataservice/dto/popupSetupResponseDTO.model';
+import { SupplierContactDTO } from '../../common/dataservice/dto/supplierContactDTO.model';
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "SET_SCREEN_VIEW_ONLY" | "POP_UP_DATA_OK_CLICKED";
@@ -98,6 +100,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     sfeClockState: SfeClock;
     stateToReturn: string;
     previousStateToReturn: string = null;
+    popupCodeSetupData: PopupSetupResponseDTO;
     parentncsn: number;
     ncRecordSaved: Nonconform;
     isNcHoldOrRelUpdating: boolean;
@@ -181,6 +184,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     modLinkNc: string;
     isHistoryModalOpen: boolean;
     popupOkClickedData: popupOkClickType;
+    defaultContacts: SupplierContactDTO[];
 
 
     constructor () {
@@ -252,6 +256,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.ncDispositionHidden = false;
         this.isHistoryModalOpen = false;
         this.clearMemoText();
+        this.defaultContacts = [];
     }
 
     setPwAdmin (pwadmin: NcPwadmin): void {

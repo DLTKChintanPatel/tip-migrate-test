@@ -1367,8 +1367,15 @@ public final class EnumTypes {
 
     public enum TIP_POPUPS_TYPES {
         NC_CA_POPUP (11),
+        NC_PREDISP_POPUP_1(12),
         NC_PREDISP_POPUP_2(13),
+        NC_PREDISP_POPUP_4(15),
+	NC_DISP_POPUP_1 (16),
+        NC_DIS_POPUP_2 (20),
+        NC_DISP_POPUP_3(21),
         NC_DIS_POPUP_4 (22),
+	NC_PREDISP_POPUP_7(36),
+        NC_CONCLUSION_POPUP(46);
         NC_CONC_PROD_PERMIT_POPUP(19);
 
         private final long value;
@@ -1380,5 +1387,20 @@ public final class EnumTypes {
             return value;
         }
 
+    }
+
+    public enum G_DLL_CODE_TYPE_SN {
+        NC_PREDISP_ESCAPE_TYPE (10L),
+        NC_PREDISP_INSP_TYPE(9L),
+        NC_PREDISP_OBSER_CODE(15L);
+
+        private final long value;
+        private G_DLL_CODE_TYPE_SN(long value) {
+            this.value = value;
+        }
+
+        public long getValue() {
+            return value;
+        }
     }
 }

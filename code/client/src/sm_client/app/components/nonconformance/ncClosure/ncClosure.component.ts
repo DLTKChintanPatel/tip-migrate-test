@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { NcLineItem, NonconformanceCommonController, PopupAdditionalParamsType } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
@@ -45,6 +45,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+
 
 interface NcSerialClosure extends NcSerialMaster {
     serialNumber?: string;
@@ -142,7 +143,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.ncLineItem.isTaskPlanEnable = false;
         this.isFromNcUIConfig = false;
         this.screenPerm = this.userData.menuAccessMap.NCtsClosure349 && this.userData.menuAccessMap.NCtsClosure349.accessType == 'E';
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.ncData = {};
 		this.ncRecord = {};
         this.ncType = {};
@@ -442,7 +443,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "NC_DESC",
-                "width":                   "col-xs-12 col-sm-6 col-md-6"
+                "width":                   "col-xs-12 col-sm-6 col-md-6 col-lg-6",
+                "stylingMode":             "filled"
             }
         ];
         this.popupView = [
@@ -790,12 +792,12 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                                     this.openPopup67();
                                 }
                             }
-                            if (shouldCheckAutoDisplay) {
-                                this.checkAutoDisplayPopup();
-                            }
                             setTimeout(() => {
                                 this.dataLoading = false;
                             }, 250);
+                            if(shouldCheckAutoDisplay){
+                                this.checkAutoDisplayPopup();
+                            }
                             return this.updateViews().then(() => {});
                         });
                     }
@@ -804,13 +806,14 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         });
     }
 
-    
     checkAutoDisplayPopup(): void {
-        let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyClsPop == 'T') ? true : false;
+        let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyClsPop == 'T' && this.domain.ncData.ncStatus == 'WCL') ? true : false;
         if (isAutoDisplayPopup) {
-            this.openNcPopup(this.ncType.typeClsPopup,this.isPopupViewOnly(), this.domain.ncData.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
+           this.openPopup(this.ncType.typeClsPopup);
         }
     }
+
+
 
     isPhysicalQtyGreaterThanNcQty(): boolean {
         let physicalQty = 0;
@@ -1281,9 +1284,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (!listNullOrEmpty(data.contactList)) {
-                        this.defaultContacts[0] = data.contactList[0];
+                        this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.defaultContacts[1] = data.contactList[1];
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }
@@ -2108,13 +2111,16 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.openPopup67();
         } else if (popupVal === 84) {
             this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
-        } else {
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
+        }else {
+            let additionalParams: PopupAdditionalParamsType = null;
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, null, additionalParams);
         }
     }
 
     isPopupViewOnly(): boolean {
-        return this.isStatusViewOnly || this.ncRecord.ncStatus != 'WCL';
+        return this.ncRecord.ncStatus != 'WCL'  
+        || this.objectIsNullOrEmpty(this.ncLineItem)
+        || this.isStatusViewOnly ;    
     }
 
     popupDataOkclicked(): void {
@@ -2125,4 +2131,5 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.saveData();
         }
     }
+
 }
