@@ -1329,7 +1329,7 @@ public class NonconformanceReportService {
 
             if(shouldIncludePopup) {
                 TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePrePopup()
-                        ,ncRecord.getNcsn(), ncLine.getNcLetter(), true));
+                        ,ncRecord.getNcsn(), ncLine.getNcLetter(), true, ncRecord.getBusinessUnit()));
                 addPopupDataToNcLetter(letter, popupData, ncType.getTypePrePopup());
             }
 
