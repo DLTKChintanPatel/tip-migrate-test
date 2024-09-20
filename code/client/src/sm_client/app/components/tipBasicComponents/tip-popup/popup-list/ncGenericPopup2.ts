@@ -24,7 +24,6 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-3",
                 "cssClassParent":       "col-sm-9 tip-pop-up-parent-div form-inline",
                 "cssStyleParent":       {'margin-left': '14px', 'margin-right': '-70px'},
-                "maxLength":            2,
             },
             {
                 "id":                   "ncGen2DisplayAttachmentsLabel",
