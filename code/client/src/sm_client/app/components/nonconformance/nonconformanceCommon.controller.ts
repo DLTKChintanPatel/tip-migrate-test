@@ -2197,4 +2197,13 @@ export class NonconformanceCommonController extends BaseComponentController {
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
         };
     }
+
+    populateDropDownDataForNcGenericPopup1(additionalParams: PopupAdditionalParamsType) {
+        additionalParams.dropDownData = {
+            "environmentList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_GENERIC_POPUP_1_ENVIRONMENT && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+            "symptomList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_GENERIC_POPUP_1_SYMPTOM && code.rstatus == 'A').map((code) => {
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+        };
+    }
 }

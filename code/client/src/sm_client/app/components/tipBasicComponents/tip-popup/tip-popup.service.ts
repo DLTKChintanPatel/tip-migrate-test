@@ -79,6 +79,8 @@ export class TipPopupService {
                 emptyCodeListName = this.validateNcPredispPopup7Data(self);
             } else if (self.popupId == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 emptyCodeListName = this.validateNcConclusionPopupData(self);
+            } else if (self.popupId == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
+                emptyCodeListName = this.validateNcGenericPopup1Data(self);
             } else {
                 resolve('');
             }
@@ -122,6 +124,18 @@ export class TipPopupService {
         }
         if (lodash.size(lodash.get(self.additionalParams,"dropDownData.remedialActionCodeList", [])) == 0) {
             emptyCodeListName += (emptyCodeListName ? ", " : "") + self.lang['REMEDIAL_ACTION_CODE'];
+        }
+
+        return emptyCodeListName;
+    }
+
+    validateNcGenericPopup1Data(self: TipPopupComponent): string {
+        let emptyCodeListName = "";
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.environmentList", [])) == 0) {
+            emptyCodeListName += self.lang['ENVIRONMENT'];
+        }
+        if (lodash.size(lodash.get(self.additionalParams,"dropDownData.symptomList", [])) == 0) {
+            emptyCodeListName += (emptyCodeListName ? "," : "") + self.lang['SYMPTOM'];
         }
 
         return emptyCodeListName;

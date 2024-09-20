@@ -12078,4 +12078,5 @@ SYMPTOM_VERIFIED_NOT_UUT_IS=Symptom Verified - Not UUT Is
 TEST_DATA=Test Data
 REMOVAL_DATA=Removal Data
 FAILURE_DATA=Failure Data
+SYMPTOM=Symptom
 
