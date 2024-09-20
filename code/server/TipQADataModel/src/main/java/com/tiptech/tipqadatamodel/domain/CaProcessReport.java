@@ -61,7 +61,6 @@ public class CaProcessReport  extends DomainBase {
     private String closeText;
     private String pageHeaderText;
     private String pageFooterText;
-    private String defaultPopupCheckbox;
 
     public CaProcessReport() {
     }
@@ -488,14 +487,6 @@ public class CaProcessReport  extends DomainBase {
 
     public void setPageFooterText(String pageFooterText) {
         this.pageFooterText = pageFooterText;
-    }
-
-    public String getDefaultPopupCheckbox() {
-        return defaultPopupCheckbox;
-    }
-
-    public void setDefaultPopupCheckbox(String defaultPopupCheckbox) {
-        this.defaultPopupCheckbox = defaultPopupCheckbox;
     }
 }
 

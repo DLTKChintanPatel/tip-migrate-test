@@ -49,5 +49,4 @@ export interface CaProcessReport extends DomainBase {
     closeText?: string;
     pageHeaderText?: string;
     pageFooterText?: string;
-    defaultPopupCheckbox?: string;
 }

@@ -52,5 +52,4 @@ export interface CaProcessReportFullDTO {
     pageHeaderTextUpdated?: number;
     pageFooterText?: string;
     pageFooterTextUpdated?: number;
-    defaultPopupCheckbox?: string;
 }
