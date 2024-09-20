@@ -1339,7 +1339,7 @@ public class NonconformanceReportService {
                 addPopupDataToNcLetter(letter, popupData, ncType.getTypePrePopup());
             }
             boolean reportShouldPrint = shouldIncludePopup && "T".equals(ncType.getPrintPrePop());
-            if (reportShouldPrint && ncType.getTypePrePopup() != null && ncType.getTypePrePopup() == 64) {
+            if (reportShouldPrint && ncType.getTypePrePopup() != null && ncType.getTypePrePopup() == EnumTypes.TIP_POPUPS_TYPES.NC_MARINE_LOCATION_POPUP_64.getValue()) {
                 letter.setNcMarineLocationPopupList(populateMarineLocationPopupReportData(ncType.getTypePrePopup(),
                                                                 ncRecord.getNcsn(),1L, ncLine.getNcLetter()));
                 letter.setPopupId(ncType.getTypeDisPopup());
@@ -1397,7 +1397,7 @@ public class NonconformanceReportService {
                      memoService.getMemoText(session, new MemoRequestDTO("NC", "A", isNull(ncLineC.getCorrectMtsn()) ? 0 : ncLineC.getCorrectMtsn()), ncLineC.getBusinessUnit(), false).getText());
              letter.setDescriptionText1(utilService.removeImageTagFromHtml(descriptionText1));
              letter.setDescriptionText2(utilService.removeImageTagFromHtml(descriptionText2));
-             if (shouldIncludePopUpInfoInReport && ncType.getTypePrePopup() != null && ncType.getTypePrePopup() == 64) {
+             if (shouldIncludePopUpInfoInReport && ncType.getTypeCaPopup() != null && ncType.getTypeCaPopup() == EnumTypes.TIP_POPUPS_TYPES.NC_MARINE_LOCATION_POPUP_64.getValue()) {
                  letter.setNcMarineLocationPopupList(populateMarineLocationPopupReportData(ncType.getTypePrePopup(),
                          ncRecord.getNcsn(),1L, ncLineC.getNcLetter()));
                  letter.setPopupId(ncType.getTypeDisPopup());
@@ -1612,7 +1612,7 @@ public class NonconformanceReportService {
                  letter.setPopupId(ncType.getTypeDisPopup());
              }
 
-             if (reportShouldPrint && ncType.getTypeDisPopup() != null && ncType.getTypeDisPopup() == 64) {
+             if (reportShouldPrint && ncType.getTypeDisPopup() != null && ncType.getTypeDisPopup() == EnumTypes.TIP_POPUPS_TYPES.NC_MARINE_LOCATION_POPUP_64.getValue()) {
                     letter.setNcMarineLocationPopupList(populateMarineLocationPopupReportData(ncType.getTypeDisPopup(),
                             ncRecord.getNcsn(), ncLineD.getLineNumber(), ncLineD.getNcLetter()));
                     letter.setPopupId(ncType.getTypeDisPopup());
@@ -1796,11 +1796,10 @@ public class NonconformanceReportService {
                  }
              }
              if (isIncludePopUpInformation && "T".equals(ncType.getPrintClsPop()) && ncType.getTypeClsPopup() != null
-                           && ncType.getTypeClsPopup() == 64) {
+                           && ncType.getTypeClsPopup() == EnumTypes.TIP_POPUPS_TYPES.NC_MARINE_LOCATION_POPUP_64.getValue()) {
                  letter.setNcMarineLocationPopupList(populateMarineLocationPopupReportData(ncType.getTypeDisPopup(),
                          ncRecord.getNcsn(), nclineCls.getLineNumber(), nclineCls.getNcLetter()));
                  letter.setPopupId(ncType.getTypeDisPopup());
-
              }
             closureData.add(letter);
         }
