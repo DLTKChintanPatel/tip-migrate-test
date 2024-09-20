@@ -9891,6 +9891,7 @@ public class NonconformanceService {
                 ncPopup.setUnitNmbr("F");
                 ncPopup.setSerialNmbr("F");
                 ncPopup.setCostPlus("F");
+                ncPopup.setExpire("F");
                 ncPopup.setInspComp("F");
             }
 
@@ -9913,25 +9914,6 @@ public class NonconformanceService {
     }
 
     public BaseDTO saveNcPopupData(TipPopupRequestResponseDTO request) {
-        List<NcPopup> ncPopupList = request.getNcPopupList();
-        ncPopupList.forEach(ncPopup -> {
-            if(isNullorEmpty(ncPopup.getSerialNmbr())) {
-                ncPopup.setSerialNmbr("F");
-            }
-            if(isNullorEmpty(ncPopup.getUnitNmbr())) {
-                ncPopup.setUnitNmbr("F");
-            }
-            if(isNullorEmpty(ncPopup.getCostPlus())) {
-                ncPopup.setCostPlus("F");
-            }
-            if(isNullorEmpty(ncPopup.getExpire())) {
-                ncPopup.setExpire("F");
-            }
-            if(isNullorEmpty(ncPopup.getInspComp())) {
-                ncPopup.setInspComp("F");
-            }
-        });
-
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcPopupList());
         return new BaseDTO();
     }
