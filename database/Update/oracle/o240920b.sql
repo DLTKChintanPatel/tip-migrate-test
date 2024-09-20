@@ -5,7 +5,7 @@
        date: 09/20/2024
    versions: 10.19
       issue: 2239647
-       desc: Insert NC Generic  Popup 1 data in G_DLL_FORMCODE_REL and G_DLL_CODETYPES tables
+       desc: Insert NC Generic  Popup 1 and NC Predisposition Popup 7 data in G_DLL_FORMCODE_REL and G_DLL_CODETYPES tables
 */
 
 DECLARE 
