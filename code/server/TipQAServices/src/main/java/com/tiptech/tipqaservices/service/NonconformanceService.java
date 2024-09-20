@@ -9951,8 +9951,17 @@ public class NonconformanceService {
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
         if (ListUtils.isListNullOrEmpty(ncMarineLocationPopupList)) {
             NcMarineLocationPopup ncMarineLocationPopup = new NcMarineLocationPopup();
-            ncMarineLocationPopup.setNcLetter(request.getLetter());
-            ncMarineLocationPopup.setBusinessUnit(request.getBusinessUnit());
+            setDefaultValForMarineLocationPop(ncMarineLocationPopup,request);
+            ncMarineLocationPopupList.add(ncMarineLocationPopup);
+        }
+        pupulateMarineLocationComment(ncMarineLocationPopupList);
+        response.setNcMarineLocationPopupList(ncMarineLocationPopupList);
+        return response;
+    }
+    public void setDefaultValForMarineLocationPop(NcMarineLocationPopup ncMarineLocationPopup, TipPopupRequestDTO request) {
+        ncMarineLocationPopup.setNcLetter(request.getLetter());
+        ncMarineLocationPopup.setBusinessUnit(request.getBusinessUnit());
+        if (!request.isFromReport()) {
             ncMarineLocationPopup.setNcsn(request.getModuleSn());
             ncMarineLocationPopup.setLineNumber(request.getLineNumber() != null ? request.getLineNumber() : 1);
             ncMarineLocationPopup.setAftForwardFrame("N");
@@ -9960,12 +9969,9 @@ public class NonconformanceService {
             ncMarineLocationPopup.setAboveBelowDeckLevel("N");
             ncMarineLocationPopup.setWhoModified(userInfo.getLoginId());
             ncMarineLocationPopup.setDateModified(dateUtils.getCurrentUTCDate());
-            ncMarineLocationPopupList.add(ncMarineLocationPopup);
         }
-        pupulateMarineLocationComment(ncMarineLocationPopupList);
-        response.setNcMarineLocationPopupList(ncMarineLocationPopupList);
-        return response;
     }
+
     public void pupulateMarineLocationComment( List<NcMarineLocationPopup> ncMarineLocationPopupList) {
         for (NcMarineLocationPopup ncMarineLocationPopup :ncMarineLocationPopupList) {
             if (ncMarineLocationPopup.getLocationCommentMtsn() != null && ncMarineLocationPopup.getLocationCommentMtsn() > 0) {
