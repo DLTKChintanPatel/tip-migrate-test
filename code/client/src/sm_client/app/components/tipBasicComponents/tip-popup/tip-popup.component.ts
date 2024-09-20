@@ -255,7 +255,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 if (this.additionalParams && this.additionalParams.modalWidth) {
                     document.getElementById("tipPopupModalDialog").style.width = this.additionalParams.modalWidth;
                     if (this.popupId ==TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64 ) {
-                        document.getElementsByClassName("modal-body")[0].classList.add("no-padding");
+                        document.getElementById("tipPopupModalBody").classList.add("no-padding");
                     }
                 } else {
                     document.getElementById("tipPopupModalDialog").style.width = "1000px";
