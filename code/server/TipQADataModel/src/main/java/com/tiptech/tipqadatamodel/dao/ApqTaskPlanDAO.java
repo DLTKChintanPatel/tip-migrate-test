@@ -74,9 +74,14 @@ public class ApqTaskPlanDAO extends BaseDAO {
 
     public List<ApqTaskPlan> getApqTaskPlanListByApqsn(Session session, String businessUnit, Long apqsn) {
         List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
-        return session != null ? queryList(ApqTaskPlan.class, conditions, session) : queryList(ApqTaskPlan.class, conditions);
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "taskSequence"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "taskCode"));
+        
+        return session != null ? queryList(ApqTaskPlan.class, conditions, orders, session) : queryList(ApqTaskPlan.class, conditions, orders);
     }
 
     public void saveOrUpdateApqTaskPlanList(List<ApqTaskPlan> apqTaskPlanList) {
