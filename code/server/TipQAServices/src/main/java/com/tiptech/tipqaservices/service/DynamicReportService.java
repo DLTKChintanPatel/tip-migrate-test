@@ -52,23 +52,19 @@ public class DynamicReportService {
                 columnName.add("Column" + i);
             }
 
+            Pair<List<Double>, Style> columnWidthsAndStyle = getColumnWidthsAndStyle(rows,numberOfColumn);
+            List<Double> columnWidths = columnWidthsAndStyle.getLeft();
+            Style columnStyles = columnWidthsAndStyle.getRight();
+            double tableWidth = columnWidths.stream().mapToInt(Double::intValue).sum();
             DynamicReportBuilder reportBuilder = new DynamicReportBuilder();
-            Style rowStyle = new Style();
-            rowStyle.setBorderTop(Border.THIN());
-            rowStyle.setBorderBottom(Border.THIN());
-            rowStyle.setBorderLeft(Border.THIN());
-            rowStyle.setBorderRight(Border.THIN());
-            rowStyle.setVerticalTextAlign(VerticalTextAlign.MIDDLE);
-            rowStyle.setHorizontalTextAlign(HorizontalTextAlign.CENTER);
-            rowStyle.setFont(new Font(10, "SansSerif", false, false, false)); // Defining font for each column
 
-            for (String column : columnName) {
+            for (int i = 0; i < numberOfColumn; i++  ) {
                 AbstractColumn columnBuilder = ColumnBuilder.getNew()
-                        .setColumnProperty(column, String.class.getName())
-                        .setTitle(column)
-                        .setWidth(650 / numberOfColumn)
-                        .setStyle(rowStyle)
-                        .setHeaderStyle(rowStyle)
+                        .setColumnProperty(columnName.get(i), String.class.getName())
+                        .setTitle(columnName.get(i))
+                        .setWidth(tableWidth <= 650 ? (int)Math.floor(columnWidths.get(i)) : (int)Math.floor((columnWidths.get(i) * 650) / tableWidth))  // Adjusting width for large tables
+                        .setStyle(columnStyles)
+                        .setHeaderStyle(columnStyles)
                         .setMarkup("html")
                         .build();
                 reportBuilder.addColumn(columnBuilder)
@@ -96,5 +92,52 @@ public class DynamicReportService {
             logger.error(e.getMessage(), e);
             return null;
         }
+    }
+
+    public Pair<List<Double>, Style> getColumnWidthsAndStyle(Elements rows, int numberOfColumns) {
+
+        List<Double> columnWidths = new ArrayList<>();
+        Style columnStyles = new Style();
+        for (int i = 0; i < numberOfColumns; i++) {
+            columnWidths.add((double) 0);
+        }
+
+        for (Element row : rows) {
+            Elements columns = row.select("td");
+            for (int i = 0; i < columns.size(); i++) {
+                Element column = columns.get(i);
+                // Extract the style attribute to get width
+                String style = column.attr("style");
+                String width = "0";
+                // Use regex or string operations to extract width value
+                if (style.contains("width")) {
+                    String[] styleParts = style.split(";");
+                    for (String part : styleParts) {
+                        if (part.contains("width")) {
+                            width =  part.split(":")[1].trim().replace("pt", "");
+                            break;
+                        }
+                    }
+                }
+                // Convert width string to numeric value
+                double convertedWidth;
+                try {
+                    convertedWidth = Double.parseDouble(width) * 1.33; // pt to pixel conversion
+                } catch (NumberFormatException e) {
+                    convertedWidth = 0;
+                }
+                columnWidths.set(i, Math.max(convertedWidth, columnWidths.get(i)));
+            }
+        }
+
+        columnStyles.setBorderTop(Border.THIN());
+        columnStyles.setBorderBottom(Border.THIN());
+        columnStyles.setBorderLeft(Border.THIN());
+        columnStyles.setBorderRight(Border.THIN());
+        columnStyles.setVerticalTextAlign(VerticalTextAlign.MIDDLE);
+        columnStyles.setHorizontalTextAlign(HorizontalTextAlign.CENTER);
+        columnStyles.setFont(new Font(10, "SansSerif", false, false, false)); // Defining font for each column
+
+        return new Pair<>(columnWidths, columnStyles);
     }
 }
