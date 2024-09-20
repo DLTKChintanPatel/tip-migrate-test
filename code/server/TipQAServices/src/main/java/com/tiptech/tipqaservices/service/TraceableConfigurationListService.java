@@ -3759,20 +3759,20 @@ public class TraceableConfigurationListService {
                 copyProperties(oldSnUpperLevel, snUpperLevel);
                 snUpperLevel.setRStatus("A");
             }
+        } else if(requestDTO.isCreateConfigurationWithLatestBOM()) {
+            SnUpperLevel oldSnUpperLevel = getSnUpperLevelToReactivate(requestDTO);
+            if (!isNull(oldSnUpperLevel)) {
+                copyProperties(oldSnUpperLevel, snUpperLevel);
+                oldSnUpperLevel.setRStatus("I");
+                snUpperLevelDAO.saveOrUpdateSnUpperLevel(oldSnUpperLevel);
+                snUpperLevel.setRStatus("A");
+                snUpperLevel.setSnUpperLevelPk(0);
+                snUpperLevel.setUlRev((oldSnUpperLevel.getUlRev().add(BigDecimal.ONE)));
+                updateSNUppperLevelWithLatestBom(bomUpperLevel, snUpperLevel);
+            }
         } else {
             this.initSnUpperLevelFromStanaloneTC(requestDTO, snUpperLevel, requestDTO.getUlSerialNumber(), snSetup.getSubstWorkOrder());
-            if(bomUpperLevel != null && bomUpperLevel.size() > 0) {
-                snUpperLevel.setUlBomRev(bomUpperLevel.get(0).getUlRev());
-                snUpperLevel.setUlPartRev(bomUpperLevel.get(0).getUlPartRev());
-                snUpperLevel.setUlConfigMtsn(bomUpperLevel.get(0).getUlBomMtsn());
-                if (bomUpperLevel.get(0).getAttachmentGrp() != 0) {
-                    snUpperLevel.setAttachmentGrp(attachmentsService.copyAttachments("SN", bomUpperLevel.get(0).getBusinessUnit(),
-                            bomUpperLevel.get(0).getAttachmentGrp(), "SN", snUpperLevel.getBusinessUnit()));
-                    DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(snUpperLevel.getAttachmentGrp(), "SN",
-                            snUpperLevel.getBusinessUnit(), snUpperLevel.getUlPartNumber(), "Upper Level Comments");
-                    dmDocumentService.updateDmWhereUsedList(new DmWhereUsedRequestDTO(List.of(dmWhereUsedDTO)));
-                }
-            }
+            updateSNUppperLevelWithLatestBom(bomUpperLevel, snUpperLevel);
         }
         snUpperLevel.setDateModified(now);
         snUpperLevel.setWhoModified(requestDTO.getLoginId());
@@ -4092,7 +4092,7 @@ public class TraceableConfigurationListService {
                     snUpperList = snUpperList.stream().filter(record -> "A".equals(record.getRStatus())).collect(Collectors.toList());
                     if (!isNull(snUpperList) && snUpperList.size() > 0) {
                         errorMessage = "DUPLICATE_NON_SERIALIZED_TC_RECORD_EXIST"; //PREVENT-UM-0012
-                    } else if (!requestDTO.isReactivating()) {
+                    } else if (!requestDTO.isReactivating() && !requestDTO.isCreateConfigurationWithLatestBOM()) {
                         errorMessage = "TRACEABLE_CONFIGURATION_REACTIVATE_CONFIRM";
                     }
                 } else {
@@ -4111,7 +4111,7 @@ public class TraceableConfigurationListService {
                     snUpperList = snUpperList.stream().filter(record -> "A".equals(record.getRStatus())).collect(Collectors.toList());
                     if (!isNull(snUpperList) && snUpperList.size() > 0) {
                         errorMessage = "DUPLICATE_SERIALIZED_TC_RECORD_EXIST"; //PREVENT-UM-0012
-                    } else if (!requestDTO.isReactivating()) {
+                    } else if (!requestDTO.isReactivating() && !requestDTO.isCreateConfigurationWithLatestBOM()) {
                         errorMessage = "TRACEABLE_CONFIGURATION_REACTIVATE_CONFIRM";
                     }
                 } else {
@@ -6422,5 +6422,20 @@ public class TraceableConfigurationListService {
         return null;
     }
     // Methods used by Transact Material API "/api/tcm/transactOrReturnMaterial" - Ends
+
+    public void updateSNUppperLevelWithLatestBom(List<SnBomUpper> bomUpperLevel, SnUpperLevel snUpperLevel) throws SQLException {
+        if(bomUpperLevel != null && bomUpperLevel.size() > 0) {
+            snUpperLevel.setUlBomRev(bomUpperLevel.get(0).getUlRev());
+            snUpperLevel.setUlPartRev(bomUpperLevel.get(0).getUlPartRev());
+            snUpperLevel.setUlConfigMtsn(bomUpperLevel.get(0).getUlBomMtsn());
+            if (bomUpperLevel.get(0).getAttachmentGrp() != 0) {
+                snUpperLevel.setAttachmentGrp(attachmentsService.copyAttachments("SN", bomUpperLevel.get(0).getBusinessUnit(),
+                        bomUpperLevel.get(0).getAttachmentGrp(), "SN", snUpperLevel.getBusinessUnit()));
+                DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(snUpperLevel.getAttachmentGrp(), "SN",
+                        snUpperLevel.getBusinessUnit(), snUpperLevel.getUlPartNumber(), "Upper Level Comments");
+                dmDocumentService.updateDmWhereUsedList(new DmWhereUsedRequestDTO(List.of(dmWhereUsedDTO)));
+            }
+        }
+    }
 }
 
