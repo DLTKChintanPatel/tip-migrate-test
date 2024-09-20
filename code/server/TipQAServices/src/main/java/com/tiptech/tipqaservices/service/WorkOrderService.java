@@ -2739,6 +2739,7 @@ public class WorkOrderService {
             copiedSnSpecInstruction.setMrpRouteRev(workOrderNew.getMrpRouteRev());
             copiedSnSpecInstruction.setRouteCode(null);
             copiedSnSpecInstruction.setRouteNumber(null);
+            specInstructionService.copyAttachmentsAndUpdateDmWhereUsed(instruction, true);
             newInstructionSnAndBu.add(getInstructionKey(copiedSnSpecInstruction));
             oldInstructionSns.add(instruction);
             newInstructionList.add(copiedSnSpecInstruction);
@@ -3435,6 +3436,7 @@ public class WorkOrderService {
             if(!instruction.getBusinessUnit().equals(workOrder.getBusinessUnit())) {
                 specInstructionService.changeBusinessUnitOfSpecificInstruction(instruction, workOrder.getBusinessUnit());
             }
+            specInstructionService.copyAttachmentsAndUpdateDmWhereUsed(instruction, instruction.getBusinessUnit().equals(workOrder.getBusinessUnit()));
             instructionsList.add(instruction);
 
             if (dataSegments.size() > 0) {
