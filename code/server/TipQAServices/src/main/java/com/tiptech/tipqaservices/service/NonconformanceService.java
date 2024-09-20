@@ -9935,6 +9935,9 @@ public class NonconformanceService {
             ncDisPopup.setDesChgReq("F");
             ncDisPopup.setLineNumber(request.getLineNumber());
             ncDisPopup.setLetterAndLine(request.getLetter() + request.getLineNumber());
+            if (request.getPopupId() == 16) {
+                ncDisPopup.setMajorMinor("MINOR");
+            }
             ncDisPopupList.add(ncDisPopup);
         }
         ncDisPopupList.stream().map(item -> {
@@ -9946,7 +9949,12 @@ public class NonconformanceService {
     }
 
     public BaseDTO saveNcDisPopupData(TipPopupRequestResponseDTO request) {
-        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcDisPopupList());
+        List<NcDisPopup> ncDisPopupList = request.getNcDisPopupList();
+        for(NcDisPopup ncDisPopup: ncDisPopupList) {
+            ncDisPopup.setDateModified(dateUtils.getCurrentUTCDate());
+            ncDisPopup.setWhoModified(userInfo.getLoginId());
+            codeMaintenanceUtilDAO.saveOrUpdate(ncDisPopup);
+        }
         return new BaseDTO();
     }
 
