@@ -9880,19 +9880,24 @@ public class NonconformanceService {
                     ncPopup.setHistory(history);
                 }
             }
-        } else if (!request.isFromReport()) {
+        } else {
             NcPopup ncPopup = new NcPopup();
             ncPopup.setNcLetter(request.getLetter());
             ncPopup.setBusinessUnit(request.getBusinessUnit());
             ncPopup.setRStatus("A");
             ncPopup.setNcsn(request.getModuleSn());
-            ncPopup.setUnitNmbr("F");
-            ncPopup.setSerialNmbr("F");
-            ncPopup.setCostPlus("F");
-            ncPopup.setInspComp("F");
+
+            if (!request.isFromReport()) {
+                ncPopup.setUnitNmbr("F");
+                ncPopup.setSerialNmbr("F");
+                ncPopup.setCostPlus("F");
+                ncPopup.setInspComp("F");
+            }
+
             ncPopup.setHistory(calculateNcPopupHistory(request.getModuleSn(), request.getBusinessUnit()));
             ncPopupList.add(ncPopup);
         }
+
         response.setNcPopupList(ncPopupList);
         return response;
     }

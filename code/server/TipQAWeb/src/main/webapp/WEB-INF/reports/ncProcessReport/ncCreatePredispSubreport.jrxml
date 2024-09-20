@@ -270,6 +270,7 @@
 		</band>
 		<band height="50">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[new Boolean($F{ncPredispPopup4List} != null)]]></printWhenExpression>
 			<subreport>
 				<reportElement x="1" y="18" width="546" height="22" uuid="82096947-e28f-485b-b25b-a962b86c5d43">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -279,9 +280,8 @@
 				<subreportExpression><![CDATA["ncPredispPopup4.jasper"]]></subreportExpression>
 			</subreport>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="3" y="0" width="539" height="15" backcolor="#CCCCCC" uuid="092e4c2f-1845-40a2-8fbf-514bf9cb2af9">
+				<reportElement positionType="Float" mode="Opaque" x="3" y="0" width="539" height="15" printWhenGroupChanges="ReportContents" backcolor="#CCCCCC" uuid="092e4c2f-1845-40a2-8fbf-514bf9cb2af9">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{ncPredispPopup4List} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
