@@ -41,6 +41,7 @@
 	<field name="attachment" class="java.lang.String"/>
 	<field name="traceableItemsAlloc" class="java.lang.String"/>
 	<field name="dataSegmentList" class="java.util.ArrayList"/>
+	<field name="ncConclusionPopupList" class="java.util.List"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
@@ -175,6 +176,23 @@
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$F{traceableItemsAlloc}]]></textFieldExpression>
 			</textField>
+		</band>
+		<band height="50">
+			<printWhenExpression><![CDATA[new Boolean ($F{ncConclusionPopupList} != null)]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="550" height="15" backcolor="#CCCCCC" uuid="27016034-a188-45be-b172-27292728480c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["NC Conclusion Popup"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="0" y="15" width="550" height="20" uuid="cab64f31-96f6-42ee-a7e1-c0a10af64bfb"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncConclusionPopupList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncConclusionPopupSubReport.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 	</detail>
 </jasperReport>

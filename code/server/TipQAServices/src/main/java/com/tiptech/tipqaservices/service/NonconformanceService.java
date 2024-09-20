@@ -9946,7 +9946,7 @@ public class NonconformanceService {
 
     public TipPopupRequestResponseDTO getNcConclusionPopupData(TipPopupRequestDTO request) {
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
-        if(request.getFromAuditTrail()) {
+        if(!isNull(request.getFromAuditTrail()) && request.getFromAuditTrail()) {
             List<NcConclusionPopupHist> ncConclusionPopupHistList = codeMaintenanceUtilDAO.getTipPopupData(
                     NcConclusionPopupHist.class,
                     tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
