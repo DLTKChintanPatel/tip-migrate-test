@@ -9929,6 +9929,9 @@ public class NonconformanceService {
             ncDisPopup.setDesChgReq("F");
             ncDisPopup.setLineNumber(request.getLineNumber());
             ncDisPopup.setLetterAndLine(request.getLetter() + request.getLineNumber());
+            if (request.getPopupId() == 16) {
+                ncDisPopup.setMajorMinor("MINOR");
+            }
             ncDisPopupList.add(ncDisPopup);
         }
         ncDisPopupList.stream().map(item -> {
