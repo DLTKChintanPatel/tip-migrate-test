@@ -209,6 +209,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.setScreenViewOnly(true);
         });
 
+        this.subscribeToEventQueueService(this.domain, "POP_UP_DATA_OK_CLICKED", () => {
+            this.popupDataOkclicked();
+        });
+
         if (this.stateParams.reverse) {
             this.handleReverse();
         }
@@ -644,6 +648,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     process(): void {
+        if(!this.isPopupComplete(this.ncType.frcCmpltClsPop, this.ncData.nclinesCls)) {
+            return;
+        }
         this.processClick = true;
         this.saveData().then(() => {
             let promise1 = this.loadCustomElementsDataForValidation(this.ncData.nclinesCls);
@@ -867,6 +874,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             "businessUnit":            this.userData.businessUnit,
             "loginId":                 this.userData.loginId,
             "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
+            "alreadyCheckedPopupData":    this.ncType.typeClsPopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
         };
         this.ncClosureService.processToNextNcStatus(params)
             .subscribe(data => {
@@ -2122,6 +2130,20 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         return this.ncRecord.ncStatus != 'WCL'  
         || this.objectIsNullOrEmpty(this.ncLineItem)
         || this.isStatusViewOnly ;    
+    }
+
+    popupDataOkclicked(): void {
+        if (this.ncType?.frcCmpltClsPop == 'T') {
+            let updatedNcLine = this.ncData.nclinesCls.find(
+                (ncLine) => (
+                    ncLine.ncLetter == this.domain.popupOkClickedData.letter
+                    && ncLine.lineNumber == this.ncLineItem.lineNumber
+                )
+            );
+            updatedNcLine.isLetterUpdating = "T";
+            updatedNcLine.popupComplete = 'T';
+            this.saveData();
+        }
     }
 
 }

@@ -116,7 +116,6 @@ export type TipQaUiElement = {
     multi?: boolean;
     groupNo?: number;
     stylingMode?: EditorStyle;
-    showOnlyDescInDropDown?: boolean;
     /**
      * dropdownselection can be a list of type TipQaDropDownSelectOptions
      * or
