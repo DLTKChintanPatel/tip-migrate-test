@@ -9943,7 +9943,12 @@ public class NonconformanceService {
     }
 
     public BaseDTO saveNcDisPopupData(TipPopupRequestResponseDTO request) {
-        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcDisPopupList());
+        List<NcDisPopup> ncDisPopupList = request.getNcDisPopupList();
+        for(NcDisPopup ncDisPopup: ncDisPopupList) {
+            ncDisPopup.setDateModified(dateUtils.getCurrentUTCDate());
+            ncDisPopup.setWhoModified(userInfo.getLoginId());
+            codeMaintenanceUtilDAO.saveOrUpdate(ncDisPopup);
+        }
         return new BaseDTO();
     }
 
