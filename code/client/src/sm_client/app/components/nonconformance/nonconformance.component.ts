@@ -748,6 +748,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             ...this.processReport,
             'businessUnit': this.userData.businessUnit,
             'showPurchInsteadOfDispPopup' : this.domain.showPurchInsteadOfDispPopup,
+            'showPurchInsteadOfClsPopup' : this.domain.showPurchInsteadOfClsPopup,
         };
         if (this.processReport.reportOption == "selectedCurNc") {
             params.ncsnList = [];
