@@ -45,6 +45,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { TIP_POPUP_IDS } from "../../common/enums-angular";
 
 
 interface NcSerialClosure extends NcSerialMaster {
@@ -206,6 +207,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
             // sending true so that locked record does not get unlocked
             this.setScreenViewOnly(true);
+        });
+
+        this.subscribeToEventQueueService(this.domain, "POP_UP_DATA_OK_CLICKED", () => {
+            this.popupDataOkclicked();
         });
 
         if (this.stateParams.reverse) {
@@ -658,6 +663,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.currentLetterScope.currentNumber = i;
             this.ncLineItem = this.getNCLineCls(i);
             this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
+
+            if (!this.isPopupComplete(this.ncType.frcCmpltClsPop, this.ncData.nclinesCls) && this.ncType.typeClsPopup == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
+                return false;
+            }
+
             if (this.ncType.frcCmpltClsPop == 'T' && this.ncLineItem.popupComplete == 'F' && this.ncType.typeClsPopup !== 84) {
                 this.warningMessage = this.getVariMessage("POPUP_IS_INCOMPLETE");
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -866,6 +876,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             "businessUnit":            this.userData.businessUnit,
             "loginId":                 this.userData.loginId,
             "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
+            "alreadyCheckedPopupData":    this.ncType.typeCaPopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
         };
         this.ncClosureService.processToNextNcStatus(params)
             .subscribe(data => {
@@ -2109,7 +2120,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
         }else {
             let additionalParams: PopupAdditionalParamsType = null;
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, null, additionalParams);
+            if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
+                additionalParams = {"modalWidth": "1500px"};
+            }
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, additionalParams);
         }
     }
 
@@ -2117,6 +2131,24 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         return this.ncRecord.ncStatus != 'WCL'  
         || this.objectIsNullOrEmpty(this.ncLineItem)
         || this.isStatusViewOnly ;    
+    }
+
+    popupDataOkclicked(): void {
+        if (this.isPopupRequired()) {
+            let updatedNcLine = this.ncData.nclinesCls.find(
+                (ncLine) => (
+                    ncLine.ncLetter == this.domain.popupOkClickedData.letter
+                    && ncLine.lineNumber == this.ncLineItem.lineNumber
+                )
+            );
+            updatedNcLine.isLetterUpdating = "T";
+            updatedNcLine.popupComplete = 'T';
+            this.saveData();
+        }
+    }
+
+    isPopupRequired() {
+        return (this.ncType?.frcCmpltClsPop == 'T');
     }
 
 }
