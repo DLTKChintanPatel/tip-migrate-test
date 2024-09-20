@@ -167,11 +167,28 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     populateDropDownValues() {
-        this.currentPopupInfo.elements.forEach(element => {
-            if (element.elementType.toLowerCase().includes('dropdown')) {
-                this.currentPopupData[element.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+element.dropdownselection,[]);
-            }
-        });
+        if (this.currentPopupInfo.isMultipleTab) {
+            this.currentPopupInfo.elements.forEach(element => {
+                if (element.subElements) {
+                    element.subElements.forEach(subElement => {
+                        if (subElement.subElements) {
+                            subElement.subElements.forEach(ele => {
+                                if (ele.elementType.toLowerCase().includes('dropdown')) {
+                                    this.currentPopupData[ele.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+ele.dropdownselection,[]);
+                                }
+                            })
+                        }
+                    })
+                }
+
+            });
+        } else {
+            this.currentPopupInfo.elements.forEach(element => {
+                if (element.elementType.toLowerCase().includes('dropdown')) {
+                    this.currentPopupData[element.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+element.dropdownselection,[]);
+                }
+            });
+        }
     }
 
     fetchTextFromMtsn(moduleType: string, textField: string, mtsnField: string, fromAuditTrail: boolean = false): Promise<void> {

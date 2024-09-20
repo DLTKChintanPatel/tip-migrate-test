@@ -45,6 +45,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { TIP_POPUP_IDS } from "../../common/enums-angular";
 
 
 interface NcSerialClosure extends NcSerialMaster {
@@ -2107,10 +2108,14 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.openPopup67();
         } else if (popupVal === 84) {
             this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
-        }else {
+        } else {
             let additionalParams: PopupAdditionalParamsType = null;
+            if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_1) {
+                additionalParams = {"modalWidth": "1200px"};
+                this.populateDropDownDataForNcGenericPopup1(additionalParams);
+            } 
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, null, additionalParams);
-        }
+        } 
     }
 
     isPopupViewOnly(): boolean {
