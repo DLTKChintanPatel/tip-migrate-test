@@ -168,10 +168,21 @@
                                     <input id='specInstWithDataSegments9' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isViewOnlyForSpecInstructions()"  [(ngModel)]="element.isRequired" />
                                     <label>{{vari[0].REQUIRED}}</label>
                                 </div>
+                                <!-- <div class='col-xs-12' >
+                                    <tip-grid #customDataCalcGridComponent
+                                        [gridContainer]="factoryCodeGridContainer"
+                                        [gridconfig]="factoryCodeGridConfig"
+                                        [stateGenericName]="factoryCodeGridGenericName"
+                                        [results]="factoryCodeGridData"
+                                        [gridHelper]="factoryCodeGridHelper"
+                                        [lang]= "vari[0]"
+                                        >
+                                    </tip-grid>
+                                </div> -->
                                 <div class='col-xs-12' >
                                     <tip-grid #customDataCalcGridComponent
-                                        [gridContainer]="parentScope.customDataCalcGridContainer"
-                                        [gridconfig]="parentScope.customDataCalcGridConfig"
+                                        [gridContainer]="customDataCalcGridContainer"
+                                        [gridConfig]="parentScope.customDataCalcGridConfig"
                                         [stateGenericName]="parentScope.customDataCalcGridGenericName"
                                         [results]="parentScope.customDataCalcGridData[element.elementId]"
                                         [lang]= "vari[0]"
@@ -190,7 +201,7 @@
                                 </div>
                                 <div class='col-xs-12 margin-btn-rows'>
                                     <tip-grid #timeLapseEventListGridComponent
-                                        [gridContainer]= "element.timeLapseEventListGridConainer" 
+                                        [gridContainer]= "timeLapseEventListGridConainer" 
                                         [gridConfig]= "element.timeLapseEventListGridConfig" 
                                         [results]= "element.attributes" 
                                         [stateGenericName]= "element.timeLapseEventListGenericName"
@@ -206,4 +217,18 @@
         </span>
     </span>
     <br>
+</div>
+
+<div class='col-xs-12' [hidden]="true">
+    <tip-grid #customDataCalcGridComponent
+        [gridContainer]="customDataCalcGridContainer"
+        >
+    </tip-grid>
+</div>
+
+<div class='col-xs-12 margin-btn-rows' [hidden]="true">
+    <tip-grid #timeLapseEventListGridComponent
+        [gridContainer]= "timeLapseEventListGridConainer"
+        >
+    </tip-grid>
 </div>
