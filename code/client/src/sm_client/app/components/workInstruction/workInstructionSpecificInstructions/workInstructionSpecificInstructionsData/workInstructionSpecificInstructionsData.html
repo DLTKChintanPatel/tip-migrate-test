@@ -242,6 +242,20 @@
 </div>
 </ng-template>
 
+<div class='col-xs-12' [hidden]="true">
+    <tip-grid #customDataCalcGridComponent
+        [gridContainer]="customDataCalcGridContainer"
+        >
+    </tip-grid>
+</div>
+
+<div class='col-xs-12 margin-btn-rows' [hidden]="true">
+    <tip-grid #timeLapseEventListGridComponent
+        [gridContainer]= "timeLapseEventListGridConainer"
+        >
+    </tip-grid>
+</div>
+
 <!-- Data segment find form -->
 <tip-data-segment-find-form [lang]='vari[0]' (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 <tip-asset-number-find-form [lang]='vari[0]' (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>

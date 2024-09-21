@@ -121,6 +121,8 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     tinyMceLoaded: boolean;
     tinyMceContent: string;
     tinyMceContentEdited: boolean;
+    tinymceFirstLoad: boolean;
+    tinyMceContentT: string;
     @ViewChild('visibleAttachement') visibleAttachement: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAttachment') specificInstructionAttachment: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
@@ -191,6 +193,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.tinyMceLoaded = false;
         this.tinyMceContent = '';
         this.tinyMceContentEdited = false;
+        this.tinymceFirstLoad = true;
+        this.tinyMceContentT = '';
 
         if (this.displaySpecInstHeader == null) {
             this.displaySpecInstHeader = true;
@@ -646,19 +650,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.visibleAttachmentSettings.isViewOnly = this.domain.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit);
         this.specificInstructionAttachmentSettings.isViewOnly = this.domain.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || this.specificInstructionRecord.businessUnit != this.userData.businessUnit;
         if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
-            // $('.note-editable').attr('contenteditable', "false");
-            // this.summernoteDisabled = true;
-            // $('#summernote').summernote('disable');
-            // this.enableSummerNoteFullScreenButton();
             this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
             this.tinyMceEditor.editor.nodeChanged();
         } else {
-            // $('.note-editable').attr('contenteditable', "true");
-            // $('.note-editable').on('drop', (event) => {
-            //     event.preventDefault();
-            // });
-            // $('#summernote').summernote('enable');
-            // this.summernoteDisabled = false;
             this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
             this.tinyMceEditor.editor.nodeChanged();
         }
@@ -1343,7 +1337,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         return operationTimeLapseDataList;
     }
 
-    loadElements(instruction?: any): Promise<void> {
+    async loadElements(instruction?: any): Promise<void> {
         instruction = instruction ? instruction : this.specificInstructionRecord;
         this.originalTimeLapseEvents = [];
         this.customRecordRev = null;
@@ -1356,7 +1350,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             $log.info("params: ", params);
-            return firstValueFrom(this.specificInstructionDetailsService.getAllCustomElements(params)).then(data => {
+            const data = await firstValueFrom(this.specificInstructionDetailsService.getAllCustomElements(params));//.then(data => {
                 $log.info("getAllCustomElements: ", data);
                 let message = data.message;
                 if (message) {
@@ -1406,7 +1400,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         });
                         for (var i = 0; i < data.elements.length; i++) {
                             if (data.elements[i].elementType === 'timeLapseEvent') {
-                                this.prepareTimeLapseEvent(data.elements[i], false, i);
+                                await this.prepareTimeLapseEvent(data.elements[i], false, i);
                             }
                             if (data.elements[i].elementType == "recordAsset") {
                                 this.processRecordAssetGroupInfo(data.elements[i]);
@@ -1429,8 +1423,18 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     }
                     this.buildCustomDataElements(false);
                     this.domain.cancelDataModified(this);
+                    setTimeout(() => {
+                        this.tinymceFirstLoad = true;
+                        //this.tinyMceEditor.editor.fire('blur');
+                        //this.tinyMceEditor.editor.fire('change');
+                        this.tinyMceEditor.editor.save();
+                        //this.tinymceFirstLoad = true;
+                        //this.tinyMceEditor.editor.fire('change');
+                        this.tinyMceEditor.editor.setDirty(false);
+                        this.tinyMceContentT = this.tinyMceEditor.editor.getContent();
+                    }, 100);
                 }
-            });
+            //});
         }
     }
 
@@ -1502,7 +1506,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         let parentSummernoteEditorElement = cleanInstructionEditor(this.elementRef);
         cleanTinyMCEEditor(this.tinyMceEditor);
         addElementsToEditor(parentSummernoteEditorElement, this.customDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions", this.partitionedHtmlStringsAndSpanIds.instructionStringsPartionedBySpan, this.partitionedHtmlStringsAndSpanIds.customElementSpanIds, this.tinyMceEditor.editor);
-        
         this.domain.cancelDataModified(this);
     }
 
@@ -1903,7 +1906,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         gridConfig['onEditorPreparing'] = (e) => {
             if (e.row && e.row.data) {
-                e.component.selectRowsByIndexes([ e.row.rowIndex ]);
+                //e.component.selectRowsByIndexes([ e.row.rowIndex ]);
                 if (e.row.data.finalChekbox == "F") {
                     if (e.dataField == "retrievalMethod") {
                         e.editorOptions.readOnly = false;
@@ -2031,29 +2034,28 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             {
                 "alignment": 'center',
                 "dataField": 'formula',
-                "caption":   lang["FORMULA"],
-                "minWidth":  300
+                "caption":   lang["FORMULA"]
             }
         ];
         return columns;
     }
     //marker
-    getDataSegments(gUiElementsPkList) {
+    async getDataSegments(gUiElementsPkList: any[]):  Promise<any[]>{
         if (gUiElementsPkList && gUiElementsPkList.length > 0) {
             let params = {
                 "businessUnit":        this.userData.businessUnit,
                 "customElementPkList": gUiElementsPkList
             };
-            return firstValueFrom(this.angularDataService.getCustomElementsByPkList(params).pipe(map(response => response.body ))).then(data =>{
-                let dataSegmentListGridData: any[] = [];
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    showModal("#specificInstructionDetailsWarningModal");
-                } else {
-                    dataSegmentListGridData = data.elements;
-                }
-                return dataSegmentListGridData;
-            });
+            const result = await firstValueFrom(this.angularDataService.getCustomElementsByPkList(params));
+            const data = result.body;
+            let dataSegmentListGridData: any[] = [];
+            if (data.message) {
+                this.warningMessage = data.message;
+                showModal("#specificInstructionDetailsWarningModal");
+            } else {
+                dataSegmentListGridData = data.elements;
+            }
+            return dataSegmentListGridData;
         } else {
             return Promise.resolve([]);
         }
@@ -2094,7 +2096,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         });
     }
 
-    prepareTimeLapseEvent (timeLapseEvent, isNew, index?) {
+    async prepareTimeLapseEvent (timeLapseEvent, isNew, index?) {
         timeLapseEvent.attributes = JSON.parse(timeLapseEvent.attributes);
         let dataSegments:any[] = [];
         this.timeLapseEventListData = [];
@@ -2105,7 +2107,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             gUiElementsPkList = timeLapseEvent.attributes.map(element => element.elementsPk);
         }
 
-        this.getDataSegments(gUiElementsPkList).then( data => {
+        const data = await this.getDataSegments(gUiElementsPkList);//.then( data => {
             //find segments by matching element Id
             for (var i = 0; i < timeLapseEvent.attributes.length; i++) {
                 let element = timeLapseEvent.attributes[i];
@@ -2131,7 +2133,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             }
 
             if (dataSegments.length) {
-                this.getOperationCodes().then( data => {
+                const data = await this.getOperationCodes();//.then( data => {
                     this.operationCodeCollections = data;
 
                     if (this.currentInstOperation) {
@@ -2154,14 +2156,14 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                             let idx = this.customDataCaptureView.indexOf(existingSameTimeLapseElment);
                             this.customDataCaptureView.splice(idx, 1, timeLapseEvent);
                         }
-
+                        this.prepareTimeLapseGridConfig(timeLapseEvent);
                         this.prepareElementToDisplay( timeLapseEvent );
                         this.createHtml(timeLapseEvent);
                         this.isDataModified = true;
                         //this.customDataCaptureView.push( timeLapseEvent );
-                        this.prepareTimeLapseGridConfig(timeLapseEvent);
+                        
                     } else {
-                        this.getOperationTimeLapseData(this.specificInstructionRecord.goperationPk, timeLapseEvent.guiElementsPk, this.specificInstructionRecord.snSpecInstructionsPk).then(data=>{
+                        const data = await this.getOperationTimeLapseData(this.specificInstructionRecord.goperationPk, timeLapseEvent.guiElementsPk, this.specificInstructionRecord.snSpecInstructionsPk);//.then(data=>{
                             let attributes = timeLapseEvent.attributes;
 
                             data.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
@@ -2186,11 +2188,11 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                                 }
                             }
                             this.prepareTimeLapseGridConfig(timeLapseEvent);
-                        });
+                        //});
                     }
-                });
+                //});
             }
-        });
+        //});
     }
     //marker
     getOperationTimeLapseData(gOperationPk, gUiElementPk, specInstPk) {
@@ -2638,25 +2640,32 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
               ],
             toolbar: 'styles | bold italic underline strikethrough subscript superscript | fontsize | forecolor | alignleft aligncenter alignright alignjustify | ' +
                 'bullist numlist outdent indent | link image media fullscreen',
-            auto_focus: false,
             setup: (editor) => {
                 editor.on('change', (event) => {
-                    if (this.tinyMceContentEdited) {
-                        this.removeDuplicateCustomElement();
+                    let cc = this.tinyMceEditor.editor.getContent();
+                    console.log('a: ',cc);
+                    console.log('a: ',this.tinyMceContentT);
+                    if (this.tinymceFirstLoad) {
+                       this.tinymceFirstLoad = false;
                     } else {
-                        let editorContent = this.tinyMceEditor.editor.getContent();
-                        if (this.tinyMceContent != editorContent) {
-                            this.updateSpecificInstructionText();
-                            this.removeDuplicateCustomElement();
-                            this.tinyMceContentEdited = true;
-                        }
+                        this.updateSpecificInstructionText();
+                        this.removeDuplicateCustomElement();
                     }
+                    // if (this.tinyMceContentEdited) {
+                    //     this.removeDuplicateCustomElement();
+                    // } else {
+                    //     let editorContent = this.tinyMceEditor.editor.getContent();
+                    //     if (this.tinyMceContent != editorContent) {
+                    //         this.updateSpecificInstructionText();
+                    //         this.removeDuplicateCustomElement();
+                    //         this.tinyMceContentEdited = true;
+                    //     }
+                    // }
                 });
                 editor.on('click', (event) => {
                     if (event.target.type === 'checkbox') {
                         setTimeout(() => {
                             const checkboxElement = event.target;
-                            console.log('Clicked element:', checkboxElement);
 
                             checkboxElement.checked = !checkboxElement.checked;
                             checkboxElement.dispatchEvent(new Event('change'));

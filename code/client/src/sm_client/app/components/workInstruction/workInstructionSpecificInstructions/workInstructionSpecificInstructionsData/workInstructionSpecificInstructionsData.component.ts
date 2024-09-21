@@ -87,6 +87,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     specificInstructionAuditListHelper: GridHelper;
     opCodeCustomDataCalcGridHelper: GridHelper;
     customDataCalcGridGenericName: string;
+    timeLapseEventListGridConainer: string;
     specificInstructionAuditTrailListGridConfig: any;
     partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds;
     tinyMceDisabled: boolean;
@@ -246,6 +247,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     ngAfterViewInit(): void{
+        this.timeLapseEventListGridConainer = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;
         this.specificInstructionAuditListHelper = new GridHelper(this.angularDataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
         this.opCodeCustomDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent.getGridInstance());
         this.initializeCustomVariable();
@@ -419,7 +421,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         //set custom data
         if ((this.domain.workInstructions.specificInstructionsHeaderText && this.domain.workInstructions.specificInstructionsHeaderText != null) || this.domain.workInstructions.recordEdited) {
             if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
-                this.loadElements();
+                await this.loadElements();
                 let self = this;
                 setTimeout(() => {
                     if (!this.checkEditOrDeleteSpecificInstruction(self)) {
@@ -540,7 +542,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         return operationTimeLapseDataList;
     }
 
-    loadElements () {
+    async loadElements () {
         this.originalTimeLapseEvents = [];
         this.customRecordRev = null;
         let params = {
@@ -551,8 +553,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             $log.info("params: ", params);
-            this.angularDataService.getAllCustomElements(params).pipe(map(response => response.body)).subscribe(data => {
-                $log.info("getAllCustomElements: ", data);
+            const result = await firstValueFrom(this.angularDataService.getAllCustomElements(params));//.pipe(map(response => response.body)).subscribe(data => {
+            const data = result.body;    
+            $log.info("getAllCustomElements: ", data);
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -598,7 +601,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                         });
                         for (var i = 0; i < data.elements.length; i++) {
                             if (data.elements[i].elementType === 'timeLapseEvent') {
-                                this.prepareTimeLapseEvent(data.elements[i], false);
+                                await this.prepareTimeLapseEvent(data.elements[i], false);
                             }
                             if (data.elements[i].elementType == "recordAsset") {
                                 this.processRecordAssetGroupInfo(data.elements[i]);
@@ -618,7 +621,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     }
                     this.buildCustomDataElements(false);
                 }
-            });
+            //});
         }
     }
 
@@ -811,21 +814,21 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         }
     }
 
-    getDataSegments() {
+    async getDataSegments() {
         let params = {
             "businessUnit": this.userData.businessUnit,
         };
 
-        return firstValueFrom(this.angularDataService.findCustomElement(params)).then(data =>{
-            let dataSegmentListGridData = [];
-            if (data.message) {
-                this.warningMessage = data.message;
-                showModal('#specificInstructionDetailsWarningModal');
-            } else {
-                dataSegmentListGridData = data.customElements;
-            }
-            return dataSegmentListGridData;
-        });
+        const data = await firstValueFrom(this.angularDataService.findCustomElement(params));//.then(data =>{
+        let dataSegmentListGridData = [];
+        if (data.message) {
+            this.warningMessage = data.message;
+            showModal('#specificInstructionDetailsWarningModal');
+        } else {
+            dataSegmentListGridData = data.customElements;
+        }
+        return dataSegmentListGridData;
+        //});
     }
 
     getOperationCodes() {
@@ -858,13 +861,13 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         });
     }
 
-    prepareTimeLapseEvent (timeLapseEvent, isNew) {
+    async prepareTimeLapseEvent (timeLapseEvent, isNew) {
         timeLapseEvent.attributes = JSON.parse(timeLapseEvent.attributes);
         let dataSegments: any = [];
         this.timeLapseEventListData = [];
         //this.operationCodes = [];
 
-        this.getDataSegments().then( data => {
+        const data = await this.getDataSegments();//.then( data => {
             //find segments by matching element Id
             for (var i = 0; i < timeLapseEvent.attributes.length; i++) {
                 let element = timeLapseEvent.attributes[i];
@@ -890,7 +893,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             }
 
             if (dataSegments.length) {
-                this.getOperationCodes().then( data => {
+                const data = await this.getOperationCodes();//.then( data => {
                     this.operationCodeCollections = data;
                     if (this.currentInstOperation) {
                         this.domain.workInstructions.selectedOperationStep.goperationPk = this.currentInstOperation.goperationPk;
@@ -904,14 +907,14 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     timeLapseEvent.attributes = dataSegments;
                     timeLapseEvent.id = timeLapseEvent.elementId;
                     if ( isNew ) {
+                        this.prepareTimeLapseGridConfig(timeLapseEvent);
                         this.prepareElementToDisplay( timeLapseEvent );
                         this.createHtml(timeLapseEvent);
                         this.isDataModified = true;
                         //this.customDataCaptureView.push( timeLapseEvent );
-                        this.prepareTimeLapseGridConfig(timeLapseEvent);
                     } else {
-                        this.getOperationTimeLapseData(this.domain.workInstructions.selectedOperationStep.goperationPk, timeLapseEvent.guiElementsPk,
-                            this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk).then(data=>{
+                        const data = await this.getOperationTimeLapseData(this.domain.workInstructions.selectedOperationStep.goperationPk, timeLapseEvent.guiElementsPk,
+                            this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk);//.then(data=>{
                             let attributes = timeLapseEvent.attributes;
 
                             data.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
@@ -936,11 +939,11 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                                 }
                             }
                             this.prepareTimeLapseGridConfig(timeLapseEvent);
-                        });
+                        //});
                     }
-                });
+                //});
             }
-        });
+        //});
     }
 
     getOperationTimeLapseData(gOperationPk, gUiElementPk, specInstPk) {
@@ -1649,8 +1652,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     getCustomDataCalcGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer);
         gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
+        // gridConfig.columnAutoWidth = true;
+        // gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] = {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'false'
@@ -1673,9 +1676,11 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "allowSearch": false
         };
 
-        gridConfig['selection'] = { "mode": 'single' };
+        gridConfig.allowColumnReordering = false;
 
-        gridConfig['editing'] =  { "mode": 'cell' };
+        // gridConfig['selection'] = { "mode": 'single' };
+
+        // gridConfig['editing'] =  { "mode": 'cell' };
 
         gridConfig.onContentReady = ( e ) => {
             this.customDataCalcGridInstance = e.component;
@@ -1683,7 +1688,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
         gridConfig['onEditorPreparing'] = (e) => {
             if (e.row && e.row.data) {
-                e.component.selectRowsByIndexes([ e.row.rowIndex ]);
+                //e.component.selectRowsByIndexes([ e.row.rowIndex ]);
                 if (e.row.data.finalChekbox == "F") {
                     if (e.dataField == "retrievalMethod") {
                         e.editorOptions.readOnly = false;
@@ -1787,8 +1792,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             {
                 "alignment": 'center',
                 "dataField": 'formula',
-                "caption":   lang.FORMULA,
-                "minWidth":  300
+                "caption":   lang.FORMULA
             }
         ];
         return columns;
@@ -2311,29 +2315,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             toolbar: 'styles | bold italic underline strikethrough subscript superscript | fontsize | forecolor | alignleft aligncenter alignright alignjustify | ' +
                 'bullist numlist outdent indent | link image media fullscreen',
             readonly: 1,
-            setup: (editor) => {
-                editor.on('change', () => {
-                    this.updateSpecificInstructionText();
-                    this.removeDuplicateCustomElement();
-                });
-                editor.on('click', function(e) {
-                    if (e.target.type === 'checkbox') {
-                        setTimeout(() => {
-                            const checkboxElement = e.target;
-                            console.log('Clicked element:', checkboxElement);
-
-                            checkboxElement.checked = !checkboxElement.checked;
-                            checkboxElement.dispatchEvent(new Event('change')); 
-                        }, 300)
-                    }
-                });
-                // editor.on('focus', (editor) => {
-                //     console.log('Editor focused!');
-                //     if (editor.getContent() === '') {
-                //         editor.setContent(''); // This ensures no <p> tag is added
-                //     }
-                // });
-            },
             init_instance_callback: (editor) => {
                 this.tinyMceLoaded = true;
             },
