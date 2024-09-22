@@ -10059,6 +10059,10 @@ public class NonconformanceService {
             ncPdPopup.setNcsn(request.getModuleSn());
             ncPdPopupList.add(ncPdPopup);
         }
+        ncPdPopupList.stream().map(ncPdPopup -> {
+            ncPdPopup.setLetterAndLine(ncPdPopup.getNcLetter()+ncPdPopup.getLineNumber());
+            return ncPdPopup;
+        }).collect(Collectors.toList());
         response.setNcPdPopupList(ncPdPopupList);
         return response;
     }

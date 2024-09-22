@@ -1587,6 +1587,7 @@ public class NonconformanceReportService {
                                  ncType.getTypePurchPopup(),
                                  letter
                          );
+                         letter.setPopupId(ncType.getTypePurchPopup());
                      }
                  }
              }
@@ -1748,10 +1749,9 @@ public class NonconformanceReportService {
              }
              }
 
-             if( showPurchInsteadOfClsPopup && includePopupInformation && (ncType.getTypeDisPopup() != null && ncType.getTypeClsPopup() == 23)){
-                 List<NcPdPopup> ncPdPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeClsPopup()
+             if( showPurchInsteadOfClsPopup && includePopupInformation && (ncType.getTypePurchPopup() != null && ncType.getTypePurchPopup() == 23)){
+                 List<NcPdPopup> ncPdPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePurchPopup()
                          ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true, nclineCls.getLineNumber())).getNcPdPopupList();
-
                  letter.setNcPdPopups(ncPdPopupList);
              }
 
