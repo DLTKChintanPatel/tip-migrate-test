@@ -35,6 +35,8 @@ public class NcPdPopup extends DomainBase  {
     private String suplrAddress3;
     private String suplrAddress4;
 
+    private String letterAndLine;
+
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -209,5 +211,13 @@ public class NcPdPopup extends DomainBase  {
 
     public void setSuplrAddress4(String suplrAddress4) {
         this.suplrAddress4 = suplrAddress4;
+    }
+
+    public String getLetterAndLine() {
+        return letterAndLine;
+    }
+
+    public void setLetterAndLine(String letterAndLine) {
+        this.letterAndLine = letterAndLine;
     }
 }

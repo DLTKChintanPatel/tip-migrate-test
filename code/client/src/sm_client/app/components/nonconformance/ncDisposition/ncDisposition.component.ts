@@ -6447,6 +6447,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.domain.showPurchInsteadOfDispPopup = true;
                 }else if(response == this.enums.MESSAGE_DIALOG_BOX.NO){
                     this.openPopupView(popupVal);
+                    this.domain.showPurchInsteadOfDispPopup = false;
                 }
             });
         }else{
