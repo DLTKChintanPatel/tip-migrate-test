@@ -5865,6 +5865,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     isPopupDetailsDisabled(): boolean {
         return !this.ncType?.typePrePopup || this.isFromNcUIConfig 
             || (this.isPopup75ModalReadOnly && this.ncType?.typePrePopup === 75) 
-            || this.ncRecord?.ncStatus == 'VD' || !this.domain.relatedNcTypeAllowsEdit || !this.ncLineItem || !this.ncLineItem?.ncLetter
+            || !this.domain.relatedNcTypeAllowsEdit || !this.ncLineItem || !this.ncLineItem?.ncLetter;
     }
 }
