@@ -1,5 +1,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
+import java.math.BigDecimal;
+
 public class NcGenericPop5 extends DomainBase {
     private long ncGenericPop5Pk;
     private String activity;
@@ -14,7 +16,7 @@ public class NcGenericPop5 extends DomainBase {
     private String ncLetter;
     private long ncLetterOrd;
     private long ncsn;
-    private long qtyRequired;
+    private BigDecimal qtyRequired;
     private String referenceDesig;
     private String temperature;
     private String testType;
@@ -123,11 +125,11 @@ public class NcGenericPop5 extends DomainBase {
         this.ncsn = ncsn;
     }
 
-    public long getQtyRequired() {
+    public BigDecimal getQtyRequired() {
         return qtyRequired;
     }
 
-    public void setQtyRequired(long qtyRequired) {
+    public void setQtyRequired(BigDecimal qtyRequired) {
         this.qtyRequired = qtyRequired;
     }
 
