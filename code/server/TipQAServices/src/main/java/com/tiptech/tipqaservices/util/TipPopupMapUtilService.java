@@ -32,7 +32,7 @@ public class TipPopupMapUtilService {
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue(), nonconformanceService::getNcConclusionPopupData);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_1.getValue(), nonconformanceService::getNcDisPopupData);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_2.getValue(), nonconformanceService::getNcDisPopupData);
-        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CONC_PROD_PERMIT_POPUP.getValue(), nonconformanceService::getNcClsPopupData);
+        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CONC_PROD_PERMIT_POPUP.getValue(), nonconformanceService::getNcConcProdPermitPopupData);
         // Add more Tip popup data fetch function map entries as needed.
         return tipPopupDataFetchFunctionMap;
     }
@@ -49,7 +49,7 @@ public class TipPopupMapUtilService {
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue(), nonconformanceService::saveNcConclusionPopupData);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_1.getValue(), nonconformanceService::saveNcDisPopupData);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_2.getValue(), nonconformanceService::saveNcDisPopupData);
-        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CONC_PROD_PERMIT_POPUP.getValue(), nonconformanceService::saveNcClsPopupData);
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CONC_PROD_PERMIT_POPUP.getValue(), nonconformanceService::saveNcConcProdPermitPopupData);
         // Add more Tip popup data save function map entries as needed.
         return tipPopupDataSaveFunctionMap;
     }
@@ -71,8 +71,6 @@ public class TipPopupMapUtilService {
         String[] menuAccessKeyListForNcPopup = {"NCtsCreatePreNew349","NCtsCreatePreSupRvw349","NCtsCreatePrePredis349", "NCfrmNcProcess65"};
         String[] menuAccessKeyListForNcDisPopup = {"NCtsDisposition349", "NCfrmNcProcess65"};
         String[] menuAccessKeyListForNcConclusionPopup = {"NCfrmNcProcess65", "NCtsCauseCorrect349", "NCtsDisposition349", "NCtsClosure349"};
-
-        String[] menuAccessKeyListForNcPopup = {"NCtsCreatePreNew349","NCtsCreatePreSupRvw349","NCtsCreatePrePredis349", "NCfrmNcProcess65"};
         String[] menuAccessKeyListForNcClsPopup = {"NCfrmNcProcess65", "NCtsClosure349"};
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), menuAccessKeyListForNcCaPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue(), menuAccessKeyListForNcPopup);

@@ -57,7 +57,6 @@ import com.tiptech.tipqadatamodel.domain.NcCostPopup;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
 import com.tiptech.tipqadatamodel.domain.NcDisPopup;
 import com.tiptech.tipqadatamodel.domain.NcHoldRel;
-import com.tiptech.tipqadatamodel.domain.NcPopup;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
@@ -173,7 +172,6 @@ import java.util.GregorianCalendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
 
@@ -1734,13 +1732,13 @@ public class NonconformanceReportService {
 
              if (shouldIncludeNcClsReport) {
                  List<NcClsPopup> ncClsPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CONC_PROD_PERMIT_POPUP.getValue()
-                         ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true)).getNcClsPopupList();
+                         ,ncRecord.getNcsn(), nclineCls.getNcLetter(), true)).getNcConcProdPemitPopupList();
                  List<NcConProdPopupPrintReportDTO> ncConProdPopupPrintReportList = new ArrayList<>();
                  for (NcClsPopup ncClsPopup : ncClsPopupList) {
                      NcConProdPopupPrintReportDTO ncConProdPopupPrint = new NcConProdPopupPrintReportDTO();
                      ncConProdPopupPrint.setInsp(ncClsPopup.getInsp());
                      ncConProdPopupPrint.setInspDate(formatDateToString(dateUtils.convertToBuTimeZone(ncClsPopup.getInspDate(), buTimeZoneId)));
-                     ncConProdPopupPrint.setLineNumber(closureLetter);
+                     ncConProdPopupPrint.setNcLetterAndLineNumber(ncClsPopup.getNcLetterAndLineNumber());
                      ncConProdPopupPrintReportList.add(ncConProdPopupPrint);
                  }
                  if(ListUtils.isListNullOrEmpty(ncConProdPopupPrintReportList)) {
