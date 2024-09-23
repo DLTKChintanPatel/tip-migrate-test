@@ -186,8 +186,10 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                 } else if(typePopup == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                     this.populateDropdownDataForNcConclusionPop(additionalParams);
                     additionalParams.modalWidth = "1150px";
+                } else if (typePopup == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
+                    additionalParams.modalWidth = "1500px";
                 }
-                params.additionalParams = additionalParams;
+                params.additionalParams = additionalParams;   
                 element.openTipPopup(params);
              });
         }
