@@ -10060,13 +10060,9 @@ public class NonconformanceService {
             ncGenericPop6List.add(ncGenericPop6);
         }
 
-        ncGenericPop6List.stream().map(item -> {
-            return item;
-        }).collect(Collectors.toList());
-
         for(NcGenericPop6 ncGenericPop6: ncGenericPop6List) {
             MemoRequestDTO memoReq = new MemoRequestDTO();
-            MemoResponseDTO memo = new MemoResponseDTO();
+            MemoResponseDTO memo;
 
             if(!isNull(ncGenericPop6.getCharasticMtsn())){
                 memoReq = new MemoRequestDTO();

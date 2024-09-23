@@ -2126,7 +2126,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 || !this.domain.userHasEditAccess 
                 || this.isFromNcUIConfig 
                 || !this.domain.relatedNcTypeAllowsEdit 
-                ||  (this.ncRecord?.ncStatus != 'CLS' && this.ncRecord?.ncStatus != 'VD' && this.isStatusViewOnly);
+                || (this.ncRecord?.ncStatus != 'CLS' && this.ncRecord?.ncStatus != 'VD' && this.isStatusViewOnly);
     }
 
 }
