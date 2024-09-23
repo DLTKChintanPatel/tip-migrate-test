@@ -66,4 +66,5 @@ export interface SiteDetailsResultDTO extends BaseDTO {
     bypassFaiRepair?: string;
     isOnlySiteCode?: boolean;
     listHasAddress?: boolean;
+    vname2?: string;
 }

@@ -104,6 +104,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     relationNewRecord: boolean;
     stateInfoService: StateInfoService;
     mslLevelArray: TipQaDropDownSelectOptions[] = this.getMslLevelObjectArray();
+    partTypeArray: TipQaDropDownSelectOptions[] = this.getPartTypeObjectArray();
 
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsGeneralView: TipUiSortableOptions;
@@ -549,6 +550,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             "lockCustomerReportable": "F",
             "lockSoftwareRequired": "F",
             "lockSoftwareType": "F",
+            "lockPartType": "F",
         };
     }
 
@@ -749,6 +751,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.itemMasterRecord.temperatureControlledItem = "F";
         this.itemMasterRecord.treatInventoryAsSingleItem = "F";
         this.itemMasterRecord.storageLifeDays = 0;
+        this.itemMasterRecord.partType = "";
         this.setSerialNumberUniquess();
         this.updateHeaderInfo(this.itemMasterRecord);
         this.dataChanged();
@@ -1148,6 +1151,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.setElementState("customerReportable", this.uiConfig.lockCustomerReportable, "O", "F");
         this.setElementState("softwareRequired", this.uiConfig.lockSoftwareRequired, "O", "F");
         this.setElementState("softwareType", this.uiConfig.lockSoftwareType, "O", "F");
+        this.setElementState("partType", this.uiConfig.lockPartType, "O", "F");
 
         this.setElementState("durationOnlyLabel", "F", "O", "F");
         this.setElementState("traceByLabel", "F", "O", "F");
@@ -1233,7 +1237,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.uiConfig.lockCustomerReportable = this.lookUpUIElementById.get("customerReportable").isLocked ? "T" : "F";
         this.uiConfig.lockSoftwareRequired = this.lookUpUIElementById.get("softwareRequired").isLocked ? "T" : "F";
         this.uiConfig.lockSoftwareType = this.lookUpUIElementById.get("softwareType").isLocked ? "T" : "F";
-
+        this.uiConfig.lockPartType = this.lookUpUIElementById.get("partType").isLocked ? "T" : "F";
         this.itemmasteruiconfigdomain.dispatchEvent('ITEM_MASTER_UI_CONFIG_EDITED');
     }
 
@@ -1755,6 +1759,24 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST"
+            },
+            {
+                "id": "partType",
+                "elementType": "dropdown",
+                "displayLabelID": "AS9102_PART_TYPE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.itemMasterRecord,
+                "bindValue": "partType",
+                "ngChangeEvent": this.dataChanged.bind(this),
+                "dropdownselection": this.partTypeArray,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "AS9102_PART_TYPE"
             },
         ];
         this.durationView = [{

@@ -226,6 +226,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     clearQuery() {
         this.domain.containerOpened = undefined;
+        this.domain.addCol.showLine.val = true;
     }
 
     updateDateGridColumns() {

@@ -88,6 +88,12 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     saveRecord () {
         if ( this.domain.record ) {
             this.domain.record.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.record.instText );
+            if (this.domain.record.planCode == '1916' && !lodash.size(this.domain.record.inspectionLevel)) {
+                this.showMessageBox("ENTER_INSPECTION_LEVEL", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.doFocus('inspectionLevel');
+                });
+                return;
+            }
             if ( !this.domain.record.critCode || this.domain.record.critCode.trim() == '' ) {
                 let warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -471,6 +477,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                 });
             } else {
                 this.domain.isCritCreated = true;
+                hideModal('#copyWizardModal');
             }
         });
     }

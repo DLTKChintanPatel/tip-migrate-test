@@ -137,7 +137,7 @@ import com.tiptech.tipqaservices.service.CorrectiveActionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -154,15 +154,15 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
@@ -361,7 +361,9 @@ public class CorrectiveActionController {
     CaTypesResponseDTO getCATypesToGenerateCAFromAM(@RequestBody BaseRequestDTO req) {
         CaTypesResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"SPCfrmSpcPastResults302"};
+        String[] menuAccessMapValues = {"SPCfrmSpcPastResults302", "CMfrmCmProcess1130", "CHfrmChProcess502","CHtsProduct503",
+                                        "CHtsComplaint503", "CHtsEvaluation503", "CHtsCause503", "CHtsApprovals503", "CHtsClosure503",
+                                         "FMEfrmFmeProcess", "NCfrmNcProcess65", "RSKfrmRskProcess1114"};
 
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {

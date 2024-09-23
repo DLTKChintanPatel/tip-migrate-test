@@ -33,6 +33,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -87,7 +88,10 @@ public class GTaskPlanTemplateService {
         if (!gTaskPlanTemplateUpperList.isEmpty()) {
             for (GTaskPlanTemplateUpper gTaskPlanTemplateUpper : gTaskPlanTemplateUpperList) {
                 GTaskPlanTemplateDTO temp = new GTaskPlanTemplateDTO();
-                List<GTaskPlanTemplateLowerDetailsDTO> taskPlanLowerList = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerList(gTaskPlanTemplateUpper.getTemplateULSN(), businessUnitList);
+                List<GTaskPlanTemplateLowerDetailsDTO> taskPlanLowerList = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerList(
+                        gTaskPlanTemplateUpper.getTemplateULSN(),
+                        Collections.singletonList(gTaskPlanTemplateUpper.getBusinessUnit())
+                );
                 temp.setGTaskPlanTemplateUpper(gTaskPlanTemplateUpper);
                 temp.setGTaskPlanTemplateLower(taskPlanLowerList);
                 taskPlanTemplateDtoList.add(temp);

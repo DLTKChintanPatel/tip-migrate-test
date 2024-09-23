@@ -138,6 +138,7 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     headerToolNum: string;
     commentAttachment: TipAttachmentBarComponent;
     toolLimitationAttachment: TipAttachmentBarComponent;
+    topicSubscribers: any[] = [];
 
     constructor() {
         super();   

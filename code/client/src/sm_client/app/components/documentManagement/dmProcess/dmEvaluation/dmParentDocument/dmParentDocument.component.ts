@@ -909,9 +909,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     recordEdited(): void {
         this.domain.saveDataDisable = false;
         //Lock the record
-        if (this.domain.lockedDmsn != this.domain.dmData.dmRecord.dmsn) {
-            super.lockDm(this.domain.dmData.dmRecord.dmsn);
-        }
+        super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
     }
 
     cancelChanges(): void {

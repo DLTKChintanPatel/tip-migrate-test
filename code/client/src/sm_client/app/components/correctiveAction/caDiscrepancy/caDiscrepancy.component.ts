@@ -183,10 +183,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			this.saveData();
 		});
 
-		this.subscribeToEventQueueService(this.domain, "CA_RECORD_PROCESS", (assignTo ) => {
-			if (assignTo && typeof assignTo === 'string') {
-				console.log("child", assignTo);
-				this.process(assignTo);
+		this.subscribeToEventQueueService(this.domain, "CA_RECORD_PROCESS", (assignTo) => {
+			if (assignTo?.payload?.assignTo && typeof assignTo.payload.assignTo === 'string') {
+				this.process(assignTo.payload.assignTo);
 			} else {
 				this.process();
 			}
@@ -535,7 +534,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 								}
 							} else {
 								if (this.notificationService) {
-									this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+									this.manageSubscription("CA" + this.caRecord.casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 								}
 							}
 						}
@@ -1653,10 +1652,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	dataModified(): void {
 		this.domain.setIsCaUpdating(true);
-		//Lock the record
-		if (this.domain.lockedSn != this.caRecord.casn) {
-			super.lockCa(this.caRecord.casn);
-		}
+		this.lockCaRecord(this.caRecord.casn);
 	}
 
 	/** Save UI layout configuration into the database */

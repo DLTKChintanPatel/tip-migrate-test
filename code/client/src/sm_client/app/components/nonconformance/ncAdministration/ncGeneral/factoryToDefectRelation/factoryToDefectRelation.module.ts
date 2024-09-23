@@ -27,7 +27,7 @@ import { FormsModule } from "@angular/forms";
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ FactoryToDefectRelation ],
-  entryComponents: []
+  
 })
 class FactoryToDefectRelationModule { }
 

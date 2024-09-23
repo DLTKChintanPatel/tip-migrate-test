@@ -142,7 +142,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.ncLineItem.isTaskPlanEnable = false;
         this.isFromNcUIConfig = false;
         this.screenPerm = this.userData.menuAccessMap.NCtsClosure349 && this.userData.menuAccessMap.NCtsClosure349.accessType == 'E';
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.ncData = {};
 		this.ncRecord = {};
         this.ncType = {};
@@ -437,7 +437,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "NC_DESC"
+                "helpdoc_key":             "NC_DESC",
+                "width":                   "col-xs-12 col-sm-6 col-md-6 col-lg-6",
+                "stylingMode":             "filled"
             }
         ];
         this.popupView = [
@@ -1213,7 +1215,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
-                                this.manageSubscriptionForNC("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                             }
                         }
                     });
@@ -1265,9 +1267,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (!listNullOrEmpty(data.contactList)) {
-                        this.defaultContacts[0] = data.contactList[0];
+                        this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.defaultContacts[1] = data.contactList[1];
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }
@@ -1354,7 +1356,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         gridConfig.columns = this.ncClosureService.getTraceGridColumns(this.vari[0]);
         gridConfig.height = 400;
         gridConfig.scrolling = {
-            "mode": 'infinte'
+            "mode": 'infinite'
         };
         gridConfig.selection = {
             "mode": 'multiple',
@@ -1385,7 +1387,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         gridConfig.columns = this.ncClosureService.getAssignGridColumns(this.vari[0]);
         gridConfig.height = 400;
         gridConfig.scrolling = {
-            "mode": 'infinte'
+            "mode": 'infinite'
         };
         gridConfig.selection = {
             "mode": 'multiple',

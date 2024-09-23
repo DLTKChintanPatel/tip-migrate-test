@@ -21,13 +21,11 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { DmChildDocsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmChildDocsRequestDTO.model';
 import { DmChildDocs } from 'src/sm_client/app/common/dataservice/domain/dmChildDocs.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { DmDocument } from 'src/sm_client/app/common/dataservice/domain/dmDocument.model';
 import { TipAuditTrailComponent } from 'src/sm_client/app/components/tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { DmDocumentManagementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model';
-import { copyProperties } from 'src/sm_client/app/utils/objectUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { Observable } from 'rxjs';
+import { copyProperties, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { map } from 'rxjs/operators';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     selector: 'dm-associated-child-document',
@@ -80,6 +78,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         this.domain.relationDataEdited = false;
         this.todayDate = new Date();
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
+        this.updateParentDocument();
         this.setEditingAccess();
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
@@ -88,7 +87,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.selectedRecordChanged();
         });
         this.subscribeToEventQueueService(this.domain, "DM_SAVE_CHANGES", () => {
             this.saveData();
@@ -113,9 +112,18 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         super.onDestroy();
     }
 
+    selectedRecordChanged(): void {
+        this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+        this.updateParentDocument();
+    }
+
+    updateParentDocument(): void {
+        this.parentDocument = this.domain.dmData.dmRecord.parentDocument;
+    }
+
     dataUpdated(): void {
         this.domain.saveDataDisable = false;
-        this.parentDocument = this.domain.dmData.dmRecord.parentDocument;
+        this.updateParentDocument();
     }
 
     setEditingAccess(): void {
@@ -189,16 +197,14 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
 
         gridConfig.onRowUpdating = (e) => {
             $log.info('onRowUpdating', e);
-            e.cancel = new Promise((resolve) => {
-                if ( ( e.oldData.childDmsn != e.newData.childDmsn ) && e.newData.childDmsn ) {
-                    this.getDmDocument(e.newData.childDmsn).subscribe(docTitle => {
-                        e.key.childTitile = docTitle;
-                        resolve();
-                    });
-                } else {
-                    resolve();
-                }
-            });
+            if ( ( e.oldData.childDmsn != e.newData.childDmsn ) && e.newData.childDmsn ) {
+                e.cancel = firstValueFrom(this.getDmDocument(e.newData.childDmsn)).then(docTitle => {
+                    e.key.childTitile = docTitle;
+                    return Promise.resolve(false);
+                }).catch(() => Promise.resolve(true));
+            } else {
+                e.cancel = Promise.resolve(false);
+            }
         };
 
         return gridConfig;
@@ -268,6 +274,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         }
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
+        this.updateParentDocument();
     }
 
     saveRelationChanges(): void {
@@ -448,5 +455,9 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
             "businessUnit": this.userData.businessUnit
         };
         return this.relationService.getDmDocument(params).pipe(map(data => data.docTitle));
+    }
+
+    disableAddRelation(): boolean {
+        return this.domain.relationDataEdited || this.relationIsScreenReadOnly || this.parentDocument == 'F' || isNullOrUndefined(this.parentDocument);
     }
 }

@@ -528,7 +528,8 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         const params: DbConnectionRequestDTO = {
             "dbConnUrl":      this.queryData.dbConnUrl,
             "schemaName":     this.queryData.schemaName,
-            "schemaPassword": this.queryData.schemaPassword
+            "schemaPassword": this.queryData.schemaPassword,
+            "dbType":         this.queryData.interfaceDbType
         };
 
         this.businessUnitGeneralInterfaceService.testDbConnection(params).subscribe(data => {
@@ -580,14 +581,12 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     getIpTypeCodeList() {
         this.businessUnitGeneralInterfaceService.getIPTypeList().subscribe(data => {
+            this.ipTypeCodeList = [''];
             if (data.types) {
-                this.ipTypeCodeList = [];
                 this.ipTypeCodeResults = data.types;
                 for (var i = 0; i < this.ipTypeCodeResults.length; i++) {
                     this.ipTypeCodeList.push(this.ipTypeCodeResults[i].typeCode);
                 }
-            } else {
-                this.ipTypeCodeList = [];
             }
         });
     }

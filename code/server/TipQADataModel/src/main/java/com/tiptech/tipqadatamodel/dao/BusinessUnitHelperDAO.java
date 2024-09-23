@@ -65,7 +65,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         try{
             if(!isNullorEmpty(lData)){
                 //Blob blob = new javax.sql.rowset.serial.SerialBlob(lData);
-                Blob blob = org.hibernate.Hibernate.getLobCreator(session).createBlob(lData.getBytes(Charset.forName("UTF-8")));
+                Blob blob = session.getLobHelper().createBlob(lData.getBytes(Charset.forName("UTF-8")));
                 businessUnitObj.setReportHeaderImage(blob);
             }
             if(businessUnitObj.getNcTransType() == null || businessUnitObj.getNcTransType().isEmpty()) {
@@ -2276,7 +2276,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
     
     private GAgents getAgentSettings(Session session, String businessUnit, String serviceType, String interfaceType, String agentType){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * FROM G_AGENTS WHERE BUSINESS_UNIT = :businessUnit AND SERVICE_TYPE = :serviceType \n" +
+        sql.append(" SELECT G_AGENTS.* FROM G_AGENTS WHERE BUSINESS_UNIT = :businessUnit AND SERVICE_TYPE = :serviceType \n" +
                     "AND INTERFACE_TYPE = :interfaceType and AGENT_TYPE = :agentType");          
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
@@ -2290,7 +2290,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
     
     private GAgentServers getAgentServer(Session session, String serverName){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * FROM G_AGENT_SERVERS WHERE AGENT_SERVER = :serverName ");          
+        sql.append(" SELECT G_AGENT_SERVERS.* FROM G_AGENT_SERVERS WHERE AGENT_SERVER = :serverName ");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("serverName", serverName);
         query.addEntity(GAgentServers.class);
@@ -2566,13 +2566,14 @@ public class BusinessUnitHelperDAO extends BaseDAO{
                 "DATE_MODIFIED, APPLIES_TO_IDN, APPLIES_TO_DIS, APPLIES_TO_WCA, APPLIES_TO_WPD, APPLIES_TO_WD, APPLIES_TO_WCL, \n" +
                 "APPLIES_TO_PUR, APPLIES_TO_FLW, BUSINESS_UNIT, APPLIES_TO_EVAL, APPLIES_TO_COMP, ALLOW_NESTED_CODES ) \n" +
                 "SELECT DLL_FORM_SN, DLL_TYPE, DLL_NAME, MODULE, FORM_TYPE, FORM_ID, FORM_DESC, R_STATUS, WHO_MODIFIED, \n" +
-                "DATE_MODIFIED, APPLIES_TO_IDN, APPLIES_TO_DIS, APPLIES_TO_WCA, APPLIES_TO_WPD, APPLIES_TO_WD, APPLIES_TO_WCL, \n" +
+                ":DATE_MODIFIED, APPLIES_TO_IDN, APPLIES_TO_DIS, APPLIES_TO_WCA, APPLIES_TO_WPD, APPLIES_TO_WD, APPLIES_TO_WCL, \n" +
                 "APPLIES_TO_PUR, APPLIES_TO_FLW, :TO_BU, APPLIES_TO_EVAL, APPLIES_TO_COMP, ALLOW_NESTED_CODES FROM G_DLL_FORMS \n" +
                 "WHERE BUSINESS_UNIT = :FROM_BU");
 
         query = session.createNativeQuery(sb.toString());
         query.setParameter("TO_BU", toBusinessUnit);
         query.setParameter("FROM_BU", fromBusinessUnit);
+        query.setParameter("DATE_MODIFIED", dateUtils.getCurrentUTCDate());
         query.executeUpdate();
     }
 

@@ -104,6 +104,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		if (this.userData.restrictSupplier) {
 			this.getDefaultContacts();
 		}
+		this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
 			this.isFromCaUIConfig = true;
 			this.domain.clear();
@@ -345,7 +346,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 								}
 							} else {
 								if (this.notificationService) {
-									this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+									this.manageSubscription("CA" + this.caRecord.casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 								}
 							}
 						}
@@ -985,7 +986,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 								this.warningMessage = this.vari[0][message];
 							}
 							this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-						} else {
+						} else {							
 							this.caData.caClosure = data?.calineClsList;
 							this.caLineItem = this.getCALineItem(this.getLetterFromNumber(this.currentLetterScope.currentNumber));
 							this.domain.setIsCaCreating(false);
@@ -997,6 +998,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 							this.saveCAData().then(() => {
 								this.resetMemoTextFlags();
 							});
+							this.updateDmWhereUsedList();
+							this.caDataCopy = lodash.cloneDeep(this.caData);
 							Promise.resolve([]);
 						}
 					});
@@ -1311,10 +1314,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	dataModified () {
         this.userAcceptedClientWarnings = false;
         this.domain.setIsCaUpdating( true );
-        //Lock the record
-        if (this.domain.lockedSn != this.caRecord.casn) {
-            super.lockCa(this.caRecord.casn);
-        }
+        this.lockCaRecord(this.caRecord.casn);
     }
 
 	setLanguageFromUiConfiguration() {
@@ -1443,14 +1443,45 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
-		this.effectivenessAttachSettings.attachmentGrp = this.caRecord.effectAttachmentGrp;
-		this.effectivenessAttachSettings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, 
-			this.domain.getCaRecord().caPn, null, "Effectiveness Comments", this.domain.getCaRecord().casn);
-		this.closureAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
-		this.closureAttachSettings.additionalDmWhereUsedData =  getAdditionalDmWhereUsedData(null, 
-			this.domain.getCaRecord().caPn, null, "Closure Comments", this.domain.getCaRecord().casn);
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+		let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+		let clsAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "closureComment");
+		if (clsAttachment) {
+			clsAttachment.settings.prevAttachGrp = clsAttachment.settings.attachmentGrp;
+			clsAttachment.settings.dmWhereUsedDTOList = []
+			for (let savedLine of this.caData.caClosure) {
+				let prevLine = this.caDataCopy.caClosure?.find(row => row.calineClsPk == savedLine.calineClsPk);
+				if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
+					let tempObjForDmWhereDTO = {
+						moduleType:     clsAttachment.settings.moduleType,
+						businessUnit:   clsAttachment.settings.businessUnit,
+						partAssetNum:   this.domain.getCaRecord().caPn,
+						critTaskSerial: null,
+						seqSuppNum:     this.domain.getCaRecord().casn.toString(), 
+						attachBarName:  "Closure Comments",
+					};
+					clsAttachment.settings.dmWhereUsedDTOList.push({
+						prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
+						attachmentGrp: savedLine.attachmentGrp ?? 0,
+						...tempObjForDmWhereDTO,
+					});
+					dmAttachmentBarComponents.push(clsAttachment);
+				}
+			}
+			
+		}
+        let effectivenessAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "effectivenessText");
+		if (effectivenessAttachment) {
+			    let prevAttachGrp = effectivenessAttachment.settings.attachmentGrp;
+				if(prevAttachGrp !=  this.domain.getCaRecord().effectAttachmentGrp) {
+					effectivenessAttachment.settings.prevAttachGrp = prevAttachGrp;
+					effectivenessAttachment.settings.attachmentGrp = this.domain.getCaRecord().effectAttachmentGrp;
+					effectivenessAttachment.settings.dmWhereUsedDTOList = [];
+					this.effectivenessAttachSettings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, 
+					this.domain.getCaRecord().caPn, null, "Effectiveness Comments", this.domain.getCaRecord().casn);
+					dmAttachmentBarComponents.push(effectivenessAttachment);
+				}
+		}
+		TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 
 	cleanup(eventType?: CleanUpEvents, event?: StateTransitionInfo) {

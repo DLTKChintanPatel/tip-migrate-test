@@ -286,6 +286,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     selectedReasonCode: string;
     printLabelFlag: string;
     labelHeader: string;
+    isNcWorkFlowResolved: boolean;
 
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
@@ -843,8 +844,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         gridConfig.export = {
             "enabled": true
         };
-
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
 
         gridConfig.height = function() {
             return window.innerHeight / 1.35;
@@ -6040,6 +6039,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.domain.currentOperationInfo.isOperationEditable = false;
         this.domain.currentOperationInfo.isOperationReadOnly = false;
         this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
+        this.domain.currentOperationInfo.isActionItemsReadOnly = false;
         this.domain.currentOperationInfo.hasBeenOverridden = false;
         this.domain.currentOperationInfo.operation = {};
         this.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
@@ -6143,6 +6143,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.enableShopData(false);
             this.domain.currentOperationInfo.isOperationReadOnly = true;
             this.domain.currentOperationInfo.isOperationNotesReadOnly = true;
+            this.domain.currentOperationInfo.isActionItemsReadOnly = true;
             this.domain.dispatchEvent('OPERATION_CHANGED');
         }
     }
@@ -6255,6 +6256,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         || selectedRow.isStepReversedFromComplete == "T");
                     this.domain.currentOperationInfo.isOperationNotesReadOnly = selectedRow.operationStatus == "C" || this.domain.selectedWorkOrderData.rstatus == "I"
                         || this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData);
+                    this.domain.currentOperationInfo.isActionItemsReadOnly = this.domain.selectedWorkOrderData.rstatus == "I" || this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData)
+                    || selectedRow.isStepReversedFromComplete == "T";
                     if (!this.domain.opChngEventBroadcastedFromOpSelChange) {
                         this.domain.dispatchEvent('OPERATION_CHANGED');
                         this.domain.opChngEventBroadcastedFromOpSelChange = true;
@@ -6267,6 +6270,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     this.domain.currentOperationInfo.isOperationEditable = false;
                     this.domain.currentOperationInfo.isOperationReadOnly = false;
                     this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
+                    this.domain.currentOperationInfo.isActionItemsReadOnly = false;
                     this.domain.userHasSkill = false;
                     this.disableSubMenu(true);
                     if (!this.tipSharedService.stateInfoService.getCurrentState().includes('sfelist')) {
@@ -6305,6 +6309,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                             this.domain.currentOperationInfo.isOperationEditable = true;
                                             this.domain.currentOperationInfo.isOperationReadOnly = false;
                                             this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
+                                            this.domain.currentOperationInfo.isActionItemsReadOnly = false;
                                             this.domain.currentOperationInfo.hasBeenOverridden = true;
                                             this.domain.currentOperationInfo.overrideComments = overrideComments;
                                             this.domain.currentOperationInfo.overrideAttachmentGrp = this.skillLevelOverrideListData[0].overrideAttachmentGrp;
@@ -7855,12 +7860,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         this.domain.currentOperationInfo.isOperationEditable = true;
                         this.domain.currentOperationInfo.isOperationReadOnly = false;
                         this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
+                        this.domain.currentOperationInfo.isActionItemsReadOnly = false;
                     }
                 } else {
                     if (hasOpenNcList) {
                         this.domain.currentOperationInfo.isOperationEditable = false;
                         this.domain.currentOperationInfo.isOperationReadOnly = false;
                         this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
+                        this.domain.currentOperationInfo.isActionItemsReadOnly = false;
                     }
                 }
             });
@@ -7920,7 +7927,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         gridConfig.columns = self.shopFloorExecutionService.getMaterialExpirViewOverrideGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.scrolling.mode = 'standard';
+        gridConfig.scrolling = {
+            "mode": 'standard',
+            "showScrollbar" : 'always'
+        };
         gridConfig.height = 200;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady - getMaterialExpirViewOverrideGridConfig');
@@ -8135,7 +8145,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         gridConfig['columns'] = this.shopFloorExecutionService.getDefaultColumnsForPieceLevelDataSegments(this.vari[0]);
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.gridcanedit,
+            "allowUpdating": this.pieceLevelElementsGridCanEdit,
         };
         gridConfig['stateStoring'] = {
             "enabled":       true,
@@ -8404,8 +8414,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     snCompletionRightAllBeforeLoadingModal(): void {
         // similar method as above, but instead of JQuery using logic since ui is not loaded yet
-        let serialNumbers: string[] = lodash.get(this, 'domain.serialNumbers', [])
-            .filter(serial => !this.doesSerialHaveScrapStatus(serial));
+        let serialNumbersList: string[] = lodash.get(this, 'domain.serialNumbers', []);
+
+        let serialNumbers: string[] = serialNumbersList.filter(serial => !this.doesSerialHaveScrapStatus(serial));
         let selectedOpts: { value: string; }[] = serialNumbers.map(row => ({ "value": row })); // mocking
         if (this.validateSnCompletionRight(serialNumbers)) {
             this.manageAssignedUnassignedSerials(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts);

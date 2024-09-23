@@ -255,7 +255,7 @@ export  class IpInspectInspectService {
 				"id":	'ipInspectInspectGrid12',
                 "alignment": "center",
                 "dataField": 'reason',
-                "caption":   lang["REASON_FOR_PARTIAL"]
+                "caption":   lang["FAI_FULL_PARTIAL_REASON"]
             },
             {
 				"id":	'ipInspectInspectGrid13',
@@ -286,7 +286,7 @@ export  class IpInspectInspectService {
 				"id":	'ipInspectInspectGrid17',
                 "alignment": "center",
                 "dataField": 'ipsn',
-                "caption":   lang["SEQUENCE_NUMBER"]
+                "caption":   lang["FAI_IDENTIFIER"]
             },
             {
 				"id":	'ipInspectInspectGrid18',
@@ -855,6 +855,14 @@ export  class IpInspectInspectService {
                 "dataField":    'stddev',
                 "caption":      lang["STANDARD_DEVIATION"],
                 "allowEditing": false,
+                "cellTemplate": (cellElement, options) => {
+                    const container = $(cellElement);
+                    if (options.data && options.data.measurementType == 'V' ) {
+                        container[0].innerText = options.data.stddev;
+                    } else {
+                        container[0].innerText = '';
+                    }
+                },
                 "cssClass":     'readonly',
             },
             {

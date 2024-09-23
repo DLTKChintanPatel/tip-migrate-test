@@ -15,6 +15,7 @@ import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { PurchasingDetailAuditTrailDTO } from "src/sm_client/app/common/dataservice/dto/purchasingDetailAuditTrailDTO.model";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { isNullOrUndefined } from "../../../utils/objectUtils";
 
 @Component({
     selector: 'purchasing-detail',
@@ -88,7 +89,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
             this.warningMessage = "You are not authorized to access Purchasing Detail";
             this.uiRouter.stateService.go('error', { "data": this.warningMessage });
         } else {
-            if (this.purchasingDetailService.origPoLine && this.purchasingDetailService.origPoLine.businessUnit !== this.userData.businessUnit) {
+            if (!isNullOrUndefined(this.purchasingDetailService.origPoLine) && this.purchasingDetailService.origPoLine.businessUnit !== this.userData.businessUnit) {
                 this.setUserCanEditWithCBUMenuAccess(this.purchasingDetailService.origPoLine);
             } else {
                 this.purchasingDetailService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E";
@@ -581,4 +582,6 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     trackTabBy(index: number, item: TabInfo) {
 		return item.url;
 	}
+
+    
 }

@@ -186,11 +186,11 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_PROCESS", (assignTo) => {
-			if (assignTo && typeof assignTo === 'string') {
-				console.log("child", assignTo);
+			if (assignTo.payload && typeof assignTo.payload === 'string') {
+				console.log("child", assignTo.payload);
 				this.saveData(null, true).then(() => {
 					setTimeout(() => {
-						this.process(assignTo);
+						this.process(assignTo.payload);
 					}, 500);
 				});
 			} else {
@@ -578,7 +578,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 								}
 							} else {
 								if (this.notificationService) {
-									this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+									this.manageSubscription("CA" + this.caRecord.casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 								}
 							}
 						}
@@ -1888,10 +1888,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	dataModified (): void {
         this.userAcceptedAllWarnings = false;
         this.domain.setIsCaUpdating( true );
-        //Lock the record
-        if (this.domain.lockedSn != this.caRecord.casn) {
-            super.lockCa(this.caRecord.casn);
-        }
+        this.lockCaRecord(this.caRecord.casn);
     }
 
 	causeCodeModified(): void {
@@ -2526,7 +2523,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.assignToTemp = selectedRows[0].loginid;
         hideModal('#forceLoginIdModal');
         console.log("parent", this.assignToTemp);
-        this.domain.dispatchEvent( 'CA_RECORD_PROCESS', { "assignTo": this.assignToTemp } );
+        this.domain.dispatchEvent( 'CA_RECORD_PROCESS', this.assignToTemp );
     }
 
 	contWithoutSave(): void {

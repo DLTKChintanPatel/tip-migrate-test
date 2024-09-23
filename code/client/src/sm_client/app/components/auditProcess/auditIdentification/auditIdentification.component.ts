@@ -280,7 +280,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.partGroupListData = [];
         this.commodityCodeListData = [];
         this.partNumberListData = [];
-        this.isRecordLocked = false;
+        this.isRecordLocked = false;  
         this.isFromPreview = false;
         this.isFromInitiate = false;
         this.assignVariables();
@@ -370,7 +370,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
         this.subscribeToEventQueueService(this.amTypeDomain, 'AM_SHOW_HISTORY_CHANGED', () =>{
             this.reflectChangesInAmTypeRecord();
-        });
+        });  
     }
 
     ngOnDestroy(): void {
@@ -382,6 +382,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (this.isFromAmUIConfig) {
             this.setLanguageFromUiConfiguration();
             this.adminUiDrawer.handleAdminUIPaneOpenClose("auditIdentificationParentId", false);
+        }
+        if(!isNullOrUndefined(this.params) && !isNullOrUndefined(this.params.auditApproved) && this.params.auditApproved === 'T') {
+            setTimeout(() => {
+            this.setAuditIdentificationReadOnlyWhenApproved();
+            }, 0);
         }
     }
 
@@ -574,7 +579,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 if (!this.canEditThisRecord(this.auditIdentificationData.amRecord)) {
                     this.setScreenViewOnly();
                 }
-
+                if(this.params?.auditApproved === 'T'){
+                    setTimeout(() => {
+                        this.setAuditIdentificationReadOnlyWhenApproved();
+                    }, 0);
+                } 
+                
                 if (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn > 0) {
                     // Need this for buttons as well as screen read only status...
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
@@ -608,7 +618,20 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             });
         });
     }
-
+    setAuditIdentificationReadOnlyWhenApproved() {
+        if (this.standardAuditObjectiveAttachSettings) {
+            this.standardAuditObjectiveAttachSettings.isViewOnly = true;
+        }
+        $("#2").attr('contenteditable', `${false}`);
+        let combinedArrayOfAllSection = [];
+        if ( this.criticalView ) {
+            combinedArrayOfAllSection.push(this.criticalView);
+        }
+        if ( this.standardView ) {
+            combinedArrayOfAllSection.push(this.standardView);
+        }
+        uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
+    }
     updateViews() {
         this.updateLocationList();
         this.updateFactoryCodeList();
@@ -760,7 +783,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     setFieldReadOnlyStatus() {
-        return !(this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T");
+        return (!(this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T") || (this.params?.auditApproved === 'T'));
     }
 
     defaultUiFields() {
@@ -1507,7 +1530,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.markRecordChanged();
             //Lock the record
             if (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn && this.domain.lockedSn != this.auditIdentificationData.amRecord.amsn) {
-                super.lockAudit(this.auditIdentificationData.amRecord.amsn);
+                super.lockAuditRecord(this.auditIdentificationData.amRecord.amsn);
             }
         }
     }
@@ -1671,7 +1694,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             && !(this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.auditIdentificationData.amRecord.assignedTo, "AM")))
             || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) {
             this.setScreenViewOnly();
-        }
+        } 
     }
 
     /**Set screen in view only mode */
@@ -2460,7 +2483,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_BEFORE_REASSIGN"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        this.lockAudit(this.amRecord.amsn).then(data => {
+        this.lockAuditRecord(this.amRecord.amsn).then(data => {
             if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
                 this.reassignmentSupplier = this.amRecord.supplier;
                 this.reassignmentSiteCode = this.amRecord.siteCode;
@@ -2638,7 +2661,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (isPreview) {
             showModal('#setAuditParams');
         } else {
-            this.lockAudit(this.domain.selectedListRow.amsn).then(data => {
+            this.lockAuditRecord(this.domain.selectedListRow.amsn).then(data => {
                 if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
                     showModal('#setAuditParams');
                 } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
@@ -2905,7 +2928,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             }
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
-                let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
+                let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));                
                 this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
                 this.criticalView = this.criticalView.filter(function (el) {

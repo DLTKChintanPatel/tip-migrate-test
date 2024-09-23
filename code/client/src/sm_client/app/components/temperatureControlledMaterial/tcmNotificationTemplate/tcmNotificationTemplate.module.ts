@@ -15,7 +15,7 @@ import { tcmNotificationTemplateState } from "./tcmNotificationTemplate.state";
   
   ],
   declarations: [ TcmNotificationTemplate],
-  entryComponents: []
+  
 })
 class TcmNotificationTemplateModule { }
 

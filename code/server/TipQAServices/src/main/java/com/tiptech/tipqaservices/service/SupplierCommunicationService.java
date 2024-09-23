@@ -171,7 +171,7 @@ public class SupplierCommunicationService {
         letterSetup.setMonthsDeliveryHist((request.getLetterSetup().getMonthsDeliveryHist() == null) ? "F": request.getLetterSetup().getMonthsDeliveryHist());
         letterSetup.setMonthsChartHist((request.getLetterSetup().getMonthsChartHist() == null) ? "F": request.getLetterSetup().getMonthsChartHist());
         letterSetup.setMonthsBlendedHist((request.getLetterSetup().getMonthsBlendedHist() == null) ? "F": request.getLetterSetup().getMonthsBlendedHist());
-        
+        letterSetup.setShowPrimaryInternalContract((request.getLetterSetup().getShowPrimaryInternalContract() == null) ? "F": request.getLetterSetup().getShowPrimaryInternalContract());
         letterSetup.setRevisedBy(request.getLoginId());
         letterSetup.setRevisionDate(dateUtils.getCurrentUTCDate());
         response = supplierCommunicationDao.saveLetterSetup(letterSetup, request.getLetterSetupQm(), request.getDatabaseType(), letterSetupPrevDef);

@@ -34,7 +34,7 @@
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
                     <dx-html-editor id='ncApprovalsHTMLEditor1' #approvalComments
-                        [(value)]="ncData.descriptionText"
+                        [(value)]="previousComments"
                         [readOnly]="true"
                         [height]="350"
                     ></dx-html-editor>
@@ -61,7 +61,6 @@
             <div class="modal-body" style="overflow-y: visible;">
                 <div class="row">
                     <div class="col-sm-12">
-                        <div id="instructionsMemoForModal" dx-html-editor="getEditorConfig2()"></div>
                         <dx-html-editor id='ncApprovalsHTMLEditor2' #instructionComments
                             [(value)]="ncData.descriptionText"
                             [readOnly]="false"

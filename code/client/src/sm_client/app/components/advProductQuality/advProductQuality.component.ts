@@ -141,7 +141,8 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     ngAfterViewInit(): void {
         this.apqTypeListGridHelper = new GridHelper(this.angularDataService, this.apqTypeListGridContainer, this.apqTypeListConfigGenericName, this.apqTypeGrid.getGridInstance())
         this.apqTypeListGridConfig = this.getApqTypeListGrid();
-        this.setEditorConfigDocRev()
+        this.setEditorConfigDocRev();
+        this.auditTrailComponent.loadComponent();
     }
 
     showAuditTrail() {
@@ -597,7 +598,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.requireGroupForProcess = false;
             let apqsn = this.domain.getApqRecord().apqsn;
-            this.lockApq(apqsn);
+            this.lockApqRecord(apqsn);
             let params: ApqProcessStatusRequestDTO = {
                 "apqsn": apqsn,
                 "businessUnit": this.userData.businessUnit,
@@ -793,7 +794,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         let apqRecord = this.domain.getApqRecord();
         let apqType = lodash.cloneDeep(this.domain.apqData.apqType);
         if (!isNullOrEmpty(apqRecord?.apqsn)) {
-            this.lockApq(apqRecord.apqsn).then(() => {
+            this.lockApqRecord(apqRecord.apqsn).then(() => {
                 if (this.getRecordLockedInCurrentSession() == apqRecord.apqsn) {
                     this.reassignmentSupplier = apqRecord.apqSupplier;
                     this.reassignmentSiteCode = apqRecord.siteCode; 
@@ -810,6 +811,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                         })
                 }
             });
+            this.subscribeApqRecord();
         }
     }
 

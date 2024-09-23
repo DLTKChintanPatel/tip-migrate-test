@@ -350,9 +350,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         if ( this.chRecord.chsn ) {
             this.domain.isChUpdating = true;
             //Lock the record
-            if (this.domain.lockedChsn != this.chRecord.chsn) {
-                super.lockCh(this.chRecord.chsn);
-            }
+            super.lockChRecord(this.chRecord.chsn);
         }
     }
 

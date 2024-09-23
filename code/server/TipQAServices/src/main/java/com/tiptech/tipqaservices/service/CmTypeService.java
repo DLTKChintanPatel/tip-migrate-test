@@ -201,7 +201,7 @@ public class CmTypeService {
         //Update the allow deny map in userInfo
         allowDenyMap.put("CMTypesCreate", cmTypesToCreate);
         if (cmTypesToCreate.size() > 0) {
-            List<CmType> cmTypes = cmTypeDAO.getCmTypeList(cmTypesToCreate, request.getBusinessUnit());
+            List<CmType> cmTypes = cmTypeDAO.getCmTypeList(cmTypesToCreate, businessUnitList);
             response.setCmTypeList(cmTypes);
         }
         return response;

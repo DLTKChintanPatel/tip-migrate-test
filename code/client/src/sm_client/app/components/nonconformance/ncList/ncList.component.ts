@@ -379,7 +379,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     listGetGridConfig() {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.ncListGridContainer);
+        let gridConfig = GridComponent.getGridDefaultConfig(this.ncListGridContainer, true);
         gridConfig.columns = this.ncListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -394,7 +394,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
             "enabled":  false,
             "pageSize": 8
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.selection = {
             "mode": 'multiple'
@@ -459,14 +458,14 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     }
                 }
             }
-            if (this.userData && this.userData.showPartCost === "T") {
-                e.component.columnOption("ncPnCost", "visible", true);
-                e.component.columnOption("partExtendedCost", "visible", true);
-            } else {
+            if (this.userData && this.userData.showPartCost !== "T") {
                 e.component.columnOption("ncPnCost", "visible", false);
                 e.component.columnOption("partExtendedCost", "visible", false);
-            }
+                e.component.columnOption('ncPnCost', 'showInColumnChooser', false);
+                e.component.columnOption('partExtendedCost', 'showInColumnChooser', false);
+            } 
             e.component.endUpdate();
+
             storeState(e.component, this.domain.setGridSetting.bind(this.domain));
             $log.info(`ncList onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
@@ -681,7 +680,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     let warningMessage = generateRecordLockInfoMessage(this.vari, data);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.manageSubscriptionForNC("NC" + ncsn + this.userData.businessUnit, this);
+                    this.manageSubscription("NC" + ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                 }
             }
         });
