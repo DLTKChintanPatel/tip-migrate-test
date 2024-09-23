@@ -6584,4 +6584,12 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
         return desc;
     }
+
+    isPopupDetailsDisabled(): boolean {
+        return !this.ncType?.typeDisPopup 
+                || this.isFromNcUIConfig 
+                || !this.domain.relatedNcTypeAllowsEdit 
+                || !this.ncLineItem 
+                || !this.ncLineItem?.ncLetter;
+    }
 }
