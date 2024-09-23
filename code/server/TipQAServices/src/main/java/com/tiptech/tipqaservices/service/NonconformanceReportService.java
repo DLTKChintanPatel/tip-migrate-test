@@ -55,6 +55,7 @@ import com.tiptech.tipqadatamodel.domain.NcCaPopup;
 import com.tiptech.tipqadatamodel.domain.NcCostPopup;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
 import com.tiptech.tipqadatamodel.domain.NcDisPopup;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop8;
 import com.tiptech.tipqadatamodel.domain.NcHoldRel;
 import com.tiptech.tipqadatamodel.domain.NcPopup;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
@@ -1348,6 +1349,8 @@ public class NonconformanceReportService {
             letter.setNcPredispPopup4List(popupData.getNcPopupList());
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_7.getValue()) {
             letter.setNcPredispPopup7List(popupData.getNcPredispPopup7List());
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_3.getValue()) {
+            letter.setNcPredispPopup3List(popupData.getNcPopupList());
         }
     }
     
