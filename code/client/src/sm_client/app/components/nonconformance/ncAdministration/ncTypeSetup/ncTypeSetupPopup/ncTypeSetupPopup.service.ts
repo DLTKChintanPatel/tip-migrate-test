@@ -36,6 +36,7 @@ export class NcTypeSetupPopupService {
         TIP_POPUP_IDS.NC_CONCLUSION_POPUP,
         TIP_POPUP_IDS.NC_DISP_POPUP_1,
         TIP_POPUP_IDS.NC_GENERIC_POPUP_2,
+        TIP_POPUP_IDS.NC_PREDISP_POPUP_3,
       ]
     }
 }
