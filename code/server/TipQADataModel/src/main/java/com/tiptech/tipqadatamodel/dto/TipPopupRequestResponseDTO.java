@@ -2,6 +2,8 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.CaGenericPop2;
 import com.tiptech.tipqadatamodel.domain.NcCaPopup;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
+import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.NcClsPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop8;
 import com.tiptech.tipqadatamodel.domain.NcPopup;
@@ -16,9 +18,11 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     private long popupId;
     private List<NcCaPopup> ncCaPopupList;
     private List<NcDisPopup> ncDisPopupList;
+    private List<NcMarineLocationPopup> ncMarineLocationPopupList;
     private List<NcPopup> ncPopupList;
     private List<NcConclusionPopup> ncConclusionPopupList;
     private List<NcGenericPop8> ncPredispPopup7List;
+    private List<NcGenericPop6> ncGenericPop6List;
 
     private List<CaGenericPop2> caGenericPop2List;
     private List<NcClsPopup> ncConcProdPemitPopupList;
@@ -63,6 +67,14 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
         this.ncDisPopupList = ncDisPopupList;
     }
 
+    public List<NcMarineLocationPopup> getNcMarineLocationPopupList() {
+        return ncMarineLocationPopupList;
+    }
+
+    public void setNcMarineLocationPopupList(List<NcMarineLocationPopup> ncMarineLocationPopupList) {
+        this.ncMarineLocationPopupList = ncMarineLocationPopupList;
+    }
+
     public List<NcConclusionPopup> getNcConclusionPopupList() {
         return ncConclusionPopupList;
     }
@@ -85,6 +97,14 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     public void setCaGenericPop2List(List<CaGenericPop2> caGenericPop2List) {
         this.caGenericPop2List = caGenericPop2List;
+    }
+
+    public List<NcGenericPop6> getNcGenericPop6List() {
+        return ncGenericPop6List;
+    }
+
+    public void setNcGenericPop6List(List<NcGenericPop6> ncGenericPop6List) {
+        this.ncGenericPop6List = ncGenericPop6List;
     }
 
     public List<NcClsPopup> getNcConcProdPemitPopupList() {
