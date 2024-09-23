@@ -176,6 +176,7 @@ import java.util.GregorianCalendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
 
@@ -1328,7 +1329,7 @@ public class NonconformanceReportService {
 
             if(shouldIncludePopup) {
                 TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePrePopup()
-                        ,ncRecord.getNcsn(), ncLine.getNcLetter(), true));
+                        ,ncRecord.getNcsn(), ncLine.getNcLetter(), true, ncRecord.getBusinessUnit()));
                 addPopupDataToNcLetter(letter, popupData, ncType.getTypePrePopup());
             }
 
@@ -1576,8 +1577,7 @@ public class NonconformanceReportService {
                  letter.setDataSegmentList(dataSegmentList);
              }
              }
-
-             if(includePopup && "T".equals(ncType.getPrintDisPop())) {
+             if (includePopup && "T".equals(ncType.getPrintDisPop()) && ncType.getTypeDisPopup() != null && validateDisPopupId(ncType.getTypeDisPopup())) {
                  List<NcDisPopup> ncDisPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypeDisPopup()
                          ,ncRecord.getNcsn(), ncLineD.getNcLetter(), true, ncLineD.getLineNumber())).getNcDisPopupList();
                  List<NcDisPopupPrintReportDTO> ncDisPopupPrintList = new ArrayList<>();
@@ -1585,6 +1585,11 @@ public class NonconformanceReportService {
                      NcDisPopupPrintReportDTO ncDisPopupPrint = new NcDisPopupPrintReportDTO();
                      ncDisPopup.setLetterAndLine(letter.getLetter());
                      BeanUtils.copyProperties(ncDisPopup, ncDisPopupPrint);
+                     ncDisPopupPrintList.add(ncDisPopupPrint);
+                     letter.setNcDisPopupDataList(ncDisPopupPrintList);
+                 }
+                 if (ncDisPopupList != null && ncDisPopupList.size() == 0) {
+                     NcDisPopupPrintReportDTO ncDisPopupPrint = new NcDisPopupPrintReportDTO();
                      ncDisPopupPrintList.add(ncDisPopupPrint);
                      letter.setNcDisPopupDataList(ncDisPopupPrintList);
                  }
@@ -1630,6 +1635,11 @@ public class NonconformanceReportService {
             }
             dispositionData.add(letter);
         }
+    }
+
+    public boolean validateDisPopupId(Long popupId) {
+        return popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_1.getValue() || popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_2.getValue() ||
+                popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_3.getValue() || popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DIS_POPUP_4.getValue();
     }
 
     HashMap<String, Boolean> isFieldInDrawerView(String screenName, NcType ncType, String businessUnit, List<String> fields) {

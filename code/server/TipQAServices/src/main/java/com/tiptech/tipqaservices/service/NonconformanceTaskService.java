@@ -182,7 +182,6 @@ public class NonconformanceTaskService {
         boolean priorTaskCompleted = false;
         List<NcTaskPlanDTO> selectedTaskPlansForPriorTaskCompleteEmail = new ArrayList<>();
         List<NcTaskPlan> selectedTaskPlansForAssignedEmail = new ArrayList<>();
-        ncTaskPlans.sort(Comparator.comparing(NcTaskPlanDTO::getTaskSequence));
         
         for(NcTaskPlanDTO ncTaskPlanDTO: ncTaskPlans){
             boolean isNew = !ncTaskPlanDTO.isIsExistInDb();
