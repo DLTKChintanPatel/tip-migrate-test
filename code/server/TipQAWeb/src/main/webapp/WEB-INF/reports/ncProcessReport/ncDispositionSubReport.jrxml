@@ -72,6 +72,7 @@
 	<field name="showDisp" class="java.lang.Boolean"/>
 	<field name="ncDisPopupDataList" class="java.util.ArrayList"/>
 	<field name="popupId" class="java.lang.Long"/>
+	<field name="ncGenericPop6List" class="java.util.List"/>
 	<detail>
 		<band height="62" splitType="Stretch">
 			<staticText>
@@ -396,6 +397,17 @@
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncDisPopupDataList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncDisPopup2.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="19">
+			<subreport>
+				<reportElement positionType="Float" x="1" y="0" width="550" height="17" uuid="c4363a78-4910-49e0-922c-78b1e1aa561f">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
+					<printWhenExpression><![CDATA[new Boolean($F{ncGenericPop6List} != null)]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncGenericPop6List})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncGenPopup2.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="235">
