@@ -46,6 +46,7 @@ import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 import { copyLinkToClipboard } from "../../utils/clipboardUtils";
 import { caIdentificationState } from "./caIdentification/caIdentification.state";
 import { ClipboardLinkParamsType } from "../../utils/utilTypes";
+import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -101,6 +102,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     reassignmentSupplier: string;
     isCreateApprovalGroup: boolean;
     caTaskPlanGridData: CaTaskPlanDTO[];
+    moduleName: string;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
@@ -124,6 +126,9 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
     @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
         this.domain.popup5WhyComponent.componentSetter(element);
+    }
+    @ViewChild(TipPopupComponent) set tipPopupInit(element: TipPopupComponent) {
+        this.domain.tipPopupComponent.componentSetter(element);
     }
     reassignFindFormSettings: {
         fromModule?: string,
@@ -166,6 +171,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.setCaTypeAllowEdit();
         this.getSubscriptionIdentifiers();
         this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.CA_5_WHY_POPUP_TITLE;
+        this.moduleName = "CA";
     }
 
     ngOnDestroy(): void {
@@ -1630,5 +1636,10 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 this.domain.dispatchEvent("CA_RECORD_PROCESS")
             });
         }
+    }
+
+    caPopuDataClickOk(data: popupOkClickType) : void {
+        this.domain.popupOkClickedData = data;
+        this.domain.dispatchEvent("POP_UP_DATA_OK_CLICKED");
     }
 }

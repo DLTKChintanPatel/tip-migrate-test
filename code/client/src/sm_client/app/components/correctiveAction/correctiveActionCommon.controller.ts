@@ -4,7 +4,7 @@ import $log from 'hlog'
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from "../../utils/objectUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import BaseComponentController, { AttachmentModuleName, CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
@@ -1704,5 +1704,56 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 resolve('');
              });
         });
+    }
+
+    openCaPopup(popupId: number, isScreenViewOnly: boolean, caRecord: ExtendedCaRecord, isRequired: boolean, letter: string, additionalParams: any) : Promise<string> {
+        return new Promise((resolve, reject) => {
+            this.domain.tipPopupComponent.loadComponent().then((element) => {
+                let params = {
+                    popupId: popupId,
+                    screenIsViewOnly : isScreenViewOnly,
+                    moduleSn : caRecord.casn,
+                    letter : letter,
+                    record : caRecord,
+                    isRequired : isRequired,
+                    additionalParams: additionalParams ? additionalParams : {}	
+                };
+                // params.additionalParams.popupCodeSetupData = this.domain.popupCodeSetupData;
+                element.openTipPopup(params);
+                resolve('');
+             });
+        });
+    }
+
+	isPopupEditable(popupModalStatus: string, editPopupWoReverseProperty: string): boolean {
+		return !this.isStatusViewOnly && (this.caRecord?.caStatus === popupModalStatus 
+			|| (this.caRecord?.caStatus === 'CLS' && editPopupWoReverseProperty === 'T' 
+				&& this.domain.getCaPwadmin().alwEditWoRevCls === 'T')
+			|| (this.caRecord?.caStatus !== popupModalStatus && this.caRecord?.caStatus !== 'CLS' && 
+				editPopupWoReverseProperty === 'T' && this.domain.getCaPwadmin().alwEditWoRev === 'T'));
+	}
+
+    caStatusPermitsAutoDisplay(ncStatus: string) {
+        return ncStatus == 'NEW' || ncStatus == "WCA" || ncStatus == 'FLW';
+    }
+
+    isPopupComplete(frcCmplt: string, caLines: CalineD[] | CalineCaCo[], warningMessage?: string): boolean {
+        if (frcCmplt == 'T') {
+            let incompleteLetterAndLineList = caLines.filter(caLine => caLine.popupComplete == 'F')
+                .map((caLine) => {
+                    return caLine.caLetter;
+                });
+            if (incompleteLetterAndLineList && incompleteLetterAndLineList.length > 0) {
+                if (!isNullOrEmpty(warningMessage)) {
+                    this.warningMessage = warningMessage;
+                } else {
+                    this.warningMessage = this.getVariMessage("POP_UP_INCOMPLETE_PRIOR_PROCESS_CA");
+                }
+                this.warningMessage = this.warningMessage.replace("%s%", incompleteLetterAndLineList.toString());
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
+        } 
+        return true;
     }
 }

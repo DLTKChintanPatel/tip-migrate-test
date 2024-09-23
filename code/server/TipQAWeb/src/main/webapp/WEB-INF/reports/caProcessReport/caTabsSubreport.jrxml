@@ -42,6 +42,7 @@
 	<field name="custom2" class="java.util.List"/>
 	<field name="custom3" class="java.util.List"/>
 	<field name="custom4" class="java.util.List"/>
+	<field name="caGenericPop2List" class="java.util.List"/>
 	<group name="ReportContents"/>
 	<background>
 		<band splitType="Stretch"/>
@@ -329,6 +330,26 @@
 				<reportElement x="7" y="4" width="543" height="19" uuid="4025596e-83c2-4fbe-9e69-492cd81f9d27"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{custom4})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["customDataSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{caGenericPop2List} != null && $F{caGenericPop2List}.size() > 0]]></printWhenExpression>
+			<textField>
+				<reportElement mode="Opaque" x="5" y="0" width="540" height="15" backcolor="#CCCCCC" uuid="2899546d-aa99-45aa-b506-a0b5d0a4ae89">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CA Generic Popup(2)"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="5" y="20" width="540" height="20" uuid="eff00643-a50e-474b-854c-f310c89f41e1"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{caGenericPop2List})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["caGenericPopup2.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>
