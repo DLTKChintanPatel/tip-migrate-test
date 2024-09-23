@@ -41,6 +41,8 @@
 	<field name="attachment" class="java.lang.String"/>
 	<field name="traceableItemsAlloc" class="java.lang.String"/>
 	<field name="dataSegmentList" class="java.util.ArrayList"/>
+	<field name="ncMarineLocationPopupList" class="java.util.ArrayList"/>
+	<field name="popupId" class="java.lang.Long"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
@@ -175,6 +177,18 @@
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$F{traceableItemsAlloc}]]></textFieldExpression>
 			</textField>
+		</band>
+		<band height="25">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[new Boolean($F{popupId} != null && $F{popupId}.intValue() == 64)]]></printWhenExpression>
+			<subreport>
+				<reportElement positionType="Float" x="1" y="0" width="550" height="17" uuid="897bd72b-d075-42c2-a166-42e0b07c18e7">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncMarineLocationPopupList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncMarineLocationPopup.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 	</detail>
 </jasperReport>
