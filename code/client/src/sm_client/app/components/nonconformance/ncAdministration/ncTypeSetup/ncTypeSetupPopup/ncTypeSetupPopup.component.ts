@@ -106,7 +106,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     populatePopupLists(data: GDllFormsResponseDTO) {
         this.popupListforWPD = data.gDllFormsList.filter((rec) => rec.appliesToWpd === 'T' || rec.dllFormSn == 0);
         this.popupListforCA = data.gDllFormsList.filter((rec) => rec.appliesToWca === 'T' || rec.dllFormSn == 0);
-        this.popupListforWD = data.gDllFormsList.filter((rec) => rec.appliesToDis === 'T' || rec.dllFormSn == 0 || rec.appliesToWd === 'T');
+        this.popupListforWD = data.gDllFormsList.filter((rec) => rec.appliesToDis === 'T' || rec.dllFormSn == 0 || rec.appliesToWd === 'T' || rec.appliesToPur == 'T');
         this.popupListforCLS = data.gDllFormsList.filter((rec) => rec.appliesToWcl === 'T' || rec.dllFormSn == 0 || rec.appliesToPur == 'T');
         this.popupListforPur = data.gDllFormsList.filter((rec) => rec.dllFormSn == 0 || rec.appliesToPur == 'T');
     }
