@@ -3,11 +3,14 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.CaGenericPop2;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 import java.util.List;
+
+import static java.util.Objects.isNull;
 
 public class ProcessReportExpandDTO {
 
@@ -32,6 +35,8 @@ public class ProcessReportExpandDTO {
     private List<CustomReportFieldDTO> custom2;
     private List<CustomReportFieldDTO> custom3;
     private List<CustomReportFieldDTO> custom4;
+
+    private List<CaGenericPop2> caGenericPop2List;
 
 
     public ProcessReportExpandDTO() {
@@ -70,6 +75,10 @@ public class ProcessReportExpandDTO {
             this.descriptionText4 = sect.getDescriptionText();
             this.attachmentNames4 = sect.getAttachmentNames();
             this.custom4 = sect.getCustomData();
+        }
+
+        if(!isNull(dto.getCaGenericPop2List()) && !dto.getCaGenericPop2List().isEmpty()) {
+            this.caGenericPop2List = dto.getCaGenericPop2List();
         }
 
 
@@ -212,4 +221,11 @@ public class ProcessReportExpandDTO {
     }
 
 
+    public List<CaGenericPop2> getCaGenericPop2List() {
+        return caGenericPop2List;
+    }
+
+    public void setCaGenericPop2List(List<CaGenericPop2> caGenericPop2List) {
+        this.caGenericPop2List = caGenericPop2List;
+    }
 }

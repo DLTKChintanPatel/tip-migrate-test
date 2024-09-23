@@ -57,6 +57,7 @@ import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaAssociatedParts;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
+import com.tiptech.tipqadatamodel.domain.CaGenericPop2;
 import com.tiptech.tipqadatamodel.domain.CaHumanFactorCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocumentsRequestDTO;
@@ -169,6 +170,8 @@ import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
 import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.caSupplierRecoverySaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
@@ -176,6 +179,7 @@ import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
@@ -238,6 +242,7 @@ import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import com.tiptech.tipqaservices.util.TipPopupMapUtilService;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.maven.shared.utils.StringUtils;
@@ -256,6 +261,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -459,6 +465,12 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private UtilDAO utilDAO;
+
+    @Autowired
+    private TipPopupMapUtilService tipPopupMapUtilService;
+
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -4714,18 +4726,33 @@ public class CorrectiveActionService extends BaseDAO {
     public boolean checkPopupDataNeeded(CaTypeHistDTO caTypeObj, String originalStatus, long moduleSn, String businessUnit,
                                         int caLetterCnt) {
         boolean popUpDataNeededToCheck = false;
+        long popupId = 0L;
         switch (originalStatus) {
             case "NEW":
                 popUpDataNeededToCheck = "T".equals(caTypeObj.getFrcCmpltDisPop()) ? true : false;
+                popupId = caTypeObj.getTypeDisPopup();
                 break;
             case "WCA":
                 popUpDataNeededToCheck = "T".equals(caTypeObj.getFrcCmpltCaPop()) ? true : false;
+                popupId = caTypeObj.getTypeCaPopup();
+                break;
+            case "WFL":
+                popUpDataNeededToCheck = "T".equals(caTypeObj.getFrcCmpltCaPop()) ? true : false;
+                popupId = caTypeObj.getTypeFlwPopup();
                 break;
         }
         if (popUpDataNeededToCheck) {
-            return !checkAllDataPopulatedForPopup(moduleSn, businessUnit, caLetterCnt);
+            return !checkIfPopupDataIsPopulated(moduleSn, popupId, businessUnit, caLetterCnt);
         } else {
             return false;
+        }
+    }
+
+    public boolean checkIfPopupDataIsPopulated(long moduleSn, long popupId, String businessUnit, int caLetterCnt) {
+        if(popupId == EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue()) {
+            return checkAllDataPopulatedForPopup(moduleSn, businessUnit, caLetterCnt);
+        } else {
+            return true;
         }
     }
 
@@ -4745,5 +4772,26 @@ public class CorrectiveActionService extends BaseDAO {
             return false;
         }
         return !codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit, "CA");
+    }
+
+    public TipPopupRequestResponseDTO getCaGeneric2PopupData(TipPopupRequestDTO request) {
+        List<CaGenericPop2> caGeneric2PopupList = codeMaintenanceUtilDAO.getTipPopupData(CaGenericPop2.class,
+                tipPopupMapUtilService.getCommonCaPopupDataFetchMap(request),
+                "casn", request.getModuleSn());
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if (caGeneric2PopupList.isEmpty() && !request.isFromReport() && !request.isCheckingMustComplete()) {
+            CaGenericPop2 caGenericPop2 = new CaGenericPop2();
+            caGenericPop2.setCasn(request.getModuleSn());
+            caGenericPop2.setCaLetter(request.getLetter());
+            caGenericPop2.setBusinessUnit(request.getBusinessUnit());
+            caGeneric2PopupList.add(caGenericPop2);
+        }
+        response.setCaGenericPop2List(caGeneric2PopupList);
+        return response;
+    }
+
+    public BaseDTO saveCaGeneric2PopupData(TipPopupRequestResponseDTO request) {
+        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getCaGenericPop2List());
+        return new BaseDTO();
     }
 }

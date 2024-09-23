@@ -71,10 +71,13 @@ import com.tiptech.tipqadatamodel.dto.Get5WhyPopupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcCreatePreDispPrintDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessRepSectDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessReportExpandDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.dto.WhyPopUpDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -527,7 +530,7 @@ public class CorrectiveActionReportService {
                 discrepancyCustRec.add(copy);
             }
             fillCaDiscrepancyData(session, caDiscrepancyData, caRecord, reportLabels, attachMgr, request, discrepancyCustRec,
-                    custData);
+                    custData, caType.getPrintDisPopup(), caType.getTypeDisPopup());
             List<ProcessReportExpandDTO> caDiscData = new ArrayList<>();
             for (ProcessReportDTO item : caDiscrepancyData) {
                 ProcessReportExpandDTO exp = new ProcessReportExpandDTO(item);
@@ -843,7 +846,7 @@ public class CorrectiveActionReportService {
     private void fillCaDiscrepancyData(Session session, List<ProcessReportDTO> response, Correct caRecord,
                                        Map<String, String> reportLabels, AttachmentManager attachMgr,
                                        CaReportRequestDTO request, List<UiElemRecDTO> custRec,
-                                       List<CaCustomData> custData) throws Exception {
+                                       List<CaCustomData> custData, String shouldPrintDisPopup, long dispositionPopupId) throws Exception {
 
         LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(session, "caDiscrepancy", caRecord.getCaType(),
                 caRecord.getTypeRev(), caRecord.getBusinessUnit());
@@ -983,7 +986,20 @@ public class CorrectiveActionReportService {
                         request.isPrintRelatedAttachments());
                 sect.setAttachmentNames(list);
             }
+
+            if(request.isIncludePopUpInformation() && "T".equals(shouldPrintDisPopup)) {
+                TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(dispositionPopupId
+                        ,caRecord.getCasn(), caLetter.getCaLetter(), true));
+                letter.setCaGenericPop2List(popupData.getCaGenericPop2List());
+                addPopupDataToCaLetter(letter, popupData, dispositionPopupId);
+            }
             response.add(letter);
+        }
+    }
+
+    private void addPopupDataToCaLetter(ProcessReportDTO letter, TipPopupRequestResponseDTO popupData, long popupId) {
+        if (popupId == EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue()) {
+            letter.setCaGenericPop2List(popupData.getCaGenericPop2List());
         }
     }
 
@@ -1132,6 +1148,13 @@ public class CorrectiveActionReportService {
                         request.isPrintRelatedAttachments());
                 sect.setAttachmentNames(list);
             }
+
+            /*if(request.isIncludePopUpInformation() && "T".equals(shouldPrintDisPopup)) {
+                TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(dispositionPopupId
+                        ,caRecord.getCasn(), caLetter.getCaLetter(), true));
+                letter.setCaGenericPop2List(popupData.getCaGenericPop2List());
+                addPopupDataToCaLetter(letter, popupData, dispositionPopupId);
+            }*/
 
             response.add(letter);
         }

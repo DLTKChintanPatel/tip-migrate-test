@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caGenericPopup2" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="00d3645f-50f2-4fb9-b6c9-3ae1b9a75cdb">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="refDocNbr" class="java.lang.String"/>
+	<field name="dateFound" class="java.lang.String"/>
+	<field name="dateRespCmplt" class="java.lang.String"/>
+	<field name="dateFlwupCmplt" class="java.lang.String"/>
+	<field name="pointOfContact" class="java.lang.String"/>
+	<field name="flwupAuditor" class="java.lang.String"/>
+	<field name="custContact" class="java.lang.String"/>
+	<field name="chngDocNbr" class="java.lang.String"/>
+	<field name="chrgNbr" class="java.lang.String"/>
+	<field name="changeDocStartDate" class="java.lang.String"/>
+	<field name="plannedDateEngApproval" class="java.lang.String"/>
+	<field name="dateReqRelease" class="java.lang.String"/>
+	<field name="dateMfgRelease" class="java.lang.String"/>
+	<field name="startEffectivity" class="java.lang.String"/>
+	<field name="dateEngApproval" class="java.lang.String"/>
+	<field name="dateCustSubmit" class="java.lang.String"/>
+	<field name="dateCustDisp" class="java.lang.String"/>
+	<field name="dateDraftSubmit" class="java.lang.String"/>
+	<field name="dateAdvRelease" class="java.lang.String"/>
+	<field name="dateAttachment" class="java.lang.String"/>
+	<field name="refDoc1" class="java.lang.String"/>
+	<field name="chngDocStatus" class="java.lang.String"/>
+	<field name="newRevision" class="java.lang.String"/>
+	<field name="affectsIls" class="java.lang.String"/>
+	<field name="dateChngDocCmplt" class="java.lang.String"/>
+	<field name="refDoc2" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="640" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField>
+				<reportElement positionType="Float" mode="Transparent" x="5" y="1" width="539" height="15" backcolor="#FFFFFF" uuid="a809739c-19b6-498a-be06-397dae0b3231">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement rotation="None">
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["General Information"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="20" y="20" width="145" height="20" uuid="dc9f3f61-2e60-4c6c-89ae-5d000ea485be">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Top">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Reference Document Number]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="20" y="40" width="170" height="20" uuid="58123d50-c89a-493a-81c1-ab0a69be7fca">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{refDocNbr} !=null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top"/>
+				<textFieldExpression><![CDATA[$F{refDocNbr}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="20" y="70" width="130" height="20" uuid="62224d47-b326-433e-af9d-08ecc2f91005">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Found Date]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="20" y="90" width="130" height="20" uuid="85519932-99f2-4849-a01f-c05d3b83915a">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{dateFound} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top"/>
+				<textFieldExpression><![CDATA[$F{dateFound}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{dateFound}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="175" y="70" width="130" height="20" uuid="75c4649f-70e9-4ad3-8b78-95c3843844f1">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Response Complete Date]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="175" y="90" width="130" height="20" uuid="8b99f433-9afd-4d8c-9d3a-68c420ea62a0">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{dateRespCmplt} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top"/>
+				<textFieldExpression><![CDATA[$F{dateRespCmplt}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{dateRespCmplt}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="335" y="70" width="130" height="20" uuid="62e95e25-b451-43ae-b4b5-77bb18f0c921"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Follow Up Complete Date]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="335" y="90" width="130" height="20" uuid="200820b1-5e08-457c-9f93-09e3448c4f81">
+					<printWhenExpression><![CDATA[new Boolean($F{dateFlwupCmplt} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top"/>
+				<textFieldExpression><![CDATA[$F{dateFlwupCmplt}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{dateFlwupCmplt}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="20" y="120" width="130" height="20" uuid="c7676cd2-b70e-4ae1-bbe5-6c69267f96bd">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Point of Contact]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="20" y="140" width="170" height="20" uuid="6fa781a3-a839-4c6d-97c3-32f4e2cc5973">
+					<printWhenExpression><![CDATA[new Boolean($F{pointOfContact} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top"/>
+				<textFieldExpression><![CDATA[$F{pointOfContact}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="335" y="120" width="130" height="20" uuid="1020d0fb-34a9-4da3-a1f3-04cd66079509"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Follow Up Auditor]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="335" y="140" width="170" height="20" uuid="a7d6678c-4635-46b7-ba1c-ef75b99c8a20">
+					<printWhenExpression><![CDATA[new Boolean($F{flwupAuditor} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top"/>
+				<textFieldExpression><![CDATA[$F{flwupAuditor}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="20" y="170" width="130" height="20" uuid="e58f1c83-d524-47c9-bf63-f4fff561cfd6">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Customer Point of Contact]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="20" y="190" width="170" height="20" uuid="7097e498-6512-4698-8349-3af930232d8a">
+					<printWhenExpression><![CDATA[new Boolean($F{custContact} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top"/>
+				<textFieldExpression><![CDATA[$F{custContact}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" mode="Transparent" x="5" y="220" width="539" height="15" backcolor="#FFFFFF" uuid="cd0eeed4-7ecd-4e80-b1dd-515a3445497e">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement rotation="None">
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Change Document Data"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="15" y="250" width="145" height="20" uuid="6c0d3ab8-1249-4014-a26f-9caaaf767b70">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Change Document Number]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="15" y="270" width="170" height="20" uuid="a6b9060d-77bd-4ec0-83f8-bcaba255db95">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{chngDocNbr} !=null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{chngDocNbr}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="190" y="250" width="110" height="20" uuid="0b6c68f2-2512-41a0-974d-96ec1ed1b0c6">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Change Number]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="190" y="270" width="110" height="20" uuid="9609dda9-e9e4-4c63-957b-e7da5de813b6">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{chrgNbr} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{chrgNbr}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="305" y="240" width="110" height="30" uuid="5a86e51a-6136-4fce-8b35-78be5dfd7599">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Change Document Start Date]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="305" y="270" width="110" height="20" uuid="723549e8-27f8-4938-bd69-b4960326906e">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{changeDocStartDate} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{changeDocStartDate}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{changeDocStartDate}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="420" y="240" width="124" height="30" uuid="bd65081c-c940-4b0e-83ce-91fe73aad1be">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Planned Project Engineer Approval Date]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="420" y="270" width="110" height="20" uuid="59ca07aa-e635-4b4c-921c-dadc643c5e73">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{$F{plannedDateEngApproval}} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{plannedDateEngApproval}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{plannedDateEngApproval}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="15" y="310" width="110" height="20" uuid="51d6db5e-774e-4962-bd20-7a1968eaa188">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Required Release Date]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="15" y="330" width="110" height="20" uuid="d02f9709-e217-4d92-8686-13a1e4dd3ca6">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{dateReqRelease} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{dateReqRelease}]]></textFieldExpression>
+				<patternExpression><![CDATA[[$F{dateReqRelease}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="130" y="300" width="100" height="30" uuid="53a9e870-9014-46f0-9c17-f1b0a22fab1a">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Planned Mfg. Release Date]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="130" y="330" width="110" height="20" uuid="3fc13741-dbd1-4d52-9ab3-66c116c5d3c3">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{dateMfgRelease} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{dateMfgRelease}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{dateMfgRelease}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="245" y="310" width="145" height="20" uuid="a99a8513-1e72-46a2-a7b3-e5e8b61d696d">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Starting Effectivity]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="245" y="330" width="170" height="20" uuid="c119c893-7fbe-4903-a342-1e44e4886dca">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{startEffectivity} !=null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{startEffectivity}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="420" y="300" width="110" height="30" uuid="0f169d95-350d-4a5f-8b41-3b2a1344daeb">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Project Engineer Approval Date]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="420" y="330" width="110" height="20" uuid="3ea18a55-8556-46dd-a865-a4816c61bd02">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{dateEngApproval} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{dateEngApproval}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{dateEngApproval}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="15" y="360" width="64" height="30" uuid="75037947-9ae3-43e8-9b04-e5624eb4d585">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Customer Submittal]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="15" y="390" width="110" height="20" uuid="683cb225-4473-4281-a6d6-65c47bd2a8f7">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{dateCustSubmit} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{dateCustSubmit}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{dateCustSubmit}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="130" y="360" width="90" height="30" uuid="3ccbfaa0-b89c-4161-b591-56b5ed7c0845">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Customer Disposition Date]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="130" y="390" width="110" height="20" uuid="d43521fc-6561-44e2-a73f-f1d1507faf78">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{dateCustDisp} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{dateCustDisp}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{dateCustDisp}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="245" y="360" width="84" height="30" uuid="f43e8355-ceec-48a6-80b7-bed0e701d082">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Drafting Submittal]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="245" y="390" width="110" height="20" uuid="11a7a418-8e9a-4176-9c11-7d19d46fb61a">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{dateDraftSubmit} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{dateDraftSubmit}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{dateDraftSubmit}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="360" y="360" width="80" height="30" uuid="c1f46a2f-0535-4671-83d4-468eb7669750">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Advance Release Date]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="360" y="390" width="110" height="20" uuid="8602450a-702f-4fad-a794-9815774032b8">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{dateAdvRelease} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{dateAdvRelease}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{dateAdvRelease}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="15" y="420" width="110" height="20" uuid="2096f341-fbb3-405c-a578-ded6d6e46ae8">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Attachment Date]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="15" y="440" width="110" height="20" uuid="85a54126-4612-4894-93ae-0ba9c0720432">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{dateAttachment} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{dateAttachment}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{dateAttachment}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="130" y="420" width="170" height="20" uuid="3d8dcc24-ee5b-464e-a0d3-c91fa0bdfa2b">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Reference Document #1]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="130" y="440" width="170" height="20" uuid="b5c0448a-b6ca-44da-a33b-2ce5b8abb43d">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{refDoc1} !=null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{refDoc1}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="15" y="470" width="54" height="40" uuid="e0aee233-b224-43ac-b22e-b4c890519dda">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Change Document Status]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="15" y="510" width="65" height="20" uuid="87fe59f0-e490-473d-bff6-6be52085f220">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{chngDocStatus} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{chngDocStatus}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="85" y="480" width="60" height="30" uuid="13a0ea7e-6f56-44ba-8932-e9e5a5812ed8">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[New Revision]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="85" y="510" width="80" height="20" uuid="4f7873b5-faf1-498f-be26-e3506c9282b9">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{newRevision} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{newRevision}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="170" y="490" width="60" height="20" uuid="74a9431d-cb98-4ffe-bf73-290953d385a0">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Affects ILS]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="170" y="510" width="30" height="20" uuid="1b6e44d3-2dbc-49ba-815b-1f91cf665ac3">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{affectsIls} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{affectsIls}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="234" y="470" width="90" height="40" uuid="90a1275b-7496-41af-a1b1-f69a870062ea">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Change Documentation Complete Date]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="234" y="510" width="110" height="20" uuid="febe1a46-ae1e-418c-9aa0-fd9408e60bbb">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{dateChngDocCmplt} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{dateChngDocCmplt}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{dateChngDocCmplt}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="350" y="490" width="170" height="20" uuid="6122d68d-3b18-45c3-a547-1657e43ecd2e">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Reference Document #2]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="350" y="510" width="170" height="20" uuid="cb007e1c-33fc-4925-aa15-d6c0fbb6df04">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{refDoc2} !=null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{refDoc2}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

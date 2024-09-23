@@ -178,6 +178,10 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
 			this.setLanguageFromUiConfiguration();
 		});
+
+        this.subscribeToEventQueueService(this.domain, "POP_UP_DATA_OK_CLICKED", () => {
+            this.popupDataOkclicked();
+        });
 	}
 
 	ngOnDestroy(): void {
@@ -1742,7 +1746,9 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 this.ca6mPopUpFindForm.loadComponent().then((element) => {
                     element.openCa6mPopUp(params);
                  });
-            }
+            } else {
+				this.openCaPopup(this.caData.caTypes.typeFlwPopup, !this.isPopupEditable("WFL", this.caData.caTypes.editPopupWoReverseFlw), this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter, null);
+			}
         }
      }
 
@@ -1826,7 +1832,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
     shouldDisablePopUpDetailsButton() {
         return this.caData?.caTypes?.typeFlwPopup == null || (this.caData?.caTypes?.typeFlwPopup != null && this.caData?.caTypes?.typeFlwPopup == 0)
-        || !this.caRecord || this.caRecord?.caStatus !== 'WCA';
+        || !this.caRecord;
     }
 
     shouldHidePopUpDetailsButton() {
@@ -1845,5 +1851,16 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             null, "Follow Up Comments", this.domain.getCaRecord().casn);   
             TipAttachmentBarComponent.updateDmWhereUsedList([followupAttachment]);
         }
+    }
+
+	popupDataOkclicked(): void {
+        if (this.isPopupRequired()) {
+			this.caRecord.popupCompleteFlw = "T";
+            this.saveData();
+        }
+    }
+
+    isPopupRequired(): boolean {
+        return (this.caType?.frcCmpltFlwPop == 'T' && this.caRecord?.caStatus == "WFL");
     }
 }

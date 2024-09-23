@@ -12055,4 +12055,4 @@ NEW_REVISION=New Revision
 AFFECTS_ILS=Affects ILS
 DATE_CHNG_DOC_CMPLT=Change Documentation Complete Date
 REF_DOC_2=Reference Document #2
-
+POP_UP_INCOMPLETE_PRIOR_PROCESS_CA=The Associated Pop Up must be completed before processing can occur for CA Letter: %s%
