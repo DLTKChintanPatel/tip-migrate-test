@@ -1329,7 +1329,7 @@ public class NonconformanceReportService {
 
             if(shouldIncludePopup) {
                 TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(ncType.getTypePrePopup()
-                        ,ncRecord.getNcsn(), ncLine.getNcLetter(), true));
+                        ,ncRecord.getNcsn(), ncLine.getNcLetter(), true, ncRecord.getBusinessUnit()));
                 addPopupDataToNcLetter(letter, popupData, ncType.getTypePrePopup());
             }
 
@@ -1585,6 +1585,11 @@ public class NonconformanceReportService {
                      NcDisPopupPrintReportDTO ncDisPopupPrint = new NcDisPopupPrintReportDTO();
                      ncDisPopup.setLetterAndLine(letter.getLetter());
                      BeanUtils.copyProperties(ncDisPopup, ncDisPopupPrint);
+                     ncDisPopupPrintList.add(ncDisPopupPrint);
+                     letter.setNcDisPopupDataList(ncDisPopupPrintList);
+                 }
+                 if (ncDisPopupList != null && ncDisPopupList.size() == 0) {
+                     NcDisPopupPrintReportDTO ncDisPopupPrint = new NcDisPopupPrintReportDTO();
                      ncDisPopupPrintList.add(ncDisPopupPrint);
                      letter.setNcDisPopupDataList(ncDisPopupPrintList);
                  }
