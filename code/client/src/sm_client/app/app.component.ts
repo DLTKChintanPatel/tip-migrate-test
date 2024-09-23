@@ -34,6 +34,8 @@ import { MasterBUDTO } from './common/dataservice/dto/masterBUDTO.model';
 import { BusinessUnitComponent } from './common/html/admin/businessUnit.component';
 import { UserSettingsGenericRequestDTO } from './common/dataservice/dto/userSettingsGenericRequestDTO.model';
 import { GSetupModule } from './common/dataservice/dto/gSetupModule.model';
+import  CheckBox  from "devextreme/ui/check_box";
+import { off } from 'devextreme/events';
 
  let context1: AppComponent;
 @Component({
@@ -493,6 +495,8 @@ export default class AppComponent extends BaseComponentController implements OnI
             if (data?.message) {
                 this.warningMessage = data.message;
                 showModal("#warningMess");
+            } else {
+                this.userEnabledModulesOrig = lodash.cloneDeep(this.userEnabledModulesCopy);
             }
         });
     }
@@ -520,9 +524,10 @@ export default class AppComponent extends BaseComponentController implements OnI
         if(ldata){
             this.userEnabledModulesOrig = JSON.parse(ldata);
         } else {
-            this.userEnabledModulesOrig = this.userData.clientModuleList as GSetupModule[];
+            this.userEnabledModulesOrig = lodash.cloneDeep(this.userData.clientModuleList as GSetupModule[]);
         }
         this.checkAndUpdateEnabledModulesData();
+        this.userEnabledModulesOrig.sort((a, b) => a.name.localeCompare(b.name));
     }
 
     checkAndUpdateEnabledModulesData() {
@@ -1332,11 +1337,13 @@ export default class AppComponent extends BaseComponentController implements OnI
         };
 
         gridConfig.onCellPrepared = (e) => {
+
             if (e.data && e.column.dataField == 'markedFavorite' && e.data.checkBoxVisible == false) {
-                let instance = (e.cellElement as any).find(".dx-checkbox").dxCheckBox("instance");
+                let instance = CheckBox.getInstance(e.cellElement.querySelector('.dx-checkbox'));
                 instance.option("visible", false);
-                (e.cellElement as any).off();
+                off(e.cellElement);    
             }
+
         };
 
         gridConfig.onSelectionChanged = (e) => {
@@ -1553,7 +1560,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.setToSelectedFavoriteMenu(this.favorite.tmMenu);
             // save on server
             let loginId = this.angularDataService.getUser().getUserData().loginId;
-            let ldata = JSON.parse(this.favorite);
+            let ldata = JSON.stringify(this.favorite);
             let params = {
                 "loginId": loginId,
                 "lData":   ldata

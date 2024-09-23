@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 public class RiReportToolNumberDTO {
 
@@ -34,7 +35,7 @@ public class RiReportToolNumberDTO {
         ++i;
         this.firstName = (String) item[i++];
         this.lastName = (String) item[i++];
-        this.usedBy = firstName + " " + lastName;
+        this.usedBy = this.getUsedBy(this.firstName, this.lastName);
         this.lastCalibrationDate = item[i] == null ? null : (Date) item[i];
         ++i;
         this.nextCalibrationDate = item[i] == null ? null : (Date) item[i];
@@ -129,5 +130,18 @@ public class RiReportToolNumberDTO {
 
     public void setCalibrationSeqNum(Long calibrationSeqNum) {
         this.calibrationSeqNum = calibrationSeqNum;
+    }
+
+    private String getUsedBy(String firstName, String lastName) {
+        if (isNullorEmpty(firstName) && isNullorEmpty(lastName)) {
+            return "";
+        }
+        if (isNullorEmpty(firstName)) {
+            return lastName;
+        }
+        if (isNullorEmpty(lastName)) {
+            return firstName;
+        }
+        return firstName + " " + lastName;
     }
 }

@@ -31,7 +31,7 @@ import { ItemMasterUiConfigComponent } from "./itemMasterUiConfig.component";
       }),
     ],
     declarations: [ItemMasterUiConfigComponent],
-    entryComponents: []
+    
   })
 
 class ItemMasterUiConfigModule { }

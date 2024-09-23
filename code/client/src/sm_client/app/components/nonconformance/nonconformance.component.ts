@@ -1,12 +1,12 @@
 // LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { NotificationService } from '../../common/notification/notification.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from './nonconformance.domain';
 import NonconformanceService from './nonconformance.service';
-import { NcTaskPlanExtended, NonconformanceCommonController } from './nonconformanceCommon.controller';
+import { ExtendedNonconformanceDTO, NcTaskPlanExtended, NonconformanceCommonController } from './nonconformanceCommon.controller';
 import $log from 'hlog';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import lodash from 'lodash';
@@ -61,10 +61,16 @@ import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from '../t
 import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { ReassigneeFindFormComponent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecution.domain';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 import { NonconformanceTaskLoadRequestDTO } from '../../common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model';
 import { map } from 'rxjs/operators';
 import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
+import { copyLinkToClipboard } from '../../utils/clipboardUtils';
+import { ncIdentificationState } from './ncIdentification/ncIdentification.state';
+import { ClipboardLinkParamsType } from '../../utils/utilTypes';
+import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
+import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
+import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -130,7 +136,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 	reportTypeDisable: boolean = false;
 	processReport: ProcessReportType;
 	auditCustomElementListByScreenName: Map<string, TipQaUiElement[]> = new Map();
-	auditCustomElementListByAuditIndex: number;
+    auditCustomElementListByAuditIndex: Map<number, TipQaUiElement[]> = new Map();
     ncProcessReport: NcProcessReport;
     showSqlDisable: boolean;
     doExtendChecks: boolean;
@@ -193,6 +199,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     purchasingDetailsData: PurchasingDetailReceipt[];
     ncData: NonconformanceDTO;
     ncTaskPlanGridData: any;
+    priorOpNotCompletedMsg: string;
+    failedOpCodeList: any[];
+    @ViewChild('incompleteOpModal') incompleteOpModal: ElementRef;
+    incompleteOpCodeGridId: string;
+    
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
@@ -232,6 +243,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
     @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
         this.domain.popup5WhyComponent.componentSetter(element);
+    }
+    @ViewChild(TipPopupComponent) set tipPopupInit(element: TipPopupComponent) {
+        this.domain.tipPopupComponent.componentSetter(element);
     }
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -324,6 +338,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.dataModified();
         });
         this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.NC_5_WHY_POPUP_TITLE;
+        this.incompleteOpCodeGridId = "incompleteOpModal";
     }
     
     ngAfterViewInit() {
@@ -331,6 +346,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.purchasingDetailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.purchasingDetailGridContainer, this.purchasingDetailGenericName, this.purchasingDetailGrid.getGridInstance());
         this.ncLetterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncLetterListGridContainer, this.ncLetterListGenericName, this.ncLetterListGrid.getGridInstance());
         this.setEditorConfigDocRev();
+        this.auditTrailComponent.loadComponent();
+        this.loadPopupCodeSetupData();
     }
 
     ngOnDestroy(): void {
@@ -391,8 +408,19 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             });
 
             this.auditCustomElementDataObj = {};
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.auditCustomElementListByAuditIndex[param.auditTrailIndex]);
-            this.assignAuditCustomDataToElement(customElementsData, param.auditTrailIndex);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.auditCustomElementListByAuditIndex.get(param.auditTrailIndex));
+            this.assignAuditCustomDataToElement(customElementsData, param.auditTrailIndex).then(() => {              
+                    this.updateAuditDataSegmentDatasource(param.auditTrailIndex);
+                    this.auditTrailComponent.loadComponent().then(element => {
+                        element.showAuditDataSegment(this.auditCustomElementListByAuditIndex);
+                    });      
+            });
+        });
+    }
+
+    updateAuditDataSegmentDatasource(index) {
+        this.auditCustomElementListByAuditIndex.get(index).forEach((values) => {
+                values.dataSource = this.auditCustomElementDataObj;
         });
     }
 
@@ -432,13 +460,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     loadAuditCustomElementsData(param: NcAuditTrailCustomDataParam): Promise<boolean> {
         let elementIdList = [];
-        if (this.auditCustomElementListByScreenName && this.auditCustomElementListByScreenName[param.screenName]) {
-            elementIdList = this.auditCustomElementListByScreenName[param.screenName].map(element => element.elementId);
-            this.auditCustomElementListByAuditIndex[param.auditTrailIndex] = lodash.cloneDeep(this.auditCustomElementListByScreenName[param.screenName]);
-        }
-
-        if (!listNullOrEmpty(this.auditCustomElementDataListByAuditIndex.get(param.auditTrailIndex))) {
-            return Promise.resolve(true);
+        if (this.auditCustomElementListByScreenName && this.auditCustomElementListByScreenName.get(param.screenName)) {
+            elementIdList = this.auditCustomElementListByScreenName.get(param.screenName).map(element => element.elementId);
+            this.auditCustomElementListByAuditIndex.set(param.auditTrailIndex, lodash.cloneDeep(this.auditCustomElementListByScreenName.get(param.screenName)));
         }
 
         if (param.selectedAuditRecord && param.selectedAuditRecord.ncsn && !listNullOrEmpty(elementIdList)) {
@@ -473,12 +497,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
     }
 
-    assignAuditCustomDataToElement(dataFromDb: NcCustomData[], auditTrailIndex: number): void {
-        if (!listNullOrEmpty(dataFromDb && dataFromDb)) {
+    assignAuditCustomDataToElement(dataFromDb: NcCustomData[], auditTrailIndex: number): Promise<void> {
+        const allPromises: Promise<any>[] = [];
+        if (!listNullOrEmpty(dataFromDb && dataFromDb)) {  
             for (let i = 0; i < dataFromDb.length; i++) {
-                for (let j = 0; j < this.auditCustomElementListByAuditIndex[auditTrailIndex].length; j++) {
-                    if (dataFromDb[i].elementId == this.auditCustomElementListByAuditIndex[auditTrailIndex][j].elementId) {
-                        switch (this.auditCustomElementListByAuditIndex[auditTrailIndex][j].elementType) {
+                for (let j = 0; j < this.auditCustomElementListByAuditIndex.get(auditTrailIndex).length; j++) {
+                    if (dataFromDb[i].elementId == this.auditCustomElementListByAuditIndex.get(auditTrailIndex)[j].elementId) {
+                        switch (this.auditCustomElementListByAuditIndex.get(auditTrailIndex)[j].elementType) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
@@ -489,16 +514,17 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if (dataFromDb[i].textMtsn) {
-                                    this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                    const promise = this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                         this.auditCustomElementDataObj[dataFromDb[i].elementId] = data.text;
                                     });
+                                    allPromises.push(promise);
                                 } else {
                                     this.auditCustomElementDataObj[dataFromDb[i].elementId] = "";
                                 }
-                                if (dataFromDb[i].attachmentGrp && this.auditCustomElementListByAuditIndex[auditTrailIndex][j].attachmentSettings) {
+                                if (dataFromDb[i].attachmentGrp && this.auditCustomElementListByAuditIndex.get(auditTrailIndex)[j].attachmentSettings) {
                                     this.copyAttachmentFromSourceModuleToDestModule("NC", dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
                                         "NC", this.userData.businessUnit).then(data => {
-                                        this.auditCustomElementListByAuditIndex[auditTrailIndex][j].attachmentSettings.attachmentGrp = data;
+                                        this.auditCustomElementListByAuditIndex.get(auditTrailIndex)[j].attachmentSettings.attachmentGrp = data;
                                     });
                                 }
                                 break;
@@ -522,6 +548,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 }
             }
         }
+        return Promise.all(allPromises).then(() => {});
     }
 
     getScreenNameByTableNameForAudit(tableName: string): string {
@@ -845,7 +872,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         console.log('NC Process Setup Changed');
         let processReportSetup = this.domain.ncProcessTypeList.find(item => item.ncRptType == this.processReport.reportType);
         this.ncProcessReport = processReportSetup ? processReportSetup : {};
-        //this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
+        this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
         this.processReport.customerReportable = processReportSetup ? processReportSetup.dfltCustomerReportable == 'T' : false;
     }
 
@@ -1099,7 +1126,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     createNc(): void {
         if (this.domain.isShopFloorNc) {
-            this.checkClockOn();
+            this.checkClockOnAndPriorOperations();
         } else {
             this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainer, this.ncTypeGrid, this.ncTypeListGridHelper);
             let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
@@ -1375,7 +1402,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     isPurchasingDetailEnabled(): boolean {
-        return this.domain.selectedListRow && this.domain.selectedListRow.ncStatus && this.domain.getPwAdmin() && this.domain.getPwAdmin().allowViewPurchDetailsBtn == 'T';
+        return this.domain.selectedListRow && this.domain.selectedListRow.ncStatus && this.domain.getPwAdmin() && this.domain.getPwAdmin().allowViewPurchDetailsBtn == 'T' && !isNullOrUndefined(this.domain.getNcData().ncRecord?.ncRecNum) && !isNullOrEmpty(this.domain.getNcData().ncRecord?.ncRecNum);
     }
 
     reassignNcPrompt(): void {
@@ -1383,7 +1410,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.ncType = this.domain.getNcType();
         if (!isNullOrEmpty(this.ncRecord.ncsn)) {
             this.getDefaultContacts().then(() => {
-                if (this.userData.restrictSupplier && (!this.defaultContacts || this.defaultContacts.length == 0)) {
+                if (this.userData.restrictSupplier && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NO_CONTACT_FOR_REASSIGN"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.lockNc(this.domain.ncData.ncsn).then(data => {
@@ -2499,27 +2526,25 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     copyToClipboard(): void {
-        let link = window.location.href;
-        let split = link.split("/", 3);
-        let clipboardLink = "%http%//%url%/TipQAWeb/views/home.html?state=app.nonconformance.ncidentification&ncsn=%ncsn%&businessUnit=%bu%";
-        clipboardLink = clipboardLink.replace("%http%", split[0]);
-        clipboardLink = clipboardLink.replace("%url%", split[2]);
-        clipboardLink = clipboardLink.replace("%ncsn%", this.domain.ncData.ncsn.toString());
-        clipboardLink = clipboardLink.replace("%bu%", this.domain.ncData.businessUnit);
-        var textArea = document.createElement("textarea");
-        document.body.appendChild(textArea);
-        textArea.value = clipboardLink;
-        textArea.focus();
-        textArea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textArea);
+        const ncRecord: ExtendedNonconformanceDTO = this.domain.ncData;
+        const params: ClipboardLinkParamsType = {
+            "state"        : ncIdentificationState.name,
+            "snKey"        : "ncsn",
+            "snValue"      : ncRecord.ncsn.toString(),
+            "businessUnit" : ncRecord.businessUnit
+        };
+        copyLinkToClipboard(params);
     }
 
     showNcAuditTrails(): void {
-        this.auditTrailComponent.loadComponent()
-            .then(element => {
-                element.showAuditTrail("NC", this.domain.headerInfo.ncsn, this.domain.headerInfo.businessUnit)
-            })
+        this.auditCustomElementListByScreenName.clear();
+        this.auditCustomElementListByAuditIndex.clear();
+        this.loadAuditCustomElements().then(() => {
+            this.auditTrailComponent.loadComponent()
+                .then(element => {
+                    element.showAuditTrail("NC", this.domain.headerInfo.ncsn, this.domain.headerInfo.businessUnit)
+            });
+        });    
     }
 
     canViewDiscrepancy(): boolean {
@@ -3280,12 +3305,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.tipSharedService.messageDialogBoxService.show("VIEW_PERSON_APPR_GRP", this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (!listNullOrEmpty(data.contactList)) {
-                        if (isNullOrEmpty(this.defaultContacts)) {
-                            this.defaultContacts = [];
+                        if (isNullOrEmpty(this.domain.defaultContacts)) {
+                            this.domain.defaultContacts = [];
                         }
-                        this.defaultContacts[0] = data.contactList[0];
+                        this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.defaultContacts[1] = data.contactList[1];
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }
@@ -3372,5 +3397,36 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 this.domain.dispatchEvent("NC_RECORD_PROCESS");
             });
         }
+    }
+
+    checkClockOnAndPriorOperations() {
+        let failedOpCodeList = priorStepOrdersIncomplete(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData);
+        if (failedOpCodeList) {
+            this.priorOpNotCompletedMsg = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
+            this.failedOpCodeList =  failedOpCodeList;
+            showModal(this.incompleteOpModal.nativeElement);
+            return;
+        }
+        this.checkClockOn();
+    }
+
+    ncPopuDataClickOk(data: popupOkClickType) : void {
+        this.domain.popupOkClickedData = data;
+        this.domain.dispatchEvent("POP_UP_DATA_OK_CLICKED");
+    }
+
+    loadPopupCodeSetupData(): void {
+        let params: BaseRequestDTO = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.nonconformanceService.getPopupCodeSetupData(params)
+            .subscribe(data => {
+                $log.info('popupCodeSetupData: ', data);
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.popupCodeSetupData = data;
+                }
+            });
     }
 }

@@ -14,10 +14,10 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
@@ -120,7 +120,7 @@ public class RiResultDAO extends BaseDAO {
     
     public RiNumResult getRiNumResultForImport ( RiNumResult request) {
         StringBuilder sb = new StringBuilder( 256 );
-        sb.append( "SELECT * \n" );
+        sb.append( "SELECT RI_NUM_RESULT.* \n" );
         sb.append( "FROM RI_NUM_RESULT WHERE R_STATUS = 'A'\n" );
 	sb.append( "AND (CRIT_CODE = :critCode)\n" ); 
 	sb.append( "AND CRIT_TYPE = 'S'\n" );
@@ -178,6 +178,17 @@ public class RiResultDAO extends BaseDAO {
         criteria.select(root).where(builder.equal(root.get("businessUnit"), businessUnit), builder.equal(root.get("risn"), risn));
         criteria.select(root).orderBy(builder.asc(root.get("critGroupOrder")), builder.asc(root.get("critCodeOrder")));
         response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+
+    public List<RiSrcResult> getRiSrcResultList(Session session, String businessUnit, Long risn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "srcsn", risn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"critGroupOrder"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"critCodeOrder"));
+        List<RiSrcResult> response = queryList(RiSrcResult.class, conditions, orders, session);
         return response;
     }
 

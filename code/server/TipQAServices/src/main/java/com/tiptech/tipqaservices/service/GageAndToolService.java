@@ -1366,8 +1366,13 @@ public class GageAndToolService {
                     if(!isNullorEmpty(gtMaster.getRecalcCalDue()) && "T".equals(gtMaster.getRecalcCalDue()) && gtMaster.getRecalcCalStatusDate() == null) {
                         gtMaster.setRecalcCalStatusDate(now);
                     }
-                    if (!isNull(gtMaster.getCalDueDate()) && !isNull(gtType.getEscOverdueCalib())) {
-                        gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscOverdueCalib(), gtMaster.getBusinessUnit()));
+                    List<String> outTransactions = Arrays.asList(new String[]{"OE", "OC", "OS"});
+                    if (outTransactions.contains(gtMaster.getGtStatusCode())) {
+                        gtMaster.setEscCalibLoginid(null);
+                        if (!isNull(gtMaster.getCalDueDate()) && !isNull(gtType.getEscOverdueCalib())) {
+                            gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscOverdueCalib(), gtMaster.getBusinessUnit()));
+
+                        }
                     }
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
                     gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), gtMaster.getToolNum());

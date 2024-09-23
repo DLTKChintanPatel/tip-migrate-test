@@ -150,12 +150,13 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     initializeVariables() {
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.segmentTypeList = this.segmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
-        this.operationMethodList = {
-            "":  this.vari[0].BLANK,
-            "I": this.vari[0].IN_PROCESS_INSPECTION,
-            "S": this.vari[0].SIMPLE_TEST_INSPECTION,
-            "N": this.vari[0].NORMAL_MANUFACTURING,
-        };
+      
+        this.operationMethodList = [
+            { "value": '', "name": this.vari[0].BLANK },
+            { "value": 'I', "name": this.vari[0].OPERATION_METHOD_IN_PROCESS_INSPECTION },
+            { "value": 'S', "name": this.vari[0].OPERATION_METHOD_SIMPLE_TEST_INSPECTION },
+            { "value": 'N', "name": this.vari[0].OPERATION_METHOD_NORMAL_MANUFACTURING }
+        ]
         this.reqSfeWitnessList = [
             { "value": '', "name": '' },
             { "value": 'N', "name": this.vari[0].NMP_NO_MESSAGE },
@@ -251,7 +252,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
                     if (this.domain.operationCodeGridData.length == 1) {
                         this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[0];
                         this.domain.currentRecordIndex = 0;
-                        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails', {}, { "reload": true });
+                        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails');
                     } else {
                         this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist');
                     }

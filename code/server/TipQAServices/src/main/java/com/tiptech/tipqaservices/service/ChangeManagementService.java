@@ -3,7 +3,6 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.mchange.v1.util.ArrayUtils;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -20,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GDmCustomerRelDAO;
 import com.tiptech.tipqadatamodel.dao.GDmItemMasterDAO;
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.CmAging;
 import com.tiptech.tipqadatamodel.domain.CmAppr;
+import com.tiptech.tipqadatamodel.domain.CmApprovals;
 import com.tiptech.tipqadatamodel.domain.CmChangeClassification;
 import com.tiptech.tipqadatamodel.domain.CmChangeDisposition;
 import com.tiptech.tipqadatamodel.domain.CmChangePriority;
@@ -48,6 +49,7 @@ import com.tiptech.tipqadatamodel.domain.CmType;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
@@ -78,8 +80,6 @@ import com.tiptech.tipqadatamodel.dto.DmCustomersDTO;
 import com.tiptech.tipqadatamodel.dto.DmItemDTO;
 import com.tiptech.tipqadatamodel.dto.DmSupplierDTO;
 import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
-import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCmEscalationDataRequestDTO;
@@ -87,7 +87,9 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.CmActionHistoryListRequestDTO;
@@ -111,6 +113,8 @@ import com.tiptech.tipqaservices.dto.CmEngChngReqRelSaveDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CmEngChngReqRelSaveDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CmListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.CmProcessToNextStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.CmProcessToNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.CmReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
@@ -139,7 +143,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -161,10 +165,6 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.IncRevLetter;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.TipUtils.dateEqual;
 import static java.util.Objects.isNull;
-
-import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
-import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 
 @Service(value = "ChangeManagementService")
 @Scope("singleton")
@@ -521,7 +521,9 @@ public class ChangeManagementService {
 
     private void validateCmRecordAtWp(CmRecord cmRecord, CmTypeHist cmTypeHist, Map<String, String> fails) {
         EnumTypes.CM_TYPE_STYLE cmStyle = EnumTypes.CM_TYPE_STYLE.from(cmTypeHist.getCmStyle());
-        if(cmStyle != EnumTypes.CM_TYPE_STYLE.ENGINEERING_CHANGE_REQUEST) {
+        if (cmStyle.equals(EnumTypes.CM_TYPE_STYLE.ENGINEERING_CHANGE_REQUEST)) {
+            this.validateCmEngChangeRequestFields(cmRecord, cmTypeHist, fails);
+        } else {
             if ("T".equals(cmTypeHist.getReqCategoryCode()) && isNullorEmpty(cmRecord.getCategory())) {
                 fails.put("category", "V");
             }
@@ -543,6 +545,35 @@ public class ChangeManagementService {
 //            fails.put("reasonForChangeComment", "V");
 //        }
 
+    }
+
+    private void validateCmEngChangeRequestFields (CmRecord cmRecord, CmTypeHist cmTypeHist, Map<String, String> fails) {
+        List<CmEngChngReqRelDTO> cmEngChngReqRelList = changeManagementDAO.getCmEngChngReqRelList(cmRecord.getCmsn(), cmRecord.getBusinessUnit());
+        for (int i = 0; i < cmEngChngReqRelList.size(); i++) {
+            if ("T".equals(cmTypeHist.getReqCategoryCode()) && isNullorEmpty(cmEngChngReqRelList.get(i).getCategory())) {
+                if (!fails.containsKey("category")) {
+                    fails.put("category", "V");
+                }
+            }
+
+            if ("T".equals(cmTypeHist.getReqChangeClassification()) && isNullorEmpty(cmEngChngReqRelList.get(i).getChangeClassification())) {
+                if (!fails.containsKey("changeClassification")) {
+                    fails.put("changeClassification", "V");
+                }
+            }
+
+            if ("T".equals(cmTypeHist.getReqChangeEffectivity()) && isNullorEmpty(cmEngChngReqRelList.get(i).getChangeEffectivity())) {
+                if (!fails.containsKey("changeEffectivity")) {
+                    fails.put("changeEffectivity", "V");
+                }
+            }
+
+            if ("T".equals(cmTypeHist.getForceChangeDisposition()) && isNullorEmpty(cmEngChngReqRelList.get(i).getChangeDisposition())) {
+                if (!fails.containsKey("changeDisposition")) {
+                    fails.put("changeDisposition", "V");
+                }
+            }
+        }
     }
 
     private Long getWarnUserDays(CmTypeHist typeHist, EnumTypes.CM_RECORD_STATUS cmStatus) {
@@ -1092,7 +1123,8 @@ public class ChangeManagementService {
                 EnumTypes.CM_RECORD_STATUS.WCL,
                 EnumTypes.CM_RECORD_STATUS.CLS
         };
-        int indexOfCurrentStatus = ArrayUtils.indexOf(statusArray, currentCmStatus);
+        int indexOfCurrentStatus =  Arrays.asList(statusArray).indexOf(currentCmStatus);
+
         if(indexOfCurrentStatus < statusArray.length - 1) {
             nextStatus = statusArray[indexOfCurrentStatus + 1];
         }
@@ -1183,6 +1215,12 @@ public class ChangeManagementService {
                 break;
             default:
                 break;
+        }
+        if (req.getIsCreateApprovalGroup()!= null && req.getIsCreateApprovalGroup()) {
+            reassignGroupId = req.getCmWhoResp();
+        }
+        if (req.getForceLoginidUse() != null && req.getForceLoginidUse()) {
+            reassignGroupId = req.getCmWhoResp();
         }
         if (isNullorEmpty(reassignGroupId)) {
             reassignGroupId = cmRecord.getCmWhoResp();
@@ -1290,8 +1328,7 @@ public class ChangeManagementService {
     public CmTaskPlanListResponseDTO saveCmTaskPlans(CmTaskPlanSaveRequestDTO req) throws Exception {
         CmTaskPlanListResponseDTO response = new CmTaskPlanListResponseDTO();
         CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(req.getCmsn(), req.getRecordBusinessUnit());
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CmTypeHist cmType = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
         CmType cmTypeWithoutRevision = cmTypeDAO.getCmType(cmRecord.getCmType(), businessUnitList);
         List<CmTaskPlanDTO> cmTaskPlans = req.getCmTaskPlans();
@@ -2098,5 +2135,51 @@ public class ChangeManagementService {
             dmDocument.setDateModified(dateUtils.getCurrentUTCDate());
             dmDocumentDAO.saveDmDocument(dmDocument, session);
         }
+    }
+
+    public ApprovalGroupResponseDTO getNextStatusAssignTo(CmProcessToNextStatusRequestDTO req) throws Exception{
+        ApprovalGroupResponseDTO response = new ApprovalGroupResponseDTO();
+        String approvalGroup = "";
+        CmRecord cmRecordObj = changeManagementDAO.getCmRecordByCmsn(req.getCmsn(), req.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(cmRecordObj.getCmType(), cmRecordObj.getTypeRev(), buList);
+        if("T".equals(typeHist.getAutoAssignAuthorWa())) {
+            response.setApprovalGroup(approvalGroup);
+            return response;
+        }
+        EnumTypes.CM_RECORD_STATUS originalStatus = EnumTypes.CM_RECORD_STATUS.valueOf(cmRecordObj.getCmStatus().toUpperCase());
+        EnumTypes.CM_RECORD_STATUS finalStatus = originalStatus.getNext();
+        CmProcessToNextStatusResponseDTO approvalGroupCheck = new CmProcessToNextStatusResponseDTO();
+        if(finalStatus == EnumTypes.CM_RECORD_STATUS.WA) {
+            approvalGroupCheck = checkForApprovalGrp(cmRecordObj, req);
+        }
+
+        switch (finalStatus) {
+            case WA:
+                if(approvalGroupCheck != null
+                        && approvalGroupCheck.getApprovalGroups() != null
+                        && approvalGroupCheck.getApprovalGroups().size() > 0) {
+                    approvalGroup = approvalGroupCheck.getApprovalGroups().get(0).getGroupId();
+                }
+                break;
+            default:
+                approvalGroup = "";
+        }
+
+        response.setApprovalGroup(approvalGroup);
+
+        return response;
+    }
+
+    private CmProcessToNextStatusResponseDTO checkForApprovalGrp(CmRecord cmRecord, CmProcessToNextStatusRequestDTO req) throws Exception {
+        CmProcessToNextStatusResponseDTO cmProcessToNextStatusResponseDTO = new CmProcessToNextStatusResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(cmRecord.getBusinessUnit());
+        List<CmApprovals> approvalGroups = cmTypeDAO.getCmApprovalGroups(cmRecord.getCmType(), businessUnitList);
+        if((isNull(approvalGroups)|| approvalGroups.isEmpty()) && !req.isCreateApprovalGroup()){
+            cmProcessToNextStatusResponseDTO.setCreateApprovalGroup(true);
+        }else{
+            cmProcessToNextStatusResponseDTO.setApprovalGroups(approvalGroups);
+        }
+        return cmProcessToNextStatusResponseDTO;
     }
 }

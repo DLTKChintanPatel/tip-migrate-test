@@ -59,7 +59,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -595,9 +595,8 @@ public class SupplierPerformanceReportService {
             if("T".equals(request.getUseAllSiteCodes())){
                 siteCode = vendorList.get(i).getSiteCode();
             }
-            SupplierAddressDTO supplierAddress = supplierPerformanceReportDAO.getSupplierAddressForReport(vendorList.get(i), siteCode);
-            String primaryInternalContact = supplierAddress.getDefaultInternalContact1();
-            AcIds  contactInfo = accessControlDAO.getLoginId(primaryInternalContact);
+            SupplierAddressDTO supplierAddress = supplierPerformanceReportDAO.getSupplierAddressForReport(vendorList.get(i), siteCode, userInfo.getBusinessUnit());
+            AcIds contactInfo = null;
             if(supplierAddress == null){
                 vendorList.get(i).setUseForPrinting(false);
             }else{
@@ -605,6 +604,8 @@ public class SupplierPerformanceReportService {
                 vendorList.get(i).setDestinationEmail(supplierAddress.getDestinationEmail());
                 supplierAddress.setSiteCode(vendorList.get(i).getSiteCode());
                 reportDtoList.get(i).setSupplierDetails(supplierAddress.toString());
+                String primaryInternalContact = supplierAddress.getDefaultInternalContact1();
+                contactInfo = accessControlDAO.getLoginId(primaryInternalContact);
             }
             reportDtoList.get(i).setSupplier(vendorList.get(i).getSupplier());
             reportDtoList.get(i).setSiteCode(vendorList.get(i).getSiteCode());
@@ -778,7 +779,7 @@ public class SupplierPerformanceReportService {
                     siteCode = vendorOrSite.getSiteCode();
                 }
 
-                SupplierAddressDTO supplierAddress = supplierPerformanceReportDAO.getSupplierAddressForReport(vendorOrSite, siteCode);
+                SupplierAddressDTO supplierAddress = supplierPerformanceReportDAO.getSupplierAddressForReport(vendorOrSite, siteCode, userInfo.getBusinessUnit());
                 if(supplierAddress != null){
                     supplierAddressList.add(supplierAddress);
                 }

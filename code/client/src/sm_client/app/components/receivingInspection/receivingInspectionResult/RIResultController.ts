@@ -38,8 +38,10 @@ import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetail
 import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { map } from 'rxjs/operators';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { RICriteriaRecordDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRecordDTO.model';
+import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
 
 // For handling the common functionality
 @Component({
@@ -73,7 +75,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     setRIResultScreenViewOnly: Function; //setScreenViewOnly
     getAllAttachmentBarSettings: Function;
     initializeFaiCompleteGrid: Function;
-    failedInventory: ElementRef;
+    @ViewChild("failedInventory") failedInventory: ElementRef;
     @ViewChild("faiCompletionModal") faiCompletionModal: ElementRef;
     scopeMemoTextEditor: DxHtmlEditorComponent;
     inventoryGridConfig: TipGridConfig<AssociatedInventoryRecordDTO>;
@@ -105,6 +107,9 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     prevInspectorsAttachGrp: number;
     inspectorRemarkElement: ZoomElementDataType;
     zoomElement: ZoomElementDataType;
+    acceptingRiTransactPkList: number[];
+    changedNonTraceableOpenQuantity: number;
+    linkedNCExist: boolean;
     
     zoomMemo = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
     riNcHistory = new LazyLoadedChildHelper<RiNcHistory>();
@@ -156,6 +161,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             "id":   'F',
             "name": this.vari[0].FULL
         } ];
+        this.acceptingRiTransactPkList = [];
+        this.changedNonTraceableOpenQuantity = 0;
 
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_RECORD_CHANGED', () => {
             this.loadData();
@@ -305,26 +312,26 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             this.loadCustomElementsData();
             uiView.forEach(view => {
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view);
-                if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
-                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                    this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
-                        if (!objectIsEmpty(data)) {
-                            if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else if ( data.isLocked && this.domain.lockedByOther) {
-                                this.setRIResultScreenViewOnly();
-                                if (data.lockedBy != this.userData.loginId) {
-                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                }
-                            } else {
-                                this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
-                            }
-                        }
-                    });
-                }
             });
+            if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
+                    if (!objectIsEmpty(data)) {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if ( data.isLocked && this.domain.lockedByOther) {
+                            this.setRIResultScreenViewOnly();
+                            if (data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            }
+                        } else {
+                            this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
+                        }
+                    }
+                });
+            }
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
     }
@@ -531,6 +538,16 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         return firstValueFrom(this.angularDataService.getTcmInventoryListForRiTransacts(params)).then( result => result);
     }
 
+    isFailingCriteriaNullOrEmptyChildNcsn(criteria: RICriteriaRecordDTO): boolean {
+        if (criteria.failQty > 0 && isNullOrEmpty(criteria.childNcsn) && (this.name == "nonTraceableResultRI" || (this.name == "traceableResultRI" && criteria.serialNum)) &&
+            ((criteria.measurementType == 'A' && criteria.attribute == 'FAIL')
+                || (criteria.measurementType == "V" && criteria.measure !== null && !this.isMeasurementPass(criteria.measure, criteria.specMin, criteria.specMax, criteria.target, criteria.toleranceType)))) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     inspectionComplete(ignoreRequiredToolValidation?: boolean) {
         if (this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0) {
             let message = this.getVariMessage('INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME').replace('%1%', this.getVariMessage('INSPECTION_OPEN_QTY_GREATER_THEN_ZERO'));
@@ -540,6 +557,27 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         if (!this.performMilStd1916Validation()) {
             return;
         }
+        if(this.domain.riSetup.preventCompleteWoNc == 'T'){
+            this.loadCriteriaData().then(()=>{
+                let hasFailedCriteriaWithOutNc = false;
+                for (let row of this.domain.actualCriteriaGridData) {
+                    if (this.isFailingCriteriaNullOrEmptyChildNcsn(row)) {
+                        hasFailedCriteriaWithOutNc = true;
+                    }
+                }
+                if(hasFailedCriteriaWithOutNc){
+                    this.messageDialogBoxService.show(this.getVariMessage("A_LINKED_NC_IS_REQUIRED_FOR_THIS_INSPECTION_AS_ONE_OR_MORE_CRITERIA_HAVE_A_FAIL_QTY"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return ;
+                }else{
+                    this.performInspectionComplete(ignoreRequiredToolValidation);
+                }
+            }).catch(err => { });
+        } else {
+            this.performInspectionComplete(ignoreRequiredToolValidation);
+        }  
+    }
+
+    performInspectionComplete(ignoreRequiredToolValidation?: boolean){
         let params = {
             "businessUnit": this.userData.businessUnit,
             "partNumber":   this.domain.modifiedRiIdentRec.riRecord.partNumber,
@@ -569,6 +607,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                                     this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
                                 });
                             }
+                        } else {
+                            this.resetQuantitiesAndActionCode();
                         }
                     });
                 } else {
@@ -939,7 +979,9 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
         this.updateSiteCode();
         showModal(this.faiCompletionModal.nativeElement);
-        this.scopeMemoTextEditor.instance.repaint();
+        if (lodash.get(this, 'scopeMemoTextEditor.instance', null)) {
+            this.scopeMemoTextEditor.instance.repaint();
+        }
     }
 
     updateSiteCode () {
@@ -1038,17 +1080,49 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 this.doFocus('faiType');
             });
         }
-        if ((this.riFirstArticle.faiType == "P") && (!this.riFirstArticle.reason || this.riFirstArticle.reason == "")) {
+        if ((!this.riFirstArticle.reason || this.riFirstArticle.reason == "")) {
             isValid = false;
-            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REASON_FOR_PARTIAL_FAI_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REASON_FOR_FULL_PARTIAL_FAI_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
                 this.doFocus('faiPartialReason');
             });
         }
         return isValid;
     }
 
-    saveRiResult(fai?, approvalToggle?) {
+    getLinkedNCCount (): Promise<void> {
+        let params: GetTotalNcQtyForLinkedNCRequestDTO = {
+            "modLinkFrom":  "RI",
+            "modLinkSN":    this.domain.currentSelectedRI.risn,
+            "businessUnit": this.domain.currentSelectedRI.businessUnit
+        };
+        return firstValueFrom(this.receivingInspectionService.getLinkedNCCount( params )).then(data => {
+            if ( data.message ) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if( data.linkedNcCount > 0 ){
+                    this.linkedNCExist = true;
+                    this.messageDialogBoxService.show(this.vari[0].FAI_NC_ASSOCIATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+                        this.doFocus('faiComplete');
+                    });
+                }
+            }
+        });
+    }
+
+    async saveRiResult(fai?, approvalToggle?): Promise<void> {
         if (fai && !this.validateFai()) {
+            return;
+        }
+
+        this.linkedNCExist = false;
+        if ( this.riFirstArticle.faiComplete == 'T' ) {
+            if ( this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn ) {
+                await this.getLinkedNCCount().then(() => {});
+            }
+        }
+
+        if (this.linkedNCExist) {
             return;
         }
 
@@ -1136,10 +1210,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     this.warningMessage = this.getVariMessage(data.message);
                     this.inventoryGridConfig = this.getInventoryGridConfig();
                     this.inventoryGridData = data.inventoryList;
-                    // angular.element('#failedInventory').modal('show');
                     showModal(this.failedInventory.nativeElement);
                     params.riRecord.dateInsp = moment(params.riRecord.dateInsp, "MM/DD/YYYY HH:mm:ss").toDate();
                     params.riRecord.dateCreated = moment(params.riRecord.dateCreated, "MM/DD/YYYY HH:mm:ss").toDate();
+                    this.resetQuantitiesAndActionCode();
+                    hideModal(this.faiCompletionModal.nativeElement);
                     reject();
                 } else {
                     resolve([
@@ -1204,7 +1279,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     ekey = errors[key][1];
                     str = self.vari[0][ekey];
                     dkey = self.domain.displayLabelID[key];
-                    if (ekey == "CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS" || ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT") {
+                    if (ekey == "CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS" || ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT" || dkey == undefined) {
                         errorMsg += (str.replace("%1%", key) + '\n');
                     } else {
                         errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
@@ -1248,7 +1323,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
             this.domain.focusId = key;
             let createWarningMessage = this.vari[0][ekey];
-            createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+            if (dkey == undefined) {
+                createWarningMessage = createWarningMessage.replace("%1%", key);
+            } else {
+                createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+            }
 
             this.messageDialogBoxService.show(createWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1265,6 +1344,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 } else {
                     this.resultAcceptedWarnings = [];
                     this.doFocus();
+                    this.resetQuantitiesAndActionCode();
+                    hideModal(this.faiCompletionModal.nativeElement);
                 }
             });
             return false;
@@ -1400,7 +1481,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             let promiseList = [];
             this.failedCriteriaListGridData = [];
             for (let row of this.domain.actualCriteriaGridData) {
-                if (row.failQty > 0 && !row.childNcsn) {
+                if (this.isFailingCriteriaNullOrEmptyChildNcsn(row)) {
                     this.failedCriteriaListGridData.push(row);
                 }
             }
@@ -1497,6 +1578,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 "alignment": 'center',
                 "dataField": 'critDesc',
                 "caption":   lang["DESCRIPTION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'serialNum',
+                "caption":   lang["SERIAL_NUMBER"]
             },
             {
                 "alignment": 'center',
@@ -1708,7 +1794,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             "moduleRev":                   this.domain.riSetup.risetupSn,
             "moduleName":                  "RI",
             "moduleSn":                    this.domain.riSetup.risetupSn,
-            "screenNameforCustomData":     "receivingInspectionIdentification"
+            "screenNameforCustomData":     "receivingInspectionIdentification",
+            "inspOrigin":                   riRecord.inspOrigin
         };
 
         this.linkedNcCreationPrompt.loadComponent().then(element => {
@@ -1864,7 +1951,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     valueChanged() {
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.domain.lockedSn != this.domain.currentSelectedRI.risn) {
-            super.lockRecord(this.domain.currentSelectedRI.risn);
+            this.lockRiRecord(this.domain.currentSelectedRI.risn);
         }
         this.domain.isResultsTabEdited = true;
         super.valueChanged();
@@ -1995,6 +2082,35 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         }
 
         return isValid;
+    }
+
+    resetQuantitiesAndActionCode(): void {
+        if(this.name == 'traceableResultRI') {
+            this.resetTraceableRiQuantitiesAndActionCode();
+        } else {
+            this.resetNonTraceableQuantities();
+        }
+    }
+
+    resetTraceableRiQuantitiesAndActionCode(): void {
+        let currentTotalOpenQuantity: number = 0;
+        this.domain.currentRITraceableResultList.forEach(item => {
+            if(this.acceptingRiTransactPkList.includes(item.riTransactPk)) {
+                currentTotalOpenQuantity = currentTotalOpenQuantity + item.qtySn;
+                item.action = 'O';
+            }
+        });
+        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyAccepted - currentTotalOpenQuantity);
+        this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyOpen + currentTotalOpenQuantity);
+    }
+
+    resetNonTraceableQuantities(): void {
+        this.domain.modifiedRiIdentRec.riRecord.qtyOpen += this.changedNonTraceableOpenQuantity;
+        this.quantities.qtyOpenNew = this.changedNonTraceableOpenQuantity;
+        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted -= this.changedNonTraceableOpenQuantity;
+        this.quantities.qtyAcceptedNew -= this.changedNonTraceableOpenQuantity;
+        this.quantities.qtyAcceptedChanged -= this.changedNonTraceableOpenQuantity;
+        this.changedNonTraceableOpenQuantity = 0;
     }
 
     updateDmWhereUsedList(): void {

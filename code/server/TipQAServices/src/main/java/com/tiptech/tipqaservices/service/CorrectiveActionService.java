@@ -686,7 +686,9 @@ public class CorrectiveActionService extends BaseDAO {
                         joins.add(join);
                     }
                     if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN CA_MEMO_TEXT ")) {
-                        String join = "LEFT JOIN CA_MEMO_TEXT CA_MEMO_TEXT ON " +
+                        String join = " LEFT JOIN ( SELECT CA_TASK_PLAN.CASN, CA_TASK_PLAN.TASK_PLAN_MTSN, CA_TASK_PLAN.FOLLOWUP_MTSN, CA_TASK_PLAN.CA_LETTER, CA_TASK_PLAN.BUSINESS_UNIT FROM CA_TASK_PLAN) CAT" +
+                                " ON CALINE_D.CASN = CAT.CASN AND CALINE_D.CA_LETTER = CAT.CA_LETTER AND CALINE_D.BUSINESS_UNIT = CAT.BUSINESS_UNIT" +
+                                " LEFT JOIN CA_MEMO_TEXT CA_MEMO_TEXT ON " +
                                 " CA_MEMO_TEXT.R_STATUS = 'A' " +
                                 " AND CA_MEMO_TEXT.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT" +
                                 " AND (CALINE_CA_CO.CAUSE_MTSN = CA_MEMO_TEXT.MTSN " +
@@ -699,7 +701,9 @@ public class CorrectiveActionService extends BaseDAO {
                                 " OR CALINE_D.RISK_MTSN = CA_MEMO_TEXT.MTSN " +
                                 " OR CORRECT.APPROVAL_MTSN = CA_MEMO_TEXT.MTSN " +
                                 " OR CORRECT.EFFECT_MTSN = CA_MEMO_TEXT.MTSN " +
-                                " OR CORRECT.FOLLOWUP_MTSN = CA_MEMO_TEXT.MTSN) ";
+                                " OR CORRECT.FOLLOWUP_MTSN = CA_MEMO_TEXT.MTSN " +
+                                " OR CAT.TASK_PLAN_MTSN = CA_MEMO_TEXT.MTSN " +
+                                " OR CAT.FOLLOWUP_MTSN = CA_MEMO_TEXT.MTSN )";
                         joins.add(join);
                     }
                     break;
@@ -1546,16 +1550,6 @@ public class CorrectiveActionService extends BaseDAO {
                     if(request.getInitialLinkedDocuments() != null) {
                         for(int i=0; i < request.getInitialLinkedDocuments().size(); i++) {
                             CaLinkedDocumentsRequestDTO linkedDocumentFromRequest = request.getInitialLinkedDocuments().get(i);
-                            if("AM".equals(linkedDocumentFromRequest.getModLinkFrom())) {
-                                linkedDocumentFromRequest.setModLinkSn(Long.valueOf(linkedDocumentFromRequest.getModLinkNum()));
-                            } else if ("CM".equals(linkedDocumentFromRequest.getModLinkFrom())){
-                                linkedDocumentFromRequest.setModLinkSn(utilService.processReordNumString(linkedDocumentFromRequest.getModLinkNum()));
-                            } else {
-                                if(!isNullorEmpty(linkedDocumentFromRequest.getModLinkNum())) {
-                                    long paddedCasn = Long.valueOf(linkedDocumentFromRequest.getModLinkNum().substring(2));
-                                    linkedDocumentFromRequest.setModLinkSn(paddedCasn);
-                                }
-                            }
                             linkedDocumentFromRequest.setCasn(caRecord.getCasn());
                             linkedDocumentFromRequest.setBusinessUnit(caRecord.getBusinessUnit());
                             CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
@@ -3052,9 +3046,6 @@ public class CorrectiveActionService extends BaseDAO {
             if (isNullorEmpty(linkedDocumentFromRequest.getModLinkFrom())) {
                 message = PropertyUtil.getString("ENTER_VALID_MODULE");
             }
-            else if (isNullorEmpty(linkedDocumentFromRequest.getModLinkNum())) {
-                message = PropertyUtil.getString("ENTER_VALID_DOCUMENT_NUMBER");
-            }
             else {
                 CaLinkedDocumentUpdateRequestDTO req = new CaLinkedDocumentUpdateRequestDTO();
                 req.setLinkedDocument(linkedDocumentFromRequest);
@@ -3678,39 +3669,39 @@ public class CorrectiveActionService extends BaseDAO {
         Map<String, List<String>> lists = qOptions.getLists();
         Map<String, Long> numberCrit = qOptions.getNumbers();
         String temp = req.getCanumber();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+        if (org.apache.commons.lang3.StringUtils.isNotEmpty(temp)) {
             crit.put("CANUMBER", temp);
         }
         temp = req.getCaPn();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+        if (org.apache.commons.lang3.StringUtils.isNotEmpty(temp)) {
             crit.put("CA_PN", temp);
         }
         temp = req.getCaCommodity();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+        if (org.apache.commons.lang3.StringUtils.isNotEmpty(temp)) {
             crit.put("CA_COMMODITY", temp);
         }
         temp = req.getCaWhoResp();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+        if (org.apache.commons.lang3.StringUtils.isNotEmpty(temp)) {
             crit.put("CA_WHO_RESP", temp);
         }
         temp = req.getCaPo();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+        if (org.apache.commons.lang3.StringUtils.isNotEmpty(temp)) {
             crit.put("CA_PO", temp);
         }
         temp = req.getCaLn();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+        if (org.apache.commons.lang3.StringUtils.isNotEmpty(temp)) {
             crit.put("CA_LN", temp);
         }
         temp = req.getCaSupplier();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+        if (org.apache.commons.lang3.StringUtils.isNotEmpty(temp)) {
             crit.put("CA_SUPPLIER", temp);
         }
         temp = req.getCaSupPn();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+        if (org.apache.commons.lang3.StringUtils.isNotEmpty(temp)) {
             crit.put("CA_SUP_PN", temp);
         }
         temp = req.getWorkOrder();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+        if (org.apache.commons.lang3.StringUtils.isNotEmpty(temp)) {
             crit.put("CORRECT.WORK_ORDER", temp);
         }
         List<String> ncs = req.getCaStatus();
@@ -4076,21 +4067,21 @@ public class CorrectiveActionService extends BaseDAO {
         BaseDTO response = new BaseDTO();
 
         if ("CA".equals(request.getLinkedDocument().getModLinkFrom())) {
-            Correct caRecord = correctiveActionDAO.getCaRecordByCaNumber(request.getLinkedDocument().getBusinessUnit(), request.getLinkedDocument().getModLinkNum());
+            Correct caRecord = correctiveActionDAO.getCaRecords(request.getLinkedDocument().getBusinessUnit(), request.getLinkedDocument().getModLinkSn());
             if (isNull(caRecord)) {
                 response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             }
         } else if ("CH".equals(request.getLinkedDocument().getModLinkFrom())) {
-            ChIdentification chRecord = complaintHandlingDAO.getChRecord(request.getLinkedDocument().getModLinkNum(), request.getLinkedDocument().getBusinessUnit());
+            ChIdentification chRecord = complaintHandlingDAO.getChRecord(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
             if (isNull(chRecord)) {
                 response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             }
         } else if ("NC".equals(request.getLinkedDocument().getModLinkFrom())) {
-            Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getLinkedDocument().getModLinkNum(), request.getLinkedDocument().getBusinessUnit());
+            Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
             if (isNull(ncRecord)) {
                 response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

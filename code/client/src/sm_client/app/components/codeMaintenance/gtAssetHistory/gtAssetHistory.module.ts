@@ -46,7 +46,7 @@ import { gtAssetHistoryState } from './gtAssetHistory.state';
     })
   ],
   declarations: [ GtAssetHistory ],
-  entryComponents: []
+  
 })
 class GtAssetHistoryModule { }
 

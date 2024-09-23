@@ -13,6 +13,7 @@ import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/nc
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { ExtendedNonconform } from "../nonconformanceCommon.controller";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -64,14 +65,14 @@ export class NcTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'taskDesc',
                 "caption":      lang["TASK_CODE_DESC"],
-                "allowEditing": (ncPwAdmin.allowEditDescTaskPlanTemp == 'T') && !(ncRecord.ncStatus == 'WCL' && ncPwAdmin.allowEditKeyTaskData == 'T'),
+                "allowEditing": ncPwAdmin.allowEditDescTaskPlanTemp == 'T',
                 "cssClass":     (ncPwAdmin.allowEditDescTaskPlanTemp == 'F') ? 'readonly' : ''
             },
             {
                 "alignment":        'center',
                 "dataField":        'taskSequence',
                 "caption":          lang["TASK_SEQUENCE"],
-                "allowEditing":     ncPwAdmin?.allowTaskPlanSequence == "T" && !(ncRecord.ncStatus == 'WCL' && ncPwAdmin.allowEditKeyTaskData == 'T'),
+                "allowEditing":     ncPwAdmin?.allowTaskPlanSequence == "T",
                 "editCellTemplate": "taskSequenceEditTemplate"
             },
             {
@@ -127,7 +128,7 @@ export class NcTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'assignTo',
                 "caption":      lang["ASSIGNED_TO"],
-                "allowEditing": ncPwAdmin.allowEditAssignedTo == "T" && !(ncRecord.ncStatus == 'WCL' && ncPwAdmin.allowEditKeyTaskData == 'T'),
+                "allowEditing": ncPwAdmin.allowEditAssignedTo == "T",
                 "cellTemplate": "assignToViewTemplate",
                 "editCellTemplate": "assignToEditTemplate"
             },
@@ -151,15 +152,13 @@ export class NcTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'dateActionDue',
                 "caption":      lang["DATE_ACTION_DUE"],
-                "dataType":     "date",
-                "allowEditing": !(ncRecord.ncStatus == 'WCL' && ncPwAdmin.allowEditKeyTaskData == 'T')
+                "dataType":     "date"
             },
             {
                 "alignment":    'center',
                 "dataField":    'dateExtended',
                 "caption":      lang["DATE_EXTENDED"],
-                "dataType":     "date",
-                "allowEditing": !(ncRecord.ncStatus == 'WCL' && ncPwAdmin.allowEditKeyTaskData == 'T')
+                "dataType":     "date"
             },
             {
                 "alignment":    'center',

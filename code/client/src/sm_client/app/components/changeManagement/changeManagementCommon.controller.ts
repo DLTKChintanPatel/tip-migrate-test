@@ -59,6 +59,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     cmsn: number;
     dmWhereUsedDataChanged: boolean;
+    recordLockIsProcessing: boolean;
 
     constructor(public name: string, public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService) {
@@ -80,6 +81,10 @@ export class ChangemanagementCommonController extends BaseComponentController {
             }
         } else {
             this.cmsn = this.uiRouter.globals.params.cmsn;
+        }
+        this.recordLockIsProcessing = false;
+        if(this.name !== 'cmApprovals' && this.name !== 'cmTaskPlan') {
+            this.subscribeForRecordLockNotification();
         }
     }
     
@@ -281,7 +286,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     dataModified(lockRecord: boolean = true) {
         this.domain.setIsCmUpdating(true);
         if (lockRecord && !this.domain.isCmCreating) {
-            this.lockCm(this.domain.getCmRecord().cmsn);
+            this.lockCmRecord(this.domain.getCmRecord().cmsn);
         }
     }
 
@@ -865,6 +870,18 @@ export class ChangemanagementCommonController extends BaseComponentController {
             });
     }
 
+    lockCmRecord(cmsn): Promise<RecordLockStatusDTO> {
+        if (this.domain.lockedSnInCurrentSession != this.domain.getCmRecord().cmsn && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            return this.lockCm(cmsn).then((result)=>{
+                this.recordLockIsProcessing = false;
+                return result;
+            });
+        } else {
+            return Promise.resolve(null);
+        }
+    }
+
     lockCm ( lockSn: number ) {
         if (lockSn && this.getRecordLockedInCurrentSession() != lockSn) { // not need to lock record which is already locked in current session
             if (this.getRecordLockedInCurrentSession() > 0 ) { // if current session already locked some record and tries to lock anther one then will unlock the previous one
@@ -958,9 +975,10 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     unsubscribeCmRecord(): void {
         if (this.notificationService) {
-            this.domain.subscribedRecords.forEach(cmsn => {
-                this.notificationService.unsubscribe(this.getSubscriptionTokenForCurrentCmRecord(cmsn), this);
+            this.domain.subscribedRecords.forEach(record => {
+                this.notificationService.unsubscribe(this.getSubscriptionTokenForCurrentCmRecord(record.cmsn), record.scope);
             });
+            this.domain.subscribedRecords = [];
         }
     }
 
@@ -968,7 +986,10 @@ export class ChangemanagementCommonController extends BaseComponentController {
         if (this.notificationService) {
             this.unsubscribeCmRecord(); // to make sure only one subscription at a time
             this.notificationService.subscribe(this.getSubscriptionTokenForCurrentCmRecord(), this);
-            this.domain.subscribedRecords.push(this.getCurrentRecordSn());
+            this.domain.subscribedRecords.push({
+                cmsn: this.getCurrentRecordSn(), 
+                scope: this
+            });
         }
     }
 
@@ -1232,7 +1253,8 @@ export class ChangemanagementCommonController extends BaseComponentController {
             'changePriority':         'CHANGE_PRIORITY',
             "changeDescComment":      'CHANGE_DESC',
             "reasonForChangeComment": 'REASON_FOR_CHANGE',
-            "dmNum":                  'DM_NUMBER'
+            "dmNum":                  'DM_NUMBER',
+            "changeEffectivity":   'CHANGE_EFFECTIVITY'
         };
     }
 

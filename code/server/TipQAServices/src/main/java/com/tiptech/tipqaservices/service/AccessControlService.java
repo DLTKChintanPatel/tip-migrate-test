@@ -740,7 +740,7 @@ public class AccessControlService {
                     }
 
                     if(acIdsDTO.isAcIdsCommentTextUpdated()) {
-                        acIdsToSave.setCommentsMtsn(memoService.saveMemo("SN", userInfo.getBusinessUnit(), acIdsDTO.getAcIdsCommentText(), acIdsToSave.getCommentsMtsn()));
+                        acIdsToSave.setCommentsMtsn(memoService.saveMemo("AC", "???", acIdsDTO.getAcIdsCommentText(), acIdsToSave.getCommentsMtsn()));
                     }
 
                     acIdsToSave.setDateModified(dateUtils.getCurrentUTCDate());
@@ -813,7 +813,7 @@ public class AccessControlService {
                         AcIdsBum acIdsBum = new AcIdsBum();
                         CurrentBusinessUnitDTO currentBusinessUnitDTO = request.getCurrentBusinessUnit();
                         if(currentBusinessUnitDTO.isCommentTextUpdated()) {
-                            currentBusinessUnitDTO.setCommentsMtsn(memoService.saveMemo("SN", userInfo.getBusinessUnit(), currentBusinessUnitDTO.getCommentText(), currentBusinessUnitDTO.getCommentsMtsn()));
+                            currentBusinessUnitDTO.setCommentsMtsn(memoService.saveMemo("AC", request.getBusinessUnit(), currentBusinessUnitDTO.getCommentText(), currentBusinessUnitDTO.getCommentsMtsn()));
                         }
                         PropertyHelper.copyProperties(currentBusinessUnitDTO, acIdsBum, PropertyHelper.getNullPropertyNames(currentBusinessUnitDTO));
                         createNew = currentBusinessUnitDTO.getAcIdsBumPk() == 0;
@@ -849,7 +849,7 @@ public class AccessControlService {
         TmPersonnelDTO tmPersonnelDTO = new TmPersonnelDTO();
         AcIdsDTO acIdsDTO = request.getAcIds();
 
-        tmPersonnelDTO.setPersonnelId(request.getLoginid());
+        tmPersonnelDTO.setPersonnelId(isNullorEmpty(request.getLoginid()) ? request.getLoginid() : request.getLoginid().toUpperCase());
         tmPersonnelDTO.setLoginid(request.getLoginid());
         tmPersonnelDTO.setFirstname(acIdsDTO.getFirstname());
         tmPersonnelDTO.setLastname(acIdsDTO.getLastname());

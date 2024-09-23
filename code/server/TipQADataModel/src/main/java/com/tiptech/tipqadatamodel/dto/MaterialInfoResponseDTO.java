@@ -3,6 +3,8 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.UnixDateDeserializer;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -11,6 +13,9 @@ import lombok.Setter;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.Date;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 
 @Getter
 @Setter
@@ -59,6 +64,7 @@ public class MaterialInfoResponseDTO {
     private String allocationStatus;
     private String InvStatDesc;
     private String AllocStatDesc;
+    private String shelfLifeCalcDateTypeDisplayValue;
 
     public MaterialInfoResponseDTO(Object[] rawQResult) {
         setDescription((String)rawQResult[1]);
@@ -93,5 +99,6 @@ public class MaterialInfoResponseDTO {
         setAllocationStatus((String) rawQResult[30]);
         setInvStatDesc((String) rawQResult[31]);
         setAllocStatDesc((String) rawQResult[32]);
+        setShelfLifeCalcDateTypeDisplayValue(EnumTypes.SHELF_LIFE_CALC_DATE_TYPE.getDisplayValue((String) rawQResult[32]));
     }
 }

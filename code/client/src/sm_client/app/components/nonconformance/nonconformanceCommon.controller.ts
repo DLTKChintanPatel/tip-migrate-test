@@ -22,10 +22,10 @@ import { Ncline } from '../../common/dataservice/domain/ncline.model';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from "../../utils/dateUtils";
 import { NcCustomDataSaveRequestDTO } from "../../common/dataservice/dto/ncCustomDataSaveRequestDTO.model";
 import { NcCustomElementDataDTO } from "../../common/dataservice/dto/ncCustomElementDataDTO.model";
-import { TipQaUiElement, TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { tfToBoolean } from "../../utils/tipUtils";
 import { TraceableElementDTO } from "../../common/dataservice/dto/traceableElementDTO.model";
-import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from "../../utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from "../../utils/objectUtils";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { NcTypeExtDTO } from "../../common/dataservice/dto/ncTypeExtDTO.model";
 import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
@@ -71,10 +71,17 @@ import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDT
 import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcRequestDTO.model';
 import { map } from "rxjs/operators";
-import { LoginIdFindFormComponent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
+import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { PopupSetupResponseDTO } from "../../common/dataservice/dto/popupSetupResponseDTO.model";
+import { TIP_POPUP_CODE_TYPES } from "../common/enums-angular";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
+
+export type PopupAdditionalParamsType = {
+    popupCodeSetupData?: PopupSetupResponseDTO;
+    modalWidth?: string;
+    dropDownData?: any;
+}
 
 export type NcLineItem = Ncline & NclineD & NclineC & NclineCls & {
     causeCodeList?: GCauseCodes[];
@@ -135,6 +142,8 @@ export interface NcTaskPlanExtended extends NcTaskPlanDTO {
     inspectCompleteIsEditable?: boolean;
     isTaskCompleting?: boolean;
     isTaskReopening?: boolean;
+    isInspectionCompleteViewOnly?: boolean;
+    isTaskCompleteViewOnly?: boolean;
 }
 export interface ExtendedNonconform extends Nonconform {
     siteCodeList?: string[];
@@ -187,7 +196,6 @@ export class NonconformanceCommonController extends BaseComponentController {
     goingToStateParam: any;
     alreadyWarnedForClockOn: boolean;
     doExtendChecks: boolean;
-    defaultContacts: SupplierContactDTO[];
     currentWorkflow: WorkFlowDataType;
 	ncTypeListGenericName: string;
 	customElementData: any;
@@ -232,8 +240,10 @@ export class NonconformanceCommonController extends BaseComponentController {
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     fiveWhyPopUpTitle: string;
     moduleName: string;
-    recordLockIsProcessing: boolean = false;
     dmWhereUsedDataChanged: boolean;
+    recordLockIsProcessing: boolean = false;
+    zoomMemoForm: TipZoomMemoFormComponent;
+    zoomElement: TipQaUiElement;
     
    
 
@@ -1047,7 +1057,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         elementToView.dataSourceName = (isForAuditTrail == true) ? 'auditCustomElementDataObj' : 'customElementData';
         elementToView.dataSource = (isForAuditTrail == true) ? this.auditCustomElementDataObj : this.customElementData;
         elementToView.ngChangeEvent = this.dataModified.bind(this);
-        elementToView.zoomMemoEvent = this.zoomMemoEvent.bind(this);
+        elementToView.zoomMemoEvent = this.openZoomMemoFormForDataSegment.bind(this);
         elementToView.bindValue = element.elementId;
         elementToView.bindValue2 = element.elementId + 'ev2';
         elementToView.bindValue3 = element.elementId + 'ev3';
@@ -1068,6 +1078,16 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
 
 		return elementToView;
+    }
+
+    openZoomMemoFormForDataSegment: TipQaUiEvent = (e, element) => {
+        this.zoomElement = element;
+        this.zoomMemoForm.openZoomMemoForm(element);
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataModified();
     }
 
     zoomMemoEvent(e: Event, element: TipQaUiElement) {
@@ -2107,21 +2127,73 @@ export class NonconformanceCommonController extends BaseComponentController {
         });
     }
 
-    manageSubscriptionForNC(topic , scope) {
-        if (this.notificationService) {
-            let index = this.domain.topicSubscribersForNC.findIndex(item => item.topic === topic);
-            if (index != -1) {
-                this.notificationService.unsubscribe(this.domain.topicSubscribersForNC[index].topic, this.domain.topicSubscribersForNC[index].scope);
-                this.domain.topicSubscribersForNC.splice(index,1);
-            }
-            this.domain.topicSubscribersForNC.push({topic, scope});
-            this.notificationService.subscribe(topic, scope);
-        }
+    openNcPopup(popupId: number, isScreenViewOnly: boolean, ncRecord: ExtendedNonconform, isRequired: boolean, letter: string, lineNumber: number = 0, additionalParams: PopupAdditionalParamsType) : Promise<string> {
+        return new Promise((resolve, reject) => {
+            this.domain.tipPopupComponent.loadComponent().then((element) => {
+                let params = {
+                    popupId: popupId,
+                    screenIsViewOnly : isScreenViewOnly,
+                    moduleSn : ncRecord.ncsn,
+                    letter : letter,
+                    record : ncRecord,
+                    isRequired : isRequired,
+                    lineNumber: lineNumber,
+                    additionalParams: additionalParams ? additionalParams : {}	
+                };
+                params.additionalParams.popupCodeSetupData = this.domain.popupCodeSetupData;
+                element.openTipPopup(params);
+                resolve('');
+             });
+        });
     }
 
     validateNCLineCauseCode(causeCode: string, ncCauseCodes: GCauseCodesExtended[]): boolean {
+        if(!causeCode) {
+            return true; //pass cause code validation when cause code is not required.
+        }
         let findIndex: number = ncCauseCodes.findIndex(data => data.causeCode == causeCode && data.isItemDeleted != true);
 
         return findIndex != -1? true : false;
+    }
+
+    isPopupComplete(frcCmplt: string, ncLines, warningMessage?: string): boolean {
+        if (frcCmplt == 'T') {
+            let incompleteLetterAndLineList = ncLines.filter(ncLine => ncLine.popupComplete == 'F')
+                .map((ncLine) => {
+                   if(!isNullOrUndefined(ncLine.letterAndLine) && ncLine.letterAndLine != '') {
+                        return ncLine.letterAndLine;
+                   } else {
+                        return ncLine.ncLetter;
+                   }
+                });
+            if (incompleteLetterAndLineList && incompleteLetterAndLineList.length > 0) {
+                if (!isNullOrEmpty(warningMessage)) {
+                    this.warningMessage = warningMessage;
+                } else {
+                    this.warningMessage = this.getVariMessage("POP_UP_INCOMPLETE_PRIOR_PROCESS");
+                }
+                this.warningMessage = this.warningMessage.replace("%s%", incompleteLetterAndLineList.toString());
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
+        } 
+        return true;
+    }
+
+    populateDropdownDataForNcConclusionPop(additionalParams: PopupAdditionalParamsType): void {
+        additionalParams.dropDownData = {
+            "methodCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_METHOD_CODE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "resultCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_RESULT_CODE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "conclusionCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_CONCLUSION_CODE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+            "remedialActionCodeList": this.domain.popupCodeSetupData.gDllCodes
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE && code.rstatus == 'A')
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+        };
     }
 }

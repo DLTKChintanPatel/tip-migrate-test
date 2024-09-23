@@ -289,7 +289,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     }
 
     loadSupplierList(query, qsource?: QuerySourceType) {
-        $log.info("loadSupplierList: " + query);
+        console.log("loadSupplierList: " + query);
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(query);
         }
@@ -436,6 +436,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     changeSelectedRow(): void {
         let dataGrid = this.smListGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSupplier], false);
+        dataGrid.refresh();
         this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
     }
 

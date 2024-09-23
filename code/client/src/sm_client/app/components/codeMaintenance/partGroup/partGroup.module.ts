@@ -30,7 +30,7 @@ import { FormsModule } from "@angular/forms";
     }),
   ],
   declarations: [ PartGroup ],
-  entryComponents: []
+  
 })
 class PartGroupModule { }
 

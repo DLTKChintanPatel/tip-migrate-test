@@ -437,7 +437,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     private ArrayNode getHostRecords(InterfaceRestService restService, String url, InterfaceAgentLogDTO logDTO) throws Exception {
         ResponseEntity<String> restResponse = restService.get(url);
-        HttpStatus responseStatus = restResponse.getStatusCode();
+        HttpStatus responseStatus = (HttpStatus) restResponse.getStatusCode();
         if(responseStatus != HttpStatus.OK) {
             agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     "Can not get host records : " + responseStatus.getReasonPhrase());
@@ -917,7 +917,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgVendorSites.setAdd4(vendorSitesObject.get("Add4").asText());
         stgVendorSites.setAdd5(vendorSitesObject.get("Add5").asText());
         stgVendorSites.setAdd6(vendorSitesObject.get("Add6").asText());
-        stgVendorSites.setvName2(vendorSitesObject.get("VName2").asText());
+        stgVendorSites.setVName2(vendorSitesObject.get("VName2").asText());
         stgVendorSites.setTransType(getTransType(vendorSitesObject.get("TransType").asText()));
         return stgVendorSites;
     }
@@ -1884,7 +1884,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgBomUpper.generateDefaultValues(agentInfo);
         stgBomUpper.setHostLastImportDate(hostLastImportDate);
         stgBomUpper.setUlPartNumber(lowerBomObject.get("Matnr").asText());
-        stgBomUpper.setUlPartRev(lowerBomObject.get("Revlv").asText());
+        String substPartRev = snSetup.getSubstPartRev() != null ? snSetup.getSubstPartRev() : "N/A";
+        stgBomUpper.setUlPartRev(isNullorEmpty(lowerBomObject.get("Revlv").asText()) ? substPartRev : lowerBomObject.get("Revlv").asText());
         stgBomUpper.setTransType(getTransType(lowerBomObject.get("Loekz").asText()));
         stgBomUpper.setWorkOrder(snSetup.getSubstWorkOrder());
         stgBomUpper.setUlBomMtsn(0L);

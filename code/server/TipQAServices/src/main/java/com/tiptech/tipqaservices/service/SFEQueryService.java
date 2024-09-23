@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
+import static java.util.Objects.requireNonNullElse;
 
 
 /*
@@ -89,18 +90,18 @@ public class SFEQueryService {
             List<Object> relsToSave = new ArrayList<>();
             if ("T".equals(req.getSavePublic())) {
                 if (!ListUtils.isListNullOrEmpty(req.getSecurityGroups())) {
-                    relsToSave.addAll(updateSecGrpRel(session, sq.getId(), req.getSecurityGroups(), currentDate));
+                    updateSecGrpRel(session, sq.getId(), req.getSecurityGroups(), currentDate);
                 }
             } else {
-                queryDAO.deavtivateAllSecGrp(session, sq.getId());
+                queryDAO.deleteAllSecGrp(session, sq.getId());
             }
 
             if ("T".equals(req.getSupervisedLoginId())) {
                 if (!ListUtils.isListNullOrEmpty(req.getLoginIds())) {
-                    relsToSave.addAll(updateAcIdRel(session, sq.getId(), req.getLoginIds(), currentDate, sq.getBusinessUnit()));
+                    updateAcIdRel(session, sq.getId(), req.getLoginIds(), currentDate, sq.getBusinessUnit());
                 }
             } else {
-                queryDAO.deactivateAllAcIdRel(session, sq.getId());
+                queryDAO.deleteAllAcIdRel(session, sq.getId());
             }
             if (!relsToSave.isEmpty()) {
                 queryDAO.saveOrUpdateObjects(session, relsToSave);
@@ -167,7 +168,7 @@ public class SFEQueryService {
         return response;
     }
 
-    private List<QSavedQuerySecGrpRel> updateSecGrpRel(Session session, long id, List<Long> securityGrpList, Date currentDate) {
+    private void updateSecGrpRel(Session session, long id, List<Long> securityGrpList, Date currentDate) {
         List<QSavedQuerySecGrpRel> existingSecGroups = queryDAO.getAllQSavedQuerySecGrpRelList(session, id);
         List<QSavedQuerySecGrpRel> relToSave = new ArrayList<>();
 
@@ -176,10 +177,13 @@ public class SFEQueryService {
                 .collect(Collectors.toList());
 
         relToDelete.forEach(item -> {
-            item.setrStatus("I");
             item.setDateModified(currentDate);
             item.setWhoModified(userInfo.getLoginId());
         });
+
+        if(relToDelete.size() > 0){
+            queryDAO.deleteObjects(relToDelete);
+        }
 
         securityGrpList.forEach(secGrp -> {
             QSavedQuerySecGrpRel existing = existingSecGroups.stream()
@@ -189,18 +193,17 @@ public class SFEQueryService {
                 QSavedQuerySecGrpRel newSecGrpRel = new QSavedQuerySecGrpRel();
                 newSecGrpRel.setqSavedQueryId(id);
                 newSecGrpRel.setAcSecurityGroupPk(secGrp);
-                newSecGrpRel.setrStatus("A");
                 newSecGrpRel.setDateModified(currentDate);
                 newSecGrpRel.setWhoModified(userInfo.getLoginId());
                 relToSave.add(newSecGrpRel);
-            } else if ("I".equals(existing.getrStatus())){
-                existing.setrStatus("A");
             }
         });
-        return relToSave;
+        if(relToSave.size() > 0){
+            queryDAO.saveOrUpdateObjects(relToSave);
+        }
     }
 
-    private List<QSavedQueryAcIdRel> updateAcIdRel(Session session, long id, List<String> acIdList, Date currentDate, String businessUnit) {
+    private void updateAcIdRel(Session session, long id, List<String> acIdList, Date currentDate, String businessUnit) {
         List<QSavedQueryAcIdRel> existingAcIds = queryDAO.getAllQSavedQueryAcIdRelList(session, id);
         List<QSavedQueryAcIdRel> relToSave = new ArrayList<>();
         List<QSavedQueryAcIdRel> relToDelete = existingAcIds.stream()
@@ -208,10 +211,13 @@ public class SFEQueryService {
                 .collect(Collectors.toList());
 
         relToDelete.forEach(item -> {
-            item.setrStatus("I");
             item.setDateModified(currentDate);
             item.setWhoModified(userInfo.getLoginId());
         });
+
+        if(relToDelete.size() > 0){
+            queryDAO.deleteObjects(relToDelete);
+        }
 
         acIdList.forEach(loginId -> {
             QSavedQueryAcIdRel existing = existingAcIds.stream()
@@ -221,15 +227,14 @@ public class SFEQueryService {
                 QSavedQueryAcIdRel newAcIdRel = new QSavedQueryAcIdRel();
                 newAcIdRel.setqSavedQueryId(id);
                 newAcIdRel.setLoginid(loginId);
-                newAcIdRel.setrStatus("A");
                 newAcIdRel.setDateModified(currentDate);
                 newAcIdRel.setWhoModified(userInfo.getLoginId());
                 newAcIdRel.setBusinessUnit(businessUnit);
                 relToSave.add(newAcIdRel);
-            } else if ("I".equals(existing.getrStatus())) {
-                existing.setrStatus("A");
             }
         });
-        return relToSave;
+        if(relToSave.size() > 0){
+            queryDAO.saveOrUpdateObjects(relToSave);
+        }
     }
 }

@@ -255,12 +255,13 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         }
 
         this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(this);        
-        
-        this.initializeUILayout();
         this.zoomMemoForm = this.zoomMemoFormIdent;
         if (!objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
             this.initializeRiIdentificationFields();
+        } else {
+            this.initializeUILayout();
         }
+
     }
 
     setLanguageFromUiConfiguration() {
@@ -327,7 +328,12 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 && !this.domain.lookUpUIElementById.get("whoResp").isReadOnly) {
                 this.domain.lookUpUIElementById.get("whoResp").isReadOnly = true;
             }
-            //
+            // 2069279: make receipt number editable for HOST_MRP_TYPE==TIPQA
+            if(this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord
+                && this.domain.modifiedRiIdentRec.riRecord.hostMrpType !== "TIPQA"
+            ) {
+                this.domain.lookUpUIElementById.get("receiptNumber").isReadOnly = true;
+            }
             if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
                 this.savedManufacturer = this.domain.modifiedRiIdentRec.riRecord.manufacturer;
             } else {
@@ -713,6 +719,25 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PROJECT_DESC"
+            },
+            {
+                "id":                      "receiptNumber",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "RECEIPT_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              this.isFieldsReadOnly,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
+                "ngChangeEvent":           this.valueChanged.bind(this),
+                "bindValue":               "receiptNum",
+                "maxlength":               20,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "RECEIPT_NUMBER"
             },
         ];
         this.revisionView = [
@@ -1626,7 +1651,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isRequired":               this.domain.riSetup.programValidate == 'V',
                 "drawRedBorder":            this.domain.drawRedBorderRiIdent['programCode'],
                 "dataSource":               this.domain.modifiedRiIdentRec.riRecord,
-                "maxlength":                255,
+                "maxlength":                20,
                 "bindValue":                "programCode",
                 "ngChangeEvent":            this.valueChanged.bind(this),
                 "isLockIconVisible":        false,
@@ -2088,7 +2113,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         if (this.domain.modifiedRiIdentRec.riRecord 
             && this.domain.modifiedRiIdentRec.riRecord.risn 
             && this.domain.lockedSn != this.domain.modifiedRiIdentRec.riRecord.risn) {
-            super.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn);
+            this.lockRiRecord(this.domain.modifiedRiIdentRec.riRecord.risn);
         }
         super.valueChanged();
     }
@@ -2285,7 +2310,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         .then(element => {
             element.showInfoDrilldown(this.vari[0].SUPPLIER, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER,
-                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.siteCode,
+                drilldownValue: this.domain.modifiedRiIdentRec.riRecord.supplier,
                 businessUnit: this.userData.businessUnit
             });
         });
@@ -2390,7 +2415,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then(data => {
+            this.lockRiRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then(data => {
                 if (this.domain.lockedSn == this.domain.modifiedRiIdentRec.riRecord.risn && !this.domain.lockedByOther) {
                     this.openModalBasedOnTraceableElement();
                 } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
@@ -2465,7 +2490,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then(data => {
+            this.lockRiRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then(data => {
                 if (this.domain.lockedSn == this.domain.modifiedRiIdentRec.riRecord.risn && !this.domain.lockedByOther) {
                     this.findFormLoaded.ritraceabilitymodal = true;
                     setTimeout(() => {

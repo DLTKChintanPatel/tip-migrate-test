@@ -136,7 +136,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
                         }
                     } else {
                         if (this.notificationService) {
-                            this.notificationService.subscribe("RSK" + this.rskRecord.rsksn + this.userData.businessUnit, this);
+                            this.manageSubscription("RSK" + this.rskRecord.rsksn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                         }
                     }
                 }
@@ -234,7 +234,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
     }
 
     addRequirement(): void {
-        this.lockRsk(this.rskRecord.rsksn);
+        this.lockRskRecord(this.rskRecord.rsksn);
         this.reassignFindForm.loadComponent().then(element => {
             this.addApprovalGrp = true;
             element.showPersonApprovalFindForm();
@@ -268,7 +268,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
     }
 
     addCommentsAndAttach(): void {
-        this.lockRsk(this.rskRecord.rsksn);
+        this.lockRskRecord(this.rskRecord.rsksn);
         this.previousDescriptionText = this.rskData.descriptionText;
         this.previousAttachmentGrp = this.rskRecord.attachGrpAppr;
         this.updateCommentsAttachSettings.attachmentGrp = this.rskRecord.attachGrpAppr;
@@ -377,7 +377,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
                 }
             });
         } else {
-            this.lockRsk(this.rskRecord.rsksn);
+            this.lockRskRecord(this.rskRecord.rsksn);
             let reassignTo: string = this.getReassignTo();
             let params: RskApprovalsCreateOrUpdateRequestDTO = {
                 "rskAppr":      this.selectedRowData,
@@ -437,7 +437,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
                 }
             });
         } else {
-            this.lockRsk(this.rskRecord.rsksn);
+            this.lockRskRecord(this.rskRecord.rsksn);
             let reassignTo: string = this.getReassignTo();
             let params: RskApprovalsCreateOrUpdateRequestDTO = {
                 "rskAppr":      this.selectedRowData,
@@ -477,7 +477,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
                 }
             });
         } else {
-            this.lockRsk(this.rskRecord.rsksn);
+            this.lockRskRecord(this.rskRecord.rsksn);
             let params: RskApprovalsCreateOrUpdateRequestDTO = {
                 "rskAppr":      this.selectedRowData,
                 "businessUnit": this.userData.businessUnit

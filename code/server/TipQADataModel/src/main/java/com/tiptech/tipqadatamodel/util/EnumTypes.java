@@ -1082,6 +1082,12 @@ public final class EnumTypes {
                     .findFirst()
                     .orElse(null);
         }
+
+        public CM_RECORD_STATUS getNext() {
+            return this.ordinal() < CM_RECORD_STATUS.values().length - 1
+                    ? CM_RECORD_STATUS.values()[this.ordinal() + 1]
+                    : null;
+        }
     }
 
     public static enum CM_SCREEN_NAME {
@@ -1337,4 +1343,63 @@ public final class EnumTypes {
             return result;
         }
     };
+
+    public static enum  SHELF_LIFE_CALC_DATE_TYPE{
+        I(PropertyUtil.getString("DATE_OF_INVENTORY")),
+        M(PropertyUtil.getString("DATE_OF_MANUFACTURE")),
+        R(PropertyUtil.getString("DATE_OF_RECEIPT")),
+        S(PropertyUtil.getString("DATE_OF_SHIPPED"));
+
+        private final String displayValue;
+
+        SHELF_LIFE_CALC_DATE_TYPE(String displayValue) {
+            this.displayValue = displayValue;
+        }
+
+        public static String getDisplayValue(String shelfLifeCalcDateType) {
+            try {
+                return SHELF_LIFE_CALC_DATE_TYPE.valueOf(shelfLifeCalcDateType).displayValue;
+            } catch (IllegalArgumentException e) {
+                return "-";
+            }
+        }
+    }
+
+    public enum TIP_POPUPS_TYPES {
+        NC_CA_POPUP (11),
+        NC_PREDISP_POPUP_1(12),
+        NC_PREDISP_POPUP_2(13),
+        NC_PREDISP_POPUP_4(15),
+	NC_DISP_POPUP_1 (16),
+        NC_DIS_POPUP_2 (20),
+        NC_DISP_POPUP_3(21),
+        NC_DIS_POPUP_4 (22),
+	NC_PREDISP_POPUP_7(36),
+        NC_CONCLUSION_POPUP(46);
+
+        private final long value;
+        private TIP_POPUPS_TYPES(long value) {
+            this.value = value;
+        }
+
+        public long getValue() {
+            return value;
+        }
+
+    }
+
+    public enum G_DLL_CODE_TYPE_SN {
+        NC_PREDISP_ESCAPE_TYPE (10L),
+        NC_PREDISP_INSP_TYPE(9L),
+        NC_PREDISP_OBSER_CODE(15L);
+
+        private final long value;
+        private G_DLL_CODE_TYPE_SN(long value) {
+            this.value = value;
+        }
+
+        public long getValue() {
+            return value;
+        }
+    }
 }

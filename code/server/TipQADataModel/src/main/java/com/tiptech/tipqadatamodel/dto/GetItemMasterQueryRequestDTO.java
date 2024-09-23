@@ -150,6 +150,7 @@ public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
     private String segmentName;
     private Long handlingLifeMinutes;
     private Long storageLifeDays;
+    private String partType;
 
     public String getIntervalControlledItem() {
         return intervalControlledItem;
@@ -1076,6 +1077,14 @@ public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
 
     public void setStorageLifeDays(Long storageLifeDays) {
         this.storageLifeDays = storageLifeDays;
+    }
+
+    public String getPartType() {
+        return partType;
+    }
+
+    public void setPartType(String partType) {
+        this.partType = partType;
     }
 
     @Override

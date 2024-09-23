@@ -261,7 +261,9 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         gridConfig.onContentReady = (e: ContentReadyEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
             superOnContentReady(e);
             $log.info('onContentReady', e);
-            e.component.selectRowsByIndexes([0]);
+            if (e.component.getSelectedRowKeys().length == 0) {
+                e.component.selectRowsByIndexes([0]);
+            }
         };
         gridConfig.onRowClick = (e: RowClickEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
             $log.info('onRowClick', e);

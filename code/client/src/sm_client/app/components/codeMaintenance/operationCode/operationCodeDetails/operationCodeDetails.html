@@ -36,7 +36,7 @@
                     <select id='operationCodeDetailsDropdown1' [(ngModel)]="operationRecord.launchExternalType" class="form-control" [disabled]="screenIsViewOnly || isPlanApproved"
                      [disabled]="screenIsViewOnly" (ngModelChange)="dataModified(); operationMethodChanged();"
                     (focus)="helpModalListener(vari[0].OPERATION_METHOD, 'Operation_Method', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:4')">
-                        <option *ngFor="let item of operationMethodList | keyvalue" [value]="item.key">{{item.key}}</option>
+                        <option *ngFor="let item of operationMethodList | keyvalue" [value]="item.key">{{item.value}}</option>
                     </select>
                 </div>
                 <div >
@@ -86,7 +86,7 @@
                                     </div>
                                     <div>
                                         <select id='operationCodeDetailsDropdown2' class="form-control"[(ngModel)]="operationRecord.reqSfeWitness" [disabled]="disableSfeOpWitnessRequired() || isFieldReadOnlyOnViewOnlyScreen()" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].SFE_OP_WITNESS_REQUIRED, 'SFE_Op_Witness_Required', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:11')">
-                                            <option *ngFor="let witnessReqSelect of reqSfeWitnessList" [value]="witnessReqSelect">{{witnessReqSelect}}</option>
+                                            <option *ngFor="let witnessReqSelect of reqSfeWitnessList" [value]="witnessReqSelect.id">{{witnessReqSelect.name}}</option>
                                         </select>
                                     </div>
                                 </div>
@@ -127,8 +127,8 @@
                                         <label>{{vari[0].ALLOW_PROCESS_WITH_OPEN_ACTION_ITEM}}</label>
                                     </div>
                                     <div>
-                                        <select id='operationCodeDetailsDropdown3' class="form-control" [(ngModel)]="operationRecord.alwProcOpenActionItem" [disabled]="disableInspectAssignmentGrpBox() || isFieldReadOnlyOnViewOnlyScreen()" (ngModelChange)="dataModified()">
-                                            <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.id}}</option>
+                                        <select id='operationCodeDetailsDropdown3' class="form-control" [(ngModel)]="operationRecord.alwProcOpenActionItem" [disabled]="disableAllowProcessActionItemField() || isFieldReadOnlyOnViewOnlyScreen()" (ngModelChange)="dataModified()">
+                                            <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
                                         </select>
                                     </div>
                                 </div>

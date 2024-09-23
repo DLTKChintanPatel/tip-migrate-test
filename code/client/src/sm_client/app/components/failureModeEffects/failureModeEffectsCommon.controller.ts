@@ -50,7 +50,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     dmWhereUsedDataChanged: boolean;
     nextTaskAfterApprovalGroupFindFormClickOk: string;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-
+    isRecordLockProcessing: boolean = false;
     constructor(public name: string, 
         public failureModeEffectsService: FailureModeEffectsService,
         public domain: FailureModeEffectsDomain,
@@ -245,8 +245,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     unsubscribeFmeRecord() {
         if (this.notificationService) {
-            this.domain.subscribedRecords.forEach(fmesn => {
-                this.notificationService.unsubscribe(this.getSubscriptionTokenForCurrentFmeRecord(fmesn), this);
+            this.domain.subscribedRecords.forEach(row => {
+                this.notificationService.unsubscribe(row.topic, row.scope);
             });
         }
     }
@@ -255,7 +255,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         if (this.notificationService) {
             this.unsubscribeFmeRecord(); // to make sure only one subscription at a time
             this.notificationService.subscribe(this.getSubscriptionTokenForCurrentFmeRecord(), this);
-            this.domain.subscribedRecords.push(this.getCurrentRecordSn());
+            this.domain.subscribedRecords.push({topic:  this.getSubscriptionTokenForCurrentFmeRecord(), scope: this });
         }
     }
 
@@ -545,7 +545,19 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     dataModified(lockRecord: boolean = true) {
         this.domain.setIsFmeUpdating(true);
         if (lockRecord && !this.domain.isFmeCreating) {
-            this.lockFme(this.domain.getFmeRecord().fmesn);
+           this.lockFmeRecord(this.domain.getFmeRecord().fmesn);
+        }
+    }
+
+    lockFmeRecord(fmesn: number): Promise<RecordLockStatusDTO> {
+        if(!this.isRecordLockProcessing) {
+            this.isRecordLockProcessing = true;
+            return this.lockFme(fmesn).then((result)=>{
+                this.isRecordLockProcessing = false;
+                return result;
+            })
+        } else {
+            return Promise.resolve(null);
         }
     }
 

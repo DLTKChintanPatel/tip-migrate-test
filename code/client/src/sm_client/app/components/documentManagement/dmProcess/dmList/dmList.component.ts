@@ -93,6 +93,8 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         this.subscribeToEventQueueService(this.domain, 'SELECTED_ROW_CHANGED',  () => {
             this.changeSelectedRow();
         });
+
+        super.recordLockCheck();
     }
 
     ngOnDestroy(): void {
@@ -155,7 +157,6 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             "enabled":  false,
             "pageSize": 5
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 500;
 
         gridConfig.columnAutoWidth = true;

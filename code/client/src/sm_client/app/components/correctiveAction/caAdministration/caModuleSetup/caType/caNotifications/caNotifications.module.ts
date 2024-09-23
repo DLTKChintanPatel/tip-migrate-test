@@ -21,7 +21,7 @@ import { CaEscalationModule } from "./escalation/escalation.module";
     CaEscalationModule
   ],
   declarations: [ CaTypeNotifications ],
-  entryComponents: []
+  
 })
 class CaTypeNotificationsModule { }
 

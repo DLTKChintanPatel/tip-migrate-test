@@ -20,7 +20,7 @@ import { RISerialNumberModule } from "../RISerialNumber/RISerialNumber.module";
     RISerialNumberModule,
 ],
   declarations: [RiTraceableElementSelect],
-  entryComponents: [],
+  
   exports:[RiTraceableElementSelect]
 })
 export class RiTraceableElementSelectModule { }

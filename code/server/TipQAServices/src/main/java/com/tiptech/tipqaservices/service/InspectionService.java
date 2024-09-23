@@ -277,7 +277,7 @@ import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.awt.image.BufferedImage;
@@ -514,6 +514,9 @@ public class InspectionService {
     @Autowired
     private DMDocumentService dmDocumentService;
 
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
+
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
 
@@ -708,7 +711,37 @@ public class InspectionService {
         }
         response.setStepQty(stepQty);
 
+        calculateStandardDeviationForIP(response.getSpecificCriteriaDTOList());
+
         return response;
+    }
+
+    public void calculateStandardDeviationForIP(List<InspectionCriteriaDTO> criteriaRecords) {
+        Map<String , List<InspectionCriteriaDTO>> criteriaRecordMap = new HashMap<>();
+        for(InspectionCriteriaDTO record : criteriaRecords){
+            if( !isNullorEmpty(record.getMeasurementType()) && record.getMeasurementType().equals("V")){
+                String criteriaCode = record.getCritCode();
+                if(!criteriaRecordMap.containsKey(criteriaCode)){
+                    criteriaRecordMap.put(criteriaCode, new ArrayList<>());
+                }
+                criteriaRecordMap.get(criteriaCode).add(record);
+            }
+        }
+
+        for(Map.Entry<String, List<InspectionCriteriaDTO>> entry : criteriaRecordMap.entrySet()){
+            List<InspectionCriteriaDTO> separateList = entry.getValue();
+            long countValidRecords = separateList.stream().filter( record -> record.getMeasure() != null).count();
+            if(countValidRecords == (long)separateList.size()){
+                List<BigDecimal> measureValues  = new ArrayList<>();
+                for(InspectionCriteriaDTO record: separateList){
+                    measureValues.add(new BigDecimal(record.getMeasure().toString()));
+                }
+                BigDecimal standardDeviation = commonCodeMaintService.calculateStdDeviation(measureValues);
+                for(InspectionCriteriaDTO record: separateList){
+                    record.setStddev(standardDeviation);
+                }
+            }
+        }
     }
 
     public List<SerialDTO> getIpTransectList(String bu, Long ipsn, String workOrder) {
@@ -1023,30 +1056,31 @@ public class InspectionService {
         if(req.isAutoCreateIp()) {
             //Only applicable for auto creation of IP from external system
             //Need to open existing IP if there is one already
-            if(req.getSerialList() != null && !req.getSerialList().isEmpty()) { //NOPMD
-                List<IpRecord> ipRecordList = inspectionDAO.getIpRecord(req.getIpRec().getWorkOrder(), req.getIpRec().getBusinessUnit(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder());
-                if (!ipRecordList.isEmpty()) {
-                    Map<Long, IpRecord> ipByIpsn = new HashMap<>();
-                    List<Long> ipRecordsSn = new ArrayList<>();
-                    for (IpRecord ip : ipRecordList) {
-                        ipRecordsSn.add(ip.getIpsn());
-                        ipByIpsn.put(ip.getIpsn(), ip);
-                    }
-                    List<String> buList = new ArrayList<>();
-                    buList.add(req.getIpRec().getBusinessUnit());
-                    List<IpTransact> ipTransacts = inspectionDAO.getIpTransactionData(buList, ipRecordsSn);
-                    if(!ipTransacts.isEmpty()) {
-                        for (IpTransact ipTransact : ipTransacts) {
-                            for (SerialDTO serial : req.getSerialList()) {
-                                if(ipTransact.getSerialNum().equals(serial.getSerialNum()) && ipByIpsn.get(ipTransact.getIpsn()) != null) {
-                                    IPInspectRecord ipRecResp = new IPInspectRecord();
-                                    BeanUtils.copyProperties(ipRecResp, ipByIpsn.get(ipTransact.getIpsn()));
-                                    response.setIpRec(ipRecResp);
-                                    response.setAutoCreateIp(req.isAutoCreateIp());
-                                    response.setMessage("EXISTING_IP_AVAILABLE_TO_OPEN");
-                                    return response;
-                                }
-                            }
+            List<IpRecord> ipRecordList = inspectionDAO.getIpRecord(req.getIpRec().getWorkOrder(), req.getIpRec().getBusinessUnit(),
+                    req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder(), req.getIpRec().getStepOrderSub());
+            if (!ipRecordList.isEmpty()) {
+                Map<Long, IpRecord> ipByIpsn = new HashMap<>();
+                List<Long> ipRecordsSn = new ArrayList<>();
+                for (IpRecord ip : ipRecordList) {
+                    ipRecordsSn.add(ip.getIpsn());
+                    ipByIpsn.put(ip.getIpsn(), ip);
+                }
+                List<String> buList = new ArrayList<>();
+                buList.add(req.getIpRec().getBusinessUnit());
+                List<IpTransact> ipTransacts = inspectionDAO.getIpTransactionData(buList, ipRecordsSn);
+                if(!ipTransacts.isEmpty()) {
+                    for (IpTransact ipTransact : ipTransacts) {
+                        boolean serialAlreadyAllocated = true;
+                        if (req.getSerialList() != null && !req.getSerialList().isEmpty()) {
+                            serialAlreadyAllocated = req.getSerialList().stream().anyMatch(serial -> serial.getSerialNum().equals(ipTransact.getSerialNum()));
+                        }
+                        if (serialAlreadyAllocated && ipByIpsn.get(ipTransact.getIpsn()) != null) {
+                            IPInspectRecord ipRecResp = new IPInspectRecord();
+                            BeanUtils.copyProperties(ipRecResp, ipByIpsn.get(ipTransact.getIpsn()));
+                            response.setIpRec(ipRecResp);
+                            response.setAutoCreateIp(req.isAutoCreateIp());
+                            response.setMessage("EXISTING_IP_AVAILABLE_TO_OPEN");
+                            return response;
                         }
                     }
                 }
@@ -3619,6 +3653,27 @@ public class InspectionService {
                 writeWoUpdates = true;
             }
 
+            BigDecimal scrapSerialCount = BigDecimal.ZERO;
+            if(isSerializedInspection) {
+                IPWorkOrderSerialListRequestDTO serialListRequestDTO = new IPWorkOrderSerialListRequestDTO();
+                serialListRequestDTO.setWorkOrder(ipRecord.getWorkOrder());
+                serialListRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
+                serialListRequestDTO.setPartNumber(ipRecord.getPartNumber());
+                serialListRequestDTO.setOperationCode(ipRecord.getOperationCode());
+                serialListRequestDTO.setStepOrder(ipRecord.getStepOrder());
+                serialListRequestDTO.setStepOrderSub(ipRecord.getStepOrderSub());
+                serialListRequestDTO.setReinspect(ipRecord.getReinspect());
+                serialListRequestDTO.setIsFromSFE(req.isFromSFE());
+                SerialMapDTO serialMapDTO = getWorkOrderSerialList(serialListRequestDTO);
+                if(!isNull(serialMapDTO) && !serialMapDTO.getSerialList().isEmpty()) {
+                    for (Map.Entry<String, Boolean> entry : serialMapDTO.getSerialList().entrySet()) {
+                        if (entry.getValue()) {
+                            scrapSerialCount = scrapSerialCount.add(BigDecimal.ONE);
+                        }
+                    }
+                }
+            }
+
             if ( writeWoUpdates && (!inspectionQtyToAddOrRemove.equals( BigDecimal.ZERO ) || !inspectionQtyToScrap.equals( BigDecimal.ZERO )
                     || !acceptedMrbQty.equals(BigDecimal.ZERO) || !ncrQtyToReduce.equals(BigDecimal.ZERO))) {
                 String wocvMsg = inspectionUtilService.updateWOAndWOOperationStepRecords(ipRecord.getWorkOrder(),
@@ -3635,7 +3690,8 @@ public class InspectionService {
                         acceptedMrbQty,
                         ncrQtyToReduce,
                         donotExceedWoQty,
-                        isFromInterface); //In Proficy's case, we are sending accepted quantity alone
+                        isFromInterface,
+                        scrapSerialCount); //In Proficy's case, we are sending accepted quantity alone
                 response.setWoCloseVerificationMsg(wocvMsg);
                 // Reverting the state of IP - if WOCV fails for an SFE Inspection Step
                 boolean isFromSFE = true;
@@ -5337,7 +5393,7 @@ public class InspectionService {
         response.setClassCodeList(gClassCodeDAO.getClassCodeList(businessUnitList));
         response.setDefectLocationList(defectLocationDAO.getDefectLocations(appliesToModule, businessUnitList));
         response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(userInfo.getBusinessUnit(),"",""));
-        response.setMethodList(gSamplePlanDAO.getSamplePlanList(userInfo.getBusinessUnit(), appliesToModule));
+        response.setMethodList(gSamplePlanDAO.getSamplePlanList(businessUnitList, appliesToModule));
         response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", appliesToModule,"T", businessUnitList));
         response.setAutoInspectionList(gAutoLevelDAO.getAutoLevelsList(userInfo.getBusinessUnit()));
         return response;
@@ -5564,6 +5620,9 @@ public class InspectionService {
             } else {
                 ipCriteria.setWhoModified(userInfo.getLoginId());
             }
+
+            ipCriteria.setAql(utilService.setDefaultAqlIfNull(ipCriteria.getPlanCode(), ipCriteria.getAql(), ipSetup.getAqlDflt()));
+
             if(request.isIsCreating()){
                 if (ipCriteria.getOperationCode() == null) {
                     ipCriteria.setOperationCode("");    //Not nullable column and legacy also supports the same by populating an empty string
@@ -5900,6 +5959,8 @@ public class InspectionService {
             ipCommonCriteria.setCritDate(now);
             ipCommonCriteria.setWhoModified(userInfo.getLoginId());
 
+            ipCommonCriteria.setAql(utilService.setDefaultAqlIfNull(ipCommonCriteria.getPlanCode(), ipCommonCriteria.getAql(), ipSetup.getAqlDflt()));
+
 //            if (request.isIsCreating()) {
 //                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList());
 //            } else if(request.isIsUpdating()){
@@ -6011,7 +6072,7 @@ public class InspectionService {
         response.setClassCodeList(gClassCodeDAO.getClassCodeList(businessUnitList));
         response.setDefectLocationList(defectLocationDAO.getDefectLocations("IP", businessUnitList));
         response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(userInfo.getBusinessUnit(),"",""));
-        response.setMethodList(gSamplePlanDAO.getSamplePlanList(userInfo.getBusinessUnit(), "IP"));
+        response.setMethodList(gSamplePlanDAO.getSamplePlanList(businessUnitList, "IP"));
         response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", "IP","T", businessUnitList));
         return response;
     }
@@ -6038,6 +6099,10 @@ public class InspectionService {
         criteria.setCritDate(utilDAO.getCurrentUTCDate());
         criteria.setWhoModified(userInfo.getLoginId());
         criteria.setCritRev(criteria.getCritRev() + 1);
+
+        IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
+
+        criteria.setAql(utilService.setDefaultAqlIfNull(criteria.getPlanCode(), criteria.getAql(), ipSetup.getAqlDflt()));
 
         inspectionDAO.saveIpCriteria(session, criteria);
 
@@ -7538,6 +7603,8 @@ public class InspectionService {
                         }
                         gWorkOrders.setRouteRev(gWorkOrders.getRouteRev() + 1);
                         gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision()+1L);
+                        gWorkOrders.setWhoModifiedRouting(userInfo.getLoginId());
+                        gWorkOrders.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
                         workOrderDAO.saveGWorkOrders(gWorkOrders);
                     }
                     gWorkOrderOperationSteps.setDateModifiedStep(curDate);
@@ -7734,6 +7801,8 @@ public class InspectionService {
         parameters.put("reviewedBy", rec.getReviewedBy());
         parameters.put("reviewedByName", rec.getReviewedByName());
         parameters.put("reviewedByDate", rec.getReviewedByDate());
+        String faiScopeText = reportService.getTextForReport(rec.getFaiScopeMtsn(), rec.getBusinessUnit(), true, "IP", "A");
+        parameters.put("f1Comments", faiScopeText);
 
         List<as9102form1DTO> form1List = getAs9102Form1Data(rec, buList);
         JRBeanCollectionDataSource form1Source = new JRBeanCollectionDataSource(form1List);
@@ -8134,7 +8203,7 @@ public class InspectionService {
         }
 
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath +"WEB-INF"+File.separator+"reports"+File.separator+"as9102RevB"+File.separator+"as9102RevB.jasper";
+        String compiledReportFilePath = webAppContextPath +"WEB-INF"+File.separator+"reports"+File.separator+"as9102RevC"+File.separator+"as9102RevC.jasper";
 
         List<as9102DTO> recList =  inspectionDAO.getAs9102InitialData(req, buList, controlInspectionsAtMbu);
         if (recList.isEmpty()) {
@@ -8144,10 +8213,10 @@ public class InspectionService {
         GSetup gSetup = gSetupDAO.getGSetup("WEB");
 
         String tempName = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator +
-                "as9102RevB";
+                "as9102RevC";
         //File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
         String strDate = getCurrentLocalDateTimeStamp();
-        String zipFileName = "as9102RevBreport";
+        String zipFileName = "as9102RevCreport";
         String zipName = zipFileName + "_" + strDate;
 
         List<Triple<String, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
@@ -8158,8 +8227,8 @@ public class InspectionService {
             AttachmentManager attachMgr = new AttachmentManager();
             JasperPrint jasperPrint = this.fillAs9102Report(compiledReportFilePath, req.isPrintAttach(), rec, attachMgr, buList);
             ReportResponseDTO responsePdf = new ReportResponseDTO();
-            reportService.exportToPdf(jasperPrint, responsePdf,
-                    rec.getName() + "_" + "As9102Report.pdf");
+            reportService.exportToPdfCustomFont(jasperPrint, responsePdf,
+                    rec.getName() + "_" + "As9102Report.pdf", "Source Han Sans");
             reports.add(Triple.of(rec.getName(), responsePdf, attachMgr));
         }
 
@@ -8602,5 +8671,34 @@ public class InspectionService {
         dmWhereUsedDTOList.add(dmWhereUsedDTO);
         dmWhereUsedRequestDTO.setDmWhereUsedDTOList(dmWhereUsedDTOList);
         dmDocumentService.updateDmWhereUsedList(dmWhereUsedRequestDTO);
+    }
+
+    public BaseDTO evaluateFAIRecordReviewedBy (IpFaiReportRequestDTO req) throws Exception {
+        BaseDTO response = new BaseDTO();
+        response.setMessage("");
+        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+
+        GBusinessUnit bu = businessUnitDAO.getGBusinessUnit( req.getBusinessUnit() );
+        boolean controlInspectionsAtMbu = "T".equals(bu.getBuIsMasterBu()) && "T".equals(bu.getControlInspectionsAtMbu());
+        List<String> buList;
+        if ( controlInspectionsAtMbu ) {
+            buList = businessUnitService.getChildrenOrParentBusinessUnits( req.getBusinessUnit() );
+        } else {
+            buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+        }
+        List<as9102DTO> recList =  inspectionDAO.getAs9102InitialData(req, buList, controlInspectionsAtMbu);
+        if (recList.isEmpty()) {
+            response.setMessage("AS9102_NOT_FOUND_FOR_SEARCH");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        for (as9102DTO rec : recList) {
+            if (isNullorEmpty(rec.getReviewedBy())) {
+                response.setMessage("FAI_NOT_REVIEWED_WARNING");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                break;
+            }
+        }
+        return response;
     }
 }
