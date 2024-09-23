@@ -1725,7 +1725,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.checkModifyNclineD();
                 return Promise.reject('nclines not valid');
             }
-            if (this.ncType.frcCmpltDisPop == 'T' && this.ncLineItem.popupComplete == 'F' && this.ncType.typeDisPopup !== 84) {
+            if (this.ncType.frcCmpltDisPop == 'T' && this.ncLineItem.popupComplete == 'F' && this.ncType.typeDisPopup !== 84 && this.ncType.typeDisPopup !== TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 this.warningMessage = this.getVariMessage("POPUP_IS_INCOMPLETE");
                 this.displayErrorMessage(this.warningMessage);
                 this.checkModifyNclineD();
@@ -2903,7 +2903,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncDispositionService.processToNextNcStatus(params)
             .subscribe(data => {
                 if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                    this.warningMessage = this.vari[0][data.message];
+                    this.warningMessage = this.getVariMessage(data.message);
                     if (!this.warningMessage) {
                         this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                     }
@@ -6447,7 +6447,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let additionalParams: PopupAdditionalParamsType = {};
             if(popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 this.populateDropdownDataForNcConclusionPop(additionalParams);
-                lineNumber = null;
             }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }

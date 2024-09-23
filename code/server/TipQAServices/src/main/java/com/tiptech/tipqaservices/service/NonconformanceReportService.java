@@ -609,13 +609,7 @@ public class NonconformanceReportService {
         List<NcConclusionPopupReportDTO> ncConclusionPopupList = new ArrayList<>();
         if(request.isIncludePopUpInformation() && "T".equals(ncType.getPrintCaPop())) {
             if(ncType.getTypeCaPopup() == EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue()) {
-                this.fetchNcConclusionPopupRecordForReport(ncConclusionPopupList, lettersPrinting, ncRecord.getNcsn());
-                for (NcConclusionPopupReportDTO ncConclusionPopup : ncConclusionPopupList) {
-                    NcCauseCaPrintDTO dto = ncCauseCa.stream().filter(record -> record.getLetter().equals(ncConclusionPopup.getNcLetter())).findAny().orElse(null);
-                    if (!isNull(dto)) {
-                        dto.setNcConclusionPopupList(Collections.singletonList(ncConclusionPopup));
-                    }
-                }
+                this.fillNcConclusionPopupIntoCauseCa(lettersPrinting, ncRecord.getNcsn(), ncConclusionPopupList, ncCauseCa);
             }
             // add other popup here as necessary
         }
@@ -635,15 +629,7 @@ public class NonconformanceReportService {
         if (!ncDispositionData.isEmpty()) {
             if(request.isIncludePopUpInformation() && "T".equals(ncType.getPrintDisPop())) {
                 if(ncType.getTypeDisPopup() == EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue()) {
-                    if(ListUtils.isListNullOrEmpty(ncConclusionPopupList)) {
-                        this.fetchNcConclusionPopupRecordForReport(ncConclusionPopupList, lettersPrinting, ncRecord.getNcsn());
-                    }
-                    for (NcConclusionPopupReportDTO ncConclusionPopup : ncConclusionPopupList) {
-                        NcDispositionReportDTO dto = ncDispositionData.stream().filter(record -> record.getLetter().equals(ncConclusionPopup.getNcLetter())).findAny().orElse(null);
-                        if (!isNull(dto)) {
-                            dto.setNcConclusionPopupList(Collections.singletonList(ncConclusionPopup));
-                        }
-                    }
+                    this.fillNcConclusionPopupIntoDisposition(lettersPrinting, ncRecord.getNcsn(), ncConclusionPopupList, ncDispositionData);
                 }
                 // add other popup here as necessary
             }
@@ -680,16 +666,11 @@ public class NonconformanceReportService {
         JRBeanCollectionDataSource ncClosureDataSource = null;
         if(!ncClosureData.isEmpty()) {
             if(request.isIncludePopUpInformation() && "T".equals(ncType.getPrintClsPop())) {
+                for(NcClosureReportDTO closure: ncClosureData) {
+                    closure.setIncludePopUpInformation(true);
+                }
                 if(ncType.getTypeClsPopup() == EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue()) {
-                    if(ListUtils.isListNullOrEmpty(ncConclusionPopupList)) {
-                        this.fetchNcConclusionPopupRecordForReport(ncConclusionPopupList, lettersPrinting, ncRecord.getNcsn());
-                    }
-                    for (NcConclusionPopupReportDTO ncConclusionPopup : ncConclusionPopupList) {
-                        NcClosureReportDTO dto = ncClosureData.stream().filter(record -> record.getLetter().equals(ncConclusionPopup.getNcLetter())).findAny().orElse(null);
-                        if (!isNull(dto)) {
-                            dto.setNcConclusionPopupList(Collections.singletonList(ncConclusionPopup));
-                        }
-                    }
+                    this.fillNcConclusionPopupIntoClosure(lettersPrinting, ncRecord.getNcsn(), ncConclusionPopupList, ncClosureData);
                 }
                 // add other popup here as necessary
             }
@@ -1440,6 +1421,7 @@ public class NonconformanceReportService {
              letter.setDescriptionText2(utilService.removeImageTagFromHtml(descriptionText2));
 
              if(shouldIncludeNcCaReport) {
+                 letter.setIncludePopUpInformation(true);
                  if (popupType == EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue()) {
                      List<NcCaPopup> ncCaPopupList = commonCodeMaintService.getTipPopupData(new TipPopupRequestDTO(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue()
                              , ncRecord.getNcsn(), ncLineC.getNcLetter(), true)).getNcCaPopupList();
@@ -1507,6 +1489,7 @@ public class NonconformanceReportService {
             NcDispositionReportDTO letter = new NcDispositionReportDTO();
             String dispLetter = ncLineD.getNcLetter() + Long.toString(ncLineD.getLineNumber());
             letter.setLetter(dispLetter);
+            letter.setNcLetter(ncLineD.getNcLetter());
             letter.setQuantity(ncLineD.getLineQty());
             letter.setDateRev(dateUtils.convertToBuTimeZone(ncLineD.getNdate(), buTimeZoneId));
             letter.setCauseCode(ncLineD.getCauseCode());
@@ -1728,6 +1711,7 @@ public class NonconformanceReportService {
             NcClosureReportDTO letter = new NcClosureReportDTO();
             String closureLetter = nclineCls.getNcLetter() + Long.toString(nclineCls.getLineNumber());
             letter.setLetter(closureLetter);
+            letter.setNcLetter(nclineCls.getNcLetter());
             letter.setPhyQuantity(nclineCls.getPhysicalQty());
              if (nclinesD != null && nclinesCls != null && !nclinesCls.isEmpty() && !nclinesD.isEmpty() && (nclinesCls.size() == nclinesD.size())) {
                  for (int i = 0; i < nclinesD.size(); i++) {
@@ -3170,6 +3154,59 @@ public class NonconformanceReportService {
                     ncConclusionPopupList.add(popupReportDTO);
                 }
             }
+        }
+    }
+
+    private void fillNcConclusionPopupIntoCauseCa(List<String> lettersPrinting, long ncSn, List<NcConclusionPopupReportDTO> ncConclusionPopupList, List<NcCauseCaPrintDTO> ncCauseCa) {
+        if(ListUtils.isListNullOrEmpty(ncConclusionPopupList)) {
+            this.fetchNcConclusionPopupRecordForReport(ncConclusionPopupList, lettersPrinting, ncSn);
+        }
+        for (String letter: lettersPrinting) {
+            NcCauseCaPrintDTO ncCauseCaPrintDTO = ncCauseCa.stream().filter(record -> record.getLetter().equals(letter)).findAny().orElse(null);
+            if (isNull(ncCauseCaPrintDTO)) { // safety check to avoid nullPointerException
+                continue;
+            }
+            List<NcConclusionPopupReportDTO> ncConclusionPopupReportDTOList = new ArrayList<>(ncConclusionPopupList.stream()
+                    .filter(record -> record.getNcLetter().equals(letter))
+                    .toList());
+            if(ncConclusionPopupReportDTOList.isEmpty()) {
+                ncConclusionPopupReportDTOList.add(new NcConclusionPopupReportDTO());
+            }
+            ncCauseCaPrintDTO.setNcConclusionPopupList(ncConclusionPopupReportDTOList);
+        }
+    }
+
+    private void fillNcConclusionPopupIntoDisposition(List<String> lettersPrinting, long ncSn, List<NcConclusionPopupReportDTO> ncConclusionPopupList, List<NcDispositionReportDTO> ncDispositionData) {
+        if(ListUtils.isListNullOrEmpty(ncConclusionPopupList)) {
+            this.fetchNcConclusionPopupRecordForReport(ncConclusionPopupList, lettersPrinting, ncSn);
+        }
+        for (String letter: lettersPrinting) {
+            NcDispositionReportDTO ncDispositionReportDTO = ncDispositionData.stream().filter(record -> record.getNcLetter().equals(letter)).findAny().orElse(null);
+            if (isNull(ncDispositionReportDTO)) { // safety check to avoid nullPointerException
+                continue;
+            }
+            NcConclusionPopupReportDTO ncConclusionPopupReportDTO = ncConclusionPopupList.stream().filter(record -> record.getNcLetter().equals(letter)).findAny().orElse(null);
+            if(isNull(ncConclusionPopupReportDTO)) {
+                ncConclusionPopupReportDTO = new NcConclusionPopupReportDTO();
+            }
+            ncDispositionReportDTO.setNcConclusionPopupList(Collections.singletonList(ncConclusionPopupReportDTO));
+        }
+    }
+
+    private void fillNcConclusionPopupIntoClosure(List<String> lettersPrinting, long ncSn, List<NcConclusionPopupReportDTO> ncConclusionPopupList, List<NcClosureReportDTO> ncClosureData) {
+        if(ListUtils.isListNullOrEmpty(ncConclusionPopupList)) {
+            this.fetchNcConclusionPopupRecordForReport(ncConclusionPopupList, lettersPrinting, ncSn);
+        }
+        for (String letter: lettersPrinting) {
+            NcClosureReportDTO ncClosureReportDTO = ncClosureData.stream().filter(record -> record.getNcLetter().equals(letter)).findAny().orElse(null);
+            if (isNull(ncClosureReportDTO)) { // safety check to avoid nullPointerException
+                continue;
+            }
+            NcConclusionPopupReportDTO ncConclusionPopupReportDTO = ncConclusionPopupList.stream().filter(record -> record.getNcLetter().equals(letter)).findAny().orElse(null);
+            if(isNull(ncConclusionPopupReportDTO)) {
+                ncConclusionPopupReportDTO = new NcConclusionPopupReportDTO();
+            }
+            ncClosureReportDTO.setNcConclusionPopupList(Collections.singletonList(ncConclusionPopupReportDTO));
         }
     }
 }

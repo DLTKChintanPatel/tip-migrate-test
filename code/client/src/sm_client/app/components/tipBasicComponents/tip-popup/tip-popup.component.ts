@@ -158,6 +158,10 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                             this.currentPopupHistDataList = data[this.currentPopupInfo.model] ? data[this.currentPopupInfo.model] : [];
                         } else {
                             this.currentPopupData = data[this.currentPopupInfo.model] ? data[this.currentPopupInfo.model][0] : {};
+                            if(!isNullOrUndefined(data.containsDefault) && data.containsDefault) {
+                                // to ensure popup data is saved when popup is populated with default data, and user doesn't change anything before saving.
+                                this.dataModified();
+                            }
                         }
                     }
                     resolve('');
@@ -213,15 +217,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         if(this.isPreview) {
             return Promise.resolve();
         } else if(this.popupId === TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
-            if(this.currentPopupData["revision"] === 0 && (
-                !isNullOrUndefinedOrOnlySpaces(this.currentPopupData["methodCode"])
-                || !isNullOrUndefinedOrOnlySpaces(this.currentPopupData["resultCode"])
-                || !isNullOrUndefinedOrOnlySpaces(this.currentPopupData["conclusionCode"])
-                || !isNullOrUndefinedOrOnlySpaces(this.currentPopupData["remedialActionCode"])
-            )) {
-                // if user has set some default data, want to save that without changing anything.
-                this.dataModified();
-            }
             return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", false);
         } else {
             return Promise.resolve();

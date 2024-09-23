@@ -686,7 +686,7 @@
 			</textField>
 		</band>
 		<band height="50">
-			<printWhenExpression><![CDATA[new Boolean ($F{ncConclusionPopupList} != null)]]></printWhenExpression>
+			<printWhenExpression><![CDATA[$F{includePopUpInformation}!= null && $F{includePopUpInformation}]]></printWhenExpression>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="546" height="15" backcolor="#CCCCCC" uuid="27016034-a188-45be-b172-27292728480c">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>

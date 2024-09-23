@@ -8,7 +8,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
 import java.util.Date;
 
 @NoArgsConstructor
@@ -28,7 +27,7 @@ public class NcConclusionPopup extends DomainBase {
     private Date dateModified;
     private long commentsMtsn;
     private long attachmentGrp;
-    private long revision;
+    private Long revision;
     private String methodCode;
     private String resultCode;
     private String conclusionCode;

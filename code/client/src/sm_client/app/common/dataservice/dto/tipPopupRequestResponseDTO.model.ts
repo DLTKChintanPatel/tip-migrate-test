@@ -6,9 +6,10 @@ import { NcConclusionPopup } from '../domain/ncConclusionPopup.model';
 
 export interface TipPopupRequestResponseDTO extends BaseDTO {
     moduleType?: string;
+    popupId?: number;
+    containsDefault?: boolean;
     ncCaPopupList?: NcCaPopup[];
     ncDisPopupList?: NcDisPopup[];
     ncPopupList?: NcPopup[];
-    popupId?: number;
     ncConclusionPopupList?: NcConclusionPopup[];
 }

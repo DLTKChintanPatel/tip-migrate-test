@@ -18,6 +18,8 @@ public class NcCauseCaPrintDTO {
     private String caCodeDesc;
     private String revision;
     private List<DataSegmentForReportDTO> dataSegmentList;
+
+    private boolean includePopUpInformation;
     private List<NcCaPopupPrintReportDTO> ncCaPopupDataList;
     private List<NcConclusionPopupReportDTO> ncConclusionPopupList;
 
@@ -135,6 +137,14 @@ public class NcCauseCaPrintDTO {
 
     public List<NcCaPopupPrintReportDTO> getNcCaPopupDataList() {
         return ncCaPopupDataList;
+    }
+
+    public boolean isIncludePopUpInformation() {
+        return includePopUpInformation;
+    }
+
+    public void setIncludePopUpInformation(boolean includePopUpInformation) {
+        this.includePopUpInformation = includePopUpInformation;
     }
 
     public void setNcCaPopupDataList(List<NcCaPopupPrintReportDTO> ncCaPopupDataList) {

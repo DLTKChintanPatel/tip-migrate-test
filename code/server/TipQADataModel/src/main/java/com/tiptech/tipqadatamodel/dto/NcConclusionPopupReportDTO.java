@@ -15,7 +15,7 @@ public class NcConclusionPopupReportDTO {
     private String ncLetter;
     private String whoModified;
     private String dateModified;
-    private long revision;
+    private Long revision;
     private String methodCode;
     private String resultCode;
     private String conclusionCode;
