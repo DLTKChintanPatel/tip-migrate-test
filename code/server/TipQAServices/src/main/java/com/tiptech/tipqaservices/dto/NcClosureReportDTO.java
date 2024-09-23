@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
@@ -29,6 +30,7 @@ public class NcClosureReportDTO {
     private String traceableItemsAlloc;
     private String revisedBy;
     private List<DataSegmentForReportDTO> dataSegmentList;
+    private List<NcGenericPop6> ncGenericPop6List;
 
     public String getRevisedBy() {
         return revisedBy;
@@ -108,5 +110,13 @@ public class NcClosureReportDTO {
 
     public void setDataSegmentList(List<DataSegmentForReportDTO> dataSegmentList) {
         this.dataSegmentList = dataSegmentList;
+    }
+
+    public List<NcGenericPop6> getNcGenericPop6List() {
+        return ncGenericPop6List;
+    }
+
+    public void setNcGenericPop6List(List<NcGenericPop6> ncGenericPop6List) {
+        this.ncGenericPop6List = ncGenericPop6List;
     }
 }

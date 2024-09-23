@@ -45,6 +45,7 @@
 	<field name="ncPredispPopup1List" class="java.util.List"/>
 	<field name="ncPredispPopup7List" class="java.util.List"/>
 	<field name="ncPredispPopup3List" class="java.util.List"/>
+	<field name="ncGenericPop6List" class="java.util.List"/>
 	<group name="ReportContents"/>
 	<background>
 		<band splitType="Stretch"/>
@@ -289,6 +290,17 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Nc Predisposition Popup(4)"]]></textFieldExpression>
 			</textField>
+		</band>
+		<band height="23">
+			<subreport>
+				<reportElement positionType="Float" x="1" y="0" width="550" height="17" uuid="5b47bfa5-fe2b-4c3f-94b9-78dd16559628">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
+					<printWhenExpression><![CDATA[new Boolean($F{ncGenericPop6List} != null)]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncGenericPop6List})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncGenPopup2.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 		<band height="35">
 			<printWhenExpression><![CDATA[new Boolean($F{descriptionText1} != null && !$F{descriptionText1}.trim().isEmpty())]]></printWhenExpression>
