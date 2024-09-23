@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
+import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
@@ -29,8 +30,10 @@ public class NcClosureReportDTO {
     private String attachment;
     private String traceableItemsAlloc;
     private String revisedBy;
+    private Long popupId;
     private List<DataSegmentForReportDTO> dataSegmentList;
     private List<NcGenericPop6> ncGenericPop6List;
+    private List<NcMarineLocationPopup> ncMarineLocationPopupList;
 
     public String getRevisedBy() {
         return revisedBy;
@@ -118,5 +121,21 @@ public class NcClosureReportDTO {
 
     public void setNcGenericPop6List(List<NcGenericPop6> ncGenericPop6List) {
         this.ncGenericPop6List = ncGenericPop6List;
+    }
+
+    public Long getPopupId() {
+        return popupId;
+    }
+
+    public void setPopupId(Long popupId) {
+        this.popupId = popupId;
+    }
+
+    public List<NcMarineLocationPopup> getNcMarineLocationPopupList() {
+        return ncMarineLocationPopupList;
+    }
+
+    public void setNcMarineLocationPopupList(List<NcMarineLocationPopup> ncMarineLocationPopupList) {
+        this.ncMarineLocationPopupList = ncMarineLocationPopupList;
     }
 }
