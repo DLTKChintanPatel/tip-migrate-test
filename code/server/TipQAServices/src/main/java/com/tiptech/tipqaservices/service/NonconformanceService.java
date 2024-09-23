@@ -9880,21 +9880,27 @@ public class NonconformanceService {
                     ncPopup.setHistory(history);
                 }
             }
-        } else if (!request.isFromReport()) {
+        } else {
             NcPopup ncPopup = new NcPopup();
             ncPopup.setNcLetter(request.getLetter());
             ncPopup.setBusinessUnit(request.getBusinessUnit());
             ncPopup.setRStatus("A");
             ncPopup.setNcsn(request.getModuleSn());
-            ncPopup.setUnitNmbr("F");
-            ncPopup.setSerialNmbr("F");
-            ncPopup.setCostPlus("F");
-            ncPopup.setInspComp("F");
+
+            if (!request.isFromReport()) {
+                ncPopup.setUnitNmbr("F");
+                ncPopup.setSerialNmbr("F");
+                ncPopup.setCostPlus("F");
+                ncPopup.setExpire("F");
+                ncPopup.setInspComp("F");
+            }
+
             ncPopup.setHistory(calculateNcPopupHistory(request.getModuleSn(), request.getBusinessUnit()));
             ncPopupList.add(ncPopup);
         } else if(request.isFromReport()) {
             ncPopupList.add(new NcPopup());
         }
+
         response.setNcPopupList(ncPopupList);
         return response;
     }
@@ -9931,6 +9937,9 @@ public class NonconformanceService {
             ncDisPopup.setDesChgReq("F");
             ncDisPopup.setLineNumber(request.getLineNumber());
             ncDisPopup.setLetterAndLine(request.getLetter() + request.getLineNumber());
+            if (request.getPopupId() == 16) {
+                ncDisPopup.setMajorMinor("MINOR");
+            }
             ncDisPopupList.add(ncDisPopup);
         }
         ncDisPopupList.stream().map(item -> {
@@ -9942,7 +9951,12 @@ public class NonconformanceService {
     }
 
     public BaseDTO saveNcDisPopupData(TipPopupRequestResponseDTO request) {
-        codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getNcDisPopupList());
+        List<NcDisPopup> ncDisPopupList = request.getNcDisPopupList();
+        for(NcDisPopup ncDisPopup: ncDisPopupList) {
+            ncDisPopup.setDateModified(dateUtils.getCurrentUTCDate());
+            ncDisPopup.setWhoModified(userInfo.getLoginId());
+            codeMaintenanceUtilDAO.saveOrUpdate(ncDisPopup);
+        }
         return new BaseDTO();
     }
 
