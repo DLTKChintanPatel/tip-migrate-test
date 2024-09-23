@@ -144,8 +144,6 @@ import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.poi.ss.formula.functions.T;
-import org.glassfish.ha.store.api.HashableKey;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
@@ -303,8 +301,6 @@ public class NonconformanceReportService {
     @Autowired
     private CommonCodeMaintService commonCodeMaintService;
 
-    @Autowired
-    private NonconformanceService nonconformanceService;
     
     @Transactional
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
@@ -1338,14 +1334,18 @@ public class NonconformanceReportService {
                         ,ncRecord.getNcsn(), ncLine.getNcLetter(), true));
                 addPopupDataToNcLetter(letter, popupData, ncType.getTypePrePopup());
             }
-            boolean reportShouldPrint = shouldIncludePopup && "T".equals(ncType.getPrintPrePop());
-            if (reportShouldPrint && ncType.getTypePrePopup() != null && ncType.getTypePrePopup() == EnumTypes.TIP_POPUPS_TYPES.NC_MARINE_LOCATION_POPUP_64.getValue()) {
+
+            if (popupInfoShouldIncludeInReport(shouldIncludePopup, ncType.getTypePrePopup())) {
                 letter.setNcMarineLocationPopupList(populateMarineLocationPopupReportData(ncType.getTypePrePopup(),
                                                                 ncRecord.getNcsn(),1L, ncLine.getNcLetter()));
                 letter.setPopupId(ncType.getTypeDisPopup());
             }
             createPreDispData.add(letter);
         }
+    }
+
+    public boolean popupInfoShouldIncludeInReport(boolean reportShouldPrint, Long PopupID) {
+        return reportShouldPrint && !isNull(PopupID) && PopupID == EnumTypes.TIP_POPUPS_TYPES.NC_MARINE_LOCATION_POPUP_64.getValue();
     }
 
     private void addPopupDataToNcLetter(NcCreatePreDispPrintDTO letter, TipPopupRequestResponseDTO popupData, long popupId) {
@@ -1397,7 +1397,7 @@ public class NonconformanceReportService {
                      memoService.getMemoText(session, new MemoRequestDTO("NC", "A", isNull(ncLineC.getCorrectMtsn()) ? 0 : ncLineC.getCorrectMtsn()), ncLineC.getBusinessUnit(), false).getText());
              letter.setDescriptionText1(utilService.removeImageTagFromHtml(descriptionText1));
              letter.setDescriptionText2(utilService.removeImageTagFromHtml(descriptionText2));
-             if (shouldIncludePopUpInfoInReport && ncType.getTypeCaPopup() != null && ncType.getTypeCaPopup() == EnumTypes.TIP_POPUPS_TYPES.NC_MARINE_LOCATION_POPUP_64.getValue()) {
+             if (popupInfoShouldIncludeInReport(shouldIncludePopUpInfoInReport, ncType.getTypeCaPopup())) {
                  letter.setNcMarineLocationPopupList(populateMarineLocationPopupReportData(ncType.getTypePrePopup(),
                          ncRecord.getNcsn(),1L, ncLineC.getNcLetter()));
                  letter.setPopupId(ncType.getTypeDisPopup());
@@ -1612,7 +1612,7 @@ public class NonconformanceReportService {
                  letter.setPopupId(ncType.getTypeDisPopup());
              }
 
-             if (reportShouldPrint && ncType.getTypeDisPopup() != null && ncType.getTypeDisPopup() == EnumTypes.TIP_POPUPS_TYPES.NC_MARINE_LOCATION_POPUP_64.getValue()) {
+             if (popupInfoShouldIncludeInReport(reportShouldPrint, ncType.getTypeDisPopup())) {
                     letter.setNcMarineLocationPopupList(populateMarineLocationPopupReportData(ncType.getTypeDisPopup(),
                             ncRecord.getNcsn(), ncLineD.getLineNumber(), ncLineD.getNcLetter()));
                     letter.setPopupId(ncType.getTypeDisPopup());
@@ -1795,8 +1795,8 @@ public class NonconformanceReportService {
                      letter.setDataSegmentList(dataSegmentList);
                  }
              }
-             if (isIncludePopUpInformation && "T".equals(ncType.getPrintClsPop()) && ncType.getTypeClsPopup() != null
-                           && ncType.getTypeClsPopup() == EnumTypes.TIP_POPUPS_TYPES.NC_MARINE_LOCATION_POPUP_64.getValue()) {
+
+             if (popupInfoShouldIncludeInReport(isIncludePopUpInformation && "T".equals(ncType.getPrintClsPop()), ncType.getTypeClsPopup())) {
                  letter.setNcMarineLocationPopupList(populateMarineLocationPopupReportData(ncType.getTypeDisPopup(),
                          ncRecord.getNcsn(), nclineCls.getLineNumber(), nclineCls.getNcLetter()));
                  letter.setPopupId(ncType.getTypeDisPopup());

@@ -13,7 +13,6 @@ import { ncPredispPopup7 } from './popup-list/ncPredispPopup7';
 import { ncDisPopup3 } from './popup-list/ncDisPopup3';
 import { ncDispopup4 } from './popup-list/ncDispopup4';
 import { ncDisPopup2 } from './popup-list/ncDisPopup2';
-import { keyValueType } from '../../temperatureControlledMaterial/inventoryMaster/inventoryMasterCommon.controller';
 import { ncMarineLocationPopup64 } from './popup-list/ncMarineLocationPopup64';
 import { ncConclusionPopup } from './popup-list/ncConclusionPopup';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
