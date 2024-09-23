@@ -15,7 +15,7 @@ import { dmNotificationTemplateState } from "./dmNotificationTemplate.state";
   
   ],
   declarations: [ DmNotificationTemplate],
-  entryComponents: []
+  
 })
 class DmNotificationTemplateModule { }
 

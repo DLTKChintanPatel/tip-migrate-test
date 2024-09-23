@@ -89,7 +89,6 @@ export class CmListComponent extends ChangemanagementCommonController implements
         }
         this.subscribeToEventQueueService(this.domain, "CM_RECORD_CHANGED", () => {
             this.changeSelectedRow(false);
-            this.subscribeForRecordLockNotification();
         });
     }
 

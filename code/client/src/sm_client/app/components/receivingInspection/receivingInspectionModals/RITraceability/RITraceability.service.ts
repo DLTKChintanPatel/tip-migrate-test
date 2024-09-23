@@ -6,6 +6,7 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GetRiTransactListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getRiTransactListRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { RiSetup } from "src/sm_client/app/common/dataservice/domain/riSetup.model";
 @Injectable({
     providedIn: 'root',
 })
@@ -16,7 +17,7 @@ export class RITraceabilityService {
         return this.angularDataService.getRiTransactList(params).pipe(map(response => response.body));
      }
 
-    getAllColumns(lang: Map<string, string> ) {
+    getAllColumns(lang: Map<string, string>, riSetup: RiSetup) {
         let columns: Array<TipGridColumn> = [
             {
 				"id":	'RITraceabilityGrid1',
@@ -91,7 +92,7 @@ export class RITraceabilityService {
                 "alignment":     "center",
                 "dataField":     "inventoryItemNumber",
                 "caption":       lang['INVENTORY_ITEM_NUMBER'],
-                "allowEditing":  true,
+                "allowEditing":  false,
                 "customizeText":  (cell) => {
                     return cell.valueText.toUpperCase();
                 }
@@ -107,6 +108,24 @@ export class RITraceabilityService {
                 "dataField":    "hostOrderNumber",
                 "caption":      lang['HOST_ORDER_NUMBER'],
                 "allowEditing": false
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "custom1",
+                "allowEditing": true,
+                "caption":      riSetup.custom1Label || lang['CUSTOM1_LABEL']
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "custom2",
+                "allowEditing": true,
+                "caption":      riSetup.custom2Label || lang['CUSTOM2_LABEL']
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "custom3",
+                "allowEditing": true,
+                "caption":      riSetup.custom3Label || lang['CUSTOM3_LABEL']
             },
         ];
         return columns;

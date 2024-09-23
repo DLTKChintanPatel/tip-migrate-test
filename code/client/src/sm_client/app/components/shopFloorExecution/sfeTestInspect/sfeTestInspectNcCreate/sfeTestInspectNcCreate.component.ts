@@ -355,7 +355,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
             setTimeout(() => {
                 this.uiRouter.stateService.go("app.shopfloorexecution.sfenonconformance.sfencidentification", {
                     "ncType":               this.domain.getNcType(),
-                    "stateToReturn":        "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate",
+                    "stateToReturn":        "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate",
                     "fromModule":           "SN",
                     "ncDataInfo":           { "ncRecordParams": this.ncRecordParams},
                     "isCreateFromOtherMod": true });

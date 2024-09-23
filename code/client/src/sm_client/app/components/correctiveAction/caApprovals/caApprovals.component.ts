@@ -36,6 +36,7 @@ import { CaApprovalsListRequestDTO } from "src/sm_client/app/common/dataservice/
 import { stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
 	selector: 'ca-approvals',
@@ -166,7 +167,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				this.caApprovalsGridConfig = this.getApprovalsGridConfig();
 			});
 		}
-		this.getForceLoginIdApprGridConfig();
+		this.forceLoginIdApprGridConfig = this.getForceLoginIdApprGridConfig();
 	}
 
 	setEditorConfig() {
@@ -214,7 +215,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 						}
 					} else {
 						if (this.notificationService) {
-							this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+							this.manageSubscription("CA" + this.caRecord.casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 						}
 					}
 				}
@@ -559,7 +560,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	addRequirement(): void {
-		super.lockCa(this.caRecord.casn);
+		this.lockCaRecord(this.caRecord.casn);
 		this.reassignFindForm.loadComponent()
 			.then(element => {
 				this.addApprovalGrp = true;
@@ -568,7 +569,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	markNotAppli() {
-		super.lockCa(this.caRecord.casn);
+		this.lockCaRecord(this.caRecord.casn);
 		if (this.selectedRowData.datetimeAppr != null) {
 			this.warningMessage = "This approval has already been marked.";
 			this.showCaApprovalsWarning(this.warningMessage)
@@ -627,7 +628,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	markAsApprove() {
-		super.lockCa(this.caRecord.casn);
+		this.lockCaRecord(this.caRecord.casn);
 		if (this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby) {
 			this.warningMessage = "This approval has already been marked.";
 			this.showCaApprovalsWarning(this.warningMessage);
@@ -681,7 +682,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	markAsReject() {
-		super.lockCa(this.caRecord.casn);
+		this.lockCaRecord(this.caRecord.casn);
 		if (this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby) {
 			this.warningMessage = "This approval has already been marked.";
 			this.showCaApprovalsWarning(this.warningMessage);
@@ -1031,7 +1032,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
         this.previousComments = this.caData.descriptionText;
         this.previousMemoAttachement = this.caRecord.attachGrpAppr;
         this.updateCommentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
-        super.lockCa(this.caRecord.ncsn);
+        this.lockCaRecord(this.caRecord.casn);
 		showModal("#approvalCommentsModel");
     }
 
@@ -1077,7 +1078,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
         let key = datagrid.getKeyByRowIndex(index);
 		if (key) {
 			datagrid.byKey(key).then(data => {
-                this.showInfoDrillDown(this.vari[0].TRANSACTED_BY, {
+                this.showInfoDrillDown(this.vari[0].APPROVED_BY, {
 					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
 					drilldownValue: data.approvedby,
 					businessUnit: data.businessUnit
@@ -1221,6 +1222,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
     updateDmWhereUsedList(): void {
         this.updateCommentsAttachment.settings.prevAttachGrp = this.previousMemoAttachement;
         this.updateCommentsAttachment.settings.attachmentGrp = this.caRecord.attachGrpAppr;
+		this.updateCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
+		null, "Approval Comments", this.domain.getCaRecord().casn);	
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
 

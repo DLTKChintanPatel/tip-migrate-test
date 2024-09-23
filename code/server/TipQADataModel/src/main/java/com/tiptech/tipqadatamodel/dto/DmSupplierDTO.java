@@ -22,6 +22,18 @@ public class DmSupplierDTO extends GDmVendorRel {
 
     public DmSupplierDTO() {
     }
+
+    public DmSupplierDTO(GDmVendorRel temp) {
+        this.setDmsn(temp.getDmsn());
+        this.setSupplier(temp.getSupplier());
+        this.setSiteCode(temp.getSiteCode());
+        this.setBusinessUnit(temp.getBusinessUnit());
+        this.setWhoModified(temp.getWhoModified());
+        this.setDateModified(temp.getDateModified());
+        this.setDmsnBusinessUnit(temp.getDmsnBusinessUnit());
+        this.setGDmVendorRelPk(temp.getGDmVendorRelPk());
+        this.setNotification(temp.getNotification());
+    }
     
     public DmSupplierDTO(Object[] temp) {
         this.setDmsn(((BigDecimal)temp[0]).longValue());

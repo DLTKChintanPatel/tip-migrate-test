@@ -81,7 +81,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -1373,6 +1373,7 @@ public class TemperatureControlledMaterialService {
             label.setStorageLifeExpirationDate("-");
         }
         label.setRemainingContainerQty(label.getRemainingQuantity());
+        label.setShelfLifeCalcDateTypeDisplayValue(bondingMaterialInfo.getShelfLifeCalcDateTypeDisplayValue());
 
         try{
             Date minDate = dateUtils.addOrSubtractSeconds(bondingMaterialInfo.getOutDate(), minimumWarmUpMinutues.intValue()*60);
@@ -1453,7 +1454,7 @@ public class TemperatureControlledMaterialService {
 
         df = new SimpleDateFormat("MM/dd/yyyy hh:mm a");
         if(!isNull(bondingMaterialInfo.getHandlingLifeExpirationDate())) {
-            label.setHandlingLifeExpirationDate(df.format(bondingMaterialInfo.getHandlingLifeExpirationDate()));
+            label.setHandlingLifeExpirationDate(df.format(getTimeZoneConvertedDate(bondingMaterialInfo.getHandlingLifeExpirationDate())));
         } else{
             label.setHandlingLifeExpirationDate("-");
         }

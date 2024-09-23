@@ -20,7 +20,8 @@ export type IpTypeDomainEventTypes =
     'SAVE_CONFIGURATION' |
     'PREVENT_ADDING_EMPTY_INSPECTION_TYPE' |
     'RECORD_CHANGED_OR_SAVED_OR_CANCELED' |
-    'RECORD_CHANGED_CHILD';
+    'RECORD_CHANGED_CHILD' |
+    'IP_SHOW_HISTORY_CHANGED';
 
 @Injectable({
     providedIn: 'root',
@@ -63,6 +64,11 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
     messageTypeArray: BasicDropdownElement[];
     validateOptions: BasicDropdownElement[];
     buIndependent: boolean;
+    savedCurrentIpTypeParamsRecordIndex: number;
+    savedSelectedListRow: IpType;
+    savedCurrentGridResults: IpType[];
+    savedIpTypeParamsGridData: IpType[];
+    savedGridSettings: any;
 
     constructor () {
         super();
@@ -102,6 +108,11 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
         this.allAttachmentBars = [];
         this.gridSettings = {};
         this.allowIpTypeValidation = false;
+        this.savedCurrentIpTypeParamsRecordIndex = 0;
+        this.savedSelectedListRow = {};
+        this.savedIpTypeParamsGridData = [];
+        this.savedCurrentGridResults = [];
+        this.savedGridSettings = {};
     }
 
     onBusinessUnitUpdated(userData: any) {

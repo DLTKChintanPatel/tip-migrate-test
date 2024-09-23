@@ -10,6 +10,7 @@ import { PurchasingDetailService } from "../purchasingDetail.service";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 
 @Component({
     selector: 'receipts',
@@ -30,6 +31,7 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
     gridConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     gridHelper: GridHelper;
+    warningMessage: any;
 
     constructor(receiptsService: ReceiptsService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
@@ -45,16 +47,12 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
         this.gridContainer = 'gridContainer';
         this.purchaseReceiptsGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PURCHASE_RECEIPT_GENERIC_NAME;
         let self = this;
-
+        this.getRecieptData();
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
             self.vari = self.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, 'PO_RECORD_CHANGED', () => {
-            this.receiptsList = this.purchasingDetailService.currentPOLine.receipts;
-            let dataGrid = this.dataGrid.getGridInstance();
-            if (dataGrid) {
-                dataGrid.refresh();
-            }
+            this.getRecieptData();
         });
     }
 
@@ -87,5 +85,24 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    getRecieptData(){
+        this.purchasingDetailService.getPurchasingDetailReceipts(this.purchasingDetailService.origPoLine).subscribe((data) => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                }
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+               
+            }else{
+                this.purchasingDetailService.currentPOLine.receipts = data.receipts;
+                this.receiptsList = data.receipts;
+                
+            }
+        });
     }
 }

@@ -101,10 +101,8 @@ export function frmtDateDetailedToDate(dateObj, ignoreMilliSeconds?: boolean) {
 }
 
 export function getNewDate(dateObj) {
-    if (typeof dateObj === 'string') {
-        return new Date(dateObj.replace(/-/g, '\/').replace(/T.+/, ''));
-    }
-    return new Date(dateObj);
+    let formattedDate = moment(dateObj).format("MM/DD/YYYY hh:mm:ss.SSS a");
+    return new Date(formattedDate);
 }
 
 export function compareDateWithoutTime(dateObj1, dateObj2) {
@@ -119,3 +117,8 @@ export function compareDateWithoutTime(dateObj1, dateObj2) {
         return 0;
     }
 }
+
+export function calculateTimeDifferenceInSeconds(startTime: Date, endTime: Date): number{
+    return (endTime.getTime()-startTime.getTime())/1000;
+}
+

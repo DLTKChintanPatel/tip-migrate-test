@@ -485,7 +485,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         ];
         this.printView = [
             {
-                "id":                "destByPrinter",
+                "id":                "letterGroup",
                 "elementType":       "mixedcaseinput",
                 "displayLabelID":    "PRINT_GROUP",
                 "isVisible":         true,

@@ -65,10 +65,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.io.File;
 import java.math.BigDecimal;
 import java.sql.Blob;
@@ -719,6 +719,10 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append(" ON dr.DMSN = d.DMSN\n");
         sql.append(" AND dr.BUSINESS_UNIT = d.BUSINESS_UNIT\n");
         sql.append(" AND dr.DOC_REV = d.DOC_REV\n");
+        if(useCase != null && useCase == EnumTypes.FIND_FORM_USE_CASE.CM_TYPE_SELECT) {
+            sql.append(" Left JOIN DM_TYPE_EXT \n");
+            sql.append(" ON DM_TYPE_EXT.DM_TYPE_PK = (select DM_TYPE.DM_TYPE_PK FROM DM_TYPE WHERE DM_TYPE.BUSINESS_UNIT IN :businessUnits AND DM_TYPE.DM_TYPE_CODE = d.DM_TYPE_CODE) \n");
+        }
         sql.append("WHERE  1 = 1 \n");
         if(useCase == null || useCase != EnumTypes.FIND_FORM_USE_CASE.CM_TYPE_SELECT) {
             //For cm type select use case, the find form should not restrict the qurey result to only released documents
@@ -867,6 +871,9 @@ public class AttachmentsDAO extends BaseDAO {
         }
         if (!isNullorEmpty(programCodeAllowDenySql)) {
             sql.append(programCodeAllowDenySql);
+        }
+        if(useCase != null && useCase == EnumTypes.FIND_FORM_USE_CASE.CM_TYPE_SELECT) {
+            sql.append(" AND DM_TYPE_EXT.REQUIRE_COMPLETE_CM = 'T' \n");
         }
         sql.append(" ORDER BY d.DMSN ASC \n");
 
@@ -1183,15 +1190,25 @@ public class AttachmentsDAO extends BaseDAO {
 		
     @Transactional
     public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        return updateAttachment(aRequest, session);
+    }
+
+    public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest, Session session) throws SQLException {
         if (aRequest.getReuseAttachGrp() == true) {
-                return updateAttachment(aRequest, aRequest.getAttachmentGrp());
+                return updateAttachment(aRequest, aRequest.getAttachmentGrp(), session);
         } else {
-                return updateAttachment(aRequest, 0);
+                return updateAttachment(aRequest, 0, session);
         }
     }
 
     @Transactional
     public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest, long anAttachGrp) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        return updateAttachment(aRequest, anAttachGrp, session);
+    }
+
+    public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest, long anAttachGrp, Session session) throws SQLException {
         AttachmentResponseDTO responseDTO;
         if(!isSupportedAttachmentModuleType(aRequest.getModuleType())) {
             throw new IllegalArgumentException("Attachments are not supported for this module type :"+ aRequest.getModuleType());
@@ -1222,7 +1239,6 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("from ").append(relTableName).append(" where BUSINESS_UNIT = :BUSINESS_UNIT ");
         sql.append("and ATTACHMENT_GRP = :ATTACHMENT_GRP and R_STATUS = :R_STATUS");
 
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
         query.setParameter("ATTACHMENT_GRP", aRequest.getAttachmentGrp());
@@ -1246,7 +1262,7 @@ public class AttachmentsDAO extends BaseDAO {
         if (canContinue) {
             switch (aRequest.getUpdateKind()) {
                 case Update:
-                    responseDTO = modifyAttachment(aRequest, critTableName, /* histTableName, */ attachGrp);
+                    responseDTO = modifyAttachment(aRequest, critTableName, /* histTableName, */ attachGrp, session);
                     if (responseDTO.getAtSn() != 0) {
                         sql.setLength(0);
                         sql.append("update ");
@@ -1264,7 +1280,7 @@ public class AttachmentsDAO extends BaseDAO {
                     }
                     break;
                 case Insert:
-                    responseDTO = insertAttachment(aRequest, critTableName, /* histTableName, */ attachGrp);
+                    responseDTO = insertAttachment(aRequest, critTableName, /* histTableName, */ attachGrp, session);
                     if (responseDTO.getAtSn() != 0) {
                         StringBuilder sqlInsert = new StringBuilder(200);
                         sqlInsert.append(sqlBase.toString());
@@ -1279,7 +1295,7 @@ public class AttachmentsDAO extends BaseDAO {
                     }
                     break;
                 case Delete:
-                    responseDTO = deleteAttachment(aRequest, relTableName, attachGrp);
+                    responseDTO = deleteAttachment(aRequest, relTableName, attachGrp, session);
                     //TODO lgh 2/8/2016: we should probably check to see if there are no more attachments active in the group and return an attachmentGrp of zero in that case. Currently catching it on the client side.
                     break;
                 case MoveGroup:    
@@ -1297,8 +1313,7 @@ public class AttachmentsDAO extends BaseDAO {
     }
 
     @Transactional
-    protected AttachmentResponseDTO modifyAttachment(AttachmentUpdateRequestDTO aRequest, String critTableName, /* String histTableName, */ long attachGrp) throws SQLException {
-        Session session = sessionFactory.getCurrentSession();
+    protected AttachmentResponseDTO modifyAttachment(AttachmentUpdateRequestDTO aRequest, String critTableName, /* String histTableName, */ long attachGrp, Session session) throws SQLException {
         StringBuilder sql = new StringBuilder(200);
         // rjw - added this comment from existing for reference on why we query for rev:
         //  mob ats #15486 2/8/08: Update AT_REV as the (Max of AT_REV) + 1; 
@@ -1406,8 +1421,7 @@ public class AttachmentsDAO extends BaseDAO {
     }
 
     @Transactional
-    protected AttachmentResponseDTO insertAttachment(AttachmentUpdateRequestDTO aRequest, String critTableName, long attachGrp) throws SQLException {
-        Session session = sessionFactory.getCurrentSession();
+    protected AttachmentResponseDTO insertAttachment(AttachmentUpdateRequestDTO aRequest, String critTableName, long attachGrp, Session session) throws SQLException {
         AttachmentResponseDTO responseDTO;
         responseDTO = insertAttachment(session, aRequest, critTableName);
         responseDTO.setAttachmentGrp(attachGrp);
@@ -1484,7 +1498,7 @@ public class AttachmentsDAO extends BaseDAO {
     }
 
     @Transactional
-    protected AttachmentResponseDTO deleteAttachment(AttachmentUpdateRequestDTO aRequest, String relTableName, long attachGrp) throws SQLException {
+    protected AttachmentResponseDTO deleteAttachment(AttachmentUpdateRequestDTO aRequest, String relTableName, long attachGrp, Session session) throws SQLException {
         StringBuilder sql = new StringBuilder(200);
         sql.append("UPDATE ");
         sql.append(relTableName);
@@ -1493,7 +1507,6 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("   AND (AT_SN = :AT_SN) and (AT_REV = :AT_REV) ");
         sql.append("   AND (BUSINESS_UNIT = :BUSINESS_UNIT) ");
 
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("R_STATUS", "D");

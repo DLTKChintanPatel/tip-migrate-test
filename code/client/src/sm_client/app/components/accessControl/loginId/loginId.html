@@ -17,12 +17,17 @@
                 </div>
                 <div class="col-md-4 has-feedback">
                     <input type="text" maxlength="50" class="form-control" id="personnelIdFld"
-                    [(ngModel)]="domain.currentSelectedLoginIdDetail.personnelId" [disabled]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || domain.disablePersonnelId"
-                    (ngModelChange)="domain.loginIdDataModified = true;dataModified()" (blur)="!domain.isScreenReadOnly && personnelIdInserted()" name="personnelIdFld"
-                    autocomplete="off"><span (click)="!(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E')  && openPersonnelIdFindFormModal()"
-                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" [hidden]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || domain.disablePersonnelId"
-                    class="form-control-feedback" (focus)="helpModalListener(vari[0].PERSONNEL_ID, 'Personnel_ID', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:1')">
-                <i class="fa fa-ellipsis-v"></i></span>
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail.personnelId" 
+                        [disabled]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || domain.disablePersonnelId"
+                        (ngModelChange)="domain.loginIdDataModified = true;dataModified()" 
+                        (blur)="!domain.isScreenReadOnly && personnelIdInserted()" 
+                        name="personnelIdFld" autocomplete="off" capitalize="true">
+                    <span (click)="!(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E')  && openPersonnelIdFindFormModal()"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                        [hidden]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || domain.disablePersonnelId"
+                        class="form-control-feedback" 
+                        (focus)="helpModalListener(vari[0].PERSONNEL_ID, 'Personnel_ID', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:1')">
+                    <i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
@@ -238,5 +243,9 @@
 
 
 <!-- PersonnelId Find Form -->
-<tip-personnel-id-find-form [lang]="vari[0]" *ngIf="personnelIdFindForm.componentLoaded" (onOkClicked)="personnelIdFindFormGridClickOK($event)"></tip-personnel-id-find-form>
+<tip-personnel-id-find-form
+    [lang]="vari[0]" [title]="vari[0].FIND_PERSONNEL_ID_W_NO_LOGIN_ID_ASSOCIATION"
+    *ngIf="personnelIdFindForm.componentLoaded"
+    (onOkClicked)="personnelIdFindFormGridClickOK($event)"
+></tip-personnel-id-find-form>
 

@@ -28,9 +28,12 @@ import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecuti
 import { ShopFloorOperationInfo, ShopFloorWorkOrderItem } from '../shopFloorExecution/shopFloorExecution.types';
 import lodash from 'lodash';
 import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
+import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
+import { PopupSetupResponseDTO } from '../../common/dataservice/dto/popupSetupResponseDTO.model';
+import { SupplierContactDTO } from '../../common/dataservice/dto/supplierContactDTO.model';
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
-    | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "SET_SCREEN_VIEW_ONLY";
+    | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "SET_SCREEN_VIEW_ONLY" | "POP_UP_DATA_OK_CLICKED";
 
 export type CreateTcModalRecord = {
     updateOption?: string;
@@ -97,6 +100,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     sfeClockState: SfeClock;
     stateToReturn: string;
     previousStateToReturn: string = null;
+    popupCodeSetupData: PopupSetupResponseDTO;
     parentncsn: number;
     ncRecordSaved: Nonconform;
     isNcHoldOrRelUpdating: boolean;
@@ -130,9 +134,11 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     stepOrderFindForm = new LazyLoadedChildHelper<StepOrderFindFormComponent>();
     ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
+    tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
 	firstLetterAdded: boolean;
 	addedNewLine: boolean;
     stepOrderOkClick: Function;
+    topicSubscribers: any[] = [];
     displayLabelID: {
         "supplier":     string;
         "siteCode":     string;
@@ -164,6 +170,10 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         ncSubscriptionNcsn?: number;
         keyDataNcsn?: number;
         ncRev?: string;
+        ncQtyNc?: number;
+        ncRecNum?: string;
+        ncPn?: string;
+        workOrder?: string;
     };
     lineItemUpdated: boolean;
     ignoreUrl: boolean;
@@ -173,6 +183,8 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     parentStateToReturn: string;
     modLinkNc: string;
     isHistoryModalOpen: boolean;
+    popupOkClickedData: popupOkClickType;
+    defaultContacts: SupplierContactDTO[];
 
 
     constructor () {
@@ -244,6 +256,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.ncDispositionHidden = false;
         this.isHistoryModalOpen = false;
         this.clearMemoText();
+        this.defaultContacts = [];
     }
 
     setPwAdmin (pwadmin: NcPwadmin): void {

@@ -35,10 +35,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -502,7 +502,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     
     public GManufacturingPlan getLatestManufacturingPlanByPlanNumber(Long planNumber, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);
-        sql.append(" SELECT * FROM G_MANUFACTURING_PLAN A  ");
+        sql.append(" SELECT A.* FROM G_MANUFACTURING_PLAN A  ");
         sql.append(" INNER JOIN ( ");
         sql.append(" SELECT MAX(PLAN_REVISION) PLAN_REVISION, PLAN_NUMBER, BUSINESS_UNIT FROM G_MANUFACTURING_PLAN ");
         sql.append(" GROUP BY PLAN_NUMBER, BUSINESS_UNIT ");
@@ -2024,6 +2024,33 @@ public class ManufacturingPlanDAO extends BaseDAO{
                                                                       String alternate,
                                                                       List<String> businessUnitList,
                                                                       String substituteWorkOrder) {
+        return getSpecificInstructionsForMfgPlan(
+                operationCode,
+                stepOrder,
+                stepOrderSub,
+                planNumber,
+                planRevision,
+                partNumber,
+                partRevision,
+                mrpRouteRev,
+                alternate,
+                businessUnitList,
+                substituteWorkOrder,
+                        false);
+    }
+
+    public List<SnSpecInstructions> getSpecificInstructionsForMfgPlan(String operationCode,
+                                                                      Long stepOrder,
+                                                                      Long stepOrderSub,
+                                                                      long planNumber,
+                                                                      long planRevision,
+                                                                      String partNumber,
+                                                                      String partRevision,
+                                                                      String mrpRouteRev,
+                                                                      String alternate,
+                                                                      List<String> businessUnitList,
+                                                                      String substituteWorkOrder,
+                                                                      boolean shouldIncludeNullStep) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
         sql.append("        INNER JOIN ( SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) AS SPEC_INST_REV");
@@ -2060,11 +2087,19 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
 
         if (stepOrder != null) {
-            sql.append("        AND A.STEP_ORDER = :stepOrder");
+            if (shouldIncludeNullStep) {
+                sql.append("        AND (A.STEP_ORDER = :stepOrder OR A.STEP_ORDER is NULL)");
+            } else {
+                sql.append("        AND A.STEP_ORDER = :stepOrder");
+            }
         }
 
         if (stepOrderSub != null) {
-            sql.append("        AND A.STEP_ORDER_SUB = :stepOrderSub");
+            if (shouldIncludeNullStep) {
+                sql.append("        AND (A.STEP_ORDER_SUB = :stepOrderSub OR A.STEP_ORDER_SUB is NULL)");
+            } else {
+                sql.append("        AND A.STEP_ORDER_SUB = :stepOrderSub");
+            }
         }
 
         sql.append("        AND A.R_STATUS = 'A'");

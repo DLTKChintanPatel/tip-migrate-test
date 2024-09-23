@@ -53,9 +53,11 @@ public class TablesNameDAO {
         List<String> list = new ArrayList<String>();
         List<String> tableList = new ArrayList<String>();
         SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
+
         try {
 
-            Connection connection = sessionImpl.connection();
+            Connection connection = sessionImpl.getJdbcConnectionAccess().obtainConnection();
+
             DatabaseMetaData databaseMetaData = connection.getMetaData();
             String schemaName = connection.getSchema();
             String catalogName = connection.getCatalog();
@@ -90,7 +92,7 @@ public class TablesNameDAO {
     public synchronized void generateCsvFile(String tableName, String fieldName, String fieldValue, String fileLocation) {
         SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
 
-        try (Connection conn = sessionImpl.connection()){
+        try (Connection conn = sessionImpl.getJdbcConnectionAccess().obtainConnection()){
             conn.setAutoCommit(false);
             Statement stmt = conn.createStatement();
 //            logger.debug( "Getting table data: SELECT * FROM " + tableName + " WHERE " + fieldName + " = '" + fieldValue + "' " );
@@ -190,7 +192,7 @@ public class TablesNameDAO {
     public synchronized MultiKeyMap readCSVSaveToDatabse(File file, String businessUnit, Map<String, String> parentTables, MultiKeyMap childTables, Map<String, String> sequenceOnlyTables, MultiKeyMap oldNewDataMap, Boolean okToProcess) {
         SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
         
-        try (Connection connection = sessionImpl.connection()){
+        try (Connection connection = sessionImpl.getJdbcConnectionAccess().obtainConnection()){
             connection.setAutoCommit(false);
             DatabaseMetaData databaseMetaData = connection.getMetaData();
             String schemaName = connection.getSchema();

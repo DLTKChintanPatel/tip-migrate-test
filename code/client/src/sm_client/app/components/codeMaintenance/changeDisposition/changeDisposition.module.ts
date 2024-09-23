@@ -25,7 +25,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ ChangeDisposition ],
-  entryComponents: []
+  
 })
 class ChangeDispositionModule { }
 

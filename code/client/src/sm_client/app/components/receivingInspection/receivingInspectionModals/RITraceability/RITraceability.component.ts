@@ -378,7 +378,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
 
     getTraceGridConfig(lang, isSerialized) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riTraceabilityGridContainer);
-        gridConfig.columns = this.riTraceabilityService.getAllColumns(lang);
+        gridConfig.columns = this.riTraceabilityService.getAllColumns(lang, this.domain.riSetup);
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'cell',

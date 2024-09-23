@@ -18,7 +18,20 @@ export class CaClosureService {
     }
 
     saveCaRecord ( caRecord: CaCreateOrUpdateRequestDTO ) {
-        return this.angularDataService.saveCaIdentification( caRecord ).pipe(map(result => result.body));
+        return this.angularDataService.saveCaIdentification( caRecord ).pipe(map(result => {
+            let data = result.body;
+            if(data.caRecord) {
+                data.caRecord.isFollowupTextRevised = 'F';
+                data.caRecord.isFollowupAttachmentRevised = 'F';
+                data.caRecord.isEffectTextRevised = 'F';
+                data.caRecord.isEffectAttachmentRevised = 'F';
+                data.caRecord.isApprovalTextRevised = 'F';
+                data.caRecord.isApprovalAttachmentRevised = 'F';
+
+            }
+
+            return data;
+        }));
     }
 
     getMemoText(request: MemoRequestDTO) {

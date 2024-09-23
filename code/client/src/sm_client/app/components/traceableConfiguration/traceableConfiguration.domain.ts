@@ -118,7 +118,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     shelfLifeUpdateModal: ElementRef;
     stockRoomLocation: ElementRef;
     manageIndenturedSelectedRow: TraceableIndenturedTreeView;
-
+    prevComboFilterAppliedOnLowerLevelGrid: boolean;
 
 
 
@@ -158,6 +158,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
         this.showEventIntervalSegments = false;
         this.manageIndenturedSelectedRow = {};
         this.allAttachmentBarComponents = [];
+        this.prevComboFilterAppliedOnLowerLevelGrid = false;
     }
 
     getOriginalTcListGridResults(){
@@ -248,5 +249,13 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
 
     setSelectedMassEntryRowIndex(data){
         this.massEntrycurrentLowerIndex= data;
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setGridSetting(gridSetting: any) {
+        this.gridSettings = gridSetting;
     }
 }

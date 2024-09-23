@@ -8,11 +8,10 @@ import { ChType } from 'src/sm_client/app/common/dataservice/domain/ChType.model
 import { ChTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeListRequestDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { GridComponent, getGridInstance, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipPivotGridHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeDomain } from '../chType.domain';
 import { ChTypeCommonController } from '../chTypeCommon.controller';
@@ -29,7 +28,7 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
     chTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     chTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     listGridConfig: TipGridConfig<ChType>;
-    chTypeListGridHelper: TipPivotGridHelper;
+    chTypeListGridHelper: GridHelper;
     chTypeListGridDataSource: TipGridDataSource<ChType>;
     @ViewChild(GridComponent) chTypeListDataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
@@ -49,6 +48,8 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
         this.subscribeToEventQueueService(this.domain, 'CH_SHOW_HISTORY_CHANGED', () => {
             this.chTypeFilter();
             this.chTypeListDataGrid.getGridInstance().refresh();
+            this.chTypeListGridHelper.clearSortAndFilter(this.chTypeListDataGrid, this.chTypeListGridHelper);
+            this.changeSelectedRow();
         });
     }
     ngOnDestroy(): void {
@@ -106,7 +107,7 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
 
@@ -145,9 +146,13 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
     }
 
     changeSelectedRow(): void {
+        this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
         let dataGrid: dxDataGrid = this.chTypeListDataGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+        dataGrid.selectRows([ this.domain.currentSelectedRecord ], false).then(() => {
+            setTimeout(() => {
+                GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+            }, 0);
+        });
         this.setAccess();
     }
 

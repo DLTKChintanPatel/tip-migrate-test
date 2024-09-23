@@ -382,6 +382,7 @@ public class NcType  extends DomainBase {
      private String editReportableOnDispTab;
     private String useLocationFactoryRel;
     private String useLocationWorkCenterRel;
+    private String dfltCustomerReportableVal;
      // one-to-one
      private NcTypeExt ncTypeExt;
 
@@ -3337,5 +3338,13 @@ public class NcType  extends DomainBase {
 
     public void setValidateAssignedToDueDateWcl(String validateAssignedToDueDateWcl) {
         this.validateAssignedToDueDateWcl = validateAssignedToDueDateWcl;
+    }
+
+    public String getDfltCustomerReportableVal() {
+        return dfltCustomerReportableVal;
+    }
+
+    public void setDfltCustomerReportableVal(String dfltCustomerReportableVal) {
+        this.dfltCustomerReportableVal = dfltCustomerReportableVal;
     }
 }

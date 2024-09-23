@@ -21,6 +21,9 @@ import { GtStockRoomRequestDTO } from '../../../../../../common/dataservice/dto/
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import { AcGtAccess } from '../../../../../../common/dataservice/domain/acGtAccess.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { CellClickEvent } from 'devextreme/ui/data_grid';
+import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
+import { GtStockRoomResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtStockRoomResponseDTO.model';
 
 @Component({
     selector: 'ac-security-group-gt-type-rel',
@@ -31,25 +34,22 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
     acSecurityGroupGtTypeRelService: AcSecurityGroupGtTypeRelService;
     angularDataService: AngularDataService;
     secGrpToGtTypeRelationGridData: AcGtAccess[];
-    gridDataCopyBeforeInserting: any[];
+    gridDataCopyBeforeInserting: AcGtAccess[];
     gridListContainer: string;
-    oldRecord: any;
-    gridListConfig: TipGridConfig<any>;
-    gtypeList: any[];
+    oldRecord: AcGtAccess;
+    gridListConfig: TipGridConfig<AcGtAccess>;
+    gtypeList: GtType[];
     relationDataEdited: boolean;
     relationNewRecord: boolean;
     disableDeleteButton: boolean;
     multiSelectFindForm: boolean;
-    newRec: number;
-    continueModel: any[];
     acSecurityGroupComponent: AcSecurityGroupComponent;
     messageDialogBoxService: MessageDialogBoxService;
     selectedRelationIndex: number;
-    selectedRelation: any;
+    selectedRelation: AcGtAccess;
     @ViewChild('secGrpToGtTypeGridComponent') secGrpToGtTypeGridComponent: GridComponent;
-    selectedRelationCopy: any;
-    selectedRow: any;
-    stockRoomList: any;
+    selectedRelationCopy: AcGtAccess;
+    stockRoomList: GtStockRoomResponseDTO[];
 
     constructor(acSecurityGroupGtTypeRelService : AcSecurityGroupGtTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
         super("acSecurityGroupGtTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
@@ -68,8 +68,6 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         this.relationNewRecord = false;
         this.disableDeleteButton = false;
         this.multiSelectFindForm = false;
-        this.newRec = 0;
-        this.continueModel = [];
 
         if (!this.vari) {
             this.initLanguage();
@@ -161,9 +159,8 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         this.secGrpToGtTypeRelationGridData.push(params);
         this.selectedRelationIndex = this.secGrpToGtTypeRelationGridData.length - 1;
         this.selectedRelation = this.secGrpToGtTypeRelationGridData[this.selectedRelationIndex];
-        this.newRec = this.selectedRelationIndex;
         let dataGrid = this.secGrpToGtTypeGridComponent.getGridInstance();
-        dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
+        dataGrid.selectRows([this.selectedRelation], false);
     }
 
     deleteSecurityGroupRelation() {
@@ -200,11 +197,10 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
                         this.selectedRelation = this.secGrpToGtTypeRelationGridData[this.selectedRelationIndex];
                     } else {
                         this.selectedRelationIndex--;
-                        this.newRec = this.selectedRelationIndex;
                         this.selectedRelation = this.secGrpToGtTypeRelationGridData[this.selectedRelationIndex];
                     }
                     let dataGrid = this.secGrpToGtTypeGridComponent.getGridInstance();
-                    dataGrid.selectRows(this.selectedRelation, false);
+                    dataGrid.selectRows([this.selectedRelation], false);
                 } else {
                     this.disableDeleteButton = true;
                 }
@@ -262,13 +258,16 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
             e.component.beginUpdate();
             superOnContentReady( e );
             $log.info('onContentReady', e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && !self.newRec) {
-                e.component.selectRowsByIndexes([0]);
-                self.selectedRelationIndex = 0;
-                self.selectedRelation = self.secGrpToGtTypeRelationGridData[self.selectedRelationIndex];
-            } else {
-                e.component.selectRowsByIndexes([self.newRec]);
+            if (lodash.size(self.secGrpToGtTypeRelationGridData)) {
+                let keys = e.component.getSelectedRowKeys();
+                if (keys.length == 0 && (!self.selectedRelationIndex || self.selectedRelationIndex < 0)) {
+                    e.component.selectRowsByIndexes([0]);
+                    self.selectedRelationIndex = 0;
+                    self.selectedRelation = self.secGrpToGtTypeRelationGridData[self.selectedRelationIndex];
+                } else {
+                    self.selectedRelation = self.secGrpToGtTypeRelationGridData[self.selectedRelationIndex];
+                    e.component.selectRows([self.selectedRelation], false);
+                }
             }
             e.component.endUpdate();
         };
@@ -278,7 +277,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
                 self.selectedRelationIndex = self.secGrpToGtTypeRelationGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedRelation = self.secGrpToGtTypeRelationGridData[self.selectedRelationIndex];
             } else {
-                e.component.selectRowsByIndexes([self.selectedRelationIndex]);
+                e.component.selectRows([self.selectedRelation], false);
             }
             if (!e.selectedRowsData || e.selectedRowsData.length == 0 || ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit))) {
                 self.disableDeleteButton = true;
@@ -290,7 +289,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
             $log.info('onRowClick', e);
         };
 
-        gridConfig.onCellClick = (e) => {
+        gridConfig.onCellClick = (e: CellClickEvent<AcGtAccess, AcGtAccess>) => {
             if (e.data && e.data.businessUnit != self.userData.businessUnit) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("gtype", "allowEditing", false);
@@ -299,8 +298,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
                 e.component.columnOption("gtype", "allowEditing", true);
             }
             if (self.relationDataEdited == false) {
-                self.newRec = self.secGrpToGtTypeRelationGridData.indexOf(e.data);
-                e.component.selectRowsByIndexes([self.newRec]);
+                e.component.selectRows([e.data], false);
             } 
             self.selectedRelationCopy = lodash.cloneDeep(self.selectedRelation);
         };
@@ -327,9 +325,6 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
             if (!e.row) {
                 return;
             }
-            self.selectedRelationIndex = e.row.rowIndex;
-            self.selectedRow = self.secGrpToGtTypeRelationGridData[self.selectedRelationIndex];
-            // e.component.selectRowsByIndexes( this.selectedRelationIndex );
 
             if ( e.dataField == "gtype" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
@@ -397,8 +392,6 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
     }
 
     saveSecGrpToGtTypeRel(data) {
-        this.newRec = this.selectedRelationIndex;
-
         let params: SecGrpToGtTypeRelSaveRequestDTO = {
             "secGrpToGtTypeRelList": [],
             "securityGroup":         "",

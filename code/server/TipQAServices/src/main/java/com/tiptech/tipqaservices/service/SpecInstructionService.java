@@ -18,6 +18,8 @@ import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import org.apache.logging.log4j.LogManager;
@@ -69,6 +71,9 @@ public class SpecInstructionService {
 
     @Autowired
     private AttachmentsDAO attachmentsDAO;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     private void copyInstructionAttachmentsSns(SnSpecInstructions instruction, List<Long> attachmentSns, List<Long> attachmentSnsViewableOnly) throws SQLException {
         if (instruction.getAttachmentGrp() > 0) {
@@ -150,6 +155,46 @@ public class SpecInstructionService {
     }
 
     public void cloneSpecicInstForOpStepWithPlanZero(
+            //GRouteOperationSteps step,
+            String operationCode,
+            Long stepOrder,
+            Long subStepOrder,
+            //GManufacturingPlan toPlan,
+            String partNumber,
+            String partRevision,
+            Long planNumber,
+            Long planRevision,
+            String mrpRouteRev,
+            String alternate,
+            String currentBU,
+            List<SnSpecInstructions> instructionsList,
+            Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts,
+            List<String> businessUnitList,
+            String routeCode,
+            Long routeNumber,
+            Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn) throws Exception {
+        cloneSpecicInstForOpStepWithPlanZero(
+                operationCode,
+                stepOrder,
+                subStepOrder,
+                //GManufacturingPlan toPlan,
+                partNumber,
+                partRevision,
+                planNumber,
+                planRevision,
+                mrpRouteRev,
+                alternate,
+                currentBU,
+                instructionsList,
+                dataSegmentsOfPlanZeroInsts,
+                businessUnitList,
+                routeCode,
+                routeNumber,
+                prevSpecInstPkToUpdatedSpecInstSn,
+                null, false);
+    }
+
+    public void cloneSpecicInstForOpStepWithPlanZero(
                                                     //GRouteOperationSteps step,
                                                     String operationCode,
                                                     Long stepOrder,
@@ -167,7 +212,9 @@ public class SpecInstructionService {
                                                      List<String> businessUnitList,
                                                      String routeCode,
                                                      Long routeNumber,
-                                                     Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn) throws Exception {
+                                                     Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn,
+                                                    List<SnSpecInstructions> instructionsToBeCopied,
+                                                    boolean fromReportPrinting) throws Exception {
 
 
         String memoTextConcatenated = "";
@@ -179,23 +226,25 @@ public class SpecInstructionService {
         long concatenatedAttachmentGrp = 0;
         long concatenatedAttachmentGrpViewable = 0;
 
-        List<SnSpecInstructions> instructionsToBeCopied = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
-                operationCode,
-                null,
-                null,
-                0,
-                0,
-                null,
-                null,
-                null,
-                null,
-                businessUnitList,
-                snSetup.getSubstWorkOrder()); // to make thing consistent, though not needed as the filtering is happening below
+        if (isNull(instructionsToBeCopied)) {
+            instructionsToBeCopied = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
+                    operationCode,
+                    null,
+                    null,
+                    0,
+                    0,
+                    null,
+                    null,
+                    null,
+                    null,
+                    businessUnitList,
+                    snSetup.getSubstWorkOrder()); // to make thing consistent, though not needed as the filtering is happening below
+        }
 
         List<Long> instructionPkListThatHasTimeLapseSegment = new ArrayList<>();
 
         for (SnSpecInstructions instruction : instructionsToBeCopied) {
-            if (ignoreInstructionWithPlanZeroForCopy(instruction, snSetup) || !allowInstructionWithPlanZeroForCopy(instruction, partNumber, stepOrder, subStepOrder, snSetup)) {
+            if (ignoreInstructionWithPlanZeroForCopy(instruction, snSetup) || (!fromReportPrinting && !allowInstructionWithPlanZeroForCopy(instruction, partNumber, stepOrder, subStepOrder, snSetup))) {
                 continue;
             }
 
@@ -244,12 +293,13 @@ public class SpecInstructionService {
             if (!isNullorEmpty(currentInstMemoText)) {
                 if (memoTextConcatenated.length() > 0) {
                     memoTextConcatenated += "<p style=\"margin-bottom:11px;\"><span style=\"font-family:Calibri,sans-serif;color:#000000;font-size:11pt;\">*************************************************</span></p>";
+                    memoTextConcatenated += "<br>";
                 }
                 memoTextConcatenated += currentInstMemoText;
             }
         }
 
-        if (!isNullorEmpty(memoTextConcatenated)) {
+        if (!isNullorEmpty(memoTextConcatenated) || concatenatedAttachmentGrp > 0 || concatenatedAttachmentGrpViewable > 0) {
             SnSpecInstructions concatenatedInstruction = new SnSpecInstructions();
             ZNextId zNextIdStepSN = gRouteCodeDAO.getNext("SN_SPEC_INSTRUCTIONS", currentBU, "SPEC_INST_SN");
             concatenatedInstruction.setOperationCode(operationCode);
@@ -275,6 +325,7 @@ public class SpecInstructionService {
             concatenatedInstruction.setSpecInstMtsn(memoService.saveMemoHtml("SN", currentBU, memoTextConcatenated, null));
             concatenatedInstruction.setAttachmentGrp(concatenatedAttachmentGrp);
             concatenatedInstruction.setAttachmentGrpViewable(concatenatedAttachmentGrpViewable);
+            copyAttachmentsAndUpdateDmWhereUsed(concatenatedInstruction, false);
             instructionsList.add(concatenatedInstruction);
             if (dataSegments.size() > 0) {
                 dataSegmentsOfPlanZeroInsts.put(concatenatedInstruction.getSpecInstSn(), dataSegments);
@@ -283,5 +334,36 @@ public class SpecInstructionService {
                 prevSpecInstPkToUpdatedSpecInstSn.put(instructionPk, concatenatedInstruction.getSpecInstSn());
             }
         }
+    }
+
+    public void copyAttachmentsAndUpdateDmWhereUsed(SnSpecInstructions instruction, boolean copyAttachments) throws Exception {
+        if (copyAttachments) {
+            if (instruction.getAttachmentGrp() > 0) {
+                instruction.setAttachmentGrp(attachmentsDAO.copyAttachmentGroup(
+                        "SN", instruction.getAttachmentGrp(), instruction.getBusinessUnit(),
+                        "SN", instruction.getBusinessUnit()));
+            }
+            if (instruction.getAttachmentGrpViewable() > 0) {
+                instruction.setAttachmentGrpViewable(attachmentsDAO.copyAttachmentGroup(
+                        "SN", instruction.getAttachmentGrpViewable(), instruction.getBusinessUnit(),
+                        "SN", instruction.getBusinessUnit()));
+            }
+        }
+        DmWhereUsedDTO dmWhereUsedDTO = getDmWhereUsedDTO(instruction);
+        dmDocumentService.updateDmWhereUsedList(new DmWhereUsedRequestDTO(List.of(dmWhereUsedDTO)));
+    }
+
+    private DmWhereUsedDTO getDmWhereUsedDTO(SnSpecInstructions instruction) {
+        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO();
+        dmWhereUsedDTO.setAttachmentGrp(instruction.getAttachmentGrp());
+        dmWhereUsedDTO.setModuleType("SN");
+        dmWhereUsedDTO.setBusinessUnit(instruction.getBusinessUnit());
+        dmWhereUsedDTO.setAttachBarName("Instruction");
+        dmWhereUsedDTO.setPartAssetNum(instruction.getPartNumber());
+        dmWhereUsedDTO.setPlanNumber(String.valueOf(instruction.getPlanNumber()));
+        dmWhereUsedDTO.setPlanRevision(String.valueOf(instruction.getPlanRevision()));
+        dmWhereUsedDTO.setOperationCode(instruction.getOperationCode());
+        dmWhereUsedDTO.setSeqSuppNum(String.valueOf(instruction.getSpecInstSn()));
+        return dmWhereUsedDTO;
     }
 }

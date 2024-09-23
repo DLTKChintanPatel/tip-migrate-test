@@ -69,6 +69,7 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
@@ -175,6 +176,8 @@ import com.tiptech.tipqaservices.dto.AuditSchedulingQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteBlankResultRequestDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
@@ -385,6 +388,9 @@ public class AuditService {
 
     @Autowired
     private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         return getAuditIdentification(req, false);
@@ -1435,6 +1441,8 @@ public class AuditService {
         }
 
         auditDAO.updateAmResult(session, amres, true);
+        AmRecord amRecord = auditDAO.getAmRecord(amres.getAmsn(), amres.getBusinessUnit());
+        insertRecordOnDmWhere(amRecord, amres.getCritCode(), amres.getInstAttachmentGrp());
 
         response.setAmResult(amres);
         if (commCrit != null) {
@@ -3259,11 +3267,12 @@ public class AuditService {
             amResultCriteriaList = removeDuplicatesCriterias(amResultCriteriaList);
             updateAmResultCriteria(amResultCriteriaList, amResultCriteria);  //Populate Process Code, Commodity Code, Part Group and Update Criteria Type
             if(!request.isIsPreview()){
+                AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
                 for(AmResult amResult: amResultCriteriaList){
                     this.processDMTemplatesAndUpdateAmResultDTO(amResult, userInfo.getMasterBusinessUnit());
                     auditDAO.updateAmResult(amResult, true);
+                    insertRecordOnDmWhere(amRecord, amResult.getCritCode(), amResult.getInstAttachmentGrp());
                 }
-                AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
                 AmRecord oldAmRecord = new AmRecord();
                 BeanUtils.copyProperties(amRecord, oldAmRecord);
                 Date now = dateUtils.getCurrentUTCDate();
@@ -3466,7 +3475,7 @@ public class AuditService {
            } else {
                amResult.setInstAttachmentGrp(0L);
            }
-
+           amResult.setProcessCode(specificCrit.getProcessCode());
            amResult.setAttachmentGrpTemplate(specificCrit.getAttachmentGrpTemplate());
            response.add(amResult);
        }
@@ -4125,6 +4134,28 @@ public class AuditService {
             pfCodes = this.getPassFailCodes(businessUnits);
         }
         return pfCodes;
+    }
+
+    private void insertRecordOnDmWhere(AmRecord amRecord, String critCode, long currAttGrp) throws SQLException {
+
+        if(isNull(amRecord)) {
+            return;
+        }
+
+        DmWhereUsedRequestDTO dmWhereUsedRequestDTO = new DmWhereUsedRequestDTO();
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO();
+        dmWhereUsedDTO.setModuleType("AM");
+        dmWhereUsedDTO.setBusinessUnit(amRecord.getBusinessUnit());
+        dmWhereUsedDTO.setAttachmentGrp(currAttGrp);
+        dmWhereUsedDTO.setPrevAttachGrp(0L);
+        dmWhereUsedDTO.setAttachBarName("Inserted Criteria Instructions");
+        dmWhereUsedDTO.setSeqSuppNum(String.valueOf(amRecord.getAmsn()));
+        dmWhereUsedDTO.setPartAssetNum(null);
+        dmWhereUsedDTO.setCritTaskSerial(critCode);
+        dmWhereUsedDTOList.add(dmWhereUsedDTO);
+        dmWhereUsedRequestDTO.setDmWhereUsedDTOList(dmWhereUsedDTOList);
+        dmDocumentService.updateDmWhereUsedList(dmWhereUsedRequestDTO);
     }
 }
 

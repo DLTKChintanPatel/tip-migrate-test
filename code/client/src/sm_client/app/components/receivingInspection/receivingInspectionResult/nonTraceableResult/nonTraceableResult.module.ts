@@ -62,7 +62,7 @@ import { MemoTextFindFormModule } from "../../../common/findFormAngular/memoText
     SpcPastResultsDetailsModule,
     MemoTextFindFormModule,
   ],
-  entryComponents: [],
+  
   declarations: [NonTraceableResult]
   
 })

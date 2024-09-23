@@ -133,6 +133,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
 	firstLetterAdded: boolean;
 	addedNewLine: boolean;
+    topicSubscribers: any[] = [];
    
     
     constructor () {

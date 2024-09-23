@@ -24,6 +24,7 @@ import { GItemMaster } from '../../common/dataservice/domain/gItemMaster.model';
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
+import { firstValueFrom } from '../../utils/observableUtils';
 
 
 @Component({
@@ -511,11 +512,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.angularDataService.getWorkinstructionListForWorkOrder( params ).pipe(map(res => res.body))
             .subscribe( data => {
                 $log.info( 'workInstruction: ', data );
-                if ( data.data.message ) {
+                if ( data.message ) {
                     this.warningMessage = data.data.message;
                     showModal( '#generalWorkInstructionWarningModal' );
                 } else {
-                    this.domain.workInstructions.specificInstructionList = data.data.specInstructionList;
+                    this.domain.workInstructions.specificInstructionList = data.specInstructionList;
                 }
             } );
     }
@@ -579,15 +580,48 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         this.handleUpdatedWorkOrders(data.approvedWorkOrders);
                         lodash.merge(this.domain.workInstructions.selectedWo, data.workOrder);
                         this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
-                        this.getWoStepRelation(this.domain.workInstructions.selectedWo);
+                        this.getWoStepRelation(this.domain.workInstructions.selectedWo, true);
                         this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
                         this.setHeader();
                         this.domain.screenIsViewOnly = false;
-                        this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.uiRouter.globals.current.name, {}, { "reload": this.tipSharedService.uiRouter.globals.current.name });
+                        if(this.domain.workInstructions.specificInstructionsIndex !== null){
+                            this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex];
+                            this.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(this.domain.workInstructions.specificInstructions);
+                        }
+                        this.getInstructionText().then(()=>{
+                            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.uiRouter.globals.current.name, {}, { "reload": this.tipSharedService.uiRouter.globals.current.name });
+                        });
                     }
                 });
             }
         });
+    }
+
+    getInstructionText() {
+        if (this.domain.workInstructions.specificInstructions && this.domain.workInstructions.specificInstructions.specInstMtsn) {
+            let memoTextReqDto = {
+                "moduleType":   "SN",
+                "rStatus":      "A",
+                "mtsn":         this.domain.workInstructions.specificInstructions.specInstMtsn,
+                "businessUnit": this.domain.workInstructions.specificInstructions.businessUnit
+            };
+
+            if (memoTextReqDto.mtsn && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+                return firstValueFrom(this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body))).then(data => {
+                        if (data && !this.isNullOrEmpty(data.memoHtml)) {
+                            this.domain.workInstructions.recordEdited = false;
+                            data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
+                            this.domain.workInstructions.specificInstructionsText = data.memoHtml;
+                            this.domain.workInstructions.specificInstructionsHeaderText = lodash.cloneDeep(this.domain.workInstructions.specificInstructionsText);
+                        }
+                    });
+            } else {
+                this.domain.workInstructions.recordEdited = false;
+                this.domain.workInstructions.specificInstructionsText = "";
+                this.domain.workInstructions.specificInstructionsHeaderText = "";
+                return Promise.resolve();
+            }
+        }
     }
 
     initChangeEvent() {
@@ -604,7 +638,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 } else {
                     this.domain.workInstructions.selectedWo = data.workOrder;
                     this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
-                    this.getWoStepRelation(this.domain.workInstructions.selectedWo);
+                    this.getWoStepRelation(this.domain.workInstructions.selectedWo, true);
                     this.setHeader();
                     this.domain.screenIsViewOnly = false;
                     if (this.tipSharedService.uiRouter.globals.current.name.includes("workorderstepspecificinstructionsdata")) {
@@ -698,25 +732,25 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        this.vari[0].OPERATION_STATUS,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
-                    container = $(container);
+                    let cellElement = $(container);
                     if ((options.data.openNcCount == 0) && (options.data.closedNcCount > 0)) {
-                        container.addClass('tip-purple-background');
+                        cellElement.addClass('tip-purple-background');
                     } else if ((options.data.openNcCount + options.data.closedNcCount) > 0 ) {
-                        container.addClass('tip-red-background');
+                        cellElement.addClass('tip-red-background');
                     } else if (options.data.operationStatus == "W" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
-                        container.addClass('tip-light-blue-background');
+                        cellElement.addClass('tip-light-blue-background');
                     } else if (options.data.operationStatus == "C" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
-                        container.addClass('tip-green-background');
+                        cellElement.addClass('tip-green-background');
                     } else if (options.data.operationStatus == "S" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
-                        container.addClass('tip-yellow-background');
+                        cellElement.addClass('tip-yellow-background');
                     } else if (options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0 )) {
-                        container.addClass('tip-orange-background');
+                        cellElement.addClass('tip-orange-background');
                     }
 
                     if (options.data.rstatus == "I") {
-                        container.addClass('strike');
+                        cellElement.addClass('strike');
                     }
-                    container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+                    cellElement[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
                 },
             },
             {
@@ -726,11 +760,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].STEP_ORDER,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
-                    container = $(container);
+                    let cellElement = $(container);
                     if (options.data.rstatus == "I") {
-                        container.addClass('strike');
+                        cellElement.addClass('strike');
                     }
-                    container[0].innerText = options.data.stepOrder ? options.data.stepOrder : null;
+                    cellElement[0].innerText = options.data.stepOrder ? options.data.stepOrder : null;
                 }
             },
             {
@@ -740,11 +774,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].SUB_STEP_ORDER,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
-                    container = $(container);
+                    let cellElement = $(container);
                     if (options.data.rstatus == "I") {
-                        container.addClass('strike');
+                        cellElement.addClass('strike');
                     }
-                    container[0].innerText = options.data.stepOrderSub ? options.data.stepOrderSub : null;
+                    cellElement[0].innerText = options.data.stepOrderSub ? options.data.stepOrderSub : null;
                 }
             },
             {
@@ -753,11 +787,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].STEP_ORDER_DESC,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
-                    container = $(container);
+                    let cellElement = $(container);
                     if (options.data.rstatus == "I") {
-                        container.addClass('strike');
+                        cellElement.addClass('strike');
                     }
-                    container[0].innerText = options.data.stepOrderDesc ? options.data.stepOrderDesc : "";
+                    cellElement[0].innerText = options.data.stepOrderDesc ? options.data.stepOrderDesc : "";
                 }
             },
             {
@@ -766,11 +800,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].OPERATION_CODE,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
-                    container = $(container);
+                    let cellElement = $(container);
                     if (options.data.rstatus == "I") {
-                        container.addClass('strike');
+                        cellElement.addClass('strike');
                     }
-                    container[0].innerText = options.data.operationCode ? options.data.operationCode : "";
+                    cellElement[0].innerText = options.data.operationCode ? options.data.operationCode : "";
                 }
             },
             {
@@ -779,11 +813,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].OPERATION_METHOD,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
-                    container = $(container);
+                    let cellElement = $(container);
                     if (options.data.rstatus == "I") {
-                        container.addClass('strike');
+                        cellElement.addClass('strike');
                     }
-                    container[0].innerText = options.data.altOperation ? options.data.altOperation : "";
+                    cellElement[0].innerText = options.data.altOperation ? options.data.altOperation : "";
                 }
             },
             {

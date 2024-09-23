@@ -32,6 +32,7 @@ import { GSkillsToEmpHist } from 'src/sm_client/app/common/dataservice/domain/gS
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { isNullOrUndefined } from '../../../../../utils/objectUtils';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'tm-skill-relation-list',
@@ -220,7 +221,6 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 } else {
                     this.listDataUpdated = true;
                     this.tmSkillRelationListGridData = data.skillRealtionList ? data.skillRealtionList : [];
-                    this.domain.tmSkillRelationListData = lodash.cloneDeep(this.tmSkillRelationListGridData);
                     this.refreshMapSource();
                 }
             });
@@ -267,25 +267,26 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     this.loadSkillRelatedData();
                 }
             }
+
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
-            this.tmSkillRelationListGridData = (this.mapSource.store() as any)._array;
+            this.domain.tmSkillRelationListData = (this.mapSource.store() as any)._array;
+
             if (filter || sortOptions) {
-                this.mapSource.load()
-                    .then((items) => {
-                        $log.info('My filtered datasource', items);
-                        this.tmSkillRelationListGridData = items;
-                        if (this.newRecIndex == -1) {
-                            this.newRecIndex = this.tmSkillRelationListGridData?.length > 0? 0: -1;
-                            if (this.newRecIndex >= 0) {
-                                e.component.selectRowsByIndexes([this.newRecIndex]);
-                            }
-                            this.selectedSkillRowData = this.tmSkillRelationListGridData?.length > 0? this.tmSkillRelationListGridData[this.newRecIndex]: {};
-                            this.loadSkillRelatedData();
+                this.mapSource.load().then((items) => {
+                    $log.info('My filtered datasource', items);
+                    this.domain.tmSkillRelationListData = items;
+                    if (this.newRecIndex == -1) {
+                        this.newRecIndex = this.tmSkillRelationListGridData?.length > 0? 0: -1;
+                        if (this.newRecIndex >= 0) {
+                            e.component.selectRowsByIndexes([this.newRecIndex]);
                         }
-                    });
+                        this.selectedSkillRowData = this.tmSkillRelationListGridData?.length > 0? this.tmSkillRelationListGridData[this.newRecIndex]: {};
+                        this.loadSkillRelatedData();
+                    }
+                });
             }
         };
 
@@ -442,7 +443,6 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             };
             setTimeout(() => {
                 this.tmSkillRelationListGridData.push(row);
-                this.domain.tmSkillRelationListData.push(lodash.cloneDeep(row));
                 this.refreshMapSource();
                 this.selectedRelationIndex = this.tmSkillRelationListGridData.length - 1;
                 this.newRecIndex = this.selectedRelationIndex;
@@ -692,6 +692,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
     dateSkilledObtainedValidate(record: SkillRelationRecord) {
         if (record.dateSkillObtained || record.dateSkillExpires || record.dateExtended) {
+
             if (record.testingReq == 'T' && (record.testResult == 'F' || !record.dateTested)) {
                 let warningMessage = this.getVariMessage('SKILL_LEVEL_REQS_THAT_A_TEST_RESULT_OTHER_THAN_FAIL');
                 warningMessage = warningMessage.replace("%1%", record.skillLevel);
@@ -712,6 +713,9 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 this.showWarningMessage(warningMessage);
                 return false;
             }
+
+
+            
         }
         return true;
     }
@@ -1004,6 +1008,8 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     updateDmWhereUsedList(): void {
         this.commentsAttachmentmentComponent.settings.prevAttachGrp = this.commentsAttachmentmentComponent.settings.attachmentGrp;
         this.commentsAttachmentmentComponent.settings.attachmentGrp = this.selectedSkillRowData?.attachmentGrp;
+        this.commentsAttachmentmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null,
+          this.selectedSkillRowData?.skillLevel, null, "Personnel to Skill Comments", this.domain.selectedListRow.loginId);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentmentComponent]);
     }
 }

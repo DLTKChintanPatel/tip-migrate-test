@@ -39,6 +39,7 @@ import { Ca6mPopUpComponent } from "../ca6mPopUp/ca6mPopUp.component";
 import { CaSupplierRecoveryPopUpComponent, CaSupRecPopUpInitParamType } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.component";
 import { SupplierRecoveryDocTypeResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model";
 import { stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
 	selector: 'ca-cause-corrective-action',
@@ -185,11 +186,11 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_PROCESS", (assignTo) => {
-			if (assignTo && typeof assignTo === 'string') {
-				console.log("child", assignTo);
+			if (assignTo.payload && typeof assignTo.payload === 'string') {
+				console.log("child", assignTo.payload);
 				this.saveData(null, true).then(() => {
 					setTimeout(() => {
-						this.process(assignTo);
+						this.process(assignTo.payload);
 					}, 500);
 				});
 			} else {
@@ -577,7 +578,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 								}
 							} else {
 								if (this.notificationService) {
-									this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+									this.manageSubscription("CA" + this.caRecord.casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 								}
 							}
 						}
@@ -1887,10 +1888,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	dataModified (): void {
         this.userAcceptedAllWarnings = false;
         this.domain.setIsCaUpdating( true );
-        //Lock the record
-        if (this.domain.lockedSn != this.caRecord.casn) {
-            super.lockCa(this.caRecord.casn);
-        }
+        this.lockCaRecord(this.caRecord.casn);
     }
 
 	causeCodeModified(): void {
@@ -2525,7 +2523,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.assignToTemp = selectedRows[0].loginid;
         hideModal('#forceLoginIdModal');
         console.log("parent", this.assignToTemp);
-        this.domain.dispatchEvent( 'CA_RECORD_PROCESS', { "assignTo": this.assignToTemp } );
+        this.domain.dispatchEvent( 'CA_RECORD_PROCESS', this.assignToTemp );
     }
 
 	contWithoutSave(): void {
@@ -2735,21 +2733,29 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         if (causeAttachment) {
             dmAttachmentBarComponents.push(causeAttachment);
 			causeAttachment.settings.prevAttachGrp = causeAttachment.settings.attachmentGrp;
+            causeAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,  
+            "Root Cause Analysis", this.domain.getCaRecord().casn);
         }
         let correctiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "correctiveActionDescription");
         if (correctiveAttachment) {
             dmAttachmentBarComponents.push(correctiveAttachment);
 			correctiveAttachment.settings.prevAttachGrp = correctiveAttachment.settings.attachmentGrp;
+            correctiveAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,  
+            "Corrective Action Description", this.domain.getCaRecord().casn);
         }
         let preventiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "preventiveActionDescription");
         if (preventiveAttachment) {
             dmAttachmentBarComponents.push(preventiveAttachment);
 			preventiveAttachment.settings.prevAttachGrp = preventiveAttachment.settings.attachmentGrp;
+            preventiveAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,  
+            "Preventive Action Description", this.domain.getCaRecord().casn);
         }
         let containmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "containmentText");
         if (containmentAttachment) {
             dmAttachmentBarComponents.push(containmentAttachment);
 			containmentAttachment.settings.prevAttachGrp = containmentAttachment.settings.attachmentGrp;
+            containmentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,  
+            "Containment Comments", this.domain.getCaRecord().casn);
         }
         dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);
         for (let savedLine of this.caData.calineCaCo) {
@@ -2760,6 +2766,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     attachmentGrp: savedLine.attachGrpCause ?? 0,
                     moduleType:    causeAttachment.settings.moduleType,
                     businessUnit:  causeAttachment.settings.businessUnit,
+                    ...causeAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (correctiveAttachment && (!prevLine || savedLine.attachGrpCa != prevLine.attachGrpCa)) {
@@ -2768,6 +2775,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     attachmentGrp: savedLine.attachGrpCa ?? 0,
                     moduleType:    correctiveAttachment.settings.moduleType,
                     businessUnit:  correctiveAttachment.settings.businessUnit,
+                    ...correctiveAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (preventiveAttachment && (!prevLine || savedLine.attachGrpPa != prevLine.attachGrpPa)) {
@@ -2776,6 +2784,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     attachmentGrp: savedLine.attachGrpPa ?? 0,
                     moduleType:    preventiveAttachment.settings.moduleType,
                     businessUnit:  preventiveAttachment.settings.businessUnit,
+                    ...preventiveAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (containmentAttachment && (!prevLine || savedLine.containAttachmentGrp != prevLine.containAttachmentGrp)) {
@@ -2784,6 +2793,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     attachmentGrp: savedLine.containAttachmentGrp ?? 0,
                     moduleType:    containmentAttachment.settings.moduleType,
                     businessUnit:  containmentAttachment.settings.businessUnit,
+                    ...containmentAttachment.settings.additionalDmWhereUsedData
                 });
             }
         };

@@ -60,6 +60,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 
 /**
  *
@@ -1146,6 +1147,11 @@ public class NonconformSplitService {
         }
 
         nc.setNcQtyNc(newQty);
+        BigDecimal partExtendedCost = BigDecimal.ZERO;
+        if (nc.getNcPnCost() != null && nc.getNcQtyNc() != null) {
+            partExtendedCost = nc.getNcPnCost().multiply(nc.getNcQtyNc());
+        }
+        nc.setPartExtendedCost(partExtendedCost);
 
         // all done.
 
@@ -1206,7 +1212,13 @@ public class NonconformSplitService {
         ncReq.setSiteCode(userInfo.getRestrictSupplierSite());
         ncReq.setSupplierNumber(userInfo.getRestrictSupplier());
 
-        response.setNonconformanceDTO(nonconformanceService.getNcRecord(ncReq));
+        NonconformanceDTO nonconformanceDTO = nonconformanceService.getNcRecord(ncReq);
+        partExtendedCost = BigDecimal.ZERO;
+        if (nonconformanceDTO.getNcPnCost() != null && nonconformanceDTO.getNcQtyNc() != null) {
+            partExtendedCost = nonconformanceDTO.getNcPnCost().multiply(nonconformanceDTO.getNcQtyNc());
+        }
+        nonconformanceDTO.setPartExtendedCost(partExtendedCost);
+        response.setNonconformanceDTO(nonconformanceDTO);
         response.setCreatedNC(nc);
         return response;
     }

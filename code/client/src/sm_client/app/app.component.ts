@@ -32,6 +32,10 @@ import { TipSfeMultiOpClockComponent } from './components/common/tipSfeMultiOpCl
 import { DomSanitizer } from "@angular/platform-browser";
 import { MasterBUDTO } from './common/dataservice/dto/masterBUDTO.model';
 import { BusinessUnitComponent } from './common/html/admin/businessUnit.component';
+import { UserSettingsGenericRequestDTO } from './common/dataservice/dto/userSettingsGenericRequestDTO.model';
+import { GSetupModule } from './common/dataservice/dto/gSetupModule.model';
+import  CheckBox  from "devextreme/ui/check_box";
+import { off } from 'devextreme/events';
 
  let context1: AppComponent;
 @Component({
@@ -143,6 +147,8 @@ export default class AppComponent extends BaseComponentController implements OnI
     dropdownSettings: IDropdownSettings;
     context: AppComponent = this;
     selectBuGridData: MasterBUDTO[];
+    userEnabledModulesOrig: GSetupModuleExt[];
+    userEnabledModulesCopy: GSetupModuleExt[];
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
@@ -228,6 +234,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData() : null;
         this.vari = this.angularDataService.returnLanguage();
+        this.fetchUserEnabedModulesData();
         this.domain = appDomain;
         this.context = this;
         context1 = this;
@@ -457,6 +464,93 @@ export default class AppComponent extends BaseComponentController implements OnI
                 hideModal("#selectLang");
                 super.updateLanguageListener();
             });
+        }
+    }
+
+    changesBeforeSavingEnabledModulesModalData() {
+        /**
+         ** this method will preserve user's preference for a module in DB,
+         ** if admin disables user access to that module.
+         ** if admin enables access again, user can have previously saved preference.
+         */
+        this.userEnabledModulesCopy.forEach(moduleCopy => {
+            if(!moduleCopy.keepCheckboxEnabled) {
+                const originalRecord = this.userEnabledModulesOrig.find(moduleOrig => moduleOrig.name === moduleCopy.name);
+                moduleCopy.enabled = originalRecord.enabled;
+            }
+        });
+    }
+
+    saveEnabledModulesModalData() {
+        this.changesBeforeSavingEnabledModulesModalData();
+
+        let params: UserSettingsGenericRequestDTO = {
+            "loginId": this.userData.loginId,
+            "lData": JSON.stringify(this.userEnabledModulesCopy),
+            "settingType": "4",
+            "genericName": "GLOBAL_SETTING",
+            "specificName": "ENABLED_MODULES",
+        };
+        this.angularDataService.saveGenericUserSettings(params).subscribe(data => {
+            if (data?.message) {
+                this.warningMessage = data.message;
+                showModal("#warningMess");
+            } else {
+                this.userEnabledModulesOrig = lodash.cloneDeep(this.userEnabledModulesCopy);
+            }
+        });
+    }
+
+    fetchUserEnabedModulesData() {
+        let params: UserSettingsGenericRequestDTO = {
+            "loginId": this.userData.loginId,
+            "settingType": "4",
+            "genericName": "GLOBAL_SETTING",
+            "specificName": "ENABLED_MODULES",
+        };
+        this.angularDataService.getGenericUserSettings(params).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                showModal("#warningMess");
+            } else {
+                this.prepareUserEnabledModulesData(data.ldata);
+                // send copy of userEnabledModules to the modal, so if user cancels changes, we do not have to do anything to revert those changes.
+                this.userEnabledModulesCopy = lodash.cloneDeep(this.userEnabledModulesOrig);
+            }
+        });
+    }
+
+    prepareUserEnabledModulesData(ldata?: string) {
+        if(ldata){
+            this.userEnabledModulesOrig = JSON.parse(ldata);
+        } else {
+            this.userEnabledModulesOrig = lodash.cloneDeep(this.userData.clientModuleList as GSetupModule[]);
+        }
+        this.checkAndUpdateEnabledModulesData();
+        this.userEnabledModulesOrig.sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    checkAndUpdateEnabledModulesData() {
+        const adminEnabledModules = this.userData.clientModuleList as GSetupModule[];
+        adminEnabledModules.forEach(adminEnabled => {
+            let matchingObj = this.userEnabledModulesOrig.find(userEnabled => userEnabled.name === adminEnabled.name);
+            if (matchingObj) {
+                matchingObj.keepCheckboxEnabled = adminEnabled.enabled;
+            }
+        });
+    }
+
+    showEnabledModulesModal() {
+        this.userEnabledModulesCopy = lodash.cloneDeep(this.userEnabledModulesOrig);
+        showModal("#enabledModulesModal");
+    }
+
+    showModuleToUser(moduleName: string): boolean {
+        if(isNullOrUndefined(this.userEnabledModulesOrig)){
+            return true;
+        } else {
+            const foundModule = this.userEnabledModulesOrig.find(module => module.name === moduleName);
+            return foundModule?.enabled ?? false;
         }
     }
 
@@ -804,6 +898,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                     console.log("NEW Dataservice user Data", this.angularDataService.getUser().getUserData());
                     this.openedModules = [];
                     this.userData = this.angularDataService.getUser().getUserData();
+                    this.fetchUserEnabedModulesData();
                     super.updateUserData(this.newBU);
                     hideModal("#selectBU");
                     this.domain.dispatch("USER_DATA_CHANGED_DUE_TO_BU_CHANGE");
@@ -1047,6 +1142,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 this.angularDataService.getUser().setUserData(result);
                 this.openedModules = [];
                 this.userData = this.angularDataService.getUser().getUserData();
+                this.fetchUserEnabedModulesData();
                 this.tabWorkFlow = this.userData.moduleId;
                 this.openItemsArray = [];
                 if (this.userData.samlUser === true) {
@@ -1241,11 +1337,13 @@ export default class AppComponent extends BaseComponentController implements OnI
         };
 
         gridConfig.onCellPrepared = (e) => {
+
             if (e.data && e.column.dataField == 'markedFavorite' && e.data.checkBoxVisible == false) {
-                let instance = (e.cellElement as any).find(".dx-checkbox").dxCheckBox("instance");
+                let instance = CheckBox.getInstance(e.cellElement.querySelector('.dx-checkbox'));
                 instance.option("visible", false);
-                (e.cellElement as any).off();
+                off(e.cellElement);    
             }
+
         };
 
         gridConfig.onSelectionChanged = (e) => {
@@ -1462,7 +1560,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.setToSelectedFavoriteMenu(this.favorite.tmMenu);
             // save on server
             let loginId = this.angularDataService.getUser().getUserData().loginId;
-            let ldata = JSON.parse(this.favorite);
+            let ldata = JSON.stringify(this.favorite);
             let params = {
                 "loginId": loginId,
                 "lData":   ldata
@@ -6298,13 +6396,13 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.userData.gtData.stockRoomDesc = this.selectedStockRoom.stockRoomDesc;
             // this.userData.gtData.gtPwadmin = null;
             this.updateMenuAccessMapForGt(this.selectedStockRoom, this.updateGtFlag);
-            this.updatePwAdminForGt();
+            this.updatePwAdminForGt(gtStockRoom?.noSelect);
             this.angularDataService.getUser().setUserData(this.userData);
             this.getUserFavorites();
         }
     }
 
-    updatePwAdminForGt() {
+    updatePwAdminForGt(noSelect: boolean) {
         let params: any = {};
         params.businessUnit = this.userData.businessUnit;
         params.gtype = this.userData.gtData.gtype;
@@ -6316,7 +6414,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             } else {
                 this.userData.gtData.gtPwadmin = data.gtPwadmin;
                 this.angularDataService.getUser().setUserData(this.userData);
-                if(this.firstUpdatePwAdminForGt) {
+                if(this.firstUpdatePwAdminForGt && !noSelect) {
                     this.uiRouter.stateService.go('app.dashboard');
                 }
                 this.firstUpdatePwAdminForGt = true;
@@ -6719,4 +6817,6 @@ export function getSFEMenuList(parentScope) {
     return context1.getShopFloorExecution(parentScope.vari[0]);
 }
 
-
+export interface GSetupModuleExt extends GSetupModule {
+    keepCheckboxEnabled?: boolean;
+}

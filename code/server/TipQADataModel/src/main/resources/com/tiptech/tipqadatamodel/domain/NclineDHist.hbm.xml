@@ -7,7 +7,7 @@
     <id name="nclineDHistPk" type="long">
       <column name="NCLINE_D_HIST_PK" precision="10" scale="0"/>
       <generator class="native">
-<!--      <generator class="sequence">-->
+<!--      <generator class="native">-->
           <param name="sequence">NCLINE_D_HIST_SEQ</param>
       </generator>
     </id>
@@ -170,7 +170,7 @@
       <column length="30" name="SUBTIER_SUPPLIER"/>
     </property>
       <property name="customerReportable" type="string">
-          <column length="1" name="CUSTOMER_REPORTABLE"  default="'T'" />
+          <column length="1" name="CUSTOMER_REPORTABLE"/>
       </property>
   </class>
 

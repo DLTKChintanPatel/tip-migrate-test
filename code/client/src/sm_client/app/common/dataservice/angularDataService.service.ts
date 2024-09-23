@@ -2912,6 +2912,18 @@ import { Get5WhyPopupRequestDTO } from './dto/get5WhyPopupRequestDTO.model';
 import { Common5WhyPopupResponseListDTO } from './dto/common5WhyPopupResponseListDTO.model';
 import { DmWhereUsedResponseDTO } from './dto/dmWhereUsedResponseDTO.model';
 import { DmWhereUsedRequestDTO } from './dto/dmWhereUsedRequestDTO.model';
+import { DmWhereUsedChangeRequestDTO } from './dto/dmWhereUsedChangeRequestDTO.model';
+import { UserSettingsGenericRequestDTO } from './dto/userSettingsGenericRequestDTO.model';
+import { CmProcessToNextStatusRequestDTO } from './dto/CmProcessToNextStatusRequestDTO.model';
+import { FindFormIpTypeRequestDTO } from './dto/findFormIpTypeRequestDTO.model';
+import { NcKeyTaskDataResponseDTO } from './dto/NcKeyTaskDataResponseDTO.model';
+import { IpFaiReportRequestDTO } from './dto/ipFaiReportRequestDTO.model';
+import { RiFaiReportRequestDTO } from './dto/riFaiReportRequestDTO.model';
+import { GetLinkedNCCountResponseDTO } from './dto/getLinkedNCCountResponseDTO.model';
+import { DmVendorRelValidationRequestDTO } from './dto/dmVendorRelValidationRequestDTO.model';
+import { GDmVendorRelRequestFromSmDTO } from './dto/GDmVendorRelRequestFromSmDTO.model';
+import { TipPopupRequestResponseDTO } from './dto/tipPopupRequestResponseDTO.model';
+import { TipPopupRequestDTO } from './dto/tipPopupRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -2945,7 +2957,7 @@ export class AngularDataService {
     API_BASE_URL: string;
     sessionTimeout: any;
     dateCalibration: number;
-    user: User; 
+    user: User;
     directoryHandle: any;
     savedFiles: any[] = [];
     editedFiles: any[] = [];
@@ -2955,6 +2967,13 @@ export class AngularDataService {
     caReturning: boolean;
     nonconformSavedData: any;
     specificInstructionScopeForRenderingDS: any;
+    shadingColor: string;
+    showIndicator: boolean;
+    showPane: boolean;
+    shading: boolean;
+    messageOfLoad: string;
+    lastApiCallTimeInMs: number;
+    LOADING_WHEEL_PAUSE_LATENCY: number = 3000;
 
     constructor(private http: HttpClient, private restService: RestService) {
         this.http = http;
@@ -2966,11 +2985,9 @@ export class AngularDataService {
         this.nonconformSavedData = {
             "childNcCreating": false,
             "tempNcData":      {},
-            "previousState":   null,
-            "tempNcType":      null,
-            "parentNcRecord": {}
-
+            "previousState":   null
         };
+        this.setLoadPanelDefaultValues();
     }
 
     getBaseApiUrl() {
@@ -3094,7 +3111,7 @@ export class AngularDataService {
 
         this.updateRequests(hideLoadPanel);
         this.detectNewUserLogin();
-        
+
         return queryJson;
     }
 
@@ -3104,7 +3121,7 @@ export class AngularDataService {
                     if (preProcess) {
                         preProcess(response);
                     }
-                    // Commented out condition in TWJ-9581 as this was stopping accessing AC > Logged In Users 
+                    // Commented out condition in TWJ-9581 as this was stopping accessing AC > Logged In Users
                     // if (response?.url && !response.url.includes("/getLoggedInUsersList")) {
                     if (response?.url && !fromLastActivityTime) {
                         this.updateResponses(hideLoadPanel);
@@ -3184,12 +3201,35 @@ export class AngularDataService {
             let queryJson = this.preProcessPutRequest(queryData, hideLoadPanel);
 
             if (!customHeader) customHeader = new HttpHeaders();
-
             const putObservable = this.http.put<T>(url, queryJson, { observe: 'response', headers: customHeader });
             return this.processPutResponse(putObservable, hideLoadPanel, false, true, () => {
                 console.info('AngularDataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
             })
         });
+    }
+
+    startApiTimer(): void {
+        this.lastApiCallTimeInMs = this.lastApiCallTimeInMs ? this.lastApiCallTimeInMs : new Date().getTime();
+    }
+
+    endApiTimer(): void {
+        this.lastApiCallTimeInMs = 0;
+    }
+
+    hideLoadPaneVisibility(): void {
+        this.shadingColor="rgba(0,0,0,0.0)";
+        this.showIndicator=false;
+        this.showPane=false;
+        this.shading=true;
+        this.messageOfLoad="";
+    }
+
+    setLoadPanelDefaultValues(): void {
+        this.shadingColor="rgba(0,0,0,0.4)";
+        this.showIndicator=true;
+        this.showPane=true;
+        this.shading=true;
+        this.messageOfLoad="Loading..";
     }
 
     doPutBlob(api: any, queryData: any, hideLoadPanel: any = null, customHeader: any = null) {
@@ -3233,7 +3273,7 @@ export class AngularDataService {
         }
 
         const headers = new HttpHeaders({
-            "Content-Type": ""  
+            "Content-Type": ""
         });
 
 
@@ -3312,7 +3352,14 @@ export class AngularDataService {
     updateRequests(hideLoadPanel: boolean) {
         if (this.isUndefinedOrNull(hideLoadPanel) || hideLoadPanel == false) {
             this.xhr++;
+            if(!this.lastApiCallTimeInMs) {
+                this.hideLoadPaneVisibility();
+            }
+            this.startApiTimer();
             this.showLoadPanel();
+            setTimeout(()=> {
+                this.setLoadPanelDefaultValues()
+            }, this.LOADING_WHEEL_PAUSE_LATENCY);
         }
     }
 
@@ -3324,19 +3371,21 @@ export class AngularDataService {
             }
             if (this.xhr == 0) {
                 this.hideLoadPanel();
+                this.setLoadPanelDefaultValues();
+                this.endApiTimer();
             }
         }
     }
 
-    showLoadPanel() {
+    showLoadPanel(): void {
         this.loadingVisible = true;
     }
 
-    hideLoadPanel() {
+    hideLoadPanel(): void {
         this.loadingVisible = false;
     }
 
-    forceHideLoadingModal() {
+    forceHideLoadingModal(): void {
         this.xhr = 0;
         this.updateResponses(false);
     }
@@ -3376,7 +3425,7 @@ export class AngularDataService {
             let url = this.getBaseApiUrl() + "getCurrentDBDate";
             let params = {};
             let queryJson = JSON.stringify(params);
-            return this.http.put(url, queryJson).toPromise().then((data: any) => { 
+            return this.http.put(url, queryJson).toPromise().then((data: any) => {
                 this.dateCalibration = new Date(data.currentDate).getTime() - new Date().getTime();
                 return this.dateCalibration;
             });
@@ -3550,7 +3599,7 @@ export class AngularDataService {
             return this.doPut<void>('j_spring_security_logout', {});
         }
     }
-    
+
     deleteLoggedInUsers(loginId, businessUnit, sync?) {
         window.localStorage.removeItem('ssoapproverlogin');
         window.localStorage.removeItem('moduleSn');
@@ -4841,9 +4890,9 @@ export class AngularDataService {
         } else {
             return Promise.resolve({});
         }
-    }     
+    }
 
-    
+
     getGridLayoutConfigList(user, gridName: string, whereFrom?: string) {
         let params: GetGridLayoutRequestDTO = {
             "loginId":      user ? user.getLoginId() : null,
@@ -5223,7 +5272,7 @@ export class AngularDataService {
 
     getSupplierTypeList(params: CodeRequestDTO) {
         return this.doPut<SupplierTypeListingResponseDTO>('configuration/supplierType/list', params);
-    } 
+    }
 
     voidCorrectiveAction(params: CaVoidDTO) {
         return this.doPut<ResultDTO>('ca/voidCorrectiveAction', params);
@@ -8732,6 +8781,10 @@ export class AngularDataService {
         return this.doPut<ResultDTO>("dm/saveOrUpdateGDmItemMasterRel", params);
     }
 
+    getSupplierPartNumberRelList(params: GDmItemMasterRequestDTO) {
+        return this.doPut<ResultDTO>("dm/getSupplierPartNumberRelList", params);
+    }
+
     deleteAssociatePartNumRecord(params: GDmItemMasterRel) {
         return this.doPut<ResultDTO>('dm/deleteGDmItemMasterRel', params);
     }
@@ -8746,6 +8799,10 @@ export class AngularDataService {
 
     updateSavedmAssociateRecord(params: GDmVendorRelRequestDTO) {
         return this.doPut<GDmVendorRelResponseDTO>("dm/saveOrUpdateGDmVendorRel", params);
+    }
+
+    saveDmAssociateRecordFromSm(params: GDmVendorRelRequestFromSmDTO) {
+        return this.doPut<GDmVendorRelResponseDTO>("dm/saveGDmVendorRelFromSm", params);
     }
 
     deleteAssociateSuplRecord(params: GDmVendorRel) {
@@ -9235,6 +9292,10 @@ export class AngularDataService {
 
     getApprGrpRelationOverview(params: ApprGroupsRequestDTO) {
         return this.doPut<ApprGroupsOverviewResponseDTO>("ac/getApprGrpRelationOverview", params);
+    }
+
+    checkApprForceLoginId(params: ApprovalGroupRequestDTO) {
+        return this.doPut<ApprovalGroupResponseDTO>("ac/checkApprForceLoginId", params);
     }
 
     inactivateOrActiveCustomer(params: CustomerMasterInactivateCustomerRequestDTO) {
@@ -11095,6 +11156,14 @@ export class AngularDataService {
         return this.doPut<PurchasingDetailResponseDTO>('SupplierManagement/getPurchasingDetail', params);
     }
 
+    getPurchasingDetailShipment(params: PurchasingDetailRequestDTO){
+        return this.doPut<PurchasingDetailResponseDTO>('SupplierManagement/getPurchasingDetailDataShipment', params);
+    }
+
+    getPurchasingDetailReceipts(params: PurchasingDetailRequestDTO){
+        return this.doPut<PurchasingDetailResponseDTO>('SupplierManagement/getPurchasingDetailDataReceipts', params);
+    }
+
     processMassUpdate(params: PurchasingDetailMassUpdateRequestDTO) {
         return this.doPut<PurchasingDetailMassUpdateResponseDTO>('SupplierManagement/purchasingDetailMassUpdate', params);
     }
@@ -12260,7 +12329,7 @@ export class AngularDataService {
         return this.doPut<SnUpperLevelListRepsonseDTO>('tc/getTcCompletionApprovalRecords', params);
     }
 
-    
+
     massApproveTc(params: TcMassApproveRequestDTO) {
         return this.doPut<TcMassApproveCompleteResponseDTO>('tc/massApproveTc', params);
     }
@@ -12649,7 +12718,7 @@ export class AngularDataService {
     validatePartAndMfgPart(params: PartValidateRequestDTO, hideLoadPanel?: boolean) {
         return this.doPut<ResultAndMessage>('sm/validatePart', params, hideLoadPanel);
     }
-    
+
     saveSmAddress(params: SiteDetailsCreateOrUpdateRequestDTO) {
         return this.doPut<SiteDetailsCreateOrUpdateResponseDTO>('sm/createOrUpdateSiteDetails', params);
     }
@@ -12881,7 +12950,7 @@ export class AngularDataService {
     getGtCalibrationRecord(params: GtProcCalibPmResultsRequestDTO) {
         return this.doPut<GtProcCalibResultsResponseDTO>('gt/getGtCalibrationRecord', params);
     }
-    
+
     getGtCalResultList(params: GtCalResultRequestDTO) {
         return this.doPut<GtCalResultResponseDTO>('gt/getGtCalResultList', params);
     }
@@ -13324,7 +13393,7 @@ saveOrUpdateAccessControlModule(params) {
     workInstCancelEvent(params: any) {
         return this.doPut<any>('workInstCancelEvent', params);
     }
-    
+
     getWorkInstructionChangeEvents(params: any) {
         return this.doPut<any>('wo/workInstChangeEvents', params);
     }
@@ -13443,5 +13512,57 @@ saveOrUpdateAccessControlModule(params) {
 
     updateDmWhereUsedList(params: DmWhereUsedRequestDTO) {
         return this.doPut<BaseDTO>('dm/updateDmWhereUsedList', params);
+    }
+
+    applyDmWhereUsedChanges(params: DmWhereUsedChangeRequestDTO) {
+        return this.doPut<BaseDTO>('dm/applyDmWhereUsedChanges', params).pipe(map(response => response.body));
+    }
+
+    saveGenericUserSettings(params: UserSettingsGenericRequestDTO): Observable<UserSettingsResponseDTO> {
+        return this.doPut<UserSettingsResponseDTO>('web/setGUserSettings', params).pipe(map(response => response.body));
+    }
+
+    getGenericUserSettings(params: UserSettingsGenericRequestDTO): Observable<UserSettingsResponseDTO> {
+        return this.doPut<UserSettingsResponseDTO>('web/getGUserSettings', params).pipe(map(response => response.body));
+    }
+
+    getNextStatusAssignToCm(params: CmProcessToNextStatusRequestDTO) {
+        return this.doPut<ApprovalGroupResponseDTO>('cm/getNextStatusAssignTo', params);
+    }
+
+    findIpTypeList(params: FindFormIpTypeRequestDTO): Observable<InspectTypeListResponseDTO> {
+        return this.doPut<InspectTypeListResponseDTO>('find/getIpTypeList', params).pipe(map(response => response.body));
+    }
+
+    evaluateFAIRecords(params: IpFaiReportRequestDTO) {
+        return this.doPut<IpRecordResponseDTO>('ip/getFAIRecordsEvaluation', params);
+    }
+
+    evaluateRIFAIRecords(params: RiFaiReportRequestDTO) {
+        return this.doPut<IpRecordResponseDTO>('ri/getFAIRecordsEvaluation', params);
+    }
+
+    getLinkedNCCount(params: GetTotalNcQtyForLinkedNCRequestDTO) {
+        return this.doPut<GetLinkedNCCountResponseDTO>('nc/getLinkedNCCount', params);
+    }
+
+    downloadSupplierMasterReportReport(params: GVendorRequestDTO) {
+        return this.doPut<NcKeyTaskDataResponseDTO>('supplierMasterReport', params);
+    }
+
+    validateRelationWithDmAndSmUsingPn(params: DmVendorRelValidationRequestDTO) {
+        return this.doPut<DmDocumentListResultDTO>('sm/validateRelationWithDmAndSmUsingPn', params);
+    }
+
+    validateRiInitialization(params: RICriteriaRequestDTO) {
+        return this.doPut<BaseDTO>('ri/validateInitialization', params);
+    }
+
+    saveTipPopupData(params: TipPopupRequestResponseDTO) {
+        return this.doPut<BaseDTO>('saveTipPopupData', params);
+    }
+
+    getTipPopupData(params: TipPopupRequestDTO) {
+        return this.doPut<TipPopupRequestResponseDTO>('getTipPopupData', params);
     }
 }

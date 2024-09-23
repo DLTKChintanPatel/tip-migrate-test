@@ -767,7 +767,10 @@ public class BusinessUnitService {
     }
     
     private void handleSamplingDefaultData(GBusinessUnit businessUnit, Session session) throws SQLException,Exception{
-        this.handleSamplePlanDefaultData(businessUnit, session);
+        if(businessUnit.getBusinessUnit().equalsIgnoreCase(businessUnit.getParentBu())) {
+            // since we are now allowing MBU data to flow down to CBU, do not create the default records for CBU
+            this.handleSamplePlanDefaultData(businessUnit, session);
+        }
         businessUnitHelperDao.insertDefaultSampleLevels(session, businessUnit.getBusinessUnit());
         businessUnitHelperDao.insertDefaultStandardDeviation(session, businessUnit.getBusinessUnit());
         businessUnitHelperDao.insertDefault1916AQLSample(session, businessUnit.getBusinessUnit());
@@ -963,9 +966,16 @@ public class BusinessUnitService {
 
     private void insertDefaultDefectCode(GBusinessUnit businessUnitObj, Session session) throws SQLException {
         String businessUnit = businessUnitObj.getBusinessUnit();
+        if(isChildBusinessUnit(businessUnitObj)) {
+            return;
+        }
         businessUnitHelperDao.insertDefaultDefectCode(session, businessUnit);
     }
-    
+
+    private boolean isChildBusinessUnit(GBusinessUnit businessUnitObj) {
+        return ("F".equals(businessUnitObj.getBuIsMasterBu()) && !businessUnitObj.getBusinessUnit().equals(businessUnitObj.getParentBu()));
+    }
+
     private void handleTmModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException {
         String businessUnit = businessUnitObj.getBusinessUnit();
         businessUnitHelperDao.insertDefaultTmSetup(session, businessUnit, userInfo.getLoginId());

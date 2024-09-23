@@ -18,6 +18,8 @@ import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GtMasterReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterReportRequestDTO.model';
+import { TipEmailReportComponent } from '../../tipBasicComponents/tip-email-report/tip-email-report.component';
 
 type ProcessReportOption = {
     reportOption?: string;
@@ -43,7 +45,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
     }
-    
+    @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
     constructor(public gtMasterService: GtMasterService, 
         public domain: GtMasterDomain, 
         public notificationService: NotificationService,
@@ -507,6 +509,10 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         showModal('#GtMasterReportModal');
     }
 
+    emailReport() {
+        this.tipEmailReportComponent.openEmailReport({emailClass: "GtMasterReportRequestDTO", emailParams: this.prepParamsForReport()});
+    }
+
     downloadReport() {
         if (this.validateRequestData()) {
             let params = this.prepParamsForReport();
@@ -539,8 +545,8 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         return isValid;
     }
 
-    prepParamsForReport() {
-        let params = {
+    prepParamsForReport(): GtMasterReportRequestDTO {
+        let params: GtMasterReportRequestDTO = {
             ...this.processReport,
             'businessUnit': this.userData.businessUnit,
             "toolNumList": []

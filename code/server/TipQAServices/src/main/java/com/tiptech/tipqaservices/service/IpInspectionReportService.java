@@ -41,7 +41,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -50,9 +50,11 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -351,6 +353,11 @@ public class IpInspectionReportService {
                     measurementDetail.setMin(ipCriteria.getSpecMin());
                     measurementDetail.setMax(ipCriteria.getSpecMax());
                     measurementDetail.setTarget(ipCriteria.getTarget());
+                    if(ipCriteria.getDateCapture() != null) {
+                      String dateCapure = new SimpleDateFormat("MM/dd/yyyy").format(ipCriteria.getDateCapture());
+                      measurementDetail.setDateCapture(dateCapure);
+                    }
+                    measurementDetail.setDataCollection(ipCriteria.getDataCollection());
                     measurementDetailDataSource.add(measurementDetail);
                 }
                 ipCriteriaRecord.setIpMeasurementDetailRecords(measurementDetailDataSource);

@@ -22,7 +22,13 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
-
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.domain.DmNotifications;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmType;
+import com.tiptech.tipqadatamodel.dto.DmCustomersDTO;
+import java.util.Set;
+import java.util.HashSet;
 import static java.util.Objects.isNull;
 
 /**
@@ -49,6 +55,18 @@ public class GDmCustomerRelService {
     
     @Autowired
     private BusinessUnitService businessUnitService;
+
+    @Autowired
+    private DMDocumentDAO dmDocumentDAO;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
+
+    @Autowired
+    private com.tiptech.tipqadatamodel.dao.DmNotificationDAO dmNotificationsDAO;
+
+    @Autowired
+    private NotificationTemplateService notificationTemplateService;
 
     public ResultDTO saveOrUpdateCustomerRel(GDmCustomerRelRequestDTO req) throws Exception, Throwable {
         ResultDTO response = new ResultDTO();
@@ -93,6 +111,8 @@ public class GDmCustomerRelService {
             gDmCustomerRelDAO.saveGDmCustomerRel(gDmCustomerRelObj, isNew);
             //success = gDmCustomerRelObj.getGDmCustomerRelPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
             //response.setMessage(success);
+            List<DmNotifications> dmNotifications =  updateNotificationGridForGDmCustomerRel(req, gDmCustomerRelObj);
+            response.setDmNotifications(dmNotifications);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             
         }
@@ -102,15 +122,73 @@ public class GDmCustomerRelService {
     public ResultDTO deleteGDmCustomerRel(GDmCustomerRel req) throws Exception {
         ResultDTO response = new ResultDTO();
         boolean isDeleted = false;
-        //GDmCustomerRel gDmCustomerRel = new GDmCustomerRel();
-        //PropertyHelper.copyProperties(req, gDmCustomerRel); // todo need to remove few varibales for copying orginal bean
+//        GDmCustomerRel gDmCustomerRel = new GDmCustomerRel();
+//        com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties(req, gDmCustomerRel); // todo need to remove few varibales for copying orginal bean
         isDeleted = gDmCustomerRelDAO.deleteGDmCustomersRel(req);
         if (isDeleted) {
+            DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            if(dmDocument != null && dmDocument.getDmStatus().equals("WR")) {
+                dmNotificationsDAO.deleteDmNotificationsWithSupplierCustomer(req.getDmsn(), "", req.getBusinessUnit(), "",  req.getCustomer());
+                response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(), req.getBusinessUnit(), req.getDmsn()));
+            }
             response.setSuccess(isDeleted);
             response.setMessage("RECORD_DELETED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
         return response;
+    }
+
+    public List<DmNotifications> updateNotificationGridForGDmCustomerRel(GDmCustomerRelRequestDTO req,  GDmCustomerRel gDmCustomerRel) throws Exception, Throwable {
+        DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
+        //From the process flow, we are adding records for associated customer when document is processed from WA to WR status
+        //Here we are addressing a scenario  when user associates a new customer when document status is already WR or REL
+        //for WR and REL we need to update notification grid but only send out emails when document status is REL
+        if (dmDocument.getDmStatus().equals("REL") || dmDocument.getDmStatus().equals("WR")) {
+
+            DmCustomersDTO dmCustomersDTO = new DmCustomersDTO(gDmCustomerRel);
+
+            DmCustomersDTO[] customers = {dmCustomersDTO};
+            List<DmNotifications> notificationList = dmDocumentService.getDmWrNotificationList(dmDocument.getDmTypeCode(),
+                    dmDocument.getDmsn(), dmDocument.getDocRev(), req.getBusinessUnit(),
+                    dmDocument.getDeptNumber(), null, customers);
+            for (DmNotifications note : notificationList) {
+                DmNotifications exst = dmNotificationsDAO.getExistingDmNotifications(note.getDmsn(),
+                        note.getApprovalGroup(), businessUnits, note.getSupplier(), note.getSiteCode(), note.getCustomer(), note.getDocRev());
+                if (isNull(exst)) {
+                    dmNotificationsDAO.saveOrUpdateDmNotifications(note);
+                }
+            }
+
+            //Add corresponding loginId/approval group record only when user have added customer after document is released
+            // Only send email if the document is released
+            if(dmDocument.getDmStatus().equals("REL")) {
+            List<DmNotifications> dmNotificationsList = dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(),
+                    dmDocument.getBusinessUnit(), dmDocument.getDmsn());
+            List<DmNotifications> updatedDmNotificationList = dmDocumentService.getDmRelNotificationList(dmNotificationsList);
+            for(DmNotifications note : updatedDmNotificationList) {
+                DmNotifications exst = dmNotificationsDAO.getExistingDmNotifications(note.getDmsn(),
+                        note.getApprovalGroup(), businessUnits, note.getSupplier(), note.getSiteCode(), note.getCustomer(), note.getDocRev());
+                if(isNull(exst)) {
+                    dmNotificationsDAO.saveOrUpdateDmNotifications(note);
+                }
+            }
+
+                dmNotificationsList = dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(),
+                        dmDocument.getBusinessUnit(), dmDocument.getDmsn());
+                Set<String> notifiedLogins = new HashSet<>();
+                for(DmNotifications dmNotification: dmNotificationsList){
+                    notificationTemplateService.writeEmailRecordForDm(dmDocument,
+                            dmType.getDmTypeExt().getNotiTempltReassigned(), "", false,
+                            dmNotification.getApprovalGroup(), "", false);
+                    notifiedLogins.add(dmNotification.getApprovalGroup());
+                }
+            }
+
+        }
+        return dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(), req.getBusinessUnit(), req.getDmsn());
     }
 
 }

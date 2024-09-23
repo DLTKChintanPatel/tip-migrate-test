@@ -28,7 +28,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     }),
   ],
   declarations: [ CaTypeCodeUsage ],
-  entryComponents: []
+  
 })
 class CaTypeCodeUsageModule { }
 

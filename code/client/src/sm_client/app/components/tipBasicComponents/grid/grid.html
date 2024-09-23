@@ -44,12 +44,23 @@
     (onOptionChanged)="gridConfig.onOptionChanged && gridConfig.onOptionChanged($event)"
     (onRowRemoving)="gridConfig.onRowRemoving && gridConfig.onRowRemoving($event)"
     (onFocusedCellChanging)="gridConfig.onFocusedCellChanging && gridConfig.onFocusedCellChanging($event)"
+    (onFocusedCellChanged)="gridConfig.onFocusedCellChanged && gridConfig.onFocusedCellChanged($event)"
+    (onKeyDown)="gridConfig.onKeyDown && gridConfig.onKeyDown($event)"
     >
 
 
     <dxo-column-chooser *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.columnChooser.enabled"
         [height]="gridConfig.columnChooser.height" [width]="gridConfig.columnChooser.width"
         [mode]="gridConfig.columnChooser.mode" [emptyPanelText]="gridConfig.columnChooser.emptyPanelText">
+        <dxo-search
+        [enabled]="true"
+       ></dxo-search>
+  
+      <dxo-selection
+        [allowSelectAll]="true"
+        [selectByClick]="true"
+        [recursive]="false"
+      ></dxo-selection>
     </dxo-column-chooser>
 
     <dxo-editing *ngIf="gridConfig.editing" [mode]="gridConfig.editing.mode" [allowUpdating]="gridConfig.editing.allowUpdating" 
@@ -124,6 +135,11 @@
             </div>
         </ng-container>
     </ng-container>
+    <dxo-load-panel
+        [text]="gridConfig.loadPanel.text"
+        [showIndicator]="gridConfig.loadPanel.showIndicator"
+        [showPane]="gridConfig.loadPanel.showPane">
+  </dxo-load-panel>
 </dx-data-grid>
 
 <div id="{{gridContainer}}recordNumInfo" class="recordNumInfoSelector" style="display:none" *ngIf="lang">

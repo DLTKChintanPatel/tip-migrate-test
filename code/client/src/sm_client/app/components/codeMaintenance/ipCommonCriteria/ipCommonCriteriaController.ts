@@ -8,6 +8,7 @@ import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachme
 import { IpCommonCriteriaDomain } from "./ipCommonCriteria.domain";
 import { SaveIpCommonCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveIpCommonCriteriaRequestDTO.model";
 import lodash from "lodash";
+import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 
 export class IpCommonCriteriaController extends BaseComponentController {
@@ -656,7 +657,9 @@ export class IpCommonCriteriaController extends BaseComponentController {
                 att.settings.prevAttachGrp = att.settings.attachmentGrp;
             });
             this.ipCommonCriteriaDomain.instructionAttachmentBar.settings.attachmentGrp = this.ipCommonCriteriaDomain.modifiedCritRecord.attachmentGrp;
+            this.ipCommonCriteriaDomain.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.ipCommonCriteriaDomain.modifiedCritRecord.critCode, "Criteria Instructions", null);
             this.ipCommonCriteriaDomain.dmTemplateAttachmentBar.settings.attachmentGrp = this.ipCommonCriteriaDomain.modifiedCritRecord.attachmentGrpTemplate;
+            this.ipCommonCriteriaDomain.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.ipCommonCriteriaDomain.modifiedCritRecord.critCode, "DM Template Toolbar", null);
             TipAttachmentBarComponent.updateDmWhereUsedList(this.ipCommonCriteriaDomain.allAttachmentBarComponents);
         }
     }

@@ -106,10 +106,11 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         this.disabledMessage = null;
         this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_INSPECT_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_INSPECT_LIST_PIVOT_GENERIC_NAME;
-
-        if (this.tipSharedService.stateInfoService.stateInfo?.currentStateParams) {
-            this.passedQuery = this.tipSharedService.stateInfoService.stateInfo.currentStateParams;
+        
+        if (this.tipSharedService.uiRouter.globals.params.data) {
+            this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
         }
+        
 
         this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_LIST_GRID_CONTAINER;
         this.ipListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_LIST_GRID_GENERIC_NAME;
@@ -246,7 +247,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                     !this.domain.alreadyWarnedForClockOn &&
                     (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfeipinspect")) &&
                     this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
-
+                    doLogout = false;
                     this.domain.tipSfeClockComponent.loadComponent().then(element => {
                         element.runClockOn(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
                             this.domain.alreadyWarnedForClockOn = true;

@@ -147,6 +147,23 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgBomLower;
     }
 
+    public StgRouting populateDefaultValuesForStgRouting(AgentInfoDTO agentInfo) {
+        StgRouting stgRouting = new StgRouting();
+        stgRouting.generateDefaultValues(agentInfo);
+        stgRouting.setAltOperation("N");
+        stgRouting.setLaunchExternalType("N");
+        stgRouting.setOpControlInspection("F");
+        stgRouting.setOpControlManufacturing("F");
+        stgRouting.setOpControlOsp("F");
+        stgRouting.setRouteNumber(1L);
+        stgRouting.setRouteType("S");
+        stgRouting.setRouteReleased("F");
+        stgRouting.setRoutingSequenceId(1L);
+        stgRouting.setStepOrderSub(1L);
+        stgRouting.setSupersedePrev("F");
+        return stgRouting;
+    }
+
     public StgRouting populateRoutingFromJSON(EnumTypes.D365_AGENT_TABLE tableName, StgRouting stgRouting, JsonNode node) throws Exception {
         if(tableName.equals(EnumTypes.D365_AGENT_TABLE.ROUTE_OPERATION)){
             stgRouting.setOperationCode(extractText(node, "OperationId", null));
@@ -237,7 +254,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgVendorSites.setCountry(vendorSitesObject.get("AddressCountryRegionISOCode").asText());
         stgVendorSites.setContact1Phone(vendorSitesObject.get("PrimaryPhoneNumber").asText());
         stgVendorSites.setContact1Email(vendorSitesObject.get("PrimaryEmailAddress").asText());
-        stgVendorSites.setvName2(vendorSitesObject.get("VendorSearchName").asText());
+        stgVendorSites.setVName2(vendorSitesObject.get("VendorSearchName").asText());
         stgVendorSites.setSiteCode(vendorSitesObject.get("AddressDescription").asText());
         stgVendorSites.setUseForReports("F");
 

@@ -226,6 +226,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     clearQuery() {
         this.domain.containerOpened = undefined;
+        this.domain.addCol.showLine.val = true;
     }
 
     updateDateGridColumns() {
@@ -698,6 +699,9 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                         prevAttachGrp: prevRow.attachmentGrp ?? 0,
                         moduleType:    this.inventoryMassUpdateAttachementComponent.settings.moduleType,
                         businessUnit:  this.inventoryMassUpdateAttachementComponent.settings.businessUnit,
+                        seqSuppNum:    prevRow.inventoryItemNumber,
+                        partAssetNum:  prevRow.partNumber,
+                        attachBarName: "Requal/Mass Update Comments"
                     });
                 }
             }

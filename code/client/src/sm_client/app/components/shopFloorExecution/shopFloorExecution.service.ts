@@ -934,28 +934,13 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "setCellValue": function ( rowData, value, currentRowData ) {
-                    let newValue;
-                    if (rowData.operationStatus  && rowData.operationStatus == "W") {
-                        if (rowData.launchExternalType == "P") {
-                            newValue = lang["PARENT_OPERATION"];
-                        } else {
-                            newValue = lang["WAITING"];
-                        }
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "S") {
-                        newValue = lang["STARTED"];
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "C") {
-                        newValue = lang["COMPLETED"];
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
-                        newValue = lang["ALTERNATE"];
-                    }
-                    this.defaultSetCellValue( rowData, newValue, currentRowData );
-                }
+                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
             },
             {
                 "alignment": 'center',
                 "dataField": 'launchExternalType',
                 "caption":   lang["OPERATION_METHOD"],
+                "calculateCellValue": (rowData) => this.calculateOperationMethodCellDislayValue(rowData, lang)
             },
             {
                 "alignment": 'center',
@@ -1147,6 +1132,16 @@ export class ShopFloorExecutionService {
 
 
         ];
+        return columns;
+    }
+
+    filterAllowRevDifferenceColumnBasedOnSnParms(columns: Array<TipGridColumn>, snSetup?:any): Array<TipGridColumn> {
+        columns = columns.filter((column) => {
+            if (column["dataField"] === "allowRevDifference" && !(snSetup && snSetup.activateRevDiffCheck == 'T')) {
+                return false; // Exclude this column
+            }
+            return true; // Include this column
+        });
         return columns;
     }
 
@@ -1577,6 +1572,8 @@ export class ShopFloorExecutionService {
                 "caption":   lang["COMPONENT_TYPE"],
             },
         ];
+
+        columns = this.filterAllowRevDifferenceColumnBasedOnSnParms(columns, self.snSetup);
         return columns;
     }
 
@@ -2497,28 +2494,13 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang['OPERATION_STATUS'],
-                "setCellValue": function ( rowData, value, currentRowData ) {
-                    let newValue;
-                    if (rowData.operationStatus  && rowData.operationStatus == "W") {
-                        if (rowData.launchExternalType == "P") {
-                            newValue = lang["PARENT_OPERATION"];
-                        } else {
-                            newValue = lang["WAITING"];
-                        }
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "S") {
-                        newValue = lang["STARTED"];
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "C") {
-                        newValue = lang["COMPLETED"];
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
-                        newValue = lang["ALTERNATE"];
-                    }
-                    this.defaultSetCellValue( rowData, newValue, currentRowData );
-                }
+                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
             },
             {
                 "alignment": 'center',
                 "dataField": 'launchExternalType',
-                "caption":   lang['OPERATION_METHOD']
+                "caption":   lang['OPERATION_METHOD'],
+                "calculateCellValue": (rowData) => this.calculateOperationMethodCellDislayValue(rowData, lang)
             },
             {
                 "alignment": 'center',
@@ -2780,23 +2762,7 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "setCellValue": function ( rowData, value, currentRowData ) {
-                    let newValue;
-                    if (rowData.operationStatus  && rowData.operationStatus == "W") {
-                        if (rowData.launchExternalType == "P") {
-                            newValue = lang["PARENT_OPERATION"];
-                        } else {
-                            newValue = lang["WAITING"];
-                        }
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "S") {
-                        newValue = lang["STARTED"];
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "C") {
-                        newValue = lang["COMPLETED"];
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
-                        newValue = lang["ALTERNATE"];
-                    }
-                    this.defaultSetCellValue( rowData, newValue, currentRowData );
-                }
+                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
             },
             {
                 "alignment": 'center',
@@ -2828,23 +2794,7 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "setCellValue": function ( rowData, value, currentRowData ) {
-                    let newValue;
-                    if (rowData.operationStatus  && rowData.operationStatus == "W") {
-                        if (rowData.launchExternalType == "P") {
-                            newValue = lang["PARENT_OPERATION"];
-                        } else {
-                            newValue = lang["WAITING"];
-                        }
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "S") {
-                        newValue = lang["STARTED"];
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "C") {
-                        newValue = lang["COMPLETED"];
-                    } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
-                        newValue = lang["ALTERNATE"];
-                    }
-                    this.defaultSetCellValue( rowData, newValue, currentRowData );
-                }
+                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
             },
             {
                 "alignment": 'center',
@@ -2911,5 +2861,46 @@ export class ShopFloorExecutionService {
             },
         ];
         return columns;
+    }
+
+    calculateOperationStatusCellDislayValue(rowData: any, lang: Map<string, string>) {
+        let newValue;
+        if (rowData.operationStatus  && rowData.operationStatus == "W") {
+            if (rowData.launchExternalType == "P") {
+                newValue = lang["PARENT_OPERATION"];
+            } else {
+                newValue = lang["WAITING"];
+            }
+        } else if (rowData.operationStatus  && rowData.operationStatus == "S") {
+            newValue = lang["STARTED"];
+        } else if (rowData.operationStatus  && rowData.operationStatus == "C") {
+            newValue = lang["COMPLETED"];
+        } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
+            newValue = lang["ALTERNATE"];
+        }
+        
+        return newValue;
+    }
+
+    calculateOperationMethodCellDislayValue(rowData: any, lang: Map<string, string>) {
+        let newValue;
+        switch(rowData.launchExternalType) {
+            case "I": 
+                    newValue = lang["OPERATION_METHOD_IN_PROCESS_INSPECTION"];
+                    break;
+            case "S": 
+                    newValue = lang["OPERATION_METHOD_SIMPLE_TEST_INSPECTION"];
+                    break;
+            case "N": 
+                    newValue = lang["OPERATION_METHOD_NORMAL_MANUFACTURING"];
+                    break;
+            case "P": 
+                    newValue = lang["OPERATION_METHOD_PARENT_OPERATION"];
+                    break;
+            default:
+                newValue = rowData.operationMethod;
+        }
+        
+        return newValue;
     }
 }

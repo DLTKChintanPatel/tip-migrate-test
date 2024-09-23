@@ -92,13 +92,13 @@
             <column name="ERROR_MSG"/>
         </property>
         <property name="opControlInspection" type="string">
-            <column name="OP_CONTROL_INSPECTION" length="1"/>
+            <column name="OP_CONTROL_INSPECTION" length="1" not-null="true" default="'F'"/>
         </property>
         <property name="opControlManufacturing" type="string">
-            <column name="OP_CONTROL_MANUFACTURING" length="1"/>
+            <column name="OP_CONTROL_MANUFACTURING" length="1" not-null="true" default="'F'"/>
         </property>
         <property name="opControlOsp" type="string">
-            <column name="OP_CONTROL_OSP" length="1"/>
+            <column name="OP_CONTROL_OSP" length="1" not-null="true" default="'F'"/>
         </property>
         
         <property name="typeRecord" type="string">
@@ -130,7 +130,7 @@
             <column name="HOST_ORGANIZATION" length="10"/>
         </property>
         <property name="stepOrderSub" type="java.lang.Long">
-            <column name="STEP_ORDER_SUB" precision="10" scale="0"/>
+            <column name="STEP_ORDER_SUB" precision="10" scale="0" not-null="true" default="1"/>
         </property>
         <property name="routeNumber" type="java.lang.Long">
             <column name="ROUTE_NUMBER" precision="10" scale="0" default="1" not-null="true">

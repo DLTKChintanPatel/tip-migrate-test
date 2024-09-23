@@ -12,14 +12,7 @@ select
 	[TIPQA_VIEW_ORA_VERSION]  			  TIPQA_VIEW_VERSION 
   , RCV.LAST_UPDATE_DATE                  LAST_UPDATE_DATE
   , RH.RECEIPT_NUM                        RECEIPT_NUM
-  , (CASE RL.ASN_LINE_FLAG
-    WHEN 'Y' THEN RH.RECEIPT_NUM || '-AS' ||  (Select ROW_NUM_VALUE
-                                               From (Select TRANSACTION_ID, ROW_NUMBER() OVER (PARTITION BY RCV.PO_HEADER_ID ORDER BY RCV.CREATION_DATE ASC) ROW_NUM_VALUE
-                                               From APPS.RCV_TRANSACTIONS RCV
-                                               Where PO_HEADER_ID = RL.PO_HEADER_ID) RNLU
-                                               Where RNLU.TRANSACTION_ID = RCV.TRANSACTION_ID) 
-    ELSE RH.RECEIPT_NUM || '-' || RL.LINE_NUM
-    END)                                  RECEIVER_NUM
+  , RH.RECEIPT_NUM || '-' || RL.LINE_NUM  RECEIVER_NUM
   , PO.SEGMENT1                           ORDER_NUMBER
   , PL.LINE_NUM                           ORDER_LINE
   , RL.LINE_NUM							  SHIPMENT_LINE 

@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { AttachmentUploadDTO, DmProcessCommonController} from "./dmProcessCommon.controller";
+import { AttachmentUploadDTO, DmProcessCommonController, ExtendedDmData} from "./dmProcessCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "./dmProcess.domain";
 import { DmProcessService } from "./dmProcess.service";
@@ -46,6 +46,9 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { DmSubscriptionComponent } from "./dm-subscription/dm-subscription.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
+import { copyLinkToClipboard } from "src/sm_client/app/utils/clipboardUtils";
+import { dmParentDocumentState } from "./dmEvaluation/dmParentDocument/dmParentDocument.state";
+import { ClipboardLinkParamsType } from "src/sm_client/app/utils/utilTypes";
 @Component({
     selector: 'dmProcess',
     templateUrl: './dmProcess.html'
@@ -262,7 +265,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.isObsoleteFlag = true;
         this.messageDialogBoxService.show("MARK_DOC_OBSOLETE_YES_NO", MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
-                this.lockDm(this.domain.dmData.dmRecord.dmsn).then(data => {
+                this.lockDmRecord(this.domain.dmData.dmRecord.dmsn).then(data => {
                     if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn && !this.domain.lockedByOther) {
                         if (this.domain.dmData.dmType.promptForCommentsStatus === "T") {
                             showModal('#obsoleteCommentsModal');
@@ -1226,7 +1229,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     }
 
                     if (this.domain.dmData.dmRecord.dmStatus == "WE") {
-                        this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+                        this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {}, { "reload": true});
                     } else if (this.domain.dmData.dmRecord.dmStatus == "WA") {
                         this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmapprovals', {});
                     } else if (this.domain.dmData.dmRecord.dmStatus == "WR") {
@@ -1293,6 +1296,10 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         return disable;
     }
 
+    shouldDisableUpdateBtnForCurrentTab() {
+        return !(this.stateCurrentNameIncludes("dmevaluation") || this.stateCurrentNameIncludes("dmapprovals") || this.stateCurrentNameIncludes("dmrelease"))
+    }
+
     updateDisable(): boolean {
         let disable = false;
         if (this.stateCurrentNameIncludes("dmreleaseddocument")) {
@@ -1300,7 +1307,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         } else if (this.domain.lockedByOther) {
             disable = true;
         } else if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess()) {
-            if (!this.stateCurrentNameIncludes("dmrelease")) {
+            if(this.shouldDisableUpdateBtnForCurrentTab()) {
                 disable = true;
             }
             if (this.domain.dmData.dmRecord.dmStatus != "REL") {
@@ -1405,7 +1412,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     toggleReverseDm(): void {
-        this.lockDm(this.domain.dmData.dmRecord.dmsn).then(data => {
+        this.lockDmRecord(this.domain.dmData.dmRecord.dmsn).then(data => {
             if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn) {
                 this.warningMessage = "";
                 if (this.domain.dmData.dmType.promptForCommentsReverse === "T") {
@@ -1559,7 +1566,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     toggleReassign(): void {
-        this.lockDm(this.domain.dmData.dmRecord.dmsn).then(data => {
+        this.lockDmRecord(this.domain.dmData.dmRecord.dmsn).then(data => {
             if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn) {
                 this.documentReassignCommentModel = "";
                 this.errorMessageShow = false;
@@ -2067,20 +2074,14 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     copyToClipboard(): void {
-        let link = window.location.href;
-        let split = link.split("/", 3);
-        let clipboardLink = "%http%//%url%/TipQAWeb/views/home.html?state=app.documentmanagement.dmprocess.dmevaluation.dmparentdocument&dmsn=%dmsn%&businessUnit=%bu%";
-        clipboardLink = clipboardLink.replace("%http%", split[0]);
-        clipboardLink = clipboardLink.replace("%url%", split[2]);
-        clipboardLink = clipboardLink.replace("%dmsn%",  Number(this.domain.dmData.dmRecord.dmsn).toString());
-        clipboardLink = clipboardLink.replace("%bu%", this.domain.dmData.dmRecord.businessUnit);
-        var textArea = document.createElement("textarea");
-        document.body.appendChild(textArea);
-        textArea.value = clipboardLink;
-        textArea.focus();
-        textArea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textArea);
+        const dmRecord: ExtendedDmData = this.domain.dmData;
+        const params: ClipboardLinkParamsType = {
+            "state"        : dmParentDocumentState.name,
+            "snKey"        : "dmsn",
+            "snValue"      : Number(dmRecord.dmRecord.dmsn).toString(),
+            "businessUnit" : dmRecord.dmRecord.businessUnit
+        };
+        copyLinkToClipboard(params);
     }
 
     isRecordObsolete(): boolean {

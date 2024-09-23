@@ -28,6 +28,7 @@ import { objectIsEmpty } from '../../utils/objectUtils';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LocationCodeListRequestDTO } from '../../common/dataservice/dto/locationCodeListRequestDTO.model';
 import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFactoryRelDTO.model';
+import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
@@ -78,28 +79,29 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     zoomElement: TipQaUiElement;
     zoomMemoForm: TipZoomMemoFormComponent;
-    
-    constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain, 
+    recordLockIsProcessing: boolean = false;
+
+    constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain,
         public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
         super(name,  tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
-       
+
         if (!this.domain.startMs) {
             this.domain.startMs = this.angularDataService.getStartMs();
         }
-     
+
         this.userData = this.angularDataService.getUser().getUserData(); this.receivingInspectionService = receivingInspectionService;
-      
+
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
-     
-       
+
+
         this.domain.allAttachmentBarSettings = [];
         this.domain.allAttachmentBarComponents = [];
-      
-       
+
+
         if (!this.domain.riPwadmin) {
             this.getRiPwadmin();
         }
-        
+
         let self = this;
         // $scope.$on('UPDATE_LANG', function (event, arg) {
         //     this.vari = this.angularDataService.returnLanguage();
@@ -108,8 +110,8 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
             this.vari = this.angularDataService.returnLanguage();
         });
 
-        if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState()) 
-            && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection') 
+        if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState())
+            && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')
             && !this.tipSharedService.stateInfoService.getPreviousState().includes('app.nonconformance')) {
             //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
@@ -139,7 +141,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
         this.validateUnAuthorizedAccess("RIfrmRIInspect2");
         this.domain.onBusinessUnitUpdated(this.userData);
     }
-    
+
 
     // checkAssignTraceCodesActive() {
     //     return this.$q((resolve, reject) => {
@@ -305,7 +307,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         } else if (elementToView.elementType == 'datetime') {
             elementToView.elementType = 'datetimewithstamp';
-            elementToView.startStampClickEventName = 'startStampClickEvent';
+            elementToView.startStampClickEvent = this.startStampClickEvent.bind(this);
         }
 
         if (this.name == "receivingInspectionIdentification") {
@@ -478,6 +480,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
                                         let previousMemoText = this.domain.customElementData[ dataFromDb[i].elementId ];
                                         this.domain.customElementData[ dataFromDb[i].elementId ] = data.text;
                                         this.domain.lookUpUIElementById.get(key).memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.domain.customElementData[ dataFromDb[i].elementId ]);
+                                        this.domain.lookUpUIElementById.get(key).textMtsn = dataFromDb[i].textMtsn;
                                     });
                                 } else {
                                     this.domain.customElementData[ dataFromDb[i].elementId ] = "";
@@ -556,7 +559,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
         });
     }
 
-    /**Creat custom element data dto for save request*/
+    /**Create custom element data dto for save request*/
     createCustomElemenetDataDto () {
         let customElementDataDTO = [];
         if ( this.domain.customElementData ) {
@@ -571,11 +574,12 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
                 }
             }
             for ( let key in this.domain.customElementData ) {
-                if (!key.includes('ev2') && !key.includes('ev3') && this.domain.lookUpUIElementById.get(key)) {
+                const parsedKey = parseInt(key);
+                if (!key.includes('ev2') && !key.includes('ev3') && this.domain.lookUpUIElementById.get(parsedKey)) {
                     let data: any = {};
-                    data.elementId = key;
-                    data.guiElementsFk = this.domain.lookUpUIElementById.get(key).guiElementsPk;
-                    switch ( this.domain.lookUpUIElementById.get(key).elementType ) {
+                    data.elementId = parsedKey;
+                    data.guiElementsFk = this.domain.lookUpUIElementById.get(parsedKey).guiElementsPk;
+                    switch ( this.domain.lookUpUIElementById.get(parsedKey).elementType ) {
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
@@ -588,11 +592,13 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.domain.customElementData[key];
-                            if (data.memoText != this.domain.lookUpUIElementById.get(key).memoTextOriginal) {
+                            if (data.memoText != this.domain.lookUpUIElementById.get(parsedKey).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
+                            } else {
+                                data.textMtsn = this.domain.lookUpUIElementById.get(parsedKey).textMtsn;
                             }
-                            if ( this.domain.lookUpUIElementById.get(key).attachmentSettings && this.domain.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp ) {
-                                data.attachmentGrp = this.domain.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
+                            if ( this.domain.lookUpUIElementById.get(parsedKey).attachmentSettings && this.domain.lookUpUIElementById.get(parsedKey).attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = this.domain.lookUpUIElementById.get(parsedKey).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
@@ -766,7 +772,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
                 this.notificationService.unsubscribe("RI" + record.risn + this.userData.businessUnit, this);
             }
-            this.notificationService.subscribe("RI" + record.risn + this.userData.businessUnit, this);
+            this.manageSubscription("RI" + record.risn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
         }
     }
 
@@ -780,6 +786,18 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
             };
            this.receivingInspectionService.unLockRecord( params, cleanup ).subscribe();
             this.updateLockStatus(0, false);
+        }
+    }
+
+    lockRiRecord( risn: number ) {
+        if (this.domain.lockedSn != risn && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            return this.lockRecord(risn).then(result => {
+                this.recordLockIsProcessing = false;
+                return result;
+            });
+        } else {
+            return Promise.resolve(null);
         }
     }
 
@@ -936,10 +954,10 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
     doFocus(focusId?: string) {
         this.domain.focusId = focusId? focusId: this.domain.focusId;
         if (this.domain.focusId) { //set focus for validation.
-            let self = this;
             setTimeout(() => {
-                $('#' + this.domain.focusId ).focus();
+                $('#' + this.domain.focusId + this.domain.suffixFocusId).trigger('focus');
                 this.domain.focusId = "";
+                this.domain.suffixFocusId = "";
             }, 300);
         }
     }
@@ -1179,7 +1197,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
         return isTracebleRI;
     }
 
-   
+
 
     includeInspectionCriteriaChanged() {
         if (this.processReport.includeInspectionCriteria == false) {
@@ -1190,7 +1208,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
         }
     }
 
-  
+
 
     validateRequestData() {
         let isValid = true;
@@ -1437,7 +1455,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
         this.assignCustomDataToElement(flowableCustomElementsData, "G", true);
     }
 
-    startStampClickEvent(element) {
+    startStampClickEvent(e: Event, element: TipQaUiElement): void {
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
@@ -1506,7 +1524,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (transactList.length) ? 'T' : 'F';
         }
     }
-    
+
     showEditClosedCommentModalAndSaveChanges() {
         if(this.getInspStatus() == 'C') {
             this.domain.dispatchEvent('SHOW_EDIT_CLOSED_COMMENT_MODAL');
@@ -1514,7 +1532,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
             this.saveChanges();
         }
     }
-    
+
     saveChanges() {
         let promise = new Promise<any>((resolve)=>{
              resolve([]);
@@ -1650,7 +1668,6 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
                         this.warningClickOk();
                         //this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
                     }
-                    this.unlockRecord(this.domain.currentSelectedRI.risn);
                 });
             } else {
                 // If there are Warnings, user must accept them to continue
@@ -1686,7 +1703,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
                     let index = this.domain.savedDataConfirmMsgs.findIndex(function (element) {
                         return element[0] == self.domain.focusId;
                     });
-            
+
                     if (index > -1) {
                         this.domain.savedDataConfirmMsgs.splice(index, 1);
                         if (this.domain.modifiedRiIdentRec.userAcceptedWarnings) {
@@ -1696,6 +1713,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
                     this.showNextWarningMessage();
                 } else {
                     this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
+                    this.doFocus();
                 }
             });
         } else {
@@ -1717,7 +1735,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
                 resolve([]);
             });
         }
-    
+
         return this.validateAssociatedSubTierSuppliers().then(response => {
             if (response) {
                 for (let i = 0; i < this.domain.currentSelectedAssociatedSubTierSuppliers.length; i++) {
@@ -1766,16 +1784,51 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
             } else {
                 resolve(true);
             }
-            
+
         });
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        if (this.domain.modifiedRiIdentRec.riRecord
+            && this.domain.modifiedRiIdentRec.riRecord.risn
+            && this.domain.lockedSn != this.domain.modifiedRiIdentRec.riRecord.risn) {
+            this.lockRiRecord(this.domain.modifiedRiIdentRec.riRecord.risn);
+        }
+        this.valueChanged();
     }
 
     isEditAllowedBasedOnInspectionOrigin(): boolean {
         if(this.domain.currentSelectedRI && this.domain.currentSelectedRI.inspOrigin === 'S') {
             return this.domain.riPwadmin.allowUserToEditSrcInsp === 'T';
-        }        
+        }
 
         return true;
+    }
+
+    isMeasurementPass(measure: number, specMin: number, specMax: number, target: number, toleranceType: string) {
+        let measurementPass = true;
+        if (toleranceType == null) toleranceType = "T"; //JPC - Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
+        switch (toleranceType.toUpperCase()) {
+            case "B":
+            case "U":
+            case "M": // Strict
+                measurementPass = ((specMin <= measure) && (measure <= specMax)); // || (measure == target);
+                break;
+            case "N": //Min only
+                measurementPass = (measure >= specMin); // || (measure == target);
+                break;
+            case "X": //Max only
+                measurementPass = (measure <= specMax); // || (measure == target);
+                break;
+            case "T":
+            case "D":
+                measurementPass = true;
+                break;
+            default:
+                $log.warn("Unknown Tolernace type when evaluating new measurement.");
+        }
+        return measurementPass;
     }
 }
 

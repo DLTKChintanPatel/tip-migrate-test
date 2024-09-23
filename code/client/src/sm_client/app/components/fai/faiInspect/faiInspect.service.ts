@@ -4,6 +4,11 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { map } from "rxjs/operators";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
+import { DmWhereUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model';
+import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
+import { Observable } from 'rxjs';
+import { IpRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipRecordRequestDTO.model';
+import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
 
 @Injectable({
     providedIn: 'root'
@@ -31,5 +36,21 @@ export class FaiInspectService {
 
     getCurrentDBTime() {
         return this.angularDataService.getCurrentDBTime();
+    }
+
+    updateDmWhereUsedList(params: DmWhereUsedRequestDTO): Observable<BaseDTO> {
+        return this.angularDataService.updateDmWhereUsedList(params).pipe(map(response => response.body));
+    }
+
+    getIpRecord(params: IpRecordRequestDTO) {
+        return this.angularDataService.getIpRecord(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getLinkedNCCount ( params: GetTotalNcQtyForLinkedNCRequestDTO ) {
+        return this.angularDataService.getLinkedNCCount(params).pipe(
+            map(response => response.body)
+        );
     }
 }

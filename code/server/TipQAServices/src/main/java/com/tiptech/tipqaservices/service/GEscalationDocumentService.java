@@ -43,7 +43,7 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import org.apache.commons.beanutils.BeanUtils;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -173,9 +173,11 @@ public class GEscalationDocumentService {
         List<DocumentFamilyTreeView> responseTree = new ArrayList<>();
 
         //Get ChildUseGroup number 
-        DmChildDocs dMChildDocs = gEscalationDocumentDAO.getDMChildUseGroup( req.getBusinessUnit(), req.getDmsn(), req.getDocRev() );
-        if ( dMChildDocs != null ) {
-            List<DMLowerLevelDocumentResponseDTO> lowerList = gEscalationDocumentDAO.getDMLowerLevelDocuments( req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId() );
+        DmChildDocs dmChildDocs = gEscalationDocumentDAO.getDMChildUseGroup( req.getBusinessUnit(), req.getDmsn(), req.getDocRev() );
+
+        if ( dmChildDocs != null) {
+            List<DMLowerLevelDocumentResponseDTO> lowerList = gEscalationDocumentDAO.getDMLowerLevelDocuments( req.getBusinessUnit(),
+                    req.getDmsn(), userInfo.getLoginId(), dmChildDocs.getChildUseGroup());
             for ( DMLowerLevelDocumentResponseDTO lowerList1 : lowerList ) {
                 DmDocument upperLevel = gEscalationDocumentDAO.getupperLevelDocument( lowerList1.getBusinessUnit(), lowerList1.getChildDmsn() );
                 DocumentFamilyNodeView tempChart = new DocumentFamilyNodeView();

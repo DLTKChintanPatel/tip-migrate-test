@@ -58,7 +58,7 @@ export class NotificationService {
     isOpen() {
         return this.ws.ws.readyState === this.ws.ws.OPEN;
     }
-
+    
     subscribe(topic, scope) {
         this.TopicSubscibers.push({ "topic": topic, "scope": scope });
         console.log("Websocket: (subscribe)connection status: " + this.ws.ws.readyState);

@@ -54,6 +54,12 @@ Begin
       begin
         DROP INDEX Q_JOIN.Q_JOIN_IDX;
       end;
+
+      set @ex = dbo.indexExists('Q_JOIN', 'Q_JOIN_PK');
+      if @ex > 0
+      begin
+        DROP INDEX Q_JOIN.Q_JOIN_PK;
+      end;
       
       Alter table Q_JOIN ADD CONSTRAINT Q_JOIN_PK PRIMARY KEY NONCLUSTERED (JOIN_TABLE, Q_TYPE, JOIN_TEXT);
 	

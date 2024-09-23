@@ -103,7 +103,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
@@ -585,17 +585,13 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "/dataCapture/findElements", method = RequestMethod.PUT)
     public @ResponseBody FindCustomElementsResponseDTO findElements(@RequestBody FindCustomElementsRequestDTO request){
         FindCustomElementsResponseDTO response = new FindCustomElementsResponseDTO();
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmDataSegments953"};
-
+       //this end-point is being called from tip-data-segment-find-form
+//        String[] menuAccessMapValues = {"MDfrmDataSegments953", "SFEfrmGOperation828",
+//                "SFEfrmManufacturingPlan822", "MDfrmOperation953", "SFEfrmGOperation828", "SFEfrmSfeWorkInstructions822"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                if (request != null && request.validate()) {
+            if (request != null && request.validate()) {
                     response = customDataCaptureService.findCutomElements(request);
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
         } catch (Exception e) {
             response = new FindCustomElementsResponseDTO();
             logger.error(e.getMessage(), e);
