@@ -9897,6 +9897,8 @@ public class NonconformanceService {
 
             ncPopup.setHistory(calculateNcPopupHistory(request.getModuleSn(), request.getBusinessUnit()));
             ncPopupList.add(ncPopup);
+        } else if(request.isFromReport()) {
+            ncPopupList.add(new NcPopup());
         }
 
         response.setNcPopupList(ncPopupList);
