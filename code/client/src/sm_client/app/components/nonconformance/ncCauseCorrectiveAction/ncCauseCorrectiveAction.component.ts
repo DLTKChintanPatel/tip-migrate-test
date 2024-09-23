@@ -1661,6 +1661,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 this.populateDropdownDataForNcConclusionPop(additionalParams);
                 additionalParams.modalWidth = "1150px";
             }
+            if (popupVal == TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64) {
+                additionalParams.modalWidth = "1500px";
+            }
             this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter, null, additionalParams);
         }
     }

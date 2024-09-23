@@ -3,6 +3,8 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 
+import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
+
 import java.util.List;
 
 public class NcCauseCaPrintDTO {
@@ -19,6 +21,8 @@ public class NcCauseCaPrintDTO {
     private String caCode;
     private String caCodeDesc;
     private String revision;
+    private List<NcMarineLocationPopup> ncMarineLocationPopupList;
+    private Long popupId;
     private List<DataSegmentForReportDTO> dataSegmentList;
 
     private List<NcCaPopupPrintReportDTO> ncCaPopupDataList;
@@ -151,5 +155,21 @@ public class NcCauseCaPrintDTO {
 
     public void setNcGenericPop6List(List<NcGenericPop6> ncGenericPop6List) {
         this.ncGenericPop6List = ncGenericPop6List;
+    }
+
+    public List<NcMarineLocationPopup> getNcMarineLocationPopupList() {
+        return ncMarineLocationPopupList;
+    }
+
+    public void setNcMarineLocationPopupList(List<NcMarineLocationPopup> ncMarineLocationPopupList) {
+        this.ncMarineLocationPopupList = ncMarineLocationPopupList;
+    }
+
+    public Long getPopupId() {
+        return popupId;
+    }
+
+    public void setPopupId(Long popupId) {
+        this.popupId = popupId;
     }
 }

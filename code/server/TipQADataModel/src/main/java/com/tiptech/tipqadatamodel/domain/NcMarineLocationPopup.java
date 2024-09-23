@@ -2,6 +2,7 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.DomainBase;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -35,6 +36,13 @@ public class NcMarineLocationPopup extends DomainBase {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
+
+    //non-DB field
+    private String commentsText;
+    private String isCommentsRevised;
+    private String aboveBelowDeckLevelValForReport;
+    private String portCentStarbFrameValForReport;
+    private String aftForwardFrameValForReport;
 
     public long getNcLocationPopupPk() {
         return ncLocationPopupPk;
@@ -234,5 +242,45 @@ public class NcMarineLocationPopup extends DomainBase {
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    public String getCommentsText() {
+        return commentsText;
+    }
+
+    public void setCommentsText(String commentsText) {
+        this.commentsText = commentsText;
+    }
+
+    public String getIsCommentsRevised() {
+        return isCommentsRevised;
+    }
+
+    public void setIsCommentsRevised(String isCommentsRevised) {
+        this.isCommentsRevised = isCommentsRevised;
+    }
+
+    public String getAboveBelowDeckLevelValForReport() {
+        return aboveBelowDeckLevelValForReport;
+    }
+
+    public void setAboveBelowDeckLevelValForReport(String aboveBelowDeckLevelValForReport) {
+        this.aboveBelowDeckLevelValForReport = aboveBelowDeckLevelValForReport;
+    }
+
+    public String getPortCentStarbFrameValForReport() {
+        return portCentStarbFrameValForReport;
+    }
+
+    public void setPortCentStarbFrameValForReport(String portCentStarbFrameValForReport) {
+        this.portCentStarbFrameValForReport = portCentStarbFrameValForReport;
+    }
+
+    public String getAftForwardFrameValForReport() {
+        return aftForwardFrameValForReport;
+    }
+
+    public void setAftForwardFrameValForReport(String aftForwardFrameValForReport) {
+        this.aftForwardFrameValForReport = aftForwardFrameValForReport;
     }
 }
