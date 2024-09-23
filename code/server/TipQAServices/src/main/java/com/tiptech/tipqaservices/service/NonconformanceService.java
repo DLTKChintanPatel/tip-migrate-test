@@ -9893,12 +9893,11 @@ public class NonconformanceService {
                 ncPopup.setCostPlus("F");
                 ncPopup.setExpire("F");
                 ncPopup.setInspComp("F");
+            } else if (request.isFromReport()) {
+                ncPopupList.add(new NcPopup());
             }
-
             ncPopup.setHistory(calculateNcPopupHistory(request.getModuleSn(), request.getBusinessUnit()));
             ncPopupList.add(ncPopup);
-        } else if(request.isFromReport()) {
-            ncPopupList.add(new NcPopup());
         }
 
         response.setNcPopupList(ncPopupList);
