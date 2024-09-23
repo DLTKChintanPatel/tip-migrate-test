@@ -72,6 +72,7 @@
 	<field name="showDisp" class="java.lang.Boolean"/>
 	<field name="ncDisPopupDataList" class="java.util.ArrayList"/>
 	<field name="popupId" class="java.lang.Long"/>
+	<field name="ncMarineLocationPopupList" class="java.util.ArrayList"/>
 	<detail>
 		<band height="62" splitType="Stretch">
 			<staticText>
@@ -396,6 +397,18 @@
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncDisPopupDataList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncDisPopup2.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="25">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[new Boolean($F{popupId} != null && $F{popupId}.intValue() == 64)]]></printWhenExpression>
+			<subreport>
+				<reportElement positionType="Float" x="1" y="0" width="550" height="17" uuid="e26ff124-ac33-4a0a-a0a6-36b68b9dc8fa">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncMarineLocationPopupList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncMarineLocationPopup.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="235">
