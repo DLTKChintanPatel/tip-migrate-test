@@ -8,7 +8,7 @@
 
 <div *ngIf="element.elementType == 'tippopupinput'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	
-		<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel" *ngIf="element.displayLabelID">
+		<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel" *ngIf="element.displayLabelID || element.label">
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label" [ngStyle]="element.cssStyleTipQaUiLabel"></tip-qa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
 		</div>
 			

@@ -2113,7 +2113,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
         }else {
             let additionalParams: PopupAdditionalParamsType = null;
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, null, additionalParams);
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, additionalParams);
         }
     }
 

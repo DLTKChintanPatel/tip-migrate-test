@@ -220,6 +220,10 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 this.currentPopupData.businessUnit = this.record.businessUnit;
             }
             return this.fetchTextFromMtsn(this.moduleType, "commentsText", "commentsMtsn", false);
+        } else if( this.popupId === TIP_POPUP_IDS.NC_CONC_PROD_PERMIT_POPUP) {
+            this.currentPopupData.ncLetterAndLineNumber = this.letter + this.lineNumber;
+            this.currentPopupData.lineNumber = this.lineNumber;
+            Promise.resolve();
         } else {
             return Promise.resolve();
         }

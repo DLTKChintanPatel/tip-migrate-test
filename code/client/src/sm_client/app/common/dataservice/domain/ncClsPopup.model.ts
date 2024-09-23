@@ -3,9 +3,9 @@ export interface NcClsPopup extends DomainBase {
     ncClsPopupPk?: number;
     ncsn?: number;
     ncLetter?: string;
-    ncLetterOrd?: string;
+    ncLetterOrd?: number;
     businessUnit?: string;
-    lineNumber?: string;
+    lineNumber?: number;
     closeComments?: string;
     closeOut?: string;
     engRelease?: string;
@@ -23,4 +23,6 @@ export interface NcClsPopup extends DomainBase {
     reloadTables?: string;
     resubRevReq?: string;
     serialized?: string;
+    //non-db field
+    ncLetterAndLineNumber?: string;
 }

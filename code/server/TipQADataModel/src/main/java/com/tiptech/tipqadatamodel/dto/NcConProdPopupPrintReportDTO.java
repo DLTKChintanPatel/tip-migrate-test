@@ -3,7 +3,7 @@ package com.tiptech.tipqadatamodel.dto;
 public class NcConProdPopupPrintReportDTO {
     private String insp;
     private String inspDate;
-    private String lineNumber;
+    private String ncLetterAndLineNumber;
 
     public String getInsp() {
         return insp;
@@ -21,11 +21,11 @@ public class NcConProdPopupPrintReportDTO {
         this.inspDate = inspDate;
     }
 
-    public String getLineNumber() {
-        return lineNumber;
+    public String getNcLetterAndLineNumber() {
+        return ncLetterAndLineNumber;
     }
 
-    public void setLineNumber(String lineNumber) {
-        this.lineNumber = lineNumber;
+    public void setNcLetterAndLineNumber(String ncLetterAndLineNumber) {
+        this.ncLetterAndLineNumber = ncLetterAndLineNumber;
     }
 }

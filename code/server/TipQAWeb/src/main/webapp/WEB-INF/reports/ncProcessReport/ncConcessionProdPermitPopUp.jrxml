@@ -5,7 +5,7 @@
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
-	<field name="lineNumber" class="java.lang.String"/>
+	<field name="ncLetterAndLineNumber" class="java.lang.String"/>
 	<field name="insp" class="java.lang.String"/>
 	<field name="inspDate" class="java.lang.String"/>
 	<background>
@@ -70,7 +70,7 @@
 					<printWhenExpression><![CDATA[new Boolean($F{lineNumber} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{lineNumber}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{ncLetterAndLineNumber}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="430" y="35" width="30" height="20" uuid="36d015e4-c31c-4e60-8a75-405991c42308">

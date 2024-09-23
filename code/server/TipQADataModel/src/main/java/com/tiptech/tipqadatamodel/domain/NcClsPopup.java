@@ -12,9 +12,9 @@ public class NcClsPopup extends DomainBase  {
     private long ncClsPopupPk;
     private long ncsn;
     private String ncLetter;
-    private String ncLetterOrd;
+    private long ncLetterOrd;
     private String businessUnit;
-    private String lineNumber;
+    private long lineNumber;
     private String closeComments;
     private String closeOut;
     private String engRelease;
@@ -41,6 +41,9 @@ public class NcClsPopup extends DomainBase  {
     private String resubRevReq;
     private String serialized;
 
+    //non-db field
+    private String ncLetterAndLineNumber;
+
     public long getNcClsPopupPk() {
         return ncClsPopupPk;
     }
@@ -65,11 +68,11 @@ public class NcClsPopup extends DomainBase  {
         this.ncLetter = ncLetter;
     }
 
-    public String getNcLetterOrd() {
+    public long getNcLetterOrd() {
         return ncLetterOrd;
     }
 
-    public void setNcLetterOrd(String ncLetterOrd) {
+    public void setNcLetterOrd(long ncLetterOrd) {
         this.ncLetterOrd = ncLetterOrd;
     }
 
@@ -81,11 +84,11 @@ public class NcClsPopup extends DomainBase  {
         this.businessUnit = businessUnit;
     }
 
-    public String getLineNumber() {
+    public long getLineNumber() {
         return lineNumber;
     }
 
-    public void setLineNumber(String lineNumber) {
+    public void setLineNumber(long lineNumber) {
         this.lineNumber = lineNumber;
     }
 
@@ -223,5 +226,13 @@ public class NcClsPopup extends DomainBase  {
 
     public void setSerialized(String serialized) {
         this.serialized = serialized;
+    }
+
+    public String getNcLetterAndLineNumber() {
+        return ncLetterAndLineNumber;
+    }
+
+    public void setNcLetterAndLineNumber(String ncLetterAndLineNumber) {
+        this.ncLetterAndLineNumber = ncLetterAndLineNumber;
     }
 }
