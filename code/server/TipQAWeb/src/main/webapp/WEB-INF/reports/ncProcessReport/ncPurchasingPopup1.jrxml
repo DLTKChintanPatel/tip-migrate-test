@@ -147,7 +147,7 @@
 				<text><![CDATA[Return #]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="0" width="550" height="20" backcolor="#C4BBBB" uuid="f9d1202d-4cb8-4c43-b2e9-99e29a18750f"/>
+				<reportElement mode="Opaque" x="10" y="0" width="520" height="20" backcolor="#C4BBBB" uuid="f9d1202d-4cb8-4c43-b2e9-99e29a18750f"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
