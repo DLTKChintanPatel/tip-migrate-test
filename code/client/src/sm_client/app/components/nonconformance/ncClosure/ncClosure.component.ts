@@ -2133,6 +2133,16 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         || this.isStatusViewOnly ;    
     }
 
+    isPopupDetailsDisabled(): boolean {
+        return !this.ncType?.typeClsPopup 
+                || !this.ncLineItem 
+                || !this.ncLineItem?.ncLetter 
+                || !this.domain.userHasEditAccess 
+                || this.isFromNcUIConfig 
+                || !this.domain.relatedNcTypeAllowsEdit 
+                || (this.ncRecord?.ncStatus != 'CLS' && this.ncRecord?.ncStatus != 'VD' && this.isStatusViewOnly);
+    }
+
     popupDataOkclicked(): void {
         if (this.isPopupRequired()) {
             let updatedNcLine = this.ncData.nclinesCls.find(
