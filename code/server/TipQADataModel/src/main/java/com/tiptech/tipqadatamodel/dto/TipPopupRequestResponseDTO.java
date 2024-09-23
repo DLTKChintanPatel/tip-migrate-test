@@ -17,7 +17,6 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     private List<NcCaPopup> ncCaPopupList;
     private List<NcDisPopup> ncDisPopupList;
     private List<NcMarineLocationPopup> ncMarineLocationPopupList;
-
     private List<NcPopup> ncPopupList;
     private List<NcConclusionPopup> ncConclusionPopupList;
     private List<NcGenericPop8> ncPredispPopup7List;

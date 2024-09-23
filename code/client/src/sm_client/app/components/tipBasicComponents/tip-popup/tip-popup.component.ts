@@ -263,7 +263,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             }, 0);
         })
     }
-    
 
     clickPopupCancelFunction() {
         this.dataEdited = false;
