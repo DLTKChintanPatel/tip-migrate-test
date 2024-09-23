@@ -20,7 +20,8 @@ import java.util.Date;
 
 
 public class NcDispositionReportDTO {
-    private String letter;
+    private String letter; // letter with line
+    private String ncLetter; // letter without line
     private BigDecimal quantity;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
@@ -82,6 +83,14 @@ public class NcDispositionReportDTO {
 
     public void setLetter(String letter) {
         this.letter = letter;
+    }
+
+    public String getNcLetter() {
+        return ncLetter;
+    }
+
+    public void setNcLetter(String ncLetter) {
+        this.ncLetter = ncLetter;
     }
 
     public BigDecimal getQuantity() {

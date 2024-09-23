@@ -18,7 +18,8 @@ import java.util.Date;
 
 
 public class NcClosureReportDTO {
-    private String letter;
+    private String letter; // letter with line
+    private String ncLetter; // letter without line
     private BigDecimal phyQuantity;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
@@ -30,6 +31,8 @@ public class NcClosureReportDTO {
     private String traceableItemsAlloc;
     private String revisedBy;
     private List<DataSegmentForReportDTO> dataSegmentList;
+
+    private boolean includePopUpInformation;
     private List<NcConclusionPopupReportDTO> ncConclusionPopupList;
 
     public String getRevisedBy() {
@@ -46,6 +49,14 @@ public class NcClosureReportDTO {
 
     public void setLetter(String letter) {
         this.letter = letter;
+    }
+
+    public String getNcLetter() {
+        return ncLetter;
+    }
+
+    public void setNcLetter(String ncLetter) {
+        this.ncLetter = ncLetter;
     }
 
     public BigDecimal getPhyQuantity() {
@@ -110,6 +121,14 @@ public class NcClosureReportDTO {
 
     public void setDataSegmentList(List<DataSegmentForReportDTO> dataSegmentList) {
         this.dataSegmentList = dataSegmentList;
+    }
+
+    public boolean isIncludePopUpInformation() {
+        return includePopUpInformation;
+    }
+
+    public void setIncludePopUpInformation(boolean includePopUpInformation) {
+        this.includePopUpInformation = includePopUpInformation;
     }
 
     public List<NcConclusionPopupReportDTO> getNcConclusionPopupList() {

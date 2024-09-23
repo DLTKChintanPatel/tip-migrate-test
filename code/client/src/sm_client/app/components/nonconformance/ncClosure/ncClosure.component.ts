@@ -662,7 +662,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.currentLetterScope.currentNumber = i;
             this.ncLineItem = this.getNCLineCls(i);
             this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
-            if (this.ncType.frcCmpltClsPop == 'T' && this.ncLineItem.popupComplete == 'F' && this.ncType.typeClsPopup !== 84) {
+            if (this.ncType.frcCmpltClsPop == 'T' && this.ncLineItem.popupComplete == 'F' && this.ncType.typeClsPopup !== 84 && this.ncType.typeClsPopup !== TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 this.warningMessage = this.getVariMessage("POPUP_IS_INCOMPLETE");
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
@@ -874,7 +874,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.ncClosureService.processToNextNcStatus(params)
             .subscribe(data => {
                 if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED" && !this.IsJsonString(data.message) &&
-                    data.message != "OPERATION_COMPLETED") {
+                    data.message != "OPERATION_COMPLETED" && !data.message.includes(this.getVariMessage("NC_LETTER"))) {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
@@ -884,7 +884,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         this.showNextSplittedWarningMessage();
                     } else {
                         this.userAcceptedAllWarnings = false;
-                        this.warningMessage = this.vari[0][data.message];
+                        this.warningMessage = this.getVariMessage(data.message);
                         if (isNullOrEmpty(this.warningMessage)) {
                             this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                         }
@@ -2113,10 +2113,12 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
             let additionalParams: PopupAdditionalParamsType = {};
+            let lineNumber = null;
             if(popupVal == TIP_POPUP_IDS.NC_CONCLUSION_POPUP) {
                 this.populateDropdownDataForNcConclusionPop(additionalParams);
+                lineNumber = this.ncLineItem.lineNumber;
             }
-            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, null, additionalParams);
+            this.openNcPopup(popupVal,this.isPopupViewOnly(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
     }
 
