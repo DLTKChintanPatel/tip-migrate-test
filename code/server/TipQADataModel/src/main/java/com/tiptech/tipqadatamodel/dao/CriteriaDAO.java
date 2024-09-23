@@ -2741,7 +2741,6 @@ public class CriteriaDAO extends BaseDAO{
                 Predicate warehouseValueCheckPredicate = builder.equal(root.get("warehouse"), warehouse);
                 Predicate warehousePredicate = builder.or(wareHouseNullPredicate, warehouseValueCheckPredicate);
                 predicates.add(warehousePredicate);
-                //predicates.add(builder.equal(root.get("warehouse"), warehouse));
             }
         }
 
