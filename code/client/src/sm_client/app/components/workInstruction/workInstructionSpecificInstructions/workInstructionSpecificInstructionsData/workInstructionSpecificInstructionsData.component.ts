@@ -2300,6 +2300,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     configureTinyMce() {
         let editorConfig = {
             license_key: 'gpl',
+            branding: false,
             base_url: 'assets/tinymce', // Root for resources
             suffix: '.min',
             content_css: [

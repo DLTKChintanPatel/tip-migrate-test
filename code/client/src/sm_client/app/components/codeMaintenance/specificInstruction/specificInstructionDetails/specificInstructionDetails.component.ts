@@ -296,7 +296,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     ngAfterViewInit(): void {
         this.initAttachmentBars();
-        this.tinyMceConfig = this.configureTinyMce();
+        //this.tinyMceConfig = this.configureTinyMce();
         this.specificInstructionAuditListHelper = new GridHelper(this.angularDataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
         if (this.domain.createNewRecord) {
             this.domain.createNewRecord = false;
@@ -510,18 +510,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.isSpecificInstructionCommentUpdated = true;
             this.specificInstructionRecord.attachmentGrpViewable = 0;
             this.initAttachmentBars();
-            // this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable ;
-           // this.specificInstructionRecord.recordChanged = "F";
-            
-            // $('.note-editable').attr('contenteditable', "true");
-            // $('.note-editable').on('drop', (event) => {
-            //     event.preventDefault();
-            // });
-            //$('#summernote').summernote('enable');
-            //$('#summernote').summernote('focus');
-            //this.summernoteDisabled = false;
-            //this.ngxSummerNote.nativeElement.innerHTML = this.specificInstructionRecord.specificInstruction;
-            //cleanInstructionEditor(this.elementRef);
             this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
             this.tinyMceEditor.editor.nodeChanged();
             cleanTinyMCEEditor(this.tinyMceEditor);
@@ -628,7 +616,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 || (this.isFromMfgPlan && this.userData.menuAccessMap.SFEfrmManufacturingPlan822 && this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')
                 || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
                 || !this.canEditSpecInst();
-           // $('#specificInstructionsText').attr('contenteditable', !this.domain.screenIsViewOnly);
             this.domain.deleteDisable = this.domain.screenIsViewOnly;
             this.domain.recreateDisable = this.domain.accessType != 'E' || this.domain.screenIsViewOnly;
             this.domain.createNewDisable = !this.canCreateSpecificInstruction();
@@ -991,19 +978,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 this.domain.cancelDataModified(this);
             }
             if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
-                // $('.note-editable').attr('contenteditable', "false");
-                //     this.summernoteDisabled = true;
-                //     $('#summernote').summernote('disable');
-                // this.enableSummerNoteFullScreenButton();
                 this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
                 this.tinyMceEditor.editor.nodeChanged();
             } else {
-                // $('.note-editable').attr('contenteditable', "true");
-                // $('.note-editable').on('drop', (event) => {
-                //     event.preventDefault();
-                // });
-                // $('#summernote').summernote('enable');
-                // this.summernoteDisabled = false;
                 this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
                 this.tinyMceEditor.editor.nodeChanged();
             }
@@ -1111,7 +1088,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 elts.forEach(element => {
                     let elementSpecData:any = {};
                     elementSpecData.elementId = elementId;
-                    let containerElement = this.tinyMceEditor.editor.dom.get(elementId.toString());
+                    let containerElement;
+                    if (element.elementType == "customDataCalculation") {
+                        containerElement = this.tinyMceEditor.editor.dom.get("cdc-"+elementId.toString());
+                    } else {
+                        containerElement = this.tinyMceEditor.editor.dom.get(elementId.toString());
+                    }
                     if (containerElement) {
                         const firstCheckbox = containerElement.querySelector('input[type="checkbox"]')  as HTMLInputElement;
                         if (firstCheckbox) {
@@ -1421,17 +1403,18 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.customDataCaptureView = data.elements;
                         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureView);
                     }
+
+                    // this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
+                    // this.tinyMceEditor.editor.nodeChanged();
+
                     this.buildCustomDataElements(false);
                     this.domain.cancelDataModified(this);
                     setTimeout(() => {
                         this.tinymceFirstLoad = true;
-                        //this.tinyMceEditor.editor.fire('blur');
-                        //this.tinyMceEditor.editor.fire('change');
                         this.tinyMceEditor.editor.save();
-                        //this.tinymceFirstLoad = true;
-                        //this.tinyMceEditor.editor.fire('change');
                         this.tinyMceEditor.editor.setDirty(false);
                         this.tinyMceContentT = this.tinyMceEditor.editor.getContent();
+                        //this.setTinymceContentEditable();
                     }, 100);
                 }
             //});
@@ -2622,10 +2605,22 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
         return false;
     }
+
+    setTinymceContentEditable () {
+        if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
+            this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
+            this.tinyMceEditor.editor.nodeChanged();
+        } else {
+            this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
+            this.tinyMceEditor.editor.nodeChanged();
+        }
+    }
+
 //apiKey='oklggx5pyrd9y5d8i62epif3035tfpldnamztaypc6le770x'
     configureTinyMce() {
         let editorConfig = {
             license_key: 'gpl',
+            branding: false,
             base_url: 'assets/tinymce', // Root for resources
             suffix: '.min',
             content_css: [
@@ -2643,24 +2638,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             setup: (editor) => {
                 editor.on('change', (event) => {
                     let cc = this.tinyMceEditor.editor.getContent();
-                    console.log('a: ',cc);
-                    console.log('a: ',this.tinyMceContentT);
                     if (this.tinymceFirstLoad) {
                        this.tinymceFirstLoad = false;
                     } else {
                         this.updateSpecificInstructionText();
                         this.removeDuplicateCustomElement();
                     }
-                    // if (this.tinyMceContentEdited) {
-                    //     this.removeDuplicateCustomElement();
-                    // } else {
-                    //     let editorContent = this.tinyMceEditor.editor.getContent();
-                    //     if (this.tinyMceContent != editorContent) {
-                    //         this.updateSpecificInstructionText();
-                    //         this.removeDuplicateCustomElement();
-                    //         this.tinyMceContentEdited = true;
-                    //     }
-                    // }
                 });
                 editor.on('click', (event) => {
                     if (event.target.type === 'checkbox') {
@@ -2682,6 +2665,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             },
             init_instance_callback: (editor) => {
                 this.tinyMceLoaded = true;
+                this.tinyMceEditor.editor.off('blur');
             },
             content_style: 'body { padding: 10px; font-family: "Open Sans", sans-serif;}'
         };
