@@ -273,7 +273,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     clickPopupCancelFunction() {
         this.dataEdited = false;
-        this.activeTabTitle.classList.remove('active');
+        this.activeTabTitle?.classList.remove('active');
     }
 
     clickAudit() {
